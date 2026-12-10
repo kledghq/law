@@ -1,0 +1,102 @@
+## Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2025:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPetiteTaxe2026:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestPetiteTaxe2026:
+  # 3 000 € de TVA par an en 2026 : trimestriel (287, 2, troisième alinéa).
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2026-10-01|
+    -- chiffre_affaires_année_précédente: 2 000 000 €
+    -- chiffre_affaires_année_en_cours: 1 500 000 €
+    -- taxe_exigible_annuelle: 3 000 €
+    -- option_mensuelle: faux
+  }
+  assertion r.périodicité = Trimestrielle
+
+#[test]
+déclaration champ d'application TestGrosseTaxe2026:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestGrosseTaxe2026:
+  # 4 000 € de TVA par an en 2026 : pas « inférieure à 4 000 € », mensuel.
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2026-12-01|
+    -- chiffre_affaires_année_précédente: 50 000 €
+    -- chiffre_affaires_année_en_cours: 50 000 €
+    -- taxe_exigible_annuelle: 4 000 €
+    -- option_mensuelle: faux
+  }
+  assertion r.périodicité = Mensuelle
+
+#[test]
+déclaration champ d'application TestMêmeEntreprise2027:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestMêmeEntreprise2027:
+  # La même entreprise au 1er janvier 2027 : sous 1 000 000 € de chiffre
+  # d'affaires, trimestriel quelle que soit la taxe.
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2027-01-01|
+    -- chiffre_affaires_année_précédente: 50 000 €
+    -- chiffre_affaires_année_en_cours: 0 €
+    -- taxe_exigible_annuelle: 4 000 €
+    -- option_mensuelle: faux
+  }
+  assertion r.périodicité = Trimestrielle
+
+#[test]
+déclaration champ d'application TestOption2027:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestOption2027:
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2027-04-01|
+    -- chiffre_affaires_année_précédente: 200 000 €
+    -- chiffre_affaires_année_en_cours: 50 000 €
+    -- taxe_exigible_annuelle: 0 €
+    -- option_mensuelle: vrai
+  }
+  assertion r.périodicité = Mensuelle
+
+#[test]
+déclaration champ d'application TestDépassementEnCours2027:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestDépassementEnCours2027:
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2027-09-01|
+    -- chiffre_affaires_année_précédente: 900 000 €
+    -- chiffre_affaires_année_en_cours: 1 100 000,01 €
+    -- taxe_exigible_annuelle: 0 €
+    -- option_mensuelle: faux
+  }
+  assertion r.dépassement_en_cours_d_année et r.périodicité = Mensuelle
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise2027:
+  résultat r contenu PériodicitéCA3
+
+champ d'application TestGrandeEntreprise2027:
+  # 25 millions d'euros : au-delà de 2^31 centimes.
+  définition r égal à résultat de PériodicitéCA3 avec {
+    -- date_appréciation: |2027-01-01|
+    -- chiffre_affaires_année_précédente: 25 000 000 €
+    -- chiffre_affaires_année_en_cours: 0 €
+    -- taxe_exigible_annuelle: 0 €
+    -- option_mensuelle: faux
+  }
+  assertion r.périodicité = Mensuelle
+```

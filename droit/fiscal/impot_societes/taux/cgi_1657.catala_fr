@@ -1,0 +1,13 @@
+## Code général des impôts, article 1657
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219510
+
+1. Les bases de cotisation des impôts directs sont arrondies à l'euro le plus
+proche ; la fraction d'euro égale à 0,50 est comptée pour 1.
+
+[...]
+
+Les cotisations d'impôts directs de toute nature sont arrondies selon les
+modalités définies au premier alinéa.
+
+(Appliqué par `impôt_taux_réduit` et `impôt_taux_normal`, dans le module.)

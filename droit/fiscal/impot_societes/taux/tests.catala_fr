@@ -1,0 +1,80 @@
+## Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2023:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2023:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPme2026:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestPme2026:
+  # Exercice clos le 31 décembre 2026, 100 000 € de bénéfice, PME éligible :
+  # 42 500 € à 15 % (6 375 €) et 57 500 € à 25 % (14 375 €).
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 100 000 €
+    -- chiffre_affaires: 2 000 000 €
+    -- durée_exercice: MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion r.impôt = 20 750 €
+
+#[test]
+déclaration champ d'application TestPme2025:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestPme2025:
+  # Le même exercice clos le 31 décembre 2025 (rédaction de 2023).
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2025-12-31|
+    -- bénéfice_imposable: 100 000 €
+    -- chiffre_affaires: 2 000 000 €
+    -- durée_exercice: MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion r.impôt = 20 750 €
+
+#[test]
+déclaration champ d'application TestExerciceCourt2027:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestExerciceCourt2027:
+  # Exercice de 6 mois : plafond de 21 250 €, chiffre d'affaires ramené à
+  # douze mois de 12 000 000 € (au-dessus de 10 millions : pas de taux réduit).
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2027-06-30|
+    -- bénéfice_imposable: 30 000,49 €
+    -- chiffre_affaires: 6 000 000 €
+    -- durée_exercice: MoisEntiers contenu 6
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion non r.taux_réduit_applicable
+  assertion r.impôt = 7 500 €
+
+#[test]
+déclaration champ d'application TestGrandGroupe2027:
+  résultat r contenu ImpôtSurLesSociétés
+
+champ d'application TestGrandGroupe2027:
+  # 50 millions d'euros de bénéfice : au-delà de 2^31 centimes.
+  définition r égal à résultat de ImpôtSurLesSociétés avec {
+    -- date_appréciation: |2027-12-31|
+    -- bénéfice_imposable: 50 000 000 €
+    -- chiffre_affaires: 400 000 000 €
+    -- durée_exercice: Jours contenu 365
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: faux
+  }
+  assertion r.impôt = 12 500 000 €
+```

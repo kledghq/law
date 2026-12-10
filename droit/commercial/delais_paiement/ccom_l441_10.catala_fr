@@ -1,0 +1,58 @@
+## Code de commerce, article L441-10
+
+### Version du 2019-04-26 au 2027-01-01 | LEGIARTI000038414392
+
+I.-Sauf dispositions contraires figurant aux conditions de vente ou
+convenues entre les parties, le délai de règlement des sommes dues ne peut
+dépasser trente jours après la date de réception des marchandises ou
+d'exécution de la prestation demandée.
+
+Le délai convenu entre les parties pour régler les sommes dues ne peut
+dépasser soixante jours après la date d'émission de la facture.
+
+Par dérogation, un délai maximal de quarante-cinq jours fin de mois après la
+date d'émission de la facture peut être convenu entre les parties, sous
+réserve que ce délai soit expressément stipulé par contrat et qu'il ne
+constitue pas un abus manifeste à l'égard du créancier.
+
+En cas de facture périodique au sens du 3 du I de l'article 289 du code
+général des impôts, le délai convenu entre les parties ne peut dépasser
+quarante-cinq jours après la date d'émission de la facture.
+
+```catala
+champ d'application DélaiMaximalPaiement:
+  étiquette ccom_2019
+  définition échéance_maximale sous condition texte sous forme Ccom2019
+  conséquence égal à
+    si facture_périodique alors échéance_facture_périodique
+    sinon échéance_règle_générale
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567689
+
+I.-Sauf dispositions contraires figurant aux conditions de vente ou
+convenues entre les parties, le délai de règlement des sommes dues ne peut
+dépasser trente jours après la date de réception des marchandises ou
+d'exécution de la prestation demandée.
+
+Le délai convenu entre les parties pour régler les sommes dues ne peut
+dépasser soixante jours après la date d'émission de la facture.
+
+Par dérogation, un délai maximal de quarante-cinq jours fin de mois après la
+date d'émission de la facture peut être convenu entre les parties, sous
+réserve que ce délai soit expressément stipulé par contrat et qu'il ne
+constitue pas un abus manifeste à l'égard du créancier.
+
+En cas de facture périodique permise en application de l'article L. 216-34
+du code des impositions sur les biens et services, le délai convenu entre les
+parties ne peut dépasser quarante-cinq jours après la date d'émission de la
+facture.
+
+```catala
+champ d'application DélaiMaximalPaiement:
+  exception ccom_2019
+  définition échéance_maximale sous condition texte sous forme Ccom2027
+  conséquence égal à
+    si facture_périodique alors échéance_facture_périodique
+    sinon échéance_règle_générale
+```

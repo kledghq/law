@@ -1,0 +1,114 @@
+## Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2025:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-28| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestConsultant2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestConsultant2026:
+  # CGI 293 B : 40 000 € de prestations de services l'an dernier, au-delà
+  # de 37 500 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-12-31|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 10 000 € -- prestations_de_services: 10 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestConsultant2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestConsultant2027:
+  # CIBS L233-9 : même cas au 1er janvier 2027.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-01-01|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestAvocat2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAvocat2026:
+  # CGI 293 B, I bis : 45 000 € d'opérations métiers, sous 50 000 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 45 000 € -- prestations_de_services: 45 000 €
+      -- opérations_métiers: 45 000 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
+      -- opérations_métiers: 20 000 € -- autres_opérations: 0 € }
+  }
+  assertion r.franchisée
+
+#[test]
+déclaration champ d'application TestAvocat2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAvocat2027:
+  # CIBS L233-10 : 36 000 € d'autres opérations, au-delà de 35 000 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-03-15|
+    -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 36 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 36 000 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestGrandeEntreprise:
+  # 30 millions d'euros : au-delà de 2^31 centimes.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-06-01|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 30 000 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion r.dépassement_année_précédente et non r.franchisée
+```

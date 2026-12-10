@@ -1,0 +1,8 @@
+# Every folder holding a Catala module (scripts/check.py checks this list).
+[project]
+include_dirs = [
+  "droit/commercial/delais_paiement",
+  "droit/fiscal/impot_societes/taux",
+  "droit/fiscal/tva/franchise_en_base",
+  "droit/fiscal/tva/periodicite_ca3",
+]

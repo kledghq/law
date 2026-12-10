@@ -1,0 +1,75 @@
+## Code général des impôts, article 293 B
+
+### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488142
+
+I. - Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France bénéficient d'une franchise qui les dispense du
+paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé en
+France un chiffre d'affaires, évalué dans les conditions prévues à l'article
+293 D, excédant les plafonds suivants :
+
+| Année d'évaluation | Chiffre d'affaires national total | Chiffre d'affaires national afférent aux prestations de services autres que les ventes à consommer sur place et les prestations d'hébergement |
+|---|---|---|
+| Année civile précédente | 85 000 | 37 500 |
+| Année en cours | 93 500 | 41 250 |
+
+```catala
+champ d'application EntrepriseFranchisée:
+  étiquette cgi_293_b_principal
+  définition plafond_principal
+  sous condition texte sous forme Cgi293B
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 85 000 €
+    -- année_en_cours: 93 500 €
+  }
+
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire
+  sous condition texte sous forme Cgi293B
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 37 500 €
+    -- année_en_cours: 41 250 €
+  }
+```
+
+I bis. - A. - Les avocats, les avocats au Conseil d'Etat et à la Cour de
+cassation, les auteurs d'œuvres de l'esprit et les artistes-interprètes
+assujettis et établis en France bénéficient d'une franchise qui les dispense
+du paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé en
+France un chiffre d'affaires, évalué dans les conditions prévues à l'article
+293 D, excédant les plafonds suivants :
+
+| Année d'évaluation | Chiffre d'affaires national afférent aux opérations mentionnées au B du présent I bis | Chiffre d'affaires national afférent aux opérations autres que celles mentionnées au B du présent I bis |
+|---|---|---|
+| Année civile précédente | 50 000 | 35 000 |
+| Année en cours | 55 000 | 38 500 |
+
+```catala
+champ d'application EntrepriseFranchisée:
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal
+  sous condition
+    texte sous forme Cgi293B
+    et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 50 000 €
+    -- année_en_cours: 55 000 €
+  }
+
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire
+  sous condition
+    texte sous forme Cgi293B
+    et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 35 000 €
+    -- année_en_cours: 38 500 €
+  }
+```
+
+II. - Lorsque l'un des plafonds de chiffre d'affaires prévus aux I ou I bis
+du présent article pour les opérations de l'année en cours est dépassé, la
+franchise cesse de s'appliquer pour les opérations intervenant à compter de
+la date du dépassement.

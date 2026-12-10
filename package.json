@@ -1,0 +1,21 @@
+{
+  "name": "@kledg/law",
+  "version": "0.1.0",
+  "private": true,
+  "description": "French law as code: Catala rules next to the text of the law, compiled to TypeScript",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "generate": "scripts/generate.sh",
+    "check:law": "python3 -I scripts/check_law.py",
+    "check:structure": "python3 -I scripts/check_law.py --structure-only",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  }
+}
