@@ -1,6 +1,6 @@
 #!/bin/sh
-# Regenerates src/generated and src/runtime from the Catala modules of
-# regles/ (and the articles of codes/ they include), with the TypeScript
+# Regenerates src/generated and src/runtime from the article modules of
+# codes/ (every .catala_fr file), with the TypeScript
 # backend of the Catala fork (https://github.com/kledghq/catala, branch
 # typescript-backend), and writes manifest.json.
 #
@@ -19,6 +19,9 @@ mkdir -p "$out" "$rt"
 
 in_catala '
   opts="--plugin-dir=/src/_build/default/compiler/plugins --runtime ../runtime --import-ext="
+  # --autotest runs the interpreter, which needs the modules an article uses
+  # compiled: clerk run compiles them.
+  for f in $MODULES; do clerk run $f >/dev/null; done
   for f in $MODULES; do
     m=$(head -1 "$f" | sed -E "s/> Module ([A-Za-z0-9_]+).*/\1/")
     catala typescript $opts --stdlib=_build/libcatala $INCS --autotest "$f" -o src/generated/$m.ts
@@ -30,10 +33,6 @@ in_catala '
   done
 '
 
-# Source positions: "regles/x/../../codes/..." -> "codes/..."
-for f in "$out"/*.ts; do
-  sed -E 's#"regles/[^"]*/\.\./\.\./\.\./(codes/[^"]*)"#"\1"#g' "$f" > "$f.tmp" && mv "$f.tmp" "$f"
-done
 # Hand-written parts of the stdlib and the runtime, extensionless imports.
 for f in "$catala_repo"/stdlib/typescript/*.ts; do
   sed "s#from '@kledg/catala-runtime'#from '../runtime'#" "$f" > "$out/$(basename "$f")"

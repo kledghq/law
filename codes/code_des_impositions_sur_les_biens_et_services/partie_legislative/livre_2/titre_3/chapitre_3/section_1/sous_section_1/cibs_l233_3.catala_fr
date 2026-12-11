@@ -1,0 +1,259 @@
+> Module Cibs_l233_3
+
+> Usage de Cibs_l233_9
+
+> Usage de Cibs_l233_10
+
+## Code des impositions sur les biens et services, article L233-3
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 1 : Entreprises franchisées_
+
+**Entreprise franchisée de TVA, à compter du 1er janvier 2027.** Une
+rédaction tenue (ordonnance n° 2026-671 du 27 juillet 2026, article 19, I).
+Les plafonds viennent des articles L233-9 et L233-10 (modules Cibs_l233_9 et
+Cibs_l233_10). Avant le 1er janvier 2027, la franchise relève de l'article
+293 B du code général des impôts (module Cgi_293_b).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibs
+
+déclaration énumération Activité:
+  -- Générale
+  # Avocat, avocat au Conseil d'État et à la Cour de cassation, auteur
+  # d'œuvre de l'esprit, artiste-interprète (article L233-10).
+  -- AvocatAuteurArtisteInterprète
+
+# Chiffre d'affaires d'une période (articles L233-14 et L233-15) : toutes
+# les opérations et les prestations de services pour l'activité générale ;
+# opérations métiers et autres opérations sinon.
+déclaration structure ChiffreAffaires:
+  donnée toutes_opérations contenu argent
+  donnée prestations_de_services contenu argent
+  donnée opérations_métiers contenu argent
+  donnée autres_opérations contenu argent
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EntrepriseFranchisée:
+  # Jour de l'appréciation ; son année civile est « l'année en cours ».
+  entrée date_appréciation contenu date
+  entrée activité contenu Activité
+  # 1° : rattaché au territoire métropolitain.
+  entrée territoire contenu booléen
+  # 3° : renonciation (article L233-6).
+  entrée renonciation contenu booléen
+  entrée chiffre_affaires_année_précédente contenu ChiffreAffaires
+  entrée chiffre_affaires_année_en_cours contenu ChiffreAffaires
+  interne texte contenu Texte
+  interne plafonds contenu Cibs_l233_9.PlafondsFranchise
+  interne plafonds_dérogatoires contenu Cibs_l233_10.PlafondsFranchiseDérogatoires
+  # Toutes les opérations, ou opérations métiers.
+  résultat plafond_principal contenu Cibs_l233_9.Plafond
+  # Prestations de services, ou autres opérations.
+  résultat plafond_secondaire contenu Cibs_l233_9.Plafond
+  résultat dépassement_année_précédente contenu booléen
+  résultat dépassement_année_en_cours contenu booléen
+  résultat franchisée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibs
+
+champ d'application EntrepriseFranchisée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition plafonds égal à résultat de Cibs_l233_9.PlafondsFranchise avec
+    { -- date_appréciation: date_appréciation }
+  définition plafonds_dérogatoires égal à
+    résultat de Cibs_l233_10.PlafondsFranchiseDérogatoires avec
+      { -- date_appréciation: date_appréciation }
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524584
+
+L'entreprise franchisée en France et rattachée à la France s'entend de
+l'assujetti qui remplit l'ensemble des conditions suivantes :
+
+1° Son territoire de rattachement est le territoire métropolitain constitué
+des trois territoires de taxation nationaux mentionnés au premier alinéa de
+l'article L. 211-7 ;
+
+2° Aucun des plafonds de franchise nationale, évalués au cours de l'année
+civile précédente et depuis le début de l'année civile en cours dans les
+conditions prévues par les dispositions du paragraphe 2 de la présente
+sous-section, n'est dépassé ;
+
+3° Il n'a pas renoncé à être qualifié d'entreprise franchisée dans les
+conditions prévues à l'article L. 233-6.
+
+En cas de dépassement de l'un des plafonds mentionnés au 2°, la
+qualification d'entreprise franchisée ne s'applique plus, s'agissant du
+plafond évalué au cours de l'année civile précédente, à compter du 1er
+janvier de l'année en cours et, s'agissant du plafond évalué depuis le début
+de l'année civile, à compter de la date du dépassement.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  # 2° : plafonds de l'article L233-9, ou de l'article L233-10 qui y déroge
+  # pour les avocats, auteurs et artistes-interprètes.
+  définition plafond_principal
+  sous condition texte sous forme Cibs
+  conséquence égal à
+    selon activité sous forme
+    -- Générale: plafonds.toutes_opérations
+    -- AvocatAuteurArtisteInterprète: plafonds_dérogatoires.opérations_métiers
+
+  définition plafond_secondaire
+  sous condition texte sous forme Cibs
+  conséquence égal à
+    selon activité sous forme
+    -- Générale: plafonds.prestations_de_services
+    -- AvocatAuteurArtisteInterprète: plafonds_dérogatoires.autres_opérations
+
+  définition dépassement_année_précédente
+  sous condition texte sous forme Cibs
+  conséquence égal à
+    selon activité sous forme
+    -- Générale:
+      chiffre_affaires_année_précédente.toutes_opérations
+        > plafond_principal.année_civile_précédente
+      ou chiffre_affaires_année_précédente.prestations_de_services
+        > plafond_secondaire.année_civile_précédente
+    -- AvocatAuteurArtisteInterprète:
+      chiffre_affaires_année_précédente.opérations_métiers
+        > plafond_principal.année_civile_précédente
+      ou chiffre_affaires_année_précédente.autres_opérations
+        > plafond_secondaire.année_civile_précédente
+
+  définition dépassement_année_en_cours
+  sous condition texte sous forme Cibs
+  conséquence égal à
+    selon activité sous forme
+    -- Générale:
+      chiffre_affaires_année_en_cours.toutes_opérations
+        > plafond_principal.année_en_cours
+      ou chiffre_affaires_année_en_cours.prestations_de_services
+        > plafond_secondaire.année_en_cours
+    -- AvocatAuteurArtisteInterprète:
+      chiffre_affaires_année_en_cours.opérations_métiers
+        > plafond_principal.année_en_cours
+      ou chiffre_affaires_année_en_cours.autres_opérations
+        > plafond_secondaire.année_en_cours
+
+  # 1°, 2° et 3°.
+  définition franchisée
+  sous condition texte sous forme Cibs
+  conséquence égal à
+    territoire
+    et non dépassement_année_précédente
+    et non dépassement_année_en_cours
+    et non renonciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2027:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestConsultant2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestConsultant2027:
+  # 40 000 € de prestations de services l'an dernier, au-delà de 37 500 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-01-01|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestAvocat2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAvocat2027:
+  # L233-10 : 36 000 € d'autres opérations, au-delà de 35 000 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-03-15|
+    -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 36 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 36 000 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestAvocatSousPlafonds2027:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAvocatSousPlafonds2027:
+  # L233-10 : 45 000 € d'opérations métiers, sous 50 000 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-03-15|
+    -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 45 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 45 000 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 10 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 10 000 € -- autres_opérations: 0 € }
+  }
+  assertion r.franchisée
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestGrandeEntreprise:
+  # 30 millions d'euros : au-delà de 2^31 centimes.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2027-06-01|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 30 000 000 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 0 € -- prestations_de_services: 0 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion r.dépassement_année_précédente et non r.franchisée
+```

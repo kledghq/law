@@ -7,7 +7,7 @@
 ## Articles
 
 - [Article L233-2](article_l233_2.md)
-- [Article L233-3](article_l233_3.catala_fr): in Catala, rule Tva_franchise_en_base
+- [Article L233-3](cibs_l233_3.catala_fr): in Catala, module Cibs_l233_3
 - [Article L233-4](article_l233_4.md)
 - [Article L233-5](article_l233_5.md)
 - [Article L233-6](article_l233_6.md)

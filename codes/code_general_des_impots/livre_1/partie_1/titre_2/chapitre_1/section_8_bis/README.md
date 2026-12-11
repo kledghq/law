@@ -6,7 +6,7 @@
 
 ## Articles
 
-- [Article 293 B](article_293_b.catala_fr): in Catala, rule Tva_franchise_en_base
+- [Article 293 B](cgi_293_b.catala_fr): in Catala, module Cgi_293_b
 - [Article 293 B bis](article_293_b_bis.md)
 - [Article 293 B ter](article_293_b_ter.md)
 - [Article 293 BA](article_293_ba.md)

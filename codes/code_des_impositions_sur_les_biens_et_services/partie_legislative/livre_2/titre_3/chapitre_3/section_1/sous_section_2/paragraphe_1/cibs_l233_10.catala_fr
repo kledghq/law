@@ -1,0 +1,106 @@
+> Module Cibs_l233_10
+
+> Usage de Cibs_l233_9
+
+## Code des impositions sur les biens et services, article L233-10
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 2 : Plafonds de franchise ; Paragraphe 1 : Niveaux_
+
+**Plafonds de la franchise en base pour les avocats, auteurs et
+artistes-interprètes.** Une rédaction tenue, à compter du 1er janvier 2027.
+Ces plafonds remplacent ceux de l'article L233-9 (module Cibs_l233_9) pour
+ces activités ; l'article L233-3 les applique (module Cibs_l233_3).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- CibsL233_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondsFranchiseDérogatoires:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Opérations métiers (article L233-11).
+  résultat opérations_métiers contenu Cibs_l233_9.Plafond
+  résultat autres_opérations contenu Cibs_l233_9.Plafond
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à CibsL233_10
+
+champ d'application PlafondsFranchiseDérogatoires:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524564
+
+Par dérogation à l'article L. 233-9, pour l'avocat, l'avocat au Conseil
+d'Etat et à la Cour de cassation, l'auteur d'œuvre de l'esprit et
+l'artiste-interprète, les plafonds français de franchise des entreprises
+rattachées à la France ou à un autre Etat membre de l'Union européenne,
+déterminés selon la nature des opérations et la période d'évaluation sont
+les suivants :
+
+| Opérations concernées | Période d'évaluation | Plafond national (€) |
+|---|---|---|
+| Opérations métiers au sens de l'article L. 223-11 | année civile précédente | 50 000 |
+| | année en cours | 55 000 |
+| Autres opérations | année civile précédente | 35 000 |
+| | année en cours | 38 500 |
+
+(Le texte publié renvoie à l'article L. 223-11 ; les opérations métiers sont
+définies à l'article L233-11, LEGIARTI000054524560.)
+
+```catala
+champ d'application PlafondsFranchiseDérogatoires:
+  définition opérations_métiers
+  sous condition texte sous forme CibsL233_10
+  conséquence égal à Cibs_l233_9.Plafond {
+    -- année_civile_précédente: 50 000 €
+    -- année_en_cours: 55 000 €
+  }
+
+  définition autres_opérations
+  sous condition texte sous forme CibsL233_10
+  conséquence égal à Cibs_l233_9.Plafond {
+    -- année_civile_précédente: 35 000 €
+    -- année_en_cours: 38 500 €
+  }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2027:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu PlafondsFranchiseDérogatoires
+
+champ d'application Test2027:
+  définition r égal à résultat de PlafondsFranchiseDérogatoires avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion r.opérations_métiers.année_civile_précédente = 50 000 €
+  assertion r.autres_opérations.année_en_cours = 38 500 €
+```

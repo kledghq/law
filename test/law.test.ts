@@ -2,10 +2,14 @@ import { describe, expect, it } from 'vitest'
 
 import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src'
 import * as R from '../src/runtime'
-import * as Franchise from '../src/generated/Tva_franchise_en_base'
-import * as Ca3 from '../src/generated/Tva_periodicite_ca3'
-import * as Is from '../src/generated/Impot_societes_taux'
-import * as Payment from '../src/generated/Commerce_delais_paiement'
+import * as Cgi293B from '../src/generated/Cgi_293_b'
+import * as CibsL2333 from '../src/generated/Cibs_l233_3'
+import * as CibsL2339 from '../src/generated/Cibs_l233_9'
+import * as CibsL23310 from '../src/generated/Cibs_l233_10'
+import * as Cgi1657 from '../src/generated/Cgi_1657'
+import * as Ca3 from '../src/generated/Cgi_287'
+import * as Is from '../src/generated/Cgi_219'
+import * as Payment from '../src/generated/Ccom_l441_10'
 
 const TWO_POW_31 = 2 ** 31
 
@@ -16,7 +20,7 @@ function applied<T>(r: Dated<T>): Applicable & T {
 }
 
 describe('Catala test scopes (results of the Catala interpreter, embedded by --autotest)', () => {
-  for (const [module, tests] of Object.entries({ Tva_franchise_en_base: Franchise.__tests, Tva_periodicite_ca3: Ca3.__tests, Impot_societes_taux: Is.__tests, Commerce_delais_paiement: Payment.__tests })) {
+  for (const [module, tests] of Object.entries({ Cgi_293_b: Cgi293B.__tests, Cibs_l233_3: CibsL2333.__tests, Cibs_l233_9: CibsL2339.__tests, Cibs_l233_10: CibsL23310.__tests, Cgi_287: Ca3.__tests, Cgi_219: Is.__tests, Cgi_1657: Cgi1657.__tests, Ccom_l441_10: Payment.__tests })) {
     for (const [scope, run] of Object.entries(tests)) {
       it(`${module}.${scope}`, () => {
         expect(() => run()).not.toThrow()
@@ -77,7 +81,7 @@ describe('franchiseEligibility', () => {
   it('never guesses in the generated code either: the main scope fails without a version', () => {
     const zero = { toutesOperations: BigInt(0), prestationsDeServices: BigInt(0), operationsMetiers: BigInt(0), autresOperations: BigInt(0) }
     expect(() =>
-      Franchise.entrepriseFranchisee({ dateAppreciationIn: R.date(2024, 6, 1), activiteIn: Franchise.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero }),
+      Cgi293B.entrepriseFranchisee({ dateAppreciationIn: R.date(2024, 6, 1), activiteIn: Cgi293B.Activite.Generale(null), territoireIn: true, renonciationIn: false, chiffreAffairesAnneePrecedenteIn: zero, chiffreAffairesAnneeEnCoursIn: zero }),
     ).toThrow(CatalaError)
   })
 })

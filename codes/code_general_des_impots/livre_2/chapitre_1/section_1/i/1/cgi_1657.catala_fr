@@ -1,0 +1,123 @@
+> Module Cgi_1657
+
+## Code général des impôts, article 1657
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; I : Rôles et avis d'imposition ; 1 : Établissement et mise en recouvrement des rôles_
+
+**Arrondi des cotisations d'impôts directs.** Les bases et les cotisations
+d'impôts directs sont arrondies à l'euro le plus proche, 0,50 € compté pour
+1. La règle est la même dans les deux rédactions tenues ; l'impôt sur les
+sociétés l'applique (module Cgi_219). Avant le 1er janvier 2023, Kledg ne
+tient pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1657_2023
+  -- Cgi1657_2025
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiCotisation:
+  entrée date_appréciation contenu date
+  entrée montant contenu argent
+  interne texte contenu Texte
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette cgi_1657_2023
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1657_2023
+
+  exception cgi_1657_2023
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1657_2025
+
+champ d'application ArrondiCotisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2023-01-01 au 2025-02-16 | LEGIARTI000041464766
+
+1. Les bases de cotisation des impôts directs sont arrondies à l'euro le plus
+proche ; la fraction d'euro égale à 0,50 est comptée pour 1.
+
+[...]
+
+Les cotisations d'impôts directs de toute nature sont arrondies selon les
+modalités définies au premier alinéa. Il en est de même du montant des
+majorations, réductions et dégrèvements.
+
+```catala
+champ d'application ArrondiCotisation:
+  étiquette cgi_1657_2023
+  définition montant_arrondi
+  sous condition texte sous forme Cgi1657_2023
+  conséquence égal à arrondi de montant
+```
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219510
+
+1. Les bases de cotisation des impôts directs sont arrondies à l'euro le plus
+proche ; la fraction d'euro égale à 0,50 est comptée pour 1.
+
+[...]
+
+Les cotisations d'impôts directs de toute nature sont arrondies selon les
+modalités définies au premier alinéa.
+
+```catala
+champ d'application ArrondiCotisation:
+  exception cgi_1657_2023
+  définition montant_arrondi
+  sous condition texte sous forme Cgi1657_2025
+  conséquence égal à arrondi de montant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2023:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2023:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDemiEuro2024:
+  résultat r contenu ArrondiCotisation
+
+champ d'application TestDemiEuro2024:
+  définition r égal à résultat de ArrondiCotisation avec {
+    -- date_appréciation: |2024-12-31|
+    -- montant: 6 375,50 €
+  }
+  assertion r.montant_arrondi = 6 376 €
+
+#[test]
+déclaration champ d'application TestSousDemiEuro2026:
+  résultat r contenu ArrondiCotisation
+
+champ d'application TestSousDemiEuro2026:
+  définition r égal à résultat de ArrondiCotisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant: 14 375,49 €
+  }
+  assertion r.montant_arrondi = 14 375 €
+```

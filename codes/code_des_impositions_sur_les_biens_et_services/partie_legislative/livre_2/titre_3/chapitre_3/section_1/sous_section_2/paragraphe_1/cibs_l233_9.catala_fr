@@ -1,0 +1,103 @@
+> Module Cibs_l233_9
+
+## Code des impositions sur les biens et services, article L233-9
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 2 : Plafonds de franchise ; Paragraphe 1 : Niveaux_
+
+**Plafonds de la franchise en base de TVA.** Une rédaction tenue, à compter
+du 1er janvier 2027. L'article L233-10 y déroge pour les avocats, auteurs et
+artistes-interprètes (module Cibs_l233_10) ; l'article L233-3 les compare au
+chiffre d'affaires (module Cibs_l233_3).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- CibsL233_9
+
+déclaration structure Plafond:
+  donnée année_civile_précédente contenu argent
+  donnée année_en_cours contenu argent
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondsFranchise:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat toutes_opérations contenu Plafond
+  # Prestations de services autres que les livraisons à consommer sur place
+  # et les prestations de restauration et d'hébergement.
+  résultat prestations_de_services contenu Plafond
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à CibsL233_9
+
+champ d'application PlafondsFranchise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524566
+
+Les plafonds français de franchise des entreprises rattachées à la France ou
+à un autre Etat membre de l'Union européenne, déterminés selon la nature des
+opérations et la période d'évaluation, sont les suivants :
+
+| Opérations concernées | Période d'évaluation | Plafond national (€) |
+|---|---|---|
+| Toutes les opérations | année civile précédente | 85 000 |
+| | année en cours | 93 500 |
+| Prestations de services autres que les livraisons à consommer sur place et les prestations de restauration et d'hébergement | année civile précédente | 37 500 |
+| | année en cours | 41 250 |
+
+```catala
+champ d'application PlafondsFranchise:
+  définition toutes_opérations
+  sous condition texte sous forme CibsL233_9
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 85 000 €
+    -- année_en_cours: 93 500 €
+  }
+
+  définition prestations_de_services
+  sous condition texte sous forme CibsL233_9
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 37 500 €
+    -- année_en_cours: 41 250 €
+  }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2027:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu PlafondsFranchise
+
+champ d'application Test2027:
+  définition r égal à résultat de PlafondsFranchise avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion r.toutes_opérations.année_civile_précédente = 85 000 €
+  assertion r.prestations_de_services.année_en_cours = 41 250 €
+```

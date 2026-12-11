@@ -1,0 +1,267 @@
+> Module Cgi_293_b
+
+## Code général des impôts, article 293 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VIII bis : Franchise en base_
+
+**Franchise en base de TVA, du 1er mars 2025 au 31 décembre 2026.** Un
+assujetti établi en France ne paie pas la TVA tant que son chiffre
+d'affaires ne dépasse pas les plafonds de l'année civile précédente et de
+l'année en cours. Une seule rédaction tenue ; à compter du 1er janvier 2027
+la franchise relève du code des impositions sur les biens et services
+(module Cibs_l233_3, ordonnance n° 2026-671 du 27 juillet 2026, article 19,
+I) et cet article ne s'applique plus : TexteApplicable donne AucunTexte avant
+le 1er mars 2025 et à compter du 1er janvier 2027.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi293B
+
+déclaration énumération Activité:
+  -- Générale
+  # Avocat, avocat au Conseil d'État et à la Cour de cassation, auteur
+  # d'œuvre de l'esprit, artiste-interprète (I bis).
+  -- AvocatAuteurArtisteInterprète
+
+# Chiffre d'affaires d'une période, évalué selon l'article 293 D : toutes
+# les opérations et les prestations de services pour l'activité générale ;
+# opérations du B du I bis et autres opérations sinon.
+déclaration structure ChiffreAffaires:
+  donnée toutes_opérations contenu argent
+  donnée prestations_de_services contenu argent
+  donnée opérations_métiers contenu argent
+  donnée autres_opérations contenu argent
+
+déclaration structure Plafond:
+  donnée année_civile_précédente contenu argent
+  donnée année_en_cours contenu argent
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application EntrepriseFranchisée:
+  # Jour de l'appréciation ; son année civile est « l'année en cours ».
+  entrée date_appréciation contenu date
+  entrée activité contenu Activité
+  # Établi en France.
+  entrée territoire contenu booléen
+  # Option pour le paiement de la taxe (article 293 F).
+  entrée renonciation contenu booléen
+  entrée chiffre_affaires_année_précédente contenu ChiffreAffaires
+  entrée chiffre_affaires_année_en_cours contenu ChiffreAffaires
+  interne texte contenu Texte
+  # Toutes les opérations, ou opérations du B du I bis.
+  résultat plafond_principal contenu Plafond
+  # Prestations de services, ou autres opérations.
+  résultat plafond_secondaire contenu Plafond
+  résultat dépassement_année_précédente contenu booléen
+  résultat dépassement_année_en_cours contenu booléen
+  résultat franchisée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette cgi_293_b
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cgi293B
+
+  # À compter du 1er janvier 2027 : code des impositions sur les biens et
+  # services (module Cibs_l233_3).
+  exception cgi_293_b
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+
+champ d'application EntrepriseFranchisée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488142
+
+I. - Pour leurs livraisons de biens et leurs prestations de services, les
+assujettis établis en France bénéficient d'une franchise qui les dispense du
+paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé en
+France un chiffre d'affaires, évalué dans les conditions prévues à l'article
+293 D, excédant les plafonds suivants :
+
+| Année d'évaluation | Chiffre d'affaires national total | Chiffre d'affaires national afférent aux prestations de services autres que les ventes à consommer sur place et les prestations d'hébergement |
+|---|---|---|
+| Année civile précédente | 85 000 | 37 500 |
+| Année en cours | 93 500 | 41 250 |
+
+```catala
+champ d'application EntrepriseFranchisée:
+  étiquette cgi_293_b_principal
+  définition plafond_principal
+  sous condition texte sous forme Cgi293B
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 85 000 €
+    -- année_en_cours: 93 500 €
+  }
+
+  étiquette cgi_293_b_secondaire
+  définition plafond_secondaire
+  sous condition texte sous forme Cgi293B
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 37 500 €
+    -- année_en_cours: 41 250 €
+  }
+```
+
+I bis. - A. - Les avocats, les avocats au Conseil d'Etat et à la Cour de
+cassation, les auteurs d'œuvres de l'esprit et les artistes-interprètes
+assujettis et établis en France bénéficient d'une franchise qui les dispense
+du paiement de la taxe sur la valeur ajoutée lorsqu'ils n'ont pas réalisé en
+France un chiffre d'affaires, évalué dans les conditions prévues à l'article
+293 D, excédant les plafonds suivants :
+
+| Année d'évaluation | Chiffre d'affaires national afférent aux opérations mentionnées au B du présent I bis | Chiffre d'affaires national afférent aux opérations autres que celles mentionnées au B du présent I bis |
+|---|---|---|
+| Année civile précédente | 50 000 | 35 000 |
+| Année en cours | 55 000 | 38 500 |
+
+```catala
+champ d'application EntrepriseFranchisée:
+  étiquette cgi_293_b_i_bis_principal
+  exception cgi_293_b_principal
+  définition plafond_principal
+  sous condition
+    texte sous forme Cgi293B
+    et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 50 000 €
+    -- année_en_cours: 55 000 €
+  }
+
+  étiquette cgi_293_b_i_bis_secondaire
+  exception cgi_293_b_secondaire
+  définition plafond_secondaire
+  sous condition
+    texte sous forme Cgi293B
+    et activité sous forme AvocatAuteurArtisteInterprète
+  conséquence égal à Plafond {
+    -- année_civile_précédente: 35 000 €
+    -- année_en_cours: 38 500 €
+  }
+```
+
+II. - Lorsque l'un des plafonds de chiffre d'affaires prévus aux I ou I bis
+du présent article pour les opérations de l'année en cours est dépassé, la
+franchise cesse de s'appliquer pour les opérations intervenant à compter de
+la date du dépassement.
+
+```catala
+champ d'application EntrepriseFranchisée:
+  définition dépassement_année_précédente
+  sous condition texte sous forme Cgi293B
+  conséquence égal à
+    selon activité sous forme
+    -- Générale:
+      chiffre_affaires_année_précédente.toutes_opérations
+        > plafond_principal.année_civile_précédente
+      ou chiffre_affaires_année_précédente.prestations_de_services
+        > plafond_secondaire.année_civile_précédente
+    -- AvocatAuteurArtisteInterprète:
+      chiffre_affaires_année_précédente.opérations_métiers
+        > plafond_principal.année_civile_précédente
+      ou chiffre_affaires_année_précédente.autres_opérations
+        > plafond_secondaire.année_civile_précédente
+
+  définition dépassement_année_en_cours
+  sous condition texte sous forme Cgi293B
+  conséquence égal à
+    selon activité sous forme
+    -- Générale:
+      chiffre_affaires_année_en_cours.toutes_opérations
+        > plafond_principal.année_en_cours
+      ou chiffre_affaires_année_en_cours.prestations_de_services
+        > plafond_secondaire.année_en_cours
+    -- AvocatAuteurArtisteInterprète:
+      chiffre_affaires_année_en_cours.opérations_métiers
+        > plafond_principal.année_en_cours
+      ou chiffre_affaires_année_en_cours.autres_opérations
+        > plafond_secondaire.année_en_cours
+
+  # I et I bis : établi en France, plafonds non dépassés ; l'option pour le
+  # paiement de la taxe (article 293 F) met fin à la franchise.
+  définition franchisée
+  sous condition texte sous forme Cgi293B
+  conséquence égal à
+    territoire
+    et non dépassement_année_précédente
+    et non dépassement_année_en_cours
+    et non renonciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2025:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-28| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDepuis2027:
+  résultat texte contenu Texte
+
+champ d'application TestDepuis2027:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestConsultant2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestConsultant2026:
+  # 40 000 € de prestations de services l'an dernier, au-delà de 37 500 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-12-31|
+    -- activité: Générale
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 40 000 € -- prestations_de_services: 40 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 10 000 € -- prestations_de_services: 10 000 €
+      -- opérations_métiers: 0 € -- autres_opérations: 0 € }
+  }
+  assertion non r.franchisée
+
+#[test]
+déclaration champ d'application TestAvocat2026:
+  résultat r contenu EntrepriseFranchisée
+
+champ d'application TestAvocat2026:
+  # I bis : 45 000 € d'opérations du B, sous 50 000 €.
+  définition r égal à résultat de EntrepriseFranchisée avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AvocatAuteurArtisteInterprète
+    -- territoire: vrai
+    -- renonciation: faux
+    -- chiffre_affaires_année_précédente: ChiffreAffaires {
+      -- toutes_opérations: 45 000 € -- prestations_de_services: 45 000 €
+      -- opérations_métiers: 45 000 € -- autres_opérations: 0 € }
+    -- chiffre_affaires_année_en_cours: ChiffreAffaires {
+      -- toutes_opérations: 20 000 € -- prestations_de_services: 20 000 €
+      -- opérations_métiers: 20 000 € -- autres_opérations: 0 € }
+  }
+  assertion r.franchisée
+```

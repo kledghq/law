@@ -6,7 +6,7 @@
 
 ## Articles
 
-- [Article L441-10](article_l441_10.catala_fr): in Catala, rule Commerce_delais_paiement
+- [Article L441-10](ccom_l441_10.catala_fr): in Catala, module Ccom_l441_10
 - [Article L441-11](article_l441_11.md)
 - [Article L441-12](article_l441_12.md)
 - [Article L441-13](article_l441_13.md)

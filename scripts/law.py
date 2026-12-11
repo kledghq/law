@@ -6,8 +6,9 @@
                                     COVERAGE.md
   law.py implement CODE NUM [--from DAY]
                                     turn an article into Catala: its .md
-                                    becomes .catala_fr, with every version
-                                    in force from DAY, ready for code
+                                    becomes a module, <code>_<n>.catala_fr,
+                                    with every version in force from DAY
+                                    and a version picker, ready for code
   law.py where CODE NUM             print the place of an article
   law.py check [--structure-only]   check the tree (see below)
 
@@ -15,18 +16,18 @@ The tree follows the law. codes/<code>/ mirrors the plan of each code as
 LEGI gives it (partie, livre, titre, chapitre, section...), one folder per
 heading, with a README.md giving its title and contents. Each article in
 force is a file at its place: article_<n>.md holds the text of its versions
-in force today or later, written by sync, never by hand;
-article_<n>.catala_fr is an article Kledg computes, with the Catala code of
-each version under its text. sync never touches a .catala_fr file.
-regles/<domain>/<rule>/ holds a Catala module (declarations, version picker,
-"> Inclusion:" of its .catala_fr articles) and its tests.
+in force today or later, written by sync, never by hand. An article Kledg
+computes is a Catala module instead, <code>_<n>.catala_fr (cgi_287.catala_fr,
+"> Module Cgi_287"): its declarations, a TexteApplicable scope picking the
+version in force on a day, the text of each version with its code, and its
+tests. An article that uses another one says "> Usage de Cgi_1657". sync
+never touches a .catala_fr file; it writes clerk.toml, listing their folders.
 
 check, structure (no database needed):
-- every folder of regles/ holding a module is listed in clerk.toml, and
-  every listed folder holds one;
-- a module file starts with "> Module Name", Name matching the file name,
-  module names are unique;
-- every .catala_fr article of codes/ is included exactly once, by a module.
+- every .catala_fr file of codes/ starts with "> Module Name", Name matching
+  the file name; module names are unique; every "> Usage de" names one;
+- no "> Inclusion:" (articles share code as modules);
+- clerk.toml lists exactly the folders holding modules.
 
 check, law text (needs LEGI):
 - the .md files, READMEs and COVERAGE.md are what sync writes;
@@ -52,7 +53,6 @@ import unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CODES = os.path.join(ROOT, "codes")
-REGLES = os.path.join(ROOT, "regles")
 DEFAULT_LEGI = os.path.expanduser("~/legal-data/legi/legi.sqlite")
 OPEN_END = "2999-01-01"
 
@@ -139,8 +139,16 @@ def short_slug(label):
     return "_".join(ascii_slug(label).split("_")[:6])
 
 
-def article_file(num, ext=".catala_fr"):
+def article_file(num, ext=".catala_fr", code=None):
+    """article_287.md; in Catala, cgi_287.catala_fr (a module: its name must
+    be unique across codes)."""
+    if ext == ".catala_fr":
+        return f"{ascii_slug(code)}_{ascii_slug(num)}.catala_fr"
     return f"article_{ascii_slug(num)}{ext}"
+
+
+def module_name(code, num):
+    return article_file(num, ".catala_fr", code)[: -len(".catala_fr")].capitalize()
 
 
 def segments(path):
@@ -151,7 +159,7 @@ def segments(path):
 def place(code, path, num, ext=".catala_fr"):
     """Folder and file of an article, from its LEGI path."""
     folders = [CODE_NAMES[code][0]] + [folder_name(x) for x in segments(path)]
-    return os.path.join(CODES, *folders), article_file(num, ext)
+    return os.path.join(CODES, *folders), article_file(num, ext, code)
 
 
 # ---------------------------------------------------------------- helpers
@@ -243,12 +251,71 @@ def cmd_implement(args):
     if os.path.exists(out) and not args.force:
         sys.exit(f"{rel(out)} exists (--force to rewrite it from LEGI, losing its code)")
     os.makedirs(d, exist_ok=True)
-    open(out, "w").write(article_content(code, num, rows))
+    open(out, "w").write(module_skeleton(code, num, rows))
     md = os.path.join(d, article_file(num, ".md"))
     if os.path.exists(md):
         os.remove(md)
     print(rel(out))
-    print("Next: write the code under each version, include it from a module of regles/, then law.py sync.")
+    print("Next: declare the scope, write the code under each version and the tests; scripts/run.sh runs them; then law.py sync.")
+
+
+def module_skeleton(code, num, rows):
+    """An article module that compiles: declarations, version picker, the
+    text of each version, an empty Tests section."""
+    name = module_name(code, num)
+    tag = lambda debut: f"{ascii_slug(code).capitalize().replace('_', '')}{ascii_slug(num).replace('_', '')}_{debut.replace('-', '_')}"
+    head, versions = article_content(code, num, rows).split("\n### Version", 1)
+    ctors = "\n".join(f"  -- {tag(r[1])}" for r in rows)
+    picker = ["champ d'application TexteApplicable:", "  étiquette avant_kledg", "  définition texte égal à AucunTexte"]
+    previous = "avant_kledg"
+    for i, r in enumerate(rows):
+        label = f"version_{i + 1}"
+        picker += ["", f"  étiquette {label}", f"  exception {previous}",
+                   f"  définition texte sous condition date_appréciation >= |{r[1]}|", f"  conséquence égal à {tag(r[1])}"]
+        previous = label
+    if rows[-1][2] != OPEN_END:
+        picker += ["", f"  exception {previous}", f"  définition texte sous condition date_appréciation >= |{rows[-1][2]}|",
+                   "  conséquence égal à AucunTexte"]
+    first = rows[0][1]
+    return f"""> Module {name}
+
+{head.rstrip()}
+
+**What this article computes.** Versions held: one section per version
+below. Before {first}, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+{ctors}
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+```
+
+### Texte applicable
+
+```catala
+{chr(10).join(picker)}
+```
+
+### Version{versions.rstrip()}
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      {{ -- date_appréciation: |{(datetime.date.fromisoformat(first) - datetime.timedelta(days=1)).isoformat()}| }}).texte
+  assertion texte sous forme AucunTexte
+```
+"""
 
 
 # ---------------------------------------------------------------- sync
@@ -267,9 +334,8 @@ def implemented(db):
 
 
 def rule_of():
-    """{.catala_fr article: module name including it}."""
-    mods, included = check_structure([])
-    return {f: mods[by[0]] for f, by in included.items() if by}
+    """{.catala_fr article: its module name}."""
+    return modules()
 
 
 def plan(db, today, codes):
@@ -358,7 +424,7 @@ def plan(db, today, codes):
             lines += ["", "## Articles", ""]
             for _, num, f in sorted(fo["articles"]):
                 if f.endswith(".catala_fr"):
-                    lines.append(f"- [Article {num}]({os.path.basename(f)}): in Catala, rule {rules.get(f, '?')}")
+                    lines.append(f"- [Article {num}]({os.path.basename(f)}): in Catala, module {rules.get(f, '?')}")
                 else:
                     lines.append(f"- [Article {num}]({os.path.basename(f)})")
         out[os.path.join(p, "README.md")] = "\n".join(lines) + "\n"
@@ -374,9 +440,17 @@ def plan(db, today, codes):
     out[os.path.join(CODES, "README.md")] = "\n".join(lines) + "\n"
     cov += ["", "## Articles in Catala", ""]
     for (code, num), f in sorted(impl.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
-        cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): rule {rules.get(f, '?')}")
+        cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): module {rules.get(f, '?')}")
     out[os.path.join(ROOT, "COVERAGE.md")] = "\n".join(cov) + "\n"
+    out[os.path.join(ROOT, "clerk.toml")] = clerk_toml()
     return out
+
+
+def clerk_toml():
+    dirs = sorted({rel(os.path.dirname(f)) for f in files(CODES)})
+    return ("# Every folder of codes/ holding an article in Catala (a module). Written by\n"
+            "# scripts/law.py sync: do not edit.\n[project]\ninclude_dirs = [\n"
+            + "".join(f'  "{d}",\n' for d in dirs) + "]\n")
 
 
 def generated_files():
@@ -417,47 +491,37 @@ def cmd_sync(args):
 # ---------------------------------------------------------------- check
 
 def modules():
+    """{.catala_fr file: module name} for every article in Catala."""
     found = {}
-    for f in files(REGLES):
+    for f in files(CODES):
         m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
-        if m:
-            found[f] = m.group(1)
+        found[f] = m.group(1) if m else None
     return found
 
 
-def inclusions(module_file):
-    d = os.path.dirname(module_file)
-    return [os.path.normpath(os.path.join(d, i)) for i in re.findall(r"^> Inclusion:\s*(\S+)\s*$", open(module_file).read(), re.M)]
-
-
 def check_structure(errors):
-    listed = set(re.findall(r'"([^"]+)"', open(os.path.join(ROOT, "clerk.toml")).read().split("include_dirs", 1)[1]))
     mods = modules()
     names = {}
-    included = {}
     for f, name in mods.items():
+        if name is None:
+            errors.append(f"{rel(f)}: must start with > Module {os.path.basename(f)[: -len('.catala_fr')].capitalize()}")
+            continue
         if name.lower() != os.path.basename(f)[: -len(".catala_fr")]:
             errors.append(f"{rel(f)}: module {name} must be in {name.lower()}.catala_fr")
         if name in names:
             errors.append(f"{rel(f)}: module {name} already defined in {rel(names[name])}")
         names[name] = f
-        if rel(os.path.dirname(f)) not in listed:
-            errors.append(f"{rel(f)}: folder missing from clerk.toml include_dirs")
-        for p in inclusions(f):
-            included.setdefault(p, []).append(f)
-            if not os.path.exists(p):
-                errors.append(f"{rel(f)}: includes {rel(p)}, which does not exist")
-    for d in listed:
-        if not any(os.path.dirname(f) == os.path.join(ROOT, d) for f in mods):
-            errors.append(f"clerk.toml: {d} holds no module")
-    for f in files(REGLES):
-        if f not in mods and len(included.get(f, [])) != 1:
-            errors.append(f"{rel(f)}: included {len(included.get(f, []))} times, must be once")
-    for f in files(CODES):
-        by = included.get(f, [])
-        if len(by) != 1:
-            errors.append(f"{rel(f)}: included by {len(by)} modules, must be exactly one")
-    return mods, included
+    for f in mods:
+        text = open(f).read()
+        if re.search(r"^> Inclusion:", text, re.M):
+            errors.append(f"{rel(f)}: no > Inclusion: an article uses another with > Usage de")
+        for used in re.findall(r"^> Usage de (\S+)", text, re.M):
+            if used not in names:
+                errors.append(f"{rel(f)}: uses {used}, which is no article module")
+    path = os.path.join(ROOT, "clerk.toml")
+    if not os.path.exists(path) or open(path).read() != clerk_toml():
+        errors.append("clerk.toml: does not list the folders holding modules (run law.py sync)")
+    return mods, None
 
 
 def sections(path):

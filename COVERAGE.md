@@ -84,11 +84,11 @@ Articles in force on 2026-12-11 or later, and those written in Catala. Written b
 
 ## Articles in Catala
 
-- Code de commerce, [article L441-10](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr): rule Commerce_delais_paiement
-- Code général des impôts, [article 219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr): rule Impot_societes_taux
-- Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): rule Tva_periodicite_ca3
-- Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): rule Tva_franchise_en_base
-- Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr): rule Impot_societes_taux
-- Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): rule Tva_franchise_en_base
-- Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): rule Tva_franchise_en_base
-- Code des impositions sur les biens et services, [article L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_10.catala_fr): rule Tva_franchise_en_base
+- Code de commerce, [article L441-10](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/ccom_l441_10.catala_fr): module Ccom_l441_10
+- Code général des impôts, [article 219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/cgi_219.catala_fr): module Cgi_219
+- Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/cgi_287.catala_fr): module Cgi_287
+- Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/cgi_293_b.catala_fr): module Cgi_293_b
+- Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/cgi_1657.catala_fr): module Cgi_1657
+- Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/cibs_l233_3.catala_fr): module Cibs_l233_3
+- Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/cibs_l233_9.catala_fr): module Cibs_l233_9
+- Code des impositions sur les biens et services, [article L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/cibs_l233_10.catala_fr): module Cibs_l233_10

@@ -1,11 +1,12 @@
-# Every folder of regles/ holding a Catala module (scripts/law.py check
-# checks this list). Article files under codes/ are included by modules and
-# need no entry. Build with scripts/run.sh and scripts/generate.sh: clerk
-# cannot follow an inclusion from another folder.
+# Every folder of codes/ holding an article in Catala (a module). Written by
+# scripts/law.py sync: do not edit.
 [project]
 include_dirs = [
-  "regles/commerce/delais_paiement",
-  "regles/impot_societes/taux",
-  "regles/tva/franchise_en_base",
-  "regles/tva/periodicite_ca3",
+  "codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2",
+  "codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1",
+  "codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1",
+  "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5",
+  "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b",
+  "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis",
+  "codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1",
 ]

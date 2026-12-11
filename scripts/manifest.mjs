@@ -1,5 +1,5 @@
 // manifest.json: the compiler commit and the SHA-256 of every Catala source
-// (codes/, regles/), generated file (src/generated) and runtime file (src/runtime).
+// (codes/), generated file (src/generated) and runtime file (src/runtime).
 // `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
@@ -18,7 +18,7 @@ function walk(dir, ext) {
 
 export function computeManifest() {
   const files = {}
-  for (const f of [...walk('codes', '.catala_fr'), ...walk('regles', '.catala_fr'), ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
+  for (const f of [...walk('codes', '.catala_fr'), ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
     files[f] = createHash('sha256').update(readFileSync(join(root, f))).digest('hex')
   }
   return files
