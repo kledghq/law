@@ -32,13 +32,16 @@ selon l'évolution constatée du risque de contrepartie.
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR3) Valeur d’entrée des actifs, passifs et éléments de hors bilan de
-l'activité d'intermédiation d’un groupe du secteur bancaire La valeur d’entrée
-des portefeuilles de prêts, créances, dettes, dépôts et engagements hors bilan
-qui ne concourent pas à une activité de transaction (trading) est déterminée
-en tenant compte notamment de la structure de taux du portefeuille et de son
-financement, des opérations de couverture associées, des prévisions de
-remboursement anticipé, des coûts de gestion futurs et du coût du risque.
+l'activité d'intermédiation d’un groupe du secteur bancaire
+
+La valeur d’entrée des portefeuilles de prêts, créances, dettes, dépôts et
+engagements hors bilan qui ne concourent pas à une activité de transaction
+(trading) est déterminée en tenant compte notamment de la structure de taux du
+portefeuille et de son financement, des opérations de couverture associées,
+des prévisions de remboursement anticipé, des coûts de gestion futurs et du
+coût du risque.
 
 (IR3) Portefeuille de transaction (trading) d’un groupe du secteur bancaire
+
 Les actifs, passifs et instruments hors bilan du portefeuille de transaction
 (trading) sont évalués à leur valeur de marché.

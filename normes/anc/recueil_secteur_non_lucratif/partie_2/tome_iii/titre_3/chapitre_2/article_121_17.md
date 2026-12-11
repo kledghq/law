@@ -6,10 +6,26 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Charges générales d’exploitation :
 
-Total N Total N-1 Frais de personnel Salaires appointements Cotisations
-sociales et taxes Autres charges de personnel Autres frais administratifs (1)
-Services extérieurs Autres services extérieurs Impôts et taxes Autres
+Total N Total N-1 Frais de personnel
+
+Salaires appointements
+
+Cotisations sociales et taxes
+
+Autres charges de personnel
+
+Autres frais administratifs (1)
+
+Services extérieurs
+
+Autres services extérieurs
+
+Impôts et taxes
+
+Autres
+
 Dotations aux amortissements des immobilisations incorporelles et corporelles
+
 Total général
 
 (1) A détailler
@@ -23,9 +39,36 @@ _Recueil des normes comptables, Recueil-non-lucratif-2026.pdf._
 Les autres frais administratifs peuvent être notamment détaillés de la manière
 suivante :
 
-Total N Total N-1 Autres frais administratifs Assurances Cotisations ANCOLS
-Cotisations ACPR Entretiens et réparations Fournisseurs de biens Honoraires et
-frais contentieux Locations immobilières Prestations de services intra groupe
-Provisions d'exploitation Publications, réceptions Sous-traitances Taxes
-diverses (CVAE, taxes bureaux, contributions…) Transport, voyage, déplacements
-Autres Total
+Total N Total N-1
+
+Autres frais administratifs
+
+Assurances
+
+Cotisations ANCOLS
+
+Cotisations ACPR
+
+Entretiens et réparations
+
+Fournisseurs de biens
+
+Honoraires et frais contentieux
+
+Locations immobilières
+
+Prestations de services intra groupe
+
+Provisions d'exploitation
+
+Publications, réceptions
+
+Sous-traitances
+
+Taxes diverses (CVAE, taxes bureaux, contributions…)
+
+Transport, voyage, déplacements
+
+Autres
+
+Total

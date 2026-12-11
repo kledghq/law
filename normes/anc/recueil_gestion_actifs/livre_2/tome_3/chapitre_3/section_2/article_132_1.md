@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 132-1
 
-_Livre II : Règles applicables aux autres organismes de placement collectif ; Tome 3 : Sociétés d’épargne forestière (SEF) et groupements forestiers d’investissement (GFI) (règlement ANC n° 2024-06) ; Chapitre 3 : Règles de comptabilisation et d’évaluation des actifs et des passifs ; Section 2 : Règles de comptabilisation et d’évaluation des actifs postérieurement à leur date d’entrée Sous-Section 1 : Stocks de bois sur pied_
+_Livre II : Règles applicables aux autres organismes de placement collectif ; Tome 3 : Sociétés d’épargne forestière (SEF) et groupements forestiers d’investissement (GFI) (règlement ANC n° 2024-06) ; Chapitre 3 : Règles de comptabilisation et d’évaluation des actifs et des passifs ; Section 2 : Règles de comptabilisation et d’évaluation des actifs postérieurement à leur date d’entrée_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 189
 

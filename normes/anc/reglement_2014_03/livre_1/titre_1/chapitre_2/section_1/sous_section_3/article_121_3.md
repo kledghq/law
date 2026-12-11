@@ -23,9 +23,9 @@ A la clôture, l’entité doit apprécier s’il existe des indices de perte de
 valeur des créances. Dans ce cas, un test de dépréciation est effectué.
 Lorsque la valeur actuelle de la créance est inférieure à la valeur comptable,
 la valeur comptable est ramenée à la valeur actuelle par le biais d’une
-dépréciation.
+dépréciation. •
 
-**• Créances visées par l’article D.423-1-5 du code de la construction et de l’habitation**
+**Créances visées par l’article D.423-1-5 du code de la construction et de l’habitation**
 
 Compte tenu des risques élevés de non-recouvrement des créances des locataires
 ayant quitté leur logement et des créances supérieures à un an, l’article
@@ -47,9 +47,9 @@ accessoires représentant plus d’un an de loyers, charges et accessoires
 impayés ;
 
 - dès lors que le critère de dépréciation est rempli, les créances d’un même
-locataire sont dépréciées en totalité.
+locataire sont dépréciées en totalité. •
 
-**• Autres créances (locataires présents dont les créances présentent un encours inférieur à un an de loyers, charges et accessoires impayés).**
+**Autres créances (locataires présents dont les créances présentent un encours inférieur à un an de loyers, charges et accessoires impayés).**
 
 Les autres créances sont évaluées selon les règles définies à l’article 214-25
 du règlement n° 2014-03.

@@ -4,9 +4,11 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 106
 
-COMPTE 23 : PLACEMENTS FINANCIERS Sont considérés comme titres à revenu
-variable les titres dont le revenu dépend, directement ou indirectement, du
-résultat ou d'un élément du résultat de l'émetteur.
+COMPTE 23 : PLACEMENTS FINANCIERS
+
+Sont considérés comme titres à revenu variable les titres dont le revenu
+dépend, directement ou indirectement, du résultat ou d'un élément du résultat
+de l'émetteur.
 
 Sont considérés comme titres à revenu fixe les titres autres que les titres à
 revenu variable, et notamment : les obligations à taux fixe ou variable, les

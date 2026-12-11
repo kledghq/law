@@ -7,6 +7,16 @@ _Livre IV : modèles de comptes annuels ; Titre II : Modèles de comptes annuels
 Les mutuelles et unions relevant du code de la mutualité procèdent à la
 ventilation des charges par nature en remplissant le tableau suivant :
 
-N N-1 Achats et autres charges externes Impôts et taxes et versements
-assimilés Charges de personnel Autres charges de gestion courante Dotations
-aux amortissements et dépréciations TOTAL
+N
+
+N-1 Achats et autres charges externes
+
+Impôts et taxes et versements assimilés
+
+Charges de personnel
+
+Autres charges de gestion courante
+
+Dotations aux amortissements et dépréciations
+
+TOTAL

@@ -4,8 +4,9 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 23
 
-● Poste 1 : Engagements de financement Lorsqu'une subdivision du poste est
-présentée, elle distingue :
+● Poste 1 : Engagements de financement
+
+Lorsqu'une subdivision du poste est présentée, elle distingue :
 
 - les engagements de financement en faveur d'établissements de crédit et
 assimilés;
@@ -22,10 +23,9 @@ Les engagements de financement en faveur de la clientèle comprennent notamment
 les ouvertures de crédits confirmés, les lignes de substitution des billets de
 trésorerie, les engagements sur facilités d'émission de titres et les autres
 engagements en faveur d'agents économiques autres que des établissements de
-crédit et assimilés.
+crédit et assimilés. ● Poste 2 : Engagements de garantie
 
-● Poste 2 : Engagements de garantie Lorsqu'une subdivision du poste est
-présentée, elle distingue :
+Lorsqu'une subdivision du poste est présentée, elle distingue :
 
 - les engagements de garantie d'ordre d'établissements de crédit et assimilés
 ;
@@ -40,7 +40,9 @@ Les engagements de garantie d'ordre de la clientèle comprennent notamment les
 cautions, avals et autres garanties d'ordre d'agents économiques autres que
 des établissements de crédit et assimilés.
 
-● Poste 3 : Engagements sur titres Ce poste comprend :
+● Poste 3 : Engagements sur titres
+
+Ce poste comprend :
 
 - les titres acquis avec faculté de rachat ou de reprise, correspondant au
 prix convenu pour le rachat ou la reprise (en cas d'exercice de cette
@@ -59,15 +61,16 @@ catégories.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Engagements donnés à des OPCVM à garantie de capital ou de rendement –
-Bulletin n° 27 de la Commission bancaire (Nov. 1992) Conformément aux
-recommandations de la Commission des opérations de bourse, les OPCVM à
-garanties de capital ou de rendement doivent bénéficier d’un engagement, qui
-doit être donné par un établissement présentant une surface financière
-suffisante, permettant d’assurer, en tout état de cause, la réalisation des
-objectifs fixés. Cet engagement doit en outre être clairement défini et
-formalisé, lors de la souscription, dans un document contractuel liant le
-porteur de parts, ou la société de gestion de l’OPCVM, et l’établissement
-garant.
+Bulletin n° 27 de la Commission bancaire (Nov. 1992)
+
+Conformément aux recommandations de la Commission des opérations de bourse,
+les OPCVM à garanties de capital ou de rendement doivent bénéficier d’un
+engagement, qui doit être donné par un établissement présentant une surface
+financière suffisante, permettant d’assurer, en tout état de cause, la
+réalisation des objectifs fixés. Cet engagement doit en outre être clairement
+défini et formalisé, lors de la souscription, dans un document contractuel
+liant le porteur de parts, ou la société de gestion de l’OPCVM, et
+l’établissement garant.
 
 Les établissements qui donnent ce type d’engagement, quelle qu’en soit la
 forme (garantie, option de vente, ...), se conformeront aux dispositions

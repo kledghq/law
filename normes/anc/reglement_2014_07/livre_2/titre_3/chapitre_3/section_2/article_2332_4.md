@@ -36,10 +36,12 @@ revenu fixe.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Dépréciations des titres de placement - Bulletin n°3 de la Commission Bancaire
-(avril 1990) Les titres de placement à revenu fixe doivent faire l'objet, le
-cas échéant, de provisions pour dépréciation par catégorie de titres de même
-nature et donnant les mêmes droits, sans compensation possible entre
-plus-values et moins-values latentes.
+(avril 1990)
+
+Les titres de placement à revenu fixe doivent faire l'objet, le cas échéant,
+de provisions pour dépréciation par catégorie de titres de même nature et
+donnant les mêmes droits, sans compensation possible entre plus-values et
+moins-values latentes.
 
 Pour les titres à revenu fixe libellés dans la même devise, le règlement
 autorise une compensation lorsque la qualité de la signature des émetteurs et
@@ -55,10 +57,12 @@ titre n'excède pas de plus de 10 % celle d'un autre titre.
 
 Titres à intérêts précomptés (applicable aux titres de placement et
 d’investissement, ainsi qu’aux titres émis) - Bulletin de la Commission
-bancaire n° 7 de (novembre 1992) Les titres à intérêts précomptés, qui ont
-généralement une durée inférieure à un an, ont pour caractéristiques d’être
-émis pour un montant inférieur à leur valeur de remboursement et de ne donner
-lieu à aucun paiement d’intérêts intercalaires.
+bancaire n° 7 de (novembre 1992)
+
+Les titres à intérêts précomptés, qui ont généralement une durée inférieure à
+un an, ont pour caractéristiques d’être émis pour un montant inférieur à leur
+valeur de remboursement et de ne donner lieu à aucun paiement d’intérêts
+intercalaires.
 
 Ainsi, un titre émis à 90 sera remboursé par exemple à 100 à la date
 d’échéance. Entre la date d’émission et la date de remboursement, la valeur du

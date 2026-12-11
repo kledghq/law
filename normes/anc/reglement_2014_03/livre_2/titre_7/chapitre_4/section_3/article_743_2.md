@@ -11,12 +11,15 @@ Les apports sous contrôle conjoint ou aboutissant au contrôle conjoint et qui
 n’impliquent pas des entités sous contrôle commun au sens de l’article 741-2
 sont évalués comme suit :
 
-• Apports évalués à la valeur comptable Opérations n’entraînant aucun
-changement de contrôle. Avant l’opération, l’entité cible est sous le contrôle
-conjoint de l’entité initiatrice et le reste à l’issue de l’opération.
+• Apports évalués à la valeur comptable
 
-• Apports évalués à la valeur réelle Opérations entraînant un changement de
-contrôle, à savoir :
+Opérations n’entraînant aucun changement de contrôle. Avant l’opération,
+l’entité cible est sous le contrôle conjoint de l’entité initiatrice et le
+reste à l’issue de l’opération.
+
+• Apports évalués à la valeur réelle
+
+Opérations entraînant un changement de contrôle, à savoir :
 
 - l’entité cible, qui n’était pas contrôlée conjointement par l’entité
 initiatrice avant l’opération, passe sous son contrôle conjoint à l’issue de
@@ -26,10 +29,17 @@ l’opération ;
 l’opération, n’est plus contrôlée conjointement par cette dernière à l’issue
 de l’opération.
 
-Contrôle de l’entité cible après l’opération Contrôle exclusif Contrôle
-conjoint Absence de contrôle Contrôle de l’entité cible avant l’opération
-Contrôle exclusif Valeur réelle Contrôle conjoint Valeur réelle Valeur
-comptable Valeur réelle Absence de contrôle Valeur réelle
+Contrôle de l’entité cible après l’opération Contrôle exclusif
+
+Contrôle conjoint
+
+Absence de contrôle Contrôle de l’entité cible avant l’opération
+
+| Contrôle exclusif |  | Valeur réelle |  |
+|---|---|---|---|
+| Contrôle conjoint | Valeur réelle | Valeur comptable | Valeur réelle |
+| Absence de |  |  |  |
+| contrôle |  | Valeur réelle |  |
 
 • En cas de création d’une entité spécifiquement destinée à recevoir des
 apports, l’analyse du contrôle doit être appréciée en analysant les liens

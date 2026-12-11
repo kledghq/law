@@ -4,8 +4,9 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 172
 
-49 : Dépréciations des comptes de tiers Ces comptes sont crédités, en fin
-d'exercice :
+49 : Dépréciations des comptes de tiers
+
+Ces comptes sont crédités, en fin d'exercice :
 
 • par le débit du compte 6817 « Dotations pour dépréciations des actifs
 circulants » (autres que valeurs mobilières de placement) ;

@@ -16,9 +16,11 @@ l’état ;
 • des contributions en services : mises à disposition de locaux ou de
 matériel, prêt à usage, fourniture gratuite de services.
 
-Article 1875 du code civil Le prêt à usage est un contrat par lequel l'une des
-parties livre une chose à l'autre pour s'en servir, à la charge par le preneur
-de la rendre après s'en être servi.
+Article 1875 du code civil
+
+Le prêt à usage est un contrat par lequel l'une des parties livre une chose à
+l'autre pour s'en servir, à la charge par le preneur de la rendre après s'en
+être servi.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

@@ -10,8 +10,11 @@ stipulé aux contrats en distinguant les opérations de crédit-bail mobilier et
 immobilier. Pour renseigner les informations exigées au présent article,
 l’entité utilise le tableau suivant.
 
-Engagements de crédit-bail Contrats de crédit-bail (a) Montant des redevances
-restant à payer à la clôture de l’exercice Prix d’achat résiduel
+Engagements de crédit-bail
+
+| Contrats de crédit-bail (a) | Montant des redevances restant |  |
+|---|---|---|
+|  | à payer à la clôture de l’exercice | Prix d’achat résiduel |
 
 (a) A développer si nécessaire en distinguant les opérations de crédit-bail
 mobilier et immobilier.

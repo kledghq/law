@@ -13,12 +13,19 @@ autre fonds de dotation ou une fondation reconnue d’utilité publique, elle
 constitue des fonds propres sans droit de reprise ou des fonds propres
 consomptibles.
 
-Loi n° 87-571 du 23 juillet 1987 sur le développement du mécénat Article 18 La
-fondation est l'acte par lequel une ou plusieurs personnes physiques ou
+Loi n° 87-571 du 23 juillet 1987 sur le développement du mécénat
+
+Article 18
+
+La fondation est l'acte par lequel une ou plusieurs personnes physiques ou
 morales décident l'affectation irrévocable de biens, droits ou ressources à la
-réalisation d'une œuvre d'intérêt général et à but non lucratif. […] Loi n°
-2008-776 du 4 août 2008 de modernisation de l’économie I de l’article 140 Le
-fonds de dotation est une personne morale de droit privé à but non lucratif
+réalisation d'une œuvre d'intérêt général et à but non lucratif. […]
+
+Loi n° 2008-776 du 4 août 2008 de modernisation de l’économie
+
+I de l’article 140
+
+Le fonds de dotation est une personne morale de droit privé à but non lucratif
 qui reçoit et gère, en les capitalisant, des biens et droits de toute nature
 qui lui sont apportés à titre gratuit et irrévocable et utilise les revenus de
 la capitalisation en vue de la réalisation d'une œuvre ou d'une mission

@@ -12,9 +12,10 @@ dispositions intégrées dans le code monétaire et financier.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 4 - Exemple d’actifs et passifs éligibles À titre d’exemple pour les
-véhicules cités ci-après, les actifs et passifs sont définis notamment aux
-articles du code monétaire et financier suivants :
+IR 4 - Exemple d’actifs et passifs éligibles
+
+À titre d’exemple pour les véhicules cités ci-après, les actifs et passifs
+sont définis notamment aux articles du code monétaire et financier suivants :
 
 - article L.214-20 pour les OPCVM,
 

@@ -43,10 +43,12 @@ _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Opérations non inscrites au bilan – Note de présentation du règlement CRC
 2010-04 du 7 octobre 2010 relatif aux transactions entre parties liées et aux
-opérations non inscrites au bilan La réglementation comptable des
-établissements de crédit et des entreprises d’investissement prévoit la
-publication d’un état de hors-bilan et la publication en annexe de certaines
-informations relatives à certains engagements.
+opérations non inscrites au bilan
+
+La réglementation comptable des établissements de crédit et des entreprises
+d’investissement prévoit la publication d’un état de hors-bilan et la
+publication en annexe de certaines informations relatives à certains
+engagements.
 
 La nouvelle obligation d’information relative aux opérations non inscrites au
 bilan étant exclusive des informations déjà mentionnées au hors-bilan, il est
@@ -121,9 +123,10 @@ résultant de ces opérations soient significatifs et dans la mesure où la
 divulgation de ces risques ou avantages est nécessaire pour l’appréciation de
 la situation financière de la société.
 
-Définition des notions de risques et avantages Les notions de risques et
-d’avantages pour la société doivent être appréciées selon les critères
-suivants :
+Définition des notions de risques et avantages
+
+Les notions de risques et d’avantages pour la société doivent être appréciées
+selon les critères suivants :
 
 - l’entreprise supporte des risques relatifs à une opération lorsqu’elle est
 potentiellement exposée à une sortie de ressources liée à l’opération ;
@@ -144,10 +147,12 @@ l’externalisation sont requises lorsque ces entités « externalisent des
 prestations de services ou d’autres tâches opérationnelles essentielles ou
 importantes », au sens du règlement bancaire relatif au contrôle interne.
 
-Définition des risques et avantages significatifs Les risques et avantages
-découlant d’une opération non inscrite au bilan sont significatifs si leur
-omission ou leur inexactitude est susceptible d’influencer les décisions
-économiques prises par les utilisateurs se fondant sur les comptes.
+Définition des risques et avantages significatifs
+
+Les risques et avantages découlant d’une opération non inscrite au bilan sont
+significatifs si leur omission ou leur inexactitude est susceptible
+d’influencer les décisions économiques prises par les utilisateurs se fondant
+sur les comptes.
 
 Le caractère significatif doit s’apprécier en fonction du montant des risques
 et des avantages et/ou de la nature de l’opération hors bilan.

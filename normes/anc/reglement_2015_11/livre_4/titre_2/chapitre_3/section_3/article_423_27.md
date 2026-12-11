@@ -9,12 +9,25 @@ charges des placements inscrits au compte de résultat selon le modèle ci-aprè
 :
 
 Revenus et frais financiers concernant les placements dans les entreprises
-liées Autres revenus et frais financiers TOTAL Revenus des participations
-Revenus des placements immobiliers Revenus des autres placements Autres
-revenus financiers (commissions, honoraires) TOTAL (poste II-2a ou III-3a du
-compte de résultat) Frais financiers (commission, honoraires, intérêts et
-agios …) Total des autres produits de placements (plus-values, reprises sur
+liées
+
+Autres revenus et frais financiers TOTAL
+
+Revenus des participations
+
+Revenus des placements immobiliers
+
+Revenus des autres placements
+
+Autres revenus financiers (commissions, honoraires)
+
+TOTAL (poste II-2a ou III-3a du compte de résultat)
+
+Frais financiers (commission, honoraires, intérêts et agios …)
+
+Total des autres produits de placements (plus-values, reprises sur
 amortissements …) inclus au poste du II-2 ou III-3 compte de résultat (1)
+
 Total des autres charges de placements (moins-values, dotations aux
 amortissements et dépréciations, charges internes …) inclus au poste du II-9
 ou III-5 compte de résultat (1)

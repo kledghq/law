@@ -7,14 +7,48 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les principaux éléments constitutifs des postes « créances locataires » et «
 autres créances » sont présentés sous la forme suivante :
 
-Décomposition des postes du bilan Exercice N Exercice N-1 Créances locataires
-Créances locataires Créances faisant l'objet de dépréciations (créances
-douteuses) Dépréciations des créances locataires Sous-total Autres créances
-Intérêts ou dividendes à recevoir Etat et autres collectivités Syndics Autres
-débiteurs Charges constatées d’avance Dépréciations des autres créances
-Sous-total Total Un tableau des dépréciations est présenté selon le modèle
-ci-après :
+Décomposition des postes du bilan
 
-Evolution des dépréciations Situation N-1 Dotations de l’exercice Reprises de
-l’exercice Situation N Dépréciations des créances locataires Dépréciations des
-autres créances Total
+Exercice N
+
+Exercice N-1 Créances locataires
+
+Créances locataires
+
+Créances faisant l'objet de dépréciations (créances douteuses)
+
+Dépréciations des créances locataires
+
+Sous-total
+
+Autres créances
+
+Intérêts ou dividendes à recevoir
+
+Etat et autres collectivités
+
+Syndics
+
+Autres débiteurs
+
+Charges constatées d’avance
+
+Dépréciations des autres créances
+
+Sous-total
+
+Total
+
+Un tableau des dépréciations est présenté selon le modèle ci-après :
+
+| Evolution des dépréciations | Situation N-1 | Dotations de |  |  |
+|---|---|---|---|---|
+|  |  | l’exercice |  |  |
+|  |  |  | Reprises de |  |
+|  |  |  | l’exercice | Situation N |
+
+Dépréciations des créances locataires
+
+Dépréciations des autres créances
+
+Total

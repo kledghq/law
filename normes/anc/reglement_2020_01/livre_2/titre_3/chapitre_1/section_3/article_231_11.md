@@ -40,16 +40,16 @@ Les dépréciations comptabilisées ne sont jamais reprises.
 
 Lorsque la durée d’utilisation de l’écart d’acquisition, estimée à l’origine
 comme non limitée, devient limitée au regard d'un des critères cités au
-deuxième alinéa de cet article, un test de dépréciation est réalisé ;
-
-l’écart d’acquisition, le cas échéant déprécié, est amorti sur la durée
-d’utilisation résiduelle.
+deuxième alinéa de cet article, un test de dépréciation est réalisé ; l’écart
+d’acquisition, le cas échéant déprécié, est amorti sur la durée d’utilisation
+résiduelle.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR3) Détermination de la durée d’utilisation d’un écart d’acquisition positif
+
 La détermination de la durée d’utilisation, limitée ou non, d’un écart
 d’acquisition positif ne constitue pas une option comptable pour l’entité mais
 résulte d’une analyse documentée des caractéristiques pertinentes de
@@ -58,8 +58,10 @@ juridiques. Les critères à analyser sont cohérents avec ceux définis à
 l’article 214-1 du règlement ANC n°2014-03 et en commentaire de cet article
 (par exemple, la limitation du cycle de vie des produits générés par
 l’acquisition, les synergies attendues de l’acquisition, les raisons légales
-ou contractuelles bornant l’horizon d’exercice de l’activité, etc.) (IR3)
-Changements de durée d’utilisation d’un écart d’acquisition positif En
-pratique, lorsque la durée d’utilisation d’un écart d’acquisition positif a
+ou contractuelles bornant l’horizon d’exercice de l’activité, etc.)
+
+(IR3) Changements de durée d’utilisation d’un écart d’acquisition positif
+
+En pratique, lorsque la durée d’utilisation d’un écart d’acquisition positif a
 été estimée à l’origine comme limitée, il est peu probable qu’ultérieurement
 elle devienne non limitée.

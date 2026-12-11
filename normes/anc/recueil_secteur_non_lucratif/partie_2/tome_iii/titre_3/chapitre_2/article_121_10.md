@@ -6,12 +6,52 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Opérations avec la clientèle :
 
-Créances envers les personnes physiques Activité PEEC Activité de caution
-Activité PEAEC Activité PSEEC Total N Total N-1 Prêts aux personnes physiques
-Créances rattachées Créances douteuses Total général Dépréciation des prêts et
-créances envers les personnes physiques Total Net Créances envers les
-personnes morales Activité PEEC Activité de caution Activité PEAEC Activité
-PSEEC Total N Total N-1 Prêts aux personnes morales Prêts et créances aux
-personnes morales groupe Prêts et créances aux personnes morales hors groupe
-Créances rattachées Créances douteuses Total général Dépréciation des prêts et
-créances envers les personnes morales Total Net
+Créances envers les personnes physiques Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Prêts aux personnes physiques
+
+Créances rattachées
+
+Créances douteuses
+
+Total général
+
+Dépréciation des prêts et créances envers les personnes physiques
+
+Total Net
+
+Créances envers les personnes morales
+
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Prêts aux personnes morales
+
+Prêts et créances aux personnes morales groupe
+
+Prêts et créances aux personnes morales hors groupe
+
+Créances rattachées
+
+Créances douteuses
+
+Total général
+
+Dépréciation des prêts et créances envers les personnes morales
+
+Total Net

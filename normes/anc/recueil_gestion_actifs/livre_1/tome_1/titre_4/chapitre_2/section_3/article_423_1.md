@@ -22,8 +22,10 @@ sa devise de comptabilité, conformément aux dispositions du règlement.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 1 - Eléments de contexte Pour les raisons suivantes, les différents
-compartiments ne font pas l’objet d’une présentation « agrégée » :
+IR 1 - Eléments de contexte
+
+Pour les raisons suivantes, les différents compartiments ne font pas l’objet
+d’une présentation « agrégée » :
 
 • les compartiments sont juridiquement indépendants ;
 

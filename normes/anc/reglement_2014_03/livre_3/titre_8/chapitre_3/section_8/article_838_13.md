@@ -6,8 +6,9 @@ _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels e
 
 L’annexe comporte les informations suivantes :
 
-1- Instruments financiers dérivés Pour chaque catégorie d’instruments
-financiers dérivés :
+1- Instruments financiers dérivés
+
+Pour chaque catégorie d’instruments financiers dérivés :
 
 a) la juste valeur des instruments, si cette valeur peut être déterminée par
 référence à une valeur de marché ou par application de modèles et techniques
@@ -22,9 +23,11 @@ couverture.
 Pour les opérations de couverture, le montant des gains et pertes réalisés
 différé au bilan est précisé en lien avec les stratégies de couverture.
 
-2- Stratégies de couverture Une information narrative est donnée sur les
-stratégies de couverture poursuivies, en précisant notamment le recours à des
-opérations d’optimisation avec ou sans prise de risque supplémentaire.
+2- Stratégies de couverture
+
+Une information narrative est donnée sur les stratégies de couverture
+poursuivies, en précisant notamment le recours à des opérations d’optimisation
+avec ou sans prise de risque supplémentaire.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

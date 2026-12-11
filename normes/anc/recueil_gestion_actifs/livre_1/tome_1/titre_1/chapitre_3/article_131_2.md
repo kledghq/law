@@ -15,10 +15,12 @@ le principe d’égalité des porteurs de parts.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 1 - Commentaires contextuels En raison de l’obligation de déterminer
-périodiquement une valeur liquidative pour chaque catégorie de parts ou
-d’actions (en référence notamment à l’article L.214-24-29 du code monétaire et
-financier pour les SICAV), il est dérogé au principe du coût historique.
+IR 1 - Commentaires contextuels
+
+En raison de l’obligation de déterminer périodiquement une valeur liquidative
+pour chaque catégorie de parts ou d’actions (en référence notamment à
+l’article L.214-24-29 du code monétaire et financier pour les SICAV), il est
+dérogé au principe du coût historique.
 
 Les modalités d’appréciations prudentes, justifiées et équilibrées sont
 présentées au titre II du présent règlement et déclinées selon la nature des

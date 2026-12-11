@@ -56,11 +56,9 @@ qu'en cas de cession ;
 • les titres et parts entrent aux comptes 21 « Placements immobiliers », 22 «
 Placements immobiliers en cours », 23 « Placements financiers », 25 «
 Placements dans les entreprises liées » et 26 « Placements dans des
-entreprises avec lesquelles existe un lien de participation »
-
-à leur valeur de sortie du sous-compte d'attente ou du compte 24 « Placements
-représentant les provisions techniques afférentes aux contrats en unités de
-compte » ;
+entreprises avec lesquelles existe un lien de participation » à leur valeur de
+sortie du sous-compte d'attente ou du compte 24 « Placements représentant les
+provisions techniques afférentes aux contrats en unités de compte » ;
 
 • les titres et parts entrent au compte 24 « Placements représentant les
 provisions techniques afférentes aux contrats en unités de compte » à une

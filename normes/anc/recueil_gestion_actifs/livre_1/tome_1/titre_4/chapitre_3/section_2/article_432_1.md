@@ -4,9 +4,11 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 47
 
-l’annexe Selon les informations du prospectus, la stratégie d’investissement
-du fonds est rappelée, ainsi que, le cas échéant, les instruments financiers
-utilisés et le profil d’exposition de l’OPC à capital variable.
+l’annexe
+
+Selon les informations du prospectus, la stratégie d’investissement du fonds
+est rappelée, ainsi que, le cas échéant, les instruments financiers utilisés
+et le profil d’exposition de l’OPC à capital variable.
 
 Un tableau des éléments caractéristiques de l’OPC à capital variable au cours
 des cinq derniers exercices est présenté. Ce tableau fait apparaître
@@ -46,6 +48,7 @@ Les fonds de capital investissement peuvent adapter ces informations et le cas
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR 3 - Contenu de l’information relative à la stratégie de l’OPC à capital
-variable ainsi que les stratégies de gestion du risque afférentes Ces
-informations sont reprises de façon résumée à partir des rubriques ad hoc du
-prospectus.
+variable ainsi que les stratégies de gestion du risque afférentes
+
+Ces informations sont reprises de façon résumée à partir des rubriques ad hoc
+du prospectus.

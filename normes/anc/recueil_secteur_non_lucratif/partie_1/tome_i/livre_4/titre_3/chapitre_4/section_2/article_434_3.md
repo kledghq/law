@@ -14,11 +14,25 @@ L’état séparé des avantages et des ressources provenant de l’étranger es
 établi selon le modèle de tableau présenté ci-dessous.
 
 ETAT SEPARE DES AVANTAGES ET DES RESSOURCES PROVENANT DE L’ETRANGER POUR
-L’EXERCICE N Etat du contributeur(a) Date(b) de l’avantage ou de la ressource
-Personnalité juridique(c) du contributeur Nature(d) de l'avantage ou de la
-ressource Caractère direct ou indirect(d) de l'avantage ou de la ressource
+L’EXERCICE N
+
+Etat du contributeur(a)
+
+Date(b) de l’avantage ou de la ressource
+
+Personnalité juridique(c) du contributeur
+
+Nature(d) de l'avantage ou de la ressource
+
+Caractère direct ou indirect(d) de l'avantage ou de la ressource
+
 Mode de paiement(d) Montant ou valorisation de l’avantage ou de la
-ressource(d) Total – Etat X X Total – Etat Y X Total – Etat Z X
+ressource(d)
+
+| Total – Etat X | X |
+|---|---|
+| Total – Etat Y | X |
+| Total – Etat Z | X |
 
 (a) Les avantages et ressources sont regroupés par Etat.
 
@@ -49,10 +63,12 @@ ou la période durant laquelle il est accordé.
 
 (d) Conformément à l’article 4 du décret n° 2021-1812 du 24 décembre 2021.
 
-Loi n° 87-571 du 23 juillet 1987 sur le développement du mécénat Article 4-2 -
-Créé par la loi n°2021-1109 du 24 août 2021 - art. 21 (extraits) II.- Les
-avantages et ressources soumis à l'obligation mentionnée au I du présent
-article sont les suivants :
+Loi n° 87-571 du 23 juillet 1987 sur le développement du mécénat
+
+Article 4-2 - Créé par la loi n°2021-1109 du 24 août 2021 - art. 21 (extraits)
+
+II.- Les avantages et ressources soumis à l'obligation mentionnée au I du
+présent article sont les suivants :
 
 1° Les avantages et ressources apportés directement à l'association
 bénéficiaire ;
@@ -88,7 +104,9 @@ décret en Conseil d'Etat, sans préjudice de l'application de l'article 4-1.
 
 Décret n° 2021-1812 du 24 décembre 2021 relatif à la tenue par certains
 organismes d'un état séparé des avantages et ressources provenant de
-l'étranger Article 4 (extraits)
+l'étranger
+
+Article 4 (extraits)
 
 4° Le caractère direct des avantages et ressources, lorsqu'ils proviennent
 sans intermédiaire des personnes et institutions mentionnées aux 1° à 4° de

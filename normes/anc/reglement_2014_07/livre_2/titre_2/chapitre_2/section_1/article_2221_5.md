@@ -38,8 +38,9 @@ _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 Taux à retenir pour le calcul des décotes des créances restructurées - note de
 présentation du règlement CRC 2005-03 modifiant le règlement CRC 2002-03
 
-1. Le choix taux d'origine effectif Ce choix est motivé par les principales
-raisons suivantes :
+1. Le choix taux d'origine effectif
+
+Ce choix est motivé par les principales raisons suivantes :
 
 - L'actualisation par rapport au taux d'origine des créances présente
 l'avantage d'assurer une homogénéité avec les dispositions de la norme IAS 39,
@@ -60,19 +61,22 @@ Enfin, il a été précisé que lors de la restructuration d'une créance, "le p
 restructuré fait l'objet d'une décote d'un montant égal à l'écart entre
 l'actualisation des flux contractuels initialement attendus et l'actualisation
 des flux futurs attendus de capital et d'intérêts issus de la
-restructuration." Cette rédaction mentionne que la décote se calcule à partir
-de la projection des flux d'intérêts et de capital, la rédaction antérieure
-pouvant laisser subsister une certaine ambiguïté.
+restructuration."
 
-2. Une possibilité non retenue : un taux d'origine amendé Lors des débats au
-sein du groupe de travail sur le taux à retenir pour calculer la décote des
-créances restructurées, les représentants des sociétés de crédit à la
-consommation ont fait part de leur préoccupation quant à l'abandon de la
-référence aux prix de marché pour calculer les décotes sur les crédits
-restructurés, dans la mesure où les taux pratiqués dans ce secteur d'activité
-sont fixés en incluant le coût des services additionnels dans la rémunération
-pratiquée, et ne correspondent donc pas à la seule rémunération de l'acte de
-crédit.
+Cette rédaction mentionne que la décote se calcule à partir de la projection
+des flux d'intérêts et de capital, la rédaction antérieure pouvant laisser
+subsister une certaine ambiguïté.
+
+2. Une possibilité non retenue : un taux d'origine amendé
+
+Lors des débats au sein du groupe de travail sur le taux à retenir pour
+calculer la décote des créances restructurées, les représentants des sociétés
+de crédit à la consommation ont fait part de leur préoccupation quant à
+l'abandon de la référence aux prix de marché pour calculer les décotes sur les
+crédits restructurés, dans la mesure où les taux pratiqués dans ce secteur
+d'activité sont fixés en incluant le coût des services additionnels dans la
+rémunération pratiquée, et ne correspondent donc pas à la seule rémunération
+de l'acte de crédit.
 
 Le groupe de travail a donc étudié la possibilité de retenir un taux d'origine
 retraité de la part des services additionnels qui ne sont plus assurés quand
@@ -97,12 +101,14 @@ Pour ces raisons, il a été décidé d'abandonner la possibilité de retenir un
 taux d'origine amendé. La faculté de faire référence aux prix de marché a été
 introduite comme une alternative au taux d'origine amendé.
 
-3. Référence aux prix de marché observables Les dispositions de la norme IAS
-39 permettent de déterminer le montant d'une dépréciation soit à partir d'un
-calcul d'actualisation des flux, soit à partir de la référence aux prix de
-marché de l'actif à déprécier ou de sa garantie le cas échéant. L'introduction
-d'une référence à un prix de marché permet de maintenir une cohérence avec les
-normes IAS. La mention suivante a donc été introduite dans le règlement.
+3. Référence aux prix de marché observables
+
+Les dispositions de la norme IAS 39 permettent de déterminer le montant d'une
+dépréciation soit à partir d'un calcul d'actualisation des flux, soit à partir
+de la référence aux prix de marché de l'actif à déprécier ou de sa garantie le
+cas échéant. L'introduction d'une référence à un prix de marché permet de
+maintenir une cohérence avec les normes IAS. La mention suivante a donc été
+introduite dans le règlement.
 
 "Dans l'hypothèse où il existe des prix de marché observables pour des
 créances de même nature et de mêmes caractéristiques ayant fait l'objet de
@@ -134,20 +140,21 @@ s'ajouter au montant de la décote.
 
 Dépréciation additionnelle éventuelle des créances restructurées ayant un
 caractère douteux - note de présentation du règlement CRC 2005-03 modifiant le
-règlement CRC 2002-03 Lorsque des créances restructurées douteuses sont
-reclassés en encours sains, conformément aux dispositions du troisième alinéa
-de l'article 2221-5, et dans la mesure où ces créances n'avaient pas donné
-lieu à la constatation d'une décote individualisée en raison de la
-dépréciation globale telle que définie dans le quatrième alinéa de ce même
-article, il est « mécaniquement » nécessaire de reconstituer le montant de la
-décote restant à amortir afin de calculer le montant de la reprise de la
-dépréciation additionnelle le cas échéant. En effet, une dépréciation globale
-couvrant à la fois la décote et les risques de non-recouvrement ne doit pas
-être reprise intégralement. Il convient de maintenir au bilan la part de
-décote restant à amortir. De même, la part de la dépréciation additionnelle
-doit être reprise contrairement à la décote qui revêt un caractère définitif
-et qui continue à être amortie. Ces dispositions sont reprises dans le
-règlement de la façon suivante :
+règlement CRC 2002-03
+
+Lorsque des créances restructurées douteuses sont reclassés en encours sains,
+conformément aux dispositions du troisième alinéa de l'article 2221-5, et dans
+la mesure où ces créances n'avaient pas donné lieu à la constatation d'une
+décote individualisée en raison de la dépréciation globale telle que définie
+dans le quatrième alinéa de ce même article, il est « mécaniquement »
+nécessaire de reconstituer le montant de la décote restant à amortir afin de
+calculer le montant de la reprise de la dépréciation additionnelle le cas
+échéant. En effet, une dépréciation globale couvrant à la fois la décote et
+les risques de non-recouvrement ne doit pas être reprise intégralement. Il
+convient de maintenir au bilan la part de décote restant à amortir. De même,
+la part de la dépréciation additionnelle doit être reprise contrairement à la
+décote qui revêt un caractère définitif et qui continue à être amortie. Ces
+dispositions sont reprises dans le règlement de la façon suivante :
 
 - « Lorsque les créances restructurées sont transférées des encours douteux
 vers les encours sains, la dépréciation constituée pour couvrir le risque de

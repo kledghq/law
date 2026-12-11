@@ -5,9 +5,7 @@ _Livre II : modalités particulières d’application des principes généraux ;
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 45
 
 45 Les provisions techniques directement liées à l’activité du canton PER,
-inscrites au sein de la comptabilité
-
-auxiliaire d’affectation, sont :
+inscrites au sein de la comptabilité auxiliaire d’affectation, sont :
 
 • les provisions mathématiques, y compris les provisions mathématiques de
 rentes ;

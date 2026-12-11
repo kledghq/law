@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 180
 
-75 : Autres produits de gestion courante Les redevances acquises pour
-concessions, brevets, licences, marques, procédés, solutions informatiques,
-droits et valeurs similaires sont comptabilisées au compte 751 « Redevances
-pour concessions, brevets, licences, marques, procédés, solutions
-informatiques, droits et valeurs similaires ».
+75 : Autres produits de gestion courante
+
+Les redevances acquises pour concessions, brevets, licences, marques,
+procédés, solutions informatiques, droits et valeurs similaires sont
+comptabilisées au compte 751 « Redevances pour concessions, brevets, licences,
+marques, procédés, solutions informatiques, droits et valeurs similaires ».
 
 Le compte 754 « Ristournes perçues des coopératives provenant des excédents »
 enregistre la quote-part des excédents répartis entre les associés

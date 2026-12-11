@@ -40,7 +40,5 @@ les établissements de santé ;
 **IR3 - Charges financières**
 
 Les charges financières sont affectées aux rubriques « Missions sociales » ou
-« Frais de recherche de fonds »
-
-si l’entité en justifie. A défaut, elles figurent dans les frais de
-fonctionnement.
+« Frais de recherche de fonds » si l’entité en justifie. A défaut, elles
+figurent dans les frais de fonctionnement.

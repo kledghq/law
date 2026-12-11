@@ -10,5 +10,7 @@ Les stocks sont établis forêt par forêt.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 – Granularité de l’unité de production des stocks L’entité peut répartir
-la valeur d’entrée en stock d’une forêt par essence et catégorie de bois.
+IR3 – Granularité de l’unité de production des stocks
+
+L’entité peut répartir la valeur d’entrée en stock d’une forêt par essence et
+catégorie de bois.

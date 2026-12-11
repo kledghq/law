@@ -33,9 +33,10 @@ l’annexe).
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 - Précision sur l’appellation des investisseurs Il est précisé que le
-terme « porteurs » mentionné dans le présent règlement désigne indifféremment
-les porteurs de parts de fonds de placement immobilier (FPI) ou les
-actionnaires ou associés de sociétés de placement à prépondérance immobilière
-à capital variable (SPPICAV). Toutefois, le terme adéquat est utilisé lors de
-l’établissement des comptes annuels.
+IR3 - Précision sur l’appellation des investisseurs
+
+Il est précisé que le terme « porteurs » mentionné dans le présent règlement
+désigne indifféremment les porteurs de parts de fonds de placement immobilier
+(FPI) ou les actionnaires ou associés de sociétés de placement à prépondérance
+immobilière à capital variable (SPPICAV). Toutefois, le terme adéquat est
+utilisé lors de l’établissement des comptes annuels.

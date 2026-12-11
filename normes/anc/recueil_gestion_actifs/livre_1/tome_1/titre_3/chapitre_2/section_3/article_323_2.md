@@ -12,7 +12,9 @@ monétaire est mentionnée dans l’annexe des comptes.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Précision pour certains fonds monétaires Concernant les fonds
-monétaires à VLC de dette publique et les fonds à VL à faible volatilité, le
-recours aux méthodes de coût amorti, des arrondis voire des deux doit être
-clairement expliqué aux investisseurs présents et potentiels.
+IR 3 - Précision pour certains fonds monétaires
+
+Concernant les fonds monétaires à VLC de dette publique et les fonds à VL à
+faible volatilité, le recours aux méthodes de coût amorti, des arrondis voire
+des deux doit être clairement expliqué aux investisseurs présents et
+potentiels.

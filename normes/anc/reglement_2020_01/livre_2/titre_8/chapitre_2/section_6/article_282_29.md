@@ -7,13 +7,16 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 Au titre des postes du compte de résultat, les informations suivantes sont
 indiquées :
 
-1- Présentation du compte de résultat par destination Dans le cas où le groupe
-présente son compte de résultat en retenant un classement par destination, une
-information supplémentaire est fournie au titre des charges de personnel.
+1- Présentation du compte de résultat par destination
 
-2- Résultat net lié aux entités mises en équivalence Une information est
-donnée sur la nature et le montant des éléments constitutifs du résultat net
-lié aux entités mises en équivalence.
+Dans le cas où le groupe présente son compte de résultat en retenant un
+classement par destination, une information supplémentaire est fournie au
+titre des charges de personnel.
+
+2- Résultat net lié aux entités mises en équivalence
+
+Une information est donnée sur la nature et le montant des éléments
+constitutifs du résultat net lié aux entités mises en équivalence.
 
 Parmi ces éléments figurent notamment, en application des dispositions des
 articles 262-3 et 262-5 du présent règlement, la quote-part dans les résultats

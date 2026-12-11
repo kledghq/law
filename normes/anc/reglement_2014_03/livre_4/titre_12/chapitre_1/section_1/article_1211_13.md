@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
 
-13 : Subventions d’investissement Le compte 131 « Subventions d’investissement
-octroyées » est crédité de la subvention par le débit d'un compte de tiers ou
-d'un compte financier.
+13 : Subventions d’investissement
+
+Le compte 131 « Subventions d’investissement octroyées » est crédité de la
+subvention par le débit d'un compte de tiers ou d'un compte financier.
 
 Le compte 139 « Subventions d'investissement inscrites au compte de résultat »
 est débité par le crédit du compte 747 « Quote-part des subventions

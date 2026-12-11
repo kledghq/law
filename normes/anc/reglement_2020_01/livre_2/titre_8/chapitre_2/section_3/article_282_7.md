@@ -4,8 +4,10 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 76
 
-consolidation Les informations suivantes relatives à l’entrée dans le
-périmètre de consolidation d’une entité contrôlée sont indiquées :
+consolidation
+
+Les informations suivantes relatives à l’entrée dans le périmètre de
+consolidation d’une entité contrôlée sont indiquées :
 
 • Dans le cas de l’acquisition d’une entité à consolider par intégration
 globale ou proportionnelle, indication à la date de son entrée dans le

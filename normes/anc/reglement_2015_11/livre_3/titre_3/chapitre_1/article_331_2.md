@@ -4,11 +4,13 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 105
 
-COMPTE 16 : EMPRUNTS ET DETTES ASSIMILÉES Les passifs subordonnés portés au
-compte 160 « Passifs subordonnés » sont les titres émis et les dettes de
-toutes natures, venant à un rang inférieur à tous les autres créanciers.
-Concernant les mutuelles et unions relevant du code de la mutualité, cette
-règle s’applique à l’exception des emprunts enregistrés en classe 10.
+COMPTE 16 : EMPRUNTS ET DETTES ASSIMILÉES
+
+Les passifs subordonnés portés au compte 160 « Passifs subordonnés » sont les
+titres émis et les dettes de toutes natures, venant à un rang inférieur à tous
+les autres créanciers. Concernant les mutuelles et unions relevant du code de
+la mutualité, cette règle s’applique à l’exception des emprunts enregistrés en
+classe 10.
 
 Par ailleurs, au compte divisionnaire 165 « Dépôts et cautionnements reçus »,
 sont indiqués, en tant que de besoin, au sous-comptes 1657 « Dette

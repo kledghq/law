@@ -5,18 +5,18 @@ _Livre II : modalités particulières d’application des principes généraux ;
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 53
 
 53 Les dispositions actuelles du règlement CRC n° 2002-09 modifié relatif aux
-règles de comptabilisation
+règles de comptabilisation des instruments financiers à terme s’appliquent.
 
-des instruments financiers à terme s’appliquent.
+54 100.- Entreprises
 
-54 100.- Entreprises Les entreprises régies par le code des assurances, les
-mutuelles et les unions de mutuelles relevant du code de la mutualité et
-assumant un risque d’assurance ou de réassurance, directement ou
-indirectement, y compris pour les opérations réalisées par leurs succursales à
-l'étranger et les institutions de prévoyance régies par le titre III du livre
-IX du code de la sécurité sociale enregistrent les instruments financiers à
-terme (IFT) selon les principes de comptabilisation, d’évaluation et
-d’information énoncés dans le présent règlement. »
+Les entreprises régies par le code des assurances, les mutuelles et les unions
+de mutuelles relevant du code de la mutualité et assumant un risque
+d’assurance ou de réassurance, directement ou indirectement, y compris pour
+les opérations réalisées par leurs succursales à l'étranger et les
+institutions de prévoyance régies par le titre III du livre IX du code de la
+sécurité sociale enregistrent les instruments financiers à terme (IFT) selon
+les principes de comptabilisation, d’évaluation et d’information énoncés dans
+le présent règlement. »
 
 Pour l’application du présent texte :
 
@@ -31,13 +31,17 @@ prestations, provisions techniques, résultat, …) sont utilisés pour désigne
 aussi les concepts analogues en vigueur dans les entreprises, organismes et
 institutions visés au premier alinéa.
 
-101.- Instruments financiers à terme (IFT) Le présent avis doit être appliqué
-à tous les IFT tels que définis par l’article L.211-1. – II du Code monétaire
-et financier (ancien art. 3 de la loi n° 96-597 du 2 juillet 1996), qu’ils
-soient négociés sur un marché réglementé ou de gré à gré.
+101.- Instruments financiers à terme (IFT)
 
-102.- Opérations Au sens du présent texte, les opérations appartiennent à
-l’une des quatre catégories suivantes :
+Le présent avis doit être appliqué à tous les IFT tels que définis par
+l’article L.211-1. – II du Code monétaire et financier (ancien art. 3 de la
+loi n° 96-597 du 2 juillet 1996), qu’ils soient négociés sur un marché
+réglementé ou de gré à gré.
+
+102.- Opérations
+
+Au sens du présent texte, les opérations appartiennent à l’une des quatre
+catégories suivantes :
 
 1021.- Opérations à terme liées à des placements détenus ou à détenir
 L’utilisation d’un IFT est qualifiée d’opération liée à un placement détenu ou
@@ -52,9 +56,10 @@ moins égal au montant notionnel de cet instrument ;
 gestion efficace et prudente du placement ou du groupe de placements détenu,
 visant à titre principal au maintien de sa valeur ou de son rendement.
 
-55 1022.- Opérations d’anticipations de placements L’utilisation d’un IFT est
-qualifiée d’opération d’anticipation de placements si elle remplit les
-conditions suivantes durant toute l’opération :
+55 1022.- Opérations d’anticipations de placements
+
+L’utilisation d’un IFT est qualifiée d’opération d’anticipation de placements
+si elle remplit les conditions suivantes durant toute l’opération :
 
 1° L’entreprise détient ou recevra avant la date d’échéance ou d’exercice de
 l’instrument un montant de liquidités au moins égal au montant notionnel de
@@ -65,9 +70,10 @@ liquidités peuvent être à recevoir de façon probable.
 2° L’opération a pour objet de diminuer l’aléa des conditions de placement
 futur, en adéquation avec les engagements de l’entreprise.
 
-1023.- Opérations à terme liées à des dettes financières L’utilisation d’un
-IFT est qualifiée d’opération liée à une dette financière si les conditions
-suivantes sont remplies durant toute l’opération :
+1023.- Opérations à terme liées à des dettes financières
+
+L’utilisation d’un IFT est qualifiée d’opération liée à une dette financière
+si les conditions suivantes sont remplies durant toute l’opération :
 
 1° L’entreprise a contracté un emprunt ou émis une dette, identique ou
 assimilable au sous-jacent de l’IFT, et de montant au moins égal au montant
@@ -77,13 +83,16 @@ notionnel de cet instrument ;
 gestion efficace et prudente de cette dette en adéquation avec les placements
 de l’entreprise.
 
-1024.- Autres opérations Lorsque les opérations ne respectent pas les
-définitions énoncées aux § 1021 à 1023, elles sont qualifiées, au titre du
-présent texte, d’autres opérations.
+1024.- Autres opérations
 
-103.- Stratégies Au titre du présent texte, les opérations, à l’exclusion de
-celles définies au § 1024, sont conduites dans le cadre de stratégies
-financières, clairement définies par l’entreprise :
+Lorsque les opérations ne respectent pas les définitions énoncées aux § 1021 à
+1023, elles sont qualifiées, au titre du présent texte, d’autres opérations.
+
+103.- Stratégies
+
+Au titre du présent texte, les opérations, à l’exclusion de celles définies au
+§ 1024, sont conduites dans le cadre de stratégies financières, clairement
+définies par l’entreprise :
 
 • stratégies d’investissement ou de désinvestissement ;
 
@@ -99,14 +108,16 @@ rendement.
 
 Une stratégie peut comprendre plusieurs IFT.
 
-104.- Liens entre opérations et stratégies Tant les opérations à terme liées à
-des placements détenus ou à détenir que les opérations d’anticipation de
-placement, telles que définies au § 102, peuvent s’inscrire dans le cadre de
-stratégies, telles que définies au § 103.
+104.- Liens entre opérations et stratégies
 
-105.- Valeur intrinsèque et valeur temps d’un contrat optionnel La valeur
-intrinsèque d’un contrat optionnel représente la différence, si elle est
-positive, entre le prix d’exercice actualisé de l’option et le cours du
+Tant les opérations à terme liées à des placements détenus ou à détenir que
+les opérations d’anticipation de placement, telles que définies au § 102,
+peuvent s’inscrire dans le cadre de stratégies, telles que définies au § 103.
+
+105.- Valeur intrinsèque et valeur temps d’un contrat optionnel
+
+La valeur intrinsèque d’un contrat optionnel représente la différence, si elle
+est positive, entre le prix d’exercice actualisé de l’option et le cours du
 sous-jacent.
 
 La valeur temps d’un contrat optionnel correspond à la différence entre la
@@ -115,9 +126,8 @@ notamment fonction de la durée de vie résiduelle de l’option et devient null
 à la date d’échéance de l’option.
 
 56 Le traitement comptable énoncé au § 30 n’est applicable qu’aux opérations
-définies aux § 1021 à 1023
-
-et si les conditions énoncées aux § 200 et 201 sont satisfaites.
+définies aux § 1021 à 1023 et si les conditions énoncées aux § 200 et 201 sont
+satisfaites.
 
 Dans le cas contraire, l’entreprise doit appliquer le traitement comptable et
 les règles définis au § 40.
@@ -125,9 +135,10 @@ les règles définis au § 40.
 Le traitement comptable est identique, que l’opération soit négociée sur un
 marché réglementé ou de gré à gré.
 
-200.- Documentation initiale de chaque stratégie Dès la mise en place des IFT,
-une documentation formalisée décrit la stratégie poursuivie par l’entreprise
-et ses objectifs, en précisant notamment :
+200.- Documentation initiale de chaque stratégie
+
+Dès la mise en place des IFT, une documentation formalisée décrit la stratégie
+poursuivie par l’entreprise et ses objectifs, en précisant notamment :
 
 1° La nature de la stratégie : cette description doit être faite en référence
 au couple opérations / stratégies tel que défini au § 104 :
@@ -181,11 +192,9 @@ stratégies de même nature.
 autre, un placement par un autre ou une dette financière par une autre sans
 entraîner la rupture de la stratégie. Il doit par ailleurs être démontré que
 ces événements n’impliquent pas de modification significative de la stratégie
-initiale ;
-
-à défaut, un changement de stratégie sera réputé être intervenu : ces
-évènements entraîneront alors la rupture de la stratégie et l’application du
-traitement comptable prévu au § 40.
+initiale ; à défaut, un changement de stratégie sera réputé être intervenu :
+ces évènements entraîneront alors la rupture de la stratégie et l’application
+du traitement comptable prévu au § 40.
 
 57
 
@@ -193,6 +202,7 @@ traitement comptable prévu au § 40.
 mode de calcul du taux de rendement effectif si applicable.
 
 201.- Appréciation de l’efficacité de la stratégie pendant toute sa durée
+
 Aucune stratégie ne peut être appréciée comme efficace si les opérations
 conduites dans le cadre de la stratégie ne répondent pas aux conditions
 énoncées aux § 1021 à 1023.
@@ -242,8 +252,12 @@ la stratégie en tenant compte du rendement effectif de l’IFT.
 
 Les modalités d’application sont les suivantes :
 
-300.- Mise en place de la stratégie 3001.- Principes généraux L’enregistrement
-des opérations est effectué à la date de transaction de chaque IFT.
+300.- Mise en place de la stratégie
+
+3001.- Principes généraux
+
+L’enregistrement des opérations est effectué à la date de transaction de
+chaque IFT.
 
 A cette date, les IFT sont comptabilisés en engagements donnés ou reçus pour
 leur montant notionnel dans des comptes distincts suivant la nature de
@@ -251,11 +265,10 @@ l’opération dont relève la stratégie ; les IFT optionnels sont retenus pour
 prix d’exercice.
 
 58 Les coûts de transaction sont enregistrés distinctement en charges. Les
-primes afférentes aux contrats
-
-d'option ou assimilés sont inscrites au bilan, en compte de régularisation
-actif ou passif selon le sens des contrats, pour le montant payé ou reçu. Il
-en est de même des soultes afférentes, notamment, à des contrats de swap.
+primes afférentes aux contrats d'option ou assimilés sont inscrites au bilan,
+en compte de régularisation actif ou passif selon le sens des contrats, pour
+le montant payé ou reçu. Il en est de même des soultes afférentes, notamment,
+à des contrats de swap.
 
 Pour les contrats d’achat ou de vente d’options, la part de prime
 correspondant à la valeur temps d’une part et à la valeur intrinsèque d’autre
@@ -279,9 +292,11 @@ cas de prime nette nulle, les primes correspondant aux différentes options
 doivent être enregistrées dans des comptes distincts ; pour la présentation du
 bilan, ces montants peuvent être compensés.
 
-3002.- Enregistrement du dépôt de garantie espèces Les dépôts de garantie
-versés en espèces sont des placements financiers enregistrés parmi les autres
-placements (sous-compte spécifique du compte 234).
+3002.- Enregistrement du dépôt de garantie espèces
+
+Les dépôts de garantie versés en espèces sont des placements financiers
+enregistrés parmi les autres placements (sous-compte spécifique du compte
+234).
 
 Les dépôts de garantie reçus en espèces sont des dépôts et cautionnements
 reçus (sous- compte spécifique du compte 165).
@@ -289,6 +304,7 @@ reçus (sous- compte spécifique du compte 165).
 3003.- Enregistrement du collatéral titre
 
 1° - Titres reçus ou donnés en garantie avec transfert en pleine propriété
+
 Nonobstant la qualification du contrat, les titres reçus en garantie avec
 transfert en pleine propriété sont enregistrés comme des titres empruntés ;
 les titres donnés en garantie avec transfert en pleine propriété sont
@@ -298,39 +314,49 @@ Les montants représentatifs des créances et dettes de titres donnés ou reçus
 en garantie sont individualisés dans la comptabilité du cédant et du
 cessionnaire.
 
-2° - Titres reçus ou donnés en garantie sans transfert en pleine propriété Les
-titres reçus ou donnés en garantie, sont enregistrés en hors bilan.
+2° - Titres reçus ou donnés en garantie sans transfert en pleine propriété
 
-301.- Vie de la stratégie 3011.- Enregistrement au jour le jour
+Les titres reçus ou donnés en garantie, sont enregistrés en hors bilan.
 
-1° - Enregistrement des appels et restitutions de marges Lorsqu’il y a
-liquidation des marges créditrices ou débitrices (soit auprès de la chambre de
-compensation d’un marché réglementé, soit de par une disposition
+301.- Vie de la stratégie
+
+3011.- Enregistrement au jour le jour
+
+1° - Enregistrement des appels et restitutions de marges
+
+Lorsqu’il y a liquidation des marges créditrices ou débitrices (soit auprès de
+la chambre de compensation d’un marché réglementé, soit de par une disposition
 contractuelle), ces dernières sont enregistrées en compte de régularisation.
 
-2° - Prise en compte des autres flux (hors dépôts de garantie) Lors du
-paiement ou de la réception, les différences d’intérêts ou de devises
+2° - Prise en compte des autres flux (hors dépôts de garantie)
+
+Lors du paiement ou de la réception, les différences d’intérêts ou de devises
 relatives notamment à des instruments d’échange ou à des cap, floor ou
 collars, ainsi que tous les autres flux, sont enregistrés en compte de
 régularisation.
 
 59
 
-3° - Cas de remplacement d’un IFT au sein d’une même stratégie En cas
-remplacement d’un IFT par un autre et si les conditions prévues au § 200-7°
-permettent le maintien de la stratégie (roll overs notamment), le résultat
-réalisé sur l’IFT remplacé est enregistré en compte de régularisation, actif
-ou passif.
+3° - Cas de remplacement d’un IFT au sein d’une même stratégie
 
-4° - Réajustement du collatéral titre Lorsqu’elles sont libellées sous forme
-de titres, les écritures prévues au § 3003 sont ajustées.
+En cas remplacement d’un IFT par un autre et si les conditions prévues au §
+200-7° permettent le maintien de la stratégie (roll overs notamment), le
+résultat réalisé sur l’IFT remplacé est enregistré en compte de
+régularisation, actif ou passif.
+
+4° - Réajustement du collatéral titre
+
+Lorsqu’elles sont libellées sous forme de titres, les écritures prévues au §
+3003 sont ajustées.
 
 3012.- Arrêtés comptables
 
-1° - Principes généraux Les IFT sont évalués en valeur de réalisation pour
-l’établissement de l’état récapitulatif des placements fourni dans l’annexe
-aux comptes annuels, ainsi que, lorsqu’il n’est pas présenté dans l’annexe,
-dans son état détaillé complémentaire.
+1° - Principes généraux
+
+Les IFT sont évalués en valeur de réalisation pour l’établissement de l’état
+récapitulatif des placements fourni dans l’annexe aux comptes annuels, ainsi
+que, lorsqu’il n’est pas présenté dans l’annexe, dans son état détaillé
+complémentaire.
 
 Lorsqu’il n’y a pas transfert en pleine propriété, les titres reçus ou donnés
 en garantie sont évalués en valeur de réalisation dans le tableau des
@@ -341,16 +367,14 @@ spécifique, elle fait l'objet d'une prise en compte de résultat échelonnée s
 la durée de vie de l’option ou de la partie optionnelle de l’IFT (swaption),
 en charges ou en produits.
 
-2° - Stratégies d’ investissement ou de désinvestissement Pour les contrats
-d'achat ou de vente d’options, les comptes de régularisation enregistrant la
-prime sont traités de la manière suivante :
+2° - Stratégies d’ investissement ou de désinvestissement
 
-dans le cas où la valeur temps est portée dans un compte de régularisation
-spécifique, la valeur intrinsèque reste inscrite au compte de régularisation
-jusqu'au débouclement de la stratégie.
-
-dans les autres cas, la totalité de la prime inscrite en compte de
-régularisation y demeure jusqu'au débouclement de la stratégie.
+Pour les contrats d'achat ou de vente d’options, les comptes de régularisation
+enregistrant la prime sont traités de la manière suivante : dans le cas où la
+valeur temps est portée dans un compte de régularisation spécifique, la valeur
+intrinsèque reste inscrite au compte de régularisation jusqu'au débouclement
+de la stratégie. dans les autres cas, la totalité de la prime inscrite en
+compte de régularisation y demeure jusqu'au débouclement de la stratégie.
 
 Par exception, pour les contrats garantissant un taux plancher ou plafond, le
 compte de régularisation enregistrant la prime, constituée essentiellement de
@@ -362,14 +386,16 @@ flux périodiques sont maintenus en compte de régularisation sur la durée de
 vie de la stratégie. Il en est de même des soultes afférentes, notamment, à
 des contrats de swap.
 
-3° - Stratégies de rendement S’agissant d’IFT utilisés dans le cadre de
-stratégies de rendement, les charges et produits relatifs aux IFT, qu’ils
-aient été perçus ou réglés ou qu’ils soient latents, sont inscrits en compte
-de résultat de façon échelonnée sur la durée prévue de la stratégie en tenant
-compte du rendement effectif de l’IFT. Le cas échéant, il peut être procédé à
-un étalement linéaire des résultats si l’entreprise démontre que les résultats
-issus de ce mode d’étalement simplifié ne diffèrent pas de façon significative
-de ceux résultant de l’utilisation du taux de rendement effectif.
+3° - Stratégies de rendement
+
+S’agissant d’IFT utilisés dans le cadre de stratégies de rendement, les
+charges et produits relatifs aux IFT, qu’ils aient été perçus ou réglés ou
+qu’ils soient latents, sont inscrits en compte de résultat de façon échelonnée
+sur la durée prévue de la stratégie en tenant compte du rendement effectif de
+l’IFT. Le cas échéant, il peut être procédé à un étalement linéaire des
+résultats si l’entreprise démontre que les résultats issus de ce mode
+d’étalement simplifié ne diffèrent pas de façon significative de ceux
+résultant de l’utilisation du taux de rendement effectif.
 
 Le taux de rendement effectif est le taux déterminé en date d’arrêté, qui
 égalise l’ « équivalent prix de revient » de l’IFT avec la valeur actuelle des
@@ -431,11 +457,12 @@ ces instruments gérés dans le cadre de stratégies de rendement.
 Toute modification de ce choix constitue un changement de méthode comptable et
 le choix du calcul du taux de rendement effectif devient irréversible.
 
-4° - IFT de devises Lors de leur comptabilisation initiale, les IFT de change,
-i.e. les IFT de devises ayant pour objet de compenser un risque de change,
-sont enregistrés dans la comptabilité hors bilan par contrepartie de comptes
-de positions de change (et de contre-valeur de positions de change) de hors
-bilan.
+4° - IFT de devises
+
+Lors de leur comptabilisation initiale, les IFT de change, i.e. les IFT de
+devises ayant pour objet de compenser un risque de change, sont enregistrés
+dans la comptabilité hors bilan par contrepartie de comptes de positions de
+change (et de contre-valeur de positions de change) de hors bilan.
 
 A l’inventaire, les comptes de hors bilan sont convertis aux cours de change à
 cette date.
@@ -469,25 +496,27 @@ Les différences d’intérêts relatifs aux opérations de change à terme, ou
 reports - déports, sont enregistrées de manière échelonnée parmi les charges
 ou produits d’intérêts sur la durée effective de l’opération couverte. »
 
-5°
-
-- Cas particulier des IFT liés à des éléments de bilan évalués à la valeur de
-réalisation Lorsque les IFT sont liés à des éléments de bilan évalués en
+5° - Cas particulier des IFT liés à des éléments de bilan évalués à la valeur
+de réalisation Lorsque les IFT sont liés à des éléments de bilan évalués en
 valeur de réalisation avec enregistrement des variations de valeur au compte
 de résultat, ils sont évalués en valeur de réalisation et les variations de
 valeur de ces IFT sont enregistrées au compte de résultat, quelle que soit la
 nature de la stratégie.
 
-3013.- Impact des IFT sur l’évaluation des provisions A chaque arrêté
-comptable, il est tenu compte des instruments dérivés pour apprécier le niveau
-des provisions, dans le respect, le cas échéant, des dispositions prises à
-cette fin par les différents textes les réglementant.
+3013.- Impact des IFT sur l’évaluation des provisions
 
-302.- Dénouement de la stratégie 3021.- Stratégies d’investissement ou de
-désinvestissement Au dénouement de la stratégie, lorsque celui-ci intervient à
-la date ou dans la période d’acquisition ou de cession précisées dans la
-documentation initiale de la stratégie, le solde du compte de régularisation
-ou le résultat dégagé sur l’IFT est comptabilisé de la façon suivante :
+A chaque arrêté comptable, il est tenu compte des instruments dérivés pour
+apprécier le niveau des provisions, dans le respect, le cas échéant, des
+dispositions prises à cette fin par les différents textes les réglementant.
+
+302.- Dénouement de la stratégie
+
+3021.- Stratégies d’investissement ou de désinvestissement
+
+Au dénouement de la stratégie, lorsque celui-ci intervient à la date ou dans
+la période d’acquisition ou de cession précisées dans la documentation
+initiale de la stratégie, le solde du compte de régularisation ou le résultat
+dégagé sur l’IFT est comptabilisé de la façon suivante :
 
 • les pertes ou profits réalisés sur l’IFT font partie intégrante du prix
 d’achat des placements acquis ou du prix de vente des placements cédés.
@@ -506,26 +535,28 @@ l'élément correcteur de leur valeur d'entrée, constitué du solde du
 sous-compte, constitue un élément du prix de cession, le cas échéant, en cas
 de cession partielle, au prorata des placements cédés.
 
-3022.- Stratégies de rendement S’agissant de stratégies ayant pour objectif de
-garantir ou de modifier le rendement d’un placement ou d’un groupe de
-placements (respectivement de dette financière), les résultats ont été
-constatés conformément aux modalités décrites aux § 30 et suivants. Les flux
-résiduels sont constatés en résultat.
+3022.- Stratégies de rendement
 
-3023.- Débouclement du collatéral titre Les écritures constatées conformément
-aux dispositions des § 3003 et 3011-4° sont contrepassées à la date de
-restitution des titres.
+S’agissant de stratégies ayant pour objectif de garantir ou de modifier le
+rendement d’un placement ou d’un groupe de placements (respectivement de dette
+financière), les résultats ont été constatés conformément aux modalités
+décrites aux § 30 et suivants. Les flux résiduels sont constatés en résultat.
+
+3023.- Débouclement du collatéral titre
+
+Les écritures constatées conformément aux dispositions des § 3003 et 3011-4°
+sont contrepassées à la date de restitution des titres.
 
 62 Lors que l’une des conditions définies aux § 1021 à 1023 ou aux § 200 et
-201 n’est pas ou plus satisfaite
+201 n’est pas ou plus satisfaite ou si l’entreprise modifie sa stratégie de
+façon significative, l’entreprise applique le traitement comptable énoncé
+ci-dessous.
 
-ou si l’entreprise modifie sa stratégie de façon significative, l’entreprise
-applique le traitement comptable énoncé ci-dessous.
+400.- Traitement comptable en cas de rupture de la stratégie
 
-400.- Traitement comptable en cas de rupture de la stratégie Lorsque les IFT
-ont été cédés ou résiliés, l’ensemble des résultats réalisés sur l’IFT,
-incluant le solde des charges et produits restant à étaler ainsi que les
-résultats de cession de l’IFT, est enregistré en compte de résultat.
+Lorsque les IFT ont été cédés ou résiliés, l’ensemble des résultats réalisés
+sur l’IFT, incluant le solde des charges et produits restant à étaler ainsi
+que les résultats de cession de l’IFT, est enregistré en compte de résultat.
 
 Lorsque les IFT n’ont pas été cédés ou résiliés, les résultats latents sur ces
 IFT sont provisionnés à la date d’arrêté s’il s’agit d’une perte latente.
@@ -555,12 +586,12 @@ Une information complète sur les ruptures de stratégie et sur les
 déqualifications de stratégies intervenues au cours de l’exercice est fournie
 dans l’annexe aux comptes annuels.
 
-401.
+401. - Traitement comptable des autres opérations
 
-- Traitement comptable des autres opérations Le traitement comptable suivant
-est appliqué aux opérations définies au §1024 ainsi qu’aux IFT relatifs à des
-stratégies déqualifiées en application des dispositions du § 400, que les IFT
-soient ou non négociés sur des marchés réglementés :
+Le traitement comptable suivant est appliqué aux opérations définies au §1024
+ainsi qu’aux IFT relatifs à des stratégies déqualifiées en application des
+dispositions du § 400, que les IFT soient ou non négociés sur des marchés
+réglementés :
 
 • tous les flux constatés sur ces opérations sont enregistrés en compte de
 régularisation ;
@@ -572,11 +603,12 @@ relatifs à cet IFT, donnent lieu à constitution d’une provision pour
 dépréciation ou d’une provision pour risques et charges. Les profits latents
 ne sont pas constatés en compte de résultat.
 
-500.- Dans le tableau des engagements donnés et reçus Les entreprises
-présentent, dans le tableau des engagements reçus et donnés, accompagnant le
-bilan dans les comptes annuels publiés, les encours d’IFT enregistrés en hors
-bilan, à la date de clôture de l’exercice ; ces encours sont ventilés selon
-les critères suivants :
+500.- Dans le tableau des engagements donnés et reçus
+
+Les entreprises présentent, dans le tableau des engagements reçus et donnés,
+accompagnant le bilan dans les comptes annuels publiés, les encours d’IFT
+enregistrés en hors bilan, à la date de clôture de l’exercice ; ces encours
+sont ventilés selon les critères suivants :
 
 • catégorie de stratégies : stratégies d’investissement ou de
 désinvestissement, stratégies de rendement ;
@@ -596,8 +628,10 @@ d’instrument, notamment
 • durées résiduelles des stratégies : selon les tranches 0 à 1 an, 1 à 5 ans,
 plus de 5 ans.
 
-501.- Dans l’annexe aux comptes annuels Les entreprises fournissent les
-informations suivantes dans l’annexe aux comptes annuels :
+501.- Dans l’annexe aux comptes annuels
+
+Les entreprises fournissent les informations suivantes dans l’annexe aux
+comptes annuels :
 
 • la description des opérations et types de stratégies ainsi que les types
 d’instruments utilisés.
@@ -661,9 +695,12 @@ les IFT correspondants.
 Les comptes suivants sont créés ou renommés pour enregistrer les opérations
 sur IFT :
 
-1652 : Dépôts de garantie, liés à des IFT, reçus en espèces 64 1653 : Dépôts
-de garantie, liés à des IFT, reçus en titres Le compte 1654 est créé et
-s’intitule « Autres » (opérations préalablement enregistrées au compte 1652).
+1652 : Dépôts de garantie, liés à des IFT, reçus en espèces
+
+64 1653 : Dépôts de garantie, liés à des IFT, reçus en titres
+
+Le compte 1654 est créé et s’intitule « Autres » (opérations préalablement
+enregistrées au compte 1652).
 
 2342 : Dépôts de garantie, liés à des IFT, effectués en espèces
 
@@ -700,10 +737,13 @@ désinvestissement8
 
 829 Comptes techniques de contrepartie
 
-7 Ces comptes doivent être détaillés par nature d’IFT et par nature de flux 8
-Des sous-comptes devront être créés pour chaque nature d’IFT, ces sous-comptes
-étant eux-mêmes subdivisés, le cas échéant, par sens de l’opération : achat ou
-vente 65 66 67 68 69 70 72
+7 Ces comptes doivent être détaillés par nature d’IFT et par nature de flux
+
+8 Des sous-comptes devront être créés pour chaque nature d’IFT, ces
+sous-comptes étant eux-mêmes subdivisés, le cas échéant, par sens de
+l’opération : achat ou vente
+
+65 66 67 68 69 70 72
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

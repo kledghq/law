@@ -19,8 +19,10 @@ dispositions de l’article L. 6332-1 du code du travail ;
 CPIR), en application des dispositions de l’article L. 6323-17-6 du code du
 travail.
 
-Article L. 6332-1 du code du travail I.- Les organismes paritaires agréés sont
-dénommés “ opérateurs de compétences ”. Ils ont pour mission :
+Article L. 6332-1 du code du travail
+
+I.- Les organismes paritaires agréés sont dénommés “ opérateurs de compétences
+”. Ils ont pour mission :
 
 1° D'assurer le financement des contrats d'apprentissage et de
 professionnalisation, selon les niveaux de prise en charge fixés par les
@@ -75,16 +77,17 @@ organisations couvrant une branche ou un secteur d'activité ;
 2° Avec les régions, des conventions dans les conditions déterminées à
 l'article L. 6211-3.
 
-Article L. 6323-17-6 du code du travail Une commission paritaire
-interprofessionnelle est agréée dans chaque région par l'autorité
-administrative pour prendre en charge financièrement le projet de transition
-professionnelle mentionné à l'article L. 6323-17-1. Elle est dotée de la
-personnalité morale. Cette commission atteste également du caractère réel et
-sérieux du projet mentionné au 2° du II de l'article L. 5422-1. Elle suit la
-mise en œuvre du conseil en évolution professionnelle sur le territoire
-régional. L'agrément de cette commission est accordé au regard des critères
-mentionnés aux 1°, 3° et 5° du II de l'article L. 6332-1-1 et de leur aptitude
-à assurer leurs missions compte tenu de leurs moyens.
+Article L. 6323-17-6 du code du travail
+
+Une commission paritaire interprofessionnelle est agréée dans chaque région
+par l'autorité administrative pour prendre en charge financièrement le projet
+de transition professionnelle mentionné à l'article L. 6323-17-1. Elle est
+dotée de la personnalité morale. Cette commission atteste également du
+caractère réel et sérieux du projet mentionné au 2° du II de l'article L.
+5422-1. Elle suit la mise en œuvre du conseil en évolution professionnelle sur
+le territoire régional. L'agrément de cette commission est accordé au regard
+des critères mentionnés aux 1°, 3° et 5° du II de l'article L. 6332-1-1 et de
+leur aptitude à assurer leurs missions compte tenu de leurs moyens.
 
 Cette commission peut, sous réserve du caractère réel et sérieux du projet,
 financer les dépenses afférentes à la validation des acquis de l'expérience du

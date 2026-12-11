@@ -1,6 +1,6 @@
 ## Règlement ANC n° 2015-11 (assurance), article 210-4
 
-_Livre II : modalités particulières d’application des principes généraux ; Titre I : Comptabilisation des contrats de réassurance dite_
+_Livre II : modalités particulières d’application des principes généraux ; Titre I : Comptabilisation des contrats de réassurance dite « finite » et des contrats de réassurance purement financière_
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 33
 

@@ -13,14 +13,17 @@ Il en est de même pour les engagements hors bilan.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR4) Exemples d’élimination des opérations réciproques Les opérations
-internes devant être éliminées couvrent, par exemple, les cas suivants :
+(IR4) Exemples d’élimination des opérations réciproques
+
+Les opérations internes devant être éliminées couvrent, par exemple, les cas
+suivants :
 
 - les acceptations, les cessions et rétrocessions en réassurance ;
 
 - les opérations de co-assurance et co-réassurance ainsi que de gestion en
 pool.
 
-(IR3) Elimination d’effets remis à l’escompte Lorsque l'effet à recevoir à
-éliminer est remis à l'escompte, le concours bancaire consenti au groupe est
-substitué à l'effet à payer.
+(IR3) Elimination d’effets remis à l’escompte
+
+Lorsque l'effet à recevoir à éliminer est remis à l'escompte, le concours
+bancaire consenti au groupe est substitué à l'effet à payer.

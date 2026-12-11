@@ -4,8 +4,10 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 42
 
-bancaire) Pour chaque catégorie de provisions non directement liées à des
-opérations bancaires :
+bancaire)
+
+Pour chaque catégorie de provisions non directement liées à des opérations
+bancaires :
 
 - valeur comptable à l'ouverture et à la clôture de l'exercice ;
 

@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 167
 
-43 : Sécurité sociale et autres organismes sociaux Les comptes 431 « Sécurité
-sociale » et 437 « Autres organismes sociaux » sont crédités respectivement du
-montant :
+43 : Sécurité sociale et autres organismes sociaux
+
+Les comptes 431 « Sécurité sociale » et 437 « Autres organismes sociaux » sont
+crédités respectivement du montant :
 
 • des sommes dues par l'entité à la Sécurité sociale ainsi qu'aux différents
 organismes sociaux au titre des cotisations patronales d'assurances sociales,

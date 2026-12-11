@@ -8,11 +8,37 @@ _Partie I : Règlements applicables pour l’établissement des comptes annuels 
 dans les articles 832-11 et 832-12 du règlement ANC n° 2014-03 relatif au plan
 comptable général :
 
-VARIATION DES FONDS PROPRES A L’OUVERTURE AFFECTATION DU RESULTAT AUGMENTATION
-DIMINUTION OU CONSOMMATION A LA CLOTURE Fonds propres sans droit de reprise
-Fonds propres avec droit de reprise Ecarts de réévaluation Réserves Report à
-nouveau Excédent ou déficit de l’exercice Situation nette Fonds propres
-consomptibles Subventions d’investissement Provisions réglementées TOTAL
+VARIATION DES
+
+| FONDS PROPRES | A L’OUVERTURE | AFFECTATION |  |  |
+|---|---|---|---|---|
+|  |  | DU RESULTAT | AUGMENTATION | DIMINUTION OU |
+
+CONSOMMATION
+
+A LA CLOTURE
+
+Fonds propres sans droit de reprise
+
+Fonds propres avec droit de reprise
+
+Ecarts de réévaluation
+
+Réserves
+
+Report à nouveau
+
+Excédent ou déficit de l’exercice
+
+Situation nette
+
+Fonds propres consomptibles
+
+Subventions d’investissement
+
+Provisions réglementées
+
+TOTAL
 
 2. L’entité fournit des informations sur la nature des autres fonds propres.
 

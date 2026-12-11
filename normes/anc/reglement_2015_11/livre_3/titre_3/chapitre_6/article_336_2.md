@@ -4,15 +4,15 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 110
 
-ENREGISTREMENT DES CHARGES Aux comptes 60 « Prestations et frais payés », 64 «
-Frais d’exploitation » et 65 « Charges non techniques », les sous-comptes
-intitulés « autres frais » ou « autres charges » incluent notamment les 110
-provisions pour dépréciation des créances d'exploitation et l'amortissement
-des matériels d'exploitation ;
+ENREGISTREMENT DES CHARGES
 
-ils comportent des sous-comptes rattachés retraçant leurs différentes
-composantes (frais internes, frais externes, dotations aux dépréciations et
-aux amortissements).
+Aux comptes 60 « Prestations et frais payés », 64 « Frais d’exploitation » et
+65 « Charges non techniques », les sous-comptes intitulés « autres frais » ou
+« autres charges » incluent notamment les 110 provisions pour dépréciation des
+créances d'exploitation et l'amortissement des matériels d'exploitation ; ils
+comportent des sous-comptes rattachés retraçant leurs différentes composantes
+(frais internes, frais externes, dotations aux dépréciations et aux
+amortissements).
 
 Les remboursements de frais sont portés à des sous-comptes séparés de chaque
 compte de charge correspondant.

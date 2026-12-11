@@ -7,12 +7,33 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 L’état récapitulatif des placements des entreprises d’assurance est ainsi
 présenté :
 
-Valeur Brute Valeur nette Valeur de réalisation (5) Placements immobiliers
-Actions et titres à revenus variables Parts d’OPCVM actions Obligations et
-autres titres à revenus fixes Parts d’OPCVM obligataires Autres placements (1)
-Total des placements (2) Total des placements cotés (3) Total des placements
-non cotés (3) Part des placements d’assurance Non Vie (4) Part des placements
-d’assurance Vie (4)
+Valeur Brute
+
+Valeur nette
+
+Valeur de réalisation (5)
+
+Placements immobiliers
+
+Actions et titres à revenus variables
+
+Parts d’OPCVM actions
+
+Obligations et autres titres à revenus fixes
+
+Parts d’OPCVM obligataires
+
+Autres placements (1)
+
+Total des placements (2)
+
+Total des placements cotés (3)
+
+Total des placements non cotés (3)
+
+Part des placements d’assurance Non Vie (4)
+
+Part des placements d’assurance Vie (4)
 
 (1) Ce poste comprend notamment les prêts hypothécaires, les autres prêts et
 effets assimilés, les dépôts auprès des entités cédantes et les dépôts et
@@ -35,9 +56,26 @@ l’annexe comprend le détail par nature des produits et charges des placements
 techniques et non techniques de l'assurance reprenant au minimum les rubriques
 suivantes :
 
-NON-VIE VIE N N-1 Revenus des placements Autres produits des placements
-Produits provenant de la réalisation des placements Ajustements pour contrats
-à capital variable (ACAV - plus-values) Frais internes et externes de gestion
-des placements et intérêts Autres charges des placements Pertes provenant de
-la réalisation des placements Ajustements pour contrats à capital variable
-(ACAV - moins-values) PRODUITS FINANCIERS NETS DE CHARGES
+NON-VIE
+
+VIE
+
+N N-1
+
+Revenus des placements
+
+Autres produits des placements
+
+Produits provenant de la réalisation des placements
+
+Ajustements pour contrats à capital variable (ACAV - plus-values)
+
+Frais internes et externes de gestion des placements et intérêts
+
+Autres charges des placements
+
+Pertes provenant de la réalisation des placements
+
+Ajustements pour contrats à capital variable (ACAV - moins-values)
+
+PRODUITS FINANCIERS NETS DE CHARGES

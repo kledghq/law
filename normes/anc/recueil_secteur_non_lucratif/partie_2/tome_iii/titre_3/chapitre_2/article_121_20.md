@@ -6,14 +6,45 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Engagements donnés :
 
-Engagements donnés (1) Activité PEEC Activité de caution Activité PEAEC
-Activité PSEEC Total N Total N-1 ENGAGEMENTS DE FINANCEMENT Engagements en
-faveur d’établissements de crédit Engagements en faveur de personnes physiques
-Engagements en faveur de personnes morales ENGAGEMENTS DE GARANTIE Engagements
-en faveur d’établissements de crédit Engagements en faveur des personnes
-physiques Engagements en faveur de personnes morales ENGAGEMENTS SUR TITRES
-Groupe Hors groupe ENGAGEMENTS DE SUBVENTIONS A VERSER Engagements en faveur
-de personnes morales TOTAL GENERAL
+Engagements donnés (1)
+
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 ENGAGEMENTS DE FINANCEMENT
+
+Engagements en faveur d’établissements de crédit
+
+Engagements en faveur de personnes physiques
+
+Engagements en faveur de personnes morales
+
+ENGAGEMENTS DE GARANTIE
+
+Engagements en faveur d’établissements de crédit
+
+Engagements en faveur des personnes physiques
+
+Engagements en faveur de personnes morales
+
+ENGAGEMENTS SUR TITRES
+
+Groupe
+
+Hors groupe
+
+ENGAGEMENTS DE SUBVENTIONS A VERSER
+
+Engagements en faveur de personnes morales
+
+TOTAL GENERAL
 
 (1) Les engagements de financement et de garantie donnés en faveur des
 établissements de crédit, des personnes physiques et des personnes morales
@@ -21,9 +52,26 @@ sont à détailler par dispositif (ou à ventiler par nature de dispositif).
 
 Engagements reçus :
 
-Engagements reçus (1) Activité PEEC Activité de caution Activité PEAEC
-Activité PSEEC Total N Total N-1 ENGAGEMENTS DE FINANCEMENT Engagements reçus
-d’établissements de crédit Engagements reçus de personnes morales TOTAL
-GENERAL Les engagements de financement reçus d’établissements de crédit ou de
+Engagements reçus (1)
+
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 ENGAGEMENTS DE FINANCEMENT
+
+Engagements reçus d’établissements de crédit
+
+Engagements reçus de personnes morales
+
+TOTAL GENERAL
+
+Les engagements de financement reçus d’établissements de crédit ou de
 personnes morales sont à détailler par dispositif (ou à ventiler par nature de
 dispositif).

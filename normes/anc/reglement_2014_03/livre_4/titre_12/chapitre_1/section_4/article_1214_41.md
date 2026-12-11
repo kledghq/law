@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 164
 
-41 : Clients et comptes rattachés Les créances liées à la vente de biens ou
-services rattachés au cycle d'exploitation de l'entité sont enregistrées au
-compte 41 « Clients et comptes rattachés ».
+41 : Clients et comptes rattachés
+
+Les créances liées à la vente de biens ou services rattachés au cycle
+d'exploitation de l'entité sont enregistrées au compte 41 « Clients et comptes
+rattachés ».
 
 Le compte 411 « Clients » est débité du montant des factures de ventes de
 biens ou de prestations de services par le crédit :

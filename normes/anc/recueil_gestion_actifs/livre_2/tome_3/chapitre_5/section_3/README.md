@@ -1,4 +1,4 @@
-# Section 3 : Contenu de l’annexe des comptes annuels Sous-Section 1 : Informations générales
+# Section 3 : Contenu de l’annexe des comptes annuels
 
 7 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
 

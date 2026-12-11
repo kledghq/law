@@ -24,17 +24,15 @@ pouvoir prépondérant de décision ou de gestion ;
 o les organisations territoriales du parti qui remplissent une des conditions
 suivantes :
 
- les organisations territoriales affiliées au parti avec son accord ou à sa
-demande ;
+|  | les organisations territoriales affiliées au parti avec son accord ou à sa demande ; |
+|---|---|
+|  | les organisations territoriales qui ont participé localement à l’activité du parti au cours |
+|  | de l’année considérée ; |
+|  | les organisations territoriales qui ont participé localement au financement d’une |
+|  | campagne électorale ; |
+|  | les organisations spécialisées du parti qui remplissent les mêmes conditions que les |
 
- les organisations territoriales qui ont participé localement à l’activité du
-parti au cours de l’année considérée ;
-
- les organisations territoriales qui ont participé localement au financement
-d’une campagne électorale ;
-
- les organisations spécialisées du parti qui remplissent les mêmes conditions
-que les organisations territoriales ;
+organisations territoriales ;
 
 o et, pour chaque entité, intégrée ou intégrante, le mandataire qu’elle a
 désigné en application de l’article 11 de la loi n°88-227 du 11 mars 1988

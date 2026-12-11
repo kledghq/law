@@ -19,9 +19,10 @@ engagements en unités de compte.
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR3) Titres détenus en contrepartie des engagements en unités de compte des
-groupes d’assurances Les titres détenus en contrepartie des engagements en
-unités de compte sont pris en compte dans la détermination du pourcentage de
-contrôle. Ces titres ne sont pas éliminés et ne sont pas pris en compte dans
-le calcul du pourcentage d’intérêt du groupe. Un traitement spécifique des
-intérêts correspondants est effectué selon les modalités prévues à l’article
-252-2.
+groupes d’assurances
+
+Les titres détenus en contrepartie des engagements en unités de compte sont
+pris en compte dans la détermination du pourcentage de contrôle. Ces titres ne
+sont pas éliminés et ne sont pas pris en compte dans le calcul du pourcentage
+d’intérêt du groupe. Un traitement spécifique des intérêts correspondants est
+effectué selon les modalités prévues à l’article 252-2.

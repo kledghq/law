@@ -18,7 +18,11 @@ l’exercice.
 
 _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
-**Comptabilisation des redevances de fortage – Note de présentation du règlement ANC N° 2014-05 relatif à la comptabilisation des terrains de carrières et des redevances de fortage. • Nature comptable des contrats et redevances de fortage**
+**Comptabilisation des redevances de fortage – Note de présentation du règlement ANC N° 2014-05 relatif à la comptabilisation des terrains de carrières et des redevances de fortage.**
+
+•
+
+**Nature comptable des contrats et redevances de fortage**
 
 Le contrat de fortage est un contrat de droit privé par lequel un propriétaire
 foncier accorde à une exploitant de carrière le droit exclusif d’exploiter le
@@ -55,12 +59,16 @@ fur et à mesure de leur extraction. S’agissant de matériaux destinés à êt
 incorporés dans la production ou à être vendus, ils répondent à la définition
 d’un stock.
 
-**• Comptabilisation des redevances de fortage**
+•
+
+**Comptabilisation des redevances de fortage**
 
 Les redevances de fortage sont un élément du coût d’acquisition des matériaux
 extraits.
 
-**• Redevances variables (proportionnelles aux quantités extraites)**
+•
+
+**Redevances variables (proportionnelles aux quantités extraites)**
 
 Elles sont comptabilisées comme suit :
 
@@ -72,7 +80,9 @@ au moment du versement de la redevance correspondante) ;
 extraits non encore utilisés dans le cours de la production de l’exercice est
 comptabilisé en stocks.
 
-**• Autres redevances (Redevances minimales garanties et redevances forfaitaires)**
+•
+
+**Autres redevances (Redevances minimales garanties et redevances forfaitaires)**
 
 Les redevances minimales garanties et les redevances forfaitaires font
 également partie du coût d’acquisition des matières premières lorsqu’il est

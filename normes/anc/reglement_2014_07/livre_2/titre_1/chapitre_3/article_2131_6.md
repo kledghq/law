@@ -4,7 +4,9 @@ _Livre II : Opérations particulières ; Titre 1 : Comptabilisation des commissi
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 110
 
-exclus du mécanisme d’étalement Dès lors qu’ils sont refacturés à l’identique,
-les coûts marginaux de transaction supportés par l’établissement peuvent être
-exclus du mécanisme d’étalement. Dans ce cas, les commissions perçues au titre
-de la refacturation sont prises en résultat immédiatement.
+exclus du mécanisme d’étalement
+
+Dès lors qu’ils sont refacturés à l’identique, les coûts marginaux de
+transaction supportés par l’établissement peuvent être exclus du mécanisme
+d’étalement. Dans ce cas, les commissions perçues au titre de la refacturation
+sont prises en résultat immédiatement.

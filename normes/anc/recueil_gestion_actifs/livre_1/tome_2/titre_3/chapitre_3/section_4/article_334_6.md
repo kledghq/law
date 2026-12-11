@@ -7,11 +7,43 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 La variation des comptes courants dans les filiales et participations est
 présentée comme suit :
 
-Évolution des parts et actions des sociétés visées à l’article L214-36 du code
-monétaire et financier (2° et 3° du I) Exercice N-1 Cessions Acquisitions
-Variation des différences d’estimation Exercice N Frais Parts des sociétés de
-personnes (2° du I, art. L214-36) Parts et actions des sociétés (3° du I, art.
-L214-36) Total Total frais exclus Ventilation par contrat Echéance Exercice
-N-1 Augmentations Diminutions Variation des différences d’estimation Exercice
-N Total Le cas échéant, pour les comptes courants, il est précisé leur
-échéance à la clôture de l’exercice.
+Évolution des parts et actions des sociétés visées à l’article
+
+L214-36 du code monétaire et financier (2° et 3° du I)
+
+Exercice
+
+N-1
+
+Cessions Acquisitions
+
+Variation des différences d’estimation
+
+Exercice
+
+N
+
+Frais
+
+Parts des sociétés de personnes (2° du I, art. L214-36)
+
+Parts et actions des sociétés (3° du
+
+I, art. L214-36)
+
+Total
+
+Total frais exclus
+
+| Ventilation par contrat | Echéance | Exercice |  |
+|---|---|---|---|
+|  |  | N-1 | Augmentations Diminutions |
+
+Variation des différences d’estimation
+
+Exercice N
+
+Total
+
+Le cas échéant, pour les comptes courants, il est précisé leur échéance à la
+clôture de l’exercice.

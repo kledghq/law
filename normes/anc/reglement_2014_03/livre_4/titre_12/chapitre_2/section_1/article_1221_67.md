@@ -4,8 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
 
-67 : Charges exceptionnelles Les charges exceptionnelles sont inscrites au
-débit d’une subdivision du compte 678 « Autres charges exceptionnelles ».
+67 : Charges exceptionnelles
+
+Les charges exceptionnelles sont inscrites au débit d’une subdivision du
+compte 678 « Autres charges exceptionnelles ».
 
 Si l’entité n’est pas en mesure de distinguer au moment même où elle passe les
 écritures que les charges se rapportent au résultat exceptionnel,

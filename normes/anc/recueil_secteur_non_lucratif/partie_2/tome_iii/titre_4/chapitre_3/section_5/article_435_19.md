@@ -11,4 +11,10 @@ octroyé au cours de l’exercice sous la forme d’un tableau selon le modèle
 ci-dessous :
 
 Contributions octroyées à des organisations territoriales ou spécialisées du
-parti Montant octroyé dans l’exercice Organisation 1à N, Adresse 1 à N TOTAL
+parti
+
+Montant octroyé dans l’exercice
+
+Organisation 1à N, Adresse 1 à N
+
+TOTAL

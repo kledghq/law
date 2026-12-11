@@ -9,5 +9,12 @@ partis ou groupements politiques qui sont en dehors du périmètre des comptes
 d’ensemble, en mentionnant le nom, l’adresse, le montant octroyé au cours de
 l’exercice sous la forme d’un tableau selon le modèle ci-dessous :
 
-Contributions octroyées à des partis ou groupements politiques Montant octroyé
-dans l’exercice Dont aide publique reversée Parti 1 à N, Adresse 1 à N TOTAL
+Contributions octroyées à des partis ou groupements politiques
+
+Montant octroyé dans l’exercice
+
+Dont aide publique reversée
+
+Parti 1 à N, Adresse 1 à N
+
+TOTAL

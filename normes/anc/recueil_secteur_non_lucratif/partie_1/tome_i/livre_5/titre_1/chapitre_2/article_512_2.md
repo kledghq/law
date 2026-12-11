@@ -1,12 +1,13 @@
 ## Secteur non lucratif, article 512-2 : - Réalisation d’opérations pour compte propre dans le cadre de l’activité de souscription
 
-_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome I : Règlement ANC n° 2018-06 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif (Livres I à V) ; Livre V : Adaptations des dispositions générales ; Titre I : Les adaptations relatives à des associations, fondations ou fonds ; Chapitre II : Associations souscriptrices d’un contrat d’assurance collectif_
+_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome I : Règlement ANC n° 2018-06 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif (Livres I à V) ; Livre V : Adaptations des dispositions générales ; Titre I : Les adaptations relatives à des associations, fondations ou fonds de dotation ayant des spécificités ; Chapitre II : Associations souscriptrices d’un contrat d’assurance collectif_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 80
 
-d’un contrat collectif d’assurance Constituent des charges et produits propres
-de l’association, dans le cadre de l’activité de souscription d’un contrat
-collectif d’assurance :
+d’un contrat collectif d’assurance
+
+Constituent des charges et produits propres de l’association, dans le cadre de
+l’activité de souscription d’un contrat collectif d’assurance :
 
 • les produits qui lui sont acquis en contrepartie d’un versement direct de
 ses adhérents, l’association pouvant avoir pour objet statutaire une mission

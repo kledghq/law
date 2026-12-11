@@ -30,19 +30,22 @@ soit à un gain potentiel du fait d'une acquisition effectuée dans des
 conditions avantageuses, soit à une rentabilité insuffisante de l'entité
 acquise.
 
-(IR3) Cas de reprise immédiate de l’écart d’acquisition négatif Dans la
-situation d’une acquisition effectuée dans des conditions avantageuses,
-l’écart d’acquisition négatif est repris immédiatement en application des
-dispositions prévues par le présent article.
+(IR3) Cas de reprise immédiate de l’écart d’acquisition négatif
+
+Dans la situation d’une acquisition effectuée dans des conditions
+avantageuses, l’écart d’acquisition négatif est repris immédiatement en
+application des dispositions prévues par le présent article.
 
 (IR3) Nature de résultat dans laquelle figurent les dotations aux
 amortissements et dépréciations des écarts d’acquisition positifs liés aux
 entités intégrées et les reprises des écarts d’acquisition négatifs liés aux
-entités intégrées Les dotations aux amortissements et dépréciations des écarts
-d’acquisition positifs et les reprises des écarts d’acquisition négatifs liés
-aux entités intégrées sont inscrites dans les lignes du résultat
-d’exploitation prévues à cet effet figurant aux articles 281-2, 281-3, 281-6
-et 281-9 du présent règlement.
+entités intégrées
+
+Les dotations aux amortissements et dépréciations des écarts d’acquisition
+positifs et les reprises des écarts d’acquisition négatifs liés aux entités
+intégrées sont inscrites dans les lignes du résultat d’exploitation prévues à
+cet effet figurant aux articles 281-2, 281-3, 281-6 et 281-9 du présent
+règlement.
 
 Comme pour tous les produits et charges du compte de résultat consolidé, leur
 présentation dans le résultat exceptionnel est soumise au respect des règles

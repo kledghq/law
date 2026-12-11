@@ -11,5 +11,11 @@ octroyé au cours de l’exercice sous la forme d’un tableau selon le modèle
 ci-dessous :
 
 Contributions financières octroyées par des partis ou groupements politiques
-Montant octroyé dans l’exercice Dont aide publique reversée Parti 1 à N,
-Adresse 1 à N TOTAL
+
+Montant octroyé dans l’exercice
+
+Dont aide publique reversée
+
+Parti 1 à N, Adresse 1 à N
+
+TOTAL

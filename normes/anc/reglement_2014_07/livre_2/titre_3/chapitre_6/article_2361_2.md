@@ -41,6 +41,8 @@ comptabilisée prorata temporis.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Précisions concernant les pensions contre espèces - Instruction n°94-07 de la
-Commission bancaire Les prêts et emprunts de titres adossés contre espèces
-sont assimilés à des opérations de pension livrée sur titres telles que
-définies aux articles 2413-1 à 2413-4 du règlement ANC 2014-07
+Commission bancaire
+
+Les prêts et emprunts de titres adossés contre espèces sont assimilés à des
+opérations de pension livrée sur titres telles que définies aux articles
+2413-1 à 2413-4 du règlement ANC 2014-07

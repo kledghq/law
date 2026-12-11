@@ -4,13 +4,15 @@ _Livre III : Contrôle et publicité des comptes annuels ; Titre 1 : Publication
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 227
 
-- Publication des comptes individuels annuels Les établissements assujettis
-qui ne sont pas soumis à l’article L. 451-1-2-I du Code monétaire et financier
-et dont le total du bilan dépasse 450 000 000 euros publient leurs comptes
-individuels annuels (bilan, hors bilan, compte de résultat et annexe) au
-Bulletin des annonces légales obligatoires dans les quarante-cinq jours qui
-suivent l’approbation de ces comptes par l’organe compétent. Les autres
-établissements assujettis qui ne sont pas soumis à l’article L.
+- Publication des comptes individuels annuels
+
+Les établissements assujettis qui ne sont pas soumis à l’article L. 451-1-2-I
+du Code monétaire et financier et dont le total du bilan dépasse 450 000 000
+euros publient leurs comptes individuels annuels (bilan, hors bilan, compte de
+résultat et annexe) au Bulletin des annonces légales obligatoires dans les
+quarante-cinq jours qui suivent l’approbation de ces comptes par l’organe
+compétent. Les autres établissements assujettis qui ne sont pas soumis à
+l’article L.
 
 451-1-2-I du Code monétaire et financier publient leurs comptes individuels
 annuels dans un journal habilité à recevoir les annonces légales dans les

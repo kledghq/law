@@ -7,11 +7,28 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Pour les frais de gestion et frais de fonctionnement externes le tableau
 suivant est présenté :
 
-Frais de gestion et de fonctionnement externes Exercice N Exercice N-1 Frais
-de gestion Frais de fonctionnement externes Frais d’audit, d’études Impôts et
-taxes Autres charges Commissions de surperformance Total général Les frais de
-gestion et frais de fonctionnement externes figurant au compte de résultat
-sont explicités en détaillant les différents types de frais :
+Frais de gestion et de fonctionnement externes
+
+Exercice N
+
+Exercice N-1
+
+Frais de gestion
+
+Frais de fonctionnement externes
+
+Frais d’audit, d’études
+
+Impôts et taxes
+
+Autres charges
+
+Commissions de surperformance
+
+Total général
+
+Les frais de gestion et frais de fonctionnement externes figurant au compte de
+résultat sont explicités en détaillant les différents types de frais :
 
 • les frais de fonctionnement et de gestion : indication du pourcentage de
 l’actif net moyen représenté par ces frais au cours de l’exercice, le cas

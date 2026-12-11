@@ -34,8 +34,10 @@ entités contrôlées de manière exclusive sont éliminées en totalité.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR4) Exemples d’élimination des opérations réciproques Les opérations
-internes devant être éliminées couvrent, par exemple, les cas suivants :
+(IR4) Exemples d’élimination des opérations réciproques
+
+Les opérations internes devant être éliminées couvrent, par exemple, les cas
+suivants :
 
 - les plus- et moins-values de cession internes d’actifs immobilisés ;
 

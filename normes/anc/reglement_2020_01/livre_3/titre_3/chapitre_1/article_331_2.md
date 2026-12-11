@@ -16,12 +16,13 @@ _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 IR3 - Provision pour engagement de soutien des coopérateurs face aux aléas
 agricoles (art.
 
-L531-3-2, code rural et de la pêche maritime) Cette provision, comptabilisée
-par les coopératives agricoles et leurs unions dans leurs comptes sociaux
-parmi les provisions réglementées, demeure comptabilisée à l’identique dans
-les comptes combinés ou consolidés. En effet, ne s’agissant pas d’une écriture
-passée pour la seule application de la législation fiscale (au regard de son
-objet, de sa création par le code rural et de la pêche maritime et de
-l’exonération d’impôt sur les sociétés des coopératives agricoles), la
-provision n’a pas à être éliminée dans les comptes consolidés ou combinés en
-application de l’article 272-1 du présent règlement.
+L531-3-2, code rural et de la pêche maritime)
+
+Cette provision, comptabilisée par les coopératives agricoles et leurs unions
+dans leurs comptes sociaux parmi les provisions réglementées, demeure
+comptabilisée à l’identique dans les comptes combinés ou consolidés. En effet,
+ne s’agissant pas d’une écriture passée pour la seule application de la
+législation fiscale (au regard de son objet, de sa création par le code rural
+et de la pêche maritime et de l’exonération d’impôt sur les sociétés des
+coopératives agricoles), la provision n’a pas à être éliminée dans les comptes
+consolidés ou combinés en application de l’article 272-1 du présent règlement.

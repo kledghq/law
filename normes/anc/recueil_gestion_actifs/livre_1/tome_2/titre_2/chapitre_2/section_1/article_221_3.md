@@ -12,5 +12,4 @@ sont pas jugés irréversibles.
 Les dépréciations sur créances locatives sont comptabilisées en charges de
 l’exercice dans le poste « autres charges » de l’activité immobilière. Les
 dépréciations sont reprises en résultat dans le poste « autres produits »
-
 compris dans les produits de l’activité immobilière.

@@ -9,80 +9,197 @@ selon les modèles suivants :
 
 • Compte technique de l'assurance Non-Vie :
 
-N N-1 Opérations brutes Cessions et rétrocessions Opérations nettes Opérations
-nettes Primes acquises
+N
+
+N-1
+
+Opérations brutes
+
+Cessions et rétrocessions
+
+Opérations nettes Opérations nettes
+
+Primes acquises
 
 - Primes
 
-- variation des primes non acquises Part du compte technique dans les produits
-nets des placements Autres produits techniques Charges des sinistres
+- variation des primes non acquises
+
+Part du compte technique dans les produits nets des placements
+
+Autres produits techniques
+
+Charges des sinistres
 
 - prestations et frais payés
 
-- charges des provisions pour sinistres Charges des autres provisions
-techniques Participation aux résultats Frais d'acquisition et d'administration
+- charges des provisions pour sinistres
+
+Charges des autres provisions techniques
+
+Participation aux résultats
+
+Frais d'acquisition et d'administration
 
 - frais d'acquisition
 
 - frais d'administration
 
-- commissions reçues des réassureurs Autres charges techniques Variation de la
-provision pour égalisation Résultat technique de l’assurance non-vie
-Participation des salariés Produits nets des placements hors part du compte
-technique Elimination des opérations intersectorielles1 Total 1 Dans le cas où
-ces éliminations n’ont pas été effectuées dans les lignes précédentes
+- commissions reçues des réassureurs
+
+Autres charges techniques
+
+Variation de la provision pour égalisation
+
+Résultat technique de l’assurance non-vie
+
+Participation des salariés
+
+Produits nets des placements hors part du compte technique
+
+Elimination des opérations intersectorielles1
+
+Total
+
+1 Dans le cas où ces éliminations n’ont pas été effectuées dans les lignes
+précédentes
 
 • Compte technique de l'assurance Vie :
 
-N N-1 Opérations brutes Cessions et rétrocessions Opérations nettes Opérations
-nettes Primes Part du compte technique dans les produits nets de placements
-Ajustements pour contrats à capital variable (ACAV - plus-values) Autres
-produits techniques Charges des sinistres
+N
+
+N-1
+
+Opérations brutes
+
+Cessions et rétrocessions
+
+Opérations nettes Opérations nettes Primes
+
+Part du compte technique dans les produits nets de placements
+
+Ajustements pour contrats à capital variable
+
+(ACAV - plus-values)
+
+Autres produits techniques
+
+Charges des sinistres
 
 - prestations et frais payés
 
-- charges des provisions pour sinistres Charges des provisions techniques
-d'assurance vie et autres provisions techniques
+- charges des provisions pour sinistres
+
+Charges des provisions techniques d'assurance vie et autres provisions
+techniques
 
 - provisions d'assurance vie
 
 - provisions en UC
 
-- autres provisions techniques Participation aux résultats Frais d'acquisition
-et d'administration
+- autres provisions techniques
+
+Participation aux résultats
+
+Frais d'acquisition et d'administration
 
 - frais d'acquisition
 
 - frais d'administration
 
-- commissions reçues des réassureurs Ajustements pour contrats à capital
-variable (ACAV -moins-values) Autres charges techniques Résultat technique de
-l’assurance vie Participation des salariés Produits nets des placements hors
-part du compte technique Elimination des opérations intersectorielles2 Total 2
-Dans le cas où ces éliminations n’ont pas été effectuées dans les lignes
+- commissions reçues des réassureurs
+
+Ajustements pour contrats à capital variable
+
+(ACAV -moins-values)
+
+Autres charges techniques
+
+Résultat technique de l’assurance vie
+
+Participation des salariés
+
+Produits nets des placements hors part du compte technique
+
+Elimination des opérations intersectorielles2
+
+Total
+
+2 Dans le cas où ces éliminations n’ont pas été effectuées dans les lignes
 précédentes
 
 • Compte de résultat du secteur bancaire :
 
-N N-1 Intérêts et produits assimilés Intérêts et charges assimilés Revenus des
-titres à revenu variable Commissions perçues Commissions versées Gains ou
-pertes sur opérations des portefeuilles de négociation Gains ou pertes sur
-opérations de placement Autres produits d'exploitation Autres charges
-d'exploitation Produit net bancaire Charges générales d'exploitation Dotations
-aux amortissements et aux provisions sur immobilisations corporelles et
-incorporelles (hors écarts d’acquisition positifs) Résultat brut
-d’exploitation Coût du risque Gains ou pertes sur titres de participation et
-parts dans les entités liées (y compris portefeuille TIAP) Elimination des
-opérations intersectorielles3 Total
+N
+
+N-1 Intérêts et produits assimilés
+
+Intérêts et charges assimilés
+
+Revenus des titres à revenu variable
+
+Commissions perçues
+
+Commissions versées
+
+Gains ou pertes sur opérations des portefeuilles de négociation
+
+Gains ou pertes sur opérations de placement
+
+Autres produits d'exploitation
+
+Autres charges d'exploitation
+
+Produit net bancaire
+
+Charges générales d'exploitation
+
+Dotations aux amortissements et aux provisions sur immobilisations corporelles
+et incorporelles (hors écarts d’acquisition positifs)
+
+Résultat brut d’exploitation
+
+Coût du risque
+
+Gains ou pertes sur titres de participation et parts dans les entités liées (y
+compris portefeuille TIAP)
+
+Elimination des opérations intersectorielles3
+
+Total
 
 • Compte d'exploitation des autres activités :
 
-Caractérisation sommaire des activités concernées N N-1 Chiffre d'affaires
-Autres produits d'exploitation Achats consommés Charges de personnel (y
-compris la participation des salariés) Autres charges d'exploitation Impôts et
-taxes Dotations aux amortissements et provisions (hors écarts d’acquisition
-positifs) Résultat d’exploitation (hors amortissements, dépréciations et
-reprises des écarts d’acquisition) Charges et produits financiers Elimination
-des opérations intersectorielles4 Total 3 Dans le cas où ces éliminations
-n’ont pas été effectuées dans les lignes précédentes 4 Dans le cas où ces
-éliminations n’ont pas été effectuées dans les lignes précédentes
+Caractérisation sommaire des activités concernées
+
+N
+
+N-1 Chiffre d'affaires
+
+Autres produits d'exploitation
+
+Achats consommés
+
+Charges de personnel (y compris la participation des salariés)
+
+Autres charges d'exploitation
+
+Impôts et taxes
+
+Dotations aux amortissements et provisions (hors écarts d’acquisition
+positifs)
+
+Résultat d’exploitation (hors amortissements, dépréciations et reprises des
+écarts d’acquisition)
+
+Charges et produits financiers
+
+Elimination des opérations intersectorielles4
+
+Total
+
+3 Dans le cas où ces éliminations n’ont pas été effectuées dans les lignes
+précédentes
+
+4 Dans le cas où ces éliminations n’ont pas été effectuées dans les lignes
+précédentes

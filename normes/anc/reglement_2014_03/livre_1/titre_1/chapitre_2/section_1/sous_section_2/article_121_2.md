@@ -179,22 +179,24 @@ Il est rappelé que la sortie de la valeur nette comptable des comptes 2134 et
 2144 est conditionnée à la fin d’utilisation de l’élément réhabilité non
 identifié et non à la date de fin d’amortissement.
 
-• Travaux autres que les réhabilitations Si des travaux autres que les
-réhabilitations conduisent au remplacement d’un composant identifié à
-l’origine ou lors de la première application, ils sont comptabilisés comme
-l’acquisition d’un actif séparé. La valeur nette comptable du composant
-remplacé est sortie et comptabilisée en charge.
+• Travaux autres que les réhabilitations
+
+Si des travaux autres que les réhabilitations conduisent au remplacement d’un
+composant identifié à l’origine ou lors de la première application, ils sont
+comptabilisés comme l’acquisition d’un actif séparé. La valeur nette comptable
+du composant remplacé est sortie et comptabilisée en charge.
 
 Si les travaux autres que les réhabilitations conduisent au remplacement d’un
 composant non identifié, il convient de comptabiliser le nouveau composant
 comme l'acquisition d’un actif séparé et de constater la valeur nette
 comptable de l’actif remplacé en charge selon les principes définis au §4-3°.
 
-• Traitement des subventions Les organismes peuvent recevoir des subventions
-destinées à financer la construction des immeubles. Les subventions inscrites
-dans les comptes 13 « Subventions d’investissement » sont reprises en résultat
-au même rythme que les amortissements des immobilisations qu’elles ont
-financées.
+• Traitement des subventions
+
+Les organismes peuvent recevoir des subventions destinées à financer la
+construction des immeubles. Les subventions inscrites dans les comptes 13 «
+Subventions d’investissement » sont reprises en résultat au même rythme que
+les amortissements des immobilisations qu’elles ont financées.
 
 Les immeubles faisant l’objet d’une décomposition par composants, les
 subventions sont ventilées proportionnellement entre les différents

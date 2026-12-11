@@ -11,11 +11,19 @@ texts (www.anc.gouv.fr), as PDF files in ~/legal-data/anc/pdf (or ANC_DIR).
 scripts/anc_lines.swift turns each PDF into lines tagged with their colour,
 ~/legal-data/anc/lines/<file>.tsv: in the ANC collections (recueils), black
 text is the regulation, blue text is the ANC's commentary (doctrine, not
-binding), grey is page furniture. Each article file holds the regulation
+binding), grey is page furniture. Each line also has its box on the page:
+paragraphs are found from gaps, short lines and sentence ends, and rows of
+several cells become Markdown tables. Each article file holds the regulation
 text, then the commentary that follows it in the collection, under its own
 heading.
+
+check also compares the words of each article, in order, with those of its
+PDF lines, so a change to the layout code cannot drop or reorder text. Black
+lines outside any article (texts of other codes quoted before a regulation,
+in the collections) are counted by sync, not written.
 """
 import argparse
+import collections
 import os
 import re
 import sys
@@ -169,10 +177,16 @@ HEADING = re.compile(
 # "Article 1er", "Art. 2": regulations numbered plainly (amending ones).
 PLAIN_ARTICLE = re.compile(r"^Art(?:icle|\.)?\s*(\d{1,2})(?:er)?\b\.?\s*(?:[:–-]\s*)?(.*)$")
 ARTICLE = re.compile(r"^Art(?:icle|\.)?\s*(\d{3,4}\s*-\s*\d+(?:\s*-\s*\d+)?(?:\s+(?:bis|ter|quater))?)\b\.?\s*(.*)$")
+LONE_MARKER = re.compile(r"^(?:[•▪◦·o\-–—]|\(?[0-9a-zA-Z]{1,3}[)°.]|[IVX]+\s?[-–.])$")
 TOC = re.compile(r"\.{4,}\s*\d+\s*$")
 BULLET = re.compile(r"^(?:[•▪◦·o]\s|[-–—]\s|\(?[0-9a-z]{1,3}[)°.]\s|[IVX]+\s?[-–.]\s)")
 # A line of the chart of accounts ("101 Capital", "CLASSE 1 : ...") is its own paragraph.
 ACCOUNT = re.compile(r"^(?:\d{2,8}\s+[A-ZÉÈÀÂÎÔ«(]|CLASSE \d)")
+
+
+# A line of the PDF: its box (x0, top, x1, bottom) in points from the page's
+# top left. Several lines with the same top are the cells of a table row.
+Line = collections.namedtuple("Line", "page cls bold size x0 top x1 bottom text")
 
 
 def read_lines(name):
@@ -181,8 +195,12 @@ def read_lines(name):
         sys.exit(f"{path} missing: run scripts/anc_lines.sh first (PDF files from www.anc.gouv.fr in ANC_DIR/pdf)")
     out = []
     for raw in open(path, encoding="utf-8"):
-        page, cls, bold, size, text = raw.rstrip("\n").split("\t", 4)
-        out.append((int(page), cls, bold == "1", float(size), text.replace(" ", " ").strip()))
+        f = raw.rstrip("\n").split("\t", 8)
+        if len(f) < 9:
+            sys.exit(f"{path} is from an older scripts/anc_lines.sh (no positions): run it again")
+        page, cls, bold, size, x0, top, x1, bottom, text = f
+        text = re.sub(r"[\u00a0\u202f]", " ", text).strip()
+        out.append(Line(int(page), cls, bold == "1", float(size), float(x0), float(top), float(x1), float(bottom), text))
     return out
 
 
@@ -190,16 +208,24 @@ def article_num(s):
     return re.sub(r"\s+", " ", re.sub(r"\s*-\s*", "-", s)).strip()
 
 
-def parse(lines, src, footer, keep_doctrine=False):
-    """[(headings, num, title, text lines, doctrine lines, page)] in order."""
+def parse(lines, src, footer, keep_doctrine=False, left_out=None):
+    """[(headings, num, title, text lines, doctrine lines, page)] in order.
+    Black lines that belong to no article go to left_out, if given."""
     foot = re.compile(footer)
     stack = []  # [(kind index, label)]
     arts = []
     cur = None
     heading = None  # (kind index, label, style) while a heading may continue
     article_re = PLAIN_ARTICLE if src.get("plain_articles") else ARTICLE
-    for page, cls, bold, size, text in lines:
-        if page < src["first_page"] or page > src.get("last_page", 10**6) or not text or foot.search(text) or TOC.search(text) \
+    # Page furniture (footers, table of contents) is matched on whole rows.
+    skip = set()
+    for r in rows(lines):
+        t = " ".join(c.text for c in r)
+        if foot.search(t) or TOC.search(t):
+            skip |= set(r)
+    for ln in lines:
+        page, cls, bold, size, text = ln.page, ln.cls, ln.bold, ln.size, ln.text
+        if page < src["first_page"] or page > src.get("last_page", 10**6) or not text or ln in skip or foot.search(text) or TOC.search(text) \
                 or text == "￼" or (cls == "G" and re.fullmatch(r"\d+", text)):
             continue
         h = HEADING.match(text)
@@ -226,51 +252,143 @@ def parse(lines, src, footer, keep_doctrine=False):
             num = article_num(a.group(1))
             rest = a.group(2).strip()
             cur = {"headings": [l for _, l in stack], "num": num, "title": rest if bold else "",
-                   "text": [] if bold or not rest else [rest], "doctrine": [], "page": page}
+                   "text": [] if bold or not rest else [ln._replace(text=rest)], "doctrine": [], "page": page}
             arts.append(cur)
             continue
         if cur is None:
+            if cls == "N" and left_out is not None:
+                left_out.append(ln)
             continue
         if cls == "D":
             if keep_doctrine:
-                cur["doctrine"].append((bold, text))
+                cur["doctrine"].append(ln)
         elif cls == "N":
-            cur["text"].append(text)
+            cur["text"].append(ln)
     return arts
 
 
-def paragraphs(lines):
-    """Join PDF lines into paragraphs: a line starts a paragraph after one
-    ending a sentence, or when it is a list item."""
+def rows(lines):
+    """Group lines into rows: the cells of a table row share their top."""
     out = []
-    for t in lines:
-        if out and not BULLET.match(t) and not ACCOUNT.match(t) and not ACCOUNT.match(out[-1]) and not re.search(r"[.:;!?»]$", out[-1]):
-            out[-1] = out[-1] + " " + t if not out[-1].endswith("-") or out[-1].endswith(" -") else out[-1] + t
+    for ln in lines:
+        if out and ln.page == out[-1][0].page and abs(ln.top - out[-1][0].top) < 3 and ln.x0 > out[-1][-1].x0:
+            out[-1].append(ln)
         else:
-            out.append(t)
+            out.append([ln])
+    # A list marker set apart by a tab ("•", "o", "1°", "a)") is not a cell.
+    for r in out:
+        while len(r) > 1 and LONE_MARKER.match(r[0].text):
+            r[0:2] = [r[1]._replace(text=r[0].text + " " + r[1].text, x0=r[0].x0)]
     return out
 
 
-def doctrine_text(lines):
+def new_paragraph(prev, ln, right):
+    """Does ln start a paragraph after prev? Yes for list items, lines of the
+    chart of accounts, after a blank gap, and for a capital after a line that
+    ends a sentence or stops well before the right margin (a title)."""
+    if BULLET.match(ln.text) or ACCOUNT.match(ln.text) or ACCOUNT.match(prev.text):
+        return True
+    if ln.page == prev.page and ln.top - prev.bottom > 0.6 * ln.size:
+        return True
+    if not re.match(r"[«\"(]?\s?[A-ZÀ-ÖØ-Þ0-9]", ln.text):
+        return False
+    return bool(re.search(r"[.:;!?»]$", prev.text)) or prev.x1 < right - 80
+
+
+def table(block):
+    """A Markdown table from rows of cells. Columns are the spans that cells
+    overlap (numbers are aligned right, text left); a cell that spans several
+    columns (a header) goes in the one it overlaps most."""
+    cols = []  # [x0, x1]
+    for c in sorted((c for r in block for c in r), key=lambda c: c.x1 - c.x0):
+        hit = [k for k in cols if c.x0 < k[1] + 2 and c.x1 > k[0] - 2]
+        if not hit:
+            cols.append([c.x0, c.x1])
+        elif len(hit) == 1:
+            hit[0][0], hit[0][1] = min(hit[0][0], c.x0), max(hit[0][1], c.x1)
+    cols.sort()
+
+    def overlap(c, k):
+        return min(c.x1, k[1]) - max(c.x0, k[0])
+
+    grid = []
+    for r in block:
+        cells = [""] * len(cols)
+        for c in r:
+            i = max(range(len(cols)), key=lambda i: overlap(c, cols[i]))
+            cells[i] = (cells[i] + " " + c.text).strip()
+        grid.append([c.replace("|", "\\|") for c in cells])
+    return "\n".join(["| " + " | ".join(grid[0]) + " |", "|" + "---|" * len(cols)] + ["| " + " | ".join(r) + " |" for r in grid[1:]])
+
+
+def blocks(lines, right):
+    """Markdown blocks (paragraphs and tables) from PDF lines. Rows of several
+    cells, two or more in a row (with any one-cell rows between them), make a
+    table; the other lines join into paragraphs."""
+    rs = rows(lines)
+    multi = [i for i, r in enumerate(rs) if len(r) > 1]
+    in_table = set()
+    i = 0
+    while i < len(multi):
+        j = i
+        # One-cell rows between two rows of cells, close below each other, stay in the table.
+        while j + 1 < len(multi) and multi[j + 1] - multi[j] <= 3 and rs[multi[j + 1]][0].page == rs[multi[j]][0].page:
+            j += 1
+        if j > i:
+            in_table |= set(range(multi[i], multi[j] + 1))
+        i = j + 1
+    out = []  # [(kind, value)]: ("p", [lines]) or ("t", [rows])
+    for k, r in enumerate(rs):
+        if k in in_table:
+            if out and out[-1][0] == "t" and k - 1 in in_table:
+                out[-1][1].append(r)
+            else:
+                out.append(("t", [r]))
+            continue
+        for ln in r:
+            if out and out[-1][0] == "p" and not new_paragraph(out[-1][1][-1], ln, right):
+                out[-1][1].append(ln)
+            else:
+                out.append(("p", [ln]))
+    res = []
+    for kind, v in out:
+        if kind == "t":
+            res.append(("t", table(v)))
+            continue
+        t = ""
+        for ln in v:
+            # A word cut by a hyphen at the end of a line goes on without a space.
+            t = t + ln.text if t.endswith("-") and not t.endswith(" -") else (t + " " + ln.text).strip()
+        res.append(("p", t))
+    return res
+
+
+def doctrine_text(lines, right):
     """Commentary: its titles ("IR 3 - ...", in bold in the PDF) in bold."""
-    blocks, run = [], []
-    for bold, t in lines + [(None, None)]:
-        if bold is not None and not bold:
-            run.append(t)
+    out, run = [], []
+    for ln in lines + [None]:
+        if ln is not None and not ln.bold:
+            run.append(ln)
             continue
         if run:
-            blocks.append(wrap(paragraphs(run)))
+            out.append(wrap(blocks(run, right)))
             run = []
-        if bold:
-            if blocks and blocks[-1].startswith("**") and not blocks[-1].endswith(":**"):
-                blocks[-1] = blocks[-1][:-2] + " " + t + "**"
+        if ln is not None:
+            if out and out[-1].startswith("**") and not out[-1].endswith(":**"):
+                out[-1] = out[-1][:-2] + " " + ln.text + "**"
             else:
-                blocks.append(f"**{t}**")
-    return "\n\n".join(blocks)
+                out.append(f"**{ln.text}**")
+    return "\n\n".join(out)
 
 
-def wrap(paras):
-    return "\n\n".join(textwrap.fill(p, 78, break_long_words=False, break_on_hyphens=False) for p in paras)
+def wrap(bs):
+    return "\n\n".join(v if kind == "t" else textwrap.fill(v, 78, break_long_words=False, break_on_hyphens=False) for kind, v in bs)
+
+
+def right_margin(lines):
+    """The right edge of full lines of text: the most common one."""
+    c = collections.Counter(round(ln.x1) for ln in lines if ln.cls == "N" and len(ln.text) > 40)
+    return c.most_common(1)[0][0] if c else 520
 
 
 def heading_folder(label):
@@ -299,13 +417,19 @@ def plan(srcs):
         return folders.setdefault(p, {"title": None, "dirs": set(), "articles": []})
 
     summary = []
+    altered = []
     order = [0]  # articles and folders follow the order of the documents
     for src in srcs:
-        arts = parse(read_lines(src["file"]), src, src["footer"], keep_doctrine=src.get("inline_doctrine", False))
+        lines = read_lines(src["file"])
+        right = right_margin(lines)
+        left_out = []
+        arts = parse(lines, src, src["footer"], keep_doctrine=src.get("inline_doctrine", False), left_out=left_out)
         doctrine = {}
         if src.get("doctrine"):
             dsrc = dict(src, first_page=1)
-            for d in parse(read_lines(src["doctrine"]), dsrc, src["doctrine_footer"], keep_doctrine=True):
+            dlines = read_lines(src["doctrine"])
+            dright = right_margin(dlines)
+            for d in parse(dlines, dsrc, src["doctrine_footer"], keep_doctrine=True):
                 doctrine.setdefault(d["num"], []).extend(d["doctrine"])
         root = os.path.join(NORMES, "anc", src["folder"])
         folder(os.path.join(NORMES, "anc"))["title"] = "Autorité des normes comptables"
@@ -317,14 +441,17 @@ def plan(srcs):
             # lists article numbers (PCG, page 94) is not: keep the longest.
             best = {}
             for a in arts:
-                if len(" ".join(a["text"])) > len(" ".join(best[a["num"]]["text"])) if a["num"] in best else True:
+                if sum(len(ln.text) for ln in a["text"]) > sum(len(ln.text) for ln in best[a["num"]]["text"]) if a["num"] in best else True:
                     best[a["num"]] = a
             arts = [a for a in arts if best[a["num"]] is a]
         for a in arts:
-            body = paragraphs(a["text"])
-            if not body or re.fullmatch(r"\(?abrogé\)?\.?", " ".join(body).strip(), re.I) or a["title"].lower().startswith("abrogé"):
+            body = blocks(a["text"], right)
+            if not body or re.fullmatch(r"\(?abrogé\)?\.?", " ".join(v for _, v in body).strip(), re.I) or a["title"].lower().startswith("abrogé"):
                 repealed += 1
                 continue
+            # The words of the article, in order, are those of its PDF lines.
+            if words(" ".join(v for _, v in body)) != words(" ".join(ln.text for ln in a["text"])):
+                altered.append(f"{src['folder']} article {a['num']}")
             d = root
             for h in a["headings"]:
                 child = os.path.join(d, heading_folder(h))
@@ -345,11 +472,11 @@ def plan(srcs):
             com = a["doctrine"] if src.get("inline_doctrine") else doctrine.get(a["num"], [])
             if com:
                 text += ["", "### Commentaires de l'ANC (doctrine, non réglementaire)", "",
-                         f"_Recueil des normes comptables, {src.get('doctrine') or src['file']}.pdf._", "", doctrine_text(com)]
+                         f"_Recueil des normes comptables, {src.get('doctrine') or src['file']}.pdf._", "", doctrine_text(com, right if src.get("inline_doctrine") else dright)]
             out[f] = "\n".join(text) + "\n"
             order[0] += 1
             folder(d)["articles"].append((order[0], a["num"], f))
-        summary.append((src, len(seen), repealed, sum(1 for a in arts if a["doctrine"]) if src.get("inline_doctrine") else sum(1 for _, n in seen if doctrine.get(n))))
+        summary.append((src, len(seen), repealed, sum(1 for a in arts if a["doctrine"]) if src.get("inline_doctrine") else sum(1 for _, n in seen if doctrine.get(n)), left_out))
 
     counts = {}
 
@@ -370,7 +497,7 @@ def plan(srcs):
         lines = [f"# {fo['title']}", "", f"{count(p)} article{'s' if count(p) > 1 else ''}. Written by `python3 -I scripts/normes.py sync`: do not edit."]
         if p == os.path.join(NORMES, "anc"):
             lines += ["", "Regulations of the Autorité des normes comptables, consolidated by the ANC.", "Their text is not in LEGI: the source is the ANC's own consolidated version."]
-        for src, n, rep, com in summary:
+        for src, n, rep, com, _ in summary:
             if p == os.path.join(NORMES, "anc", src["folder"]):
                 lines += ["", (f"Consolidated version in force on {src['in_force']}" if src['in_force'][:1].isdigit() else f"Text as published ({src['in_force']})") + f", from the ANC: [{src['file']}.pdf]({src['url']})."
                           + (f" Commentary (doctrine, not binding) from [{src['doctrine']}.pdf]({src['doctrine_url']})." if src.get("doctrine") else ""),
@@ -389,7 +516,11 @@ def plan(srcs):
     top = ["# Normes", "", "Standards that are not in the codes, laid out like them: one folder per", "heading, one file per article. Written by `python3 -I scripts/normes.py sync`: do not edit.", "",
            "- [Autorité des normes comptables](anc/README.md): accounting standards, " + f"{count(os.path.join(NORMES, 'anc'))} articles"]
     out[os.path.join(NORMES, "README.md")] = "\n".join(top) + "\n"
-    return out, summary
+    return out, summary, altered
+
+
+def words(t):
+    return re.findall(r"\w+", t.replace("\\|", " "))
 
 
 def existing():
@@ -400,7 +531,7 @@ def existing():
 
 
 def cmd_sync(args):
-    want, summary = plan(SOURCES)
+    want, summary, altered = plan(SOURCES)
     written = 0
     for p, c in want.items():
         if not os.path.exists(p) or open(p).read() != c:
@@ -413,18 +544,22 @@ def cmd_sync(args):
     for d, _, _ in sorted(os.walk(NORMES), key=lambda x: -len(x[0])):
         if not os.listdir(d):
             os.rmdir(d)
-    for src, n, rep, com in summary:
-        print(f"{src['folder']}: {n} articles, {rep} repealed left out, {com} with commentary")
+    for src, n, rep, com, left in summary:
+        print(f"{src['folder']}: {n} articles, {rep} repealed left out, {com} with commentary, {len(left)} lines outside any article")
+    for a in altered:
+        print("error: words of", a, "differ from its PDF lines")
     print(f"{written} files written, {len(removed)} removed")
 
 
 def cmd_check(args):
-    want, _ = plan(SOURCES)
+    want, _, altered = plan(SOURCES)
     stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c] + sorted(existing() - set(want))
     for p in stale[:20]:
         print("error:", os.path.relpath(p, ROOT), "is not what sync writes")
-    print(f"normes: {len(want)} files compared with the ANC texts")
-    sys.exit(1 if stale else 0)
+    for a in altered:
+        print("error: words of", a, "differ from its PDF lines")
+    print(f"normes: {len(want)} files compared with the ANC texts, the words of each article with its PDF lines")
+    sys.exit(1 if stale or altered else 0)
 
 
 def main():

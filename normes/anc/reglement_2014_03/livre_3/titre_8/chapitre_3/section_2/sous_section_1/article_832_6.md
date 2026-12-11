@@ -20,9 +20,26 @@ information nécessaire à une bonne compréhension.
 
 **Variation de la valeur du portefeuille de titres immobilisés de l’activité de portefeuille**
 
-Valeur du portefeuille Mouvements de l'exercice Valeur comptable nette Valeur
-estimative Montant à l’ouverture de l’exercice Acquisitions de l’exercice
-Cessions de l’exercice (en prix de vente) Reprises sur dépréciations des
-titres cédés Plus-values sur cessions de titres Variation de la dépréciation
-du portefeuille Autres mouvements comptables (à préciser) Montant à la clôture
-de l’exercice
+Valeur du portefeuille
+
+Mouvements de l'exercice
+
+Valeur comptable nette
+
+Valeur estimative
+
+Montant à l’ouverture de l’exercice
+
+Acquisitions de l’exercice
+
+Cessions de l’exercice (en prix de vente)
+
+Reprises sur dépréciations des titres cédés
+
+Plus-values sur cessions de titres
+
+Variation de la dépréciation du portefeuille
+
+Autres mouvements comptables (à préciser)
+
+Montant à la clôture de l’exercice

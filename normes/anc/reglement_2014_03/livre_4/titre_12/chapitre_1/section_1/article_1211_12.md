@@ -4,8 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
 
-12 : Résultat de l’exercice Le compte 12 « Résultat de l'exercice » enregistre
-pour solde les comptes de charges et les comptes de produits de l'exercice.
+12 : Résultat de l’exercice
+
+Le compte 12 « Résultat de l'exercice » enregistre pour solde les comptes de
+charges et les comptes de produits de l'exercice.
 
 Le solde créditeur du compte 12 représente un bénéfice, les produits étant
 supérieurs aux charges. Le solde débiteur du compte 12 représente une perte,

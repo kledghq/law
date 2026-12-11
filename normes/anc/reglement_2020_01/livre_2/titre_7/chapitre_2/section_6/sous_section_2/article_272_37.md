@@ -40,8 +40,9 @@ concernée.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Origine des participations conditionnelles A titre d’exemples, on peut
-citer :
+(IR3) Origine des participations conditionnelles
+
+A titre d’exemples, on peut citer :
 
 - les droits des bénéficiaires de contrats attachés au retraitement de la
 réserve de capitalisation ;

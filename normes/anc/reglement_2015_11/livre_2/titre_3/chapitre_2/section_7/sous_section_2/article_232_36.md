@@ -29,6 +29,7 @@ _Recueil des normes comptables, Assurance-Recueil-2025.pdf._
 
 IR3 - Provision pour risque d’exigibilité : modalité de comptabilisation
 étalement optionnel de la charge de dotation de la provision (rappel)
+
 L’article 343-6 du code des assurances prévoit que la charge constituée par la
 dotation à la provision pour risque d'exigibilité mentionnée à l'article R.
 343-5 du même code peut être étalée dans certaines conditions.

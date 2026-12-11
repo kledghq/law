@@ -4,9 +4,10 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 83
 
-assimilés (créances et dettes) Ventilation des créances et des dettes sur les
-établissements de crédit et assimilés entre créances et dettes à vue, créances
-et dettes à terme.
+assimilés (créances et dettes)
+
+Ventilation des créances et des dettes sur les établissements de crédit et
+assimilés entre créances et dettes à vue, créances et dettes à terme.
 
 Ventilation selon leur durée résiduelle des créances et dettes sur les
 établissements de crédit et assimilés ainsi que sur la clientèle (jusqu'à

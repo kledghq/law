@@ -23,15 +23,26 @@ modalités de mise à disposition de la version détaillée de l’état auprès
 public, est établie selon le modèle ci-dessous :
 
 ETAT SEPARE DES AVANTAGES ET DES RESSOURCES PROVENANT DE L’ETRANGER POUR
-L’EXERCICE N (VERSION SYNTHETIQUE)* Etat du contributeur Montant total des
-avantages et des ressources Etat X Etat Y Etat Z * La version détaillée de
-l’état séparé des avantages et des ressources provenant de l’étranger que
-[l’association / le fonds de dotation] doit établir en application de
-l’article [A compléter] est mise à la disposition du public :
+L’EXERCICE N
+
+(VERSION SYNTHETIQUE)*
+
+Etat du contributeur
+
+Montant total des avantages et des ressources
+
+Etat X
+
+Etat Y
+
+Etat Z
+
+* La version détaillée de l’état séparé des avantages et des ressources
+provenant de l’étranger que [l’association / le fonds de dotation] doit
+établir en application de l’article [A compléter] est mise à la disposition du
+public :
 
 - au siège [de l’association / du fonds de dotation], situé [A compléter]
-selon les modalités suivantes :
-
-[A compléter],
+selon les modalités suivantes : [A compléter],
 
 - [et sur le site internet de l’association / du fonds de dotation] ».

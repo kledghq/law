@@ -19,9 +19,11 @@ Ils peuvent prendre la forme :
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR2 – Champ d’application La SPPICAV peut prendre la forme d’une SA ou d’une
-SAS, conformément à l’article L214-62 du code monétaire et financier. Les
-règles spécifiques aux SPPICAV sont prévues aux articles L214-62 à L214-70 du
-code monétaire et financier.
+IR2 – Champ d’application
+
+La SPPICAV peut prendre la forme d’une SA ou d’une SAS, conformément à
+l’article L214-62 du code monétaire et financier. Les règles spécifiques aux
+SPPICAV sont prévues aux articles L214-62 à L214-70 du code monétaire et
+financier.
 
 Celles relatives aux FPI relèvent des articles L214-71 à L214-84 du même code.

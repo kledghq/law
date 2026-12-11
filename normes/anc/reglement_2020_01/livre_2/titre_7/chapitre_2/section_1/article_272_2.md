@@ -26,10 +26,11 @@ conditions d'utilisation du preneur.
 • La valeur actualisée des paiements minimaux est proche de la valeur vénale
 du bien loué à la date de conclusion du bail.
 
-272-3 Opérations de cession bail Lorsqu’un bien mobilier ou immobilier est
-cédé à un tiers avant d’être repris en location sous forme de crédit-bail ou
-de contrat assimilé, la cession est réputée ne pas avoir eu lieu et le cédant-
-preneur :
+272-3 Opérations de cession bail
+
+Lorsqu’un bien mobilier ou immobilier est cédé à un tiers avant d’être repris
+en location sous forme de crédit-bail ou de contrat assimilé, la cession est
+réputée ne pas avoir eu lieu et le cédant- preneur :
 
 • élimine le résultat de la cession figurant à son compte de résultat;
 
@@ -47,8 +48,9 @@ celle-ci est plus courte ;
 En cas de moins- value, l’immobilisation est dépréciée si sa valeur actuelle
 est inférieure à sa valeur nette comptable.
 
-Art. L. 313-7 du code monétaire et financier Les opérations de crédit-bail
-mentionnées par la présente sous-section sont :
+Art. L. 313-7 du code monétaire et financier
+
+Les opérations de crédit-bail mentionnées par la présente sous-section sont :
 
 1. Les opérations de location de biens d'équipement ou de matériel d'outillage
 achetés en vue de cette location par des entités qui en demeurent

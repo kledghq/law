@@ -4,46 +4,48 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 69
 
-ACTIF N N-1 PASSIF N N-1 Actifs incorporels Capitaux propres du groupe
+|  | ACTIF | N | N-1 |  | PASSIF | N | N-1 |
+|---|---|---|---|---|---|---|---|
+| Actifs incorporels |  |  |  | Capitaux propres du groupe |  |  |  |
+| - dont écarts d’acquisition positifs |  |  |  | - capital social ou fonds équivalents (9) |  |  |  |
+|  |  |  |  | - primes (9) |  |  |  |
+| Placements des entités d’assurance |  |  |  | - réserves et résultat consolidés (10) |  |  |  |
+| - terrains et constructions (1) |  |  |  | - autres (11) |  |  |  |
+| - placements dans les entités liées et dans |  |  |  |  |  |  |  |
+| les entités avec lesquelles existe un lien de |  |  |  | Intérêts minoritaires |  |  |  |
+| participation |  |  |  |  |  |  |  |
+| - autres placements (2) |  |  |  | Passifs subordonnés (12) |  |  |  |
+| Placements représentant les engagements en UC |  |  |  | Provisions techniques brutes |  |  |  |
+|  |  |  |  | - provisions techniques vie (13) |  |  |  |
+| Placements des entités du secteur bancaire |  |  |  | - provisions techniques non-vie (13) |  |  |  |
+| - placements dans les entités liées et dans |  |  |  |  |  |  |  |
+| les entités avec lesquelles existe un lien de |  |  |  | Provisions techniques en UC |  |  |  |
+| participation |  |  |  | Provisions pour risques et charges |  |  |  |
+| - autres placements (3) |  |  |  |  |  |  |  |
+| Placements des autres entités (4) |  |  |  | Dettes nées des opérations d’assurance ou |  |  |  |
+|  |  |  |  | de réassurance |  |  |  |
+| Titres mis en équivalence |  |  |  |  |  |  |  |
+| Part des cessionnaires et rétrocessionnaires |  |  |  | Dettes envers la clientèle des entités du |  |  |  |
+| dans les provisions techniques |  |  |  | secteur bancaire |  |  |  |
+| Créances nées des opérations d’assurance ou |  |  |  | Dettes représentées par des titres (12) (14) |  |  |  |
+| de réassurance (5) |  |  |  |  |  |  |  |
+| Créances sur la clientèle des entités du secteur |  |  |  | Dettes envers les entités du secteur |  |  |  |
+| bancaire |  |  |  | bancaire (12) |  |  |  |
+| Créances sur les entités du secteur bancaire (6) |  |  |  |  |  |  |  |
+| Autres créances (7) |  |  |  | Autres dettes (7) |  |  |  |
 
-- dont écarts d’acquisition positifs - capital social ou fonds équivalents (9)
-
-- primes (9) Placements des entités d’assurance - réserves et résultat
-consolidés (10)
-
-- terrains et constructions (1) - autres (11)
-
-- placements dans les entités liées et dans les entités avec lesquelles existe
-un lien de Intérêts minoritaires participation
-
-- autres placements (2) Passifs subordonnés (12) Placements représentant les
-engagements en UC Provisions techniques brutes
-
-- provisions techniques vie (13) Placements des entités du secteur bancaire -
-provisions techniques non-vie (13)
-
-- placements dans les entités liées et dans les entités avec lesquelles existe
-un lien de Provisions techniques en UC participation Provisions pour risques
-et charges
-
-- autres placements (3) Placements des autres entités (4) Dettes nées des
-opérations d’assurance ou de réassurance Titres mis en équivalence Part des
-cessionnaires et rétrocessionnaires Dettes envers la clientèle des entités du
-dans les provisions techniques secteur bancaire Créances nées des opérations
-d’assurance ou Dettes représentées par des titres (12) (14) de réassurance (5)
-Créances sur la clientèle des entités du secteur Dettes envers les entités du
-secteur bancaire bancaire (12) Créances sur les entités du secteur bancaire
-(6) Autres créances (7) Autres dettes (7) Autres actifs (4)
+Autres actifs (4)
 
 - Immobilisations corporelles
 
-- Autres (8) Compte de régularisation - actif Comptes de régularisation -
-passif
+- Autres (8)
 
-- Frais d’acquisition reportés - dont écarts d’acquisition négatifs
-
-- Autres Différences de conversion Différences de conversion Total de l’actif
-Total du passif
+| Compte de régularisation - actif | Comptes de régularisation - passif |
+|---|---|
+| - Frais d’acquisition reportés | - dont écarts d’acquisition négatifs |
+| - Autres |  |
+| Différences de conversion | Différences de conversion |
+| Total de l’actif | Total du passif |
 
 (1) ce poste comprend également les sociétés immobilières non cotées exclues
 du périmètre de consolidation en application de l’article 212-2 ;

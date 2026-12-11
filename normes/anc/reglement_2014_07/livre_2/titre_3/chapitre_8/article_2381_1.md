@@ -4,9 +4,10 @@ _Livre II : Opérations particulières ; Titre 3 : Comptabilisation des opérati
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 158
 
-- Règles d'affectation entre plusieurs catégories comptables Les titres d'une
-même société peuvent figurer simultanément dans les catégories comptables
-suivantes :
+- Règles d'affectation entre plusieurs catégories comptables
+
+Les titres d'une même société peuvent figurer simultanément dans les
+catégories comptables suivantes :
 
 - titres de transaction ;
 

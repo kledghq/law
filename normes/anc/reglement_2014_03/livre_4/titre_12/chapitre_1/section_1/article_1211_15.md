@@ -4,23 +4,20 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 155
 
-15 : Provisions Lors de la constitution d'une provision, le compte de
-provisions est crédité par le débit :
+15 : Provisions
+
+Lors de la constitution d'une provision, le compte de provisions est crédité
+par le débit :
 
 • du compte 681 « Dotations aux amortissements, aux dépréciations et aux
-provisions »
-
-lorsqu'elle concerne l'exploitation normale et courante de l’entité ;
+provisions » lorsqu'elle concerne l'exploitation normale et courante de
+l’entité ;
 
 • du compte 686 « Dotations aux amortissements, aux dépréciations et aux
-provisions »
-
-lorsqu'elle affecte la gestion financière de l'entité ;
+provisions » lorsqu'elle affecte la gestion financière de l'entité ;
 
 • du compte 687 « Dotations aux amortissements, aux dépréciations et aux
-provisions »
-
-lorsqu'elle se rapporte au résultat exceptionnel.
+provisions » lorsqu'elle se rapporte au résultat exceptionnel.
 
 Il est réajusté à la fin de chaque exercice par :
 

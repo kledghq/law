@@ -19,10 +19,12 @@ code du travail suivant une clé de répartition.
 Le compte 1823 « compte de liaison entre dispositifs » permet d’assurer le
 suivi des sommes dues entre les différentes sections.
 
-Article L. 6332-1-2 du code de travail Les opérateurs de compétences agréés
-pour gérer la contribution mentionnée au chapitre Ier du présent titre peuvent
-collecter des contributions supplémentaires ayant pour objet le développement
-de la formation professionnelle continue.
+Article L. 6332-1-2 du code de travail
+
+Les opérateurs de compétences agréés pour gérer la contribution mentionnée au
+chapitre Ier du présent titre peuvent collecter des contributions
+supplémentaires ayant pour objet le développement de la formation
+professionnelle continue.
 
 Ces contributions sont versées soit en application d'un accord professionnel
 national conclu entre les organisations représentatives d'employeurs et de
@@ -31,21 +33,24 @@ concernées, soit sur une base volontaire par l'entreprise.
 
 Elles font l'objet d'un suivi comptable distinct.
 
-Article L. 6332-11-1 du code du travail Un accord de branche peut prévoir que
-la part de la collecte non affectée au financement du compte personnel de
-formation des travailleurs indépendants et du conseil en évolution
-professionnelle est gérée au sein d'une section particulière d'un opérateur de
-compétences mentionné à l'article L. 6332-1-1. L'opérateur de compétences
-désigné est celui agréé pour recevoir les fonds mentionnés au c du 3° de
-l'article L. 6123-5 de la branche professionnelle concernée.
+Article L. 6332-11-1 du code du travail
+
+Un accord de branche peut prévoir que la part de la collecte non affectée au
+financement du compte personnel de formation des travailleurs indépendants et
+du conseil en évolution professionnelle est gérée au sein d'une section
+particulière d'un opérateur de compétences mentionné à l'article L. 6332-1-1.
+L'opérateur de compétences désigné est celui agréé pour recevoir les fonds
+mentionnés au c du 3° de l'article L. 6123-5 de la branche professionnelle
+concernée.
 
 Un décret détermine les modalités d'organisation et de fonctionnement de la
 section particulière mentionnée au premier alinéa du présent article.
 
-Article D6323-20-6 du code du travail Les commissions paritaires
-interprofessionnelles régionales gèrent au sein de deux sections financières
-distinctes les fonds reçus pour financer les projets de transition
-professionnelle en application du 5° de l'article L. 6123-5 :
+Article D6323-20-6 du code du travail
+
+Les commissions paritaires interprofessionnelles régionales gèrent au sein de
+deux sections financières distinctes les fonds reçus pour financer les projets
+de transition professionnelle en application du 5° de l'article L. 6123-5 :
 
 1° Une section financière relative aux fonds reçus au titre de l'article R.
 6123-25 ;

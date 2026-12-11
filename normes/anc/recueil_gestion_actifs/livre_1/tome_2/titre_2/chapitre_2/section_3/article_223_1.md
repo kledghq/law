@@ -13,8 +13,10 @@ une contrepartie en résultat en compte 683.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR4 - Exemples de provisions pour risques et charges Les provisions pour
-risques et charges peuvent notamment être constatées pour couvrir :
+IR4 - Exemples de provisions pour risques et charges
+
+Les provisions pour risques et charges peuvent notamment être constatées pour
+couvrir :
 
 • des litiges pour les travaux,
 

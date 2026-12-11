@@ -9,10 +9,8 @@ l’entreprise d’assurance établit des comptes annuels auxiliaires d’affect
 selon les dispositions du Livre IV du présent règlement.
 
 39 Cependant, pour les opérations relatives à la branche 26, conformément aux
-articles R.932-4-7 du code
-
-de la sécurité sociale et R.222-12 du code la mutualité, l’institution de
-prévoyance ou l’union d’institutions de prévoyance relevant du code la
-sécurité sociale ou la mutuelle ou l’union de mutuelles relevant du code de la
-mutualité peuvent n’établir en fin d’exercice qu’un compte spécial des
-résultats.
+articles R.932-4-7 du code de la sécurité sociale et R.222-12 du code la
+mutualité, l’institution de prévoyance ou l’union d’institutions de prévoyance
+relevant du code la sécurité sociale ou la mutuelle ou l’union de mutuelles
+relevant du code de la mutualité peuvent n’établir en fin d’exercice qu’un
+compte spécial des résultats.

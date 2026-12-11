@@ -12,14 +12,14 @@ ainsi que le montant des engagements nés ou contractés en matière de retraite
 
 Montant global des avances et crédits accordés pendant l'exercice,
 respectivement à l'ensemble des membres des organes d'administration5, de
-direction ou de surveillance ainsi 5 Cette prescription ne concerne pas les
-membres des organes des administrations d'établissements de crédit à statut
-coopératif ou mutualiste, lorsque la fonction d'administrateur est exercée
-bénévolement et lorsque les avances et crédits ont été accordés aux conditions
-générales et habituelles de l'établissement.
+direction ou de surveillance ainsi
 
-que le montant des engagements pris pour le compte de ces personnes au titre
-d'une garantie quelconque.
+5 Cette prescription ne concerne pas les membres des organes des
+administrations d'établissements de crédit à statut coopératif ou mutualiste,
+lorsque la fonction d'administrateur est exercée bénévolement et lorsque les
+avances et crédits ont été accordés aux conditions générales et habituelles de
+l'établissement. que le montant des engagements pris pour le compte de ces
+personnes au titre d'une garantie quelconque.
 
 En outre, concernant les membres de ces organes qui sont des personnes
 morales, l'indication des conditions consenties est fournie dès lors qu'il ne

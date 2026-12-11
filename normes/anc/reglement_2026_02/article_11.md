@@ -7,22 +7,27 @@ et assimilés à la section 4 du Chapitre 2 du Titre 2 du Livre I ainsi rédigé
 :
 
 « Sous-section 6 : Informations en annexe sur les crypto-actifs et assimilés
-Art 1224-60 « Les entreprises d’investissement fournissent en annexe de ses
-comptes annuels, les informations relatives aux :
 
-1. Jetons de monnaie électronique détenus Les détenteurs de jetons de monnaie
-électronique définis au point 7) du 1. de l’article 3 du règlement UE
-2023/1114 mentionnent :
+Art 1224-60
+
+« Les entreprises d’investissement fournissent en annexe de ses comptes
+annuels, les informations relatives aux :
+
+1. Jetons de monnaie électronique détenus
+
+Les détenteurs de jetons de monnaie électronique définis au point 7) du 1. de
+l’article 3 du règlement UE 2023/1114 mentionnent :
 
 • la valeur comptable, le nombre et la valeur de marché des jetons de monnaie
 électronique détenus figurant dans le poste Créances sur les établissements de
 crédit et assimilés, et le cas échéant, le montant de leur dépréciation.
 
-2. Crypto-actifs et assimilés émis Les émetteurs de crypto-actifs et assimilés
-hors jetons de monnaie électronique définis au point 7) du 1.
+2. Crypto-actifs et assimilés émis
 
-de l’article 3 du règlement UE 2023/1114 mentionnent les informations définies
-à l’article 838-15 du règlement ANC n° 2014-03.
+Les émetteurs de crypto-actifs et assimilés hors jetons de monnaie
+électronique définis au point 7) du 1. de l’article 3 du règlement UE
+2023/1114 mentionnent les informations définies à l’article 838-15 du
+règlement ANC n° 2014-03.
 
 3. Crypto-actifs et assimilés détenus
 

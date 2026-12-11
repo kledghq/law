@@ -30,22 +30,60 @@ en-cours.
 Pour renseigner les informations exigées au présent article, l’entité utilise
 les tableaux suivants.
 
-Stocks et en-cours Postes (a) Exercice N Exercice N-1 Matières premières et
-autres approvisionnements Encours de production Produits finis Marchandises
+Stocks et en-cours
+
+Postes (a)
+
+Exercice N
+
+Exercice N-1
+
+Matières premières et autres approvisionnements
+
+Encours de production
+
+Produits finis
+
+Marchandises
+
 Total
 
 (a) A adapter suivant les catégories appropriées à l’entité.
 
-Dépréciations des stocks et en-cours Postes (a) Exercice N Exercice N-1
-Méthode utilisée pour le calcul de la dépréciation Matières premières et
-autres approvisionnements Encours de production Produits finis Marchandises
+Dépréciations des stocks et en-cours
+
+Postes (a)
+
+Exercice N Exercice N-1
+
+Méthode utilisée pour le calcul de la dépréciation
+
+Matières premières et autres approvisionnements
+
+Encours de production
+
+Produits finis
+
+Marchandises
+
 Total
 
 (a) A adapter suivant les catégories appropriées à l’entité.
 
-Coûts d’emprunt incorporés dans le coût des stocks et en-cours Postes (a) (b)
+Coûts d’emprunt incorporés dans le coût des stocks et en-cours
+
+Postes (a) (b)
+
 Montant incorporé au cours de l’exercice Matières premières et autres
-approvisionnements Encours de production Produits finis Marchandises Total
+approvisionnements
+
+Encours de production
+
+Produits finis
+
+Marchandises
+
+Total
 
 (a) A adapter suivant les catégories appropriées à l’entité.
 

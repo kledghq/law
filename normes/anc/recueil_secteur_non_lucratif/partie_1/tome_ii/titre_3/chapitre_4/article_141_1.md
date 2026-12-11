@@ -9,55 +9,39 @@ organismes paritaires de la formation professionnelle est défini par les
 règlements n° 2014-03 modifié et n° 2018-06 de l’Autorité des normes
 comptables (ANC).
 
-Classe 1 Comptes de capitaux
+| Classe 1 |  |  |  | Comptes de capitaux |
+|---|---|---|---|---|
+| 18 |  |  |  | Comptes de liaison des établissements et sociétés en participation, et sections |
+|  | 182 |  |  | Compte de liaison entre sections |
+|  |  | 1821 |  | Compte de liaison immobilisations |
+|  |  | 1822 |  | Compte de liaison "section commune" |
+|  |  | 1823 |  | Compte de liaison "entre dispositifs" |
+| Classe 4 |  |  |  | Comptes de tiers |
+| 46 |  |  |  | Débiteurs divers et créditeurs divers |
+|  | 461 |  |  | France Compétences |
+|  | 468 |  |  | Divers - Charges à payer et produits à recevoir |
+|  |  | 4686 |  | Charges à payer |
+|  |  |  | 46861 | Charges à payer sur engagements de financement de formation |
+| Classe 6 |  |  |  | Comptes de charges |
+| 65 |  |  |  | Autres charges de gestion courante |
+|  | 656 |  |  | Charges de formation continue et d'apprentissage |
+| Classe 7 |  |  |  | Comptes de produits |
+| 73 |  |  |  | Concours publics |
+|  | 731 |  |  | Contributions de France Compétences au titre des collectes légales et conventionnelles |
+|  |  | 7311* |  | Contributions au titre de l'article R. 6123-25 du code du travail* |
+|  |  | 7312* |  | Contributions au titre de l'article L. 221-1-5 du code de la sécurité sociale* |
 
-18 Comptes de liaison des établissements et sociétés en participation, et
-sections
+7313*
 
-182 Compte de liaison entre sections
+Contributions spécifiques aux projets de reconversion professionnelle prévus
+au 4° du I de
 
-1821 Compte de liaison immobilisations
+l'article L. 4163-7 du code du travail *
 
-1822 Compte de liaison "section commune"
-
-1823 Compte de liaison "entre dispositifs"
-
-Classe 4 Comptes de tiers
-
-46 Débiteurs divers et créditeurs divers
-
-461 France Compétences
-
-468 Divers - Charges à payer et produits à recevoir
-
-4686 Charges à payer
-
-46861 Charges à payer sur engagements de financement de formation
-
-Classe 6 Comptes de charges
-
-65 Autres charges de gestion courante
-
-656 Charges de formation continue et d'apprentissage
-
-Classe 7 Comptes de produits
-
-73 Concours publics
-
-731 Contributions de France Compétences au titre des collectes légales et
-conventionnelles
-
-7311* Contributions au titre de l'article R. 6123-25 du code du travail* 7312*
-Contributions au titre de l'article L. 221-1-5 du code de la sécurité sociale*
-7313* Contributions spécifiques aux projets de reconversion professionnelle
-prévus au 4° du I de l'article L. 4163-7 du code du travail *
-
-732 Contributions de France Compétences au titre de la péréquation
-
-75 Autres produits de gestion courante
-
-755 Contributions financières
-
-7553 Contributions supplémentaires
+|  | 732 |  | Contributions de France Compétences au titre de la péréquation |
+|---|---|---|---|
+| 75 |  |  | Autres produits de gestion courante |
+|  | 755 |  | Contributions financières |
+|  |  | 7553 | Contributions supplémentaires |
 
 * Compte prévu exclusivement pour les CPIR

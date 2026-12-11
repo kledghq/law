@@ -15,9 +15,10 @@ laquelle la comptabilité est tenue.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Variabilité de la date de clôture La date de clôture de l’exercice
-comptable d’un OPC à capital variable, contrairement aux usages, est fixée
-dans le règlement de l’OPC, au choix :
+IR 3 - Variabilité de la date de clôture
+
+La date de clôture de l’exercice comptable d’un OPC à capital variable,
+contrairement aux usages, est fixée dans le règlement de l’OPC, au choix :
 
 - un jour précis d’un mois donné,
 

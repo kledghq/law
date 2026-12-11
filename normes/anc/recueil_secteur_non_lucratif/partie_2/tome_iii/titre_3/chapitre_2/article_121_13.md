@@ -6,7 +6,26 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Fonds reçus sous forme de subvention :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Participation des employeurs Fonds reçus sous forme de subvention Fonds
-échus et prescrits Transformation en subvention fonds reçus en prêts Fonds
-reçus sous forme de subvention Autres Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Participation des employeurs
+
+Fonds reçus sous forme de subvention
+
+Fonds échus et prescrits
+
+Transformation en subvention fonds reçus en prêts
+
+Fonds reçus sous forme de subvention
+
+Autres
+
+Total général

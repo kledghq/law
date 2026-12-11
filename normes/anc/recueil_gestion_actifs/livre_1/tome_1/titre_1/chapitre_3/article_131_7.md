@@ -17,27 +17,37 @@ ces distributions, quelle que soit sa date de souscription.
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR4 - Exemple sur les modalités de fonctionnement des comptes de
-régularisation Situation de l’OPC à capital variable avant souscription :
-actif net (AN) de 1 000 K€ correspondant à 10 000 parts de 100 € de valeur
-liquidative (VL) chacune.
+régularisation
+
+Situation de l’OPC à capital variable avant souscription : actif net (AN) de 1
+000 K€ correspondant à 10 000 parts de 100 € de valeur liquidative (VL)
+chacune.
 
 • La VL se décompose comme suit :
 
-Capitaux propres : 90€ Revenu net 5€ Plus ou moins-values réalisées (PV/MV) :
-5€
+Capitaux propres : 90€
+
+Revenu net 5€
+
+Plus ou moins-values réalisées (PV/MV) : 5€
 
 • Souscription de 100 parts à 100€ soit un montant de 10 000 €. L’écriture de
 souscription se décompose comme suit :
 
-Capital : émissions : 9 000€ Régularisation du revenu net 500 € Régularisation
-des PV/MV réalisées : 500 € Après souscription l’actif net reste égal à 1 010
-K€, correspondant à 10 100 parts de 100 € de VL, et la décomposition de la VL
-unitaire ne change pas.
+Capital : émissions : 9 000€
 
-IR 5 - Fonctionnement des comptes de régularisation Les comptes de
-régularisation sont ventilés et enregistrés en fonction de la nature des
-sommes distribuables et de l’exercice de provenance, afin que chaque porteur
-reçoive, le cas échéant, le même montant unitaire distribuable.
+Régularisation du revenu net 500 €
+
+Régularisation des PV/MV réalisées : 500 €
+
+Après souscription l’actif net reste égal à 1 010 K€, correspondant à 10 100
+parts de 100 € de VL, et la décomposition de la VL unitaire ne change pas.
+
+IR 5 - Fonctionnement des comptes de régularisation
+
+Les comptes de régularisation sont ventilés et enregistrés en fonction de la
+nature des sommes distribuables et de l’exercice de provenance, afin que
+chaque porteur reçoive, le cas échéant, le même montant unitaire distribuable.
 
 - les comptes de régularisation de revenus nets de l’exercice, des plus ou
 moins-values réalisées nettes et plus et moins-values latentes nettes de

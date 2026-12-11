@@ -1,12 +1,14 @@
 ## Gestion d'actifs, article 211-10 : Valeur actuelle des actifs et passifs éligibles non cotés sur un marché
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 1 : Comptabilisation et évaluation des actifs et passifs éligibles ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 1 : Comptabilisation et évaluation des actifs et passifs éligibles ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 16
 
-réglementé Postérieurement à leur date d’entrée dans le patrimoine, la valeur
-actuelle des actifs et passifs éligibles qui ne sont pas négociés sur un
-marché réglementé ou assimilé, est déterminée à partir de références externes,
+réglementé
+
+Postérieurement à leur date d’entrée dans le patrimoine, la valeur actuelle
+des actifs et passifs éligibles qui ne sont pas négociés sur un marché
+réglementé ou assimilé, est déterminée à partir de références externes,
 particulièrement en cas de transactions significatives récentes avec un tiers
 indépendant, ou de transactions récentes comme l’émission d’actifs ou passifs
 éligibles ayant des caractéristiques similaires (secteur d’activité,
@@ -29,6 +31,7 @@ de détailler et justifier le recours aux modèles de valorisation retenus.
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR3 - Détermination d’une valeur actuelle à partir d’un modèle de valorisation
+
 Lorsque la valeur de marché d’un actif ou d’un passif est déterminée à partir
 d’un modèle, pour chaque famille de produit concernée, la documentation de ce
 modèle prévoit la réévaluation des paramètres au regard des conditions

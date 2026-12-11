@@ -8,13 +8,44 @@ Le parti mentionne dans l’annexe un état des dettes à moins d’un an, à pl
 d’un an et moins de cinq ans et à plus de cinq ans sous la forme d’un tableau
 selon le modèle ci-dessous :
 
-Dettes Montant brut Echéance à moins d’un an Echéances à plus d’un an et moins
-de 5 ans Echéances à plus de cinq ans Emprunts et dettes auprès
-d’établissements de crédit Dettes Montant brut Echéance à moins d’un an
-Echéances à plus d’un an et moins de 5 ans Echéances à plus de cinq ans
-Emprunts et dettes auprès de personnes physiques à taux préférentiel Autres
-emprunts et dettes auprès de personnes physiques Emprunts et dettes auprès de
-partis ou groupements politiques Dettes fournisseurs et comptes rattachés
-Dettes fiscales et sociales Dettes envers les candidats Dettes envers les
-organisations territoriales ou spécialisées Autres dettes Produits constatés
-d’avance TOTAL
+Dettes
+
+Montant brut
+
+Echéance à moins d’un an
+
+Echéances à plus d’un an et moins de 5 ans
+
+Echéances à plus de cinq ans
+
+Emprunts et dettes auprès d’établissements de crédit
+
+Dettes
+
+Montant brut
+
+Echéance à moins d’un an
+
+Echéances à plus d’un an et moins de 5 ans
+
+Echéances à plus de cinq ans
+
+Emprunts et dettes auprès de personnes physiques à taux préférentiel
+
+Autres emprunts et dettes auprès de personnes physiques
+
+Emprunts et dettes auprès de partis ou groupements politiques
+
+Dettes fournisseurs et comptes rattachés
+
+Dettes fiscales et sociales
+
+Dettes envers les candidats
+
+Dettes envers les organisations territoriales ou spécialisées
+
+Autres dettes
+
+Produits constatés d’avance
+
+TOTAL

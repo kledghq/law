@@ -6,12 +6,38 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Dettes envers la clientèle :
 
-Dettes envers la clientèle Activité PEEC Activité de caution Activité PEAEC
+Dettes envers la clientèle
+
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
 Activité PSEEC Total N Total N-1 Dettes envers l'Etat, collectivités locales
-ou agences de l'Etat (1) Dettes envers les personnes physiques (1) Dettes
-envers les personnes morales (1) Dont subvention Groupe Dont subvention
-Hors-Groupe Sous-total A Collecte sous forme de prêts en cours Collecte échue
-sous forme de prêts Sous-total B Total Général
+ou agences de l'Etat (1)
+
+Dettes envers les personnes physiques (1)
+
+Dettes envers les personnes morales (1)
+
+Dont subvention Groupe
+
+Dont subvention Hors-Groupe
+
+Sous-total A
+
+Collecte sous forme de prêts en cours
+
+Collecte échue sous forme de prêts
+
+Sous-total B
+
+Total Général
 
 (1) Les postes « Dettes envers l'Etat, collectivités locales ou agences de
 l'Etat », « Dettes envers les personnes physiques », « Dettes envers les

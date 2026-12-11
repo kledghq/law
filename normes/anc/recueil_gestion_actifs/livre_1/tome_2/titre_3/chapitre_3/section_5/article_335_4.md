@@ -7,12 +7,25 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les emprunts auprès des établissements de crédit et les autres emprunts et
 dettes financières sont présentés par nature d’actifs de la manière suivante :
 
-Détail des emprunts Exercice N Exercice N-1 Emprunts auprès des établissements
-de crédit Emprunts auprès des établissements de crédit à caractère immobilier
-Emprunts auprès des établissements de crédit non immobiliers Autres emprunts
-et dettes financières Autres emprunts et dettes financières à caractère
-immobilier Autres emprunts et dettes financières non immobiliers Total Pour
-les emprunts à taux fixe, les informations complémentaires suivantes sont
+Détail des emprunts
+
+Exercice N
+
+Exercice N-1 Emprunts auprès des établissements de crédit
+
+Emprunts auprès des établissements de crédit à caractère immobilier
+
+Emprunts auprès des établissements de crédit non immobiliers
+
+Autres emprunts et dettes financières
+
+Autres emprunts et dettes financières à caractère immobilier
+
+Autres emprunts et dettes financières non immobiliers
+
+Total
+
+Pour les emprunts à taux fixe, les informations complémentaires suivantes sont
 présentées :
 
 • les caractéristiques des emprunts (taux, échéance…) ;

@@ -11,9 +11,24 @@ et à plus de cinq ans.
 
 Pour l’application du présent article, l’entité utilise le tableau suivant.
 
-État des échéances des dettes à la clôture de l’exercice Dettes (a) Montant
-brut Échéance à un an au plus Échéance à plus d’un an et cinq ans au plus
-Échéance à plus de cinq ans Emprunts et dettes assimilées Fournisseurs et
-comptes rattachés Autres dettes Produits constatés d’avance Total
+État des échéances des dettes à la clôture de l’exercice
+
+Dettes (a)
+
+Montant brut
+
+Échéance à un an au plus
+
+Échéance à plus d’un an et cinq ans au plus
+
+Échéance à plus de cinq ans Emprunts et dettes assimilées
+
+Fournisseurs et comptes rattachés
+
+Autres dettes
+
+Produits constatés d’avance
+
+Total
 
 (a) A développer si nécessaire.

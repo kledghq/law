@@ -23,12 +23,15 @@ l’article 431-5 du présent titre.
 
 Loi n° 91-772 du 7 août 1991 relative au congé de représentation en faveur des
 associations et des mutuelles et au contrôle des comptes des organismes
-faisant appel à la générosité publique Article 3 Les organismes qui, afin de
-soutenir une cause scientifique, sociale, familiale, humanitaire,
-philanthropique, éducative, sportive, culturelle ou concourant à la défense de
-l'environnement, souhaitent faire appel à la générosité du public sont tenus
-d'en faire la déclaration auprès du représentant de l'Etat dans le département
-:
+faisant appel à la générosité publique
+
+Article 3
+
+Les organismes qui, afin de soutenir une cause scientifique, sociale,
+familiale, humanitaire, philanthropique, éducative, sportive, culturelle ou
+concourant à la défense de l'environnement, souhaitent faire appel à la
+générosité du public sont tenus d'en faire la déclaration auprès du
+représentant de l'Etat dans le département :
 
 1° Préalablement à l'appel, lorsque le montant des ressources collectées par
 ce biais au cours de l'un des deux exercices précédents excède un seuil fixé
@@ -43,8 +46,10 @@ du public.
 Les organismes effectuant plusieurs appels au cours de la même année civile
 peuvent procéder à une déclaration annuelle.
 
-Article 4 Tout organisme ayant fait appel à la générosité du public au sens de
-la présente loi établit un compte d'emploi annuel des ressources collectées
+Article 4
+
+Tout organisme ayant fait appel à la générosité du public au sens de la
+présente loi établit un compte d'emploi annuel des ressources collectées
 auprès du public, qui précise notamment l'affectation des ressources
 collectées par type de dépenses, lorsque le montant des ressources collectées,
 constatés à la clôture de l'exercice, excède un seuil fixé par décret.
@@ -73,8 +78,11 @@ Lorsque les comptes de ces organismes sont légalement soumis au contrôle d'un
 commissaire aux comptes, celui-ci contrôle également la publication sincère de
 ces comptes dans le cadre de ses vérifications spécifiques.
 
-Loi n° 2008-776 du 4 août 2008 de modernisation de l’économie §2 du VI de
-l’article 140 Le fonds de dotation alimenté par des dons issus de la
-générosité du public établit chaque année des comptes qui comprennent un
-bilan, un compte de résultat et une annexe. L'annexe comporte le compte
-d'emploi annuel des ressources collectées auprès du public.
+Loi n° 2008-776 du 4 août 2008 de modernisation de l’économie
+
+§2 du VI de l’article 140
+
+Le fonds de dotation alimenté par des dons issus de la générosité du public
+établit chaque année des comptes qui comprennent un bilan, un compte de
+résultat et une annexe. L'annexe comporte le compte d'emploi annuel des
+ressources collectées auprès du public.

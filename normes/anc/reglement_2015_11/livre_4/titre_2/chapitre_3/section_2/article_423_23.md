@@ -40,8 +40,22 @@ l'ensemble de ces opérations, présenté selon le modèle ci-après.
 
 Évolution au cours des trois derniers exercices des règlements de sinistres
 effectués depuis l’exercice de survenance et de la provision pour sinistres à
-régler ANNÉE D’INVENTAIRE EXERCICE DE SURVENANCE N-4 N-3 N-2 N-1 (2) N (3)
-Inventaire X (1) Règlements Provisions Total sinistres Primes acquises
+régler
+
+| ANNÉE D’INVENTAIRE |  |  |  | EXERCICE DE SURVENANCE |  |
+|---|---|---|---|---|---|
+|  | N-4 | N-3 | N-2 | N-1 (2) | N (3) |
+
+Inventaire X (1)
+
+Règlements
+
+Provisions
+
+Total sinistres
+
+Primes acquises
+
 Pourcentage sinistres/primes acquises
 
 (1) Tableau à établir pour X = n-2, X = n-1, X = n

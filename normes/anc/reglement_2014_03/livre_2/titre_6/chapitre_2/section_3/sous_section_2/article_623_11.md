@@ -9,9 +9,7 @@ terme de la fiducie, et sur les résultats de la fiducie, le bénéficiaire
 substitue à la valeur de ses droits dans la fiducie, à la clôture de chaque
 exercice, le montant correspondant à la valeur d’entrée des apports initiaux,
 augmentée des bénéfices non distribués ou diminuée des pertes de la fiducie, y
-compris ceux du dernier exercice ( i.e.
-
-avant affectation).
+compris ceux du dernier exercice ( i.e. avant affectation).
 
 Cette variation de droits représentatifs des actifs remis en fiducie est
 comptabilisée en contrepartie d’une charge au compte « 6612 - Charges de la

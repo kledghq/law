@@ -25,6 +25,7 @@ d’origine.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Précision sur les engagements reçus et donnés Ces engagements ne
-concernent pas ceux relatifs aux contrats financiers présentés au sein des
-tableaux d’exposition.
+IR 3 - Précision sur les engagements reçus et donnés
+
+Ces engagements ne concernent pas ceux relatifs aux contrats financiers
+présentés au sein des tableaux d’exposition.

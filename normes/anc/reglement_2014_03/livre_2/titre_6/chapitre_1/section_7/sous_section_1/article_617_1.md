@@ -27,6 +27,7 @@ s’applique également à la comptabilisation de ces gisements connexes.
 
 Il s’applique aux entités désignées qui établissent des comptes selon les
 dispositions du règlement n° 2014-03 (comptes individuels) et du règlement ANC
-n° 2020-01 (comptes consolidés), Compte tenu des modes d’exploitation
-autorisés par le code minier nouveau, les exploitants concessionnaires ne sont
-pas visés par le présent règlement.
+n° 2020-01 (comptes consolidés),
+
+Compte tenu des modes d’exploitation autorisés par le code minier nouveau, les
+exploitants concessionnaires ne sont pas visés par le présent règlement.

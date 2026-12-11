@@ -12,10 +12,31 @@ l’exercice dans le cadre de l’exercice de ses missions.
 
 Ces informations sont présentées sous la forme du tableau suivant :
 
-Nom de l’entité Secteur d’activité Entité liée Détention capitalistique Flux
-de l’exercice Convention écrite Entité incluse dans le périmètre de
-consolidation Observations / Informations sur la nature des transactions Oui/
-non Oui/ non Existence d’une convention Oui/ non Durée Oui/ non
+Nom de l’entité
+
+Secteur d’activité
+
+Entité liée
+
+Détention capitalistique Flux de l’exercice
+
+Convention écrite
+
+Entité incluse dans le périmètre de consolidation
+
+Observations / Informations sur la nature des transactions
+
+Oui/ non
+
+Oui/ non
+
+Existence d’une convention
+
+Oui/ non
+
+Durée
+
+Oui/ non
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

@@ -4,9 +4,11 @@ _Livre II : Opérations particulières ; Titre 6 : Épargne règlementée ; Chap
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 197
 
-clientèle La spécificité des plans d'épargne-logement réside dans les
-engagements décrits à l’article 2623-1 qui se traduisent par une incertitude
-sur l'encours futur. Comme la rémunération de l'encours d'épargne des plans
+clientèle
+
+La spécificité des plans d'épargne-logement réside dans les engagements
+décrits à l’article 2623-1 qui se traduisent par une incertitude sur l'encours
+futur. Comme la rémunération de l'encours d'épargne des plans
 d'épargne-logement est fixée dès l'origine du contrat, l'encours incertain
 génère un risque. Cette fraction de l'encours est dite "encours d'épargne en
 risque".

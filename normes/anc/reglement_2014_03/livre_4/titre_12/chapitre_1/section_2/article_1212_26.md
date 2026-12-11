@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 160
 
-26 : Participations et créances rattachées à des participations Le compte 261
-« Titres de participation » est débité de la valeur d'apport ou du coût
-d'acquisition, par le crédit, suivant le cas :
+26 : Participations et créances rattachées à des participations
+
+Le compte 261 « Titres de participation » est débité de la valeur d'apport ou
+du coût d'acquisition, par le crédit, suivant le cas :
 
 • du compte 101 « Capital » ou du compte 456 « Associés - Opérations sur le
 capital » ;

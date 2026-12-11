@@ -4,9 +4,11 @@ _Livre II : Opérations particulières ; Titre 6 : Épargne règlementée ; Chap
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 195
 
-Principe général Les comptes et plans d'épargne-logement comportent
-différentes composantes qui génèrent des droits et des engagements pour leurs
-titulaires, et, symétriquement, pour les établissements de crédit.
+Principe général
+
+Les comptes et plans d'épargne-logement comportent différentes composantes qui
+génèrent des droits et des engagements pour leurs titulaires, et,
+symétriquement, pour les établissements de crédit.
 
 Pour les établissements de crédit, ces engagements génèrent des conséquences
 de deux natures :

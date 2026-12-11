@@ -11,8 +11,10 @@ principal dans lequel opère l’entité.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Monnaie de fonctionnement Pour déterminer sa monnaie de fonctionnement,
-une entité étrangère considère son degré d’autonomie :
+(IR3) Monnaie de fonctionnement
+
+Pour déterminer sa monnaie de fonctionnement, une entité étrangère considère
+son degré d’autonomie :
 
 - Lorsqu’elle est autonome, sa monnaie de fonctionnement correspond à sa
 monnaie locale ;
@@ -20,9 +22,10 @@ monnaie locale ;
 - Lorsqu’elle n’est pas autonome, sa monnaie de fonctionnement correspond à
 celle de l’entité dont elle dépend.
 
-(IR3) Entité non autonome Une entité est considérée comme non autonome lorsque
-son exploitation fait partie intégrante des activités d’une autre entité. Il
-en est ainsi :
+(IR3) Entité non autonome
+
+Une entité est considérée comme non autonome lorsque son exploitation fait
+partie intégrante des activités d’une autre entité. Il en est ainsi :
 
 - Lorsque la monnaie nationale de l’entité consolidante est prépondérante sur
 le plan des opérations ou du financement de l’entité étrangère ;

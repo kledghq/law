@@ -4,14 +4,19 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 74
 
-Poste 4 : Engagements de financement Ce poste recense notamment les accords de
-refinancement et les engagements divers reçus d’établissements de crédit et
-assimilés.
+Poste 4 : Engagements de financement
 
-Poste 5 : Engagements de garantie Ce poste recense notamment les cautions,
-avals et autres garanties reçus d’établissements de crédit et assimilés.
+Ce poste recense notamment les accords de refinancement et les engagements
+divers reçus d’établissements de crédit et assimilés.
 
-Poste 6 : Engagements sur titres Ce poste comprend :
+Poste 5 : Engagements de garantie
+
+Ce poste recense notamment les cautions, avals et autres garanties reçus
+d’établissements de crédit et assimilés.
+
+Poste 6 : Engagements sur titres
+
+Ce poste comprend :
 
 - les titres vendus avec faculté de rachat ou de reprise, correspondant au
 prix convenu pour le rachat ou la reprise (en cas d’exercice de cette

@@ -1,6 +1,6 @@
 ## Secteur non lucratif, article 111-1
 
-_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome II : Règlements applicables à des activités ou des entités du secteur non lucratif, avec renvois au règlement ANC n° 2018-06 ; Titre I : Activités sociales et médico-sociales gérées par des personnes ; Chapitre 1 : Champ d’application_
+_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome II : Règlements applicables à des activités ou des entités du secteur non lucratif, avec renvois au règlement ANC n° 2018-06 ; Titre I : Activités sociales et médico-sociales gérées par des personnes morales de droit privé non commerçantes à but non lucratif (Règl. ANC n° 2019-04) ; Chapitre 1 : Champ d’application_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 97
 
@@ -15,9 +15,7 @@ prescriptions réglementaires du chapitre IV du titre 1er du livre III du même
 code.
 
 Un établissement et service social et médico-social est dénommé ci-après «
-établissement » ou « ESSMS »
-
-dans le présent règlement.
+établissement » ou « ESSMS » dans le présent règlement.
 
 Les personnes morales de droit privé à but non lucratif gestionnaires d’un ou
 plusieurs de ces établissements sont dénommées ci-après « entités

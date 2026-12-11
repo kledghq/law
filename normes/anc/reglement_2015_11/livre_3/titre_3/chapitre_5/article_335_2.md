@@ -4,7 +4,8 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 109
 
-COMPTE 51 : ACTIFS CORPORELS D’EXPLOITATION Le compte 510 « Dépôts et
-cautionnements »inclut les dépôts auprès des fournisseurs et notamment, pour
-les entreprises d'assistance, les avances aux transporteurs visées à l'article
-R.332-7-1 du code des assurances.
+COMPTE 51 : ACTIFS CORPORELS D’EXPLOITATION
+
+Le compte 510 « Dépôts et cautionnements »inclut les dépôts auprès des
+fournisseurs et notamment, pour les entreprises d'assistance, les avances aux
+transporteurs visées à l'article R.332-7-1 du code des assurances.

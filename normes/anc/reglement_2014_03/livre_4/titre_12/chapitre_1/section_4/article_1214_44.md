@@ -4,16 +4,15 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 167
 
-44 : État et autres collectivités publiques Les opérations à inscrire au
-compte 44 « État et autres collectivités publiques » sont celles qui sont
-faites avec l'État, les collectivités publiques et les organismes
-internationaux à caractère officiel, considérés en tant que puissance
-publique, à l'exception par conséquent des ventes et des achats qui
-s'inscrivent au compte 40 « Fournisseurs et comptes rattachés » et 41 «
-Clients et comptes rattachés »
+44 : État et autres collectivités publiques
 
-au même titre que les opérations faites avec les autres fournisseurs et les
-autres clients.
+Les opérations à inscrire au compte 44 « État et autres collectivités
+publiques » sont celles qui sont faites avec l'État, les collectivités
+publiques et les organismes internationaux à caractère officiel, considérés en
+tant que puissance publique, à l'exception par conséquent des ventes et des
+achats qui s'inscrivent au compte 40 « Fournisseurs et comptes rattachés » et
+41 « Clients et comptes rattachés » au même titre que les opérations faites
+avec les autres fournisseurs et les autres clients.
 
 En fin d'exercice, lorsque des subventions et aides accordées à l'entité n'ont
 pas encore été perçues, le compte 441 « État - Subventions et aides à recevoir

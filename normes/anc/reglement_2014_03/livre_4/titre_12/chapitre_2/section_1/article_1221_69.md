@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
 
-69 : Participation des salariés - impôts sur les bénéfices et assimilés Le
-compte 691 « Participation des salariés aux résultats » fonctionne de la façon
-suivante.
+69 : Participation des salariés - impôts sur les bénéfices et assimilés
+
+Le compte 691 « Participation des salariés aux résultats » fonctionne de la
+façon suivante.
 
 À la clôture de l'exercice au titre duquel les droits des salariés sont nés,
 la participation est inscrite au crédit du compte 4284 « Dettes provisionnées

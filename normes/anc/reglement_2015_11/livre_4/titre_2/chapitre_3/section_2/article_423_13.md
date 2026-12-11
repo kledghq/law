@@ -120,12 +120,14 @@ que les placements, les instruments financiers à terme et la part des
 réassureurs dans les provisions techniques)
 
 III. Valeurs appartenant à des institutions de prévoyance (à raison d'une
-ligne par institution de prévoyance) Dans l'état récapitulatif, les
-instruments financiers à terme liés à des placements sont rattachés aux
-placements concernés par la stratégie. Lorsqu'une stratégie concerne plusieurs
-natures de placements, les instruments financiers à terme de la stratégie, qui
-n'auront pas été rattachés aux placements de même nature, seront mentionnés à
-la rubrique 11 " Autres instruments financiers à terme ".
+ligne par institution de prévoyance)
+
+Dans l'état récapitulatif, les instruments financiers à terme liés à des
+placements sont rattachés aux placements concernés par la stratégie.
+Lorsqu'une stratégie concerne plusieurs natures de placements, les instruments
+financiers à terme de la stratégie, qui n'auront pas été rattachés aux
+placements de même nature, seront mentionnés à la rubrique 11 " Autres
+instruments financiers à terme ".
 
 A la suite du tableau de synthèse sont fournies les informations suivantes :
 

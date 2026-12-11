@@ -15,11 +15,13 @@ résultat de cession, lors de la cession de l’actif.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR1 - Commentaires contextuels Conformément à l’article L214-34 du code
-monétaire et financier, les OPCI peuvent à titre accessoire acquérir,
-directement ou indirectement, des meubles meublants, des biens d’équipement ou
-des biens meubles affectés à l’actif immobilier et nécessaires au bon
-fonctionnement et à l’usage des actifs immobiliers.
+IR1 - Commentaires contextuels
+
+Conformément à l’article L214-34 du code monétaire et financier, les OPCI
+peuvent à titre accessoire acquérir, directement ou indirectement, des meubles
+meublants, des biens d’équipement ou des biens meubles affectés à l’actif
+immobilier et nécessaires au bon fonctionnement et à l’usage des actifs
+immobiliers.
 
 Sur le plan juridique, ces biens mobiliers sont donc considérés comme des
 biens accessoires à l’actif immobilier.

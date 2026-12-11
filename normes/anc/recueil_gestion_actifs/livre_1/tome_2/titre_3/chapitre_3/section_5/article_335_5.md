@@ -7,9 +7,20 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les montants des emprunts auprès des établissements de crédit à la clôture
 sont présentés selon leur durée restant à courir, sous la forme suivante :
 
-Ventilation par maturité résiduelle Jusqu’à 1 an [1 - 5 ans] > 5 ans Total
-Emprunts à taux fixe Emprunts amortissables Emprunts « in fine »
+Ventilation par maturité résiduelle
 
-Emprunts à taux variable Emprunts amortissables Emprunts « in fine »
+Jusqu’à 1 an [1 - 5 ans] > 5 ans
+
+Total Emprunts à taux fixe
+
+Emprunts amortissables
+
+Emprunts « in fine »
+
+Emprunts à taux variable
+
+Emprunts amortissables
+
+Emprunts « in fine »
 
 Total

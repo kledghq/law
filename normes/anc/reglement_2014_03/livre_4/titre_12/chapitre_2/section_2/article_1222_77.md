@@ -4,8 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 181
 
-77 : Produits exceptionnels Les produits exceptionnels sont inscrits au crédit
-d’une subdivision du compte 778 « Autres produits exceptionnels ».
+77 : Produits exceptionnels
+
+Les produits exceptionnels sont inscrits au crédit d’une subdivision du compte
+778 « Autres produits exceptionnels ».
 
 Si l’entité n’est pas en mesure de distinguer au moment même où elle passe les
 écritures que les produits se rapportent au résultat exceptionnel,

@@ -7,8 +7,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de 
 Les opérations relatives au bilan sont réparties en cinq classes de comptes
 qualifiées de comptes de bilan et organisés ainsi qu'il suit.
 
-a. Classe 1 : Comptes de capitaux Capitaux propres, autres fonds propres,
-emprunts et dettes assimilées Les comptes de la classe 1 regroupent :
+a. Classe 1 : Comptes de capitaux
+
+Capitaux propres, autres fonds propres, emprunts et dettes assimilées
+
+Les comptes de la classe 1 regroupent :
 
 • les capitaux propres qui correspondent à la somme algébrique :
 
@@ -19,9 +22,7 @@ emprunts et dettes assimilées Les comptes de la classe 1 regroupent :
 - des écarts d'équivalence,
 
 - des bénéfices autres que ceux pour lesquels une décision de distribution est
-intervenue :
-
-réserves, report à nouveau créditeur, bénéfice de l'exercice,
+intervenue : réserves, report à nouveau créditeur, bénéfice de l'exercice,
 
 - des pertes : report à nouveau débiteur, perte de l'exercice,
 
@@ -47,13 +48,15 @@ avances conditionnées et les droits du concédant.
 
 • les comptes de liaison des établissements et sociétés en participation.
 
-b. Classe 2 : Comptes d'immobilisations Les comptes de la classe 2 regroupent
-les immobilisations incorporelles et les frais d’établissement, les
-immobilisations corporelles, les immobilisations financières, les
-amortissements et dépréciations relatifs aux immobilisations.
+b. Classe 2 : Comptes d'immobilisations
 
-c. Classe 3 : Comptes de stocks et en-cours Pour les stocks et les en-cours,
-existent deux critères de classement :
+Les comptes de la classe 2 regroupent les immobilisations incorporelles et les
+frais d’établissement, les immobilisations corporelles, les immobilisations
+financières, les amortissements et dépréciations relatifs aux immobilisations.
+
+c. Classe 3 : Comptes de stocks et en-cours
+
+Pour les stocks et les en-cours, existent deux critères de classement :
 
 • la nature physique du bien ou la nature du service ;
 
@@ -67,7 +70,9 @@ nature physique.
 Elle établit la nomenclature de biens et services qui correspond le mieux à
 ses besoins internes de gestion.
 
-d. Classe 4 : Comptes de tiers Les comptes de la classe 4 enregistrent :
+d. Classe 4 : Comptes de tiers
+
+Les comptes de la classe 4 enregistrent :
 
 • les créances et les dettes liées à des opérations non exclusivement
 financières faites en général à court terme,
@@ -85,7 +90,9 @@ produits comptabilisés dans l'exercice mais se rapportant directement à
 l'exercice ou aux exercices suivants, d'autre part les frais d’émission des
 emprunts pouvant être répartis sur plusieurs exercices ultérieurs.
 
-e. Classe 5 : Comptes financiers Les comptes de la classe 5 enregistrent :
+e. Classe 5 : Comptes financiers
+
+Les comptes de la classe 5 enregistrent :
 
 • les mouvements de valeurs en espèces, chèques, coupons,
 

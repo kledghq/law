@@ -7,9 +7,20 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre II : Nomencl
 Le résumé du plan de comptes qui présente pour chaque classe la liste des
 comptes à deux chiffres constitue le cadre comptable.
 
-COMPTES DE BILAN Classe 1 Classe 2 Classe 3 Classe 4 Classe 5 Capitaux ou
-fonds permanents et emprunts Placements Provisions techniques Comptes de tiers
-et de régularisation Autres actifs
+COMPTES DE BILAN
+
+| Classe 1 |  | Classe 2 | Classe 3 | Classe 4 | Classe 5 |
+|---|---|---|---|---|---|
+| Capitaux ou fonds |  |  |  |  |  |
+| permanents | et |  |  |  |  |
+| emprunts |  |  |  |  |  |
+|  |  | Placements | Provisions |  |  |
+
+techniques
+
+Comptes de tiers et de régularisation
+
+Autres actifs
 
 10. Capital ou fonds mutualistes et réserves
 
@@ -43,9 +54,13 @@ participation
 
 31. Provisions pour primes non acquises Non-vie
 
-32. Provisions pour sinistres à payer Vie
+32. Provisions pour sinistres à payer
 
-33. Provisions pour sinistres à payer Non-vie
+Vie
+
+33. Provisions pour sinistres à payer
+
+Non-vie
 
 34. Provisions pour participation aux bénéfices et ristournes Vie
 
@@ -61,14 +76,25 @@ participation
 
 53. Actions propres
 
-54. Certificats mutualistes ou paritaires propres 74 COMPTES DE BILAN Classe 1
-Classe 2 Classe 3 Classe 4 Classe 5
+54. Certificats mutualistes ou paritaires propres 74 COMPTES DE BILAN
+
+Classe 1
+
+Classe 2
+
+Classe 3
+
+Classe 4
+
+Classe 5
 
 17. Dettes pour dépôts espèces reçus des cessionnaires et rétrocessionnaires
 
 18. Comptes de liaison
 
-19. Fonds dédiés 28.Amortissements des placements immobiliers
+19. Fonds dédiés
+
+28.Amortissements des placements immobiliers
 
 29. Dépréciations des placements
 
@@ -77,7 +103,9 @@ Classe 2 Classe 3 Classe 4 Classe 5
 38. Provisions des contrats en unités de compte
 
 39. Part des cessionnaires et rétrocessionnaires dans les provisions
-techniques 58.
+techniques
+
+58.
 
 Amortissements (1)
 
@@ -88,31 +116,32 @@ Amortissements et dépréciations (2)
 (1) pour les mutuelles et unions relevant du code de la mutualité et les
 institutions de prévoyance et unions relevant du code de la sécurité sociale
 
-(2) pour les entreprises relevant du code des assurances COMPTES DE GESTION
-Classe 6 Classe 7 Classe 9 Comptes de charges Comptes de produits Comptes de
-charges par nature
+(2) pour les entreprises relevant du code des assurances
 
-60. Prestations et frais payés 70. Primes
+COMPTES DE GESTION
 
-61. Variations des provisions pour sinistre à payer
-
-62. Variations des autres provisions techniques
-
-72. Production immobilisée
-
-63. Participation aux résultats 73. Subvention d’exploitation
-
-64. Frais d’exploitation 74. Autres produits techniques
-
-65. Charges non techniques 75. Produits non techniques
-
-66. Charges des placements 76. Produits des placements
-
-67. Charges exceptionnelles 77. Produits exceptionnels
+| Classe 6 |  | Classe 7 | Classe 9 |
+|---|---|---|---|
+| Comptes de charges |  | Comptes de produits | Comptes de charges par nature |
+| 60. Prestations et frais payés |  | 70. Primes |  |
+| 61. Variations des provisions pour |  |  |  |
+| sinistre à payer |  |  |  |
+| 62. Variations des | autres |  |  |
+| provisions techniques |  |  |  |
+|  |  | 72. Production immobilisée |  |
+| 63. Participation aux résultats |  | 73. Subvention d’exploitation |  |
+| 64. Frais d’exploitation |  | 74. Autres produits techniques |  |
+| 65. Charges non techniques |  | 75. Produits non techniques |  |
+| 66. Charges des placements |  | 76. Produits des placements |  |
+| 67. Charges exceptionnelles |  | 77. Produits exceptionnels |  |
 
 69. Autres opérations du compte non technique
 
-79. Transferts 75 COMPTES SPÉCIAUX Classe 8
+79. Transferts
+
+75 COMPTES SPÉCIAUX
+
+Classe 8
 
 80. Engagements reçus et donnés
 

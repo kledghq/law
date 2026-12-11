@@ -10,9 +10,10 @@ dispositions du règlement n° 2018-06 de l’Autorité des normes comptables
 relatif aux comptes annuels des personnes morales de droit privé à but non
 lucratif.
 
-Article L. 6123-5 du code du travail France compétences est une institution
-nationale publique dotée de la personnalité morale et de l'autonomie
-financière.
+Article L. 6123-5 du code du travail
+
+France compétences est une institution nationale publique dotée de la
+personnalité morale et de l'autonomie financière.
 
 Elle a pour mission :
 
@@ -150,9 +151,55 @@ _Recueil des normes comptables, Recueil-non-lucratif-2026.pdf._
 Les dispositions du présent règlement s’appliquant aux OPCO, CPIR et France
 Compétences sont résumées dans le tableau suivant.
 
-Organisme paritaire de la formation professionnelle France Compétences OPCO
-CPIR Article 111-1 Article 111-2 Article 121-1 X Article 121-2 X Article 131-1
-Article 131-2 Article 131-3 Article 141-1 Article 151-1 X Article 152-1
-Article 152-2 Article 153-1 Article 153-2 Article 154-1 Article 154-2 Article
-154-3 Article 154-4 Article 154-5 Article 161-1 Article 161-2 Article 171-1
-Article 171-2 Article 171-3 Article 171-4
+Organisme paritaire de la
+
+|  | formation professionnelle |  |  | France |
+|---|---|---|---|---|
+|  |  |  |  | Compétences |
+|  | OPCO |  | CPIR |  |
+| Article 111-1 |  |  |  |  |
+| Article 111-2 |  |  |  |  |
+| Article 121-1 |  | X |  |  |
+| Article 121-2 |  | X |  |  |
+
+Article 131-1
+
+Article 131-2
+
+Article 131-3
+
+Article 141-1
+
+Article 151-1
+
+X
+
+Article 152-1
+
+Article 152-2
+
+Article 153-1
+
+Article 153-2
+
+Article 154-1
+
+Article 154-2
+
+Article 154-3
+
+Article 154-4
+
+Article 154-5
+
+Article 161-1
+
+Article 161-2
+
+Article 171-1
+
+Article 171-2
+
+Article 171-3
+
+Article 171-4

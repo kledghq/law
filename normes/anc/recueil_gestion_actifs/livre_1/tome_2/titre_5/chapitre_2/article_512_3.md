@@ -4,10 +4,12 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 113
 
-des apports Lors de l’annulation des titres de l’entité absorbée ou confondue
-(à leur coût d’acquisition), auxquels se substituent les actifs et passifs de
-la société absorbée ou confondue, un écart positif ou négatif peut apparaître.
-Cet écart est analysé et peut, le cas échéant, correspondre, à hauteur de la
+des apports
+
+Lors de l’annulation des titres de l’entité absorbée ou confondue (à leur coût
+d’acquisition), auxquels se substituent les actifs et passifs de la société
+absorbée ou confondue, un écart positif ou négatif peut apparaître. Cet écart
+est analysé et peut, le cas échéant, correspondre, à hauteur de la
 participation détenue dans la société absorbée ou confondue :
 
 - aux résultats bénéficiaires ou déficitaires accumulés par la société
@@ -33,9 +35,10 @@ _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR 1 - Contexte - Spécificités de la comptabilisation de l’écart entre le coût
 d’acquisition des titres de l’entité absorbée ou confondue et l’entrée des
-actifs et passifs de l’entité absorbée chez la SPPICAV absorbante Rappel du
-principe de comptabilisation des fusions et opérations assimilées du règlement
-ANC n° 2014-03 relatif au plan comptable général (PCG) :
+actifs et passifs de l’entité absorbée chez la SPPICAV absorbante
+
+Rappel du principe de comptabilisation des fusions et opérations assimilées du
+règlement ANC n° 2014-03 relatif au plan comptable général (PCG) :
 
 L’écart entre l’actif net positif reçu par la SPPICAV absorbante et la valeur
 comptable de cette participation peut faire apparaitre un écart défini à
@@ -90,18 +93,19 @@ afin de permettre de calculer une plus ou moins-value sur cet actif immobilier
 comme si ce dernier avait été acquis dès le début par la SPPICAV.
 
 IR 3 - Modalité d’application - Annulation des différences d’estimation des
-titres de l’entité absorbée dans les comptes de la SPPICAV En cours de
-détention par la SPPICAV, les parts et actions d’entités non négociées sur un
-marché réglementé détenues par cette dernière dont l’actif est principalement
-constitué d’actifs immobiliers (biens ou droits immobiliers) sont valorisées à
-la valeur actuelle. Les différences d’estimation correspondent aux plus ou
-moins-values latentes sur les actifs et passifs éligibles et sont calculées
-par comparaison entre le coût d’acquisition de ces actifs et passifs et leur
-valeur actuelle. Les variations de différences d’estimations sont
-comptabilisées en compte 105 en application de l’article 113-1 du présent
-règlement. Ainsi, antérieurement à la fusion, la SPPICAV a comptabilisé des
-différences d’estimation sur les titres de l’entité absorbée auxquels se
-substituent les actifs et passifs apportés.
+titres de l’entité absorbée dans les comptes de la SPPICAV
+
+En cours de détention par la SPPICAV, les parts et actions d’entités non
+négociées sur un marché réglementé détenues par cette dernière dont l’actif
+est principalement constitué d’actifs immobiliers (biens ou droits
+immobiliers) sont valorisées à la valeur actuelle. Les différences
+d’estimation correspondent aux plus ou moins-values latentes sur les actifs et
+passifs éligibles et sont calculées par comparaison entre le coût
+d’acquisition de ces actifs et passifs et leur valeur actuelle. Les variations
+de différences d’estimations sont comptabilisées en compte 105 en application
+de l’article 113-1 du présent règlement. Ainsi, antérieurement à la fusion, la
+SPPICAV a comptabilisé des différences d’estimation sur les titres de l’entité
+absorbée auxquels se substituent les actifs et passifs apportés.
 
 En application de l’article 113-1 du présent règlement, les règles de
 comptabilisation et d’évaluation sont applicables à chaque calcul de valeur
@@ -114,9 +118,11 @@ la fusion ou la transmission universelle de patrimoine. Postérieurement à
 celle-ci, la SPPICAV calcule la valeur actuelle de tous ses actifs et passifs
 et comptabilise les différences d’estimation qui en découlent.
 
-IR3 - Suivi comptable La SPPICAV peut créer les subdivisions de comptes
-nécessaires pour enregistrer, pour chaque actif apporté, la valeur de cet
-actif dans les livres comptables de la société absorbée ou confondue, la plus
-ou moins-value latente sur cet actif et le cas échéant, le montant résiduel
-constaté lors de l’annulation des titres de l’entité absorbée ou confondue
-affecté, pour tout ou partie, par la SPPICAV à cet actif.
+IR3 - Suivi comptable
+
+La SPPICAV peut créer les subdivisions de comptes nécessaires pour
+enregistrer, pour chaque actif apporté, la valeur de cet actif dans les livres
+comptables de la société absorbée ou confondue, la plus ou moins-value latente
+sur cet actif et le cas échéant, le montant résiduel constaté lors de
+l’annulation des titres de l’entité absorbée ou confondue affecté, pour tout
+ou partie, par la SPPICAV à cet actif.

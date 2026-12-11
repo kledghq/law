@@ -5,10 +5,8 @@ _Livre II : Opérations particulières ; Titre 2 : Traitement comptable du risqu
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 135
 
 - montant et variation des dépréciations effectuées au titre du risque de
-crédit avéré :
-
-encours à l’ouverture, dotations, reprises, effets dus aux variations de
-périmètre, et de taux de change, encours à la clôture,
+crédit avéré : encours à l’ouverture, dotations, reprises, effets dus aux
+variations de périmètre, et de taux de change, encours à la clôture,
 
 - répartition de ces dépréciations selon les critères retenus pour la
 répartition de l’encours global,

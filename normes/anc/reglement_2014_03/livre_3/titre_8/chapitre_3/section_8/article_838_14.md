@@ -50,38 +50,128 @@ fournir les modalités d’amortissement du mali technique.
 
 Les informations peuvent être présentées à l’aide du tableau ci-après.
 
-Actifs Durée amort.
+Actifs
 
-Valeur brute Amort Valeur comptable sociale (1) Valeur réelle (2) Plus-value
-latente
+Durée amort.
 
-(3) = (2)-(1) Impôt latent le cas échéant (4) Plus-value latente nette d’impôt
-(3)-(4) Affectation du mali au prorata des plus-values latentes nettes d’impôt
-dans la limite de celles-ci Actif 1 Actif 2 Total Mali de fusion sur actifs
-incorporels identifiables (a) Actif 1 Actif 2 Total Mali de fusion sur actifs
-corporels (b) Actif 1 Actif 2 Total Mali de fusion sur actifs financiers (c)
-Actif 1 Actif 2 Total Mali de fusion sur actif circulant (d) Total Mali de
-fusion sur actifs identifiables (a)+(b)+(c)+(d) Mali résiduel affecté au fonds
-commercial (e) Total Mali sur actifs incorporels (a+e)=(f) Total Mali
-(b)+(c)+(d)+(f) Par ailleurs, il est précisé que l’affectation du mali aux
-actifs sous-jacents est une information qui doit être fournie à chaque
-exercice.
+Valeur brute Amort
+
+Valeur comptable sociale
+
+(1)
+
+Valeur réelle
+
+(2)
+
+Plus-value latente
+
+(3) =
+
+(2)-(1)
+
+Impôt latent le cas échéant
+
+(4)
+
+Plus-value latente nette d’impôt (3)-(4) Affectation du mali au prorata des
+plus-values latentes nettes d’impôt dans la limite de celles-ci
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs incorporels identifiables (a)
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs corporels (b)
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs financiers (c)
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actif circulant (d)
+
+Total Mali de fusion sur actifs identifiables (a)+(b)+(c)+(d)
+
+Mali résiduel affecté au fonds commercial (e)
+
+Total Mali sur actifs incorporels (a+e)=(f)
+
+Total Mali (b)+(c)+(d)+(f)
+
+Par ailleurs, il est précisé que l’affectation du mali aux actifs sous-jacents
+est une information qui doit être fournie à chaque exercice.
 
 Les informations peuvent être présentées à l’aide du tableau ci-après.
 
-Actifs Valeur comptable à l’ouverture de l’exercice Amort de l’exercice Valeur
-comptable à la clôture de l’exercice Affectation mali Amort ou reprise du mali
-Mali net à la clôture de l’exercice Valeur comptable à la clôture de
-l’exercice (1) Valeur actuelle à la clôture de l’exercice (2) Ecart (2-1)
-Fonds commercial Actif 1 Actif 2 Total Mali de fusion sur actifs incorporels
-avant dépréciation Dépréciation (a) Total Mali de fusion sur actifs
-incorporels après dépréciation Actif 1 Actif 2 Total Mali de fusion sur actifs
-corporels avant dépréciation Dépréciation (a) Total Mali de fusion sur actifs
-corporels après dépréciation Actif 1 Actif 2 Total Mali de fusion sur actifs
-financiers avant dépréciation Dépréciation (a) Total Mali de fusion sur actifs
-financiers après dépréciation Actif 1 Actif 2 Total Mali de fusion sur actif
-circulant avant dépréciation Dépréciation (a) Total Mali de fusion sur actif
-circulant après dépréciation
+Actifs
+
+Valeur comptable à l’ouverture de l’exercice
+
+Amort de l’exercice
+
+Valeur comptable à la clôture de l’exercice
+
+Affectation mali
+
+Amort ou reprise du mali
+
+Mali net à la clôture de l’exercice
+
+Valeur comptable à la clôture de l’exercice (1) Valeur actuelle à la clôture
+de l’exercice (2) Ecart (2-1)
+
+Fonds commercial
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs incorporels avant dépréciation
+
+Dépréciation (a)
+
+Total Mali de fusion sur actifs incorporels après dépréciation
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs corporels avant dépréciation
+
+Dépréciation (a)
+
+Total Mali de fusion sur actifs corporels après dépréciation
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actifs financiers avant dépréciation
+
+Dépréciation (a)
+
+Total Mali de fusion sur actifs financiers après dépréciation
+
+Actif 1
+
+Actif 2
+
+Total Mali de fusion sur actif circulant avant dépréciation
+
+Dépréciation (a)
+
+Total Mali de fusion sur actif circulant après dépréciation
 
 (a) Dans le cas où il s’agit d’une dépréciation, le montant est indiqué entre
 parenthèses ou précédé du signe moins (-). Dans le cas où il s’agit d’une

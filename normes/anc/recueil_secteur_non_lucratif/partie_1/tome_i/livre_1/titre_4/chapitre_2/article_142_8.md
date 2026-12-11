@@ -14,9 +14,12 @@ comptabilisés d’avance ».
 
 Loi n° 2000-321 du 12 avril 2000 relative aux droits des citoyens dans leurs
 relations avec les administrations créée par l’article 59 de la loi n°
-2014-856 du 31 juillet 2014 relative à l’économie sociale et solidaire Article
-9-1 Constituent des subventions les contributions facultatives de toute
-nature, valorisées dans l'acte d'attribution, décidées par les autorités
+2014-856 du 31 juillet 2014 relative à l’économie sociale et solidaire
+
+Article 9-1
+
+Constituent des subventions les contributions facultatives de toute nature,
+valorisées dans l'acte d'attribution, décidées par les autorités
 administratives et les organismes chargés de la gestion d'un service public
 industriel et commercial, justifiées par un intérêt général et destinées à la
 réalisation d'une action ou d'un projet d'investissement, à la contribution au

@@ -64,11 +64,15 @@ possession différentes :
 
 **Avec héritiers réservataires (le légataire doit faire une demande de délivrance) Sans héritiers réservataires (le légataire est saisi de plein droit) Legs universel**
 
-Rétroactivement, à la date de décès du testateur sauf si la demande de
-délivrance n’a pas été faite dans l’année suivant le décès, alors date de
-demande de délivrance Rétroactivement, à la date de décès du testateur Le
-légataire à titre universel et le légataire particulier ne sont jamais saisis
-de plein droit. Ils doivent faire vérifier leur titre et demander la
+Rétroactivement, à la date de décès du testateur
+
+sauf si la demande de délivrance n’a pas été faite dans l’année suivant le
+décès, alors date de demande de délivrance
+
+Rétroactivement, à la date de décès du testateur
+
+Le légataire à titre universel et le légataire particulier ne sont jamais
+saisis de plein droit. Ils doivent faire vérifier leur titre et demander la
 délivrance de leurs legs :
 
 • aux héritiers réservataires ;

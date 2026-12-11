@@ -25,7 +25,8 @@ coût de l’immeuble pour son montant frais exclus.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 - Cas particulier d’une valeur négative du droit de crédit-preneur Si la
-valeur actuelle du droit de crédit-preneur devient négative, l’OPCI
+IR3 - Cas particulier d’une valeur négative du droit de crédit-preneur
+
+Si la valeur actuelle du droit de crédit-preneur devient négative, l’OPCI
 comptabilise une provision pour risques et charges sur actifs (compte 29) en
 contrepartie d’un compte de capital (compte 105 – Différence d’estimation).

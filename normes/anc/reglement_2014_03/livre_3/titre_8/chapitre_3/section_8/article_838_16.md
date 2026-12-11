@@ -36,5 +36,11 @@ numériques conservés inférieurs à 1.000 unités peuvent par simplification,
 
 **Quantité d’actifs numériques conservés pour le compte de tiers, non comptabilisés au bilan**
 
-Bitcoins 33 594,25 Bitcoin cash 2 258,12 Ethereum 17 258, 51 Ripple 12 753,96
-Litecoin 16 242,32 Tether 1 256,32 Autres actifs numériques conservés 1 352,00
+| Bitcoins | 33 594,25 |
+|---|---|
+| Bitcoin cash | 2 258,12 |
+| Ethereum | 17 258, 51 |
+| Ripple | 12 753,96 |
+| Litecoin | 16 242,32 |
+| Tether | 1 256,32 |
+| Autres actifs numériques conservés | 1 352,00 |

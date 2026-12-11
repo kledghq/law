@@ -6,8 +6,28 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Commissions :
 
-Total N Total N-1 Commissions Commissions (produits) Sur opérations de
-trésorerie et interbancaires Sur opérations avec la clientèle Autres
-commissions Total Commissions produits (A) Commissions (charges) Sur
-opérations de trésorerie et interbancaires Sur opérations avec la clientèle
-Autres commissions Total Commissions charges (B) Commissions nettes (A-B)
+Total N Total N-1
+
+Commissions
+
+Commissions (produits)
+
+Sur opérations de trésorerie et interbancaires
+
+Sur opérations avec la clientèle
+
+Autres commissions
+
+Total Commissions produits (A)
+
+Commissions (charges)
+
+Sur opérations de trésorerie et interbancaires
+
+Sur opérations avec la clientèle
+
+Autres commissions
+
+Total Commissions charges (B)
+
+Commissions nettes (A-B)

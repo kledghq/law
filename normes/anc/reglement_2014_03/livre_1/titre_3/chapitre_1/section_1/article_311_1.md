@@ -40,7 +40,9 @@ préférentielle, celle-ci s’effectue net d’impôts ;
 - les coûts externes qui ne constitueraient pas, sur le plan comptable, des
 frais d’émission sont comptabilisés uniquement en charges de l’exercice.
 
-• Cas particuliers Le comité d’urgence considère que :
+• Cas particuliers
+
+Le comité d’urgence considère que :
 
 1) Si l’opération échoue, en l’absence d’émission, ces coûts externes ne
 constituent pas des frais d’émission ; ils sont inscrits en charges de
@@ -88,5 +90,8 @@ financier.
 
 **IR4 – Exemples de valeurs mobilières présentées dans le capital social d’une société par actions**
 
-Les actions ordinaires Les actions de préférence Les certificats
-d’investissement
+Les actions ordinaires
+
+Les actions de préférence
+
+Les certificats d’investissement

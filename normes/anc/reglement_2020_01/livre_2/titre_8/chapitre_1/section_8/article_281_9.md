@@ -11,27 +11,46 @@ Commissions (produits)
 
 - Commissions (charges) +/- Gains ou pertes sur opérations des portefeuilles
 de négociation +/- Gains ou pertes sur opérations des portefeuilles de
-placement et assimilés + Autres produits d'exploitation bancaire
+placement et assimilés
 
-- Autres charges d’exploitation bancaire PRODUIT NET BANCAIRE
++ Autres produits d'exploitation bancaire
+
+- Autres charges d’exploitation bancaire
+
+PRODUIT NET BANCAIRE
 
 - Charges générales d'exploitation
 
 - Dotations aux amortissements et aux dépréciations des immobilisations
-incorporelles (hors écarts d’acquisition positifs) et corporelles RÉSULTAT
-BRUT D’EXPLOITATION
+incorporelles (hors écarts d’acquisition positifs) et corporelles
 
-- Coût du risque RÉSULTAT D’EXPLOITATION avant dotations aux amortissements,
-dépréciations et reprises des écarts d’acquisition Dotations aux
-amortissements et dépréciations des écarts d’acquisition positifs liés aux
-entités intégrées Reprises des écarts d’acquisition négatifs liés aux entités
-intégrées +/- Gains ou pertes sur actifs immobilisés RÉSULTAT D’EXPLOITATION
-après dotations aux amortissements, dépréciations et reprises des écarts
-d’acquisition liés aux entités intégrées +/- Résultat exceptionnel
+RÉSULTAT BRUT D’EXPLOITATION
+
+- Coût du risque
+
+RÉSULTAT D’EXPLOITATION avant dotations aux amortissements, dépréciations et
+reprises des écarts d’acquisition
+
+Dotations aux amortissements et dépréciations des écarts d’acquisition
+positifs liés aux entités intégrées
+
+Reprises des écarts d’acquisition négatifs liés aux entités intégrées +/-
+Gains ou pertes sur actifs immobilisés
+
+RÉSULTAT D’EXPLOITATION après dotations aux amortissements, dépréciations et
+reprises des écarts d’acquisition liés aux entités intégrées +/- Résultat
+exceptionnel
 
 - Impôts sur les bénéfices +/- Résultat net lié aux entités mises en
-équivalence (1) +/- Dotations/Reprises de FRBG Intérêts minoritaires RÉSULTAT
-NET – PART DU GROUPE Résultat par action Résultat dilué par action
+équivalence (1) +/- Dotations/Reprises de FRBG
+
+Intérêts minoritaires
+
+RÉSULTAT NET – PART DU GROUPE
+
+Résultat par action
+
+Résultat dilué par action
 
 (1) Une décomposition de ce résultat est donnée dans l’annexe en application
 des dispositions de l’article 282-29 du présent règlement.

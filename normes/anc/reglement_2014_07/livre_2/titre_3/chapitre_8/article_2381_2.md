@@ -4,9 +4,10 @@ _Livre II : Opérations particulières ; Titre 3 : Comptabilisation des opérati
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 158
 
-- Conditions de transfert entre catégories de titres Compte tenu des
-intentions qui sont à l'origine de l'acquisition des titres, les transferts
-suivants ne sont pas autorisés :
+- Conditions de transfert entre catégories de titres
+
+Compte tenu des intentions qui sont à l'origine de l'acquisition des titres,
+les transferts suivants ne sont pas autorisés :
 
 - transfert de vers la catégorie « titres de transaction » ;
 

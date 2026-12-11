@@ -11,8 +11,10 @@ Les autres titres sont qualifiés de titres à revenu variable.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Précision sur les titres – Instruction n° 94-07 de la Commission bancaire n
-Les titres mentionnés aux articles 2311-2, 2311-3 et 2311-4 ci-avant,
-comprennent notamment les titres suivants, émis en France ou à l’étranger.
+Les titres mentionnés aux articles 2311-2,
+
+2311-3 et 2311-4 ci-avant, comprennent notamment les titres suivants, émis en
+France ou à l’étranger.
 
 Valeurs mobilières
 

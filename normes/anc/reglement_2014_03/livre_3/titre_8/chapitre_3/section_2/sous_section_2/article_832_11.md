@@ -31,23 +31,70 @@ information nécessaire à une bonne compréhension.
 
 **Actions et parts sociales émises pendant l’exercice**
 
-Nombre d’actions / parts sociales à l’ouverture de l’exercice Augmentations
-Diminutions Nombre d’actions / parts sociales à la clôture de l’exercice
-Actions / parts sociales
+Nombre d’actions / parts sociales à l’ouverture de l’exercice
+
+Augmentations
+
+Diminutions
+
+Nombre d’actions / parts sociales à la clôture de l’exercice Actions / parts
+sociales
 
 **Nombre et valeur des actions / parts sociales par catégorie**
 
-Nombre d’actions / parts sociales Valeur nominale Commentaires / Droits
-conférés Actions ordinaires Actions à droit de vote double Actions à dividende
-prioritaire Actions de priorité Actions de jouissance Autres (préciser) Total
+Nombre d’actions / parts sociales
+
+Valeur nominale
+
+Commentaires / Droits conférés Actions ordinaires
+
+Actions à droit de vote double
+
+Actions à dividende prioritaire
+
+Actions de priorité
+
+Actions de jouissance
+
+Autres (préciser)
+
+Total
 
 **Tableau de variation des capitaux propres**
 
-Montant à l’ouverture de l’exercice Affectation du résultat de l’exercice
-antérieur Distribution de dividendes Augmentation de capital Réduction de
-capital Résultat de l’exercice Autres (à préciser) Montant à la clôture de
-l’exercice Capital Primes d’émission, de fusion, d’apport Ecarts de
-réévaluation Ecart d’équivalence Réserve légale Réserves statutaires ou
-contractuelles Réserves réglementées Autres réserves Report à nouveau Résultat
-de l’exercice Subventions d’investissement Provisions réglementées Total des
-capitaux propres
+Montant à l’ouverture de l’exercice
+
+Affectation du résultat de l’exercice antérieur
+
+Distribution de dividendes
+
+Augmentation de capital
+
+Réduction de capital
+
+Résultat de l’exercice Autres (à préciser) Montant à la clôture de l’exercice
+Capital
+
+Primes d’émission, de fusion, d’apport
+
+Ecarts de réévaluation
+
+Ecart d’équivalence
+
+Réserve légale
+
+Réserves statutaires ou contractuelles
+
+Réserves réglementées
+
+Autres réserves
+
+Report à nouveau
+
+Résultat de l’exercice
+
+Subventions d’investissement
+
+Provisions réglementées
+
+Total des capitaux propres

@@ -32,21 +32,45 @@ répondent aux critères d’inscription à l’actif.
 
 **Solution informatique Actif incorporel Charges**
 
-Utilisée en l’état Solution informatique « standard »
+Utilisée en l’état
 
-Acquise Coût d’acquisition (règle générale de reconnaissance d’un actif
-incorporel) Mise à disposition via un contrat conférant un droit d’accès Pour
-la rémunération d’une prestation de services continue d’accès à la solution
-informatique Développée pour répondre à des besoins spécifiques Solution
-informatique « sur mesure »
+| Solution | informatique |  |  |  |
+|---|---|---|---|---|
+| « standard » |  |  |  |  |
+|  |  | Acquise | Coût d’acquisition (règle |  |
+|  |  |  | générale | de |
 
-Développée partiellement Coûts de production en application des articles 611-3
-à 611-7 Pour la rémunération de la prestation de services continue d’accès à
-la solution informatique Développée intégralement Lorsqu’une solution
-informatique est comptabilisée en immobilisation incorporelle, l’entité
-l’enregistre dans un sous-compte spécifique (nommé « Solutions informatiques
-») du compte « 205 - Concessions et droits similaires, brevets, licences,
-marques, procédés, solutions informatiques, droits et valeurs similaires ».
+reconnaissance d’un actif incorporel)
+
+Mise à disposition via un contrat conférant un droit d’accès
+
+Pour la rémunération d’une
+
+|  |  | prestation | de | services |
+|---|---|---|---|---|
+|  |  | continue d’accès à la |  |  |
+|  |  | solution informatique |  |  |
+| Développée | pour |  |  |  |
+| répondre à des besoins |  |  |  |  |
+| spécifiques |  |  |  |  |
+| Solution | informatique |  |  |  |
+
+« sur mesure »
+
+Développée partiellement
+
+Coûts de production en application des articles
+
+611-3 à 611-7
+
+Pour la rémunération de la prestation de services continue d’accès à la
+solution informatique Développée intégralement
+
+Lorsqu’une solution informatique est comptabilisée en immobilisation
+incorporelle, l’entité l’enregistre dans un sous-compte spécifique (nommé «
+Solutions informatiques ») du compte « 205 - Concessions et droits similaires,
+brevets, licences, marques, procédés, solutions informatiques, droits et
+valeurs similaires ».
 
 **IR4 Exemples de solution informatique développée à partir d’un contrat**
 

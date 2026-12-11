@@ -56,14 +56,32 @@ distincts, ou au moyen d’outils appropriés de contrôle interne.
 Les certificats sont gérés selon deux modèles économiques, qui ont chacun leur
 propre logique, récapitulée dans le tableau suivant :
 
-**Modèle économique : Economies d’énergie Négoce**
+**Modèle économique :**
 
-Obtention ou achat de CEE Imposé Lié à l’activité de vente d’énergie
-Volontaire Distinct de l’activité de vente d’énergie Finalité de l’obtention
-ou de l’achat Mise en conformité Réaliser des plus-values Effet de l’obtention
-ou de l’achat Assure la conformité par rapport aux obligations Dégage une
-marge Restitution des certificats à l’Etat Preuve de la conformité Non
-applicable
+**Economies d’énergie Négoce**
+
+Obtention ou achat de CEE
+
+Imposé
+
+Lié à l’activité de vente d’énergie
+
+Volontaire
+
+Distinct de l’activité de vente d’énergie
+
+Finalité de l’obtention ou de l’achat
+
+Mise en conformité
+
+Réaliser des plus-values Effet de l’obtention ou de l’achat Assure la
+conformité par rapport aux obligations
+
+Dégage une marge
+
+Restitution des certificats à l’Etat Preuve de la conformité
+
+Non applicable
 
 **IR2 - Résultat de cession**
 

@@ -26,9 +26,10 @@ ou si des bénéfices exceptionnels sont attendus.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Déficits indéfiniment reportables La probabilité de récupération des
-impôts différés actifs ne peut pas être systématique lorsque les déficits sont
-indéfiniment reportables.
+(IR3) Déficits indéfiniment reportables
+
+La probabilité de récupération des impôts différés actifs ne peut pas être
+systématique lorsque les déficits sont indéfiniment reportables.
 
 En particulier :
 

@@ -6,7 +6,20 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 Les autres dettes d’exploitation sont détaillées de la manière suivante :
 
-Décomposition du poste « Autres dettes d'exploitation » au bilan Exercice N
-Exercice N-1 Locataires créditeurs Fournisseurs et comptes rattachés Etat et
-autres collectivités Autres créditeurs Produits constatés d’avance Total des
-autres dettes d’exploitation
+Décomposition du poste « Autres dettes d'exploitation » au bilan
+
+Exercice N
+
+Exercice N-1
+
+Locataires créditeurs
+
+Fournisseurs et comptes rattachés
+
+Etat et autres collectivités
+
+Autres créditeurs
+
+Produits constatés d’avance
+
+Total des autres dettes d’exploitation

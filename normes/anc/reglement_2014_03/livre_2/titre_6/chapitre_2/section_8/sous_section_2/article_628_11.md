@@ -92,11 +92,12 @@ ne peut être pris en compte qu’à hauteur de la portion de risque couverte et
 en veillant à maintenir un niveau de provision approprié sur l’élément couvert
 en cas d’opération d’optimisation sans prise de risque.
 
-Présentation dans le compte de résultat En cohérence avec le principe de
-symétrie de la comptabilité de couverture, il convient de rattacher le
-résultat de la couverture dans le même poste que celui de l’élément couvert
-(ex. ventes de marchandises) ou au minimum dans la même rubrique du compte de
-résultat (ex. résultat d’exploitation, financier).
+Présentation dans le compte de résultat
+
+En cohérence avec le principe de symétrie de la comptabilité de couverture, il
+convient de rattacher le résultat de la couverture dans le même poste que
+celui de l’élément couvert (ex. ventes de marchandises) ou au minimum dans la
+même rubrique du compte de résultat (ex. résultat d’exploitation, financier).
 
 A cet effet, des sous comptes (60/70, etc.) sont créés par l’entreprise,
 autant que nécessaire, en fonction des comptes impactés par l’élément couvert.

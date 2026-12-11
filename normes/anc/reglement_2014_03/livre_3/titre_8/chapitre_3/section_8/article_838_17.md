@@ -37,14 +37,46 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 Les informations peuvent être présentées à l’aide des tableaux suivants.
 
-Postes Type 1 Type 2 Exercice N (1) Exercice N-1 (1) Cumul amorti sur trois
-exercices (2) Contribution unique à la formation professionnelle et à
-l’alternance Autres charges de formation (3) Autres achats et charges externes
-Salaires Cotisations sociales Autres Frais de formation inscrits en
-immobilisation Total consacré à l’effort de formation Exercice N (1) Exercice
-N-1 (1) Effort de formation en pourcentage de la masse salariale Nombre
-d’heures de formation Part des effectifs ayant bénéficié d’une formation au
-cours de l’exercice (en %)
+Postes
+
+Type 1 Type 2
+
+Exercice N
+
+(1)
+
+Exercice N-1
+
+(1)
+
+Cumul amorti sur trois exercices (2)
+
+Contribution unique à la formation professionnelle et à l’alternance
+
+Autres charges de formation (3)
+
+Autres achats et charges externes
+
+Salaires
+
+Cotisations sociales
+
+Autres
+
+Frais de formation inscrits en immobilisation
+
+Total consacré à l’effort de formation
+
+Exercice N (1)
+
+Exercice N-1 (1)
+
+Effort de formation en pourcentage de la masse salariale
+
+Nombre d’heures de formation
+
+Part des effectifs ayant bénéficié d’une formation au cours de l’exercice (en
+%)
 
 (1) Peut être présentée la répartition entre le coût pédagogique des
 formations, la rémunération des bénéficiaires de la formation et les frais
@@ -53,7 +85,9 @@ généraux directement liés à la formation.
 (2) Ce montant correspond à la valeur résiduelle de l’effort de formation
 réalisé au cours des trois derniers exercices :
 
-Soit 5 𝑥 (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛) + 3 𝑥 (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛−1) + (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛−2) 6
+Soit 5 𝑥 (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛) + 3 𝑥 (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛−1) + (𝑚𝑜𝑛𝑡𝑎𝑛𝑡 𝑒𝑛 𝑛−2)
+
+6
 
 (3) A l’exclusion des dépenses inscrites en immobilisation conformément aux
 articles 213-8 et 213-22.

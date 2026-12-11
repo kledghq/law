@@ -20,17 +20,14 @@ lien de participation (titres portés aux comptes 250 et 260), bons,
 obligations et créances de toutes natures sur ces mêmes entités (comptes 25 et
 26, à l’exclusion des comptes 250 et 260) :
 
- le montant brut en début et en fin d'exercice ;
+|  | le montant brut en début et en fin d'exercice ; |
+|---|---|
+|  | les transferts et mouvements de l'exercice ; |
+|  | le montant cumulé des amortissements et provisions pour dépréciation à la clôture ; |
+|  | le montant net inscrit au bilan ; |
+|  | les dotations aux amortissements, les dépréciations et les reprises constatées au cours de |
 
- les transferts et mouvements de l'exercice ;
-
- le montant cumulé des amortissements et provisions pour dépréciation à la
-clôture ;
-
- le montant net inscrit au bilan ;
-
- les dotations aux amortissements, les dépréciations et les reprises
-constatées au cours de l'exercice.
+l'exercice.
 
 Elles détaillent le montant et la nature des engagements donnés au titre de
 l'action sociale. Elles indiquent également les subventions reçues ou

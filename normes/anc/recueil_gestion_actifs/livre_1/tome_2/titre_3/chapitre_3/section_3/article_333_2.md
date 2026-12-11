@@ -13,7 +13,14 @@ l’exercice, les informations suivantes sont présentées :
 • les commissions de souscription et ou rachat perçues par l’OPCI et non
 rétrocédées, le cas échéant par catégorie de parts ou actions ;
 
-Souscriptions et rachats de l’exercice Nombre de parts ou actions Montants
-bruts (hors frais et commissions) Frais et commissions* Souscriptions
-enregistrées Rachats réalisés Montants nets *Frais et commissions perçus par
-l’OPCI et non rétrocédés
+Souscriptions et rachats de l’exercice
+
+Nombre de parts ou actions
+
+Montants bruts (hors frais et commissions)
+
+Frais et commissions* Souscriptions enregistrées
+
+Rachats réalisés
+
+Montants nets *Frais et commissions perçus par l’OPCI et non rétrocédés

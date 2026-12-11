@@ -4,14 +4,13 @@ _Livre II : Opérations particulières ; Titre 3 : Comptabilisation des opérati
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 140
 
-- Sont également considérés comme des titres de transaction :
-
-les titres acquis ou vendus dans le cadre d'une gestion spécialisée de
-portefeuille de transaction comprenant des instruments financiers à terme, des
-titres ou d'autres instruments financiers qui sont gérés ensemble, et
-présentant des indications d'un profil récent de prise de bénéfices à court
-terme. Les titres inclus dans ce portefeuille ne peuvent être affectés à une
-telle gestion que si les conditions suivantes sont satisfaites :
+- Sont également considérés comme des titres de transaction : les titres
+acquis ou vendus dans le cadre d'une gestion spécialisée de portefeuille de
+transaction comprenant des instruments financiers à terme, des titres ou
+d'autres instruments financiers qui sont gérés ensemble, et présentant des
+indications d'un profil récent de prise de bénéfices à court terme. Les titres
+inclus dans ce portefeuille ne peuvent être affectés à une telle gestion que
+si les conditions suivantes sont satisfaites :
 
 - l'établissement est en mesure de maintenir de manière durable une présence
 permanente sur le marché des instruments financiers inclus dans ce
@@ -37,11 +36,12 @@ assimilé, au sens de l'article 2515-1 du présent règlement.
 
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
-**Précision sur les titres de transaction - Instruction de la Commission bancaire**
+Précision sur les titres de transaction - Instruction de la Commission
+bancaire n°94-07 modifiée
 
-n°94-07 modifiée Sont notamment considérés comme titres de transaction, les
-titres acquis dans le cadre d’opérations de maintien de marché, de soutien de
-cours (après la clôture de l’émission) et de contrepartie.
+Sont notamment considérés comme titres de transaction, les titres acquis dans
+le cadre d’opérations de maintien de marché, de soutien de cours (après la
+clôture de l’émission) et de contrepartie.
 
 Les membres d’un syndicat de soutien de cours enregistrent, lors de chaque
 arrêté comptable, les opérations à hauteur de la quote-part des titres
@@ -66,12 +66,14 @@ alinéa ci-dessus), et évalués conformément aux dispositions de l’article
 
 **Cas des arbitrages sur titres de transaction - Bulletin n°3 de la Commission**
 
-Bancaire (d’avril 1990) En ce qui concerne les titres de transaction, le
-traitement comptable de deux opérations relevant de stratégies de marché
-courantes est décrit : il s'agit des arbitrages comptant/terme (ces opérations
-sont souvent dénommées sous l'expression anglo-saxonne de « cash and carry »
-(ou « payer - prendre » selon la terminologie de l'arrêté du 18 février
-1987)), et des arbitrages sur la courbe des taux d'intérêt.
+Bancaire (d’avril 1990)
+
+En ce qui concerne les titres de transaction, le traitement comptable de deux
+opérations relevant de stratégies de marché courantes est décrit : il s'agit
+des arbitrages comptant/terme (ces opérations sont souvent dénommées sous
+l'expression anglo-saxonne de « cash and carry » (ou « payer - prendre » selon
+la terminologie de l'arrêté du 18 février 1987)), et des arbitrages sur la
+courbe des taux d'intérêt.
 
 Dans le deuxième cas, les opérations d'arbitrage consistent à anticiper une
 déformation qualifiée, dans le jargon des spécialistes, de « repentification »
@@ -92,12 +94,10 @@ ou en produits la différence de valorisation des deux instruments.
 Un exemple simplifié permet d'illustrer cette règle :
 
 - soit une courbe des taux plate, un établissement anticipant une «
-repentification »
-
-procède à un arbitrage consistant à acheter un titre de maturité courte et à
-vendre à découvert un titre de maturité longue. Si les prévisions se réalisent
-la valeur des titres longs baissera proportionnellement davantage que celle
-des titres courts.
+repentification » procède à un arbitrage consistant à acheter un titre de
+maturité courte et à vendre à découvert un titre de maturité longue. Si les
+prévisions se réalisent la valeur des titres longs baissera
+proportionnellement davantage que celle des titres courts.
 
 L'établissement peut alors dénouer son arbitrage en soldant la vente à
 découvert - les titres sont rachetés à un niveau de cours inférieur à celui

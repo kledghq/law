@@ -6,9 +6,25 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Provisions :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Provisions pour risques Provisions pour charges Total Provisions pour
-risques et charges non affectées à une activité (1) Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Provisions pour risques
+
+Provisions pour charges
+
+Total
+
+Provisions pour risques et charges non affectées à une activité (1)
+
+Total général
 
 (1) Détailler le montant des provisions pour risques et des provisions pour
 charges si significatif.

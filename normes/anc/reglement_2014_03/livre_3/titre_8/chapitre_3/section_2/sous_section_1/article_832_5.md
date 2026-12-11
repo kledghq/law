@@ -7,26 +7,75 @@ _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels e
 L’annexe inclut un tableau des filiales et participations requis par l’article
 L. 233-15 du code de commerce selon le modèle suivant :
 
-Tableau des filiales et participations Informations financières Filiales et
-participations Capitaux propres (2) (3) Quote-part du capital détenue (en
-pourcentage) Valeur comptable des titres détenus (4) Montant net des prêts et
-avances consentis par la société (4) (5) Montant des engagements donnés par la
-société (4) Chiffre d’ affaires hors taxes du dernier exercice clos (3) (4)
-(6) (7) Résultat (bénéfice ou perte du dernier exercice clos) (3) (4) (7)
-Dividendes encaissés par la société au cours de l’ exercice (4) Observations
-Brute Nette Renseignements concernant les filiales (+ de 50 % du capital
-détenu par la société)
+Tableau des filiales et participations
+
+Informations financières
+
+Filiales et participations
+
+Capitaux propres
+
+(2)
+
+(3)
+
+Quote-part du capital
+
+détenue (en pourcentage)
+
+Valeur comptable
+
+des titres détenus
+
+(4)
+
+Montant net des prêts et avances consentis par
+
+la société
+
+(4)
+
+(5)
+
+Montant des engagements donnés par la société
+
+(4)
+
+Chiffre d’ affaires hors taxes
+
+du dernier exercice clos (3) (4) (6) (7)
+
+Résultat (bénéfice ou perte
+
+du dernier exercice clos) (3) (4) (7)
+
+Dividendes encaissés par la société
+
+au cours de l’ exercice (4)
+
+Observations Brute
+
+Nette
+
+Renseignements concernant les filiales (+ de 50 % du capital détenu par la
+société)
 
 1. Renseignements détaillés pour chaque filiale (1)
 
-2. Renseignements globaux pour les filiales non reprises au 1 A. Total des
-filiales Renseignements concernant les participations (10 à 50 % du capital
-détenu par la société)
+2. Renseignements globaux pour les filiales non reprises au 1
+
+A. Total des filiales
+
+Renseignements concernant les participations (10 à 50 % du capital détenu par
+la société)
 
 1. Renseignements détaillés pour chaque participation (1)
 
-2. Renseignements globaux pour les participations non reprises au 1 B. Total
-des participations C. Total des filiales et des participations (A + B)
+2. Renseignements globaux pour les participations non reprises au 1
+
+B. Total des participations
+
+C. Total des filiales et des participations (A + B)
 
 (1) Dont la valeur d'inventaire excède 1 % du capital de la société astreinte
 à la publication.

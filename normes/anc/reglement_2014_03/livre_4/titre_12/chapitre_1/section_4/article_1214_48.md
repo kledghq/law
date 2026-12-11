@@ -4,11 +4,13 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 171
 
-48 : Comptes de régularisation Le compte 481 « Frais d’émission des emprunts »
-enregistre à son débit les frais d’émission des emprunts. Il est crédité, à la
-clôture de chaque exercice, par le débit du compte 6862 « Dotations aux
-amortissements des frais d’émission des emprunts » du montant de la quote-part
-des charges incombant à cet exercice.
+48 : Comptes de régularisation
+
+Le compte 481 « Frais d’émission des emprunts » enregistre à son débit les
+frais d’émission des emprunts. Il est crédité, à la clôture de chaque
+exercice, par le débit du compte 6862 « Dotations aux amortissements des frais
+d’émission des emprunts » du montant de la quote-part des charges incombant à
+cet exercice.
 
 Le compte 486 « Charges constatées d'avance » enregistre les charges qui
 correspondent à des achats de biens et de services dont la fourniture ou la

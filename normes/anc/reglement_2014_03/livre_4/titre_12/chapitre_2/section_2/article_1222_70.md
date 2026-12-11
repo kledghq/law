@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 179
 
-70 : Ventes de produits fabriqués, prestations de services, marchandises Comme
-les stocks, les ventes sont classées en fonction d'une nomenclature propre à
-l'entité qui correspond le mieux à ses besoins internes de gestion.
+70 : Ventes de produits fabriqués, prestations de services, marchandises
+
+Comme les stocks, les ventes sont classées en fonction d'une nomenclature
+propre à l'entité qui correspond le mieux à ses besoins internes de gestion.
 
 Des subdivisions des comptes de ventes peuvent être ouvertes pour identifier :
 

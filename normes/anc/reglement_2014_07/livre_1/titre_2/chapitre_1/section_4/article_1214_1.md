@@ -4,8 +4,10 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 64
 
-ainsi qu’avec la clientèle Les opérations à considérer comme étant effectuées
-avec des établissements de crédit et assimilés concernent :
+ainsi qu’avec la clientèle
+
+Les opérations à considérer comme étant effectuées avec des établissements de
+crédit et assimilés concernent :
 
 - les établissements de crédit – les sociétés de financement ;
 

@@ -4,9 +4,11 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 106
 
-Classe 2 : Comptes de placement Les comptes de la classe 2 regroupent les
-placements immobiliers, les placements financiers, les placements représentant
-les provisions techniques afférentes aux contrats en unités de compte, les
-placements dans des entreprises liées, les placements dans des entreprises
-avec lesquelles il existe un lien de participation et les amortissements et
-dépréciations relatifs aux placements.
+Classe 2 : Comptes de placement
+
+Les comptes de la classe 2 regroupent les placements immobiliers, les
+placements financiers, les placements représentant les provisions techniques
+afférentes aux contrats en unités de compte, les placements dans des
+entreprises liées, les placements dans des entreprises avec lesquelles il
+existe un lien de participation et les amortissements et dépréciations
+relatifs aux placements.

@@ -32,10 +32,8 @@ informations sur l'identité du ou des bénéficiaires et la nature des droits e
 obligations transférés ou à transférer.
 
 Le tableau des variations des comptes « Droits représentatifs d'actifs nets
-remis en fiducie »
-
-et « Obligations représentatives de passifs nets remis en fiducie » détaillées
-par contrat.
+remis en fiducie » et « Obligations représentatives de passifs nets remis en
+fiducie » détaillées par contrat.
 
 Les modalités d'affectation du résultat de chaque contrat.
 

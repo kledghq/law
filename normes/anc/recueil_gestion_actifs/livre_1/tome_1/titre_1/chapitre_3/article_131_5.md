@@ -15,8 +15,9 @@ jour où ils sont portés à la connaissance de l’OPC à capital variable peuv
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Evénements structurants à prendre en compte Les événements tels que la
-mise en place d’un fonds de cantonnement, une décision de liquidation ou la
-suspension des valeurs liquidatives constituent des événements que les
-porteurs de parts doivent connaître pour prendre leur décision de souscription
-ou de demande de rachat.
+IR 3 - Evénements structurants à prendre en compte
+
+Les événements tels que la mise en place d’un fonds de cantonnement, une
+décision de liquidation ou la suspension des valeurs liquidatives constituent
+des événements que les porteurs de parts doivent connaître pour prendre leur
+décision de souscription ou de demande de rachat.

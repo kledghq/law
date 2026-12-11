@@ -4,10 +4,12 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 109
 
-48 : COMPTES DE RÉGULARISATION Le sous-compte 487 « Évaluations techniques de
-réassurance » concerne la réassurance acceptée ; il est utilisé en
-contrepartie des éléments estimés des comptes non reçus des cédantes en
-application de l'article 152-1 du présent règlement.
+48 : COMPTES DE RÉGULARISATION
+
+Le sous-compte 487 « Évaluations techniques de réassurance » concerne la
+réassurance acceptée ; il est utilisé en contrepartie des éléments estimés des
+comptes non reçus des cédantes en application de l'article 152-1 du présent
+règlement.
 
 Le sous-compte 489 « Écarts de conversion » enregistre les écarts de
 conversion, à l'inventaire, relatifs aux dotations en devises des succursales

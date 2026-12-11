@@ -42,10 +42,12 @@ représenté par l’association tutélaire.
 
 • « Notion d’opérations traitées par l'entité pour le compte de tiers en
 qualité de mandataire : flux financiers transitant par les comptes du
-mandataire L’article 621-11 (alinéa 1) du PCG dispose que les « opérations
-traitées par l'entité pour le compte de tiers en qualité de mandataire sont
-comptabilisées dans un compte de tiers. Seule la rémunération de l'entité est
-comptabilisée dans le résultat ».
+mandataire
+
+L’article 621-11 (alinéa 1) du PCG dispose que les « opérations traitées par
+l'entité pour le compte de tiers en qualité de mandataire sont comptabilisées
+dans un compte de tiers. Seule la rémunération de l'entité est comptabilisée
+dans le résultat ».
 
 La notion d’« opérations par l'entité pour le compte de tiers en qualité de
 mandataire » mentionnée à l’article 621-11 du PCG (al 1) n’est pas définie
@@ -63,12 +65,14 @@ dette de l’entité mandataire envers le mandant.
 
 • L’inscription à l’actif de l’association tutélaire des éléments du
 patrimoine de la personne protégée serait contraire aux règles du PCG sur les
-actifs et les passifs L’association tutélaire ne contrôle pas les biens des
-personnes protégées ni n’en retire d’avantage économique positif : ces biens
-ne constituent pas des actifs de l’association au sens de l’article 211-1 du
-PCG. Il en est de même s’agissant des dettes de la personne protégée envers
-des tiers : ils ne constituent pas des passifs de l’association tutélaire au
-sens de l’article 321-1 du PCG.
+actifs et les passifs
+
+L’association tutélaire ne contrôle pas les biens des personnes protégées ni
+n’en retire d’avantage économique positif : ces biens ne constituent pas des
+actifs de l’association au sens de l’article 211-1 du PCG. Il en est de même
+s’agissant des dettes de la personne protégée envers des tiers : ils ne
+constituent pas des passifs de l’association tutélaire au sens de l’article
+321-1 du PCG.
 
 Dès lors, bien qu’ils soient gérés par l’association tutélaire, les avoirs
 comme les dettes de la personne protégée ne répondent pas aux définitions des

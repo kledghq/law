@@ -4,7 +4,7 @@
 
 ## Subdivisions
 
-- [Titre I : Comptabilisation des contrats de réassurance dite](titre_1/README.md): 8 articles
+- [Titre I : Comptabilisation des contrats de réassurance dite « finite » et des contrats de réassurance purement financière](titre_1/README.md): 8 articles
 - [Titre II : Comptabilisation des contrats en unités de compte](titre_2/README.md): 10 articles
 - [Titre III : Comptabilisation des opérations d’assurance légalement cantonnées](titre_3/README.md): 43 articles
 - [Titre IV : Opérations réalisées en devises](titre_4/README.md): 18 articles

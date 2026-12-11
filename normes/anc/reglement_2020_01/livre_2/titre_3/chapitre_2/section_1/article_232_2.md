@@ -37,7 +37,8 @@ dispositions du présent règlement.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Valeur d’un portefeuille de contrats La valeur actuelle nette des droits
-contractuels acquis et des obligations d’assurance prises en charges
-correspond à la valeur des profits futurs attendus au titre d’un portefeuille
-de contrats.
+(IR3) Valeur d’un portefeuille de contrats
+
+La valeur actuelle nette des droits contractuels acquis et des obligations
+d’assurance prises en charges correspond à la valeur des profits futurs
+attendus au titre d’un portefeuille de contrats.

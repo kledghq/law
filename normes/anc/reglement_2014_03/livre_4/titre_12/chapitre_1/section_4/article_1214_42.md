@@ -4,10 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 165
 
-42 : Personnel et comptes rattachés A la date d’établissement du bulletin de
-salaire, le compte 421 « Personnel - Rémunérations dues » est crédité des
-rémunérations brutes à payer au personnel par le débit des comptes de charges
-intéressés.
+42 : Personnel et comptes rattachés
+
+A la date d’établissement du bulletin de salaire, le compte 421 « Personnel -
+Rémunérations dues » est crédité des rémunérations brutes à payer au personnel
+par le débit des comptes de charges intéressés.
 
 Il est débité :
 

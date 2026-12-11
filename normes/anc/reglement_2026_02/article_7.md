@@ -14,8 +14,9 @@ court terme;
 marché mentionnée à l'alinéa a ci-dessous, ce classement en titres de
 transaction étant subordonné à la condition que le stock de titres fasse
 l'objet d'une rotation effective et d'un volume d'opérations significatif
-compte tenu des opportunités du marché, et qui répondent aux caractéristiques
-suivantes :
+compte tenu des opportunités du marché,
+
+et qui répondent aux caractéristiques suivantes :
 
 a) Ces titres sont négociables à l'origine sur un marché actif.
 

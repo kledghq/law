@@ -5,6 +5,7 @@ _Livre II : modalités particulières d’application des principes généraux ;
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 50
 
 (Règlement ANC n° 2012-03 du 4 octobre 2012 relatif à la comptabilisation des
-quotas d’émission de gaz à effet de serre et instruments assimilés) L’amende
-prévue à l’article L. 229-18 du code de l’environnement est comptabilisée en
-charges.
+quotas d’émission de gaz à effet de serre et instruments assimilés)
+
+L’amende prévue à l’article L. 229-18 du code de l’environnement est
+comptabilisée en charges.

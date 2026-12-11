@@ -7,6 +7,9 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 Les produits et les charges de l’exercice sont classés au compte de résultat
 de manière à faire apparaître les différents niveaux de résultat de l’entité :
 
-+ Résultat de l’activité forestière + Résultat d’exploitation autre que le
-résultat de l’activité forestière + Résultat financier + Résultat exceptionnel
-= Résultat de l’exercice
+| + | Résultat de l’activité forestière |
+|---|---|
+| + | Résultat d’exploitation autre que le résultat de l’activité forestière |
+| + | Résultat financier |
+| + | Résultat exceptionnel |
+| = | Résultat de l’exercice |

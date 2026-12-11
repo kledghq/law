@@ -1,6 +1,6 @@
 ## Secteur non lucratif, article 531-2
 
-_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome I : Règlement ANC n° 2018-06 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif (Livres I à V) ; Livre V : Adaptations des dispositions générales ; Titre I : Les adaptations relatives à des associations, fondations ou fonds ; Chapitre IV : Associations ayant des activités en relation avec l’exercice public d’un culte IR1 - Eléments de contexte ; Section 2 : Présentation du compte de résultat et du bilan faisant apparaître le résultat des activités en relation avec l’exercice public d’un culte_
+_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome I : Règlement ANC n° 2018-06 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif (Livres I à V) ; Livre V : Adaptations des dispositions générales ; Titre I : Les adaptations relatives à des associations, fondations ou fonds de dotation ayant des spécificités ; Chapitre IV : Associations ayant des activités en relation avec l’exercice public d’un culte IR1 - Eléments de contexte ; Section 2 : Présentation du compte de résultat et du bilan faisant apparaître le résultat des activités en relation avec l’exercice public d’un culte_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 87
 
@@ -48,46 +48,122 @@ relation avec l’exercice public d’un culte.
 
 **IR4 - Exemple de présentation du bilan (passif) PASSIF Exercice N Exercice N-1**
 
-FONDS PROPRES * Fonds propres sans droit de reprise Fonds propres statutaires
-Fonds propres complémentaires Fonds propres avec droit de reprise Fonds
-propres statutaires Fonds propres complémentaires Ecarts de réévaluation
-Réserves Réserves statutaires ou contractuelles dont réserves des activités en
-relation avec l’exercice public d’un culte Réserves pour projet de l’entité
-dont réserves des activités en relation avec l’exercice public d’un culte
+FONDS PROPRES *
+
+Fonds propres sans droit de reprise
+
+Fonds propres statutaires
+
+Fonds propres complémentaires
+
+Fonds propres avec droit de reprise
+
+Fonds propres statutaires
+
+Fonds propres complémentaires
+
+Ecarts de réévaluation
+
+Réserves
+
+Réserves statutaires ou contractuelles dont réserves des activités en relation
+avec l’exercice public d’un culte
+
+Réserves pour projet de l’entité dont réserves des activités en relation avec
+l’exercice public d’un culte
+
 Autres dont réserves des activités en relation avec l’exercice public d’un
-culte Report à nouveau dont report à nouveau des activités en relation avec
-l’exercice public d’un culte Excédent ou déficit de l’exercice dont résultat
-des activités en relation avec l’exercice public d’un culte Situation nette
-(sous total) Fonds propres consomptibles Subventions d'investissement
+culte
+
+Report à nouveau dont report à nouveau des activités en relation avec
+l’exercice public d’un culte
+
+Excédent ou déficit de l’exercice dont résultat des activités en relation avec
+l’exercice public d’un culte
+
+Situation nette (sous total)
+
+Fonds propres consomptibles
+
+Subventions d'investissement
+
 Provisions réglementées
 
-**Total I X X**
+**Total I**
 
-AUTRES FONDS PROPRES Fonds non remboursables Avances conditionnées Droits du
-concédant
+X
 
-**Total II X X**
+**X**
 
-FONDS REPORTES ET DEDIES Fonds reportés liés aux legs ou donations Fonds
-dédiés
+AUTRES FONDS PROPRES
+
+Fonds non remboursables
+
+Avances conditionnées
+
+Droits du concédant
+
+**Total II**
+
+X
+
+**X**
+
+FONDS REPORTES ET DEDIES
+
+Fonds reportés liés aux legs ou donations
+
+Fonds dédiés
 
 **Total III**
 
-PROVISIONS Provisions pour risques Provisions pour charges
+PROVISIONS
 
-**Total IV X X**
+Provisions pour risques
 
-DETTES Emprunts obligataires et assimilés Emprunts et dettes auprès des
-établissements de crédit Emprunts et dettes financières diverses Instruments
-financiers à terme dettes fournisseurs et comptes rattachés Dettes des legs ou
-donations Dettes fiscales et sociales Dettes sur immobilisations et comptes
-rattachés Autres dettes Produits constatés d’avance
+Provisions pour charges
 
-**Total V X X**
+**Total IV**
 
-Ecarts de conversion et différences d’évaluation Passif (VI) X X
+X
 
-**TOTAL GENERAL (I + II + III + IV + V + VI) X X**
+**X**
+
+DETTES
+
+Emprunts obligataires et assimilés
+
+Emprunts et dettes auprès des établissements de crédit
+
+Emprunts et dettes financières diverses
+
+Instruments financiers à terme dettes fournisseurs et comptes rattachés
+
+Dettes des legs ou donations
+
+Dettes fiscales et sociales
+
+Dettes sur immobilisations et comptes rattachés
+
+Autres dettes
+
+Produits constatés d’avance
+
+**Total V**
+
+X
+
+**X**
+
+Ecarts de conversion et différences d’évaluation Passif (VI)
+
+X X
+
+**TOTAL GENERAL (I + II + III + IV + V + VI)**
+
+X
+
+**X**
 
 * Pour l’application des dispositions de l’article 315-1 du règlement n°
 2014-03 du 5 juin 2014 modifié relatif au plan comptable général, la rubrique
@@ -96,57 +172,182 @@ capitaux propres.
 
 **IR4 - Exemple de présentation du compte de résultat COMPTE DE RESULTAT Exercice N Exercice N-1 Total dont activités en relation avec l’exercice public d’un culte Total dont activités en relation avec l’exercice public d’un culte**
 
-PRODUITS D'EXPLOITATION Cotisations Ventes de biens et services Ventes de
-biens dont ventes de dons en nature Ventes de prestations de service dont
-parrainages Produits de tiers financeurs Concours publics et subventions
-d'exploitation Versements des fondateurs ou consommations de la dotation
-consomptible Ressources liées à la générosité du public Dons manuels Mécénats
-Legs, donations et assurances-vie Contributions financières Reprises sur
-amortissements, dépréciations et provisions Produits des cessions
-d’immobilisations incorporelles et corporelles Utilisations des fonds dédiés
+PRODUITS D'EXPLOITATION
+
+Cotisations
+
+Ventes de biens et services
+
+Ventes de biens dont ventes de dons en nature
+
+Ventes de prestations de service dont parrainages
+
+Produits de tiers financeurs
+
+Concours publics et subventions d'exploitation
+
+Versements des fondateurs ou consommations de la dotation consomptible
+
+Ressources liées à la générosité du public
+
+Dons manuels
+
+Mécénats
+
+Legs, donations et assurances-vie
+
+Contributions financières
+
+Reprises sur amortissements, dépréciations et provisions
+
+Produits des cessions d’immobilisations incorporelles et corporelles
+
+Utilisations des fonds dédiés
+
 Autres produits
 
-**Total I X X X X**
+**Total I**
 
-CHARGES D'EXPLOITATION Achats de marchandises Variation de stock Autres achats
-et charges externes Aides financières Impôts, taxes et versements assimilés
-Salaires Cotisations sociales Dotations aux amortissements et aux
-dépréciations Dotations aux provisions Valeurs comptables des immobilisations
-incorporelles et corporelles cédées Reports en fonds dédiés Autres charges
+X
 
-**Total II X X X X 1. RESULTAT D'EXPLOITATION (I - II)**
+X
+
+X
+
+**X**
+
+CHARGES D'EXPLOITATION
+
+Achats de marchandises
+
+Variation de stock
+
+Autres achats et charges externes
+
+Aides financières
+
+Impôts, taxes et versements assimilés
+
+Salaires
+
+Cotisations sociales
+
+Dotations aux amortissements et aux dépréciations
+
+Dotations aux provisions
+
+Valeurs comptables des immobilisations incorporelles et corporelles cédées
+
+Reports en fonds dédiés
+
+Autres charges
+
+**Total II**
+
+X
+
+X
+
+X
+
+**X 1. RESULTAT D'EXPLOITATION (I - II)**
 
 PRODUITS FINANCIERS :
 
-De participation D'autres valeurs mobilières et créances de l'actif immobilisé
+De participation
+
+D'autres valeurs mobilières et créances de l'actif immobilisé
+
 Autres intérêts et produits assimilés
 
 **COMPTE DE RESULTAT Exercice N Exercice N-1 Total dont activités en relation avec l’exercice public d’un culte Total dont activités en relation avec l’exercice public d’un culte**
 
-Reprises sur dépréciations et provisions Différences positives de change
-Produits des immobilisations financières cédées Produits nets sur cessions de
-valeurs mobilières de placement et d’instruments de trésorerie
+Reprises sur dépréciations et provisions
 
-**Total III X X X X**
+Différences positives de change
+
+Produits des immobilisations financières cédées
+
+Produits nets sur cessions de valeurs mobilières de placement et d’instruments
+de trésorerie
+
+**Total III**
+
+X
+
+X
+
+X
+
+**X**
 
 CHARGES FINANCIERES :
 
-Dotations aux amortissements, aux dépréciations et aux provisions Intérêts et
-charges assimilées Différences négatives de change Valeurs comptables des
-immobilisations financières cédées Charges nettes sur cessions de valeurs
-mobilières de placement et d’instruments de trésorerie
+Dotations aux amortissements, aux dépréciations et aux provisions
 
-**Total IV X X X X 2. RESULTAT FINANCIER (III - IV) 3. RESULTAT COURANT avant impôts (I - II + III - IV)**
+Intérêts et charges assimilées
 
-PRODUITS EXCEPTIONNELS (V) CHARGES EXCEPTIONNELLES (VI)
+Différences négatives de change
 
-**4. RESULTAT EXCEPTIONNEL (V - VI) Participation des salariés aux résultats (VII) Impôts sur les bénéfices (VIII) Total des produits (I + III + V) X X X X Total des charges (II + IV + VI + VII + VIII) X X X X EXCEDENT OU DEFICIT X X X X CONTRIBUTIONS VOLONTAIRES EN NATURE**
+Valeurs comptables des immobilisations financières cédées
 
-Dons en nature Prestations en nature Bénévolat
+Charges nettes sur cessions de valeurs mobilières de placement et
+d’instruments de trésorerie
+
+**Total IV**
+
+X
+
+X
+
+X
+
+**X 2. RESULTAT FINANCIER (III - IV) 3. RESULTAT COURANT avant impôts (I - II + III - IV)**
+
+PRODUITS EXCEPTIONNELS (V)
+
+CHARGES EXCEPTIONNELLES (VI)
+
+**4. RESULTAT EXCEPTIONNEL (V - VI) Participation des salariés aux résultats (VII) Impôts sur les bénéfices (VIII) Total des produits (I + III + V)**
+
+X
+
+X
+
+X
+
+**X Total des charges (II + IV + VI + VII + VIII)**
+
+X
+
+X
+
+X
+
+**X EXCEDENT OU DEFICIT**
+
+X
+
+X
+
+X
+
+**X CONTRIBUTIONS VOLONTAIRES EN NATURE**
+
+Dons en nature
+
+Prestations en nature
+
+Bénévolat
 
 **TOTAL CHARGES DES CONTRIBUTIONS VOLONTAIRES EN NATURE**
 
-Secours en nature Mises à disposition gratuite de biens Prestations en nature
+Secours en nature
+
+Mises à disposition gratuite de biens
+
+Prestations en nature
+
 Personnel bénévole
 
 **TOTAL**

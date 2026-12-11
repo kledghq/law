@@ -11,11 +11,10 @@ positions de change, ouverts au bilan et au hors bilan, et libellés dans
 chacune des devises utilisées.
 
 47 Dans la comptabilité euros, les écritures en euros associées à des
-opérations de change sont
-
-enregistrées pour leur montant converti au cours du jour de l’opération, avec
-pour contrepartie des comptes de contre-valeur de positions de change, ouverts
-au bilan ou au hors bilan pour chacune des devises utilisées.
+opérations de change sont enregistrées pour leur montant converti au cours du
+jour de l’opération, avec pour contrepartie des comptes de contre-valeur de
+positions de change, ouverts au bilan ou au hors bilan pour chacune des
+devises utilisées.
 
 Le même principe s’applique lorsque les opérations impliquent des devises
 autres que l’euro.

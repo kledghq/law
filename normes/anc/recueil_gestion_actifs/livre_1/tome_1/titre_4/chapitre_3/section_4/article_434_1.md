@@ -4,9 +4,11 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 52
 
-différents marchés Les informations présentées dans les tableaux de cette
-section ont pour objectif de refléter les expositions directes et indirectes
-de l’OPC à capital variable à la date de clôture.
+différents marchés
+
+Les informations présentées dans les tableaux de cette section ont pour
+objectif de refléter les expositions directes et indirectes de l’OPC à capital
+variable à la date de clôture.
 
 Les expositions indirectes, résultant d’investissements dans des OPC à capital
 variable sont détaillées dans une rubrique spécifique mais ne sont pas
@@ -45,10 +47,11 @@ communiquer selon l’exposition finale encourue.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Détermination de la valeur de liquidation La valeur de liquidation est
-calculée au cours de clôture ou de compensation publié par le marché de
-négociation, ou tout autre cours homogène avec le cours retenu pour la
-valorisation de l’actif.
+IR 3 - Détermination de la valeur de liquidation
+
+La valeur de liquidation est calculée au cours de clôture ou de compensation
+publié par le marché de négociation, ou tout autre cours homogène avec le
+cours retenu pour la valorisation de l’actif.
 
 Pour les instruments conditionnels, il est ensuite appliqué le delta de marché
 à la valeur de liquidation du sous-jacent.

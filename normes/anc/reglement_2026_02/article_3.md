@@ -7,19 +7,18 @@ L’article 1123-2 est modifié comme suit :
 1/ Sous le « Poste 10 : Gains ou pertes sur opérations des portefeuilles de
 négociation » :
 
-a) après le quatrième alinéa, un nouvel alinéa ainsi rédigé est inséré :
+a) après le quatrième alinéa, un nouvel alinéa ainsi rédigé est inséré : « -
+le solde en bénéfice ou en perte des opérations sur crypto-actifs et assimilés
+de transaction. »
 
-« - le solde en bénéfice ou en perte des opérations sur crypto-actifs et
-assimilés de transaction. »
-
-b) après le treizième alinéa, un nouvel alinéa ainsi rédigé est inséré :
-
-« - sur crypto-actifs de transaction définis à l’article 3009. »
+b) après le treizième alinéa, un nouvel alinéa ainsi rédigé est inséré : « -
+sur crypto-actifs de transaction définis à l’article 3009. »
 
 2/ Sous le « Poste 12 : Autres produits d'exploitation bancaire », après le
-septième alinéa, le nouvel alinéa suivant ainsi rédigé est inséré : « « - le
-solde en bénéfice des opérations sur crypto-actifs et assimilés, autres que
-les crypto-actifs et assimilés de transaction. »
+septième alinéa, le nouvel alinéa suivant ainsi rédigé est inséré : «
+
+« - le solde en bénéfice des opérations sur crypto-actifs et assimilés, autres
+que les crypto-actifs et assimilés de transaction. »
 
 3/ Sous le « Poste 13 : Autres charges d'exploitation bancaire », les trois
 alinéas suivants ainsi rédigés sont insérés après le sixième alinéa :

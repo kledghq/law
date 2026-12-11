@@ -14,15 +14,14 @@ tant chez la mutuelle ou union ayant donné des opérations en substitution que
 chez la mutuelle ou union garante.
 
 52 Les opérations de transfert de risque par substitution sont d’une manière
-générale enregistrées selon
-
-des schémas d’écritures comptables analogues à ceux déjà existant pour les
-opérations de transfert de risques par réassurance. Dans l’un et l’autre cas
-en effet, il y a constat de l’opération élémentaire chez l’entreprise ayant
-donné des opérations en substitution puis constat d’un transfert de risque,
-mais il est tenu compte que les conditions de réalisation et la portée
-juridique de ces deux modes de transfert sont différentes et donnent lieu à
-des traitements et informations totalement dissociés.
+générale enregistrées selon des schémas d’écritures comptables analogues à
+ceux déjà existant pour les opérations de transfert de risques par
+réassurance. Dans l’un et l’autre cas en effet, il y a constat de l’opération
+élémentaire chez l’entreprise ayant donné des opérations en substitution puis
+constat d’un transfert de risque, mais il est tenu compte que les conditions
+de réalisation et la portée juridique de ces deux modes de transfert sont
+différentes et donnent lieu à des traitements et informations totalement
+dissociés.
 
 Toutes les opérations de transfert de risque et le cas échéant les mouvements
 de trésorerie associés font l’objet d’enregistrement par contrepartie de

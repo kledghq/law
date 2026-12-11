@@ -22,12 +22,13 @@ contrats, sont inscrits immédiatement en compte de résultat.
 
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
-(Instruction Commission Bancaire n°94-07) Les établissements enregistrent les
-achats et ventes d’options sur actions conformément aux principes décrits par
-l’instruction n° 94-04 (voir reprises de cette instruction dans les articles
-2514-1 et 2515-2) pour les contrats d’options de taux d’intérêt. Sont
-notamment requises les inscriptions des valeurs nominales des contrats dans
-les infirmations sur le hors bilan.
+(Instruction Commission Bancaire n°94-07)
+
+Les établissements enregistrent les achats et ventes d’options sur actions
+conformément aux principes décrits par l’instruction n° 94-04 (voir reprises
+de cette instruction dans les articles 2514-1 et 2515-2) pour les contrats
+d’options de taux d’intérêt. Sont notamment requises les inscriptions des
+valeurs nominales des contrats dans les infirmations sur le hors bilan.
 
 Les opérations de couverture affectée ne peuvent toutefois porter que sur des
 valeurs mobilières constituant l’actif sous-jacent du contrat d’option sur
@@ -156,12 +157,11 @@ charges, à hauteur du risque net encouru.
 
 Lors de la revente, du rachat, de l’exercice, ou à l’expiration d’une
 opération d’option de change, l’établissement inscrit dans l’élément « Charges
-sur instruments de cours de change »
-
-ou dans l’élément « Produits sur instruments de cours de change », selon le
-cas, la prime enregistrée dans l’élément « Instruments conditionnels de change
-». Lorsqu’il s’agit d’une opération de couverture, la prime est imputée au
-compte de résultat selon les modalités prévues à l’article 6 ci-dessous.
+sur instruments de cours de change » ou dans l’élément « Produits sur
+instruments de cours de change », selon le cas, la prime enregistrée dans
+l’élément « Instruments conditionnels de change ». Lorsqu’il s’agit d’une
+opération de couverture, la prime est imputée au compte de résultat selon les
+modalités prévues à l’article 6 ci-dessous.
 
 En cas d’exercice d’une opération d’option, les devises ou les instruments
 financiers sous-jacents livrés obéissent aux règles d’enregistrement et
@@ -232,11 +232,10 @@ part, ceux constitués au titre des opérations effectuées pour compte propre.
 8. Les établissements doivent être en mesure d’identifier les différents
 engagements résultant des opérations sur instruments financiers à terme de
 change, pour leur valeur nominale et en fonction de leur date d’échéance, au
-moins selon les critères suivants :
-
-transactions effectuées sur marchés organisés et assimilés ou de gré à gré,
-supports des contrats, achats ou ventes de contrats, opérations de marché ou
-de couverture, opérations fermes ou conditionnelles.
+moins selon les critères suivants : transactions effectuées sur marchés
+organisés et assimilés ou de gré à gré, supports des contrats, achats ou
+ventes de contrats, opérations de marché ou de couverture, opérations fermes
+ou conditionnelles.
 
 Les établissements inscrivent les engagements relatifs aux opérations sur
 instruments financiers à terme de change dans un élément rattaché à l’élément

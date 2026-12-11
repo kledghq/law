@@ -4,33 +4,43 @@ _Livre IV : modèles de comptes annuels ; Titre II : Modèles de comptes annuels
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 125
 
-I - Compte technique de l’assurance Non-vie Opérations brutes (y compris les
-opérations prises en substitution) Cessions et rétrocessions Opérations nettes
-Opérations nettes (N-1)
+I - Compte technique de l’assurance Non-vie
+
+Opérations brutes (y compris les opérations prises en substitution)
+
+Cessions et rétrocessions Opérations nettes Opérations nettes (N-1)
 
 1. Primes acquises :
 
-1a Primes + 1b Variation des provisions pour primes non acquises +/-
+1a Primes +
 
-2. Produits des placements alloués du compte non technique +
+1b Variation des provisions pour primes non acquises +/-
 
-3. Autres produits techniques +
+2. Produits des placements alloués du
 
-4. Charges des sinistres :
+| compte non technique | + |
+|---|---|
+| 3. Autres produits techniques | + |
+| 4. Charges des sinistres : |  |
+| 4a Prestations et frais payés | - |
 
-4a Prestations et frais payés - 4b Charges des provisions pour sinistres à
-payer +/-
+4b Charges des provisions pour sinistres à payer +/-
 
-5. Charges des autres provisions techniques +/-
+| 5. Charges | des | autres | provisions |  |
+|---|---|---|---|---|
+| techniques |  |  |  |  |
+|  |  |  |  | +/- |
+| 6. Participation aux résultats |  |  |  | - |
+| 7. Frais d’acquisition et d’administration |  |  |  |  |
+| 7a Frais d’acquisition |  |  |  | - |
+| 7b Frais d’administration |  |  |  | - |
 
-6. Participation aux résultats -
+7c Commissions reçues des réassureurs et des garants en substitution +
 
-7. Frais d’acquisition et d’administration 7a Frais d’acquisition - 7b Frais
-d’administration - 7c Commissions reçues des réassureurs et des garants en
-substitution +
+| 8. Autres charges techniques |  |  |  |  | - |
+|---|---|---|---|---|---|
+| 9. Variation | de | la | provision | pour |  |
 
-8. Autres charges techniques -
-
-9. Variation de la provision pour égalisation +/-
+égalisation +/-
 
 I - Résultat technique de l’assurance Non-vie

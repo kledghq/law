@@ -26,25 +26,72 @@ Ces informations concernent :
 
 • les acquisitions et cessions temporaires de titres.
 
-en milliers Contreparties Valeur actuelle constitutive d’une créance Valeur
-actuelle constitutive d’une dette OPERATIONS FIGURANT A L’ACTIF DU BILAN
-Dépôts Instruments financiers à terme non compensés Créances représentatives
-de titres reçus en pension Créances représentatives de titres donnés en
-garantie Créances représentatives de titres prêtés XXX Titres financiers
-empruntés Titres reçus en garantie Titres financiers donnés en pension XXX YYY
-Autres contreparties Créances Collatéral espèces YYY Dépôt de garantie espèces
-versé ZZZ OPERATIONS FIGURANT AU PASSIF DU BILAN Dettes représentatives des
-titres empruntés Dettes représentatives de titres donnés en pension XXX
-Instruments financiers à terme non compensés Dettes Collatéral espèces
+en milliers Contreparties
+
+Valeur actuelle constitutive d’une créance
+
+Valeur actuelle constitutive d’une dette
+
+OPERATIONS FIGURANT A L’ACTIF DU BILAN
+
+Dépôts
+
+Instruments financiers à terme non compensés
+
+Créances représentatives de titres reçus en pension
+
+Créances représentatives de titres donnés en garantie
+
+Créances représentatives de titres prêtés
+
+XXX
+
+Titres financiers empruntés
+
+Titres reçus en garantie
+
+Titres financiers donnés en pension
+
+XXX
+
+YYY
+
+Autres contreparties
+
+Créances
+
+Collatéral espèces
+
+YYY
+
+Dépôt de garantie espèces versé
+
+ZZZ
+
+OPERATIONS FIGURANT AU PASSIF DU BILAN
+
+Dettes représentatives des titres empruntés
+
+Dettes représentatives de titres donnés en pension
+
+XXX
+
+Instruments financiers à terme non compensés
+
+Dettes
+
+Collatéral espèces
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Modalités de mise en oeuvre La mesure du risque de contrepartie ne
-porte que sur les opérations ou contrats de gré à gré ; ainsi les Instruments
-Financiers à Terme négociés sur un marché organisé et compensés via une
-chambre de compensation agréée ne sont pas pris en compte dans ce tableau.
+IR 3 - Modalités de mise en oeuvre
+
+La mesure du risque de contrepartie ne porte que sur les opérations ou
+contrats de gré à gré ; ainsi les Instruments Financiers à Terme négociés sur
+un marché organisé et compensés via une chambre de compensation agréée ne sont
+pas pris en compte dans ce tableau.
 
 Changes à terme : comme au bilan les 2 "jambes" sont compensées et présentées
 en Instruments financiers à terme non compensés, soit à l'actif soit au

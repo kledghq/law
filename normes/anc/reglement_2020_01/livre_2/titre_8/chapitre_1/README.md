@@ -4,7 +4,7 @@
 
 ## Subdivisions
 
-- [Section 1 : Modèle de bilan consolidé d’un groupe autre que d’assurance ou du secteur](section_1/README.md): 1 articles
+- [Section 1 : Modèle de bilan consolidé d’un groupe autre que d’assurance ou du secteur bancaire](section_1/README.md): 1 articles
 - [Section 2 : Modèle de compte de résultat d’un groupe autre que d’assurance ou du secteur bancaire](section_2/README.md): 2 articles
 - [Section 3 : Modèle de bilan consolidé d’un groupe d’assurance](section_3/README.md): 1 articles
 - [Section 4 : Modèle de tableau des engagements reçus et donnés d’un groupe d’assurance](section_4/README.md): 1 articles

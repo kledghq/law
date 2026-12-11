@@ -4,9 +4,11 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 39
 
-titres détenus à long terme Montant brut en début et en fin d'exercice des
-participations, des parts dans des entreprises liées et des autres titres
-détenus à long terme ; transferts et mouvements de l'exercice ;
+titres détenus à long terme
+
+Montant brut en début et en fin d'exercice des participations, des parts dans
+des entreprises liées et des autres titres détenus à long terme ; transferts
+et mouvements de l'exercice ;
 
 Montant cumulé des dépréciations à la date du bilan ainsi que les dotations et
 reprises liées à des dépréciations effectuées pendant l'exercice ;

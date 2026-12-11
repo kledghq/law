@@ -49,16 +49,18 @@ du groupe joue le rôle de porteur (cf. article 211-7) ;
 
 - d'opérations d'assistance financière, d'assainissement ou de sauvetage.
 
-(IR3) Analyse des restrictions sévères et durables Pour apprécier une
-situation de restrictions sévères et durables, il doit être mené une analyse
-de tous les faits et circonstances, notamment législatifs ou réglementaires,
-susceptibles de justifier ou remettre en cause substantiellement le contrôle
-ou les possibilités de transfert de fonds. Une information relative à cette
-analyse est donnée dans l’annexe des comptes.
+(IR3) Analyse des restrictions sévères et durables
 
-(IR 4) Exemple de restrictions sévères et durables A titre d’exemple, les
-entités non-HLM détenant des entités HLM sont soumises à des restrictions qui
-généralement peuvent être qualifiées de sévères et durables dans la mesure où
-la réglementation qui leur est applicable ne leur permet ni de bénéficier des
-résultats de ces participations sans restriction ni d’appréhender leur
-patrimoine.
+Pour apprécier une situation de restrictions sévères et durables, il doit être
+mené une analyse de tous les faits et circonstances, notamment législatifs ou
+réglementaires, susceptibles de justifier ou remettre en cause
+substantiellement le contrôle ou les possibilités de transfert de fonds. Une
+information relative à cette analyse est donnée dans l’annexe des comptes.
+
+(IR 4) Exemple de restrictions sévères et durables
+
+A titre d’exemple, les entités non-HLM détenant des entités HLM sont soumises
+à des restrictions qui généralement peuvent être qualifiées de sévères et
+durables dans la mesure où la réglementation qui leur est applicable ne leur
+permet ni de bénéficier des résultats de ces participations sans restriction
+ni d’appréhender leur patrimoine.

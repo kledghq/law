@@ -16,8 +16,13 @@ si elle est différente de celle des comptes d’ensemble et l’éventuelle
 fraction de capital détenu directement ou indirectement selon le modèle
 ci-dessous :
 
-Entités intégrées Mode intégration Date de clôture Pourcentage de capital
-détenu Entité 1 à N, Adresse 1 à N
+Entités intégrées
+
+Mode intégration
+
+Date de clôture
+
+Pourcentage de capital détenu Entité 1 à N, Adresse 1 à N
 
 • liste des entités exclues des comptes d’ensemble et justification des motifs
 d’exclusion ;

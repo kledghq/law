@@ -22,13 +22,44 @@ locataires » et « autres créances ».
 A titre indicatif, les informations peuvent être données sous la forme
 suivante :
 
-Décomposition des créances Décomposition des postes du bilan Exercice N
-Exercice N-1 Créances locataires Créances locataires Créances douteuses
-Dépréciation des créances locataires Total Evolution des dépréciations
-Exercice N-1 Dotation de l’exercice Reprise de l’exercice Exercice N
-Dépréciation des créances locatives Décomposition des postes de bilan Exercice
-N Exercice N-1 Autres créances Intérêts ou dividendes à recevoir Etat et
-autres collectivités Syndics Autres débiteurs Charges constatées d’avance
+Décomposition des créances
+
+Décomposition des postes du bilan
+
+Exercice N
+
+Exercice N-1
+
+Créances locataires
+
+Créances locataires
+
+Créances douteuses
+
+Dépréciation des créances locataires
+
+Total
+
+| Evolution des dépréciations | Exercice N-1 | Dotation |  |  |
+|---|---|---|---|---|
+|  |  | de |  |  |
+|  |  | l’exercice |  |  |
+|  |  |  | Reprise de l’exercice | Exercice N |
+| Dépréciation des créances locatives |  |  |  |  |
+| Décomposition des postes de bilan |  |  | Exercice N | Exercice N-1 |
+
+Autres créances
+
+Intérêts ou dividendes à recevoir
+
+Etat et autres collectivités
+
+Syndics
+
+Autres débiteurs
+
+Charges constatées d’avance
+
 Total
 
 c. Autres actifs
@@ -48,10 +79,21 @@ a. Provisions pour risques et charges
 
 • Présenter la nature des principales provisions pour risques et charges
 
-• Présenter les variations entre N-1 et N Détail des provisions Provisions
-Exercice N-1 Dotation de l’exercice Reprise de l’exercice Exercice N
+• Présenter les variations entre N-1 et N
 
-b. Dettes Décomposition des dettes
+Détail des provisions
+
+Provisions
+
+Exercice N-1
+
+Dotation de l’exercice
+
+Reprise de l’exercice Exercice N
+
+b. Dettes
+
+Décomposition des dettes
 
 • Etat des échéances des emprunts contractés auprès des établissements de
 crédit à la date de clôture et mode de rémunération et de remboursement ;
@@ -62,26 +104,69 @@ du montant des dettes rattachées.
 A titre indicatif, les informations peuvent être données sous la forme
 suivante :
 
-Décomposition des dettes Décomposition des postes au bilan Exercice N Exercice
-N-1 Emprunts Concours bancaires courants Total de dettes envers les
-établissements de crédit Total des dépôts de garanties reçus Locataires
-créditeurs Fournisseurs et comptes rattachés Etats et autres collectivités
-Autres créditeurs Produits constatés d’avance Total des autres dettes
+Décomposition des dettes
 
-c. Détail des emprunts Présenter les montants des emprunts à la clôture selon
-leur durée restant à courir.
+Décomposition des postes au bilan
+
+Exercice N
+
+Exercice N-1 Emprunts
+
+Concours bancaires courants
+
+Total de dettes envers les établissements de crédit
+
+Total des dépôts de garanties reçus
+
+Locataires créditeurs
+
+Fournisseurs et comptes rattachés
+
+Etats et autres collectivités
+
+Autres créditeurs
+
+Produits constatés d’avance
+
+Total des autres dettes
+
+c. Détail des emprunts
+
+Présenter les montants des emprunts à la clôture selon leur durée restant à
+courir.
 
 A titre indicatif, les informations peuvent être données sous la forme
 suivante :
 
-Ventilation par maturité résiduelle Jusqu’à 1 an [1-5 ans] > 5 ans Total
-Emprunts à taux fixe Emprunts amortissables Emprunts « in fine »
+Ventilation par maturité résiduelle
 
-Emprunts à taux variable Emprunts amortissables Emprunts « in fine »
+Jusqu’à 1 an [1-5 ans] > 5 ans
 
-Total Ventilation des emprunts par nature d’actifs Ventilation des emprunts
-par nature d’actifs Exercice N Exercice N-1 Emprunts immobiliers Autres
-emprunts Pour les emprunts à taux fixe, présenter :
+Total Emprunts à taux fixe
+
+Emprunts amortissables
+
+Emprunts « in fine »
+
+Emprunts à taux variable
+
+Emprunts amortissables
+
+Emprunts « in fine »
+
+Total
+
+Ventilation des emprunts par nature d’actifs
+
+Ventilation des emprunts par nature d’actifs
+
+Exercice N
+
+Exercice N-1 Emprunts immobiliers
+
+Autres emprunts
+
+Pour les emprunts à taux fixe, présenter :
 
 • les caractéristiques des emprunts (taux, échéance…) ;
 

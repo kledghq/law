@@ -7,21 +7,45 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les OPC à capital variable établissent un tableau d’évolution des capitaux
 propres sur l’exercice, selon le modèle suivant :
 
-Evolution des capitaux propres au cours de l’exercice Exercice N Exercice N-1
-Capitaux propres début d'exercice Flux de l'exercice :
+Evolution des capitaux propres au cours de l’exercice
+
+Exercice
+
+N
+
+Exercice N-1 Capitaux propres début d'exercice
+
+Flux de l'exercice :
 
 Souscriptions appelées (y compris la commission de souscription acquise à
-l’OPC) 1 Rachats (sous déduction de la commission de rachat acquise à l’OPC)
-Revenus nets de l’exercice avant comptes de régularisation Plus ou
-moins-values réalisées nettes avant comptes de régularisation Variation des
-plus ou moins-values latentes avant compte de régularisation Distribution de
-l’exercice antérieur sur revenus nets Distribution de l’exercice antérieur sur
-plus ou moins-values réalisées nettes Distribution de l’exercice antérieur sur
-plus-values latentes 2 Acomptes versés au cours de l’exercice sur revenus nets
+l’OPC) 1
+
+Rachats (sous déduction de la commission de rachat acquise à l’OPC)
+
+Revenus nets de l’exercice avant comptes de régularisation
+
+Plus ou moins-values réalisées nettes avant comptes de régularisation
+
+Variation des plus ou moins-values latentes avant compte de régularisation
+
+Distribution de l’exercice antérieur sur revenus nets
+
+Distribution de l’exercice antérieur sur plus ou moins-values réalisées nettes
+
+Distribution de l’exercice antérieur sur plus-values latentes 2
+
+Acomptes versés au cours de l’exercice sur revenus nets
+
 Acomptes versés au cours de l’exercice sur plus ou moins-values réalisées
-nettes Acomptes versés au cours de l’exercice sur plus-values latentes 2
-Autres éléments Capitaux propres en fin d’exercice (= Actif net) 1 Cette
-rubrique intègre également les montants appelés pour les sociétés de capital
-investissement.
+nettes
+
+Acomptes versés au cours de l’exercice sur plus-values latentes 2
+
+Autres éléments
+
+Capitaux propres en fin d’exercice (= Actif net)
+
+1 Cette rubrique intègre également les montants appelés pour les sociétés de
+capital investissement.
 
 2 Rubrique spécifique aux MMF.

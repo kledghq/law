@@ -53,37 +53,42 @@ l'entité ad hoc est également consolidée, car considérée comme contrôlée.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR2) Application au cas particulier de l’autopilotage L'existence d'un
-mécanisme d'autopilotage (prédétermination des activités d'une entité ad hoc)
-ne préjuge pas du contrôle effectif de cette entité par une contrepartie
-donnée. Bien souvent en effet, les limites imposées aux activités de l'entité
-ad hoc sont conçues de manière à servir et protéger les intérêts des parties
-prenantes sans qu'aucune d'entre elles ne puisse prendre seule le contrôle de
-l'entité. L'analyse selon les critères définis précédemment est dès lors
-nécessaire pour caractériser l'existence d'un contrôle entraînant la
-consolidation. En particulier, lorsqu'un tel mécanisme oriente les décisions
-dans l'intérêt d'une des parties, cette dernière est considérée comme exerçant
-un contrôle de fait.
+(IR2) Application au cas particulier de l’autopilotage
 
-(IR3) Entité ad hoc dans un groupe du secteur bancaire Pour les groupes du
-secteur bancaire, il convient de distinguer la situation dans laquelle le
-pouvoir de décision sur les activités courantes correspond à une relation
-fiduciaire avec une gestion pour compte de tiers et dans l’intérêt des
-différentes parties, aucune d’entre elles ne contrôlant l’entité ad hoc de
-manière exclusive, de la situation dans laquelle ce pouvoir n’est exercé que
-dans le seul intérêt de l’entité consolidante.
+L'existence d'un mécanisme d'autopilotage (prédétermination des activités
+d'une entité ad hoc) ne préjuge pas du contrôle effectif de cette entité par
+une contrepartie donnée. Bien souvent en effet, les limites imposées aux
+activités de l'entité ad hoc sont conçues de manière à servir et protéger les
+intérêts des parties prenantes sans qu'aucune d'entre elles ne puisse prendre
+seule le contrôle de l'entité. L'analyse selon les critères définis
+précédemment est dès lors nécessaire pour caractériser l'existence d'un
+contrôle entraînant la consolidation. En particulier, lorsqu'un tel mécanisme
+oriente les décisions dans l'intérêt d'une des parties, cette dernière est
+considérée comme exerçant un contrôle de fait.
 
-(IR4) Entités liées à des avantages aux salariés La détermination du contrôle
-selon les critères exposés ci-dessus s’applique par exemple aux entités créées
-dans le cadre de régimes d’avantages postérieurs à l’emploi ou de régimes
-d’avantages payés en instruments de capitaux propres.
+(IR3) Entité ad hoc dans un groupe du secteur bancaire
 
-(IR4) Entités liées à des cessions de créances En ce qui concerne les entités
-ad hoc issues d’opérations de cession de créances, compte tenu de leur nature,
-de leur objet (acquisition d'un portefeuille de créances) et de leur cadre
-juridique et réglementaire, la perte du pouvoir de décision est déterminante
-pour décider de l’exclusion de ces entités du périmètre de consolidation ou de
-leur inclusion.
+Pour les groupes du secteur bancaire, il convient de distinguer la situation
+dans laquelle le pouvoir de décision sur les activités courantes correspond à
+une relation fiduciaire avec une gestion pour compte de tiers et dans
+l’intérêt des différentes parties, aucune d’entre elles ne contrôlant l’entité
+ad hoc de manière exclusive, de la situation dans laquelle ce pouvoir n’est
+exercé que dans le seul intérêt de l’entité consolidante.
+
+(IR4) Entités liées à des avantages aux salariés
+
+La détermination du contrôle selon les critères exposés ci-dessus s’applique
+par exemple aux entités créées dans le cadre de régimes d’avantages
+postérieurs à l’emploi ou de régimes d’avantages payés en instruments de
+capitaux propres.
+
+(IR4) Entités liées à des cessions de créances
+
+En ce qui concerne les entités ad hoc issues d’opérations de cession de
+créances, compte tenu de leur nature, de leur objet (acquisition d'un
+portefeuille de créances) et de leur cadre juridique et réglementaire, la
+perte du pouvoir de décision est déterminante pour décider de l’exclusion de
+ces entités du périmètre de consolidation ou de leur inclusion.
 
 La conservation de la majorité des risques et des avantages économiques
 afférents aux créances cédées constitue une présomption de conservation d'une

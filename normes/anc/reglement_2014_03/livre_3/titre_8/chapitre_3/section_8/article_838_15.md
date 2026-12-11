@@ -90,32 +90,48 @@ L’information relative à l’évolution du nombre de jetons émis et restant 
 nature des flux de jetons de l’émetteur ; elle peut prendre la forme suivante
 :
 
-Nombre de jetons émis Attribués gratuitement Attribués de manière
-préférentielle Autres Nombre total de jetons émis Nombre de jetons restant à
-émettre Nombre de jetons à l’ouverture de l’exercice 1 200 49 998 800 50 000
-000 50 000 000 Mouvements annuels sur jetons 40 000 85 000 35 055 000 35 180
-000 - 35 180 000
+Nombre de jetons émis
 
-- Nombre de jetons émis publiquement 10 000 000 10 000 000
+Attribués gratuitement
 
-- Nombre de jetons attribués au projet (*) 25 000 000 25 000 000
+Attribués de manière préférentielle
 
-- Nombre de jetons alloués gratuitement aux salariés 10 000 10 000
+Autres
+
+Nombre total de jetons émis Nombre de jetons restant à émettre
+
+Nombre de jetons à l’ouverture de l’exercice
+
+|  |  | 1 200 | 49 998 800 50 000 000 50 000 000 |
+|---|---|---|---|
+| Mouvements annuels sur jetons | 40 000 | 85 000 | 35 055 000 35 180 000 - 35 180 000 |
+| - Nombre de jetons émis publiquement |  |  | 10 000 000 10 000 000 |
+| - Nombre de jetons attribués au projet (*) |  |  | 25 000 000 25 000 000 |
+| - Nombre de jetons alloués gratuitement |  |  |  |
+| aux salariés |  |  |  |
+|  | 10 000 |  | 10 000 |
 
 - Nombre de jetons alloués gratuitement aux fondateurs
 
-- Nombre de jetons alloués gratuitement à des tiers 30 000
+- Nombre de jetons alloués gratuitement à des tiers
+
+30 000
 
 - Nombre de jetons alloués de manière préférentielle aux salariés
 
-- Nombre de jetons alloués de manière préférentielle aux fondateurs 55 000 55
-000 110 000
+- Nombre de jetons alloués de manière préférentielle aux fondateurs
 
-- Nombre de jetons alloués de manière préférentielle à des tiers 30 000 30 000
-Nombre de jetons annulés - 32 000 - 32 000 Autres motifs à détailler Nombre de
-jetons à la clôture de l’exercice 40 000 86 200 85 021 800 85 148 000 14 820
-000 (*) Jetons émis attribués à la personne morale porteuse du projet,
-susceptible de générer des avantages économiques ultérieurs.
+|  | 55 000 | 55 000 | 110 000 |
+|---|---|---|---|
+| - Nombre de jetons alloués de manière |  |  |  |
+| préférentielle à des tiers |  |  |  |
+|  | 30 000 |  | 30 000 |
+| Nombre de jetons annulés |  | - 32 000 | - 32 000 |
+| Autres motifs à détailler |  |  |  |
+| Nombre de jetons à la clôture de l’exercice 40 000 | 86 200 | 85 021 800 85 148 000 14 820 000 |  |
+
+(*) Jetons émis attribués à la personne morale porteuse du projet, susceptible
+de générer des avantages économiques ultérieurs.
 
 **IR3 – Détenteurs de jetons – Précisions sur les informations dans l’annexe**
 
@@ -127,7 +143,27 @@ L’information relative aux jetons détenus sera présentée de la manière la 
 pertinente qui correspond aux intentions de gestion, dissociant par exemple
 les natures des jetons détenus ; elle pourra prendre la forme suivante :
 
-Jetons immobilisés Nombre Montant net d’amortissement Dépréciation Valeur
-vénale Jetons amortissables Jetons non amortissables Total Jetons détenus
-Nombre Valeur vénale Jetons détenus Jetons auto-détenus (*) Jetons donnés en
-garantie Total (*) Jetons de l’émetteur rachetés sur le marché secondaire.
+**Jetons immobilisés**
+
+|  |  | Nombre | Montant net d’amortissement | Dépréciation | Valeur vénale |
+|---|---|---|---|---|---|
+| Jetons amortissables |  |  |  |  |  |
+| Jetons | non |  |  |  |  |
+
+amortissables
+
+Total
+
+**Jetons détenus**
+
+|  |  |  | Nombre | Valeur vénale |
+|---|---|---|---|---|
+| Jetons détenus |  |  |  |  |
+|  | Jetons auto-détenus (*) |  |  |  |
+| Jetons | donnés | en |  |  |
+
+garantie
+
+Total
+
+(*) Jetons de l’émetteur rachetés sur le marché secondaire.

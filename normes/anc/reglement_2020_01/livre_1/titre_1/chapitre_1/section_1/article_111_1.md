@@ -13,9 +13,11 @@ normes comptables.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR2) Autres règlements de l’Autorité des normes comptables Les autres
-règlements qui prévoient des dispositions spécifiques pour l’établissement de
-comptes consolidés ou de comptes combinés sont les suivants :
+(IR2) Autres règlements de l’Autorité des normes comptables
+
+Les autres règlements qui prévoient des dispositions spécifiques pour
+l’établissement de comptes consolidés ou de comptes combinés sont les suivants
+:
 
 - règlement n° 2009-10 du 3 décembre 2009 afférent aux règles comptables des
 organisations syndicales.

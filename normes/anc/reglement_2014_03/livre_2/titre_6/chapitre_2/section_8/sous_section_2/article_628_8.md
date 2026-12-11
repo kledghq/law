@@ -43,23 +43,27 @@ même risque (ex. appels d’offre) ;
 Coface qui correspond économiquement à une couverture parfaite d’un événement
 futur (même incertain) doit pouvoir être qualifié de couverture.
 
-Traitement comptable de l’élément couvert La comptabilité de couverture ne
-modifie pas le traitement comptable de l’élément couvert. Cependant, lorsque
-l’élément couvert est susceptible d’être déprécié ou de générer une provision
-pour risque, il est nécessaire de prendre en compte l’effet de la couverture
-dans l’évaluation de la dépréciation ou de la provision. L’effet de la
-couverture ne peut être pris en compte qu’à hauteur de la portion de risque
-couverte et en veillant à maintenir un niveau de provision approprié sur
-l’élément couvert en cas d’opération d’optimisation sans prise de risque.
+Traitement comptable de l’élément couvert
 
-Couverture de change Il convient de préciser qu’un actif ou un passif
-enregistré au bilan pour une contre-valeur en euro à un cours de change
-historique peut être documenté comme élément couvert même s’il n’est pas
-réévalué au bilan par la suite au titre des variations de change. L’article
-628-8 indique que le critère de réduction du risque peut être respecté même si
-ce risque n’est pas traduit comptablement en tant que tel. Cet actif ou passif
-doit néanmoins générer une exposition économique à un risque de change, il
-peut prendre différentes formes:
+La comptabilité de couverture ne modifie pas le traitement comptable de
+l’élément couvert. Cependant, lorsque l’élément couvert est susceptible d’être
+déprécié ou de générer une provision pour risque, il est nécessaire de prendre
+en compte l’effet de la couverture dans l’évaluation de la dépréciation ou de
+la provision. L’effet de la couverture ne peut être pris en compte qu’à
+hauteur de la portion de risque couverte et en veillant à maintenir un niveau
+de provision approprié sur l’élément couvert en cas d’opération d’optimisation
+sans prise de risque.
+
+Couverture de change
+
+Il convient de préciser qu’un actif ou un passif enregistré au bilan pour une
+contre-valeur en euro à un cours de change historique peut être documenté
+comme élément couvert même s’il n’est pas réévalué au bilan par la suite au
+titre des variations de change. L’article 628-8 indique que le critère de
+réduction du risque peut être respecté même si ce risque n’est pas traduit
+comptablement en tant que tel. Cet actif ou passif doit néanmoins générer une
+exposition économique à un risque de change, il peut prendre différentes
+formes:
 
 • un titre de participation d’une filiale à l’étranger peut être considéré
 comme élément couvert, mais seulement à hauteur de l’équivalent en devise de

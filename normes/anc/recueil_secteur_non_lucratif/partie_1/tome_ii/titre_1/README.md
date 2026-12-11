@@ -1,4 +1,4 @@
-# Titre I : Activités sociales et médico-sociales gérées par des personnes
+# Titre I : Activités sociales et médico-sociales gérées par des personnes morales de droit privé non commerçantes à but non lucratif (Règl. ANC n° 2019-04)
 
 14 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
 

@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 158
 
-20 : Immobilisations incorporelles et frais d’établissement Le compte 201 «
-Frais d'établissement » enregistre les frais d'établissement soit directement,
-soit par l'intermédiaire du compte 72 « Production immobilisée ».
+20 : Immobilisations incorporelles et frais d’établissement
+
+Le compte 201 « Frais d'établissement » enregistre les frais d'établissement
+soit directement, soit par l'intermédiaire du compte 72 « Production
+immobilisée ».
 
 Le compte 203 « Frais de développement » enregistre les frais de développement
 qui peuvent être inscrits dans les immobilisations incorporelles. Il est

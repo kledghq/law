@@ -15,10 +15,20 @@ expliquant les écarts entre ces deux valeurs.
 
 Cette affectation peut être présentée de la manière suivante :
 
-Immobilisations financières contrôlées Valeur comptable Valeur estimée
-Immeubles Dettes Autres actifs et passifs (*) Ecart d’acquisition Total (=
-prix d’acquisition) (*) Le montant des autres actifs et passifs doit être
-détaillé dans la colonne valeur estimée
+Immobilisations financières contrôlées
+
+Valeur comptable
+
+Valeur estimée Immeubles
+
+Dettes
+
+Autres actifs et passifs (*)
+
+Ecart d’acquisition
+
+Total (= prix d’acquisition) (*) Le montant des autres actifs et passifs doit
+être détaillé dans la colonne valeur estimée
 
 • les principes comptables appliqués dans la participation contrôlée sur les
 placements immobiliers et les moyens de financement.

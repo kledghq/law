@@ -37,7 +37,11 @@ considération.
 
 _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
-**Amortissement et dépréciation des actifs – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général • Valeur vénale**
+**Amortissement et dépréciation des actifs – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
+
+•
+
+**Valeur vénale**
 
 La meilleure indication de la valeur vénale d’un actif est le prix figurant
 dans un accord de vente irrévocable signé à l’occasion d’une transaction dans
@@ -57,9 +61,9 @@ coûts externes et internes à l’entité, permettant de mettre l’actif en é
 d’être vendu. Il en est ainsi par exemple des frais d’acte, des frais de
 timbre et taxes similaires liées à la transaction, des coûts d’enlèvement de
 l’actif et des coûts marginaux directement engagés pour mettre l’actif en état
-d’être vendu.
+d’être vendu. •
 
-**• Valeur d’usage**
+**Valeur d’usage**
 
 Les critères et la méthode de calcul des avantages économiques futurs retenus
 pour un actif sont appliqués de façon permanente à chaque évaluation de la
@@ -113,9 +117,9 @@ de sortie.
 Le taux d’actualisation est un taux reflétant la valeur temps de l’argent et
 les risques spécifiques à l’actif dans la perspective d’utilisation de l’actif
 par l’entité. Il ne reflète pas les risques et avantages déjà pris en compte
-dans les estimations de flux de trésorerie.
+dans les estimations de flux de trésorerie. •
 
-**• Valeur d’usage dans le secteur associatif ou public**
+**Valeur d’usage dans le secteur associatif ou public**
 
 Pour les entités du secteur associatif ou public, il convient de tenir compte
 de la notion de potentiel de services attendus pour déterminer la valeur

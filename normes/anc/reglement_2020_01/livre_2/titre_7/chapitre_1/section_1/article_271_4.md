@@ -14,11 +14,12 @@ règles comptables sont maintenues dans les comptes consolidés.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR4) Consolidation dans un groupe multisectoriel Dans le cas où un groupe
-intègre une entité appartenant à un secteur d’activité différent du sien (par
-exemple une entité industrielle et commerciale dans un groupe d’assurance) les
-transactions de cette entité sont traitées selon les principes comptables
-applicables à son activité.
+(IR4) Consolidation dans un groupe multisectoriel
+
+Dans le cas où un groupe intègre une entité appartenant à un secteur
+d’activité différent du sien (par exemple une entité industrielle et
+commerciale dans un groupe d’assurance) les transactions de cette entité sont
+traitées selon les principes comptables applicables à son activité.
 
 Lorsque des filiales bancaires ou d’assurance font partie du périmètre de
 consolidation d’un groupe industriel et commercial, leurs comptes sont
@@ -31,11 +32,13 @@ et dettes financières dans ces comptes au motif que leur nature serait
 analysée différemment selon les règles comptables de présentation liées à
 l'activité principale du groupe.
 
-(IR4) Autre exemple Un groupe, majoritairement assurance, établit des comptes
-consolidés. Ce groupe détient un sous-groupe d’assurance, un sous-groupe
-banque et un OPCVM. L’OPCVM est détenu à 70 % par le sous-groupe banque et à
-30 % par le sous-groupe d’assurance. L’OPCVM est une SICAV que le sous-groupe
-banque est tenu d’intégrer dans le périmètre de consolidation.
+(IR4) Autre exemple
+
+Un groupe, majoritairement assurance, établit des comptes consolidés. Ce
+groupe détient un sous-groupe d’assurance, un sous-groupe banque et un OPCVM.
+L’OPCVM est détenu à 70 % par le sous-groupe banque et à 30 % par le
+sous-groupe d’assurance. L’OPCVM est une SICAV que le sous-groupe banque est
+tenu d’intégrer dans le périmètre de consolidation.
 
 La SICAV détenue à 70 % par la banque est consolidée par intégration globale
 dans le périmètre défini selon les règles bancaires. Par contre, les 30 %

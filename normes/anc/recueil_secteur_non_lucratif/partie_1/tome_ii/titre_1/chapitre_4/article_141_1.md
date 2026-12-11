@@ -1,6 +1,6 @@
 ## Secteur non lucratif, article 141-1
 
-_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome II : Règlements applicables à des activités ou des entités du secteur non lucratif, avec renvois au règlement ANC n° 2018-06 ; Titre I : Activités sociales et médico-sociales gérées par des personnes ; Chapitre 4 : Nomenclature des comptes_
+_Partie I : Règlements applicables pour l’établissement des comptes annuels ; Tome II : Règlements applicables à des activités ou des entités du secteur non lucratif, avec renvois au règlement ANC n° 2018-06 ; Titre I : Activités sociales et médico-sociales gérées par des personnes morales de droit privé non commerçantes à but non lucratif (Règl. ANC n° 2019-04) ; Chapitre 4 : Nomenclature des comptes_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 101
 
@@ -10,22 +10,41 @@ applicable, les comptes suivants sont créés sous réserve des dispositions des
 articles 141-2 et 141-3 :
 
 10685 - Réserves des activités sociales et médico-sociales sous gestion
-contrôlée 115 - Report à nouveau des activités sociales et médico-sociales
-sous gestion contrôlée 1150 - Report à nouveau des activités sociales et
-médico-sociales sous gestion contrôlée (solde créditeur) 1159 - Report à
-nouveau des activités sociales et médico-sociales sous gestion contrôlée
-(solde débiteur) 11590 - Report à nouveau des activités sociales et
-médico-sociales prises en charge sous gestion contrôlée (solde débiteur) 11591
-- Report à nouveau constitué des charges rejetées des activités sociales et
-médico-sociales sous gestion contrôlée 11592 - Report à nouveau constitué des
-charges et produits des activités sociales et médico-sociales sous gestion
-contrôlée dont la prise en compte est différée 1201 - Excédent de l’exercice
-hors activités sociales et médico-sociales 1202 - Excédent de l’exercice des
-autres activités sociales et médico-sociales 1205 - Excédent de l’exercice des
-activités sociales et médico-sociales sous gestion contrôlée 1291 - Déficit de
-l’exercice hors activités sociales et médico-sociales 1292 - Déficit de
-l’exercice des autres activités sociales et médico-sociales 1295 - Déficit de
-l’exercice des activités sociales et médico-sociales sous gestion contrôlée
+contrôlée
+
+115 - Report à nouveau des activités sociales et médico-sociales sous gestion
+contrôlée
+
+1150 - Report à nouveau des activités sociales et médico-sociales sous gestion
+contrôlée (solde créditeur)
+
+1159 - Report à nouveau des activités sociales et médico-sociales sous gestion
+contrôlée (solde débiteur)
+
+11590 - Report à nouveau des activités sociales et médico-sociales prises en
+charge sous gestion contrôlée (solde débiteur)
+
+11591 - Report à nouveau constitué des charges rejetées des activités sociales
+et médico-sociales sous gestion contrôlée
+
+11592 - Report à nouveau constitué des charges et produits des activités
+sociales et médico-sociales sous gestion contrôlée dont la prise en compte est
+différée
+
+1201 - Excédent de l’exercice hors activités sociales et médico-sociales
+
+1202 - Excédent de l’exercice des autres activités sociales et médico-sociales
+
+1205 - Excédent de l’exercice des activités sociales et médico-sociales sous
+gestion contrôlée
+
+1291 - Déficit de l’exercice hors activités sociales et médico-sociales
+
+1292 - Déficit de l’exercice des autres activités sociales et médico-sociales
+
+1295 - Déficit de l’exercice des activités sociales et médico-sociales sous
+gestion contrôlée
+
 141 - Provisions réglementées pour couverture du besoin en fonds de roulement
 des ESSMS
 
@@ -50,11 +69,17 @@ immobilisé
 circulant
 
 192 - Fonds dédiés sur contributions financières des autorités de tarification
-aux entités gestionnaires d’ESSMS 689 – Reports en fonds dédiés 6892 - Reports
-en fonds dédiés sur contributions financières des autorités de tarification
-aux entités gestionnaires d’ESSMS 789 – Utilisations de fonds reportés et de
-fonds dédiés 7892 - Utilisations des fonds dédiés sur contributions
-financières des autorités de tarification aux entités gestionnaires d’ESSMS
+aux entités gestionnaires d’ESSMS
+
+689 – Reports en fonds dédiés
+
+6892 - Reports en fonds dédiés sur contributions financières des autorités de
+tarification aux entités gestionnaires d’ESSMS
+
+789 – Utilisations de fonds reportés et de fonds dédiés
+
+7892 - Utilisations des fonds dédiés sur contributions financières des
+autorités de tarification aux entités gestionnaires d’ESSMS
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

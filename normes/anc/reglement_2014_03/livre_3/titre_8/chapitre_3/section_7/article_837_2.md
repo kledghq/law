@@ -9,9 +9,24 @@ L’information prévue à l’article 837-1 est ventilée par catégorie.
 Pour renseigner les informations exigées au présent article et à l’article
 837-1, l’entité utilise le tableau suivant.
 
-Répartition des effectifs par catégorie Lignes à développer par catégorie de
-salariés Effectif moyen employé pendant l’exercice Ouvriers Employés,
-techniciens, agents de maîtrise Informations au titre des opérations non
-inscrites au bilan Nature de l’opération Montant des risques et avantages
-attendus de l’opération Garanties données Autres informations Cadres et
-ingénieurs Total
+Répartition des effectifs par catégorie
+
+Lignes à développer par catégorie de salariés
+
+Effectif moyen employé pendant l’exercice
+
+Ouvriers
+
+Employés, techniciens, agents de maîtrise
+
+Informations au titre des opérations non inscrites au bilan
+
+Nature de l’opération
+
+Montant des risques et avantages attendus de l’opération
+
+Garanties données
+
+Autres informations Cadres et ingénieurs
+
+Total

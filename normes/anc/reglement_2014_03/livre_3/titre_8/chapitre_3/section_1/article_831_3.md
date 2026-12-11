@@ -38,26 +38,45 @@ information nécessaire à une bonne compréhension.
 
 **Changement de réglementation comptable**
 
-Présentation du changement de règlementation comptable affectant l’entité À
-l’ouverture de l’exercice Impact poste 1 Montant Impact poste 2 Montant Ce
-changement a-t-il été appliqué de manière rétrospective ?
+Présentation du changement de règlementation comptable affectant l’entité
 
-○ Oui ○ Non Si changement appliqué de manière rétrospective :
+À l’ouverture de l’exercice
 
-Exercice N Exercice N-1 retraité selon la nouvelle méthode Exercice N-1 Impact
-poste 1 Montant Montant Montant Impact poste 2 Montant Montant Montant
+| Impact poste 1 | Montant |
+|---|---|
+| Impact poste 2 | Montant |
+
+Ce changement a-t-il été appliqué de manière rétrospective ? ○ Oui ○ Non
+
+Si changement appliqué de manière rétrospective :
+
+|  | Exercice N | Exercice N-1 retraité selon |  |
+|---|---|---|---|
+|  |  | la nouvelle méthode | Exercice N-1 |
+| Impact poste 1 | Montant | Montant | Montant |
+| Impact poste 2 | Montant | Montant | Montant |
 
 **Changement de méthode à l’initiative de l’entité**
 
-Présentation du changement de méthode comptable Justifications À l’ouverture
-de l’exercice Impact poste 1 Montant Impact poste 2 Montant Ce changement a
-été appliqué de manière :
+Présentation du changement de méthode comptable
 
-○ prospective ○ rétrospective Si changement appliqué de manière rétrospective
-:
+Justifications
 
-Exercice N Exercice N-1 retraité selon la nouvelle méthode Exercice N-1 Impact
-poste 1 Montant Montant Montant Impact poste 2 Montant Montant Montant
+À l’ouverture de l’exercice
+
+| Impact poste 1 | Montant |
+|---|---|
+| Impact poste 2 | Montant |
+
+Ce changement a été appliqué de manière : ○ prospective ○ rétrospective
+
+Si changement appliqué de manière rétrospective :
+
+|  | Exercice N | Exercice N-1 retraité selon |  |
+|---|---|---|---|
+|  |  | la nouvelle méthode | Exercice N-1 |
+| Impact poste 1 | Montant | Montant | Montant |
+| Impact poste 2 | Montant | Montant | Montant |
 
 **Changement d’estimation**
 
@@ -65,8 +84,13 @@ Présentation du changement d’estimation Justifications
 
 **Correction d’erreurs**
 
-Présentation de l’erreur corrigée Exercice N Exercice N-1 corrigé Exercice N-1
-Impact poste 1 Montant Montant Montant Impact poste 1 Montant Montant Montant
+Présentation de l’erreur corrigée
+
+|  | Exercice N | Exercice N-1 corrigé | Exercice N-1 |
+|---|---|---|---|
+| Impact poste 1 | Montant | Montant | Montant |
+| Impact poste 1 | Montant | Montant | Montant |
+
 Dans le cas où l’impact entraine une diminution du poste du bilan ou du compte
 de résultat concerné, le montant est indiqué entre parenthèses ou précédé du
 signe moins (-).

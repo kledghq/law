@@ -40,11 +40,13 @@ et engagements douteux relatifs à la contrepartie concernée.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Encours douteux compromis - note de présentation du règlement CRC 2005-03
-modifiant le règlement CRC 2002-03 Un encours douteux compromis peut ne pas
-être provisionné en totalité. Ainsi un encours douteux provisionné
-partiellement peut être comptabilisé dans la catégorie des encours douteux
-compromis, sans que la provision soit corrélativement systématiquement
-augmentée à hauteur de la totalité de l'encours concerné.
+modifiant le règlement CRC 2002-03
+
+Un encours douteux compromis peut ne pas être provisionné en totalité. Ainsi
+un encours douteux provisionné partiellement peut être comptabilisé dans la
+catégorie des encours douteux compromis, sans que la provision soit
+corrélativement systématiquement augmentée à hauteur de la totalité de
+l'encours concerné.
 
 En ce qui concerne la qualification des encours douteux en encours douteux
 compromis, le règlement précise l'étendue des garanties. Ainsi pour qu'un

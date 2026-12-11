@@ -21,21 +21,47 @@ prévu à l’article 333-3 ».
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR4 – Exemple illustratif : cas d’une fusion entre une SPPICAV et une entité
-non SPPICAV détenue à 100 % Bilan SPPICAV avant la fusion Titres Coût de
-revient* 1 000 Capital avant Diff. estimation 1 190 Diff. d'estimation 410
-Variation Diff. estimation sur titres 410 Valeur actuelle des titres 1 410
-Résultat Capitaux propres (Actif net) 10 1 610 Trésorerie 200 Dettes Total
-Actif 1 610 Total Passif 1 610 *Les frais d’acquisition des titres sont par
-hypothèse nuls.
+non SPPICAV détenue à 100 %
 
-Bilan de l’entité absorbée au jour de la fusion Immeuble Valeur brute 1 000
-Capital 800 Amortissements -180 Résultat 30 Valeur nette comptable 820
-Capitaux propres 830 Trésorerie 210 Dettes 200 Total Actif 1 030 Total Passif
-1 030 Valeur actuelle de l’immeuble : 1 400 Actif net apporté (valeur réelle)
-: 1410 (830-820+1 400) L’écart de 410 (1 410-1 000) constaté lors de
-l’annulation du coût d’acquisition des titres de l’entité absorbée auxquels se
-substituent les actifs et passifs de l’entité absorbée peut s’analyser à
-hauteur de :
+Bilan SPPICAV avant la fusion
+
+Titres
+
+| Coût de revient* | 1 000 Capital avant Diff. estimation | 1 190 |
+|---|---|---|
+| Diff. d'estimation | 410 Variation Diff. estimation sur titres | 410 |
+| Valeur actuelle des titres | 1 410 |  |
+
+Résultat
+
+Capitaux propres (Actif net)
+
+10 1 610
+
+| Trésorerie | 200 Dettes |  |
+|---|---|---|
+| Total Actif | 1 610 Total Passif | 1 610 |
+
+*Les frais d’acquisition des titres sont par hypothèse nuls.
+
+Bilan de l’entité absorbée au jour de la fusion
+
+Immeuble
+
+| Valeur brute | 1 000 Capital | 800 |
+|---|---|---|
+| Amortissements | -180 Résultat | 30 |
+| Valeur nette comptable | 820 Capitaux propres | 830 |
+| Trésorerie | 210 Dettes | 200 |
+| Total Actif | 1 030 Total Passif | 1 030 |
+
+Valeur actuelle de l’immeuble : 1 400
+
+Actif net apporté (valeur réelle) : 1410 (830-820+1 400)
+
+L’écart de 410 (1 410-1 000) constaté lors de l’annulation du coût
+d’acquisition des titres de l’entité absorbée auxquels se substituent les
+actifs et passifs de l’entité absorbée peut s’analyser à hauteur de :
 
 • 30 par le résultat bénéficiaire accumulé par l’entité absorbée depuis
 l’acquisition des titres et non distribué à la date de l’opération ;
@@ -48,78 +74,125 @@ o annulation de la plus-value latente sur l’immeuble incluse dans le coût
 d’acquisition des titres de l’entité absorbée lors de leur acquisition par la
 SPPICAV à hauteur de 200.
 
-Ecritures comptables chez la SPPICAV absorbante Débit Crédit
+Ecritures comptables chez la SPPICAV absorbante
 
-25 Titres 1 000
+|  | Débit | Crédit |
+|---|---|---|
+| 25 Titres |  | 1 000 |
 
 21 Immeubles locatifs
 
 Pour la valeur actuelle qui peut se décomposer en :
 
-Valeur nette comptable : 820 Plus-value latente (1 400- 820) = 580 1 400 5X
-Trésorerie 210 4x Dettes 200
+Valeur nette comptable : 820
 
-738 Quote-part du résultat de fusion 30
+Plus-value latente (1 400- 820) = 580
 
-10811 Plus-values latentes sur actifs apportés 580
+1 400
 
-10812 Autres écarts sur opérations de fusion 200
+5X Trésorerie
 
-Ecritures comptables chez la SPPICAV lors du calcul de la valeur liquidative
-suivant la fusion A la date de calcul de la valeur liquidative postérieure à
-la fusion, l’immeuble locatif est évalué à 1405.
+210
 
-Débit Crédit
-
-27 Différences d’estimation / Titres 410
-
-105 Variation des différences d’estimation / Titres 410
-
-271 Différences d’estimation / Immeuble locatif 5
+| 4x Dettes |  | 200 |
+|---|---|---|
+| 738 Quote-part du résultat de fusion |  | 30 |
+| 10811 Plus-values latentes sur actifs apportés |  | 580 |
+| 10812 Autres écarts sur opérations de fusion | 200 |  |
+| Ecritures comptables chez la SPPICAV lors du calcul de la valeur liquidative suivant la fusion |  |  |
+| A la date de calcul de la valeur liquidative postérieure à la fusion, l’immeuble locatif est évalué à 1405. |  |  |
+|  | Débit | Crédit |
+| 27 Différences d’estimation / Titres |  | 410 |
+| 105 Variation des différences d’estimation / Titres | 410 |  |
+| 271 Différences d’estimation / Immeuble locatif | 5 |  |
 
 105 Variation des différences d’estimation / Immeuble
 
-locatif 5 Bilan SPPICAV après la fusion Immeubles locatifs 1 400 Capital avant
-Diff. d’estimation (1) 1 570 Diff. d'estimation 5 Variation Diff. d’estimation
-sur Immeubles 5 Résultat 40 Capitaux propres (Actif net) 1 615 Trésorerie 410
-Dettes 200 Total Actif 1 815 Total Passif 1 815
+locatif
+
+5
+
+Bilan SPPICAV après la fusion
+
+| Immeubles locatifs |  |  |  | 1 400 Capital avant Diff. d’estimation (1) |  | 1 570 |
+|---|---|---|---|---|---|---|
+| Diff. d'estimation | 5 |  |  |  |  |  |
+|  |  | Variation | Diff. | d’estimation | sur |  |
+|  |  | Immeubles |  |  |  | 5 |
+|  |  | Résultat |  |  |  | 40 |
+|  |  | Capitaux propres (Actif net) |  |  |  | 1 615 |
+| Trésorerie |  | 410 Dettes |  |  |  | 200 |
+| Total Actif |  | 1 815 Total Passif |  |  |  | 1 815 |
 
 (1) dont :
 
 - Capital avant Diff. d’estimation précédent la fusion : 1 190
 
-- Ecart résultant de la fusion : 380 Lors de la cession de l’immeuble :
+- Ecart résultant de la fusion : 380
+
+Lors de la cession de l’immeuble :
 
 Par hypothèse, cession de l’immeuble à 1 410. Les différences d’estimation de
 5 seront annulées à la prochaine valeur liquidative calculée. La plus-value
 nette peut se décomposer en plus-value dégagée lors de la fusion (380) et
 celle au moment de la cession (10).
 
-Débit Crédit
-
-21 Immeubles locatifs 1 400
-
-5X Trésorerie 1 410
-
-10811 Plus-values latentes sur actifs apportés 580
-
-10812 Autres écarts sur opérations de fusion 200
-
-761 Plus-value réalisée nette 390
+|  | Débit | Crédit |
+|---|---|---|
+| 21 Immeubles locatifs |  | 1 400 |
+| 5X Trésorerie | 1 410 |  |
+| 10811 Plus-values latentes sur actifs apportés | 580 |  |
+| 10812 Autres écarts sur opérations de fusion |  | 200 |
+| 761 Plus-value réalisée nette |  | 390 |
 
 **IR4 – Exemple illustratif : cas d’une fusion entre une SPPICAV et une entité non SPPICAV détenue à 30 %**
 
-Bilan SPPICAV avant la fusion Titres Coût de revient* 300 Capital avant Diff.
-d’estimation 340 Diff. d'estimation 123 Variation Diff. d’estimation sur
-titres 123 Valeur actuelle des titres 423 Résultat Capitaux propres (Actif
-net) 0 463 Trésorerie 47 Dettes 7 Total Actif 470 Total Passif 470 Bilan de
-l’entité absorbée au jour de la fusion Immeuble Valeur brute 1 000 Capital 800
-Amortissements -180 Résultat 30 Valeur nette comptable 820 Capitaux propres
-830 Trésorerie 210 Dettes 200 Total Actif 1 030 Total Passif 1 030 Valeur
-actuelle de l’immeuble : 1 400 Actif net apporté (valeur réelle) : 1 410
-(830-820+1 400) L’écart de 123 (30%*1 410 - 300) constaté lors de l’annulation
-du coût d’acquisition des titres de l’entité absorbée auquel se substituent
-les actifs et passifs de l’entité absorbée peut s’analyser à hauteur de :
+Bilan SPPICAV avant la fusion
+
+Titres
+
+Coût de revient*
+
+300 Capital avant Diff. d’estimation
+
+340 Diff. d'estimation
+
+123
+
+Variation Diff. d’estimation sur
+
+|  |  | titres | 123 |
+|---|---|---|---|
+| Valeur actuelle des titres | 423 |  |  |
+
+Résultat
+
+Capitaux propres (Actif net)
+
+0 463
+
+| Trésorerie | 47 Dettes | 7 |
+|---|---|---|
+| Total Actif | 470 Total Passif | 470 |
+
+Bilan de l’entité absorbée au jour de la fusion
+
+Immeuble
+
+| Valeur brute | 1 000 Capital | 800 |
+|---|---|---|
+| Amortissements | -180 Résultat | 30 |
+| Valeur nette comptable | 820 Capitaux propres | 830 |
+| Trésorerie | 210 Dettes | 200 |
+| Total Actif | 1 030 Total Passif | 1 030 |
+
+Valeur actuelle de l’immeuble : 1 400
+
+Actif net apporté (valeur réelle) : 1 410 (830-820+1 400)
+
+L’écart de 123 (30%*1 410 - 300) constaté lors de l’annulation du coût
+d’acquisition des titres de l’entité absorbée auquel se substituent les actifs
+et passifs de l’entité absorbée peut s’analyser à hauteur de :
 
 • 9 (30% de 30) par la quote-part de la SPPICAV dans le résultat bénéficiaire
 accumulé par l’entité absorbée depuis l’acquisition des titres et non
@@ -133,24 +206,29 @@ o annulation de la plus-value latente sur l’immeuble incluse dans le coût
 d’acquisition des titres de l’entité absorbée lors de leur acquisition par la
 SPPICAV à hauteur de 60 (300-30%*800).
 
-Ecritures comptables chez la SPPICAV absorbante Débit Crédit
+Ecritures comptables chez la SPPICAV absorbante
 
-25 Titres 300
+|  | Débit | Crédit |
+|---|---|---|
+| 25 Titres |  | 300 |
 
 21 Immeubles locatifs
 
 Pour la valeur actuelle qui peut se décomposer en :
 
-Valeur nette comptable : 820 Plus-value latente (1 400- 820) = 580 1 400 5X
-Trésorerie 210 4x Dettes 200
+Valeur nette comptable : 820
 
-738 Quote-part du résultat de fusion 9
+Plus-value latente (1 400- 820) = 580
 
-10811 Plus-values latentes sur actifs apportés 174
+1 400
 
-10812 Autres écarts sur opérations de fusion 60
-
-1021 Emission 987
+| 5X Trésorerie | 210 |  |
+|---|---|---|
+| 4x Dettes |  | 200 |
+| 738 Quote-part du résultat de fusion |  | 9 |
+| 10811 Plus-values latentes sur actifs apportés |  | 174 |
+| 10812 Autres écarts sur opérations de fusion | 60 |  |
+| 1021 Emission |  | 987 |
 
 Les 987 correspondent à la souscription de titres de la SPPICAV pour rémunérer
 les co-investisseurs qui détenaient 70% de l’entité absorbée, soit 70%*1 410.
@@ -159,23 +237,31 @@ l’absence de sommes distribuables inscrites au bilan de la SPPICAV à la date
 de l’opération.
 
 Ecritures comptables chez la SPPICAV lors du calcul de la valeur liquidative
-suivant la fusion A la date de calcul de la valeur liquidative postérieure à
-la fusion, l’immeuble locatif est évalué à 1 405.
+suivant la fusion
 
-Débit Crédit
+A la date de calcul de la valeur liquidative postérieure à la fusion,
+l’immeuble locatif est évalué à 1 405.
 
-27 Différences d’estimation / Titres 123
-
-105 Variation des différences d’estimation / Titres 123
-
-271 Différences d’estimation / Immeuble locatif 5
+|  | Débit | Crédit |
+|---|---|---|
+| 27 Différences d’estimation / Titres |  | 123 |
+| 105 Variation des différences d’estimation / Titres | 123 |  |
+| 271 Différences d’estimation / Immeuble locatif | 5 |  |
 
 105 Variation des différences d’estimation / Immeuble
 
-locatif 5 Bilan SPPICAV après la fusion Immeubles locatifs 1 400 Capital avant
-Diff d’estimation (1) 1 441 Diff. d’estimation 5 Variation Diff. d’estimation
-sur Immeubles 5 Résultat 9 Trésorerie 257 Dettes 207 Total Actif 1 662 Total
-Passif 1 662
+locatif
+
+5
+
+Bilan SPPICAV après la fusion
+
+| Immeubles locatifs | 1 400 Capital avant Diff d’estimation (1) | 1 441 |
+|---|---|---|
+| Diff. d’estimation | 5 Variation Diff. d’estimation sur Immeubles | 5 |
+|  | Résultat | 9 |
+| Trésorerie | 257 Dettes | 207 |
+| Total Actif | 1 662 Total Passif | 1 662 |
 
 (1) dont :
 
@@ -184,40 +270,71 @@ fusion : 340
 
 - Emission : 987
 
-- Ecart résultant de la fusion : 114 Lors de la cession de l’immeuble :
+- Ecart résultant de la fusion : 114
+
+Lors de la cession de l’immeuble :
 
 Par hypothèse, cession de l’immeuble à 1 410. Les différences d’estimation de
 5 seront annulées à la prochaine valeur liquidative calculée. La plus-value
 nette peut se décomposer en plus-value dégagée lors de la fusion (174) et
 celle au moment de la cession (10).
 
-Débit Crédit
-
-21 Immeubles locatifs 1 400
-
-5X Trésorerie 1 410
-
-10811 Plus-values latentes sur actifs apportés 174
-
-10812 Autres écarts sur opérations de fusion 60
-
-761 Plus-value réalisée nette 124
+|  | Débit | Crédit |
+|---|---|---|
+| 21 Immeubles locatifs |  | 1 400 |
+| 5X Trésorerie | 1 410 |  |
+| 10811 Plus-values latentes sur actifs apportés | 174 |  |
+| 10812 Autres écarts sur opérations de fusion |  | 60 |
+| 761 Plus-value réalisée nette |  | 124 |
 
 IR4 – Exemple illustratif : cas d’une fusion entre une SPPICAV et une entité
-non SPPICAV détenue à 100 % qui vient de céder son actif immobilier Bilan
-SPPICAV avant la fusion Titres Coût de revient* 1 000 Capital avant Diff.
-d’estimation 1 190 Diff. d'estimation 410 Variation Diff. d’estimation sur
-titres 410 Valeur actuelle des titres 1 410 Résultat Capitaux propres (Actif
-net) 10 1 610 Trésorerie 200 Dettes Total Actif 1 610 Total Passif 1 610 *Les
-frais d’acquisition des titres sont par hypothèse nuls.
+non SPPICAV détenue à 100 % qui vient de céder son actif immobilier
 
-Bilan de l’entité absorbée au jour de la fusion Immeuble Valeur brute Capital
-800 Amortissements Résultat 610 Valeur nette comptable Capitaux propres 1 410
-Trésorerie 1 410 Dettes Total Actif 1 410 Total Passif 1 410 L’immeuble a été
-cédé avant la fusion. Cette cession a généré un résultat de cession de 580 (1
-400 – 820). Les dettes ont été remboursées au moyen des liquidités provenant
-de la cession de l’immeuble. Par ailleurs, l’entité a généré par son activité
-un résultat de 30.
+Bilan SPPICAV avant la fusion
+
+Titres
+
+Coût de revient*
+
+1 000 Capital avant Diff. d’estimation
+
+1 190 Diff. d'estimation
+
+410
+
+Variation Diff. d’estimation sur
+
+|  |  | titres | 410 |
+|---|---|---|---|
+| Valeur actuelle des titres | 1 410 |  |  |
+
+Résultat
+
+Capitaux propres (Actif net)
+
+10 1 610
+
+| Trésorerie | 200 Dettes |  |
+|---|---|---|
+| Total Actif | 1 610 Total Passif | 1 610 |
+
+*Les frais d’acquisition des titres sont par hypothèse nuls.
+
+Bilan de l’entité absorbée au jour de la fusion
+
+Immeuble
+
+| Valeur brute | Capital | 800 |
+|---|---|---|
+| Amortissements | Résultat | 610 |
+| Valeur nette comptable | Capitaux propres | 1 410 |
+| Trésorerie | 1 410 Dettes |  |
+| Total Actif | 1 410 Total Passif | 1 410 |
+
+L’immeuble a été cédé avant la fusion. Cette cession a généré un résultat de
+cession de 580 (1 400 – 820). Les dettes ont été remboursées au moyen des
+liquidités provenant de la cession de l’immeuble. Par ailleurs, l’entité a
+généré par son activité un résultat de 30.
 
 L’écart de 410 (1 410-1 000) constaté lors de l’annulation du coût
 d’acquisition des titres de l’entité absorbée auxquels se substituent les
@@ -231,16 +348,22 @@ inclus la PV réalisée sur la cession de l’immeuble ;
 d’acquisition des titres de l’entité absorbée lors de leur acquisition par la
 mère (1000-800).
 
-Ecritures comptables chez la SPPICAV absorbante Débit Crédit
+Ecritures comptables chez la SPPICAV absorbante
 
-25 Titres 1 000
+|  | Débit | Crédit |
+|---|---|---|
+| 25 Titres |  | 1 000 |
+| 5X Trésorerie | 1 410 |  |
+| 738 Quote-part du résultat de fusion |  | 410 |
 
-5X Trésorerie 1 410
+Bilan SPPICAV après la fusion
 
-738 Quote-part du résultat de fusion 410
-
-Bilan SPPICAV après la fusion Capital 1 190 Résultat (1) 420 Capitaux propres
-(Actif net) 1 610 Trésorerie 1 610 Total Actif 1 610 Total Passif 1 610
+|  |  | Capital | 1 190 |
+|---|---|---|---|
+|  |  | Résultat (1) | 420 |
+|  |  | Capitaux propres (Actif net) | 1 610 |
+| Trésorerie | 1 610 |  |  |
+| Total Actif |  | 1 610 Total Passif | 1 610 |
 
 (1) Dont :
 

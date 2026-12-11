@@ -33,11 +33,12 @@ devises.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Corrections de valeurs pour risque de liquidité et coûts de gestion futurs -
-Bulletin de la Commission bancaire n° 19 de novembre 1998 Les instruments
-dérivés contractés en vue de leur négociation sont évalués en comptabilité par
-référence à leur valeur de marché conformément aux articles 2524-1 à 5 du
-règlement ANC 2014-07 relatif à la comptabilisation des opérations sur
-instruments financiers à terme.
+Bulletin de la Commission bancaire n° 19 de novembre 1998
+
+Les instruments dérivés contractés en vue de leur négociation sont évalués en
+comptabilité par référence à leur valeur de marché conformément aux articles
+2524-1 à 5 du règlement ANC 2014-07 relatif à la comptabilisation des
+opérations sur instruments financiers à terme.
 
 La constatation de résultats liés à ces évaluations doit être effectuée dans
 des conditions suffisantes de prudence.

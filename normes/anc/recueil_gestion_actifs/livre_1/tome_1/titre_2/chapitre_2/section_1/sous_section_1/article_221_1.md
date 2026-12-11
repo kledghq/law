@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 221-1 : Définition des passifs de financement
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 2 : Comptabilisation et évaluation des passifs de financement ; Section 1 : A leur date d’émission ; Sous-section 1 : Définition des passifs de financement_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 2 : Comptabilisation et évaluation des passifs de financement ; Section 1 : A leur date d’émission ; Sous-section 1 : Définition des passifs de financement_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 32
 
@@ -16,8 +16,10 @@ enregistrés pour leur valeur d’émission au passif du bilan de l’OFS.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 2 - Passifs de financement Les organismes de financement spécialisés
-peuvent émettre des titres de créances.
+IR 2 - Passifs de financement
+
+Les organismes de financement spécialisés peuvent émettre des titres de
+créances.
 
 Le code monétaire et financier précise que « Les titres de créance émis par
 l'organisme de financement spécialisé peuvent donner lieu à des droits

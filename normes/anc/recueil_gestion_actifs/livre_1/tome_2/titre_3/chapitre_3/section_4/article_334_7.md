@@ -7,14 +7,42 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Le détail du résultat sur cession d’actifs est ventilé par nature et présenté
 sous la forme suivante :
 
-Ventilation par nature Plus-values Moins-values Plus et moins-values N Plus et
-moins-values N-1 Terrains nus Terrains et constructions Constructions sur sol
-d'autrui Droits réels Immeubles en cours de construction Autres Total
-Immeubles en cours, construits ou acquis et droits réels Parts des sociétés de
-personnes (2° du I, art. L214-36 du COMOFI) Parts et actions des sociétés
-visées au 3° du I, art. L214-36 id.
+Ventilation par nature
 
-Actions négociées sur un marché réglementé (4° du I, art. L214-36 id.) Parts
-ou actions d’OPCI et organismes équivalents (5° du I, art. L214-36 id.) Autres
-actifs immobiliers Total autres actifs à caractère immobilier Total actifs à
-caractère immobilier
+Plus-values
+
+Moins-values
+
+Plus et moins-values
+
+N
+
+Plus et moins-values N-1 Terrains nus
+
+Terrains et constructions
+
+Constructions sur sol d'autrui
+
+Droits réels
+
+Immeubles en cours de construction
+
+Autres
+
+Total Immeubles en cours, construits ou acquis et droits réels
+
+Parts des sociétés de personnes (2° du I, art. L214-36 du COMOFI)
+
+Parts et actions des sociétés visées au 3° du I, art. L214-36 id.
+
+Actions négociées sur un marché réglementé (4° du I, art. L214-36 id.)
+
+Parts ou actions d’OPCI et organismes équivalents (5° du I, art. L214-
+
+36 id.)
+
+Autres actifs immobiliers
+
+Total autres actifs à caractère immobilier
+
+Total actifs à caractère immobilier

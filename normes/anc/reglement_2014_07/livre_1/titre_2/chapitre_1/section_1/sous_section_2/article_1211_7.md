@@ -4,7 +4,9 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 61
 
-des comptes Instructions de la Société des Bourses Françaises
+des comptes
+
+Instructions de la Société des Bourses Françaises
 
 - n° 90-01 du 28 juin 1990 : Comptabilisation des opérations entre
 intervenants de marché ;

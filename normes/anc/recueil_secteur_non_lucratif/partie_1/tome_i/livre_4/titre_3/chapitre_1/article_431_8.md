@@ -7,12 +7,32 @@ _Partie I : Règlements applicables pour l’établissement des comptes annuels 
 Le détail de la rubrique « Legs, donations et assurances-vie » figurant au
 compte de résultat est présenté sous forme du tableau suivant :
 
-PRODUITS Montants Montant perçu au titre d’assurances-vie Montant de la
-rubrique de produits « Legs ou donations » définie à l’article 213-9 Prix de
-vente des biens reçus par legs ou donations destinés à être cédés Reprise des
-dépréciations d’actifs reçus par legs ou donations destinés à être cédés
-Utilisation des fonds reportés liés aux legs ou donations CHARGES Montants
+PRODUITS
+
+Montants
+
+Montant perçu au titre d’assurances-vie
+
+Montant de la rubrique de produits « Legs ou donations » définie à l’article
+213-9
+
+Prix de vente des biens reçus par legs ou donations destinés à être cédés
+
+Reprise des dépréciations d’actifs reçus par legs ou donations destinés à être
+cédés
+
+Utilisation des fonds reportés liés aux legs ou donations
+
+CHARGES
+
+Montants
+
 Valeur nette comptable des biens reçus par legs ou donations destinés à être
-cédés Dotation aux dépréciations d’actifs reçus par legs ou donations destinés
-à être cédés Report en fonds reportés liés aux legs ou donations SOLDE DE LA
-RUBRIQUE
+cédés
+
+Dotation aux dépréciations d’actifs reçus par legs ou donations destinés à
+être cédés
+
+Report en fonds reportés liés aux legs ou donations
+
+SOLDE DE LA RUBRIQUE

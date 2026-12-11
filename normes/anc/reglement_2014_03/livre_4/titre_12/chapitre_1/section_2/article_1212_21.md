@@ -4,8 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 159
 
-21 : Immobilisations corporelles Le compte 211 « Terrains » enregistre la
-valeur des terrains. Sont distingués :
+21 : Immobilisations corporelles
+
+Le compte 211 « Terrains » enregistre la valeur des terrains. Sont distingués
+:
 
 • les terrains nus qui ne supportent pas de construction ;
 

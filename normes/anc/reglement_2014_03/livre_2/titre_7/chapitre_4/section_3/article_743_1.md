@@ -27,24 +27,50 @@ Compte tenu des contraintes légales, les actifs et passifs de la cible
 traité d’apport. En effet, les actifs et les passifs figurant dans le traité
 d’apport sont ceux de l’entité initiatrice ; ils n’ont pas à être réévalués.
 
-• Apports évalués à la valeur réelle (4). Opérations à l’endroit impliquant
-des entités sous contrôle distinct. Avant l’opération, la situation de
-contrôle n’est pas établie entre l’entité initiatrice et l’entité cible.
-L’opération de regroupement correspond donc à une prise de contrôle et dans la
-logique des comptes consolidés, il convient de traiter cette opération comme
-une acquisition à la valeur réelle. Cette analyse s’applique également aux
-opérations d’apport ou de scission suivies d’une perte de contrôle de l’entité
-bénéficiaire des apports au profit d’une entité sous contrôle distinct. Si
-cette perte de contrôle ne se réalise pas, la condition résolutoire mentionnée
-dans le traité d’apport s’applique. Il convient alors d’analyser à nouveau
-l’opération et de modifier les valeurs d’apport. Pour ces opérations, il est
-ainsi nécessaire de mentionner, dans le traité d’apport, à la fois les valeurs
-comptables et les valeurs réelles des actifs et passifs.
+• Apports évalués à la valeur réelle
 
-Valorisation des apports Notion de contrôle Valeur comptable Valeur réelle
-Opérations impliquant des sociétés sous contrôle commun Opérations à l’endroit
-(1) Opérations à l’envers (2) X X Opérations impliquant des sociétés sous
-contrôle distinct Opérations à l’envers (3) Opérations à l’endroit (4) X X
+(4). Opérations à l’endroit impliquant des entités sous contrôle distinct.
+Avant l’opération, la situation de contrôle n’est pas établie entre l’entité
+initiatrice et l’entité cible. L’opération de regroupement correspond donc à
+une prise de contrôle et dans la logique des comptes consolidés, il convient
+de traiter cette opération comme une acquisition à la valeur réelle. Cette
+analyse s’applique également aux opérations d’apport ou de scission suivies
+d’une perte de contrôle de l’entité bénéficiaire des apports au profit d’une
+entité sous contrôle distinct. Si cette perte de contrôle ne se réalise pas,
+la condition résolutoire mentionnée dans le traité d’apport s’applique. Il
+convient alors d’analyser à nouveau l’opération et de modifier les valeurs
+d’apport. Pour ces opérations, il est ainsi nécessaire de mentionner, dans le
+traité d’apport, à la fois les valeurs comptables et les valeurs réelles des
+actifs et passifs.
+
+Valorisation des apports
+
+Notion de contrôle
+
+Valeur comptable
+
+Valeur réelle
+
+Opérations impliquant des sociétés sous contrôle commun
+
+Opérations à l’endroit (1)
+
+Opérations à l’envers (2)
+
+X
+
+X
+
+Opérations impliquant des sociétés sous contrôle distinct
+
+Opérations à l’envers (3)
+
+Opérations à l’endroit (4)
+
+X
+
+X
+
 (1), (2), (3) et (4) voir ci-avant
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)

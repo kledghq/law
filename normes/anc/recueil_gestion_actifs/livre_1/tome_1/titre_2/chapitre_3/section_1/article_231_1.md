@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 231-1 : Immobilisations incorporelles et corporelles
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 3 : Comptabilisation et évaluation des autres actifs et passifs ; Section 1 : Actifs immobilisés_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 3 : Comptabilisation et évaluation des autres actifs et passifs ; Section 1 : Actifs immobilisés_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 34
 
@@ -23,7 +23,9 @@ d’immobilisations nettes, les créances et les comptes financiers.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 2 - Immobilisations incorporelles et corporelles Les immobilisations
-comptabilisées dans les autres actifs sont les immobilisations qui servent à
-l’exploitation de l’OPC à capital variable. Ce poste n’intègre pas les actifs
-éligibles qui sont comptabilisés et évalués à leur valeur actuelle.
+IR 2 - Immobilisations incorporelles et corporelles
+
+Les immobilisations comptabilisées dans les autres actifs sont les
+immobilisations qui servent à l’exploitation de l’OPC à capital variable. Ce
+poste n’intègre pas les actifs éligibles qui sont comptabilisés et évalués à
+leur valeur actuelle.

@@ -124,9 +124,11 @@ du patrimoine et de gros entretien. Quelques opérations isolées de gros
 entretien, même importantes, ne faisant pas l’objet d’une programmation, ne
 rentrent pas dans le champ de l’article 214-9 du Plan comptable général.
 
-b) Nature et identification des dépenses Les dépenses doivent viser à apporter
-un entretien sans prolonger la durée de vie. Il convient de les distinguer des
-dépenses d’entretien courant (non susceptibles d’être provisionnées).
+b) Nature et identification des dépenses
+
+Les dépenses doivent viser à apporter un entretien sans prolonger la durée de
+vie. Il convient de les distinguer des dépenses d’entretien courant (non
+susceptibles d’être provisionnées).
 
 A ce titre, les travaux de gros entretien programmés doivent représenter une
 opération d’importance concernant l’ensemble de l’immeuble ou une partie
@@ -159,10 +161,11 @@ généralement pas prévisible dans une perspective pluriannuelle ;
 o dépenses liées à des contrats d’entretien, en raison de leur caractère
 habituellement récurrent.
 
-c) Formalisation du programme pluriannuel par immeuble Les dépenses doivent
-être identifiées dans un programme pluriannuel, immeuble par immeuble. Ce
-programme peut être une composante du PSP, mais doit comporter trois éléments
-:
+c) Formalisation du programme pluriannuel par immeuble
+
+Les dépenses doivent être identifiées dans un programme pluriannuel, immeuble
+par immeuble. Ce programme peut être une composante du PSP, mais doit
+comporter trois éléments :
 
 o l’identification de l’immobilisation objet des travaux d’entretien ;
 
@@ -213,14 +216,32 @@ ou déprogrammation des travaux) entraine la reprise de la provision constituée
 Exemple :
 
 L’entité établit un programme pluriannuel d’une durée de 5 ans (année 1 à 5)
-Bien A B Entretien programmé Année 4 ; année 7 (périodicité : 3 ans) Année
-(-1) ; Année + 9 (périodicité : 10 ans) Coût estimé 1 200 en année 4 1 500 en
-année 7 10 000 en année 9 Années 1 2 3 4 5 6 7 8 9 Bien A Dotation 400 400 400
-500 500 500 Reprise 1 200 1500 Provision 400 800 1 200 500 1 000 1500 Bien B
-Dotation 6 000 1 000 1 000 1 000 1 000 Reprise 10 000 Provision 6 000 7 000 8
-000 9 000 10 000 Bien A : la dépense de 1 200 est inscrite au programme
-pluriannuel en année 1 pour une dépense à réaliser en année 4. L’entité dote
-chaque année 1/3 de la dépense.
+
+| Bien | A | B |
+|---|---|---|
+| Entretien programmé | Année 4 ; année 7 |  |
+
+(périodicité : 3 ans)
+
+Année (-1) ; Année + 9 (périodicité : 10 ans)
+
+| Coût estimé |  |  |  |  | 1 200 en année 4 |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  | 1 500 en année 7 |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  | 10 000 en année 9 |  |
+| Années |  | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| Bien A |  |  |  |  |  |  |  |  |  |  |
+|  | Dotation | 400 | 400 400 |  | 500 | 500 | 500 |  |  |  |
+|  | Reprise |  |  |  | 1 200 |  |  | 1500 |  |  |
+|  | Provision | 400 |  |  | 800 1 200 500 |  | 1 000 1500 |  |  |  |
+| Bien B |  |  |  |  |  |  |  |  |  |  |
+|  | Dotation |  |  |  | 6 000 1 000 1 000 1 000 |  |  |  | 1 000 |  |
+|  | Reprise |  |  |  |  |  |  |  |  | 10 000 |
+|  | Provision |  |  |  | 6 000 7 000 8 000 9 000 |  |  |  | 10 000 |  |
+
+Bien A : la dépense de 1 200 est inscrite au programme pluriannuel en année 1
+pour une dépense à réaliser en année 4. L’entité dote chaque année 1/3 de la
+dépense.
 
 La dépense de 1 500 est inscrite au programme pluriannuel en année 4 pour une
 dépense à réaliser en année
@@ -239,14 +260,15 @@ Dans certains organismes, les immeubles sont construits et exploités dans le
 cadre de conventions conclues avec des collectivités ou organismes publics ou
 privés.
 
-Travaux non réalisés à la date d’échéance Exceptionnellement, certains
-immeubles sont régis par une convention prévoyant que la provision pour gros
-entretien matérialisant l’obligation de l’organisme est reversée à la
-collectivité ou au cocontractant pour le solde non utilisé au terme de la
-convention. L’engagement quant aux travaux à réaliser est constaté en hors
-bilan. Si les travaux ne sont pas réalisés selon l’échéancier prévu ou à
-prévoir, l’obligation existe et une provision (au sens de l’article 321-1 du
-règlement n° 2014-03) est constatée.
+Travaux non réalisés à la date d’échéance
+
+Exceptionnellement, certains immeubles sont régis par une convention prévoyant
+que la provision pour gros entretien matérialisant l’obligation de l’organisme
+est reversée à la collectivité ou au cocontractant pour le solde non utilisé
+au terme de la convention. L’engagement quant aux travaux à réaliser est
+constaté en hors bilan. Si les travaux ne sont pas réalisés selon l’échéancier
+prévu ou à prévoir, l’obligation existe et une provision (au sens de l’article
+321-1 du règlement n° 2014-03) est constatée.
 
 Celle-ci correspond, au terme de la convention, aux montants des travaux non
 réalisés et à reverser le cas échéant au cocontractant.

@@ -4,7 +4,9 @@ _Partie I : Règlements applicables pour l’établissement des comptes annuels 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 109
 
-46. Débiteurs et créditeurs divers 4686. Crédits en instance de répartition
+46. Débiteurs et créditeurs divers
+
+4686. Crédits en instance de répartition
 
 68. Dotations aux amortissements, provisions et engagements
 

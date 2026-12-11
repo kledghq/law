@@ -28,9 +28,11 @@ change.
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR 3 - Précision concernant l’information de la provision pour boni de
-liquidation La précision concernant le traitement des parts de carried
-interest peut être formulée de la manière suivante : « l'actif net comptable a
-été calculé sous déduction d'une provision correspondant au boni de
-liquidation revenant aux parts de carried interest pour un montant de XXXXXX
-€, en application du compte de réserve prévu en application des dispositions
-du règlement du fonds ».
+liquidation
+
+La précision concernant le traitement des parts de carried interest peut être
+formulée de la manière suivante : « l'actif net comptable a été calculé sous
+déduction d'une provision correspondant au boni de liquidation revenant aux
+parts de carried interest pour un montant de XXXXXX €, en application du
+compte de réserve prévu en application des dispositions du règlement du fonds
+».

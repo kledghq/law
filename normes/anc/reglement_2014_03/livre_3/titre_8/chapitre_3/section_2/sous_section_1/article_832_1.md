@@ -15,10 +15,27 @@ Une information est fournie sur :
 
 Pour l’application du présent article, l’entité utilise les tableaux suivants.
 
-Tableau des immobilisations - Cadre général Situations et mouvements (b)
-Rubriques (a) Montant brut à l'ouverture de l'exercice Augmentations
-Diminutions Montant brut à la clôture de l'exercice (c) Immobilisations
-incorporelles Immobilisations corporelles Immobilisations financières Total
+Tableau des immobilisations - Cadre général
+
+Situations et mouvements (b)
+
+Rubriques (a)
+
+Montant brut à l'ouverture de l'exercice
+
+Augmentations
+
+Diminutions
+
+Montant brut à la clôture de l'exercice (c)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Total
 
 (a) A développer si nécessaire selon la nomenclature des postes du bilan.
 
@@ -29,14 +46,33 @@ utilisés.
 (c) Le montant brut à la clôture de l'exercice est la somme algébrique des
 colonnes précédentes.
 
-Tableau des amortissements - Cadre général Situation s et mouvem ents (b)
-Rubriques (a) Durée d’utilisation ou taux d’amor-tissement Indiquer, le cas
-échéant, la fourchette retenue Mode d’amor-tissement Amortisse ments cumulés à
-l’ouverture de l'exercice Augmentations :
+Tableau des amortissements - Cadre général
 
-Dotations de l'exercice Diminutions Amortissements cumulés à la clôture de
-l'exercice (c) Immobilisations incorporelles Immobilisations corporelles
-Immobilisations financières Total
+Situation s et mouvem ents (b)
+
+Rubriques (a)
+
+Durée d’utilisation ou taux d’amor-tissement
+
+Indiquer, le cas échéant, la fourchette retenue
+
+Mode d’amor-tissement
+
+Amortisse ments cumulés à l’ouverture de l'exercice
+
+Augmentations :
+
+Dotations de l'exercice
+
+Diminutions Amortissements cumulés à la clôture de l'exercice (c)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Total
 
 (a) A développer si nécessaire selon la même nomenclature que celle du tableau
 des immobilisations.
@@ -48,14 +84,29 @@ utilisés.
 (c) Le montant des amortissements à la clôture de l'exercice est la somme
 algébrique des colonnes précédentes.
 
-Tableau des dépréciations Dépréciations à l’ouverture de l'exercice
-Augmentations :
+Tableau des dépréciations
 
-dotations de l'exercice Diminutions :
+Dépréciations à l’ouverture de l'exercice
 
-reprises de l'exercice Dépréciations à la clôture de l'exercice (c) Situations
-et mouvements( b) Rubriques (a) Immobilisations incorporelles Immobilisations
-corporelles Immobilisations financières Stocks et en-cours Créances Total
+Augmentations : dotations de l'exercice
+
+Diminutions : reprises de l'exercice
+
+Dépréciations à la clôture de l'exercice (c) Situations et mouvements( b)
+
+Rubriques (a)
+
+Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Stocks et en-cours
+
+Créances
+
+Total
 
 (d) A développer si nécessaire selon la même nomenclature que celle du tableau
 des immobilisations.

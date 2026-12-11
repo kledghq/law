@@ -5,15 +5,45 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 170
 
 • Présenter les principaux éléments constitutifs des immobilisations
-financières A titre indicatif, les informations peuvent être données sous la
-forme suivante :
+financières
 
-Valeur comptable N Valeur estimée N Capital Résultat Capitaux propres
-Quote-part détenue Immobilisations financières non contrôlées Avances en
-compte courant et créances rattachées sur immobilisations financières
-contrôlées Avances en compte courant et créances rattachées sur
-immobilisations financières non contrôlées Total Exercice N-1 Dotation de
-l’exercice Reprise de l’exercice Situation exercice N Immobilisations
-financières non contrôlées Avances en compte courant et créances rattachées
-sur immobilisations financières contrôlées Avances en compte courant et
-créances rattachées sur immobilisations financières non contrôlées Total
+A titre indicatif, les informations peuvent être données sous la forme
+suivante :
+
+Valeur comptable N
+
+Valeur estimée N
+
+Capital
+
+Résultat
+
+Capitaux propres
+
+Quote-part détenue Immobilisations financières non contrôlées
+
+Avances en compte courant et créances rattachées sur immobilisations
+financières contrôlées
+
+Avances en compte courant et créances rattachées sur immobilisations
+financières non contrôlées
+
+Total
+
+Exercice N-1
+
+Dotation de l’exercice
+
+Reprise de l’exercice
+
+Situation exercice N
+
+Immobilisations financières non contrôlées
+
+Avances en compte courant et créances rattachées sur immobilisations
+financières contrôlées
+
+Avances en compte courant et créances rattachées sur immobilisations
+financières non contrôlées
+
+Total

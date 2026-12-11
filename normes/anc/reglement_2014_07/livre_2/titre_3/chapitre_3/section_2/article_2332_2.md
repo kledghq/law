@@ -5,9 +5,7 @@ _Livre II : Opérations particulières ; Titre 3 : Comptabilisation des opérati
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 142
 
 - Les titres transférés en provenance des catégories « ‘titres de transaction
-» ;
-
-« titres de l'activité de portefeuille » ; « autres titres détenus à long
+» ; « titres de l'activité de portefeuille » ; « autres titres détenus à long
 terme » « titres de participation et parts dans les entreprises liées » font
 l'objet à la date du transfert, et préalablement à celui-ci, d'une évaluation
 selon les règles de la catégorie d'origine. Ils sont transférés dans la

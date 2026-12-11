@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 175
 
-60 : Achats sauf 603 Comme les stocks, les achats sont classés en fonction
-d'une nomenclature propre à l'entité qui correspond le mieux à ses besoins
-internes de gestion.
+60 : Achats sauf 603
+
+Comme les stocks, les achats sont classés en fonction d'une nomenclature
+propre à l'entité qui correspond le mieux à ses besoins internes de gestion.
 
 Les biens dont la destination est indéterminée à l'entrée dans le patrimoine
 de l'entité sont enregistrés comme s'il s'agissait de biens destinés à être
@@ -68,10 +69,11 @@ Le compte 609 « Rabais, remises et ristournes obtenus sur achats » enregistre
 fournisseurs et dont le montant, non déduit des factures d'achats, n'est connu
 que postérieurement à la comptabilisation de ces factures.
 
-603 : Variation des stocks d’approvisionnements et de marchandises Le compte
-603 « Variation des stocks d’approvisionnements et de marchandises » est
-réservé à l'enregistrement des variations de stocks d'approvisionnements et de
-marchandises.
+603 : Variation des stocks d’approvisionnements et de marchandises
+
+Le compte 603 « Variation des stocks d’approvisionnements et de marchandises »
+est réservé à l'enregistrement des variations de stocks d'approvisionnements
+et de marchandises.
 
 Les soldes des subdivisions 6031 « Variation des stocks de matières premières
 et fournitures », 6032 « Variation des stocks des autres approvisionnements »

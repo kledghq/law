@@ -33,10 +33,12 @@ régularisation qui s’y rattachent ;
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR1 - Définition du résultat selon le type d’organisme La définition du
-résultat est prévue par le code monétaire et financier à l’article L.214-17-1
-pour les OPCVM, à l’article L.214-24-50 pour les fonds d’investissements
-alternatifs à vocation générale, à l’article L.214-27 pour les fonds de
-capital investissement, à l’article L.214-152 pour les fonds professionnels
-spécialisés, à l’article L.214-163 pour les fonds d’épargne salariale et à
-l’article L 214- 190-1 pour les organismes de financement spécialisé.
+IR1 - Définition du résultat selon le type d’organisme
+
+La définition du résultat est prévue par le code monétaire et financier à
+l’article L.214-17-1 pour les OPCVM, à l’article L.214-24-50 pour les fonds
+d’investissements alternatifs à vocation générale, à l’article L.214-27 pour
+les fonds de capital investissement, à l’article L.214-152 pour les fonds
+professionnels spécialisés, à l’article L.214-163 pour les fonds d’épargne
+salariale et à l’article L 214- 190-1 pour les organismes de financement
+spécialisé.

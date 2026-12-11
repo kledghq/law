@@ -6,13 +6,19 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 Le format minimum devant être respecté est le suivant :
 
-ENGAGEMENTS REÇUS ET DONNES N N-1 Engagements donnés
+ENGAGEMENTS REÇUS ET DONNES
+
+N
+
+N-1 Engagements donnés
 
 - engagements de financement
 
 - engagements de garantie
 
-- engagements sur titres Engagements reçus
+- engagements sur titres
+
+Engagements reçus
 
 - engagements de financement
 

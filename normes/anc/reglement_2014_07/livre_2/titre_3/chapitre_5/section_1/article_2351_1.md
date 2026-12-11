@@ -21,9 +21,10 @@ les titres détenus dans le cadre d'une activité de capital-risque.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Les OCA et ORA pouvant être comptabilisées en titres de l’activité de
-portefeuille - Bulletin de la Commission bancaire n°4 (avril 1991) Certains
-titres à revenu fixe peuvent parfois, sous réserve du respect de certaines
-conditions strictes, être également comptabilisés dans l'activité de
+portefeuille - Bulletin de la Commission bancaire n°4 (avril 1991)
+
+Certains titres à revenu fixe peuvent parfois, sous réserve du respect de
+certaines conditions strictes, être également comptabilisés dans l'activité de
 portefeuille.
 
 En effet, les nouvelles modalités de comptabilisation des titres et leur

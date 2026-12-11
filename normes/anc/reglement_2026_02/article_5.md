@@ -27,9 +27,8 @@ lorsque les emprunts de jetons de monnaie électroniques définis au point 7) du
 1. de l’article 3 du règlement UE 2023/1114 ne sont pas adossés contre
 espèces. »
 
-b. Après le dernier alinéa, est inséré l’alinéa suivant ainsi rédigé :
-
-« - la dette représentative des autres crypto-actifs et assimilés émis, s’ils
+b. Après le dernier alinéa, est inséré l’alinéa suivant ainsi rédigé : « - la
+dette représentative des autres crypto-actifs et assimilés émis, s’ils
 présentent les caractéristiques d’une dette remboursable. »
 
 2/ Au « Poste 7 : Provision pour risques et charges », le troisième alinéa est

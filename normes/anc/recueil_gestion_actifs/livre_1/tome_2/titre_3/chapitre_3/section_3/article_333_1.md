@@ -7,12 +7,40 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les OPCI établissent un tableau de décomposition des capitaux propres selon le
 modèle suivant :
 
-Décomposition du poste « capitaux propres » au bilan Exercice N Exercice N-1
-Capital (1) Sommes distribuables Report des plus-values nettes réalisées
-Compte de régularisation sur le report des plus-values nettes Report des
-résultats nets antérieurs Compte de régularisation sur le report des résultats
-nets antérieurs Résultat de l’exercice Sur le résultat net Sur les plus et
-moins-values réalisées Acomptes versés au cours de l’exercice Sur le résultat
-net Sur les plus et moins-values réalisées Compte de régularisation sur les
-acomptes versés Sur le résultat net Sur les plus et moins-values réalisées
-Total des sommes distribuables (2) Total des capitaux propres (1+2)
+Décomposition du poste « capitaux propres » au bilan
+
+Exercice N
+
+Exercice N-1 Capital (1)
+
+Sommes distribuables
+
+Report des plus-values nettes réalisées
+
+Compte de régularisation sur le report des plus-values nettes
+
+Report des résultats nets antérieurs
+
+Compte de régularisation sur le report des résultats nets antérieurs
+
+Résultat de l’exercice
+
+Sur le résultat net
+
+Sur les plus et moins-values réalisées
+
+Acomptes versés au cours de l’exercice
+
+Sur le résultat net
+
+Sur les plus et moins-values réalisées
+
+Compte de régularisation sur les acomptes versés
+
+Sur le résultat net
+
+Sur les plus et moins-values réalisées
+
+Total des sommes distribuables (2)
+
+Total des capitaux propres (1+2)

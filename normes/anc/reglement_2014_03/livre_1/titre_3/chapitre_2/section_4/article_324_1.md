@@ -91,9 +91,10 @@ comptables françaises :
 
 **1- de qualifier ainsi les dispositifs français en matière de retraite :**
 
-a) Régime de base de la sécurité sociale et régimes AGIRC et ARRCO Pour les
-entités, entreprises ou groupes qui choisissent d’indiquer en annexe le
-montant de leurs engagements de retraite et avantages similaires, les
+a) Régime de base de la sécurité sociale et régimes AGIRC et ARRCO
+
+Pour les entités, entreprises ou groupes qui choisissent d’indiquer en annexe
+le montant de leurs engagements de retraite et avantages similaires, les
 dispositions de la présente recommandation relatives à la comptabilisation
 desdits engagements ne trouvent pas à s’appliquer.
 
@@ -102,28 +103,27 @@ les régimes de retraite de base de la sécurité sociale ainsi que les régimes
 AGIRC et ARRCO sont des régimes financés par répartition, ce qui signifie que
 :
 
-◼ les cotisations sont fixées à un niveau que l’on estime suffisant pour
-servir les prestations venant à échéance au cours de l’exercice ;
+| ◼ | les cotisations sont fixées à un niveau que l’on estime suffisant pour servir les prestations |
+|---|---|
+|  | venant à échéance au cours de l’exercice ; |
+| ◼ | les prestations futures liées à l’activité des salariés au cours de l’exercice seront payées |
+|  | par les cotisations futures ; |
+| ◼ | l’entreprise n’a aucune obligation juridique ou implicite de payer ces prestations futures : |
+|  | sa seule obligation est d’acquitter les cotisations lorsqu’elles sont dues ; |
+| ◼ | si l’entreprise cesse d’employer des bénéficiaires de ce régime, elle ne sera pas obligée de |
 
-◼ les prestations futures liées à l’activité des salariés au cours de
-l’exercice seront payées par les cotisations futures ;
-
-◼ l’entreprise n’a aucune obligation juridique ou implicite de payer ces
-prestations futures :
-
-sa seule obligation est d’acquitter les cotisations lorsqu’elles sont dues ;
-
-◼ si l’entreprise cesse d’employer des bénéficiaires de ce régime, elle ne
-sera pas obligée de payer les prestations dues aux anciens membres de son
-personnel à raison de leur activité au sein de l’entreprise.
+payer les prestations dues aux anciens membres de son personnel à raison de
+leur activité au sein de l’entreprise.
 
 Dans ces conditions, les régimes précités en vigueur en France constituent des
 régimes nationaux devant être considérés comme des régimes à cotisations
 définies au sens du § 413 de l’annexe 1.
 
-b) Indemnité de fin de carrière Les indemnités de fin de carrière sont
-considérées comme des avantages à prestations définies, ressortant de la
-catégorie des avantages postérieurs à l’emploi.
+b) Indemnité de fin de carrière
+
+Les indemnités de fin de carrière sont considérées comme des avantages à
+prestations définies, ressortant de la catégorie des avantages postérieurs à
+l’emploi.
 
 **2 - d’appliquer à l’ensemble des engagements de retraite et avantages similaires l’une des méthodes définies ci-après :**
 
@@ -248,12 +248,19 @@ avantages similaires retenue parmi les deux (méthode 1 ou 2) et, le cas
 comptabilisation des écarts actuariels et pour les modalités de répartition
 des droits à prestation ;
 
-Méthode 1 Méthode 2 Exception/méthode simplifiée Méthode retenue
+Méthode 1 Méthode 2
+
+Exception/méthode simplifiée
+
+Méthode retenue
+
 Comptabilisation des écarts actuariels
 
 - Corridor
 
-- Autre méthode Répartition des droits à prestation
+- Autre méthode
+
+Répartition des droits à prestation
 
 - Date de prise de service
 

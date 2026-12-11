@@ -145,11 +145,13 @@ donc inscrites en dettes dans les comptes consolidés de B.
 **IR4 – Exemples d’appréciation dans le cadre d’un groupe consolidé autre que d’assurance ou du secteur bancaire**
 
 1. Instruments émis par une entité mère et remboursables en titres de capital
-d’une filiale contrôlée et intégrée S’agissant des comptes individuels de
-l’entité mère émettrice B, la remise des titres de participation dans la
-filiale A, pour le remboursement de l’instrument, correspond à une remise
-d’actifs. En application du présent article, l’instrument ne peut pas être
-inscrit en autres fonds non remboursables et doit être inscrit en dettes.
+d’une filiale contrôlée et intégrée
+
+S’agissant des comptes individuels de l’entité mère émettrice B, la remise des
+titres de participation dans la filiale A, pour le remboursement de
+l’instrument, correspond à une remise d’actifs. En application du présent
+article, l’instrument ne peut pas être inscrit en autres fonds non
+remboursables et doit être inscrit en dettes.
 
 S’agissant des comptes consolidés de l’entité B, les titres de la filiale A
 remis pour le remboursement de l’instrument ne figurent pas à l’actif
@@ -161,9 +163,11 @@ peut donc pas être inscrit en autres fonds non remboursables et doit être
 inscrit en dettes.
 
 2. Instruments émis par une filiale et dont le remboursement s’effectue par
-émission de titres de capital de cette entité L’exemple précédent est en
-partie réutilisé : A émet des ORA remboursables en actions nouvelles de cette
-même entité mais B, sa mère, n’émet pas de contrat de liquidité.
+émission de titres de capital de cette entité
+
+L’exemple précédent est en partie réutilisé : A émet des ORA remboursables en
+actions nouvelles de cette même entité mais B, sa mère, n’émet pas de contrat
+de liquidité.
 
 L’analyse pour les comptes individuels de A est inchangée et les ORA sont
 inscrites en fonds non remboursables.

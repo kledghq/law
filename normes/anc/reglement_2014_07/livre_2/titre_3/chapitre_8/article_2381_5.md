@@ -17,9 +17,10 @@ affaires dès lors qu'elles n'altèrent pas la qualité de l'information.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Modifications des règles de comptabilisation des opérations sur titres – note
-de présentation de l’avis CNC n° 2008-19 L'avis précise les conditions de
-transfert hors de la catégorie « titres de transaction » et hors de la
-catégorie « titres de placement ».
+de présentation de l’avis CNC n° 2008-19
+
+L'avis précise les conditions de transfert hors de la catégorie « titres de
+transaction » et hors de la catégorie « titres de placement ».
 
 L'avis précise les catégories vers lesquelles transférer les titres de
 transaction, qui sont les catégories « titres de placement » et « titres

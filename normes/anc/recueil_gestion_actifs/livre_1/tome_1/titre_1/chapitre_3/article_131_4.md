@@ -28,11 +28,13 @@ dispositif sont mentionnées dans l’annexe des comptes.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 1 - Définition du swing pricing Le swing pricing est un mécanisme
-d’ajustement de la valeur liquidative visant à réduire, pour les porteurs de
-titres d’un OPC à capital variable existants, les coûts de réaménagement de
-portefeuille liés aux souscriptions ou aux rachats en affectant tout ou partie
-de ces coûts aux porteurs entrants et/ou sortants.
+IR 1 - Définition du swing pricing
+
+Le swing pricing est un mécanisme d’ajustement de la valeur liquidative visant
+à réduire, pour les porteurs de titres d’un OPC à capital variable existants,
+les coûts de réaménagement de portefeuille liés aux souscriptions ou aux
+rachats en affectant tout ou partie de ces coûts aux porteurs entrants et/ou
+sortants.
 
 Ce mécanisme est destiné à être utilisé en situation normale de marché et ne
 peut être utilisé que pour des mouvements de passif significatifs. Les coûts

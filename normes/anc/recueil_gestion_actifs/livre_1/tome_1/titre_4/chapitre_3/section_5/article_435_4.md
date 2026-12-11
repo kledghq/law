@@ -11,9 +11,25 @@ La mise en évidence des instruments financiers détenus en portefeuille émis
 par les entités liées1 à la société de gestion (fonds) ou au(x)
 gestionnaire(s) financier(s) (SICAV) et OPC gérés par ces entités.
 
-1 Code de Commerce R 123-196-9 Autres engagements (par nature de produit)
-Exercice N Garanties reçues dont instruments financiers reçus en garantie et
-non inscrits au bilan Garanties données dont instruments financiers donnés en
-garantie et maintenus dans leur poste d’origine Engagements de financement
-reçus mais non encore tirés Engagements de financement donnés mais non encore
-tirés Autres engagements hors bilan Total
+1 Code de Commerce R 123-196-9
+
+Autres engagements (par nature de produit)
+
+Exercice N
+
+Garanties reçues
+
+dont instruments financiers reçus en garantie et non inscrits au bilan
+
+Garanties données
+
+dont instruments financiers donnés en garantie et maintenus dans leur poste
+d’origine
+
+Engagements de financement reçus mais non encore tirés
+
+Engagements de financement donnés mais non encore tirés
+
+Autres engagements hors bilan
+
+Total

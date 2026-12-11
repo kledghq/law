@@ -4,26 +4,94 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 71
 
-Activités Assurance NON-VIE Activités Assurance VIE Activités bancaires Autres
-activités Total N Total N-1 Primes émises Variation des primes non acquises x
-x x x x x x x Primes acquises Produits d’exploitation bancaire (1) Chiffre
-d'affaires ou produits des autres activités Autres produits d'exploitation (2)
-Produits financiers nets de charges (3) x x x x x x x x x x x x x x x x x x x
-x x Total des produits d'exploitation x x x x x x Charges des prestations
-d'assurance Charges ou produits nets des cessions en réassurance Charges
-d'exploitation bancaire (4) Charges des autres activités Charges de gestion
-(5) x x x x x x x x x x x x x x x x x x x x Total des charges d'exploitation x
-x x x x x RÉSULTAT DE L'EXPLOITATION avant dotations aux amortissements,
-dépréciations et reprises des écarts d’acquisition x x x x x x Dotations aux
-amortissements et dépréciations des écarts d’acquisition positifs liés aux
-entités intégrées x x Reprises des écarts d’acquisition négatifs liés aux
-entités intégrées x x Autres produits nets non techniques (6) X X RÉSULTAT DE
-L'EXPLOITATION après dotations aux amortissements, dépréciations et reprises
-des écarts d’acquisition liés aux entités intégrées x x Résultat exceptionnel
-Impôts sur les résultats x x x x RÉSULTAT NET DES ENTITÉS INTÉGRÉES x x
-Résultat net lié aux entités mises en équivalence (7) x x RÉSULTAT NET DE
-L'ENSEMBLE CONSOLIDE X x Intérêts minoritaires x x Résultat net (part du
-groupe) x x Résultat par action (8) Résultat dilué par action (8) x x x x
+Activités
+
+Assurance
+
+NON-VIE
+
+Activités
+
+Assurance
+
+VIE
+
+Activités
+
+| bancaires | Autres |  |  |
+|---|---|---|---|
+|  | activités | Total N | Total N-1 |
+
+Primes émises
+
+Variation des primes non acquises x x x x x x x x
+
+Primes acquises
+
+Produits d’exploitation bancaire (1)
+
+Chiffre d'affaires ou produits des autres activités
+
+Autres produits d'exploitation (2)
+
+Produits financiers nets de charges (3) x
+
+x x x
+
+x x x x
+
+x x x x x x x x x x x x x
+
+Total des produits d'exploitation x x x x x x
+
+Charges des prestations d'assurance
+
+Charges ou produits nets des cessions en réassurance
+
+Charges d'exploitation bancaire (4)
+
+Charges des autres activités
+
+Charges de gestion (5) x x
+
+x x x
+
+x x
+
+x x x x x x x x x x x x x
+
+Total des charges d'exploitation x x x x x x
+
+RÉSULTAT DE L'EXPLOITATION avant dotations aux amortissements, dépréciations
+et reprises des écarts d’acquisition
+
+|  | x | x | x | x | x | x |
+|---|---|---|---|---|---|---|
+| Dotations aux amortissements et dépréciations des |  |  |  |  |  |  |
+| écarts d’acquisition positifs liés aux entités intégrées |  |  |  |  |  |  |
+|  |  |  |  |  | x | x |
+| Reprises des écarts d’acquisition négatifs liés aux |  |  |  |  |  |  |
+| entités intégrées |  |  |  |  |  |  |
+|  |  |  |  |  | x | x |
+| Autres produits nets non techniques (6) |  |  |  |  | X | X |
+
+RÉSULTAT DE L'EXPLOITATION après dotations aux amortissements, dépréciations
+et reprises des écarts d’acquisition liés aux entités intégrées x x
+
+Résultat exceptionnel
+
+Impôts sur les résultats x x x x
+
+| RÉSULTAT NET DES ENTITÉS INTÉGRÉES | x | x |
+|---|---|---|
+| Résultat net lié aux entités mises en équivalence (7) | x | x |
+| RÉSULTAT NET DE L'ENSEMBLE CONSOLIDE | X | x |
+| Intérêts minoritaires | x | x |
+| Résultat net (part du groupe) | x | x |
+
+Résultat par action (8)
+
+Résultat dilué par action (8) x x x x
 
 (1) Cet agrégat comprend :
 

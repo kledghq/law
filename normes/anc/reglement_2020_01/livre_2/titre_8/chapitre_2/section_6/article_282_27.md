@@ -43,12 +43,16 @@ _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR 2) Application de l’exception à la comptabilisation d’actifs et passifs
 différés au titre des règles Globe - Informations qualitatives et
-quantitatives Le dispositif GloBE entrant en vigueur à compter de 2024 en
-Europe, les groupes français n’auront à donner des informations sur leur
-exposition que pour les exercices ouverts en 2023.
+quantitatives
 
-(IR 4) Informations qualitatives et quantitatives A titre d’exemples
-d’informations qualitatives et quantitatives, les entités mentionnent :
+Le dispositif GloBE entrant en vigueur à compter de 2024 en Europe, les
+groupes français n’auront à donner des informations sur leur exposition que
+pour les exercices ouverts en 2023.
+
+(IR 4) Informations qualitatives et quantitatives
+
+A titre d’exemples d’informations qualitatives et quantitatives, les entités
+mentionnent :
 
 - pour les informations qualitatives, des informations sur le ou les entités
 touchées par l’impôt minimum mondial et les principales juridictions dans

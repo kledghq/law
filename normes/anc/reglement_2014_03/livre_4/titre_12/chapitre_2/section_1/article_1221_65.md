@@ -4,10 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 177
 
-65 : Autres charges de gestion courante Les pertes sur créances irrécouvrables
-qui présentent un caractère habituel eu égard notamment à la nature de
-l'activité ou au volume des affaires traitées sont enregistrées au débit du
-compte 654 « Pertes sur créances irrécouvrables ».
+65 : Autres charges de gestion courante
+
+Les pertes sur créances irrécouvrables qui présentent un caractère habituel eu
+égard notamment à la nature de l'activité ou au volume des affaires traitées
+sont enregistrées au débit du compte 654 « Pertes sur créances irrécouvrables
+».
 
 Le compte 655 « Quote-part de résultat sur opérations faites en commun »
 enregistre à son débit :

@@ -29,18 +29,34 @@ information nécessaire à une bonne compréhension.
 
 **Chiffre d’affaires Ventilation du chiffre d’affaires par catégorie d’activités**
 
-Exercice N Exercice N-1 À développer et à adapter en fonction des spécificités
-de l’entité Catégorie 1 Catégorie 2 Total Cette information est-elle complète
-?
+Exercice N
 
-○ Oui ○ Non (en raison du préjudice grave qui pourrait résulter de la
-divulgation de certaines informations)
+Exercice N-1 À développer et à adapter en fonction des spécificités de
+l’entité
+
+Catégorie 1
+
+Catégorie 2
+
+Total
+
+Cette information est-elle complète ? ○ Oui ○ Non (en raison du préjudice
+grave qui pourrait résulter de la divulgation de certaines informations)
 
 **Ventilation du chiffre d’affaires par marchés géographiques**
 
-Exercice N Exercice N-1 À développer et à adapter en fonction des spécificités
-de l’entité France Marché 1 Marché 2 Total Cette information est-elle complète
-?
+Exercice N
 
-○ Oui ○ Non (en raison du préjudice grave qui pourrait résulter de la
-divulgation de certaines informations)
+Exercice N-1 À développer et à adapter en fonction des spécificités de
+l’entité
+
+France
+
+Marché 1
+
+Marché 2
+
+Total
+
+Cette information est-elle complète ? ○ Oui ○ Non (en raison du préjudice
+grave qui pourrait résulter de la divulgation de certaines informations)

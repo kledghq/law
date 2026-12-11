@@ -38,7 +38,6 @@ des comptes des établissements de monnaie électronique
 et de gestion de monnaie électronique, de fourniture de services de paiement
 et aux services connexes opérationnels ou étroitement liés, tels que prévus
 par la sous-section 7 du Livre I du titre 1 du règlement ANC n°2014-07 (cf.
-
 articles 1124-53 à 1124-61), et plus particulièrement sur les postes suivants
 :
 

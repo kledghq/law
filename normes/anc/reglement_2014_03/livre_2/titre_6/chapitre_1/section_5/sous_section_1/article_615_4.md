@@ -28,8 +28,23 @@ suivant :
 
 **Modèle économique Production Négoce**
 
-Achat Imposé Lié à l’activité de production Volontaire Distinct de l’activité
-de production Finalité de l’achat Remplir les obligations liées aux émissions
-Réaliser des plus-values Effet de l’achat Fige le coût de production Assure la
-conformité Ne fige pas le coût de production Dégage une marge Restitution des
-quotas à l’Etat Preuve de la conformité aux obligations liées aux émissions
+Achat
+
+Imposé
+
+Lié à l’activité de production
+
+Volontaire
+
+Distinct de l’activité de production
+
+| Finalité de l’achat | Remplir les obligations liées aux émissions Réaliser des plus-values |
+|---|---|
+| Effet de l’achat | Fige le coût de production |
+
+Assure la conformité
+
+Ne fige pas le coût de production Dégage une marge Restitution des quotas à
+l’Etat
+
+Preuve de la conformité aux obligations liées aux émissions

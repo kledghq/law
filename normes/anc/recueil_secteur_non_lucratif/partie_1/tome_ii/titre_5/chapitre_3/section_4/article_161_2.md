@@ -11,18 +11,29 @@ l’exercice :
 d’établissement, les ressources peuvent être présentées sous la forme du
 tableau suivant :
 
-Ressources de l’exercice Subvention de fonctionnement reçue de l’employeur ou
-d’un comité social et économique + Reversement de la subvention de
-fonctionnement à un comité social et économique - Contribution aux activités
-sociales et culturelles reçue de l’employeur ou d’un comité social et
-économique + Reversement de la contribution aux activités sociales et
-culturelles à un comité social et économique - Sommes précédemment versées par
-l’employeur aux caisses d’allocations familiales ou organismes analogues +
-Remboursement par l’employeur des primes d’assurances (responsabilité civile)
-+ Cotisations facultatives des salariés + Autres subventions reçues des
-collectivités publiques ou des organisations syndicales + Dons et legs +
-Recettes procurées par les manifestations + Revenus des biens meubles et
-immeubles + TOTAL DES RESSOURCES =
+Ressources de l’exercice
+
+| Subvention de fonctionnement reçue de l’employeur ou d’un comité social et économique | + |
+|---|---|
+| Reversement de la subvention de fonctionnement à un comité social et économique | - |
+
+Contribution aux activités sociales et culturelles reçue de l’employeur ou
+d’un comité social et économique +
+
+Reversement de la contribution aux activités sociales et culturelles à un
+comité social et économique -
+
+Sommes précédemment versées par l’employeur aux caisses d’allocations
+familiales ou organismes analogues +
+
+| Remboursement par l’employeur des primes d’assurances (responsabilité civile) | + |
+|---|---|
+| Cotisations facultatives des salariés | + |
+| Autres subventions reçues des collectivités publiques ou des organisations syndicales | + |
+| Dons et legs | + |
+| Recettes procurées par les manifestations | + |
+| Revenus des biens meubles et immeubles | + |
+| TOTAL DES RESSOURCES | = |
 
 • Pour un comité social et économique central, le total des ressources
 correspond à la somme des ressources versées par les comités sociaux et
@@ -56,32 +67,46 @@ forme du tableau suivant :
 Subvention de fonctionnement reçue de l’employeur ou d’un comité social et
 économique
 
-(1° de l’article D. 2315-34 du code du travail) + Reversement de la subvention
-de fonctionnement à un comité social et économique
+(1° de l’article D. 2315-34 du code du travail) +
 
-(3° de l’article D. 2315-34 du code du travail) - Contribution aux activités
-sociales et culturelles reçue de l’employeur ou d’un comité social et
-économique + Reversement de la contribution aux activités sociales et
-culturelles à un comité social et économique (3° de l’article D. 2315-34 du
-code du travail) - Sommes précédemment versées par l’employeur aux caisses
-d’allocations familiales ou organismes analogues
+Reversement de la subvention de fonctionnement à un comité social et
+économique
 
-(2° de l’article R. 2312-49 du code du travail) + Remboursement par
-l’employeur des primes d’assurances (responsabilité civile)
+(3° de l’article D. 2315-34 du code du travail) -
 
-(3° de l’article R. 2312-49 du code du travail) + Cotisations facultatives des
-salariés
+Contribution aux activités sociales et culturelles reçue de l’employeur ou
+d’un comité social et économique +
 
-(4° de l’article R. 2312-49 du code du travail) + Autres subventions reçues
-des collectivités publiques ou des organisations syndicales
+Reversement de la contribution aux activités sociales et culturelles à un
+comité social et économique (3° de l’article D. 2315-34 du code du travail) -
 
-(5° de l’article R. 2312-49 du code du travail) + Dons et legs
+Sommes précédemment versées par l’employeur aux caisses d’allocations
+familiales ou organismes analogues
 
-(6° de l’article R. 2312-49 du code du travail) + Recettes procurées par les
-manifestations
+(2° de l’article R. 2312-49 du code du travail) +
 
-(7° de l’article R. 2312-49 du code du travail) + Revenus des biens meubles et
-immeubles
+Remboursement par l’employeur des primes d’assurances (responsabilité civile)
+
+(3° de l’article R. 2312-49 du code du travail) +
+
+Cotisations facultatives des salariés
+
+(4° de l’article R. 2312-49 du code du travail) +
+
+Autres subventions reçues des collectivités publiques ou des organisations
+syndicales
+
+(5° de l’article R. 2312-49 du code du travail) +
+
+Dons et legs
+
+(6° de l’article R. 2312-49 du code du travail) +
+
+Recettes procurées par les manifestations
+
+(7° de l’article R. 2312-49 du code du travail) +
+
+Revenus des biens meubles et immeubles
 
 (8° de l’article R. 2312-49 du code du travail) +
 

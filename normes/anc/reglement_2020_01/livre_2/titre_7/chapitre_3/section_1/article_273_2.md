@@ -20,8 +20,10 @@ déterminées sur la base des valeurs réévaluées.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR2) Réévaluation Lorsqu’une réévaluation au sens de l’article L.123-18 du
-Code de commerce est opérée, elle porte sur l'ensemble des immobilisations
-corporelles et financières de l’entité. Elle est à distinguer d’une méthode
-comptable qui conduirait à évaluer, à chaque arrêté comptable, une catégorie
-d’actif à la valeur de marché.
+(IR2) Réévaluation
+
+Lorsqu’une réévaluation au sens de l’article L.123-18 du Code de commerce est
+opérée, elle porte sur l'ensemble des immobilisations corporelles et
+financières de l’entité. Elle est à distinguer d’une méthode comptable qui
+conduirait à évaluer, à chaque arrêté comptable, une catégorie d’actif à la
+valeur de marché.

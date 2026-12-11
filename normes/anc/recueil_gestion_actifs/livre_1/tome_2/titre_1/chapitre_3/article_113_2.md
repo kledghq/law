@@ -18,7 +18,8 @@ les dispositions du règlement ANC n° 2020-07 précité.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 - Cas particulier des foncières cotées Les actifs à caractère immobilier
-négociés sur un marché règlementé correspondent aux titres d’une foncière
-cotée et sont valorisés selon les dispositions du règlement relatif aux
-comptes annuels des OPCCV.
+IR3 - Cas particulier des foncières cotées
+
+Les actifs à caractère immobilier négociés sur un marché règlementé
+correspondent aux titres d’une foncière cotée et sont valorisés selon les
+dispositions du règlement relatif aux comptes annuels des OPCCV.

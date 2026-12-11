@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 157
 
-18 : Comptes de liaison des établissements et sociétés en participation 1 - Le
-compte 18 « Comptes de liaison des établissements et sociétés en participation
-» est utilisé pour comptabiliser des cessions entre établissements,
-succursales, usines ou ateliers d'une même entité qui tiennent des
-comptabilités autonomes.
+18 : Comptes de liaison des établissements et sociétés en participation
+
+1 - Le compte 18 « Comptes de liaison des établissements et sociétés en
+participation » est utilisé pour comptabiliser des cessions entre
+établissements, succursales, usines ou ateliers d'une même entité qui tiennent
+des comptabilités autonomes.
 
 a) Lorsque les cessions concernent des éléments dont la valeur se trouve
 directement dans un des comptes de la comptabilité générale de l'établissement

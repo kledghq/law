@@ -38,6 +38,6 @@ prêtés ;
 - T3 (31 décembre N - valeur de l’Ether 218 €) : clôture de l’exercice pour le
 PSAN et pour le client ;
 
-- T4 (15 janvier N+1 - valeur de l’Ether 210 €), le PSAN rachète les Ethers
-afin de respecter son obligation de restitution au client, puis débouclage de
+T4 (15 janvier N+1 - valeur de l’Ether 210 €), le PSAN rachète les Ethers afin
+de respecter son obligation de restitution au client, puis débouclage de
 l’opération.

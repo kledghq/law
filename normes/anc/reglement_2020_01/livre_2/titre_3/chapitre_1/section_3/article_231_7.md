@@ -31,10 +31,11 @@ relations contractuelles avec les clients de l’entité acquise ;
 - Projets de développement en cours répondant aux conditions de l’article
 212-3-1 du règlement ANC n° 2014-03.
 
-(IR3) Provisions pour risques et charges Les provisions pour coûts de
-restructuration ne sont comptabilisées que si au plus tard à la date
-d’acquisition, elles répondent aux conditions de comptabilisation prévues par
-l’article 322-10 du règlement ANC n° 2014-03.
+(IR3) Provisions pour risques et charges
+
+Les provisions pour coûts de restructuration ne sont comptabilisées que si au
+plus tard à la date d’acquisition, elles répondent aux conditions de
+comptabilisation prévues par l’article 322-10 du règlement ANC n° 2014-03.
 
 (IR4) Exemples d’actifs et de passifs qui ne sont pas considérés comme
 identifiables

@@ -30,10 +30,40 @@ plus et à plus de cinq ans.
 Pour renseigner les informations exigées au présent article ainsi qu’à
 l’article 836-3, l’entité utilise le tableau suivant.
 
-Engagements de crédit-bail Lignes à développer par catégorie d’immobilisations
-Valeur à la signature du contrat Coût d’entrée de l’actif Dotations aux
-amortissements théoriques Valeur nette De l’exercice Cumulées Catégorie
-d’immobilisation 1 Catégorie d’immobilisation 2 Total Redevances payées
-Redevances restant à payer Prix d’achat résiduel De l’exercice Cumulées A
-moins d’un an De un à cinq ans A plus de cinq ans Catégorie d’immobilisation 1
-Catégorie d’immobilisation 2 Total
+Engagements de crédit-bail
+
+Lignes à développer par catégorie d’immobilisations
+
+Valeur à la signature du contrat
+
+Coût d’entrée de l’actif
+
+Dotations aux amortissements théoriques Valeur nette
+
+De l’exercice
+
+Cumulées
+
+Catégorie d’immobilisation 1
+
+Catégorie d’immobilisation 2
+
+Total
+
+Redevances payées
+
+Redevances restant à payer Prix d’achat résiduel
+
+De l’exercice
+
+Cumulées
+
+A moins d’un an
+
+De un à cinq ans
+
+A plus de cinq ans Catégorie d’immobilisation 1
+
+Catégorie d’immobilisation 2
+
+Total

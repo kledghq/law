@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 160
 
-27 : Autres immobilisations financières Les titres conférant un droit de
-propriété donnés en nantissement ou faisant l'objet d'un blocage temporaire
-supérieur à un an sont inscrits sous le compte 271 « Titres immobilisés autres
-que les titres immobilisés de l'activité de portefeuille (droit de propriété)
-».
+27 : Autres immobilisations financières
+
+Les titres conférant un droit de propriété donnés en nantissement ou faisant
+l'objet d'un blocage temporaire supérieur à un an sont inscrits sous le compte
+271 « Titres immobilisés autres que les titres immobilisés de l'activité de
+portefeuille (droit de propriété) ».
 
 Le compte 279 « Versements restant à effectuer sur titres immobilisés non
 libérés » est crédité du montant des versements restant à effectuer sur les
@@ -16,12 +17,10 @@ titres immobilisés non libérés, par le débit du compte 271.
 
 Le compte 271 et le compte 272 « Titres immobilisés (droit de créance) » sont
 crédités, en cas de cession, par le débit du compte 6671 « Valeurs comptables
-des immobilisations financières cédées »
-
-pour la valeur comptable des titres cédés. Simultanément, le compte 462 «
-Créances sur cessions d'immobilisations » ou un compte de trésorerie sont
-débités par le crédit du compte 7671 « Produits des cessions d’immobilisations
-financières » pour le prix de cession.
+des immobilisations financières cédées » pour la valeur comptable des titres
+cédés. Simultanément, le compte 462 « Créances sur cessions d'immobilisations
+» ou un compte de trésorerie sont débités par le crédit du compte 7671 «
+Produits des cessions d’immobilisations financières » pour le prix de cession.
 
 Lorsqu'une créance à immobiliser est acquise à un coût différent de sa valeur
 nominale, cette dernière peut néanmoins être inscrite dans la subdivision du

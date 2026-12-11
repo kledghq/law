@@ -9,5 +9,10 @@ organismes qui sont en dehors du périmètre des comptes d’ensemble, en
 mentionnant le nom, l’adresse, le montant octroyé au cours de l’exercice sous
 la forme d’un tableau selon le modèle ci-dessous :
 
-Contributions octroyées à d’autres organismes Montant octroyé dans l’exercice
-Organisme 1 à N, Adresse 1 à N TOTAL
+Contributions octroyées à d’autres organismes
+
+Montant octroyé dans l’exercice
+
+Organisme 1 à N, Adresse 1 à N
+
+TOTAL

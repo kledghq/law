@@ -28,10 +28,12 @@ partir du gisement, indépendamment du mode d’acquisition desdits matériaux.
 A la clôture de l’exercice, les coûts qui se rapportent à des matériaux en
 cours d’extraction sont enregistrés en « En cours de production de biens ».
 
-• Remise en état du site L’exploitant est tenu, en application de l’arrêté
-d’autorisation d’exploitation et, le cas échéant, d’un contrat de fortage
-conclu avec le propriétaire du terrain, de remettre en état les lieux affectés
-par les travaux d’exploitation.
+• Remise en état du site
+
+L’exploitant est tenu, en application de l’arrêté d’autorisation
+d’exploitation et, le cas échéant, d’un contrat de fortage conclu avec le
+propriétaire du terrain, de remettre en état les lieux affectés par les
+travaux d’exploitation.
 
 L'obligation de remise en état du site, qu’elle résulte de la loi, d'un
 règlement ou de l’engagement volontaire et affiché de l’entité, génère des

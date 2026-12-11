@@ -8,5 +8,16 @@ Le parti mentionne dans l’annexe un état des provisions comportant l’analys
 des principaux soldes et mouvements sous la forme d’un tableau selon le modèle
 ci-dessous :
 
-Provisions Montant à l’ouverture Augmentations Diminutions Montant à la
-clôture Provisions pour risques Provisions pour charges TOTAL
+Provisions
+
+Montant à l’ouverture Augmentations
+
+Diminutions
+
+Montant à la clôture
+
+Provisions pour risques
+
+Provisions pour charges
+
+TOTAL

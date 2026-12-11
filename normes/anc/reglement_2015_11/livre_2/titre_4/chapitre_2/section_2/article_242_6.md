@@ -15,10 +15,8 @@ relatives aux financements des dotations sont enregistrées dans un sous compte
 considérés.
 
 49 Une provision pour pertes de change est constituée au titre de la perte de
-change latente sur la dotation
-
-structurelle en devises d’une succursale dès lors qu’il est décidé à court
-terme :
+change latente sur la dotation structurelle en devises d’une succursale dès
+lors qu’il est décidé à court terme :
 
 • de réduire le montant de la dotation à la succursale ;
 

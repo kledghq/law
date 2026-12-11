@@ -10,12 +10,50 @@ valeurs brutes, les amortissements et les dépréciations ainsi que l’analyse
 des principaux soldes et mouvements de l’exercice définis selon les modèles de
 tableaux ci-dessous :
 
-Immobilisations Valeur brute à l’ouverture Augmentations Diminutions Valeur
-brute à la clôture Immobilisations incorporelles Immobilisations corporelles
-Immobilisations financières TOTAL Amortissements Amortissements cumulés à
-l’ouverture Augmentations Diminutions Amortissements cumulés à la clôture
-Immobilisations incorporelles Immobilisations corporelles Immobilisations
-financières TOTAL Dépréciations Dépréciations cumulées à l’ouverture
-Augmentations Diminutions Dépréciations cumulées à la clôture Immobilisations
-incorporelles Immobilisations corporelles Immobilisations financières Stocks
-Créances TOTAL
+Immobilisations
+
+Valeur brute à l’ouverture
+
+Augmentations
+
+Diminutions
+
+Valeur brute à la clôture Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+TOTAL
+
+Amortissements
+
+Amortissements cumulés à l’ouverture
+
+Augmentations
+
+Diminutions
+
+Amortissements cumulés à la clôture Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+TOTAL
+
+| Dépréciations | Dépréciations |  |  |  |
+|---|---|---|---|---|
+|  | cumulées à l’ouverture | Augmentations | Diminutions | Dépréciations |
+
+cumulées à la clôture Immobilisations incorporelles
+
+Immobilisations corporelles
+
+Immobilisations financières
+
+Stocks
+
+Créances
+
+TOTAL

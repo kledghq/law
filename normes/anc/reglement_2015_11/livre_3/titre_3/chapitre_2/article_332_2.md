@@ -4,7 +4,10 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 106
 
-COMPTE 21 : PLACEMENTS IMMOBILIERS COMPTE 22 : PLACEMENTS IMMOBILIERS EN COURS
+COMPTE 21 : PLACEMENTS IMMOBILIERS
+
+COMPTE 22 : PLACEMENTS IMMOBILIERS EN COURS
+
 Les acomptes versés sur placements immobiliers sont portés à des comptes
 rattachés aux comptes concernés. Sont considérées comme acomptes versés toutes
 avances non capitalisées à des sociétés immobilières non cotées.

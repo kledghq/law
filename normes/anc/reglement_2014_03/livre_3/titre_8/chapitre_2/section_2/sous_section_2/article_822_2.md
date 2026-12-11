@@ -4,40 +4,87 @@ _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels e
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 103
 
-Exercice N Exercice N-1 Produits d’exploitation :
+Exercice N Exercice N-1
 
-Montant net du chiffre d’affaires Autres produits (1) Total des produits
-d’exploitation (I) Charges d’exploitation :
+Produits d’exploitation :
 
-Achats et autres charges externes (2) Impôts, taxes et versements assimilés
-Salaires Cotisations sociales Dotations aux amortissements et aux
-dépréciations Dotations aux provisions Autres charges Total des charges
-d’exploitation (II)
+Montant net du chiffre d’affaires
 
-1. RESULTAT D'EXPLOITATION (I - II) Quote-part de résultat sur opérations
-faites en commun (III) Produits financiers :
+Autres produits (1)
 
-De participation D'autres valeurs mobilières et créances de l'actif immobilisé
-Autres intérêts et produits assimilés Reprises sur dépréciations et provisions
-Différences positives de change Produits des cessions d’immobilisations
-financières Produits nets sur cessions de valeurs mobilières de placement et
-d’instruments de trésorerie Total des produits financiers (IV) Charges
-financières :
+Total des produits d’exploitation (I)
 
-Dotations aux amortissements, aux dépréciations et aux provisions Intérêts et
-charges assimilées Différences négatives de change Valeurs comptables des
-immobilisations financières cédées Charges nettes sur cessions de valeurs
-mobilières de placement et d’instruments de trésorerie Total des charges
-financières (V)
+Charges d’exploitation :
+
+Achats et autres charges externes (2)
+
+Impôts, taxes et versements assimilés
+
+Salaires
+
+Cotisations sociales
+
+Dotations aux amortissements et aux dépréciations
+
+Dotations aux provisions
+
+Autres charges
+
+Total des charges d’exploitation (II)
+
+1. RESULTAT D'EXPLOITATION (I - II)
+
+Quote-part de résultat sur opérations faites en commun (III)
+
+Produits financiers :
+
+De participation
+
+D'autres valeurs mobilières et créances de l'actif immobilisé
+
+Autres intérêts et produits assimilés
+
+Reprises sur dépréciations et provisions
+
+Différences positives de change
+
+Produits des cessions d’immobilisations financières
+
+Produits nets sur cessions de valeurs mobilières de placement et d’instruments
+de trésorerie
+
+Total des produits financiers (IV)
+
+Charges financières :
+
+Dotations aux amortissements, aux dépréciations et aux provisions
+
+Intérêts et charges assimilées
+
+Différences négatives de change
+
+Valeurs comptables des immobilisations financières cédées
+
+Charges nettes sur cessions de valeurs mobilières de placement et
+d’instruments de trésorerie
+
+Total des charges financières (V)
 
 2. RESULTAT FINANCIER (IV-V)
 
-3. RESULTAT COURANT avant impôts (I-II +/- III +IV – V) Produits exceptionnels
-(VI) Charges exceptionnelles (VII)
+3. RESULTAT COURANT avant impôts (I-II +/- III +IV – V)
 
-4. RESULTAT EXCEPTIONNEL (VI - VII) Participations des salariés aux résultats
-(VIII) Impôts sur les bénéfices (IX) BENEFICE ou PERTE (I - II +/- III + IV –
-V + VI - VII - VIII - IX)
+Produits exceptionnels (VI)
+
+Charges exceptionnelles (VII)
+
+4. RESULTAT EXCEPTIONNEL (VI - VII)
+
+Participations des salariés aux résultats (VIII)
+
+Impôts sur les bénéfices (IX)
+
+BENEFICE ou PERTE (I - II +/- III + IV – V + VI - VII - VIII - IX)
 
 (1) Dont reprises sur amortissements, dépréciations et provisions
 
@@ -82,44 +129,94 @@ les rubriques et les postes du compte de résultat est présenté ci-après.
 
 **Produits d’exploitation :**
 
-Montant net du chiffre d’affaires 701, 702, 703, 704, 705, 706, 707, 708,
-(709) Autres produits 71(c), 72, 74, 75 [sauf 755], 781
+| Montant net du chiffre d’affaires | 701, 702, 703, 704, |
+|---|---|
+|  | 705, 706, 707, 708, |
+|  | (709) |
+| Autres produits | 71(c), 72, 74, 75 [sauf |
+
+755], 781
 
 **Charges d’exploitation :**
 
-Achats et autres charges externes 601, 602, 603(d), 604, 605, 606, 607, 608,
-(609), 61 [sauf 619], (619), 62 [sauf 629], (629) Impôts, taxes et versements
-assimilés 63 Salaires 641, 648(e), (649(f)) Cotisations sociales 645, 647,
-648(e), (649(f)) Dotations aux amortissements et aux dépréciations 6811, 6816,
-6817 Dotations aux provisions 6815 Autres charges 65 [sauf 655]
+Achats et autres charges externes
 
-1. RESULTAT D'EXPLOITATION Quote-part de résultat sur opérations faites en
-commun 755 655
+601, 602, 603(d), 604, 605, 606, 607, 608, (609), 61 [sauf 619], (619), 62
+[sauf 629], (629)
+
+| Impôts, taxes et versements assimilés | 63 |
+|---|---|
+| Salaires | 641, 648(e), (649(f)) |
+| Cotisations sociales | 645, 647, 648(e), (649(f)) |
+| Dotations aux amortissements et aux dépréciations | 6811, 6816, 6817 |
+| Dotations aux provisions | 6815 |
+| Autres charges | 65 [sauf 655] |
+
+1. RESULTAT D'EXPLOITATION
+
+Quote-part de résultat sur opérations faites en commun
+
+755
+
+655
 
 **Produits financiers :**
 
-De participation 761 D'autres valeurs mobilières et créances de l'actif
-immobilisé 762, 764 Autres intérêts et produits assimilés 763, 765 Reprises
-sur dépréciations et provisions 786 Différences positives de change 766
-Produits des cessions d’immobilisations financières Produits nets sur cessions
-de valeurs mobilières de placement et d’instruments de trésorerie 7671, 7672
+De participation
+
+761
+
+D'autres valeurs mobilières et créances de l'actif immobilisé
+
+762, 764
+
+| Autres intérêts et produits assimilés | 763, 765 |
+|---|---|
+| Reprises sur dépréciations et provisions | 786 |
+| Différences positives de change | 766 |
+
+Produits des cessions d’immobilisations financières
+
+Produits nets sur cessions de valeurs mobilières de placement et d’instruments
+de trésorerie
+
+7671, 7672
+
 7673, 7674
 
 **Charges financières :**
 
-Dotations aux amortissements, aux dépréciations et aux provisions 686 Intérêts
-et charges assimilées 661, 664, 665 Différences négatives de change 666
-Valeurs comptables des immobilisations financières cédées Charges nettes sur
-cessions de valeurs mobilières de placement et d’instruments de trésorerie
-6671, 6672 6673, 6674
+Dotations aux amortissements, aux dépréciations et aux provisions
+
+686
+
+| Intérêts et charges assimilées | 661, 664, 665 |
+|---|---|
+| Différences négatives de change | 666 |
+
+Valeurs comptables des immobilisations financières cédées
+
+Charges nettes sur cessions de valeurs mobilières de placement et
+d’instruments de trésorerie
+
+6671, 6672
+
+6673, 6674
 
 2. RESULTAT FINANCIER
 
-3. RESULTAT COURANT avant impôts Produits exceptionnels 77, 787 Charges
-exceptionnelles 67, 687
+3. RESULTAT COURANT avant impôts
 
-4. RESULTAT EXCEPTIONNEL Participations des salariés aux résultats 691 Impôts
-sur les bénéfices 695, 696, 6981, (6989), (699) BENEFICE ou PERTE
+| Produits exceptionnels | 77, 787 |  |
+|---|---|---|
+| Charges exceptionnelles |  | 67, 687 |
+| 4. RESULTAT EXCEPTIONNEL |  |  |
+| Participations des salariés aux résultats |  | 691 |
+| Impôts sur les bénéfices |  | 695, 696, 6981, (6989), |
+
+(699)
+
+BENEFICE ou PERTE
 
 (a) Les comptes indiqués entre parenthèses ont des soldes débiteurs.
 

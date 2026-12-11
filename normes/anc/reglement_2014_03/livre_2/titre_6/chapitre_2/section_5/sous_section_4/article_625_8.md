@@ -24,11 +24,16 @@ réglementation comptable relatif au plan comptable général, les titres
 réutilisés peuvent notamment être enregistrés dans un des sous-comptes des
 catégories suivantes :
 
-25 - Parts dans des entreprises liées et créances sur des entreprises liées 26
-- Participations et créances rattachées à des participations 27 - Autres
-immobilisations financières 50 - Valeurs mobilières de placement Quant aux
-dettes sur titres représentatives de l'obligation de restitution de ces
-titres, un sous-compte de la catégorie 168 - Autres emprunts et dettes
+25 - Parts dans des entreprises liées et créances sur des entreprises liées
+
+26 - Participations et créances rattachées à des participations
+
+27 - Autres immobilisations financières
+
+50 - Valeurs mobilières de placement
+
+Quant aux dettes sur titres représentatives de l'obligation de restitution de
+ces titres, un sous-compte de la catégorie 168 - Autres emprunts et dettes
 assimilées pourra être utilisé.
 
 Les établissements de crédit et les personnes morales soumises aux

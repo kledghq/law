@@ -16,9 +16,10 @@ amenés à prendre.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR1 - Contexte : devise utilisée pour la tenue de comptabilité L’article
-214-20 du code monétaire et financier prévoit expressément que, « Par
-dérogation aux dispositions du premier alinéa de l'article L.123-22 du code de
-commerce, la comptabilité d'un organisme de placement collectif immobilier
-peut être tenue en toute unité monétaire selon des modalités fixées par
-décret. »
+IR1 - Contexte : devise utilisée pour la tenue de comptabilité
+
+L’article 214-20 du code monétaire et financier prévoit expressément que, «
+Par dérogation aux dispositions du premier alinéa de l'article L.123-22 du
+code de commerce, la comptabilité d'un organisme de placement collectif
+immobilier peut être tenue en toute unité monétaire selon des modalités fixées
+par décret. »

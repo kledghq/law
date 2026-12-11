@@ -19,7 +19,26 @@ présent règlement ;
 La ventilation des immeubles en cours, construits ou acquis et droits réels
 est présentée comme ci-après :
 
-Ventilation par nature Exercice N-1 Augmentations Diminutions Variation des
-différences d’estimation Exercice N Frais Terrains nus Terrains et
-constructions Constructions sur sol d'autrui Autres droits réels Immeubles en
-cours de construction Autres Total Total frais exclus
+| Ventilation par nature | Exercice |  |
+|---|---|---|
+|  | N-1 | Augmentations Diminutions |
+
+Variation des différences d’estimation
+
+Exercice N Frais
+
+Terrains nus
+
+Terrains et constructions
+
+Constructions sur sol d'autrui
+
+Autres droits réels
+
+Immeubles en cours de construction
+
+Autres
+
+Total
+
+Total frais exclus

@@ -14,10 +14,12 @@ compte de l’entité consolidante.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Opérations de portage Le terme « portage » recouvre un ensemble
-d’opérations par lesquelles une entité a l'obligation d'acheter des titres à
-un porteur au terme d’une période et à un prix déterminé à l’avance, ce
-porteur ayant l'obligation de les lui vendre.
+(IR3) Opérations de portage
+
+Le terme « portage » recouvre un ensemble d’opérations par lesquelles une
+entité a l'obligation d'acheter des titres à un porteur au terme d’une période
+et à un prix déterminé à l’avance, ce porteur ayant l'obligation de les lui
+vendre.
 
 Ces titres sont considérés comme détenus du point de vue de l’entité
 consolidante, si les spécificités de l'engagement ferme ou du contrat de

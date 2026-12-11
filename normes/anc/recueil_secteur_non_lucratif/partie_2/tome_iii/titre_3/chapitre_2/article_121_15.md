@@ -6,9 +6,32 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Intérêts et produits assimilés :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Opérations avec les personnes physiques Revenus des prêts à personnes
-physiques Autres produits Opérations avec les personnes morales Revenus des
-prêts à personnes morales Autres produits Total général avant opérations avec
-des établissements de crédit Opérations avec des établissements de crédit
-Produits de placements financiers Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Opérations avec les personnes physiques
+
+Revenus des prêts à personnes physiques
+
+Autres produits
+
+Opérations avec les personnes morales
+
+Revenus des prêts à personnes morales
+
+Autres produits
+
+Total général avant opérations avec des établissements de crédit
+
+Opérations avec des établissements de crédit
+
+Produits de placements financiers
+
+Total général

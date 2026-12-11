@@ -19,7 +19,9 @@ Le coût inclut :
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Coût d’emprunt Les frais d’émission, les primes d’émission et les primes
-de remboursement peuvent être étalés de manière actuarielle ou linéaire ou
-selon toute autre méthode jugée plus pertinente, en cohérence avec le profil
-d’amortissement de l’emprunt.
+(IR3) Coût d’emprunt
+
+Les frais d’émission, les primes d’émission et les primes de remboursement
+peuvent être étalés de manière actuarielle ou linéaire ou selon toute autre
+méthode jugée plus pertinente, en cohérence avec le profil d’amortissement de
+l’emprunt.

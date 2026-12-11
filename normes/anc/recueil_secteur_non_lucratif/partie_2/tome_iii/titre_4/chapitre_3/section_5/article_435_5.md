@@ -12,9 +12,26 @@ l’exercice, le capital restant dû et les intérêts courus non échus à la
 clôture selon le modèle de tableau ci-dessous :
 
 Prêts à des personnes non incluses dans le périmètre des comptes d’ensemble
-Capital initial Capital remboursé au cours de l’exercice Capital restant dû
-Intérêts courus non échus Nom de l’emprunteur Prêts à des partis ou
-groupements politiques Prêts aux candidats Prêt aux organisations
-territoriales ou spécialisées du parti Prêt à d’autres organismes Autres prêts
-TOTAL Pour les prêts octroyés à des personnes morales, les montants sont
-ventilés par emprunteur et le nom de l’emprunteur est exigé.
+
+Capital initial
+
+Capital remboursé au cours de l’exercice
+
+Capital restant dû
+
+Intérêts courus non échus Nom de l’emprunteur
+
+Prêts à des partis ou groupements politiques
+
+Prêts aux candidats
+
+Prêt aux organisations territoriales ou spécialisées du parti
+
+Prêt à d’autres organismes
+
+Autres prêts
+
+TOTAL
+
+Pour les prêts octroyés à des personnes morales, les montants sont ventilés
+par emprunteur et le nom de l’emprunteur est exigé.

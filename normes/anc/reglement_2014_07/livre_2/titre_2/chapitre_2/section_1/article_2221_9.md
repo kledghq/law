@@ -18,9 +18,11 @@ _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 **Cas particulier de l’affacturage : risques sur le débiteur ou sur l’adhérent Bulletin**
 
-n° 2 de la Commission bancaire (avril 1990) Dans son essence, l'affacturage
-s'analyse comme un achat de créances à forfait mais il est nécessaire
-d'appréhender les diverses réalités recouvertes par cette notion.
+n° 2 de la Commission bancaire (avril 1990)
+
+Dans son essence, l'affacturage s'analyse comme un achat de créances à forfait
+mais il est nécessaire d'appréhender les diverses réalités recouvertes par
+cette notion.
 
 1. Dans une opération d'affacturage, qui fait appel à la technique de la
 subrogation conventionnelle, l'établissement de crédit est lié à son client,

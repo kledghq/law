@@ -4,13 +4,21 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 70
 
-ENGAGEMENTS REÇUS ET DONNES (1) N N-1 Engagements reçus
+ENGAGEMENTS REÇUS ET DONNES (1)
+
+N
+
+N-1
+
+Engagements reçus
 
 - entreprises d’assurance
 
 - entreprises du secteur bancaire
 
-- autres entités Engagements donnés
+- autres entités
+
+Engagements donnés
 
 - entreprises d’assurance
 

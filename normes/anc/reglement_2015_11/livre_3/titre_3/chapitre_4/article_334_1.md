@@ -4,8 +4,9 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 108
 
-Classe 4 : Compte de tiers et de régularisation Les comptes de la classe 4
-enregistrent :
+Classe 4 : Compte de tiers et de régularisation
+
+Les comptes de la classe 4 enregistrent :
 
 • les créances et dettes nées d’opérations d’assurance et de réassurance ;
 
@@ -21,10 +22,8 @@ financières faites en général à court terme ;
 • les écarts de conversion.
 
 108 Les comptes de régularisation sont utilisés pour répartir les charges et
-les produits dans le temps, de
-
-manière à rattacher à chaque exercice les charges et les produits qui le
-concernent effectivement, et ceux-là seulement.
+les produits dans le temps, de manière à rattacher à chaque exercice les
+charges et les produits qui le concernent effectivement, et ceux-là seulement.
 
 Les comptes de régularisation enregistrent, d'une part, les charges et les
 produits comptabilisés dans l'exercice mais se rapportant directement à

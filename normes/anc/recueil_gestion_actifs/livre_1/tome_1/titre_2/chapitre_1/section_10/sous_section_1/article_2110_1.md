@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 2110-1 : Définition des autres actifs éligibles
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 10 : Comptabilisation et évaluation des autres actifs éligibles ; Sous-section 1 : à leur date d’entrée dans le patrimoine_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 10 : Comptabilisation et évaluation des autres actifs éligibles ; Sous-section 1 : à leur date d’entrée dans le patrimoine_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 29
 
@@ -10,23 +10,19 @@ monétaire et financier pour chaque véhicule concerné.
 Les « autres actifs éligibles » des FIA sont comptabilisés à leur coût
 d’acquisition à la date de négociation.
 
-Article L. 214-154 Un fonds professionnel spécialisé prend la forme :
+Article L. 214-154
 
--d'une SICAV. Sa dénomination est alors celle de “ société d'investissement
-professionnelle spécialisée ” ;
-
--ou d'un fonds commun de placement. Sa dénomination est alors celle de “ fonds
-d'investissement professionnel spécialisé ” ;
-
--ou d'une société en commandite simple. Sa dénomination est alors celle de “
-société de libre partenariat ”. La société de libre partenariat est soumise au
-sous-paragraphe 3 du présent paragraphe ;
-
--ou, par dérogation à l'article 1842 du code civil et à l'article L. 210-6 du
-code de commerce, d'une société en commandite simple sans personnalité morale.
-Sa dénomination est alors celle de “ société de libre partenariat spéciale ”.
-La société de libre partenariat spéciale est soumise au sous-paragraphe 4 du
-présent paragraphe.
+Un fonds professionnel spécialisé prend la forme : -d'une SICAV. Sa
+dénomination est alors celle de “ société d'investissement professionnelle
+spécialisée ” ; -ou d'un fonds commun de placement. Sa dénomination est alors
+celle de “ fonds d'investissement professionnel spécialisé ” ; -ou d'une
+société en commandite simple. Sa dénomination est alors celle de “ société de
+libre partenariat ”. La société de libre partenariat est soumise au
+sous-paragraphe 3 du présent paragraphe ; -ou, par dérogation à l'article 1842
+du code civil et à l'article L. 210-6 du code de commerce, d'une société en
+commandite simple sans personnalité morale. Sa dénomination est alors celle de
+“ société de libre partenariat spéciale ”. La société de libre partenariat
+spéciale est soumise au sous-paragraphe 4 du présent paragraphe.
 
 Par dérogation aux articles L. 214-24-29, L. 214-24-34 et L. 214-24-55, un
 fonds professionnel spécialisé peut investir dans des biens si la propriété du

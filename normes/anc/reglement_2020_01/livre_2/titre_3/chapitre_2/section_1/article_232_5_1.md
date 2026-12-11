@@ -25,13 +25,14 @@ apporteuse fait appel à l’épargne publique.
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR1) Contexte de l’entrée d’une coopérative agricole ou union de coopératives
-agricoles dans un périmètre de consolidation L’entrée d’une coopérative
-agricole ou union de coopératives agricoles dans un périmètre de consolidation
-dont l’entité consolidante est une coopérative agricole ou union de
-coopératives agricoles, ne peut que prendre la forme d’une fusion ou opération
-assimilée. Une telle opération ne peut être traduite selon les dispositions de
-droit commun en matière de consolidation des comptes pour les raisons
-suivantes :
+agricoles dans un périmètre de consolidation
+
+L’entrée d’une coopérative agricole ou union de coopératives agricoles dans un
+périmètre de consolidation dont l’entité consolidante est une coopérative
+agricole ou union de coopératives agricoles, ne peut que prendre la forme
+d’une fusion ou opération assimilée. Une telle opération ne peut être traduite
+selon les dispositions de droit commun en matière de consolidation des comptes
+pour les raisons suivantes :
 
 - Limitation de la rémunération des associés pour leur opération d’apport à la
 valeur nominale des parts sociales qu’ils détenaient dans l’entité faisant
@@ -47,9 +48,10 @@ le principe « une personne, une voix » ;
 - Comptabilisation de ces dernières opérations, dans les comptes sociaux, à la
 valeur comptable.
 
-(IR3) Entité contrôlée par la coopérative agricole apporteuse Les actifs et
-passifs de la société coopérative agricole apporteuse incluent également les
-actifs et passifs des entités qu’elle contrôle ou sur lesquelles elle a une
-influence notable. Lorsque la société coopérative agricole apporteuse
-établissait des comptes consolidés, la valeur des actifs et passifs de ces
-entités est celle qui ressort de ces comptes consolidés.
+(IR3) Entité contrôlée par la coopérative agricole apporteuse
+
+Les actifs et passifs de la société coopérative agricole apporteuse incluent
+également les actifs et passifs des entités qu’elle contrôle ou sur lesquelles
+elle a une influence notable. Lorsque la société coopérative agricole
+apporteuse établissait des comptes consolidés, la valeur des actifs et passifs
+de ces entités est celle qui ressort de ces comptes consolidés.

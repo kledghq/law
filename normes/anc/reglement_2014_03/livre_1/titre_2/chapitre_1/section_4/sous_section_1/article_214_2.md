@@ -18,10 +18,8 @@ considéré.
 
 Lorsque la durée d’utilisation, estimée lors de l'acquisition de l'actif comme
 non limitée, devient limitée au regard d'un des critères cités au deuxième
-alinéa de cet article, un test de dépréciation est réalisé ;
-
-l'actif, le cas échéant déprécié, est amorti sur la durée d’utilisation
-résiduelle.
+alinéa de cet article, un test de dépréciation est réalisé ; l'actif, le cas
+échéant déprécié, est amorti sur la durée d’utilisation résiduelle.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

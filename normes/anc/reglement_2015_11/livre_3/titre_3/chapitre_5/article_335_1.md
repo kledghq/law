@@ -4,7 +4,9 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 109
 
-Classe 5 : Autres actifs Les comptes de la classe 5 enregistrent :
+Classe 5 : Autres actifs
+
+Les comptes de la classe 5 enregistrent :
 
 • les actifs incorporels ;
 

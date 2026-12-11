@@ -17,11 +17,26 @@ nouvelles parts.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-Type de fonds monétaire Valeur liquidative par part ou par action Valeur
-liquidative constante par part ou par action Fonds monétaires à valeur
-liquidative constante de dette publique (CNAV) Prix de marché ou à défaut par
-référence à un modèle (art 30*) Coût amorti (art 31*) Fonds monétaires à
-valeur liquidative Prix de marché ou à défaut par référence à un modèle ou
-coût amorti sous conditions (art 32*) Fonds monétaires à valeur liquidative
-variable à court terme (VNAV) Non applicable Fonds monétaires à valeur
-liquidative variable standard (VNAV) Non applicable
+Type de fonds monétaire
+
+Valeur liquidative par part ou par action
+
+Valeur liquidative constante par part ou par action
+
+Fonds monétaires à valeur liquidative constante de dette publique (CNAV)
+
+Prix de marché ou à défaut par référence à un modèle (art 30*)
+
+Coût amorti (art 31*)
+
+Fonds monétaires à valeur liquidative
+
+Prix de marché ou à défaut par référence à un modèle ou coût amorti sous
+conditions (art 32*)
+
+Fonds monétaires à valeur liquidative
+
+| variable à court terme (VNAV) | Non applicable |
+|---|---|
+| Fonds monétaires à valeur liquidative |  |
+| variable standard (VNAV) | Non applicable |

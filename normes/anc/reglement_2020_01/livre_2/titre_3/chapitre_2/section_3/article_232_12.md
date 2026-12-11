@@ -4,8 +4,10 @@ _Livre II : Comptes consolidés ; Titre III : Entrée d’une entité dans le p�
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 41
 
-de transactions successives Après la date d’acquisition ou de prise de
-contrôle en cas de transactions successives :
+de transactions successives
+
+Après la date d’acquisition ou de prise de contrôle en cas de transactions
+successives :
 
 a. la période d’évaluation pendant laquelle les retraitements selon les
 méthodes comptables du groupe visés au D de l’article 232-9 sont finalisés est

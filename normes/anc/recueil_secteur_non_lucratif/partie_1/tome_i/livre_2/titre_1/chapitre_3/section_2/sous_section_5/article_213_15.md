@@ -75,44 +75,125 @@ Le 20 février N+1, l'entité vend le mobilier pour un prix de cession de 250.
 
 **Au 05/11/N Comptabilisation de l'acceptation du legs Débit Crédit Bilan Compte de résultat**
 
-Constructions 800 Immobilisations 800 Excédent 995 Biens reçus par legs ou
-donations destinés à être cédés 200 Biens reçus par legs ou donations destinés
-à être cédés 200 Créances reçues par legs ou donations 100 Provisions pour
-charges 55 Legs, donations et assurances-vie 995 Créances reçues par legs ou
-donations (actifs bancaires non encaissés)
+| Constructions | 800 | Immobilisations | 800 Excédent | 995 |
+|---|---|---|---|---|
+|  |  | Biens reçus par legs ou |  |  |
+|  |  | donations destinés à être |  |  |
+|  |  | cédés | 200 |  |
+| Biens reçus par legs ou donations destinés à |  |  |  |  |
+| être cédés | 200 |  |  |  |
+|  |  | Créances reçues par legs |  |  |
+|  |  | ou donations | 100 Provisions pour charges | 55 |
 
-100 Dettes des legs ou
+Legs, donations et assurances-vie 995
 
-donations 50 Dettes des legs ou donations 50 Provisions pour charges sur legs
-ou donations 55 Produits "Legs, donations et assurances-vie" 995 Total 1100
-Total 1100 Total 995
+Créances reçues par legs ou donations (actifs bancaires non encaissés)
+
+|  | 100 |  | Dettes des legs ou |  |  |
+|---|---|---|---|---|---|
+|  |  |  | donations | 50 |  |
+| Dettes des legs ou donations |  | 50 |  |  |  |
+| Provisions pour charges sur legs ou donations |  | 55 |  |  |  |
+| Produits "Legs, donations et assurances-vie" |  | 995 Total | 1100 Total | 1100 | Total |
+
+995
 
 **Au 31/12/N Comptabilisation des fonds reportés Débit Crédit Bilan Compte de résultat**
 
-Reports en fonds reportés 295 Immobilisations 800 Excédent 700 Legs, donations
-et assurances-vie 700 Fonds reportés liés aux legs ou donations 295 Biens
-reçus par legs ou donations destinés à être cédés 200 Créances reçues par legs
-ou donations 100 Fonds reportés liés aux legs ou donations 295 Provisions pour
-charges 55 Dettes des legs ou donations 50 Total 1100 Total 1100 Total 700
+| Reports en fonds reportés | 295 |  |  |  |  |
+|---|---|---|---|---|---|
+|  |  | Immobilisations | 800 |  |  |
+|  |  |  |  | Excédent | 700 |
+
+Legs, donations et assurances-vie 700
+
+Fonds reportés liés aux legs ou donations
+
+295
+
+Biens reçus par legs ou donations destinés à être
+
+| cédés | 200 |
+|---|---|
+| Créances reçues |  |
+| par legs ou |  |
+| donations | 100 |
+
+Fonds reportés liés aux legs ou donations 295
+
+|  | Provisions pour charges | 55 |  |
+|---|---|---|---|
+|  | Dettes des legs ou donations | 50 |  |
+| Total | 1100 Total | 1100 | Total |
+
+700
 
 **Au 15/01/N+1 Encaissement des actifs bancaires et paiement des dettes successorales Débit Crédit Bilan Compte de résultat**
 
-Banque 100 Immobilisations 800 Report à nouveau 700 Legs donations et
-assurances-vie 100 Créances reçues par legs ou donations 100 Biens reçus par
-legs ou donations destinés à être cédés 200 Excédent 100 Créances reçues par
-legs ou donations 0 Fonds reportés liés aux legs ou donations 195 Dettes des
-legs ou donations 50 Provisions pour charges 55 Banque 50 Dettes des legs ou
-donations 0 Fonds reportés liés aux legs ou donations 100 Disponibilités 50
-Utilisations de fonds reportés 100 Total 1050 Total 1050 Total 100
+| Banque | 100 |  |  |  |  |
+|---|---|---|---|---|---|
+|  |  | Immobilisations | 800 |  |  |
+|  |  |  |  | Report à nouveau | 700 |
+
+Legs donations et assurances-vie 100
+
+Créances reçues par legs ou donations
+
+100
+
+Biens reçus par legs ou donations destinés à être
+
+|  |  |  | cédés | 200 Excédent | 100 |  |
+|---|---|---|---|---|---|---|
+|  |  |  | Créances reçues |  |  |  |
+|  |  |  | par legs ou |  |  |  |
+|  |  |  | donations | 0 |  |  |
+|  |  |  |  | Fonds reportés liés aux legs |  |  |
+|  |  |  |  | ou donations | 195 |  |
+| Dettes des legs ou donations | 50 |  |  | Provisions pour charges | 55 |  |
+| Banque |  | 50 |  | Dettes des legs ou donations | 0 |  |
+| Fonds reportés liés aux legs ou donations | 100 |  | Disponibilités | 50 |  |  |
+| Utilisations de fonds reportés |  |  | 100 Total | 1050 Total | 1050 | Total |
+
+100
 
 **Au 20/02/N+1 Comptabilisation de la vente du mobilier Débit Crédit Bilan Compte de résultat**
 
-Banque 250 Immobilisations 800 Report à nouveau 700 Legs donations et
-assurances-vie 345 Créances sur cessions d’immobilisations 250 Biens reçus par
-legs ou donations destinés à être cédés 0 Excédent 345 Valeurs comptables des
-actifs cédés 200 Créances reçues par legs ou donations 0 Fonds reportés liés
-aux legs ou donations 0 Biens reçus par legs ou donations destinés à être
-cédés 200 Provisions pour charges 55 Créances sur cessions d’immobilisations
-250 Produits des cessions des immobilisations 250 Dettes des legs ou donations
-0 Fonds reportés liés aux legs ou donations 195 Disponibilités 300
-Utilisations de fonds reportés 195 Total 1100 Total 1100 Total 345
+Banque
+
+250
+
+Immobilisations
+
+800 Report à nouveau
+
+700 Legs donations et assurances-vie 345
+
+Créances sur cessions d’immobilisations
+
+250
+
+Biens reçus par legs ou donations destinés à être
+
+|  |  | cédés | 0 Excédent | 345 |
+|---|---|---|---|---|
+| Valeurs comptables des actifs cédés | 200 |  |  |  |
+|  |  | Créances reçues |  |  |
+|  |  | par legs ou |  |  |
+|  |  | donations | 0 |  |
+
+Fonds reportés liés aux legs ou donations
+
+0
+
+Biens reçus par legs ou donations destinés
+
+| à être cédés |  | 200 |  |  |  |
+|---|---|---|---|---|---|
+|  |  |  | Provisions pour charges | 55 |  |
+| Créances sur cessions d’immobilisations | 250 |  |  |  |  |
+| Produits des cessions des immobilisations |  | 250 | Dettes des legs ou donations | 0 |  |
+| Fonds reportés liés aux legs ou donations | 195 | Disponibilités | 300 |  |  |
+| Utilisations de fonds reportés |  | 195 Total | 1100 Total | 1100 | Total |
+
+345

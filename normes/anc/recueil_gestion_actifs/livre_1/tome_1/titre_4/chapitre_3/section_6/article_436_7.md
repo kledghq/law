@@ -7,25 +7,55 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Une synthèse permet de faire le lien entre le détail de l’inventaire et
 l’actif net. Elle se présente comme suit :
 
-Valeur actuelle présentée au bilan Total inventaire des actifs et passifs
-éligibles (hors IFT) Inventaire des IFT (hors IFT utilisés en couverture de
-parts émises) :
+Valeur actuelle présentée au bilan
 
-Total opérations à terme de devises Total instruments financiers à terme -
-actions Total instruments financiers à terme - taux Total instruments
-financiers à terme - change Total instruments financiers à terme - crédit
-Total instruments financiers à terme - autres expositions Inventaire des
-instruments financiers à terme utilisés en couverture de parts émises
-Instruments financiers à terme – autres expositions Valeur actuelle présentée
-au bilan Montant de l'exposition (*) Nature d'engagements Actif Passif +/-
+Total inventaire des actifs et passifs éligibles (hors IFT)
 
-1. Futures … … Ss total 1.
+Inventaire des IFT (hors IFT utilisés en couverture de parts émises) :
 
-2. Options … … Ss total 2.
+Total opérations à terme de devises
 
-3. Swaps … … Ss total 3.
+Total instruments financiers à terme - actions
 
-4. Autres instruments … … Ss total 4.
+Total instruments financiers à terme - taux
 
-Total Autres actifs (+) Autres passifs (-) Passifs de financement (-) Total =
-actif net
+Total instruments financiers à terme - change
+
+Total instruments financiers à terme - crédit
+
+Total instruments financiers à terme - autres expositions
+
+Inventaire des instruments financiers à terme utilisés en couverture de parts
+émises
+
+Instruments financiers à terme – autres expositions
+
+|  |  | Valeur actuelle présentée au bilan | Montant de l'exposition (*) |
+|---|---|---|---|
+| Nature d'engagements | Actif | Passif | +/- |
+
+1. Futures … …
+
+Ss total 1.
+
+2. Options … …
+
+Ss total 2.
+
+3. Swaps … …
+
+Ss total 3.
+
+4. Autres instruments … …
+
+Ss total 4.
+
+Total
+
+Autres actifs (+)
+
+Autres passifs (-)
+
+Passifs de financement (-)
+
+Total = actif net

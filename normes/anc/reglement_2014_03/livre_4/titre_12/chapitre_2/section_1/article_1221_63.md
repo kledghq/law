@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 176
 
-63 : Impôts, taxes et versements assimilés Les impôts sur les bénéfices ne
-sont pas comptabilisés sous ce compte. Ils sont inscrits au compte 695 «
-Impôts sur les bénéfices ».
+63 : Impôts, taxes et versements assimilés
+
+Les impôts sur les bénéfices ne sont pas comptabilisés sous ce compte. Ils
+sont inscrits au compte 695 « Impôts sur les bénéfices ».
 
 Les versements au Trésor à effectuer au titre des taxes et participations
 assises sur les salaires sont enregistrés au débit du compte 631 « Impôts,

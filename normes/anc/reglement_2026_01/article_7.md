@@ -4,6 +4,5 @@
 
 A l’article 421-1 du règlement ANC n° 2018-06 du 5 décembre 2018 relatif aux
 comptes annuels des personnes morales de droit privé à but non lucratif, le
-terme : « jetons » est remplacé par les termes :
-
-« crypto-actifs et assimilés ».
+terme : « jetons » est remplacé par les termes : « crypto-actifs et assimilés
+».

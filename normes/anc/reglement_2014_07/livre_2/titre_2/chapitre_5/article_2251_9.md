@@ -33,7 +33,9 @@ Par grands types de contreparties :
 
 - à titre d’exemple, la répartition par grand type de contrepartie distingue
 les contreparties suivantes : Etat, Secteur public, Secteur Interbancaire,
-Entreprises, Particuliers Par durées résiduelles :
+Entreprises, Particuliers
+
+Par durées résiduelles :
 
 - la répartition par durée résiduelle distingue notamment les échéances
 finales à moins de trois mois, trois mois à un an, un an à cinq ans, plus de

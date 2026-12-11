@@ -67,9 +67,10 @@ pricing).
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Commentaires sur les valeurs actuelles utilisées Ces informations
-peuvent être reprises du prospectus et complétées en cas de valorisations
-spécifiques.
+IR 3 - Commentaires sur les valeurs actuelles utilisées
+
+Ces informations peuvent être reprises du prospectus et complétées en cas de
+valorisations spécifiques.
 
 Il en est de même pour la valorisation des instruments financiers négociés sur
 des marchés dont les conditions de fonctionnement et de surveillance peuvent

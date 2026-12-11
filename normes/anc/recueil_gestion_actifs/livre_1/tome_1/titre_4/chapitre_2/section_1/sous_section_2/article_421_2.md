@@ -4,9 +4,11 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 41
 
-investissement Le bilan passif d’un OPC à capital variable et de fonds de
-capital investissement intègre les règles suivantes et est présenté selon le
-modèle ci-dessous.
+investissement
+
+Le bilan passif d’un OPC à capital variable et de fonds de capital
+investissement intègre les règles suivantes et est présenté selon le modèle
+ci-dessous.
 
 L’entrée (souscription) et la sortie (rachat) de porteurs dans un OPC à
 capital variable entraînent la variation du capital et des sommes
@@ -55,24 +57,58 @@ liés à la constitution juridique de l’OPC à capital variable ainsi que les
 débours résultant des formalités légales de publication (frais de greffes,
 frais d’insertion).
 
-Bilan Passif au (date d’arrêté) en (devise de comptabilité) Exercice N
+Bilan Passif au (date d’arrêté) en (devise de comptabilité)
+
+Exercice
+
+N
+
 Exercice N-1 Capitaux propres :
 
-Capital Report à nouveau sur revenu net Report à nouveau des plus et
-moins-values latentes nettes Report à nouveau des plus et moins-values
-réalisées nettes Résultat net de l'exercice Capitaux propres Passifs de
-financement II 1 Capitaux propres et passifs de financement (I+II) 1 Passifs
-éligibles :
+Capital
 
-Instruments financiers A Opérations de cession sur instruments financiers
-Opérations temporaires sur titres financiers Instruments financiers à terme B
-Emprunts Autres passifs éligibles (C) Sous-total passifs éligibles III = A+B+C
+Report à nouveau sur revenu net
+
+Report à nouveau des plus et moins-values latentes nettes
+
+Report à nouveau des plus et moins-values réalisées nettes
+
+Résultat net de l'exercice
+
+Capitaux propres
+
+Passifs de financement II 1
+
+Capitaux propres et passifs de financement (I+II) 1
+
+Passifs éligibles :
+
+Instruments financiers A
+
+Opérations de cession sur instruments financiers
+
+Opérations temporaires sur titres financiers
+
+Instruments financiers à terme B
+
+Emprunts
+
+Autres passifs éligibles (C)
+
+Sous-total passifs éligibles III = A+B+C
+
 Autres passifs :
 
-Dettes et comptes d’ajustement passifs Concours bancaires Sous-total autres
-passifs IV Total Passifs : I+II+III+IV 1 Cette rubrique est facultative, et ne
-concerne que les OFS. Les passifs de financement sont les passifs émis par
-l’OFS autres que les parts ou actions.
+Dettes et comptes d’ajustement passifs
+
+Concours bancaires
+
+Sous-total autres passifs IV
+
+Total Passifs : I+II+III+IV
+
+1 Cette rubrique est facultative, et ne concerne que les OFS. Les passifs de
+financement sont les passifs émis par l’OFS autres que les parts ou actions.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

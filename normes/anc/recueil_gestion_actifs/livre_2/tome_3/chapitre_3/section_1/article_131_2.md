@@ -24,8 +24,10 @@ incorporelles.
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR3 – Exemple d’actif incorporel attaché à une forêt : droits de chasse
-concédés Les droits de chasse concédés sont inscrits en immobilisations
-incorporelles à l’actif de l’entité s’ils satisfont aux critères de définition
-des immobilisations incorporelles prévus par le règlement ANC n° 2014-03
-modifié relatif au plan comptable général, notamment s’ils sont identifiables
-et valorisés de manière fiable.
+concédés
+
+Les droits de chasse concédés sont inscrits en immobilisations incorporelles à
+l’actif de l’entité s’ils satisfont aux critères de définition des
+immobilisations incorporelles prévus par le règlement ANC n° 2014-03 modifié
+relatif au plan comptable général, notamment s’ils sont identifiables et
+valorisés de manière fiable.

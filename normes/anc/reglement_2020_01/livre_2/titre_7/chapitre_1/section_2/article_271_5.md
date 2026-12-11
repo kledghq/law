@@ -25,10 +25,11 @@ présent règlement.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Provisions des groupes du secteur bancaire Le montant des provisions
-constituées sur les risques portés par les entités incluses dans le champ de
-la consolidation est réexaminé au niveau consolidé sur la base de principes
-homogènes d'analyse des risques.
+(IR3) Provisions des groupes du secteur bancaire
+
+Le montant des provisions constituées sur les risques portés par les entités
+incluses dans le champ de la consolidation est réexaminé au niveau consolidé
+sur la base de principes homogènes d'analyse des risques.
 
 Si l'examen des provisions fait apparaître une insuffisance, une dotation
 complémentaire est effectuée au compte de résultat consolidé ; à l'inverse,
@@ -45,10 +46,11 @@ Fonds pour Risques Bancaires Généraux (FRBG), constitués conformément à
 l'article 38 de la Directive du Conseil (86/635/CEE) du 8 décembre 1986, par
 les entités incluses dans le champ de la consolidation.
 
-(IR3) Provisions techniques des groupes d’assurance Le montant des provisions
-constituées par les entités incluses dans le périmètre de consolidation est
-réexaminé au niveau consolidé sur la base de principes homogènes d'analyse des
-engagements et des risques.
+(IR3) Provisions techniques des groupes d’assurance
+
+Le montant des provisions constituées par les entités incluses dans le
+périmètre de consolidation est réexaminé au niveau consolidé sur la base de
+principes homogènes d'analyse des engagements et des risques.
 
 Ces règles s'appliquent quels que soient la qualification des provisions, leur
 régime fiscal, leur localisation géographique ou la devise dans laquelle elles

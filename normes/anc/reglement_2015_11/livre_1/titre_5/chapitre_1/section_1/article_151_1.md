@@ -22,14 +22,10 @@ statistiques, dans les mêmes conditions et selon les mêmes méthodes que la
 provision pour primes non acquises ; il ne peut faire l'objet d'une
 augmentation ultérieure ; il est amorti linéairement sur la durée restant à
 courir entre la date de l'inventaire et la fin de la période d'imputation des
-frais, et au maximum sur cinq exercices ;
-
-il est amorti en totalité en cas de résiliation anticipée, d'annulation ou de
-transfert du contrat.
+frais, et au maximum sur cinq exercices ; il est amorti en totalité en cas de
+résiliation anticipée, d'annulation ou de transfert du contrat.
 
 La fraction non imputable à l'exercice des commissions des réassureurs est
-également inscrite au bilan ;
-
-le montant reporté est calculé et repris en compte de résultat selon les mêmes
-méthodes que celles retenues pour les frais d'acquisition des affaires brutes
-correspondantes.
+également inscrite au bilan ; le montant reporté est calculé et repris en
+compte de résultat selon les mêmes méthodes que celles retenues pour les frais
+d'acquisition des affaires brutes correspondantes.

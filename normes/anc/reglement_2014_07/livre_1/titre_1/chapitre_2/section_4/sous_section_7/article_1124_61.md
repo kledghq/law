@@ -32,18 +32,21 @@ Liste des transactions entre parties liées – Note de présentation du règlem
 CRC
 
 n° 2010-04 du 7 octobre 2010 relatif aux transactions entre parties liées et
-aux opérations non inscrites au bilan L’élaboration de la liste des
-transactions entre parties liées relève de la responsabilité des organes qui
-arrêtent les comptes annuels.
+aux opérations non inscrites au bilan
+
+L’élaboration de la liste des transactions entre parties liées relève de la
+responsabilité des organes qui arrêtent les comptes annuels.
 
 Les mots « parties liées » et « transactions entre parties liées » ont le même
 sens que celui défini par les normes comptables internationales adoptées par
 le règlement européen n° 632-2010 du 19 juillet 2010 notamment la partie de
 son annexe IAS 24.
 
-Définition d’une partie liée Une partie liée est une personne ou une entité
-qui est liée à l’entité qui prépare ses états financiers (dénommée «l’entité
-présentant les états financiers» dans la présente Norme).
+Définition d’une partie liée
+
+Une partie liée est une personne ou une entité qui est liée à l’entité qui
+prépare ses états financiers (dénommée «l’entité présentant les états
+financiers» dans la présente Norme).
 
 (a) Une personne ou un membre de la famille proche de cette personne est
 lié(e) à une entité présentant les états financiers si ladite personne :

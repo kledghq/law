@@ -11,9 +11,8 @@ fiducie, est enregistrée au compte de résultat du constituant dans :
 transfert des éléments », du compte 758 pour les produits, ou ;
 
 • un sous compte intitulé «Opérations liées à la constitution de la fiducie -
-transfert des éléments », du compte 658 pour les charges.
-
-§ 2 – Chez le fiduciaire
+transfert des éléments », du compte 658 pour les charges. § 2 – Chez le
+fiduciaire
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

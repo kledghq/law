@@ -4,9 +4,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 163
 
-40 : Fournisseurs et comptes rattachés Le compte 40 « Fournisseurs et comptes
-rattachés » enregistre les dettes et avances de fonds liées à l'acquisition de
-biens ou de services.
+40 : Fournisseurs et comptes rattachés
+
+Le compte 40 « Fournisseurs et comptes rattachés » enregistre les dettes et
+avances de fonds liées à l'acquisition de biens ou de services.
 
 Le compte 401 « Fournisseurs » est crédité du montant des factures d'achats de
 biens ou de prestations de services par le débit :

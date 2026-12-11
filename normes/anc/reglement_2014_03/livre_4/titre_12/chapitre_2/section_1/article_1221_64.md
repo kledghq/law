@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 177
 
-64 : Charges de personnel Sont inscrites au compte 641 « Rémunérations du
-personnel » toutes les rémunérations du personnel, y compris les rémunérations
-allouées aux gérants majoritaires et aux administrateurs de société.
+64 : Charges de personnel
+
+Sont inscrites au compte 641 « Rémunérations du personnel » toutes les
+rémunérations du personnel, y compris les rémunérations allouées aux gérants
+majoritaires et aux administrateurs de société.
 
 Les entreprises individuelles peuvent enregistrer au compte 644 « Rémunération
 du travail de l'exploitant » les rémunérations et cotisations sociales de

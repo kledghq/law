@@ -7,19 +7,52 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les éléments des produits et charges sur opérations financières sont présentés
 de manière détaillée sous la forme ci-dessous :
 
-Revenus financiers au (date d’arrêté) à en (devise de comptabilité) Exercice N
-Exercice N-1 Produits sur opérations financières Produits sur actions Produits
-sur obligations Produits sur titres de créance Produits sur des parts d’OPC
-Produits sur Instruments financiers à terme Produits sur opérations
-temporaires sur titres Produits sur prêts et créances Produits sur autres
-actifs et passifs éligibles Autres produits financiers Sous-total Produits sur
-opérations financières Charges sur opérations financières Charges sur
-opérations financières Charges sur Instruments financiers à terme Charges sur
-Opérations temporaires sur titres Charges sur emprunts Charges sur autres
-actifs et passifs éligibles Charges sur passifs de financement Autres charges
-financières Sous-total charges sur opérations financières Le cas échéant les
-autres produits financiers et autres charges financières sont détaillés par
-nature.
+Revenus financiers au (date d’arrêté) à en (devise de comptabilité)
+
+Exercice N Exercice N-1
+
+Produits sur opérations financières
+
+Produits sur actions
+
+Produits sur obligations
+
+Produits sur titres de créance
+
+Produits sur des parts d’OPC
+
+Produits sur Instruments financiers à terme
+
+Produits sur opérations temporaires sur titres
+
+Produits sur prêts et créances
+
+Produits sur autres actifs et passifs éligibles
+
+Autres produits financiers
+
+Sous-total Produits sur opérations financières
+
+Charges sur opérations financières
+
+Charges sur opérations financières
+
+Charges sur Instruments financiers à terme
+
+Charges sur Opérations temporaires sur titres
+
+Charges sur emprunts
+
+Charges sur autres actifs et passifs éligibles
+
+Charges sur passifs de financement
+
+Autres charges financières
+
+Sous-total charges sur opérations financières
+
+Le cas échéant les autres produits financiers et autres charges financières
+sont détaillés par nature.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

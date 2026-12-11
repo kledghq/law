@@ -21,6 +21,8 @@ d’un montant de 450 est mis en service le 1/1/N+1 et le troisième sous-projet
 d’un montant de 160 le 1/1/N+2. La durée d’utilisation de la solution
 informatique est de 10 ans.
 
-Charge d’amortissement année N : 100 (1 000 : 10) Charge d’amortissement année
-N+1 : 150 (1 000 : 10 = 100 + 450 : 9) Charge d’amortissement année N +2 : 170
-(1 000 : 10 + 450 : 9 +160 : 8)
+Charge d’amortissement année N : 100 (1 000 : 10)
+
+Charge d’amortissement année N+1 : 150 (1 000 : 10 = 100 + 450 : 9)
+
+Charge d’amortissement année N +2 : 170 (1 000 : 10 + 450 : 9 +160 : 8)

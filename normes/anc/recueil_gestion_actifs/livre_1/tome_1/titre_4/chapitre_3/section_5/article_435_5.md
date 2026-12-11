@@ -22,27 +22,78 @@ Ces tableaux sont présentés, le cas échéant, pour chaque catégorie de parts
 dès lors qu’elles confèrent des droits différents sur les sommes
 distribuables.
 
-Affectation des sommes distribuables afférentes aux revenus nets Exercice N
-Exercice N-1 Revenus nets Acomptes sur revenus nets versés au titre de
-l’exercice (*) Revenus de l’exercice à affecter (**) Report à nouveau Sommes
-distribuables au titre du revenu net Affectation :
+Affectation des sommes distribuables afférentes aux revenus nets
 
-Distribution Report à nouveau du revenu de l’exercice Capitalisation Total *
-Information relative aux acomptes versés Montant unitaire Crédits d’impôts
-totaux Crédits d’impôts unitaires ** Information relative aux actions ou parts
-ouvrant droit à distribution Nombre d’actions ou parts Distribution unitaire
-restant à verser après règlement des acomptes Crédits d’impôt attaché à la
-distribution du revenu Affectation des sommes distribuables afférentes aux
-plus et moins-values réalisées1 nettes Exercice N Exercice N-1 Plus ou
-moins-values réalisées nettes de l'exercice Acomptes sur plus et moins-values
-réalisées nettes versées au titre de l’exercice (*) Plus ou moins-values
-réalisées nettes à affecter Plus et moins-values réalisées nettes antérieures
-non distribuées Sommes distribuables au titre des plus ou moins-values
-réalisées Affectation :
+Exercice
 
-Distribution Report à nouveau des plus ou moins-values réalisées nettes
-Capitalisation Total * Information relative aux acomptes versés Acomptes
-unitaires versés ** Information relative aux actions ou parts ouvrant droit à
-distribution Nombre d’actions ou parts Distribution unitaire restant à verser
-après règlement des acomptes 1 À compléter quelle que soit la politique de
-distribution de l’OPC
+N
+
+Exercice N-1 Revenus nets
+
+Acomptes sur revenus nets versés au titre de l’exercice (*)
+
+Revenus de l’exercice à affecter (**)
+
+Report à nouveau
+
+Sommes distribuables au titre du revenu net
+
+Affectation :
+
+Distribution
+
+Report à nouveau du revenu de l’exercice
+
+Capitalisation
+
+Total * Information relative aux acomptes versés
+
+Montant unitaire
+
+Crédits d’impôts totaux
+
+Crédits d’impôts unitaires ** Information relative aux actions ou parts
+ouvrant droit à distribution
+
+Nombre d’actions ou parts
+
+Distribution unitaire restant à verser après règlement des acomptes
+
+Crédits d’impôt attaché à la distribution du revenu
+
+Affectation des sommes distribuables afférentes aux plus et moins-values
+réalisées1 nettes
+
+Exercice
+
+N
+
+Exercice N-1 Plus ou moins-values réalisées nettes de l'exercice
+
+Acomptes sur plus et moins-values réalisées nettes versées au titre de
+l’exercice (*)
+
+Plus ou moins-values réalisées nettes à affecter
+
+Plus et moins-values réalisées nettes antérieures non distribuées
+
+Sommes distribuables au titre des plus ou moins-values réalisées
+
+Affectation :
+
+Distribution
+
+Report à nouveau des plus ou moins-values réalisées nettes
+
+Capitalisation
+
+Total * Information relative aux acomptes versés
+
+Acomptes unitaires versés ** Information relative aux actions ou parts ouvrant
+droit à distribution
+
+Nombre d’actions ou parts
+
+Distribution unitaire restant à verser après règlement des acomptes
+
+1 À compléter quelle que soit la politique de distribution de l’OPC

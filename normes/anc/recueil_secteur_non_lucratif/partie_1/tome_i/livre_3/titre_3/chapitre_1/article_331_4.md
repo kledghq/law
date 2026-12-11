@@ -7,18 +7,22 @@ _Partie I : Règlements applicables pour l’établissement des comptes annuels 
 Le compte 1631 « Titres associatifs et assimilés » enregistre les emprunts
 obligataires visés à l’article L213-9 du code monétaire et financier.
 
-Article L. 213-8 du code monétaire et financier Les associations régies par la
-loi du 1er juillet 1901 relative au contrat d'association ou par les articles
-21 à 79 du code civil local applicable dans les départements du Bas-Rhin, du
-Haut-Rhin et de la Moselle peuvent, lorsqu'elles exercent, exclusivement ou
-non, une activité économique effective depuis au moins deux années, émettre
-des obligations dans les conditions prévues à la présente sous-section. […]
-Article L. 213-9 du code monétaire et financier Les contrats d'émission
-d'obligations mentionnées à l’article L. 213-8 peuvent prévoir que celles-ci
-ne sont remboursables qu'à l'initiative de l'émetteur ou à une échéance
-conditionnée à la constitution, depuis la date de l'émission, d'excédents
-dépassant le montant nominal de l'émission, nets des éventuels déficits
-constitués durant la même période.
+Article L. 213-8 du code monétaire et financier
+
+Les associations régies par la loi du 1er juillet 1901 relative au contrat
+d'association ou par les articles 21 à 79 du code civil local applicable dans
+les départements du Bas-Rhin, du Haut-Rhin et de la Moselle peuvent,
+lorsqu'elles exercent, exclusivement ou non, une activité économique effective
+depuis au moins deux années, émettre des obligations dans les conditions
+prévues à la présente sous-section. […]
+
+Article L. 213-9 du code monétaire et financier
+
+Les contrats d'émission d'obligations mentionnées à l’article L. 213-8 peuvent
+prévoir que celles-ci ne sont remboursables qu'à l'initiative de l'émetteur ou
+à une échéance conditionnée à la constitution, depuis la date de l'émission,
+d'excédents dépassant le montant nominal de l'émission, nets des éventuels
+déficits constitués durant la même période.
 
 Ces obligations constituent alors des créances de dernier rang, émises sous
 forme nominative, et ne sont remboursables qu'à l'issue d'un délai minimal de
@@ -31,10 +35,11 @@ premier alinéa se fait suivant leur ordre chronologique.
 Les excédents nets non affectés au remboursement d'un titre associatif sont
 reportables aux titres associatifs non encore remboursés.
 
-Article L. 213-21-1-A du code monétaire et financier La sous-section 3, à
-l'exception de l'article L. 213-20-1 et du dernier alinéa de l'article L.
-213-10, s'applique aux fondations dotées de la personnalité morale, sous
-réserve des dispositions qui suivent.
+Article L. 213-21-1-A du code monétaire et financier
+
+La sous-section 3, à l'exception de l'article L. 213-20-1 et du dernier alinéa
+de l'article L. 213-10, s'applique aux fondations dotées de la personnalité
+morale, sous réserve des dispositions qui suivent.
 
 A l'article L. 213-18, la référence à la loi du 1er juillet 1901 relative au
 contrat d'association et au code civil local applicable dans les départements

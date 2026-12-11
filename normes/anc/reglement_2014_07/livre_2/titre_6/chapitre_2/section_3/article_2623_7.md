@@ -4,9 +4,11 @@ _Livre II : Opérations particulières ; Titre 6 : Épargne règlementée ; Chap
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 197
 
-risque Les engagements sont mesurés par référence aux taux offerts à la
-clientèle particulière, en cohérence avec la durée de vie estimée des encours
-et leur date de mise en place.
+risque
+
+Les engagements sont mesurés par référence aux taux offerts à la clientèle
+particulière, en cohérence avec la durée de vie estimée des encours et leur
+date de mise en place.
 
 Pour les engagements sur la phase épargne des plans d'épargne-logement, les
 taux de référence sont notamment les taux des dépôts à terme, des obligations

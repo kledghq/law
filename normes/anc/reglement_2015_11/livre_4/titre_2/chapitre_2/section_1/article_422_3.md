@@ -5,6 +5,5 @@ _Livre IV : modèles de comptes annuels ; Titre II : Modèles de comptes annuels
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 125
 
 125 En tant que de besoin, l’entreprise ajoute entre les colonnes « Opérations
-brutes » et « Cessions et
-
-rétrocessions » une colonne intitulée « Opérations données en substitution ».
+brutes » et « Cessions et rétrocessions » une colonne intitulée « Opérations
+données en substitution ».

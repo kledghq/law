@@ -5,12 +5,14 @@ _Livre III : Contrôle et publicité des comptes annuels ; Titre 1 : Publication
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 228
 
 - Publication des comptes individuels annuels des succursales d'établissements
-de crédit étrangers La succursale en France d'un établissement de crédit
-étranger publie les comptes individuels annuels (bilan, hors bilan, compte de
-résultat et annexe) de la succursale, revêtus de l'attestation des
-commissaires aux comptes, ainsi que les comptes individuels annuels, et le cas
-échéant consolidés, de l'établissement, accompagnés du rapport établi par la
-personne chargée du contrôle de ces comptes.
+de crédit étrangers
+
+La succursale en France d'un établissement de crédit étranger publie les
+comptes individuels annuels (bilan, hors bilan, compte de résultat et annexe)
+de la succursale, revêtus de l'attestation des commissaires aux comptes, ainsi
+que les comptes individuels annuels, et le cas échéant consolidés, de
+l'établissement, accompagnés du rapport établi par la personne chargée du
+contrôle de ces comptes.
 
 Toutefois, la succursale en France d'un établissement de crédit ayant son
 siège social dans un autre État membre de l'Union européenne ou partie à

@@ -34,7 +34,9 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 **Caractéristiques du contrat de fiducie – Note de présentation de l’avis CNC n° 2008-03 du 7 février 2008 relatif au traitement comptable des opérations de fiducie**
 
-• Propriété fiduciaire Les attributs du propriétaire fiduciaire sont limités.
+• Propriété fiduciaire
+
+Les attributs du propriétaire fiduciaire sont limités.
 
 - Le fiduciaire ne bénéficie pas personnellement des revenus de la fiducie et
 ne peut aliéner à son profit les biens fiduciés.
@@ -48,14 +50,15 @@ particuliers selon les dispositions prévues dans chaque contrat de fiducie.
 temps. La propriété fiduciaire est par essence temporaire car limitée par la
 durée de la fiducie.
 
-• Concept de patrimoine d’affectation Les biens ou droits transférés par le
-constituant au fiduciaire devront être, de par la loi, comptabilisés et gérés
-dans un patrimoine séparé, appelé fiducie. Il s’agit d’un patrimoine autonome
-et distinct du patrimoine propre du fiduciaire. Cette notion n’est pas
-totalement nouvelle dans les normes comptables françaises. Ainsi le CNC, dans
-l’avis 2004-16 du 27 octobre 2004, s’est déjà prononcé sur le traitement
-comptable des opérations réalisées dans le cadre d’un patrimoine d’affectation
-au paragraphe 1 :
+• Concept de patrimoine d’affectation
+
+Les biens ou droits transférés par le constituant au fiduciaire devront être,
+de par la loi, comptabilisés et gérés dans un patrimoine séparé, appelé
+fiducie. Il s’agit d’un patrimoine autonome et distinct du patrimoine propre
+du fiduciaire. Cette notion n’est pas totalement nouvelle dans les normes
+comptables françaises. Ainsi le CNC, dans l’avis 2004-16 du 27 octobre 2004,
+s’est déjà prononcé sur le traitement comptable des opérations réalisées dans
+le cadre d’un patrimoine d’affectation au paragraphe 1 :
 
 « Les dispositions législatives relatives à certaines opérations d’assurance
 prévoient que l’actif correspondant à ces opérations est affecté au règlement

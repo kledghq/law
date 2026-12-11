@@ -4,5 +4,7 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 51
 
-capital investissement) L’annexe des fonds de capital investissement mentionne
-aussi les flux de nominal sur l’exercice, comme suit :
+capital investissement)
+
+L’annexe des fonds de capital investissement mentionne aussi les flux de
+nominal sur l’exercice, comme suit :

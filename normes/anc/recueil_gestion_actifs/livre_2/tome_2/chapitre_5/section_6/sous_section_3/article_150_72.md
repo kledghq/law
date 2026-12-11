@@ -4,8 +4,10 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 173
 
-1. - Résultat de l’activité immobilière Présenter le détail des éléments
-compris dans chacune des lignes concernées du compte de résultat :
+1. - Résultat de l’activité immobilière
+
+Présenter le détail des éléments compris dans chacune des lignes concernées du
+compte de résultat :
 
 • produits immobiliers en distinguant les loyers, les charges facturées et les
 autres revenus immobiliers en détaillant ce dernier poste ;
@@ -21,8 +23,10 @@ dernier poste ;
 
 • Montant des résultats des entités contrôlées par la SCPI
 
-• Nature des transferts de charges comptabilisés Préciser notamment la nature,
-le montant et le traitement comptable des éléments suivants :
+• Nature des transferts de charges comptabilisés
+
+Préciser notamment la nature, le montant et le traitement comptable des
+éléments suivants :
 
 • charges et produits imputables aux exercices antérieurs liés à l’activité
 immobilière;
@@ -37,8 +41,10 @@ le moins correspondre aux postes de charges du compte de résultat) ;
 
 • présenter les montants les variations des provisions entre N-1 et N.
 
-2. Résultat d’exploitation Présenter le détail des frais de gestion figurant
-au compte de résultat en détaillant les différents types de frais :
+2. Résultat d’exploitation
+
+Présenter le détail des frais de gestion figurant au compte de résultat en
+détaillant les différents types de frais :
 
 • commission de souscription calculée sur les sommes recueillies lors des
 augmentations de capital;

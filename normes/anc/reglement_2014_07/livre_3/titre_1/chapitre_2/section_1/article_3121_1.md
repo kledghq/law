@@ -4,11 +4,12 @@ _Livre III : Contrôle et publicité des comptes annuels ; Titre 1 : Publication
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 229
 
-entrant dans le champ de l’article 1211-1 du présent règlement Les entreprises
-assujetties qui ne sont pas soumises à l’article L. 451-1-2-I du Code
-monétaire et financier et dont le total du bilan dépasse 450 millions d’euros
-publient leurs comptes individuels annuels (bilan, hors bilan, compte de
-résultat et annexe) au Bulletin des annonces légales obligatoires dans les
+entrant dans le champ de l’article 1211-1 du présent règlement
+
+Les entreprises assujetties qui ne sont pas soumises à l’article L. 451-1-2-I
+du Code monétaire et financier et dont le total du bilan dépasse 450 millions
+d’euros publient leurs comptes individuels annuels (bilan, hors bilan, compte
+de résultat et annexe) au Bulletin des annonces légales obligatoires dans les
 quarante-cinq jours qui suivent l’approbation de ces comptes par l’organe
 compétent. Les autres entreprises assujetties qui ne sont pas soumises à
 l’article L.

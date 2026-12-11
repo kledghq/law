@@ -21,11 +21,43 @@ financeurs;
 • les fonds dédiés correspondant à des projets pour lesquels aucune dépense
 significative n’a été comptabilisée au cours des deux derniers exercices.
 
-VARIATION DES FONDS DEDIES ISSUS DE A L’OUVERTURE DE L’EXERCICE REPORTS
-UTILISATIONS TRANSFERTS A LA CLOTURE DE L’EXERCICE Montant global Dont
-rembourse ments Montant global Dont fonds dédiés correspondant à des projets
-sans dépense au cours des deux derniers exercices Subventions d’exploitation
-(1) Contributions financières d’autres organismes (1) Ressources liées à la
-générosité du public(1) TOTAL
+VARIATION
+
+DES FONDS
+
+DEDIES ISSUS
+
+DE
+
+A
+
+L’OUVERTURE
+
+DE
+
+L’EXERCICE
+
+REPORTS
+
+UTILISATIONS
+
+TRANSFERTS
+
+A LA CLOTURE DE L’EXERCICE
+
+Montant global
+
+Dont rembourse ments
+
+Montant global
+
+Dont fonds dédiés correspondant à des projets sans dépense au cours des deux
+derniers exercices Subventions d’exploitation (1)
+
+Contributions financières d’autres organismes (1)
+
+Ressources liées à la générosité du public(1)
+
+TOTAL
 
 (1) les lignes sont à ventiler par projet ou catégorie de projet

@@ -4,10 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 173
 
-52 : Instruments financiers à terme et jetons détenus Le compte 521 «
-Instruments financiers à terme » est utilisé pour comptabiliser les opérations
-mentionnées à la section 8 du chapitre II du titre VI du livre II du présent
-règlement.
+52 : Instruments financiers à terme et jetons détenus
+
+Le compte 521 « Instruments financiers à terme » est utilisé pour
+comptabiliser les opérations mentionnées à la section 8 du chapitre II du
+titre VI du livre II du présent règlement.
 
 Le compte 522 « Jetons détenus » est utilisé pour comptabiliser les opérations
 mentionnées à l’article 619-12.

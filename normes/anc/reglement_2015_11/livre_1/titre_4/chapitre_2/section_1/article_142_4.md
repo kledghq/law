@@ -14,6 +14,5 @@ applicables aux contrats de rente viagère souscrits à compter de cette même
 date.
 
 19 Les entreprises peuvent répartir sur une période allant jusqu’à l’exercice
-2021 inclus les effets sur le
-
-provisionnement résultant de l'utilisation de ces tables.
+2021 inclus les effets sur le provisionnement résultant de l'utilisation de
+ces tables.

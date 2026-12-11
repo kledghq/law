@@ -4,7 +4,9 @@ _Livre III : Comptes combinés ; Titre III : Comptes consolidés ou combinés - 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 105
 
-tête Dans le cas d’unions incluses dans le périmètre mais n’appartenant pas à
+tête
+
+Dans le cas d’unions incluses dans le périmètre mais n’appartenant pas à
 l’ensemble combiné de tête, au sens du § c de l’article 311-2, il convient
 d’appliquer pour l’établissement des comptes combinés :
 

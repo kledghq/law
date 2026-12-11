@@ -21,12 +21,27 @@ et 2 peuvent être obtenues, pour autant qu'elles soient disponibles.
 
 Pour l’application du présent article, l’entité utilise le tableau suivant.
 
-Informations sur l’entité qui établit les états financiers consolidés Entité
-établissant les états financiers consolidés de l'ensemble le plus grand
-d'entités dont l'entité fait partie en tant qu'entité filiale Nom Siège N°
-d’indentification si entité française Lieu où des copies des états financiers
-consolidés peuvent être obtenues Entité établissant les états financiers
-consolidés de l'ensemble le plus petit d'entités compris dans l'ensemble
-d'entités visé ci-dessus dont l'entité fait partie en tant qu'entité filiale
-Nom Siège N° d’indentification si entité française Lieu où des copies des
-états financiers consolidés peuvent être obtenues
+Informations sur l’entité qui établit les états financiers consolidés
+
+Entité établissant les états financiers consolidés de l'ensemble le plus grand
+d'entités dont l'entité fait partie en tant qu'entité filiale
+
+Nom
+
+Siège
+
+N° d’indentification si entité française
+
+Lieu où des copies des états financiers consolidés peuvent être obtenues
+
+Entité établissant les états financiers consolidés de l'ensemble le plus petit
+d'entités compris dans l'ensemble d'entités visé ci-dessus dont l'entité fait
+partie en tant qu'entité filiale
+
+Nom
+
+Siège
+
+N° d’indentification si entité française
+
+Lieu où des copies des états financiers consolidés peuvent être obtenues

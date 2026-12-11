@@ -33,10 +33,12 @@ Il s’agit des sociétés visées à l’article 11 de la loi n° 84-610 du 16 
 1984 qui peuvent avoir la forme soit d’entreprise unipersonnelle sportive à
 responsabilité limitée, soit d’une société anonyme à objet sportif, soit d’une
 société anonyme sportive professionnelle ou de société d’économie mixte
-sportive locale Ces sociétés peuvent avoir la forme, soit d’entreprise
-unipersonnelle sportive à responsabilité limitée, soit d’une société anonyme à
-objet sportif, soit d’une société anonyme sportive professionnelle ou de
-société d’économie mixte sportive locale.
+sportive locale
+
+Ces sociétés peuvent avoir la forme, soit d’entreprise unipersonnelle sportive
+à responsabilité limitée, soit d’une société anonyme à objet sportif, soit
+d’une société anonyme sportive professionnelle ou de société d’économie mixte
+sportive locale.
 
 **• Charges de l’exercice**
 

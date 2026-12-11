@@ -11,8 +11,6 @@ unités de compte sont enregistrées dans des comptes distincts au sein des
 comptes « Provisions des contrats en unités de compte ».
 
 37 En revanche, les engagements nés de tels contrats qui ne sont pas libellés
-en unités de compte
-
-(garanties annexes, sinistres ou rachats dont le montant a été liquidé en
-euros, etc.) sont enregistrés aux comptes « Provisions d’assurances Vie » ou «
-Provisions pour sinistre à payer Vie ».
+en unités de compte (garanties annexes, sinistres ou rachats dont le montant a
+été liquidé en euros, etc.) sont enregistrés aux comptes « Provisions
+d’assurances Vie » ou « Provisions pour sinistre à payer Vie ».

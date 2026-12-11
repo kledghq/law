@@ -25,24 +25,25 @@ considérés.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Frais d’acquisition reportés Pour certains contrats d’assurance,
-notamment dans le cadre d’une activité de bancassurance, la structure de
-rémunération des apporteurs d’affaires peut être différente de celle
-habituellement rencontrée en assurance, dans la mesure où elle intègre à la
-fois une rémunération sur les primes reçues (commissions sur flux) et une
-rémunération périodique sur les encours gérés (commissions sur encours). Ces
-commissions versées aux apporteurs sont couvertes dans le compte de résultat
-de l’assureur par les chargements commerciaux sur primes et les prélèvements
-de gestion opérés périodiquement sur encours. La marge dégagée sur ces
-contrats lors de l’exercice de souscription peut être très supérieure à la
-marge constatée lors des exercices suivants dans la mesure où les frais
-d’acquisition engagés lors de la première année sont couverts intégralement au
-cours de cette même année par les produits constitués par les chargements
-commerciaux sur primes. Dans le cas présent, le report des seuls frais
-d’acquisition engagés, sans prise en compte du modèle de rentabilité du
-contrat, serait contraire à l’image fidèle dans la mesure où il conduirait à
-accroître la marge nette de la première année au détriment des marges nettes
-des années futures.
+(IR3) Frais d’acquisition reportés
+
+Pour certains contrats d’assurance, notamment dans le cadre d’une activité de
+bancassurance, la structure de rémunération des apporteurs d’affaires peut
+être différente de celle habituellement rencontrée en assurance, dans la
+mesure où elle intègre à la fois une rémunération sur les primes reçues
+(commissions sur flux) et une rémunération périodique sur les encours gérés
+(commissions sur encours). Ces commissions versées aux apporteurs sont
+couvertes dans le compte de résultat de l’assureur par les chargements
+commerciaux sur primes et les prélèvements de gestion opérés périodiquement
+sur encours. La marge dégagée sur ces contrats lors de l’exercice de
+souscription peut être très supérieure à la marge constatée lors des exercices
+suivants dans la mesure où les frais d’acquisition engagés lors de la première
+année sont couverts intégralement au cours de cette même année par les
+produits constitués par les chargements commerciaux sur primes. Dans le cas
+présent, le report des seuls frais d’acquisition engagés, sans prise en compte
+du modèle de rentabilité du contrat, serait contraire à l’image fidèle dans la
+mesure où il conduirait à accroître la marge nette de la première année au
+détriment des marges nettes des années futures.
 
 C’est pourquoi les prélèvements commerciaux sur primes liés à l’acquisition
 des contrats sont pris en compte de façon cohérente avec les frais

@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 211-3 : Opérations synthétiques
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 1 : Comptabilisation et évaluation des actifs et passifs éligibles ; Sous-section 1 : à la date d’entrée dans le patrimoine_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 1 : Comptabilisation et évaluation des actifs et passifs éligibles ; Sous-section 1 : à la date d’entrée dans le patrimoine_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 15
 
@@ -19,8 +19,10 @@ autres, chaque composante de l’instrument est comptabilisée séparément.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR4 - Exemples d’opérations synthétiques Un OPC à capital variable peut
-investir dans des opérations synthétiques structurées de différentes manières.
+IR4 - Exemples d’opérations synthétiques
+
+Un OPC à capital variable peut investir dans des opérations synthétiques
+structurées de différentes manières.
 
 Ainsi, dans le cas des obligations convertibles ou des EMTN (Euro Medium Term
 Note), les instruments financiers composés de plusieurs éléments, ayant une

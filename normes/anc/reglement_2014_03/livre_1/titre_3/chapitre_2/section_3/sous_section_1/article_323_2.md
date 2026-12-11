@@ -66,8 +66,10 @@ salariés dans l’entreprise.
 L’analyse des dépenses engagées au titre du DIF conduit à distinguer deux
 situations bien distinctes :
 
-• En cas d’accord entre l’entreprise et le salarié Dès qu’il y a accord sur
-l’action de formation, l’obligation devient certaine pour l’entreprise.
+• En cas d’accord entre l’entreprise et le salarié
+
+Dès qu’il y a accord sur l’action de formation, l’obligation devient certaine
+pour l’entreprise.
 
 A la différence des actions de formation qui relèvent de décisions de gestion
 de l’entreprise et se rattachent à l’activité future des salariés (dans
@@ -100,15 +102,16 @@ formation n’ayant pas donné lieu à demande.
 bénéficier d’un congé individuel à la formation au Fongecif, ainsi qu’en cas
 de licenciement ou de démission
 
-- Demande de congé individuel à la formation au Fongecif En cas de désaccord
-persistant sur deux exercices successifs entre l’entreprise et le salarié sur
-le choix de l’action de formation, le salarié peut demander à bénéficier d’un
-congé individuel de formation. Dès l’accord du Fongecif pour assurer le
-financement du CIF correspondant aux priorités définies par ce dernier,
-l’entreprise est tenue de verser à l’organisme paritaire agréé au titre du
-congé individuel de formation le montant de l’allocation de financement prévue
-à l’article L. 6323-12 du code du travail, majoré des coûts de formation
-calculés forfaitairement.
+- Demande de congé individuel à la formation au Fongecif
+
+En cas de désaccord persistant sur deux exercices successifs entre
+l’entreprise et le salarié sur le choix de l’action de formation, le salarié
+peut demander à bénéficier d’un congé individuel de formation. Dès l’accord du
+Fongecif pour assurer le financement du CIF correspondant aux priorités
+définies par ce dernier, l’entreprise est tenue de verser à l’organisme
+paritaire agréé au titre du congé individuel de formation le montant de
+l’allocation de financement prévue à l’article L. 6323-12 du code du travail,
+majoré des coûts de formation calculés forfaitairement.
 
 Dans cette situation, où l'action de formation ne relève pas du champ des
 décisions de gestion de l'entreprise, le montant de l’allocation de
@@ -150,10 +153,12 @@ diverses…
 - les avantages en nature restitués aux clients sous forme de produits
 prélevés sur les marchandises de l’entreprise ou acquis auprès de fournisseurs
 extérieurs, ou de services rendus par l’entreprise ou des prestataires
-externes… Lors de la vente initiale et quel que soit le support utilisé, la
-transaction consiste pour l’entreprise à accorder à ses clients des droits se
-traduisant par une réduction monétaire ou par la remise d’avantages en nature
-ou de prestations. Le droit à réduction ou l’avantage peut être mobilisable
+externes…
+
+Lors de la vente initiale et quel que soit le support utilisé, la transaction
+consiste pour l’entreprise à accorder à ses clients des droits se traduisant
+par une réduction monétaire ou par la remise d’avantages en nature ou de
+prestations. Le droit à réduction ou l’avantage peut être mobilisable
 immédiatement ou à terme, avec des conditions de délai ou de seuil le cas
 échéant.
 
@@ -163,8 +168,9 @@ insérés dans la presse…), sont exclus du champ d’application de l’avis.
 
 Deux approches peuvent être envisagées :
 
-• la comptabilisation d’une provision attachée à la vente initiale Un
-engagement résultant d’une obligation explicite constitue un passif et doit
+• la comptabilisation d’une provision attachée à la vente initiale
+
+Un engagement résultant d’une obligation explicite constitue un passif et doit
 être comptabilisé à la date de clôture s’il répond aux conditions suivantes, à
 savoir :
 
@@ -217,6 +223,7 @@ accordé ou de sa valeur faciale lorsque la réduction monétaire est
 remboursable en espèces
 
 • la constatation d’un produit comptabilisé d’avance dès la vente initiale
+
 Lors de la vente initiale, l’entreprise perçoit un montant global comprenant,
 d’une part, les fournitures et prestations effectivement livrées ou rendues
 et, d’autre part, les réductions à accorder ou les fournitures et prestations

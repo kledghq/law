@@ -4,8 +4,10 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 90
 
-1° Flux de trésorerie liés aux activités d'exploitation Une entité présente
-les flux de trésorerie liés aux activités d'exploitation, en utilisant :
+1° Flux de trésorerie liés aux activités d'exploitation
+
+Une entité présente les flux de trésorerie liés aux activités d'exploitation,
+en utilisant :
 
 • soit la méthode directe, suivant laquelle des informations sont fournies sur
 les principales catégories d’entrées et de sorties de fonds brutes ;
@@ -18,12 +20,14 @@ associés aux flux de trésorerie concernant les investissements ou le
 financement.
 
 2° Flux de trésorerie liés aux activités d'investissement et de financement
+
 Une entité présente les principales catégories d'entrées et de sorties de
 fonds liées aux activités d'investissement et de financement pour leur montant
 brut sauf les exceptions visées au 3° du présent article.
 
-3° Possibilité de présentation des flux de trésorerie pour un montant net Par
-dérogation aux règles énoncées ci-dessus, certains flux de trésorerie
+3° Possibilité de présentation des flux de trésorerie pour un montant net
+
+Par dérogation aux règles énoncées ci-dessus, certains flux de trésorerie
 provenant des opérations d'exploitation, des opérations d'investissement ou de
 financement suivantes peuvent être présentés pour leur montant net :
 

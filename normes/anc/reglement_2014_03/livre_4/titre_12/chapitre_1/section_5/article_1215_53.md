@@ -4,6 +4,8 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 174
 
-53 : Caisse Le compte 53 « Caisse » est débité du montant des espèces
-encaissées par l'entité. Il est crédité du montant des espèces décaissées. Son
-solde est soit débiteur soit nul.
+53 : Caisse
+
+Le compte 53 « Caisse » est débité du montant des espèces encaissées par
+l'entité. Il est crédité du montant des espèces décaissées. Son solde est soit
+débiteur soit nul.

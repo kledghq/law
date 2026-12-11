@@ -4,10 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 172
 
-50 : Valeurs mobilières de placement Le compte 502 « Actions propres » est
-débité au moment du rachat par une société de ses propres actions, lorsque
-cette opération a explicitement pour objet soit la régularisation des cours de
-bourse, soit l'attribution des titres à ses salariés.
+50 : Valeurs mobilières de placement
+
+Le compte 502 « Actions propres » est débité au moment du rachat par une
+société de ses propres actions, lorsque cette opération a explicitement pour
+objet soit la régularisation des cours de bourse, soit l'attribution des
+titres à ses salariés.
 
 Les actions propres affectées spécifiquement à un plan sont inscrites au
 compte 5021 « Actions destinées à être attribuées aux employés et affectées à

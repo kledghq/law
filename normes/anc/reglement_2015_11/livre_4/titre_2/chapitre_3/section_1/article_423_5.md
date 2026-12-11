@@ -16,18 +16,20 @@ o les spécificités comptables de ces opérations et plus particulièrement
 l'explicitation de la notion des opérations d'assurance légalement cantonnées
 et de son incidence :
 
- modalités de tenue de la (ou des) comptabilité (s) auxiliaire (s)
-d'affectation ;
+|  | modalités de tenue de la (ou des) comptabilité (s) auxiliaire (s) |
+|---|---|
+|  | d'affectation ; |
+|  | mode de constatation des résultats éventuels (différence entre valeur de |
 
- mode de constatation des résultats éventuels (différence entre valeur de
 marché et prix de revient) en cas de changement d'affectation d'actifs entre
 129 deux comptabilités auxiliaires d'affectation ou entre l'actif général et
 une comptabilité auxiliaire d'affectation ;
 
- modalités particulières de calcul des dépréciations durables pour chaque
-canton légal ;
+|  | modalités particulières de calcul des dépréciations durables pour chaque |
+|---|---|
+|  | canton légal ; |
+|  | utilisation de la méthode " premier entré-premier sorti " par patrimoine |
 
- utilisation de la méthode " premier entré-premier sorti " par patrimoine
 d'affectation pour le calcul des résultats de cession.
 
 • le cas échéant, il est fait mention des méthodes retenues pour l'arrêté des

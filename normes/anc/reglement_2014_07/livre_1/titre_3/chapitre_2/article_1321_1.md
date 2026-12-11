@@ -19,24 +19,25 @@ Ces éléments doivent être complétés d’une information relative à :
 
 - la détermination des clés de répartition appliquées à certains éléments
 communs aux différentes activités de l’établissement qui ont servi à
-l’élaboration de l’information dédiée précitée ;
-
-- aux éléments nécessaires à la bonne compréhension de l’activité de
-fourniture de services de paiement prévus à la Section 4 du Chapitre 2 du
-Titre 1 du Livre I du présent règlement.
+l’élaboration de l’information dédiée précitée ; aux éléments nécessaires à la
+bonne compréhension de l’activité de fourniture de services de paiement prévus
+à la Section 4 du Chapitre 2 du Titre 1 du Livre I du présent règlement.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
+-
+
 Éléments nécessaires à la bonne compréhension de l’activité - Note de
 présentation du règlement n° 2013-01 du 30 octobre 2013, relatif aux modalités
 d’établissement des comptes des établissements de monnaie électronique, au
-titre des éléments nécessaires à la bonne compréhension de l’activité Les
-éléments nécessaires à la bonne compréhension de l’activité des établissements
-de paiement comprennent ceux des établissements de monnaie électronique
-décrits ci-après dans le dernier alinéa du paragraphe 2.2, et plus
-particulièrement pour les postes suivants :
+titre des éléments nécessaires à la bonne compréhension de l’activité
+
+Les éléments nécessaires à la bonne compréhension de l’activité des
+établissements de paiement comprennent ceux des établissements de monnaie
+électronique décrits ci-après dans le dernier alinéa du paragraphe 2.2, et
+plus particulièrement pour les postes suivants :
 
 I.1.1 - Principes comptables et méthode d’évaluation, informations sur le
 risque de crédit (principes généraux) ;

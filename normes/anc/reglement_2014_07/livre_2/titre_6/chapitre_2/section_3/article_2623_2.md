@@ -4,9 +4,11 @@ _Livre II : Opérations particulières ; Titre 6 : Épargne règlementée ; Chap
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 196
 
-- Principe de calcul des engagements Les engagements liés aux contrats
-existant sont relatifs à l'épargne (versements, prorogations, clôture) et aux
-crédits (exercice des droits à prêts acquis et projetés).
+- Principe de calcul des engagements
+
+Les engagements liés aux contrats existant sont relatifs à l'épargne
+(versements, prorogations, clôture) et aux crédits (exercice des droits à
+prêts acquis et projetés).
 
 Ces engagements sont évalués sur la base des "encours en risque" sur les
 phases d'épargne et de crédit, déterminés conformément aux dispositions

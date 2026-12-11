@@ -1,6 +1,6 @@
 ## Règlement ANC n° 2020-01 (comptes consolidés), article 242-1
 
-_Livre II : Comptes consolidés ; Titre IV : Autres variations de pourcentage de contrôle ou de détention ; Chapitre II : Variations du pourcentage de détention d’une entité déjà intégrée globalement. ; Section 1 : Augmentation du pourcentage de détention d’une entité déjà intégrée_
+_Livre II : Comptes consolidés ; Titre IV : Autres variations de pourcentage de contrôle ou de détention ; Chapitre II : Variations du pourcentage de détention d’une entité déjà intégrée globalement. ; Section 1 : Augmentation du pourcentage de détention d’une entité déjà intégrée globalement_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 42
 

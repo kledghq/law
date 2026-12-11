@@ -6,10 +6,8 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de 
 
 I - Dans les comptes à deux chiffres, les comptes de terminaison 1 à 8 ont une
 signification de regroupement. Par dérogation à cette règle, le compte 28 «
-Amortissements des immobilisations »
-
-fonctionne comme un compte de sens contraire de celui des comptes de la classe
-concernée.
+Amortissements des immobilisations » fonctionne comme un compte de sens
+contraire de celui des comptes de la classe concernée.
 
 II - Dans les comptes à trois chiffres et plus, les terminaisons 1 à 8
 enregistrent le détail des opérations couvertes par le compte de niveau

@@ -28,7 +28,11 @@ d’amortissement relatif à la partie réévaluée de l’immobilisation.
 
 _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
-**(IR3) - Amortissements dérogatoires afférents aux immobilisations réévaluées • Non prise en compte dans le calcul de l’écart de réévaluation**
+**(IR3) - Amortissements dérogatoires afférents aux immobilisations réévaluées**
+
+•
+
+**Non prise en compte dans le calcul de l’écart de réévaluation**
 
 Les amortissements dérogatoires éventuellement constatés antérieurement à
 l’opération de réévaluation et afférents aux immobilisations réévaluées ne
@@ -41,9 +45,9 @@ L.123-18 du code de commerce et article 214-6 du PCG).
 
 Les amortissements dérogatoires ne répondent pas à la définition des
 amortissements d’un actif (figurant à l’article 214-13 du PCG) et sont
-comptabilisés comme des provisions réglementées (article 214-8 du PCG).
+comptabilisés comme des provisions réglementées (article 214-8 du PCG). •
 
-**• Absence d’effet de la réévaluation**
+**Absence d’effet de la réévaluation**
 
 Les conditions de comptabilisation, de reprise et d'évaluation des
 amortissements dérogatoires sont définies par les textes particuliers qui les

@@ -5,19 +5,52 @@ _Livre II : Comptes consolidés ; Titre VIII : Modèles d’états financiers co
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 68
 
 Modèle de compte de résultat - Classement des charges et produits par
-destination Exercice N Exercice N - 1 Chiffre d'affaires Coût des ventes
-Charges commerciales Charges administratives Autres charges et produits
-d'exploitation (1) Résultat d'exploitation avant dotations aux amortissements,
-dépréciations et reprises des écarts d’acquisition Dotations aux
-amortissements et dépréciations des écarts d’acquisition positifs liés aux
-entités intégrées Reprises des écarts d’acquisition négatifs liés aux entités
-intégrées Résultat d'exploitation après dotations aux amortissements,
-dépréciations et reprises des écarts d’acquisition liés aux entités intégrées
-Charges et produits financiers Charges et produits exceptionnels Impôts sur
-les résultats Résultat net des entités intégrées Résultat net lié aux entités
-mises en équivalence (2) Résultat net de l'ensemble consolidé Intérêts
-minoritaires Résultat net (Part du groupe) Résultat par action (3) Résultat
-dilué par action (3)
+destination
+
+Exercice N
+
+Exercice N - 1
+
+Chiffre d'affaires
+
+Coût des ventes
+
+Charges commerciales
+
+Charges administratives
+
+Autres charges et produits d'exploitation (1)
+
+Résultat d'exploitation avant dotations aux amortissements, dépréciations et
+reprises des écarts d’acquisition
+
+Dotations aux amortissements et dépréciations des écarts d’acquisition
+positifs liés aux entités intégrées
+
+Reprises des écarts d’acquisition négatifs liés aux entités intégrées
+
+Résultat d'exploitation après dotations aux amortissements, dépréciations et
+reprises des écarts d’acquisition liés aux entités intégrées
+
+Charges et produits financiers
+
+Charges et produits exceptionnels
+
+Impôts sur les résultats
+
+Résultat net des entités intégrées
+
+Résultat net lié aux entités mises en équivalence (2)
+
+Résultat net de l'ensemble consolidé
+
+Intérêts minoritaires
+
+Résultat net (Part du groupe)
+
+Résultat par action (3)
+
+Résultat dilué par action (3)
 
 (1) Hors amortissement et dépréciation des écarts d’acquisition
 

@@ -4,20 +4,49 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 194
 
-Modèle de compte de résultat COMPTE DE RESULTAT Total N Total N-1 +
-Participation des employeurs + Subventions reçues Subventions reçues d'un
-autre fonds Autres subventions
+Modèle de compte de résultat
 
-- Subventions versées Subventions en faveur d'agences de l’Etat, collectivités
-locales ou agences de l’Etat Subventions en faveur de personnes physiques
-Subventions en faveur de personnes morales Subventions versées à un autre
-fonds Autres subventions PRODUIT NET NON BANCAIRE + Intérêts et produits
-assimilés Opérations avec des établissements de crédit Opération avec des
-personnes physiques Opérations avec des personnes morales Obligations et
-autres titres à revenus fixes Autres intérêts et produits assimilés
+COMPTE DE RESULTAT
 
-- Intérêts et charges assimilés Opérations avec des établissements de crédit
-Opérations avec la clientèle Obligations et autres titres à revenus fixes
+Total N Total N-1 + Participation des employeurs + Subventions reçues
+
+Subventions reçues d'un autre fonds
+
+Autres subventions
+
+- Subventions versées
+
+Subventions en faveur d'agences de l’Etat, collectivités locales ou agences de
+l’Etat
+
+Subventions en faveur de personnes physiques
+
+Subventions en faveur de personnes morales
+
+Subventions versées à un autre fonds
+
+Autres subventions
+
+PRODUIT NET NON BANCAIRE + Intérêts et produits assimilés
+
+Opérations avec des établissements de crédit
+
+Opération avec des personnes physiques
+
+Opérations avec des personnes morales
+
+Obligations et autres titres à revenus fixes
+
+Autres intérêts et produits assimilés
+
+- Intérêts et charges assimilés
+
+Opérations avec des établissements de crédit
+
+Opérations avec la clientèle
+
+Obligations et autres titres à revenus fixes
+
 Autres intérêts et charges assimilés + Revenus des titres à revenus variables
 +Commissions (produits)
 
@@ -25,17 +54,29 @@ Autres intérêts et charges assimilés + Revenus des titres à revenus variable
 de négociation +/- Gains ou pertes sur opérations des portefeuilles de
 placement + Autres produits d'exploitation bancaire
 
-- Autres charges d'exploitation bancaire PRODUIT NET BANCAIRE PRODUIT NET
-D'EXPLOITATION
+- Autres charges d'exploitation bancaire
 
-- Charges générales d'exploitation Frais de personnel Autres frais
-administratif
+PRODUIT NET BANCAIRE
+
+PRODUIT NET D'EXPLOITATION
+
+- Charges générales d'exploitation
+
+Frais de personnel
+
+Autres frais administratif
 
 - Dotations aux amortissements et dépréciations des immobilisations
-incorporelles et corporelles RESULTAT BRUT D'EXPLOITATION
+incorporelles et corporelles
 
-- Coût du risque RESULTAT D'EXPLOITATION +/- Gains ou pertes sur actifs
-immobilisés RESULTAT COURANT AVANT IMPOT +/- Résultats exceptionnels
+RESULTAT BRUT D'EXPLOITATION
+
+- Coût du risque
+
+RESULTAT D'EXPLOITATION +/- Gains ou pertes sur actifs immobilisés
+
+RESULTAT COURANT AVANT IMPOT +/- Résultats exceptionnels
 
 - Impôts sur les bénéfices +/- Dotations/Reprises provisions réglementées
+
 RESULTAT NET

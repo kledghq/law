@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 157
 
-17 : Dettes rattachées à des participations Les droits des coparticipants, non
-gérants, sur les immobilisations acquises ou créées dans le cadre d'une
-société en participation sont enregistrés, dans la comptabilité du gérant,
-propriétaire des biens, au crédit du compte 178 « Dettes rattachées à des
-sociétés en participation » par le débit du compte
+17 : Dettes rattachées à des participations
+
+Les droits des coparticipants, non gérants, sur les immobilisations acquises
+ou créées dans le cadre d'une société en participation sont enregistrés, dans
+la comptabilité du gérant, propriétaire des biens, au crédit du compte 178 «
+Dettes rattachées à des sociétés en participation » par le débit du compte
 
 458 « Associés - Opérations faites en commun et en GIE ».
 

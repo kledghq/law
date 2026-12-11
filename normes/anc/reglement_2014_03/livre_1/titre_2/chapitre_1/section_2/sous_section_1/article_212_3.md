@@ -76,10 +76,11 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 **Immobilisations incorporelles générées en interne – Avis CNC n° 2004-15 du 23 juin 2004 relatif à la définition, la comptabilisation et l’évaluation des actifs**
 
-• Distinction phase de recherche/phase de développement Pour apprécier si une
-immobilisation incorporelle générée en interne satisfait aux critères de
-comptabilisation, une entité classe les opérations de création de
-l’immobilisation entre :
+• Distinction phase de recherche/phase de développement
+
+Pour apprécier si une immobilisation incorporelle générée en interne satisfait
+aux critères de comptabilisation, une entité classe les opérations de création
+de l’immobilisation entre :
 
 - une phase de recherche et,
 
@@ -90,11 +91,13 @@ développement d'un projet interne visant à créer une immobilisation
 incorporelle, elle traite la dépense au titre de ce projet comme si elle était
 encourue uniquement lors de la phase de recherche.
 
-• Dépenses de recherche Aucun élément incorporel obtenu au cours de la
-recherche (ou de la phase de recherche d'un projet interne) ne doit être
-activé, car les projets de recherche se situant trop en amont de la production
-ou de la commercialisation, ne satisfont pas au critère de probabilité
-d’obtention d’avantages économiques futurs.
+• Dépenses de recherche
+
+Aucun élément incorporel obtenu au cours de la recherche (ou de la phase de
+recherche d'un projet interne) ne doit être activé, car les projets de
+recherche se situant trop en amont de la production ou de la
+commercialisation, ne satisfont pas au critère de probabilité d’obtention
+d’avantages économiques futurs.
 
 Exemples d'activités de recherche :les activités visant à obtenir de nouvelles
 connaissances ; la recherche, l’évaluation et la sélection finale
@@ -124,9 +127,10 @@ dispositifs, produits, procédés, systèmes ou services nouveaux ou améliorés
 
 e) les coûts de développement et de production des solutions informatiques.
 
-• Dépenses ne répondant pas aux critères de comptabilisation Exemple de coûts
-engagés ultérieurement relatifs à ces dépenses internes : frais de dépôt pour
-une marque développée en interne.
+• Dépenses ne répondant pas aux critères de comptabilisation
+
+Exemple de coûts engagés ultérieurement relatifs à ces dépenses internes :
+frais de dépôt pour une marque développée en interne.
 
 **Fonds commercial – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
 

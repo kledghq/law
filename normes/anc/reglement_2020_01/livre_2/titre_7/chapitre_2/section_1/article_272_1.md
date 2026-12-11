@@ -23,6 +23,5 @@ d’amortissement linéaire,
 
 3) la comptabilisation en résultat de l’impact des changements de méthodes.
 Dans les comptes consolidés, l'impact du changement déterminé à l'ouverture,
-après effet d'impôt, est imputé en « report à nouveau »
-
-à l'ouverture de l'exercice.
+après effet d'impôt, est imputé en « report à nouveau » à l'ouverture de
+l'exercice.

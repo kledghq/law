@@ -4,10 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 159
 
-23 : Immobilisations en cours, avances et acomptes Le compte 23 «
-Immobilisations en cours, avances et acomptes » a pour objet de faire
-apparaître la valeur des immobilisations non terminées à la fin de chaque
-exercice.
+23 : Immobilisations en cours, avances et acomptes
+
+Le compte 23 « Immobilisations en cours, avances et acomptes » a pour objet de
+faire apparaître la valeur des immobilisations non terminées à la fin de
+chaque exercice.
 
 Du point de vue de leur origine, les immobilisations inscrites aux comptes 231
 et 232 se répartissent en deux groupes :

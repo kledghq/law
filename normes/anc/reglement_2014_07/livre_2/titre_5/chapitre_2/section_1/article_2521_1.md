@@ -29,8 +29,10 @@ une périodicité de versement de principal et d’intérêts déterminés à l�
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Précisions sur les CAPS et FLOORS - Lettre du secrétaire général du comité de
-réglementation bancaire au Président de l’association française des
-établissements de crédit, en date du 1er décembre 1995.
+réglementation bancaire au
+
+Président de l’association française des établissements de crédit, en date du
+1er décembre 1995.
 
 Certaines questions ayant été soulevées concernant la comptabilisation des
 accords qui garantissent des planchers ou des plafonds de taux, le Président

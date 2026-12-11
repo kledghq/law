@@ -20,17 +20,4 @@ exclusif) ;
 • Articles 252-1 à 252-5 (autres points dont échange de participations
 minoritaires) ;
 
-• Articles 231-2 à 231-6 (coût d’acquisition) ;
-
-• Article 211-11 (première consolidation d’une entité contrôlée exclusivement
-depuis plusieurs exercices) ;
-
-• Articles 232-9 à 232-12 (méthode dérogatoire) ;
-
-• Articles 231-11 et 231-12 (traitement comptable de l’écart d’acquisition
-positif ou négatif) ;
-
-• Les articles 231-7 (identification des actifs et passifs) et 232-1 à 232-8
-(valeur d’entrée des actifs et passifs identifiables) sont remplacés par les
-dispositions spécifiques à la combinaison énoncées aux articles 322-3 et
-suivants.
+• Articles 231-2 à 231-6 (coût d’acquisition) ; •

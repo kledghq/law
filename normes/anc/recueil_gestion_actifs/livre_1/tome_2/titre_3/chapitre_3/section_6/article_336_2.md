@@ -22,14 +22,41 @@ aux 2° et 3° du I de l’article L214-36 du code monétaire et financier, le
 tableau suivant est présenté. Il tient lieu de tableau des filiales et
 participations.
 
-Nature des immeubles détenus Secteur d'activité et localisation Date
-d'acquisition des parts ou des sous-jacents Coût de revient des titres frais
-exclus Valeur actuelle des titres comptabilisée Différen ce d'estima tion
+Nature des immeubles détenus
 
-(1) (2) (3) (3) - (2) Filiales ou participation contrôlées au sens de
-l'article R214-83 du code monétaire et financier Société 1 Société 2 Société 3
-… Filiales ou participations non contrôlées au sens de l'article R214-83 du
-code monétaire et financier Société 1 Société 2 Société 3 …
+Secteur d'activité et localisation
+
+Date d'acquisition des parts ou des sous-jacents
+
+Coût de revient des titres frais exclus
+
+Valeur actuelle des titres comptabilisée Différen ce d'estima tion
+
+(1) (2)
+
+(3)
+
+(3) - (2) Filiales ou participation contrôlées au sens de l'article R214-83 du
+code monétaire et financier
+
+Société 1
+
+Société 2
+
+Société 3
+
+…
+
+Filiales ou participations non contrôlées au sens de l'article R214-83 du code
+monétaire et financier
+
+Société 1
+
+Société 2
+
+Société 3
+
+…
 
 (1) Préciser le nombre et la nature des immeubles détenus par la filiale /
 participation : type de bien (ex. terrain nu, terrain et construction,

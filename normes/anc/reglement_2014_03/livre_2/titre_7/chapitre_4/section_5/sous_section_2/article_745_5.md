@@ -39,32 +39,95 @@ le cas échéant, nettes d’impôt si la cession des actifs est envisagée à b
 Les modalités de calcul des plus-values latentes et de l’affectation du mali
 peuvent être présentées à l’aide du tableau ci-après.
 
-Actifs identifiables Valeur comptable sociale (1) Valeur réelle fiable (2)
-Plus-value latente
+Actifs
 
-(3) =(2)-(1) Impôt latent le cas échéant (4) Plus-value latente nette d’impôt
-(3)-(4) Affectation du mali au prorata des plus-values latentes nettes d’impôt
-dans la limite de celles-ci Actif 1 Actif 2 Actif 3
+identifiables
+
+Valeur
+
+comptable
+
+sociale
+
+(1)
+
+Valeur réelle
+
+fiable
+
+(2)
+
+Plus-value
+
+latente
+
+(3) =(2)-(1)
+
+Impôt latent le
+
+cas échéant
+
+(4)
+
+Plus-value
+
+latente nette
+
+d’impôt
+
+(3)-(4) Affectation du
+
+mali au prorata
+
+des plus-values
+
+latentes nettes
+
+d’impôt dans la limite de celles-
+
+ci
+
+Actif 1
+
+Actif 2
+
+Actif 3
 
 **Total Mali de fusion sur actifs incorporels identifiables (a)**
 
-Actif 1 Actif 2 Actif 3
+Actif 1
+
+Actif 2
+
+Actif 3
 
 **Total Mali de fusion sur actifs corporels (b)**
 
-Actif 1 Actif 2 Actif 3
+Actif 1
+
+Actif 2
+
+Actif 3
 
 **Total Mali de fusion sur actifs financiers (c)**
 
-Actif 1 Actif 2 Actif 3
+Actif 1
+
+Actif 2
+
+Actif 3
 
 **Total Mali de fusion sur actif circulant (d) Total Mali de fusion sur actifs identifiables (a)+(b)+(c)+(d)**
 
-Mali résiduel affecté au fonds commercial (e) Total mali sur actifs
-incorporels (a+e)=(f) Total Mali (b)+(c)+(d)+(f) Ce tableau fait apparaître
-distinctement le mali affecté respectivement aux immobilisations
-incorporelles, corporelles, financières et aux actifs circulants. Ces montants
-de mali sont comptabilisés au bilan dans les sous comptes tels que définis à
-l’article 745-6 du présent règlement.
+Mali résiduel affecté au fonds commercial (e)
+
+Total mali sur actifs incorporels (a+e)=(f)
+
+Total Mali (b)+(c)+(d)+(f)
+
+Ce tableau fait apparaître distinctement le mali affecté respectivement aux
+immobilisations incorporelles, corporelles, financières et aux actifs
+circulants. Ces montants de mali sont comptabilisés au bilan dans les sous
+comptes tels que définis à l’article 745-6 du présent règlement.
 
 **IR 4 : voir exemples**

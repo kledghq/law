@@ -9,15 +9,33 @@ résumées dans le tableau suivant.
 
 Sont applicables les articles dont les cases sont grisées.
 
-Personnes morales Personnes physiques Entreprises relevant du régime réel
-simplifié d’imposition (Article L.
+Personnes morales
 
-123-25 du code de commerce) Petites entreprises (Article L. 123-16 du code de
-commerce) Moyennes entreprises* (Article L.
+Personnes physiques Entreprises relevant du régime réel simplifié d’imposition
 
-123-16 al. 4 du code de commerce) et autres personnes morales Petites
-entreprises (Article L.
+(Article L.
 
-123-16 du code de commerce) Moyennes entreprises* (Article L. 123-16 al. 4 du
-code de commerce) et autres personnes physiques Principes et méthodes
-comptables
+123-25 du code de commerce)
+
+Petites entreprises
+
+(Article L. 123-
+
+16 du code de commerce)
+
+Moyennes entreprises*
+
+(Article L.
+
+123-16 al. 4 du code de commerce) et autres personnes morales
+
+Petites entreprises
+
+(Article L.
+
+123-16 du code de commerce)
+
+Moyennes entreprises* (Article L. 123-16 al. 4 du code de commerce) et autres
+personnes physiques
+
+Principes et méthodes comptables

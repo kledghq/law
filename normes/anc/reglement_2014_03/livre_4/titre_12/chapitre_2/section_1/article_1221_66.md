@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 177
 
-66 : Charges financières Des subdivisions du compte 661 « Charges d'intérêts »
-permettent d'identifier notamment les intérêts des emprunts et dettes
-assimilées concernant les entités liées.
+66 : Charges financières
+
+Des subdivisions du compte 661 « Charges d'intérêts » permettent d'identifier
+notamment les intérêts des emprunts et dettes assimilées concernant les
+entités liées.
 
 Le compte 665 « Escomptes accordés » est débité du montant des escomptes
 accordés par l'entité à ses clients par le crédit du compte 411 « Clients » ou

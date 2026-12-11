@@ -17,6 +17,4 @@ Les autres actifs comprennent :
 • les valeurs mobilières de placement et disponibilités ;
 
 • les amortissements et dépréciations liés aux actifs inscrits dans cette
-rubrique ;
-
-• les comptes de régularisation actif.
+rubrique ; les comptes de régularisation actif.

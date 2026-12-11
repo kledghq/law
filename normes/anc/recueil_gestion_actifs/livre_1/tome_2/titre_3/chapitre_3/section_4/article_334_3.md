@@ -21,7 +21,18 @@ postes du bilan dont auraient relevé les biens concernés ; les informations
 prévues au dernier alinéa sont ventilées selon les échéances à un an au plus,
 à plus d'un an et cinq ans au plus et à plus de cinq ans.
 
-Ventilation par contrat Assiette du contrat Exercice N-1 Augmentations
-Diminutions Variation des différences d’estimation Exercice N ...
+Ventilation par contrat
+
+Assiette du contrat
+
+Exercice
+
+N-1
+
+Augmentations Diminutions
+
+Variation des différences d’estimation
+
+Exercice N ...
 
 Total

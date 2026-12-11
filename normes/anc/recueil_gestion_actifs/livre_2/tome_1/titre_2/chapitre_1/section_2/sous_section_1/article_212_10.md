@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 212-10
 
-_Livre II : Règles applicables aux autres organismes de placement collectif ; Tome 1 : Organismes de titrisation (règlement ANC N° 2016-02 modifié) IR1 – Eléments de contexte ; Titre II : Documents de synthèse des organismes de titrisation ; Chapitre 1 : Règles d’établissement et de présentation des comptes annuels des organismes ; Section 2 : Annexe des comptes annuels ; Sous-section 1 : Règles et méthodes Comptables_
+_Livre II : Règles applicables aux autres organismes de placement collectif ; Tome 1 : Organismes de titrisation (règlement ANC N° 2016-02 modifié) ; Titre II : Documents de synthèse des organismes de titrisation ; Chapitre 1 : Règles d’établissement et de présentation des comptes annuels des organismes de titrisation ; Section 2 : Annexe des comptes annuels ; Sous-section 1 : Règles et méthodes Comptables_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 139
 
@@ -12,9 +12,10 @@ Les informations à mentionner dans l’annexe des comptes sont à adapter en
 fonction de la situation de l’organisme de titrisation et / ou des
 sous-jacents dans lesquels l’organisme de titrisation est investi.
 
-1 - Règles et méthodes comptables Description des dispositions du règlement de
-l’organisme de titrisation qui ont une influence sur les modes de
-comptabilisation, notamment :
+1 - Règles et méthodes comptables
+
+Description des dispositions du règlement de l’organisme de titrisation qui
+ont une influence sur les modes de comptabilisation, notamment :
 
 • Modalité de classement des actifs dans les actifs titrisés ou autres actifs
 financiers avec la référence à l’article du règlement de l’organisme ;

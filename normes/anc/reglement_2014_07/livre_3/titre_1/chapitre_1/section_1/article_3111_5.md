@@ -4,5 +4,7 @@ _Livre III : Contrôle et publicité des comptes annuels ; Titre 1 : Publication
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 228
 
-– Monnaie de publication Les établissements assujettis sont autorisés à
-publier leurs comptes individuels annuels en millions d'euros.
+– Monnaie de publication
+
+Les établissements assujettis sont autorisés à publier leurs comptes
+individuels annuels en millions d'euros.

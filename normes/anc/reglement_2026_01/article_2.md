@@ -52,8 +52,10 @@ dette de restitution d’égal montant. Ces crypto-actifs ou ces
 l’article 619-12 ; les dettes de restitution sont évaluées selon les
 dispositions de l’article 619-7.
 
-Article 629-2 Pour les opérations effectuées par les PSCA pour compte de tiers
-en application du règlement UE 2023/1114 et de celles définies à l’article L.
+Article 629-2
+
+Pour les opérations effectuées par les PSCA pour compte de tiers en
+application du règlement UE 2023/1114 et de celles définies à l’article L.
 54-10-2 du code monétaire et financier par les PSAN concernés, à savoir :
 
 • l’échange de crypto-actifs contre des fonds pour le compte de clients ;
@@ -64,19 +66,19 @@ clients ;
 • l’exécution d’ordres sur crypto-actifs pour le compte de clients ;
 
 • la réception et la transmission d’ordres sur crypto-actifs pour le compte de
-clients ;
+clients ; seule la rémunération du prestataire est comptabilisée en résultat.
 
-seule la rémunération du prestataire est comptabilisée en résultat.
+Article 629-3
 
-Article 629-3 Lorsque, pendant une période déterminée, une entité met des
-crypto-actifs à la disposition d’une autre entité qui s’engage à les lui
-restituer à l’issue de la période, cette opération constitue un prêt de
-crypto-actifs et assimilés.
+Lorsque, pendant une période déterminée, une entité met des crypto-actifs à la
+disposition d’une autre entité qui s’engage à les lui restituer à l’issue de
+la période, cette opération constitue un prêt de crypto-actifs et assimilés.
 
 Ce prêt est comptabilisé conformément au traitement comptable d’un prêt de
 crypto-actifs et assimilés selon les dispositions de l’article 619-19.
 
 Article 629-4 Services de placement garanti ou de prise ferme de crypto-actifs
+
 Dans le cas des services sur crypto-actifs de placement garanti ou de prise
 ferme de crypto-actifs, en application du Règlement UE 2023/1114 et des d) et
 e) du 5° de l’article L. 54-10-2 du code monétaire et financier, les

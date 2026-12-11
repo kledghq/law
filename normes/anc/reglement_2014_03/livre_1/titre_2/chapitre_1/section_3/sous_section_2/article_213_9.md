@@ -19,26 +19,32 @@ La méthode retenue doit être appliquée, de façon cohérente et permanente, �
 tous les coûts d’emprunts directement attribuables à l’acquisition ou la
 production de tous les actifs éligibles de l’entité.
 
-2. Première méthode : comptabilisation en charges Les coûts d'emprunt sont
-comptabilisés en charges de l'exercice au cours duquel ils sont encourus,
-indépendamment de l'utilisation qui est faite des capitaux empruntés.
+2. Première méthode : comptabilisation en charges
 
-3. Deuxième méthode : incorporation dans le coût de l’actif Coûts d’emprunt
-directement attribuables Les coûts d'emprunt qui sont directement attribuables
-à l'acquisition, ou à la période de construction ou de production d'un actif
-éligible sont incorporés dans le coût de cet actif lorsqu'il est probable
-qu'ils généreront des avantages économiques futurs pour l'entité et qu’ils
-peuvent être évalués de façon fiable. Les autres coûts d'emprunt sont
-comptabilisés en charges de l'exercice au cours duquel ils sont encourus.
+Les coûts d'emprunt sont comptabilisés en charges de l'exercice au cours
+duquel ils sont encourus, indépendamment de l'utilisation qui est faite des
+capitaux empruntés.
 
-Coûts d’emprunt non directement attribuables Dans la mesure où les fonds sont
-empruntés de façon générale et utilisés en vue de l'obtention d'un actif
-éligible, le montant des coûts d'emprunt incorporables au coût de l'actif doit
-être déterminé en appliquant un taux de capitalisation aux dépenses relatives
-à l'actif. Ce taux de capitalisation doit être la moyenne pondérée des coûts
-d'emprunt applicables aux emprunts de l'entité en cours au titre de
-l'exercice, autres que les emprunts contractés spécifiquement dans le but
-d'obtenir un actif éligible.
+3. Deuxième méthode : incorporation dans le coût de l’actif
+
+Coûts d’emprunt directement attribuables
+
+Les coûts d'emprunt qui sont directement attribuables à l'acquisition, ou à la
+période de construction ou de production d'un actif éligible sont incorporés
+dans le coût de cet actif lorsqu'il est probable qu'ils généreront des
+avantages économiques futurs pour l'entité et qu’ils peuvent être évalués de
+façon fiable. Les autres coûts d'emprunt sont comptabilisés en charges de
+l'exercice au cours duquel ils sont encourus.
+
+Coûts d’emprunt non directement attribuables
+
+Dans la mesure où les fonds sont empruntés de façon générale et utilisés en
+vue de l'obtention d'un actif éligible, le montant des coûts d'emprunt
+incorporables au coût de l'actif doit être déterminé en appliquant un taux de
+capitalisation aux dépenses relatives à l'actif. Ce taux de capitalisation
+doit être la moyenne pondérée des coûts d'emprunt applicables aux emprunts de
+l'entité en cours au titre de l'exercice, autres que les emprunts contractés
+spécifiquement dans le but d'obtenir un actif éligible.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

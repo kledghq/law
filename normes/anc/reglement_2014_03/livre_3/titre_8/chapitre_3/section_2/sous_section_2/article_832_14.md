@@ -4,8 +4,10 @@ _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels e
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 113
 
-Provisions significatives Pour les risques et charges provisionnés pour des
-montants individuellement significatifs, une information est fournie sur :
+Provisions significatives
+
+Pour les risques et charges provisionnés pour des montants individuellement
+significatifs, une information est fournie sur :
 
 1. la nature de l'obligation et l'échéance attendue des dépenses provisionnées
 ;
@@ -18,9 +20,10 @@ l'estimation ;
 3. le montant de tout remboursement attendu en indiquant, le cas échéant, le
 montant de l'actif comptabilisé pour celui-ci.
 
-Passifs non comptabilisés en application de l’article 322-4 Dans le cas
-exceptionnel où le montant de l’obligation ne peut être évalué avec une
-fiabilité suffisante, les informations suivantes sont fournies :
+Passifs non comptabilisés en application de l’article 322-4
+
+Dans le cas exceptionnel où le montant de l’obligation ne peut être évalué
+avec une fiabilité suffisante, les informations suivantes sont fournies :
 
 4. la description de la nature de ce passif ;
 

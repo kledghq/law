@@ -5,8 +5,9 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 36
 
 investissement, titres de l'activité de portefeuille) et instruments
-financiers à terme (taux, change, actions) Méthodes et principes comptables
-appliqués présentés :
+financiers à terme (taux, change, actions)
+
+Méthodes et principes comptables appliqués présentés :
 
 - par type d'instrument ;
 

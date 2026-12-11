@@ -24,4 +24,4 @@ colonne comparative au titre de l’exercice précédent.
 
 _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
-**Modèles de tableaux des flux de trésorerie – se reporter à l’article 911-1.**
+Modèles de tableaux des flux de trésorerie – se reporter à l’article 911-1.

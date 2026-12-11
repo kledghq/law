@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 170
 
-47 : Comptes transitoires ou d'attente Les opérations qui ne peuvent pas être
-imputées de façon certaine à un compte déterminé au moment où elles sont
-enregistrées ou qui exigent une information complémentaire, sont inscrites
-provisoirement dans les subdivisions 471 à 473 du compte 47 « Comptes
-transitoires ou d'attente ».
+47 : Comptes transitoires ou d'attente
+
+Les opérations qui ne peuvent pas être imputées de façon certaine à un compte
+déterminé au moment où elles sont enregistrées ou qui exigent une information
+complémentaire, sont inscrites provisoirement dans les subdivisions 471 à 473
+du compte 47 « Comptes transitoires ou d'attente ».
 
 Ce procédé de comptabilisation ne sera utilisé qu'à titre exceptionnel. Toute
 opération portée au compte 47 sera imputée au compte définitif dans les

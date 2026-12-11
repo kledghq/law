@@ -78,7 +78,9 @@ organismes de formation à but non lucratif des différentes composantes de ce
 financement est le suivant, en application des textes comptables applicables à
 ces entités (règlements ANC n° 2014-03 et n° 2018-06).
 
-**• Prise en charge financière des contrats d’apprentissage par les opérateurs de compétences**
+•
+
+**Prise en charge financière des contrats d’apprentissage par les opérateurs de compétences**
 
 La loi du 5 septembre 2018 pour la liberté de choisir son avenir professionnel
 pose le principe d’un financement des contrats d’apprentissage par les
@@ -118,7 +120,9 @@ du compte 706 (Prestations de services). La prise en charge des frais annexes
 à la formation des apprentis par l’OPCO est également à comptabiliser dans une
 subdivision du compte 706.
 
-**• Financement par les opérateurs de compétences d’équipements nécessaires à la réalisation des formations par apprentissage**
+•
+
+**Financement par les opérateurs de compétences d’équipements nécessaires à la réalisation des formations par apprentissage**
 
 Les OPCO peuvent prendre en charge des dépenses d’investissement visant à
 financer les équipements nécessaires à la réalisation des formations
@@ -133,9 +137,9 @@ Si les conditions de constitution des fonds dédiés définies à l’article 13
 du règlement ANC n°2018-06 sont respectées, le CFA a la possibilité de
 comptabiliser à la clôture de l’exercice, dans les comptes de fonds dédiés,
 les montants non utilisés et affectés au financement de l’acquisition de ces
-investissements.
+investissements. •
 
-**• Soutiens financiers des régions pour les formations par apprentissage**
+**Soutiens financiers des régions pour les formations par apprentissage**
 
 Les régions peuvent octroyer des financements aux CFA en soutien au
 fonctionnement, notamment par des possibilités de majoration de la prise en

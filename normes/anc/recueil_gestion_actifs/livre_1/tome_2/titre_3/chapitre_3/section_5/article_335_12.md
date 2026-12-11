@@ -8,52 +8,107 @@ Le tableau d’affectation du résultat est présenté selon le modèle ci-aprè
 
 Le cas échéant, il est à détailler pour chaque catégorie de parts.
 
-Tableau d’affectation des sommes distribuables Exercice N Exercice N-1
+Tableau d’affectation des sommes distribuables
 
-I. Affectation des sommes distribuables au titre du résultat net Détail des
-sommes distribuables au titre du résultat net
+Exercice
+
+N
+
+Exercice N-1
+
+I. Affectation des sommes distribuables au titre du résultat net
+
+Détail des sommes distribuables au titre du résultat net
 
 • Résultat net de l’exercice après régularisations
 
 • Report des résultats nets antérieurs après régularisations
 
-• Acomptes versés sur résultat net de l’exercice après régularisations Total
-des sommes distribuables au titre du résultat net Affectation des sommes
-distribuables
+• Acomptes versés sur résultat net de l’exercice après régularisations
+
+Total des sommes distribuables au titre du résultat net
+
+Affectation des sommes distribuables
 
 • Distribution
 
 • Report à nouveau du résultat net
 
-• Capitalisation Total des sommes affectées au titre du résultat net
+• Capitalisation
+
+Total des sommes affectées au titre du résultat net
 
 II. Affectation des sommes distribuables aux titres des plus et moins-values
-réalisées nettes Détail des sommes distribuables au titre des plus et
-moins-values réalisées nettes
+réalisées nettes
+
+Détail des sommes distribuables au titre des plus et moins-values réalisées
+nettes
 
 • Plus et moins-values nettes de l’exercice après régularisations
 
 • Report des plus-values nettes réalisées après régularisations
 
-• Acomptes versés sur plus et moins-values nettes après régularisations Total
-des sommes distribuables au titre des plus et moins-values réalisées nettes
+• Acomptes versés sur plus et moins-values nettes après régularisations
+
+Total des sommes distribuables au titre des plus et moins-values réalisées
+nettes
+
 Affectation des sommes distribuables
 
 • Distribution
 
 • Report à nouveau des plus-values réalisées nettes
 
-• Capitalisation Total des sommes affectées au titre des plus et moins-values
-réalisées nettes Le tableau des acomptes versés au titre de l’exercice est
+• Capitalisation
+
+Total des sommes affectées au titre des plus et moins-values réalisées nettes
+
+Le tableau des acomptes versés au titre de l’exercice est présenté sous la
+forme suivante :
+
+Tableau des acomptes versés au titre de l’exercice
+
+Montants sur résultat net
+
+Montants sur plus et moins-values nettes réalisées
+
+Distributions réalisées
+
+Date de paiement
+
+Montant total
+
+Montant unitaire
+
+Montant total
+
+Montant unitaire
+
+Montant total Montant unitaire
+
+Total acomptes
+
+De même un tableau des acomptes versés au titre de l’exercice précédent est
 présenté sous la forme suivante :
 
-Tableau des acomptes versés au titre de l’exercice Montants sur résultat net
-Montants sur plus et moins-values nettes réalisées Distributions réalisées
-Date de paiement Montant total Montant unitaire Montant total Montant unitaire
-Montant total Montant unitaire Total acomptes De même un tableau des acomptes
-versés au titre de l’exercice précédent est présenté sous la forme suivante :
+Tableau des acomptes versés au titre de l’exercice précédent
 
-Tableau des acomptes versés au titre de l’exercice précédent Montants sur
-résultat net Montants sur plus et moins-values nettes réalisées Distributions
-réalisées Date de paiement Montant total Montant unitaire Montant total
-Montant unitaire Montant total Montant unitaire Total acomptes
+Montants sur résultat net
+
+Montants sur plus et moins-values nettes réalisées
+
+Distributions réalisées Date de paiement
+
+Montant total
+
+Montant unitaire
+
+Montant total
+
+Montant unitaire
+
+Montant total
+
+Montant unitaire
+
+Total acomptes

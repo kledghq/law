@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 212-4 : Valeur actuelle des titres financiers
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 2 : Comptabilisation et évaluation des titres financiers éligibles ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 2 : Comptabilisation et évaluation des titres financiers éligibles ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 19
 
@@ -12,6 +12,7 @@ sont valorisés à leur valeur actuelle.
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
 IR4 - Evaluation des titres non cotés dans les OPC de capital investissement
+
 Postérieurement à la date d’entrée dans le patrimoine, au cas particulier des
 titres financiers non cotés de capital investissement, il est fait usage de
 techniques appropriées au regard de la nature, des conditions et des
@@ -30,7 +31,9 @@ nécessaires, tout en veillant à ne pas remettre en cause le principe d’égal
 entre les porteurs de parts.
 
 IR 4 - Evaluation des instruments financiers non cotés dans les FCPE et SICAV
-AS Les titres financiers non cotés des Fonds Commun de Placement d'Entreprise
+AS
+
+Les titres financiers non cotés des Fonds Commun de Placement d'Entreprise
 (FCPE) et des sicav d’actionnariat salarié (SICAV AS), tels que définis à
 l’article L3332-1 du Code du travail, sont évalués à la valeur actuelle.
 

@@ -4,11 +4,13 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 181
 
-76 : Produits financiers Des subdivisions des comptes 761 « Produits de
-participations », 762 « Produits des autres immobilisations financières » et
-éventuellement 763 « Revenus des autres créances » permettent d'identifier les
-produits concernant des entités liées et provenant de participations ou
-d'autres immobilisations financières et éventuellement d'autres créances.
+76 : Produits financiers
+
+Des subdivisions des comptes 761 « Produits de participations », 762 «
+Produits des autres immobilisations financières » et éventuellement 763 «
+Revenus des autres créances » permettent d'identifier les produits concernant
+des entités liées et provenant de participations ou d'autres immobilisations
+financières et éventuellement d'autres créances.
 
 Dans la subdivision « Revenus sur autres formes de participation » du compte
 761, est enregistrée la part de résultat bénéficiaire d'un GIE au cours de

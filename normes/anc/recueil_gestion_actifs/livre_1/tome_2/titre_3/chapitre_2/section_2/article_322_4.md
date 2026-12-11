@@ -23,6 +23,7 @@ revenus des sociétés immobilières cotées (SIC) ;
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 - Précisions sur les produits de l’activité immobilière Le 1° de l’article
-L214-51 du code monétaire et financier exclut les revenus des SIIC cotées des
-produits de l’activité immobilière.
+IR3 - Précisions sur les produits de l’activité immobilière
+
+Le 1° de l’article L214-51 du code monétaire et financier exclut les revenus
+des SIIC cotées des produits de l’activité immobilière.

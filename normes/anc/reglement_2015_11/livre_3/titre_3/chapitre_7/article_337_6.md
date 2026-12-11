@@ -4,6 +4,8 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 114
 
-PRODUITS DE L’ACTION SOCIALE Les institutions de prévoyance comptabilisent
-leurs opérations dans le compte 75 "produits non techniques". Elles en
-inscrivent le résultat dans une rubrique intitulée "action sociale".
+PRODUITS DE L’ACTION SOCIALE
+
+Les institutions de prévoyance comptabilisent leurs opérations dans le compte
+75 "produits non techniques". Elles en inscrivent le résultat dans une
+rubrique intitulée "action sociale".

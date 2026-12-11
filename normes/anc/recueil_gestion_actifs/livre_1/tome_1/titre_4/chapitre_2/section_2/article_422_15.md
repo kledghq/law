@@ -12,12 +12,14 @@ compte prévu à cet effet.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Comptabilisation des frais de recherche Les frais de recherche sont
-pris en compte dans la détermination des plus et moins-values réalisées car
-ils ne constituent pas des revenus nets. Ils sont certains et par nature
-réalisés et de ce fait ils pourraient être comptabilisés soit dans les plus ou
-moins-values réalisées soit dans les revenus nets. La répartition entre les
-plus et moins-values réalisées et les revenus nets nécessiterait des
-développements trop importants pour les sociétés de gestion au regard de
-l’objectif recherché. Par simplification, il a été convenu de les
-comptabiliser dans les plus ou moins-values réalisées nettes.
+IR 3 - Comptabilisation des frais de recherche
+
+Les frais de recherche sont pris en compte dans la détermination des plus et
+moins-values réalisées car ils ne constituent pas des revenus nets. Ils sont
+certains et par nature réalisés et de ce fait ils pourraient être
+comptabilisés soit dans les plus ou moins-values réalisées soit dans les
+revenus nets. La répartition entre les plus et moins-values réalisées et les
+revenus nets nécessiterait des développements trop importants pour les
+sociétés de gestion au regard de l’objectif recherché. Par simplification, il
+a été convenu de les comptabiliser dans les plus ou moins-values réalisées
+nettes.

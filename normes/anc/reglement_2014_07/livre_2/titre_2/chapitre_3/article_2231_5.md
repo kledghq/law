@@ -15,20 +15,20 @@ Comptabilisation des intérêts sur créances douteuses et créances douteuses
 compromises - note de présentation du règlement CRC 2005-03 modifiant le
 règlement CRC 002-03
 
-1. Option de présentation dans les comptes individuels Les décotes (cf.
-article 2221-5) et dépréciations (cf. article 2231-2) relatives aux créances
-restructurées et aux créances douteuses sont déterminées selon une méthode
-d'actualisation des flux de capital et d'intérêts attendus au taux d’intérêt
-effectif d’origine du contrat. Ce taux diffère généralement du taux
-contractuel. Néanmoins, souvent, en France, l’écart entre ces deux taux n’est
-pas matériel en raison notamment du faible montant des commissions perçues
-lors de la mise en place d’un prêt. La reprise, liée au passage du temps, de
-ces montants actualisés (décote des créances restructurées, dépréciation
-éventuelle des créances restructurées ayant un caractère douteux, dépréciation
-des créances douteuses) est constatée par le biais d’un amortissement de ces
-écarts actuariels sur la durée de vie des créances (cf.
+1. Option de présentation dans les comptes individuels
 
-art 2231-3).
+Les décotes (cf. article 2221-5) et dépréciations (cf. article 2231-2)
+relatives aux créances restructurées et aux créances douteuses sont
+déterminées selon une méthode d'actualisation des flux de capital et
+d'intérêts attendus au taux d’intérêt effectif d’origine du contrat. Ce taux
+diffère généralement du taux contractuel. Néanmoins, souvent, en France,
+l’écart entre ces deux taux n’est pas matériel en raison notamment du faible
+montant des commissions perçues lors de la mise en place d’un prêt. La
+reprise, liée au passage du temps, de ces montants actualisés (décote des
+créances restructurées, dépréciation éventuelle des créances restructurées
+ayant un caractère douteux, dépréciation des créances douteuses) est constatée
+par le biais d’un amortissement de ces écarts actuariels sur la durée de vie
+des créances (cf. art 2231-3).
 
 En normes internationales, cet amortissement des écarts actuariels constitue
 le revenu financier des créances décotées ou dépréciées. Dans cette optique :
@@ -87,18 +87,21 @@ bancaire (cf. infra) ;
 retraitant par ailleurs extra-comptablement, le cas échéant, le résultat
 comptable pour les besoins fiscaux.
 
-2. Présentation dans le compte de résultat Le règlement précise dans l’article
-2231-3 les dispositions liées à la présentation des mouvements liés aux
-décotes des créances restructurées et aux dépréciations des créances
-douteuses, qu'elles soient restructurées ou non.
+2. Présentation dans le compte de résultat
 
-a. Comptes consolidés au format international Les dispositions de la
-recommandation n° 2013-04 du 7 novembre 2013 relative au format des documents
-de synthèse (bilan, compte de résultat, tableau de variation des capitaux
-propres et tableau de flux de trésorerie) des établissements de crédit sous
-référentiel comptable international précise que les intérêts recalculés au
-taux d'intérêt effectif d'origine sur les créances dépréciées, y compris les
-créances restructurées, sont enregistrés en intérêts et produits assimilés.
+Le règlement précise dans l’article 2231-3 les dispositions liées à la
+présentation des mouvements liés aux décotes des créances restructurées et aux
+dépréciations des créances douteuses, qu'elles soient restructurées ou non.
+
+a. Comptes consolidés au format international
+
+Les dispositions de la recommandation n° 2013-04 du 7 novembre 2013 relative
+au format des documents de synthèse (bilan, compte de résultat, tableau de
+variation des capitaux propres et tableau de flux de trésorerie) des
+établissements de crédit sous référentiel comptable international précise que
+les intérêts recalculés au taux d'intérêt effectif d'origine sur les créances
+dépréciées, y compris les créances restructurées, sont enregistrés en intérêts
+et produits assimilés.
 
 Dans un souci de convergence vers les normes comptables internationales, la
 présentation des comptes consolidés français devra être identique à celles des
@@ -116,13 +119,15 @@ bancaire en « Intérêts et produits assimilés »;
 douteuses du fait du passage du temps sont également enregistrés dans le
 produit net bancaire en « Intérêts et produits assimilés ».
 
-b. Comptes individuels Afin de ne pas ignorer les dispositions fiscales, en
-particulier celles relatives à l'enregistrement des intérêts, au mode de
-constatation des coûts et commissions liés aux opérations bancaires et au
-calcul du prorata de TVA, tout en encourageant la convergence vers les normes
-IFRS, il est proposé dans le règlement une option pour la présentation de
-l'amortissement de la décote et de la reprise de la dépréciation liés au
-passage du temps dans les comptes individuels.
+b. Comptes individuels
+
+Afin de ne pas ignorer les dispositions fiscales, en particulier celles
+relatives à l'enregistrement des intérêts, au mode de constatation des coûts
+et commissions liés aux opérations bancaires et au calcul du prorata de TVA,
+tout en encourageant la convergence vers les normes IFRS, il est proposé dans
+le règlement une option pour la présentation de l'amortissement de la décote
+et de la reprise de la dépréciation liés au passage du temps dans les comptes
+individuels.
 
 Ceux-ci peuvent être présentés :
 
@@ -151,23 +156,72 @@ c. Synthèse
 
 **Nature de la créance Nature de la dépréciation Classification de la dotation Classification de la reprise de la dépréciation et de l'amortissement des décotes liées au passage du temps Comptes individuels Comptes consolidés français & IFRS Comptes individuels Comptes consolidés français & IFRS**
 
-Créances restructurées saines Décote Coût du risque Coût du risque PNB PNB
-Créances restructurées douteuses Décote Coût du risque Coût du risque Coût du
-risque ou PNB PNB Dépréciation additionnelle éventuelle Coût du risque Coût du
-risque Coût du risque ou PNB PNB Créances douteuses Dépréciation Coût du
-risque Coût du risque Coût du risque ou PNB PNB
+Créances restructurées saines
 
-d. Exemple indicatif chiffré Conditions initiales Prêt mis en place le 1er
-janvier N Nominal de 1000 Remboursable dans 4 ans le 31/12/N+3 Intérêts
-payables le 31 décembre de chaque année au taux de 10 % (1000*10 % = 100)
-Situation le 31 décembre N Les intérêts de 100 sont impayés le 31/12/N
+Décote
+
+Coût du risque
+
+Coût du risque
+
+PNB PNB
+
+Créances restructurées douteuses
+
+Décote
+
+Coût du risque
+
+Coût du risque
+
+Coût du risque ou PNB PNB
+
+Dépréciation additionnelle éventuelle
+
+Coût du risque
+
+Coût du risque
+
+Coût du risque ou PNB PNB
+
+Créances douteuses
+
+Dépréciation
+
+Coût du risque
+
+Coût du risque
+
+Coût du risque ou PNB PNB
+
+d. Exemple indicatif chiffré
+
+Conditions initiales
+
+Prêt mis en place le 1er janvier N
+
+Nominal de 1000
+
+Remboursable dans 4 ans le 31/12/N+3
+
+Intérêts payables le 31 décembre de chaque année au taux de 10 % (1000*10 % =
+100)
+
+Situation le 31 décembre N
+
+Les intérêts de 100 sont impayés le 31/12/N
+
 Perspectives de recouvrement (sans changement par la suite) :
 
 50 % du capital à l'échéance, soit 500 le 31/12/N+3 les intérêts ne sont pas
-recouvrés Calcul de la dépréciation sur base actuarielle Le 31/12/N, le coût
-amorti correspond au flux recouvrables estimés actualisés au taux d'intérêt
-effectif d'origine, soit 500 actualisés à 10 % sur 3 ans : 500/(1+10%)3 = 376
-La dépréciation de la créance douteuse s'élève donc à 1.100-376 = 724.
+recouvrés
+
+Calcul de la dépréciation sur base actuarielle
+
+Le 31/12/N, le coût amorti correspond au flux recouvrables estimés actualisés
+au taux d'intérêt effectif d'origine, soit 500 actualisés à 10 % sur 3 ans :
+500/(1+10%)3 = 376 La dépréciation de la créance douteuse s'élève donc à
+1.100-376 = 724.
 
 Cette dépréciation sera reprise en N+1, N+2, N+3. Cet effet lié au passage du
 temps correspond au coût amorti auquel on applique le taux effectif d'origine.
@@ -179,16 +233,33 @@ L'incidence sur le résultat au titre du risque de crédit s'élève à – 600 
 L'incidence totale sur le résultat s'élève à – 500 : intérêts impayés
 enregistrés en produits d'intérêt (+ 100) - coût du risque (– 600).
 
-31/12/N 31/12/N+1 31/12/N+3 31/12/N+4 Total Capital amorti Capital amorti *
-taux d'intérêt effectif 1.000 100 1.100 376
+31/12/N
+
+31/12/N+1
+
+31/12/N+3 31/12/N+4 Total Capital amorti
+
+Capital amorti * taux d'intérêt effectif
+
+1.000
+
+100
+
+1.100
+
+376
 
 37 (376*10%)
 
-413 413
+413
+
+413
 
 42 (413*10%)
 
-455 455
+455
+
+455
 
 45 (455*10%)
 
@@ -198,19 +269,21 @@ taux d'intérêt effectif 1.000 100 1.100 376
 
 (ii) Dépréciation des intérêts en produit net bancaire
 
-- 100 - 100
+|  | - 100 |  |  |  | - 100 |
+|---|---|---|---|---|---|
+| (iii) Coût du |  |  |  |  |  |
+| risque |  |  |  |  |  |
+|  | - 624 (1.000-376) |  |  |  | - 624 |
+| (iv) Reprise de la |  |  |  |  |  |
+| dépréciation* |  |  |  |  |  |
+|  |  | + 37 | + 42 | + 45 | + 124 |
+| (i)+(iv) Incidence |  |  |  |  |  |
+| sur le résultat |  |  |  |  |  |
+|  | - 624 | + 37 | + 42 | + 45 | - 500 |
 
-(iii) Coût du risque
-
-- 624 (1.000-376) - 624
-
-(iv) Reprise de la dépréciation* + 37 + 42 + 45 + 124 (i)+(iv) Incidence sur
-le résultat
-
-- 624 + 37 + 42 + 45 - 500 * Dans les comptes consolidés français établis
-selon les normes comptables internationales, présentation en produit net
-bancaire. Dans les comptes individuels, présentation en coût du risque ou sur
-option en PNB.
+* Dans les comptes consolidés français établis selon les normes comptables
+internationales, présentation en produit net bancaire. Dans les comptes
+individuels, présentation en coût du risque ou sur option en PNB.
 
 1 La législation fiscale actuelle ne reconnaît pas le calcul des dépréciations
 sur base actuarielle, ni la prise en compte de revenus financiers calculés en

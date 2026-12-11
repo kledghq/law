@@ -9,6 +9,4 @@ Pour le calcul de la provision mathématique des rentes mentionné à l’articl
 décembre le plus voisin.
 
 22 Il est tenu compte du fractionnement des rentes et de la non-coïncidence de
-leur entrée en jouissance
-
-avec la date de l'inventaire.
+leur entrée en jouissance avec la date de l'inventaire.

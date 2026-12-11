@@ -28,6 +28,7 @@ portefeuille de titres d'investissement.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Titres d’investissement - Bulletin n°12 de la Commission Bancaire (d’avril 95)
+
 Le secrétariat général de la Commission bancaire a été interrogé à plusieurs
 reprises par des établissements de crédit sur les dispositions applicables aux
 reclassements de portefeuilles en titres d'investissement et aux conditions de
@@ -73,10 +74,12 @@ nature à justifier sa capacité à conserver les titres durablement.
 
 Précisions concernant les conditions d’échéances fixées, et des capacités de
 détention jusqu’à échéances - Instruction 94-07 de la Commission bancaire de
-mars 1994 Conformément à l’article 2341-1 susvisé, les titres à revenu fixe
-non assortis d’une échéance contractuelle, tels que les titres subordonnés à
-durée indéterminée non synthétiques ou les titres perpétuels, ne peuvent pas
-être enregistrés parmi les titres d’investissement.
+mars 1994
+
+Conformément à l’article 2341-1 susvisé, les titres à revenu fixe non assortis
+d’une échéance contractuelle, tels que les titres subordonnés à durée
+indéterminée non synthétiques ou les titres perpétuels, ne peuvent pas être
+enregistrés parmi les titres d’investissement.
 
 Pour justifier de l’existence de ressources globalement adossées en durée et
 affectées au financement des titres d’investissement, les établissements
@@ -111,11 +114,12 @@ marché de l’instrument utilisé, l’expérience de l’établissement en la 
 ainsi que sa situation financière.
 
 Précisions sur les OCA ne pouvant pas être intégrées dans les titres
-d’investissement - Bulletin n°13 de la Commission Bancaire de novembre 1995 La
-condition d’intention retenue pour le portefeuille d’investissement correspond
-à une détention de ces titres « de façon durable, en principe jusqu’à
-l’échéance », ce qui autorise les établissements à ne pas provisionner les
-moins-values latentes.
+d’investissement - Bulletin n°13 de la Commission Bancaire de novembre 1995
+
+La condition d’intention retenue pour le portefeuille d’investissement
+correspond à une détention de ces titres « de façon durable, en principe
+jusqu’à l’échéance », ce qui autorise les établissements à ne pas provisionner
+les moins-values latentes.
 
 Ce traitement spécifique se justifie par le fait que la valeur de
 remboursement des titres est certaine et qu’il n’y a pas lieu de prendre en
@@ -142,6 +146,7 @@ préciser la notion de prix de remboursement fixe.
 
 Précisions sur les OATi pouvant être intégrées dans les titres
 d’investissement - Bulletin de la Commission bancaire n° 19 de novembre 1998
+
 Le Trésor public a procédé à l'émission d'un nouveau type d'obligations
 assimilables du Trésor : les obligations assimilables du Trésor indexées sur
 l'inflation (OATi). Ces titres, dont les principales caractéristiques sont

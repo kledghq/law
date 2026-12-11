@@ -64,9 +64,11 @@ d’assurance construction
 
 _Recueil des normes comptables, Assurance-Recueil-2025.pdf._
 
-IR4 - Exemple Le mode de détermination du taux d’actualisation conduit à ce
-que le taux plafond appartienne à l’intervalle suivant ]− 100%; 𝑚𝑚𝑚𝑚𝑚𝑚 (0%;
-10𝑏𝑏𝑏𝑏𝑏𝑏 + 𝑚𝑚𝑚𝑚𝑦𝑦24𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚(𝑇𝑇𝑇𝑇𝑇𝑇))].
+IR4 - Exemple
+
+Le mode de détermination du taux d’actualisation conduit à ce que le taux
+plafond appartienne à l’intervalle suivant ]− 100%; 𝑚𝑚𝑚𝑚𝑚𝑚 (0%; 10𝑏𝑏𝑏𝑏𝑏𝑏 +
+𝑚𝑚𝑚𝑚𝑦𝑦24𝑚𝑚𝑚𝑚𝑚𝑚𝑚𝑚(𝑇𝑇𝑇𝑇𝑇𝑇))].
 
 Ainsi, si la moyenne glissante sur 24 mois du TME est de -0,30%, l’entreprise
 d’assurance peut choisir un taux inférieur à 0%, par exemple -0,10%.

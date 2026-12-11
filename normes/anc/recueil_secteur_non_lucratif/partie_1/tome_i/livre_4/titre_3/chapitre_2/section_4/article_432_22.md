@@ -8,13 +8,43 @@ Le tableau de variation des fonds propres figurant à l’article 431-5 du
 présent titre est remplacé par le tableau de variation des fonds propres
 suivant :
 
-VARIATION DES FONDS PROPRES A L'OUVERTURE DE L'EXERCICE AFFECTATION DU
-RESULTAT AUGMENTATION DIMINUTION OU CONSOMMATION A LA CLOTURE DE L’EXERCICE
-MONTANT MONTANT DONT GENEROSITE DU PUBLIC MONTANT DONT GENEROSITE DU PUBLIC
-MONTANT DONT GENEROSITE DU PUBLIC MONTANT Fonds propres sans droit de reprise
-Fonds propres avec droit de reprise Ecarts de réévaluation Réserves Report à
-nouveau Excédent ou déficit de l'exercice Dotations consomptibles Subventions
-d'investissement Provisions réglementées TOTAL Si l’entité est en capacité ou
-prend la décision d’identifier dans ses fonds propres la quote-part des fonds
-propres issus de la générosité du public, cette quote-part à l’ouverture et à
-la clôture de l’exercice est ventilée dans le tableau ci-dessus.
+VARIATION DES FONDS PROPRES
+
+A L'OUVERTURE
+
+DE L'EXERCICE
+
+AFFECTATION DU RESULTAT AUGMENTATION DIMINUTION OU CONSOMMATION A LA CLOTURE
+DE L’EXERCICE
+
+MONTANT
+
+MONTANT
+
+DONT GENEROSITE DU PUBLIC MONTANT DONT GENEROSITE DU PUBLIC MONTANT DONT
+GENEROSITE DU PUBLIC MONTANT
+
+Fonds propres sans droit de reprise
+
+Fonds propres avec droit de reprise
+
+Ecarts de réévaluation
+
+Réserves
+
+Report à nouveau
+
+Excédent ou déficit de l'exercice
+
+Dotations consomptibles
+
+Subventions d'investissement
+
+Provisions réglementées
+
+TOTAL
+
+Si l’entité est en capacité ou prend la décision d’identifier dans ses fonds
+propres la quote-part des fonds propres issus de la générosité du public,
+cette quote-part à l’ouverture et à la clôture de l’exercice est ventilée dans
+le tableau ci-dessus.

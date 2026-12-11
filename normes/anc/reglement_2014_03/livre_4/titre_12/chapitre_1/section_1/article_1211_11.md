@@ -4,7 +4,9 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
 
-11 : Report à nouveau Le compte 11 « Report à nouveau » peut être subdivisé
-afin de distinguer le report à nouveau bénéficiaire au compte 110 « Report à
-nouveau - solde créditeur » et le report à nouveau déficitaire au compte 119 «
-Report à nouveau - solde débiteur ».
+11 : Report à nouveau
+
+Le compte 11 « Report à nouveau » peut être subdivisé afin de distinguer le
+report à nouveau bénéficiaire au compte 110 « Report à nouveau - solde
+créditeur » et le report à nouveau déficitaire au compte 119 « Report à
+nouveau - solde débiteur ».

@@ -27,8 +27,13 @@ Pour renseigner les informations exigées au présent article, l’entité utili
 le tableau suivant.
 
 Informations au titre des opérations réalisées avec des parties liées
-Désignation de la partie liée Nature de la relation avec la partie liée
+
+Désignation de la partie liée
+
+Nature de la relation avec la partie liée
+
 Montant des transactions réalisées avec la partie liée au cours de l’exercice
+
 Autres informations
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)

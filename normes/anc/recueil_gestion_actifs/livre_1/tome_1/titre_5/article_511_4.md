@@ -4,15 +4,19 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 68
 
-Appel progressif du capital La totalité du capital souscrit est enregistrée
-dans le compte de capital. La partie non appelée du capital est enregistrée au
-débit du compte 1019.
+Appel progressif du capital
 
-Répartitions d’actifs Les répartitions d’actifs sont enregistrées au débit du
-compte 109.
+La totalité du capital souscrit est enregistrée dans le compte de capital. La
+partie non appelée du capital est enregistrée au débit du compte 1019.
 
-Boni de liquidation S’il existe un intéressement au boni de liquidation,
-celui-ci est enregistré dans les comptes suivants :
+Répartitions d’actifs
+
+Les répartitions d’actifs sont enregistrées au débit du compte 109.
+
+Boni de liquidation
+
+S’il existe un intéressement au boni de liquidation, celui-ci est enregistré
+dans les comptes suivants :
 
 104 - « Provision pour boni de liquidation (pour la totalité de la provision)
 en contrepartie des comptes » ;
@@ -22,9 +26,11 @@ en contrepartie des comptes » ;
 487 - « Boni de liquidation à régulariser (boni acquis in fine) ».
 
 Dispositions particulières de détermination du capital des FCPE et SICAV AS :
-souscriptions et rachats Les émissions peuvent être détaillées par nature de
-souscription (notamment participation ou compléments de participation2, plan
-d’épargne, transferts, …) dans des sous-comptes du compte 1021 « Emissions ».
+souscriptions et rachats
+
+Les émissions peuvent être détaillées par nature de souscription (notamment
+participation ou compléments de participation2, plan d’épargne, transferts, …)
+dans des sous-comptes du compte 1021 « Emissions ».
 
 De même, les rachats peuvent être détaillés par nature de rachat (notamment
 rachat par le salarié, transferts,…) dans des sous-comptes du compte 1022 «
@@ -34,10 +40,12 @@ Les commissions de souscription sont soit à la charge des salariés, soit à la
 charge des entreprises. Elles sont comptabilisées dans des sous-comptes du
 compte 1031 « Commissions de souscription », de façon distincte.
 
-Clôture des comptes Les comptes 12 « Résultat de l’exercice » enregistrent
-pour solde en attente d’affectation le revenu net de l’exercice (compte 120),
-les plus ou moins-values réalisées nettes (compte 121) et les plus ou
-moins-values latentes nettes (compte 122).
+Clôture des comptes
+
+Les comptes 12 « Résultat de l’exercice » enregistrent pour solde en attente
+d’affectation le revenu net de l’exercice (compte 120), les plus ou
+moins-values réalisées nettes (compte 121) et les plus ou moins-values
+latentes nettes (compte 122).
 
 Les sommes mises en distribution sont soldées par un compte financier.
 

@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 153
 
-10 : Capital et réserves Selon la forme juridique sous laquelle s'exerce
-l'activité de l'entité, les apports et les bénéfices accumulés sont
-enregistrés dans les conditions suivantes :
+10 : Capital et réserves
+
+Selon la forme juridique sous laquelle s'exerce l'activité de l'entité, les
+apports et les bénéfices accumulés sont enregistrés dans les conditions
+suivantes :
 
 I - Comptes à l'usage de l'exploitant individuel.
 

@@ -10,6 +10,16 @@ portefeuille en les distinguant par ligne, de manière à représenter a minima
 80% des montants investis en OPC et faire apparaître les expositions
 indirectes pour les OPC de multigestion.
 
-Code ISIN Dénomination du Fonds Société de gestion Orientation des placements
-/ style de gestion Pays de domiciliation du fonds Devise de la part d’OPC
-Montant de l’exposition TOTAL
+Code ISIN Dénomination du Fonds
+
+Société de gestion
+
+Orientation des placements / style de gestion
+
+Pays de domiciliation du fonds
+
+Devise de la part d’OPC
+
+Montant de l’exposition
+
+TOTAL

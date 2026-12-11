@@ -14,10 +14,8 @@ Les mutuelles et unions relevant du code de la mutualité mentionnent le
 système de garantie auquel elles adhèrent.
 
 136 Les mutuelles et unions relevant du code de la mutualité indiquent les
-sûretés réelles consenties sur
-
-des dettes ainsi que les engagements reçus et donnés en matière de subvention
-ou de dons et legs.
+sûretés réelles consenties sur des dettes ainsi que les engagements reçus et
+donnés en matière de subvention ou de dons et legs.
 
 Les institutions de prévoyance et unions relevant du code de la sécurité
 sociale détaillent le montant et la nature de leurs engagements donnés au

@@ -8,6 +8,8 @@ Les mutuelles et unions relevant du code de la mutualité rapprochent le
 premier modèle d’état récapitulatif des placements avec le bilan sur la base
 du tableau de concordance suivant :
 
-Total des placements au bilan xxx A déduire amortissement de différences sur
-le prix de remboursement xxx A ajouter : autres écarts (à détailler) xxx Total
-état détaillé des placements xxx
+| Total des placements au bilan | xxx |
+|---|---|
+| A déduire amortissement de différences sur le prix de remboursement | xxx |
+| A ajouter : autres écarts (à détailler) | xxx |
+| Total état détaillé des placements | xxx |

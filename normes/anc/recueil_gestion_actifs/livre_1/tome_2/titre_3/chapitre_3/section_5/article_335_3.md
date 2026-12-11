@@ -7,7 +7,16 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 Les variations des provisions pour risques et charges ainsi que les positions
 de début et fin d’exercice sont mentionnées de la manière suivante :
 
-Détail des provisions pour risques et charges Situation Exercice N-1 Dotations
-de l’exercice Reprises de l’exercice Situation Exercice N ...
+Détail des provisions pour risques et charges
+
+Situation
+
+Exercice N-1
+
+Dotations de l’exercice
+
+Reprises de l’exercice
+
+Situation Exercice N ...
 
 Total

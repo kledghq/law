@@ -11,13 +11,15 @@ mobilières (OPCVM), et les fonds d’investissement alternatifs (FIA) à capita
 variable.
 
 Ils sont dénommés ci-après « OPC à capital variable » ou « véhicules » dans le
-présent règlement.
+présent règlement. o
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 2 - Champ d’application Le présent règlement s’applique à tous les OPCVM.
+IR 2 - Champ d’application
+
+Le présent règlement s’applique à tous les OPCVM.
 
 Les FIA à capital variable sont ceux dont les actions ou parts sont émises et
 rachetées par le FIA à la demande des souscripteurs ou des actionnaires. Les
@@ -27,8 +29,9 @@ L.214-24-29 et L.214-24-34 du code monétaire et financier. Sont assimilés à
 des FIA à capital variable les FIA dont les statuts ou le règlement peuvent
 prévoir des rachats dans les conditions de l’article L.214-24-34.
 
-IR3 - Forme juridique des OPC en valeurs mobilières Les OPCVM se présentent
-sous deux formes juridiques :
+IR3 - Forme juridique des OPC en valeurs mobilières
+
+Les OPCVM se présentent sous deux formes juridiques :
 
 • soit sous forme de sociétés d'investissement à capital variable dites "
 SICAV ", définies à l’article L.214-7 du code monétaire et financier,
@@ -36,10 +39,12 @@ SICAV ", définies à l’article L.214-7 du code monétaire et financier,
 • soit sous forme de fonds communs de placement, dits FCP, définis à l’article
 L.214-8 du même code.
 
-IR3 - Forme juridique des FIA à capital variable Les FIA à capital variable
-qui relèvent du présent règlement comptable, définis à l’article L.214-24 du
-code monétaire et financier, peuvent prendre la forme soit de société, soit de
-fonds et comprennent différents types de FIA :
+IR3 - Forme juridique des FIA à capital variable
+
+Les FIA à capital variable qui relèvent du présent règlement comptable,
+définis à l’article L.214-24 du code monétaire et financier, peuvent prendre
+la forme soit de société, soit de fonds et comprennent différents types de FIA
+:
 
 • les fonds d’investissement à vocation générale définis à l’article
 L.214-24-24 du code monétaire et financier, les fonds professionnels à
@@ -70,20 +75,22 @@ investir dans des biens autres que des instruments financiers ;
 
 o les fonds communs d’intervention sur les marchés à terme (FCIMT, définis à
 l’article L.214-42 du code monétaire et financier dans sa version antérieure à
-l’ordonnance n°2011-915 du 1er août 2011) ;
+l’ordonnance n°2011-915 du 1er août 2011) ; les organismes de financement
+spécialisés (OFS, définis à l’article L.214-168 du code monétaire et
+financier).
 
-o les organismes de financement spécialisés (OFS, définis à l’article
-L.214-168 du code monétaire et financier).
+IR 3 - Formes particulières d’OPCVM et FIA à capital variable
 
-IR 3 - Formes particulières d’OPCVM et FIA à capital variable Les OPCVM et FIA
-à capital variable peuvent être à compartiments, comme prévu respectivement
-aux articles 214-5 et 214-6 du code monétaire et financier ou encore relever
-de la catégorie des OPC monétaires définis par le règlement européen
-2017/1131.
+Les OPCVM et FIA à capital variable peuvent être à compartiments, comme prévu
+respectivement aux articles 214-5 et 214-6 du code monétaire et financier ou
+encore relever de la catégorie des OPC monétaires définis par le règlement
+européen 2017/1131.
 
-IR 3 - Organismes de titrisation et OPCI Les organismes de titrisation et les
-SCPI, qui ne sont pas des OPC à capital variable, ne rentrent donc pas dans le
-champ d’application du présent règlement :
+IR 3 - Organismes de titrisation et OPCI
+
+Les organismes de titrisation et les SCPI, qui ne sont pas des OPC à capital
+variable, ne rentrent donc pas dans le champ d’application du présent
+règlement :
 
 • les organismes de titrisation (OT) relèvent du règlement ANC n° 2016-02 ;
 

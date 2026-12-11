@@ -7,6 +7,9 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 Les produits et les charges de l’exercice sont classés au compte de résultat
 de manière à faire apparaître les différents niveaux de résultat de la SCPI :
 
-+ Résultat de l’activité immobilière + Résultat d’exploitation autre que
-résultat de l’activité immobilière + Résultat financier + Résultat
-exceptionnel = Résultat de l’exercice
+| + | Résultat de l’activité immobilière |
+|---|---|
+| + | Résultat d’exploitation autre que résultat de l’activité immobilière |
+| + | Résultat financier |
+| + | Résultat exceptionnel |
+| = | Résultat de l’exercice |

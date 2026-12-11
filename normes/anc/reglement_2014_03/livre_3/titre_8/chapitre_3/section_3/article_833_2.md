@@ -10,5 +10,12 @@ d’impôts.
 Pour renseigner les informations exigées au présent article, l’entité utilise
 le tableau suivant.
 
-Crédits d’impôts Montant Crédit d’impôt recherche Autres crédits d’impôts (à
-préciser) Total
+Crédits d’impôts
+
+Montant
+
+Crédit d’impôt recherche
+
+Autres crédits d’impôts (à préciser)
+
+Total

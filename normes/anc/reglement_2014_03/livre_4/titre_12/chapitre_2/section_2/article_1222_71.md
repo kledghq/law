@@ -4,13 +4,15 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 180
 
-71 : Production stockée (ou déstockage) Les subdivisions 7133 « Variation des
-en-cours de production de biens », 7134 « Variation des en-cours de production
-de services » et 7135 « Variation des stocks de produits » du compte 713 «
-Variation des stocks des en-cours de production et de produits » représentent
-la différence existant entre la valeur de la production stockée à la clôture
-de l'exercice et la valeur de la production stockée à la clôture de l'exercice
-précédent, compte non tenu des dépréciations.
+71 : Production stockée (ou déstockage)
+
+Les subdivisions 7133 « Variation des en-cours de production de biens », 7134
+« Variation des en-cours de production de services » et 7135 « Variation des
+stocks de produits » du compte 713 « Variation des stocks des en-cours de
+production et de produits » représentent la différence existant entre la
+valeur de la production stockée à la clôture de l'exercice et la valeur de la
+production stockée à la clôture de l'exercice précédent, compte non tenu des
+dépréciations.
 
 Ces comptes de variation de stocks sont débités, pour les éléments qui les
 concernent, de la valeur de la production stockée initiale et crédités de la

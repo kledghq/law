@@ -12,12 +12,10 @@ caractérisée par la prise en compte d'hypothèses, le changement est appliqué
 de manière prospective.
 
 L'impact du changement déterminé à l'ouverture, après effet d'impôt, est
-imputé en « report à nouveau»
-
-dès l'ouverture de l'exercice sauf si, en raison de l'application de règles
-fiscales, l'entité est amenée à le comptabiliser dans le résultat de
-l’exercice. Dans ce dernier cas, l’impact net d’impôt est comptabilisé en
-dehors du résultat courant tel que défini à l’article 821-2.
+imputé en « report à nouveau» dès l'ouverture de l'exercice sauf si, en raison
+de l'application de règles fiscales, l'entité est amenée à le comptabiliser
+dans le résultat de l’exercice. Dans ce dernier cas, l’impact net d’impôt est
+comptabilisé en dehors du résultat courant tel que défini à l’article 821-2.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

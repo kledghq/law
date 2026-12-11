@@ -47,14 +47,17 @@ article in force, from the ANC's consolidated versions:
 
 Each article file gives the ANC file and page it comes from. The ANC's
 commentary (doctrine, not binding: blue in its collections) follows the
-article under its own heading, "Commentaires de l'ANC". Tables are text
-extracted from the PDF: their layout is lost, see the page cited. The 2026
+article under its own heading, "Commentaires de l'ANC". Tables become
+Markdown tables, rebuilt from the position of each cell on the page; a table
+whose headers span several lines (some models of financial statements) is
+best read on the page cited. The 2026
 regulations are not yet folded into the consolidated texts; each README
 lists those that amend it.
 
 `scripts/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
 `python3 -I scripts/normes.py sync` writes `normes/`; `normes.py check`
-fails when it differs. An article of `normes/` turns into Catala the same way
+fails when it differs, or when the words of an article are not those of its
+lines in the PDF, in the same order. An article of `normes/` turns into Catala the same way
 as one of `codes/`.
 
 ## Layout

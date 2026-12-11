@@ -55,26 +55,27 @@ application des règles GloBE
 - Eléments de contexte
 
 • Règles globales de lutte contre l’érosion de la base d’imposition (dites
-règles GloBE pour Global antiBase Erosion) de l’OCDE Les règles globales de
-lutte contre l’érosion de la base d’imposition (dites règles GloBE pour Global
-antiBase Erosion) ont été élaborées par l’Organisation de coopération et de
-développement économiques (OCDE) dans le but de mettre en place un niveau
-minimum d’imposition mondial.
+règles GloBE pour Global antiBase Erosion) de l’OCDE
+
+Les règles globales de lutte contre l’érosion de la base d’imposition (dites
+règles GloBE pour Global antiBase Erosion) ont été élaborées par
+l’Organisation de coopération et de développement économiques (OCDE) dans le
+but de mettre en place un niveau minimum d’imposition mondial.
 
 Cet objectif politique a été traduit dans le rapport de l’OCDE sur « Les défis
 fiscaux soulevés par la numérisation de l’économie – modèle de règles globales
-anti-érosion de la base d’imposition (Pilier Deux) »
-
-approuvé le 14 décembre 2021 par le cadre inclusif de l’OCDE/G20 sur le BEPS
-(Base Erosion and Profit Shifting, BEPS), que les États membres se sont
-engagés à respecter.
+anti-érosion de la base d’imposition (Pilier Deux) » approuvé le 14 décembre
+2021 par le cadre inclusif de l’OCDE/G20 sur le BEPS (Base Erosion and Profit
+Shifting, BEPS), que les États membres se sont engagés à respecter.
 
 • Adoption dans l’Union européenne des règles GloBE par la directive 2022/2523
-du Conseil et date d’application La directive 2022/2523 du Conseil du 15
-décembre 2022 visant à assurer un niveau minimum d’imposition mondial pour les
-groupes d’entreprises multinationales et les groupes nationaux de grande
-envergure dans l’Union a pour objectif d’intégrer le dispositif GloBE dans le
-droit de l’Union européenne.
+du Conseil et date d’application
+
+La directive 2022/2523 du Conseil du 15 décembre 2022 visant à assurer un
+niveau minimum d’imposition mondial pour les groupes d’entreprises
+multinationales et les groupes nationaux de grande envergure dans l’Union a
+pour objectif d’intégrer le dispositif GloBE dans le droit de l’Union
+européenne.
 
 La date limite de transposition par les États membres de cette directive
 2022/2523 est le 31 décembre 2023 au plus tard.
@@ -119,9 +120,10 @@ règles GloBE, sous réserve que ladite juridiction n’octroie aucun avantage e
 lien avec ces règles.
 
 (IR3) Exception de comptabilisation d’actifs et de passifs différés au titre
-des règles GloBE - Modalités d’application L’application du dispositif GloBE
-ne donne pas lieu à la comptabilisation d’actifs ou de passifs différés même
-après la transposition de la directive.
+des règles GloBE - Modalités d’application
+
+L’application du dispositif GloBE ne donne pas lieu à la comptabilisation
+d’actifs ou de passifs différés même après la transposition de la directive.
 
 Des informations dans l’annexe aux comptes sont requises concernant les règles
 GloBE (Cf article 282-27 »

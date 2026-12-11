@@ -4,12 +4,14 @@ _Livre III : Contrôle et publicité des comptes annuels ; Titre 1 : Publication
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 229
 
-d'entreprises d'investissement étrangères La succursale d'une entreprise
-d'investissement ayant son siège social dans un autre État membre de l'Union
-européenne ou partie à l'accord sur l'Espace économique européen publie
-uniquement les documents établis par cette entreprise d'investissement :
-comptes individuels, et, le cas échéant, consolidés, annuels, rapport établi
-par la personne chargée du contrôle de ces comptes.
+d'entreprises d'investissement étrangères
+
+La succursale d'une entreprise d'investissement ayant son siège social dans un
+autre État membre de l'Union européenne ou partie à l'accord sur l'Espace
+économique européen publie uniquement les documents établis par cette
+entreprise d'investissement : comptes individuels, et, le cas échéant,
+consolidés, annuels, rapport établi par la personne chargée du contrôle de ces
+comptes.
 
 La publication visée à l'alinéa précédent précise de plus les modalités
 suivant lesquelles le rapport de gestion de l'entreprise d'investissement et,

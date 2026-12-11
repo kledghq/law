@@ -4,14 +4,15 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 181
 
-78 : Reprises sur amortissements, dépréciations et provisions Les comptes 781
-« Reprises sur amortissements, dépréciations et provisions (à inscrire dans
-les produits d’exploitation) », compte 786 « Reprises sur dépréciations et
-provisions (à inscrire dans les produits financiers) » ou 787 « Reprises sur
-dépréciations et provisions (à inscrire dans les produits exceptionnels) »
-sont crédités du montant respectif des reprises sur amortissements,
-dépréciations et provisions par le débit des subdivisions des comptes
-d'amortissements, de dépréciations et des provisions concernés.
+78 : Reprises sur amortissements, dépréciations et provisions
+
+Les comptes 781 « Reprises sur amortissements, dépréciations et provisions (à
+inscrire dans les produits d’exploitation) », compte 786 « Reprises sur
+dépréciations et provisions (à inscrire dans les produits financiers) » ou 787
+« Reprises sur dépréciations et provisions (à inscrire dans les produits
+exceptionnels) » sont crédités du montant respectif des reprises sur
+amortissements, dépréciations et provisions par le débit des subdivisions des
+comptes d'amortissements, de dépréciations et des provisions concernés.
 
 Les amortissements dérogatoires sont réintégrés dans le résultat, en fonction
 de la durée de vie des immobilisations concernées, par le crédit du compte

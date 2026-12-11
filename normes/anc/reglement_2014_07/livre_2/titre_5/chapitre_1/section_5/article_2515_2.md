@@ -22,8 +22,9 @@ _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 **Précisions sur les notions de marché organisé - Instruction 94-04 modifiée,**
 
 relative à la comptabilisation des opérations sur instruments financiers à
-terme de taux d’intérêt Pour l’application des règles fixées à l’article
-2512-2 ci-avant, relatives à la définition des marchés de gré à gré assimilés
-à des marchés organisés, la liquidité s’apprécie en fonction des conditions de
-fonctionnement de ces marchés de gré à gré sur une durée au moins égale à
-celle d’un exercice.
+terme de taux d’intérêt
+
+Pour l’application des règles fixées à l’article 2512-2 ci-avant, relatives à
+la définition des marchés de gré à gré assimilés à des marchés organisés, la
+liquidité s’apprécie en fonction des conditions de fonctionnement de ces
+marchés de gré à gré sur une durée au moins égale à celle d’un exercice.

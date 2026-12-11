@@ -45,9 +45,15 @@ L’entité peut par exemple les comptabiliser dans les sous-comptes suivants :
 - sous le compte « 205 - Concessions et droits similaires, brevets, licences,
 marques, procédés, solutions informatiques, droits et valeurs similaires »
 
-2051 - Concessions 2052 - Brevets, licences, marques, procédés 2053 -
-Solutions informatiques 2056 - Droits d'auteur et de reproduction 2058 -
-Autres droits et valeurs similaires »
+2051 - Concessions
+
+2052 - Brevets, licences, marques, procédés
+
+2053 - Solutions informatiques
+
+2056 - Droits d'auteur et de reproduction
+
+2058 - Autres droits et valeurs similaires »
 
 - s’agissant de amortissements des immobilisations incorporelles concernées,
 l’article 1121-1indique pour le compte « 2805 - Concessions et droits
@@ -57,13 +63,25 @@ similaires » lamême ventilation que celle du compte 205 ;
 - sous le compte « 651 - Redevances pour concessions, brevets, licences,
 marques, procédés, solutions informatiques, droits et valeurs similaires » :
 
-6511 - Redevances pour concessions 6512 - Redevances pour brevets, licences,
-marques, procédés 6513 - Redevances pour solutions informatiques 6516 - Droits
-d'auteur et de reproduction 6518 - Autres droits et valeurs similaire »
+6511 - Redevances pour concessions
+
+6512 - Redevances pour brevets, licences, marques, procédés
+
+6513 - Redevances pour solutions informatiques
+
+6516 - Droits d'auteur et de reproduction
+
+6518 - Autres droits et valeurs similaire »
 
 - sous le compte « 751 - Redevances pour concessions, brevets, licences,
 marques, procédés, solutions informatiques, droits et valeurs similaires » :
 
-7511 - Redevances pour concessions 7512 - Redevances pour brevets, licences,
-marques, procédés 7513 - Redevances pour solutions informatiques 7516 - Droits
-d'auteur et de reproduction 7518 - Autres droits et valeurs similaires »
+7511 - Redevances pour concessions
+
+7512 - Redevances pour brevets, licences, marques, procédés
+
+7513 - Redevances pour solutions informatiques
+
+7516 - Droits d'auteur et de reproduction
+
+7518 - Autres droits et valeurs similaires »

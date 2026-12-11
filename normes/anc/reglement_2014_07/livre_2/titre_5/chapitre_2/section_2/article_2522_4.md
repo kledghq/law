@@ -21,13 +21,16 @@ d’une situation financière ou de moyens qui le permettent.
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Contrats de catégorie C - Macro couverture - Bulletin CB n° 20 de la
-Commission bancaire Opérations pouvant être classées dans la catégorie des
-contrats couvrant et gérant le risque global de taux d’intérêt Dans le cadre
-des travaux menés au sein du Conseil national de la comptabilité par la
-Section des entreprises relevant de l'autorité du Comité de la réglementation
-bancaire et financière (Section banques), un groupe de réflexion s'est
-constitué pour élaborer des propositions relatives à l'enregistrement et
-l'évaluation des instruments financiers.
+Commission bancaire
+
+Opérations pouvant être classées dans la catégorie des contrats couvrant et
+gérant le risque global de taux d’intérêt
+
+Dans le cadre des travaux menés au sein du Conseil national de la comptabilité
+par la Section des entreprises relevant de l'autorité du Comité de la
+réglementation bancaire et financière (Section banques), un groupe de
+réflexion s'est constitué pour élaborer des propositions relatives à
+l'enregistrement et l'évaluation des instruments financiers.
 
 Il est apparu que ces propositions devraient s'articuler autour de la
 définition de grands types d'activité, essentiellement l'activité de marché,

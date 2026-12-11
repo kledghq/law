@@ -15,5 +15,6 @@ n’est pas d'un coût disproportionné.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Précision à porter en annexe Une information est donnée en annexe sur
-la nature du changement.
+IR 3 - Précision à porter en annexe
+
+Une information est donnée en annexe sur la nature du changement.

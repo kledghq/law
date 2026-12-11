@@ -11,11 +11,14 @@ dédiés » avec pour contrepartie une charge comptabilisée dans le compte «
 Reports en fonds dédiés ».
 
 Loi n° 2000-321 du 12 avril 2000 relative aux droits des citoyens dans leurs
-relations avec des administrations Article 1 Sont considérés comme autorités
-administratives au sens de la présente loi les administrations de l'Etat, les
-collectivités territoriales, les établissements publics à caractère
-administratif, les organismes de sécurité sociale et les autres organismes
-chargés de la gestion d'un service public administratif.
+relations avec des administrations
+
+Article 1
+
+Sont considérés comme autorités administratives au sens de la présente loi les
+administrations de l'Etat, les collectivités territoriales, les établissements
+publics à caractère administratif, les organismes de sécurité sociale et les
+autres organismes chargés de la gestion d'un service public administratif.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

@@ -33,11 +33,13 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 Cas particuliers des opérations et couvertures sur matières premières
 
-• Écarts entre l’instrument de couverture et l’élément couvert Pour des
-raisons liées à la standardisation des contrats (sur les marchés organisés),
-les instruments de couverture de matières premières ne sont souvent pas
-parfaitement adossés avec l’élément couvert en terme de sous-jacent (décalages
-liés à une qualité différente ou un lieu de production/livraison différent).
+• Écarts entre l’instrument de couverture et l’élément couvert
+
+Pour des raisons liées à la standardisation des contrats (sur les marchés
+organisés), les instruments de couverture de matières premières ne sont
+souvent pas parfaitement adossés avec l’élément couvert en terme de
+sous-jacent (décalages liés à une qualité différente ou un lieu de
+production/livraison différent).
 
 Ces écarts n’empêchent pas une qualification de ces opérations en couverture.
 Cependant, pour pouvoir bénéficier de la comptabilité de couverture, une
@@ -61,15 +63,18 @@ etc. Ces composantes n’étant pas de nature financière, il ne peut y avoir
 d’étalement de cet écart en résultat contrairement à l’option offerte pour les
 opérations de change à terme.
 
-• Couverture et dépréciation des stocks A la clôture des comptes, l’éventuelle
-dépréciation des stocks doit tenir compte des opérations de couverture.
+• Couverture et dépréciation des stocks
 
-• Position globale sur matières premières Conformément aux dispositions
-relatives aux provisions pour risques,il est nécessaire de constater une
-provision en cas de perte latente sur certains contrats ou dérivés sur
-matières premières. Ceci est justifié par exemple en cas de moins-value
-latente liée à une opération de couverture excédentaire (en nominal) par
-rapport à l’élément couvert.
+A la clôture des comptes, l’éventuelle dépréciation des stocks doit tenir
+compte des opérations de couverture.
+
+• Position globale sur matières premières
+
+Conformément aux dispositions relatives aux provisions pour risques,il est
+nécessaire de constater une provision en cas de perte latente sur certains
+contrats ou dérivés sur matières premières. Ceci est justifié par exemple en
+cas de moins-value latente liée à une opération de couverture excédentaire (en
+nominal) par rapport à l’élément couvert.
 
 Cependant, de manière similaire aux opérations de change, la constatation
 d’une provision pour risque est requise uniquement lorsque l’entité est
@@ -130,10 +135,11 @@ couverture.
 
 Traitement comptable :
 
-Le nominal du swap est enregistré en hors-bilan La valeur de marché du swap
-n’est pas enregistrée au bilan. Seuls les intérêts courus sont reconnus dans
-le compte de résultat, de manière symétrique aux intérêts sur la dette
-couverte.
+Le nominal du swap est enregistré en hors-bilan
+
+La valeur de marché du swap n’est pas enregistrée au bilan. Seuls les intérêts
+courus sont reconnus dans le compte de résultat, de manière symétrique aux
+intérêts sur la dette couverte.
 
 **Exemple 2 :**
 
@@ -190,10 +196,11 @@ couverture.
 
 Traitement comptable :
 
-Le nominal du swap est enregistré en hors-bilan La valeur de marché du swap
-n’est pas enregistrée au bilan. Seuls les intérêts courus sont reconnus dans
-le compte de résultat, de manière symétrique aux intérêts sur la dette
-couverte.
+Le nominal du swap est enregistré en hors-bilan
+
+La valeur de marché du swap n’est pas enregistrée au bilan. Seuls les intérêts
+courus sont reconnus dans le compte de résultat, de manière symétrique aux
+intérêts sur la dette couverte.
 
 **2- Traitement de l’achat de cap :**
 
@@ -211,9 +218,10 @@ couverture.
 
 Traitement comptable :
 
-Le nominal de l’option de taux est enregistré en hors-bilan La prime de
-l’option est enregistrée à l’actif du bilan en contrepartie de la sortie de
-liquidités.
+Le nominal de l’option de taux est enregistré en hors-bilan
+
+La prime de l’option est enregistrée à l’actif du bilan en contrepartie de la
+sortie de liquidités.
 
 Les variations de valeur de marché de l’option ne sont pas enregistrées au
 bilan.
@@ -233,12 +241,13 @@ payeur 4% et receveur E3M).
 Ce swap est annulable (définitivement) chaque trimestre à la main de la
 contrepartie bancaire à partir de la 5ème année.
 
-N.B. le taux de marché à 10 ans est de 5% Il s’agit d’une opération
-particulière dans la mesure où le swap intègre une vente nette d’option (en
-l’occurrence une vente de swaption) qui rend incertaine la durée de la
-couverture. L’existence de cette option permet de qualifier cette opération
-d’optimisation car elle vient réduire le coût de la couverture et crée une
-incertitude sur la couverture.
+N.B. le taux de marché à 10 ans est de 5%
+
+Il s’agit d’une opération particulière dans la mesure où le swap intègre une
+vente nette d’option (en l’occurrence une vente de swaption) qui rend
+incertaine la durée de la couverture. L’existence de cette option permet de
+qualifier cette opération d’optimisation car elle vient réduire le coût de la
+couverture et crée une incertitude sur la couverture.
 
 Le fait que la prime reçue au titre de la vente d’option soit intégrée dans le
 taux du swap et non reçue sous forme de trésorerie à l’origine ne doit pas
@@ -334,9 +343,12 @@ Par conséquent, l’opération est qualifiée comme une couverture en totalité
 
 Traitement comptable :
 
-Le nominal de la vente à terme est enregistré en hors-bilan La composante
-report/déport du change à terme est étalée en résultat financier sur la durée
-de vie de la couverture (mise en évidence du coût de portage de l’opération)
+Le nominal de la vente à terme est enregistré en hors-bilan
+
+La composante report/déport du change à terme est étalée en résultat financier
+sur la durée de vie de la couverture (mise en évidence du coût de portage de
+l’opération)
+
 En date de clôture (année N), le dérivé n’est pas réévalué au bilan.
 
 Durant l’exercice N+1, le chiffre d’affaires couvert est « converti et
@@ -424,27 +436,32 @@ Une entreprise (EUR) prévoit un chiffre d’affaires export de 1000 CAD pour
 l’année N+1. Elle décide en N de se couvrir par une vente à terme de 1000 CAD
 (contre EUR) de maturité 30 juin N+1. Elle met en place des swaps de change
 pour gérer le décalage entre le 30 juin et la date d’encaissement des créances
-clients Il s’agit d’une opération de couverture, comparable à celle de
-l’exemple précédent.
+clients
 
-Traitement comptable Par rapport à l’exemple précédent, il convient de
-modifier le classement du résultat de change entre la date d’enregistrement et
-la date d’encaissement de la créance. Ainsi, le résultat de change sur
-l’instrument de couverture (sur la base du cours à terme si l’entreprise opte
-pour cette méthode comptable) serait constaté en chiffre d’affaires lors de la
-constatation de celui-ci puis les variations de change postérieures seraient
-reconnues dans le résultat de manière symétrique à la créance en gains ou
-pertes de change sur créances commerciales (« Autres produits ou charges de
-gestion courante »).
+Il s’agit d’une opération de couverture, comparable à celle de l’exemple
+précédent.
+
+Traitement comptable
+
+Par rapport à l’exemple précédent, il convient de modifier le classement du
+résultat de change entre la date d’enregistrement et la date d’encaissement de
+la créance. Ainsi, le résultat de change sur l’instrument de couverture (sur
+la base du cours à terme si l’entreprise opte pour cette méthode comptable)
+serait constaté en chiffre d’affaires lors de la constatation de celui-ci puis
+les variations de change postérieures seraient reconnues dans le résultat de
+manière symétrique à la créance en gains ou pertes de change sur créances
+commerciales (« Autres produits ou charges de gestion courante »).
 
 **Exemple 10 :**
 
 Une entreprise (EUR) prévoit un chiffre d’affaires export de 1000 CAD pour
 l’année N+1. Elle décide en N de se couvrir par l’achat d’une option de change
-(call EUR/put CAD) de maturité décembre N+1 (nominal 800) L’achat d’une option
-de change est éligible en tant qu’instrument de couverture. Les prévisions de
-chiffre d’affaires sont éligibles en tant qu’élément couvert, dans la mesure
-où il possède une probabilité suffisante de réalisation.
+(call EUR/put CAD) de maturité décembre N+1 (nominal 800)
+
+L’achat d’une option de change est éligible en tant qu’instrument de
+couverture. Les prévisions de chiffre d’affaires sont éligibles en tant
+qu’élément couvert, dans la mesure où il possède une probabilité suffisante de
+réalisation.
 
 De manière similaire à l’exemple 7, l’opération est qualifiée de couverture
 contre le risque de change (à partir d’un certain seuil basé sur le prix
@@ -488,10 +505,12 @@ barrière activante). Néanmoins, l’opération n’est globalement pas risqué
 rapport à la situation d’origine mais on peut noter que le cours couvert est
 un peu moins intéressant que celui d’un change à terme simple.
 
-Traitement comptable Dans la mesure où l’opération ne présente pas de risque
-supplémentaire pour l’entreprise, l’instrument suit le traitement de la
-comptabilité de couverture mais une information est donnée en annexe précisant
-l’utilisation de cette opération d’optimisation.
+Traitement comptable
+
+Dans la mesure où l’opération ne présente pas de risque supplémentaire pour
+l’entreprise, l’instrument suit le traitement de la comptabilité de couverture
+mais une information est donnée en annexe précisant l’utilisation de cette
+opération d’optimisation.
 
 **Exemple 12 :**
 
@@ -552,17 +571,42 @@ précédant ou suivant la cession du dérivé de couverture.
 
 **Valeur d’acquisition En T Résultat global latent sur titre**
 
-En USD Parité En euros (1) Valeur d’utilité en USD Vente à terme 1000 $ à 0,9
-Res sur valeur d’utilité Res change / titres (E) Res latent sur titres (E)
-Résultat d’ ensemble Inefficacité de la couverture Résultat latent sur IFT
-déqualifié en couv Résultat latent sur titre couvert Provision / position
-isolée a b c d e f=(d-a)*b(t0) g=(b(t)-b(t0))*d h=f+g e+h i j=i*e e+h-j Si j<0
-T0 1000 0,9 900 1000 0 0 0 0 T1 1000 0,85 900 1100 50 90 -55 35 85 0% 0 85 0
-T2 1000 1,1 900 900 -200 -90 180 90 -110 10% -20 -90 -20 T3 1000 0,8 900 850
-100 -135 -85 -220 -120 15% 15 -135 0 T4 1000 0,8 900 1020 100 18 -102 -84 16
-0% 0 16 0 (1)Valeur d’acquisition non réévaluée sur titres de participation
-selon les principes du règlement 2014-03 Application des principes comptables
-:
+En USD
+
+Parité
+
+En euros
+
+(1)
+
+Valeur d’utilité en
+
+USD
+
+Vente à terme
+
+1000 $ à
+
+0,9
+
+Res sur valeur d’utilité
+
+Res change / titres (E) Res latent sur titres (E) Résultat d’ ensemble
+Inefficacité de la couverture Résultat latent sur IFT déqualifié en couv
+Résultat latent sur titre couvert Provision / position isolée
+
+a b c d e f=(d-a)*b(t0) g=(b(t)-b(t0))*d
+
+|  |  |  |  |  |  |  |  | h=f+g | e+h | i | j=i*e | e+h-j | Si j<0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| T0 | 1000 | 0,9 | 900 | 1000 | 0 | 0 | 0 | 0 |  |  |  |  |  |
+| T1 | 1000 | 0,85 | 900 | 1100 | 50 | 90 | -55 | 35 | 85 | 0% | 0 | 85 | 0 |
+| T2 | 1000 | 1,1 | 900 | 900 | -200 | -90 | 180 | 90 | -110 | 10% | -20 | -90 | -20 |
+| T3 | 1000 | 0,8 | 900 | 850 | 100 | -135 | -85 | -220 | -120 | 15% | 15 | -135 | 0 |
+| T4 | 1000 | 0,8 | 900 | 1020 | 100 | 18 | -102 | -84 | 16 | 0% | 0 | 16 | 0 |
+
+(1)Valeur d’acquisition non réévaluée sur titres de participation selon les
+principes du règlement 2014-03 Application des principes comptables :
 
 • un test d’efficacité de couverture est réalisé, et en cas d’inefficacité
 constatée (colonne « i »), il est fait application des principes applicables
@@ -614,7 +658,9 @@ l’analyse pouvant conduire à déprécier le titre de participation.
 
 • En T4: l’instrument de couverture ne subit pas de déqualification (colonne
 «i »), la valeur du dérivé est utilisée dans l’analyse pouvant conduire à
-déprécier le titre de participation Cas de cession du dérivé :
+déprécier le titre de participation
+
+Cas de cession du dérivé :
 
 • Cession du dérivé en T1 (encaissement de 50):
 
@@ -671,64 +717,145 @@ jusqu’au 31 décembre (T2), ou sa valeur de marché passe à +120 (ou +70).Au 
 janvier N+1, le dérivé est de nouveau affecté à une relation de couverture.
 
 Au 30 juin N : interruption de la relation de couverture (valeur du dérivé
-+100) Il est alors procédé à la comptabilisation de la juste de valeur du
-dérivé, le compte d’attente étant amorti sur la durée de vie du résiduelle du
-dérivé à l’instant de l’interruption de la relation de couverture.
++100)
+
+Il est alors procédé à la comptabilisation de la juste de valeur du dérivé, le
+compte d’attente étant amorti sur la durée de vie du résiduelle du dérivé à
+l’instant de l’interruption de la relation de couverture.
 
 T1 au 30 juin N : arrêt de la couverture, le dérivé a une valeur de + 100
-Bilan a/ Ins. de trésorerie 100 QP res IFT couverture 100 b/ a/ Arrêt de la
-couverture, constatation de la valeur du dérivé = + 100 b/ Solde dont le
-compte est étalé sur la durée résiduelle du dérivé Au 31 décembre N: la valeur
-du dérivé passe à +120 ou +70 Les flux de valeur du dérivé intervenus depuis
-l’interruption de la relation de couverture sont comptabilisés en tant que
-position isolée, avec le cas échéant, la constatation d’une provision pour
-perte latente si la valeur du dérivé s’est infléchie depuis l’interruption de
-la relation de couverture.
 
-T2.1 ay 31.12.N : valeur du dérivé passant à +120 ou T2.2 au 31.12.N : valeur
-du dérivé passant à + 70
+Bilan a/ Ins. de trésorerie
+
+100 QP
+
+res
+
+IFT couverture
+
+100 b/
+
+a/ Arrêt de la couverture, constatation de la valeur du dérivé = + 100 b/
+Solde dont le compte est étalé sur la durée résiduelle du dérivé
+
+Au 31 décembre N: la valeur du dérivé passe à +120 ou +70
+
+Les flux de valeur du dérivé intervenus depuis l’interruption de la relation
+de couverture sont comptabilisés en tant que position isolée, avec le cas
+échéant, la constatation d’une provision pour perte latente si la valeur du
+dérivé s’est infléchie depuis l’interruption de la relation de couverture.
+
+T2.1 ay 31.12.N : valeur du dérivé passant à +120 ou
+
+T2.2 au 31.12.N : valeur du dérivé passant à + 70
 
 **Bilan Bilan**
 
-a/ Inst. de trésorerie c/ 100 20 QP res IFT 100 b/ -55 f/ a/ Inst. de
-trésorerie d/ 100 -30 QP res IFT couverture 100 b/ -55 f/ Total inst. de
-tréso.
+a/ Inst. de trésorerie c/
 
-12 0 Total QP res IFT couv.
+100
 
-QP res IFT POI 45 20 c/ Total inst de tréso.
+20
 
-d/ QP res IFT Pos. Isolée 70 30 Total QP res IFT couv.
+QP res IFT
 
-Prov. perte latente POI 45 30 e/ c/ Variation de valeur positive en position
-isolée
+100 b/
+
+-55 f/ a/ Inst. de trésorerie d/
+
+100
+
+-30
+
+QP res IFT couverture 100 b/
+
+-55 f/ Total inst. de tréso.
+
+12
+
+0
+
+Total QP res IFT couv.
+
+QP res IFT
+
+POI
+
+45
+
+20 c/
+
+Total inst de tréso.
+
+d/ QP res IFT
+
+Pos. Isolée
+
+70
+
+30
+
+Total QP res IFT couv.
+
+Prov. perte latente POI
+
+45
+
+30 e/
+
+c/ Variation de valeur positive en position isolée
 
 **Résultat Résultat**
 
-Amort / couverture 55 f/ e/ Dot. Prov.
+Amort / couverture
 
-Perte lat. POI
+| 55 f/ | e/ Dot. Prov. |  |  |  |
+|---|---|---|---|---|
+|  | Perte lat. POI |  |  |  |
+|  |  | 30 | Amort / |  |
+|  |  |  | couverture |  |
+|  |  |  |  | 55 f/ |
+| f/ Amortissement semestriel du res, / inst. de couverture |  |  | d/ Variation de valeur négative en position isolée |  |
 
-30 Amort /
+e/ Provisionnement de la perte latente sur une position isolée f/
+Amortissement semestriel du res,/inst. de couverture
 
-couverture 55 f/ f/ Amortissement semestriel du res, / inst. de couverture d/
-Variation de valeur négative en position isolée e/ Provisionnement de la perte
-latente sur une position isolée f/ Amortissement semestriel du res,/inst. de
-couverture Au 1er janvier N+1, le dérivé est réutilisé dans le cadre d’une
-relation de couverture Les principes comptables utilisés restent la prudence
-et la symétrie au regard du mode de comptabilisation de l’élément couvert, à
-savoir :
+Au 1er janvier N+1, le dérivé est réutilisé dans le cadre d’une relation de
+couverture
+
+Les principes comptables utilisés restent la prudence et la symétrie au regard
+du mode de comptabilisation de l’élément couvert, à savoir :
 
 T2.1 au 1.1. N+1 : dérivé à +120 réutilisé en couverture ou T2.2 au 1.1.N+1 :
-dérivé à +70 réutilisé en couverture Bilan 1er janvier Bilan 1er janvier a/
-Inst. de trésorerie
+dérivé à +70 réutilisé en couverture
 
-120 QP res IFT couverture
+|  | Bilan 1er janvier | Bilan 1er janvier |
+|---|---|---|
+| a/ Inst. de |  |  |
+| trésorerie |  |  |
+|  | 120 QP res IFT couverture |  |
 
-QP res IFT Pos. Isolée 45 b/ 20 c/ a/ Inst. de trésorerie d/ QP res IFT Pos.
+QP res IFT Pos. Isolée
 
-Isolée 70 30 QP res IFT couverture Prov. perte latente 45 b/ 30 e/ En cas
-T2.1, valeur de marché à +120 :
+45 b/
+
+20 c/ a/ Inst. de trésorerie
+
+d/ QP res IFT Pos.
+
+Isolée
+
+70
+
+30
+
+QP res IFT couverture
+
+Prov. perte latente 45 b/
+
+30 e/
+
+En cas T2.1, valeur de marché à +120 :
 
 • La valeur de marché de l’instrument de couverture (compte a) pour 120) est
 étalée de manière symétrique à la nouvelle opération couverte, ainsi, l’effet

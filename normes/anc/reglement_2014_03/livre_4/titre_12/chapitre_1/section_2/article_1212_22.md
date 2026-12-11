@@ -4,10 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 159
 
-22 : Immobilisations mises en concession Les immobilisations incorporelles ou
-corporelles mises en concession par le concédant ou par le concessionnaire
-sont inscrites au compte 22 ; les immobilisations corporelles sont ventilées
-dans les mêmes conditions que celles inscrites au compte 21.
+22 : Immobilisations mises en concession
+
+Les immobilisations incorporelles ou corporelles mises en concession par le
+concédant ou par le concessionnaire sont inscrites au compte 22 ; les
+immobilisations corporelles sont ventilées dans les mêmes conditions que
+celles inscrites au compte 21.
 
 Le compte 229 « Droits du concédant » enregistre la contrepartie de la valeur
 des biens mis gratuitement dans la concession par le concédant. Le montant

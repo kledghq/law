@@ -9,7 +9,7 @@ profit de l’entité sont comptabilisés dans un compte de produit spécifique 
 Abandons de frais par les bénévoles » en contrepartie du compte de tiers des
 bénévoles annulant ainsi la dette de l’entité à l’égard du bénévole.
 
-D C
+C
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -29,15 +29,15 @@ bénévole ;
 
 **IR5 - Schémas comptables**
 
-1) Comptabilisation des frais des bénévoles D C
+1) Comptabilisation des frais des bénévoles
 
-6251 Voyages et déplacements 100
-
-6256 Missions 50
-
-6257 Réceptions 25
-
-4681 - Frais des bénévoles 175
-
-2) Abandon des frais par les bénévoles 4681 - Frais des bénévoles 175 75412 -
-Abandons de frais par les bénévoles 175
+|  |  | D |  | C |  |
+|---|---|---|---|---|---|
+| 6251 Voyages et déplacements |  | 100 |  |  |  |
+| 6256 Missions |  | 50 |  |  |  |
+| 6257 Réceptions |  | 25 |  |  |  |
+|  | 4681 - Frais des bénévoles |  |  | 175 |  |
+| 2) Abandon des frais par les bénévoles |  |  |  |  |  |
+|  |  |  | D |  |  |
+| 4681 - Frais des bénévoles |  |  | 175 |  |  |
+|  | 75412 - Abandons de frais par les bénévoles |  |  |  | 175 |

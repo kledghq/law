@@ -4,12 +4,13 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 76
 
-Poste 1 : Intérêts et produits assimilés Ce poste comprend les intérêts et
-produits assimilés, y compris les commissions ayant le caractère d’intérêts,
-calculées en fonction de la durée et du montant de la créance ou de
-l’engagement donné. Figurent notamment à ce poste, les produits réalisés
-provenant des éléments inscrits aux postes 1 à 5 et 14, de l’actif du bilan,
-particulièrement :
+Poste 1 : Intérêts et produits assimilés
+
+Ce poste comprend les intérêts et produits assimilés, y compris les
+commissions ayant le caractère d’intérêts, calculées en fonction de la durée
+et du montant de la créance ou de l’engagement donné. Figurent notamment à ce
+poste, les produits réalisés provenant des éléments inscrits aux postes 1 à 5
+et 14, de l’actif du bilan, particulièrement :
 
 - les intérêts sur comptes, prêts et valeurs reçues en pension ;
 
@@ -50,11 +51,13 @@ produits assimilés :
 
 - les autres intérêts et produits assimilés.
 
-Poste 2 : Intérêts et charges assimilées Ce poste comprend les intérêts et
-charges assimilées, y compris les commissions ayant le caractère d’intérêts,
-calculées en fonction de la durée et du montant de la dette ou de l’engagement
-reçu. Figurent notamment à ce poste les charges provenant des éléments
-inscrits aux postes 1 à 5 et 8 du passif du bilan, particulièrement :
+Poste 2 : Intérêts et charges assimilées
+
+Ce poste comprend les intérêts et charges assimilées, y compris les
+commissions ayant le caractère d’intérêts, calculées en fonction de la durée
+et du montant de la dette ou de l’engagement reçu. Figurent notamment à ce
+poste les charges provenant des éléments inscrits aux postes 1 à 5 et 8 du
+passif du bilan, particulièrement :
 
 - les intérêts sur comptes, emprunts et valeurs données en pension ;
 
@@ -84,15 +87,18 @@ charges assimilées :
 
 - les autres intérêts et charges assimilées.
 
-Poste 3 : Revenus des titres à revenu variable Ce poste comprend les
-dividendes et autres revenus provenant d’actions et d’autres titres à revenu
-variable, de participations, d’autres titres détenus à long terme et de parts
-dans les entreprises liées, qui figurent aux postes 6, 7 et 8 de l’actif du
-bilan.
+Poste 3 : Revenus des titres à revenu variable
 
-Poste 4 : Commissions (produits) Ce poste recouvre l'ensemble des produits
-rétribuant les services fournis à des tiers, à l’exception de ceux ayant une
-nature d'intérêt qui figurent au poste 1 du compte de résultat.
+Ce poste comprend les dividendes et autres revenus provenant d’actions et
+d’autres titres à revenu variable, de participations, d’autres titres détenus
+à long terme et de parts dans les entreprises liées, qui figurent aux postes
+6, 7 et 8 de l’actif du bilan.
+
+Poste 4 : Commissions (produits)
+
+Ce poste recouvre l'ensemble des produits rétribuant les services fournis à
+des tiers, à l’exception de ceux ayant une nature d'intérêt qui figurent au
+poste 1 du compte de résultat.
 
 Figurent notamment à ce poste, les produits provenant d’opérations de courtage
 et assimilés, y compris les commissions sur opérations stipulées à un
@@ -102,9 +108,11 @@ et assimilés.
 Lorsque qu’une division de ce poste est donnée elle fait apparaître les
 produits provenant d’opérations de courtage.
 
-Poste 5 : Commissions (charges) Ce poste recouvre l'ensemble des charges
-découlant du recours aux services de tiers, à l’exception de celles ayant une
-nature d'intérêt qui figurent au poste 2 du compte de résultat.
+Poste 5 : Commissions (charges)
+
+Ce poste recouvre l'ensemble des charges découlant du recours aux services de
+tiers, à l’exception de celles ayant une nature d'intérêt qui figurent au
+poste 2 du compte de résultat.
 
 Figurent notamment à ce poste les rétrocessions de commissions, et les
 commissions à des fournisseurs d’exploitation (dépositaires centraux,
@@ -173,8 +181,10 @@ contrepartie ;
 portefeuilles de placement et assimilés, qui restent classés dans les
 rubriques 1 et 2.
 
-Poste 8 : Autres produits d’exploitation bancaire Ce poste comprend l’ensemble
-des autres produits d'exploitation bancaire, qui recouvrent notamment :
+Poste 8 : Autres produits d’exploitation bancaire
+
+Ce poste comprend l’ensemble des autres produits d'exploitation bancaire, qui
+recouvrent notamment :
 
 - la quote-part réalisée sur opérations faites en commun ;
 
@@ -191,8 +201,10 @@ d’investissement.
 Sont exclus de ce poste les autres produits d'exploitation bancaire ayant la
 nature de commissions, qui doivent être inscrits au poste 4.
 
-Poste 9 : Autres charges d’exploitation bancaire Ce poste comprend les autres
-charges d'exploitation bancaire, qui recouvrent notamment :
+Poste 9 : Autres charges d’exploitation bancaire
+
+Ce poste comprend les autres charges d'exploitation bancaire, qui recouvrent
+notamment :
 
 - les charges des opérations de promotion immobilière ;
 
@@ -211,38 +223,45 @@ Lorsqu’une subdivision de ce poste est présentée, elle détaille, le cas
 échéant, les charges sur opérations de promotion immobilière et les autres
 charges.
 
-Poste 10 : Produit net bancaire Ce solde intermédiaire de gestion doit être
-obligatoirement servi et correspond à la différence entre les produits et les
-charges d’exploitation portés dans les postes 1 à 9.
+Poste 10 : Produit net bancaire
 
-Poste 11 : Charges générales d’exploitation Ce poste comprend, d’une part, les
-frais de personnel, dont les salaires et traitements, la participation et
-l’intéressement des salariés, les charges sociales, les impôts et taxes
-afférents aux frais de personnel, et d’autre part, les autres frais
-administratifs, dont les autres impôts et taxes et la rémunération des
-services extérieurs.
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre les produits et les charges d’exploitation
+portés dans les postes 1 à 9.
+
+Poste 11 : Charges générales d’exploitation
+
+Ce poste comprend, d’une part, les frais de personnel, dont les salaires et
+traitements, la participation et l’intéressement des salariés, les charges
+sociales, les impôts et taxes afférents aux frais de personnel, et d’autre
+part, les autres frais administratifs, dont les autres impôts et taxes et la
+rémunération des services extérieurs.
 
 Lorsqu’une subdivision de ce poste est présentée elle distingue les frais de
 personnel et les autres frais administratifs.
 
 Poste 12 : Dotations aux amortissements et aux provisions pour dépréciation
-sur immobilisations incorporelles et corporelles Ce poste recouvre les
-dotations aux amortissements et aux provisions pour dépréciation afférentes
-aux immobilisations incorporelles et corporelles affectées à l’exploitation de
-l’établissement.
+sur immobilisations incorporelles et corporelles
 
-Poste 13 : Résultat brut d’exploitation Ce solde intermédiaire de gestion doit
-être obligatoirement servi et correspond à la différence entre le produit net
-bancaire et les postes 11 et 12.
+Ce poste recouvre les dotations aux amortissements et aux provisions pour
+dépréciation afférentes aux immobilisations incorporelles et corporelles
+affectées à l’exploitation de l’établissement.
 
-Poste 14 : Coût du risque Ce poste comprend les dotations et reprises de
-provision pour dépréciation des créances sur la clientèle, sur établissements
-de crédit, sur titres à revenu fixe d’investissement (en cas de risque de
-défaillance avéré de l’émetteur), les provisions sur engagements hors-bilan
-(hors instruments financiers de hors-bilan) ainsi que les pertes sur créances
-irrécouvrables et les récupérations sur créances amorties et les autres
-mouvements de provisions sur risque de contrepartie et passifs éventuels liés
-à ces postes.
+Poste 13 : Résultat brut d’exploitation
+
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre le produit net bancaire et les postes 11 et
+12.
+
+Poste 14 : Coût du risque
+
+Ce poste comprend les dotations et reprises de provision pour dépréciation des
+créances sur la clientèle, sur établissements de crédit, sur titres à revenu
+fixe d’investissement (en cas de risque de défaillance avéré de l’émetteur),
+les provisions sur engagements hors-bilan (hors instruments financiers de
+hors-bilan) ainsi que les pertes sur créances irrécouvrables et les
+récupérations sur créances amorties et les autres mouvements de provisions sur
+risque de contrepartie et passifs éventuels liés à ces postes.
 
 Par exception, sont classées aux postes 1 et 8 du compte de résultat les
 dotations et reprises de provisions, les pertes sur créances irrécupérables ou
@@ -255,11 +274,15 @@ portefeuilles, sauf en cas de risque de défaillance avéré de la contrepartie
 où cette composante peut être effectivement isolée et où les mouvements de
 provision sur risque de contrepartie sont alors inscrits au poste 14.
 
-Poste 15 : Résultat d’exploitation Ce solde intermédiaire de gestion doit être
-obligatoirement servi et correspond à la différence entre le résultat brut
-d'exploitation et le poste 14.
+Poste 15 : Résultat d’exploitation
 
-Poste 16 : Gains ou pertes sur actifs immobilisés Ce poste comprend :
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre le résultat brut d'exploitation et le poste
+14.
+
+Poste 16 : Gains ou pertes sur actifs immobilisés
+
+Ce poste comprend :
 
 - les gains ou pertes sur cessions d'actifs corporels et incorporels affectés
 à l'exploitation de l'établissement, issus de la différence entre plus-values
@@ -278,16 +301,20 @@ Lorsqu'une provision a été constituée au titre du risque de contrepartie
 préalablement à la cession, la reprise de provision s'effectue sur ce même
 poste.
 
-Poste 17 : Résultat courant avant impôt Ce poste correspond au résultat avant
-impôt provenant des activités courantes.
+Poste 17 : Résultat courant avant impôt
 
-Poste 18 : Résultat exceptionnel Ce poste comprend exclusivement les produits
-et les charges avant impôt, qui sont générés ou surviennent de manière
-exceptionnelle et qui ne relèvent pas de l’activité courante de
-l’établissement.
+Ce poste correspond au résultat avant impôt provenant des activités courantes.
 
-Poste 19 : Impôt sur les bénéfices Ce poste correspond au montant dû au titre
-des bénéfices imposables en Euroe et à l’étranger.
+Poste 18 : Résultat exceptionnel
+
+Ce poste comprend exclusivement les produits et les charges avant impôt, qui
+sont générés ou surviennent de manière exceptionnelle et qui ne relèvent pas
+de l’activité courante de l’établissement.
+
+Poste 19 : Impôt sur les bénéfices
+
+Ce poste correspond au montant dû au titre des bénéfices imposables en Euroe
+et à l’étranger.
 
 Poste 20 : Dotations ou reprises de FRBG et provisions réglementées Ce poste
 correspond à la différence entre les dotations et les reprises des fonds pour
@@ -295,5 +322,6 @@ risques bancaires généraux, tels qu’ils sont définis dans le poste 9 de
 l’article 1121-3 du présent règlement.
 
 Il comprend également les dotations et les reprises de provisions réglementées
-Poste 21 : Résultat de l’exercice Ce poste correspond au bénéfice ou à la
-perte de l’exercice.
+Poste 21 : Résultat de l’exercice
+
+Ce poste correspond au bénéfice ou à la perte de l’exercice.

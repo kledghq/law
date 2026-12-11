@@ -4,8 +4,9 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 72
 
-Poste 1 : Engagements de financement Lorsqu’une subdivision du poste est
-présentée, elle distingue :
+Poste 1 : Engagements de financement
+
+Lorsqu’une subdivision du poste est présentée, elle distingue :
 
 - les engagements de financement en faveur d’établissements de crédit et
 assimilés ;
@@ -23,8 +24,9 @@ trésorerie, les engagements sur facilités d’émission de titres et les autre
 engagements en faveur d’agents économiques autres que des établissements de
 crédit et assimilés.
 
-Poste 2 : Engagements de garantie Lorsqu’une subdivision du poste est
-présentée, elle distingue :
+Poste 2 : Engagements de garantie
+
+Lorsqu’une subdivision du poste est présentée, elle distingue :
 
 - les engagements de garantie d’ordre d’établissements de crédit et assimilés
 ;
@@ -39,7 +41,9 @@ Les engagements de garantie d’ordre de la clientèle comprennent notamment les
 cautions, avals et autres garanties d’ordre d’agents économiques autres que
 des établissements de crédit et assimilés.
 
-Poste 3 : Engagements sur titres Ce poste comprend :
+Poste 3 : Engagements sur titres
+
+Ce poste comprend :
 
 - les titres acquis avec faculté de rachat ou de reprise, correspondant au
 prix convenu pour le rachat ou la reprise (en cas d’exercice de cette

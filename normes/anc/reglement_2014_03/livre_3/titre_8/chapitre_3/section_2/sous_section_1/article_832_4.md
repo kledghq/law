@@ -45,8 +45,11 @@ Pour renseigner les informations exigées aux points 7 et 8 du présent article,
 l’entité utilise le tableau suivant.
 
 Coûts d’emprunt incorporés dans le coût des immobilisations incorporelles et
-corporelles Rubriques (a) (b) Montant incorporé au cours de l’exercice
-Immobilisations incorporelles Immobilisations corporelles
+corporelles Rubriques (a) (b)
+
+Montant incorporé au cours de l’exercice Immobilisations incorporelles
+
+Immobilisations corporelles
 
 (a) A développer si nécessaire.
 

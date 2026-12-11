@@ -9,11 +9,26 @@ capital initial, le capital remboursé au cours de l’exercice, le capital
 restant dû et les intérêts courus non échus à la clôture sous la forme d’un
 tableau selon le modèle ci-dessous :
 
-Emprunts Capital initial Capital remboursé au cours de l’exercice Capital
-restant dû Intérêts courus non échus Nom du prêteur Emprunts auprès
-d’établissements de crédit 1 à N Emprunts auprès de personnes physiques à taux
-préférentiel Autres emprunts auprès de personnes physiques Emprunts et dettes
-auprès de partis ou groupements politiques 1 à N TOTAL Pour les emprunts
-souscrits auprès d’établissements de crédit et de partis ou groupements
-politiques, les montants sont ventilés par prêteur et le nom du prêteur est
-exigé.
+Emprunts
+
+Capital initial
+
+Capital remboursé au cours de l’exercice
+
+Capital restant dû
+
+Intérêts courus non échus Nom du prêteur
+
+Emprunts auprès d’établissements de crédit 1 à N
+
+Emprunts auprès de personnes physiques à taux préférentiel
+
+Autres emprunts auprès de personnes physiques
+
+Emprunts et dettes auprès de partis ou groupements politiques 1 à N
+
+TOTAL
+
+Pour les emprunts souscrits auprès d’établissements de crédit et de partis ou
+groupements politiques, les montants sont ventilés par prêteur et le nom du
+prêteur est exigé.

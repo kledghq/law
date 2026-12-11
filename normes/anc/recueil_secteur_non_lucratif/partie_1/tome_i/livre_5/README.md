@@ -4,4 +4,4 @@
 
 ## Subdivisions
 
-- [Titre I : Les adaptations relatives à des associations, fondations ou fonds](titre_1/README.md): 18 articles
+- [Titre I : Les adaptations relatives à des associations, fondations ou fonds de dotation ayant des spécificités](titre_1/README.md): 18 articles

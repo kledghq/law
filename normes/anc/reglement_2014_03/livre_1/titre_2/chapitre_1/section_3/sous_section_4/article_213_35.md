@@ -12,13 +12,17 @@ Les techniques d’évaluation du coût des stocks, telles que la méthode du co
 standard ou la méthode du prix de détail, peuvent être utilisées pour des
 raisons pratiques si ces méthodes donnent des résultats proches du coût.
 
-• Méthode des coûts standards Les coûts standards retiennent les niveaux
-normaux d’utilisation de matières premières et de fournitures, de
-main-d’œuvre, d’efficience et de capacité. Ils sont régulièrement réexaminés
-et, le cas échéant, révisés à la lumière des conditions actuelles.
+• Méthode des coûts standards
 
-• Méthode du prix de détail Le coût des stocks est déterminé en déduisant de
-la valeur de vente des stocks le pourcentage approprié de marge brute et de
-frais de commercialisation. Le pourcentage utilisé prend en considération les
-stocks qui ont été démarqués au-dessous de leur prix de vente initial. Un
-pourcentage moyen pour chaque rayon est le cas échéant appliqué.
+Les coûts standards retiennent les niveaux normaux d’utilisation de matières
+premières et de fournitures, de main-d’œuvre, d’efficience et de capacité. Ils
+sont régulièrement réexaminés et, le cas échéant, révisés à la lumière des
+conditions actuelles.
+
+• Méthode du prix de détail
+
+Le coût des stocks est déterminé en déduisant de la valeur de vente des stocks
+le pourcentage approprié de marge brute et de frais de commercialisation. Le
+pourcentage utilisé prend en considération les stocks qui ont été démarqués
+au-dessous de leur prix de vente initial. Un pourcentage moyen pour chaque
+rayon est le cas échéant appliqué.

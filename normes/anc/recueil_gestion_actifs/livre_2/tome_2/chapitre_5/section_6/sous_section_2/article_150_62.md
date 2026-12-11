@@ -4,22 +4,93 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 166
 
-• Information globale A titre indicatif, ces informations peuvent être données
-sous la forme suivante : Tableau récapitulatif des placements immobiliers et
-inventaire détaillé des placements immobiliers Exercice N Exercice N-1 Sous
-rubriques données à titre indicatif Valeurs bilantielles Valeurs estimées
-Valeurs bilantielles Valeurs estimées Droits réels Habitations Bureaux Locaux
-d’activité Commerces Entrepôts Résidences pour personnes âgées Cliniques Total
-Terrains et constructions locatives Habitations Bureaux Locaux d’activité
-Commerces Entrepôts Résidences pour personnes âgées Cliniques Total
-Immobilisations en cours Terrains et constructions locatives Habitations
-Bureaux Locaux d’activité Commerces Entrepôts Résidences pour personnes âgées
-Cliniques Total Participations contrôlées Titres de participation Avances en
-compte courant et créances rattachées à des participations contrôlées TOTAL
+• Information globale
+
+A titre indicatif, ces informations peuvent être données sous la forme
+suivante : Tableau récapitulatif des placements immobiliers et inventaire
+détaillé des placements immobiliers
+
+Exercice N
+
+Exercice N-1 Sous rubriques données à titre indicatif
+
+Valeurs bilantielles
+
+Valeurs estimées
+
+Valeurs bilantielles
+
+Valeurs estimées Droits réels
+
+Habitations
+
+Bureaux
+
+Locaux d’activité
+
+Commerces
+
+Entrepôts
+
+Résidences pour personnes âgées
+
+Cliniques
+
+Total
+
+Terrains et constructions locatives
+
+Habitations
+
+Bureaux
+
+Locaux d’activité
+
+Commerces
+
+Entrepôts
+
+Résidences pour personnes âgées
+
+Cliniques
+
+Total
+
+Immobilisations en cours
+
+Terrains et constructions locatives
+
+Habitations
+
+Bureaux
+
+Locaux d’activité
+
+Commerces
+
+Entrepôts
+
+Résidences pour personnes âgées
+
+Cliniques
+
+Total
+
+Participations contrôlées
+
+Titres de participation
+
+Avances en compte courant et créances rattachées à des participations
+contrôlées
+
+TOTAL
+
 TOTAL GENERAL
 
-• Information détaillée Pour les immeubles locatifs, la société de gestion
-indique pour chaque immeuble
+• Information détaillée
+
+Pour les immeubles locatifs, la société de gestion indique pour chaque
+immeuble
 
 o le prix d’acquisition et le coût des travaux d’aménagement effectués par la
 société, l’année d’inscription de la dépense,

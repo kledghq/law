@@ -31,18 +31,20 @@ rapporté au pourcentage d’intérêts du groupe ;
 - de la part de la réserve de capitalisation incluse dans les réserves
 consolidées.
 
-• Intérêts minoritaires – groupes d’assurance Lorsque des titres d'entités du
-groupe, intégrées globalement, sont détenus pour la représentation
-d’engagements en unités de compte, le déséquilibre entre les postes «
-Placements représentant les engagements en UC » et « Provisions techniques en
-UC » fait l’objet d’une explication.
+• Intérêts minoritaires – groupes d’assurance
+
+Lorsque des titres d'entités du groupe, intégrées globalement, sont détenus
+pour la représentation d’engagements en unités de compte, le déséquilibre
+entre les postes « Placements représentant les engagements en UC » et «
+Provisions techniques en UC » fait l’objet d’une explication.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Variation des capitaux propres Les variations de capitaux propres
-consolidés peuvent avoir pour origine :
+(IR3) Variation des capitaux propres
+
+Les variations de capitaux propres consolidés peuvent avoir pour origine :
 
 - les variations du capital de l’entité consolidante ;
 

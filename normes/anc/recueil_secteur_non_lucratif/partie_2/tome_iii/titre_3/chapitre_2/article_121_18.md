@@ -6,8 +6,40 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Coût du risque :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Personnes morales Dotations Reprises Pertes non couvertes ou récupération
-sur créances amorties Personnes physiques Dotations Reprises Pertes non
-couvertes ou récupération sur créances amorties Gages espèces Reprises Pertes
-non couvertes ou récupération sur créances amorties Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité
+
+PSEEC
+
+Total N Total N-1 Personnes morales
+
+Dotations
+
+Reprises
+
+Pertes non couvertes ou récupération sur créances amorties
+
+Personnes physiques
+
+Dotations
+
+Reprises
+
+Pertes non couvertes ou récupération sur créances amorties
+
+Gages espèces
+
+Reprises
+
+Pertes non couvertes ou récupération sur créances amorties
+
+Total général

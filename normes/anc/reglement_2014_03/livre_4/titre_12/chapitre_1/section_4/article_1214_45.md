@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 168
 
-45 : Groupe et associés Le compte 451 « Groupe » enregistre à son débit le
-montant des fonds avancés directement ou indirectement de façon temporaire par
-l'entité aux sociétés du groupe, et à son crédit le montant des fonds mis
-directement ou indirectement à disposition de l'entité par les sociétés du
-groupe.
+45 : Groupe et associés
+
+Le compte 451 « Groupe » enregistre à son débit le montant des fonds avancés
+directement ou indirectement de façon temporaire par l'entité aux sociétés du
+groupe, et à son crédit le montant des fonds mis directement ou indirectement
+à disposition de l'entité par les sociétés du groupe.
 
 Le compte 455 « Associés - Comptes courants » enregistre à son crédit le
 montant des fonds mis ou laissés temporairement à la disposition de l'entité
@@ -43,9 +44,8 @@ de réalisation du quantum ;
 
 • le compte 4564 « Associés - Versements anticipés » reçoit à son crédit le
 montant des apports que certains associés mettent à la disposition de l'entité
-préalablement aux appels de capital ;
-
-il s'apure au fur et à mesure de ces appels ;
+préalablement aux appels de capital ; il s'apure au fur et à mesure de ces
+appels ;
 
 • le compte 4566 « Actionnaires défaillants » est utilisé afin de régulariser
 la situation des actionnaires qui ne se sont pas acquittés de leurs
@@ -104,7 +104,9 @@ Symétriquement, la quote-part de résultat revenant à chaque coparticipant non
 gérant est enregistrée dans leur comptabilité aux comptes 755 ou 655 par le
 débit ou le crédit du compte 458.
 
-2. GIE Le compte 458 enregistre les opérations faites en GIE autres que les
+2. GIE
+
+Le compte 458 enregistre les opérations faites en GIE autres que les
 acquisitions ou les souscriptions de parts et les avances non réalisables qui
 sont respectivement enregistrées aux comptes 266 « Autres formes de
 participation » et 267 « Créances rattachées à des participations ».

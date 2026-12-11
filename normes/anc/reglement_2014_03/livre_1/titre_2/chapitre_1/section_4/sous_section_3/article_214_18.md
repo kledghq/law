@@ -47,6 +47,9 @@ comptes individuels).
 
 Ce transfert est traduit au plan comptable par les écritures suivantes :
 
-Dépréciations des immobilisations Reprises sur dépréciations exceptionnelles
+Dépréciations des immobilisations
+
+Reprises sur dépréciations exceptionnelles
+
 Dotations aux amortissements exceptionnels sur immobilisations corporelles et
 incorporelles Amortissements des immobilisations

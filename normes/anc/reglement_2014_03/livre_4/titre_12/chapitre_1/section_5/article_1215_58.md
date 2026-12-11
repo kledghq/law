@@ -4,9 +4,11 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 174
 
-58 : Virements internes Les comptes 58 « Virements internes » sont des comptes
-de passage utilisés pour la comptabilisation pratique d'opérations au terme
-desquelles ils sont soldés.
+58 : Virements internes
+
+Les comptes 58 « Virements internes » sont des comptes de passage utilisés
+pour la comptabilisation pratique d'opérations au terme desquelles ils sont
+soldés.
 
 Ces comptes sont notamment destinés à permettre la centralisation, sans risque
 de double emploi :

@@ -4,11 +4,12 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 174
 
-59 : Dépréciations des comptes financiers Le compte 590 « Dépréciations des
-valeurs mobilières de placement » est crédité du montant des dépréciations des
-valeurs mobilières de placement par le débit d'une subdivision du compte 6866
-intitulée « Dotations pour dépréciations des valeurs mobilières de placement
-».
+59 : Dépréciations des comptes financiers
+
+Le compte 590 « Dépréciations des valeurs mobilières de placement » est
+crédité du montant des dépréciations des valeurs mobilières de placement par
+le débit d'une subdivision du compte 6866 intitulée « Dotations pour
+dépréciations des valeurs mobilières de placement ».
 
 Ce compte est débité par le crédit d'une subdivision du compte 7866 intitulée
 « Reprises sur dépréciations des valeurs mobilières de placement », lorsque la

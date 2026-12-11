@@ -4,17 +4,53 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Recueil-non-lucratif-2026.pdf, page 193
 
-Modèle de hors bilan HORS BILAN Total N Total N-1 ENGAGEMENTS DONNES
-Engagements de financement Engagements de financement en faveur
-d'établissements de crédit Engagements de financement en faveur de personnes
-physiques Engagements de financement en faveur de personnes morales
-Engagements de garantie Engagements de garantie en faveur d'établissements de
-crédit Engagements de garantie en faveur de personnes physiques Engagements de
-garantie en faveur de personnes morales Engagements sur titres Engagement de
-subventions à verser Subventions en faveur l’Etat, collectivités locales ou
-agences de l’Etat Autres subventions ENGAGEMENTS RECUS Engagements de
-financement Engagements de financement reçus d'établissements de crédit
-Engagements de financement reçus de personnes morales Engagements de garantie
+Modèle de hors bilan
+
+HORS BILAN
+
+Total N
+
+Total N-1 ENGAGEMENTS DONNES
+
+Engagements de financement
+
+Engagements de financement en faveur d'établissements de crédit
+
+Engagements de financement en faveur de personnes physiques
+
+Engagements de financement en faveur de personnes morales
+
+Engagements de garantie
+
+Engagements de garantie en faveur d'établissements de crédit
+
+Engagements de garantie en faveur de personnes physiques
+
+Engagements de garantie en faveur de personnes morales
+
+Engagements sur titres
+
+Engagement de subventions à verser
+
+Subventions en faveur l’Etat, collectivités locales ou agences de l’Etat
+
+Autres subventions
+
+ENGAGEMENTS RECUS
+
+Engagements de financement
+
+Engagements de financement reçus d'établissements de crédit
+
+Engagements de financement reçus de personnes morales
+
+Engagements de garantie
+
 Engagements de garantie reçus de l’Etat, collectivités locales ou agences de
-l’Etat Engagements de garantie reçus d'établissements de crédit Engagements
-sur titres Engagement de subventions à recevoir
+l’Etat
+
+Engagements de garantie reçus d'établissements de crédit
+
+Engagements sur titres
+
+Engagement de subventions à recevoir

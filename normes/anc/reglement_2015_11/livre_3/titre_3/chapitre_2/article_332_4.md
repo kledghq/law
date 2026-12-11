@@ -4,12 +4,15 @@ _Livre III : tenue, structure et fonctionnement des comptes ; Titre III : Règle
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 106
 
-COMPTE 25 : PLACEMENTS DANS DES ENTREPRISES LIÉES COMPTE 26 : PLACEMENTS DANS
-DES ENTREPRISES AVEC LESQUELLES IL EXISTE UN LIEN DE PARTICIPATION Les
-placements dans des entreprises liées ou dans des entreprises avec lesquelles
-existe un lien de participation, autres que ceux portés au compte 24 «
-Placements représentant les provisions techniques afférentes aux contrats en
-unités de compte », sont portés respectivement aux comptes 25 « Placements
+COMPTE 25 : PLACEMENTS DANS DES ENTREPRISES LIÉES
+
+COMPTE 26 : PLACEMENTS DANS DES ENTREPRISES AVEC LESQUELLES IL EXISTE UN LIEN
+DE PARTICIPATION
+
+Les placements dans des entreprises liées ou dans des entreprises avec
+lesquelles existe un lien de participation, autres que ceux portés au compte
+24 « Placements représentant les provisions techniques afférentes aux contrats
+en unités de compte », sont portés respectivement aux comptes 25 « Placements
 dans des entreprises liées » et 26 « Placements dans des entreprises avec
 lesquelles il existe un lien de participation ».
 

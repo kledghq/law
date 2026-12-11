@@ -1,4 +1,4 @@
-# Titre I : Règles d’établissement et de présentation des comptes
+# Titre I : Règles d’établissement et de présentation des comptes annuels
 
 2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
 

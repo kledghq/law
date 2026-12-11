@@ -46,7 +46,9 @@ sont supérieures aux obligations d'économies d'énergie.
 Si les économies d’énergie réalisées sont supérieures aux obligations
 d’économies d’énergie, un actif (stock ou en encours) est comptabilisé :
 
-**• Certificats en stock**
+•
+
+**Certificats en stock**
 
 Lorsqu’une action indirecte d’économie d’énergie est finalisée et que les
 éléments nécessaires au dépôt du dossier ont été reçus du tiers ou, dès qu’un
@@ -61,7 +63,9 @@ deux mois à la date de réception d’un dossier complet et conforme.
 Dès qu’il devient probable que les certificats ne seront finalement pas
 obtenus, ils sont dépréciés.
 
-**• Certificats en cours de production**
+•
+
+**Certificats en cours de production**
 
 Les certificats sont en cours de production lorsque le dossier à déposer au
 PNCEE pour les obtenir n’est pas encore déposable. Tel est le cas :
@@ -82,12 +86,18 @@ financières, versements à des programmes) restent dans le compte d’encours d
 production.
 
 Dès qu’il devient probable que les certificats ne seront finalement pas
-obtenus, ils sont dépréciés .
+obtenus, ils sont dépréciés . •
 
-**• Obligations couvertes par les certificats en cours de production**
+**Obligations couvertes par les certificats en cours de production**
 
 Les obligations sont éteintes par la réalisation des dépenses d’économies
 d’énergie, que les certificats correspondants soient obtenus, en cours
 d’obtention ou en cours de production.
 
-**• Actions indirectes • Programme**
+•
+
+**Actions indirectes**
+
+•
+
+**Programme**

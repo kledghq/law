@@ -18,10 +18,12 @@ selon les articles 323-9 et 619-7 ;
 • s’il n’existe pas d’obligations explicites ou implicites vis-à-vis des
 souscripteurs et détenteurs de jetons, les sommes collectées sont considérées
 comme définitivement acquises par l’émetteur et sont comptabilisées en
-produits, conformément à l’article 512-1 Le montant des droits et obligations
-est évalué selon le prix de souscription acquitté par un tiers souscripteur,
-hors attribution gratuite ou à des conditions de souscription préférentielles
-au sens de l’article 619-17, pour obtenir un jeton correspondant.
+produits, conformément à l’article 512-1
+
+Le montant des droits et obligations est évalué selon le prix de souscription
+acquitté par un tiers souscripteur, hors attribution gratuite ou à des
+conditions de souscription préférentielles au sens de l’article 619-17, pour
+obtenir un jeton correspondant.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

@@ -17,7 +17,9 @@ d’une provision à hauteur du risque encouru évalué à la date de l’arrêt
 _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Comptabilisation des opérations de cession d’éléments d’actif ou de
-titrisation - Instruction n° 94-06 de la Commission bancaire Rappels :
+titrisation - Instruction n° 94-06 de la Commission bancaire
+
+Rappels :
 
 1) Les éléments d’actif cédés assortis d’une garantie contre les risques de
 défaillance des débiteurs accordée par l’établissement cédant ou par des
@@ -43,10 +45,11 @@ article 1121-2)).
 Les éléments cédés étant maintenus à l’actif, la garantie contre les risques
 de défaillance des débiteurs accordée par l’établissement cédant ou par des
 entreprises intégrées globalement dans le même périmètre de consolidation n’a
-pas à être inscrite au hors-bilan Les titres vendus avec une faculté de rachat
-ou de reprise, conformément aux dispositions de l’article 4 – I du règlement
-n° 89-07 susvisé (voir article 2412-1), sont enregistrés de la manière
-suivante :
+pas à être inscrite au hors-bilan
+
+Les titres vendus avec une faculté de rachat ou de reprise, conformément aux
+dispositions de l’article 4 – I du règlement n° 89-07 susvisé (voir article
+2412-1), sont enregistrés de la manière suivante :
 
 - ils ne figurent plus à l’actif du cédant et sont inscrits à l’actif du
 cessionnaire sur la ligne correspondant à la catégorie de titres concernés ;
@@ -178,30 +181,35 @@ refinancement de la Banque de France – Instruction n° 98-05 du 10 avril 1998
 modifiée par l’instruction n° 2009-02 du 19 juin 2009 relative à la prise en
 compte des opérations de cession préalable à titre de garantie des créances
 privées et des créances représentatives de loyers d’opérations de crédit-bail,
-éligibles au refinancement de la Banque de France Article 1 L’opération de
-cession globale à la Banque de France de créances cotées 3, faite par les
-établissements de crédit à titre de garantie et préalablement à tout octroi de
-refinancement, est reportée dans l’élément «Engagements donnés» du hors bilan,
-pour la valeur brute comptable des créances cédées.
+éligibles au refinancement de la Banque de France
 
-Article 2 L’opération de cession globale à la Banque de France des créances
+Article 1
+
+L’opération de cession globale à la Banque de France de créances cotées 3,
+faite par les établissements de crédit à titre de garantie et préalablement à
+tout octroi de refinancement, est reportée dans l’élément «Engagements donnés»
+du hors bilan, pour la valeur brute comptable des créances cédées.
+
+Article 2
+
+L’opération de cession globale à la Banque de France des créances
 représentatives de loyers d’opérations de crédit-bail, faite par les
 établissements de crédit à titre de garantie et préalablement à tout octroi de
 refinancement, est reportée dans l’élément « Engagements donnés » du hors
 bilan, pour le montant nominal des loyers cédés.
 
-Article 3 La mobilisation auprès de la Banque de France, dans le cadre des
-opérations de refinancement, des créances répertoriées à l’article précédant
-aux articles 1 et 2 de la présente instruction est comptabilisée comme une
-opération de pension.
+Article 3
+
+La mobilisation auprès de la Banque de France, dans le cadre des opérations de
+refinancement, des créances répertoriées à l’article précédant aux articles 1
+et 2 de la présente instruction est comptabilisée comme une opération de
+pension.
 
 Chez le cédant, les créances mobilisées sont soustraites de l’élément «
-Engagements donnés »
-
-du hors bilan pour leur valeur brute comptable en ce qui concerne les créances
-cotées 3 et pour le montant nominal des loyers cédés pour les créances
-représentatives de loyers d’opérations de crédit-bail. Le montant de
-refinancement octroyé est enregistré sur l’élément «Valeurs données en
-pension» au passif en opérations de trésorerie et opérations interbancaires et
-alimente en contrepartie l’élément «Banques centrales et offices des chèques
-postaux» repris à l’actif du bilan.
+Engagements donnés » du hors bilan pour leur valeur brute comptable en ce qui
+concerne les créances cotées 3 et pour le montant nominal des loyers cédés
+pour les créances représentatives de loyers d’opérations de crédit-bail. Le
+montant de refinancement octroyé est enregistré sur l’élément «Valeurs données
+en pension» au passif en opérations de trésorerie et opérations interbancaires
+et alimente en contrepartie l’élément «Banques centrales et offices des
+chèques postaux» repris à l’actif du bilan.

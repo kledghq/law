@@ -121,11 +121,22 @@ constatés en l’absence de cet événement ?
 
 Y-a-t-il des produits et des charges directement liés à cet événement ?
 
-OUI NON NON OUI Comptabilisation en résultat exceptionnel Comptabilisation en
-résultat courant (exploitation ou financier) Y-a-t-il un événement majeur et
-inhabituel ?
+OUI
 
-NON OUI
+NON
+
+NON
+
+OUI
+
+Comptabilisation en résultat exceptionnel
+
+Comptabilisation en résultat courant (exploitation ou financier) Y-a-t-il un
+événement majeur et inhabituel ?
+
+NON
+
+OUI
 
 • Les produits et charges que l’entité aurait supportés indépendamment de la
 survenance de l’événement majeur et inhabituel ne sont pas inscrits en

@@ -4,7 +4,27 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 58
 
-Créances par catégories Valeur N-1 Acquisition Cession Variation des
-différences d'estimation Valeur N Libellé Total Prêts sains Libellé Total
-Prêts douteux Total Prêts Le détail des éléments constitutifs des postes «
-autres créances » et « autres dettes »est ventilé par nature.
+Créances par catégories
+
+Valeur
+
+N-1
+
+Acquisition
+
+Cession
+
+Variation des différences d'estimation
+
+Valeur N Libellé
+
+Total Prêts sains
+
+Libellé
+
+Total Prêts douteux
+
+Total Prêts
+
+Le détail des éléments constitutifs des postes « autres créances » et « autres
+dettes »est ventilé par nature.

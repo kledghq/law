@@ -4,6 +4,13 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 72
 
-N N-1 Engagements donnés 1 Engagements de financement 2 Engagements de
-garantie 3 Engagements sur titres Engagements reçus 4 Engagements de
-financement 5 Engagements de garantie 6 Engagements sur titres
+|  |  | N | N-1 |
+|---|---|---|---|
+|  | Engagements donnés |  |  |
+| 1 | Engagements de financement |  |  |
+| 2 | Engagements de garantie |  |  |
+| 3 | Engagements sur titres |  |  |
+|  | Engagements reçus |  |  |
+| 4 | Engagements de financement |  |  |
+| 5 | Engagements de garantie |  |  |
+| 6 | Engagements sur titres |  |  |

@@ -8,6 +8,4 @@ Les mouvements de la provision technique spéciale complémentaire sont
 enregistrés dans un sous-compte du compte 6100 « Variation des provisions
 d’assurance vie - affaires directes » inclus dans la rubrique du compte de
 résultat « Charges de provisions d’assurance vie et autres provisions
-techniques :
-
-provisions d’assurance Vie ».
+techniques : provisions d’assurance Vie ».

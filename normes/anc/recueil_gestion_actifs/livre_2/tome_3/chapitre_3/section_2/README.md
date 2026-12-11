@@ -1,4 +1,4 @@
-# Section 2 : Règles de comptabilisation et d’évaluation des actifs postérieurement à leur date d’entrée Sous-Section 1 : Stocks de bois sur pied
+# Section 2 : Règles de comptabilisation et d’évaluation des actifs postérieurement à leur date d’entrée
 
 2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
 

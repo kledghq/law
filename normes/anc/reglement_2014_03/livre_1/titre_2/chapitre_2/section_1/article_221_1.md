@@ -116,15 +116,19 @@ concernée.
 
 **• Couts directs liés à une acquisition engagés antérieurement à l’opération d’acquisition (frais d’acquisition de titres notamment)**
 
-• Comptes individuels Les coûts internes, ne constituant pas des frais
-d’acquisition, sont comptabilisés en charges de l’exercice. Les coûts externes
-constituant, sur le plan comptable, des frais d’acquisition, sont exclus du
-coût d’acquisition et sont comptabilisés en charges (art 213-2).
+• Comptes individuels
+
+Les coûts internes, ne constituant pas des frais d’acquisition, sont
+comptabilisés en charges de l’exercice. Les coûts externes constituant, sur le
+plan comptable, des frais d’acquisition, sont exclus du coût d’acquisition et
+sont comptabilisés en charges (art 213-2).
 
 Enfin, les coûts externes qui ne constitueraient pas sur le plan comptable des
 frais d’acquisition, sont comptabilisés uniquement en charges de l’exercice.
 
-• Comptes consolidés Dans les comptes consolidés :
+• Comptes consolidés
+
+Dans les comptes consolidés :
 
 - les coûts internes, ne constituant pas des frais d’acquisition, sont
 comptabilisés en charges de l’exercice ;

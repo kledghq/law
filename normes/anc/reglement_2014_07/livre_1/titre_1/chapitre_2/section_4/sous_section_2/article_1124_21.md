@@ -4,8 +4,9 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 42
 
-connexes à l'activité bancaire) Ventilation selon leur objet des provisions
-inscrites au poste 7 du passif et relatives à des opérations bancaires ou
-connexes à l'activité bancaire.
+connexes à l'activité bancaire)
+
+Ventilation selon leur objet des provisions inscrites au poste 7 du passif et
+relatives à des opérations bancaires ou connexes à l'activité bancaire.
 
 Variations de ces provisions au cours de l'exercice.

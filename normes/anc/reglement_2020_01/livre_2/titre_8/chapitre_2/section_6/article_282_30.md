@@ -15,7 +15,15 @@ communiquée.
 Une ventilation des engagements reçus et donnés par les groupes d'assurance
 est indiquée selon le modèle suivant :
 
-ENGAGEMENTS REÇUS ET DONNES N N-1 Engagements reçus Engagements donnés
+ENGAGEMENTS REÇUS ET DONNES
+
+N
+
+N-1
+
+Engagements reçus
+
+Engagements donnés
 
 - avals, cautions et garanties de crédits
 
@@ -23,7 +31,13 @@ ENGAGEMENTS REÇUS ET DONNES N N-1 Engagements reçus Engagements donnés
 
 - autres engagements sur titres, actifs ou revenus
 
-- autres engagements donnés Valeurs reçues en nantissement des cessionnaires
-et rétrocessionnaires Valeurs remises par des organismes réassurés avec
-caution solidaire ou avec substitution Valeurs appartenant à des institutions
-de prévoyance Autres valeurs détenues pour le compte de tiers
+- autres engagements donnés
+
+Valeurs reçues en nantissement des cessionnaires et rétrocessionnaires
+
+Valeurs remises par des organismes réassurés avec caution solidaire ou avec
+substitution
+
+Valeurs appartenant à des institutions de prévoyance
+
+Autres valeurs détenues pour le compte de tiers

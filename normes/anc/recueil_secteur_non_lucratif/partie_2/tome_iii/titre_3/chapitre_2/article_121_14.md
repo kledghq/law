@@ -6,11 +6,39 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 
 Subventions passées en charges :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Financement de politiques nationales (1) Subventions aux personnes
-physiques (1) Subventions aux personnes morales (1) Subventions vers groupe
-Action Logement Subventions vers autres personnes morales Autres subventions
-Attributions locatives Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité
+
+PSEEC
+
+Total N Total N-1 Financement de politiques nationales
+
+(1)
+
+Subventions aux personnes physiques
+
+(1)
+
+Subventions aux personnes morales (1)
+
+Subventions vers groupe Action Logement
+
+Subventions vers autres personnes morales
+
+Autres subventions
+
+Attributions locatives
+
+Total général
 
 (1) A détailler : les postes « Financement de politiques nationales », «
 Subventions aux personnes physiques » et « Subventions aux personnes morales »
@@ -33,16 +61,61 @@ Le détail des postes « Financement des politiques nationales, subventions aux
 personnes physiques et subventions aux personnes morales » peut être notamment
 présenté de la manière suivante :
 
-Activité PEEC Activité de caution Activité PEAEC Activité PSEEC Total N Total
-N-1 Financement de politiques nationales (1) ANRU Subventions ANIL -ADIL FNAL
-FNAP Subventions personnes physiques (1) Mobilité subventions Dont avances
-Loca-Pass Dont Subvention Mobili-Pass Dont Subvention pour l'emploi (LPE) Dont
-subvention aide Mobili-Jeunes Aide aux salariés en difficulté, ingénierie
-sociale Subventions personnes morales (1) Bonifications Prêts de Haut de bilan
-(PHBB) ACV Subventions Subventions aux organismes de logement social
-Subventions aux organismes de logement social Subventions aux organismes de
-logement intermédiaire Subvention pour les frais de fonctionnement d'Action
-Logement Groupe Subvention pour les frais de fonctionnement de l'Association
-pour l'accès aux garanties locatives (APAGL) NPNRU (Subvention AFL) Innovation
-- Ingénierie territoriale Aide aux salariés en difficulté Autres subventions
-(1) Total général
+Activité
+
+PEEC
+
+Activité de caution
+
+Activité
+
+PEAEC
+
+Activité PSEEC Total N Total N-1 Financement de politiques nationales (1)
+
+ANRU Subventions
+
+ANIL -ADIL
+
+FNAL FNAP
+
+Subventions personnes physiques (1)
+
+Mobilité subventions
+
+Dont avances Loca-Pass
+
+Dont Subvention Mobili-Pass
+
+Dont Subvention pour l'emploi (LPE)
+
+Dont subvention aide Mobili-Jeunes
+
+Aide aux salariés en difficulté, ingénierie sociale
+
+Subventions personnes morales (1)
+
+Bonifications Prêts de Haut de bilan (PHBB)
+
+ACV Subventions
+
+Subventions aux organismes de logement social
+
+Subventions aux organismes de logement social
+
+Subventions aux organismes de logement intermédiaire
+
+Subvention pour les frais de fonctionnement d'Action Logement Groupe
+
+Subvention pour les frais de fonctionnement de l'Association pour l'accès aux
+garanties locatives (APAGL)
+
+NPNRU (Subvention AFL)
+
+Innovation - Ingénierie territoriale
+
+Aide aux salariés en difficulté
+
+Autres subventions (1)
+
+Total général

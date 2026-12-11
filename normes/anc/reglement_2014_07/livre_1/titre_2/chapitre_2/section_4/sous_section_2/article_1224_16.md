@@ -4,10 +4,12 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 84
 
-investissement, titres de l’activité de portefeuille.) Ventilation des effets
-publics et valeurs assimilées, des obligations et autres titres à revenu fixe,
-des actions et autres titres à revenu variable entre les portefeuilles de
-transaction, de placement, d'investissement, d’activité de portefeuille.
+investissement, titres de l’activité de portefeuille.)
+
+Ventilation des effets publics et valeurs assimilées, des obligations et
+autres titres à revenu fixe, des actions et autres titres à revenu variable
+entre les portefeuilles de transaction, de placement, d'investissement,
+d’activité de portefeuille.
 
 Montant des titres ayant fait l'objet d'un transfert d'un portefeuille à un
 autre.

@@ -9,8 +9,26 @@ charge de frais de campagnes électorales ventilées par catégorie d’électio
 type de candidat (tenu ou non de déposer un compte de campagne) et par poste
 de charges sous la forme d’un tableau selon le modèle ci-dessous :
 
-Frais de campagnes électorales pris en charge Montant des frais Catégorie
-d’élection 1 à N Candidats tenus de déposer un compte de campagne
-Contributions aux candidats Prises en charge de dépenses électorales Charges 1
-à N Candidats non tenus de déposer un compte de campagne Contributions aux
-candidats Prises en charge de dépenses électorales Charges 1 à N TOTAL
+Frais de campagnes électorales pris en charge
+
+Montant des frais
+
+Catégorie d’élection 1 à N
+
+Candidats tenus de déposer un compte de campagne
+
+Contributions aux candidats
+
+Prises en charge de dépenses électorales
+
+Charges 1 à N
+
+Candidats non tenus de déposer un compte de campagne
+
+Contributions aux candidats
+
+Prises en charge de dépenses électorales
+
+Charges 1 à N
+
+TOTAL

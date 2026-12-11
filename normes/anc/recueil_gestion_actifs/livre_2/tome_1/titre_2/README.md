@@ -4,4 +4,4 @@
 
 ## Subdivisions
 
-- [Chapitre 1 : Règles d’établissement et de présentation des comptes annuels des organismes](chapitre_1/README.md): 25 articles
+- [Chapitre 1 : Règles d’établissement et de présentation des comptes annuels des organismes de titrisation](chapitre_1/README.md): 25 articles

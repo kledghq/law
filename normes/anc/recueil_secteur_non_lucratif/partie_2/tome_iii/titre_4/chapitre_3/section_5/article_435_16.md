@@ -9,8 +9,19 @@ aux candidats ventilées par catégorie d’élection, type de candidat (tenu ou
 non de déposer un compte de campagne) sous la forme d’un tableau selon le
 modèle ci-dessous :
 
-Prestations de services aux candidats Montant des prestations Catégorie
-d’élection 1 à N Prestations de services aux candidats Montant des prestations
+Prestations de services aux candidats
+
+Montant des prestations
+
+Catégorie d’élection 1 à N
+
+Prestations de services aux candidats
+
+Montant des prestations
+
 Prestations de services aux candidats tenus de déposer un compte de campagne
+
 Prestations de services aux candidats non tenus de déposer un compte de
-campagne TOTAL
+campagne
+
+TOTAL

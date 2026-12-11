@@ -7,16 +7,36 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de 
 Le résumé du plan de comptes qui présente pour chaque classe la liste des
 comptes à deux chiffres constitue le cadre comptable.
 
-COMPTES DE BILAN Classe 1 Classe 2 Classe 3 Classe 4 Classe 5 Comptes de
-capitaux (capitaux propres, autres fonds propres, emprunts et dettes
-assimilées) Comptes d’immobilisations Comptes de stocks et en-cours Comptes de
-tiers Comptes financiers
+COMPTES DE BILAN
+
+Classe 1
+
+Classe 2
+
+Classe 3
+
+Classe 4
+
+Classe 5
+
+Comptes de capitaux (capitaux propres, autres fonds propres, emprunts et
+dettes assimilées)
+
+Comptes d’immobilisations
+
+Comptes de stocks et en-cours
+
+Comptes de tiers
+
+Comptes financiers
 
 10. Capital et réserves 20.
 
 Immobilisations incorporelles et frais d’établissement
 
-30. - 40.
+30. -
+
+40.
 
 Fournisseurs et comptes rattachés
 
@@ -32,7 +52,9 @@ Immobilisations corporelles
 
 51. Banques, établissements financiers et assimilés
 
-12. Résultat de l’exercice 22.
+12. Résultat de l’exercice
+
+22.
 
 Immobilisations mises en concession
 
@@ -42,7 +64,9 @@ Immobilisations mises en concession
 
 52. Instruments financiers à terme et jetons détenus
 
-13. Subventions d’investissement 23.
+13. Subventions d’investissement
+
+23.
 
 Immobilisations en-cours, avances et acomptes
 
@@ -54,13 +78,19 @@ Immobilisations en-cours, avances et acomptes
 
 14. Provisions réglementées
 
-24. - 34. En-cours de production de services
+24. -
+
+34. En-cours de production de services
 
 44. État et autres collectivités publiques
 
 54. -
 
-15. Provisions 25. - 35. Stocks de produits
+15. Provisions
+
+25. -
+
+35. Stocks de produits
 
 45. Groupe et associés
 
@@ -70,7 +100,9 @@ Immobilisations en-cours, avances et acomptes
 
 26. Participations et créances rattachées à des participations
 
-36. - 46. Débiteurs divers et créditeurs divers
+36. -
+
+46. Débiteurs divers et créditeurs divers
 
 56. -
 
@@ -84,22 +116,35 @@ Immobilisations en-cours, avances et acomptes
 
 57. -
 
-18. Comptes de liaison des établissements et sociétés en participation 28.
+18. Comptes de liaison des établissements et sociétés en participation
+
+28.
 
 Amortissements des immobilisations
 
-38. - 48. Comptes de régularisation
+38. -
+
+48. Comptes de régularisation
 
 58. Virements internes
 
-19. - 29. Dépréciations des immobilisations
+19. -
 
-39. Dépréciations des stocks et en-cours 49.
+29. Dépréciations des immobilisations
+
+39. Dépréciations des stocks et en-cours
+
+49.
 
 Dépréciations des comptes de tiers
 
-59. Dépréciations des comptes financiers COMPTES DE GESTION Classe 6 Classe 7
-Comptes de charges Comptes de produits
+59. Dépréciations des comptes financiers
+
+COMPTES DE GESTION
+
+| Classe 6 | Classe 7 |
+|---|---|
+| Comptes de charges | Comptes de produits |
 
 60. Achats (sauf 603)
 
@@ -107,24 +152,25 @@ Comptes de charges Comptes de produits
 
 70. Ventes de produits fabriqués, prestations de services, marchandises
 
-61. Services extérieurs 71. Production stockée (ou déstockage).
-
-62. Autres services extérieurs 72. Production immobilisée
-
-63. Impôts, taxes et versements assimilés 73. -
-
-64. Charges de personnel 74. Subventions
-
-65. Autres charges de gestion courante 75. Autres produits de gestion courante
-
-66. Charges financières 76. Produits financiers
-
-67. Charges exceptionnelles 77. Produits exceptionnels
+| 61. Services extérieurs | 71. Production stockée |  |
+|---|---|---|
+|  | (ou déstockage). |  |
+| 62. Autres services extérieurs | 72. Production immobilisée |  |
+| 63. Impôts, taxes et versements assimilés | 73. | - |
+| 64. Charges de personnel | 74. Subventions |  |
+| 65. Autres charges de gestion courante | 75. Autres produits de gestion courante |  |
+| 66. Charges financières | 76. Produits financiers |  |
+| 67. Charges exceptionnelles | 77. Produits exceptionnels |  |
 
 68. Dotations aux amortissements, aux dépréciations et aux provisions
 
 78. Reprises sur amortissements, dépréciations et provisions
 
-69. Participation des salariés - Impôts sur les bénéfices et assimilés COMPTES
-SPECIAUX Classe 8 Cette classe de comptes regroupe les comptes spéciaux qui
-n’ont pas leur place dans les classes 1 à 7.
+69. Participation des salariés - Impôts sur les bénéfices et assimilés
+
+COMPTES SPECIAUX
+
+Classe 8
+
+Cette classe de comptes regroupe les comptes spéciaux qui n’ont pas leur place
+dans les classes 1 à 7.

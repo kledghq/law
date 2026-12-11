@@ -11,18 +11,36 @@ Compte 1061 : Réserves « Attributions économiques et professionnelles»
 Compte 1062 : Réserves « Activités sociales et culturelles »
 
 Compte 1101 : Report à nouveau « Attributions économiques et professionnelles
-» (solde créditeur) Compte 1102 : Report à nouveau « Activités sociales et
-culturelles » (solde créditeur) Compte 1191 : Report à nouveau « Attributions
-économiques et professionnelles » (solde débiteur) Compte 1192 : Report à
-nouveau « Activités sociales et culturelles » (solde débiteur) Compte 1201 :
-Résultat de l’exercice « Attributions économiques et professionnelles »
-(excédent) Compte 1202 : Résultat de l’exercice « Activités sociales et
-culturelles » (excédent) Compte 1291 : Résultat de l’exercice « Attributions
-économiques et professionnelles » (déficit) Compte 1292 : Résultat de
-l’exercice « Activités sociales et culturelles » (déficit) Compte 7403 :
-Autres subventions Compte 756201 : Subvention de fonctionnement Compte 756202
-: Contribution aux activités sociales et culturelles Le compte 41 et ses
-subdivisions sont intitulés « bénéficiaires ».
+» (solde créditeur)
+
+Compte 1102 : Report à nouveau « Activités sociales et culturelles » (solde
+créditeur)
+
+Compte 1191 : Report à nouveau « Attributions économiques et professionnelles
+» (solde débiteur)
+
+Compte 1192 : Report à nouveau « Activités sociales et culturelles » (solde
+débiteur)
+
+Compte 1201 : Résultat de l’exercice « Attributions économiques et
+professionnelles » (excédent)
+
+Compte 1202 : Résultat de l’exercice « Activités sociales et culturelles »
+(excédent)
+
+Compte 1291 : Résultat de l’exercice « Attributions économiques et
+professionnelles » (déficit)
+
+Compte 1292 : Résultat de l’exercice « Activités sociales et culturelles »
+(déficit)
+
+Compte 7403 : Autres subventions
+
+Compte 756201 : Subvention de fonctionnement
+
+Compte 756202 : Contribution aux activités sociales et culturelles
+
+Le compte 41 et ses subdivisions sont intitulés « bénéficiaires ».
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 

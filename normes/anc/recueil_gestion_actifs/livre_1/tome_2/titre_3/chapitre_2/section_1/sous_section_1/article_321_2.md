@@ -6,18 +6,55 @@ _Livre I : Règles applicables aux organismes de placement collectif à capital 
 
 Les OPCI utilisent le modèle de bilan actif suivant :
 
-Bilan au (date de clôture) en (devise de comptabilité) - Actif Exercice N
-Exercice N-1 Actifs à caractère immobilier Immeubles en cours, construits ou
-acquis et droits réels Contrats de crédit-bail Parts des sociétés de personnes
-article L214-36 2ème alinéa Parts et actions des sociétés article L214-36 3ème
-alinéa Actions négociées sur un marché réglementé article L214-36 4ème alinéa
-OPCI et organismes étrangers équivalents article L214-36 5ème alinéa Avances
-preneurs sur crédit-bail Autres actifs à caractère immobilier (1) Dépôts et
-instruments financiers non immobiliers Actions et valeurs assimilées
-Obligations et valeurs assimilées Titres de créances Organismes de placement
-collectif à capital variable (OPCVM et FIA) Dépôts Opérations temporaires sur
-titres Instruments financiers à terme Autres actifs Créances locataires Autres
-créances Dépôts à vue Total de l’actif
+Bilan au (date de clôture) en (devise de comptabilité) - Actif
+
+Exercice N
+
+Exercice N-1
+
+Actifs à caractère immobilier
+
+Immeubles en cours, construits ou acquis et droits réels
+
+Contrats de crédit-bail
+
+Parts des sociétés de personnes article L214-36 2ème alinéa
+
+Parts et actions des sociétés article L214-36 3ème alinéa
+
+Actions négociées sur un marché réglementé article L214-36 4ème alinéa
+
+OPCI et organismes étrangers équivalents article L214-36 5ème alinéa
+
+Avances preneurs sur crédit-bail
+
+Autres actifs à caractère immobilier (1)
+
+Dépôts et instruments financiers non immobiliers
+
+Actions et valeurs assimilées
+
+Obligations et valeurs assimilées
+
+Titres de créances
+
+Organismes de placement collectif à capital variable (OPCVM et FIA)
+
+Dépôts
+
+Opérations temporaires sur titres
+
+Instruments financiers à terme
+
+Autres actifs
+
+Créances locataires
+
+Autres créances
+
+Dépôts à vue
+
+Total de l’actif
 
 (1) Les autres actifs à caractère immobilier comprennent les avances en compte
 courant et les dépôts et cautionnements versés.

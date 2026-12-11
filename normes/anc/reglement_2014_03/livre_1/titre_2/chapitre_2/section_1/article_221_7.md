@@ -42,7 +42,6 @@ différentes, en partie indissociables : du titre lui-même, du secteur, d’un
 accident du marché boursier, etc... La moins-value latente qui pourrait donner
 lieu à compensation doit être déterminée à partir du cours moyen du dernier
 mois conformément à la règle d’évaluation énoncée par le présent règlement ;
-
 aussi c’est dans ce cours moyen du dernier mois que doit être recherchée la
 baisse anormale et momentanée et non au regard de l’évolution du cours de
 bourse dans les périodes précédant et suivant la clôture de l’exercice ;

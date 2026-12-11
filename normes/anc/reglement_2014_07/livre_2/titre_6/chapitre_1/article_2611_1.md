@@ -24,9 +24,11 @@ _Recueil des normes comptables, RECUEIL_BANQUE-2025.pdf._
 
 Mode comptabilisation - Reprise Instruction n° 94-08 du 14 mars 1994 modifiée
 par l’instruction n°2009-02 du 19 juin 2009 concernant la comptabilisation des
-opérations relatives aux plans d’épargne populaire Les dépôts reçus au titre
-d’un plan d’épargne populaire ouvert et géré par un établissement de crédit
-sont inscrits dans l’élément « Comptes d’épargne à régime spécial ».
+opérations relatives aux plans d’épargne populaire
+
+Les dépôts reçus au titre d’un plan d’épargne populaire ouvert et géré par un
+établissement de crédit sont inscrits dans l’élément « Comptes d’épargne à
+régime spécial ».
 
 Le montant des intérêts dus par un établissement au souscripteur d’un plan
 d’épargne populaire est enregistré dans l’élément «Plans d’épargne populaire»

@@ -26,6 +26,7 @@ incluses dans le périmètre de consolidation.
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
 (IR1) Articulation des articles L233-16 et L233-17-2 du code de commerce
+
 L’obligation d’établir des comptes consolidés résulte d’un lien de contrôle
 entre une entité consolidante et d’autres entités. Le contrôle s’entend comme
 « contrôle exclusif » ou « contrôle conjoint ». Une entité qui n’aurait aucun

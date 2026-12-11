@@ -1,6 +1,6 @@
 ## Règlement ANC n° 2015-11 (assurance), article 410-1
 
-_Livre IV : modèles de comptes annuels ; Titre I : Règles d’établissement et de présentation des comptes_
+_Livre IV : modèles de comptes annuels ; Titre I : Règles d’établissement et de présentation des comptes annuels_
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 117
 

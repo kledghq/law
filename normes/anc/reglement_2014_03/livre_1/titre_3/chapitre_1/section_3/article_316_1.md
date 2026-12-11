@@ -4,13 +4,17 @@ _Livre I : principes généraux applicables aux différents postes des documents
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 33
 
-1- Définition Les avances conditionnées sont des avances accordées par l'Etat,
-un organisme public, une société ou un établissement contrôlé par l'Etat ou un
-organisme public et dont le remboursement est conditionné par le succès du
-projet financé. En l’absence de succès du projet financé, le contrat prévoit
-que l’avance est partiellement ou totalement abandonnée par le prêteur.
+1- Définition
 
-2- Comptabilisation Sont inscrits sur la ligne « Avances conditionnées » :
+Les avances conditionnées sont des avances accordées par l'Etat, un organisme
+public, une société ou un établissement contrôlé par l'Etat ou un organisme
+public et dont le remboursement est conditionné par le succès du projet
+financé. En l’absence de succès du projet financé, le contrat prévoit que
+l’avance est partiellement ou totalement abandonnée par le prêteur.
+
+2- Comptabilisation
+
+Sont inscrits sur la ligne « Avances conditionnées » :
 
 • au crédit du compte 1673 – Avances conditionnées montant principal , le
 principal d’une avance répondant aux dispositions du 1 du présent article.

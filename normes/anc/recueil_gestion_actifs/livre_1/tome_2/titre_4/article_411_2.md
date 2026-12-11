@@ -13,10 +13,8 @@ moins-values réalisées nettes (compte 1202).
 Les sommes mises en distribution sont soldées par un compte financier.
 
 Les sommes reportées sont virées au compte aux comptes 111 « report à nouveau
-des résultats nets antérieurs »
-
-et 112 « Report à nouveau des plus ou moins-values réalisées nettes
-antérieures non distribuées ».
+des résultats nets antérieurs » et 112 « Report à nouveau des plus ou
+moins-values réalisées nettes antérieures non distribuées ».
 
 Les sommes capitalisées sont portées au compte 101 « Capital en début
 d’exercice ».
@@ -28,11 +26,12 @@ Les autres comptes de classe 1 concernant l’exercice sont virés au compte 101
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR5 : modalités comptables de remontée en capital du compte 104 Afin que le
-compte 1041 « frais d’acquisition » représente à tout moment le montant total
-des frais d’acquisition relatifs aux actifs détenus, la remontée du solde de
-ce compte en compte 101 « Capital en début d’exercice » est réalisée par le
-compte 1049 « Frais d’acquisition en début d’exercice ».
+IR5 : modalités comptables de remontée en capital du compte 104
+
+Afin que le compte 1041 « frais d’acquisition » représente à tout moment le
+montant total des frais d’acquisition relatifs aux actifs détenus, la remontée
+du solde de ce compte en compte 101 « Capital en début d’exercice » est
+réalisée par le compte 1049 « Frais d’acquisition en début d’exercice ».
 
 Des modalités de suivi de ces frais devront être mises en place afin d’assurer
 à tout moment l’identification des montants individuels par actif concerné.

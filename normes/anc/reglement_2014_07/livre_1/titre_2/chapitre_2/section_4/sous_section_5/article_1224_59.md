@@ -4,23 +4,45 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 97
 
-Informations financières (5) Filiales et participations (1) Capital (6)
-Réserves et report à nouveau avant affectation des résultats (6) (10)
-Quote-part du capital détenue (en pourcentage) Valeurs comptables des titres
-détenus
+Informations financières (5)
 
-(7) (8) Prêts et avances consentis par la société et non encore remboursés
+Filiales et participations (1)
+
+Capital
+
+(6)
+
+Réserves et report à nouveau avant affectation des résultats (6)
+
+(10)
+
+Quote-part du capital détenue (en pourcentage)
+
+Valeurs comptables des titres détenus
+
+(7) (8)
+
+Prêts et avances consentis par la société et non encore remboursés
 
 (7) (9) Montant des cautions et avals donnés par la société (7) PNB ou Chiffre
 d’affaires hors taxes (à préciser du dernier exercice écoulé (7) (10)
 Résultats (bénéfice ou perte du dernier exercice clos)
 
 (7) (10) Dividendes encaissés par la société au cours de l’exercice (7)
-Observations A. Renseignements détaillés concernant les filiales et les
-participations (2) (3) 1). Filiale (1) (à détailler) (+ de 50 % du capital
-détenu par la société) Brute Nette 2). Participations (à détailler) (10 à 50 %
-du capital détenu par la société) B. Renseignements globaux concernant les
-autres filiales ou participations
+Observations
+
+A. Renseignements détaillés concernant les filiales et les participations (2)
+(3)
+
+1). Filiale (1) (à détailler) (+ de 50 % du capital détenu par la société)
+
+Brute
+
+Nette
+
+2). Participations (à détailler) (10 à 50 % du capital détenu par la société)
+
+B. Renseignements globaux concernant les autres filiales ou participations
 
 1. Filiales non reprises au § A
 

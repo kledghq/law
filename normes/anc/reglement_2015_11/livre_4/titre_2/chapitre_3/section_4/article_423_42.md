@@ -15,6 +15,26 @@ A défaut de renseignements quantitatifs suffisamment fiables, des informations
 qualitatives sont apportées, notamment sur les difficultés rencontrées pour
 évaluer les contributions concernées.
 
-Évaluation des contributions volontaires en nature N N-1 Produits Bénévolat
-Prestations en nature Dons en nature Total Charges Secours en nature Mise à
-disposition gratuite de biens et services Personnel bénévole Total
+Évaluation des contributions volontaires en nature
+
+N
+
+N-1 Produits
+
+Bénévolat
+
+Prestations en nature
+
+Dons en nature
+
+Total
+
+Charges
+
+Secours en nature
+
+Mise à disposition gratuite de biens et services
+
+Personnel bénévole
+
+Total

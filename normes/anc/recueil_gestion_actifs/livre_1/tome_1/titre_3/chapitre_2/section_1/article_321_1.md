@@ -21,17 +21,19 @@ faible volatilité (LVNAV) ;
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR 3 - Terminologie retenue Dans la règlementation française ces OPC à capital
-variable peuvent prendre la forme soit de SICAV soit de fonds. Cependant pour
-respecter la terminologie du règlement européen 2017-1131 qui les définit et
-les encadre, c’est le terme « fonds monétaire » qui est retenu dans l’ensemble
-de ce chapitre.
+IR 3 - Terminologie retenue
 
-IR 3 - Nature des actifs éligibles des fonds monétaires Les actifs éligibles
-de chaque nature de fonds monétaires sont définis par le règlement européen
-2017/1131 et doivent respecter des critères de maturité moyenne pondérée (WAM
-ou weighted average maturity) et de durée de vie moyenne pondérée (WAL ou
-weighted average life) et d’échéance. Les critères d’éligibilité des fonds
-monétaires sont définis à l’article 24 du règlement européen 2017/1131 pour
-les fonds monétaires à court terme et à l’article 25 pour les fonds monétaires
-standard.
+Dans la règlementation française ces OPC à capital variable peuvent prendre la
+forme soit de SICAV soit de fonds. Cependant pour respecter la terminologie du
+règlement européen 2017-1131 qui les définit et les encadre, c’est le terme «
+fonds monétaire » qui est retenu dans l’ensemble de ce chapitre.
+
+IR 3 - Nature des actifs éligibles des fonds monétaires
+
+Les actifs éligibles de chaque nature de fonds monétaires sont définis par le
+règlement européen 2017/1131 et doivent respecter des critères de maturité
+moyenne pondérée (WAM ou weighted average maturity) et de durée de vie moyenne
+pondérée (WAL ou weighted average life) et d’échéance. Les critères
+d’éligibilité des fonds monétaires sont définis à l’article 24 du règlement
+européen 2017/1131 pour les fonds monétaires à court terme et à l’article 25
+pour les fonds monétaires standard.

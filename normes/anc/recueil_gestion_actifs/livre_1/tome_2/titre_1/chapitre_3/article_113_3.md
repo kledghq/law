@@ -10,7 +10,7 @@ neutralise l’incidence des souscriptions et des rachats sur le montant
 unitaire. Ce mécanisme de régularisation des résultats nets et des plus et
 moins-values réalisées nettes permet à chaque porteur de percevoir un même
 montant unitaire sur ces distributions, quelle que soit sa date de
-souscription.
+souscription. •
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -42,10 +42,12 @@ souscription se décompose comme suit :
 • Après souscription l’actif net reste égal à 1 010 K€, correspondant à 10 100
 parts de 100 € de VL, et la décomposition de la VL unitaire ne change pas.
 
-IR 5 - Fonctionnement des comptes de régularisation Les comptes de
-régularisations sont ventilés et enregistrés en fonction de la nature des
-sommes distribuables et de l’exercice de provenance, afin que chaque porteur
-reçoive, le cas échéant, le même montant unitaire distribuable :
+IR 5 - Fonctionnement des comptes de régularisation
+
+Les comptes de régularisations sont ventilés et enregistrés en fonction de la
+nature des sommes distribuables et de l’exercice de provenance, afin que
+chaque porteur reçoive, le cas échéant, le même montant unitaire distribuable
+:
 
 • les comptes de régularisation de résultats nets de l’exercice et des plus ou
 moins-values réalisées nettes de l’exercice sont enregistrés en classe 7 : 772
@@ -54,9 +56,8 @@ cession d’actifs » ;
 
 • les comptes de régularisation de l’exercice clos, du report à nouveau et des
 plus-values réalisées nettes non distribuées des exercices antérieurs sont
-enregistrés distinctement, selon leur nature, en comptes 19 ;
-
-• les acomptes, enregistrés en moins des capitaux propres, voient leur
-régularisations enregistrées au compte
+enregistrés distinctement, selon leur nature, en comptes 19 ; les acomptes,
+enregistrés en moins des capitaux propres, voient leur régularisations
+enregistrées au compte
 
 198 « régularisation des acomptes versés ».

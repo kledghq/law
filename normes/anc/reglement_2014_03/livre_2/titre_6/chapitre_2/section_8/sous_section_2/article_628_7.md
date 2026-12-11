@@ -31,11 +31,13 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 **Note de présentation du règlement ANC n°2015-05 relatif aux instruments financiers à terme et aux opérations de couverture**
 
-Comptabilité de couverture La comptabilité de couverture n’est pas
-optionnelle, ce qui permet d’assurer une cohérence avec la gestion financière
-de l’entreprise. Ainsi, toute opération identifiée comme une couverture en
-gestion doit être qualifiée comme couverture en comptabilité, sauf si les
-critères de qualification du présent règlement ne sont pas respectés.
+Comptabilité de couverture
+
+La comptabilité de couverture n’est pas optionnelle, ce qui permet d’assurer
+une cohérence avec la gestion financière de l’entreprise. Ainsi, toute
+opération identifiée comme une couverture en gestion doit être qualifiée comme
+couverture en comptabilité, sauf si les critères de qualification du présent
+règlement ne sont pas respectés.
 
 Une opération qui ne répond pas (ou plus) à ces critères suit le traitement
 comptable d’une opération non qualifiée de couverture, c'est-à-dire une
@@ -60,29 +62,35 @@ de taux, de matière première ou de change entre une centrale de trésorerie et
 une autre entité d’un même groupe, ou encore des garanties équivalentes
 contractées avec la Coface ou tout organisme comparable.
 
-Couverture partielle Une exposition peut être couverte partiellement sur une
-proportion seulement (en montant et/ou en durée). Une exposition couverte peut
-consister en un risque asymétrique (ex. risque d’évolution d’un taux au-delà
-d’un certain seuil).
+Couverture partielle
+
+Une exposition peut être couverte partiellement sur une proportion seulement
+(en montant et/ou en durée). Une exposition couverte peut consister en un
+risque asymétrique (ex. risque d’évolution d’un taux au-delà d’un certain
+seuil).
 
 Un élément peut être couvert contre un ou des risques particuliers (ex.
 couverture du seul risque de change d’un emprunt en devises) ou une portion de
 ceux-ci.
 
-Qualification de couverture d’un instrument préexistant Le mode de gestion des
-risques des entreprises est pris en compte, ainsi, il est possible de débuter
-une relation de couverture avec un instrument déjà existant ou de mettre fin à
-une relation de couverture de façon prospective avant que l’instrument ne soit
-arrivé à son terme en cas de changement de la relation en lien avec la gestion
-financière de l’entreprise. Par exemple, si un emprunt à taux variable couvert
-par un swap de taux est remboursé par anticipation, ce swap existant peut être
-qualifié ultérieurement en couverture d’un nouvel emprunt à taux variable.
+Qualification de couverture d’un instrument préexistant
 
-Cas des ventes d’options Par exemple, une vente d’option est éligible en tant
-qu’instrument de couverture lorsqu’elle vient couvrir une exposition de nature
-optionnelle inverse (ex. un taux variable avec un taux plafond) ou se combine
-à un autre instrument de couverture sans générer de position vendeuse nette
-d’options (ex. « tunnel » d’options, y compris à prime nulle).
+Le mode de gestion des risques des entreprises est pris en compte, ainsi, il
+est possible de débuter une relation de couverture avec un instrument déjà
+existant ou de mettre fin à une relation de couverture de façon prospective
+avant que l’instrument ne soit arrivé à son terme en cas de changement de la
+relation en lien avec la gestion financière de l’entreprise. Par exemple, si
+un emprunt à taux variable couvert par un swap de taux est remboursé par
+anticipation, ce swap existant peut être qualifié ultérieurement en couverture
+d’un nouvel emprunt à taux variable.
+
+Cas des ventes d’options
+
+Par exemple, une vente d’option est éligible en tant qu’instrument de
+couverture lorsqu’elle vient couvrir une exposition de nature optionnelle
+inverse (ex. un taux variable avec un taux plafond) ou se combine à un autre
+instrument de couverture sans générer de position vendeuse nette d’options
+(ex. « tunnel » d’options, y compris à prime nulle).
 
 Par ailleurs, certaines opérations ou composantes d’opérations, en général
 caractérisées par une vente d’option, peuvent être considérées comme une
@@ -99,10 +107,12 @@ En revanche, d’autres stratégies de couverture intègrent une composante
 supplémentaire pour l’entreprise. Ces opérations doivent suivre un traitement
 comptable spécifique mentionné à la sous section3.
 
-Couverture de change Concernant le risque de change, les instruments non
-dérivés, tels qu’un emprunt en devises étrangères ou une trésorerie en devise,
-peuvent être qualifiés d’instrument de couverture. Une telle qualification
-peut modifier le traitement comptable normal des écarts de change (latents ou
-réalisés) associés à ces opérations.
+Couverture de change
+
+Concernant le risque de change, les instruments non dérivés, tels qu’un
+emprunt en devises étrangères ou une trésorerie en devise, peuvent être
+qualifiés d’instrument de couverture. Une telle qualification peut modifier le
+traitement comptable normal des écarts de change (latents ou réalisés)
+associés à ces opérations.
 
 Pour le traitement des écarts de change cf. article 420-6-2 et article 420-8.

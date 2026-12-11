@@ -35,10 +35,12 @@ convention.
 
 **IR3 - Terrains – Changement d’affectation**
 
-Plan comptable général Art. 211-7 : « Un stock est un actif détenu pour être
-vendu dans le cours normal de l’activité, ou en cours de production pour une
-telle vente, ou destiné à être consommé dans le processus de production ou de
-prestation de services, sous forme de matières premières et de fournitures… »
+Plan comptable général
+
+Art. 211-7 : « Un stock est un actif détenu pour être vendu dans le cours
+normal de l’activité, ou en cours de production pour une telle vente, ou
+destiné à être consommé dans le processus de production ou de prestation de
+services, sous forme de matières premières et de fournitures… »
 
 Art. 1221-60 : « Les biens dont la destination est indéterminée à l’entrée
 dans le patrimoine de l’entité sont enregistrés comme s’il s’agissait de biens
@@ -51,8 +53,9 @@ d’immobilisations lorsqu’ils sont destinés à être récupérés pour de no
 installations ou dans un compte spécial de stocks s’ils sont destinés à être
 vendus ».
 
-Comptabilisation des terrains Les immeubles construits ou acquis par les
-entités sont destinés soit à:
+Comptabilisation des terrains
+
+Les immeubles construits ou acquis par les entités sont destinés soit à:
 
 - intégrer le patrimoine locatif ;
 

@@ -19,8 +19,10 @@ postérieurement à la date de cette acquisition.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR4) Retraitement des acquisitions Le groupe G établit pour la première fois
-des comptes consolidés au titre de l’exercice clos le 31 décembre 20x8. Il
-décide de retraiter une acquisition d’entité intervenue le 30 juin 20x6. Il
-doit alors retraiter toutes les acquisitions intervenues entre le 30 juin 20X6
-et l’ouverture de l’exercice comparatif, soit le 1er janvier 20x7.
+(IR4) Retraitement des acquisitions
+
+Le groupe G établit pour la première fois des comptes consolidés au titre de
+l’exercice clos le 31 décembre 20x8. Il décide de retraiter une acquisition
+d’entité intervenue le 30 juin 20x6. Il doit alors retraiter toutes les
+acquisitions intervenues entre le 30 juin 20X6 et l’ouverture de l’exercice
+comparatif, soit le 1er janvier 20x7.

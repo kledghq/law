@@ -8,9 +8,7 @@ Règles de déclassement :
 
 - méthodes retenues pour l’identification des encours douteux, notamment,
 modalités d’application du critère de contagion ; traitement des créances
-restructurées ;
-
-conditions de retour vers l’encours sain,
+restructurées ; conditions de retour vers l’encours sain,
 
 - méthodes retenues pour le déclassement vers l’encours douteux compromis ;
 règles de passage en perte.

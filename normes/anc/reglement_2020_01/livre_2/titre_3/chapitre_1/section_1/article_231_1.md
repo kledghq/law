@@ -15,12 +15,16 @@ apport partiel d’actifs est assimilée à une entité.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR3) Branche autonome d’activité Une branche autonome d’activité est une
-division d’une entité qui constitue, du point de vue de l’organisation, une
-exploitation autonome, c’est-à-dire un ensemble capable de fonctionner par ses
-propres moyens (Règlement ANC n°2014-03 – article 710-2) (IR4) Exemples
-d’acquisitions/ prise de contrôle Une acquisition/prise de contrôle peut
-correspondre :
+(IR3) Branche autonome d’activité
+
+Une branche autonome d’activité est une division d’une entité qui constitue,
+du point de vue de l’organisation, une exploitation autonome, c’est-à-dire un
+ensemble capable de fonctionner par ses propres moyens (Règlement ANC
+n°2014-03 – article 710-2)
+
+(IR4) Exemples d’acquisitions/ prise de contrôle
+
+Une acquisition/prise de contrôle peut correspondre :
 
 - à l’achat de titres représentatifs du contrôle ;
 

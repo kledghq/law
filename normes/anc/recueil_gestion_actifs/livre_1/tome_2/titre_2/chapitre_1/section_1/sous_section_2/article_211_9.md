@@ -14,13 +14,16 @@ actuelle. Elles sont inscrites directement dans un compte de capital.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR3 - Précisions sur les écarts relevant d’une différence d’estimation Dans le
-cas des immeubles acquis moyennant paiement de rentes viagères, les écarts
-entre la valeur actuelle de l’actif immobilier et son coût d’acquisition sont
-comptabilisés en différences d’estimation.
+IR3 - Précisions sur les écarts relevant d’une différence d’estimation
+
+Dans le cas des immeubles acquis moyennant paiement de rentes viagères, les
+écarts entre la valeur actuelle de l’actif immobilier et son coût
+d’acquisition sont comptabilisés en différences d’estimation.
 
 Dans le cas des immeubles maintenus au coût de revient, la moins-value latente
 consécutive à une perte de valeur est inscrite directement en différence
-d’estimation dans un compte de capital Dans le cas des immeubles en cours, le
-montant de la moins-value latente, qui excède le coût de revient de l’immeuble
-en construction inscrit au bilan, fait l’objet d’une provision.
+d’estimation dans un compte de capital
+
+Dans le cas des immeubles en cours, le montant de la moins-value latente, qui
+excède le coût de revient de l’immeuble en construction inscrit au bilan, fait
+l’objet d’une provision.

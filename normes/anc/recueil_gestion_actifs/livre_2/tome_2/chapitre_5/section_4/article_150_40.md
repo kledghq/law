@@ -10,10 +10,8 @@ Les engagements hors bilan présentent :
 hypothèques) données par la SCPI ;
 
 • le montant global des engagements financiers qui ne figurent pas dans la
-colonne « valeurs bilantielles »
-
-de l’état du patrimoine (acquisition en l’état futur d’achèvement, engagement
-d’achat) ;
+colonne « valeurs bilantielles » de l’état du patrimoine (acquisition en
+l’état futur d’achèvement, engagement d’achat) ;
 
 • les engagements reçus ou donnés :
 
@@ -24,6 +22,18 @@ o les autres engagements reçus ou donnés.
 A titre indicatif, ces informations peuvent être données sous la forme
 suivante :
 
-Hors-bilan au (date d’arrêté) Exercice N Exercice N -1 Dettes garanties
-Engagements donnés Engagements reçus Garanties données Garanties reçues Aval,
-cautions
+Hors-bilan au (date d’arrêté)
+
+Exercice N
+
+Exercice N -1 Dettes garanties
+
+Engagements donnés
+
+Engagements reçus
+
+Garanties données
+
+Garanties reçues
+
+Aval, cautions

@@ -4,11 +4,13 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 182
 
-80 : Engagements Les comptes d'engagements peuvent enregistrer des droits et
-obligations susceptibles de modifier le montant ou la consistance du
-patrimoine de l'entité. Les effets des droits et obligations sur le montant ou
-la consistance du patrimoine sont subordonnés à la réalisation de conditions
-ou d'opérations ultérieures.
+80 : Engagements
+
+Les comptes d'engagements peuvent enregistrer des droits et obligations
+susceptibles de modifier le montant ou la consistance du patrimoine de
+l'entité. Les effets des droits et obligations sur le montant ou la
+consistance du patrimoine sont subordonnés à la réalisation de conditions ou
+d'opérations ultérieures.
 
 Les subdivisions du compte 80 fournissent le détail par nature des divers
 engagements.
@@ -16,7 +18,9 @@ engagements.
 Les comptes 801 et 802 enregistrent respectivement la situation éventuellement
 débitrice et créditrice de l'entité vis-à-vis des tiers.
 
-801 Engagements donnés par l'entité
+801
+
+Engagements donnés par l'entité
 
 8011 Avals, cautions, garanties
 
@@ -30,7 +34,9 @@ débitrice et créditrice de l'entité vis-à-vis des tiers.
 
 8018 Autres engagements donnés.
 
-802 Engagements reçus par l'entité
+802
+
+Engagements reçus par l'entité
 
 8021 Avals, cautions, garanties
 
@@ -62,7 +68,9 @@ des écritures d'engagements afférentes à l'effet retourné.
 
 Des comptes de contrepartie sont ouverts dans le compte 809.
 
-809 Contrepartie des engagements
+809
+
+Contrepartie des engagements
 
 8091 Contrepartie 801
 

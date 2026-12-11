@@ -8,6 +8,24 @@ Le parti mentionne dans l’annexe les conditions d’octroi des prêts consenti
 par le parti ou par les entités intégrées sous la forme d’un tableau selon le
 modèle suivant :
 
-Prêts Date début Capital initial Durée de rembours ement Mode amortissement
-Capital restant dû Taux fixe ou référence + marge Plancher ou plafond
-Garanties Nom de l’emprunteur Prêts 1 à N TOTAL
+Prêts
+
+Date début
+
+Capital initial
+
+Durée de rembours ement
+
+Mode amortissement
+
+Capital restant dû
+
+Taux fixe ou référence + marge
+
+Plancher ou plafond
+
+Garanties Nom de l’emprunteur
+
+Prêts 1 à N
+
+TOTAL

@@ -30,21 +30,40 @@ nature de l’entité intégrée :
 
 **Entité Intégration des écritures comptables dans les comptes annuels du parti Intégration dans les comptes d’ensemble par intégration globale**
 
-Parti Oui - Société ou entreprise détenue à hauteur de 50 % au moins du
-capital social
+Parti
 
-- Oui Entité détenue à hauteur de 50 % au moins des sièges de l’organe
+Oui -
+
+Société ou entreprise détenue à hauteur de
+
+50 % au moins du capital social
+
+- Oui
+
+Entité détenue à hauteur de 50 % au moins des sièges de l’organe
 d’administration
 
-- Oui Entité dans laquelle le parti exerce un pouvoir prépondérant de décision
-ou de gestion Si pas de personnalité morale et pas de comptes Si personnalité
-morale ou établit des comptes annuels Organisation territoriale ou spécialisée
-Si pas de personnalité morale et pas de comptes Si personnalité morale ou
-établit des comptes annuels Mandataire du parti ou de ses organisations
-territoriales ou spécialisées (art. 11 de la loi n°88-227 précitée) Cas
-particulier : Les opérations réalisées par le(s) mandataire(s) au nom et pour
-le compte du parti ou de ses organisations territoriales ou spécialisées sont
-intégrées aux comptes de l’entité mandante en application de l’article 621-11
-du règlement ANC n° 2014-03 (comptabilisation directement dans ses comptes,
-selon leur nature, des actifs, passifs, produits et charges, objets du mandat
-ainsi que les honoraires du mandataire).
+- Oui
+
+Entité dans laquelle le parti exerce un pouvoir prépondérant de décision ou de
+gestion
+
+Si pas de personnalité morale et pas de comptes
+
+Si personnalité morale ou établit des comptes annuels
+
+Organisation territoriale ou spécialisée
+
+Si pas de personnalité morale et pas de comptes
+
+Si personnalité morale ou établit des comptes annuels
+
+Mandataire du parti ou de ses organisations territoriales ou spécialisées
+(art. 11 de la loi n°88-227 précitée)
+
+Cas particulier : Les opérations réalisées par le(s) mandataire(s) au nom et
+pour le compte du parti ou de ses organisations territoriales ou spécialisées
+sont intégrées aux comptes de l’entité mandante en application de l’article
+621-11 du règlement ANC n° 2014-03 (comptabilisation directement dans ses
+comptes, selon leur nature, des actifs, passifs, produits et charges, objets
+du mandat ainsi que les honoraires du mandataire).

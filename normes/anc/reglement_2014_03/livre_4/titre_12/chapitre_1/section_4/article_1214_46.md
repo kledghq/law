@@ -4,14 +4,15 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 169
 
-46 : Débiteurs divers et créditeurs divers Lors de la cession
-d'immobilisations incorporelles et corporelles, le compte 462 « Créances sur
-cessions d'immobilisations » est débité du prix de cession des éléments cédés,
-par le crédit du compte 757 « Produits des cessions d’immobilisations
-incorporelles et corporelles » ; simultanément, le compte d'immobilisations
-concerné est crédité par le débit du compte 657 « Valeurs comptables des
-immobilisations incorporelles et corporelles cédées » ; les amortissements en
-sont déduits.
+46 : Débiteurs divers et créditeurs divers
+
+Lors de la cession d'immobilisations incorporelles et corporelles, le compte
+462 « Créances sur cessions d'immobilisations » est débité du prix de cession
+des éléments cédés, par le crédit du compte 757 « Produits des cessions
+d’immobilisations incorporelles et corporelles » ; simultanément, le compte
+d'immobilisations concerné est crédité par le débit du compte 657 « Valeurs
+comptables des immobilisations incorporelles et corporelles cédées » ; les
+amortissements en sont déduits.
 
 Lors de la cession d’immobilisations financières autres que les titres
 immobilisés de l’activité de portefeuille, le compte 462 « Créances sur

@@ -20,9 +20,14 @@ ainsi que les engagements résultant de contrats qualifiés de « portage » ;
 
 Informations au titre des opérations réalisées avec les principaux
 actionnaires et les organes d’administration, de direction ou de surveillance
-Désignation du tiers Nature de la relation avec le tiers Montant des
-transactions réalisées avec le tiers au cours de l’exercice Autres
-informations
+
+Désignation du tiers
+
+Nature de la relation avec le tiers
+
+Montant des transactions réalisées avec le tiers au cours de l’exercice
+
+Autres informations
 
 - les engagements en matière de pensions ou indemnités assimilées.
 
@@ -38,16 +43,34 @@ information nécessaire à une bonne compréhension.
 
 **Engagements hors bilan**
 
-Lignes à développer par catégorie d’engagements Une subdivision peut être
-faite afin de distinguer les engagements reçus et les engagements donnés.
+Lignes à développer par catégorie d’engagements
 
-Montant à la clôture de l’exercice Avals, cautionnements et garanties Sûretés
-reçues Sûretés données Créances cédées non échues (dont les effets de commerce
-escomptés non échus) Cessions de créances Dailly et affacturage Garanties
-d’actif et de passif Clauses de retour à meilleure fortune Portage et autres
-engagements sur titres de capital Engagements consentis de manière
-conditionnelle Engagements de retraite et avantages similaires Autres
-engagements
+Une subdivision peut être faite afin de distinguer les engagements reçus et
+les engagements donnés.
+
+Montant à la clôture de l’exercice
+
+Avals, cautionnements et garanties
+
+Sûretés reçues
+
+Sûretés données
+
+Créances cédées non échues (dont les effets de commerce escomptés non échus)
+
+Cessions de créances Dailly et affacturage
+
+Garanties d’actif et de passif
+
+Clauses de retour à meilleure fortune
+
+Portage et autres engagements sur titres de capital
+
+Engagements consentis de manière conditionnelle
+
+Engagements de retraite et avantages similaires
+
+Autres engagements
 
 **IR3 – Informations relatives au portage et autres engagements sur titres de capital - Avis CNC n° 94-01 du 16 septembre 1994 relatif au traitement comptable des engagements financiers sur titres de capital Définition**
 
@@ -82,10 +105,9 @@ comme formant une universalité de droit ;
 
 • qu'en vertu de ces principes le contrat qui comporte des engagements fermes
 est générateur de droits et obligations dès sa signature et avant même le
-dénouement des opérations qu'il prévoit ;
-
-ces droits et obligations font partie du patrimoine de l'entreprise et
-devraient donc figurer en tant que tel à son bilan ;
+dénouement des opérations qu'il prévoit ; ces droits et obligations font
+partie du patrimoine de l'entreprise et devraient donc figurer en tant que tel
+à son bilan ;
 
 Mais considérant qu'en raison des difficultés que peut susciter la mise en
 œuvre du principe énoncé ci-dessus, la validité de la pratique consistant à

@@ -4,13 +4,14 @@ _Livre II : Comptes consolidés ; Titre III : Entrée d’une entité dans le p�
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, REGLT-2020_01-VERSION-RECUEIL2026.pdf, page 21
 
-alternative prévue à l’art. 232-9 n’est pas utilisée) Lorsque la prise de
-contrôle d’une entité est obtenue par la remise de titres de filiales ou
-d’autres actifs à cette entité et lorsque la méthode alternative prévue à
-l’article 232-9 du présent règlement n’est pas utilisée, l’opération s’analyse
-comme un échange des intérêts abandonnés dans les filiales ou les autres
-actifs contre les intérêts dans l’entité dont le contrôle est pris. Il en
-résulte que :
+alternative prévue à l’art. 232-9 n’est pas utilisée)
+
+Lorsque la prise de contrôle d’une entité est obtenue par la remise de titres
+de filiales ou d’autres actifs à cette entité et lorsque la méthode
+alternative prévue à l’article 232-9 du présent règlement n’est pas utilisée,
+l’opération s’analyse comme un échange des intérêts abandonnés dans les
+filiales ou les autres actifs contre les intérêts dans l’entité dont le
+contrôle est pris. Il en résulte que :
 
 o Le coût de cette prise de contrôle est égal à la valeur vénale de la
 quote-part accordée aux minoritaires dans les actifs ou titres remis à

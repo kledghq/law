@@ -6,9 +6,8 @@ _Livre I : principes généraux applicables aux différents postes des documents
 
 L'entité doit apprécier à chaque clôture des comptes, s'il existe un indice
 montrant qu'un actif a pu perdre de sa valeur. Lorsqu'il existe un indice de
-perte de valeur, un test de dépréciation est effectué :
-
-la valeur nette comptable de l'actif est comparée à sa valeur actuelle.
+perte de valeur, un test de dépréciation est effectué : la valeur nette
+comptable de l'actif est comparée à sa valeur actuelle.
 
 Pour les fonds commerciaux dont la durée d’utilisation est non limitée, ce
 test de dépréciation est réalisé au moins une fois par exercice qu’il existe

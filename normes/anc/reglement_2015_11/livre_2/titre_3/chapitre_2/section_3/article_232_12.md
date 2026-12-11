@@ -5,7 +5,5 @@ _Livre II : modalités particulières d’application des principes généraux ;
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, Assurance-Recueil-2025.pdf, page 42
 
 42 Les dépréciations durables sont évaluées sur la base des caractéristiques
-propres au canton (horizon de
-
-détention et valeur recouvrable à cet horizon) et enregistrées dans la
-comptabilité auxiliaire d’affectation.
+propres au canton (horizon de détention et valeur recouvrable à cet horizon)
+et enregistrées dans la comptabilité auxiliaire d’affectation.

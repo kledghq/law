@@ -2,7 +2,8 @@
 # Turns the ANC PDF files of $ANC_DIR/pdf (default ~/legal-data/anc) into
 # $ANC_DIR/lines/<file>.tsv, one line of text per row with its page, colour
 # class (N black: regulation, D blue: ANC commentary, G grey: page furniture),
-# weight and size, read by scripts/normes.py. Needs macOS (PDFKit, swiftc).
+# weight, size and box on the page (a table row is several lines with the
+# same top, one per cell), read by scripts/normes.py. Needs macOS (PDFKit, swiftc).
 set -eu
 dir=${ANC_DIR:-$HOME/legal-data/anc}
 bin=$(mktemp -d)/anc_lines

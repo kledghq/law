@@ -9,28 +9,92 @@ patrimoine et de leurs engagements en cours. Cet état comprend au minimum les
 informations mentionnées ci-après. Les comités peuvent prévoir des
 subdivisions plus fines que celles prévues dans les modèles de tableaux.
 
-1. Biens et Placements Détail Date d’acquisition Valeur à la clôture N Valeur
-à la clôture N-1 Terrain Immeubles Matériel de bureau acquis Immobilisations
-financières
+1. Biens et Placements
 
-2. Billetterie Stocks de billets Nombre à la clôture N Prix d’achat
-Billetterie Bons cadeaux Chèques vacances
+| Détail | Date |  |  |
+|---|---|---|---|
+|  | d’acquisition |  |  |
+|  |  | Valeur à la clôture N | Valeur à la clôture N-1 |
 
-3. Créances (sommes dues au comité) Détail Valeur à la clôture N Valeur à la
-clôture N-1 Créances participants Autres créances Avances et acomptes versés
+Terrain
+
+Immeubles
+
+Matériel de bureau acquis
+
+Immobilisations financières
+
+2. Billetterie
+
+Stocks de billets
+
+Nombre à la clôture N
+
+Prix d’achat
+
+Billetterie
+
+Bons cadeaux
+
+Chèques vacances
+
+3. Créances (sommes dues au comité)
+
+Détail
+
+Valeur à la clôture N
+
+Valeur à la clôture N-1
+
+Créances participants
+
+Autres créances
+
+Avances et acomptes versés
+
 (si significatif)
 
-4. Disponibilités Détail des comptes Solde à la clôture N Solde à la clôture
-N-1 Comptes bancaires Livrets Caisses SICAV ou autres
+4. Disponibilités
 
-5. Emprunts et dettes (sommes à verser par le comité) Détail Durée Engagement
-initial Reste dû à la clôture N Emprunts auprès des établissements de crédit
-Avances octroyées par l’entreprise Fournisseurs Autres dettes
+Détail des comptes
+
+Solde à la clôture N
+
+Solde à la clôture N-1
+
+Comptes bancaires
+
+Livrets
+
+Caisses
+
+SICAV ou autres
+
+5. Emprunts et dettes (sommes à verser par le comité)
+
+Détail
+
+Durée
+
+Engagement initial
+
+Reste dû à la clôture N
+
+Emprunts auprès des établissements de crédit
+
+Avances octroyées par l’entreprise
+
+Fournisseurs
+
+Autres dettes
 
 6. Subvention de fonctionnement et contribution aux activités sociales et
-culturelles Suivi de l’utilisation de la subvention de fonctionnement et de la
-contribution aux activités sociales et culturelles Subvention de
-fonctionnement
+culturelles
+
+Suivi de l’utilisation de la subvention de fonctionnement et de la
+contribution aux activités sociales et culturelles
+
+Subvention de fonctionnement
 
 - Solde N-1
 
@@ -41,7 +105,9 @@ et culturelles » après délibération du comité
 
 - Montant utilisé en N
 
-- Solde N Contribution aux activités sociales et culturelles
+- Solde N
+
+Contribution aux activités sociales et culturelles
 
 - Solde N-1
 
@@ -55,8 +121,9 @@ et culturelles » après délibération du comité
 - Solde N
 
 7. Sommes transférées entre les deux sections ou à des associations au titre
-de l’excédent constaté par section à la clôture de l’exercice précédent Les
-comités apportent toutes les informations nécessaires sur les sommes
+de l’excédent constaté par section à la clôture de l’exercice précédent
+
+Les comités apportent toutes les informations nécessaires sur les sommes
 transférées entre les deux sections ou à des associations au titre de
 l’excédent constaté par section à la clôture de l’exercice précédent, en
 application des articles L. 2315-61 et L. 2312-84 du code du travail.
@@ -76,43 +143,52 @@ que celles prévues dans les modèles de tableaux notamment pour identifier des
 
 Sur cet état sont indiqués :
 
-• Les différents biens dont le comité est propriétaire Il convient de
-distinguer les biens immobiliers, les biens mobiliers et les immobilisations
-financières.
+• Les différents biens dont le comité est propriétaire
+
+Il convient de distinguer les biens immobiliers, les biens mobiliers et les
+immobilisations financières.
 
 Pour les biens immobiliers et mobiliers, la valeur portée sur cet état est la
 valeur d’origine. Toutefois si le comité est dans l’impossibilité de fournir
 cette valeur, il peut mentionner la valeur en l’état du bien.
 
-• Les billets de spectacles et chèques cadeaux Il s’agit de mentionner le prix
-d’achat des billets et chèques cadeaux invendus et non périmés à la clôture de
-l’exercice.
+• Les billets de spectacles et chèques cadeaux
 
-• Les créances (sommes dues au comité) Il s’agit de mentionner le montant des
-sommes dues au comité à la clôture en ventilant si possible selon les
-créanciers.
+Il s’agit de mentionner le prix d’achat des billets et chèques cadeaux
+invendus et non périmés à la clôture de l’exercice.
 
-• Les disponibilités Il s’agit des soldes des comptes bancaires et des comptes
-caisses à la clôture.
+• Les créances (sommes dues au comité)
+
+Il s’agit de mentionner le montant des sommes dues au comité à la clôture en
+ventilant si possible selon les créanciers.
+
+• Les disponibilités
+
+Il s’agit des soldes des comptes bancaires et des comptes caisses à la
+clôture.
 
 Par ailleurs sont également mentionnées dans cette rubrique le montant des
 SICAV détenues par le comité.
 
-• Les dettes (sommes que le comité doit) Il s’agit de mentionner le montant
-des sommes que le comité doit à la clôture en ventilant si possible selon les
-débiteurs.
+• Les dettes (sommes que le comité doit)
+
+Il s’agit de mentionner le montant des sommes que le comité doit à la clôture
+en ventilant si possible selon les débiteurs.
 
 S’agissant des emprunts, il s’agit d’indiquer, pour chaque emprunt, le montant
 nominal, sa durée ainsi que le montant restant dû à la clôture de l’exercice.
 
 • Le suivi de l’utilisation de la subvention de fonctionnement et de la
-contribution aux activités sociales et culturelles Il s’agit d’indiquer si ces
-financements ont été intégralement ou partiellement consommés en indiquant les
-montants encaissés/reçus et les montants utilisés/dépensés. Ce suivi peut être
-réalisé à partir des relevés des comptes bancaires.
+contribution aux activités sociales et culturelles
+
+Il s’agit d’indiquer si ces financements ont été intégralement ou
+partiellement consommés en indiquant les montants encaissés/reçus et les
+montants utilisés/dépensés. Ce suivi peut être réalisé à partir des relevés
+des comptes bancaires.
 
 • Les sommes transférées entre les deux sections ou à des associations au
 titre de l’excédent constaté par section à la clôture de l’exercice précédent
+
 Lorsqu’à la clôture de l’exercice, un excédent ou un déficit est constaté au
 niveau des sections, l’organe délibérant se prononce sur l’affectation de
 l’excédent ou du déficit de chaque section.

@@ -26,9 +26,8 @@ pour perte ne se justifie pas dans le traité d'apport aux valeurs réelles.
 Les événements significatifs non prévus pouvant conduire à la constatation
 d’une provision pour perte de rétroactivité peuvent être les suivants :
 
-- constatation d’une perte intercalaire supérieure à la perte estimée ;
-
-perte exceptionnelle d’un actif ;
+- constatation d’une perte intercalaire supérieure à la perte estimée ; perte
+exceptionnelle d’un actif ;
 
 - remise en cause des hypothèses ayant servi à l’évaluation des flux de
 trésorerie : changement de taux d’actualisation, modification dans la

@@ -4,12 +4,13 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 27
 
-● Poste 1 : Intérêts et produits assimilés Ce poste comprend les intérêts et
-produits assimilés, y compris les commissions ayant le caractère d'intérêts,
-calculées en fonction de la durée et du montant de la créance ou de
-l'engagement donné. Figurent notamment à ce poste, les produits réalisés
-provenant des éléments inscrits aux postes 1 à 5 et 15, de l'actif du bilan,
-particulièrement :
+● Poste 1 : Intérêts et produits assimilés
+
+Ce poste comprend les intérêts et produits assimilés, y compris les
+commissions ayant le caractère d'intérêts, calculées en fonction de la durée
+et du montant de la créance ou de l'engagement donné. Figurent notamment à ce
+poste, les produits réalisés provenant des éléments inscrits aux postes 1 à 5
+et 15, de l'actif du bilan, particulièrement :
 
 - les intérêts sur comptes, prêts et valeurs reçues en pension ;
 
@@ -57,12 +58,12 @@ produits assimilés :
 
 - sur obligations et autres titres à revenu fixe ;
 
-- les autres intérêts et produits assimilés.
+- les autres intérêts et produits assimilés. ● Poste 2 : Intérêts et charges
+assimilées
 
-● Poste 2 : Intérêts et charges assimilées Ce poste comprend les intérêts et
-charges assimilées, y compris les commissions ayant le caractère d'intérêts,
-calculées en fonction de la durée et du montant de la dette ou de l'engagement
-reçu.
+Ce poste comprend les intérêts et charges assimilées, y compris les
+commissions ayant le caractère d'intérêts, calculées en fonction de la durée
+et du montant de la dette ou de l'engagement reçu.
 
 Figurent notamment à ce poste les charges provenant des éléments inscrits aux
 postes 1 à 5 et 8 du passif du bilan, particulièrement :
@@ -93,11 +94,11 @@ charges assimilées :
 
 - sur obligations et autres titres à revenu fixe ;
 
-- les autres intérêts et charges assimilées.
+- les autres intérêts et charges assimilées. ● Poste 3 : Produits sur
+opérations de crédit-bail et assimilées
 
-● Poste 3 : Produits sur opérations de crédit-bail et assimilées Ce poste
-n'est à servir que par les établissements exerçant une activité de crédit-bail
-ou de location avec option d'achat à titre principal ou de manière
+Ce poste n'est à servir que par les établissements exerçant une activité de
+crédit-bail ou de location avec option d'achat à titre principal ou de manière
 significative.
 
 Il recouvre :
@@ -112,22 +113,22 @@ des loyers douteux dont la dépréciation est obligatoire, ainsi que celles
 relatives aux indemnités de résiliation des contrats ;
 
 - les autres établissements regroupent les produits liés à ces activités au
-sein du poste « autres produits d'exploitation bancaire ».
+sein du poste « autres produits d'exploitation bancaire ». ● Poste 4 : Charges
+sur opérations de crédit-bail et assimilées
 
-● Poste 4 : Charges sur opérations de crédit-bail et assimilées Ce poste n'est
-à servir que par les établissements exerçant une activité de crédit-bail ou de
-location avec option d'achat à titre principal ou de manière significative. Il
-recouvre les charges provenant d'éléments inscrits au poste 9 de l'actif du
-bilan, notamment les dotations aux amortissements et les moins-values de
-cession relatives à des immobilisations données en crédit-bail ou en location
-avec option d'achat.
+Ce poste n'est à servir que par les établissements exerçant une activité de
+crédit-bail ou de location avec option d'achat à titre principal ou de manière
+significative. Il recouvre les charges provenant d'éléments inscrits au poste
+9 de l'actif du bilan, notamment les dotations aux amortissements et les
+moins-values de cession relatives à des immobilisations données en crédit-bail
+ou en location avec option d'achat.
 
 Les autres établissements regroupent les charges liées à ces activités au sein
-du poste « autres charges d'exploitation bancaires ».
+du poste « autres charges d'exploitation bancaires ». ● Poste 5 : Produits sur
+opérations de location simple
 
-● Poste 5 : Produits sur opérations de location simple Ce poste n'est à servir
-que par les établissements exerçant une activité de location simple à titre
-principal ou de manière significative.
+Ce poste n'est à servir que par les établissements exerçant une activité de
+location simple à titre principal ou de manière significative.
 
 Il comprend :
 
@@ -139,39 +140,37 @@ irrécouvrables et récupérations sur créances amorties relatives à la fracti
 des loyers douteux dont la dépréciation est obligatoire.
 
 Les autres établissements regroupent les produits liés à ces activités au sein
-du poste « Autres produits d'exploitation bancaire ».
+du poste « Autres produits d'exploitation bancaire ». ● Poste 6 : Charges sur
+opérations de location simple
 
-● Poste 6 : Charges sur opérations de location simple Ce poste n'est à servir
-que par les établissements exerçant une activité de location simple à titre
-principal ou de manière significative.
+Ce poste n'est à servir que par les établissements exerçant une activité de
+location simple à titre principal ou de manière significative.
 
 Il comprend les charges sur opérations de location simple provenant
 d'immobilisations acquises en vue de la location qui figurent au poste 10 de
 l'actif du bilan.
 
 Les autres établissements regroupent les produits liés à ces activités au sein
-du poste « Autres charges d'exploitation bancaire ».
+du poste « Autres charges d'exploitation bancaire ». ● Poste 7 : Revenus des
+titres à revenu variable
 
-● Poste 7 : Revenus des titres à revenu variable Ce poste comprend les
-dividendes et autres revenus provenant d'actions et d'autres titres à revenu
-variable, de participations, d'autres titres détenus à long terme et de parts
-dans les entreprises liées, qui figurent aux postes 6, 7 et 8 de l'actif du
-bilan.
+Ce poste comprend les dividendes et autres revenus provenant d'actions et
+d'autres titres à revenu variable, de participations, d'autres titres détenus
+à long terme et de parts dans les entreprises liées, qui figurent aux postes
+6, 7 et 8 de l'actif du bilan. ● Poste 8 : Commissions (produits)
 
-● Poste 8 : Commissions (produits) Ce poste recouvre l'ensemble des produits
-rétribuant les services fournis à des tiers, à l'exception de ceux ayant une
-nature d'intérêt qui figurent au poste 1 du compte de résultat.
+Ce poste recouvre l'ensemble des produits rétribuant les services fournis à
+des tiers, à l'exception de ceux ayant une nature d'intérêt qui figurent au
+poste 1 du compte de résultat.
 
 Figurent notamment à ce poste, les commissions perçues en qualité
 d'intermédiaire pour des opérations de crédit ou de placement de contrats
-d'épargne ou d'assurance vie ou non vie.
+d'épargne ou d'assurance vie ou non vie. ● Poste 9 : Commissions (charges)
 
-● Poste 9 : Commissions (charges) Ce poste recouvre l'ensemble des charges
-découlant du recours aux services de tiers, à l'exception de celles ayant une
-nature d'intérêt qui figurent au poste 2 du compte de résultat.
-
-● Poste 10 : Gains ou pertes sur opérations des portefeuilles de négociation
-Ce poste comprend :
+Ce poste recouvre l'ensemble des charges découlant du recours aux services de
+tiers, à l'exception de celles ayant une nature d'intérêt qui figurent au
+poste 2 du compte de résultat. ● Poste 10 : Gains ou pertes sur opérations des
+portefeuilles de négociation Ce poste comprend :
 
 - le solde en bénéfice ou perte des opérations de bilan et de hors-bilan sur
 titres de transaction ;
@@ -211,13 +210,12 @@ pertes sur opérations des portefeuilles de négociation :
 Si cette subdivision n'est pas à même de rendre compte, de façon pertinente,
 des gains ou pertes sur ces portefeuilles, une autre subdivision peut être
 retenue et doit alors être explicitée en annexe. Le contenu du poste demeure
-inchangé.
-
-● Poste 11 : Gains ou pertes sur opérations des portefeuilles de placement et
-assimilés Ce poste correspond au solde en bénéfice ou perte des opérations sur
-titres de placement et sur titres de l'activité de portefeuille, issu de la
-différence entre reprises sur dépréciations et plus-values de cession et
-dotations aux dépréciations et moins-values de cession.
+inchangé. ● Poste 11 : Gains ou pertes sur opérations des portefeuilles de
+placement et assimilés Ce poste correspond au solde en bénéfice ou perte des
+opérations sur titres de placement et sur titres de l'activité de
+portefeuille, issu de la différence entre reprises sur dépréciations et
+plus-values de cession et dotations aux dépréciations et moins-values de
+cession.
 
 Sont exclus de ce poste :
 
@@ -227,11 +225,10 @@ la contrepartie ;
 
 - les charges ou produits d'intérêts liés au financement des opérations des
 portefeuilles de placement et assimilés, qui restent classés dans les
-rubriques 1 et 2.
+rubriques 1 et 2. ● Poste 12 : Autres produits d'exploitation bancaire
 
-● Poste 12 : Autres produits d'exploitation bancaire Ce poste comprend
-l'ensemble des autres produits d'exploitation bancaire, qui recouvrent
-notamment :
+Ce poste comprend l'ensemble des autres produits d'exploitation bancaire, qui
+recouvrent notamment :
 
 - les produits des opérations de promotion immobilière ;
 
@@ -255,10 +252,11 @@ opérations de banque et autres que les opérations connexes à l'activité de
 l'établissement visées à l'article L 311-2 du Code monétaire et financier.
 
 Sont exclus de ce poste les autres produits d'exploitation bancaire ayant la
-nature de commissions, qui doivent être inscrits au poste 8.
+nature de commissions, qui doivent être inscrits au poste 8. ● Poste 13 :
+Autres charges d'exploitation bancaire
 
-● Poste 13 : Autres charges d'exploitation bancaire Ce poste comprend les
-autres charges d'exploitation bancaire, qui recouvrent notamment :
+Ce poste comprend les autres charges d'exploitation bancaire, qui recouvrent
+notamment :
 
 - les charges des opérations de promotion immobilière ;
 
@@ -281,39 +279,38 @@ nature de commissions, qui doivent être inscrites au poste 9.
 
 Lorsqu'une subdivision de ce poste est présentée, elle détaille, le cas
 échéant, les charges sur opérations de promotion immobilière et les autres
-charges.
+charges. ● Poste 14 : Produit net bancaire
 
-● Poste 14 : Produit net bancaire Ce solde intermédiaire de gestion doit être
-obligatoirement servi et correspond à la différence entre les produits et les
-charges d'exploitation portés dans les postes 1 à 13.
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre les produits et les charges d'exploitation
+portés dans les postes 1 à 13. ● Poste 15 : Charges générales d'exploitation
 
-● Poste 15 : Charges générales d'exploitation Ce poste comprend, d'une part,
-les frais de personnel, dont les salaires et traitements, la participation et
-l'intéressement des salariés, les charges sociales, les impôts et taxes
-afférents aux frais de personnel, et d'autre part, les autres frais
-administratifs, dont les autres impôts et taxes et la rémunération des
-services extérieurs.
+Ce poste comprend, d'une part, les frais de personnel, dont les salaires et
+traitements, la participation et l'intéressement des salariés, les charges
+sociales, les impôts et taxes afférents aux frais de personnel, et d'autre
+part, les autres frais administratifs, dont les autres impôts et taxes et la
+rémunération des services extérieurs.
 
 Lorsqu'une subdivision de ce poste est présentée elle distingue les frais de
-personnel et les autres frais administratifs.
+personnel et les autres frais administratifs. ● Poste 16 : Dotations aux
+amortissements et aux dépréciations des immobilisations incorporelles et
+corporelles
 
-● Poste 16 : Dotations aux amortissements et aux dépréciations des
-immobilisations incorporelles et corporelles Ce poste recouvre les dotations
-aux amortissements et aux dépréciations afférentes aux immobilisations
-incorporelles et corporelles affectées à l'exploitation de l'établissement.
+Ce poste recouvre les dotations aux amortissements et aux dépréciations
+afférentes aux immobilisations incorporelles et corporelles affectées à
+l'exploitation de l'établissement. ● Poste 17 : Résultat brut d'exploitation
 
-● Poste 17 : Résultat brut d'exploitation Ce solde intermédiaire de gestion
-doit être obligatoirement servi et correspond à la différence entre le produit
-net bancaire et les postes 15 et 16.
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre le produit net bancaire et les postes 15 et
+16. ● Poste 18 : Coût du risque
 
-● Poste 18 : Coût du risque Ce poste comprend les dotations et reprises sur
-dépréciations des créances sur la clientèle, sur établissements de crédit, sur
-titres à revenu fixe d'investissement (en cas de risque de défaillance avéré
-de l'émetteur), les provisions sur engagements hors-bilan (hors instruments
-financiers de hors-bilan) ainsi que les pertes sur créances irrécouvrables et
-les récupérations sur créances amorties et les autres mouvements de
-dépréciations liés à un risque de contrepartie et passifs éventuels liés à ces
-postes.
+Ce poste comprend les dotations et reprises sur dépréciations des créances sur
+la clientèle, sur établissements de crédit, sur titres à revenu fixe
+d'investissement (en cas de risque de défaillance avéré de l'émetteur), les
+provisions sur engagements hors-bilan (hors instruments financiers de
+hors-bilan) ainsi que les pertes sur créances irrécouvrables et les
+récupérations sur créances amorties et les autres mouvements de dépréciations
+liés à un risque de contrepartie et passifs éventuels liés à ces postes.
 
 Par exception, sont classés aux postes 1, 3, 5 et 12 du compte de résultat,
 les dotations et reprises sur dépréciations, les pertes sur créances
@@ -334,13 +331,13 @@ porté directement aux postes 10 et 11 enregistrant les gains et les pertes sur
 ces portefeuilles, sauf en cas de risque de défaillance avéré de la
 contrepartie où cette composante peut être effectivement isolée et où les
 mouvements de dépréciations liés à un risque de contrepartie sont alors
-inscrits au poste 18.
+inscrits au poste 18. ● Poste 19 : Résultat d'exploitation
 
-● Poste 19 : Résultat d'exploitation Ce solde intermédiaire de gestion doit
-être obligatoirement servi et correspond à la différence entre le résultat
-brut d'exploitation et le poste 18.
+Ce solde intermédiaire de gestion doit être obligatoirement servi et
+correspond à la différence entre le résultat brut d'exploitation et le poste
+18. ● Poste 20 : Gains ou pertes sur actifs immobilisés
 
-● Poste 20 : Gains ou pertes sur actifs immobilisés Ce poste comprend :
+Ce poste comprend :
 
 - les gains ou pertes sur cessions d'actifs corporels et incorporels affectés
 à l'exploitation de l'établissement, issus de la différence entre plus-values
@@ -358,26 +355,26 @@ ce poste.
 
 Lorsqu'une dépréciation a été constituée au titre du risque de contrepartie
 préalablement à la cession, la reprise de dépréciation s'effectue sur ce même
-poste.
+poste. ● Poste 21 : Résultat courant avant impôt
 
-● Poste 21 : Résultat courant avant impôt Ce poste correspond au résultat
-avant impôt provenant des activités courantes.
+Ce poste correspond au résultat avant impôt provenant des activités courantes.
+● Poste 22 : Résultat exceptionnel
 
-● Poste 22 : Résultat exceptionnel Ce poste comprend exclusivement les
-produits et les charges avant impôt, qui sont générés ou surviennent de
-manière exceptionnelle et qui ne relèvent pas de l'activité courante de
-l'établissement.
+Ce poste comprend exclusivement les produits et les charges avant impôt, qui
+sont générés ou surviennent de manière exceptionnelle et qui ne relèvent pas
+de l'activité courante de l'établissement. ● Poste 23 : Impôt sur les
+bénéfices
 
-● Poste 23 : Impôt sur les bénéfices Ce poste correspond au montant dû au
-titre des bénéfices imposables en France et à l'étranger.
+Ce poste correspond au montant dû au titre des bénéfices imposables en France
+et à l'étranger. ● Poste 24 : Dotations ou reprises de FRBG et provisions
+réglementées
 
-● Poste 24 : Dotations ou reprises de FRBG et provisions réglementées Ce poste
-correspond à la différence entre les dotations et les reprises des fonds pour
-risques bancaires généraux, tels qu'ils sont définis au poste 9. Il comprend
-également les dotations et les reprises de provisions réglementées.
+Ce poste correspond à la différence entre les dotations et les reprises des
+fonds pour risques bancaires généraux, tels qu'ils sont définis au poste 9. Il
+comprend également les dotations et les reprises de provisions réglementées. ●
+Poste 25 : Résultat de l'exercice
 
-● Poste 25 : Résultat de l'exercice Ce poste correspond au bénéfice ou à la
-perte de l'exercice.
+Ce poste correspond au bénéfice ou à la perte de l'exercice.
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -432,12 +429,13 @@ produits des créances douteuses relatives aux indemnités de résiliation
 impayées, et les dotations aux provisions qui leur correspondent.
 
 La comptabilisation des commissions de caution – Bulletin n° 26 de la
-Commission bancaire (5 Avril 2002) L’enregistrement des commissions de caution
-perçues parmi les produits soulève le problème de leur étalement éventuel,
-dans la mesure où les engagements auxquels elles se rapportent présentent un
-caractère à la fois instantané et durable. Cette problématique relève de la
-compétence du Conseil national de la comptabilité qui, interrogé sur ce point,
-a apporté les précisions suivantes.
+Commission bancaire (5 Avril 2002)
+
+L’enregistrement des commissions de caution perçues parmi les produits soulève
+le problème de leur étalement éventuel, dans la mesure où les engagements
+auxquels elles se rapportent présentent un caractère à la fois instantané et
+durable. Cette problématique relève de la compétence du Conseil national de la
+comptabilité qui, interrogé sur ce point, a apporté les précisions suivantes.
 
 L’appréciation du caractère instantané du service rendu repose sur le fait que
 les opérations de crédit, dont la mise en œuvre dépend de la conclusion de
@@ -490,10 +488,11 @@ Comptabilisation des cotisations dues aux Fonds garantie des dépôts – Avis C
 n° 2003-B du 9 avril 2003 du Comité d'urgence, relatif aux modalités de
 comptabilisation dans les comptes individuels, des cotisations dues par les
 entreprises relevant du CRBF soumises au système de fonds de garantie de
-dépôts prévu par la loi n° 99.532 du 25 juin 1999 Le Comité considère que
-l’organisation de la garantie des dépôts espèces a été modifiée par la loi n°
-99-532 du 25°juin°1999 qui a instauré un système de fonds de garantie unique
-auquel adhère chaque entreprise relevant du CRBF.
+dépôts prévu par la loi n° 99.532 du 25 juin 1999
+
+Le Comité considère que l’organisation de la garantie des dépôts espèces a été
+modifiée par la loi n° 99-532 du 25°juin°1999 qui a instauré un système de
+fonds de garantie unique auquel adhère chaque entreprise relevant du CRBF.
 
 Les modalités de fonctionnement du fonds ont été fixées par le règlement du
 Comité de la réglementation bancaire et financière n° 99-06 en ce qui concerne

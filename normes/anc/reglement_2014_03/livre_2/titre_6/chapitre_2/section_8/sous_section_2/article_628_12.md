@@ -19,14 +19,16 @@ _Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
 
 **Note de présentation du règlement ANC n°2015-05 relatif aux instruments financiers à terme et aux opérations de couverture**
 
-Traitement des primes d’options Les primes d’options sont constitutives d’un
-coût de portage représentatif de la valeur du temps qui s’écoule entre la
-souscription du contrat et sa maturité. Par conséquent, ce coût de la
-couverture doit pouvoir être étalé en résultat sur la période de couverture.
-Cet étalement peut être effectué de manière actuarielle ou linéaire ou en
-fonction de chaque option individuelle constitutive d’un dérivé (ex. les
-caplets d’un cap) ou toute autre méthode jugée plus pertinente, en cohérente
-avec le profil d’amortissement de l’élément couvert.
+Traitement des primes d’options
+
+Les primes d’options sont constitutives d’un coût de portage représentatif de
+la valeur du temps qui s’écoule entre la souscription du contrat et sa
+maturité. Par conséquent, ce coût de la couverture doit pouvoir être étalé en
+résultat sur la période de couverture. Cet étalement peut être effectué de
+manière actuarielle ou linéaire ou en fonction de chaque option individuelle
+constitutive d’un dérivé (ex. les caplets d’un cap) ou toute autre méthode
+jugée plus pertinente, en cohérente avec le profil d’amortissement de
+l’élément couvert.
 
 Néanmoins, la reconnaissance du coût de la couverture dans la valeur d’entrée
 d’un actif ou d’un passif (c'est-à-dire l’absence d’étalement), prévue

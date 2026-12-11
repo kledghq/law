@@ -29,12 +29,84 @@ utiliser le tableau suivant.
 
 **Nombre et valeur des actions propres**
 
-(a) Immobilisations financières Valeurs mobilières de placement À l’ouverture
-de l’exercice Mouvements intervenus au cours de l’exercice À l a c l ô t u r e
-d e l’ e x e À l’ouverture de l’exercice Mouvements intervenus au cours de
-l’exercice À la clôture de l’exercice Acquisition Cession Reclassement
-Acquisition Cession Reclassement r c i c e Nombre d’actions propres Valeur
-brute Dépréciation Valeur nette
+(a)
+
+Immobilisations financières
+
+Valeurs mobilières de placement
+
+À
+
+l’ouverture
+
+de l’exercice
+
+Mouvements intervenus au cours de l’exercice
+
+À
+
+l
+
+a
+
+c
+
+l
+
+ô
+
+t
+
+u
+
+r
+
+e
+
+d
+
+e
+
+l’
+
+e
+
+x
+
+e
+
+À
+
+l’ouverture
+
+de l’exercice
+
+Mouvements intervenus au cours de l’exercice À la clôture de l’exercice
+Acquisition
+
+Cession
+
+Reclassement
+
+Acquisition
+
+Cession Reclassement r
+
+c
+
+i
+
+c
+
+e
+
+Nombre d’actions propres
+
+Valeur brute
+
+Dépréciation
+
+Valeur nette
 
 (a) A développer si nécessaire (le cas échéant mettre en évidence, entre
 autres, les actions destinées à être annulées et la dépréciation qui serait

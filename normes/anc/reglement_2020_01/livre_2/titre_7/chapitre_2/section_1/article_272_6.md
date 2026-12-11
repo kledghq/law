@@ -21,9 +21,11 @@ règlement de l’Autorité des normes comptables n° 2014-03.
 
 _Recueil des normes comptables, REGLT-2020_01-VERSION-RECUEIL2026.pdf._
 
-(IR2) Coût de transaction L’activation des droits de mutation, honoraires ou
-commissions et frais d’actes s’applique aux actifs financiers visés par les
-articles 221-1 et 222-1 du règlement ANC n° 2014-03 et évalués au coût
-d’acquisition minoré des éventuelles dépréciations à la date de clôture de
-l’exercice. Elle n’est pas prévue pour les actifs financiers évalués à la
-valeur de marché à chaque arrêté comptable.
+(IR2) Coût de transaction
+
+L’activation des droits de mutation, honoraires ou commissions et frais
+d’actes s’applique aux actifs financiers visés par les articles 221-1 et 222-1
+du règlement ANC n° 2014-03 et évalués au coût d’acquisition minoré des
+éventuelles dépréciations à la date de clôture de l’exercice. Elle n’est pas
+prévue pour les actifs financiers évalués à la valeur de marché à chaque
+arrêté comptable.

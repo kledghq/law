@@ -12,9 +12,20 @@ part les créances à plus d’un an.
 Pour renseigner les informations exigées au présent article, l’entité utilise
 le tableau suivant.
 
-État des échéances des créances à la clôture de l’exercice Créances (a)
-Montant brut Échéance à un an au plus Échéance à plus d’un an Créances de
-l’actif immobilisé Créances de l’actif circulant Charges constatées d’avance
+État des échéances des créances à la clôture de l’exercice
+
+Créances (a)
+
+Montant brut
+
+Échéance à un an au plus
+
+Échéance à plus d’un an Créances de l’actif immobilisé
+
+Créances de l’actif circulant
+
+Charges constatées d’avance
+
 Total
 
 (a) A développer si nécessaire.

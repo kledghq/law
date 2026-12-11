@@ -10,5 +10,12 @@ réelles.
 Pour renseigner les informations exigées au présent article, l’entité utilise
 le tableau suivant.
 
-Dettes garanties par des sûretés réelles Montant à la clôture de l’exercice
-Montant garanti Dette 1 Dette 2
+Dettes garanties par des sûretés réelles
+
+Montant à la clôture de l’exercice
+
+Montant garanti
+
+Dette 1
+
+Dette 2

@@ -1,6 +1,6 @@
 ## Gestion d'actifs, article 213-3 : Evaluation des instruments du marché monétaire au coût amorti
 
-_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs Code monétaire et financier ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 3 : Comptabilisation et évaluation des instruments du marché monétaire ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
+_Livre I : Règles applicables aux organismes de placement collectif à capital variable (OPCCV) ; Tome 1 : Organismes de placement collectif à capital variable (règlement ANC N° 2020-07 modifié) ; Titre II : Comptabilisation et évaluation des actifs et passifs ; Chapitre 1 : Dispositions générales pour les actifs et passifs éligibles ; Section 3 : Comptabilisation et évaluation des instruments du marché monétaire ; Sous-section 2 : postérieurement à la date d’entrée dans le patrimoine_
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_GESTION-ACTIFS-2026.pdf, page 21
 
@@ -13,10 +13,11 @@ décotes jusqu’à son échéance.
 
 _Recueil des normes comptables, RECUEIL_GESTION-ACTIFS-2026.pdf._
 
-IR2 - Evaluation des instruments du marché monétaire Postérieurement à la date
-d’entrée des instruments du marché monétaire dans le patrimoine, l’OPC à
-capital variable doit avoir mis en place des systèmes d'évaluation précis et
-fiables, qui remplissent les critères suivants :
+IR2 - Evaluation des instruments du marché monétaire
+
+Postérieurement à la date d’entrée des instruments du marché monétaire dans le
+patrimoine, l’OPC à capital variable doit avoir mis en place des systèmes
+d'évaluation précis et fiables, qui remplissent les critères suivants :
 
 a) Ils permettent à l'OPC à capital variable de calculer une valeur
 d'inventaire nette correspondant à la valeur à laquelle l'instrument financier

@@ -50,27 +50,56 @@ accompagnant de toute information nécessaire à une bonne compréhension.
 
 **Répartition du montant global des impôts sur les bénéfices**
 
-Taux d’imposition : % Montant brut Impôt (économie) Montant net Résultat
-courant
+Taux d’imposition : %
 
-- Produits non imposables + Charges non déductibles + Produits non
-comptabilisés au cours de l’exercice à réintégrer
+Montant brut
 
-- Charges non comptabilisées au cours de l’exercice à déduire = Résultat
-fiscal courant + Résultat exceptionnel
+Impôt (économie) Montant net
 
-- Produits non imposables + Charges non déductibles + Produits non
-comptabilisés au cours de l’exercice à réintégrer
+Résultat courant
 
-- Charges non comptabilisées au cours de l’exercice à déduire = Résultat
-fiscal
+- Produits non imposables
 
-- Crédits d’impôts = Impôt payé
++ Charges non déductibles
+
++ Produits non comptabilisés au cours de l’exercice à réintégrer
+
+- Charges non comptabilisées au cours de l’exercice à déduire
+
+= Résultat fiscal courant
+
++ Résultat exceptionnel
+
+- Produits non imposables
+
++ Charges non déductibles
+
++ Produits non comptabilisés au cours de l’exercice à réintégrer
+
+- Charges non comptabilisées au cours de l’exercice à déduire
+
+= Résultat fiscal
+
+- Crédits d’impôts
+
+= Impôt payé
 
 **Éléments susceptibles d’être à l’origine d’allègements et d’accroissements de la dette future d’impôts sur les bénéfices**
 
-Exercice N Exercice N-1 Base Impôt correspondant Base Impôt correspondant
+|  | Exercice N |  | Exercice N-1 |
+|---|---|---|---|
+| Base | Impôt |  |  |
+|  | correspondant | Base | Impôt |
+
+correspondant
+
 Décalage dans le temps entre le régime fiscal et le traitement comptable des
-produits et charges Déficits fiscaux reportables Autres (a) Total
+produits et charges
+
+Déficits fiscaux reportables
+
+Autres (a)
+
+Total
 
 (a) A préciser notamment provisions réglementées, suramortissement, etc.

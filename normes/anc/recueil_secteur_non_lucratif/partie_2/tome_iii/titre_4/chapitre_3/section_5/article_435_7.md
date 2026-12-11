@@ -7,9 +7,30 @@ _Partie II : Autres règlements comptables ; Tome III : Autres règlements appli
 Le parti mentionne dans l’annexe un état des créances à moins d’un an et à
 plus d’un an sous la forme d’un tableau selon le modèle ci-dessous :
 
-Créances Montant brut Echéance à moins d’un an Echéances à plus d’un an
-Créances rattachées à des participations Prêts hors périmètre Autres créances
-de l’actif immobilisé Créances clients et comptes rattachés Créances auprès de
-partis ou groupements politiques Autres créances de l’actif circulant Charges
-constatées d’avance Créances Montant brut Echéance à moins d’un an Echéances à
-plus d’un an TOTAL
+Créances
+
+Montant brut
+
+Echéance à moins d’un an
+
+Echéances à plus d’un an Créances rattachées à des participations
+
+Prêts hors périmètre
+
+Autres créances de l’actif immobilisé
+
+Créances clients et comptes rattachés
+
+Créances auprès de partis ou groupements politiques
+
+Autres créances de l’actif circulant
+
+Charges constatées d’avance
+
+Créances
+
+Montant brut
+
+Echéance à moins d’un an
+
+Echéances à plus d’un an TOTAL

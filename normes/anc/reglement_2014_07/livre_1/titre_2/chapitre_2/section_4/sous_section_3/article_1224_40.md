@@ -4,8 +4,10 @@ _Livre I : Principes généraux relatifs à l’établissement des comptes annue
 
 ### Version en vigueur au 2025-01-01 | Autorité des normes comptables, www.anc.gouv.fr, RECUEIL_BANQUE-2025.pdf, page 93
 
-d’établissement des comptes annuels Pour chaque catégorie de passif éventuel à
-moins que la probabilité d'une sortie de ressources soit faible :
+d’établissement des comptes annuels
+
+Pour chaque catégorie de passif éventuel à moins que la probabilité d'une
+sortie de ressources soit faible :
 
 - description de la nature de ces passifs éventuels ;
 

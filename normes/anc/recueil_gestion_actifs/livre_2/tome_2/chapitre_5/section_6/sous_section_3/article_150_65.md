@@ -8,9 +8,52 @@ _Livre II : Règles applicables aux autres organismes de placement collectif ; T
 
 • informations sur les variations entre N-1 et N
 
-• durée d’amortissement retenue Ventilation par nature- valeur brute Exercice
-N-1 Acquisitions Cessions Exercice N Usufruit Emphytéose Servitudes Droits du
-preneur Droits de superficie Concession Autres TOTAL Ventilation par
-nature-Amortissements Exercice N-1 Dotations Reprises Exercice N Usufruit
-Emphytéose Servitudes Droits du preneur Droits de superficie Concession Autres
+• durée d’amortissement retenue
+
+Ventilation par nature- valeur brute
+
+Exercice N-1
+
+Acquisitions
+
+Cessions
+
+Exercice N Usufruit
+
+Emphytéose
+
+Servitudes
+
+Droits du preneur
+
+Droits de superficie
+
+Concession
+
+Autres
+
+TOTAL
+
+Ventilation par nature-Amortissements
+
+Exercice N-1
+
+Dotations
+
+Reprises
+
+Exercice N Usufruit
+
+Emphytéose
+
+Servitudes
+
+Droits du preneur
+
+Droits de superficie
+
+Concession
+
+Autres
+
 TOTAL
