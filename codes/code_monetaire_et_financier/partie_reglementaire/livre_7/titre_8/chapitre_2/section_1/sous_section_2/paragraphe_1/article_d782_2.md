@@ -1,0 +1,29 @@
+## Code monétaire et financier, article D782-2
+
+_Partie réglementaire ; Livre VII : Dispositions relatives à l'Outre-mer ; Titre VIII : Institutions compétentes en matière de réglementation et de contrôle ; Chapitre II : Dispositions particulières à la Nouvelle-Calédonie ; Section 1 : Institutions compétentes en matière de réglementation et de contrôle ; Sous-section 2 : Autorité de contrôle prudentiel et de résolution ; Paragraphe 1 : Composition et fonctionnement de l'Autorité de contrôle prudentiel et de résolution_
+
+### Version à compter du 2025-10-04 | LEGIARTI000052347232
+
+Sont applicables en Nouvelle-Calédonie les dispositions des articles
+mentionnés dans la colonne de gauche du tableau ci-après, dans leur rédaction
+indiquée dans la colonne de droite du même tableau :
+
+Articles applicables
+
+Dans leur rédaction résultant du décret
+
+D. 612-1
+
+n° 2013-978 du 30 octobre 2013
+
+D. 612-5-1
+
+n° 2025-974 du 2 octobre 2025
+
+D. 612-6-1
+
+n° 2015-1160 du 17 septembre 2015
+
+D. 612-8
+
+n° 2010-218 du 3 mars 2010

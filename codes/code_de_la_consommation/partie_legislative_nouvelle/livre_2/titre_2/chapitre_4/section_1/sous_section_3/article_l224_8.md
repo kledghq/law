@@ -1,0 +1,17 @@
+## Code de la consommation, article L224-8
+
+_Partie législative nouvelle ; Livre II : FORMATION ET ÉXECUTION DES CONTRATS ; Titre II : RÈGLES DE FORMATION ET D'EXÉCUTION DE CERTAINS CONTRATS ; Chapitre IV : Règles spécifiques à des contrats ayant un objet particulier ; Section 1 : Contrats de fourniture d'électricité ou de gaz naturel ; Sous-section 3 : Formation du contrat_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032226721
+
+Le fournisseur est tenu d'offrir au client la possibilité de conclure avec lui
+un contrat unique portant sur la fourniture et la distribution d'électricité
+ou de gaz naturel. Ce contrat reproduit en annexe les clauses réglant les
+relations entre le fournisseur et le gestionnaire de réseau, notamment les
+clauses précisant les responsabilités respectives de ces opérateurs.
+
+Outre la prestation d'accès aux réseaux, le consommateur peut, dans le cadre
+du contrat unique, demander à bénéficier de toutes les prestations techniques
+proposées par le gestionnaire du réseau. Le fournisseur ne peut facturer au
+consommateur d'autres frais que ceux que le gestionnaire du réseau lui a
+imputés au titre d'une prestation.

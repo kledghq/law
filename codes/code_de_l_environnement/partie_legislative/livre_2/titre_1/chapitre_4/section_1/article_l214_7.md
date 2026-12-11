@@ -1,0 +1,13 @@
+## Code de l'environnement, article L214-7
+
+_Partie législative ; Livre II : Milieux physiques ; Titre Ier : Eau et milieux aquatiques ; Chapitre IV : Activités, installations et usage ; Section 1 : Régimes d'autorisation ou de déclaration_
+
+### Version à compter du 2017-03-01 | LEGIARTI000033932920
+
+Lorsqu'il l'estime nécessaire pour l'application des articles L. 214-1 et L.
+214-7, le préfet peut procéder à la délimitation de tout ou partie des zones
+humides définies à l'article L. 211-1 en concertation avec les collectivités
+territoriales et leurs groupements.
+
+Un décret en Conseil d'Etat fixe les conditions d'application du présent
+article.

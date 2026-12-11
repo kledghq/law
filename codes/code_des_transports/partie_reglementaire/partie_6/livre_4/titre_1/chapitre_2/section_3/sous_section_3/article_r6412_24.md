@@ -1,0 +1,17 @@
+## Code des transports, article R6412-24
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre IV : LE TRANSPORT AÉRIEN ; Titre I : ENTREPRISES DE TRANSPORT AÉRIEN ; Chapitre II : Exercice de l'activité de transporteur aérien public ; Section 3 : Exploitation de services aériens ; Sous-section 3 : Obligations de service public_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048324560
+
+Si aucun transporteur aérien titulaire d'une licence d'exploitation délivrée
+par la France ou un autre Etat membre de l'Union européenne ou partie à
+l'accord sur l'Espace économique européen ou à tout autre accord ayant la même
+portée en matière de transport aérien n'a commencé ou n'est sur le point de
+commencer l'exploitation de services aériens sur une liaison, conformément aux
+obligations de service public imposées sur cette liaison, le ministre chargé
+de l'aviation civile peut, par arrêté, en limiter l'accès à un seul
+transporteur qui est choisi à l'issue d'une procédure d'appel d'offres pour
+une période maximale de quatre ans renouvelable. Cette durée peut être portée
+à cinq ans lorsqu'il s'agit d'une liaison vers un aéroport desservant une
+collectivité d'outre-mer.

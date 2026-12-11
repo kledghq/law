@@ -1,0 +1,33 @@
+## Code monétaire et financier, article L511-29
+
+_Partie législative ; Livre V : Les prestataires de services ; Titre Ier : Etablissements du secteur bancaire ; Chapitre Ier : Règles générales applicables aux établissements de crédit ; Section 4 : Organes de la profession ; Sous-section 1 : L'association française des établissements de crédit et des entreprises d'investissement et les autres organismes professionnels_
+
+### Version à compter du 2018-01-03 | LEGIARTI000035042724
+
+Tout établissement de crédit ou toute société de financement est tenu
+d'adhérer à un organisme professionnel ou à un organe central affilié à
+l'Association française des établissements de crédit et des entreprises
+d'investissement.
+
+L'Association française des établissements de crédit et des entreprises
+d'investissement a pour objet la représentation des intérêts collectifs des
+établissements de crédit, des sociétés de financement, des établissements de
+monnaie électronique, des établissements de paiement, des sociétés de gestion
+de portefeuille et des entreprises d'investissement, notamment auprès des
+pouvoirs publics, l'information de ses adhérents et du public, l'étude de
+toute question d'intérêt commun et l'élaboration des recommandations s'y
+rapportant en vue, le cas échéant, de favoriser la coopération entre réseaux,
+ainsi que l'organisation et la gestion de services d'intérêt commun. Elle a
+également pour objet l'élaboration de codes de conduite applicables aux
+établissements de crédit, aux sociétés de financement, aux sociétés de gestion
+de portefeuille et aux entreprises d'investissement en vue de leur
+homologation dans les conditions mentionnées à l'article L. 611-3-1.
+
+L'Association française des établissements de crédit et des entreprises
+d'investissement a également la possibilité d'engager un dialogue social sur
+les questions d'ordre général concernant l'ensemble des établissements de
+crédit, des sociétés de financement, des établissements de paiement, des
+sociétés de gestion de portefeuille et des entreprises d'investissement avec
+les organisations syndicales représentatives de ce secteur.
+
+Ses statuts sont soumis à l'approbation ministérielle.

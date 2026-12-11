@@ -1,0 +1,9 @@
+# Section 1 : La stratégie nationale de la recherche en matière d'énergie
+
+[Code de l'énergie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE IER : L'ORGANISATION GÉNÉRALE DU SECTEUR DE L'ÉNERGIE](../../../README.md) › [TITRE IV : LE RÔLE DE L’ÉTAT](../../README.md) › [Chapitre IV : L'organisation de la recherche en matière d'énergie](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L144-1](article_l144_1.md)

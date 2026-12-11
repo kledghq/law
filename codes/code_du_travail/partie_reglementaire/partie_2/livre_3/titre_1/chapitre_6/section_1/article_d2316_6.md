@@ -1,0 +1,12 @@
+## Code du travail, article D2316-6
+
+_Partie réglementaire ; Deuxième partie : Les relations collectives de travail ; Livre III : Les institutions représentatives du personnel ; Titre Ier : Délégué du personnel ; Chapitre VI : Dispositions pénales ; Section 1 : Composition et fonctionnement du comité social et économique central_
+
+### Version à compter du 2018-01-01 | LEGIARTI000036434439
+
+Sont pris en charge par le comité social et économique central sur les sommes
+versées par les comités d'établissement au titre de son fonctionnement :
+
+1° Le coût de la certification des comptes annuels ;
+
+2° Le coût de la mission de présentation des comptes par l'expert.

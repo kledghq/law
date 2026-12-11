@@ -1,0 +1,31 @@
+## Code des transports, article R5312-37
+
+_PARTIE RÉGLEMENTAIRE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE III : LES PORTS MARITIMES ; TITRE IER : ORGANISATION DES PORTS MARITIMES ; Chapitre II : Grands ports maritimes ; Section 2 : Organisation ; Sous-section 3 : Conseil de développement_
+
+### Version à compter du 2015-01-01 | LEGIARTI000030030594
+
+Les membres du premier collège du conseil de développement sont choisis parmi
+les catégories suivantes : entreprises implantées sur le port, compagnies
+maritimes desservant le port, agences des compagnies de navigation implantées
+sur le port, pilotes en activité sur le port, sociétés exploitant des
+outillages sur le port, entreprises de services portuaires en activité sur le
+port, et notamment entreprises de manutention, de transit, de consignation,
+d'exploitation d'entrepôt public des douanes, courtiers maritimes, entreprises
+de transport et opérateurs ferroviaires.
+
+Un arrêté du préfet de région compétent pour la délimitation de la
+circonscription fixe, après avis des préfets territorialement intéressés, la
+liste des collectivités territoriales ou de leurs groupements situés dans la
+circonscription du port qui ont un représentant au titre du troisième collège.
+
+Les membres du quatrième collège du conseil de développement sont choisis
+parmi les personnalités qualifiées suivantes : membres des organismes
+représentatifs des principales branches industrielles, commerciales et
+agricoles des régions desservies par le port, établissements publics
+intervenant dans la circonscription du port ou intéressés au développement ou
+au fonctionnement du port, établissements publics d'aménagement, membres
+d'associations agréées de protection de l'environnement, représentants des
+entreprises de transport routier, ferroviaire ou fluvial, établissements
+publics gestionnaires d'infrastructures de transport, universitaires ou
+chercheurs spécialisés dans le domaine portuaire ou maritime, professionnels
+de la marine marchande tels que capitaines de navire.

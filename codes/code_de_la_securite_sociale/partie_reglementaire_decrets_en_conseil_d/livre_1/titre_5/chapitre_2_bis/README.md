@@ -1,0 +1,10 @@
+# Chapitre 2 bis : Dispositions communes
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre V : Contrôle de l'administration - Contrôle de la Cour des comptes](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R152-7](article_r152_7.md)
+- [Article R152-8](article_r152_8.md)

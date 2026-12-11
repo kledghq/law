@@ -1,0 +1,29 @@
+## Code de la construction et de l'habitation, article D323-13
+
+_Partie réglementaire ; Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement. ; Titre II : Amélioration de l'habitat. ; Chapitre III : Subventions de l'Etat. ; Section 2 : Dispositions relatives aux départements d'outre-mer. ; Sous-section unique : Subventions à l'amélioration des logements sociaux locatifs dans les départements d'outre-mer_
+
+### Version à compter du 2024-01-10 | LEGIARTI000048897272
+
+En Guadeloupe, en Guyane, en Martinique, à La Réunion et à Mayotte, peuvent
+bénéficier de subventions à l'amélioration de l'habitat lorsqu'ils exécutent
+des travaux dans des immeubles à usage locatif dont ils sont propriétaires ou
+gestionnaires :
+
+1° Les collectivités locales ne disposant pas d'établissement public
+administratif sous leur tutelle et gestionnaires de logements ;
+
+2° Les établissements publics à caractère administratif sous tutelle des
+collectivités locales et gestionnaires de logements ;
+
+3° Les organismes HLM énumérés à l'article L. 411-2 ;
+
+4° Les sociétés d'économie mixte agréées en application de l'article L. 481-1
+;
+
+5° Les sociétés d'économie mixte de construction constituées en application de
+la loi n° 46-860 du 30 avril 1946 tendant à l'établissement et à l'exécution
+de plans d'équipement et de développement économique et social des territoires
+relevant du ministère de la France d'outre-mer ;
+
+6° Les organismes bénéficiant de l'agrément relatif à la maîtrise d'ouvrage
+prévu à l'article L. 365-2.

@@ -1,0 +1,9 @@
+# Section 3 : Autres contrats de concession
+
+[Code de la commande publique](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../../../README.md) › [Livre II : AUTRES CONTRATS DE CONCESSION](../../../README.md) › [Titre Ier : CHAMP D'APPLICATION](../../README.md) › [Chapitre II : Contrats de concession conclus par une autorité concédante](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3212-4](article_l3212_4.md)

@@ -1,0 +1,10 @@
+# Sous-section 4 bis : Dispositions relatives au financement de la médecine d'urgence
+
+[Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../../../README.md) › [Chapitre 2 : Dispositions générales relatives aux soins](../../README.md) › [Section 5 : Etablissements de soins.](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R162-33-25](article_r162_33_25.md)
+- [Article R162-33-26](article_r162_33_26.md)

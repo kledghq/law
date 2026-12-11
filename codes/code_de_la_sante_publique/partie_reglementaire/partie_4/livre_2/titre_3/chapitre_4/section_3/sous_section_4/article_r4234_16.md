@@ -1,0 +1,26 @@
+## Code de la santé publique, article R4234-16
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre II : Professions de la pharmacie ; Titre III : Organisation de la profession de pharmacien ; Chapitre IV : Discipline ; Section 3 : Dispositions communes. ; Sous-section 4 : Procédure_
+
+### Version à compter du 2022-09-01 | LEGIARTI000045387478
+
+Lorsque la plainte ou des conclusions sont entachées d'une irrecevabilité
+susceptible d'être couverte en cours d'instance, la juridiction ne peut les
+rejeter en relevant d'office cette irrecevabilité qu'après avoir invité leur
+auteur à les régulariser. Toutefois, la chambre de discipline nationale peut
+rejeter de telles conclusions sans demande de régularisation préalable pour
+les cas d'irrecevabilité tirés de la méconnaissance d'une obligation
+mentionnée dans la notification de la décision attaquée.
+
+La demande de régularisation mentionne que, à défaut de régularisation, la
+plainte ou les conclusions pourront être rejetées comme irrecevables dès
+l'expiration du délai imparti qui, sauf urgence, ne peut être inférieur à
+quinze jours. La demande de régularisation tient lieu de l'information prévue
+à l'article R. 611-7 du code de justice administrative.
+
+S'agissant de l'irrecevabilité prévue aux premier et deuxième alinéas de
+l'article R. 4234-12 du présent code, la demande de régularisation peut
+prendre la forme d'une mise en demeure signée par le président de la formation
+de jugement, qui mentionne qu'à l'expiration du délai imparti, qui ne peut
+être inférieur à un mois, cette irrecevabilité n'est plus susceptible d'être
+couverte en cours d'instance.

@@ -1,0 +1,16 @@
+## Code de la sécurité intérieure, article L112-2
+
+_Partie législative ; LIVRE Ier : PRINCIPES GÉNÉRAUX ET ORGANISATION DE LA SÉCURITÉ INTÉRIEURE ; TITRE Ier : PRINCIPES GÉNÉRAUX DE LA SÉCURITÉ INTÉRIEURE ; Chapitre II : Sécurité civile_
+
+### Version à compter du 2012-05-01 | LEGIARTI000025504930
+
+L'Etat est garant de la cohérence de la sécurité civile au plan national. Il
+en définit la doctrine et coordonne ses moyens.
+
+Il évalue en permanence l'état de préparation aux risques et veille à la mise
+en œuvre des mesures d'information et d'alerte des populations.
+
+Sans préjudice des dispositions relatives à l'organisation de l'Etat en temps
+de crise et de celles du code général des collectivités territoriales, le
+ministre chargé de la sécurité civile coordonne les opérations de secours dont
+l'ampleur le justifie.

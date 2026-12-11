@@ -1,0 +1,17 @@
+## Code de l'action sociale et des familles, article R262-43
+
+_Partie réglementaire ; Livre II : Différentes formes d'aide et d'action sociales ; Titre VI : Lutte contre la pauvreté et les exclusions ; Chapitre II : Revenu minimum d'insertion ; Section 2 : Conditions d'ouverture du droit à l'allocation et prime forfaitaire ; Sous-section 2 : Dispositions propres aux revenus d'activité et prime forfaitaire. ; Paragraphe 3 : Suspension ou réduction de l'allocation_
+
+### Version à compter du 2009-06-01 | LEGIARTI000020526059
+
+Si un bénéficiaire qui n'a ni conjoint, ni partenaire lié par un pacte civil
+de solidarité, ni concubin, ni personne à charge est hospitalisé dans un
+établissement de santé pendant plus de soixante jours, en bénéficiant d'une
+prise en charge par l'assurance maladie, le montant de son allocation est
+réduit de 50 %. Cette disposition n'est pas applicable aux personnes en état
+de grossesse.
+
+La réduction de l'allocation n'est opérée que pendant les périodes durant
+lesquelles le bénéficiaire est effectivement accueilli dans un établissement
+de santé, à l'exclusion des périodes de suspension de la prise en charge par
+l'assurance maladie.

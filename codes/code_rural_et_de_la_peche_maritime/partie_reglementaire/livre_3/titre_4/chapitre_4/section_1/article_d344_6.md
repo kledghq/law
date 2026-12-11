@@ -1,0 +1,12 @@
+## Code rural et de la pêche maritime, article D344-6
+
+_Partie réglementaire ; Livre III : Exploitation agricole ; Titre IV : Financement des exploitations agricoles ; Chapitre IV : Prêts bonifiés à l'investissement ; Section 1 : Dispositions générales_
+
+### Version à compter du 2017-12-29 | LEGIARTI000036460072
+
+Les prêts bonifiés à l'investissement doivent être accordés dans le respect
+des conditions relatives à la viabilité économique des exploitations, à
+l'existence de débouchés normaux pour les productions, au montant maximum des
+investissements éligibles, au taux d'aide publique autorisé et au respect des
+organisations communes de marché respectivement prévues aux articles 5, 6, 7
+et 37 du règlement (CE) n° 1260/1999 du Conseil du 21 juin 1999.

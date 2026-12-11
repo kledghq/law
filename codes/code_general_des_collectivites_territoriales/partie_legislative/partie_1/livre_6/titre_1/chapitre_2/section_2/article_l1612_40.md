@@ -1,0 +1,8 @@
+## Code général des collectivités territoriales, article L1612-40
+
+_Partie législative ; PREMIÈRE PARTIE : DISPOSITIONS GÉNÉRALES ; LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES ; TITRE Ier ; CHAPITRE II : Adoption et exécution des budgets ; Section 2 : Dispositions budgétaires et comptables_
+
+### Version à compter du 2026-01-01 | LEGIARTI000051731745
+
+Les documents budgétaires sont transmis au représentant de l'Etat par voie
+numérique.

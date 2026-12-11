@@ -1,0 +1,13 @@
+# Sous-section 1 : Contenu du partenariat d'innovation
+
+[Code de la commande publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [DEUXIÈME PARTIE : MARCHÉS PUBLICS](../../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Titre VII : RÈGLES APPLICABLES A CERTAINS MARCHÉS](../../../README.md) › [Chapitre II : RÈGLES APPLICABLES À CERTAINS MARCHÉS EN FONCTION DE LEUR OBJET](../../README.md) › [Section 3 : Partenariats d'innovation](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2172-21](article_r2172_21.md)
+- [Article R2172-22](article_r2172_22.md)
+- [Article R2172-23](article_r2172_23.md)
+- [Article R2172-24](article_r2172_24.md)
+- [Article R2172-25](article_r2172_25.md)

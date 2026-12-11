@@ -1,0 +1,24 @@
+## Code de la santé publique, article R3121-43
+
+_Partie réglementaire ; Troisième partie : Lutte contre les maladies et dépendances ; Livre Ier : Lutte contre les maladies transmissibles ; Titre II : Infection par le virus de l'immunodéficience humaine et infections sexuellement transmissibles ; Chapitre Ier : Dispositions générales ; Section 9 : Délivrance des médicaments pour le traitement ambulatoire des infections sexuellement transmissibles_
+
+### Version à compter du 2025-03-31 | LEGIARTI000051396767
+
+Dans les centres gratuits d'information, de dépistage et de diagnostic
+mentionnés à l'article L. 3121-2, l'approvisionnement, la détention, le
+contrôle, la gestion et la dispensation directe des médicaments nécessaires
+pour la prévention, le traitement des infections sexuellement transmissibles,
+la contraception d'urgence ainsi que pour le traitement des éventuelles
+réactions indésirables graves prévue au même article sont assurés par un
+pharmacien inscrit au tableau de la section E ou de la section H de l'Ordre
+national des pharmaciens ou, à défaut, sur autorisation du directeur général
+de l'agence régionale de santé, par un médecin de l'organisme, nommément
+désigné.
+
+Si l'établissement habilité est un établissement de santé, cette dispensation
+est assurée par la pharmacie à usage intérieur, ou à défaut, selon la
+procédure prévue à l'article L. 5126-6. Dans les autres établissements, les
+médicaments sont détenus dans un lieu où n'ont pas librement accès les
+personnes étrangères à l'organisme et conservés dans les conditions prévues
+par l'autorisation de mise sur le marché, sous la responsabilité du pharmacien
+ou du médecin mentionnés au premier alinéa.

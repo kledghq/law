@@ -1,0 +1,11 @@
+# Titre Ier : INCITATIONS EN FAVEUR DE LA RECHERCHE ET DE L'INNOVATION
+
+[Code de la recherche](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre V : LA VALORISATION DES RÉSULTATS DE LA RECHERCHE ET LE TRANSFERT DE TECHNOLOGIE EN DIRECTION DU MONDE ÉCONOMIQUE ET DES ASSOCIATIONS ET FONDATIONS, RECONNUES D'UTILITÉ PUBLIQUE](../README.md)
+
+21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : LE CRÉDIT D'IMPÔT-RECHERCHE](chapitre_1/README.md): 2 articles
+- [Chapitre III : L'AIDE À L'INNOVATION ET LES INCITATIONS EN FAVEUR DE LA VALORISATION ET DU TRANSFERT DE TECHNOLOGIE](chapitre_3/README.md): 17 articles
+- [Chapitre II : LES FONDS COMMUNS DE PLACEMENT DANS L'INNOVATION (FCPI)](chapitre_2/README.md): 2 articles

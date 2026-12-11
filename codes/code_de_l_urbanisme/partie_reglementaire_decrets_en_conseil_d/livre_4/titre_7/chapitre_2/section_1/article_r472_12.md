@@ -1,0 +1,12 @@
+## Code de l'urbanisme, article R472-12
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre VII : Dispositions diverses ; Chapitre II : Remontées mécaniques ; Section 1 : Autorisation d'exécution des travaux_
+
+### Version à compter du 2016-11-28 | LEGIARTI000033498204
+
+S'il y a lieu, la déclaration préalable de coupe ou d'abattage d'arbres prévue
+à l'article L. 421-4 et au g de l'article R. 421-23 et l'autorisation de
+défrichement prévue aux articles L. 311-1 ou L. 312-1 du code forestier
+doivent avoir été obtenues préalablement à la délivrance de l'autorisation
+d'exécution des travaux et la servitude prévue à l'article L. 342-20 du code
+du tourisme doit avoir été préalablement instituée.

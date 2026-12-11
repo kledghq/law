@@ -1,0 +1,9 @@
+## Code des communes de la Nouvelle-Calédonie, article R121-4
+
+_Partie réglementaire ; LIVRE Ier : ORGANISATION COMMUNALE ; TITRE II : ORGANES DE LA COMMUNE ; Chapitre Ier : Conseil municipal ; Section 1 : Formation_
+
+### Version à compter du 2001-07-05 | LEGIARTI000006362205
+
+Dans le cas de suspension provisoire du conseil municipal prévu au deuxième
+alinéa de l'article L. 121-4, le haut-commissaire doit rendre compte
+immédiatement au ministre chargé de la Nouvelle-Calédonie.

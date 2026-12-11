@@ -1,0 +1,9 @@
+# Paragraphe 2 : Dépenses dont l'attribution et le paiement peuvent être confiés à un organisme doté d'un comptable public
+
+[Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../../README.md) › [LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES](../../../../../README.md) › [TITRE Ier](../../../../README.md) › [CHAPITRE Ier : Principes généraux](../../../README.md) › [Section 3 : Mandats confiés par les collectivités territoriales et leurs établissements publics en application de l'article L. 1611-7](../../README.md) › [Sous-section 1 : Dispositions comptables et financières applicables aux mandats confiés par les collectivités territoriales et leurs établissements publics](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D1611-26-1](article_d1611_26_1.md)

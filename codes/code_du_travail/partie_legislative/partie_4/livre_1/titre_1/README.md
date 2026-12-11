@@ -1,0 +1,9 @@
+# Titre Ier : Champ et dispositions d'application
+
+[Code du travail](../../../../README.md) › [Partie législative](../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../README.md) › [Livre Ier : Dispositions générales](../README.md)
+
+6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre unique](chapitre_1/README.md): 6 articles

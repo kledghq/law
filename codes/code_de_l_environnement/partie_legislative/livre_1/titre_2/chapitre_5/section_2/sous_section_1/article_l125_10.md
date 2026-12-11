@@ -1,0 +1,26 @@
+## Code de l'environnement, article L125-10
+
+_Partie législative ; Livre Ier : Dispositions communes ; Titre II : Information et participation des citoyens ; Chapitre V : Autres modes d'information ; Section 2 : Dispositions propres aux activités nucléaires ; Sous-section 1 : Droit à l'information_
+
+### Version à compter du 2025-01-01 | LEGIARTI000049572922
+
+Sans préjudice des dispositions de l'article L. 124-1, toute personne a le
+droit d'obtenir, auprès de lui, les informations détenues par :
+
+1° L'exploitant d'une installation nucléaire de base ;
+
+2° Le responsable d'un transport de substances radioactives, lorsque les
+quantités en sont supérieures à des seuils au-dessus desquels, en application
+des conventions et règlements internationaux régissant le transport des
+marchandises dangereuses, du code des transports et des textes pris pour leur
+application, ce transport est soumis à la délivrance, par l'Autorité de sûreté
+nucléaire et de radioprotection ou par une autorité étrangère compétente dans
+le domaine du transport de substances radioactives, d'un agrément du modèle de
+colis de transport ou d'une approbation d'expédition, y compris sous
+arrangement spécial.
+
+Ces informations, qu'elles aient été reçues ou établies par eux, portent sur
+les risques ou inconvénients que l'installation ou le transport peuvent
+présenter pour les intérêts mentionnés à l'article L. 593-1 et sur les mesures
+prises pour prévenir ou réduire ces risques ou inconvénients, dans les
+conditions définies aux articles L. 124-1 à L. 124-6.

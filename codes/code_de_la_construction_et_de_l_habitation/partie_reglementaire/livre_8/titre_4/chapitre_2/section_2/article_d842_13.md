@@ -1,0 +1,11 @@
+## Code de la construction et de l'habitation, article D842-13
+
+_Partie réglementaire ; Livre VIII : Aides personnelles au logement ; Titre IV : Allocations de logement ; Chapitre II : Modalités de liquidation et de versement des allocations de logement ; Section 2 : Accession à la propriété_
+
+### Version à compter du 2019-09-01 | LEGIARTI000038878661
+
+Les arrêtés prévus par la présente section sont pris par les ministres chargés
+du logement, du budget, de la sécurité sociale et de l'agriculture.
+
+Le zonage géographique est fixé par arrêté des ministres chargés du logement
+et du budget.

@@ -1,0 +1,10 @@
+# Chapitre I : CAS DANS LESQUELS UN ÉTRANGER PEUT FAIRE L'OBJET D'UNE DÉCISION D'EXPULSION
+
+[Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre VI : DÉCISIONS D'ÉLOIGNEMENT](../../README.md) › [Titre III : EXPULSION](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R631-1](article_r631_1.md)
+- [Article R631-2](article_r631_2.md)

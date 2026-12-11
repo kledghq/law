@@ -1,0 +1,9 @@
+# Paragraphe 1 : Dispositions relatives à la prévention de la production de déchets de bouteilles de gaz
+
+[Code de l'environnement](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre V : Prévention des pollutions, des risques et des nuisances](../../../../../README.md) › [Titre IV : Déchets](../../../../README.md) › [Chapitre III : Dispositions propres à certaines catégories de produits et de déchets (R)](../../../README.md) › [Section 16 : Bouteilles rechargeables de gaz destinées à un usage individuel et déchets de bouteilles de gaz](../../README.md) › [Sous-section 2 : Dispositions relatives à la prévention et à la mise en place d'une consigne ou d'un système de reprise équivalent](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D543-259](article_d543_259.md)

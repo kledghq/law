@@ -1,0 +1,18 @@
+## Code des assurances, article R144-9
+
+_Partie réglementaire ; Livre Ier : Le contrat. ; Titre IV : Les assurances de groupe ; Chapitre IV : Contrats de prévoyance et de retraite supplémentaires souscrits par des associations ; Section III : Dispositions particulières au plan d'épargne retraite populaire ; Sous-section 1 : Gouvernance du plan_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048909767
+
+L'assemblée générale de l'association nomme un commissaire aux comptes
+titulaire et un suppléant choisis sur la liste mentionnée au I de l'article L.
+821-13 du code de commerce et qui exercent leurs fonctions dans les conditions
+prévues par l'article L. 612-1 de ce code.
+
+Les comptes annuels de l'association, arrêtés par le conseil d'administration,
+certifiés par le commissaire aux comptes et établis selon des règles fixées
+par un règlement de l'Autorité des normes comptables, sont approuvés par
+l'assemblée générale sur le rapport de ce même commissaire aux comptes.
+
+Pour les opérations afférentes à chaque plan et réalisées par l'association,
+il est établi une comptabilité auxiliaire d'affectation.

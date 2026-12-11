@@ -1,0 +1,13 @@
+## Code de la construction et de l'habitation, article L261-8
+
+_Partie législative ; Livre II : Statut des constructeurs. ; Titre VI : Ventes d'immeubles à construire ou à rénover. ; Chapitre Ier : Ventes d'immeubles à construire._
+
+### Version à compter du 2006-07-16 | LEGIARTI000006824594
+
+Ainsi qu'il est dit à l'article 2380 du code civil :
+
+"Dans le cas de vente d'un immeuble à construire conclue à terme conformément
+à l'article 1601-2, le privilège du vendeur ou celui du prêteur de deniers
+prend rang à la date de l'acte de vente si l'inscription est prise avant
+l'expiration d'un délai de deux mois à compter de la constatation par acte
+authentique de l'achèvement de l'immeuble."

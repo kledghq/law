@@ -1,0 +1,9 @@
+# Chapitre III : Des contraventions de la 3e classe
+
+[Code pénal](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre VI : Des contraventions](../../README.md) › [Titre V : Des autres contraventions](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section unique : Des atteintes involontaires à la vie ou à l'intégrité d'un animal](section_1/README.md): 1 article

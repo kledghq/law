@@ -1,0 +1,9 @@
+# Chapitre III : Appareillage
+
+[Code des pensions militaires d'invalidité et des victimes de guerre](../../../../README.md) › [Partie législative (nouvelle)](../../../README.md) › [Livre II : DROITS ANNEXES À LA PENSION](../../README.md) › [Titre Ier : PRISE EN CHARGE DES SOINS MÉDICAUX ET DE L'APPAREILLAGE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L213-1](article_l213_1.md)

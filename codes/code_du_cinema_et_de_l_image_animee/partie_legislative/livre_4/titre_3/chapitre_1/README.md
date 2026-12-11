@@ -1,0 +1,9 @@
+# Chapitre Ier : Dispositions générales
+
+[Code du cinéma et de l'image animée](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Contrôles et sanctions](../../README.md) › [Titre III : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L431-1](article_l431_1.md)

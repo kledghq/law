@@ -1,0 +1,9 @@
+## Code de la défense, article D6332-1
+
+_Partie réglementaire ; PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE III : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA, EN POLYNÉSIE FRANÇAISE, EN NOUVELLE-CALÉDONIE ET DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Titre III : DISPOSITIONS PARTICULIÈRES À LA POLYNÉSIE FRANÇAISE ; Chapitre II : Adaptation de la partie 1_
+
+### Version à compter du 2021-04-14 | LEGIARTI000043359684
+
+Outre celles mentionnées à l'article D. 6312-8, ne sont pas applicables en
+Polynésie française les dispositions des articles R. * 1311-30 à R. * 1311-38
+et R. * 1311-40 à R. * 1311-43, D. 1313-1 à D. 1313-13.

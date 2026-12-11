@@ -1,0 +1,10 @@
+# Section 2 : Appel des ordonnances de renvoi devant les juridictions criminelles
+
+[Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [3E PARTIE : INVESTIGATIONS ET MESURES DE SÛRETÉ PRÉ-SENTENCIELLES](../../../../README.md) › [Livre VII : CONTRÔLES DES INVESTIGATIONS ET DES MESURES DE SÛRETÉ PAR LA COUR D'APPEL](../../../README.md) › [Titre VI : CONTRÔLES PORTANT SUR L'ISSUE D'UNE INFORMATION](../../README.md) › [Chapitre 2 : Contrôle portant sur les ordonnances de règlement](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3762-5](article_l3762_5.md)
+- [Article L3762-6](article_l3762_6.md)

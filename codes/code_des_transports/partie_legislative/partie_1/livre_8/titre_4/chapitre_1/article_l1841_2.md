@@ -1,0 +1,12 @@
+## Code des transports, article L1841-2
+
+_PARTIE LÉGISLATIVE ; PREMIÈRE PARTIE : DISPOSITIONS COMMUNES ; LIVRE VIII : DISPOSITIONS PROPRES À L'OUTRE-MER ; TITRE IV : SAINT-MARTIN ; Chapitre unique_
+
+### Version à compter du 2010-12-01 | LEGIARTI000023084856
+
+Dans le but d'aider les entreprises locales créatrices d'emploi et le
+développement économique à Saint-Martin par une desserte maritime et aérienne
+efficace et au plus juste prix, la Conférence paritaire des transports de
+Saint-Martin rend, après consultation du conseil territorial, un rapport
+annuel assorti de propositions susceptibles de diminuer le coût des
+transports. Ce rapport annuel est transmis au Gouvernement.

@@ -1,0 +1,9 @@
+# Section 2 : Responsabilité du transporteur aérien
+
+[Code des transports](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [SIXIÈME PARTIE : AVIATION CIVILE](../../../../README.md) › [Livre IV : LE TRANSPORT AÉRIEN](../../../README.md) › [Titre II : CONTRAT DE TRANSPORT](../../README.md) › [Chapitre Ier : Transport de personnes et de bagages](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R6421-7](article_r6421_7.md)

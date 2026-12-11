@@ -1,0 +1,15 @@
+## Code du service national, article L122-18
+
+_Partie législative ; LIVRE Ier ; TITRE II : Dispositions relatives aux volontariats ; Chapitre II : Les volontariats civils ; Section III : Dispositions diverses._
+
+### Version à compter du 2010-07-01 | LEGIARTI000021960467
+
+En cas de faute exclusive de toute faute personnelle, la responsabilité
+pécuniaire de l'Etat, sans préjudice d'une action récursoire à l'encontre de
+la personne morale auprès de laquelle le volontariat est effectué, est
+substituée à celle du volontaire international affecté à l'étranger.
+
+Le volontaire international affecté à l'étranger bénéficie, dans l'exercice ou
+à l'occasion de l'exercice de son volontariat, d'une protection de l'Etat dans
+les conditions prévues à l'article 11 de la loi n° 83-634 du 13 juillet 1983
+portant droits et obligations des fonctionnaires.

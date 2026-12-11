@@ -1,0 +1,25 @@
+## Code des transports, article R6331-9
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre III : LES AÉRODROMES ; Titre III : CONTRÔLE DE L'ETAT ; Chapitre Ier : Contrôle technique et administratif ; Section 1 : Modalités de délivrance du certificat de sécurité aéroportuaire national_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048323768
+
+Le ministre chargé de l'aviation civile s'assure par tous moyens que :
+
+1° Le manuel d'aérodrome est établi conformément à un plan type défini par
+arrêté du ministre chargé de l'aviation civile ;
+
+2° Les installations, les services, les équipements de l'aérodrome sont
+conformes aux lois et règlements qui leur sont applicables et font l'objet de
+procédures d'exploitation adéquates ;
+
+3° L'exploitant met en place un système de gestion de la sécurité selon les
+principes fixés par arrêté du ministre chargé de l'aviation civile ;
+
+4° L'exploitant veille à ce que les compétences de ses personnels et de ceux
+de ses sous-traitants soient adaptées aux missions qui leur sont confiées et à
+ce que leurs qualifications soient maintenues ;
+
+5° L'exploitant veille à la conformité aux lois et règlements applicables des
+installations et équipements de ses sous-traitants et à ce que ceux-ci
+établissent les procédures d'exploitation adéquates.

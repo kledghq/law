@@ -1,0 +1,10 @@
+## Code pénitentiaire, article R764-5
+
+_PARTIE RÉGLEMENTAIRE ; Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE ; Chapitre IV : DISPOSITIONS SPÉCIFIQUES RELATIVES AU LIVRE III_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045491147
+
+Pour leur application en Polynésie française, aux articles R. 313-1, R. 313-2,
+R. 313-14 à R. 313-16, les dispositions applicables aux avocats sont également
+applicables aux personnes agréées qui assistent une personne détenue en
+application de l'article 23-4 de l'ordonnance n° 92-1147 du 12 octobre 1992.

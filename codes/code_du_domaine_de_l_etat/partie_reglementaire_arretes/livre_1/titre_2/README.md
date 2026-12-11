@@ -1,0 +1,9 @@
+# Titre II : Origine des biens
+
+[Code du domaine de l'Etat](../../../README.md) › [Partie réglementaire - Arrêtés](../../README.md) › [Livre Ier : Composition du domaine](../README.md)
+
+9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre II : Domaine privé](chapitre_2/README.md): 9 articles

@@ -1,0 +1,12 @@
+## Code du travail, article D7522-1
+
+_Partie réglementaire ; Septième partie : Dispositions particulières à certaines professions et activités ; Livre V : Dispositions relatives à l'outre-mer ; Titre II : Départements d'outre-mer, Saint-Barthélemy, Saint-Martin et Saint-Pierre-et-Miquelon ; Chapitre II : Journalistes professionnels_
+
+### Version à compter du 2018-11-07 | LEGIARTI000037584099
+
+Les modalités d'application des dispositions des articles R. 7111-2 à R.
+7111-35, relatives à la carte d'identité professionnelle et à la commission de
+la carte d'identité des journalistes professionnels, sont déterminées en
+Guadeloupe, en Guyane, en Martinique, à Mayotte, à La Réunion, à
+Saint-Barthélemy et à Saint-Martin par arrêté du représentant de l'Etat dans
+le département ou la collectivité.

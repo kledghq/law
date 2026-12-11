@@ -1,0 +1,16 @@
+## Code du patrimoine, article D423-17
+
+_Partie réglementaire ; LIVRE IV : MUSÉES ; TITRE II : MUSÉES NATIONAUX ; Chapitre III : Statut des collections des musées nationaux ; Section 2 : Prêts et dépôts_
+
+### Version à compter du 2026-05-24 | LEGIARTI000054130305
+
+Les œuvres confiées à la garde des musées nationaux énumérés à l'article R.
+421-2 dont la Commission scientifique des musées nationaux estime qu'elles ne
+sont pas nécessaires à la présentation des collections nationales peuvent être
+déposées au Mobilier national qui en dispose dans les conditions fixées par la
+réglementation en vigueur.
+
+Les œuvres déposées au Mobilier national font l'objet d'un contrôle ou d'une
+inspection technique du responsable scientifique responsable, au sens de
+l'article L. 442-8, des collections du musée déposant. Leur restauration est
+effectuée dans les conditions prévues à l'article D. 423-11.

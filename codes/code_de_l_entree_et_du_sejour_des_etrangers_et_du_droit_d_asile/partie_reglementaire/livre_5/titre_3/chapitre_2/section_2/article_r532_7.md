@@ -1,0 +1,18 @@
+## Code de l'entrée et du séjour des étrangers et du droit d'asile, article R532-7
+
+_Partie réglementaire ; Livre V : DROIT D'ASILE ET AUTRES PROTECTIONS INTERNATIONALES ; Titre III : EXAMEN DES DEMANDES D'ASILE ; Chapitre II : RECOURS DEVANT LA COUR NATIONALE DU DROIT D'ASILE ; Section 2 : Présentation des recours_
+
+### Version à compter du 2024-07-15 | LEGIARTI000049988002
+
+Le recours est accompagné de la décision de l'Office français de protection
+des réfugiés et apatrides.
+
+Il peut lui être annexé toutes pièces de nature à établir le bien-fondé de la
+demande. Les pièces ainsi transmises font l'objet d'un inventaire détaillé qui
+les présente, de manière exhaustive, par un intitulé comprenant, pour chacune
+d'elles, un numéro dans un ordre continu et croissant ainsi qu'un libellé
+suffisamment explicite. Les pièces en langue étrangère doivent être
+accompagnées d'une traduction en langue française. S'agissant des actes d'état
+civil ainsi que des actes judiciaires ou de police, cette traduction doit être
+certifiée conforme à l'original par un traducteur assermenté dans les
+conditions prévues par les articles R. 141-1 à R. 141-12.

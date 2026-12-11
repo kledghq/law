@@ -1,0 +1,16 @@
+## Code de la sécurité intérieure, article R413-1
+
+_Partie réglementaire ; LIVRE IV : POLICE NATIONALE ET GENDARMERIE NATIONALE ; TITRE Ier : POLICE NATIONALE ; Chapitre III : Etablissements publics de la police nationale ; Section 1 : Ecole nationale supérieure de la police ; Sous-section 1 : Dispositions générales_
+
+### Version à compter du 2023-12-01 | LEGIARTI000048367439
+
+L'Ecole nationale supérieure de la police (ENSP) est un établissement public
+national à caractère administratif, chargé d'une mission d'enseignement
+supérieur et de recherche, doté de la personnalité civile et de l'autonomie
+financière et placé sous la tutelle du ministre de l'intérieur.
+
+Elle inscrit son action dans le cadre des orientations générales définies par
+l'académie de police qui est garante de l'unité et de la cohérence de la
+formation dans la police nationale.
+
+Son siège est à Saint-Cyr-au-Mont-d'Or.

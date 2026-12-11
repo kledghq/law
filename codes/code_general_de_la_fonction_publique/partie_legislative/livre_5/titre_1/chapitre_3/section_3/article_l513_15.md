@@ -1,0 +1,17 @@
+## Code général de la fonction publique, article L513-15
+
+_PARTIE LÉGISLATIVE ; Livre V : CARRIÈRE ET PARCOURS PROFESSIONNEL ; Titre Ier : POSITIONS ET MOBILITÉ ; Chapitre III : Détachement ; Section 3 : Détachement des militaires dans les corps et cadres d'emplois de fonctionnaires_
+
+### Version à compter du 2022-03-01 | LEGIARTI000044425680
+
+L'autorité investie du pouvoir de nomination dans le corps ou le cadre
+d'emplois de détachement est compétente pour l'exercice du pouvoir
+disciplinaire au titre des fautes commises par le militaire durant son
+détachement, selon la procédure prévue par les dispositions statutaires de ce
+corps ou cadres d'emplois.
+
+Nonobstant les dispositions prévues à l'article L. 4137-2 du code de la
+défense, le ministre de la défense ou les autorités habilitées à cet effet
+prennent, lors de la réintégration du militaire, les actes d'application des
+sanctions éventuellement prononcées à son encontre et à ce titre pendant son
+détachement.

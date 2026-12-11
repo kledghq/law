@@ -1,0 +1,18 @@
+## Code de la sécurité sociale, article R931-1-11
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IX : Dispositions relatives à la protection sociale complémentaire des salariés et aux institutions à caractère paritaire ; Titre III : Institutions de prévoyance et opérations de ces institutions ; Chapitre 1 : Institutions de prévoyance ; Section 1 : Dispositions générales ; Sous-section 2 : Constitution_
+
+### Version à compter du 2016-01-01 | LEGIARTI000030585277
+
+Dans le même délai d'un mois, un extrait des documents mentionnés à l'article
+R. 931-1-10 est publié dans l'un des journaux habilités à recevoir les
+annonces légales dans le département du siège social. Il est justifié de
+l'insertion par un exemplaire du journal conservé au siège social de
+l'institution ou de l'union.
+
+L'extrait comprend la dénomination sociale de l'institution ou de l'union,
+l'indication du siège social, la désignation des administrateurs, du directeur
+général et du ou des directeurs généraux délégués et, en outre, le montant et
+le mode de constitution du fonds d'établissement et, s'il y a lieu, le montant
+et le mode d'alimentation du fonds de développement. Il indique également la
+date et le lieu du dépôt prévu à l'article R. 931-1-10.

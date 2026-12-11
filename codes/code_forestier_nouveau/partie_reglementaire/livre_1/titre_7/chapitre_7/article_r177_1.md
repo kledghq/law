@@ -1,0 +1,13 @@
+## Code forestier (nouveau), article R177-1
+
+_Partie réglementaire ; LIVRE Ier : DISPOSITIONS COMMUNES À TOUS LES BOIS ET FORÊTS ; TITRE VII : DISPOSITIONS PARTICULIÈRES À L'OUTRE-MER ; Chapitre VII : Saint-Martin_
+
+### Version à compter du 2017-04-10 | LEGIARTI000034397762
+
+Pour la mise en œuvre des dispositions de l'article L. 121-4, l'arrêté
+mentionné à l'article L. 122-1 et approuvant le programme territorial de la
+forêt et du bois de Saint-Martin précise les conditions d'exploitation des
+essences forestières en voie de disparition ou de régression dont le maintien
+ou le développement se justifie dans l'intérêt général ainsi que les
+conditions de la circulation et de la vente des produits provenant de ces
+essences.

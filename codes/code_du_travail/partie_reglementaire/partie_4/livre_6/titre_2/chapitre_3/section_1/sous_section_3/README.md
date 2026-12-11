@@ -1,0 +1,10 @@
+# Sous-section 3 : Participation aux organes de surveillance et de consultation.
+
+[Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../../README.md) › [Livre VI : Institutions et organismes de prévention](../../../../README.md) › [TITRE II : SERVICES DE SANTÉ AU TRAVAIL](../../../README.md) › [Chapitre III : Personnels concourant aux services de santé au travail](../../README.md) › [Section 1 : Médecin du travail.](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4623-16](article_r4623_16.md)
+- [Article R4623-17](article_r4623_17.md)

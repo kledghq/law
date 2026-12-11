@@ -1,0 +1,20 @@
+## Code rural et de la pêche maritime, article L241-6
+
+_Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre IV : L'exercice de la médecine et de la chirurgie des animaux ; Chapitre Ier : L'exercice de la profession._
+
+### Version à compter du 2020-12-27 | LEGIARTI000042815111
+
+Par dérogation aux dispositions législatives en vigueur et notamment aux
+articles L. 241-1 et L. 243-1, les élèves des écoles vétérinaires françaises,
+titulaires d'un diplôme sanctionnant les études fondamentales vétérinaires ou
+d'un diplôme qui en permet la dispense, sont autorisés, dans les conditions
+définies par le présent article et les articles suivants, ainsi que par les
+règlements pris pour leur exécution, à pratiquer la médecine et la chirurgie
+des animaux en qualité d'assistants de vétérinaires exerçant régulièrement
+cette médecine et cette chirurgie.
+
+Pour l'application du présent article, est considéré comme assistant celui
+qui, en dehors de la présence mais sous l'autorité d'un vétérinaire,
+intervient, à titre médical ou chirurgical, sur les animaux habituellement
+soignés par celui-ci, lequel, s'il exerce à titre libéral, continue à assurer
+la gestion de son cabinet.

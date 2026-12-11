@@ -1,0 +1,9 @@
+# Section 7 : Contribution patronale sur les attributions d'options de souscription ou d'achat d'actions et sur les attributions d'actions gratuites
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre III : Dispositions communes relatives au financement](../../README.md) › [Chapitre 7 : Recettes diverses](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L137-13](article_l137_13.md)

@@ -1,0 +1,9 @@
+# Sous-section 1 : Les pensions de base.
+
+[Code des pensions militaires d'invalidité et des victimes de guerre](../../../../../../README.md) › [Partie réglementaire (nouvelle)](../../../../../README.md) › [Livre Ier : LE DROIT À PENSION](../../../../README.md) › [Titre IV : DROITS DES AYANTS CAUSE](../../../README.md) › [Chapitre Ier : Ayants cause des militaires](../../README.md) › [Section 2 : Détermination des taux et montants des pensions](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D141-5](article_d141_5.md)

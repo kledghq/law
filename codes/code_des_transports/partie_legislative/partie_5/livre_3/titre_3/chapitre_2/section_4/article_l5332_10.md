@@ -1,0 +1,16 @@
+## Code des transports, article L5332-10
+
+_PARTIE LÉGISLATIVE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE III : LES PORTS MARITIMES ; TITRE III : POLICE DES PORTS MARITIMES ; Chapitre II : Sûreté portuaire ; Section 4 : Sûreté des installations portuaires_
+
+### Version à compter du 2025-06-15 | LEGIARTI000051752865
+
+Au vu de l'évaluation de sûreté approuvée par l'autorité administrative,
+l'exploitant d'une installation portuaire établit, ou fait établir par un
+organisme de sûreté habilité à cet effet, un plan de sûreté de l'installation
+portuaire.
+
+Le plan de sûreté comporte un volet consacré à la prévention et à la détection
+de la corruption liée à la criminalité organisée.
+
+Le plan de sûreté de l'installation portuaire est approuvé par l'autorité
+administrative. Il s'impose aux personnes mentionnées à l'article L. 5332-4.

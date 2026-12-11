@@ -1,0 +1,40 @@
+## Code de la recherche, article R326-9
+
+_Partie réglementaire ; Livre III : LES ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE ; Titre II : LES ÉTABLISSEMENTS PUBLICS À CARACTÈRE ADMINISTRATIF ; Chapitre VI : ÉTABLISSEMENTS DE RECHERCHE EN SCIENCES EXACTES ET TECHNOLOGIE ; Section unique : Institut national de recherche en informatique et en automatique (INRIA) ; Sous-section 2 : Organisation administrative_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048770556
+
+Le président de l'Institut national de recherche en informatique et en
+automatique est nommé par décret pris sur proposition du ministre chargé de la
+recherche et du ministre chargé de l'industrie pour une période de cinq ans
+renouvelable une fois.
+
+Cette nomination intervient après un appel public à candidatures établi sous
+forme d'avis par le ministre chargé de la recherche, publié au Journal
+officiel, et l'examen de ces candidatures par une commission dont la
+composition et le fonctionnement sont fixés aux deuxième et troisième alinéas.
+
+La commission d'examen des candidatures est composée de quatre ou six
+personnalités choisies en raison de leur compétence dans les domaines
+d'activités de l'établissement, parmi lesquelles un président, nommées par
+arrêté du ministre chargé de la recherche et du ministre chargé de
+l'industrie. Elle comprend un nombre égal de femmes et d'hommes.
+
+Après examen des dossiers de candidature transmis à chacun de ses membres par
+le ministre chargé de la recherche et le ministre chargé de l'industrie, la
+commission sélectionne les candidats qu'elle auditionnera, dans la limite de
+six. En cas de partage égal des voix sur le choix de ces candidats, celle du
+président de la commission est prépondérante. La commission transmet au
+ministre chargé de la recherche et au ministre chargé de l'industrie un
+rapport écrit motivant l'avis porté sur chacun des candidats auditionnés.
+
+La liste des candidats, les dossiers de candidature et les débats de la
+commission sont confidentiels:
+
+Le mandat des membres de la commission cesse de plein droit à compter de la
+date de nomination du président du conseil d'administration de l'institut.
+
+Les membres de la commission exercent leurs fonctions à titre gratuit.
+Toutefois, leurs frais de déplacement et de séjour sont remboursés dans les
+conditions prévues par la réglementation applicable aux personnels civils de
+l'Etat.

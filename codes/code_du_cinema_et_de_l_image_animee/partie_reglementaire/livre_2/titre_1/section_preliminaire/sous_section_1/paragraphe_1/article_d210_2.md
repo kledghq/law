@@ -1,0 +1,9 @@
+## Code du cinéma et de l'image animée, article D210-2
+
+_Partie réglementaire ; Livre II : Professions et activités ; Titre Ier : Exercice des professions et activités du cinéma ; Section préliminaire : Les œuvres cinématographiques ; Sous-section 1 : Caractéristiques des œuvres cinématographiques ; Paragraphe 1 : Œuvres cinématographiques de longue et de courte durée_
+
+### Version à compter du 2014-07-12 | LEGIARTI000029231690
+
+L'œuvre cinématographique de courte durée est celle dont la durée de
+projection en salles de spectacles cinématographiques est inférieure ou égale
+à une heure.

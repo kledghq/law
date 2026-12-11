@@ -1,0 +1,9 @@
+# Sous-section 2 : Qualification des experts.
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Cinquième partie : Produits de santé](../../../../../README.md) › [Livre Ier : Produits pharmaceutiques](../../../../README.md) › [Titre II : Médicaments à usage humain](../../../README.md) › [Chapitre Ier : Dispositions générales](../../README.md) › [Section 5 : Autorisation de mise sur le marché](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R5121-33](article_r5121_33.md)

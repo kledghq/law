@@ -1,0 +1,14 @@
+## Code civil, article 1873-2
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre IX bis : Des conventions relatives à l'exercice des droits indivis ; Chapitre Ier : Des conventions relatives à l'exercice des droits indivis en l'absence d'usufruitier._
+
+### Version à compter du 1977-07-01 | LEGIARTI000006444511
+
+Les coindivisaires, s'ils y consentent tous, peuvent convenir de demeurer dans
+l'indivision.
+
+A peine de nullité, la convention doit être établie par un écrit comportant la
+désignation des biens indivis et l'indication des quotes-parts appartenant à
+chaque indivisaire. Si les biens indivis comprennent des créances, il y a lieu
+aux formalités de l'article 1690 ; s'ils comprennent des immeubles, aux
+formalités de la publicité foncière.

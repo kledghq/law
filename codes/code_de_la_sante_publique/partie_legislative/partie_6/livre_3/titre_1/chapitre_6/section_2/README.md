@@ -1,0 +1,9 @@
+# Section 2 : Télésoin
+
+[Code de la santé publique](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Sixième partie : Etablissements et services de santé](../../../../README.md) › [Livre III : Aide médicale urgente, permanence des soins, transports sanitaires et autres services de santé](../../../README.md) › [Titre Ier : Aide médicale urgente, permanence des soins et transports sanitaires](../../README.md) › [Chapitre VI : Télémédecine](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L6316-2](article_l6316_2.md)

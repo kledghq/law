@@ -1,0 +1,25 @@
+## Code monétaire et financier, article D214-240-7
+
+_Partie réglementaire ; Livre II : Les produits ; Titre Ier : Les instruments financiers ; Chapitre IV : Placements collectifs. ; Section 2 : Les fonds communs de créances ; Sous-section 5 : Organismes de titrisation. ; Paragraphe 3 : Dispositions particulières aux organismes de titrisation ou aux compartiments d'organismes de titrisation supportant des risques d'assurance._
+
+### Version à compter du 2019-12-07 | LEGIARTI000039453522
+
+L'ancien fonds de financement spécialisé qui conserve les actifs dont la
+cession ne serait pas conforme à l'intérêt des investisseurs en application de
+l'article L. 214-190-3-1 et le nouveau fonds de financement spécialisé ont la
+même société de gestion de portefeuille, le même dépositaire des actifs et le
+même commissaire aux comptes.
+
+La société de gestion de portefeuille informe immédiatement les investisseurs
+du transfert des actifs et leur transmet un rapport justifiant cette décision
+en en détaillant les modalités. Les documents destinés à l'information des
+investisseurs de l'ancien et du nouveau fonds de financement spécialisé sont
+également mis à leur disposition par la société de gestion de portefeuille.
+
+Au plus tard dans les huit jours qui suivent la réalisation du transfert des
+actifs, le commissaire aux comptes établit un rapport fixant la liste des
+actifs transférés. Ce rapport est tenu à la disposition des investisseurs par
+la société de gestion de portefeuille.
+
+Les frais de gestion de l'ancien fonds de financement spécialisé doivent être
+adaptés à une gestion de type extinctive.

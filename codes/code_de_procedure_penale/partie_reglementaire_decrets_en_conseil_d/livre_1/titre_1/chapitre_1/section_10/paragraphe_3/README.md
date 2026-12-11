@@ -1,0 +1,12 @@
+# Paragraphe 3 : Notation des officiers judiciaires de l'environnement
+
+[Code de procédure pénale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre Ier : De l'exercice de l'action publique et de l'instruction](../../../../README.md) › [Titre Ier : Des autorités chargées de l'action publique et de l'instruction](../../../README.md) › [Chapitre Ier : De la police judiciaire](../../README.md) › [Section 10 : Des officiers judiciaires de l'environnement](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R15-33-29-27](article_r15_33_29_27.md)
+- [Article R15-33-29-28](article_r15_33_29_28.md)
+- [Article R15-33-29-29](article_r15_33_29_29.md)
+- [Article R15-33-29-30](article_r15_33_29_30.md)

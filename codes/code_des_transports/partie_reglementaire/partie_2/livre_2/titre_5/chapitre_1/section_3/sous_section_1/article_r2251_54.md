@@ -1,0 +1,31 @@
+## Code des transports, article R2251-54
+
+_PARTIE RÉGLEMENTAIRE ; DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDE ; Livre II : INTEROPÉRABILITÉ, SÉCURITÉ, SÛRETÉ DES TRANSPORTS FERROVIAIRES OU GUIDES ; Titre V : SERVICES INTERNES DE SÉCURITÉ DE LA SNCF ET DE LA RÉGIE AUTONOME DES TRANSPORTS PARISIENS ; Chapitre Ier : Dispositions générales ; Section 3 : Conditions de fourniture des prestations de sûreté par le service interne de sécurité de la SNCF ; Sous-section 1 : Dispositions générales_
+
+### Version à compter du 2026-03-30 | LEGIARTI000053731757
+
+I.-Le service interne de sécurité de la SNCF fournit, sur leur demande, aux
+gestionnaires d'infrastructure, aux exploitants d'aménagements de transport
+public routier accueillant les services de transport routier effectués en
+substitution aux services publics de transport ferroviaire de voyageurs, aux
+exploitants d'installations de service et aux entreprises ferroviaires
+utilisatrices du réseau ferré national les prestations de sûreté mentionnées à
+l'article R. 2251-55.
+
+Il fournit également ces prestations à toute autorité organisatrice de
+transport ferroviaire qui le demande, pour les activités qu'elle organise.
+
+II.-Les prestations de sûreté concourant aux objectifs mentionnés au deuxième
+alinéa de l'article L. 2251-1 sont assurées par le service interne de sécurité
+de la Régie autonome des transports parisiens :
+
+1° Dans les réseaux et véhicules, aux arrêts et dans les stations mentionnés
+aux deuxième à quatrième alinéas de l'article L. 2251-1-2 ;
+
+2° Sur demande d'Ile-de-France Mobilité, de toute autre autorité organisatrice
+à qui cette autorité a délégué sa compétence, ou des exploitants de services
+de transport, dans les réseaux et véhicules, aux arrêts et dans les stations
+des services de transport public guidé ou de transport routier régulier ou à
+la demande fournis dans le périmètre géographique de la région
+d'Ile-de-France, autres que ceux dans lesquels il intervient en application
+des dispositions mentionnées au 1°.

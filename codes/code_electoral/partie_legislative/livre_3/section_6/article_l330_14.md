@@ -1,0 +1,15 @@
+## Code électoral, article L330-14
+
+_Partie législative ; Livre III : Dispositions spécifiques aux députés élus par les Français établis hors de France ; Section 6 : Recensement des votes_
+
+### Version à compter du 2019-01-01 | LEGIARTI000032965106
+
+Après la clôture du scrutin, les résultats sont immédiatement affichés dans
+les locaux diplomatiques ou consulaires intéressés.
+
+Ces résultats, ainsi qu'un exemplaire des procès-verbaux, et les documents
+mentionnés à l'article L. 68 sont transmis à la commission électorale
+mentionnée à l'article 14 de la loi organique du 31 janvier 1976
+susmentionnée. Les transmissions à la préfecture prévues aux premier et
+dernier alinéas de l'article L. 68 s'entendent des transmissions à cette
+commission.

@@ -1,0 +1,9 @@
+# CHAPITRE Ier : Communauté urbaine.
+
+[Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [CINQUIÈME PARTIE : LA COOPÉRATION LOCALE](../../../README.md) › [LIVRE VIII : DISPOSITIONS PARTICULIÈRES](../../README.md) › [TITRE II : DISPOSITIONS APPLICABLES DANS LES COMMUNES DES DÉPARTEMENTS DE GUADELOUPE, GUYANE, MARTINIQUE ET LA RÉUNION](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L5821-1](article_l5821_1.md)

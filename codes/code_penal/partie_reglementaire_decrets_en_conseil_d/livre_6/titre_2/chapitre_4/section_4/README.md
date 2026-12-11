@@ -1,0 +1,9 @@
+# Section 4 : Du manquement à l'obligation d'assiduité scolaire
+
+[Code pénal](../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../README.md) › [Livre VI : Des contraventions](../../../README.md) › [Titre II : Des contraventions contre les personnes](../../README.md) › [Chapitre IV : Des contraventions de la 4e classe contre les personnes](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R624-7](article_r624_7.md)

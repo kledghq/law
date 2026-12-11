@@ -1,0 +1,8 @@
+## Code de l'environnement, article R565-4
+
+_Partie réglementaire ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre VI : Prévention des risques naturels ; Chapitre V : Schémas de prévention des risques naturels majeurs et organismes consultatifs ; Section 1 : Schémas de prévention des risques naturels majeurs_
+
+### Version à compter du 2007-10-16 | LEGIARTI000006839540
+
+Les schémas de prévention des risques naturels peuvent être modifiés selon la
+procédure décrite à l'article R. 565-2.

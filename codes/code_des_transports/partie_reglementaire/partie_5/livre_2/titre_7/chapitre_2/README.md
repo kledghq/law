@@ -1,0 +1,9 @@
+# Chapitre II : Sanctions
+
+[Code des transports](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../README.md) › [LIVRE II : LA NAVIGATION MARITIME](../../README.md) › [TITRE VII : FORMATION À LA CONDUITE DES DRONES MARITIMES, NAVIRES ET BATEAUX DE PLAISANCE À MOTEUR](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R5272-2](article_r5272_2.md)

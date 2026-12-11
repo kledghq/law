@@ -1,0 +1,18 @@
+## Code rural et de la pêche maritime, article L331-4-2
+
+_Partie législative ; Livre III : Exploitation agricole ; Titre III : La politique d'installation et le contrôle des structures et de la production ; Chapitre Ier : Le contrôle des structures des exploitations agricoles._
+
+### Version à compter du 2016-01-01 | LEGIARTI000031597672
+
+Lorsque l'autorité administrative a pris formellement position sur le régime
+applicable, elle ne peut plus adopter, à l'avenir, une position différente sur
+ce point.
+
+Cette garantie fait obstacle à ce que l'autorité administrative prononce les
+sanctions administratives prévues à l'article L. 331-7.
+
+Elle cesse de produire ses effets en cas de changement de la réglementation au
+vu de laquelle la question soumise par le demandeur a été appréciée, si la
+situation du demandeur ne correspond plus aux informations fournies ou s'il
+est démontré que la position ainsi prise par l'administration reposait sur des
+informations erronées transmises par le demandeur.

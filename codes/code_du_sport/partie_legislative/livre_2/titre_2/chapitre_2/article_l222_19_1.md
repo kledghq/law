@@ -1,0 +1,13 @@
+## Code du sport, article L222-19-1
+
+_Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE II : SPORTIFS ; Chapitre II : Sport professionnel_
+
+### Version à compter du 2026-08-05 | LEGIARTI000054616306
+
+Lorsque la fédération délégataire compétente constate qu'un avocat, agissant
+en qualité de mandataire de l'une des parties intéressées à la conclusion d'un
+des contrats mentionnés à l'article L. 222-7, a méconnu les obligations
+relatives au contenu et à la communication de ces contrats ainsi que du mandat
+qu'il a reçu, elle en informe le bâtonnier du barreau auquel l'avocat est
+inscrit qui apprécie la nécessité d'engager des poursuites disciplinaires dans
+les conditions prévues par les textes qui régissent la profession d'avocat.

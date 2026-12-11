@@ -1,0 +1,9 @@
+# TITRE II : VOLONTAIRES POUR SERVIR DANS LA RÉSERVE OPÉRATIONNELLE
+
+[Code de la défense](../../../../README.md) › [Partie législative](../../../README.md) › [PARTIE 4 : LE PERSONNEL MILITAIRE](../../README.md) › [LIVRE II : RÉSERVE MILITAIRE](../README.md)
+
+9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre unique](chapitre_1/README.md): 9 articles

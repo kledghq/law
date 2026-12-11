@@ -1,0 +1,11 @@
+## Code civil, article 179
+
+_Livre Ier : Des personnes ; Titre V : Du mariage ; Chapitre III : Des oppositions au mariage_
+
+### Version à compter du 1896-06-20 | LEGIARTI000006422412
+
+Si l'opposition est rejetée, les opposants, autres néanmoins que les
+ascendants, pourront être condamnés à des dommages-intérêts.
+
+Les jugements et arrêts par défaut rejetant les oppositions à mariage ne sont
+pas susceptibles d'opposition.

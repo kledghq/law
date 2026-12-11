@@ -1,0 +1,11 @@
+# Chapitre II : Echange
+
+[Code général de la propriété des personnes publiques](../../../../../README.md) › [Partie législative](../../../../README.md) › [TROISIÈME PARTIE : CESSION](../../../README.md) › [LIVRE II : BIENS RELEVANT DU DOMAINE PRIVÉ](../../README.md) › [TITRE II : PROCÉDURES DE CESSION ET D'ÉCHANGE](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions applicables à l'Etat et à ses établissements publics.](section_1/README.md): 1 article
+- [Section 2 : Dispositions applicables aux collectivités territoriales, à leurs groupements et à leurs établissements publics.](section_2/README.md): 1 article
+- [Section 3 : Dispositions applicables aux établissements publics fonciers locaux.](section_3/README.md): 1 article

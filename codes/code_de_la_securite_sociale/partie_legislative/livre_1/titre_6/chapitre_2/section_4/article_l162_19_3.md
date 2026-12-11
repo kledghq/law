@@ -1,0 +1,59 @@
+## Code de la sécurité sociale, article L162-19-3
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 4 : Pharmaciens, entreprises pharmaceutiques_
+
+### Version du 2025-02-28 au 2028-01-01 | LEGIARTI000051278570
+
+Lorsqu'une spécialité pharmaceutique est acquise dans les conditions prévues à
+l'article L. 1413-4 du code de la santé publique ou par le règlement (UE)
+2022/2371 du Parlement européen et du Conseil du 23 novembre 2022 concernant
+les menaces transfrontalières graves pour la santé et abrogeant la décision n°
+1082/2013/ UE pour répondre à un besoin de santé publique et être mise à la
+disposition des patients, les ministres chargés de la santé et de la sécurité
+sociale peuvent fixer, par arrêté, l'indemnité versée par la Caisse nationale
+d'assurance maladie au titre de la distribution de cette spécialité par
+l'établissement pharmaceutique de distribution en gros et, le cas échéant, de
+sa dispensation par les pharmacies d'officine ou les pharmacies à usage
+intérieur ou de sa délivrance aux professionnels de santé par ces mêmes
+pharmacies.
+
+En tant que de besoin, l'arrêté mentionné au premier alinéa du présent article
+peut déroger aux dispositions relatives aux marges de distribution prévues à
+l'article L. 162-38 du présent code et au premier alinéa du I de l'article L.
+162-16-5.
+
+La fixation de l'indemnité mentionnée au premier alinéa du présent article
+tient compte des coûts et des charges liés aux opérations de distribution ou
+de dispensation de la spécialité, notamment en termes de stockage, de
+transport, de traçabilité, de suivi et de reconditionnement, ainsi que des
+volumes d'activité des professionnels ou entreprises concernés. L'arrêté
+précise les modalités de versement de cette indemnité, notamment la durée
+pendant laquelle elle est versée.
+
+### Version à compter du 2028-01-01 | LEGIARTI000054703311
+
+Lorsqu'une spécialité pharmaceutique est acquise dans les conditions prévues à
+l'article L. 3133-1 du code de la santé publique ou par le règlement (UE)
+2022/2371 du Parlement européen et du Conseil du 23 novembre 2022 concernant
+les menaces transfrontalières graves pour la santé et abrogeant la décision n°
+1082/2013/ UE pour répondre à un besoin de santé publique et être mise à la
+disposition des patients, les ministres chargés de la santé et de la sécurité
+sociale peuvent fixer, par arrêté, l'indemnité versée par la Caisse nationale
+d'assurance maladie au titre de la distribution de cette spécialité par
+l'établissement pharmaceutique de distribution en gros et, le cas échéant, de
+sa dispensation par les pharmacies d'officine ou les pharmacies à usage
+intérieur ou de sa délivrance aux professionnels de santé par ces mêmes
+pharmacies.
+
+En tant que de besoin, l'arrêté mentionné au premier alinéa du présent article
+peut déroger aux dispositions relatives aux marges de distribution prévues à
+l'article L. 162-38 du présent code et au premier alinéa du I de l'article L.
+162-16-5.
+
+La fixation de l'indemnité mentionnée au premier alinéa du présent article
+tient compte des coûts et des charges liés aux opérations de distribution ou
+de dispensation de la spécialité, notamment en termes de stockage, de
+transport, de traçabilité, de suivi et de reconditionnement, ainsi que des
+volumes d'activité des professionnels ou entreprises concernés. L'arrêté
+précise les modalités de versement de cette indemnité, notamment la durée
+pendant laquelle elle est versée.

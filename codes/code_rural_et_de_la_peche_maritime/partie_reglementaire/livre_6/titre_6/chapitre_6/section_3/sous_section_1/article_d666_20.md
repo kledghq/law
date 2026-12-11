@@ -1,0 +1,18 @@
+## Code rural et de la pêche maritime, article D666-20
+
+_Partie réglementaire ; Livre VI : Production et marchés ; Titre VI : Les productions végétales ; Chapitre VI : Dispositions relatives aux céréales. ; Section 3 : La meunerie. ; Sous-section 1 : Obligations des exploitants de moulins._
+
+### Version à compter du 2009-04-01 | LEGIARTI000020470838
+
+Les exploitants de moulins et les négociants en farines de blé tendre
+adressent à l'établissement mentionné à l'article L. 621-1, dans les cinq
+premiers jours de chaque mois, un état statistique établi selon le modèle et
+les instructions de cet établissement. Cet état précise, pour le mois écoulé,
+les stocks au premier et au dernier jour du mois ainsi que les quantités
+entrées et sorties de grains et de farines et leur destination.
+
+l'établissement mentionné à l'article L. 621-1 établit, annuellement et à
+terme échu, un récapitulatif de l'activité contingentée des exploitants de
+moulins pour l'année civile écoulée, sur la base des états statistiques
+mensuels des moulins. Il transmet un exemplaire de ce récapitulatif à la
+direction générale des douanes et droits indirects.

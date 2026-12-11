@@ -1,0 +1,33 @@
+## Code monétaire et financier, article R612-34-1
+
+_Partie réglementaire ; Livre VI : Les institutions en matière bancaire et financière ; Titre Ier : Les institutions communes aux établissements de crédit et aux entreprises d'investissement ; Chapitre II : Comité des établissements de crédit et des entreprises d'investissement ; Section 6 : Mesures de police administrative_
+
+### Version à compter du 2022-07-08 | LEGIARTI000043767422
+
+L'Autorité de contrôle prudentiel et de résolution communique au moins une
+fois par an à l'Autorité bancaire européenne les décisions du collège de
+supervision prises en application des dispositions du quatrième alinéa du I de
+l'article L. 511-12-1, du cinquième alinéa du I de l'article L. 531-6, du II
+du même article et de l'article L. 611-2 ainsi que les mesures prises en
+raison d'un manquement aux obligations des sections 2 et 3 du chapitre III du
+titre Ier du livre V du présent code.
+
+Elle communique également à cette occasion les informations relatives aux
+recours formés à l'encontre de ces décisions ainsi que les décisions rendues à
+l'issue de ces recours.
+
+L'Autorité de contrôle prudentiel et de résolution informe l'Autorité bancaire
+européenne de la procédure de contrôle et d'évaluation mentionnée à l'article
+L. 533-2-3.
+
+Elle l'informe de la méthode utilisée pour justifier les décisions prises en
+application du II de l'article L. 511-41-3 et des articles L. 533-4-3 à L.
+533-4-6, L. 533-4-9, L. 612-32 et L. 612-33.
+
+L'Autorité de contrôle prudentiel et de résolution communique au moins une
+fois par an à l'Autorité bancaire européenne les mesures de police
+administrative et les sanctions prononcées dans le domaine de la lutte contre
+le blanchiment des capitaux et le financement du terrorisme, les recours
+éventuels formés contre ces décisions, ainsi que les sanctions prononcées à
+l'encontre des entreprises d'investissement en application de l'article L.
+612-40.

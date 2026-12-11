@@ -1,0 +1,19 @@
+## Code de la voirie routière, article L141-9
+
+_Partie législative ; TITRE IV : Voirie communale. ; Chapitre unique. ; Section 2 : Entretien des voies communales._
+
+### Version à compter du 1989-06-24 | LEGIARTI000006398536
+
+Toutes les fois qu'une voie communale entretenue à l'état de viabilité est
+habituellement ou temporairement soit empruntée par des véhicules dont la
+circulation entraîne des détériorations anormales, soit dégradée par des
+exploitations de mines, de carrières, de forêts ou de toute autre entreprise,
+il peut être imposé aux entrepreneurs ou propriétaires des contributions
+spéciales, dont la quotité est proportionnée à la dégradation causée.
+
+Ces contributions peuvent être acquittées en argent ou en prestation en nature
+et faire l'objet d'un abonnement.
+
+A défaut d'accord amiable, elles sont fixées annuellement sur la demande des
+communes par les tribunaux administratifs, après expertise, et recouvrées
+comme en matière d'impôts directs.

@@ -1,0 +1,38 @@
+## Code rural et de la pêche maritime, article D665-3
+
+_Partie réglementaire ; Livre VI : Production et marchés ; Titre VI : Les productions végétales ; Chapitre V : Gestion du potentiel de production viticole. ; Section 1 : Gestion du potentiel de production viticole ; Sous-section 1 : Autorisations de plantations de vigne_
+
+### Version à compter du 2016-01-01 | LEGIARTI000031820155
+
+I.-Les limitations du nombre d'hectares rendus disponibles pour la délivrance
+d'autorisations de plantation nouvelle pour des superficies sur lesquelles
+peuvent être produits des vins bénéficiant d'une appellation d'origine
+protégée, qui peuvent être décidées en application du b du 2 de l'article 63
+du règlement (UE) n° 1308/2013 du Parlement européen et du Conseil du 17
+décembre 2013 portant organisation commune des marchés des produits agricoles,
+sont fixées par arrêté des ministres chargés de l'agriculture et du budget sur
+proposition du comité national compétent de l'INAO et après avis du conseil
+spécialisé de la filière viticole de l'établissement mentionné à l'article L.
+621-1.
+
+II.-Les limitations du nombre d'hectares rendus disponibles pour la délivrance
+d'autorisations de plantation nouvelle pour des superficies sur lesquelles
+peuvent être produits des vins bénéficiant d'une indication géographique
+protégée, qui peuvent être décidées en application du b du 2 de l'article 63
+du règlement (UE) n° 1308/2013 du Parlement européen et du Conseil du 17
+décembre 2013, sont fixées par arrêté des ministres chargés de l'agriculture
+et du budget, après avis du comité national compétent de l'INAO et du conseil
+spécialisé de la filière viticole de l'établissement mentionné à l'article L.
+621-1.
+
+III.-Les limitations du nombre d'hectares rendus disponibles pour la
+délivrance d'autorisations de plantation nouvelle pour des superficies ne
+bénéficiant ni d'une appellation d'origine protégée ni d'une indication
+géographique protégée, qui peuvent être décidées en application du b du 2 de
+l'article 63 du règlement (UE) n° 1308/2013 du Parlement européen et du
+Conseil du 17 décembre 2013, sont fixées par arrêté des ministres chargés de
+l'agriculture et du budget, après avis du conseil spécialisé de la filière
+viticole de l'établissement mentionné à l'article L. 621-1 et, lorsque les
+vignes concernées se situent dans une zone de production de vins bénéficiant
+d'une appellation d'origine protégée ou d'une indication géographique
+protégée, du comité national compétent de l'INAO.

@@ -1,0 +1,10 @@
+# Chapitre 6 : Adaptations de la 6e partie relative aux procédures particulières
+
+[Code de procédure pénale](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [8E PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../../README.md) › [Livre IV : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](../../README.md) › [Titre II : ADAPTATIONS DES PARTIES 1 À 7 DU PRÉSENT CODE](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L8426-1](article_l8426_1.md)
+- [Article L8426-2](article_l8426_2.md)

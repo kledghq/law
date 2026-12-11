@@ -1,0 +1,9 @@
+# Paragraphe 4 : Compétences du président
+
+[Code rural et de la pêche maritime](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre IX : Pêche maritime et aquaculture marine](../../../../../README.md) › [Titre Ier : Dispositions communes](../../../../README.md) › [Chapitre II : Organisations professionnelles](../../../README.md) › [Section 1 : Organisation professionnelle des pêches maritimes et des élevages marins](../../README.md) › [Sous-section 1 : Comité national des pêches maritimes et des élevages marins](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R912-17](article_r912_17.md)

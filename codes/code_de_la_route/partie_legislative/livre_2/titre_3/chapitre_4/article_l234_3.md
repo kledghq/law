@@ -1,0 +1,28 @@
+## Code de la route, article L234-3
+
+_Partie législative ; Livre 2 : Le conducteur ; Titre 3 : Comportement du conducteur ; Chapitre 4 : Conduite sous l'influence de l'alcool._
+
+### Version à compter du 2021-05-27 | LEGIARTI000043541041
+
+Les officiers ou agents de police judiciaire de la gendarmerie ou de la police
+nationales territorialement compétents soumettent à des vérifications
+destinées à établir l'état alcoolique, qui peuvent être précédées des épreuves
+de dépistage de l'imprégnation alcoolique par l'air expiré l'auteur présumé
+d'une infraction punie par le présent code de la peine complémentaire de
+suspension du permis de conduire ou le conducteur ou l'accompagnateur de
+l'élève conducteur impliqué dans un accident de la circulation ayant
+occasionné un dommage corporel. Sur l'ordre et sous la responsabilité desdits
+officiers de police judiciaire, les agents de police judiciaire adjoints
+soumettent à des épreuves de dépistage de l'imprégnation alcoolique par l'air
+expiré l'auteur présumé d'une infraction punie par le présent code de la peine
+complémentaire de suspension du permis de conduire ou le conducteur ou
+l'accompagnateur de l'élève conducteur impliqué dans un accident de la
+circulation ayant occasionné un dommage corporel.
+
+Les officiers ou agents de police judiciaire de la gendarmerie ou de la police
+nationales territorialement compétents et, sur l'ordre et sous la
+responsabilité desdits officiers de police judiciaire, les agents de police
+judiciaire adjoints peuvent soumettre aux mêmes épreuves tout conducteur ou
+tout accompagnateur d'élève conducteur impliqué dans un accident quelconque de
+la circulation ou auteur présumé de l'une des infractions aux prescriptions du
+présent code autres que celles mentionnées au premier alinéa.

@@ -1,0 +1,14 @@
+## Code rural et de la pêche maritime, article D231-3-3
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre III : Le contrôle sanitaire des animaux et aliments ; Chapitre Ier : Dispositions générales ; Section 1 : Inspection sanitaire et qualitative ; Sous-section 1 : Organisation administrative._
+
+### Version à compter du 2012-01-01 | LEGIARTI000025100758
+
+Toute modification des éléments sur la base desquels a été délivrée
+l'autorisation est portée à la connaissance du préfet dans un délai d'un mois
+et peut donner lieu à modification de l'autorisation.
+
+L'exploitant doit être en mesure de justifier, à tout moment et sur demande
+d'un vétérinaire officiel, que le personnel réalisant les tâches mentionnées à
+l'article D. 231-3-1 répond à la condition fixée au second alinéa de l'article
+D. 231-3-2.

@@ -1,0 +1,9 @@
+# Section 2 : Les programmes.
+
+[Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : L'organisation des enseignements scolaires.](../../../README.md) › [Titre Ier : L'organisation générale des enseignements.](../../README.md) › [Chapitre Ier : Dispositions communes.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D311-5](article_d311_5.md)

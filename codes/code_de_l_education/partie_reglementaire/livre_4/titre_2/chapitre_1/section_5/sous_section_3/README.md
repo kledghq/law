@@ -1,0 +1,9 @@
+# Sous-section 3 : Organisation financière.
+
+[Code de l'éducation](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre IV : Les établissements d'enseignement scolaire.](../../../../README.md) › [Titre II : Les collèges et les lycées.](../../../README.md) › [Chapitre Ier : Organisation et fonctionnement des établissements publics locaux d'enseignement.](../../README.md) › [Section 5 : Dispositions applicables aux lycées professionnels maritimes.](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Paragraphe unique : Dispositions générales.](paragraphe_1/README.md): 4 articles

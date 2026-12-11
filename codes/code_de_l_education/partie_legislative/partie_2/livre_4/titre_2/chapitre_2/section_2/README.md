@@ -1,0 +1,10 @@
+# Section 2 : Les établissements municipaux ou départementaux.
+
+[Code de l'éducation](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Deuxième partie : Les enseignements scolaires](../../../../README.md) › [Livre IV : Les établissements d'enseignement scolaire](../../../README.md) › [Titre II : Les collèges et les lycées](../../README.md) › [Chapitre II : Organisation et fonctionnement des collèges et des lycées ne constituant pas des établissements publics locaux d'enseignement](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L422-2](article_l422_2.md)
+- [Article L422-3](article_l422_3.md)

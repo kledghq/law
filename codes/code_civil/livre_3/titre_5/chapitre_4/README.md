@@ -1,0 +1,21 @@
+# Chapitre IV : Du régime de participation aux acquêts.
+
+[Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre V : Du contrat de mariage et des régimes matrimoniaux](../README.md)
+
+13 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1569](article_1569.md)
+- [Article 1570](article_1570.md)
+- [Article 1571](article_1571.md)
+- [Article 1572](article_1572.md)
+- [Article 1573](article_1573.md)
+- [Article 1574](article_1574.md)
+- [Article 1575](article_1575.md)
+- [Article 1576](article_1576.md)
+- [Article 1577](article_1577.md)
+- [Article 1578](article_1578.md)
+- [Article 1579](article_1579.md)
+- [Article 1580](article_1580.md)
+- [Article 1581](article_1581.md)

@@ -1,0 +1,10 @@
+# Sous-section 2 : Interruption du délai de prescription
+
+[Code de procédure pénale](../../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../../README.md) › [1RE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../README.md) › [Livre II : ACTION PÉNALE ET ACTION CIVILE](../../../../README.md) › [Titre IER : ACTION PÉNALE](../../../README.md) › [Chapitre 3 : Prescription de l'action pénale](../../README.md) › [Section 1 : Dispositions générales](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L1213-3](article_l1213_3.md)
+- [Article L1213-4](article_l1213_4.md)

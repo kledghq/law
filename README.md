@@ -1,9 +1,33 @@
-# Kledg law
+# Kledg law: French law as code, in Catala
 
-French law as code. Each rule is written in [Catala](https://catala-lang.org)
-next to the text of the law it implements, checked against the official text
-(LEGI database of the DILA), and compiled to typed TypeScript that Kledg
-calls. Any branch of law fits: tax, commercial, social, accounting.
+Every article in force of every French code, laid out like the codes, with
+the rules that apps need written in [Catala](https://catala-lang.org), the
+programming language designed with lawyers for writing law as code, right
+under the text they implement. The rules compile to typed TypeScript, used by
+[Kledg](https://github.com/kledghq/kledg), the open-source French accounting
+app.
+
+- **The law, all of it.** `codes/` holds every code in force (code général
+  des impôts, code de commerce, code civil, code du travail, code de la
+  sécurité sociale...), one folder per heading (partie, livre, titre,
+  chapitre, section) and one Markdown file per article, with the text of its
+  versions in force. Each folder has a README with its title, contents and
+  coverage. Text from the LEGI database of the DILA, updated with
+  `law.py sync`.
+- **Code next to the text.** When an app needs an article, it becomes a
+  `.catala_fr` file: the same text, each version followed by its Catala code.
+  A script checks every quote and date against LEGI and fails when the law
+  changes.
+- **Typed TypeScript.** `regles/` gathers articles into rules (VAT
+  franchise, CA3 periodicity, corporate tax rates, payment terms), compiled by
+  the TypeScript backend of our Catala fork
+  ([kledghq/catala](https://github.com/kledghq/catala), branch
+  `typescript-backend`) into functions taking amounts in cents and dates, with
+  the version of the law that applies.
+
+[COVERAGE.md](COVERAGE.md) shows how much of each code is in Catala.
+
+## Layout
 
 The repository holds the law itself, laid out like the law. Each code has a
 folder, nested as the code is (partie, livre, titre, chapitre, section...),
@@ -157,9 +181,23 @@ sides of the date.
   cannot follow an inclusion from another folder: use `scripts/run.sh` and
   `scripts/generate.sh`, which call `catala` directly.
 - The LEGI database at `~/legal-data/legi/legi.sqlite` (or `LEGI_DB`), for
-  `law.py`. The codes synced are those of `CODE_NAMES` in `scripts/law.py`
-  that the database holds.
+  `law.py`. Every code the database holds is synced (its index, built by
+  `legi.py index`, holds every code in force).
 - Node 20+ and pnpm, for the TypeScript package.
 
 CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and
 `law.py check --structure-only` without Docker or LEGI.
+
+## Sources and licences
+
+- The text of the law under `codes/` comes from the LEGI database of the
+  Direction de l'information légale et administrative (DILA), published at
+  [echanges.dila.gouv.fr/OPENDATA/LEGI](https://echanges.dila.gouv.fr/OPENDATA/LEGI/)
+  under the [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/).
+  The official text is the one published on
+  [Légifrance](https://www.legifrance.gouv.fr); each version heading gives its
+  LEGIARTI id (`https://www.legifrance.gouv.fr/codes/article_lc/<id>`).
+- Everything else (Catala code, scripts, TypeScript) is under the
+  [GNU AGPL 3.0](LICENSE), like Kledg.
+- This repository is not legal advice. Rules are checked against the text
+  but may hold errors: report them in an issue.

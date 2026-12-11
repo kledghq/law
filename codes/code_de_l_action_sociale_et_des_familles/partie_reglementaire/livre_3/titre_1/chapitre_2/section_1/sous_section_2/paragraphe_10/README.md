@@ -1,0 +1,11 @@
+# Paragraphe 10 : Services d'accompagnement à la vie sociale et services d'accompagnement médico-social pour adultes handicapés
+
+[Code de l'action sociale et des familles](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services](../../../../../README.md) › [Titre Ier : Etablissements et services soumis à autorisation](../../../../README.md) › [Chapitre II : Organisation de l'action sociale et médico-sociale](../../../README.md) › [Section 1 : Etablissements et services sociaux et médico-sociaux](../../README.md) › [Sous-section 2 : Conditions techniques minimales d'organisation et de fonctionnement des établissements](../README.md)
+
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-paragraphe 1 : Services d'accompagnement à la vie sociale](sous_paragraphe_1/README.md): 4 articles
+- [Sous-paragraphe 2 : Les services d'accompagnement médico-social pour adultes handicapés](sous_paragraphe_2/README.md): 4 articles
+- [Sous-paragraphe 3 : Dispositions communes](sous_paragraphe_3/README.md): 7 articles

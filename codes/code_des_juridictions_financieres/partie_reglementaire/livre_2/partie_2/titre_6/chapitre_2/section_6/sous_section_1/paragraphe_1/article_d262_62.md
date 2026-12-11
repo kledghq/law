@@ -1,0 +1,20 @@
+## Code des juridictions financières, article D262-62
+
+_Partie réglementaire ; LIVRE II : Les chambres régionales et territoriales des comptes ; DEUXIÈME PARTIE : Dispositions applicables aux territoires d'outre-mer et à la Nouvelle-Calédonie ; TITRE VI : Dispositions applicables en Nouvelle-Calédonie ; CHAPITRE II : De la chambre territoriale des comptes ; Section 6 : Procédure ; Sous-section 1 : Dispositions communes aux activités juridictionnelles et administratives. ; Paragraphe 1 : Principes généraux_
+
+### Version à compter du 2017-05-01 | LEGIARTI000034573858
+
+La communication des pièces justificatives détenues par la chambre peut être
+demandée au secrétaire général de la juridiction par les comptables, le
+représentant légal de la collectivité ou de l'organisme ou les juridictions de
+l'ordre judiciaire ou administratif.
+
+Cette communication est effectuée soit sur place dans les locaux de la
+juridiction, soit par envoi dématérialisé, soit, à défaut, par envoi sur
+support papier.
+
+Les pièces justificatives afférentes aux comptes arrêtés par l'autorité
+compétente de l'Etat peuvent être communiquées par ces autorités aux personnes
+ou juridictions visées au premier alinéa du présent article ; les conditions
+de cette communication sont précisées par instruction du ministre chargé du
+budget.

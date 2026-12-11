@@ -1,0 +1,9 @@
+# Section 5 : Sécurité des portes de garage
+
+[Code de la construction et de l'habitation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Dispositions générales.](../../../README.md) › [Titre III : Chauffage, fourniture d'eau et ravalement des immeubles - Lutte contre les termites.](../../README.md) › [Chapitre IV : Diagnostics techniques.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L134-11](article_l134_11.md)

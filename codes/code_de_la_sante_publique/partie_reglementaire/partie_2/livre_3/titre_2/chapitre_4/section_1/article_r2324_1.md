@@ -1,0 +1,22 @@
+## Code de la santé publique, article R2324-1
+
+_Partie réglementaire ; Deuxième partie : Santé de la famille, de la mère et de l'enfant ; Livre III : Etablissements, services et organismes ; Titre II : Autres établissements et services ; Chapitre IV : Etablissements d'accueil des enfants de moins de six ans ; Section 1 : Pouponnières à caractère sanitaire._
+
+### Version à compter du 2021-09-01 | LEGIARTI000043999017
+
+Les pouponnières ont pour objet de garder jour et nuit les enfants de moins de
+trois ans accomplis qui ne peuvent ni rester au sein de leur famille ni
+bénéficier d'un placement familial surveillé.
+
+Les pouponnières sont divisées en deux catégories :
+
+1° Les pouponnières à caractère social qui reçoivent des enfants dont l'état
+de santé ne nécessite pas de soins médicaux particuliers et qui relèvent de
+l'article L. 312-1 du code de l'action sociale et des familles ;
+
+2° Les pouponnières à caractère sanitaire qui reçoivent les enfants dont
+l'état de santé exige des soins que leur famille ne peut leur donner.
+
+Doit être considérée comme pouponnière toute réunion chez une même personne
+dans les conditions fixées au premier alinéa du présent article de plus de
+trois enfants de moins de trois ans étrangers à la famille.

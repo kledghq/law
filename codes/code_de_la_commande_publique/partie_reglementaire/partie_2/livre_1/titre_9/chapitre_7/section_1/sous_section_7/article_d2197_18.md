@@ -1,0 +1,21 @@
+## Code de la commande publique, article D2197-18
+
+_Partie réglementaire ; DEUXIÈME PARTIE : MARCHÉS PUBLICS ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre IX : EXÉCUTION DU MARCHÉ ; Chapitre VII : RÈGLEMENT ALTERNATIF DES DIFFÉRENDS ; Section 1 : Comités consultatifs de règlement amiable des différends ; Sous-section 7 : Modalités de fonctionnement des comités consultatifs de règlement amiable des différends_
+
+### Version à compter du 2019-04-01 | LEGIARTI000037729441
+
+Les rapporteurs de chaque comité sont placés sous l'autorité de son président,
+qui en arrête la liste parmi les magistrats de l'ordre administratif ou parmi
+les fonctionnaires, en activité ou en retraite, avec l'accord des intéressés
+et, le cas échéant, des autorités dont ils relèvent.
+
+Le président attribue les affaires aux rapporteurs qu'il désigne. Il fixe le
+délai de présentation du rapport et du projet d'avis dans le respect du délai
+prescrit à l'article D. 2197-21 et le nombre de vacations attribuées au
+rapporteur pour le traitement de l'affaire.
+
+Le rapporteur instruit l'affaire et établit un rapport et un projet d'avis. Il
+a accès à tous documents administratifs utiles pour le règlement du différend
+et questionne oralement ou par écrit les représentants des parties. Il peut
+les convoquer. Dans le cas où le traitement de l'affaire l'exige, le président
+autorise le rapporteur à se déplacer.

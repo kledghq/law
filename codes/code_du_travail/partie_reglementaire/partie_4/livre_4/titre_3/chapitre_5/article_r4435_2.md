@@ -1,0 +1,13 @@
+## Code du travail, article R4435-2
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre IV : Prévention de certains risques d'exposition ; Titre III : Prévention des risques d'exposition au bruit ; Chapitre V : Surveillance médicale_
+
+### Version à compter du 2017-01-01 | LEGIARTI000033769441
+
+Un travailleur dont l'exposition au bruit dépasse les valeurs d'exposition
+inférieures définies au 3° de l'article R. 4431-2 bénéficie, à sa demande ou à
+celle du médecin du travail dans les conditions prévues aux articles R.
+4624-35 à R. 4624-38, d'un examen audiométrique préventif. Cet examen a pour
+objectif le diagnostic précoce de toute perte auditive due au bruit et la
+préservation de la fonction auditive, lorsque l'évaluation et les mesurages
+prévus à l'article R. 4433-1 révèlent un risque pour la santé du travailleur.

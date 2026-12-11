@@ -1,0 +1,10 @@
+# Chapitre II : Militaires.
+
+[Code des pensions civiles et militaires de retraite](../../../../README.md) › [Partie législative](../../../README.md) › [Livre Ier : Dispositions générales relatives au régime général des retraites.](../../README.md) › [Titre II : Constitution du droit à la pension ou à la solde de réforme.](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Paragraphe Ier : Généralités.](paragraphe_1/README.md): 2 articles
+- [Paragraphe II : Eléments constitutifs.](paragraphe_2/README.md): 1 article

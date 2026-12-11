@@ -1,0 +1,10 @@
+# Section 6 : Surveillance individuelle de l'exposition des travailleurs aux rayonnements ionisants
+
+[Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../README.md) › [Livre IV : Prévention de certains risques d'exposition](../../../README.md) › [TITRE V : PRÉVENTION DES RISQUES D'EXPOSITION AUX RAYONNEMENTS IONISANTS](../../README.md) › [Chapitre III : Condition d'emploi et de suivi des travailleurs exposés](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4453-17](article_r4453_17.md)
+- [Article R4453-18](article_r4453_18.md)

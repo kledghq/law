@@ -1,0 +1,9 @@
+# Section 2 : Transport de vélos dans les trains
+
+[Code des transports](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../README.md) › [LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS](../../../README.md) › [TITRE VII : MOBILITÉS ACTIVES ET INTERMODALITÉ](../../README.md) › [Chapitre II : Intermodalité](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L1272-5](article_l1272_5.md)

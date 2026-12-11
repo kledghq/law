@@ -1,0 +1,11 @@
+# Section 1 : Correspondances écrites
+
+[Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre III : DROITS ET OBLIGATIONS DES PERSONNES DÉTENUES](../../../README.md) › [Titre IV : MAINTIEN DES LIENS AVEC L'EXTÉRIEUR](../../README.md) › [Chapitre V : CORRESPONDANCES](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Correspondances écrites des personnes prévenues](sous_section_1/README.md): 1 article
+- [Sous-section 2 : Correspondances écrites des personnes condamnées](sous_section_2/README.md): 1 article
+- [Sous-section 3 : Contrôle et retenue des correspondances](sous_section_3/README.md): 2 articles

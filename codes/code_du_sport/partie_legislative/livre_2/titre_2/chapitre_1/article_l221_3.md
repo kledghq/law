@@ -1,0 +1,12 @@
+## Code du sport, article L221-3
+
+_Partie législative ; LIVRE II : ACTEURS DU SPORT ; TITRE II : SPORTIFS ; Chapitre Ier : Sport de haut niveau_
+
+### Version à compter du 2022-03-04 | LEGIARTI000045294076
+
+Les sportifs et arbitres et juges de haut niveau figurant sur la liste
+mentionnée au premier alinéa de l'article L. 221-2 peuvent se présenter aux
+concours d'accès aux emplois de l'Etat, des collectivités territoriales, de
+leurs établissements publics ainsi que de toute société nationale ou
+d'économie mixte, sans remplir les conditions de diplôme exigées des
+candidats.

@@ -1,0 +1,9 @@
+# Chapitre II : Chèque-emploi associatif.
+
+[Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Les relations individuelles de travail](../../../README.md) › [Livre II : Le contrat de travail](../../README.md) › [Titre VII : Chèques et titres simplifiés de travail](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L1272-4](article_l1272_4.md)

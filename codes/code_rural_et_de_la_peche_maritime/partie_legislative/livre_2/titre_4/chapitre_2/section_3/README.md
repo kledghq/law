@@ -1,0 +1,9 @@
+# Section 3 : Le conseil national de l'ordre
+
+[Code rural et de la pêche maritime](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../../../README.md) › [Titre IV : L'exercice de la médecine et de la chirurgie des animaux](../../README.md) › [Chapitre II : L'ordre des vétérinaires.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L242-3-1](article_l242_3_1.md)

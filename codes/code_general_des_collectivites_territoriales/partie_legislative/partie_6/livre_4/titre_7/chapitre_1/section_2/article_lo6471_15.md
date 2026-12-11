@@ -1,0 +1,28 @@
+## Code général des collectivités territoriales, article LO6471-15
+
+_Partie législative ; SIXIÈME PARTIE : COLLECTIVITÉS D'OUTRE-MER RÉGIES PAR L'ARTICLE 74 DE LA CONSTITUTION ; LIVRE IV : SAINT-PIERRE-ET-MIQUELON ; TITRE VII : FINANCES DE LA COLLECTIVITÉ ; CHAPITRE Ier : Budgets et comptes ; Section 2 : Adoption du budget et règlement des comptes_
+
+### Version à compter du 2007-02-22 | LEGIARTI000006394472
+
+Lorsque l'arrêté des comptes de la collectivité fait apparaître dans
+l'exécution du budget, après vérification de la sincérité des inscriptions de
+recettes et de dépenses, un déficit égal ou supérieur à 5 %, la chambre
+territoriale des comptes, saisie par le représentant de l'Etat, propose à la
+collectivité les mesures nécessaires au rétablissement de l'équilibre
+budgétaire dans le délai d'un mois à compter de cette saisine.
+
+Lorsque le budget de la collectivité a fait l'objet des mesures de
+redressement prévues au premier alinéa, le représentant de l'Etat transmet à
+la chambre territoriale des comptes le budget primitif afférent à l'exercice
+suivant.
+
+Si, lors de l'examen de ce budget primitif, la chambre territoriale des
+comptes constate que la collectivité n'a pas pris de mesures suffisantes pour
+résorber ce déficit, elle propose les mesures nécessaires au représentant de
+l'Etat dans un délai d'un mois à partir de la transmission prévue au deuxième
+alinéa. Le représentant de l'Etat règle le budget et le rend exécutoire.S'il
+s'écarte des propositions formulées par la chambre territoriale des comptes,
+il assortit sa décision d'une motivation explicite.
+
+En cas de mise en oeuvre des alinéas précédents, la procédure prévue à
+l'article LO 6471-7 n'est pas applicable.

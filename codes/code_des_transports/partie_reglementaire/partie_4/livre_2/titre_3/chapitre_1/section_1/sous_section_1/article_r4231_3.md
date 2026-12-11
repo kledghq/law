@@ -1,0 +1,25 @@
+## Code des transports, article R4231-3
+
+_PARTIE RÉGLEMENTAIRE ; QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL ; LIVRE II : NAVIGATION INTÉRIEURE ; TITRE III : CERTIFICATS DE CAPACITÉ POUR LA CONDUITE DES BATEAUX ; Chapitre unique ; Section 1 : Bateaux de commerce ; Sous-section 1 : Certificat de capacité pour la conduite des bateaux de commerce_
+
+### Version à compter du 2025-01-17 | LEGIARTI000050986390
+
+Le candidat aux certificats de capacité des catégories “ PB ” ou “ PC ” pour
+la conduite des bateaux de commerce ou de qualification de conducteur doit
+être âgé de dix-huit ans au moins à la date de délivrance du titre.
+
+Le candidat au certificat de capacité de catégorie “PA” pour la conduite des
+bateaux de commerce doit être âgé de seize ans au moins à la date de
+délivrance du titre.
+
+Le certificat de qualification de conducteur délivré à un candidat de moins de
+vingt et un ans n'est pas valable, tant que le titulaire n'a pas atteint l'âge
+de vingt et un ans, pour la conduite des bateaux transportant des marchandises
+dans les Etats membres de l'Union européenne qui n'autorisent la délivrance du
+certificat de qualification de conducteur qu'aux personnes ayant au moins
+vingt et un ans.
+
+Les âges requis des membres d'équipage de pont pour l'obtention du certificat
+de qualification de l'Union européenne varient selon les postes occupés,
+l'expérience professionnelle ainsi que les formations acquises et sont fixés
+par arrêté du ministre chargé des transports.

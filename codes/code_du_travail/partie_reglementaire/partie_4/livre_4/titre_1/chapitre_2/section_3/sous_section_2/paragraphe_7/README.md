@@ -1,0 +1,9 @@
+# Paragraphe 7 : Suivi de l'exposition
+
+[Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../../../README.md) › [Livre IV : Prévention de certains risques d'exposition](../../../../../README.md) › [Titre Ier : Risques chimiques](../../../../README.md) › [Chapitre II : Mesures de prévention des risques chimiques](../../../README.md) › [Section 3 : Risques d'exposition à l'amiante](../../README.md) › [Sous-section 2 : Dispositions communes à toutes les activités](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4412-120](article_r4412_120.md)

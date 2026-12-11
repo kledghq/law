@@ -1,0 +1,17 @@
+## Code rural et de la pêche maritime, article R181-20
+
+_Partie réglementaire ; Livre Ier : Aménagement et équipement de l'espace rural ; Titre VIII : Dispositions particulières à l'outre-mer ; Chapitre Ier : Départements d'outre-mer ; Section 3 : Contrôle du morcellement des terres agricoles_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032680735
+
+Soit à l'initiative du préfet, soit à la demande du propriétaire ou de
+l'exploitant, que ce dernier soit choisi par le propriétaire ou désigné par
+l'administration, le cahier des charges peut faire l'objet à tout moment d'un
+modificatif établi dans les mêmes conditions que le cahier des charges
+initial.
+
+A la demande du propriétaire ou de l'exploitant, que ce dernier soit choisi
+par le propriétaire ou désigné par l'administration, le projet de mise en
+valeur peut faire l'objet à tout moment, sur demande motivée auprès du préfet,
+d'un modificatif établi dans les mêmes conditions que le projet de mise en
+valeur initial.

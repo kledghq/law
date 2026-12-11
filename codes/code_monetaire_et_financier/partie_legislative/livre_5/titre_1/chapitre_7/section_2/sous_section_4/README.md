@@ -1,0 +1,9 @@
+# Sous-section 4 : Entreprises mères intermédiaires
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre V : Les prestataires de services](../../../../README.md) › [Titre Ier : Etablissements du secteur bancaire](../../../README.md) › [Chapitre VII : Compagnies financières et conglomérats financiers](../../README.md) › [Section 2 : Dispositions générales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L517-11](article_l517_11.md)

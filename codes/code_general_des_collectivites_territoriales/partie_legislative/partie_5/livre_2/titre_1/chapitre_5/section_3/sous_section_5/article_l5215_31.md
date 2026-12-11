@@ -1,0 +1,18 @@
+## Code général des collectivités territoriales, article L5215-31
+
+_Partie législative ; CINQUIÈME PARTIE : LA COOPÉRATION LOCALE ; LIVRE II : LA COOPÉRATION INTERCOMMUNALE ; TITRE Ier : ÉTABLISSEMENTS PUBLICS DE COOPÉRATION INTERCOMMUNALE ; CHAPITRE V : Communauté urbaine ; Section 3 : Compétences ; Sous-section 5 : Transferts de biens, droits et obligations._
+
+### Version à compter du 2016-01-01 | LEGIARTI000031373494
+
+A l'intérieur du périmètre de l'agglomération dans laquelle la communauté
+urbaine exerce ses compétences, il peut être procédé à une redistribution des
+voies entre l'Etat, le département et la communauté urbaine.
+
+Les classements et déclassements correspondants interviennent après enquête
+publique réalisée conformément au code des relations entre le public et
+l'administration et consultation du conseil de communauté et du conseil
+départemental.
+
+Ils sont prononcés soit par arrêté conjoint du ministre de l'intérieur et du
+ministre chargé de l'équipement, soit par arrêté du ministre de l'intérieur,
+suivant qu'il s'agit ou non de routes nationales.

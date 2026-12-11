@@ -1,0 +1,12 @@
+## Code électoral, article L369
+
+_Partie législative ; Livre IV : Election des conseillers régionaux et des conseillers à l'Assemblée de Corse ; Titre II : Election des conseillers à l'Assemblée de Corse ; Chapitre IV : Incompatibilités_
+
+### Version à compter du 1991-05-14 | LEGIARTI000006354041
+
+Nul ne peut être conseiller à l'Assemblée de Corse et conseiller régional.
+
+A défaut de leur avoir fait connaître son option dans les trois jours de son
+élection, celui qui se trouve dans cette situation est déclaré démissionnaire
+de ses mandats de conseiller à l'Assemblée de Corse et de conseiller régional
+par arrêtés des représentants de l'Etat dans les collectivités concernées.

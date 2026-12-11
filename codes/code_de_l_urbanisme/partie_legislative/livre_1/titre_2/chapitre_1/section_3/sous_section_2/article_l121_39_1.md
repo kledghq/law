@@ -1,0 +1,39 @@
+## Code de l'urbanisme, article L121-39-1
+
+_Partie législative ; Livre Ier : Réglementation de l'urbanisme ; Titre II : Règles spécifiques à certaines parties du territoire ; Chapitre Ier : Aménagement et protection du littoral ; Section 3 : Dispositions particulières à la Guadeloupe, la Guyane, la Martinique, La Réunion et Mayotte ; Sous-section 2 : Extension de l'urbanisation en continuité des zones urbanisées_
+
+### Version à compter du 2026-09-01 | LEGIARTI000054356180
+
+Par dérogation à l'article L. 121-8, en Guyane, à Mayotte, à La Réunion, en
+Martinique et en Guadeloupe, les constructions ou installations liées aux
+activités de stockage, de traitement ou de valorisation des déchets et celles
+nécessaires à la production d'eau potable et à l'assainissement des eaux usées
+qui sont incompatibles avec le voisinage des zones habitées ainsi que les
+installations de production d'électricité à partir d'énergies renouvelables ou
+d'énergie solaire thermique, les installations de stockage d'énergie couplées
+aux fins d'alimentation électrique avec ces installations de production
+d'électricité et les constructions et installations nécessaires aux stations
+de transfert d'énergie par pompage, y compris les ouvrages de raccordement aux
+réseaux publics d'électricité, peuvent être autorisées, avec l'accord de
+l'autorité administrative compétente de l'Etat, après avis de la commission
+départementale de la nature, des paysages et des sites. Cet accord est refusé
+si les constructions ou installations concernées sont de nature à porter
+atteinte à l'environnement. Le changement de destination de ces constructions
+ou installations n'est autorisé que vers les destinations et les
+sous-destinations incompatibles avec le voisinage des zones habitées
+susmentionnées, dans les conditions prévues au présent article.
+
+Les stations de transfert d'énergie par pompage mentionnées au premier alinéa
+du présent article sont celles dont les caractéristiques répondent aux
+objectifs de la programmation pluriannuelle de l'énergie du territoire
+d'implantation du projet, prévue à l'article L. 141-5 du code de l'énergie.
+
+La dérogation mentionnée au premier alinéa du présent article s'applique en
+dehors des espaces proches du rivage et, à l'exception de Mayotte, au-delà
+d'une bande de trois kilomètres à compter de la limite haute du rivage ou des
+plus hautes eaux pour les plans d'eau intérieurs mentionnés à l'article L.
+321-2 du code de l'environnement.
+
+Le troisième alinéa du présent article ne s'applique pas aux dérogations pour
+les constructions et les installations nécessaires aux stations de transfert
+d'énergie par pompage mentionnées au premier alinéa.

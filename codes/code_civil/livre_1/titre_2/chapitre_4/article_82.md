@@ -1,0 +1,13 @@
+## Code civil, article 82
+
+_Livre Ier : Des personnes ; Titre II : Des actes de l'état civil ; Chapitre IV : Des actes de décès._
+
+### Version à compter du 1804-03-21 | LEGIARTI000006421275
+
+L'officier de police sera tenu de transmettre de suite à l'officier de l'état
+civil du lieu où la personne sera décédée, tous les renseignements énoncés
+dans son procès-verbal, d'après lesquels l'acte de décès sera rédigé.
+
+L'officier de l'état civil en enverra une expédition à celui du domicile de la
+personne décédée, s'il est connu : cette expédition sera inscrite sur les
+registres.

@@ -1,0 +1,9 @@
+# Chapitre III : CENTRE NATIONAL DE GESTION
+
+[Code général de la fonction publique](../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../README.md) › [Livre IV : PRINCIPES D'ORGANISATION ET DE GESTION DES RESSOURCES HUMAINES](../../README.md) › [Titre V : ORGANISMES ASSURANT DES MISSIONS DE GESTION](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R453-1](article_r453_1.md)

@@ -1,0 +1,17 @@
+## Code de l'action sociale et des familles, article D146-10
+
+_Partie réglementaire ; Livre Ier : Dispositions générales ; Titre IV : Institutions ; Chapitre VI : Consultation des personnes handicapées ; Section 1 : Conseil national consultatif des personnes handicapées_
+
+### Version à compter du 2026-03-07 | LEGIARTI000053627745
+
+Le président du Conseil national consultatif des personnes handicapées a
+qualité pour agir au nom de l'Etat devant le juge administratif, selon les
+dispositions de droit commun, lorsqu'une décision d'une autorité publique
+autre que l'Etat ou une abstention d'agir d'une telle autorité a pour effet de
+permettre une manifestation publique ou un spectacle ouvert au public dans
+lequel la situation de handicap d'une personne est utilisée dans des
+conditions portant atteinte à sa dignité, en provoquant la plaisanterie, la
+moquerie ou la dérision.
+
+Le président rend compte annuellement des actions engagées au titre de
+l'alinéa précédent au ministre chargé du handicap.

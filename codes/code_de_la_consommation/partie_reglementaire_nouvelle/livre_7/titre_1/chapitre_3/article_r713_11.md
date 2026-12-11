@@ -1,0 +1,17 @@
+## Code de la consommation, article R713-11
+
+_Partie réglementaire nouvelle ; Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Titre Ier : DISPOSITIONS GÉNÉRALES RELATIVES AU TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Chapitre III : Compétence du juge du tribunal d'instance_
+
+### Version à compter du 2020-01-01 | LEGIARTI000039347947
+
+S'il n'en est disposé autrement, les jugements et ordonnances sont notifiés au
+débiteur et aux créanciers intéressés par lettre recommandée avec demande
+d'avis de réception par le greffe du tribunal judiciaire. Ces notifications
+sont régulièrement faites à l'adresse préalablement indiquée par le
+destinataire. Dans ce cas, la date de notification est celle de la signature
+de l'avis de réception. Lorsque l'avis de réception n'a pas été signé par son
+destinataire ou par une personne munie d'un pouvoir à cet effet, la date de
+notification est celle de la présentation de la lettre recommandée. La
+notification mentionne les voies et délais de recours.
+
+La commission est informée par lettre simple.

@@ -1,0 +1,11 @@
+## Code de la recherche, article R147-7
+
+_Partie réglementaire ; Livre Ier : L'ORGANISATION GÉNÉRALE DE LA RECHERCHE ET DU DÉVELOPPEMENT TECHNOLOGIQUE ; Titre IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre VII : DISPOSITIONS RELATIVES À LA NOUVELLE-CALÉDONIE_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048770006
+
+Peuvent être nommés délégué territorial à la recherche et à la technologie de
+Nouvelle-Calédonie les fonctionnaires de catégorie A ou assimilés, les
+officiers, ainsi que des agents contractuels d'un niveau équivalent, choisis
+en raison de leur expérience dans le domaine de la recherche, de la
+technologie et de l'innovation.

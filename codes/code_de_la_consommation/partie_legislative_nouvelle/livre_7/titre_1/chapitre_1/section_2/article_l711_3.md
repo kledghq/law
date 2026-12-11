@@ -1,0 +1,11 @@
+## Code de la consommation, article L711-3
+
+_Partie législative nouvelle ; Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Titre Ier : DISPOSITIONS GÉNÉRALES RELATIVES AU TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Chapitre Ier : Définition et champ d'application ; Section 2 : Exclusions_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032224601
+
+Les dispositions du présent livre ne s'appliquent pas lorsque le débiteur
+relève des procédures instituées par le livre VI du code de commerce.
+
+Ces mêmes dispositions ne font pas obstacle à l'application de l'article L.
+670-1 du même code.

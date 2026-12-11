@@ -1,0 +1,25 @@
+## Code de l'environnement, article R425-25
+
+_Partie réglementaire ; Livre IV : Faune et flore ; Titre II : Chasse ; Chapitre V : Gestion ; Section 5 : Prévention et indemnisation des dégâts sylvicoles de grand gibier ; Sous-section 2 : Protection des régénérations_
+
+### Version à compter du 2008-03-17 | LEGIARTI000018359756
+
+Le bénéficiaire du droit de chasse mentionné à l'article R. 425-22 est tenu de
+rembourser au propriétaire qui en a fait la demande dans les conditions
+prévues à l'article précédent :
+
+1° La moitié des dépenses de protection engagées, pour les essences
+forestières sensibles mentionnées à l'article R. 425-26 ;
+
+2° La totalité des dépenses de protection engagées, pour les autres essences
+forestières.
+
+Le montant des dépenses de protection susceptibles d'être remboursées fait
+l'objet d'un plafond, calculé par hectare, arrêté par le préfet du
+département, après avis de la formation spécialisée pour les dégâts de gibiers
+en forêt de la commission départementale de la chasse et de la faune sauvage.
+
+Le montant des aides publiques attribuées pour la mise en place des
+dispositifs de protection dans le cadre d'un investissement forestier est
+déduit du montant des dépenses de protection susceptibles d'être remboursées
+en application du présent article.

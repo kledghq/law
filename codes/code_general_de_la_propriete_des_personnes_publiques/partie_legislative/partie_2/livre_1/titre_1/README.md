@@ -1,0 +1,10 @@
+# TITRE Ier : CONSISTANCE DU DOMAINE PUBLIC
+
+[Code général de la propriété des personnes publiques](../../../../README.md) › [Partie législative](../../../README.md) › [DEUXIÈME PARTIE : GESTION](../../README.md) › [LIVRE Ier : BIENS RELEVANT DU DOMAINE PUBLIC](../README.md)
+
+18 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Domaine public immobilier](chapitre_1/README.md): 17 articles
+- [Chapitre II : Domaine public mobilier.](chapitre_2/README.md): 1 article

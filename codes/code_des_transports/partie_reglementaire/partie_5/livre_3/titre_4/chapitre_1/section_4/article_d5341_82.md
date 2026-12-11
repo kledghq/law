@@ -1,0 +1,26 @@
+## Code des transports, article D5341-82
+
+_PARTIE RÉGLEMENTAIRE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE III : LES PORTS MARITIMES ; TITRE IV : LES SERVICES PORTUAIRES ; Chapitre Ier : Le pilotage ; Section 4 : Pilotage des bateaux_
+
+### Version à compter du 2017-12-28 | LEGIARTI000036263609
+
+La demande de licence établie par le candidat est accompagnée d'un dossier
+comprenant les pièces suivantes :
+
+1° Copie du certificat de capacité autorisant la conduite sur les voies de
+navigation intérieure des bateaux et engins flottants fluviaux pour lesquels
+la licence est demandée ;
+
+2° Relevé établi par les services des affaires maritimes ou l'autorité
+investie du pouvoir de police portuaire, des voyages auxquels, conformément à
+l'article D. 5341-81, le candidat a participé dans les zones et sur les
+bateaux et engins flottants fluviaux pour lesquels la licence est demandée ;
+
+3° Certificat délivré depuis moins de trois mois par un médecin des gens de
+mer ou agréé par le service de santé des gens de mer établissant que le
+candidat satisfait aux normes sensorielles définies par un arrêté des
+ministres chargés de la marine marchande et des voies navigables.
+
+Le préfet peut demander un examen de l'aptitude médicale à la navigation du
+candidat par la commission de contre-visite prévue au troisième alinéa de
+l'article D. 5341-85.

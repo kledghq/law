@@ -1,0 +1,9 @@
+## Code rural et de la pêche maritime, article D781-85
+
+_Partie réglementaire ; Livre VII : Dispositions sociales ; Titre VIII : Dispositions relatives à l'outre-mer ; Chapitre Ier : Guadeloupe, Guyane, Martinique, La Réunion, Mayotte, Saint-Barthélemy et Saint-Martin ; Section 8 : Assurance vieillesse complémentaire obligatoire_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032709220
+
+Les dispositions de l'article D. 732-152 sont applicables en Guadeloupe, en
+Guyane, en Martinique, à La Réunion, à Saint-Barthélemy et à Saint-Martin,
+ainsi qu'à Mayotte à compter du 1er janvier 2019.

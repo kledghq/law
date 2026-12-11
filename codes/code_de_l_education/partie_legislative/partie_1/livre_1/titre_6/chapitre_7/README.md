@@ -1,0 +1,9 @@
+# Chapitre VII : Nouvelle-Calédonie
+
+[Code de l'éducation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Dispositions générales et communes](../../../README.md) › [Livre Ier : Principes généraux de l'éducation](../../README.md) › [Titre VI : Dispositions applicables dans les îles Wallis et Futuna, à Mayotte, en Polynésie française et en Nouvelle-Calédonie](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L167-1](article_l167_1.md)

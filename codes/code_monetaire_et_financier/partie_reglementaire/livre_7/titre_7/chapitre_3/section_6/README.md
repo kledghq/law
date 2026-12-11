@@ -1,0 +1,9 @@
+# Section 6 : Intermédiaires en biens divers
+
+[Code monétaire et financier](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VII : Dispositions relatives à l'Outre-mer](../../../README.md) › [Titre VII : Conditions d'application en Outre-mer du livre V relatif aux prestataires de services](../../README.md) › [Chapitre III : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R773-38](article_r773_38.md)

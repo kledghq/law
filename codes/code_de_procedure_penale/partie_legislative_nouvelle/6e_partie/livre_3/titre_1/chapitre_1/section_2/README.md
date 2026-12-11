@@ -1,0 +1,11 @@
+# Section 2 : Représentation de la personne morale poursuivie
+
+[Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [6E PARTIE : PROCÉDURES PARTICULIÈRES](../../../../README.md) › [Livre III : PROCÉDURES APPLICABLES À CERTAINES PERSONNES POURSUIVIES](../../../README.md) › [Titre IER : PROCÉDURE APPLICABLE AUX PERSONNES MORALES](../../README.md) › [Chapitre 1er : Dispositions générales](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L6311-5](article_l6311_5.md)
+- [Article L6311-6](article_l6311_6.md)
+- [Article L6311-7](article_l6311_7.md)

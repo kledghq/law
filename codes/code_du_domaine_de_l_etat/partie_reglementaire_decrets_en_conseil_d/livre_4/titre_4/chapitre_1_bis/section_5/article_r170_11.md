@@ -1,0 +1,23 @@
+## Code du domaine de l'Etat, article R170-11
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Dispositions diverses ; Titre IV : Dispositions spéciales aux départements d'outre-mer ; Chapitre Ier bis : Dispositions spéciales aux départements de la Guadeloupe et de la Martinique ; Section 5 : Dispositions relatives à l'application de l'article L. 89-2._
+
+### Version à compter du 2006-08-01 | LEGIARTI000006350869
+
+Chacune des commissions départementales de vérification des titres instituée
+dans les départements de la Guadeloupe et de la Martinique par l'article L.
+89-2 comprend :
+
+- un magistrat du siège en activité, ou un magistrat honoraire de l'ordre
+judiciaire, résidant dans le département, proposé par le premier président de
+la cour d'appel, après avis de l'assemblée des magistrats du siège de la cour
+d'appel dans le ressort de laquelle se situe le département ;
+
+- un magistrat de la chambre régionale des comptes des Antilles et de la
+Guyane proposé par le président de celle-ci ;
+
+- une personnalité qualifiée en droit de la propriété proposée par le préfet
+du département ;
+
+Ces membres sont nommés par arrêté conjoint du garde des sceaux, ministre de
+la justice, et du ministre de l'économie, des finances et de l'industrie.

@@ -1,0 +1,9 @@
+# Section 2 : Sûretés
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre II : Organisation du régime général - Action sanitaire et sociale des caisses](../../../README.md) › [Titre IV : Ressources](../../README.md) › [Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D243-3](article_d243_3.md)

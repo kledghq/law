@@ -1,0 +1,17 @@
+## Code de la sécurité intérieure, article R313-26
+
+_Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre III : Commerce de détail ; Section 4 : Obligations de l'armurier dans la procédure de cession des armes et munitions_
+
+### Version à compter du 2022-02-10 | LEGIARTI000045148196
+
+Afin de procéder aux inscriptions sur les registres spéciaux tenus par les
+commerçants en cas de vente par correspondance des armes, munitions et de
+leurs éléments des catégories A, B et C, l'acheteur ou le vendeur non
+commerçant doit adresser au commerçant ou au fabricant d'armes ou de munitions
+la photocopie du document officiel portant sa photographie et sa signature et,
+le cas échéant, des pièces mentionnées à l'article R. 312-53. S'il s'agit d'un
+étranger résidant en France : carte de résident ou toute autre pièce en tenant
+lieu ou son passeport national ; si l'étranger réside hors du territoire
+national, son passeport national ou sa carte d'identité nationale. Ces
+photocopies doivent être conservées pendant un délai de dix ans par le
+commerçant ou le fabricant.

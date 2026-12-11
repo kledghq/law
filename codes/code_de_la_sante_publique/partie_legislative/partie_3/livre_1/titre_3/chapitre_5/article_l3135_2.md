@@ -1,0 +1,27 @@
+## Code de la santé publique, article L3135-2
+
+_Partie législative ; Troisième partie : Lutte contre les maladies et dépendances ; Livre Ier : Lutte contre les maladies transmissibles ; Titre III : Menaces sanitaires graves ; Chapitre V : Gestion des moyens de lutte contre les menaces sanitaires graves_
+
+### Version à compter du 2026-08-19 | LEGIARTI000054702484
+
+Nonobstant les dispositions de l'article L. 1142-1, les professionnels de
+santé ne peuvent être tenus pour responsables des dommages résultant de la
+prescription ou de l'administration d'un médicament ou de l'utilisation d'un
+dispositif médical ou de son accessoire ou d'un dispositif médical de
+diagnostic in vitro ou de son accessoire dans les conditions fixées à
+l'article L. 3135-1.
+
+Le fabricant d'un médicament, d'un dispositif médical ou de son accessoire ou
+d'un dispositif médical de diagnostic in vitro ou de son accessoire, les
+entités du service de santé des armées et les services de l'Etat concourant à
+leur distribution ne peuvent davantage être tenus pour responsables des
+dommages résultant de l'utilisation d'un médicament, d'un dispositif médical
+ou de son accessoire ou d'un dispositif médical de diagnostic in vitro ou de
+son accessoire dans les conditions prévues à l'article L. 3135-1. Il en va de
+même pour le titulaire de l'autorisation de mise sur le marché du médicament
+en cause dans un autre Etat membre de l'Union européenne ou un Etat partie à
+l'accord sur l'Espace économique européen. Les dispositions du présent alinéa
+ne les exonèrent pas de l'engagement de leur responsabilité dans les
+conditions de droit commun en raison de la fabrication ou de la mise sur le
+marché du médicament, du dispositif médical ou de son accessoire ou du
+dispositif médical de diagnostic in vitro ou de son accessoire.

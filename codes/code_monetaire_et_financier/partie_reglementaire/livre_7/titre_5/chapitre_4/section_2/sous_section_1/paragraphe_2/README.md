@@ -1,0 +1,9 @@
+# Paragraphe 2 : Taux effectif global
+
+[Code monétaire et financier](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre VII : Dispositions relatives à l'Outre-mer](../../../../../README.md) › [Titre V : Conditions d'application en Outre-mer des dispositions du livre III relatif aux services](../../../../README.md) › [Chapitre IV : Dispositions particulières aux îles Wallis et Futuna](../../../README.md) › [Section 2 : Crédits](../../README.md) › [Sous-section 1 : Dispositions générales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R754-5](article_r754_5.md)

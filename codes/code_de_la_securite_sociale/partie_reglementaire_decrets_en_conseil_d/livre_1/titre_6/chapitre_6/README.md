@@ -1,0 +1,12 @@
+# Chapitre 6 : Contrôle médical.
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R166-1](article_r166_1.md)
+- [Article R166-2](article_r166_2.md)
+- [Article R166-3](article_r166_3.md)
+- [Article R166-4](article_r166_4.md)

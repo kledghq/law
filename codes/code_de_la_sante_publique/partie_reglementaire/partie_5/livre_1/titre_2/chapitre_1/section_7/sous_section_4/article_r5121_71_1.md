@@ -1,0 +1,26 @@
+## Code de la santé publique, article R5121-71-1
+
+_Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre Ier : Dispositions générales ; Section 7 : Autorisation temporaire d'utilisation ; Sous-section 4 : Evaluation continue des critères d'octroi de l'autorisation d'accès précoce et transmissions de nouvelles données_
+
+### Version à compter du 2026-09-01 | LEGIARTI000054206204
+
+Le titulaire des droits d'exploitation du médicament faisant l'objet de
+l'autorisation d'accès précoce ou, le cas échéant, son mandataire, transmet
+sans délai à la Haute Autorité de santé, aux ministres chargés de la santé et
+de la sécurité sociale et à l'Agence nationale de sécurité du médicament et
+des produits de santé, en en signalant la portée, toute donnée nouvelle dont
+il dispose ou a connaissance qui pourrait entraîner une modification de
+l'évaluation du rapport entre les bénéfices et les risques liés au médicament
+ou de nature à modifier l'appréciation de l'un des critères mentionnés au I de
+l'article L. 5121-12.
+
+Il transmet notamment toute interdiction ou restriction imposée par l'autorité
+compétente de tout pays dans lequel le médicament est disponible ainsi que les
+résultats de toutes les études, en particulier des études de sécurité et
+d'efficacité, et les résultats des recherches impliquant la personne humaine à
+des fins commerciales effectuées dans ou en dehors de l'Union européenne ou de
+l'Espace économique européen, qu'ils soient favorables ou défavorables. Les
+données relatives à l'efficacité ainsi transmises concernent l'indication
+mentionnée dans l'autorisation, alors que les données relatives à la sécurité
+concernent toutes les indications et populations, qu'elles soient mentionnées
+ou non dans l'autorisation.

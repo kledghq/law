@@ -1,0 +1,9 @@
+# Section 3 : Reconstitution après coupe
+
+[Code forestier (nouveau)](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : DISPOSITIONS COMMUNES À TOUS LES BOIS ET FORÊTS](../../../README.md) › [TITRE II : POLITIQUE FORESTIÈRE ET GESTION DURABLE](../../README.md) › [Chapitre IV : Gestion durable](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L124-6](article_l124_6.md)

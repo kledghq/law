@@ -1,0 +1,22 @@
+# Section 1 : Des règles générales sur la forme des testaments.
+
+[Code civil](../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../README.md) › [Titre II : Des libéralités](../../README.md) › [Chapitre V : Des dispositions testamentaires.](../README.md)
+
+14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 967](article_967.md)
+- [Article 968](article_968.md)
+- [Article 969](article_969.md)
+- [Article 970](article_970.md)
+- [Article 971](article_971.md)
+- [Article 972](article_972.md)
+- [Article 973](article_973.md)
+- [Article 974](article_974.md)
+- [Article 975](article_975.md)
+- [Article 976](article_976.md)
+- [Article 977](article_977.md)
+- [Article 978](article_978.md)
+- [Article 979](article_979.md)
+- [Article 980](article_980.md)

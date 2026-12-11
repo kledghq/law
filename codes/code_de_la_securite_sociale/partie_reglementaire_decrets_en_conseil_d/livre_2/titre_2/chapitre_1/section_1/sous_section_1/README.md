@@ -1,0 +1,9 @@
+# Sous-section 1 : Compétence
+
+[Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses](../../../../README.md) › [Titre II : Organismes nationaux](../../../README.md) › [Chapitre 1 : Caisse nationale de l'assurance maladie des travailleurs salariés](../../README.md) › [Section 1 : Conseil](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R221-1](article_r221_1.md)

@@ -1,0 +1,8 @@
+## Code de la consommation, article L521-26
+
+_Partie législative nouvelle ; Livre V : POUVOIRS D'ENQUÊTE ET SUITES DONNÉES AUX CONTRÔLES ; Titre II : MESURES CONSÉCUTIVES AUX CONTRÔLES ; Chapitre Ier : Mesures de police administrative ; Section 2 : Mesures spécifiques applicables aux produits, services et établissements ; Sous-section 2 : Mesures spécifiques applicables aux prestations de services_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032224914
+
+Les dispositions de l'article L. 521-18 s'appliquent aux prestations de
+services.

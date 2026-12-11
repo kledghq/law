@@ -1,0 +1,21 @@
+## Code de la santé publique, article R5132-9
+
+_Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre III : Autres produits et substances pharmaceutiques réglementés ; Chapitre II : Substances et préparations vénéneuses ; Section 1 : Médicaments relevant des listes I et II et médicaments stupéfiants ; Sous-section 1 : Dispositions communes ; Paragraphe 3 : Délivrance._
+
+### Version à compter du 2007-02-07 | LEGIARTI000006915544
+
+Les personnes habilitées à exécuter les ordonnances ou les commandes
+comportant des médicaments autres que les préparations relevant de la présente
+section les transcrivent aussitôt à la suite, à l'encre, sans blanc ni
+surcharge, sur un registre ou les enregistrent immédiatement par tout système
+approprié ne permettant aucune modification des données qu'il contient après
+validation de leur enregistrement.
+
+Les systèmes d'enregistrement permettent une édition immédiate à la demande de
+toute autorité de contrôle des mentions prévues à l'article R. 5132-10, chaque
+page éditée devant comporter le nom et l'adresse de l'officine. Les données
+qu'ils contiennent doivent figurer sur un support garantissant leur pérennité
+et leur intégrité. Elles doivent en outre être dupliquées sur deux supports
+distincts, le premier servant à la consultation habituelle, le second étant
+gardé en réserve. Les données archivées doivent pouvoir être accessibles,
+consultées et exploitées pendant la durée de leur conservation.

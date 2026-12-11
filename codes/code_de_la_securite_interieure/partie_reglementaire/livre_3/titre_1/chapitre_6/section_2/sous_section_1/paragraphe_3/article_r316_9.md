@@ -1,0 +1,20 @@
+## Code de la sécurité intérieure, article R316-9
+
+_Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre VI : Acquisition et détention de certaines armes et munitions par des résidents d'un Etat membre de l'Union européenne et transfert de ces armes et munitions à destination ou en provenance d'un de ces Etats ; Section 2 : Régime de droit commun relatif à l'acquisition, à la détention et aux transferts au sein de l'Union européenne ; Sous-section 1 : Acquisition et détention ; Paragraphe 3 : Carte européenne d'arme à feu et détention au cours d'un voyage dans l'Union européenne_
+
+### Version à compter du 2018-08-01 | LEGIARTI000037144665
+
+La détention d'une arme, d'un élément d'arme, de munitions ainsi que, le cas
+échéant, d'éléments de munition au cours d'un voyage dans un ou plusieurs
+Etats membres n'est permise à un résident français que s'il obtient une carte
+européenne d'arme à feu et peut justifier que son déplacement s'effectue dans
+un but de chasse, de tir sportif ou de participation à une reconstitution
+historique.
+
+A défaut de cette justification ou si le voyage s'effectue vers un Etat membre
+qui interdit l'acquisition et la détention de l'arme concernée ou la soumet à
+autorisation, le résident français doit disposer d'une autorisation préalable
+de l'Etat membre de destination.
+
+Ces documents doivent être présentés à toute réquisition des autorités
+habilitées.

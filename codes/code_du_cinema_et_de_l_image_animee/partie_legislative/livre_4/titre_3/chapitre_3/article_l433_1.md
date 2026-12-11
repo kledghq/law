@@ -1,0 +1,12 @@
+## Code du cinéma et de l'image animée, article L433-1
+
+_Partie législative ; Livre IV : Contrôles et sanctions ; Titre III : Dispositions pénales ; Chapitre III : Infractions concernant les recettes d'exploitation cinématographique et vidéographique_
+
+### Version à compter du 2009-11-07 | LEGIARTI000021240526
+
+Lorsque, en cas de manquement aux dispositions de l'article L. 212-32 et aux
+dispositions de l'article L. 222-1, la commission du contrôle de la
+réglementation a prononcé, en application du 3° de l'article L. 422-1, une
+sanction pécuniaire devenue définitive, le juge pénal saisi des mêmes faits ou
+de faits connexes peut ordonner que cette sanction pécuniaire s'impute sur le
+montant de l'amende pénale prononcée par lui postérieurement.

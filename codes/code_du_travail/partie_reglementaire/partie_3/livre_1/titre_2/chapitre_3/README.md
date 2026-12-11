@@ -1,0 +1,10 @@
+# Chapitre III : Travail à temps partiel et travail intermittent
+
+[Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../README.md) › [Livre Ier : Durée du travail, repos et congés](../../README.md) › [Titre II : Durée du travail, répartition et aménagement des horaires](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section unique Travail à temps partiel](section_1/README.md): 4 articles
+- [Section 2 : Travail intermittent](section_2/README.md): 1 article

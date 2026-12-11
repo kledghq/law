@@ -1,0 +1,24 @@
+## Code de la sécurité intérieure, article R723-87
+
+_Partie réglementaire ; LIVRE VII : SÉCURITÉ CIVILE ; TITRE II : ACTEURS DE LA SÉCURITÉ CIVILE ; Chapitre III : Sapeurs-pompiers ; Section unique : Sapeurs-pompiers volontaires ; Sous-section 4 : Catégories particulières de sapeurs-pompiers volontaires ; Paragraphe 2 : Sapeurs-pompiers professionnels, personnels militaires et personnels de l'aviation civile_
+
+### Version à compter du 2024-12-05 | LEGIARTI000050723507
+
+L'avancement de grade des sapeurs-pompiers professionnels à ce titre entraîne
+l'avancement concomitant au même grade en qualité de sapeur-pompier
+volontaire, sans qu'il soit fait application des limitations prévues aux
+articles R. 723-22 et R. 723-33. Ces personnels ne peuvent, en qualité de
+sapeur-pompier volontaire, détenir un grade supérieur à celui qu'ils
+détiennent en qualité de sapeur-pompier professionnel dans le même
+département.
+
+L'avancement de grade des personnels militaires d'active et des personnels
+opérationnels des services de sauvetage et de lutte contre l'incendie des
+aéronefs mentionnés à l'article R. 723-86 en activité à ce titre entraîne un
+avancement concomitant de grade en qualité de sapeur-pompier volontaire
+lorsque les compétences nécessaires au grade concerné sont, pour les activités
+opérationnelles qu'il exerce dans le ou les domaines définis à l'article R.
+723-3 du présent code, reconnues selon les modalités prévues à l'arrêté
+mentionné à l'article R. 1424-54 du code général des collectivités
+territoriales, sans qu'il soit fait application des limitations prévues aux
+articles R. 723-22 et 723-33 du présent code.

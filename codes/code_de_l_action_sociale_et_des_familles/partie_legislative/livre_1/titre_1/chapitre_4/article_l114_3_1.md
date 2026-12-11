@@ -1,0 +1,16 @@
+## Code de l'action sociale et des familles, article L114-3-1
+
+_Partie législative ; Livre Ier : Dispositions générales ; Titre Ier : Principes généraux ; Chapitre IV : Personnes handicapées._
+
+### Version à compter du 2018-09-14 | LEGIARTI000037401950
+
+La recherche sur le handicap fait l'objet de programmes pluridisciplinaires
+associant notamment les établissements d'enseignement supérieur, les
+organismes de recherche et les professionnels.
+
+Elle vise notamment à recenser les personnes touchées par un handicap et les
+pathologies qui en sont à l'origine, à définir la cause du handicap ou du
+trouble invalidant, à améliorer l'accompagnement des personnes concernées sur
+le plan médical, social, thérapeutique, éducatif ou pédagogique, à améliorer
+leur vie quotidienne et à développer des actions de réduction des incapacités
+et de prévention des risques.

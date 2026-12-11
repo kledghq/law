@@ -1,0 +1,11 @@
+# Sous-section 2 : Audits diligentés par le Comité national pour l'emploi
+
+[Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Cinquième partie : L'emploi](../../../../../README.md) › [Livre III : Service public de l'emploi et placement](../../../../README.md) › [Titre Ier : Le service public de l'emploi](../../../README.md) › [Chapitre Ier bis : Réseau pour l'emploi](../../README.md) › [Section 1 : Audit des principaux opérateurs du réseau pour l'emploi et des organismes délégataires des collectivités territoriales et de leurs groupements](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R5311-3-2](article_r5311_3_2.md)
+- [Article R5311-3-3](article_r5311_3_3.md)
+- [Article R5311-3-4](article_r5311_3_4.md)

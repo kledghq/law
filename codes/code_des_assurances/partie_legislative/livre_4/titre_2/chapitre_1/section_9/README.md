@@ -1,0 +1,13 @@
+# Section IX : Dispositions particulières applicables aux accidents d'automobile survenus à l'étranger.
+
+[Code des assurances](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Organisations et régimes particuliers d'assurance](../../../README.md) › [Titre II : Le fonds de garantie](../../README.md) › [Chapitre Ier : Le Fonds de garantie des assurances obligatoires de dommages.](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L421-11](article_l421_11.md)
+- [Article L421-12](article_l421_12.md)
+- [Article L421-13](article_l421_13.md)
+- [Article L421-14](article_l421_14.md)
+- [Article L421-15](article_l421_15.md)

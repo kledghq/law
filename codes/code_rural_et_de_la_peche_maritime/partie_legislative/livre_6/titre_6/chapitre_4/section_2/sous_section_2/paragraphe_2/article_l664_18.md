@@ -1,0 +1,27 @@
+## Code rural et de la pêche maritime, article L664-18
+
+_Partie législative ; Livre VI : Production et marchés ; Titre VI : Les productions végétales ; Chapitre IV : Dispositions diverses. ; Section 2 : Distillation ; Sous-section 2 : Opérations de distillation ; Paragraphe 2 : Dispositions propres aux bouilleurs de cru_
+
+### Version à compter du 2025-07-01 | LEGIARTI000048652463
+
+Est considéré comme un syndicat ou une association coopérative le groupement
+constitué par des bouilleurs de cru afin de mutualiser leurs opérations de
+distillation dans les conditions suivantes :
+
+1° La distillation est réalisée dans des locaux gérés par ce groupement,
+agréés par l'administration et soumis aux conditions prévues à l'article L.
+664-14 ;
+
+2° Seuls sont distillés les produits des membres du groupement.
+
+Les membres de chaque groupement sont solidairement responsables de toutes les
+infractions commises dans le local commun.
+
+Les syndicats professionnels ou associations coopératives peuvent toutefois
+présenter à l'agrément de l'administration deux de leurs membres qui sont
+solidairement responsables des infractions commises dans le local commun. Ces
+deux membres sont également redevables de l'accise sur les manquants constatés
+en application de l'article L. 313-38-1 du code des impositions sur les biens
+et services. L'exercice de cette faculté ne porte pas atteinte au recours
+contre les membres du syndicat ou les associés, tel qu'il est réglé par les
+statuts.

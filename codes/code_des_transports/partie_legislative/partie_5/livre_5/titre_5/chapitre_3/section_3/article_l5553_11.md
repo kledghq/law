@@ -1,0 +1,52 @@
+## Code des transports, article L5553-11
+
+_PARTIE LÉGISLATIVE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE V : LES GENS DE MER ; TITRE V : LA PROTECTION SOCIALE DES MARINS ; Chapitre III : Cotisations et contributions au titre du régime d'assurance vieillesse des marins ; Section 3 : Exonérations et réductions_
+
+### Version à compter du 2025-03-01 | LEGIARTI000051284746
+
+Les entreprises d'armement maritime peuvent être exonérées de la contribution
+patronale mentionnée à l'article L. 5553-1 du présent code pour les équipages
+et les gens de mer que ces entreprises emploient, qui sont affiliés au régime
+d'assurance vieillesse des marins et qui sont embarqués à bord des navires de
+commerce dirigés et contrôlés à partir d'un établissement stable situé sur le
+territoire français, battant pavillon français ou d'un autre Etat membre de
+l'Union européenne, d'un Etat partie à l'accord sur l'Espace économique
+européen ou de la Confédération suisse, et affectés à des activités de
+transport ou à des activités de services maritimes soumises aux orientations
+de l'Union européenne sur les aides d'Etat au transport maritime, soumises à
+titre principal à une concurrence internationale.
+
+En outre, les entreprises d'armement maritime mentionnées au premier alinéa
+peuvent être exonérées des cotisations d'allocations familiales prévues à
+l'article L. 241-6 du code de la sécurité sociale et des contributions à
+l'allocation d'assurance contre le risque de privation d'emploi dues par les
+employeurs prévues à l'article L. 5422-9 du code du travail pour les équipages
+qu'elles emploient à bord de navires câbliers ou de navires de service
+consacrés aux énergies marines renouvelables autres que de transport et à bord
+de navires de transport de passagers, au sens de la convention internationale
+pour la sauvegarde de la vie humaine en mer, conclue à Londres le 1er novembre
+1974.
+
+L'exonération de la contribution d'assurance contre le risque de privation
+d'emploi prévue au deuxième alinéa du présent article s'applique sur la base
+du taux de cette contribution ne tenant pas compte des dispositions prévues
+aux deuxième à dernier alinéas de l'article L. 5422-12 du code du travail.
+
+Le bénéfice des exonérations prévues aux deux premiers alinéas du présent
+article est conditionné au fait que les membres de l'équipage des navires sur
+lesquels des marins sont concernés par l'exonération sont, dans une proportion
+d'au moins 25 %, des ressortissants d'un Etat membre de l'Union européenne,
+d'un Etat partie à l'accord sur l'Espace économique européen ou de la
+Confédération suisse. Cette proportion est calculée sur la base de la fiche
+d'effectif et s'apprécie sur l'ensemble de la flotte composée des navires
+embarquant au moins un marin pour lequel l'employeur bénéficie de
+l'exonération prévue au présent article.
+
+Le bénéfice de l'exonération prévue aux deux premiers alinéas est subordonné à
+une autorisation préalable délivrée, après vérification du respect des
+conditions prévues au présent article, par décision de l'autorité compétente
+de l'Etat. L'autorité compétente de l'Etat s'assure du respect des conditions
+mentionnées aux premier et quatrième alinéas.
+
+Un décret en Conseil d'Etat fixe les modalités d'application du présent
+article.

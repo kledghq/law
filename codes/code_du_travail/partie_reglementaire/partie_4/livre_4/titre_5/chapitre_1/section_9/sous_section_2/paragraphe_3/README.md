@@ -1,0 +1,9 @@
+# Paragraphe 3 : Dispositions d'application
+
+[Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../../../README.md) › [Livre IV : Prévention de certains risques d'exposition](../../../../../README.md) › [TITRE V : PRÉVENTION DES RISQUES D'EXPOSITION AUX RAYONNEMENTS IONISANTS](../../../../README.md) › [Chapitre Ier : Principes et dispositions d'application](../../../README.md) › [Section 9 : Surveillance de l'exposition individuelle des travailleurs](../../README.md) › [Sous-section 2 : Gestion des résultats de la surveillance dosimétrique individuelle](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4451-73](article_r4451_73.md)

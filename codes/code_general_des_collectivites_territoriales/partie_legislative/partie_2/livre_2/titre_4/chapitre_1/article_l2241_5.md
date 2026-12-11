@@ -1,0 +1,18 @@
+## Code général des collectivités territoriales, article L2241-5
+
+_Partie législative ; DEUXIÈME PARTIE : LA COMMUNE ; LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX ; TITRE IV : BIENS DE LA COMMUNE ; CHAPITRE Ier : Dispositions générales_
+
+### Version à compter du 2010-02-26 | LEGIARTI000021873438
+
+Les délibérations par lesquelles les commissions administratives chargées de
+la gestion des établissements publics communaux changent en totalité ou en
+partie l'affectation des locaux ou objets immobiliers ou mobiliers appartenant
+à ces établissements, dans l'intérêt d'un service public ou privé quelconque,
+ou mettent ces locaux et objets à la disposition, soit d'un autre
+établissement public ou privé, soit d'un particulier, ne sont exécutoires
+qu'après accord du conseil municipal.
+
+Les délibérations par lesquelles les conseils d'administration des
+établissements publics communaux d'hébergement des personnes âgées se
+prononcent sur l'affectation des immeubles sont régies par l'article L. 315-12
+du code de l'action sociale et des familles.

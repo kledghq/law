@@ -1,0 +1,10 @@
+## Code de l'éducation, article D337-72
+
+_Partie réglementaire ; Livre III : L'organisation des enseignements scolaires. ; Titre III : Les enseignements du second degré. ; Chapitre VII : Dispositions propres aux formations professionnelles. ; Section 3 : Le baccalauréat professionnel ; Sous-section 3 : Conditions de délivrance._
+
+### Version à compter du 2026-09-20 | LEGIARTI000054877961
+
+Lorsqu'un candidat au baccalauréat professionnel justifie de dispenses au
+titre de la validation des acquis de l'expérience conformément à l'article R.
+335-5, l'appréciation du jury de validation des acquis de l'expérience est
+transmise au jury de délivrance du diplôme.

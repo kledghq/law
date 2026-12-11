@@ -1,0 +1,47 @@
+## Code de l'action sociale et des familles, article R262-12
+
+_Partie réglementaire ; Livre II : Différentes formes d'aide et d'action sociales ; Titre VI : Lutte contre la pauvreté et les exclusions ; Chapitre II : Revenu minimum d'insertion ; Section 2 : Conditions d'ouverture du droit à l'allocation et prime forfaitaire ; Sous-section 1 : Détermination des ressources ; Paragraphe 2 : Détermination des ressources_
+
+### Version à compter du 2026-12-06 | LEGIARTI000055199075
+
+I.-Ont le caractère de revenus professionnels ou en tiennent lieu en
+application du 1° de l'article L. 262-3 :
+
+1° L'ensemble des revenus tirés d'une activité salariée ou non salariée ;
+
+2° Les revenus tirés de stages de formation professionnelle ;
+
+3° Les revenus tirés de stages réalisés en application de l'article 9 de la
+loi n° 2006-396 du 31 mars 2006 pour l'égalité des chances ;
+
+4° L'aide légale ou conventionnelle aux salariés en chômage partiel ;
+
+5° Les indemnités perçues à l'occasion des congés légaux de maternité, de
+paternité ou d'adoption et du congé supplémentaire de naissance ;
+
+6° Les indemnités journalières de sécurité sociale, de base et
+complémentaires, perçues en cas d'incapacité physique médicalement constatée
+de continuer ou de reprendre le travail, d'accident du travail ou de maladie
+professionnelle pendant une durée qui ne peut excéder trois mois à compter de
+l'arrêt de travail.
+
+II.-Les revenus professionnels mentionnés au I, à l'exception des revenus
+tirés d'une activité non salariée mentionnés au 1° du I et définis aux
+articles R. 262-18 et R. 262-19, sont pris en compte pour un montant égal à la
+différence entre :
+
+1° D'une part, les montants, pour leur valeur brute, correspondant aux sommes,
+ainsi qu'aux avantages et accessoires, le cas échéant en nature, qui y sont
+associés, dus en contrepartie ou à l'occasion d'un travail, d'une activité ou
+de l'exercice d'un mandat ou d'une fonction élective, ainsi qu'aux sommes
+destinées à compenser la perte de revenu d'activité, quelle qu'en soit la
+dénomination et les modalités de versement, à l'exception de la contribution
+des employeurs aux chèques-vacances prévue à l'article L. 411-1 du code du
+tourisme et au financement des activités et prestations prévues à l'article L.
+7233-4 du code du travail ;
+
+2° D'autre part, le montant des cotisations et contributions sociales à la
+charge du bénéficiaire des revenus mentionnés au I, instituées ou rendues
+obligatoires par des dispositions législatives ou réglementaires, ainsi que
+les montants correspondant au financement par le salarié des garanties
+collectives mentionnées à l'article L. 911-1 du code de la sécurité sociale.

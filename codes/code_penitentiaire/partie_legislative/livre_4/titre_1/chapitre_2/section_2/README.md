@@ -1,0 +1,10 @@
+# Section 2 : Classement au travail et affectation sur un poste de travail
+
+[Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : AIDE À LA RÉINSERTION DES PERSONNES DÉTENUES](../../../README.md) › [Titre Ier : ACTIVITÉS EN DÉTENTION](../../README.md) › [Chapitre II : TRAVAIL](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Décision](sous_section_1/README.md): 2 articles
+- [Sous-section 2 : Suspension et fin](sous_section_2/README.md): 3 articles

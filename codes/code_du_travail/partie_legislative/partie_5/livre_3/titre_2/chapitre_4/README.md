@@ -1,0 +1,9 @@
+# Chapitre IV : Contrôle.
+
+[Code du travail](../../../../../README.md) › [Partie législative](../../../../README.md) › [Cinquième partie : L'emploi](../../../README.md) › [Livre III : Service public de l'emploi et placement](../../README.md) › [Titre II : Placement](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L5324-1](article_l5324_1.md)

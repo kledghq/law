@@ -1,0 +1,14 @@
+## Code de la justice pénale des mineurs, article D612-2
+
+_Partie réglementaire ; Livre VI : L'APPLICATION ET L'EXÉCUTION DES MESURES ÉDUCATIVES ET DES PEINES ; Titre I : DE L'APPLICATION DES MESURES EDUCATIVES ET DES PEINES ; Chapitre II : DES AUDIENCES D'APPLICATION DES PEINES_
+
+### Version à compter du 2021-09-30 | LEGIARTI000043609875
+
+Pour la tenue du débat contradictoire prévu aux articles 712-6 et 712-7 du
+code de procédure pénale, le service de la protection judiciaire de la
+jeunesse compétent adresse au juge des enfants ou au tribunal pour enfants un
+rapport comprenant sa proposition éducative.
+
+Le juge des enfants ou le tribunal pour enfants peut demander au représentant
+de la protection judiciaire de la jeunesse de développer oralement sa
+proposition éducative lors du débat contradictoire.

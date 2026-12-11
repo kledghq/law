@@ -1,0 +1,19 @@
+## Code de la sécurité sociale, article R162-38
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 9 : Inscription des produits et prestations sur la liste mentionnée à l'article L. 162-22-7_
+
+### Version à compter du 2026-01-01 | LEGIARTI000053185301
+
+La liste des produits et prestations et les conditions de prise en charge des
+produits et prestations mentionnés à l'article L. 162-22-7 sont fixées par
+arrêté des ministres chargés de la santé et de la sécurité sociale.
+
+L'inscription de produits et prestations sur la liste mentionnée à l'article
+L. 162-22-7 peut être assortie, par la décision initiale d'inscription ou par
+une décision ultérieure, d'une mention prévoyant qu'ils ne sont pris en charge
+par l'assurance maladie que si, conformément à l'article L. 162-1-7-1, le
+prescripteur indique sur l'ordonnance ou renseigne pour l'établissement du
+document prévu au III de l'article R. 161-45 des éléments relatifs aux
+circonstances et aux indications de la prescription. Cette mention précise la
+nature de ces éléments et les motifs pour lesquels ils doivent figurer sur
+l'ordonnance ou être renseignés en vue de l'établissement du document.

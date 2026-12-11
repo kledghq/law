@@ -1,0 +1,22 @@
+## Code de la propriété intellectuelle, article L722-6
+
+_Partie législative ; Deuxième partie : La propriété industrielle ; Livre VII : Marques de fabrique, de commerce ou de service et autres signes distinctifs ; Titre II : Indications géographiques ; Chapitre II : Contentieux ; Section unique : Actions civiles_
+
+### Version à compter du 2014-03-13 | LEGIARTI000028716660
+
+Pour fixer les dommages et intérêts, la juridiction prend en considération
+distinctement :
+
+1° Les conséquences économiques négatives de la contrefaçon, dont le manque à
+gagner et la perte subis par la partie lésée ;
+
+2° Le préjudice moral causé à cette dernière ;
+
+3° Et les bénéfices réalisés par le contrefacteur, y compris les économies
+d'investissements intellectuels, matériels et promotionnels que celui-ci a
+retirées de la contrefaçon.
+
+Toutefois, la juridiction peut, à titre d'alternative et sur demande de la
+partie lésée, allouer à titre de dommages et intérêts une somme forfaitaire.
+Cette somme n'est pas exclusive de l'indemnisation du préjudice moral causé à
+la partie lésée.

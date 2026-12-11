@@ -1,0 +1,17 @@
+## Code de la sécurité intérieure, article R344-31
+
+_Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre IV : Dispositions applicables en Polynésie française ; Section 1 : Casinos ; Sous-section 5 : Fonctionnement des casinos ; Paragraphe 2 : Employés_
+
+### Version à compter du 2021-01-01 | LEGIARTI000042989226
+
+Il est interdit aux employés des salles de jeux de transporter des jetons, des
+plaques et des espèces pendant leur service, à l'intérieur du casino dans des
+conditions autres que celles prévues par les dispositions applicables
+localement sur le fonctionnement des jeux prises en application de l'article
+R. 344-35.
+
+Il est interdit aux membres du personnel des salles de jeux, responsables
+d'une caisse de détenir soit dans leur caisse, soit par-devers eux, des
+jetons, plaques, cartes de paiement précréditées, espèces, chèques ou devises
+dont la provenance ou l'utilisation ne pourrait être justifiée par le
+fonctionnement normal des jeux.

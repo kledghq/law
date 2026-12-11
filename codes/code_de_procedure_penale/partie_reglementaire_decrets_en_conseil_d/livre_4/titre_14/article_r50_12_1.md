@@ -1,0 +1,14 @@
+## Code de procédure pénale, article R50-12-1
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : De quelques procédures particulières ; Titre XIV : Du recours en indemnité ouvert à certaines victimes de dommages résultant d'une infraction_
+
+### Version à compter du 2005-05-28 | LEGIARTI000006517472
+
+L'offre d'indemnisation faite à la victime en application de l'article 706-5-1
+indique l'évaluation retenue par le fonds de garantie pour chaque chef de
+préjudice et le montant des indemnités qui reviennent à la victime compte tenu
+des prestations énumérées à l'article 29 de la loi n° 85-677 du 5 juillet 1985
+et des indemnités de toute nature reçues ou à recevoir d'autres débiteurs du
+chef du même préjudice. Elle est accompagnée, le cas échéant, de la copie des
+décomptes produits par les personnes ou organismes débiteurs de ces
+prestations ou indemnités.

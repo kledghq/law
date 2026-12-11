@@ -1,0 +1,37 @@
+## Code pénal, article 226-1
+
+_Partie législative ; Livre II : Des crimes et délits contre les personnes ; Titre II : Des atteintes à la personne humaine ; Chapitre VI : Des atteintes à la personnalité ; Section 1 : De l'atteinte à la vie privée_
+
+### Version à compter du 2024-03-23 | LEGIARTI000049312755
+
+Est puni d'un an d'emprisonnement et de 45 000 euros d'amende le fait, au
+moyen d'un procédé quelconque, volontairement de porter atteinte à l'intimité
+de la vie privée d'autrui :
+
+1° En captant, enregistrant ou transmettant, sans le consentement de leur
+auteur, des paroles prononcées à titre privé ou confidentiel ;
+
+2° En fixant, enregistrant ou transmettant, sans le consentement de celle-ci,
+l'image d'une personne se trouvant dans un lieu privé.
+
+3° En captant, enregistrant ou transmettant, par quelque moyen que ce soit, la
+localisation en temps réel ou en différé d'une personne sans le consentement
+de celle-ci.
+
+Lorsque les actes mentionnés aux 1° et 2° du présent article ont été accomplis
+au vu et au su des intéressés sans qu'ils s'y soient opposés, alors qu'ils
+étaient en mesure de le faire, le consentement de ceux-ci est présumé.
+
+Lorsque les actes mentionnés au présent article ont été accomplis sur la
+personne d'un mineur, le consentement doit émaner des titulaires de l'autorité
+parentale, dans le respect de l'article 372-1 du code civil.
+
+Lorsque les faits sont commis par le conjoint ou le concubin de la victime ou
+le partenaire lié à la victime par un pacte civil de solidarité, les peines
+sont portées à deux ans d'emprisonnement et à 60 000 euros d'amende.
+
+Lorsque les faits sont commis au préjudice d'une personne dépositaire de
+l'autorité publique, chargée d'une mission de service public, titulaire d'un
+mandat électif public ou candidate à un tel mandat ou d'un membre de sa
+famille, les peines sont également portées à deux ans d'emprisonnement et à 60
+000 euros d'amende.

@@ -1,0 +1,21 @@
+## Code monétaire et financier, article L522-4
+
+_Partie législative ; Livre V : Les prestataires de services ; Titre II : Les changeurs manuels. ; Chapitre II : Les établissements de paiement ; Section 1 : Définition_
+
+### Version à compter du 2014-01-01 | LEGIARTI000027643897
+
+I. – Les comptes ouverts par les établissements de paiement sont des comptes
+de paiement qui sont exclusivement utilisés pour des opérations de paiement.
+Cette destination exclusive doit être expressément prévue dans le
+contrat-cadre de services de paiement qui régit le compte.
+
+Est exclu tout placement au nom du client de ces fonds, même temporaire, dans
+un produit d'épargne ou d'investissement.
+
+II. – Les fonds d'utilisateurs de services de paiement collectés par des
+établissements de paiement en vue de la prestation de services de paiement ne
+constituent pas des fonds remboursables du public au sens de l'article L.
+312-2, ni des fonds représentatifs de la monnaie électronique.
+
+L'établissement de paiement ne peut disposer de ces fonds pour son propre
+compte.

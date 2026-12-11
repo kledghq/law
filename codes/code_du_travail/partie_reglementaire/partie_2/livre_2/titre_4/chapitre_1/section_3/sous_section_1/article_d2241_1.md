@@ -1,0 +1,13 @@
+## Code du travail, article D2241-1
+
+_Partie réglementaire ; Deuxième partie : Les relations collectives de travail ; Livre II : La négociation collective - Les conventions et accords collectifs de travail ; Titre IV : Domaines et périodicité de la négociation obligatoire ; Chapitre premier : Négociation de branche et professionnelle ; Section 3 : Dispositions supplétives ; Sous-section 1 : Négociation annuelle_
+
+### Version à compter du 2017-12-18 | LEGIARTI000036226423
+
+Pour la négociation sur les salaires prévue à l'article L. 2241-8, un rapport
+est remis par les organisations d'employeurs aux organisations syndicales de
+salariés au moins quinze jours avant la date d'ouverture de la négociation.
+
+Au cours de l'examen de ce rapport, les organisations d'employeurs fournissent
+aux organisations syndicales de salariés, les informations nécessaires pour
+permettre de négocier en toute connaissance de cause.

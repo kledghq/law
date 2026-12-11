@@ -1,0 +1,9 @@
+# Sous-section 1 : Dispositions générales.
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Sixième partie : Etablissements et services de santé](../../../../../README.md) › [Livre Ier : Etablissements de santé](../../../../README.md) › [Titre V : Personnels médicaux et pharmaceutiques](../../../README.md) › [Chapitre II : Praticiens hospitaliers](../../README.md) › [Section 6 : Statut des praticiens attachés](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R6152-601](article_r6152_601.md)

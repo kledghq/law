@@ -1,0 +1,9 @@
+# Sous-section 1 : Du chef du parquet
+
+[Code de justice militaire (nouveau)](../../../../../../README.md) › [Partie réglementaire : Décrets en Conseil d'Etat / Partie réglementaire : Décrets simples](../../../../../README.md) › [LIVRE Ier : ORGANISATION ET COMPETENCE DE LA JUSTICE MILITAIRE](../../../../README.md) › [TITRE Ier : ORGANISATION](../../../README.md) › [Chapitre II : Des juridictions des forces armées en temps de guerre](../../README.md) › [Section 2 : Du chef du parquet et du chef du service du greffe](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D112-22](article_d112_22.md)

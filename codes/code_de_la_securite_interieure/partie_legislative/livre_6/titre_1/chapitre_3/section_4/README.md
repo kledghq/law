@@ -1,0 +1,9 @@
+# Section 4 : Activités de vidéoprotection
+
+[Code de la sécurité intérieure](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ](../../../README.md) › [TITRE Ier : ACTIVITÉS PRIVÉES DE SURVEILLANCE ET DE GARDIENNAGE, DE TRANSPORT DE FONDS ET DE PROTECTION PHYSIQUE DES PERSONNES](../../README.md) › [Chapitre III : Modalités d'exercice](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L613-13](article_l613_13.md)

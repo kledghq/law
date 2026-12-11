@@ -1,0 +1,22 @@
+## Code du travail, article R1431-5
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre IV : La résolution des litiges - Le conseil de prud'hommes ; Titre III : Conseil supérieur de la prud'homie ; Chapitre unique ; Section 2 : Composition_
+
+### Version à compter du 2017-12-31 | LEGIARTI000035423558
+
+Les représentants des salariés au Conseil supérieur de la prud'homie sont :
+
+1° Quatre membres sur proposition de la Confédération française démocratique
+du travail (CFDT) ;
+
+2° Trois membres sur proposition de la Confédération générale du travail (CGT)
+;
+
+3° Deux membres sur proposition de la Confédération générale du travail-Force
+ouvrière (CGT-FO) ;
+
+4° Un membre sur proposition de la Confédération française des travailleurs
+chrétiens (CFTC) ;
+
+5° Un membre sur proposition de la Confédération française de
+l'encadrement-Confédération générale des cadres (CFE-CGC).

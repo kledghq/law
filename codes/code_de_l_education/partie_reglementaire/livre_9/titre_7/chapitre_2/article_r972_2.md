@@ -1,0 +1,19 @@
+## Code de l'éducation, article R972-2
+
+_Partie réglementaire ; Livre IX : Les personnels de l'éducation. ; Titre VII : Dispositions applicables dans les îles Wallis et Futuna, à Mayotte, en Polynésie française et en Nouvelle-Calédonie ; Chapitre II : Dispositions applicables à Mayotte_
+
+### Version à compter du 2022-01-01 | LEGIARTI000044960595
+
+Pour l'application du présent livre à Saint-Barthélemy :
+
+1° Le vice-recteur, chef du service de l'éducation nationale de
+Saint-Barthélemy et de Saint-Martin exerce les compétences dévolues au
+directeur académique des services de l'éducation nationale agissant sur
+délégation du recteur et au directeur académique des services de l'éducation
+nationale ;
+
+2° La référence au maire est remplacée par la référence au président du
+conseil territorial ;
+
+3° Les références au préfet du département et au préfet de région sont
+remplacées par la référence au représentant de l'Etat à Saint-Barthélemy.

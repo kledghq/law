@@ -1,0 +1,14 @@
+## Code de la sécurité intérieure, article L242-2
+
+_Partie législative ; LIVRE II : ORDRE ET SÉCURITÉ PUBLICS ; TITRE IV : INTERCEPTIONS DE SÉCURITÉ ; Chapitre II : Conditions des interceptions_
+
+### Version à compter du 2022-01-26 | LEGIARTI000045071893
+
+Les images captées peuvent être transmises au poste de commandement du service
+concerné et aux personnels impliqués dans la conduite et l'exécution de
+l'intervention, qui peuvent les visionner en temps réel ou différé pendant la
+durée strictement nécessaire à l'intervention.
+
+Les caméras sont équipées de dispositifs techniques permettant de garantir
+l'intégrité des enregistrements jusqu'à leur effacement et la traçabilité des
+consultations lorsqu'il y est procédé dans le cadre de l'intervention.

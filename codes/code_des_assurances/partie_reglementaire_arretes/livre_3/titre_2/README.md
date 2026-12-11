@@ -1,0 +1,9 @@
+# Titre II : Régime administratif
+
+[Code des assurances](../../../README.md) › [Partie réglementaire - Arrêtés](../../README.md) › [Livre III : Les entreprises.](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre II : Règles de constitution et de fonctionnement](chapitre_2/README.md): 2 articles

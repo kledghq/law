@@ -56,7 +56,9 @@ REGLES = os.path.join(ROOT, "regles")
 DEFAULT_LEGI = os.path.expanduser("~/legal-data/legi/legi.sqlite")
 OPEN_END = "2999-01-01"
 
-# LEGI code -> (folder, name)
+# LEGI code alias -> (folder, name). These keep the folders and names given
+# first; every other code of the LEGI index (its table code) gets a folder
+# named from its title (load_codes).
 CODE_NAMES = {
     "CGI": ("code_general_des_impots", "Code général des impôts"),
     "CGIAN1": ("code_general_des_impots_annexe_1", "Code général des impôts, annexe I"),
@@ -173,7 +175,23 @@ def files(top, ext=".catala_fr"):
 def db_open(path):
     if not os.path.exists(path):
         sys.exit(f"LEGI database not found at {path} (use --legi or LEGI_DB)")
-    return sqlite3.connect(path)
+    db = sqlite3.connect(path)
+    load_codes(db)
+    return db
+
+
+def load_codes(db):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='code'").fetchone():
+        return
+    folders = {f for f, _ in CODE_NAMES.values()}
+    for alias, title in db.execute("SELECT alias, title FROM code ORDER BY alias"):
+        if alias in CODE_NAMES:
+            continue
+        folder = ascii_slug(title)
+        if folder in folders:
+            sys.exit(f"code {alias}: folder {folder} already used; name it in CODE_NAMES")
+        folders.add(folder)
+        CODE_NAMES[alias] = (folder, title)
 
 
 def latest(db, code, num, since="0000-00-00"):
@@ -370,9 +388,10 @@ def generated_files():
 
 
 def sync_codes(db, args):
-    return [c.upper() for c in args.code] if getattr(args, "code", None) else [
-        c for c in CODE_NAMES if db.execute("SELECT 1 FROM art WHERE code=? LIMIT 1", (c,)).fetchone()
-    ]
+    if getattr(args, "code", None):
+        return [c.upper() for c in args.code]
+    held = [c for c in CODE_NAMES if db.execute("SELECT 1 FROM art WHERE code=? LIMIT 1", (c,)).fetchone()]
+    return sorted(held, key=lambda c: ascii_slug(CODE_NAMES[c][1]))
 
 
 def cmd_sync(args):

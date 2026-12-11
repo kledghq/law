@@ -1,0 +1,10 @@
+## Code général des collectivités territoriales, article L7125-9
+
+_Partie législative ; SEPTIEME PARTIE : AUTRES COLLECTIVITES REGIES PAR L'ARTICLE 73 DE LA CONSTITUTION ; LIVRE Ier : COLLECTIVITÉ TERRITORIALE DE GUYANE ; TITRE II : ORGANES DE LA COLLECTIVITÉ TERRITORIALE DE GUYANE ; CHAPITRE V : Conditions d'exercice des mandats ; Section 1 : Garanties accordées aux titulaires de mandats à l'assemblée de Guyane ; Sous-section 3 : Garanties accordées à l'issue du mandat_
+
+### Version à compter du 2015-12-18 | LEGIARTI000024407219
+
+A la fin de leur mandat, les élus visés à l'article L. 7125-7 bénéficient à
+leur demande d'un stage de remise à niveau organisé dans l'entreprise, compte
+tenu notamment de l'évolution de leur poste de travail ou de celle des
+techniques utilisées.

@@ -1,0 +1,10 @@
+# Chapitre IV : Dispositions pénales
+
+[Code de la santé publique](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Sixième partie : Etablissements et services de santé](../../../README.md) › [Livre III : Aide médicale urgente, permanence des soins, transports sanitaires et autres services de santé](../../README.md) › [Titre Ier : Aide médicale urgente, permanence des soins et transports sanitaires](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions communes aux transports terrestre et aérien.](section_1/README.md): 2 articles
+- [Section 2 : Dispositions particulières au transport terrestre.](section_2/README.md): 3 articles

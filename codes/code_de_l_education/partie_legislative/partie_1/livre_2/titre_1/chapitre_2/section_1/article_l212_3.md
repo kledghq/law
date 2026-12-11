@@ -1,0 +1,24 @@
+## Code de l'éducation, article L212-3
+
+_Partie législative ; Première partie : Dispositions générales et communes ; Livre II : L'administration de l'éducation ; Titre Ier : La répartition des compétences entre l'Etat et les collectivités territoriales ; Chapitre II : Les compétences des communes ; Section 1 : Ecoles et classes élémentaires et maternelles._
+
+### Version à compter du 2026-08-20 | LEGIARTI000054715025
+
+Dans les départements dont le territoire comprend des zones de montagne
+délimitées conformément à l'article 3 de la loi n° 85-30 du 9 janvier 1985
+relative au développement et à la protection de la montagne, la mise en œuvre
+de la carte scolaire tient compte des spécificités des écoles publiques ou des
+réseaux d'écoles publiques au regard de leur situation géographique en zone de
+montagne, de la démographie scolaire, de l'isolement, des conditions d'accès
+et des temps de transport scolaire, en adaptant les seuils d'effectifs pour
+l'ouverture et la fermeture de classes.
+
+Permet l'identification des écoles publiques ou des réseaux d'écoles publiques
+qui justifient l'application de modalités spécifiques d'organisation scolaire,
+notamment en termes de seuils d'ouverture et de fermeture de classe, au regard
+de leurs caractéristiques montagnardes, de la démographie scolaire, de
+l'isolement, des conditions d'accès et des temps de transports scolaires.
+
+Le nombre d'enseignants du premier degré affectés à chaque département par le
+recteur d'académie est déterminé en prenant en compte les effectifs scolaires
+liés à la population des saisonniers.

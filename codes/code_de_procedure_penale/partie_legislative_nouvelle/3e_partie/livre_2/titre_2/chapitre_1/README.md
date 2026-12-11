@@ -1,0 +1,10 @@
+# Chapitre 1er : Dispositions générales
+
+[Code de procédure pénale](../../../../../README.md) › [Partie législative (nouvelle)](../../../../README.md) › [3E PARTIE : INVESTIGATIONS ET MESURES DE SÛRETÉ PRÉ-SENTENCIELLES](../../../README.md) › [Livre II : PROCÉDURES DE RECHERCHE ET DE CONTRÔLE](../../README.md) › [Titre II : CONTRÔLES, RELEVÉS ET VÉRIFICATIONS D'IDENTITÉ](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3221-1](article_l3221_1.md)
+- [Article L3221-2](article_l3221_2.md)

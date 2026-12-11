@@ -1,0 +1,14 @@
+## Code de la santé publique, article L4131-4-1
+
+_Partie législative ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre III : Profession de médecin ; Chapitre Ier : Conditions d'exercice._
+
+### Version à compter du 2016-01-28 | LEGIARTI000031930001
+
+Les personnes autorisées à exercer temporairement la médecine en application
+de l'article L. 4131-4 peuvent solliciter une autorisation d'exercice dans une
+spécialité au plus tôt à la fin de la première année d'exercice et au plus
+tard dans l'année suivant la dernière période d'autorisation temporaire
+d'exercice accordée. Elles sont réputées avoir satisfait aux épreuves de
+vérification de connaissances prévues à l'article L. 4111-2. Le ministre
+chargé de la santé statue sur cette demande après avis d'une commission dont
+la composition est fixée par décret.

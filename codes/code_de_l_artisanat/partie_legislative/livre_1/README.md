@@ -1,0 +1,13 @@
+# Livre Ier : ACTIVITÉS RELEVANT DU SECTEUR DES MÉTIERS ET DE L'ARTISANAT ET CONDITIONS DE LEUR EXERCICE
+
+[Code de l'artisanat](../../README.md) › [Partie législative](../README.md)
+
+64 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : IMMATRICULATION AU REGISTRE NATIONAL DES ENTREPRISES](titre_1/README.md): 4 articles
+- [Titre II : QUALIFICATION PROFESSIONNELLE EXIGÉE POUR L'EXERCICE DE CERTAINES ACTIVITÉS ET DISPOSITIONS PARTICULIÈRES À CERTAINES PROFESSIONS ARTISANALES](titre_2/README.md): 14 articles
+- [Titre III : CONDITIONS D'EXERCICE LIÉES AUX ACTIVITÉS ARTISANALES](titre_3/README.md): 35 articles
+- [Titre IV : ACTIONS COLLECTIVES DE COMMUNICATION](titre_4/README.md): 6 articles
+- [Titre V : CONTRÔLES ET SANCTIONS](titre_5/README.md): 5 articles

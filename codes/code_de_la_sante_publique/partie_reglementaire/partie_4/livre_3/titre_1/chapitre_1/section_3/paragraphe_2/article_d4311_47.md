@@ -1,0 +1,19 @@
+## Code de la santé publique, article D4311-47
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre III : Auxiliaires médicaux ; Titre Ier : Profession d'infirmier ou d'infirmière ; Chapitre Ier : Exercice de la profession ; Section 3 : Diplômes de spécialité ; Paragraphe 2 : Diplôme d'Etat d'infirmier anesthésiste_
+
+### Version à compter du 2012-07-07 | LEGIARTI000026151694
+
+La durée des études préparatoires à la délivrance du diplôme d'Etat
+d'infirmier anesthésiste est de deux années.
+
+Sont fixés par arrêté du ministre chargé de la santé :
+
+1° Les conditions d'admission des étudiants ;
+
+2° Le programme et l'organisation des études ;
+
+3° Les modalités d'attribution des dispenses d'études ;
+
+4° Les modalités de validation des enseignements et des stages en vue de la
+délivrance du diplôme d'Etat.

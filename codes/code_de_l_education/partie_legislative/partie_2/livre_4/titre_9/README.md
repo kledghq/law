@@ -1,0 +1,15 @@
+# Titre IX : Dispositions applicables dans les îles Wallis et Futuna, à Mayotte, en Polynésie française et en Nouvelle-Calédonie
+
+[Code de l'éducation](../../../../README.md) › [Partie législative](../../../README.md) › [Deuxième partie : Les enseignements scolaires](../../README.md) › [Livre IV : Les établissements d'enseignement scolaire](../README.md)
+
+30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Dispositions applicables dans les îles Wallis et Futuna.](chapitre_1/README.md): 10 articles
+- [Chapitre II : Dispositions applicables à Mayotte.](chapitre_2/README.md): 7 articles
+- [Chapitre III : Dispositions applicables en Polynésie française.](chapitre_3/README.md): 7 articles
+- [Chapitre IV : Dispositions applicables en Nouvelle-Calédonie.](chapitre_4/README.md): 3 articles
+- [Chapitre V : Wallis-et-Futuna](chapitre_5/README.md): 1 article
+- [Chapitre VI : Polynésie française](chapitre_6/README.md): 1 article
+- [Chapitre VII : Nouvelle-Calédonie](chapitre_7/README.md): 1 article

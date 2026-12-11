@@ -1,0 +1,13 @@
+## Code de la sécurité sociale, article D412-25
+
+_Partie réglementaire - Décrets simples ; Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches) ; Titre I : Généralités - Dispositions propres à certains bénéficiaires ; Chapitre 2 : Champ d'application - Dispositions applicables aux salariés liés par un contrat de travail temporaire et à diverses catégories de bénéficiaires ; Section 3 : Dispositions applicables à diverses catégories de bénéficiaires. ; Sous-section 5 : Pupilles de la protection judiciaire de la jeunesse._
+
+### Version à compter du 1990-02-22 | LEGIARTI000006736913
+
+Les articles L. 431-1 et L. 432-1 à L. 432-10 sont applicables à la victime
+qui a perdu la qualité de pupille de la protection judiciaire de la jeunesse
+au cours de la période d'incapacité temporaire, en ce qui concerne les soins
+reçus et les frais exposés après la fin de la mesure éducative.
+
+Ces prestations sont supportées, conformément aux dispositions des articles D.
+412-11 à D. 412-13, par les caisses primaires d'assurance maladie.

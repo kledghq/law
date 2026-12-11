@@ -1,0 +1,20 @@
+## Code du travail, article L1226-23
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 4 : Dispositions particulières aux départements de la Moselle, du Bas-Rhin et du Haut-Rhin._
+
+### Version à compter du 2026-06-27 | LEGIARTI000054336510
+
+Le salarié dont le contrat de travail est suspendu pour une cause personnelle
+indépendante de sa volonté et pour une durée relativement sans importance a
+droit au maintien de son salaire.
+
+Toutefois, pendant la suspension du contrat, les indemnités versées par un
+régime d'assurances sociales obligatoire sont déduites du montant de la
+rémunération due par l'employeur.
+
+En contrepartie du maintien du salaire versé au salarié en congé de maladie,
+l'employeur peut faire procéder à une contre-visite médicale dans les
+conditions prévues à l'avant-dernier alinéa de l'article L. 1226-1. Lorsque la
+contre-visite médicale conclut à l'absence de justification de l'arrêt de
+travail ou lorsqu'il est impossible de procéder au contrôle pour un motif
+imputable au salarié, l'employeur peut interrompre le maintien du salaire.

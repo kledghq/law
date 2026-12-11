@@ -1,0 +1,29 @@
+## Code des relations entre le public et l'administration, article R*572-2
+
+_Livre V : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Titre VII : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA ; Chapitre II : Dispositions spécifiques relatives au livre Ier_
+
+### Version à compter du 2016-01-01 | LEGIARTI000031370811
+
+Les dispositions du livre Ier mentionnées dans la colonne de gauche du tableau
+ci-après sont applicables dans les îles Wallis et Futuna aux relations entre
+le public, d'une part, et l'Etat, ses établissements publics et les autres
+organismes et personnes de droit public et de droit privé chargés par l'Etat
+d'une mission de service public administratif et, le cas échéant, industriel
+et commercial, d'autre part, dans leur rédaction indiquée dans la colonne de
+droite du même tableau :
+
+DISPOSITIONS APPLICABLES
+
+DANS LEUR RÉDACTION
+
+R.*132-4 à R.*132-10
+
+Résultant du décret n° 2015-1342
+
+R.*133-1 et R.*133-2
+
+Résultant du décret n° 2015-1342
+
+R.*133-14 et R.*133-15
+
+Résultant du décret n° 2015-1342

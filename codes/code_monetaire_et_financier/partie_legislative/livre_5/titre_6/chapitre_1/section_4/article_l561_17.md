@@ -1,0 +1,25 @@
+## Code monétaire et financier, article L561-17
+
+_Partie législative ; Livre V : Les prestataires de services ; Titre VI : Obligations relatives à la lutte contre le blanchiment des capitaux, le financement des activités terroristes et les loteries, jeux et paris prohibés ; Chapitre Ier : Déclaration de certaines sommes ou opérations. ; Section 4 : Obligations de déclaration_
+
+### Version à compter du 2020-02-14 | LEGIARTI000041578010
+
+Par dérogation aux articles L. 561-15 et L. 561-16, l'avocat au Conseil d'Etat
+et à la Cour de cassation ou l'avocat ou la caisse des règlements pécuniaires
+des avocats communique la déclaration, selon le cas, au président de l'ordre
+des avocats au Conseil d'Etat et à la Cour de cassation ou au bâtonnier de
+l'ordre auprès duquel l'avocat est inscrit ou au bâtonnier de l'ordre auprès
+duquel est inscrit l'avocat ayant déposé les fonds, effets ou valeurs faisant
+l'objet de cette déclaration. Dès lors que les conditions fixées à l'article
+L. 561-3 sont remplies, ces autorités transmettent la déclaration au service
+mentionné à l'article L. 561-23, dans les délais et selon les modalités
+définis par décret en Conseil d'Etat.
+
+Lorsqu'une déclaration a été transmise en méconnaissance de ces dispositions,
+le service mentionné à l'article L. 561-23 en refuse la communication et
+informe dans les meilleurs délais, selon le cas, le président de l'ordre des
+avocats au Conseil d'Etat et à la Cour de cassation ou le bâtonnier de l'ordre
+auprès duquel l'avocat déclarant est inscrit.
+
+Cette dérogation ne s'applique pas à l'avocat agissant en qualité de
+fiduciaire.

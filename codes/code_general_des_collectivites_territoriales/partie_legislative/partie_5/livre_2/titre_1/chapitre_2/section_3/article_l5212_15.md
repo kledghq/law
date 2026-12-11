@@ -1,0 +1,23 @@
+## Code général des collectivités territoriales, article L5212-15
+
+_Partie législative ; CINQUIÈME PARTIE : LA COOPÉRATION LOCALE ; LIVRE II : LA COOPÉRATION INTERCOMMUNALE ; TITRE Ier : ÉTABLISSEMENTS PUBLICS DE COOPÉRATION INTERCOMMUNALE ; CHAPITRE II : Syndicat de communes ; Section 3 : Fonctionnement._
+
+### Version à compter du 1996-02-24 | LEGIARTI000006392987
+
+L'administration des établissements faisant l'objet des syndicats est soumise
+aux règles du droit commun.
+
+Leur sont notamment applicables les lois qui fixent, pour les établissements
+analogues, la constitution des commissions consultatives ou de surveillance,
+la composition ou la nomination du personnel, la formation et l'approbation
+des budgets, l'approbation des comptes, les règles d'administration intérieure
+et de comptabilité.
+
+Le comité du syndicat exerce à l'égard de ces établissements les droits qui
+appartiennent aux conseils municipaux à l'égard des établissements communaux
+de même nature.
+
+Toutefois, si le syndicat a pour objet de secourir des malades, des
+vieillards, des enfants ou des incurables, le comité peut décider qu'une
+commission administrera les secours, d'une part, à domicile et, d'autre part,
+à l'hôpital ou à l'hospice.

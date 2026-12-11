@@ -1,0 +1,9 @@
+# Titre IV : USAGE DU MOT ARTISAN, DE SES DÉRIVÉS ET AUTRES APPELLATIONS, MENTIONS ET LABELS
+
+[Code de l'artisanat](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre II : PERSONNES RELEVANT DU SECTEUR DES MÉTIERS ET DE L'ARTISANAT](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Usage du mot artisan et de ses dérivés](chapitre_1/README.md): 2 articles

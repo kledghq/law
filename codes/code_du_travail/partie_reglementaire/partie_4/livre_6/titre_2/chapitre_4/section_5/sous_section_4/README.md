@@ -1,0 +1,9 @@
+# Sous-section 4 : Modalités de répartition du coût de la mutualisation entre les employeurs du travailleur
+
+[Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../../README.md) › [Livre VI : Institutions et organismes de prévention](../../../../README.md) › [TITRE II : SERVICES DE SANTÉ AU TRAVAIL](../../../README.md) › [Chapitre IV : Actions du médecin du travail](../../README.md) › [Section 5 : Suivi de l'état de santé du travailleur occupant des emplois identiques en cas de pluralité d'employeurs](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D4624-65](article_d4624_65.md)

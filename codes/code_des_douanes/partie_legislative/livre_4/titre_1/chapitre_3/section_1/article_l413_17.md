@@ -1,0 +1,14 @@
+## Code des douanes, article L413-17
+
+_Partie législative ; Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION ; Titre Ier : DISPOSITIONS GÉNÉRALES ; Chapitre III : ÉCHANGES ET TRANSMISSION D'INFORMATIONS ; Section 1 : Echanges d'informations entre l'administration des douanes et les autres administrations_
+
+### Version à compter du 2026-05-01 | LEGIARTI000053805916
+
+Les agents de l'administration des douanes, de la police nationale et de la
+gendarmerie nationale chargés des missions de police aux frontières peuvent se
+communiquer, spontanément ou sur demande, toutes les informations et tous les
+documents détenus ou recueillis à l'occasion de leurs missions respectives en
+matière de franchissement des frontières, au sens du règlement (UE) 2016/399
+du Parlement européen et du Conseil du 9 mars 2016 concernant un code de
+l'Union relatif au régime de franchissement des frontières par les personnes
+(code frontières Schengen).

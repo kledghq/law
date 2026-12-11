@@ -1,0 +1,10 @@
+## Code du tourisme, article R324-16
+
+_Partie réglementaire ; LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS. ; TITRE II : HÉBERGEMENTS AUTRES QUE HÔTELS ET TERRAINS DE CAMPING. ; Chapitre IV : Meublés de tourisme et chambres d'hôtes. ; Section 2 : Chambres d'hôtes._
+
+### Version à compter du 2009-12-28 | LEGIARTI000021581576
+
+Le fait, pour une personne qui offre à la location une ou plusieurs chambres
+d'hôtes au sens de l'article D. 324-13, de ne pas respecter l'obligation de
+déclaration prévue à l'article L. 324-4 est puni des peines prévues pour les
+contraventions de la troisième classe.

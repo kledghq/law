@@ -1,0 +1,16 @@
+## Code des transports, article A5332-201
+
+_PARTIE RÉGLEMENTAIRE - Arrêtés ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; Livre III : LES PORTS MARITIMES ; Titre III : POLICE DES PORTS MARITIMES ; Chapitre II : Sûreté portuaire ; Section 2 : Mesures de sûreté ; Sous-section 2 : Sensibilisations_
+
+### Version à compter du 2026-07-03 | LEGIARTI000054379058
+
+La sensibilisation du personnel d'une installation portuaire non chargé de
+tâches de sûreté et autre qu'un agent de sûreté de l'installation portuaire ou
+qu'un agent chargé des vérifications et contrôles de sûreté est délivrée
+conformément au référentiel national des formations en sûreté portuaire annexé
+au présent article pour une durée comprise entre 2 à 3 heures.
+
+Elle est délivrée par l'exploitant de l'installation portuaire ou, pour son
+compte, par l'autorité portuaire, notamment par l'intermédiaire de l'agent de
+sûreté du port, ou par un organisme de formation en sûreté portuaire agréé, au
+titre de la première demande de délivrance d'un titre d'accès permanent.

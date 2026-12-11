@@ -1,0 +1,14 @@
+## Code de la route, article R415-1
+
+_Partie réglementaire ; Livre IV : L'usage des voies. ; Titre Ier : Dispositions générales. ; Chapitre V : Intersections et priorité de passage._
+
+### Version à compter du 2001-06-01 | LEGIARTI000006842239
+
+Tout conducteur s'approchant d'une intersection de routes doit vérifier que la
+chaussée qu'il va croiser est libre, circuler à allure d'autant plus modérée
+que les conditions de visibilité sont moins bonnes et, en cas de nécessité,
+annoncer son approche.
+
+Le fait, pour tout conducteur, de contrevenir aux dispositions du présent
+article est puni de l'amende prévue pour les contraventions de la quatrième
+classe.

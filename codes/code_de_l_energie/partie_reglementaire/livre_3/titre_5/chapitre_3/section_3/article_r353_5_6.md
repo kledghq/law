@@ -1,0 +1,19 @@
+## Code de l'énergie, article R353-5-6
+
+_Partie réglementaire ; LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ ; TITRE V : LES DISPOSITIONS RELATIVES À L'UTILISATION DE L'ÉLECTRICITÉ ; Chapitre III : Recharge des véhicules électriques ; Section 3 : Déploiement d'un réseau d'infrastructures de recharge_
+
+### Version à compter du 2021-05-12 | LEGIARTI000043490891
+
+Le projet de schéma directeur, accompagné d'un fichier numérique comprenant
+les principales données chiffrées du diagnostic et des objectifs retenus, est
+transmis pour avis au préfet. Son avis est réputé favorable au terme d'un
+délai de deux mois suivant la transmission.
+
+Le projet de schéma, modifié le cas échéant pour tenir compte de l'avis du
+préfet, est soumis pour adoption à l'organe délibérant de la collectivité
+territoriale ou de l'établissement public.
+
+Les données contenues dans le fichier numérique mentionné au premier alinéa du
+présent article, le cas échéant modifiées pour tenir compte du document
+adopté, sont rendues publiques par la collectivité ou l'établissement public
+dans un délai de deux mois suivant l'adoption du schéma directeur.

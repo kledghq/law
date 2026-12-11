@@ -1,0 +1,15 @@
+## Code de procédure civile, article 835
+
+_Livre II : Dispositions particulières à chaque juridiction. ; Titre Ier : Dispositions particulières au tribunal de grande instance. ; Sous-titre III : Dispositions diverses. ; Chapitre II : Mesures d'administration judiciaire._
+
+### Version à compter du 2021-01-01 | LEGIARTI000042597284
+
+Le président du tribunal judiciaire ou le juge des contentieux de la
+protection dans les limites de sa compétence peuvent toujours, même en
+présence d'une contestation sérieuse, prescrire en référé les mesures
+conservatoires ou de remise en état qui s'imposent, soit pour prévenir un
+dommage imminent, soit pour faire cesser un trouble manifestement illicite.
+
+Dans les cas où l'existence de l'obligation n'est pas sérieusement
+contestable, ils peuvent accorder une provision au créancier, ou ordonner
+l'exécution de l'obligation même s'il s'agit d'une obligation de faire.

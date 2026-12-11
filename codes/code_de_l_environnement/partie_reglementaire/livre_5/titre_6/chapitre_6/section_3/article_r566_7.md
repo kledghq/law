@@ -1,0 +1,27 @@
+## Code de l'environnement, article R566-7
+
+_Partie réglementaire ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre VI : Prévention des risques naturels ; Chapitre VI : Evaluation et gestion des risques d'inondation ; Section 3 : Cartes de surfaces inondables et cartes des risques d'inondation_
+
+### Version à compter du 2025-12-28 | LEGIARTI000053217053
+
+Les cartes des risques d'inondation prévues à l'article L. 566-6 montrent les
+conséquences négatives potentielles associées aux inondations pour les
+différents évènements mentionnés au I de l'article R. 566-6, et exprimées au
+moyen des paramètres suivants :
+
+1° Le nombre indicatif d'habitants potentiellement touchés ;
+
+2° Les types d'activités économiques dans la zone potentiellement touchée ;
+
+3° Les installations ou activités visées à l'annexe I de la directive
+2010/75/UE du Parlement européen et du Conseil du 24 novembre 2010 relative
+aux émissions industrielles (prévention et réduction intégrées de la
+pollution), qui sont susceptibles de provoquer une pollution accidentelle en
+cas d'inondation, et les zones protégées potentiellement touchées visées à
+l'annexe IV, point 1 i, iii et v, de la directive 2000/60/CE du Parlement
+européen et du Conseil du 23 octobre 2000 établissant un cadre pour une
+politique communautaire dans le domaine de l'eau ;
+
+4° Les établissements, les infrastructures ou installations sensibles dont
+l'inondation peut aggraver ou compliquer la gestion de crise, notamment les
+établissements recevant du public.

@@ -1,0 +1,25 @@
+## Code rural et de la pêche maritime, article R812-20
+
+_Partie réglementaire ; Livre VIII : Enseignement, formation professionnelle et développement agricoles, recherche agronomique ; Titre Ier : Enseignement et formation professionnelle agricoles ; Chapitre II : Dispositions propres à l'enseignement supérieur agricole et vétérinaire public ; Section 1 : Les établissements d'enseignement supérieur agricole publics ; Sous-section 5 : Dispositions communes au conseil d'administration et aux conseils consultatifs_
+
+### Version à compter du 2026-05-11 | LEGIARTI000054060201
+
+Les conseils ne peuvent valablement délibérer que si la moitié de leurs
+membres en exercice sont présents ou représentés. Si le quorum n'est pas
+atteint, ils sont à nouveau convoqués dans un délai de quinze jours, avec le
+même ordre du jour, et peuvent alors délibérer quel que soit le nombre de
+membres présents.
+
+Les délibérations sont prises à la majorité des suffrages exprimés des membres
+présents ou représentés. En cas de partage égal des voix, celle du président
+est prépondérante.
+
+Le règlement intérieur précise les cas dans lesquels les membres des conseils
+peuvent participer aux séances par des moyens de visioconférence ou de
+communication électronique satisfaisant à des caractéristiques techniques
+garantissant la transmission continue et simultanée des débats et la
+confidentialité des votes lorsque le scrutin est secret, permettant
+l'identification des intervenants et assurant la participation effective de
+ceux-ci à une délibération collégiale, ainsi que les modalités de cette
+participation. Les membres qui participent par ces moyens aux séances sont
+réputés présents dans le calcul du quorum et de la majorité requise.

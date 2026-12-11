@@ -1,0 +1,9 @@
+# Chapitre VI : Hygiène publique.
+
+[Code de la santé publique](../../../../../README.md) › [Partie législative](../../../../README.md) › [Première partie : Protection générale de la santé](../../../README.md) › [Livre IV : Administration générale de la santé](../../README.md) › [Titre Ier : Institutions](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L1416-1](article_l1416_1.md)

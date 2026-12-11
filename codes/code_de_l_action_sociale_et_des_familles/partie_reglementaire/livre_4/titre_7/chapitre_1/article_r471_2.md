@@ -1,0 +1,26 @@
+## Code de l'action sociale et des familles, article R471-2
+
+_Partie réglementaire ; Livre IV : Professions et activités d'accueil ; Titre VII : Mandataires judiciaires à la protection des majeurs et délégués aux prestations familiales. ; Chapitre Ier : Dispositions communes aux mandataires judiciaires à la protection des majeurs._
+
+### Version à compter du 2020-01-01 | LEGIARTI000039066205
+
+Dans les six mois de leur inscription sur la liste prévue à l'article L.
+471-2, les mandataires judiciaires à la protection des majeurs prêtent, devant
+le tribunal judiciaire du chef-lieu de département ou, le cas échéant, de
+l'une de ses chambres de proximité, le serment suivant : " Je jure et promets
+de bien et loyalement exercer le mandat qui m'est confié par le juge et
+d'observer, en tout, les devoirs que mes fonctions m'imposent. Je jure
+également de ne rien révéler ou utiliser de ce qui sera porté à ma
+connaissance à l'occasion de l'exercice du mandat judiciaire. Lorsque le
+mandataire judiciaire est inscrit sur plusieurs listes, la prestation de
+serment n'est effectuée que lors de la première inscription sur une liste.
+
+Lorsque le mandataire judiciaire à la protection des majeurs est un service
+mentionné au 14° du I de l'article L. 312-1, la prestation de serment est
+effectuée par toute personne physique appartenant à ce service qui a reçu
+délégation de celui-ci pour assurer la mise en œuvre d'un mandat judiciaire à
+la protection des majeurs dans un délai de six mois après son recrutement.
+Lorsque le service est autorisé dans plusieurs départements, la personne prête
+serment devant le tribunal judiciaire du chef-lieu du département ou, le cas
+échéant, de l'une de ses chambres de proximité où est implanté le siège de
+l'organisme gestionnaire du service.

@@ -1,0 +1,16 @@
+## Code général des collectivités territoriales, article LO1114-4
+
+_Partie législative ; PREMIÈRE PARTIE : DISPOSITIONS GÉNÉRALES ; LIVRE Ier : PRINCIPES GÉNÉRAUX DE LA DÉCENTRALISATION ; TITRE UNIQUE : LIBRE ADMINISTRATION DES COLLECTIVITÉS TERRITORIALES ; CHAPITRE IV : Autonomie financière_
+
+### Version à compter du 2004-07-30 | LEGIARTI000006389094
+
+Le Gouvernement transmet au Parlement, pour une année donnée, au plus tard le
+1er juin de la deuxième année qui suit, un rapport faisant apparaître, pour
+chaque catégorie de collectivités territoriales, la part des ressources
+propres dans l'ensemble des ressources ainsi que ses modalités de calcul et
+son évolution.
+
+Si, pour une catégorie de collectivités territoriales, la part des ressources
+propres ne répond pas aux règles fixées à l'article LO 1114-3, les
+dispositions nécessaires sont arrêtées, au plus tard, par une loi de finances
+pour la deuxième année suivant celle où ce constat a été fait.

@@ -1,0 +1,15 @@
+## Code général de la propriété des personnes publiques, article L5113-1
+
+_Partie législative ; CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER ; LIVRE Ier : DISPOSITIONS SPÉCIFIQUES AUX DÉPARTEMENTS D'OUTRE-MER ; TITRE Ier : ZONE DES CINQUANTE PAS GÉOMÉTRIQUES ET TERRAINS EXONDÉS RELEVANT DU DOMAINE PUBLIC MARITIME ; Chapitre III : Dispositions particulières à la Guyane et à La Réunion._
+
+### Version à compter du 2006-07-01 | LEGIARTI000006361496
+
+Dans les départements de la Guyane et de La Réunion, les espaces naturels
+situés à l'intérieur de la zone définie à l'article L. 5111-1 sont remis en
+gestion au Conservatoire de l'espace littoral et des rivages lacustres pour
+être gérés dans les conditions fixées aux articles L. 322-1 à L. 322-10 du
+code de l'environnement. En cas de refus du conservatoire, la gestion de ces
+espaces naturels peut être confiée à une collectivité territoriale ou un
+groupement de collectivités territoriales en vertu d'une convention de gestion
+prévue à l'article L. 2123-2, passée après accord du Conservatoire de l'espace
+littoral et des rivages lacustres.

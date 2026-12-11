@@ -1,0 +1,14 @@
+## Code général des collectivités territoriales, article D6362-2
+
+_Partie réglementaire ; SIXIEME PARTIE : COLLECTIVITES D'OUTRE-MER REGIES PAR L'ARTICLE 74 DE LA CONSTITUTION ; LIVRE III : SAINT-MARTIN ; TITRE VI : FINANCES DE LA COLLECTIVITÉ ; CHAPITRE II : Adoption et exécution du budget_
+
+### Version à compter du 2007-12-30 | LEGIARTI000017887335
+
+Lorsque la chambre territoriale des comptes est saisie par le représentant de
+l'Etat d'une décision budgétaire ou d'un compte administratif, le délai dont
+elle dispose pour formuler des propositions court à compter de la réception au
+greffe de l'ensemble des documents dont la production est requise selon le cas
+par les articles D. 6362-9, D. 6362-12, D. 6362-15, D. 6362-16 et D. 6362-19.
+Ces dispositions sont applicables lorsque la chambre est saisie d'une demande
+d'inscription d'une dépense obligatoire au budget de la collectivité ou de ses
+établissements publics.

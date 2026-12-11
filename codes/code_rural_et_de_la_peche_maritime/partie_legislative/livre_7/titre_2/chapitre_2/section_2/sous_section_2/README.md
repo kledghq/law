@@ -1,0 +1,10 @@
+# Sous-section 2 : Affiliation.
+
+[Code rural et de la pêche maritime](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre VII : Dispositions sociales](../../../../README.md) › [Titre II : Organisation générale des régimes de protection sociale des professions agricoles](../../../README.md) › [Chapitre II : Champ d'application](../../README.md) › [Section 2 : Personnes salariées des professions agricoles](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L722-25](article_l722_25.md)
+- [Article L722-26](article_l722_26.md)

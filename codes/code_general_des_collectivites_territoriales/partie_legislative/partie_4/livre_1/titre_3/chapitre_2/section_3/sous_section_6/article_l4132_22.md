@@ -1,0 +1,13 @@
+## Code général des collectivités territoriales, article L4132-22
+
+_Partie législative ; QUATRIÈME PARTIE : LA RÉGION ; LIVRE Ier : ORGANISATION DE LA RÉGION ; TITRE III : ORGANES DE LA RÉGION ; CHAPITRE II : Le conseil régional ; Section 3 : Fonctionnement ; Sous-section 6 : Commissions - Représentation au sein d'organismes extérieurs_
+
+### Version à compter du 1996-02-24 | LEGIARTI000006392161
+
+Le conseil régional procède à la désignation de ses membres ou de délégués
+pour siéger au sein d'organismes extérieurs dans les cas et conditions prévus
+par les dispositions régissant ces organismes. La fixation par les
+dispositions précitées de la durée des fonctions assignées à ces membres ou
+délégués ne fait pas obstacle à ce qu'il puisse être procédé à tout moment, et
+pour le reste de cette durée, à leur remplacement par une nouvelle désignation
+opérée dans les mêmes formes.

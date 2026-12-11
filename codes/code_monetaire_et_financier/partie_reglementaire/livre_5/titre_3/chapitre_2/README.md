@@ -1,0 +1,11 @@
+# Chapitre II : Conditions d'exercice de la profession.
+
+[Code monétaire et financier](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre V : Les prestataires de services](../../README.md) › [Titre III : Les prestataires de services d'investissement](../README.md)
+
+49 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 2 : Libre établissement et libre prestation de services sur le territoire des Etats parties à l'accord sur l'Espace économique européen.](section_2/README.md): 17 articles
+- [Section 3 : Règles spécifiques concernant les pays tiers](section_3/README.md): 11 articles
+- [Section 1 : Agrément.](section_1/README.md): 21 articles

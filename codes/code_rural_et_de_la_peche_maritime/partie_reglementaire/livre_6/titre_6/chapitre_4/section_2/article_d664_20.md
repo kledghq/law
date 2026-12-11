@@ -1,0 +1,13 @@
+## Code rural et de la pêche maritime, article D664-20
+
+_Partie réglementaire ; Livre VI : Production et marchés ; Titre VI : Les productions végétales ; Chapitre IV : Gestion du potentiel de production viticole. ; Section 2 : Dispositions relatives à la commercialisation de fruits et légumes._
+
+### Version à compter du 2023-12-31 | LEGIARTI000048819465
+
+Les types d'interventions relatifs à la promotion, à la communication et à la
+commercialisation sont mis en œuvre pour répondre au moins à l'un des
+objectifs mentionnés aux b, c et h de l'article 46 du règlement (UE) 2021/2115
+du Parlement européen et du Conseil du 2 décembre 2021. Lorsque ce type
+d'intervention est mis en œuvre, il doit également poursuivre au moins l'un
+des objectifs mentionnés à l'article 14 du règlement délégué (UE) 2022/126 de
+la Commission du 7 décembre 2021.

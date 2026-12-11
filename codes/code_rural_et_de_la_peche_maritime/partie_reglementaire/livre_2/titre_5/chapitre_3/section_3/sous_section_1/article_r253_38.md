@@ -1,0 +1,20 @@
+## Code rural et de la pêche maritime, article R253-38
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre V : La protection des végétaux ; Chapitre III : La mise sur le marché des produits phytopharmaceutiques ; Section 3 : Autorisations de mise sur le marché ; Sous-section 1 : Dispositions communes._
+
+### Version à compter du 2017-09-29 | LEGIARTI000035664580
+
+I. - Sont considérés comme essais officiels les essais visés au 2.2 de
+l'annexe au règlement (UE) n° 545/2011 réalisés par des services et organismes
+énumérés par arrêté du ministre chargé de l'agriculture.
+
+II. - Sont considérés comme essais officiellement reconnus les essais visés au
+2.2 de l'annexe au règlement (UE) n° 545/2011 qui font l'objet de déclarations
+auprès du directeur général de l'Agence par le demandeur de l'autorisation de
+mise sur le marché ou pour le compte de ce dernier et qui sont réalisés par
+toute personne physique ou morale agréée à cet effet par le ministre chargé de
+l'agriculture, selon les modalités définies par arrêté, après évaluation de
+leur conformité aux principes des bonnes pratiques d'expérimentation par le
+Comité français d'accréditation (COFRAC) ou par un organisme d'accréditation
+signataire de l'accord multilatéral pris dans le cadre de la coordination
+européenne des organismes d'accréditation.

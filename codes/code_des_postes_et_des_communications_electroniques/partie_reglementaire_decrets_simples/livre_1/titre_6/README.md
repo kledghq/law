@@ -1,0 +1,9 @@
+# TITRE VI : Distribution postale
+
+[Code des postes et des communications électroniques](../../../README.md) › [Partie réglementaire - Décrets simples](../../README.md) › [LIVRE Ier : Le service postal](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Distribution à domicile.](chapitre_1/README.md): 1 article

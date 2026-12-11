@@ -1,0 +1,14 @@
+# Chapitre Ier : Délivrance et catégories.
+
+[Code de la route](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre II : Le conducteur.](../../README.md) › [Titre II : Permis de conduire.](../README.md)
+
+41 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions générales](section_1/README.md): 4 articles
+- [Section 3 : Organisation des épreuves par les organismes agréés](section_3/README.md): 14 articles
+- [Section 2 : Organisation des épreuves par l'autorité administrative](section_2/README.md): 3 articles
+- [Section 4 : Catégories de permis](section_4/README.md): 6 articles
+- [Section 5 : Vérification d'aptitude](section_5/README.md): 5 articles
+- [Section 6 : Dérogations à l'obligation d'être titulaire du permis de conduire et conditions de délivrance](section_6/README.md): 9 articles

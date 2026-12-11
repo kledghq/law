@@ -1,0 +1,9 @@
+# Section 5 : Titre d'évadé
+
+[Code des pensions militaires d'invalidité et des victimes de guerre](../../../../../README.md) › [Partie réglementaire (nouvelle)](../../../../README.md) › [Livre III : CARTES ET TITRES, RETRAITE DU COMBATTANT ET DÉCORATIONS](../../../README.md) › [Titre IV : AUTRES TITRES ET DROITS CORRESPONDANTS](../../README.md) › [Chapitre IV : Réfractaires, personnes contraintes au travail en pays ennemi, patriotes transférés en Allemagne et autres titres en lien avec la guerre 1939-1945](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D344-23](article_d344_23.md)

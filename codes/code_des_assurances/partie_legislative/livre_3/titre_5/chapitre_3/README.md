@@ -1,0 +1,9 @@
+# Chapitre III : Dispositions relatives à la libre prestation de services en assurance sur la vie et en capitalisation
+
+[Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre III : Les entreprises.](../../README.md) › [Titre V : Libre prestation de services et coassurance relatives aux Etats parties à l'accord sur l'Espace économique européen non membres des Communautés européennes](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L353-1](article_l353_1.md)

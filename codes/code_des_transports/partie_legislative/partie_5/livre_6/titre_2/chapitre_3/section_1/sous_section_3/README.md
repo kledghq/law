@@ -1,0 +1,9 @@
+# Sous-section 3 : Congés payés
+
+[Code des transports](../../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../../README.md) › [CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES](../../../../../README.md) › [LIVRE VI : REGISTRE INTERNATIONAL FRANÇAIS](../../../../README.md) › [TITRE II : LES RELATIONS DU TRAVAIL](../../../README.md) › [Chapitre III : Durée du travail et salaire](../../README.md) › [Section 1 : Durée, repos et congés annuels](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L5623-8](article_l5623_8.md)

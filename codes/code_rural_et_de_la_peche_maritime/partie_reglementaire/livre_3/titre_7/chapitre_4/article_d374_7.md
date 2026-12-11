@@ -1,0 +1,26 @@
+## Code rural et de la pêche maritime, article D374-7
+
+_Partie réglementaire ; Livre III : Exploitation agricole ; Titre VII : Dispositions particulières à l'outre-mer ; Chapitre IV : Saint-Pierre-et-Miquelon_
+
+### Version à compter du 2026-03-07 | LEGIARTI000053626756
+
+Le demandeur de l'aide à l'installation en agriculture justifie de sa capacité
+professionnelle de l'une des manières suivantes :
+
+1° Il est titulaire d'un diplôme agricole classé au niveau 4 du cadre national
+des certifications professionnelles ;
+
+2° Il est inscrit à une formation le préparant à un diplôme agricole classé au
+niveau 4 du cadre national des certifications professionnelles et s'engage à
+obtenir ce diplôme avant le terme de son plan d'entreprise ;
+
+3° Il a une expérience professionnelle d'au moins trente mois dans une
+exploitation agricole et satisfait à l'une des conditions supplémentaires
+suivantes :
+
+a) Il est titulaire d'un diplôme agricole classé au niveau 3 du cadre national
+des certifications professionnelles ;
+
+b) Il est inscrit à une formation le préparant à un diplôme agricole classé au
+niveau 3 du cadre national des certifications professionnelles et s'engage à
+obtenir ce diplôme avant le terme de son plan d'entreprise.

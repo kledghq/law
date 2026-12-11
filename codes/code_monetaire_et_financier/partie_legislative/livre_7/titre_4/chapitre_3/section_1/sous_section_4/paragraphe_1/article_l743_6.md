@@ -1,0 +1,28 @@
+## Code monétaire et financier, article L743-6
+
+_Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre IV : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE II RELATIF AUX PRODUITS ; Chapitre III : Dispositions particulières à la Polynésie française ; Section 1 : Instruments financiers ; Sous-section 4 : Placements collectifs ; Paragraphe 1 : Dispositions générales_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048538825
+
+I.-L'article L. 214-1 est applicable en Polynésie française, dans sa rédaction
+résultant de l'ordonnance n° 2023-1142 du 6 décembre 2023, sous réserve des
+adaptations suivantes :
+
+1° Au 1°, les mots : " conformément à la directive 2009/65/ CE du Parlement
+européen et du Conseil du 13 juillet 2009 portant coordination des
+dispositions législatives, réglementaires et administratives concernant
+certains organismes de placement collectif en valeurs mobilières, dits " OPCVM
+" sont remplacés par les mots : " par l'Autorité des marchés financiers " ;
+
+2° Le 2° est ainsi rédigé : " 2° Les fonds d'investissements alternatifs
+mentionnés au I de l'article L. 214-24, dits : " FIA ".
+
+II.-Tout placement collectif de droit français, géré par une société de
+gestion de portefeuille agréée en France peut être commercialisé en Polynésie
+française.
+
+Tout fonds d'investissement ou placement collectif, constitué sur le fondement
+d'un droit étranger, fait l'objet, préalablement à la commercialisation de ses
+parts ou actions en Polynésie française, d'une autorisation délivrée par
+l'Autorité des marchés financiers. Un décret définit les conditions de
+délivrance de cette autorisation.

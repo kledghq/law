@@ -1,0 +1,28 @@
+## Code de procédure pénale, article 706-120
+
+_Partie législative ; Livre IV : De quelques procédures particulières ; Titre XXVIII : De la procédure et des décisions d'irresponsabilité pénale pour cause de trouble mental ; Chapitre Ier : Dispositions applicables devant le juge d'instruction et la chambre de l'instruction_
+
+### Version du 2022-01-26 au 2029-01-01 | LEGIARTI000045071008
+
+Lorsqu'au moment du règlement de son information, le juge d'instruction
+estime, après avoir constaté qu'il existe contre la personne mise en examen
+des charges suffisantes d'avoir commis les faits reprochés, qu'il y a des
+raisons plausibles d'appliquer le premier alinéa de l'article 122-1 du code
+pénal, il ordonne, si le procureur de la République ou une partie en a formulé
+la demande, que le dossier de la procédure soit transmis par le procureur de
+la République au procureur général aux fins de saisine de la chambre de
+l'instruction. Il peut aussi ordonner d'office cette transmission.
+
+Lorsque le juge d'instruction, au moment du règlement de son information,
+estime que l'abolition temporaire du discernement de la personne mise en
+examen résulte au moins partiellement de son fait et qu'il existe une ou
+plusieurs expertises concluant que le discernement de la personne était
+seulement altéré, il renvoie celle-ci devant la juridiction de jugement
+compétente qui statue à huis clos sur l'application du même article 122-1 ; si
+la personne n'est pas déclarée pénalement irresponsable, le dossier est
+renvoyé à une audience ultérieure pour être examiné au fond conformément aux
+dispositions relatives aux jugements des crimes ou des délits.
+
+Dans les autres cas, il rend une ordonnance d'irresponsabilité pénale pour
+cause de trouble mental qui précise qu'il existe des charges suffisantes
+établissant que l'intéressé a commis les faits qui lui sont reprochés.

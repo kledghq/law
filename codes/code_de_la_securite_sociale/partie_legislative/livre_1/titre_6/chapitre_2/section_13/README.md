@@ -1,0 +1,11 @@
+# Section 13 : Protections périodiques réutilisables
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../../README.md) › [Chapitre 2 : Dispositions générales relatives aux soins](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L162-59](article_l162_59.md)
+- [Article L162-60](article_l162_60.md)
+- [Article L162-61](article_l162_61.md)

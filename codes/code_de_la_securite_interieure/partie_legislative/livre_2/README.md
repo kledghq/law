@@ -1,0 +1,18 @@
+# LIVRE II : ORDRE ET SÉCURITÉ PUBLICS
+
+[Code de la sécurité intérieure](../../README.md) › [Partie législative](../README.md)
+
+153 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [TITRE II : LUTTE CONTRE LE TERRORISME ET LES ATTEINTES AUX INTÉRÊTS FONDAMENTAUX DE LA NATION](titre_2/README.md): 39 articles
+- [TITRE II BIS : LUTTE CONTRE LES TROUBLES GÉNÉRÉS PAR LE TRAFIC DE STUPÉFIANTS](titre_2_bis/README.md): 2 articles
+- [TITRE Ier : ORDRE PUBLIC](titre_1/README.md): 33 articles
+- [TITRE III : TRAITEMENTS AUTOMATISÉS DE DONNÉES PERSONNELLES ET ENQUÊTES ADMINISTRATIVES](titre_3/README.md): 19 articles
+- [TITRE IV : INTERCEPTIONS DE SÉCURITÉ](titre_4/README.md): 15 articles
+- [TITRE V : VIDÉOPROTECTION](titre_5/README.md): 18 articles
+- [TITRE V BIS : VIDÉOSURVEILLANCE DANS LES LIEUX DE PRIVATION DE LIBERTÉ](titre_5_bis/README.md): 5 articles
+- [TITRE VI : SÉCURITÉ DES TRANSPORTS COLLECTIFS](titre_6/README.md): 3 articles
+- [TITRE VII : GARDIENNAGE ET SURVEILLANCE DES IMMEUBLES](titre_7/README.md): 5 articles
+- [TITRE VIII : DISPOSITIONS RELATIVES À L'OUTRE-MER](titre_8/README.md): 14 articles

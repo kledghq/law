@@ -1,0 +1,12 @@
+## Code de la sécurité intérieure, article R243-5
+
+_Partie réglementaire ; LIVRE II : ORDRE ET SÉCURITÉ PUBLICS ; TITRE IV : CAMÉRAS MOBILES ; Chapitre III : Commission nationale de contrôle des interceptions de sécurité_
+
+### Version à compter du 2024-03-21 | LEGIARTI000049300956
+
+Les opérations de collecte, de consultation, de modification, de communication
+et d'effacement des données à caractère personnel et informations contenues
+dans le traitement font l'objet d'un journal. Ce dernier comprend
+l'identifiant de l'auteur, la date, l'heure et le motif de l'opération et, le
+cas échéant, les destinataires de ces données. Ces informations sont
+conservées pendant trois ans.

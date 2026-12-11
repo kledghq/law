@@ -1,0 +1,10 @@
+# Chapitre Ier : Dispositions générales.
+
+[Code général de la propriété des personnes publiques](../../../../../README.md) › [Partie législative](../../../../README.md) › [CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../../README.md) › [LIVRE Ier : DISPOSITIONS SPÉCIFIQUES AUX DÉPARTEMENTS D'OUTRE-MER](../../README.md) › [TITRE VI : DISPOSITIONS PARTICULIÈRES APPLICABLES À MAYOTTE](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L5161-1](article_l5161_1.md)
+- [Article L5161-2](article_l5161_2.md)

@@ -1,0 +1,14 @@
+# Section 6 : Facilités et indemnités accordées aux membres des commissions administratives paritaire
+
+[Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../README.md) › [Titre VI : COMMISSIONS ADMINISTRATIVES PARITAIRES](../../README.md) › [Chapitre IV : FONCTIONNEMENT](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Autorisations d'absence](sous_section_1/README.md): 1 article
+- [Sous-section 2 : Gratuité de l'exercice des fonctions et indemnisation des frais de déplacement](sous_section_2/README.md): 2 articles
+
+## Articles
+
+- [Article R264-79](article_r264_79.md)

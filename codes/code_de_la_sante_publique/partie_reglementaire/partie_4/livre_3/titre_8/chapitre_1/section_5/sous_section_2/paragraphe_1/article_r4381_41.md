@@ -1,0 +1,10 @@
+## Code de la santé publique, article R4381-41
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre III : Auxiliaires médicaux ; Titre VIII : Dispositions communes et compétences respectives de l'Etat et de la région ; Chapitre Ier : Dispositions diverses applicables aux auxiliaires médicaux ; Section 5 : Sociétés civiles professionnelles constituées par des professionnels relevant des titres Ier et II du présent livre ; Sous-section 2 : Fonctionnement de la société ; Paragraphe 1 : Administration._
+
+### Version à compter du 2025-12-15 | LEGIARTI000053027677
+
+L'organisation de la gérance et la détermination des pouvoirs des gérants sont
+fixées par les statuts dans les conditions prévues par l'article 15 de
+l'ordonnance n° 2023-77 du 8 février 2023 relative à l'exercice en société des
+professions libérales réglementées.

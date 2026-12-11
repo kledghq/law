@@ -1,0 +1,25 @@
+## Code pénitentiaire, article R622-17
+
+_PARTIE RÉGLEMENTAIRE ; Livre VI : INTERVENTION DE L'ADMINISTRATION PÉNITENTIAIRE AUPRÈS DE PERSONNES NON DÉTENUES ; Titre II : INTERVENTION AUPRÈS DE PERSONNES CONDAMNÉES ; Chapitre II : DÉTENTION À DOMICILE SOUS SURVEILLANCE ÉLECTRONIQUE PRONONCÉE À TITRE DE PEINE ; Section 4 : Habilitation des personnes auxquelles peut être confiée la mise en œuvre du dispositif technique de contrôle des personnes placées en détention à domicile_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045491732
+
+Pour être habilitées les personnes mentionnées par les dispositions de
+l'article R. 622-16 doivent :
+
+1° Posséder la nationalité française ou celle de l'un des Etats membres de la
+Communauté européenne ;
+
+2° Ne pas avoir fait l'objet d'une mesure de révocation de la fonction
+publique, civile ou militaire ni d'une condamnation, incapacité ou déchéance
+justifiant l'inscription au bulletin n° 2 du casier judiciaire ;
+
+3° Etre titulaires des diplômes ou qualifications correspondant à la nature
+des fonctions qu'elles sont appelées à exercer ;
+
+4° Avoir donné leur accord écrit au projet de contrat de travail proposé par
+leur employeur ou à un avenant au contrat existant. Ce document rappelle
+l'obligation de respecter strictement le secret professionnel prévu par les
+articles 226-13 et 226-14 du code pénal. Il mentionne l'obligation d'adopter,
+dans l'exercice de leurs fonctions, un comportement conforme à l'honneur, à la
+probité et aux bonnes moeurs.

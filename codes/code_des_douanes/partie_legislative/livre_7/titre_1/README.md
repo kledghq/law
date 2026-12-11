@@ -1,0 +1,12 @@
+# Titre Ier : DISPOSITIONS APPLICABLES AUX COLLECTIVITÉS RÉGIES PAR L'ARTICLE 73 DE LA CONSTITUTION
+
+[Code des douanes](../../../README.md) › [Partie législative](../../README.md) › [Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre préliminaire](chapitre_preliminaire/README.md): 1 article
+- [Chapitre II : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE II RELATIF AU RÉGIME DOUANIER DES MARCHANDISES ET DES FLUX FINANCIERS](chapitre_2/README.md): 1 article
+- [Chapitre IV : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE IV RELATIF AUX POUVOIRS DE CONTRÔLE ET DE CONSTATATION](chapitre_4/README.md): 3 articles
+- [Chapitre V : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE V RELATIF AUX QUALIFICATIONS, AUX SANCTIONS ET À LA RESPONSABILITÉ](chapitre_5/README.md): 3 articles

@@ -1,0 +1,8 @@
+## Code du cinéma et de l'image animée, article 422-11
+
+_Annexe : RÈGLEMENT GÉNÉRAL DES AIDES FINANCIÈRES DU CENTRE NATIONAL DU CINÉMA ET DE L'IMAGE ANIMÉE ; Livre IV : SOUTIEN À LA DIVERSITÉ DE LA CRÉATION ET À LA DIFFUSION AUPRÈS DES PUBLICS ; Titre II : AIDES FINANCIÈRES À LA CRÉATION ET À LA DIFFUSION DE CERTAINES ŒUVRES CINÉMATOGRAPHIQUES, AUDIOVISUELLES ET MULTIMÉDIAS ; Chapitre II : Aides financières à la création et à la diffusion des œuvres traitant de la diversité de la population et de l'égalité des chances ; Section 2 : Aide à l'écriture ; Sous-section 1 : Objet et conditions d'attribution_
+
+### Version à compter du 2023-02-01 | LEGIARTI000047162093
+
+Pour être admis au bénéfice des aides à l'écriture, les auteurs sont
+ressortissants français ou assimilés.

@@ -1,0 +1,27 @@
+## Code général des collectivités territoriales, article R2336-2
+
+_Partie réglementaire ; DEUXIEME PARTIE : LA COMMUNE ; LIVRE III : FINANCES COMMUNALES ; TITRE III : RECETTES ; CHAPITRE VI : Avances et emprunts_
+
+### Version à compter du 2026-05-11 | LEGIARTI000054061417
+
+Pour l'application du II de l'article L. 2336-3, la contribution de
+l'établissement public de coopération intercommunale correspond au prélèvement
+calculé pour l'ensemble intercommunal multiplié par le coefficient
+d'intégration fiscale de l'année de répartition calculé dans les conditions
+prévues au II de l'article L. 5211-29. La contribution des communes membres
+correspond à la différence entre le montant total prélevé sur l'ensemble
+intercommunal et le montant de la contribution ainsi déterminé pour
+l'établissement public de coopération intercommunale.
+
+Pour l'application de l'article L. 5219-8, le prélèvement est calculé pour
+chaque ensemble intercommunal ou la commune de Paris conformément au I du L.
+2336-3. Le prélèvement supporté par l'établissement public territorial est
+égal à la somme des prélèvements calculés en 2015 après application du premier
+et du dernier alinéa du II du L. 2336-3 et du III du même article par les
+groupements à fiscalité propre qui lui préexistaient. Par dérogation, si le
+prélèvement calculé pour l'ensemble intercommunal est inférieur à la somme
+mentionnée à la phrase précédente, l'ensemble de ce prélèvement est supporté
+par l'établissement public territorial. La contribution des communes membres
+correspond à la différence entre le montant total prélevé sur l'ensemble
+intercommunal et le montant de la contribution ainsi déterminé pour
+l'établissement public territorial.

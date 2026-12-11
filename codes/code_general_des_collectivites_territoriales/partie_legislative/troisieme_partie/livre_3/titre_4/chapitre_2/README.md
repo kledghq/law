@@ -1,0 +1,9 @@
+# CHAPITRE II : Comptable du département
+
+[Code général des collectivités territoriales](../../../../../README.md) › [Partie législative](../../../../README.md) › [TROISIEME PARTIE : LE DÉPARTEMENT](../../../README.md) › [LIVRE III : FINANCES DU DÉPARTEMENT](../../README.md) › [TITRE IV : COMPTABILITE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3342-1](article_l3342_1.md)

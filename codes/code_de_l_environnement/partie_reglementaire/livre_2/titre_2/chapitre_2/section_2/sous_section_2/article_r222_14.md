@@ -1,0 +1,24 @@
+## Code de l'environnement, article R222-14
+
+_Partie réglementaire ; Livre II : Milieux physiques ; Titre II : Air et atmosphère ; Chapitre II : Planification ; Section 2 : Plans de protection de l'atmosphère ; Sous-section 2 : Contenu des plans de protection de l'atmosphère_
+
+### Version à compter du 2020-04-30 | LEGIARTI000041833132
+
+Les plans de protection de l'atmosphère rassemblent les informations
+nécessaires à leur établissement, fixent les objectifs à atteindre et
+énumèrent les mesures préventives et correctives, d'application temporaire ou
+permanente, pouvant être prises en vue de réduire les émissions des sources de
+pollution atmosphérique, d'utiliser l'énergie de manière rationnelle et
+d'atteindre les objectifs fixés dans le respect des normes de qualité de
+l'air.
+
+Ils recensent et définissent les actions prévues localement pour se conformer
+aux normes de la qualité de l'air dans le périmètre du plan, afin que la
+période de dépassement soit la plus courte possible, ou pour maintenir ou
+améliorer la qualité de l'air existante.
+
+Ils organisent le suivi de l'ensemble des actions mises en œuvre dans leur
+périmètre par les personnes et organismes locaux pour améliorer ou maintenir
+la qualité de l'air, grâce notamment aux informations que ces personnes ou
+organismes fournissent chaque année au préfet en charge du plan sur les
+actions engagées et, si possible, sur leur effet sur la qualité de l'air.

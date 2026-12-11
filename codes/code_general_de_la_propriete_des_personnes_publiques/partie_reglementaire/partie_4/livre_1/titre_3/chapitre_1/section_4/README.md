@@ -1,0 +1,10 @@
+# Section 4 : Inventaire
+
+[Code général de la propriété des personnes publiques](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [QUATRIÈME PARTIE : AUTRES OPÉRATIONS IMMOBILIÈRES DES PERSONNES PUBLIQUES](../../../../README.md) › [LIVRE Ier : RÉALISATION DES OPÉRATIONS IMMOBILIÈRES](../../../README.md) › [TITRE III : DISPOSITIONS APPLICABLES AUX BIENS DÉTENUS EN JOUISSANCE PAR L'ÉTAT](../../README.md) › [Chapitre unique](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D4121-5](article_d4121_5.md)
+- [Article R4121-4](article_r4121_4.md)

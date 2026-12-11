@@ -1,0 +1,16 @@
+## Code rural et de la pêche maritime, article R127-10
+
+_Partie réglementaire ; Livre Ier : Aménagement et équipement de l'espace rural ; Titre II : Aménagement foncier rural ; Chapitre VII : Dispositions diverses et communes_
+
+### Version à compter du 2013-01-01 | LEGIARTI000026854698
+
+Seuls sont mentionnés au procès-verbal, conformément à l'article D. 127-4, les
+droits réels signalés au président de la commission communale d'aménagement
+foncier en exécution du premier alinéa de l'article D. 127-9.
+
+Les dispositions des alinéas 4 à 7 de l'article 2428 du code civil sont
+applicables.
+
+La radiation des inscriptions antérieures, en tant qu'elles grèvent les
+immeubles cédés ou échangés, est effectuée par le service de la publicité
+foncière au vu de ces bordereaux.

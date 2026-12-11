@@ -1,0 +1,34 @@
+## Code rural et de la pêche maritime, article L723-43
+
+_Partie législative ; Livre VII : Dispositions sociales ; Titre II : Organisation générale des régimes de protection sociale des professions agricoles ; Chapitre III : Organismes de protection sociale des professions agricoles ; Section 3 : Fonctionnement administratif des caisses de mutualité sociale agricole et autres organismes habilités ; Sous-section 2 : Secret professionnel._
+
+### Version à compter du 2022-01-01 | LEGIARTI000044874525
+
+La Caisse centrale de la mutualité sociale agricole est autorisée à
+communiquer au ministère chargé de l'agriculture des informations comprenant
+des données à caractère personnel, à l'exception de données à caractère
+médical, pour les besoins de l'instruction et du contrôle des conditions
+d'attribution des aides économiques en faveur de l'agriculture. L'accès à ces
+données est réservé aux services de l'Etat, des collectivités territoriales et
+des organismes chargés du versement de ces aides dans la mesure nécessaire à
+l'accomplissement de leurs missions de mise en œuvre et de contrôle de ces
+aides, lorsque le bénéfice de celles-ci est subordonné à la régularité de la
+situation des entreprises agricoles et des personnes non salariées agricoles
+au regard des prescriptions du présent code en matière de protection sociale.
+La Caisse centrale de la mutualité sociale agricole est également autorisée à
+communiquer ces mêmes informations aux administrations chargées de
+l'instruction des demandes et du contrôle des remboursements de l'accise sur
+les énergies mentionnées à l'article L. 312-1 du code des impositions sur les
+biens et services.
+
+Les caisses de mutualité sociale agricole sont autorisées à communiquer aux
+services compétents placés sous l'autorité du ministre chargé de l'agriculture
+les renseignements qu'elles détiennent, à l'exception des informations à
+caractère médical, pour les besoins desdits services en vue de la promotion de
+l'emploi agricole ainsi que du contrôle de l'application de la législation et
+de la réglementation concernant les régimes de protection sociale des salariés
+et des non-salariés des professions agricoles.
+
+Le contenu, l'emploi et les conditions de cette communication sont déterminés
+selon les modalités de l'article 48 de la loi n° 78-17 du 6 janvier 1978
+relative à l'informatique, aux fichiers et aux libertés.

@@ -1,0 +1,9 @@
+# Paragraphe 1 : Analyses d'autocontrôle réalisées par des laboratoires reconnus
+
+[Code rural et de la pêche maritime](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../../../../../README.md) › [Titre préliminaire : Dispositions communes](../../../../README.md) › [Chapitre II : Laboratoires](../../../README.md) › [Section 1 : Laboratoires](../../README.md) › [Sous-section 3 bis : Laboratoires réalisant des analyses d'autocontrôle dans les secteurs alimentaire, des sous-produits animaux et de l'alimentation animale](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D202-32-2](article_d202_32_2.md)

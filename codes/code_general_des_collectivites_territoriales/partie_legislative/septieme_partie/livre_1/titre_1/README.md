@@ -1,0 +1,9 @@
+# TITRE Ier : DISPOSITIONS GÉNÉRALES
+
+[Code général des collectivités territoriales](../../../../README.md) › [Partie législative](../../../README.md) › [SEPTIEME PARTIE : AUTRES COLLECTIVITES REGIES PAR L'ARTICLE 73 DE LA CONSTITUTION](../../README.md) › [LIVRE Ier : COLLECTIVITÉ TERRITORIALE DE GUYANE](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [CHAPITRE UNIQUE](chapitre_1/README.md): 4 articles

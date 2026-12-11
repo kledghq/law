@@ -1,0 +1,10 @@
+# Livre III : Etablissements, services et organismes
+
+[Code de la santé publique](../../../README.md) › [Partie législative](../../README.md) › [Deuxième partie : Santé de la famille, de la mère et de l'enfant](../README.md)
+
+37 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : Organismes de planification, d'éducation et de conseil familial](titre_1/README.md): 8 articles
+- [Titre II : Autres établissements et services](titre_2/README.md): 29 articles

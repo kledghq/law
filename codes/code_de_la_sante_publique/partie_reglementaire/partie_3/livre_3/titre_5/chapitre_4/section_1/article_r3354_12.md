@@ -1,0 +1,23 @@
+## Code de la santé publique, article R3354-12
+
+_Partie réglementaire ; Troisième partie : Lutte contre les maladies et dépendances ; Livre III : Lutte contre l'alcoolisme ; Titre V : Dispositions pénales ; Chapitre IV : Mesures conservatoires ; Section unique_
+
+### Version à compter du 2016-12-04 | LEGIARTI000033548018
+
+Si les vérifications sont faites à la suite d'un accident de la circulation
+survenu dans les conditions prévues à l'article L. 3354-1, l'officier ou
+l'agent de police judiciaire adresse :
+
+1° Le premier échantillon de sang prélevé accompagné de quatre exemplaires des
+fiches A et B au laboratoire d'un établissement de santé ou à un biologiste
+expert inscrit sur la liste prévue à l'article R. 3354-20 ;
+
+2° Le deuxième échantillon accompagné d'un exemplaire des fiches A et B à un
+autre biologiste expert inscrit sur la même liste et chargé de procéder
+éventuellement à l'analyse de contrôle.
+
+Le laboratoire ou le biologiste expert qui a procédé à l'analyse en consigne
+les résultats sur la fiche C et adresse un exemplaire des fiches A, B et C
+directement sous pli fermé et timbre confidentiel à l'intéressé, au préfet et
+au procureur de la République du lieu de l'accident. La fiche C est
+communiquée à l'officier ou agent de police judiciaire.

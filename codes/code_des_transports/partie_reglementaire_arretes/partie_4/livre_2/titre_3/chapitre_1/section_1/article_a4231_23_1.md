@@ -1,0 +1,25 @@
+## Code des transports, article A4231-23-1
+
+_PARTIE RÉGLEMENTAIRE - Arrêtés ; QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL ; LIVRE II : NAVIGATION INTÉRIEURE ; TITRE III : QUALIFICATIONS REQUISES POUR LA NAVIGATION INTÉRIEURE ; Chapitre unique ; Section 1 : Bateaux de commerce_
+
+### Version à compter du 2025-06-20 | LEGIARTI000051763924
+
+Pour être titulaires d'un certificat de qualification de conducteur de bacs
+naviguant librement, les membres de l'équipage de pont doivent répondre aux
+exigences minimales en matière d'âge, de conformité administrative, de
+compétence et de temps de navigation suivantes :
+
+-être âgé de 18 ans au moins ; et
+
+-avoir terminé avec succès un programme de formation agréé par le ministère
+chargé des transports pour le niveau de conducteur de bac ; et
+
+-avoir passé avec succès un examen de qualification pour le niveau du
+commandement ; et
+
+-avoir effectué un temps de navigation d'au moins 180 jours ; et
+
+-avoir un certificat d'opérateur de radiotéléphonie en cours de validité.
+
+Les dispositions du 2,3,4,5 de l'article A. 4231-2-10 sont quant à elles
+applicables.

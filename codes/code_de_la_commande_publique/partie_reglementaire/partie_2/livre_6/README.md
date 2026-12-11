@@ -1,0 +1,17 @@
+# Livre VI : DISPOSITIONS RELATIVES À L'OUTRE-MER
+
+[Code de la commande publique](../../../README.md) › [Partie réglementaire](../../README.md) › [DEUXIÈME PARTIE : MARCHÉS PUBLICS](../README.md)
+
+45 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : DISPOSITIONS PARTICULIÈRES À LA GUADELOUPE, LA GUYANE, LA MARTINIQUE, LA RÉUNION ET MAYOTTE](titre_1/README.md): 8 articles
+- [Titre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHELEMY](titre_2/README.md): 6 articles
+- [Titre IV : DISPOSITIONS PARTICULIÈRES À SAINT-PIERRE-ET-MIQUELON](titre_4/README.md): 4 articles
+- [Titre V : DISPOSITIONS APPLICABLES DANS LES ILES WALLIS ET FUTUNA](titre_5/README.md): 6 articles
+- [Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](titre_6/README.md): 6 articles
+- [Titre VII : DISPOSITIONS APPLICABLES EN NOUVELLE CALÉDONIE](titre_7/README.md): 6 articles
+- [Titre VIII : DISPOSITIONS APPLICABLES DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](titre_8/README.md): 6 articles
+- [Titre III : DISPOSITIONS APPLICABLES À SAINT-MARTIN](titre_3/README.md): 2 articles
+- [Titre IX : DISPOSITIONS COMMUNES A PLUSIEURS COLLECTIVITES](titre_9/README.md): 1 article

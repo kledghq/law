@@ -1,0 +1,10 @@
+# Section 3 : Dispositions relatives aux organismes de sécurité sociale
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../README.md) › [Livre 8 : Allocations aux personnes âgées - Allocation aux adultes handicapés - Allocation de logement sociale - Aides à l'emploi pour la garde des jeunes enfants - Protection complémentaire en matière de santé](../../../README.md) › [Titre 6 : Protection complémentaire en matière de santé](../../README.md) › [Chapitre II : Dispositions financières relatives au fonds de financement de la protection complémentaire de la couverture universelle du risque maladie](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D862-5](article_d862_5.md)
+- [Article D862-7](article_d862_7.md)

@@ -1,0 +1,10 @@
+# Paragraphe 1 : Admission
+
+[Code de l'éducation](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../../../../README.md) › [Titre Ier : L'organisation générale des enseignements](../../../../README.md) › [Chapitre II : Accès aux études supérieures / Chapitre II : Déroulement des études supérieures](../../../README.md) › [Section 1 : Le premier cycle / Section unique](../../README.md) › [Sous-section 2 : Les classes préparatoires aux grandes écoles](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D612-19](article_d612_19.md)
+- [Article D612-20](article_d612_20.md)

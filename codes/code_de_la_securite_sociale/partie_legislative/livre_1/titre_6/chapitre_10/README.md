@@ -1,0 +1,9 @@
+# Chapitre 10 : Dispositions applicables à la prise en charge des assurés en cas de risque sanitaire grave et exceptionnel
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L16-10-1](article_l16_10_1.md)

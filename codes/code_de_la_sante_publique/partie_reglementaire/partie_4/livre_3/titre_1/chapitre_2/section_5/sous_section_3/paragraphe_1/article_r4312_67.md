@@ -1,0 +1,18 @@
+## Code de la santé publique, article R4312-67
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre III : Auxiliaires médicaux ; Titre Ier : Profession d'infirmier ou d'infirmière ; Chapitre II : Règles professionnelles ; Section 5 : Règles relatives aux différents modes d'exercice ; Sous-section 3 : Exercice libéral ; Paragraphe 1 : Devoirs généraux_
+
+### Version à compter du 2016-11-28 | LEGIARTI000033495803
+
+L'infirmier dispose, au lieu de son exercice professionnel, d'une installation
+adaptée et de moyens techniques pertinents pour assurer l'accueil, la bonne
+exécution des soins, la sécurité des patients ainsi que le respect du secret
+professionnel.
+
+Il veille notamment à la stérilisation et à la décontamination des dispositifs
+médicaux qu'il utilise et à l'élimination des déchets de soins selon les
+procédures réglementaires.
+
+Il ne doit pas exercer sa profession dans des conditions qui puissent
+compromettre la qualité des soins et des actes professionnels ou la sécurité
+des personnes examinées.

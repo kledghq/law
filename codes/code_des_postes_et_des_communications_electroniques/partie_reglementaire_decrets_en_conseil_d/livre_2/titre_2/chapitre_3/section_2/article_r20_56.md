@@ -1,0 +1,13 @@
+## Code des postes et des communications électroniques, article R20-56
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; LIVRE II : Les communications électroniques ; TITRE II : Ressources et police ; Chapitre III : Droits de passage sur le domaine public routier et servitudes. ; Section 2 : Servitudes._
+
+### Version à compter du 2015-01-01 | LEGIARTI000030003216
+
+Le maire notifie dans un délai d'un mois au propriétaire ou, en cas de
+copropriété, au syndic identifié, en tant que de besoin, dans les conditions
+prévues par l'article R. 131-3 du code de l'expropriation pour cause d'utilité
+publique, ou à toute personne habilitée à recevoir la notification au nom des
+propriétaires, le nom ou la raison sociale de l'opérateur qui sollicite le
+bénéfice de la servitude. Cette notification est accompagnée du dossier
+constitué par le demandeur de la servitude prévu à l'article R. 20-55.

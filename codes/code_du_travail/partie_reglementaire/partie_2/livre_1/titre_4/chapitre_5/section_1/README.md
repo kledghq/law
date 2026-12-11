@@ -1,0 +1,10 @@
+# Section 1 : Formation économique, sociale et syndicale
+
+[Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../../README.md) › [Livre Ier : Les syndicats professionnels](../../../README.md) › [Titre IV : Exercice du droit syndical](../../README.md) › [Chapitre V : Formation économique, sociale et syndicale des salariés appelés à exercer des fonctions syndicales](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2145-1](article_r2145_1.md)
+- [Article R2145-2](article_r2145_2.md)

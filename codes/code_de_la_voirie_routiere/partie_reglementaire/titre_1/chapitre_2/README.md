@@ -1,0 +1,9 @@
+# Chapitre II : Emprise.
+
+[Code de la voirie routière](../../../README.md) › [Partie réglementaire](../../README.md) › [TITRE Ier : Dispositions communes aux voies du domaine public routier.](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Alignement.](section_1/README.md): 3 articles

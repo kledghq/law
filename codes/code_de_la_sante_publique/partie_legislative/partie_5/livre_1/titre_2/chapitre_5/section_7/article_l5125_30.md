@@ -1,0 +1,10 @@
+## Code de la santé publique, article L5125-30
+
+_Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre V : Distribution au détail. ; Section 7 : Dispositions diverses_
+
+### Version à compter du 2018-07-31 | LEGIARTI000036408478
+
+Les sociétés coopératives de pharmaciens d'officine ne peuvent refuser leurs
+services en cas d'urgence, aux pharmaciens d'officine non associés et à tous
+les établissements publics ou privés où sont traités les malades, lorsque ces
+établissement disposent régulièrement d'une pharmacie à usage intérieur.

@@ -1,0 +1,19 @@
+## Code de la sécurité intérieure, article R522-1
+
+_Partie réglementaire ; LIVRE V : POLICES MUNICIPALES ; TITRE II : GARDES CHAMPÊTRES ; Chapitre II : Nomination, agrément et modalités d'exercice_
+
+### Version à compter du 2024-12-06 | LEGIARTI000050746554
+
+Les gardes champêtres peuvent être armés dans les conditions prévues aux
+articles R. 312-22, R. 312-24 et R. 312-25.
+
+L'autorisation de port d'une arme de catégorie B, 1° ne peut être délivrée
+qu'aux gardes champêtres ayant suivi avec succès une formation préalable à
+l'armement attestée par le Centre national de la fonction publique
+territoriale.
+
+Ces fonctionnaires territoriaux sont également astreints à suivre
+périodiquement une formation d'entraînement au maniement de l'arme.
+
+Un arrêté du ministre de l'intérieur fixe les modalités de la formation
+préalable et de la formation d'entraînement dispensées aux gardes champêtres.

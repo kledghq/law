@@ -1,0 +1,25 @@
+## Code de la consommation, article R313-12
+
+_Partie réglementaire nouvelle ; Livre III : CRÉDIT ; Titre Ier : OPÉRATIONS DE CRÉDIT ; Chapitre III : Crédit immobilier ; Section 3 : Explications fournies à l'emprunteur et évaluation de sa solvabilité ; Sous-section 1 : Service de conseil_
+
+### Version à compter du 2018-04-01 | LEGIARTI000036769151
+
+Afin de pouvoir, dans le cadre de la fourniture d'un service de conseil,
+recommander à l'emprunteur les contrats de crédit appropriés, le prêteur ou
+l'intermédiaire de crédit recueille les informations nécessaires sur
+l'emprunteur, sur sa situation personnelle et financière ainsi que sur ses
+préférences et ses objectifs.
+
+Cette recommandation est fondée sur des informations actualisées et sur des
+hypothèses raisonnables quant aux risques encourus par l'emprunteur pendant la
+durée du contrat proposé.
+
+Cette recommandation est établie au regard d'une gamme de produits comportant
+au moins trois contrats distincts de crédits tels que définis à l'article L.
+313-1.
+
+Le prêteur ou l'intermédiaire de crédit fournit à l'emprunteur, sur support
+papier ou tout autre support durable, le nombre de contrats examinés et la
+dénomination des établissements de crédit ou des sociétés de financement dont
+les contrats ont été examinés, sa recommandation et la motivation de celle-ci
+au regard des informations recueillies.

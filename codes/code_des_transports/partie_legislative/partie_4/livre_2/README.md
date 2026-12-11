@@ -1,0 +1,19 @@
+# LIVRE II : NAVIGATION INTÉRIEURE
+
+[Code des transports](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [QUATRIÈME PARTIE : NAVIGATION INTÉRIEURE ET TRANSPORT FLUVIAL](../README.md)
+
+71 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [TITRE IER : DISPOSITIONS GÉNÉRALES](titre_1/README.md): 5 articles
+- [TITRE II : TITRES DE NAVIGATION](titre_2/README.md): 5 articles
+- [TITRE III : CERTIFICATS DE CAPACITE POUR LA CONDUITE DES BATEAUX](titre_3/README.md): 3 articles
+- [TITRE IV : POLICE DE LA NAVIGATION INTÉRIEURE](titre_4/README.md): 11 articles
+- [TITRE V : DISPOSITIONS RELATIVES À LA NAVIGATION DES BATEAUX EN MER](titre_5/README.md): 1 article
+- [TITRE VI : DISPOSITIONS SPÉCIFIQUES À LA NAVIGATION DU RHIN, DE LA MOSELLE ET SUR LE LÉMAN](titre_6/README.md): 11 articles
+- [TITRE VII : SANCTIONS ADMINISTRATIVES ET SANCTIONS PÉNALES](titre_7/README.md): 34 articles
+
+## Articles
+
+- [Article L4200-1](article_l4200_1.md)

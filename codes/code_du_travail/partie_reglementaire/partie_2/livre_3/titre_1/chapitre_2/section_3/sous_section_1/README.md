@@ -1,0 +1,9 @@
+# Sous-section 1 : Attributions générales
+
+[Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../../../README.md) › [Livre III : Les institutions représentatives du personnel](../../../../README.md) › [Titre Ier : Délégué du personnel](../../../README.md) › [Chapitre II : Conditions de mise en place](../../README.md) › [Section 3 : Attributions du comité social et économique dans les entreprises d'au moins cinquante salariés](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Paragraphe unique : Attributions en matière de santé, de sécurité et de conditions de travail](paragraphe_1/README.md): 1 article

@@ -1,0 +1,14 @@
+## Code général de la fonction publique, article L822-19
+
+_PARTIE LÉGISLATIVE ; Livre VIII : PRÉVENTION ET PROTECTION EN MATIÈRE DE SANTÉ ET DE SÉCURITÉ AU TRAVAIL ; Titre II : PROTECTIONS LIÉES À LA MALADIE, À L'ACCIDENT, À L'INVALIDITÉ OU AU DÉCÈS ; Chapitre II : Congés pour raison de santé, accidents de services et maladies professionnelles ; Section 4 : Accidents de service et maladies professionnelles_
+
+### Version à compter du 2022-03-01 | LEGIARTI000044424559
+
+Est reconnu imputable au service, lorsque le fonctionnaire ou ses ayants droit
+en apportent la preuve ou lorsque l'enquête permet à l'autorité administrative
+de disposer des éléments suffisants, l'accident de trajet dont est victime le
+fonctionnaire qui se produit sur le parcours habituel entre le lieu où
+s'accomplit son service et sa résidence ou son lieu de restauration et pendant
+la durée normale pour l'effectuer, sauf si un fait personnel du fonctionnaire
+ou toute autre circonstance particulière étrangère notamment aux nécessités de
+la vie courante est de nature à détacher l'accident du service.

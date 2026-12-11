@@ -1,0 +1,26 @@
+## Code de l'environnement, article L557-60-1
+
+_Partie législative ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre V : Dispositions particulières à certains ouvrages ou installations ; Chapitre VII : Produits et équipements à risques ; Section 6 : Recherche et constatation des infractions_
+
+### Version à compter du 2026-08-20 | LEGIARTI000054724167
+
+Est puni de six mois d'emprisonnement et de 7 500 € d'amende le fait :
+
+1° Pour les opérateurs économiques, de mettre des articles pyrotechniques à
+disposition des personnes physiques ne possédant pas les connaissances
+techniques particulières ou ne répondant pas aux conditions d'âge exigées par
+la réglementation pour les acquérir, les détenir, les manipuler ou les
+utiliser, en violation de l'article L. 557-9 ;
+
+2° D'acquérir, de détenir, de manipuler ou d'utiliser des articles
+pyrotechniques sans posséder les connaissances techniques particulières
+exigées par la réglementation à cet effet, en violation de l'article L. 557-8.
+
+Les infractions définies au présent article sont punies d'un an
+d'emprisonnement et de 15 000 € d'amende lorsqu'elles sont commises au moyen
+de l'utilisation d'un réseau de communications électroniques.
+
+Les personnes physiques coupables de l'infraction prévue au 1° du présent
+article encourent également la peine complémentaire d'interdiction d'exercer
+une activité de commercialisation d'articles pyrotechniques suivant les
+modalités prévues à l'article 131-27 du code pénal.

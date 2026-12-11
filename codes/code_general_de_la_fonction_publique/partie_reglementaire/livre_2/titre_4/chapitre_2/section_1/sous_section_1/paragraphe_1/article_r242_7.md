@@ -1,0 +1,7 @@
+## Code général de la fonction publique, article R242-7
+
+_PARTIE RÉGLEMENTAIRE ; Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL ; Titre IV : INSTANCES CONSULTATIVES SUPÉRIEURES ; Chapitre II : CONSEIL COMMUN DE LA FONCTION PUBLIQUE ; Section 1 : Composition ; Sous-section 1 : Collèges des représentants des organisations syndicales représentant les agents publics et des employeurs publics ; Paragraphe 1 : Répartition des sièges et modalités de désignation des membres_
+
+### Version à compter du 2025-02-01 | LEGIARTI000050548771
+
+Les membres titulaires et suppléants des collèges sont nommés par décret.

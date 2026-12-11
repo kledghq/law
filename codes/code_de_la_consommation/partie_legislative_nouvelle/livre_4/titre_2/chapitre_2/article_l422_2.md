@@ -1,0 +1,20 @@
+## Code de la consommation, article L422-2
+
+_Partie législative nouvelle ; Livre IV : CONFORMITÉ ET SÉCURITÉ DES PRODUITS ET SERVICES ; Titre II : SÉCURITÉ ; Chapitre II : Mesures d'application_
+
+### Version à compter du 2017-02-23 | LEGIARTI000034072903
+
+Il est interdit de détenir en vue de la vente ou de la distribution à titre
+gratuit, de mettre en vente, de vendre, de distribuer à titre gratuit, les
+produits dont l'importation est prohibée par des décisions de la Commission
+européenne prises en application de l'article 18 de la directive 91/496/CEE du
+Conseil du 15 juillet 1991 fixant les principes relatifs à l'organisation des
+contrôles vétérinaires pour les animaux en provenance des pays tiers
+introduits dans la Communauté et modifiant les directives 89/662/CEE,
+90/425/CEE et 90/675/CEE ou de l'article 22 de la directive 97/78/CE du
+Conseil du 18 décembre 1997 fixant les principes relatifs à l'organisation des
+contrôles vétérinaires pour les produits en provenance des pays tiers
+introduits dans la Communauté fixant les principes relatifs à l'organisation
+des contrôles vétérinaires pour les animaux en provenance des pays tiers
+introduits dans la Communauté, ou qui ne sont pas conformes aux prescriptions
+qu'elles édictent.

@@ -1,0 +1,11 @@
+# Sous-section 1 : Dispositions générales
+
+[Code de procédure pénale](../../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../../README.md) › [5E PARTIE : PROCÉDURES D'EXÉCUTION ET D'APPLICATION DES PEINES](../../../../../README.md) › [Livre IER : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Titre IER : EXÉCUTION DES PEINES](../../../README.md) › [Chapitre 1er : Mise à exécution et prescription des peines](../../README.md) › [Section 2 : Prescription des peines](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L5111-4](article_l5111_4.md)
+- [Article L5111-5](article_l5111_5.md)
+- [Article L5111-6](article_l5111_6.md)

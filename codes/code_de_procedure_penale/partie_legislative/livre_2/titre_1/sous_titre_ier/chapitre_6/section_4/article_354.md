@@ -1,0 +1,19 @@
+## Code de procédure pénale, article 354
+
+_Partie législative ; Livre II : Des juridictions de jugement ; Titre Ier : De la cour d'assises ; Sous-titre Ier : De la cour d'assises ; Chapitre VI : Des débats ; Section 4 : De la clôture des débats et de la lecture des questions_
+
+### Version du 2023-01-01 au 2029-01-01 | LEGIARTI000044568960
+
+Le président fait retirer l'accusé de la salle d'audience. Si l'accusé est
+libre, il lui enjoint de ne pas quitter le palais de justice pendant la durée
+du délibéré, en indiquant, le cas échéant, le ou les locaux dans lesquels il
+doit demeurer, et invite le chef du service d'ordre à veiller au respect de
+cette injonction. Si la longueur prévisible du délibéré le justifie, le
+président peut désigner tout lieu hors du palais de justice comme local dans
+lequel l'accusé devra demeurer.
+
+Il invite le chef du service d'ordre à faire garder les issues de la chambre
+des délibérations, dans laquelle nul ne pourra pénétrer, pour quelque cause
+que ce soit, sans autorisation du président.
+
+Le président déclare l'audience suspendue.

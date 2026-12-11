@@ -1,0 +1,22 @@
+## Code de l'éducation, article D642-97
+
+_Partie réglementaire ; Livre VI : L'organisation des enseignements supérieurs ; Titre IV : Les formations technologiques ; Chapitre II : Les formations technologiques longues ; Section 7 : Diplôme d'expertise automobile ; Sous-section 6 : Procédure disciplinaire applicable aux candidats à l'examen_
+
+### Version à compter du 2026-10-12 | LEGIARTI000054973497
+
+En cas de fraude ou de tentative de fraude flagrante commise à l'occasion du
+diplôme d'expertise automobile, le surveillant responsable de la salle prend
+toutes mesures pour faire cesser la fraude ou la tentative de fraude, sans
+interrompre la participation à l'épreuve du ou des candidats. Il saisit les
+pièces ou matériels permettant d'établir la réalité des faits.
+
+En cas de substitution de personne ou de troubles affectant le déroulement des
+épreuves, l'expulsion de la salle des examens peut être prononcée par le chef
+de centre des épreuves du diplôme d'expertise automobile.
+
+Dans tous les cas, le surveillant responsable de la salle dresse un
+procès-verbal contresigné par le ou les autres surveillants, le chef de centre
+ou son représentant et par le ou les auteurs des faits. En cas de refus de
+contresigner, mention est portée au procès-verbal.
+
+Le recteur est saisi sans délai des procès-verbaux correspondants.

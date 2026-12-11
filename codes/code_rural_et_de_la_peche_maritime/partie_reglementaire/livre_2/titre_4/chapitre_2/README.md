@@ -1,0 +1,14 @@
+# Chapitre II : L'ordre des vétérinaires
+
+[Code rural et de la pêche maritime](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre II : Santé publique vétérinaire et protection des végétaux](../../README.md) › [Titre IV : L'exercice de la médecine et de la chirurgie des animaux](../README.md)
+
+134 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Rôle et organisation du conseil de l'ordre](section_1/README.md): 37 articles
+- [Section 2 : Code de déontologie vétérinaire.](section_2/README.md): 51 articles
+- [Section 3 : Inscription au tableau de l'ordre des vétérinaires.](section_3/README.md): 13 articles
+- [Section 4 : Chambre régionale de discipline.](section_4/README.md): 20 articles
+- [Section 5 : Chambre supérieure de discipline.](section_5/README.md): 5 articles
+- [Section 6 : Vétérinaires des armées](section_6/README.md): 8 articles

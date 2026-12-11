@@ -1,0 +1,10 @@
+# Section 2 : Apport d'un concours scientifique à une entreprise existante et participation au capital d'une entreprise existante
+
+[Code de la recherche](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE V : LA VALORISATION DES RÉSULTATS DE LA RECHERCHE ET LE TRANSFERT DE TECHNOLOGIE EN DIRECTION DU MONDE ÉCONOMIQUE ET DES ASSOCIATIONS ET FONDATIONS, RECONNUES D'UTILITÉ PUBLIQUE](../../../README.md) › [TITRE III : DISPOSITIONS RELATIVES AUX PERSONNELS ET AUX ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE](../../README.md) › [Chapitre Ier : Participation des personnels de la recherche à la création d'entreprises et aux activités des entreprises existantes](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L531-8](article_l531_8.md)
+- [Article L531-9](article_l531_9.md)

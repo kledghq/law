@@ -1,0 +1,17 @@
+## Code du travail, article D1442-25
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre IV : La résolution des litiges - Le conseil de prud'hommes ; Titre IV : Conseillers prud'hommes ; Chapitre II : Statut des conseillers prud'hommes ; Section 4 : Médailles et honorariat_
+
+### Version à compter du 2008-05-01 | LEGIARTI000018536124
+
+Les membres du conseil de prud'hommes portent, soit à l'audience, soit dans
+les cérémonies publiques, suspendue à un ruban, en sautoir, une médaille signe
+de leurs fonctions. Cette médaille est en bronze doré pour le président du
+conseil de prud'hommes et, à l'audience, pour le président du bureau de
+jugement. Elle est en bronze argenté pour les autres conseillers. D'un module
+de 65 mm, elle porte à l'avers la mention République française et une tête
+symbolisant la République, placée de profil, tournée à droite.
+
+La médaille est suspendue à un ruban d'une largeur de 75 mm au moyen d'une
+attache d'une largeur de 75 mm portant un rameau d'olivier. Ce ruban est
+divisé dans le sens vertical en deux parties égales, rouge et bleue.

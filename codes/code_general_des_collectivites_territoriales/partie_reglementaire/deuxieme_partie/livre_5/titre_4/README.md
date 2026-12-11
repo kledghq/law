@@ -1,0 +1,12 @@
+# TITRE IV : COMMUNES DES DÉPARTEMENTS DE LA MOSELLE, DU BAS-RHIN ET DU HAUT-RHIN
+
+[Code général des collectivités territoriales](../../../../README.md) › [Partie réglementaire](../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIÈRES](../README.md)
+
+6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [CHAPITRE Ier : Organisation](chapitre_1/README.md): 2 articles
+- [CHAPITRE II : Administration et services communaux](chapitre_2/README.md): 1 article
+- [CHAPITRE III : Dispositions financières](chapitre_3/README.md): 2 articles
+- [CHAPITRE IV : Intérêts propres à certaines catégories d'habitants](chapitre_4/README.md): 1 article

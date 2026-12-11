@@ -1,0 +1,13 @@
+## Code de la commande publique, article R3122-10
+
+_Partie réglementaire ; TROISIÈME PARTIE : CONCESSIONS ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre II : PROCÉDURE DE PASSATION ; Chapitre II : ENGAGEMENT DE LA PROCÉDURE DE PASSATION ; Section 2 : Communications et échanges d'informations ; Sous-section 1 : Mise à disposition des documents de la consultation_
+
+### Version à compter du 2019-04-01 | LEGIARTI000037727797
+
+Le profil d'acheteur est la plate-forme de dématérialisation permettant
+notamment aux autorités concédantes de mettre les documents de la consultation
+à disposition des opérateurs économiques par voie électronique et de
+réceptionner par voie électronique les documents transmis par les candidats et
+les soumissionnaires. Un arrêté du ministre chargé de l'économie annexé au
+présent code détermine les fonctionnalités et les exigences minimales qui
+s'imposent aux profils d'acheteur.

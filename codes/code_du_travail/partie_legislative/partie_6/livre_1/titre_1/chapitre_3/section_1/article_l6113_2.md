@@ -1,0 +1,13 @@
+## Code du travail, article L6113-2
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; LIVRE Ier : PRINCIPES GÉNÉRAUX ET ORGANISATION INSTITUTIONNELLE DE LA FORMATION PROFESSIONNELLE ; Titre Ier : Principes généraux ; Chapitre III : La certification professionnelle ; Section 1 : Principes généraux_
+
+### Version à compter du 2019-08-23 | LEGIARTI000038951914
+
+Les ministères, les commissions paritaires nationales de l'emploi de branches
+professionnelles, les organismes et les instances à l'origine de
+l'enregistrement d'une ou plusieurs certifications professionnelles
+enregistrées dans le répertoire national des certifications professionnelles
+ou d'une ou plusieurs certifications ou habilitations enregistrées dans le
+répertoire spécifique mentionné à l'article L. 6113-6 sont dénommés ministères
+et organismes certificateurs.

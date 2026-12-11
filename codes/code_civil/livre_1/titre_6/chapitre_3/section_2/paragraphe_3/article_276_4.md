@@ -1,0 +1,18 @@
+## Code civil, article 276-4
+
+_Livre Ier : Des personnes ; Titre VI : Du divorce ; Chapitre III : Des conséquences du divorce ; Section 2 : Des conséquences du divorce pour les époux ; Paragraphe 3 : Des prestations compensatoires._
+
+### Version à compter du 2005-01-01 | LEGIARTI000006423890
+
+Le débiteur d'une prestation compensatoire sous forme de rente peut, à tout
+moment, saisir le juge d'une demande de substitution d'un capital à tout ou
+partie de la rente. La substitution s'effectue selon des modalités fixées par
+décret en Conseil d'Etat.
+
+Le créancier de la prestation compensatoire peut former la même demande s'il
+établit qu'une modification de la situation du débiteur permet cette
+substitution, notamment lors de la liquidation du régime matrimonial.
+
+Les modalités d'exécution prévues aux articles 274, 275 et 275-1 sont
+applicables. Le refus du juge de substituer un capital à tout ou partie de la
+rente doit être spécialement motivé.

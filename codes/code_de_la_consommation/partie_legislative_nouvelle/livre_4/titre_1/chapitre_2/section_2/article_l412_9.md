@@ -1,0 +1,82 @@
+## Code de la consommation, article L412-9
+
+_Partie législative nouvelle ; Livre IV : CONFORMITÉ ET SÉCURITÉ DES PRODUITS ET SERVICES ; Titre Ier : CONFORMITÉ ; Chapitre II : Mesures d'application ; Section 2 : Mesures spécifiques_
+
+### Version du 2026-08-20 au 2028-01-01 | LEGIARTI000054786905
+
+I. - Sans préjudice de l'article L. 412-1, dans les établissements proposant
+des repas à consommer sur place ou dans les établissements proposant des repas
+à consommer sur place et à emporter ou à livrer ou dans les établissements
+sans salle de consommation sur place et proposant seulement des repas à
+emporter ou à livrer, l'indication du pays d'origine ou du lieu de provenance
+est obligatoire pour les plats contenant un ou plusieurs morceaux de viandes
+bovines au sens du règlement (CE) n° 1760/2000 du Parlement européen et du
+Conseil du 17 juillet 2000 établissant un système d'identification et
+d'enregistrement des bovins et concernant l'étiquetage de la viande bovine et
+des produits à base de viande bovine et abrogeant le règlement (CE) n° 820/97
+du Conseil, de viandes porcines, ovines et de volailles au sens du règlement
+(UE) n° 1337/2013 de la Commission du 13 décembre 2013 portant modalités
+d'application du règlement (UE) n° 1169/2011 du Parlement européen et du
+Conseil en ce qui concerne l'indication des viandes fraîches, réfrigérées et
+congelées des animaux des espèces porcine, ovine, caprine et des volailles, ou
+de la viande bovine hachée au sens du règlement (CE) n° 1825/2000 de la
+Commission du 25 août 2000 portant modalités d'application du règlement (CE)
+n° 1760/2000 du Parlement européen et du Conseil en ce qui concerne
+l'étiquetage de la viande bovine et des produits à base de viande bovine,
+ainsi que pour les viandes utilisées en tant qu'ingrédient dans des
+préparations de viandes et des produits à base de viande lorsque l'opérateur a
+connaissance de cette information en application d'une réglementation
+nationale ou européenne.
+
+L'indication du pays d'origine ou du lieu de provenance est aussi obligatoire
+pour les produits mentionnés à l'article L. 654-27-1 du code rural et de la
+pêche maritime.
+
+II. - Les modalités d'application de l'indication de l'origine mentionnée au I
+sont fixées par décret.
+
+Les modalités d'affichage des mentions prévues au même I et les sanctions
+applicables sont définies par décret.
+
+### Version à compter du 2028-01-01 | LEGIARTI000054715641
+
+I. - Sans préjudice de l'article L. 412-1, dans les établissements proposant
+des repas à consommer sur place ou dans les établissements proposant des repas
+à consommer sur place et à emporter ou à livrer ou dans les établissements
+sans salle de consommation sur place et proposant seulement des repas à
+emporter ou à livrer, l'indication du pays d'origine ou du lieu de provenance
+est obligatoire pour les plats contenant un ou plusieurs morceaux de viandes
+bovines au sens du règlement (CE) n° 1760/2000 du Parlement européen et du
+Conseil du 17 juillet 2000 établissant un système d'identification et
+d'enregistrement des bovins et concernant l'étiquetage de la viande bovine et
+des produits à base de viande bovine et abrogeant le règlement (CE) n° 820/97
+du Conseil, de viandes porcines, ovines et de volailles au sens du règlement
+(UE) n° 1337/2013 de la Commission du 13 décembre 2013 portant modalités
+d'application du règlement (UE) n° 1169/2011 du Parlement européen et du
+Conseil en ce qui concerne l'indication des viandes fraîches, réfrigérées et
+congelées des animaux des espèces porcine, ovine, caprine et des volailles, ou
+de la viande bovine hachée au sens du règlement (CE) n° 1825/2000 de la
+Commission du 25 août 2000 portant modalités d'application du règlement (CE)
+n° 1760/2000 du Parlement européen et du Conseil en ce qui concerne
+l'étiquetage de la viande bovine et des produits à base de viande bovine, pour
+les plats contenant, en tant qu'ingrédient, des chairs ou des œufs de poissons
+issus de l'aquaculture ou des mollusques bivalves issus de la conchyliculture
+lorsque ces ingrédients sont soumis à l'obligation d'affichage de l'origine
+conformément à l'article 35 du règlement (UE) n° 1379/2013 du Parlement
+européen et du Conseil du 11 décembre 2013 portant organisation commune des
+marchés dans le secteur des produits de la pêche et de l'aquaculture,
+modifiant les règlements (CE) n° 1184/2006 et (CE) n° 1224/2009 du Conseil et
+abrogeant le règlement (CE) n° 104/2000 du Conseil ainsi que pour les viandes
+utilisées en tant qu'ingrédient dans des préparations de viandes et des
+produits à base de viande lorsque l'opérateur a connaissance de cette
+information en application d'une réglementation nationale ou européenne.
+
+L'indication du pays d'origine ou du lieu de provenance est aussi obligatoire
+pour les produits mentionnés à l'article L. 654-27-1 du code rural et de la
+pêche maritime.
+
+II. - Les modalités d'application de l'indication de l'origine mentionnée au I
+sont fixées par décret.
+
+Les modalités d'affichage des mentions prévues au même I et les sanctions
+applicables sont définies par décret.

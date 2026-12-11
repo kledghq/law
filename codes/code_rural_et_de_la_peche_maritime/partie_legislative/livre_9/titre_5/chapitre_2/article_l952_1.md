@@ -1,0 +1,8 @@
+## Code rural et de la pêche maritime, article L952-1
+
+_Partie législative ; Livre IX : Pêche maritime et aquaculture marine ; Titre V : Dispositions applicables à l'outre-mer ; Chapitre II : Dispositions applicables à Wallis et Futuna_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032361175
+
+Les dispositions du présent livre s'appliquent à Saint-Barthélemy sous réserve
+des exceptions et adaptations prévues au présent chapitre.

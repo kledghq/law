@@ -1,0 +1,10 @@
+## Code des transports, article R5791-6
+
+_PARTIE RÉGLEMENTAIRE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE IX : TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES ; Chapitre Ier : Le navire_
+
+### Version à compter du 2016-12-30 | LEGIARTI000033744671
+
+Pour l'application dans les Terres australes et antarctiques françaises des
+articles R. 5141-14 et R. 5142-13, les mots : " code général de la propriété
+des personnes publiques " sont remplacés par les mots : " code du domaine de
+l'Etat ".

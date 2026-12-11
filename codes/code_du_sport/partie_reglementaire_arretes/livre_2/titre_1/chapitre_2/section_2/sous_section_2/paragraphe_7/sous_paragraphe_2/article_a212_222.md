@@ -1,0 +1,16 @@
+## Code du sport, article A212-222
+
+_Partie réglementaire - Arrêtés ; LIVRE II : ACTEURS DU SPORT ; TITRE Ier : FORMATION ET ENSEIGNEMENT ; Chapitre II : Enseignement du sport contre rémunération ; Section 2 : Obligation de déclaration d'activité ; Sous-section 2 : Prestation de services d'éducateur sportif par les ressortissants d'un Etat membre de l'Union européenne ou d'un autre Etat partie à l'Espace économique européen ; Paragraphe 7 : Alpinisme-Guide de haute montagne. ; Sous-paragraphe 2 : Différence substantielle._
+
+### Version à compter du 2017-12-07 | LEGIARTI000036152792
+
+Pour l'encadrement de l'alpinisme par l'activité de guide de haute montagne,
+la différence substantielle au sens de l'article R. 212-90-1 et du 3° de
+l'article R. 212-93, susceptible d'exister entre la qualification
+professionnelle du déclarant et la qualification professionnelle requise sur
+le territoire national, est appréciée en référence à la formation du diplôme
+d'Etat d'alpinisme-guide de haute montagne en tant qu'elle intègre :
+
+-les connaissances théoriques et pratiques en matière de sécurité ;
+
+-les compétences techniques de sécurité.

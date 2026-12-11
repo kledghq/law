@@ -1,0 +1,42 @@
+## Code général des collectivités territoriales, article D2223-84
+
+_Partie réglementaire ; DEUXIEME PARTIE : LA COMMUNE ; LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX ; TITRE II : SERVICES COMMUNAUX ; CHAPITRE III : Cimetières et opérations funéraires ; Section 2 : Opérations funéraires ; Sous-section 4 : Equipements funéraires ; Paragraphe 1 : Chambre funéraire, chambre mortuaire et crématorium (R) ; Sous-paragraphe 2 : Chambres funéraires (R)._
+
+### Version à compter du 2018-01-01 | LEGIARTI000034764308
+
+La partie technique comporte une salle de préparation qui dispose d'une
+surface utile au sol d'au moins 12 mètres carrés, équipée d'une table de
+préparation accessible par au moins trois côtés, dont les deux longueurs,
+lessivable et désinfectable, d'un évier ou d'un bac à commande non manuelle et
+d'un dispositif de désinfection des instruments de soins.
+
+Le revêtement au sol, les siphons d'évacuation, les piétements du mobilier et
+les plinthes sont susceptibles d'être désinfectés de façon intensive sans
+altération.
+
+Le dispositif de ventilation de la salle de préparation assure un
+renouvellement d'air d'au moins quatre volumes par heure pendant la durée de
+la préparation d'un corps ; il est muni d'une entrée haute et d'une sortie
+basse. Les systèmes de chauffage à air pulsé sont interdits. L'air rejeté à
+l'extérieur du bâtiment est préalablement traité par un filtre absorbant et
+désodorisant.
+
+L'installation électrique de la salle de préparation est étanche aux
+projections.
+
+Les murs et plafonds de la partie technique sont durs, lisses, imputrescibles
+et lessivables.
+
+L'arrivée d'eau de la salle de préparation est munie d'un disconnecteur
+évitant les risques de pollution du réseau public d'alimentation en eau
+potable. Les siphons de sol sont munis de paniers démontables et
+désinfectables.
+
+Les thanatopracteurs qui procèdent à des soins de conservation au sein des
+chambres funéraires doivent recueillir les déchets issus de ces activités et
+procéder à leur élimination conformément aux dispositions des articles R.
+1335-1 à R. 1335-14 du code de la santé publique.
+
+La salle de préparation est équipée d'un distributeur d'essuie-mains à usage
+unique. Les sèche-mains électriques et les essuie-mains en tissu y sont
+interdits.

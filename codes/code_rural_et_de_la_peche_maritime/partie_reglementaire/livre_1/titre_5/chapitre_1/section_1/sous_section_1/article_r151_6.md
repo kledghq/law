@@ -1,0 +1,14 @@
+## Code rural et de la pêche maritime, article R151-6
+
+_Partie réglementaire ; Livre Ier : Aménagement et équipement de l'espace rural ; Titre V : Equipements et travaux de mise en valeur ; Chapitre Ier : Travaux ou ouvrages ; Section 1 : Travaux exécutés par l'Etat ; Sous-section 1 : Travaux excédant les possibilités des collectivités territoriales._
+
+### Version à compter du 1992-12-12 | LEGIARTI000006587529
+
+Si la constitution d'une association syndicale ou d'une union d'associations
+syndicales ne peut intervenir après la mise en service des ouvrages, cette
+exploitation est assurée pour le compte de l'association ou de l'union dont la
+création est poursuivie, soit par l'Etat, soit par une collectivité
+territoriale ou un établissement public qui accepte.
+
+Les modalités de cette exploitation sont déterminées par décret en Conseil
+d'Etat.

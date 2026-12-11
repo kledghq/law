@@ -1,0 +1,9 @@
+# Section 3 : Le bureau
+
+[Code général des collectivités territoriales](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [QUATRIÈME PARTIE : LA RÉGION](../../../../README.md) › [LIVRE Ier : ORGANISATION DE LA RÉGION](../../../README.md) › [TITRE III : ORGANES DE LA RÉGION](../../README.md) › [CHAPITRE III : LE PRÉSIDENT, LA COMMISSION PERMANENTE ET LE BUREAU DU CONSEIL RÉGIONAL](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L4133-8](article_l4133_8.md)

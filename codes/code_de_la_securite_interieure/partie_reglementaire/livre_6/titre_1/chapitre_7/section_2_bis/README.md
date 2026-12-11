@@ -1,0 +1,9 @@
+# Section 2 bis : Activités de surveillance armée
+
+[Code de la sécurité intérieure](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ](../../../README.md) › [TITRE Ier : ACTIVITÉS PRIVÉES DE SURVEILLANCE ET DE GARDIENNAGE, DE TRANSPORT DE FONDS, DE PROTECTION PHYSIQUE DES PERSONNES ET DE PROTECTION DES NAVIRES](../../README.md) › [Chapitre VII : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R617-3-1](article_r617_3_1.md)

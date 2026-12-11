@@ -1,0 +1,18 @@
+## Code général des collectivités territoriales, article L5912-1
+
+_Partie législative ; CINQUIÈME PARTIE : LA COOPÉRATION LOCALE ; LIVRE IX : MESURES D'ADAPTATIONS PARTICULIÈRES AUX DÉPARTEMENTS ET AUX RÉGIONS D'OUTRE-MER ; TITRE UNIQUE : LE CONGRÈS DES ÉLUS DÉPARTEMENTAUX ET RÉGIONAUX ; CHAPITRE II : Fonctionnement ; Section 1 : Réunions_
+
+### Version à compter du 2022-02-23 | LEGIARTI000045214672
+
+Le congrès des élus départementaux et régionaux et des maires se réunit à la
+demande du conseil général ou du conseil régional, sur un ordre du jour
+déterminé par délibération prise à la majorité des suffrages exprimés des
+membres de l'assemblée.
+
+La convocation est adressée aux membres du congrès des élus départementaux et
+régionaux et des maires au moins dix jours francs avant celui de la réunion.
+Elle est accompagnée d'un rapport sur chacun des points inscrits à l'ordre du
+jour.
+
+Le congrès des élus départementaux et régionaux et des maires ne peut se
+réunir lorsque le conseil général ou le conseil régional tient séance.

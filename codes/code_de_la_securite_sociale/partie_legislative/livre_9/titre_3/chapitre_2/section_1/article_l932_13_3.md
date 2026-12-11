@@ -1,0 +1,15 @@
+## Code de la sécurité sociale, article L932-13-3
+
+_Partie législative ; Livre IX : Dispositions relatives à la protection sociale complémentaire et supplémentaire des salariés et non salariés et aux institutions à caractère paritaire ; Titre III : Institutions de prévoyance et opérations de ces institutions ; Chapitre 2 : Opérations des institutions de prévoyance ; Section 1 : Dispositions relatives aux opérations collectives à adhésion obligatoire_
+
+### Version à compter du 2018-04-01 | LEGIARTI000035731947
+
+La prescription est interrompue, outre les causes ordinaires d'interruption,
+par la désignation d'experts à la suite de la réalisation d'un risque.
+L'interruption de la prescription de l'action peut, en outre, résulter de
+l'envoi d'une lettre recommandée ou d'un envoi recommandé électronique, avec
+accusé de réception, adressés soit au membre adhérent par l'institution de
+prévoyance ou l'union en ce qui concerne l'action en paiement de la
+cotisation, soit à l'institution ou à l'union par le membre participant, le
+bénéficiaire ou les ayants droit en ce qui concerne le règlement de la
+prestation.

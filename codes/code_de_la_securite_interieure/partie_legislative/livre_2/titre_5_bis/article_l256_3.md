@@ -1,0 +1,16 @@
+## Code de la sécurité intérieure, article L256-3
+
+_Partie législative ; LIVRE II : ORDRE ET SÉCURITÉ PUBLICS ; TITRE V BIS : VIDÉOSURVEILLANCE DANS LES LIEUX DE PRIVATION DE LIBERTÉ_
+
+### Version à compter du 2026-08-20 | LEGIARTI000054725464
+
+Le système de vidéosurveillance permet un contrôle en temps réel de la
+personne placée en garde à vue ou en retenue douanière. Un pare-vue fixé dans
+la cellule de garde à vue ou de retenue douanière garantit l'intimité de la
+personne tout en permettant la restitution d'images opacifiées. L'emplacement
+des caméras est visible.
+
+Aucun dispositif biométrique ou de captation du son n'est couplé avec ces
+traitements de vidéosurveillance. Aucun rapprochement, interconnexion ou mise
+en relation automatisé avec d'autres traitements de données à caractère
+personnel ne peut être réalisé.

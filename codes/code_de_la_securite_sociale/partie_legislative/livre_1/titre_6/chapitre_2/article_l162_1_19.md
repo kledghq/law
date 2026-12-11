@@ -1,0 +1,14 @@
+## Code de la sécurité sociale, article L162-1-19
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins_
+
+### Version à compter du 2009-07-23 | LEGIARTI000020886835
+
+Les directeurs des organismes locaux d'assurance maladie et les services
+médicaux de ces organismes sont tenus de communiquer à l'ordre compétent les
+informations qu'ils ont recueillies dans le cadre de leur activité et qui sont
+susceptibles de constituer un manquement à la déontologie de la part d'un
+professionnel de santé inscrit à un ordre professionnel.
+
+L'ordre est tenu de faire connaître à l'organisme qui l'a saisi, dans les
+trois mois, les suites qu'il y a apportées.

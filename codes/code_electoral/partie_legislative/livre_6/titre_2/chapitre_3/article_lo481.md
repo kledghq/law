@@ -1,0 +1,17 @@
+## Code électoral, article LO481
+
+_Partie législative ; Livre VI : Dispositions particulières à Mayotte, à Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon ; Titre II : Saint-Barthélemy ; Chapitre III : Dispositions applicables à l'élection des conseillers territoriaux_
+
+### Version à compter du 2007-02-22 | LEGIARTI000006354218
+
+Nul ne peut être élu conseiller territorial s'il n'est âgé de dix-huit ans
+révolus et ne jouit de ses droits civils et politiques. Les majeurs en tutelle
+ou en curatelle ne peuvent être élus.
+
+Sont éligibles au conseil territorial tous les citoyens inscrits sur une liste
+électorale de la collectivité ou justifiant qu'ils devaient y être inscrits
+avant le jour de l'élection, qui sont domiciliés à Saint-Barthélemy, et ceux
+qui, sans y être domiciliés, y sont inscrits au rôle d'une des contributions
+directes au 1er janvier de l'année dans laquelle se fait l'élection ou
+justifient qu'ils devaient y être inscrits à ce jour ou ont hérité depuis la
+même époque d'une propriété foncière à Saint-Barthélemy.

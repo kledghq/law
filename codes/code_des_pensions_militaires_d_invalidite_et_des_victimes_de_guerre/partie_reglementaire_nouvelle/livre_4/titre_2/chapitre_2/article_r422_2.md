@@ -1,0 +1,23 @@
+## Code des pensions militaires d'invalidité et des victimes de guerre, article R422-2
+
+_Partie réglementaire (nouvelle) ; Livre IV : PUPILLES DE LA NATION ; Titre II : EFFETS DE L'ADOPTION ; Chapitre II : Tutelle des pupilles_
+
+### Version à compter du 2017-01-01 | LEGIARTI000033819594
+
+Le tuteur délégué est désigné par le conseil départemental pour les anciens
+combattants et victimes de guerre et la mémoire de la Nation. Il peut être
+choisi soit parmi les membres du conseil départemental précité, soit en dehors
+d'eux et parmi les personnes ayant la capacité requise pour exercer la tutelle
+de droit commun.
+
+Il est nommé pour la durée de la tutelle. Toutefois, une décision du conseil
+départemental précité peut, à toute époque, mettre fin à la délégation. Le
+tuteur délégué doit être remplacé sans délai s'il se produit une opposition
+d'intérêts entre lui et le pupille, et notamment si une instance judiciaire
+vient à être engagée entre eux.
+
+Lorsqu'il y a lieu de pourvoir au remplacement du tuteur délégué, la
+nomination du nouveau tuteur délégué est effectuée dans le délai de quinze
+jours à compter de la sortie de charge du précédent titulaire.
+
+Les fonctions de tuteur délégué ne peuvent donner lieu à aucune rémunération.

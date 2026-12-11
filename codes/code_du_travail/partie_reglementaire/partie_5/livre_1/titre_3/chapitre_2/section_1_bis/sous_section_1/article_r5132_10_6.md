@@ -1,0 +1,14 @@
+## Code du travail, article R5132-10-6
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre Ier : Les dispositifs en faveur de l'emploi ; Titre III : Aides à l'insertion, à l'accès et au retour à l'emploi ; Chapitre II : Insertion par l'activité économique ; Section 1 bis : Entreprises de travail temporaire d'insertion ; Sous-section 1 : Convention_
+
+### Version à compter du 2024-07-01 | LEGIARTI000049754354
+
+Après consultation de la commission spécialisée du comité départemental pour
+l'emploi mentionnée à l'article R. 5311-26, et en tenant compte de la qualité
+du projet d'insertion proposé et de l'offre existante pour assurer un
+développement équilibré des actions d'insertion, le préfet peut conclure les
+conventions prévues à l'article L. 5132-2 avec des entreprises candidates au
+conventionnement d'entreprise de travail temporaire d'insertion, quelle que
+soit leur forme juridique, contribuant à l'insertion professionnelle des
+personnes mentionnées à l'article L. 5132-1.

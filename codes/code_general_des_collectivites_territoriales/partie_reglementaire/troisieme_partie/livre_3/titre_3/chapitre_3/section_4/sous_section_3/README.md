@@ -1,0 +1,9 @@
+# Sous-section 3 : Redevances dues pour les oléoducs (R).
+
+[Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [TROISIEME PARTIE : LE DÉPARTEMENT](../../../../../README.md) › [LIVRE III : FINANCES DU DÉPARTEMENT](../../../../README.md) › [TITRE III : RECETTES](../../../README.md) › [CHAPITRE III : Contributions et taxes autres que celles prévues par le code général des impôts](../../README.md) › [Section 4 : Redevances dues pour le transport et la distribution de l'électricité, du gaz et pour les oléoducs (R)](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R3333-17](article_r3333_17.md)

@@ -1,0 +1,17 @@
+## Code du patrimoine, article L621-21
+
+_Partie législative ; LIVRE VI : MONUMENTS HISTORIQUES, SITES ET ESPACES PROTÉGÉS ; TITRE II : MONUMENTS HISTORIQUES ; Chapitre 1er : Immeubles ; Section 1 : Classement des immeubles._
+
+### Version à compter du 2005-09-09 | LEGIARTI000006845834
+
+Les immeubles classés au titre des monuments historiques, expropriés par
+application des dispositions du présent titre, peuvent être cédés de gré à gré
+à des personnes publiques ou privées. Les acquéreurs s'engagent à les utiliser
+aux fins et dans les conditions prévues au cahier des charges annexé à l'acte
+de cession. En cas de cession à une personne privée, le principe et les
+conditions de la cession sont approuvés par décret en Conseil d'Etat, l'ancien
+propriétaire ayant été mis en mesure de présenter ses observations.
+
+Les dispositions de l'article L. 621-22 sont applicables aux cessions faites à
+des personnes publiques, en vertu des dispositions du premier alinéa du
+présent article.

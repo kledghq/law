@@ -1,0 +1,21 @@
+## Code monétaire et financier, article R613-10
+
+_Partie réglementaire ; Livre VI : Les institutions en matière bancaire et financière ; Titre Ier : Les institutions communes aux établissements de crédit et aux entreprises d'investissement ; Chapitre III : Commission bancaire ; Section 6 : Dispositions relatives au traitement des établissements de crédit et des entreprises d'investissement en difficulté ; Sous-section 1 : Mesures spécifiques au redressement et à la liquidation judiciaires des établissements de crédit et des entreprises d'investissement ; Paragraphe 1 : Procédure de désignation des administrateurs provisoires et liquidateurs_
+
+### Version à compter du 2014-11-06 | LEGIARTI000029727083
+
+Lorsque l'Autorité de contrôle prudentiel et de résolution estime qu'il y a
+lieu de désigner un liquidateur en application de l'article L. 613-24, elle
+porte à la connaissance de l'établissement de crédit, de la société de
+financement, de l'établissement de monnaie électronique, de l'établissement de
+paiement ou de l'entreprise concerné, par une lettre recommandée avec demande
+d'avis de réception adressée à son représentant légal ou par tout autre moyen
+permettant de s'assurer de sa réception par ledit représentant, les motifs
+pour lesquels elle envisage de procéder à une telle désignation. Le
+représentant de l'établissement ou de l'entreprise est convoqué, selon les
+modalités prévues au 3° du I de l'article R. 612-34, pour être entendu par
+l'Autorité de contrôle prudentiel et de résolution.
+
+Lorsque l'établissement ou la société est affilié à un organe central,
+l'Autorité de contrôle prudentiel et de résolution informe ce dernier de
+l'ouverture de cette procédure.

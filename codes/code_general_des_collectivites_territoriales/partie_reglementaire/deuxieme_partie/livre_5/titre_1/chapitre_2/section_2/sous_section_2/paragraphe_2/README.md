@@ -1,0 +1,12 @@
+# Paragraphe 2 : Commission consultative de gestion de la brigade de sapeurs-pompiers de Paris auprès du préfet de police
+
+[Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIÈRES](../../../../../README.md) › [TITRE Ier : PARIS, MARSEILLE ET LYON](../../../../README.md) › [CHAPITRE II : Dispositions spécifiques à la commune de Paris](../../../README.md) › [Section 2 : Attributions](../../README.md) › [Sous-section 2 : Secours et défense contre l'incendie](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D2512-18](article_d2512_18.md)
+- [Article D2512-19](article_d2512_19.md)
+- [Article D2512-20](article_d2512_20.md)
+- [Article D2512-21](article_d2512_21.md)

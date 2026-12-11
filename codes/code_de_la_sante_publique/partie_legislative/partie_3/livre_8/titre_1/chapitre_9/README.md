@@ -1,0 +1,9 @@
+# Chapitre IX : Dispositions pénales.
+
+[Code de la santé publique](../../../../../README.md) › [Partie législative](../../../../README.md) › [Troisième partie : Lutte contre les maladies et dépendances](../../../README.md) › [Livre VIII : Mayotte, îles Wallis et Futuna et Terres australes et antarctiques françaises, Nouvelle-Calédonie et Polynésie française](../../README.md) › [Titre Ier : Mayotte](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3819-1](article_l3819_1.md)

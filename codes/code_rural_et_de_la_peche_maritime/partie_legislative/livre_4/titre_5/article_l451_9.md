@@ -1,0 +1,9 @@
+## Code rural et de la pêche maritime, article L451-9
+
+_Partie législative ; Livre IV : Baux ruraux ; Titre V : Bail emphytéotique._
+
+### Version à compter du 1982-12-01 | LEGIARTI000006584032
+
+L'emphytéote peut acquérir au profit du fonds des servitudes actives, et les
+grever, par titres, de servitudes passives, pour un temps qui n'excédera pas
+la durée du bail à charge d'avertir le propriétaire.

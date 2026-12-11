@@ -1,0 +1,10 @@
+# Section 2 : Transports scolaires
+
+[Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre II : L'administration de l'éducation.](../../../README.md) › [Titre Ier : La répartition des compétences entre l'État et les collectivités territoriales.](../../README.md) › [Chapitre III : Les compétences des départements](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 3 : Procédure de consultation](sous_section_3/README.md): 2 articles
+- [Sous-section 1 : Dispositions générales](sous_section_1/README.md): 1 article

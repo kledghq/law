@@ -1,0 +1,29 @@
+## Code du tourisme, article R411-16
+
+_Partie réglementaire ; LIVRE IV : FINANCEMENT DE L'ACCÈS AUX VACANCES ET FISCALITÉ DU TOURISME. ; TITRE Ier : ACCÈS AUX VACANCES. ; Chapitre Ier : Chèques-vacances. ; Section 2 : Agence nationale pour les chèques-vacances. ; Sous-section 3 : Tutelle_
+
+### Version à compter du 2015-08-21 | LEGIARTI000031090284
+
+I.-Les délibérations portant sur le budget et le compte financier sont
+exécutoires dans les conditions prévues par le titre III du décret n°
+2012-1246 du 7 novembre 2012 relatif à la gestion budgétaire et comptable
+publique.
+
+Les autres délibérations sont exécutoires si le ministre chargé de l'économie
+et des finances ou le ministre chargé du tourisme n'y a pas fait opposition
+dans un délai de trente jours suivant la notification qui lui en a été faite.
+
+II.-Le ministre chargé de l'économie et des finances, le ministre chargé du
+budget et le ministre chargé du tourisme peuvent fixer chaque année, après
+l'arrêté des comptes, le montant du dividende prélevé sur le résultat net
+comptable et sur les réserves en application de l'article 79 de la loi n°
+2001-1276 portant loi de finances rectificative pour 2001.
+
+L'absence de décision expresse du ministre chargé de l'économie et des
+finances, du ministre chargé du budget ou du ministre chargé du tourisme dans
+les deux mois suivant l'arrêté des comptes vaut renonciation de l'Etat à
+prélever un dividende sur le résultat de l'année.
+
+III.-Les taux de commission mentionnés au 11° de l'article R. 411-17 sont
+fixés par arrêté conjoint du ministre chargé de l'économie et des finances et
+du ministre chargé du tourisme.

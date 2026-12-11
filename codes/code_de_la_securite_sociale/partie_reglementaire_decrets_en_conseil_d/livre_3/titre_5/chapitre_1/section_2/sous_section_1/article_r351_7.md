@@ -1,0 +1,20 @@
+## Code de la sécurité sociale, article R351-7
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre III : Dispositions relatives aux assurances sociales et à diverses catégories de personnes rattachées au régime général ; Titre V : Assurance vieillesse - Assurance veuvage ; Chapitre 1er : Ouverture du droit, liquidation et calcul des pensions de retraite. ; Section 2 : Périodes d'assurance, périodes équivalentes et périodes assimilées ; Sous-section 1 : Dispositions générales._
+
+### Version à compter du 2026-01-01 | LEGIARTI000053335592
+
+L'assuré bénéficie, en application de l'article L. 351-6, d'une majoration de
+sa durée d'assurance dans le régime général de sécurité sociale égale à 2,5 %
+pour chaque trimestre accompli postérieurement à l'âge fixé au 1° de l'article
+L. 351-8 ou à l'âge de soixante-cinq ans s'il remplit les conditions prévues
+au 1° bis, 2° ou 6° de ce même article L. 351-8 :
+
+1° Au titre des périodes antérieures au 1er janvier 2004 ;
+
+2° Au titre des périodes accomplies dans ce régime et, le cas échéant, dans un
+ou plusieurs autres régimes obligatoires postérieurement au 31 décembre 2003.
+
+Sous réserve des dispositions de l'article R. 173-3-3, le nombre total de
+trimestres d'assurance obtenu en application des dispositions des alinéas
+précédents est arrondi, s'il y a lieu, au chiffre immédiatement supérieur.

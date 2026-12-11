@@ -1,0 +1,19 @@
+## Code pénitentiaire, article R132-1
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE ; Titre III : CONTRÔLE ET ÉVALUATION DES ÉTABLISSEMENTS ET SERVICES PÉNITENTIAIRES ; Chapitre II : VISITE DES ÉTABLISSEMENTS PÉNITENTIAIRES PAR LES PARLEMENTAIRES ET LES BÂTONNIERS_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045493925
+
+Le chef d'un établissement pénitentiaire ne peut s'opposer à l'entrée des
+journalistes accompagnant les parlementaires que pour des motifs impératifs
+liés à la sécurité, au bon ordre, à l'intérêt public ou à la protection des
+victimes, des personnes détenues et du personnel au sein de l'établissement.
+Il peut mettre fin, à tout moment, à leur présence pour ces motifs.
+
+Les parlementaires ne peuvent être accompagnés de plus de cinq journalistes,
+titulaires de la carte d'identité professionnelle prévue par les dispositions
+de l'article L. 7111-6 du code du travail, dont deux utilisant du matériel de
+prise de vue ou de son. Le nombre maximal de journalistes s'entend par visite,
+quel que soit le nombre de parlementaires y participant. Leur entrée est
+concomitante à celle des parlementaires qu'ils accompagnent dans leur
+parcours. Leur sortie ne peut être postérieure à celle des parlementaires.

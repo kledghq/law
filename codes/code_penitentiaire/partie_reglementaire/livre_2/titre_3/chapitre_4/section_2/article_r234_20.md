@@ -1,0 +1,15 @@
+## Code pénitentiaire, article R234-20
+
+_PARTIE RÉGLEMENTAIRE ; Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE ; Titre III : RÉGIME DISCIPLINAIRE DES PERSONNES DÉTENUES ; Chapitre IV : PROCÉDURE DISCIPLINAIRE ; Section 2 : Poursuite disciplinaire_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045493122
+
+La durée du confinement en cellule individuelle ordinaire ou du placement en
+cellule disciplinaire, prononcés à titre préventif, est limitée au strict
+nécessaire et ne peut excéder deux jours ouvrables.
+
+Le délai de computation du placement préventif commence à courir le lendemain
+du jour du placement en prévention. Il expire le deuxième jour suivant le
+placement en prévention, à vingt-quatre heures. Le délai qui expirerait un
+samedi, un dimanche ou un jour férié ou chômé est prorogé jusqu'au premier
+jour ouvrable suivant.

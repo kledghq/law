@@ -1,0 +1,9 @@
+# Section 3 : Règles applicables aux autres instruments de paiement et à l'accès aux comptes
+
+[Code monétaire et financier](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre VII : Dispositions relatives à l'outre-mer](../../../README.md) › [Titre III : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE IER RELATIF À LA MONNAIE](../../README.md) › [Chapitre II : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L732-3](article_l732_3.md)

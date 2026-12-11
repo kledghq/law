@@ -1,0 +1,12 @@
+# Chapitre II : CONDITIONS D'APPLICATION DES DISPOSITIONS DU LIVRE II RELATIF AU RÉGIME DOUANIER DES MARCHANDISES ET DES FLUX FINANCIERS
+
+[Code des douanes](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [Titre VII : DISPOSITIONS APPLICABLES EN NOUVELLE-CALÉDONIE](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Conditions d'application du titre Ier du livre II](section_1/README.md): 1 article
+- [Section 2 : Conditions d'application du titre II du livre II](section_2/README.md): 2 articles
+- [Section 3 : Conditions d'application du titre III du livre II](section_3/README.md): 2 articles
+- [Section 4 : Conditions d'application du titre IV du livre II](section_4/README.md): 3 articles

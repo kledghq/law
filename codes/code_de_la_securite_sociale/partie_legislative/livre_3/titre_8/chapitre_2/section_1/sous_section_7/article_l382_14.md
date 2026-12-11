@@ -1,0 +1,23 @@
+## Code de la sécurité sociale, article L382-14
+
+_Partie législative ; Livre III : Dispositions relatives aux assurances sociales et à diverses catégories de personnes rattachées au régime général ; Titre VIII : Dispositions relatives à diverses catégories de personnes rattachées au régime général - Dispositions d'application du livre 3 ; Chapitre 2 : Personnes rattachées au régime général pour l'ensemble des risques ; Section 1 : Artistes auteurs ; Sous-section 7 : Dispositions diverses - Dispositions d'application._
+
+### Version à compter du 2025-12-31 | LEGIARTI000053282119
+
+Le décret en Conseil d'Etat qui détermine les modalités d'application du
+présent chapitre fixe, notamment en ce qui concerne les obligations des
+personnes relevant des dispositions de la présente section, les conditions
+d'ouverture du droit aux prestations prenant en compte les spécificités des
+revenus des affiliés, les modalités de calcul des prestations en espèces des
+assurances maladie et maternité, de l'assurance décès et des pensions de
+vieillesse et d'invalidité, le délai qui suit le point de départ de
+l'incapacité de travail et à l'expiration duquel sont accordées les
+prestations en espèces de l'assurance maladie, les obligations des personnes
+mentionnées à l'article L. 382-4 en matière de déclaration de leur chiffre
+d'affaires, la représentation majoritaire des intéressés au sein de
+l'association agréée mentionnée à l'article L. 382-2, leur rôle et leurs
+rapports avec les organismes de sécurité sociale.
+
+Le même décret détermine également les adaptations à apporter le cas échéant
+aux dispositions du présent code relatives au contrôle de l'assiette, à la
+fixation et au recouvrement des cotisations.

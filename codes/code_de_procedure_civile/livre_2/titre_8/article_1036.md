@@ -1,0 +1,13 @@
+## Code de procédure civile, article 1036
+
+_Livre II : Dispositions particulières à chaque juridiction. ; Titre VIII : Dispositions particulières aux juridictions de renvoi après cassation._
+
+### Version à compter du 2017-05-11 | LEGIARTI000034747930
+
+Le greffier de la juridiction de renvoi adresse aussitôt, par lettre simple, à
+chacune des parties à l'instance de cassation, copie de la déclaration avec,
+s'il y a lieu, l'indication de l'obligation de constituer avocat.
+
+En cas de non-comparution, les parties défaillantes sont citées de la même
+manière que le sont les défendeurs devant la juridiction dont émane la
+décision cassée.

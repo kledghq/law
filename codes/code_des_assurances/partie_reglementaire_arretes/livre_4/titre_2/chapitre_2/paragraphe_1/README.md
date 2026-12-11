@@ -1,0 +1,9 @@
+# Paragraphe 1 : Dispositions relatives à la contribution prélevée sur les contrats d'assurance de biens
+
+[Code des assurances](../../../../../README.md) › [Partie réglementaire - Arrêtés](../../../../README.md) › [Livre IV : Organisations et régimes particuliers d'assurance](../../../README.md) › [Titre II : Le fonds de garantie](../../README.md) › [Chapitre II : Le fonds de garantie des victimes des actes de terrorisme et d'autres infractions.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article A422-1](article_a422_1.md)

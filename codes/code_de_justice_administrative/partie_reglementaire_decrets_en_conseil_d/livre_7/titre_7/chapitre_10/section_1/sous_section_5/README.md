@@ -1,0 +1,9 @@
+# Sous-section 5 : Jugement
+
+[Code de justice administrative](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre VII : Le jugement](../../../../README.md) › [Titre VII : Dispositions spéciales](../../../README.md) › [Chapitre X : L'action de groupe](../../README.md) › [Section 1 : Dispositions générales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R77-10-8](article_r77_10_8.md)

@@ -1,0 +1,16 @@
+## Code de la santé publique, article R6153-55
+
+_Partie réglementaire ; Sixième partie : Etablissements et services de santé ; Livre Ier : Etablissements de santé ; Titre V : Personnels médicaux et pharmaceutiques ; Chapitre III : Internes et étudiants en médecine et en pharmacie ; Section 2 : Fonctions hospitalières des étudiants en médecine._
+
+### Version à compter du 2014-06-27 | LEGIARTI000029141422
+
+Les étudiants hospitaliers en médecine mentionnés à l'article R. 6153-46 sont
+soumis au règlement intérieur de l'établissement d'affectation qui précise
+notamment leurs obligations à l'égard des malades, du personnel médical et de
+l'administration hospitalière.
+
+Ils sont tenus d'accomplir les tâches qui leur sont confiées durant leur stage
+et d'exécuter les obligations qui en découlent.
+
+Les obligations de présence de ces étudiants sont portées à la connaissance
+des intéressés par le responsable de l'entité où se déroule le stage.

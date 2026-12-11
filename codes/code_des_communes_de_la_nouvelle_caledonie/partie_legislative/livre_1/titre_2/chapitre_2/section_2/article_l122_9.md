@@ -1,0 +1,21 @@
+## Code des communes de la Nouvelle-Calédonie, article L122-9
+
+_Partie législative ; LIVRE Ier : ORGANISATION COMMUNALE ; TITRE II : ORGANES DE LA COMMUNE ; Chapitre II : Maires et adjoints ; Section 2 : Désignation et statut des maires et adjoints_
+
+### Version à compter du 2009-05-16 | LEGIARTI000020634440
+
+Les maires et les adjoints sont nommés pour la même durée que le conseil
+municipal.
+
+Quand il y a lieu, pour quelque cause que ce soit, à une nouvelle élection du
+maire, il est procédé à une nouvelle élection des adjoints.
+
+Lorsque le maire a retiré les délégations qu'il avait données à un adjoint, le
+conseil municipal se prononce sur le maintien de celui-ci dans ses fonctions.
+
+Après une élection partielle, le conseil municipal peut décider qu'il sera
+procédé à une nouvelle élection des adjoints.
+
+Quand il y a lieu, en cas de vacance, de désigner un nouvel adjoint, le
+conseil municipal peut décider qu'il occupera, dans l'ordre du tableau, le
+même rang que l'élu qui occupait précédemment le poste devenu vacant.

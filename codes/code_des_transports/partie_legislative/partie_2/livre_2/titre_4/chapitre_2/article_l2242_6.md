@@ -1,0 +1,27 @@
+## Code des transports, article L2242-6
+
+_PARTIE LÉGISLATIVE ; DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDÉ ; LIVRE II : INTEROPÉRABILITÉ, SÉCURITÉ, SÛRETÉ DES TRANSPORTS FERROVIAIRES OU GUIDÉS ; TITRE IV : POLICE DU TRANSPORT FERROVIAIRE OU GUIDÉ ; Chapitre II : Sanctions pénales_
+
+### Version du 2016-03-23 au 2029-01-01 | LEGIARTI000032285967
+
+Est puni de six mois d'emprisonnement et de 7 500 € d'amende le fait de
+voyager, de manière habituelle, dans tout moyen de transport public de
+personnes payant sans être muni d'un titre de transport valable.
+
+L'habitude est caractérisée dès lors que la personne concernée a fait l'objet,
+sur une période inférieure ou égale à douze mois, de plus de cinq
+contraventions pour avoir voyagé sans titre de transport ou munie d'un titre
+de transport non valable ou non complété, qui n'ont pas donné lieu à une
+transaction en application de l'article 529-3 du code de procédure pénale.
+
+### Version à compter du 2029-01-01 | LEGIARTI000052851227
+
+Est puni de six mois d'emprisonnement et de 7 500 € d'amende le fait de
+voyager, de manière habituelle, dans tout moyen de transport public de
+personnes payant sans être muni d'un titre de transport valable.
+
+L'habitude est caractérisée dès lors que la personne concernée a fait l'objet,
+sur une période inférieure ou égale à douze mois, de plus de cinq
+contraventions pour avoir voyagé sans titre de transport ou munie d'un titre
+de transport non valable ou non complété, qui n'ont pas donné lieu à une
+transaction en application de l'article L. 3222-7 du code de procédure pénale.

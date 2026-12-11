@@ -1,0 +1,31 @@
+## Code de la santé publique, article R1333-26
+
+_Partie réglementaire ; Première partie : Protection générale de la santé ; Livre III : Protection de la santé et environnement ; Titre III : Prévention des risques sanitaires liés à l'environnement et au travail ; Chapitre III : Rayonnements ionisants ; Section 1 : Mesures générales de protection de la population contre les rayonnements ionisants. ; Sous-section 4 : Surveillance des expositions de la population et information du public_
+
+### Version à compter du 2025-01-01 | LEGIARTI000050932464
+
+Les laboratoires de mesurages de la radioactivité dans l'environnement,
+mentionnés à l'article R. 1333-25, sont agréés par l'Autorité de sûreté
+nucléaire et de radioprotection. La demande d'agrément ou de renouvellement
+d'agrément est adressée à l'Autorité de sûreté nucléaire et de radioprotection
+accompagnée d'un dossier comprenant :
+
+1° Des informations sur le laboratoire, son organisation, sa qualité, son
+activité, la qualification de ses personnels et sur ses performances
+techniques ;
+
+2° La liste et les résultats des essais de comparaison inter-laboratoires
+auxquels le laboratoire a participé en vue de l'agrément qu’il sollicite.
+
+L'Autorité de sûreté nucléaire et de radioprotection, au regard de ce dossier,
+notamment des résultats du laboratoire aux essais de comparaison
+inter-laboratoires, se prononce dans un délai de huit mois. l'absence de
+réponse dans ce délai vaut rejet de la demande. La décision est publiée au
+Bulletin officiel de l'Autorité de sûreté nucléaire et de radioprotection.
+
+Une décision de l'Autorité de sûreté nucléaire et de radioprotection,
+homologuée par le ministre chargé de la radioprotection, définit la liste
+détaillée des informations à joindre à la demande d'agrément et de
+renouvellement d'agrément, les critères de qualification que satisfont les
+laboratoires agréés ainsi que les modalités de délivrance, de renouvellement,
+de contrôle, de suspension ou de retrait de cet agrément.

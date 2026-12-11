@@ -1,0 +1,24 @@
+## Code de la sécurité sociale, article R752-18-4
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre VII : Régimes divers - Dispositions diverses ; Titre V : Départements d'outre-mer ; Chapitre 2 : Organisation administrative et financière - Contentieux ; Section 4 : Contentieux ; Sous-section 2 : Contentieux du contrôle technique._
+
+### Version à compter du 2014-01-01 | LEGIARTI000028429417
+
+Les actions intentées en application des articles L. 145-1 et suivants à
+l'occasion de soins dispensés aux bénéficiaires du présent titre sont soumises
+en première instance à la section des assurances sociales de la chambre
+disciplinaire de première instance du conseil interrégional de l'ordre des
+médecins de La Réunion-Mayotte, en ce qui concerne La Réunion et Mayotte.
+
+La section des assurances sociales de la chambre disciplinaire de première
+instance compétente à l'égard des médecins exerçant à La Réunion et à Mayotte
+est présidée par le président du tribunal administratif de Saint-Denis de La
+Réunion ou un magistrat délégué par lui.
+
+La section comprend également, d'une part, deux assesseurs proposés par le
+conseil interrégional et choisis en son sein et, d'autre part, deux assesseurs
+proposés par le médecin-conseil national du régime général de sécurité
+sociale, parmi les médecins-conseils titulaires chargés du contrôle médical,
+en dehors du ressort de la section des assurances sociales de la chambre
+disciplinaire de première instance concernée. Les assesseurs sont nommés par
+le président du tribunal administratif de La Réunion.

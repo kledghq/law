@@ -1,0 +1,15 @@
+## Code rural et de la pêche maritime, article D717-47
+
+_Partie réglementaire ; Livre VII : Dispositions sociales ; Titre Ier : Réglementation du travail salarié ; Chapitre VII : Services de santé au travail ; Section 2 : Services de santé au travail ; Sous-section 3 : Organisation et fonctionnement ; Sous-section 5 : Contrôle des services de santé au travail. ; Sous-Paragraphe 2 : Documents communiqués et rendus publics_
+
+### Version à compter du 2023-01-01 | LEGIARTI000046880720
+
+Les documents mentionnés au 4° de l'article L. 4622-16-1 du code du travail
+sont les suivants :
+
+1° Les résultats de la dernière certification ;
+
+2° Le plan d'activité en milieu de travail ;
+
+3° L'offre de service à destination des travailleurs non-salariés agricoles
+visés à l'article D. 717-2.

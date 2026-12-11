@@ -1,0 +1,17 @@
+## Code de la consommation, article L315-1
+
+_Partie législative nouvelle ; Livre III : CRÉDIT ; Titre Ier : OPÉRATIONS DE CRÉDIT ; Chapitre V : Prêt viager hypothécaire ; Section 1 : Définition et champ d'application_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032225775
+
+Le prêt viager hypothécaire est un contrat par lequel un établissement de
+crédit ou un établissement financier consent à une personne physique un prêt
+sous forme d'un capital ou de versements périodiques, garanti par une
+hypothèque constituée sur un bien immobilier de l'emprunteur à usage exclusif
+d'habitation et dont le remboursement-principal et intérêts capitalisés
+annuellement ne peut être exigé qu'au décès de l'emprunteur ou lors de
+l'aliénation ou du démembrement de la propriété de l'immeuble hypothéqué s'ils
+surviennent avant le décès.
+
+Ce contrat peut également prévoir le même dispositif avec un remboursement
+périodique des seuls intérêts.

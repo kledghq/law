@@ -1,0 +1,23 @@
+## Code de la santé publique, article L1415-8
+
+_Partie législative ; Première partie : Protection générale de la santé ; Livre IV : Administration générale de la santé ; Titre Ier : Institutions ; Chapitre V-1 : Lutte contre le cancer. ; Section 2 : Parcours de soins global après le traitement d'un cancer_
+
+### Version à compter du 2025-02-07 | LEGIARTI000051140843
+
+L'agence régionale de santé, en lien avec les acteurs concernés, met en place
+et finance un parcours soumis à prescription médicale visant à accompagner les
+personnes recevant ou ayant reçu un traitement pour un cancer et bénéficiant
+du dispositif prévu au 3° de l'article L. 160-14 du code de la sécurité
+sociale.
+
+Ce parcours comprend un bilan d'activité physique ainsi qu'un bilan et des
+consultations de suivi nutritionnels et psychologiques. Le contenu du
+parcours, qui peut le cas échéant ne comprendre qu'une partie de ces actions,
+est individualisé pour chaque personne en fonction des besoins de celle-ci
+identifiés par le médecin prescripteur.
+
+Des dispositifs spécifiques sont proposés pour les cancers du sein et les
+cancers pédiatriques, selon des modalités définies par décret.
+
+Les modalités d'application du présent article sont déterminées par décret en
+Conseil d'Etat.

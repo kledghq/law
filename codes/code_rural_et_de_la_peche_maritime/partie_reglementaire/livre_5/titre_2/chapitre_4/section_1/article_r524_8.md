@@ -1,0 +1,13 @@
+## Code rural et de la pêche maritime, article R524-8
+
+_Partie réglementaire ; Livre V : Organismes professionnels agricoles ; Titre II : Sociétés coopératives agricoles ; Chapitre IV : Administration ; Section 1 : Conseil d'administration._
+
+### Version à compter du 2008-04-21 | LEGIARTI000018680830
+
+Le conseil d'administration peut conférer des délégations de pouvoir à un ou
+plusieurs de ses membres. Il peut, en outre, pour un ou plusieurs objets
+déterminés, conférer des mandats spéciaux à des associés coopérateurs non
+administrateurs ou à des tiers. Le conseil d'administration peut transférer le
+siège social de la coopérative à l'intérieur de sa circonscription
+territoriale ou le siège social de l'union en tout autre lieu du territoire
+national .

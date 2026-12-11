@@ -1,0 +1,14 @@
+# 8E PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER
+
+[Code de procédure pénale](../../README.md) › [Partie législative (nouvelle)](../README.md)
+
+272 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Livre IER : DISPOSITIONS PARTICULIÈRES AUX COLLECTIVITÉS RÉGIES PAR L'ARTICLE 73 DE LA CONSTITUTION](livre_1/README.md): 37 articles
+- [Livre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHÉLEMY, À SAINT-MARTIN ET À SAINT-PIERRE-ET-MIQUELON](livre_2/README.md): 39 articles
+- [Livre III : DISPOSITIONS APPLICABLES EN NOUVELLE-CALÉDONIE](livre_3/README.md): 64 articles
+- [Livre V : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA](livre_5/README.md): 65 articles
+- [Livre IV : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](livre_4/README.md): 62 articles
+- [Livre VI : DISPOSITIONS PARTICULIÈRES AUX TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](livre_6/README.md): 5 articles

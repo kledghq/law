@@ -1,0 +1,9 @@
+# Section 3 : Organismes collégiaux
+
+[Code de la défense](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [PARTIE 1 : PRINCIPES GÉNÉRAUX DE LA DÉFENSE](../../../../README.md) › [LIVRE Ier : LA DIRECTION DE LA DÉFENSE](../../../README.md) › [TITRE III : LE PREMIER MINISTRE](../../README.md) › [Chapitre II : Organismes relevant du Premier ministre](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 5 : Commission interministérielle pour l'étude des exportations de matériels de guerre](sous_section_5/README.md): 1 article

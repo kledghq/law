@@ -1,0 +1,16 @@
+# Partie réglementaire
+
+[Code du travail](../README.md)
+
+7153 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sixième partie : La formation professionnelle tout au long de la vie](partie_6/README.md): 919 articles
+- [Première partie : Les relations individuelles de travail](partie_1/README.md): 803 articles
+- [Quatrième partie : Santé et sécurité au travail](partie_4/README.md): 2300 articles
+- [Deuxième partie : Les relations collectives de travail](partie_2/README.md): 701 articles
+- [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](partie_3/README.md): 632 articles
+- [Cinquième partie : L'emploi](partie_5/README.md): 1122 articles
+- [Septième partie : Dispositions particulières à certaines professions et activités](partie_7/README.md): 457 articles
+- [Huitième partie : Contrôle de l'application de la législation du travail](partie_8/README.md): 219 articles

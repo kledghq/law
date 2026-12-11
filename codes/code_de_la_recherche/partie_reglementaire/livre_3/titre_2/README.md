@@ -1,0 +1,17 @@
+# Titre II : LES ÉTABLISSEMENTS PUBLICS À CARACTÈRE ADMINISTRATIF
+
+[Code de la recherche](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre III : LES ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE](../README.md)
+
+178 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : DISPOSITIONS COMMUNES AUX ÉTABLISSEMENTS PUBLICS À CARACTÈRE SCIENTIFIQUE ET TECHNOLOGIQUE](chapitre_1/README.md): 15 articles
+- [Chapitre IX : L'AGENCE NATIONALE DE LA RECHERCHE (ANR)](chapitre_9/README.md): 24 articles
+- [Chapitre II : CENTRE NATIONAL DE LA RECHERCHE SCIENTIFIQUE (CNRS)](chapitre_2/README.md): 33 articles
+- [Chapitre III : INSTITUT NATIONAL DE RECHERCHE POUR L'AGRICULTURE, L'ALIMENTATION ET L'ENVIRONNEMENT (INRAE)](chapitre_3/README.md): 1 article
+- [Chapitre IV : INSTITUT NATIONAL DE LA SANTÉ ET DE LA RECHERCHE MÉDICALE (INSERM)](chapitre_4/README.md): 23 articles
+- [Chapitre V : INSTITUT DE RECHERCHE POUR LE DÉVELOPPEMENT (IRD)](chapitre_5/README.md): 26 articles
+- [Chapitre VI : ÉTABLISSEMENTS DE RECHERCHE EN SCIENCES EXACTES ET TECHNOLOGIE](chapitre_6/README.md): 18 articles
+- [Chapitre VII : ÉTABLISSEMENTS DE RECHERCHE EN SCIENCES HUMAINES ET SOCIALES](chapitre_7/README.md): 18 articles
+- [Chapitre VIII : AUTRES ÉTABLISSEMENTS À CARACTÈRE ADMINISTRATIF](chapitre_8/README.md): 20 articles

@@ -1,0 +1,9 @@
+# Livre 2 : Action sanitaire et médico-sociale en faveur de la famille, de l'enfance et de la jeunesse
+
+[Code de la santé publique](../../README.md) › [Partie réglementaire ancienne](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre 1 : Protection maternelle et infantile](titre_1/README.md): 1 article

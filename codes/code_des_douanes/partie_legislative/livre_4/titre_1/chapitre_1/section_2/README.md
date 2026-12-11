@@ -1,0 +1,10 @@
+# Section 2 : Port et usage des armes
+
+[Code des douanes](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES](../../README.md) › [Chapitre Ier : OBLIGATIONS FAITES AUX AGENTS DE L'ADMINISTRATION DES DOUANES](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L411-11](article_l411_11.md)
+- [Article L411-12](article_l411_12.md)

@@ -1,0 +1,12 @@
+## Code du sport, article D212-95
+
+_Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE Ier : FORMATION ET ENSEIGNEMENT ; Chapitre II : Enseignement du sport contre rémunération ; Section 3 : Police des activités d'enseignement_
+
+### Version à compter du 2025-06-12 | LEGIARTI000051711450
+
+Les conseils départementaux de la jeunesse, des sports et de la vie
+associative institués par l'article 28 du décret n° 2006-665 du 7 juin 2006
+relatif à la réduction du nombre et à la simplification de la composition de
+diverses commissions administratives exercent les fonctions de la commission
+mentionnée au troisième alinéa de l'article L. 212-13 et au cinquième alinéa
+de l'article L. 322-3.

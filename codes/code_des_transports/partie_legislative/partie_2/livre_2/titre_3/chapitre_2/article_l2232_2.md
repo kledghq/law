@@ -1,0 +1,15 @@
+## Code des transports, article L2232-2
+
+_PARTIE LÉGISLATIVE ; DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDÉ ; LIVRE II : INTEROPÉRABILITÉ, SÉCURITÉ, SÛRETÉ DES TRANSPORTS FERROVIAIRES OU GUIDÉS ; TITRE III : PROTECTION DU DOMAINE PUBLIC FERROVIAIRE ; Chapitre II : Contraventions de grande voirie_
+
+### Version à compter du 2021-04-16 | LEGIARTI000043374841
+
+Les personnes qui contreviennent aux dispositions du chapitre Ier sont
+condamnées à supprimer, dans le délai déterminé par le juge administratif, les
+constructions, terrassements, excavations, fondations ou dépôts, de quelque
+matière que ce soit, ainsi que les installations de système de rétention
+d'eau, faits contrairement à ces dispositions.
+
+La suppression a lieu d'office, et le montant de la dépense est recouvré
+contre eux par voie de contrainte, comme en matière de contributions
+publiques, s'ils ne se conforment pas à ce jugement.

@@ -1,0 +1,10 @@
+# Titre IV : EXÉCUTION DE MESURES ADMINISTRATIVES DE SURVEILLANCE
+
+[Code pénitentiaire](../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../README.md) › [Livre VI : INTERVENTION DE L'ADMINISTRATION PÉNITENTIAIRE AUPRÈS DE PERSONNES NON DÉTENUES](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : MESURES INDIVIDUELLES DE CONTRÔLE ADMINISTRATIF DE SURVEILLANCE](chapitre_1/README.md): 4 articles
+- [Chapitre II : MESURES DE SURVEILLANCE DES PERSONNES DE NATIONALITÉ ÉTRANGÈRE ASSIGNÉES À RÉSIDENCE](chapitre_2/README.md): 4 articles

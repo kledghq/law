@@ -1,0 +1,25 @@
+## Code de l'action sociale et des familles, article R315-14
+
+_Partie réglementaire ; Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services ; Titre Ier : Etablissements et services soumis à autorisation ; Chapitre V : Dispositions propres aux établissements et services sociaux et médico-sociaux relevant de personnes morales de droit public ; Section 2 : Statut des établissements publics sociaux et médico-sociaux dotés de la personnalité juridique ; Sous-section 1 : Composition et fonctionnement des conseils d'administration._
+
+### Version à compter du 2022-07-04 | LEGIARTI000046022821
+
+Les personnalités qualifiées mentionnées au 6° de l'article R. 315-6 et au 6°
+de l'article R. 315-8 sont désignées :
+
+1° Pour les établissements mentionnés à l'article R. 315-6, par l'organe
+exécutif de la collectivité territoriale de rattachement ;
+
+2° Pour les établissements mentionnés à l'article R. 315-8, par le président
+de l'organe délibérant de l'établissement public de coopération intercommunale
+pour un établissement intercommunal créé par cet établissement public de
+coopération intercommunale et selon les modalités fixées au I de l'article R.
+315-9 pour les autres établissements.
+
+Pour les établissements réalisant des soins éligibles à une prise en charge,
+l'une au moins de ces personnalités qualifiées est choisie au sein des
+associations ayant une activité reconnue dans le domaine de la qualité des
+soins membres des collèges définis aux articles R. 223-4 et R. 223-5 du code
+de la sécurité sociale, présentes dans le ressort territorial de
+l'établissement. Ces personnalités sont désignées sur une liste rassemblant
+les propositions desdites associations.

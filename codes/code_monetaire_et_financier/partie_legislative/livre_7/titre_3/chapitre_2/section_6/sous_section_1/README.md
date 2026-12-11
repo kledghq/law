@@ -1,0 +1,9 @@
+# Sous-section 1 : Infractions relatives à la monnaie
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre VII : Dispositions relatives à l'outre-mer](../../../../README.md) › [Titre III : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE IER RELATIF À LA MONNAIE](../../../README.md) › [Chapitre II : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE](../../README.md) › [Section 6 : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L732-6](article_l732_6.md)

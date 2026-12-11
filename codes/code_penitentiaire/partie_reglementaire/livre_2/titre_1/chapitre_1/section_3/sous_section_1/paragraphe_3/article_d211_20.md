@@ -1,0 +1,27 @@
+## Code pénitentiaire, article D211-20
+
+_PARTIE RÉGLEMENTAIRE ; Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE ; Titre Ier : PRISE EN CHARGE DES PERSONNES DÉTENUES ; Chapitre Ier : AFFECTATION EN DÉTENTION ; Section 3 : Dispositions applicables aux personnes condamnées ; Sous-section 1 : Orientation ; Paragraphe 3 : Décision d'affectation_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045493813
+
+Le directeur interrégional des services pénitentiaires peut déléguer sa
+compétence aux directeurs des établissements pénitentiaires comprenant un
+quartier maison d'arrêt et un quartier centre de détention, pour l'affectation
+des personnes condamnées qui y sont détenues et auxquelles il reste à
+exécuter, au moment où leur condamnation ou la dernière de leurs condamnations
+est devenue définitive, une détention d'une durée inférieure à deux ans.
+
+Le directeur interrégional des services pénitentiaires peut également déléguer
+sa compétence aux directeurs des établissements pénitentiaires comprenant un
+quartier maison d'arrêt et une structure d'accompagnement vers la sortie, pour
+l'affectation des personnes condamnées qui y sont détenues et auxquelles il
+reste à exécuter, au moment où leur condamnation ou la dernière de leurs
+condamnations est devenue définitive, une détention dont la durée totale
+n'excède pas deux ans.
+
+Le directeur interrégional des services pénitentiaires peut déléguer sa
+compétence au directeur de l'établissement comportant un quartier des mineurs
+ou au directeur de l'établissement pénitentiaire spécialisé pour mineurs pour
+décider du maintien dans leur affectation des personnes condamnées atteignant
+l'âge de la majorité en détention dans les conditions prévues par les
+dispositions de l'article R. 124-10 du code de la justice pénale des mineurs.

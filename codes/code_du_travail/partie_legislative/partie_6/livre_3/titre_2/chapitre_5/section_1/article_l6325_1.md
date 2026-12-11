@@ -1,0 +1,25 @@
+## Code du travail, article L6325-1
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre II : Dispositifs de formation professionnelle continue ; Chapitre V : Contrats de professionnalisation ; Section 1 : Objet et conditions d'ouverture._
+
+### Version à compter du 2026-06-06 | LEGIARTI000054201191
+
+Le contrat de professionnalisation a pour objet de permettre d'acquérir une
+des qualifications prévues à l'article L. 6314-1 ou un ou plusieurs blocs de
+compétences de certification professionnelle mentionnés au dernier alinéa de
+l'article L. 6113-1, selon des modalités définies par décret, et de favoriser
+l'insertion ou la réinsertion professionnelle.
+
+Ce contrat est ouvert :
+
+1° Aux personnes âgées de seize à vingt-cinq ans révolus afin de compléter
+leur formation initiale ;
+
+2° Aux demandeurs d'emploi âgés de vingt-six ans et plus ;
+
+3° Aux bénéficiaires du revenu de solidarité active, de l'allocation de
+solidarité spécifique ou de l'allocation aux adultes handicapés ou aux
+personnes ayant bénéficié d'un contrat conclu en application de l'article L.
+5134-19-1 ;
+
+4° Abrogé.

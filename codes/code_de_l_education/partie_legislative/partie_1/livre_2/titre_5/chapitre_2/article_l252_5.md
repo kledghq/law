@@ -1,0 +1,9 @@
+## Code de l'éducation, article L252-5
+
+_Partie législative ; Première partie : Dispositions générales et communes ; Livre II : L'administration de l'éducation ; Titre V : Dispositions relatives à Saint-Pierre-et-Miquelon. ; Chapitre II : Saint-Barthélemy_
+
+### Version à compter du 2022-01-01 | LEGIARTI000043479908
+
+Pour l'application à Saint-Barthélemy de l'article L. 237-1, après les mots :
+“ code du travail ”, sont ajoutés les mots : “ sous réserve des dispositions
+de l'article L. 6523-6-1 du même code ”.

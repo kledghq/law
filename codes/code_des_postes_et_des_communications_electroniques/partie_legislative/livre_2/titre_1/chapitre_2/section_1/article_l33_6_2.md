@@ -1,0 +1,16 @@
+## Code des postes et des communications électroniques, article L33-6-2
+
+_Partie législative ; LIVRE II : Les communications électroniques ; TITRE Ier : Dispositions générales ; Chapitre II : Régime juridique. ; Section 1 : Réseaux et services._
+
+### Version à compter du 2026-05-28 | LEGIARTI000054134508
+
+Par dérogation à l'article L. 33-6-1, lorsque des infrastructures et des
+réseaux de communications électroniques en fibre optique jusqu'à l'abonné sont
+établis et exploités sur leur territoire par des collectivités territoriales
+et leurs groupements en application de l'article L. 1425-1 du code général des
+collectivités territoriales, les branchements et infrastructures y afférentes
+des équipements propres nécessaires à l'adduction de la construction, du
+terrain aménagé ou du lotissement sur les équipements publics de
+communications électroniques existants au droit du terrain, au sens de
+l'article L. 332-15 du code de l'urbanisme, appartiennent à ces collectivités
+territoriales et leurs groupements.

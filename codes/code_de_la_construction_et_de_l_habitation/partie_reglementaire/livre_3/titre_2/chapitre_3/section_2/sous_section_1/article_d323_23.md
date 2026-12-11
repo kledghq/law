@@ -1,0 +1,17 @@
+## Code de la construction et de l'habitation, article D323-23
+
+_Partie réglementaire ; Livre III : Aides diverses à la construction d'habitations et à l'amélioration de l'habitat - Aide personnalisée au logement. ; Titre II : Amélioration de l'habitat. ; Chapitre III : Subventions de l'Etat. ; Section 2 : Dispositions relatives aux départements d'outre-mer. ; Sous-section unique : Subventions à l'amélioration des logements sociaux locatifs dans les départements d'outre-mer_
+
+### Version à compter du 2024-01-10 | LEGIARTI000048886832
+
+Lorsqu'un établissement public de coopération intercommunale ou une
+collectivité a conclu avec l'Etat une convention de délégation de compétence
+en application des articles L. 301-5-1 ou L. 301-5-2, son représentant est
+substitué au représentant de l'Etat dans ladite collectivité pour prendre
+toutes les décisions relatives aux aides prévues par la présente section
+concernant les logements et les immeubles situés dans le périmètre de la
+convention de délégation. Cette convention prévoit si l'instruction des
+demandes de subvention est assurée par les services de l'Etat chargés du
+logement dans la collectivité en application de l'article 112 de la loi n°
+2004-809 du 13 août 2004 relative aux libertés et responsabilités locales ou
+par le délégataire.

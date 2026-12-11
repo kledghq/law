@@ -1,0 +1,10 @@
+# Paragraphe 3 : Activités saisonnières
+
+[Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../../../../README.md) › [Livre Ier : Durée du travail, repos et congés](../../../../../README.md) › [Titre III : Repos et jours fériés](../../../../README.md) › [Chapitre II : Repos hebdomadaire](../../../README.md) › [Section 1 : Dérogations](../../README.md) › [Sous-section 1 : Suspension et report du repos hebdomadaire](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R3132-3](article_r3132_3.md)
+- [Article R3132-4](article_r3132_4.md)

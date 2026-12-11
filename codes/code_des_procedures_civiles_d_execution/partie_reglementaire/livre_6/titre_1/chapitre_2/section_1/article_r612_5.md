@@ -1,0 +1,28 @@
+## Code des procédures civiles d'exécution, article R612-5
+
+_Partie réglementaire ; LIVRE VI : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE Ier : DISPOSITIONS SPÉCIFIQUES À LA GUADELOUPE, À LA GUYANE, À LA MARTINIQUE, À LA RÉUNION ET À MAYOTTE ; Chapitre II : Dispositions spécifiques à une ou plusieurs collectivités ; Section unique Dispositions relatives à Mayotte_
+
+### Version à compter du 2022-01-01 | LEGIARTI000044929783
+
+Pour l'application des dispositions des livres III et V, en tant qu'il se
+rapporte aux mesures conservatoires immobilières :
+
+1° Les références faites au décret n° 55-22 du 4 janvier 1955 portant réforme
+à la publicité foncière et au décret n° 55-1350 du 14 octobre 1955 pris pour
+l'application de ce décret s'entendent de la référence faite aux dispositions
+du titre IV du livre V du code civil et au décret n° 2008-1086 du 23 octobre
+2008 relatif à l'immatriculation et à l'inscription des droits en matière
+immobilière à Mayotte ;
+
+2° Les références faites au service de la publicité foncière et au fichier
+immobilier s'entendent respectivement des références faites au service de la
+conservation de la propriété immobilière et au conservateur de la propriété
+immobilière ;
+
+3° La référence faite au registre prévu à l'article 2246 du code civil
+s'entend de la référence faite au registre des dépôts des actes et documents à
+produire ;
+
+4° La référence aux journaux d'annonces légales diffusés dans l'arrondissement
+s'entend de la référence faite aux journaux d'annonces légales diffusés dans
+le Département de Mayotte.

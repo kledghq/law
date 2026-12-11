@@ -1,0 +1,15 @@
+## Code du tourisme, article D321-1
+
+_Partie réglementaire ; LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS. ; TITRE II : HÉBERGEMENTS AUTRES QUE HÔTELS ET TERRAINS DE CAMPING. ; Chapitre Ier : Résidences de tourisme. ; Section 1 : Dispositions générales._
+
+### Version à compter du 2010-07-09 | LEGIARTI000022450804
+
+La résidence de tourisme est un établissement commercial d'hébergement classé,
+faisant l'objet d'une exploitation permanente ou saisonnière. Elle est
+constituée d'un ou plusieurs bâtiments d'habitation individuels ou collectifs
+regroupant, en un ensemble homogène, des locaux d'habitation meublés et des
+locaux à usage collectif. Les locaux d'habitation meublés sont proposés à une
+clientèle touristique qui n'y élit pas domicile, pour une occupation à la
+journée, à la semaine ou au mois. Elle est dotée d'un minimum d'équipements et
+de services communs. Elle est gérée dans tous les cas par une seule personne
+physique ou morale.

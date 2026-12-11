@@ -1,0 +1,20 @@
+## Code de la défense, article D3122-2
+
+_Partie réglementaire ; PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE ; LIVRE Ier : L'ADMINISTRATION CENTRALE ; TITRE II : ORGANISMES ET AUTORITÉS MILITAIRES ; Chapitre II : La direction générale de la gendarmerie nationale ; Section 1 : Attributions du directeur général de la gendarmerie nationale_
+
+### Version à compter du 2017-05-06 | LEGIARTI000034594722
+
+Outre les attributions qu'il tient du code de procédure pénale, le directeur
+général de la gendarmerie nationale est responsable :
+
+1° De la préparation et de la mise en œuvre des moyens pour l'exécution des
+missions confiées à la gendarmerie et concernant l'application des lois et
+règlements, la sécurité publique, le maintien de l'ordre et la protection des
+populations, la police judiciaire et le concours apporté aux différents
+départements ministériels ;
+
+2° De la participation de la gendarmerie à la préparation et à l'exécution de
+la mobilisation des armées, services de soutien, organismes interarmées et
+formations rattachées de la mise en condition des unités de gendarmerie en vue
+de leur participation aux opérations militaires au sein des forces armées
+selon les plans élaborés par les chefs d'état-major.

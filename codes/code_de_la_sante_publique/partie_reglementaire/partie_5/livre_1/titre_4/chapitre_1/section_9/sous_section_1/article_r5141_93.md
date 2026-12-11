@@ -1,0 +1,19 @@
+## Code de la santé publique, article R5141-93
+
+_Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Dispositions générales ; Section 9 : Pharmacovigilance vétérinaire ; Sous-section 1 : Dispositions générales._
+
+### Version à compter du 2023-11-25 | LEGIARTI000048457139
+
+Le système national de pharmacovigilance vétérinaire comprend :
+
+1° L'Agence nationale de sécurité sanitaire de l'alimentation, de
+l'environnement et du travail ;
+
+2° (Supprimé) ;
+
+3° Les centres de pharmacovigilance vétérinaire mentionnés à l'article R.
+5141-101 ;
+
+4° Les pharmaciens, les vétérinaires et les membres des autres professions de
+santé ainsi que les titulaires d'une autorisation de mise sur le marché ou
+d'un enregistrement de médicaments vétérinaires.

@@ -1,0 +1,10 @@
+# Section 3 : Adaptations du livre IV relatif aux autres acteurs
+
+[Code de procédure pénale](../../../../../../README.md) › [Partie législative (nouvelle)](../../../../../README.md) › [8E PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../../../README.md) › [Livre IV : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](../../../README.md) › [Titre II : ADAPTATIONS DES PARTIES 1 À 7 DU PRÉSENT CODE](../../README.md) › [Chapitre 2 : Adaptations de la 2e partie relative aux acteurs de la procédure pénale](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L8422-14](article_l8422_14.md)
+- [Article L8422-15](article_l8422_15.md)

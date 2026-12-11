@@ -1,0 +1,14 @@
+## Code de l'environnement, article R554-12
+
+_Partie réglementaire ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre V : Dispositions particulières à certains ouvrages ou certaines installations ; Chapitre IV : Sécurité des réseaux souterrains, aériens ou subaquatiques de transport ou de distribution ; Section 1 : Guichet unique ; Sous-section 2 : Financement du guichet unique_
+
+### Version à compter du 2018-01-01 | LEGIARTI000036017496
+
+Sur la base des règles de calcul fixées à l'article R. 554-10 et, le cas
+échéant, des états des acomptes versés, l'Institut national de l'environnement
+industriel et des risques fixe le montant total dû par chaque exploitant et
+met en recouvrement la redevance mentionnée ou son solde, après déduction, le
+cas échéant, des acomptes versés. La date limite de paiement indiquée sur la
+facture ne peut-être antérieure au trentième jour qui suit la date d'émission
+de cette facture. Une majoration de 10 % est appliquée à la somme à payer en
+cas de défaut de paiement à la date spécifiée.

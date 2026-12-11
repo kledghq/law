@@ -1,0 +1,15 @@
+## Code du travail, article R4152-17
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre Ier : Dispositions générales ; Titre V : Dispositions particulières à certaines catégories de travailleurs ; Chapitre II : Femmes enceintes, venant d'accoucher ou allaitant ; Section 7 : Local dédié à l'allaitement_
+
+### Version à compter du 2010-02-15 | LEGIARTI000022356328
+
+Le local dédié à l'allaitement a une hauteur de trois mètres au moins sous
+plafond. Il a au moins, par enfant, une superficie de trois mètres carrés.
+
+Un même local ne peut pas contenir plus de douze berceaux. Toutefois, lorsque
+le nombre des enfants vient à dépasser ce maximum, le directeur régional des
+entreprises, de la concurrence, de la consommation, du travail et de l'emploi
+peut en autoriser provisoirement le dépassement.
+
+Lorsqu'il y a plusieurs salles, celles-ci sont desservies par un vestibule.

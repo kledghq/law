@@ -1,0 +1,9 @@
+# Section 5 : Maintien en surnombre
+
+[Code de justice administrative](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Les tribunaux administratifs et les cours administratives d'appel](../../../README.md) › [Titre III : Dispositions statutaires](../../README.md) › [Chapitre III : Nomination et recrutement](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L233-7](article_l233_7.md)

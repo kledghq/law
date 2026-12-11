@@ -1,0 +1,20 @@
+## Code de procédure pénale, article 388-4
+
+_Partie législative ; Livre II : Des juridictions de jugement ; Titre II : Du jugement des délits ; Chapitre Ier : Du tribunal correctionnel ; Section 1 : De la compétence et de la saisine du tribunal correctionnel ; Paragraphe 1er : Dispositions générales_
+
+### Version du 2020-01-01 au 2029-01-01 | LEGIARTI000039279004
+
+En cas de poursuites par citation prévue à l'article 390 ou convocation prévue
+à l'article 390-1, les avocats des parties peuvent consulter le dossier de la
+procédure au greffe du tribunal judiciaire dès la délivrance de la citation ou
+au plus tard deux mois après la notification de la convocation.
+
+A leur demande, les parties ou leur avocat peuvent se faire délivrer copie des
+pièces du dossier. Si le dossier a fait l'objet d'une numérisation, cette
+copie est remise sous forme numérisée, le cas échéant par un moyen de
+télécommunication selon les modalités prévues à l'article 803-1. La délivrance
+de cette copie intervient dans le mois qui suit la demande. Toutefois, en cas
+de convocation en justice et si la demande est faite moins d'un mois après la
+notification de cette convocation, cette délivrance intervient au plus tard
+deux mois après cette notification. La délivrance de la première copie de
+chaque pièce du dossier est gratuite.

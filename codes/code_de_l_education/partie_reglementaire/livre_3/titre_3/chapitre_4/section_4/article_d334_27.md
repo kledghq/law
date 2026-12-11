@@ -1,0 +1,28 @@
+## Code de l'éducation, article D334-27
+
+_Partie réglementaire ; Livre III : L'organisation des enseignements scolaires. ; Titre III : Les enseignements du second degré. ; Chapitre IV : Dispositions propres aux enseignements conduisant au baccalauréat général. ; Section 4 : Procédure disciplinaire applicable aux candidats au baccalauréat général_
+
+### Version à compter du 2026-03-01 | LEGIARTI000053602292
+
+En cas de fraude ou de tentative de fraude flagrante commise à l'occasion des
+épreuves ou des évaluations ponctuelles du baccalauréat, le surveillant
+responsable de la salle prend toutes mesures pour faire cesser la fraude ou la
+tentative de fraude, sans interrompre la participation à l'épreuve du ou des
+candidats. Il saisit les pièces ou matériels permettant d'établir la réalité
+des faits.
+
+En cas de substitution de personne ou de troubles affectant le déroulement des
+épreuves, l'expulsion de la salle des examens peut être prononcée par le chef
+de centre des épreuves ou des évaluations ponctuelles du baccalauréat.
+
+Dans tous les cas, le surveillant responsable de la salle dresse un
+procès-verbal contresigné par le ou les autres surveillants et par le ou les
+auteurs des faits. En cas de refus de contresigner, mention est portée au
+procès-verbal.
+
+Le recteur d'académie est saisi sans délai des procès-verbaux correspondants
+par le chef de centre.
+
+En cas de fraude découverte postérieurement à l'épreuve, le correcteur de
+l'épreuve dresse un rapport d'incident. Le recteur d'académie est saisi sans
+délai de ce rapport.

@@ -1,0 +1,27 @@
+## Code de justice administrative, article R741-2
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre VII : Le jugement ; Titre IV : La décision ; Chapitre Ier : Dispositions générales ; Section 2 : Les mentions obligatoires de la décision_
+
+### Version à compter du 2017-01-01 | LEGIARTI000033340950
+
+La décision mentionne que l'audience a été publique, sauf s'il a été fait
+application des dispositions de l'article L. 731-1. Dans ce dernier cas, il
+est mentionné que l'audience a eu lieu ou s'est poursuivie hors la présence du
+public.
+
+Elle contient le nom des parties, l'analyse des conclusions et mémoires ainsi
+que les visas des dispositions législatives ou réglementaires dont elle fait
+application.
+
+Mention y est faite que le rapporteur et le rapporteur public et, s'il y a
+lieu, les parties, leurs mandataires ou défenseurs ainsi que toute personne
+entendue sur décision du président en vertu du troisième alinéa de l'article
+R. 732-1 ont été entendus.
+
+Lorsque, en application de l'article R. 732-1-1, le rapporteur public a été
+dispensé de prononcer des conclusions, mention en est faite.
+
+Mention est également faite de la production d'une note en délibéré.
+
+La décision fait apparaître la date de l'audience et la date à laquelle elle a
+été prononcée.

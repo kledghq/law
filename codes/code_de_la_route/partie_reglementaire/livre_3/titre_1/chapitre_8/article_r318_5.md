@@ -1,0 +1,16 @@
+## Code de la route, article R318-5
+
+_Partie réglementaire ; Livre III : Le véhicule. ; Titre Ier : Dispositions techniques. ; Chapitre VIII : Energie, émissions polluantes et nuisances._
+
+### Version à compter du 2011-04-07 | LEGIARTI000023821580
+
+Le ministre chargé des transports fixe par arrêté les règles relatives aux
+émissions polluantes et aux nuisances sonores des engins spéciaux dont la
+vitesse ne peut excéder par construction 25 km/ h.
+
+Le fait de contrevenir aux dispositions prises en application du présent
+article est puni de l'amende prévue pour les contraventions de la quatrième
+classe.
+
+L'immobilisation peut être prescrite dans les conditions prévues aux articles
+L. 325-1 à L. 325-3.

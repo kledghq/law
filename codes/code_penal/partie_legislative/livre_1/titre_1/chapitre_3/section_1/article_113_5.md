@@ -1,0 +1,15 @@
+## Code pénal, article 113-5
+
+_Partie législative ; Livre Ier : Dispositions générales ; Titre Ier : De la loi pénale ; Chapitre III : De l'application de la loi pénale dans l'espace ; Section 1 : Des infractions commises ou réputées commises sur le territoire de la République_
+
+### Version à compter du 2020-08-01 | LEGIARTI000042193622
+
+La loi pénale française est applicable à quiconque s'est rendu coupable sur le
+territoire de la République, comme complice, d'un crime ou d'un délit commis à
+l'étranger si le crime ou le délit est puni à la fois par la loi française et
+par la loi étrangère et s'il a été constaté par une décision définitive de la
+juridiction étrangère.
+
+Elle est également applicable aux actes de complicité prévus au second alinéa
+de l'article 121-7 commis sur le territoire de la République et concernant,
+lorsqu'ils sont commis à l'étranger, les crimes prévus au livre II.

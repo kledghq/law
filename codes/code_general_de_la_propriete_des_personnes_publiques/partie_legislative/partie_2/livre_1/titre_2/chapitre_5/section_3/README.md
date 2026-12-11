@@ -1,0 +1,9 @@
+# Section 3 : Dispositions particulières au stationnement de véhicules sur voirie
+
+[Code général de la propriété des personnes publiques](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [DEUXIÈME PARTIE : GESTION](../../../../README.md) › [LIVRE Ier : BIENS RELEVANT DU DOMAINE PUBLIC](../../../README.md) › [TITRE II : UTILISATION DU DOMAINE PUBLIC](../../README.md) › [Chapitre V : Dispositions financières](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L2125-9](article_l2125_9.md)

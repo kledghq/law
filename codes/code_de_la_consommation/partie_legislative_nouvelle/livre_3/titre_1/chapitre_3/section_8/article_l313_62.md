@@ -1,0 +1,13 @@
+## Code de la consommation, article L313-62
+
+_Partie législative nouvelle ; Livre III : CRÉDIT ; Titre Ier : OPÉRATIONS DE CRÉDIT ; Chapitre III : Crédit immobilier ; Section 8 : Location-vente et location assortie d'une promesse de vente_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032310694
+
+En cas de location assortie d'une promesse de vente, l'acte constatant la
+levée de l'option est conclu sous la condition suspensive prévue à l'article
+L. 313-41.
+
+Lorsque cette condition n'est pas réalisée, le bailleur restitue toutes sommes
+versées par le preneur à l'exception des loyers et des frais de remise en état
+du bien.

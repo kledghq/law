@@ -1,0 +1,20 @@
+## Code de l'expropriation pour cause d'utilité publique, article R512-2
+
+_Partie réglementaire nouvelle ; LIVRE V : PROCÉDURES SPÉCIALES ; TITRE Ier : EXPROPRIATION DES IMMEUBLES INSALUBRES OU MENAÇANT RUINE ; Chapitre II : EXPROPRIATION DES IMMEUBLES INDIGNES À TITRE REMÉDIABLE_
+
+### Version à compter du 2025-05-15 | LEGIARTI000051587691
+
+L'arrêté prévu à l'article R. 512-1 mentionne les offres de relogement faites
+aux occupants en application de l'article L. 512-2 et selon les modalités
+prévues aux articles L. 314-2 à L. 314-9 du code de l'urbanisme.
+
+Il est publié au recueil des actes administratifs du département et affiché à
+la mairie du lieu où sont situés les biens. Il est notifié aux propriétaires,
+aux titulaires de droits réels immobiliers sur les locaux, aux détenteurs de
+parts donnant droit à l'attribution ou à la jouissance en propriété des
+locaux, aux occupants et, lorsqu'il s'agit d'un immeuble d'hébergement, à
+l'exploitant. A défaut de connaître l'adresse actuelle de ces personnes ou de
+pouvoir les identifier, la notification les concernant est valablement
+effectuée par affichage à la mairie de la commune ou, à Paris, Marseille et
+Lyon, de l'arrondissement où est situé l'immeuble ainsi que par affichage sur
+la façade de l'immeuble.

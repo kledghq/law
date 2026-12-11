@@ -1,0 +1,9 @@
+## Code des pensions militaires d'invalidité et des victimes de guerre, article Annexe 3, art. 8
+
+_Annexes ; Livre II : Régimes rattachés au régime général et régimes spéciaux. ; Titre VI : Etrangers. ; Convention franco-tchécoslovaque du 1er décembre 1947 (Ratifiée le 24 octobre 1949, en exécution de la loi du 21 mars 1949 et publiée par le décret du 6 mai 1950)._
+
+### Version à compter du 1951-04-26 | LEGIARTI000006792981
+
+Les délais prévus par la législation en vigueur commencent à courir à compter
+de la mise en vigueur du présent accord, en ce qui concerne les bénéficiaires
+des articles 2, 4 et 7 (2e alinéa).

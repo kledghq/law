@@ -1,0 +1,9 @@
+# Section 2 : Offices religieux
+
+[Code pénitentiaire](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre III : DROITS ET OBLIGATIONS DES PERSONNES DÉTENUES](../../../README.md) › [Titre V : EXERCICE DU CULTE](../../README.md) › [Chapitre II : ASSISTANCE SPIRITUELLE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R352-7](article_r352_7.md)

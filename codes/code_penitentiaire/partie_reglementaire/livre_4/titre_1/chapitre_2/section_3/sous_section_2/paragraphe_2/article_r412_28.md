@@ -1,0 +1,8 @@
+## Code pénitentiaire, article R412-28
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : AIDE À LA RÉINSERTION DES PERSONNES DÉTENUES ; Titre Ier : ACTIVITÉS EN DÉTENTION ; Chapitre II : TRAVAIL ; Section 3 : Contrat d'emploi pénitentiaire ; Sous-section 2 : Contenu et exécution ; Paragraphe 2 : Exécution_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045678700
+
+La durée de la période d'essai, prévue à l'article L. 412-13, se décompte de
+manière calendaire.

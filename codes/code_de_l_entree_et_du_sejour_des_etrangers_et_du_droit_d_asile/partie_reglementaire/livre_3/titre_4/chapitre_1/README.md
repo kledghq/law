@@ -1,0 +1,10 @@
+# Chapitre I : PLACEMENT EN ZONE D'ATTENTE
+
+[Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre III : ENTRÉE EN FRANCE](../../README.md) › [Titre IV : ZONE D'ATTENTE](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Décision de placement en zone d'attente](section_1/README.md): 1 article
+- [Section 2 : Délimitation de la zone d'attente](section_2/README.md): 1 article

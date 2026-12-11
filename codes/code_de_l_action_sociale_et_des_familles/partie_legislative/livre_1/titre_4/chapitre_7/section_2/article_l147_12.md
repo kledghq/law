@@ -1,0 +1,26 @@
+## Code de l'action sociale et des familles, article L147-12
+
+_Partie législative ; Livre Ier : Dispositions générales ; Titre IV : Institutions ; Chapitre VII : Conseil national pour l'accès aux origines personnelles ; Section 2 : Conseil national de l'adoption_
+
+### Version à compter du 2022-02-09 | LEGIARTI000045135827
+
+Il est créé un Conseil national de l'adoption.
+
+Il est composé de parlementaires, de représentants de l'Etat, de représentants
+des conseil départementaux ou de la collectivité de Corse, d'un magistrat, de
+représentants des organismes autorisés ou habilités pour l'adoption, de
+représentants des associations de familles adoptives, de personnes adoptées et
+de pupilles de l'Etat, d'un représentant du service social d'aide aux
+émigrants, d'un représentant de la mission pour l'adoption internationale,
+ainsi que de personnalités qualifiées.
+
+Il se réunit à la demande de son président, du garde des sceaux, ministre de
+la justice, du ministre chargé de la famille, du ministre des affaires
+étrangères ou de la majorité de ses membres, et au moins une fois par
+semestre.
+
+Le Conseil national de l'adoption émet des avis et formule toutes propositions
+utiles relatives à l'adoption, y compris l'adoption internationale. Il est
+consulté sur les mesures législatives et réglementaires prises en ce domaine.
+
+Les modalités d'application du présent article sont fixées par décret.

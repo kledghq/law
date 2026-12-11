@@ -1,0 +1,9 @@
+# Chapitre 3 : Inspection générale.
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets simples](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre I : Généralités](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D113-1](article_d113_1.md)

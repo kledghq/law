@@ -1,0 +1,41 @@
+# Section III : Information du souscripteur et tarification
+
+[Code des assurances](../../../../../README.md) › [Partie réglementaire - Arrêtés](../../../../README.md) › [Livre Ier : Le contrat](../../../README.md) › [Titre III : Règles relatives aux assurances de personnes et aux opérations de capitalisation](../../README.md) › [Chapitre II : Les assurances sur la vie et les opérations de capitalisation](../README.md)
+
+33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article A132-1](article_a132_1.md)
+- [Article A132-1-1](article_a132_1_1.md)
+- [Article A132-2](article_a132_2.md)
+- [Article A132-3](article_a132_3.md)
+- [Article A132-4](article_a132_4.md)
+- [Article A132-4-1](article_a132_4_1.md)
+- [Article A132-4-2](article_a132_4_2.md)
+- [Article A132-4-3](article_a132_4_3.md)
+- [Article A132-4-4](article_a132_4_4.md)
+- [Article A132-4-5](article_a132_4_5.md)
+- [Article A132-4-6](article_a132_4_6.md)
+- [Article A132-4-7](article_a132_4_7.md)
+- [Article A132-4-8](article_a132_4_8.md)
+- [Article A132-5](article_a132_5.md)
+- [Article A132-5-1](article_a132_5_1.md)
+- [Article A132-5-2](article_a132_5_2.md)
+- [Article A132-5-3](article_a132_5_3.md)
+- [Article A132-5-4](article_a132_5_4.md)
+- [Article A132-6](article_a132_6.md)
+- [Article A132-7](article_a132_7.md)
+- [Article A132-7-1](article_a132_7_1.md)
+- [Article A132-8](article_a132_8.md)
+- [Article A132-9](article_a132_9.md)
+- [Article A132-9-1](article_a132_9_1.md)
+- [Article A132-9-2](article_a132_9_2.md)
+- [Article A132-9-3](article_a132_9_3.md)
+- [Article A132-9-4](article_a132_9_4.md)
+- [Article A132-9-5](article_a132_9_5.md)
+- [Article A132-9-6](article_a132_9_6.md)
+- [Article Annexe art. A132-4](article_annexe_art_a132_4.md)
+- [Article Annexe à l'article A132-9-4](article_annexe_a_l_article_a132_9_4.md)
+- [Article Annexe à l'article A132-9-5](article_annexe_a_l_article_a132_9_5.md)
+- [Article Annexe à l'article A132-9-6](article_annexe_a_l_article_a132_9_6.md)

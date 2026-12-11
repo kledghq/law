@@ -1,0 +1,9 @@
+## Code du travail, article L1225-2
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre V : Maternité, paternité, adoption et éducation des enfants ; Section 1 : Protection de la grossesse et de la maternité ; Sous-section 1 : Embauche, mutation et licenciement._
+
+### Version à compter du 2008-05-01 | LEGIARTI000006900881
+
+La femme candidate à un emploi ou salariée n'est pas tenue de révéler son état
+de grossesse, sauf lorsqu'elle demande le bénéfice des dispositions légales
+relatives à la protection de la femme enceinte.

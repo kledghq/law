@@ -1,0 +1,9 @@
+# Sous-section 2 : Mesures conservatoires
+
+[Code du sport](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../../README.md) › [TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../../README.md) › [Chapitre II : Lutte contre le dopage](../../README.md) › [Section 4 : Sanctions administratives](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L232-23-4](article_l232_23_4.md)

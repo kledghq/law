@@ -1,0 +1,12 @@
+## Code de la sécurité intérieure, article L723-20
+
+_Partie législative ; LIVRE VII : SÉCURITÉ CIVILE ; TITRE II : ACTEURS DE LA SÉCURITÉ CIVILE ; Chapitre III : Sapeurs-pompiers ; Section 3 : Sapeurs-pompiers volontaires_
+
+### Version à compter du 2012-05-01 | LEGIARTI000025506730
+
+Les dispositions relatives à la protection sociale des sapeurs-pompiers
+volontaires, à la formation des sapeurs-pompiers volontaires, aux indemnités
+et allocations liées au service comme sapeur-pompier volontaire et au rôle des
+associations représentatives des sapeurs-pompiers volontaires sont fixées par
+la loi n° 96-370 du 3 mai 1996 relative au développement du volontariat dans
+les corps de sapeurs-pompiers.

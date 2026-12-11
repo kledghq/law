@@ -1,0 +1,20 @@
+## Code de la santé publique, article D4141-2
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre IV : Profession de chirurgien-dentiste ; Chapitre Ier : Conditions d'exercice ; Section 1 : Exercice de la profession par des étudiants_
+
+### Version à compter du 2011-11-12 | LEGIARTI000024779601
+
+L'autorisation est délivrée par le conseil départemental de l'ordre des
+chirurgiens-dentistes du département dans lequel exerce le chirurgien-dentiste
+que l'étudiant remplace ou dont il est l'adjoint, qui en informe les services
+de l'Etat.
+
+L'autorisation de remplacement est délivrée pour une durée maximale de trois
+mois. Elle est renouvelable dans les mêmes conditions et pour la même durée
+maximale.
+
+Le bénéfice de l'autorisation est prolongé après la soutenance de thèse
+jusqu'à ce qu'il soit statué sur la demande d'inscription de l'intéressé au
+tableau de l'ordre, si cette demande est faite dans le mois qui suit cette
+soutenance et sous réserve qu'aucune modification n'intervienne dans les
+modalités de l'exercice précédemment autorisé.

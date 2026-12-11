@@ -1,0 +1,16 @@
+# Titre II : POUVOIRS DE CONTRÔLE
+
+[Code des douanes](../../../README.md) › [Partie législative](../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../README.md)
+
+199 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : DROIT DE COMMUNICATION](chapitre_1/README.md): 14 articles
+- [Chapitre II : DROIT DE VISITE DES MARCHANDISES, DES MOYENS DE TRANSPORT, DES PERSONNES ET DES NAVIRES](chapitre_2/README.md): 38 articles
+- [Chapitre III : DROIT D'ACCÈS AUX LOCAUX ET LIEUX À USAGE PROFESSIONNEL ET VISITES DOMICILIAIRES](chapitre_3/README.md): 31 articles
+- [Chapitre IV : POUVOIRS DE CONTRÔLE DES TITRES D'ENTRÉE ET DE SÉJOUR, DES COLIS POSTAUX ET DE CERTAINES OPÉRATIONS EFFECTUÉES DANS LE CADRE DE L'UNION EUROPÉENNE](chapitre_4/README.md): 18 articles
+- [Chapitre V : RECOURS À DES PERSONNES QUALIFIÉES ET PRÉLÈVEMENT D'ÉCHANTILLONS](chapitre_5/README.md): 2 articles
+- [Chapitre VI : POUVOIR D'IMMOBILISATION DES BIENS À DOUBLE USAGE](chapitre_6/README.md): 9 articles
+- [Chapitre VII : POUVOIRS DE CONTRÔLE SPÉCIAUX](chapitre_7/README.md): 47 articles
+- [Chapitre VIII : DISPOSITIONS SPÉCIFIQUES AUX CONTRIBUTIONS INDIRECTES ET AUX RÉGLEMENTATIONS ASSIMILÉES](chapitre_8/README.md): 40 articles

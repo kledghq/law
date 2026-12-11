@@ -1,0 +1,41 @@
+# Paragraphe 2 : Election des représentants des assurés au conseil d'administration de la caisse.
+
+[Code de la sécurité sociale](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../../../README.md) › [Titre 6 : Français résidant à l'étranger - Travailleurs migrants](../../../README.md) › [Chapitre 6 : Dispositions communes aux expatriés visés aux chapitres II à V](../../README.md) › [Section 3 : Caisse des Français de l'étranger](../README.md)
+
+33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R766-7](article_r766_7.md)
+- [Article R766-8](article_r766_8.md)
+- [Article R766-9](article_r766_9.md)
+- [Article R766-10](article_r766_10.md)
+- [Article R766-11](article_r766_11.md)
+- [Article R766-12](article_r766_12.md)
+- [Article R766-13](article_r766_13.md)
+- [Article R766-14](article_r766_14.md)
+- [Article R766-15](article_r766_15.md)
+- [Article R766-16](article_r766_16.md)
+- [Article R766-17](article_r766_17.md)
+- [Article R766-18](article_r766_18.md)
+- [Article R766-19](article_r766_19.md)
+- [Article R766-20](article_r766_20.md)
+- [Article R766-21](article_r766_21.md)
+- [Article R766-22](article_r766_22.md)
+- [Article R766-23](article_r766_23.md)
+- [Article R766-24](article_r766_24.md)
+- [Article R766-25](article_r766_25.md)
+- [Article R766-26](article_r766_26.md)
+- [Article R766-27](article_r766_27.md)
+- [Article R766-28](article_r766_28.md)
+- [Article R766-29](article_r766_29.md)
+- [Article R766-30](article_r766_30.md)
+- [Article R766-31](article_r766_31.md)
+- [Article R766-32](article_r766_32.md)
+- [Article R766-33](article_r766_33.md)
+- [Article R766-34](article_r766_34.md)
+- [Article R766-35](article_r766_35.md)
+- [Article R766-36](article_r766_36.md)
+- [Article R766-37](article_r766_37.md)
+- [Article R766-38](article_r766_38.md)
+- [Article R766-39](article_r766_39.md)

@@ -1,0 +1,19 @@
+## Code de la défense, article L2342-7
+
+_Partie législative ; PARTIE 2 : RÉGIMES JURIDIQUES DE DÉFENSE ; LIVRE III : RÉGIMES JURIDIQUES DE DÉFENSE D'APPLICATION PERMANENTE ; TITRE IV : ARMES SOUMISES À INTERDICTION ; Chapitre II : Armes chimiques ; Section 1 : Elimination des armes chimiques ; Sous-section 3 : Destruction._
+
+### Version à compter du 2004-12-21 | LEGIARTI000006540023
+
+Les installations désignées au 1° de l'article L. 2342-4 sont mises hors
+d'état de fonctionner et fermées par l'autorité administrative. Tous les accès
+aux installations sont également fermés. La fermeture n'empêche pas la
+poursuite des activités visant au maintien de la sécurité des installations.
+
+Ces installations et leurs matériels sont ensuite détruits à l'initiative et
+aux frais de l'administration. Toutefois, ils peuvent être convertis avec
+l'accord de l'organisation. Ils sont alors soumis à la vérification
+systématique.
+
+Les installations et les matériels désignés au présent article conçus,
+construits ou importés postérieurement au 18 juin 1998 sont détruits à
+l'initiative de l'administration et aux frais de l'exploitant.

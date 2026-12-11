@@ -1,0 +1,25 @@
+## Code de la sécurité intérieure, article D447-3
+
+_Partie réglementaire ; LIVRE IV : POLICE NATIONALE ET GENDARMERIE NATIONALE ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre VII : Dispositions applicables à Wallis et Futuna_
+
+### Version à compter du 2023-10-27 | LEGIARTI000048260021
+
+Sont applicables dans les îles Wallis et Futuna les dispositions du présent
+livre mentionnées dans la colonne de gauche du tableau ci-après, dans leur
+rédaction indiquée dans la colonne de droite du même tableau :
+
+D. 411-17 à D. 411-19
+
+Résultant du décret n° 2022-1202 du 31 août 2022
+
+D. 411-20
+
+Résultant du décret n° 2013-1113 du 4 décembre 2013
+
+D. 411-21
+
+Résultant du décret n° 2022-1202 du 31 août 2022
+
+D. 411-25
+
+Résultant du décret n° 2013-1113 du 4 décembre 2013

@@ -1,0 +1,9 @@
+# Sous-section 6 : Prélèvement sur le produit des jeux dans les casinos.
+
+[Code du tourisme](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE IV : FINANCEMENT DE L'ACCÈS AUX VACANCES ET FISCALITÉ DU TOURISME.](../../../../README.md) › [TITRE II : DISPOSITIONS FISCALES PARTICULIÈRES AUX ACTIVITÉS TOURISTIQUES.](../../../README.md) › [Chapitre II : Ressources des collectivités territoriales relatives au tourisme.](../../README.md) › [Section 2 : Taxes et redevances prélevées au profit des communes et établissements publics de coopération intercommunale.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D422-7](article_d422_7.md)

@@ -1,0 +1,27 @@
+## Code du travail, article R4462-29
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre IV : Prévention de certains risques d'exposition ; TITRE VI : PRÉVENTION DES RISQUES EN MILIEU HYPERBARE ; Chapitre II : Prévention du risque pyrotechnique ; Section 7 : Dispositions administratives_
+
+### Version à compter du 2025-01-05 | LEGIARTI000050953249
+
+Pour l'application du présent chapitre aux établissements mentionnés aux
+articles R. 8111-9, R. 8111-12 et aux installations et activités nucléaires
+intéressant la défense mentionnées aux 1° et 3° de l'article L. 1333-15 du
+code de la défense relevant du ministère de la défense,, le ministre de la
+défense et les autorités qu'il désigne à cet effet sont substitués au ministre
+chargé du travail et aux directeurs régionaux des entreprises, de la
+concurrence, de la consommation, du travail et de l'emploi.
+
+Pour l'application du présent chapitre aux établissements de la gendarmerie,
+de la police et de la sécurité civile, le ministre de l'intérieur et les
+autorités qu'il désigne à cet effet sont substitués au ministre chargé du
+travail et aux directeurs régionaux des entreprises, de la concurrence, de la
+consommation, du travail et de l'emploi.
+
+Pour l'application du présent chapitre aux sites du Commissariat à l'énergie
+atomique et aux énergies alternatives dont les activités sont liées à des
+applications militaires et qui sont mentionnées à l'article R. 1333-37 du code
+de la défense, le ministre de la défense et le directeur des applications
+militaires du Commissariat à l'énergie atomique et aux énergies alternatives
+sont substitués au ministre chargé du travail et aux directeurs régionaux des
+entreprises, de la concurrence, de la consommation, du travail et de l'emploi.

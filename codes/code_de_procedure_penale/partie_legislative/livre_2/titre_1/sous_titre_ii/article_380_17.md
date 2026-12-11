@@ -1,0 +1,54 @@
+## Code de procédure pénale, article 380-17
+
+_Partie législative ; Livre II : Des juridictions de jugement ; Titre Ier : De la cour d'assises ; Sous-titre II : De la cour criminelle départementale_
+
+### Version du 2026-07-25 au 2027-01-01 | LEGIARTI000054478006
+
+La cour criminelle départementale, qui siège au même lieu que la cour
+d'assises ou, par exception et dans les conditions prévues à l'article 235,
+dans un autre tribunal judiciaire du même département, est composée d'un
+président et de quatre assesseurs, choisis par le premier président de la cour
+d'appel, pour le président, parmi les présidents de chambre et les conseillers
+du ressort de la cour d'appel et, pour les assesseurs, parmi les présidents de
+chambre, les conseillers et les juges de ce ressort. Le premier président de
+la cour d'appel peut désigner deux assesseurs au plus parmi les magistrats
+exerçant à titre temporaire ou les magistrats honoraires exerçant des
+fonctions juridictionnelles dans les conditions prévues à la section II du
+chapitre V de l'ordonnance n° 58-1270 du 22 décembre 1958 portant loi
+organique relative au statut de la magistrature.
+
+Sans préjudice de la possibilité pour la cour d'appel d'appliquer les articles
+235 et 235-1 du présent code, le premier président de chaque cour d'appel
+peut, sur réquisitions du procureur général et après avoir recueilli les avis
+des assemblées générales des tribunaux judiciaires concernés, ordonner que le
+siège de la cour criminelle départementale soit simultanément fixé dans le
+chef-lieu du département où se tiennent les assises et dans un tribunal
+judiciaire du même département que celui où se tient la cour d'assises.
+L'ordonnance est portée à la connaissance des tribunaux intéressés par les
+soins du procureur général.
+
+### Version du 2027-01-01 au 2029-01-01 | LEGIARTI000054479526
+
+La cour criminelle départementale, qui siège au même lieu que la cour
+d'assises ou, par exception et dans les conditions prévues à l'article 235,
+dans un autre tribunal judiciaire du même département, est composée d'un
+président et de quatre assesseurs, choisis par le premier président de la cour
+d'appel, pour le président, parmi les présidents de chambre et les conseillers
+du ressort de la cour d'appel et, pour les assesseurs, parmi les présidents de
+chambre, les conseillers et les juges de ce ressort. Le premier président de
+la cour d'appel peut désigner deux assesseurs au plus parmi les magistrats
+exerçant à titre temporaire, les magistrats honoraires exerçant des fonctions
+juridictionnelles ou les avocats honoraires exerçant des fonctions
+juridictionnelles, dans les conditions prévues à la section II du chapitre V
+de l'ordonnance n° 58-1270 du 22 décembre 1958 portant loi organique relative
+au statut de la magistrature.
+
+Sans préjudice de la possibilité pour la cour d'appel d'appliquer les articles
+235 et 235-1 du présent code, le premier président de chaque cour d'appel
+peut, sur réquisitions du procureur général et après avoir recueilli les avis
+des assemblées générales des tribunaux judiciaires concernés, ordonner que le
+siège de la cour criminelle départementale soit simultanément fixé dans le
+chef-lieu du département où se tiennent les assises et dans un tribunal
+judiciaire du même département que celui où se tient la cour d'assises.
+L'ordonnance est portée à la connaissance des tribunaux intéressés par les
+soins du procureur général.

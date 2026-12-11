@@ -1,0 +1,9 @@
+# Paragraphe 4 : Gouvernance
+
+[Code monétaire et financier](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Livre II : Les produits](../../../../../README.md) › [Titre II : Les produits d'épargne](../../../../README.md) › [Chapitre IV : Plans d'épargne retraite](../../../README.md) › [Section 2 : Le plan d'épargne retraite d'entreprise](../../README.md) › [Sous-section 3 : Le plan d'épargne retraite obligatoire](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L224-26](article_l224_26.md)

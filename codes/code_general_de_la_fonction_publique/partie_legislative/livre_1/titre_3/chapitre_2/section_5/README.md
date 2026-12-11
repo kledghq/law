@@ -1,0 +1,9 @@
+# Section 5 : Rapport sur les mesures mises en œuvre
+
+[Code général de la fonction publique](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre Ier : DROITS, OBLIGATIONS ET PROTECTIONS](../../../README.md) › [Titre III : PROTECTIONS ET GARANTIES](../../README.md) › [Chapitre II : Égalité professionnelle entre les femmes et les hommes](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L132-11](article_l132_11.md)

@@ -1,0 +1,31 @@
+## Code de l'action sociale et des familles, article L262-52
+
+_Partie législative ; Livre II : Différentes formes d'aide et d'action sociales ; Titre VI : Lutte contre la pauvreté et les exclusions ; Chapitre II : Revenu minimum d'insertion ; Section 6 : Suivi statistique, évaluation et contrôle_
+
+### Version à compter du 2022-12-25 | LEGIARTI000046811410
+
+La fausse déclaration ou l'omission délibérée de déclaration ayant abouti au
+versement indu du revenu de solidarité active est passible d'une amende
+administrative prononcée et recouvrée dans les conditions et les limites
+définies, en matière de prestations familiales, aux sixième, septième et
+huitième alinéas du I et au II de l'article L. 114-17 du code de la sécurité
+sociale. La décision est prise par le président du conseil départemental après
+avis de l'équipe pluridisciplinaire mentionnée à l'article L. 262-39 du
+présent code. La juridiction compétente pour connaître des recours à
+l'encontre des contraintes délivrées par le président du conseil départemental
+est la juridiction administrative.
+
+Aucune amende ne peut être prononcée à raison de faits remontant à plus de
+deux ans, ni lorsque la personne concernée a, pour les mêmes faits, déjà été
+définitivement condamnée par le juge pénal ou a bénéficié d'une décision
+définitive de non-lieu ou de relaxe déclarant que la réalité de l'infraction
+n'est pas établie ou que cette infraction ne lui est pas imputable. Si une
+telle décision de non-lieu ou de relaxe intervient postérieurement au prononcé
+d'une amende administrative, la révision de cette amende est de droit. Si, à
+la suite du prononcé d'une amende administrative, une amende pénale est
+infligée pour les mêmes faits, la première s'impute sur la seconde. L'amende
+administrative ne peut pas être prononcée s'il a été fait application, pour
+les mêmes faits, de l'article L. 114-17 du code de la sécurité sociale.
+
+Le produit de l'amende est versé aux comptes de la collectivité débitrice du
+revenu de solidarité active.

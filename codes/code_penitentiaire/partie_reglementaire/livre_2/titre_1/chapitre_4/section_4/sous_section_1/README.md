@@ -1,0 +1,10 @@
+# Sous-section 1 : Dispositions générales
+
+[Code pénitentiaire](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : DÉTENTION EN ÉTABLISSEMENT PÉNITENTIAIRE](../../../../README.md) › [Titre Ier : PRISE EN CHARGE DES PERSONNES DÉTENUES](../../../README.md) › [Chapitre IV : SUIVI DE LA SITUATION PÉNALE ET ADMINISTRATIVE](../../README.md) › [Section 4 : Formalités liées au crédit de réduction de peine](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D214-20](article_d214_20.md)
+- [Article D214-21](article_d214_21.md)

@@ -1,0 +1,9 @@
+# Sous-section 1 : Clauses contractuelles
+
+[Code de la commande publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [DEUXIÈME PARTIE : MARCHÉS PUBLICS](../../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Titre IX : EXÉCUTION DU MARCHÉ](../../../README.md) › [Chapitre IV : MODIFICATION DU MARCHÉ](../../README.md) › [Section 1 : Modifications autorisées](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2194-1](article_r2194_1.md)

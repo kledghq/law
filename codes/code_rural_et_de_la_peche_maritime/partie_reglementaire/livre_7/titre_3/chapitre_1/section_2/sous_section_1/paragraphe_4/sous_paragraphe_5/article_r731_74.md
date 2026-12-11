@@ -1,0 +1,17 @@
+## Code rural et de la pêche maritime, article R731-74
+
+_Partie réglementaire ; Livre VII : Dispositions sociales ; Titre III : Protection sociale des personnes non salariées des professions agricoles ; Chapitre Ier : Financement ; Section 2 : Cotisations ; Sous-section 1 : Dispositions générales. ; Paragraphe 4 : Périodicité et recouvrement des cotisations ; Sous-paragraphe 5 : Dispositions diverses._
+
+### Version à compter du 2017-10-28 | LEGIARTI000035918088
+
+Les cessions de rang, de privilège ou d'hypothèque ou l'abandon de ces sûretés
+prévus aux articles L. 611-7, L. 626-6 et L. 631-19-1 du code de commerce et à
+l'article L. 351-4 du présent code peuvent, sans extinction préalable de la
+créance, être accordés par le conseil d'administration ou la commission de
+recours amiable de la caisse de mutualité sociale agricole. La décision est
+prise après consultation de la commission des chefs des services financiers
+prévue par le décret n° 2007-686 du 4 mai 2007 instituant dans chaque
+département une commission des chefs des services financiers et des
+représentants des organismes de sécurité sociale et de l'assurance chômage
+pour l'examen de la situation des débiteurs retardataires. Les frais afférents
+à ces opérations sont à la charge du débiteur.

@@ -1,0 +1,12 @@
+## Code monétaire et financier, article R221-8-1
+
+_Partie réglementaire ; Livre II : Les produits ; Titre II : Les produits d'épargne ; Chapitre Ier : Produits d'épargne générale à régime fiscal spécifique. ; Section 1 : Le livret de caisse d'épargne et le compte spécial sur livret du Crédit mutuel. ; Sous-section 2 : Dispositions spécifiques aux caisses d'épargne et de prévoyance._
+
+### Version à compter du 2009-01-01 | LEGIARTI000020030866
+
+La rémunération complémentaire prévue au deuxième alinéa de l'article L. 221-6
+est calculée de manière à assurer à l'établissement de crédit mentionné à
+l'article L. 518-25-1 une compensation proportionnée aux missions de service
+d'intérêt économique général qui sont conférées à cet établissement en
+application de la présente section. Le montant annuel de cette rémunération
+complémentaire est fixé par arrêté du ministre chargé de l'économie.

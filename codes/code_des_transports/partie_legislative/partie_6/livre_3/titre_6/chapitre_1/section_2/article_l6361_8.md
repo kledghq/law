@@ -1,0 +1,15 @@
+## Code des transports, article L6361-8
+
+_PARTIE LÉGISLATIVE ; SIXIÈME PARTIE : AVIATION CIVILE ; LIVRE III : LES AÉRODROMES ; TITRE VI : NUISANCES AÉROPORTUAIRES ; Chapitre Ier : Autorité de contrôle des nuisances aéroportuaires ; Section 2 : Missions_
+
+### Version à compter du 2010-12-01 | LEGIARTI000023077989
+
+Pour l'exercice des missions définies aux articles L. 6361-5 à L. 6361-7
+l'Autorité de contrôle des nuisances aéroportuaires peut charger un ou
+plusieurs de ses membres ou de ses agents, ou des experts qu'elle a mandatés,
+de procéder à des vérifications sur place ou de se faire communiquer tous
+renseignements et documents utiles à ses missions.
+
+Les autorités publiques, les agents publics, les exploitants d'aérodromes et
+les transporteurs aériens ne peuvent s'opposer à l'action de l'autorité pour
+quelque motif que ce soit et prennent toutes mesures utiles pour la faciliter.

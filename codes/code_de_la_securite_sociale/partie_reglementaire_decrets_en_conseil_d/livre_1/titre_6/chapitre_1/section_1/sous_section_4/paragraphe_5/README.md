@@ -1,0 +1,9 @@
+# Paragraphe 5 : Service des pensions de vieillesse en dehors du territoire de l'Union européenne
+
+[Code de la sécurité sociale](../../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../../../../README.md) › [Chapitre 1er : Dispositions relatives aux prestations](../../../README.md) › [Section 1 : Bénéficiaires](../../README.md) › [Sous-section 4 : Assurance vieillesse](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R161-19-13](article_r161_19_13.md)

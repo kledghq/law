@@ -1,0 +1,14 @@
+## Code de procédure civile, article 696
+
+_Livre Ier : Dispositions communes à toutes les juridictions ; Titre XVIII : Les frais et les dépens. ; Chapitre Ier : La charge des dépens._
+
+### Version à compter du 2021-01-01 | LEGIARTI000042941174
+
+La partie perdante est condamnée aux dépens, à moins que le juge, par décision
+motivée, n'en mette la totalité ou une fraction à la charge d'une autre
+partie.
+
+Les conditions dans lesquelles il peut être mis à la charge d'une partie qui
+bénéficie de l'aide juridictionnelle tout ou partie des dépens de l'instance
+sont fixées par les dispositions de la loi n° 91-647 du 10 juillet 1991 et du
+décret n° 2020-1717 du 28 décembre 2020.

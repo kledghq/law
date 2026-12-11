@@ -1,0 +1,18 @@
+## Code de la sécurité intérieure, article R315-18
+
+_Partie réglementaire ; LIVRE III : POLICES ADMINISTRATIVES SPÉCIALES ; TITRE Ier : ARMES ET MUNITIONS ; Chapitre V : Port et transport ; Section 2 : Sécurité des expéditions et des transports des armes_
+
+### Version à compter du 2018-08-01 | LEGIARTI000037144571
+
+Les entreprises expéditrices ou destinataires d'armes et d'éléments de ces
+armes des catégories A, B, C, des g et h de la catégorie D, à l'exception des
+lanceurs de paintball, doivent prendre toutes dispositions utiles pour que le
+séjour de ces matériels n'excède pas vingt-quatre heures dans les gares et les
+aéroports et soixante-douze heures dans les ports.
+
+Les conditions de sécurité auxquelles doivent satisfaire les opérations de
+chargement, de déchargement et de transit dans les gares routières,
+ferroviaires, les ports et les aéroports des armes et éléments des armes
+classés dans ces catégories sont fixées par arrêté conjoint des ministres de
+l'intérieur et de la défense et des ministres chargés de l'industrie, des
+transports et des douanes.

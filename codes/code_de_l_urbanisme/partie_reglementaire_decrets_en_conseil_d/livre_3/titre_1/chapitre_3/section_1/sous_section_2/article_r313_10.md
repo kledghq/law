@@ -1,0 +1,26 @@
+## Code de l'urbanisme, article R313-10
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre III : Aménagement foncier ; Titre Ier : Opérations d'aménagement ; Chapitre III : Restauration immobilière et secteurs sauvegardés ; Section 1 : Secteurs sauvegardés ; Sous-section 2 : Contenu des plans de sauvegarde et de mise en valeur_
+
+### Version à compter du 2026-07-29 | LEGIARTI000054551626
+
+Le maire ou le président de l'établissement public de coopération
+intercommunale compétent en matière de plan local d'urbanisme, de document
+d'urbanisme en tenant lieu et de carte communale soumet, pour avis, le projet
+de plan de sauvegarde et de mise en valeur à la commission locale du site
+patrimonial remarquable prévue au II de l'article L. 631-3 du code du
+patrimoine.
+
+Au vu de l'avis de la commission locale, et le cas échéant de la commune
+concernée, l'organe délibérant de l'autorité compétente en matière de plan
+local d'urbanisme, de document d'urbanisme en tenant lieu et de carte
+communale délibère sur le projet de plan de sauvegarde et de mise en valeur.
+
+Le préfet transmet ce projet au ministre chargé de la culture. Il est ensuite
+soumis pour avis à la Commission nationale du patrimoine et de l'architecture.
+
+Par dérogation au premier alinéa de l'article R. 2131-1 du code général des
+collectivités territoriales, la publication sous forme électronique de la
+délibération mentionnée au deuxième alinéa du présent article s'effectue sur
+le portail national de l'urbanisme mentionné à l'article L. 133-1 selon des
+modalités fixées par arrêté du ministre chargé de l'urbanisme.

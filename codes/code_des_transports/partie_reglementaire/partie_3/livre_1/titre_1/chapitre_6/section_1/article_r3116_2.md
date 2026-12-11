@@ -1,0 +1,15 @@
+## Code des transports, article R3116-2
+
+_PARTIE RÉGLEMENTAIRE ; TROISIÈME PARTIE : TRANSPORT ROUTIER ; LIVRE IER : LE TRANSPORT ROUTIER DE PERSONNES ; TITRE IER : LES TRANSPORTS PUBLICS COLLECTIFS ; Chapitre VI : Sûreté et sanctions ; Section 1 : Recherche, constatation et poursuite des infractions_
+
+### Version à compter du 2026-03-30 | LEGIARTI000053731814
+
+Les dispositions des articles R. 2241-2, R. 2241-3, R. 2241-24, R. 2242-25 et
+R. 2242-26 sont applicables aux services de transport public routier de
+personnes réguliers et à la demande, y compris dans les aménagements définis à
+l'article R. 3116-1.
+
+Pour l'application de l'article R. 2242-25, les mots : "les dispositions du
+présent chapitre" s'entendent comme faisant référence aux dispositions du
+chapitre VI du titre Ier du livre Ier de la troisième partie du code des
+transports.

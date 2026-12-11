@@ -1,0 +1,19 @@
+## Code des transports, article L1613-2
+
+_PARTIE LÉGISLATIVE ; PREMIÈRE PARTIE : DISPOSITIONS COMMUNES ; LIVRE VI : SÛRETÉ ET SÉCURITÉ DES TRANSPORTS ; TITRE IER : DISPOSITIONS COMMUNES APPLICABLES AUX OUVRAGES, SYSTÈMES ET INFRASTRUCTURES DE TRANSPORT ; Chapitre III : La mise en service_
+
+### Version à compter du 2019-06-16 | LEGIARTI000039785788
+
+L'autorisation prévue par l'article L. 1613-1 vaut approbation :
+
+1° Des prescriptions d'exploitation établies par le maître d'ouvrage et
+applicables à chaque ouvrage ou infrastructure, pour les ouvrages,
+infrastructures et systèmes mentionnés au 1° de l'article L. 1612-2. Ces
+prescriptions d'exploitation comportent, au moins, un examen périodique de
+sécurité par un expert ou par un organisme qualifié, agréé ;
+
+2° Du règlement de sécurité de l'exploitation ou sa modification pour les
+systèmes de transport mentionnés au 4° de l'article L. 1612-2 ;
+
+3° De la modification du règlement de sécurité dans le cas mentionné à
+l'article L. 1612-2-1.

@@ -1,0 +1,44 @@
+## Code de l'éducation, article D321-6
+
+_Partie réglementaire ; Livre III : L'organisation des enseignements scolaires. ; Titre II : L'enseignement du premier degré. ; Chapitre unique ; Section 1 : Organisation et fonctionnement des écoles maternelles et élémentaires publiques._
+
+### Version à compter du 2024-03-18 | LEGIARTI000049289644
+
+L'enseignant de la classe est responsable de l'évaluation régulière des acquis
+de l'élève. Les représentants légaux sont tenus périodiquement informés des
+résultats et de la situation scolaire de leur enfant. Si l'élève rencontre des
+difficultés importantes d'apprentissage, un dialogue renforcé est engagé avec
+ses représentants légaux au plus tard à la fin du deuxième trimestre ou du
+premier semestre et, le cas échéant, et un dispositif d'accompagnement
+pédagogique est immédiatement mis en place au sein de la classe pour lui
+permettre de progresser dans ses apprentissages.
+
+Au terme de chaque année scolaire, le conseil des maîtres se prononce sur les
+conditions dans lesquelles se poursuit la scolarité de chaque élève en
+recherchant les conditions optimales de continuité des apprentissages, en
+particulier au sein de chaque cycle. Pour le passage dans la classe
+supérieure, il est tenu compte des progrès de l'élève réalisés dans le cadre
+des activités prévues dans les dispositifs d'accompagnement. Dans le cas où
+ces dispositifs n'ont pas permis de pallier les difficultés importantes
+d'apprentissage rencontrées par l'élève, un redoublement peut être décidé par
+le conseil des maîtres présidé par le directeur d'école. La décision de
+redoublement fait l'objet d'un dialogue préalable avec les représentants
+légaux de l'élève. Elle prévoit au bénéfice de l'élève concerné un dispositif
+d'accompagnement pédagogique spécifique qui peut prendre la forme d'un
+programme personnalisé de réussite éducative prévu par l'article D. 311-12.
+Aucun redoublement ne peut intervenir à l'école maternelle, sans préjudice des
+dispositions de l'article D. 351-7. Lorsqu'elle porte sur un élève en
+situation de handicap, la décision de redoublement ou de raccourcissement est
+prise après avis de l'inspecteur de l'éducation nationale chargé de la
+circonscription du premier degré.
+
+Le conseil des maîtres présidé par le directeur d'école ne peut se prononcer
+que pour un seul redoublement ou pour un seul raccourcissement de la durée
+d'un cycle durant toute la scolarité primaire d'un élève. Toutefois, à titre
+exceptionnel, il peut se prononcer pour un second redoublement ou un second
+raccourcissement après avis de l'inspecteur de l'éducation nationale chargé de
+la circonscription du premier degré.
+
+La décision prise en conseil des maîtres est adressée aux représentants légaux
+de l'élève qui disposent d'un délai de quinze jours pour former un recours
+auprès de la commission départementale d'appel prévue à l'article D. 321-8.

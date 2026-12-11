@@ -1,0 +1,27 @@
+## Code rural et de la pêche maritime, article L411-75
+
+_Partie législative ; Livre IV : Baux ruraux ; Titre Ier : Statut du fermage et du métayage ; Chapitre Ier : Régime de droit commun ; Section 9 : Indemnité au preneur sortant._
+
+### Version à compter du 1995-02-02 | LEGIARTI000006583874
+
+En cas de cession du bail en application de l'article L. 411-35 ou de
+l'article L. 411-38, les améliorations faites sur le fonds par le preneur
+sortant et qui lui ouvrent droit, au terme du bail, à l'indemnité prévue par
+l'article L. 411-69 peuvent être cédées au preneur entrant.
+
+Dans le cas de l'article L. 411-38, les améliorations ainsi transférées
+donnent lieu à l'attribution de parts au profit du cédant.
+
+Dans le cas de l'article L. 411-35 ou de l'article L. 411-38, le preneur
+entrant est subrogé dans les droits à l'indemnité que l'intéressé aurait pu
+exercer en fin de bail vis-à-vis du bailleur.
+
+Un associé qui, dans les conditions prévues par les articles L. 323-14 et L.
+411-37, met à la disposition d'une société des biens dont il est locataire
+peut céder à ladite société les améliorations qu'il justifie avoir faites sur
+le fonds et qui lui ouvrent droit, au terme du bail, à l'indemnité prévue par
+l'article L. 411-69.
+
+La société lui attribue des parts correspondant à ce transfert. Elle est
+subrogée dans les droits à l'indemnité que l'intéressé aurait pu exercer en
+fin de bail vis-à-vis du bailleur.

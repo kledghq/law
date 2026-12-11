@@ -1,0 +1,18 @@
+## Code rural et de la pêche maritime, article R524-18
+
+_Partie réglementaire ; Livre V : Organismes professionnels agricoles ; Titre II : Sociétés coopératives agricoles ; Chapitre IV : Administration ; Section 2 : Assemblée générale._
+
+### Version à compter du 2019-11-08 | LEGIARTI000039342249
+
+A la clôture de chaque exercice, le conseil d'administration dresse un
+inventaire, établit des comptes annuels, un rapport aux associés, les
+documents prévus à l'article L. 521-3-1 et, le cas échéant, des comptes
+consolidés ou combinés ainsi qu'un rapport sur la gestion du groupe consolidé
+ou combiné. Ces documents sont mis à la disposition du ou des commissaires aux
+comptes un mois au moins avant la convocation de l'assemblée générale
+annuelle. Le rapport aux associés expose la situation de la coopérative
+agricole ou de l'union durant l'exercice écoulé, son évolution prévisible, le
+cas échéant ses activités en matière de recherche et de développement, les
+évènements importants entre la date de clôture de l'exercice et la date à
+laquelle il est établi, ainsi que dans un chapitre distinct les principes et
+modalités de la gouvernance d'entreprise.

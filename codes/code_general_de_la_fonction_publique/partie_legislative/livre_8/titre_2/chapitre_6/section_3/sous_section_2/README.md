@@ -1,0 +1,9 @@
+# Sous-section 2 : Affectation à des fonctions non opérationnelles
+
+[Code général de la fonction publique](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [Livre VIII : PRÉVENTION ET PROTECTION EN MATIÈRE DE SANTÉ ET DE SÉCURITÉ AU TRAVAIL](../../../../README.md) › [Titre II : PROTECTIONS LIÉES À LA MALADIE, À L'ACCIDENT, À L'INVALIDITÉ OU AU DÉCÈS](../../../README.md) › [Chapitre VI : Prise en charge de l'inaptitude de l'agent public à exercer ses fonctions](../../README.md) › [Section 3 : Cessation des fonctions opérationnelles des sapeurs-pompiers professionnels](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L826-15](article_l826_15.md)

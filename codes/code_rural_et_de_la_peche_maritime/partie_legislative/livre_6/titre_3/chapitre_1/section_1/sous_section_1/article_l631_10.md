@@ -1,0 +1,28 @@
+## Code rural et de la pêche maritime, article L631-10
+
+_Partie législative ; Livre VI : Production et marchés ; Titre III : Les accords interprofessionnels agricoles ; Chapitre Ier : Le régime contractuel en agriculture ; Section 1 : Dispositions générales. ; Sous-section 1 : Contenu des accords interprofessionnels à long terme_
+
+### Version à compter du 2022-04-22 | LEGIARTI000045629101
+
+A la demande de toutes les organisations signataires, l'accord
+interprofessionnel homologué fait l'objet, en vue de son extension, d'une
+enquête publique réalisée conformément au code de l'expropriation pour cause
+d'utilité publique.
+
+Au vu des résultats favorables de cette enquête, qui sont rendus publics, et
+après avis des chambres d'agriculture, de commerce et d'industrie concernées
+par l'extension de l'accord, un arrêté interministériel peut conférer à tout
+ou partie des clauses de l'accord un caractère obligatoire à l'égard des
+producteurs, acheteurs, transformateurs, quel que soit leur statut juridique.
+
+Dans le cas où l'extension de l'accord porte sur l'ensemble du territoire,
+l'avis visé à l'alinéa précédent est demandé à Chambres d'agriculture France
+et à CCI France.
+
+Le délai d'exécution des formalités concernant la procédure d'extension ne
+peut excéder quatre mois.
+
+Toutefois, l'extension d'un accord interprofessionnel ne comportant pas la
+signature des organisations représentatives de la coopération agricole ne peut
+être prononcée qu'après accord de l'organisation coopérative nationale
+représentant la branche de production intéressée.

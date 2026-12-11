@@ -1,0 +1,13 @@
+## Code général des collectivités territoriales, article LO6221-27
+
+_Partie législative ; SIXIÈME PARTIE : COLLECTIVITÉS D'OUTRE-MER RÉGIES PAR L'ARTICLE 74 DE LA CONSTITUTION ; LIVRE II : SAINT-BARTHÉLEMY ; TITRE II : LES INSTITUTIONS DE LA COLLECTIVITÉ ; CHAPITRE Ier : Le conseil territorial ; Section 2 : Fonctionnement ; Sous-section 6 : Commissions - Représentation au sein d'organismes extérieurs._
+
+### Version à compter du 2007-02-22 | LEGIARTI000006393865
+
+Le conseil territorial procède à la désignation de ses membres ou de ses
+délégués pour siéger au sein d'organismes extérieurs dans les cas et
+conditions prévus par les dispositions régissant ces organismes. La fixation
+par les dispositions précitées de la durée des fonctions assignées à ces
+membres ou délégués ne fait pas obstacle à ce qu'il puisse être procédé à tout
+moment, et pour le reste de cette durée, à leur remplacement par une nouvelle
+désignation opérée dans les mêmes formes.

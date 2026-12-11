@@ -1,0 +1,10 @@
+# Section 4 : De la cause.
+
+[Code civil](../../../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../../../README.md) › [Titre III : Des contrats ou des obligations conventionnelles en général](../../../README.md) › [Sous-titre Ier : Le contrat](../../README.md) › [Chapitre II : La formation du contrat](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : La nullité](sous_section_1/README.md): 8 articles
+- [Sous-section 2 : La caducité](sous_section_2/README.md): 2 articles

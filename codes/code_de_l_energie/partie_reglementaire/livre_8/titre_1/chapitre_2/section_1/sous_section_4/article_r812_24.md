@@ -1,0 +1,23 @@
+## Code de l'énergie, article R812-24
+
+_Partie réglementaire ; LIVRE VIII : LES DISPOSITIONS RELATIVES À L'HYDROGÈNE ; TITRE IER : LA PRODUCTION ; Chapitre II : Le soutien à la production de certaines catégories d'hydrogène ; Section unique : Procédure de mise en concurrence ; Sous-section 4 : Dispositions applicables aux candidats retenus_
+
+### Version à compter du 2023-09-04 | LEGIARTI000048040186
+
+Le contrat prévu à l'article L. 812-4 précise les modalités relatives aux
+indemnités dues en cas de résiliation de celui-ci par le producteur avant le
+terme prévu. Celles-ci ne peuvent être inférieures aux sommes actualisées
+perçues et versées au titre du contrat depuis la date de prise d'effet du
+contrat jusqu'à sa résiliation.
+
+Le producteur qui demande la résiliation de son contrat à la suite de l'arrêt
+définitif de son installation pour un motif indépendant de sa volonté n'est
+pas tenu de verser les indemnités de résiliation prévues au premier alinéa,
+sous réserve qu'il respecte les prescriptions relatives à la mise à l'arrêt
+définitif ou au démantèlement de son installation ou toute autre obligation
+prévue par le cahier des charges de la procédure de mise en concurrence. Le
+préfet de la région dans laquelle est située l'installation, dès qu'il est
+informé par le producteur de la mise en œuvre de ces prescriptions ou
+obligations, et après s'être assuré de leur correcte application, informe le
+ministre chargé de l'énergie, et, le cas échéant, son mandataire, que le
+producteur est dispensé du versement d'indemnités.

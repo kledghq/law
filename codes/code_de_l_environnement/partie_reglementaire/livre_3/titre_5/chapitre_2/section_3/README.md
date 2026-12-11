@@ -1,0 +1,11 @@
+# Section 3 : Autorisation
+
+[Code de l'environnement](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Espaces naturels](../../../README.md) › [Titre V : Paysages](../../README.md) › [Chapitre II : Allées d'arbres et alignements d'arbres bordant les voies ouvertes à la circulation publique](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R350-28](article_r350_28.md)
+- [Article R350-29](article_r350_29.md)
+- [Article R350-30](article_r350_30.md)

@@ -1,0 +1,19 @@
+## Code rural et de la pêche maritime, article L123-20
+
+_Partie législative ; Livre Ier : Aménagement et équipement de l'espace rural ; Titre II : Aménagement foncier rural ; Chapitre III : L'aménagement foncier agricole et forestier ; Section 4 : Dispositions particulières ; Sous-section 1 : L'aménagement foncier agricole et forestier en zone forestière._
+
+### Version à compter du 2009-11-11 | LEGIARTI000021248760
+
+Par dérogation aux articles L. 123-4 et L. 123-19, des apports de terrains
+forestiers peuvent être compensés par des attributions de terrains agricoles
+et inversement, sous réserve, le cas échéant, du paiement d'une soulte dans
+les conditions prévues au dernier alinéa de l'article L. 123-19. Cette
+compensation est possible, sans limitation, avec l'accord des intéressés. En
+l'absence de cet accord et à condition que cette mesure soit nécessaire à
+l'aménagement foncier, la compensation entre parcelles forestières et
+parcelles agricoles est possible dans la limite d'une surface maximum par
+propriétaire fixée, pour chaque secteur d'aménagement, par la commission
+départementale, après avis de la chambre d'agriculture et du Centre national
+de la propriété forestière. Elle ne peut excéder, pour chaque propriétaire, la
+surface de 4 hectares de parcelles agricoles apportées ou attribuées en
+échange de parcelles forestières.

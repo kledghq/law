@@ -1,0 +1,30 @@
+## Code de la santé publique, article D4333-6
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre III : Auxiliaires médicaux ; Titre III : Professions d'ergothérapeute et de psychomotricien ; Chapitre III : Dispositions communes ; Section unique : Enregistrement des membres des professions d'ergothérapeute et de psychomotricien_
+
+### Version à compter du 2012-01-01 | LEGIARTI000022913101
+
+Pour l'application de l'article L. 4333-1, les listes des professions
+d'ergothérapeute et de psychomotricien sont obtenues à partir des informations
+contenues dans le répertoire mentionné à l'article D. 4113-118. Le contenu de
+chaque liste est limité aux professionnels en exercice et, pour chacun d'eux,
+aux données suivantes :
+
+1° L'identifiant personnel dans le répertoire mentionné à l'article D.
+4113-118 ;
+
+2° Les nom et prénom d'exercice ;
+
+3° Les qualifications et titres professionnels correspondant à l'activité
+exercée ;
+
+4° Les coordonnées des structures d'exercice.
+
+Les listes sont consultables, dans chaque département, dans les locaux des
+services ou organismes ouverts au public, désignés par arrêté du ministre
+chargé de la santé ou, pour les ergothérapeutes et les psychomotriciens
+relevant des dispositions de l'article L. 4138-2 du code de la défense, par
+arrêté du ministre de la défense.
+
+Les listes sont également consultables sous forme électronique, dans des
+conditions fixées par l'arrêté prévu à l'article D. 4113-118.

@@ -1,0 +1,9 @@
+# Sous-section 1 : Agrément au titre du service civil volontaire.
+
+[Code de l'action sociale et des familles](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre Ier : Dispositions générales](../../../../README.md) › [Titre II : Compétences](../../../README.md) › [Chapitre Ier : Collectivités publiques et organismes responsables](../../README.md) › [Section 7 : Service civil volontaire](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D121-27](article_d121_27.md)

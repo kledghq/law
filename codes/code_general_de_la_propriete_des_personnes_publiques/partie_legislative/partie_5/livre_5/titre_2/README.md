@@ -1,0 +1,9 @@
+# TITRE II : ACQUISITION
+
+[Code général de la propriété des personnes publiques](../../../../README.md) › [Partie législative](../../../README.md) › [CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [LIVRE V : DISPOSITIONS RELATIVES À LA NOUVELLE-CALÉDONIE](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre unique](chapitre_1/README.md): 2 articles

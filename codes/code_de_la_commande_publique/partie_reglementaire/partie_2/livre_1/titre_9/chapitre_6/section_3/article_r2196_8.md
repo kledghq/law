@@ -1,0 +1,20 @@
+## Code de la commande publique, article R2196-8
+
+_Partie réglementaire ; DEUXIÈME PARTIE : MARCHÉS PUBLICS ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre IX : EXÉCUTION DU MARCHÉ ; Chapitre VI : INFORMATIONS RELATIVES À L'ACHAT ; Section 3 : Contrôle du coût de revient des marchés de l'Etat et de ses établissements publics_
+
+### Version à compter du 2019-04-01 | LEGIARTI000038327394
+
+Si le titulaire ne fournit pas à l'acheteur, dans le délai imparti par
+celui-ci, les renseignements sur les éléments techniques et comptables du coût
+de revient des prestations qui font l'objet du marché ou fournit des
+renseignements inexacts, l'acheteur peut, après mise en demeure restée sans
+effet, décider la suspension des paiements à intervenir dans la limite du
+dixième du montant du marché lorsque le manquement est le fait du titulaire ou
+retenir un montant équivalent. Après nouvelle mise en demeure infructueuse,
+l'acheteur peut décider de transformer cette retenue en retenue définitive,
+sans préjudice de la résiliation éventuelle du marché aux torts du titulaire.
+
+Lorsqu'une estimation du coût de revient est effectuée avant la notification
+du marché, l'acheteur indique dans les documents de la consultation et dans le
+marché les sanctions applicables en cas de manquement à l'obligation figurant
+au premier alinéa de l'article L. 2196-5.

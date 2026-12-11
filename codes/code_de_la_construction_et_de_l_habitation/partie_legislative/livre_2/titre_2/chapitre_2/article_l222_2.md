@@ -1,0 +1,28 @@
+## Code de la construction et de l'habitation, article L222-2
+
+_Partie législative ; Livre II : Statut des constructeurs. ; Titre II : Promotion immobilière. ; Chapitre II : Dispositions particulières au contrat de promotion immobilière pour la construction d'immeubles à usage d'habitation ou à usage professionnel et d'habitation._
+
+### Version à compter du 2000-12-14 | LEGIARTI000006824485
+
+Les dispositions du premier alinéa de l'article L. 222-1 ne sont pas non plus
+obligatoires, quel que soit le maître de l'ouvrage, lorsque la personne qui
+s'oblige à faire procéder à la construction est une société d'économie mixte
+dont le capital appartient pour plus de la moitié à des personnes morales de
+droit public.
+
+Elles ne sont pas non plus obligatoires lorsque la personne qui s'oblige
+envers le maître de l'ouvrage en une qualité indiquée au 3. de l'article 1779
+du code civil n'accomplit que les opérations administratives prévues à
+l'article 1831-1 du même code, reproduit à l'article L. 221-1 du présent code.
+
+Les sociétés des chapitres Ier, II et III du titre précédent qui, lors de
+l'achat d'une fraction de terrain sur lequel elles construiront, s'obligent à
+l'égard du vendeur, lequel conserve le surplus du terrain, à faire édifier
+pour son compte les immeubles correspondant audit surplus et à assumer la
+charge de leur coût ne sont pas tenues de passer un contrat de promotion avec
+ledit vendeur.
+
+Dans le cas prévu à l'alinéa précédent, les obligations contractées par la
+société à l'égard du vendeur sont garanties par la personne avec laquelle la
+société a conclu un contrat de promotion ou, s'il y a lieu, par son
+représentant légal ou statutaire assumant les obligations du promoteur.

@@ -1,0 +1,9 @@
+# Section 2 : Les écoles nationales supérieures d'ingénieurs
+
+[Code de l'éducation](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VII : Les établissements d'enseignement supérieur](../../../README.md) › [Titre IV : Les établissements d'enseignement supérieur à caractère administratif placés sous la tutelle du ministre chargé de l'enseignement supérieur](../../README.md) › [Chapitre unique](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D741-5](article_d741_5.md)

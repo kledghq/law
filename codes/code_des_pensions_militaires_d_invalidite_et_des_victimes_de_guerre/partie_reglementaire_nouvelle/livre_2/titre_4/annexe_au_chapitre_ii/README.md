@@ -1,0 +1,9 @@
+# Annexe au chapitre II
+
+[Code des pensions militaires d'invalidité et des victimes de guerre](../../../../README.md) › [Partie réglementaire (nouvelle)](../../../README.md) › [Livre II : DROITS ANNEXES À LA PENSION](../../README.md) › [Titre IV : DISPOSITIF D'ACCÈS AUX EMPLOIS DE LA FONCTION PUBLIQUE](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article Annexe au chapitre II](article_annexe_au_chapitre_ii.md)

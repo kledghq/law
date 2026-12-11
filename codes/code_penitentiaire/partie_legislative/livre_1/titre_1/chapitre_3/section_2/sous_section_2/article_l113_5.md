@@ -1,0 +1,17 @@
+## Code pénitentiaire, article L113-5
+
+_PARTIE LÉGISLATIVE ; Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE ; Titre Ier : ACTEURS ; Chapitre III : PERSONNELS ; Section 2 : Missions et attributions ; Sous-section 2 : Missions et attributions des personnels d'insertion et de probation_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045480574
+
+Les personnels des services pénitentiaires d'insertion et de probation sont
+chargés de préparer et d'exécuter les décisions de l'autorité judiciaire
+relatives à l'insertion et à la probation des personnes placées sous main de
+justice, prévenues ou condamnées.
+
+A cette fin, ils mettent en œuvre les politiques d'insertion et de prévention
+de la récidive, assurent le suivi ou le contrôle des personnes placées sous
+main de justice et préparent la sortie des personnes détenues. Ils procèdent à
+l'évaluation régulière de la situation matérielle, familiale et sociale des
+personnes condamnées et définissent, au vu de ces évaluations, le contenu et
+les modalités de leur prise en charge.

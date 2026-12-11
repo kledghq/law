@@ -1,0 +1,9 @@
+# Chapitre Ier : Salaire minimum de croissance - Rémunération mensuelle minimale
+
+[Code du travail](../../../../README.md) › [Partie réglementaire ancienne - Décrets simples](../../../README.md) › [Livre Ier : Conventions relatives au travail](../../README.md) › [Titre IV : Salaire](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 2 : Dispositions spéciales à certains salariés dont la rémunération est, de manière habituelle, constituée pour partie par la fourniture de la nourriture ou du logement.](section_2/README.md): 1 article

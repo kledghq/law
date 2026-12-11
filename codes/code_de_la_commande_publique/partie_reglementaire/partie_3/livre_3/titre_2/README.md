@@ -1,0 +1,9 @@
+# Titre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHÉLÉMY
+
+[Code de la commande publique](../../../../README.md) › [Partie réglementaire](../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../README.md) › [Livre III : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : DISPOSITIONS PARTICULIÈRES AU LIVRE Ier](chapitre_1/README.md): 3 articles

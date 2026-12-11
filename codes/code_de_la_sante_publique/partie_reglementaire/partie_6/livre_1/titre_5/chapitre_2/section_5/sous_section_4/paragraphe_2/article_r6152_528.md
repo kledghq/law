@@ -1,0 +1,16 @@
+## Code de la santé publique, article R6152-528
+
+_Partie réglementaire ; Sixième partie : Etablissements et services de santé ; Livre Ier : Etablissements de santé ; Titre V : Personnels médicaux et pharmaceutiques ; Chapitre II : Praticiens hospitaliers ; Section 5 : Statut des assistants des hôpitaux ; Sous-section 4 : Exercice de fonctions - Positions ; Paragraphe 2 : Départements d'outre-mer._
+
+### Version à compter du 2023-04-02 | LEGIARTI000047394614
+
+Lors de leur installation en Guadeloupe, en Guyane, en Martinique, à La
+Réunion, à Mayotte, à Saint-Barthélemy, à Saint-Martin ou à
+Saint-Pierre-et-Miquelon et lors de leur retour, après cette affectation, sur
+le territoire métropolitain, les frais de transport des assistants des
+hôpitaux, de leur conjoint et de leurs enfants à charge au sens du livre V du
+code de la sécurité sociale ainsi que les frais de déménagement de leur
+mobilier, afférents à leur changement de résidence sont supportés,
+conformément aux dispositions applicables aux fonctionnaires de l'Etat, par
+l'établissement de la collectivité concernée dans lequel les praticiens
+intéressés sont ou ont été affectés.

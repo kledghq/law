@@ -1,0 +1,12 @@
+## Code de l'action sociale et des familles, article L473-1
+
+_Partie législative ; Livre IV : Professions et activités d'accueil ; Titre VII : Mandataires judiciaires à la protection des majeurs et délégués aux prestations familiales ; Chapitre III : Dispositions pénales communes aux mandataires judiciaires à la protection des majeurs_
+
+### Version à compter du 2009-01-01 | LEGIARTI000006798098
+
+Le fait d'exercer une activité de mandataire judiciaire à la protection des
+majeurs sans avoir été agréé au titre de l'article L. 472-1 ou déclaré au sens
+de l'article L. 472-6 ou malgré la suspension, le retrait ou l'annulation
+prononcé en application de l'article L. 472-10 ou le retrait d'autorisation
+prévu à l'article L. 313-18 est puni d'un an d'emprisonnement et de 15 000
+Euros d'amende.

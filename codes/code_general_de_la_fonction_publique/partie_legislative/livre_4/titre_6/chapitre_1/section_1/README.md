@@ -1,0 +1,10 @@
+# Section 1 : Dispositions particulières à la Guadeloupe, la Guyane, la Martinique, La Réunion et Mayotte
+
+[Code général de la fonction publique](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre IV : PRINCIPES D'ORGANISATION ET DE GESTION DES RESSOURCES HUMAINES](../../../README.md) › [Titre VI : DISPOSITIONS PARTICULIÈRES RELATIVES À L'OUTRE-MER](../../README.md) › [Chapitre Ier : Dispositions particulières aux collectivités régies par l'article 73 de la constitution, à Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L461-2](article_l461_2.md)
+- [Article L461-3](article_l461_3.md)

@@ -1,0 +1,9 @@
+# LIVRE II : CONTRÔLE DES OPÉRATIONS IMMOBILIÈRES.
+
+[Code général de la propriété des personnes publiques](../../../README.md) › [Partie législative](../../README.md) › [QUATRIÈME PARTIE : AUTRES OPÉRATIONS IMMOBILIÈRES DES PERSONNES PUBLIQUES](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [TITRE UNIQUE : CONTRÔLE DE L'UTILISATION DES IMMEUBLES DE L'ÉTAT ET DE SES ÉTABLISSEMENTS PUBLICS.](titre_1/README.md): 1 article

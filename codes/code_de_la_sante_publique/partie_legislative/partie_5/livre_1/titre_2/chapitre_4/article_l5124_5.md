@@ -1,0 +1,13 @@
+## Code de la santé publique, article L5124-5
+
+_Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre IV : Fabrication et distribution en gros._
+
+### Version à compter du 2023-12-28 | LEGIARTI000048703375
+
+Lorsqu'un médicament ou produit soumis à l'autorisation de mise sur le marché
+prévue à l'article L. 5121-8 ou à l'autorisation temporaire mentionnée à
+l'article L. 5121-15 à l'enregistrement de médicament traditionnel à base de
+plantes ou à l'enregistrement de médicament homéopathique est commercialisé,
+l'entreprise qui l'exploite communique, sans délai, les dates de
+commercialisation de chaque présentation de ce médicament ou produit à
+l'Agence nationale de sécurité du médicament et des produits de santé.

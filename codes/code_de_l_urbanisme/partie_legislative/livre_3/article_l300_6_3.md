@@ -1,0 +1,15 @@
+## Code de l'urbanisme, article L300-6-3
+
+_Partie législative ; Livre III : Aménagement foncier_
+
+### Version à compter du 2023-12-29 | LEGIARTI000048694610
+
+Lorsque la mise en compatibilité des documents mentionnés à l'article L.
+300-6-1 est rendue nécessaire par la réalisation d'un projet de service
+express régional métropolitain défini à l'article L. 1215-6 du code des
+transports, les I et III à VI de l'article L. 300-6-1 du présent code
+s'appliquent. L'engagement de la procédure intégrée peut être décidé soit par
+l'Etat, soit par les collectivités territoriales ou leurs groupements
+compétents pour élaborer les documents d'urbanisme à mettre en compatibilité
+ou compétents pour autoriser ou réaliser le projet de service express régional
+métropolitain.

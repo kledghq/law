@@ -1,0 +1,9 @@
+# Chapitre II : Durée du travail
+
+[Code du travail](../../../../README.md) › [Partie réglementaire ancienne - Décrets en Conseil d'Etat](../../../README.md) › [Livre II : Réglementation du travail](../../README.md) › [Titre Ier : Conditions du travail](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Heures supplémentaires](section_1/README.md): 1 article

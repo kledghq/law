@@ -1,0 +1,10 @@
+# Section 1 : Obligation de financement.
+
+[Code du travail](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre III : La formation professionnelle continue](../../../README.md) › [Titre III : Financement de la formation professionnelle continue](../../README.md) › [Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L6331-1](article_l6331_1.md)
+- [Article L6331-2](article_l6331_2.md)

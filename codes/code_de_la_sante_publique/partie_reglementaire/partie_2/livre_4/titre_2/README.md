@@ -1,0 +1,9 @@
+# Titre II : Wallis-et-Futuna
+
+[Code de la santé publique](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Deuxième partie : Santé de la famille, de la mère et de l'enfant](../../README.md) › [Livre IV : Mayotte, Îles Wallis et Futuna et Terres Australes et Antarctiques françaises, Nouvelle-Calédonie et Polynésie française](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Protection et promotion de la santé maternelle et infantile](chapitre_1/README.md): 1 article

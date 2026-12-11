@@ -1,0 +1,11 @@
+# Section 3 : Attributions
+
+[Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../README.md) › [Titre VII : COMMISSIONS CONSULTATIVES PARITAIRES](../../README.md) › [Chapitre II : COMMISSIONS CONSULTATIVES PARITAIRES DANS LA FONCTION PUBLIQUE TERRITORIALE](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R272-19](article_r272_19.md)
+- [Article R272-20](article_r272_20.md)
+- [Article R272-21](article_r272_21.md)

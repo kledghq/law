@@ -1,0 +1,20 @@
+## Code de la santé publique, article R6152-54
+
+_Partie réglementaire ; Sixième partie : Etablissements et services de santé ; Livre Ier : Etablissements de santé ; Titre V : Personnels médicaux et pharmaceutiques ; Chapitre II : Praticiens hospitaliers ; Section 1 : Statut des praticiens hospitaliers à temps plein ; Sous-section 6 : Exercice de fonctions - Positions ; Paragraphe 4 : Détachement._
+
+### Version à compter du 2022-02-07 | LEGIARTI000045137943
+
+Sous réserve des dispositions de l'article R. 6152-53, le détachement d'office
+ne peut être prononcé que lorsque l'intérêt du service l'exige sur un emploi
+de praticien hospitalier de même discipline et comportant une rémunération
+équivalente, dans l'un des établissements mentionnés à l'article R. 6152-1.
+
+Le détachement d'office est prononcé par le directeur général du Centre
+national de gestion, après avis du chef de pôle, du chef de service, du
+président de la commission médicale d'établissement et du directeur, pour une
+période maximale de cinq ans renouvelable, pour la même durée, par tacite
+reconduction.
+
+Le détachement d'office prend fin lorsque la situation statutaire du praticien
+est modifiée ou lorsqu'il est nommé, dans les conditions prévues à l'article
+R. 6152-7, sur un poste de praticien hospitalier.

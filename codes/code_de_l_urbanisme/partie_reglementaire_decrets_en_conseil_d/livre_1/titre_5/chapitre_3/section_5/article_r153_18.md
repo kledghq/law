@@ -1,0 +1,17 @@
+## Code de l'urbanisme, article R153-18
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre Ier : Réglementation de l'urbanisme ; Titre V : Plan local d'urbanisme ; Chapitre III : Procédure d'élaboration, d'évaluation et d'évolution du plan local d'urbanisme ; Section 5 : Mise à jour des annexes du plan local d'urbanisme_
+
+### Version à compter du 2026-07-29 | LEGIARTI000054551732
+
+La mise à jour du plan local d'urbanisme est effectuée chaque fois qu'il est
+nécessaire de modifier le contenu des annexes prévu aux articles R. 151-51 et
+R. 151-52, et notamment le report en annexe du plan des servitudes d'utilité
+publique mentionnées à l'article R. 151-51. La direction départementale ou, le
+cas échéant, régionale des finances publiques reçoit communication, à
+l'initiative du maire, de l'annexe du plan local d'urbanisme consacrée aux
+servitudes d'utilité publique affectant l'utilisation du sol.
+
+Un arrêté du président de l'établissement public de coopération intercommunale
+compétent ou du maire constate dans chaque cas qu'il a été procédé à la mise à
+jour du plan.

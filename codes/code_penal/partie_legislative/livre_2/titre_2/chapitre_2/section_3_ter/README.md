@@ -1,0 +1,9 @@
+# Section 3 ter : De l'enregistrement et de la diffusion d'images de violence
+
+[Code pénal](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Des crimes et délits contre les personnes](../../../README.md) › [Titre II : Des atteintes à la personne humaine](../../README.md) › [Chapitre II : Des atteintes à l'intégrité physique ou psychique de la personne](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 222-33-3](article_222_33_3.md)

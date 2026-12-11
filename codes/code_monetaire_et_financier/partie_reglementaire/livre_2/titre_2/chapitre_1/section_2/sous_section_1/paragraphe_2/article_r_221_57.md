@@ -1,0 +1,8 @@
+## Code monétaire et financier, article R*221-57
+
+_Partie réglementaire ; Livre II : Les produits ; Titre II : Les produits d'épargne ; Chapitre Ier : Produits d'épargne générale à régime fiscal spécifique. ; Section 2 : L'épargne populaire. ; Sous-section 1 : Le compte sur livret d'épargne populaire. ; Paragraphe 2 : Dispositions relatives au fonctionnement des comptes sur livret d'épargne populaire._
+
+### Version à compter du 2005-08-25 | LEGIARTI000006683275
+
+L'autorité administrative compétente mentionnée aux articles R. 221-55 et R.
+221-56 est le ministre chargé de l'économie.

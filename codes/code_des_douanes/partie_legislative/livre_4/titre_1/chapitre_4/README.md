@@ -1,0 +1,10 @@
+# Chapitre IV : ACTES ÉTABLIS AU FORMAT NUMÉRIQUE ET TRANSMISSIONS PAR UN MOYEN DE COMMUNICATION ÉLECTRONIQUE
+
+[Code des douanes](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Actes établis au format numérique](section_1/README.md): 1 article
+- [Section 2 : Transmission des actes par un moyen de communication électronique](section_2/README.md): 1 article

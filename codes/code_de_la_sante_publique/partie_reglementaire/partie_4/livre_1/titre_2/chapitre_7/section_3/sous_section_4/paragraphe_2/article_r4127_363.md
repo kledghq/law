@@ -1,0 +1,21 @@
+## Code de la santé publique, article R4127-363
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre II : Organisation des professions médicales ; Chapitre VII : Déontologie ; Section 3 : Code de déontologie des sages-femmes ; Sous-section 4 : Devoirs de confraternité. ; Paragraphe 2 Exercice libéral_
+
+### Version à compter du 2026-01-01 | LEGIARTI000053302168
+
+Dans les cabinets regroupant plusieurs praticiens exerçant en commun, quel
+qu'en soit le statut juridique, l'exercice de la profession de sage-femme doit
+rester personnel. Chaque praticien garde son indépendance professionnelle.
+
+La sage-femme respecte le droit que possède toute personne de choisir
+librement sa sage-femme.
+
+La sage-femme peut utiliser des documents à en-tête commun de l'association ou
+de la société d'exercice dont elle est membre. La signataire doit être
+identifiable et son adresse mentionnée.
+
+Dans les associations de sages-femmes et les cabinets de groupe, toute
+pratique de compérage ou tout versement, acceptation ou partage de sommes
+d'argent entre praticiens est interdit, sous réserve des dispositions
+particulières relatives à l'exercice en société.

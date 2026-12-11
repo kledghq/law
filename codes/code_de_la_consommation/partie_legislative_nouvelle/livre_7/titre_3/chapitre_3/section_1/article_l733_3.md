@@ -1,0 +1,15 @@
+## Code de la consommation, article L733-3
+
+_Partie législative nouvelle ; Livre VII : TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Titre III : MESURES DE TRAITEMENT DES SITUATIONS DE SURENDETTEMENT ; Chapitre III : Mesures imposées ou recommandées ; Section 1 : Contenu et adoption des mesures imposées ou recommandées_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032224447
+
+La durée totale des mesures mentionnées à l'article L. 733-1 ne peut excéder
+sept années.
+
+Les mesures peuvent cependant excéder cette durée lorsqu'elles concernent le
+remboursement de prêts contractés pour l'achat d'un bien immobilier
+constituant la résidence principale du débiteur dont elles permettent d'éviter
+la cession ou lorsqu'elles permettent au débiteur de rembourser la totalité de
+ses dettes tout en évitant la cession du bien immobilier constituant sa
+résidence principale.

@@ -1,0 +1,15 @@
+## Code des transports, article R6511-1
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre V : LE PERSONNEL NAVIGANT ; Titre Ier : CONDITIONS D'EXERCICE DES ACTIVITÉS ; Chapitre unique. ; Section 1 : Dispositions communes_
+
+### Version à compter du 2025-12-29 | LEGIARTI000053225288
+
+Sous réserve des dispositions du règlement (UE) 2018/1139 du Parlement
+européen et du Conseil du 4 juillet 2018 concernant des règles communes dans
+le domaine de l'aviation civile et instituant une Agence de l'Union européenne
+pour la sécurité aérienne et des règlements pris pour son application, les
+conditions dans lesquelles les personnels mentionnés à l'article L. 6511-1
+sont pourvus de titres aéronautiques et de qualifications sont fixées par
+arrêté du ministre chargé de l'aviation civile et, dans le domaine des essais
+et réceptions, par arrêté conjoint du ministre chargé de l'aviation civile et
+du ministre de la défense.

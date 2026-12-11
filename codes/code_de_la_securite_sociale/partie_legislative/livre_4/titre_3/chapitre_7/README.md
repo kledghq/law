@@ -1,0 +1,9 @@
+# Chapitre 7 : Fonds commun des accidents du travail survenus dans la métropole.
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Accidents du travail et maladies professionnelles (Dispositions propres et dispositions communes avec d'autres branches)](../../README.md) › [Titre III : Prestations](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L437-1](article_l437_1.md)

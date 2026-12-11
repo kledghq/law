@@ -1,0 +1,9 @@
+## Code rural et de la pêche maritime, article R653-7
+
+_Partie réglementaire ; Livre VI : Production et marchés ; Titre V : Les productions animales ; Chapitre III : Reproduction et amélioration génétique des animaux d'élevage ; Section 2 : Les systèmes nationaux d'information génétique ; Sous-section 1 : Agrément des organismes ou établissements de sélection et approbation des programmes de sélection ; Paragraphe 2 : Approbation des programmes de sélection_
+
+### Version à compter du 2025-05-22 | LEGIARTI000051638563
+
+Un arrêté du ministre chargé de l'agriculture précise la composition et les
+modalités de dépôt des dossiers de demande d'approbation des programmes de
+sélection.

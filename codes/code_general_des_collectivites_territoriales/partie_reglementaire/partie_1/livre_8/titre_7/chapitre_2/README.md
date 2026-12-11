@@ -1,0 +1,9 @@
+# CHAPITRE II : Adoption et exécution des budgets.
+
+[Code général des collectivités territoriales](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../README.md) › [LIVRE VIII : COMMUNES DE LA POLYNÉSIE FRANÇAISE.](../../README.md) › [TITRE VII : DISPOSITIONS FINANCIÈRES ET COMPTABLES.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D1872-1](article_d1872_1.md)

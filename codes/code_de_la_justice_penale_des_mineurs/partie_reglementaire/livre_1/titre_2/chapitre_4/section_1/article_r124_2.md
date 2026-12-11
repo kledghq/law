@@ -1,0 +1,10 @@
+## Code de la justice pénale des mineurs, article R124-2
+
+_Partie réglementaire ; Livre I : DES MESURES ÉDUCATIVES ET DES PEINES ; Titre II : DES PEINES ; Chapitre IV : DU RÉGIME D'INCARCÉRATION ; Section 1 : Des conditions générales de détention_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045509938
+
+Lorsqu'un mineur détenu ne peut bénéficier d'un encellulement individuel pour
+l'un des motifs prévus aux articles L. 213-5 et L. 213-6 du code
+pénitentiaire, apprécié le cas échéant au regard de son état de santé, il ne
+peut être placé en cellule qu'avec un autre mineur de son âge.

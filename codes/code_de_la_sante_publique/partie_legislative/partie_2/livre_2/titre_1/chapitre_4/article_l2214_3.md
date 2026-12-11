@@ -1,0 +1,17 @@
+## Code de la santé publique, article L2214-3
+
+_Partie législative ; Deuxième partie : Santé de la famille, de la mère et de l'enfant ; Livre II : Interruption volontaire de grossesse ; Titre Ier : Dispositions générales ; Chapitre IV : Dispositions communes._
+
+### Version à compter du 2019-07-27 | LEGIARTI000038887317
+
+Chaque année, à l'occasion de la discussion du projet de loi de finances, le
+ministre chargé de la santé publie un rapport rendant compte de l'évolution
+démographique du pays, ainsi que de l'application des dispositions du présent
+titre.
+
+Ce rapport comporte des développements sur les aspects socio-démographiques de
+l'interruption de grossesse.
+
+L'Institut national d'études démographiques analyse et publie, en liaison avec
+l'Institut national de la santé et de la recherche médicale, les données
+relatives à la pratique de l'interruption volontaire de grossesse en France.

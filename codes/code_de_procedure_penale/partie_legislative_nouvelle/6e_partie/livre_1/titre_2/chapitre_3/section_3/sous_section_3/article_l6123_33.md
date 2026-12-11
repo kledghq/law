@@ -1,0 +1,10 @@
+## Code de procédure pénale, article L6123-33
+
+_Partie législative (nouvelle) ; 6E PARTIE : PROCÉDURES PARTICULIÈRES ; Livre IER : PROCÉDURES PÉNALES EUROPÉENNES ; Titre II : ENTRAIDE PÉNALE EUROPÉENNE ; Chapitre 3 : Décisions d'enquête européenne ; Section 3 : Reconnaissance et exécution par les autorités françaises d'une décision d'enquête européenne ; Sous-section 3 : Mesures d'enquête particulières_
+
+### Version à compter du 2029-01-01 | LEGIARTI000052684898
+
+Les dispositions de l'article L. 6123-15 sont applicables au transfèrement
+d'une personne détenue dans l'Etat d'émission aux fins d'exécution d'une
+décision d'enquête émise par un Etat membre et nécessitant sa présence sur le
+territoire national.

@@ -1,0 +1,9 @@
+# Sous-section 4 : Provisions techniques des opérations de réassurance
+
+[Code des assurances](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre III : Les entreprises](../../../../README.md) › [Titre IV : Dispositions comptables et statistiques](../../../README.md) › [Chapitre III : Plan et évaluations comptables particuliers à l'assurance](../../README.md) › [Section 1 : Engagements et provisions techniques](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R343-8](article_r343_8.md)

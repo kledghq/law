@@ -1,0 +1,22 @@
+## Code de la santé publique, article R4113-25
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre Ier : Exercice des professions médicales ; Chapitre III : Règles communes d'exercice de la profession ; Section 1 : Sociétés d'exercice libéral ; Sous-section 2 : Fonctionnement ; Paragraphe 2 : Dispositions propres à chaque profession médicale_
+
+### Version à compter du 2004-08-08 | LEGIARTI000006912578
+
+Une société d'exercice libéral de sages-femmes n'a, en principe, qu'un seul
+cabinet.
+
+La création ou le maintien d'un cabinet secondaire, sous quelque forme que ce
+soit, n'est possible qu'avec l'autorisation du conseil départemental ou des
+conseils départementaux intéressés.
+
+L'autorisation n'est pas cessible. Limitée à trois années et renouvelable
+après une nouvelle demande, elle peut être retirée à tout moment.
+
+Elle ne peut être refusée si l'éloignement d'une sage-femme est préjudiciable
+aux patientes. Elle est retirée lorsque l'installation d'une sage-femme est de
+nature à satisfaire les besoins des patientes.
+
+Une société d'exercice libéral de sages-femmes ne peut avoir plus d'un cabinet
+secondaire.

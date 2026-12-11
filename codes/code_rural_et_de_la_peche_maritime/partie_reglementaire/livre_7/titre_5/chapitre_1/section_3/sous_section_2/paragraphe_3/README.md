@@ -1,0 +1,9 @@
+# Paragraphe 3 : Réadaptation fonctionnelle et rééducation professionnelle.
+
+[Code rural et de la pêche maritime](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Livre VII : Dispositions sociales](../../../../../README.md) › [Titre V : Accidents du travail et maladies professionnelles](../../../../README.md) › [Chapitre Ier : Assurance obligatoire des salariés agricoles](../../../README.md) › [Section 3 : Prestations](../../README.md) › [Sous-section 2 : Prestations en nature](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R751-46](article_r751_46.md)

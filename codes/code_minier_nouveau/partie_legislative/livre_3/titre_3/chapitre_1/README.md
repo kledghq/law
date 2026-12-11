@@ -1,0 +1,9 @@
+# Chapitre Ier : Régime de l'exploitation des carrières
+
+[Code minier (nouveau)](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [LIVRE III : RÉGIME LÉGAL DES CARRIÈRES](../../README.md) › [TITRE III : L'EXPLOITATION DES CARRIÈRES](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L331-1](article_l331_1.md)

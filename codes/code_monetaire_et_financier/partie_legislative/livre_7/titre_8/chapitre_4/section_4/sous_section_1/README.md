@@ -1,0 +1,9 @@
+# Sous-section 1 : Dispositions relatives à l'Autorité de contrôle prudentiel et de résolution
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre VII : Dispositions relatives à l'outre-mer](../../../../README.md) › [Titre VIII : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE VI RELATIF AUX INSTITUTIONS EN MATIÈRE BANCAIRE ET FINANCIÈRE](../../../README.md) › [Chapitre IV : DISPOSITIONS PARTICULIÈRES À LA POLYNÉSIE FRANÇAISE](../../README.md) › [Section 4 : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L784-16](article_l784_16.md)

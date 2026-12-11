@@ -1,0 +1,15 @@
+## Code de la consommation, article L511-20
+
+_Partie législative nouvelle ; Livre V : POUVOIRS D'ENQUÊTE ET SUITES DONNÉES AUX CONTRÔLES ; Titre Ier : RECHERCHE ET CONSTATATION ; Chapitre Ier : Habilitations ; Section 2 : Autres agents habilités_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032225154
+
+Les agents mentionnés aux 1° à 6° et au dernier tiret du dernier alinéa du I
+de l'article L. 205-1 du code rural et de la pêche maritime ainsi que les
+agents assermentés de l'Etat chargés du contrôle des instruments de mesure
+sont habilités à constater les pratiques commerciales trompeuses mentionnées
+aux articles L. 121-2 à L. 121-4.
+
+Ils disposent à cet effet des pouvoirs prévus à la section 1, aux
+sous-sections 1 à 6 de la section 2 du chapitre II ainsi qu'à l'article L.
+512-15.

@@ -1,0 +1,17 @@
+# Annexe : RÈGLEMENT GÉNÉRAL DES AIDES FINANCIÈRES DU CENTRE NATIONAL DU CINÉMA ET DE L'IMAGE ANIMÉE
+
+[Code du cinéma et de l'image animée](../README.md)
+
+1389 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Livre I : DISPOSITIONS GÉNÉRALES](livre_1/README.md): 77 articles
+- [Livre II : SOUTIEN À LA CRÉATION CINÉMATOGRAPHIQUE ET À LA DIFFUSION EN SALLE](livre_2/README.md): 369 articles
+- [Livre III : SOUTIEN À LA CRÉATION AUDIOVISUELLE ET MULTIMÉDIA](livre_3/README.md): 259 articles
+- [Livre IV : SOUTIEN À LA DIVERSITÉ DE LA CRÉATION ET À LA DIFFUSION AUPRÈS DES PUBLICS](livre_4/README.md): 219 articles
+- [Livre V : SOUTIEN AUX ACTIONS EN FAVEUR DU PATRIMOINE CINÉMATOGRAPHIQUE](livre_5/README.md): 14 articles
+- [Livre VI : SOUTIEN À LA DIFFUSION VIDÉOGRAPHIQUE ET À L'INNOVATION TECHNOLOGIQUE](livre_6/README.md): 118 articles
+- [Livre VII : SOUTIEN À LA COOPÉRATION ET À LA DIFFUSION INTERNATIONALE ET EUROPÉENNE](livre_7/README.md): 89 articles
+- [Livre VIII : DISPOSITIONS DIVERSES](livre_8/README.md): 26 articles
+- [Livre IX : MESURES EXCEPTIONNELLES](livre_9/README.md): 218 articles

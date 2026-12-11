@@ -1,0 +1,27 @@
+## Code du travail, article L3322-7
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; LIVRE III : INTÉRESSEMENT, PARTICIPATION ET ÉPARGNE SALARIALE ; Titre II : Participation aux résultats de l'entreprise ; Chapitre II : Mise en place de la participation ; Section 1 : Mise en place dans l'entreprise._
+
+### Version à compter du 2018-01-01 | LEGIARTI000035653189
+
+Par dérogation à l'article L. 3322-6, un accord de groupe peut être passé
+entre les sociétés d'un même groupe ou seulement certaines d'entre elles.
+
+Cet accord est conclu selon l'une des modalités suivantes :
+
+1° Entre le mandataire des sociétés intéressées et le ou les salariés
+appartenant à l'une des entreprises du groupe mandatés à cet effet par une ou
+plusieurs organisations syndicales représentatives ;
+
+2° Entre le mandataire des sociétés intéressées et les représentants mandatés
+par chacun des comités sociaux et économiques concernés ;
+
+3° A la suite de la ratification, à la majorité des deux tiers du personnel,
+d'un projet d'accord proposé par le mandataire des sociétés du groupe. S'il
+existe dans les sociétés intéressées une ou plusieurs organisations syndicales
+représentatives ou, lorsque toutes les sociétés du groupe sont intéressées,
+s'il existe un comité de groupe, la ratification est demandée conjointement
+par le mandataire des sociétés du groupe et soit une ou plusieurs de ces
+organisations, soit la majorité des comités sociaux et économiques des
+sociétés concernées, soit le comité de groupe. La majorité des deux tiers est
+appréciée au niveau de l'ensemble des sociétés concernées.

@@ -1,0 +1,27 @@
+## Code rural et de la pêche maritime, article D214-12
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre Ier : La garde et la circulation des animaux et des produits animaux ; Chapitre IV : La protection des animaux ; Section 1 : Dispositions générales ; Sous-section 3 : La protection du patrimoine génétique des animaux des espèces canines et félines : les livres généalogiques._
+
+### Version à compter du 2011-05-20 | LEGIARTI000024046584
+
+Les opérations d'expertise en vue de la confirmation et de l'inscription à
+titre initial des animaux de l'espèce canine peuvent être confiées à un expert
+unique choisi sur une liste établie et mise à jour annuellement par la
+fédération tenant le livre généalogique en accord avec les associations
+spécialisées agréées.
+
+Appel des décisions de l'expert peut être interjeté dans les deux mois devant
+la fédération tenant le livre généalogique soit par le propriétaire de
+l'animal, soit par l'association spécialisée intéressée. La fédération tenant
+le livre généalogique désignera un jury d'appel composé d'au minimum trois
+experts choisis dans la liste visée à l'alinéa précédent du présent article,
+dont un accepté par l'appelant.
+
+Le préfet du département dans lequel doivent avoir lieu les opérations de
+confirmation est informé des dates et des lieux de rassemblement. Il peut y
+assister ou s'y faire représenter.
+
+A titre exceptionnel, le ministre chargé de l'agriculture peut désigner une
+commission composée de deux ou trois personnalités chargées d'examiner si les
+décisions prises par le jury d'appel répondent au but assigné à l'examen de
+confirmation, et de proposer éventuellement les solutions nécessaires.

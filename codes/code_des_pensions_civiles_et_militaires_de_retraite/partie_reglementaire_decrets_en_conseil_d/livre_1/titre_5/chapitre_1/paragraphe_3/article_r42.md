@@ -1,0 +1,10 @@
+## Code des pensions civiles et militaires de retraite, article R42
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre Ier : Dispositions générales relatives au régime général des retraites. ; Titre V : Invalidité. ; Chapitre Ier : Fonctionnaires civils. ; Paragraphe III : Dispositions communes._
+
+### Version à compter du 2012-01-01 | LEGIARTI000030188592
+
+Pour le fonctionnaire mis à la retraite au titre de l'article L. 27, le
+montant garanti prévu à l'article L. 30 s'applique à la seule pension
+rémunérant les services, la rente d'invalidité et la majoration spéciale pour
+assistance d'une tierce personne étant accordées en sus de ce montant.

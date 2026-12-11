@@ -1,0 +1,40 @@
+## Code du travail, article D3313-9
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre III : Dividende du travail : intéressement, participation et épargne salariale ; Titre Ier : Intéressement ; Chapitre III : Contenu et régime des accords ; Section 2 : Information des salariés._
+
+### Version à compter du 2024-07-01 | LEGIARTI000049854437
+
+La somme attribuée à un salarié en application de l'accord d'intéressement
+fait l'objet d'une fiche distincte du bulletin de paie.
+
+Cette fiche mentionne :
+
+1° Le montant global de l'intéressement ;
+
+2° Le montant moyen perçu par les bénéficiaires ;
+
+3° Le montant total des droits attribués à l'intéressé ;
+
+3° bis Le cas échéant, le montant des sommes reçues au titre des avances ;
+
+3° ter En cas de versement d'avances, le montant des droits attribués à
+l'intéressé restant à percevoir ou à reverser à l'employeur ;
+
+4° La retenue opérée au titre de la contribution sociale généralisée et de la
+contribution au remboursement de la dette sociale ;
+
+5° Lorsque l'intéressement est investi sur un plan d'épargne salariale, le
+délai à partir duquel les droits nés de cet investissement sont négociables ou
+exigibles et les cas dans lesquels ces droits peuvent être exceptionnellement
+liquidés ou transférés avant l'expiration de ce délai ;
+
+6° Les modalités d'affectation par défaut au plan d'épargne d'entreprise des
+sommes attribuées au titre de l'intéressement, conformément aux dispositions
+de l'article L. 3315-2.
+
+Elle comporte également, en annexe, une note rappelant les règles essentielles
+de calcul et de répartition prévues par l'accord d'intéressement.
+
+Sauf opposition du salarié concerné, la remise de cette fiche distincte peut
+être effectuée par voie électronique, dans des conditions de nature à garantir
+l'intégrité des données.

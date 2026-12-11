@@ -1,0 +1,11 @@
+# Sous-section 2 : Comités locaux
+
+[Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre III : RECRUTEMENT](../../../../README.md) › [Titre V : EMPLOI DES PERSONNES EN SITUATION DE HANDICAP](../../../README.md) › [Chapitre Ier : OBLIGATION D'EMPLOI ET FONDS POUR L'INSERTION DES PERSONNES HANDICAPÉES DANS LA FONCTION PUBLIQUE](../../README.md) › [Section 2 : Comité national et comités locaux du fonds pour l'insertion des personnes handicapées dans la fonction publique](../README.md)
+
+9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Paragraphe 1 : Composition](paragraphe_1/README.md): 3 articles
+- [Paragraphe 2 : Fonctionnement](paragraphe_2/README.md): 4 articles
+- [Paragraphe 3 : Attributions](paragraphe_3/README.md): 2 articles

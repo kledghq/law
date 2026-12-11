@@ -1,0 +1,31 @@
+## Code de l'environnement, article D213-74-1
+
+_Partie réglementaire ; Livre II : Milieux physiques ; Titre Ier : Eau et milieux aquatiques ; Chapitre III : Structures administratives et financières ; Section 5 : Comités de bassin et offices de l'eau dans les départements d'outre-mer ; Sous-section 2 : Offices de l'eau des départements d'outre-mer ; Paragraphe 2 : Dispositions financières._
+
+### Version à compter du 2024-07-11 | LEGIARTI000049947501
+
+Le programme d'actions mentionné au deuxième alinéa de l'article L. 2224-7-1
+du code général des collectivités territoriales est établi suivant le
+diagnostic des ouvrages et des équipements nécessaires à la distribution de
+l'eau potable. Il prend en compte les secteurs où la réhabilitation ou le
+renforcement des réseaux est prioritaire, de manière à réduire les
+conséquences des défaillances en termes des pertes, en mettant en œuvre un
+programme pluriannuel de renouvellement des canalisations (programme détaillé
+assorti d'un estimatif portant sur au moins 3 ans). Il intègre également les
+actions à mener pour assurer la recherche, l'identification et la réduction
+des fuites.
+
+Le taux de perte en eau du réseau au-delà duquel un plan d'action doit être
+mené, conformément aux dispositions de l'article L. 2224-7-1 du code général
+des collectivités territoriales, correspond à une valeur du coefficient de
+performance mentionnée au a du 3° du IV de l'article L. 213-10-5 du code de
+l'environnement, égale à 0. Ce plan d'actions visant à réduire le taux de
+pertes en eau du réseau, inclut un suivi annuel du rendement des réseaux de
+distribution d'eau, tenant compte des livraisons d'eau de l'année au titre de
+laquelle la valeur du coefficient de performance est égale à 0.
+
+En application du plan d'actions, le descriptif détaillé des ouvrages de
+transport et de distribution d'eau potable défini à l'article D. 2224-5-1 du
+code général des collectivités territoriales est mis à jour en indiquant les
+secteurs ayant fait l'objet de recherches de pertes d'eau par des réseaux de
+distribution ainsi que les réparations effectuées.

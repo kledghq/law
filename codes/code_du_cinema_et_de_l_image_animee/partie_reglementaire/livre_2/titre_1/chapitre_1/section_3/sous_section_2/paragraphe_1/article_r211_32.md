@@ -1,0 +1,34 @@
+## Code du cinéma et de l'image animée, article R211-32
+
+_Partie réglementaire ; Livre II : Professions et activités ; Titre Ier : Exercice des professions et activités du cinéma ; Chapitre Ier : Visa d'exploitation cinématographique ; Section 3 : Organisation et fonctionnement des instances consultatives ; Sous-section 2 : Commission de classification ; Paragraphe 1 : Composition de la commission de classification_
+
+### Version à compter du 2022-05-05 | LEGIARTI000045747861
+
+Le collège des experts comprend :
+
+1° Quatre membres titulaires et huit membres suppléants, choisis parmi les
+personnalités du monde médical ou spécialistes des sciences humaines
+qualifiées dans le domaine de la protection de l'enfance et de l'adolescence,
+désignés par le ministre chargé de la culture selon les modalités suivantes :
+
+a) Deux membres titulaires et quatre membres suppléants proposés par le
+ministre chargé de la santé ;
+
+b) Deux membres titulaires et quatre membres suppléants proposés par le
+ministre chargé de la famille ;
+
+2° Un membre titulaire et deux membres suppléants désignés par le ministre
+chargé de la culture sur proposition du ministre de la justice parmi les
+personnalités qualifiées dans le domaine de la protection de l'enfance et de
+la jeunesse ;
+
+3° Un membre titulaire et deux membres suppléants désignés par le ministre
+chargé de la culture sur proposition de l'Autorité de régulation de la
+communication audiovisuelle et numérique ;
+
+4° Deux membres titulaires et quatre membres suppléants désignés par le
+ministre chargé de la culture après consultation de l'Union nationale des
+associations familiales et de l'Association des maires de France ;
+
+5° Un membre titulaire et deux membres suppléants désignés par le ministre
+chargé de la culture sur proposition du Défenseur des droits.

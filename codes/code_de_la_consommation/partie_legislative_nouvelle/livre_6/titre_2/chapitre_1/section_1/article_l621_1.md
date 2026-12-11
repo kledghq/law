@@ -1,0 +1,15 @@
+## Code de la consommation, article L621-1
+
+_Partie législative nouvelle ; Livre VI : RÈGLEMENT DES LITIGES ; Titre II : ACTIONS EN JUSTICE DES ASSOCIATIONS DE DÉFENSE DES CONSOMMATEURS ; Chapitre Ier : Actions exercées dans l'intérêt collectif des consommateurs ; Section 1 : Action civile_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032224749
+
+Les associations régulièrement déclarées ayant pour objet statutaire explicite
+la défense des intérêts des consommateurs peuvent, si elles ont été agréées à
+cette fin en application de l'article L. 811-1, exercer les droits reconnus à
+la partie civile relativement aux faits portant un préjudice direct ou
+indirect à l'intérêt collectif des consommateurs.
+
+Les organisations définies à l'article L. 211-2 du code de l'action sociale et
+des familles sont dispensées de l'agrément pour agir en justice dans les
+conditions prévues au présent article.

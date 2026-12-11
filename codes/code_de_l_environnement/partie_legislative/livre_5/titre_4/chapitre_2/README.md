@@ -1,0 +1,41 @@
+# Chapitre II : Dispositions particulières à la gestion durable des matières et des déchets radioactifs
+
+[Code de l'environnement](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Prévention des pollutions, des risques et des nuisances](../../README.md) › [Titre IV : Déchets](../README.md)
+
+33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L542-1](article_l542_1.md)
+- [Article L542-1-1](article_l542_1_1.md)
+- [Article L542-1-1-1](article_l542_1_1_1.md)
+- [Article L542-1-2](article_l542_1_2.md)
+- [Article L542-1-3](article_l542_1_3.md)
+- [Article L542-1-4](article_l542_1_4.md)
+- [Article L542-2](article_l542_2.md)
+- [Article L542-2-1](article_l542_2_1.md)
+- [Article L542-2-2](article_l542_2_2.md)
+- [Article L542-2-3](article_l542_2_3.md)
+- [Article L542-2-4](article_l542_2_4.md)
+- [Article L542-3](article_l542_3.md)
+- [Article L542-4](article_l542_4.md)
+- [Article L542-5](article_l542_5.md)
+- [Article L542-6](article_l542_6.md)
+- [Article L542-7](article_l542_7.md)
+- [Article L542-8](article_l542_8.md)
+- [Article L542-9](article_l542_9.md)
+- [Article L542-10](article_l542_10.md)
+- [Article L542-10-1](article_l542_10_1.md)
+- [Article L542-10-2](article_l542_10_2.md)
+- [Article L542-11](article_l542_11.md)
+- [Article L542-11-1](article_l542_11_1.md)
+- [Article L542-12](article_l542_12.md)
+- [Article L542-12-1](article_l542_12_1.md)
+- [Article L542-12-1 A](article_l542_12_1_a.md)
+- [Article L542-12-2](article_l542_12_2.md)
+- [Article L542-12-3](article_l542_12_3.md)
+- [Article L542-13](article_l542_13.md)
+- [Article L542-13-1](article_l542_13_1.md)
+- [Article L542-13-2](article_l542_13_2.md)
+- [Article L542-13-3](article_l542_13_3.md)
+- [Article L542-14](article_l542_14.md)

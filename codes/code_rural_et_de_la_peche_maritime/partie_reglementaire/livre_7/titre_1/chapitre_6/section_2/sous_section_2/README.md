@@ -1,0 +1,9 @@
+# Sous-section 2 : Dérogations.
+
+[Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Dispositions sociales](../../../../README.md) › [Titre Ier : Réglementation du travail salarié](../../../README.md) › [Chapitre VI : Hébergement des salariés et participation des employeurs agricoles à l'effort de construction](../../README.md) › [Section 2 : Hébergement en résidence mobile ou démontable des travailleurs saisonniers](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R716-25](article_r716_25.md)

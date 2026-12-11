@@ -1,0 +1,16 @@
+## Code de la route, article R325-6
+
+_Partie réglementaire ; Livre III : Le véhicule. ; Titre II : Dispositions administratives. ; Chapitre V : Immobilisation et mise en fourrière ; Section 2 : Immobilisation._
+
+### Version à compter du 2001-06-01 | LEGIARTI000006841883
+
+Lorsque le véhicule circule en infraction aux règles relatives aux contrôles
+techniques, la décision d'immobilisation doit prescrire la présentation du
+véhicule à un contrôle technique dans une installation de contrôle du choix du
+conducteur.
+
+Dans ce cas, une fiche de circulation provisoire, valable sept jours, est
+établie par les autorités selon la procédure mentionnée à l'article R. 325-9.
+La ou les pièces administratives nécessaires à la circulation du véhicule sont
+restituées au vu d'un document attestant le résultat satisfaisant du contrôle
+technique.

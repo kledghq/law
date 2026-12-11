@@ -1,0 +1,14 @@
+## Code électoral, article L491
+
+_Partie législative ; Livre VI : Dispositions particulières à Mayotte, à Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon ; Titre II : Saint-Barthélemy ; Chapitre III : Dispositions applicables à l'élection des conseillers territoriaux_
+
+### Version à compter du 2007-02-22 | LEGIARTI000006354228
+
+Une commission de propagande est chargée de l'envoi et de la distribution des
+documents de propagande électorale.
+
+L'Etat prend à sa charge les dépenses provenant des opérations faites par la
+commission de propagande, celles résultant de son fonctionnement, ainsi que le
+coût du papier et l'impression des bulletins de vote, circulaires et frais
+d'affichage pour les candidats ou listes de candidats ayant obtenu au moins 5
+% des suffrages exprimés à l'un des deux tours de scrutin.

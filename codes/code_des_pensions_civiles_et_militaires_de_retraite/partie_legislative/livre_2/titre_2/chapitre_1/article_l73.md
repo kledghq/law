@@ -1,0 +1,20 @@
+## Code des pensions civiles et militaires de retraite, article L73
+
+_Partie législative ; Livre II : Dispositions particulières du régime général des retraites. ; Titre II : Dispositions particulières relatives à certaines catégories de retraites civiles et militaires. ; Chapitre Ier : Agents en service détaché._
+
+### Version à compter du 2004-01-01 | LEGIARTI000006362828
+
+Les avantages spéciaux prévus à l'article L. 12, a, sont accordés aux
+fonctionnaires et magistrats détachés hors d'Europe.
+
+Les avantages spéciaux attachés à l'accomplissement de services dans des
+emplois classés dans la catégorie active, définie à l'article L. 24, sont
+maintenus en faveur des fonctionnaires détachés dans un emploi classé dans
+cette catégorie pour exercer des fonctions de même nature que celles assumées
+dans le cadre d'origine ainsi qu'en faveur des fonctionnaires détachés pour
+exercer des fonctions de membre du Gouvernement, un mandat électif ou
+syndical, qui n'ont pas changé de catégorie durant leur position de
+détachement. Ces mêmes avantages sont maintenus en faveur des fonctionnaires
+détachés hors d'Europe, soit dans les administrations des territoires
+d'outre-mer, soit auprès d'un service français de coopération technique ou
+culturelle, soit auprès d'Etats étrangers ou d'organisations internationales.

@@ -1,0 +1,17 @@
+## Code de la santé publique, article R4131-11
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre III : Profession de médecin ; Chapitre Ier : Conditions d'exercice ; Section 3 : Sociétés coopératives._
+
+### Version à compter du 2020-01-01 | LEGIARTI000039347702
+
+Les statuts des coopératives de médecins sont établis soit par acte
+authentique, soit par acte sous seing privé, signé de tous les associés
+fondateurs.
+
+Dans le délai d'un mois à compter de la constitution de la coopérative, une
+expédition des statuts établis par acte authentique ou un original des statuts
+établis par acte sous seing privé est déposé au greffe du tribunal judiciaire
+du lieu du siège social. Il est donné récépissé de ce dépôt.
+
+Les modifications apportées aux statuts font également l'objet du dépôt prévu
+à l'alinéa précédent dans le délai d'un mois à compter de leur date.

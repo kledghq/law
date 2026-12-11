@@ -1,0 +1,9 @@
+## Code de la santé publique, article R2122-17
+
+_Partie réglementaire ; Deuxième partie : Santé de la famille, de la mère et de l'enfant ; Livre Ier : Protection et promotion de la santé maternelle et infantile ; Titre II : Actions de prévention concernant les futurs conjoints et parents ; Chapitre II : Examens de prévention durant et après la grossesse ; Section 2 : Normes minimales applicables aux consultations prénatales._
+
+### Version à compter du 2003-05-27 | LEGIARTI000006911215
+
+L'observation des conditions de la présente section est exigée de toute
+consultation qui n'a pas lieu dans le cabinet personnel d'un médecin
+praticien.

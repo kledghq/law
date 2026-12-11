@@ -1,0 +1,28 @@
+## Code de la santé publique, article L3841-4
+
+_Partie législative ; Troisième partie : Lutte contre les maladies et dépendances ; Livre VIII : Mayotte, îles Wallis et Futuna et Terres australes et antarctiques françaises, Nouvelle-Calédonie et Polynésie française ; Titre IV : Nouvelle-Calédonie et Polynésie française ; Chapitre Ier : Lutte contre les épidémies et certaines maladies transmissibles._
+
+### Version à compter du 2026-08-19 | LEGIARTI000054704775
+
+Les dispositions de l'article L. 3135-1 sont applicables en Nouvelle-Calédonie
+et en Polynésie française dans leur rédaction résultant de la loi n° 2026-791
+du 16 août 2026 actualisant la programmation militaire pour les années 2024 à
+2030 et portant diverses dispositions intéressant la défense, sous réserve des
+adaptations prévues au second alinéa.
+
+Pour l'application en Nouvelle-Calédonie et en Polynésie française des
+dispositions de cet article L. 3135-1 :
+
+1° Au premier alinéa du I, les mots “les médicaments non soumis aux
+dispositions de l'article L. 5121-8, mentionnés au II de l'article L. 5124-8
+et à l'article L. 5124-8-2” sont remplacés par les mots : "les médicaments non
+soumis à autorisation de mise sur le marché délivrée par l'Agence nationale de
+sécurité du médicament et des produits de santé, nécessaires à des besoins
+spécifiques de la défense et destinés à pallier l'absence de spécialité
+pharmaceutique disponible ou adaptée, les médicaments immunologiques, les
+médicaments biologiques et les médicaments autorisés dans un autre Etat membre
+de l'Union européenne ou un Etat partie à l'accord sur l'Espace économique
+européen" ;
+
+2° Au III, les mots : ", mentionnés au II de l'article L. 5211-3" ne sont pas
+applicables.

@@ -1,0 +1,21 @@
+## Code du sport, article R131-20
+
+_Partie réglementaire - Décrets ; LIVRE Ier : ORGANISATION DES ACTIVITÉS PHYSIQUES ET SPORTIVES ; TITRE III : FÉDÉRATIONS SPORTIVES ET LIGUES PROFESSIONNELLES ; Chapitre Ier : Fédérations sportives ; Section 2 : Fédérations agréées ; Sous-section 3 : Missions de conseillers techniques sportifs auprès des fédérations sportives_
+
+### Version à compter du 2020-03-16 | LEGIARTI000041728357
+
+Les personnels exerçant la mission de directeur technique national élaborent,
+en accord avec le président de la fédération intéressée, selon une périodicité
+pluriannuelle, des directives techniques nationales actualisées chaque année.
+Ils en informent le ministre chargé des sports puis les adressent aux
+entraîneurs nationaux, aux conseillers techniques nationaux et aux conseillers
+techniques régionaux.
+
+Les relations fonctionnelles entre, d'une part, les agents exerçant des
+missions de conseillers techniques sportifs et, d'autre part, selon les cas,
+le président de la fédération, de la ligue régionale ou du comité régional
+intéressés sont précisées dans la convention-cadre prévue à l'article R.
+131-23. Lorsqu'ils sont recrutés ou détachés sur contrat, ces agents sont
+évalués, selon les cas, par le ministre chargé des sports ou par le chef du
+service déconcentré dont ils relèvent au vu d'éléments fournis notamment par
+la fédération dans des conditions précisées dans la convention-cadre.

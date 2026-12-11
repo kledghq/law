@@ -1,0 +1,11 @@
+## Code général de la propriété des personnes publiques, article L2111-16
+
+_Partie législative ; DEUXIÈME PARTIE : GESTION ; LIVRE Ier : BIENS RELEVANT DU DOMAINE PUBLIC ; TITRE Ier : CONSISTANCE DU DOMAINE PUBLIC ; Chapitre Ier : Domaine public immobilier ; Section 6 : Domaine public aéronautique._
+
+### Version à compter du 2006-07-01 | LEGIARTI000006361195
+
+Le domaine public aéronautique est constitué des biens immobiliers appartenant
+à une personne publique mentionnée à l'article L. 1 et affectés aux besoins de
+la circulation aérienne publique. Il comprend notamment les emprises des
+aérodromes et les installations nécessaires pour les besoins de la sécurité de
+la circulation aérienne situées en dehors de ces emprises.

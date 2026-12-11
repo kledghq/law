@@ -1,0 +1,14 @@
+## Code de la construction et de l'habitation, article R232-7
+
+_Partie réglementaire ; Livre II : Statut des constructeurs. ; Titre III : Construction d'une maison individuelle. ; Chapitre II : Construction d'une maison individuelle sans fourniture de plan._
+
+### Version à compter du 2019-09-01 | LEGIARTI000039041673
+
+En cas de retard de livraison, les pénalités prévues au d de l'article L.
+232-1 ne peuvent être fixées à un montant inférieur à 1/3 000 du prix convenu
+par jour de retard.
+
+Le contrat peut prévoir à la charge du maître de l'ouvrage une pénalité pour
+retard de paiement. Toutefois, le taux de celle-ci ne peut excéder 1% par mois
+calculé sur les sommes non réglées si la pénalité pour retard de livraison est
+limitée à 1/3 000 du prix par jour de retard.

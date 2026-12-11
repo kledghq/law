@@ -1,0 +1,12 @@
+## Code de la mutualité, article D114-10
+
+_Partie réglementaire - Décrets simples ; Livre Ier : Règles générales applicables à l'ensemble des mutuelles, unions et fédérations. ; Chapitre IV : Fonctionnement des mutuelles, unions et fédérations : dispositions générales. ; Section 6 : Dispositions financières et comptables._
+
+### Version à compter du 2024-01-01 | LEGIARTI000048909773
+
+Sont tenues de nommer au moins un commissaire aux comptes et un suppléant
+choisis sur la liste mentionnée à l'article au I de l'article L. 821-13 du
+code de commerce les mutuelles et unions relevant du livre III et les
+fédérations qui dépassent deux des seuils suivants : a) 1 524 490 Euros pour
+le total du bilan ; b) 3 048 980 Euros pour le montant hors taxes des
+ressources ; c) 50 salariés en équivalent temps plein.

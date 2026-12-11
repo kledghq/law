@@ -1,0 +1,40 @@
+# Paragraphe 3 : De l'administration de la preuve
+
+[Code de procédure pénale](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre II : Des juridictions de jugement](../../../../README.md) › [Titre II : Du jugement des délits](../../../README.md) › [Chapitre Ier : Du tribunal correctionnel](../../README.md) › [Section 4 : Des débats](../README.md)
+
+32 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 427](article_427.md)
+- [Article 428](article_428.md)
+- [Article 429](article_429.md)
+- [Article 430](article_430.md)
+- [Article 431](article_431.md)
+- [Article 432](article_432.md)
+- [Article 433](article_433.md)
+- [Article 434](article_434.md)
+- [Article 435](article_435.md)
+- [Article 436](article_436.md)
+- [Article 437](article_437.md)
+- [Article 438](article_438.md)
+- [Article 439](article_439.md)
+- [Article 440](article_440.md)
+- [Article 441](article_441.md)
+- [Article 442](article_442.md)
+- [Article 442-1](article_442_1.md)
+- [Article 443](article_443.md)
+- [Article 444](article_444.md)
+- [Article 445](article_445.md)
+- [Article 446](article_446.md)
+- [Article 447](article_447.md)
+- [Article 448](article_448.md)
+- [Article 449](article_449.md)
+- [Article 450](article_450.md)
+- [Article 451](article_451.md)
+- [Article 452](article_452.md)
+- [Article 453](article_453.md)
+- [Article 454](article_454.md)
+- [Article 455](article_455.md)
+- [Article 456](article_456.md)
+- [Article 457](article_457.md)

@@ -1,0 +1,25 @@
+## Code de l'éducation, article R426-8
+
+_Partie réglementaire ; Livre IV : Les établissements d'enseignement scolaire. ; Titre II : Les collèges et les lycées. ; Chapitre VI : Le Centre national d'enseignement à distance. ; Section 2 : Organisation administrative. ; Sous-section 1 : Le conseil d'administration._
+
+### Version à compter du 2023-04-15 | LEGIARTI000047443129
+
+Les délibérations du conseil d'administration du Centre national
+d'enseignement à distance autres que celles mentionnées aux 8° et 11° de
+l'article R. 426-7 sont exécutoires de plein droit, à défaut d'approbation
+expresse notifiée dans ce délai, quinze jours après leur réception par les
+ministres chargés de l'éducation et de l'enseignement supérieur si l'un d'eux
+n'y a pas fait opposition dans ce délai.
+
+Les décisions prises par le directeur général par délégation du conseil
+d'administration et prises en application du dernier alinéa de l'article R.
+426-7 sont exécutoires dans les mêmes conditions.
+
+Les délibérations relatives aux 8° et 11° du même article doivent, pour
+devenir exécutoires, faire l'objet d'une approbation expresse des ministres
+chargés de l'éducation, de l'enseignement supérieur et du budget.
+
+Les délibérations portant sur le budget et le compte financier sont
+exécutoires dans les conditions prévues par le titre III du décret n°
+2012-1246 du 7 novembre 2012 relatif à la gestion budgétaire et comptable
+publique.

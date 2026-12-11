@@ -1,0 +1,9 @@
+# TITRE VI : INTÉRÊTS COMMUNS À PLUSIEURS COMMUNES
+
+[Code des communes de la Nouvelle-Calédonie](../../../README.md) › [Partie réglementaire](../../README.md) › [LIVRE Ier : ORGANISATION COMMUNALE](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre III : Syndicat de communes](chapitre_3/README.md): 2 articles

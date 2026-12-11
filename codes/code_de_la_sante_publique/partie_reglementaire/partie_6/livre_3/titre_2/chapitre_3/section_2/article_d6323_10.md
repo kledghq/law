@@ -1,0 +1,17 @@
+## Code de la santé publique, article D6323-10
+
+_Partie réglementaire ; Sixième partie : Etablissements et services de santé ; Livre III : Aide médicale urgente, permanence des soins, transports sanitaires et autres services de santé ; Titre II : Autres services de santé ; Chapitre III : Centre de santé ; Section 2 : Conditions techniques d'agrément._
+
+### Version à compter du 2024-06-22 | LEGIARTI000049763386
+
+Toute modification substantielle du projet de santé, notamment du règlement de
+fonctionnement, ou des autres éléments mentionnés à l'article D. 6323-9-1, le
+changement de l'organisme gestionnaire ou de son représentant légal, la
+modification d'implantation géographique du centre ou de son ou ses antennes
+lorsqu'elles existent, la fermeture d'une antenne, la modification qualitative
+ou quantitative du plateau technique, notamment l'installation d'un ou de
+plusieurs fauteuils dentaires supplémentaires, ainsi que toute modification
+susceptible d'avoir une incidence sur la politique menée par le centre de
+santé en matière de qualité et de sécurité des soins, est portée à la
+connaissance du directeur général de l'agence régionale de santé au plus tard
+dans les quinze jours par tout moyen conférant date certaine à sa réception.

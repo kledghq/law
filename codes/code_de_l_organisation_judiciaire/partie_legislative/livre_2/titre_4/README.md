@@ -1,0 +1,9 @@
+# TITRE IV : LA COUR D'ASSISES
+
+[Code de l'organisation judiciaire](../../../README.md) › [Partie législative](../../README.md) › [LIVRE II : JURIDICTIONS DU PREMIER DEGRÉ](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre unique](chapitre_1/README.md): 1 article

@@ -1,0 +1,11 @@
+# TITRE III : GESTION
+
+[Code général de la propriété des personnes publiques](../../../../README.md) › [Partie législative](../../../README.md) › [CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [LIVRE V : DISPOSITIONS RELATIVES À LA NOUVELLE-CALÉDONIE](../README.md)
+
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Biens relevant du domaine public](chapitre_1/README.md): 4 articles
+- [Chapitre II : Biens relevant du domaine privé](chapitre_2/README.md): 4 articles
+- [Chapitre III : Dispositions communes](chapitre_3/README.md): 7 articles

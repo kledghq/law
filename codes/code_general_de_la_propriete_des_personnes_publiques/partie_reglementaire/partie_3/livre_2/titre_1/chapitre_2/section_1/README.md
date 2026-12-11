@@ -1,0 +1,9 @@
+# Section 1 : Domaine immobilier
+
+[Code général de la propriété des personnes publiques](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [TROISIÈME PARTIE : CESSION](../../../../README.md) › [LIVRE II : BIENS RELEVANT DU DOMAINE PRIVÉ](../../../README.md) › [TITRE Ier : MODES DE CESSION](../../README.md) › [Chapitre II : Cessions à titre gratuit](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R3212-1](article_r3212_1.md)

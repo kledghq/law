@@ -1,0 +1,65 @@
+## Code du travail, article R6123-13
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre Ier : Principes généraux et organisation institutionnelle de la formation professionnelle ; Titre II : Rôle des régions, de l'Etat et des institutions de la formation professionnelle ; Chapitre III : Institutions de la formation professionnelle ; Section 3 : Comité paritaire interprofessionnel national pour l'emploi et la formation ; Sous-section 2 : Organisation de l'établissement ; Paragraphe 3 : Le directeur général_
+
+### Version à compter du 2026-12-03 | LEGIARTI000055176689
+
+Le directeur général :
+
+1° Prépare, signe conjointement avec le président du conseil administration et
+exécute la convention triennale d'objectifs et de performance prévue à
+l'article L. 6123-11 ;
+
+2° Prépare les délibérations du conseil d'administration et en assure
+l'exécution ;
+
+3° Prépare et exécute le budget de l'établissement ;
+
+4° Exécute les recettes et les dépenses, dans les conditions prévues au
+règlement intérieur ;
+
+5° A autorité sur l'ensemble des personnels de l'établissement et en assure la
+gestion. A ce titre, il recrute, nomme et gère le personnel ;
+
+6° Préside les instances de dialogue social de l'établissement ;
+
+7° Négocie et conclut les conventions et marchés se rapportant aux missions de
+l'établissement dans les limites fixées, le cas échéant, par le conseil
+d'administration. Dans le respect des orientations stratégiques arrêtées par
+le conseil d'administration en application du 22° du I de l'article R. 6123-8,
+il conduit la procédure de passation du marché public mentionné à l'article L.
+6111-6 et conclut ce marché ;
+
+8° Représente l'établissement en justice et dans les actes de la vie civile
+dans les conditions prévues le cas échéant par le conseil d'administration ;
+
+9° Etablit le rapport annuel d'activité au Parlement et au ministre chargé de
+la formation professionnelle ;
+
+10° Assure la publication de la liste actualisée des certifications
+professionnelles enregistrées au répertoire national des certifications
+professionnelles au titre de la procédure prévue au II de l'article L. 6113-5
+ainsi que des certifications et habilitations recensées dans le répertoire
+spécifique au titre de la procédure prévue à l'article L. 6113-6 ;
+
+11° (Abrogé) ;
+
+12° Rend compte de sa gestion au conseil d'administration et au ministre
+chargé de la formation professionnelle. Il rend également compte de sa gestion
+devant le Parlement en application de l'article L. 6123-8 ;
+
+13° Informe la commission chargée du conseil en évolution professionnelle
+prévue à l'article L. 6123-7-1 des conditions de mise en œuvre, du suivi et de
+l'évaluation du conseil en évolution professionnelle délivré par les
+opérateurs sélectionnés par France compétences mentionnés à l'article L.
+6111-6.
+
+Il peut déléguer sa signature aux personnels placés sous son autorité.
+
+Lorsqu'il se trouve dans une situation de conflit d'intérêts au titre d'une
+attribution mentionnée au présent article, le directeur général en informe
+sans délai le président du conseil d'administration.
+
+Le directeur général est alors suppléé par un directeur général adjoint ou, à
+défaut, par un agent exerçant des fonctions de direction au sein de
+l'établissement.

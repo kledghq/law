@@ -1,0 +1,22 @@
+## Code des pensions militaires d'invalidité et des victimes de guerre, article R423-17
+
+_Partie réglementaire (nouvelle) ; Livre IV : PUPILLES DE LA NATION ; Titre II : EFFETS DE L'ADOPTION ; Chapitre III : Placement des pupilles ; Section 2 : Placement chez des particuliers_
+
+### Version à compter du 2017-01-01 | LEGIARTI000033819670
+
+Au vu du rapport de l'enquête, le service départemental de l'Office national
+décide de l'acceptation ou du rejet de la demande.
+
+En cas d'acceptation, le placement est sanctionné par une convention passée
+entre le service départemental et le particulier déterminant les obligations
+respectives des deux parties, tant au point de vue moral que matériel, qu'en
+fonction de la situation propre de chaque enfant. Doivent figurer notamment
+dans cette convention :
+
+1° L'engagement formel d'assurer au pupille la formation scolaire ou
+professionnelle correspondant à son âge et à ses aptitudes et d'accepter, sur
+ce point comme sur tout ce qui touche le pupille qui lui est confié, le
+contrôle permanent du service départemental dont relève l'enfant ;
+
+2° Eventuellement, le montant de la participation financière du service
+départemental.

@@ -1,0 +1,9 @@
+# Paragraphe 5 : Avances et emprunts.
+
+[Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIÈRES](../../../../../README.md) › [TITRE VII : DISPOSITIONS APPLICABLES A MAYOTTE](../../../../README.md) › [CHAPITRE III : Communes de Polynésie française.](../../../README.md) › [Section 4 : Finances communales.](../../README.md) › [Sous-section 3 : Recettes.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2573-60](article_r2573_60.md)

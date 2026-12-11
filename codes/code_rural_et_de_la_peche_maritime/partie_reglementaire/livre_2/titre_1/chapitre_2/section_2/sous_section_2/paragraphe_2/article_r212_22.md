@@ -1,0 +1,42 @@
+## Code rural et de la pêche maritime, article R212-22
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre Ier : La garde et la circulation des animaux et des produits animaux ; Chapitre II : L'identification et les déplacements des animaux ; Section 2 : Identification des animaux ; Sous-section 2 : Identification des espèces bovine, ovine, caprine et porcine ; Paragraphe 2 : Dispositions spécifiques au cheptel bovin_
+
+### Version à compter du 2026-01-01 | LEGIARTI000052423177
+
+Les chambres d'agriculture sont chargées, selon des modalités fixées par
+arrêté du ministre chargé de l'agriculture :
+
+1° De la saisie, de la communication des données mentionnées à l'article R.
+212-14-1-1, et de la validation des notifications des informations transmises
+par les opérateurs détenant des bovins ;
+
+2° Du contrôle de la fourniture, aux détenteurs, des marques auriculaires
+d'identification, des registres des bovins, des inventaires d'étable et des
+passeports, hors volet sanitaire ;
+
+3° De l'identification des animaux importés de pays tiers ;
+
+4° De la mise en conformité de l'identification, en conservant le code
+national d'identification de la marque auriculaire, des animaux ayant perdu
+une marque auriculaire ;
+
+5° De la réidentification, en conservant le code national d'identification des
+marques auriculaires des animaux ayant perdu leurs deux marques auriculaires,
+après vérification auprès de l'exploitation conformément à l'article D. 212-19
+;
+
+6° De l'identification des animaux nés chez un détenteur, aux frais de
+celui-ci, dès lors que les règles d'identification prévues au I de l'article
+D. 212-19 ne sont pas respectées ;
+
+7° Du maintien de l'identification des animaux, aux frais du détenteur, dès
+lors que les obligations du V de l'article D. 212-19 ne sont pas respectées ;
+
+8° De l'information, de la formation et du conseil aux détenteurs pour les
+opérations d'identification, de maintien de l'identification et de
+notification à la base de données ;
+
+9° Du contrôle du respect, par tout détenteur de bovin, des règles
+d'identification, de maintien de l'identification ou de notification à la base
+de données définies dans le présent paragraphe.

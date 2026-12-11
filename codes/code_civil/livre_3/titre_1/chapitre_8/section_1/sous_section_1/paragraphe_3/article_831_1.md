@@ -1,0 +1,15 @@
+## Code civil, article 831-1
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre Ier : Des successions ; Chapitre VIII : Du partage. ; Section 1 : Des opérations de partage. ; Sous-section 1 : Dispositions communes. ; Paragraphe 3 : Des attributions préférentielles._
+
+### Version à compter du 2010-05-08 | LEGIARTI000022233280
+
+Au cas où ni le conjoint survivant, ni aucun héritier copropriétaire ne
+demande l'application des dispositions prévues à l'article 831 ou de celles
+des articles 832 ou 832-1, l'attribution préférentielle prévue en matière
+agricole peut être accordée à tout copartageant sous la condition qu'il
+s'oblige à donner à bail dans un délai de six mois le bien considéré dans les
+conditions fixées au chapitre VI du titre Ier du livre IV du code rural et de
+la pêche maritime à un ou plusieurs des cohéritiers remplissant les conditions
+personnelles prévues à l'article 831 ou à un ou plusieurs descendants de ces
+cohéritiers remplissant ces mêmes conditions.

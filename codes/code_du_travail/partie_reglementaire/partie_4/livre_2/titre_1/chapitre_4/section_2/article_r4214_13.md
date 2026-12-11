@@ -1,0 +1,10 @@
+## Code du travail, article R4214-13
+
+_Partie réglementaire ; Quatrième partie : Santé et sécurité au travail ; Livre II : Dispositions applicables aux lieux de travail ; Titre Ier : Obligations du maître d'ouvrage pour la conception des lieux de travail ; Chapitre IV : Sécurité des lieux de travail ; Section 2 : Voies de circulation et accès_
+
+### Version à compter du 2008-05-01 | LEGIARTI000018532493
+
+Les articles R. 4214-9 à R. 4214-12 s'appliquent également aux voies de
+circulation principales sur le terrain de l'entreprise, ainsi qu'aux voies de
+circulation utilisées pour la surveillance et l'entretien régulier des
+installations de l'entreprise.

@@ -1,0 +1,43 @@
+## Code de la sécurité sociale, article R163-13
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 3 : Médicaments remboursables et médicaments agréés pour les collectivités ; Section 1 : Prise en charge par les organismes de sécurité sociale - Liste des médicaments remboursables - Liste des médicaments agréés._
+
+### Version à compter du 2023-12-31 | LEGIARTI000048837113
+
+I.-Le ministre chargé de la sécurité sociale et le ministre chargé de la santé
+informent l'entreprise qui exploite le médicament, qui assure l'importation ou
+la distribution parallèles du médicament de leur intention de radier un
+médicament des listes prévues au premier alinéa de l'article L. 162-17 du
+présent code et à l'article L. 5123-2 du code de la santé publique ou de
+restreindre les conditions d'inscription de la spécialité sur ces listes.
+Toutefois, cette information n'est pas requise lorsque le médicament concerné
+fait l'objet d'un arrêt définitif de commercialisation ou d'une abrogation,
+totale ou partielle, de son autorisation de mise sur le marché.
+
+Le directeur général de l'Union nationale des caisses d'assurance maladie
+informe l'entreprise qui exploite, qui assure l'importation ou la distribution
+parallèles d'un médicament inscrit sur la liste prévue au premier alinéa de
+l'article L. 162-17 de son intention de modifier le taux de participation de
+l'assuré aux frais d'acquisition de ce médicament lorsque cette modification
+résulte d'un changement dans l'appréciation du niveau de service médical rendu
+par le produit. Le ministre chargé de la sécurité sociale, le ministre chargé
+de la santé et le comité économique des produits de santé sont également
+informés de cette intention.
+
+Dans les deux cas, l'entreprise qui exploite le médicament, qui assure
+l'importation ou la distribution parallèles du médicament peut présenter des
+observations écrites à la commission prévue à l'article R. 163-15, dans les
+vingt jours suivant la réception de cette information.
+
+II.-Lorsqu'un nouveau taux de participation de l'assuré aux frais
+d'acquisition d'un médicament a été fixé en application de l'article R. 160-5,
+les décisions du directeur général de l'Union nationale des caisses
+d'assurance maladie appliquant effectivement ce taux aux médicaments concernés
+ne peuvent prendre effet avant l'expiration d'un délai d'un mois suivant la
+date d'entrée en vigueur de ce taux.
+
+III.-Par dérogation au dernier alinéa du I, lorsque la radiation envisagée se
+fonde sur les dispositions du II de l'article R. 163-7, l'entreprise concernée
+peut adresser des observations écrites aux ministres chargés de la santé et de
+la sécurité sociale, dans le délai de vingt jours suivant la réception de
+l'information relative à ce projet de radiation.

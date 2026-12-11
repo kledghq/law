@@ -1,0 +1,10 @@
+# Chapitre Ier : La caisse centrale de réassurance
+
+[Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre IV : Organisations et régimes particuliers d'assurance](../../README.md) › [Titre III : Organismes particuliers d'assurance](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section II : Opérations effectuées avec la garantie de l'Etat](section_2/README.md): 7 articles
+- [Section III : Opérations de gestion](section_3/README.md): 3 articles

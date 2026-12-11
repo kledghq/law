@@ -1,0 +1,12 @@
+## Code de l'organisation judiciaire, article L215-1
+
+_Partie législative ; LIVRE II : JURIDICTIONS DU PREMIER DEGRÉ ; TITRE Ier : LE TRIBUNAL DE GRANDE INSTANCE ; Chapitre V : Dispositions particulières aux départements du Bas-Rhin, du Haut-Rhin et de la Moselle_
+
+### Version à compter du 2020-01-01 | LEGIARTI000038314195
+
+Dans les matières prévues au livre VI du code de commerce, le tribunal
+judiciaire ou, le cas échéant, la chambre commerciale de ce tribunal remplit
+les fonctions attribuées au tribunal de commerce.
+
+Les fonctions de juge-commissaire peuvent aussi être exercées par un juge du
+siège du tribunal judiciaire.

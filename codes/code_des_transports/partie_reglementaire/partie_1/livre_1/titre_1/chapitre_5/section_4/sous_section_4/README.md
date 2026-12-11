@@ -1,0 +1,9 @@
+# Sous-section 4 : Lutte contre la fraude
+
+[Code des transports](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [PREMIÈRE PARTIE : DISPOSITIONS COMMUNES](../../../../../README.md) › [LIVRE Ier : LE DROIT AU TRANSPORT](../../../../README.md) › [TITRE IER : DISPOSITIONS GÉNÉRALES](../../../README.md) › [Chapitre V : Les services numériques destinés à faciliter les déplacements](../../README.md) › [Section 4 : Dispositions relatives au service numérique d'information et de billettique multimodal](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R1115-15](article_r1115_15.md)

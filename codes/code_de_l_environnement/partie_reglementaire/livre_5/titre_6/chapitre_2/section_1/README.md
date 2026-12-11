@@ -1,0 +1,10 @@
+# Section 1 : Elaboration des plans de prévention des risques naturels prévisibles
+
+[Code de l'environnement](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre V : Prévention des pollutions, des risques et des nuisances](../../../README.md) › [Titre VI : Prévention des risques naturels](../../README.md) › [Chapitre II : Plans de prévention des risques naturels prévisibles](../README.md)
+
+21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Dispositions communes](sous_section_1/README.md): 12 articles
+- [Sous-section 2 : Dispositions particulières relatives aux aléas débordement de cours d'eau et submersion marine](sous_section_2/README.md): 9 articles

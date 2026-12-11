@@ -1,0 +1,19 @@
+## Code général de la propriété des personnes publiques, article R3113-4
+
+_Partie réglementaire ; TROISIÈME PARTIE : CESSION ; LIVRE Ier : BIENS RELEVANT DU DOMAINE PUBLIC ; TITRE UNIQUE : INALIÉNABILITÉ ET IMPRESCRIPTIBILITÉ ; Chapitre III : Transfert de propriété du domaine public fluvial_
+
+### Version à compter du 2012-06-01 | LEGIARTI000025194853
+
+Lorsqu'une collectivité autre que la région a formulé une demande de transfert
+de propriété d'un élément du domaine public fluvial, le préfet la transmet
+pour avis à la région intéressée. Celle-ci dispose d'un délai de six mois à
+compter de la date de saisine pour faire connaître son refus d'exercer son
+droit prioritaire au transfert ou pour déposer sa propre demande. L'absence de
+réponse dans le délai de six mois vaut refus implicite de la région d'exercer
+son droit de priorité.
+
+Lorsqu'une demande de transfert d'une voie d'eau émane d'une collectivité
+titulaire d'une concession au titre de l'article L. 2124-7 du code général de
+la propriété des personnes publiques, l'acceptation de la demande est
+subordonnée à l'engagement du concessionnaire d'accepter la résiliation de la
+concession à la date d'effet de la décision de transfert à son profit.

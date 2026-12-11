@@ -1,0 +1,23 @@
+## Code rural et de la pêche maritime, article L214-15
+
+_Partie législative ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre Ier : La garde et la circulation des animaux et des produits animaux ; Chapitre IV : La protection des animaux. ; Section 5 : Lieux de vente, d'hébergement et de stationnement d'animaux_
+
+### Version à compter du 2010-05-08 | LEGIARTI000022200200
+
+Les marchés, halles, stations d'embarquement ou de débarquement, les auberges,
+écuries, vacheries, bergeries, chenils et autres lieux ouverts au public,
+gratuitement ou non, pour la vente, l'hébergement, le stationnement ou le
+transport des animaux domestiques, sont soumis à l'inspection du vétérinaire
+sanitaire.
+
+A cet effet, tous propriétaires, locataires ou exploitants, ainsi que tous
+régisseurs ou préposés à la garde et à la surveillance de ces établissements,
+sont tenus de laisser pénétrer le vétérinaire sanitaire en vue d'y faire
+telles constatations qu'il juge nécessaires.
+
+Si la visite a lieu après le coucher du soleil, le vétérinaire sanitaire devra
+être accompagné du maire ou du représentant de la police locale.
+
+Des arrêtés conjoints du ministre chargé des transports et du ministre chargé
+de l'agriculture fixent les conditions dans lesquelles doit s'effectuer, dans
+les gares de chemins de fer, la surveillance du service sanitaire.

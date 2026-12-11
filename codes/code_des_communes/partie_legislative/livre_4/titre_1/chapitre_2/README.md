@@ -1,0 +1,9 @@
+# CHAPITRE 2 : Recrutement, formation et promotion sociale
+
+[Code des communes](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE 4 : Personnel communal](../../README.md) › [TITRE 1 : Agents nommés dans des emplois permanents à temps complet](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [SECTION 5 : Dispositions applicables à certains personnels](section_5/README.md): 2 articles

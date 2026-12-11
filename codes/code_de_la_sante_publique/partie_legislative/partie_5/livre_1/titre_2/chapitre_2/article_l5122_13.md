@@ -1,0 +1,10 @@
+## Code de la santé publique, article L5122-13
+
+_Partie législative ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre II : Médicaments à usage humain ; Chapitre II : Publicité._
+
+### Version à compter du 2000-06-22 | LEGIARTI000006689950
+
+Les dispositions des articles L. 5122-2, L. 5122-3, du premier alinéa de
+l'article L. 5122-6, des articles L. 5122-7, L. 5122-8, L. 5122-9 et L.
+5122-11 sont applicables à la publicité pour les générateurs, trousses et
+précurseurs.

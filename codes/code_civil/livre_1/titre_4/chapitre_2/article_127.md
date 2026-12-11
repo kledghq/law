@@ -1,0 +1,21 @@
+## Code civil, article 127
+
+_Livre Ier : Des personnes ; Titre IV : Des absents ; Chapitre II : De la déclaration d'absence_
+
+### Version à compter du 2016-11-20 | LEGIARTI000033460968
+
+Lorsque le jugement déclaratif d'absence est rendu, des extraits en sont
+publiés selon les modalités prévues à l'article 123, dans le délai fixé par le
+tribunal. La décision est réputée non avenue si elle n'a pas été publiée dans
+ce délai.
+
+Quand le jugement est passé en force de chose jugée, son dispositif est
+transcrit à la requête du procureur de la République sur les registres des
+décès du lieu du domicile de l'absent ou de sa dernière résidence. Mention de
+cette transcription est faite en marge des registres à la date du jugement
+déclarant l'absence ; elle est également faite en marge de l'acte de naissance
+de la personne déclarée absente.
+
+La transcription rend le jugement opposable aux tiers qui peuvent seulement en
+obtenir la rectification ou l'annulation, conformément aux articles 99 et
+99-1.

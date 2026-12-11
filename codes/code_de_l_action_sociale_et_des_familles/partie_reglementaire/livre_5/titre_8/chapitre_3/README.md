@@ -1,0 +1,9 @@
+# Chapitre III : Centres d'information sur les droits des femmes et des familles
+
+[Code de l'action sociale et des familles](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre V : Dispositions particulières applicables à certaines parties du territoire](../../README.md) › [Titre VIII : Saint-Barthélemy et Saint-Martin](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R583-1](article_r583_1.md)

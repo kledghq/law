@@ -1,0 +1,9 @@
+# Sous-section 3 : Dispositions propres à la fonction publique territoriale
+
+[Code général de la fonction publique](../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../README.md) › [Titre V : COMITÉS SOCIAUX](../../../README.md) › [Chapitre IV : FONCTIONNEMENT](../../README.md) › [Section 7 : Formations](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R254-87](article_r254_87.md)

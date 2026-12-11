@@ -1,0 +1,21 @@
+## Code de la santé publique, article R6312-35
+
+_Partie réglementaire ; Sixième partie : Etablissements et services de santé ; Livre III : Aide médicale urgente, permanence des soins, transports sanitaires et autres services de santé ; Titre Ier : Aide médicale urgente, permanence des soins et transports sanitaires ; Chapitre II : Transports sanitaires ; Section 2 : Autorisation de mise en service de véhicules de transports sanitaires terrestres ; Sous-section 2 : Autorisation de mise en service._
+
+### Version à compter du 2012-09-01 | LEGIARTI000026335019
+
+A l'expiration du délai mentionné au deuxième alinéa de l'article R. 6312-33,
+le directeur général de l'agence régionale de santé examine les demandes
+recevables et délivre, après avis du sous-comité des transports sanitaires,
+les autorisations de mise en service de véhicules qui précisent la catégorie
+du véhicule et le lieu d'implantation.
+
+Les autorisations sont attribuées selon les priorités rendues publiques et en
+fonction de la situation locale de la concurrence. Si plusieurs demandes
+satisfont également à ces critères, le choix s'opère par tirage au sort. Dans
+ce cas, les auteurs de ces demandes sont informés de la date du tirage au sort
+et peuvent y assister.
+
+La liste des personnes ayant bénéficié d'autorisations, indiquant pour chacune
+la catégorie et le lieu d'implantation des véhicules, est publiée au Recueil
+des actes administratifs de la préfecture.

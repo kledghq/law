@@ -1,0 +1,14 @@
+## Code de la propriété intellectuelle, article L335-1
+
+_Partie législative ; Première partie : La propriété littéraire et artistique ; Livre III : Dispositions générales relatives au droit d'auteur, aux droits voisins et droits des producteurs de bases de données ; Titre III : Procédures et sanctions ; Chapitre V : Dispositions pénales_
+
+### Version à compter du 2009-06-14 | LEGIARTI000020740299
+
+Les officiers de police judiciaire compétents peuvent procéder, dès la
+constatation des infractions prévues aux articles L. 335-4 à L. 335-4-2, à la
+saisie des phonogrammes et vidéogrammes reproduits illicitement, des
+exemplaires et objets fabriqués ou importés illicitement, de tout exemplaire,
+produit, appareil, dispositif, composant ou moyen portant atteinte aux mesures
+techniques et aux informations mentionnées respectivement aux articles L.
+331-5 et L. 331-11 ainsi qu'à la saisie des matériels spécialement installés
+en vue de tels agissements.

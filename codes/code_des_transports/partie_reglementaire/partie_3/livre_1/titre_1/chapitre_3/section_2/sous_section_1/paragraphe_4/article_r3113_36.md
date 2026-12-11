@@ -1,0 +1,24 @@
+## Code des transports, article R3113-36
+
+_PARTIE RÉGLEMENTAIRE ; TROISIÈME PARTIE : TRANSPORT ROUTIER ; LIVRE IER : LE TRANSPORT ROUTIER DE PERSONNES ; TITRE IER : LES TRANSPORTS PUBLICS COLLECTIFS ; Chapitre III : Accès à la profession de transporteur public routier de personnes ; Section 2 : Conditions d'accès à la profession ; Sous-section 1 : Obligations ; Paragraphe 4 : Capacité professionnelle_
+
+### Version à compter du 2017-01-01 | LEGIARTI000033449847
+
+L'attestation de capacité professionnelle en transport routier de personnes
+peut également être délivrée par le préfet de région :
+
+1° Aux personnes titulaires d'un diplôme national ou visé par l'Etat, d'un
+titre universitaire, d'un certificat d'études ou d'un titre professionnel
+délivrés en France par les établissements d'enseignement supérieur ou les
+organismes habilités, qui impliquent la connaissance de toutes les matières
+énumérées à l'annexe I du règlement (CE) n° 1071/2009 du 21 octobre 2009
+établissant des règles communes sur les conditions à respecter pour exercer la
+profession de transporteur par route, et abrogeant la directive 96/26/CE du
+Conseil. La liste de ces diplômes et titres est fixée par arrêté des ministres
+chargés respectivement des transports, de l'enseignement supérieur et du
+travail ;
+
+2° Aux personnes qui fournissent la preuve qu'elles ont géré de manière
+continue une entreprise de transport public routier de personnes dans un ou
+plusieurs Etats appartenant à l'Union européenne durant les dix années
+précédant le 4 décembre 2009.

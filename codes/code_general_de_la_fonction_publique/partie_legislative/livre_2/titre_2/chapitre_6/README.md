@@ -1,0 +1,10 @@
+# Chapitre VI : Entrée en vigueur et publication des accords
+
+[Code général de la fonction publique](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../README.md) › [Titre II : NÉGOCIATION ET ACCORDS COLLECTIFS](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L226-1](article_l226_1.md)
+- [Article L226-2](article_l226_2.md)

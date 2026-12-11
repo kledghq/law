@@ -1,0 +1,63 @@
+## Code de la sécurité sociale, article L223-8
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre II : Organismes nationaux ; Chapitre 3 bis : Caisse nationale de solidarité pour l'autonomie_
+
+### Version à compter du 2025-02-28 | LEGIARTI000051285437
+
+La Caisse nationale de solidarité pour l'autonomie assure :
+
+1° Le financement des établissements ou services sociaux et médico-sociaux
+mentionnés à l'article L. 314-3-1 du code de l'action sociale et des familles
+;
+
+2° Le financement des aides à l'investissement au bénéfice de ces
+établissements et services, ainsi que de l'habitat inclusif mentionné à
+l'article L. 281-1 du code de l'action sociale et des familles. Les dépenses
+d'aides à l'investissement immobilier des établissements mentionnés au 6° du I
+de l'article L. 312-1 du même code sont conditionnées à l'adaptation des
+bâtiments à la transition démographique ;
+
+3° Le financement des concours versés aux départements, destinés à couvrir une
+partie :
+
+a) Du coût de l'allocation personnalisée d'autonomie mentionnée à l'article L.
+232-1 du code de l'action sociale et des familles et le coût des mesures
+contribuant à l'attractivité, à la dignité et à l'amélioration des salaires
+des métiers des professionnels des services d'accompagnement et d'aide à
+domicile relevant du 6° du I de l'article L. 312-1 du même code ;
+
+b) Du coût de la prestation de compensation mentionnée à l'article L. 245-1
+dudit code, dont le coût des mesures contribuant à l'attractivité, à la
+dignité et à l'amélioration des salaires des métiers des professionnels des
+services d'accompagnement et d'aide à domicile relevant du 7° du I de
+l'article L. 312-1 du même code ;
+
+c) Des coûts d'installation ou de fonctionnement des maisons départementales
+des personnes handicapées ;
+
+d) Du coût des actions de prévention prévues au II de l'article L. 149-11 du
+même code et des dépenses de fonctionnement de la commission des financeurs de
+la prévention de la perte d'autonomie mentionnée au même article L. 149-11 ;
+
+e) Du surcroît des coûts mentionnés aux a et b du présent 3° résultant, pour
+les départements qui la versent, de la dotation prévue au 3° du I de l'article
+L. 314-2-1. Les modalités de détermination de ce montant sont précisées par
+décret en Conseil d'Etat ;
+
+g) Du surcroît du coût mentionné au b du présent 3° résultant de l'application
+du 3° du II de l'article L. 245-1 du code de l'action sociale et des familles
+;
+
+4° Le financement des autres dépenses d'intervention en faveur des personnes
+handicapées, des personnes âgées dépendantes et des proches aidants entrant
+dans le champ des missions de la Caisse nationale de solidarité pour
+l'autonomie définies à l'article L. 223-5. A cette fin, elle peut contribuer
+au financement d'actions contractualisées avec les conseils départementaux et
+les métropoles pour la transformation inclusive de l'offre médico-sociale ou
+d'autres formes d'habitat dans leurs domaines de compétence ainsi qu'au
+financement du fonds prévu à l'article L. 1435-8 du code de la santé publique
+pour le soutien à des actions, des expérimentations, des dispositifs ou des
+structures qui participent à la prise en charge des personnes âgées et des
+personnes handicapées ;
+
+5° Le financement de la gestion administrative.

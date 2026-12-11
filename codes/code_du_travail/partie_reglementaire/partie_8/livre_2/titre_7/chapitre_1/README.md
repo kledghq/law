@@ -1,0 +1,9 @@
+# Chapitre Ier : Compétence des agents
+
+[Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Huitième partie : Contrôle de l'application de la législation du travail](../../../README.md) › [Livre II : Lutte contre le travail illégal](../../README.md) › [Titre VII : Contrôle du travail illégal](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section unique : Cumuls irréguliers d'emplois](section_1/README.md): 1 article

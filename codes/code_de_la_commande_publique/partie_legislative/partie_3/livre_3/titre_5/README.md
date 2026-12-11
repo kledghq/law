@@ -1,0 +1,9 @@
+# Titre V : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA
+
+[Code de la commande publique](../../../../README.md) › [Partie législative](../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../README.md) › [Livre III : DISPOSITIONS RELATIVES À L'OUTRE-MER](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre unique.](chapitre_unique/README.md): 3 articles

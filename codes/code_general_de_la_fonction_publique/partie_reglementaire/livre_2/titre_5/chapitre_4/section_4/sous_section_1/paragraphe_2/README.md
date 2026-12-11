@@ -1,0 +1,9 @@
+# Paragraphe 2 : Représentants des collectivités territoriales et de leurs établissements
+
+[Code général de la fonction publique](../../../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../../../README.md) › [Titre V : COMITÉS SOCIAUX](../../../../README.md) › [Chapitre IV : FONCTIONNEMENT](../../../README.md) › [Section 4 : Organisation des séances](../../README.md) › [Sous-section 1 : Remplacements temporaires des membres des comités sociaux et des formations spécialisées](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R254-20](article_r254_20.md)

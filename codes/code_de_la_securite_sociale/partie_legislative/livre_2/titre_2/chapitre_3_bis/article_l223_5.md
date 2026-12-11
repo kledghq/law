@@ -1,0 +1,73 @@
+## Code de la sécurité sociale, article L223-5
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre II : Organismes nationaux ; Chapitre 3 bis : Caisse nationale de solidarité pour l'autonomie_
+
+### Version à compter du 2024-12-15 | LEGIARTI000049391415
+
+La Caisse nationale de solidarité pour l'autonomie gère la branche mentionnée
+au 5° de l'article L. 200-2 et, à cet effet, a pour rôle :
+
+1° De veiller à l'équilibre financier de cette branche. A ce titre, elle
+établit les comptes de celle-ci et effectue le règlement et la
+comptabilisation de toute opération relevant de cette branche. Elle est
+chargée de la gestion du risque ;
+
+2° De piloter et d'assurer l'animation et la coordination, dans le champ des
+politiques de soutien à l'autonomie des personnes âgées et des personnes
+handicapées, des acteurs participant à leur mise en œuvre, en particulier des
+services publics départementaux de l'autonomie, en vue de garantir l'équité,
+notamment territoriale, la qualité et l'efficience de l'accompagnement des
+personnes concernées. A ce titre, elle assure la collecte et la valorisation
+des données relatives aux besoins et à l'offre de services et de prestations.
+Elle conçoit et met en œuvre des systèmes d'information pouvant comporter
+l'hébergement de données de santé en lien avec le groupement public prévu à
+l'article L. 1111-24 du code de la santé publique, dont le système
+d'information unique pour la gestion par les départements de l'allocation
+personnalisée d'autonomie à domicile mentionné à l'article L. 232-21-5 et du
+système d'information commun mentionné à l'article L. 247-2 du code de
+l'action sociale et des familles. Elle met son expertise technique à la
+disposition des personnes publiques et des professionnels de l'aide à
+l'autonomie et soutient le développement de la formation dans ce domaine. Elle
+assure, au bénéfice des départements, des maisons départementales des
+personnes handicapées mentionnées à l'article L. 146-3 du même code et des
+maisons départementales de l'autonomie mentionnées à l'article L. 149-4 dudit
+code, une mission nationale d'accompagnement, de conseil et d'audit, en vue de
+déployer des outils de contrôle interne et de maîtrise des risques, de
+garantir la qualité du service, notamment celle du service public
+départemental de l'autonomie mentionné à l'article L. 149-5 du même code, et
+de veiller à l'égalité de traitement des demandes de droits et de prestations
+de soutien à l'autonomie. Elle évalue la contribution des maisons
+départementales des personnes handicapées et des maisons départementales de
+l'autonomie aux politiques de l'autonomie des personnes handicapées et des
+personnes âgées ;
+
+3° De contribuer, en assurant une répartition équitable sur le territoire
+national, au financement et au pilotage d'une politique de prévention de la
+perte d'autonomie et de lutte contre l'isolement, des établissements et
+services sociaux et médico-sociaux, des prestations individuelles d'aide à
+l'autonomie et des dispositifs mis en place aux niveaux national ou local en
+faveur de l'autonomie et des proches aidants et de contribuer au financement
+de l'investissement dans le champ du soutien à l'autonomie. Pour l'exercice de
+ces missions, la Caisse nationale de solidarité pour l'autonomie peut confier
+la réalisation d'opérations aux organismes des régimes obligatoires de
+sécurité sociale, dans des conditions faisant l'objet de conventions entre la
+caisse et ces organismes ;
+
+4° De contribuer à l'information des personnes âgées, des personnes
+handicapées et de leurs proches aidants, notamment en créant des services
+numériques et en favorisant la mise en place de guichets uniques au niveau
+départemental permettant de faciliter leurs démarches administratives et le
+suivi personnalisé de leurs parcours ;
+
+5° De contribuer à la recherche et à l'innovation dans le champ du soutien à
+l'autonomie des personnes âgées et des personnes handicapées ;
+
+6° De contribuer à la réflexion prospective sur les politiques de l'autonomie,
+leurs possibles adaptations territoriales et de proposer toute mesure visant à
+améliorer la couverture du risque, en prenant notamment en considération les
+inégalités liées au sexe afin d'élaborer des mesures correctives ;
+
+7° De contribuer à l'attractivité des métiers participant à l'accompagnement
+et au soutien à l'autonomie des personnes âgées et des personnes handicapées,
+notamment au travers de ses actions en faveur de la formation et de la
+professionnalisation des professionnels.

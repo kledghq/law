@@ -1,0 +1,22 @@
+## Code rural et de la pêche maritime, article D811-166-7
+
+_Partie réglementaire ; Livre VIII : Enseignement, formation professionnelle et développement agricoles, recherche agronomique ; Titre Ier : Enseignement et formation professionnelle agricoles ; Chapitre Ier : Dispositions relatives à l'enseignement et à la formation professionnelle agricoles publics ; Section 8 : Dispositions relatives à l'enseignement par la voie de l'apprentissage, de la formation professionnelle continue et des formations alternées, ainsi qu'à l'enseignement à distance ; Sous-section 1 : Enseignement par la voie de l'apprentissage et par la voie de la formation professionnelle continue et des formations alternées ; Paragraphe 2 : Dispositions propres à la préparation de chaque titre ou diplôme._
+
+### Version à compter du 2010-05-01 | LEGIARTI000022170495
+
+Le jury, présidé par un fonctionnaire de catégorie A membre de l'enseignement
+agricole public, est désigné par le directeur régional de l'alimentation, de
+l'agriculture et de la forêt organisateur de l'examen.
+
+Il peut s'adjoindre à titre consultatif des experts spécialisés.
+
+Les membres du jury et leurs suppléants sont choisis paritairement parmi :
+
+-des membres de l'enseignement et de la formation professionnelle agricoles
+dont la moitié au moins doit relever de l'enseignement et de la formation
+professionnelle agricoles publics ;
+
+-des professionnels du secteur d'activité concerné par l'option du brevet
+professionnel agricole, à parité employeurs ou exploitants agricoles et
+salariés, sauf dispositions particulières prévues dans l'arrêté de création
+d'une option.

@@ -1,0 +1,10 @@
+# Sous-section 2 : Organisation et fonctionnement
+
+[Code de l'organisation judiciaire](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [LIVRE V : DISPOSITIONS PARTICULIERES A SAINT-PIERRE-ET-MIQUELON, A MAYOTTE, A WALLIS ET FUTUNA, AUX TERRES AUSTRALES ET ANTARCTIQUES FRANCAISES, A LA POLYNESIE FRANCAISE ET A LA NOUVELLE CALEDONIE](../../../../README.md) › [TITRE V : DISPOSITIONS APPLICABLES A LA POLYNESIE FRANCAISE](../../../README.md) › [Chapitre II : Des juridictions](../../README.md) › [Section 2 : La cour d'appel](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R552-24](article_r552_24.md)
+- [Article R552-25](article_r552_25.md)

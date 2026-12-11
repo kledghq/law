@@ -1,0 +1,9 @@
+# Chapitre II : Les intermédiaires et les personnes faisant appel public à l'épargne habilités en vue de l'administration ou de la conservation d'instruments financiers
+
+[Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Les prestataires de services](../../README.md) › [Titre IV : Autres prestataires de services](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L542-1](article_l542_1.md)

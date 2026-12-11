@@ -1,0 +1,27 @@
+## Code du travail, article L2314-29
+
+_Partie législative ; Deuxième partie : Les relations collectives de travail ; Livre III : Les institutions représentatives du personnel ; Titre Ier : Délégué du personnel ; Chapitre IV : Nombre, élection et mandat ; Section 2 : Election ; Sous-section 4 : Mode de scrutin et résultat des élections._
+
+### Version à compter du 2018-01-01 | LEGIARTI000035651029
+
+Le scrutin est de liste à deux tours avec représentation proportionnelle à la
+plus forte moyenne.
+
+Au premier tour de scrutin, chaque liste est établie par les organisations
+syndicales mentionnées aux premier et deuxième alinéas de l'article L. 2314-5.
+Si le nombre des votants est inférieur à la moitié des électeurs inscrits, il
+est procédé, dans un délai de quinze jours, à un second tour de scrutin pour
+lequel les électeurs peuvent voter pour des listes autres que celles
+présentées par une organisation syndicale.
+
+Lorsque le nom d'un candidat a été raturé, les ratures ne sont pas prises en
+compte si leur nombre est inférieur à 10 % des suffrages exprimés en faveur de
+la liste sur laquelle figure ce candidat.
+
+Dans ce cas, les candidats sont proclamés élus dans l'ordre de présentation.
+
+Après la proclamation des résultats, l'employeur transmet, dans les meilleurs
+délais, par tout moyen, une copie des procès-verbaux aux organisations
+syndicales de salariés qui ont présenté des listes de candidats aux scrutins
+concernés ainsi qu'à celles ayant participé à la négociation du protocole
+d'accord préélectoral.

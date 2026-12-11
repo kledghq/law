@@ -1,0 +1,21 @@
+## Code des transports, article L2111-16-1
+
+_PARTIE LÉGISLATIVE ; DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDÉ ; LIVRE IER : SYSTÈME DE TRANSPORT FERROVIAIRE OU GUIDÉ ; TITRE IER : INFRASTRUCTURES ; Chapitre Ier : Infrastructures appartenant à l'Etat et à ses établissements publics ; Section 2 : Réseau ferré de France ; Sous-section 2 : Organisation_
+
+### Version à compter du 2020-01-01 | LEGIARTI000038582540
+
+Sont considérés comme dirigeants de SNCF Réseau pour l'application du présent
+article le président du conseil d'administration et les responsables de la
+direction générale. La liste des emplois de dirigeant est arrêtée par le
+conseil d'administration et communiquée à l'Autorité de régulation des
+transports, dans des conditions fixées par voie réglementaire.
+
+Pendant leur mandat, les dirigeants de SNCF Réseau ne peuvent exercer
+d'activités, ni avoir de responsabilités professionnelles dans une entreprise
+exerçant, directement ou par l'intermédiaire d'une de ses filiales, une
+activité d'entreprise ferroviaire ou dans une entreprise filiale d'une
+entreprise exerçant une activité d'entreprise ferroviaire, ni recevoir,
+directement ou indirectement, aucun avantage financier de la part de telles
+entreprises. L'évaluation de leur activité et leur intéressement ne peuvent
+être déterminés que par des indicateurs, notamment de résultats, propres à
+SNCF Réseau.

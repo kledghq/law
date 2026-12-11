@@ -1,0 +1,16 @@
+## Code rural et de la pêche maritime, article L731-25
+
+_Partie législative ; Livre VII : Dispositions sociales ; Titre III : Protection sociale des personnes non salariées des professions agricoles ; Chapitre Ier : Financement ; Section 2 : Cotisations ; Sous-section 2 : Dispositions particulières ; Paragraphe 1 : Prestations familiales._
+
+### Version à compter du 2025-02-28 | LEGIARTI000051284175
+
+Les personnes mentionnées à l'article L. 722-4 versent, au titre des
+prestations familiales, une cotisation pour elles-mêmes, à la caisse de
+mutualité sociale agricole à laquelle elles sont affiliées.
+
+Cette cotisation, dont le taux est identique à celui de la cotisation
+mentionnée au 2° de l'article L. 241-6 du code de la sécurité sociale, est
+assise sur l'assiette déterminée en application des articles L. 731-15, L.
+731-16 et L. 731-22 du présent code. Son taux fait l'objet d'une réduction,
+dans les conditions prévues à l'article L. 613-1 du code de la sécurité
+sociale.

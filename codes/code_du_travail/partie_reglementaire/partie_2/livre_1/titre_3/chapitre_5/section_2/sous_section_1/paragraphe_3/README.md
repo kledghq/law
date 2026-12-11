@@ -1,0 +1,10 @@
+# Paragraphe 3 : Biens et moyens
+
+[Code du travail](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../../../../../README.md) › [Livre Ier : Les syndicats professionnels](../../../../../README.md) › [Titre III : Statut juridique](../../../../README.md) › [Chapitre V : Ressources et moyens](../../../README.md) › [Section 2 : Financement des organisations syndicales de salariés et des organisations professionnelles d'employeurs](../../README.md) › [Sous-section 1 : Organisation et fonctionnement du fonds paritaire](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2135-17](article_r2135_17.md)
+- [Article R2135-18](article_r2135_18.md)

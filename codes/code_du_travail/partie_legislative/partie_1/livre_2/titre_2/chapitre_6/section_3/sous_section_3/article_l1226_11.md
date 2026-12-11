@@ -1,0 +1,14 @@
+## Code du travail, article L1226-11
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre VI : Maladie, accident et inaptitude médicale ; Section 3 : Accident du travail ou maladie professionnelle ; Sous-section 3 : Inaptitude consécutive à un accident du travail ou à une maladie professionnelle._
+
+### Version à compter du 2008-05-01 | LEGIARTI000006900978
+
+Lorsque, à l'issue d'un délai d'un mois à compter de la date de l'examen
+médical de reprise du travail, le salarié déclaré inapte n'est pas reclassé
+dans l'entreprise ou s'il n'est pas licencié, l'employeur lui verse, dès
+l'expiration de ce délai, le salaire correspondant à l'emploi que celui-ci
+occupait avant la suspension de son contrat de travail.
+
+Ces dispositions s'appliquent également en cas d'inaptitude à tout emploi dans
+l'entreprise constatée par le médecin du travail.

@@ -1,0 +1,17 @@
+## Code de l'urbanisme, article R*510-9
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre V : Implantation des services, établissements et entreprises ; Titre Ier : Dispositions administratives générales_
+
+### Version à compter du 2012-03-01 | LEGIARTI000025198482
+
+La décision accordant l'agrément fixe la surface de plancher autorisée et
+détermine les conditions et réserves auxquelles est subordonnée l'opération.
+
+La décision peut, soit subordonner la réalisation de l'opération à l'exécution
+effective d'engagements souscrits par le bénéficiaire, notamment quant à la
+création ou l'extension d'activités hors de la zone définie à l'article R.
+510-1, soit imposer des conditions concernant notamment la nature des
+activités susceptibles d'être exercées dans les locaux ou installations en
+cause, la durée pendant laquelle elles peuvent être exercées, la localisation
+des bâtiments et installations, la désaffectation, l'abandon ou la démolition
+de certains locaux ou installations, l'effectif qui pourra être employé.

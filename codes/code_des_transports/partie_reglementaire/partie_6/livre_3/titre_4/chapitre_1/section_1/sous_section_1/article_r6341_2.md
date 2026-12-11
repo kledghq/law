@@ -1,0 +1,24 @@
+## Code des transports, article R6341-2
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre III : LES AÉRODROMES ; Titre IV : SÛRETÉ AÉROPORTUAIRE ; Chapitre Ier : Dispositions générales ; Section 1 : Organisation administrative ; Sous-section 1 : Compétence ministérielle_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048323922
+
+Les modalités d'application, sur les aérodromes affectés à titre principal ou
+secondaire à l'aviation civile, des dispositions du droit de l'Union
+européenne ainsi que des lois et des règlements relatives à la sûreté de
+l'aviation civile, notamment les obligations relatives à la mise en œuvre des
+mesures de sûreté qui incombent selon leur domaine d'activité aux personnes
+mentionnées au I de l'article L. 6341-2, sont fixées, selon la nature et
+l'objet de ces mesures, soit par arrêté du ministre chargé de l'aviation
+civile, soit par arrêté conjoint du ministre chargé de l'aviation civile et du
+ministre de l'intérieur ainsi que, dans les cas où ces mesures concernent la
+sûreté du fret aérien, du ministre chargé des douanes.
+
+Ces arrêtés portent notamment sur la sûreté aéroportuaire, la sûreté des zones
+délimitées, la sûreté des aéronefs, la sûreté des passagers et des bagages de
+cabine, la sûreté des bagages de soute, la sûreté du fret et du courrier, la
+sûreté du courrier et du matériel de transporteur aérien, la sûreté des
+approvisionnements de bord, la sûreté des fournitures destinées aux aéroports,
+les mesures de sûreté en vol, le recrutement et la formation des personnels et
+les équipements de sûreté.

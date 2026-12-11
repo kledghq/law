@@ -1,0 +1,12 @@
+## Code des pensions civiles et militaires de retraite, article R*93
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Dispositions particulières du régime général des retraites. ; Titre III : Cumul de pensions avec des rémunérations d'activité ou d'autres pensions. ; Chapitre II : Cumul de pensions et de rémunérations d'activité._
+
+### Version à compter du 2004-01-01 | LEGIARTI000006363057
+
+Les titulaires d'une pension civile de l'Etat ou d'une rente viagère
+d'invalidité venant à servir à titre militaire pendant une guerre peuvent
+cumuler cette pension ou cette rente avec la solde militaire, même mensuelle,
+afférente à leur grade dans les armées. La même disposition est applicable aux
+retraités bénéficiaires d'une pension concédée au titre d'une activité exercée
+pour le compte de l'un des employeurs mentionnés à l'article L. 86-1.

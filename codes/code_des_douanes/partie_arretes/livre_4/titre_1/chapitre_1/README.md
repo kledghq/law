@@ -1,0 +1,9 @@
+# Chapitre Ier : OBLIGATIONS FAITES AUX AGENTS DE L'ADMINISTRATION DES DOUANES
+
+[Code des douanes](../../../../README.md) › [Partie Arrêtés](../../../README.md) › [Livre IV : POUVOIRS DE CONTRÔLE ET DE CONSTATATION](../../README.md) › [Titre Ier : DISPOSITIONS GÉNÉRALES](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section unique : Commission d'emploi](section_1/README.md): 3 articles

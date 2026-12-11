@@ -1,0 +1,18 @@
+## Code du sport, article R331-39
+
+_Partie réglementaire - Décrets ; LIVRE III : PRATIQUE SPORTIVE ; TITRE III : MANIFESTATIONS SPORTIVES ; Chapitre Ier : Organisation des manifestations sportives ; Section 5 : Concentrations et manifestations organisées sur les voies ouvertes ou dans les lieux non ouverts à la circulation publique et comportant la participation de véhicules terrestres à moteur ; Sous-section 5 : Homologation des circuits._
+
+### Version à compter du 2017-08-14 | LEGIARTI000035432456
+
+La commission a notamment pour missions :
+
+1° De vérifier que le circuit répond aux caractéristiques minimales imposées
+par les règles techniques et de sécurité prévues à l'article R. 331-19 ;
+
+2° De déterminer les aménagements à réaliser par les organisateurs pour
+assurer notamment la protection des spectateurs assistant à une manifestation,
+compte tenu de la nature de celle-ci ainsi que du nombre et du type des
+véhicules engagés ;
+
+3° De proposer, le cas échéant, les dispositions qu'elle estime justifiées par
+les nécessités de la sécurité et de la tranquillité publiques.

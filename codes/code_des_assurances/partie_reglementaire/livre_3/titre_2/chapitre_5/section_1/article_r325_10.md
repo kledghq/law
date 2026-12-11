@@ -1,0 +1,20 @@
+## Code des assurances, article R325-10
+
+_Partie réglementaire ; Livre III : Les entreprises ; Titre II : Régime administratif ; Chapitre V : Retrait de l'agrément administratif ; Section I : Règles générales._
+
+### Version à compter du 2016-01-01 | LEGIARTI000030582796
+
+Lorsqu'une entreprise fait l'objet d'un retrait ou d'une constatation de
+caducité de l'agrément administratif par l'Autorité de contrôle prudentiel et
+de résolution ou par l'autorité de contrôle d'un autre Etat membre, l'Autorité
+de contrôle prudentiel et de résolution prend, le cas échéant avec le concours
+des autorités de contrôle des Etats membres sur le territoire desquels
+l'entreprise opère, toutes mesures propres à sauvegarder les intérêts des
+assurés, souscripteurs et bénéficiaires de contrats prévues par les articles
+L. 612-30 à L. 612-39 du code monétaire et financier. Lorsque ces mesures
+consistent en la suspension, restriction ou interdiction temporaire de la
+libre disposition de tout ou partie des actifs de cette entreprise en
+application du 4° de l'article L. 612-33 du code monétaire et financier,
+l'Autorité de contrôle prudentiel et de résolution en informe au préalable les
+autorités de contrôle des Etats membres d'accueil concernées et leur demande
+de prendre les mêmes mesures.

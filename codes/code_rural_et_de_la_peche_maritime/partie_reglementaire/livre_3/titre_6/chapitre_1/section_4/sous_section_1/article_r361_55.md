@@ -1,0 +1,31 @@
+## Code rural et de la pêche maritime, article R361-55
+
+_Partie réglementaire ; Livre III : Exploitation agricole ; Titre VI : Calamités agricoles et assurance de la production agricole ; Chapitre Ier : Organisation générale du régime de garantie ; Section 4 : Mutualisation des risques sanitaires et environnementaux ; Sous-section 1 : Conditions d'organisation et de fonctionnement des fonds de mutualisation susceptibles d'être agréés_
+
+### Version à compter du 2012-01-01 | LEGIARTI000025098888
+
+Les fonds de mutualisation disposent d'une section commune et de sections
+spécialisées couvrant une ou plusieurs filières de production distinctes.
+Chacune de ces sections spécialisées est représentée au sein de leur conseil
+d'administration.
+
+Les fonds de mutualisation interviennent financièrement en faisant appel
+simultanément aux ressources de la section commune et des sections
+spécialisées, sauf dispositions contraires de leurs statuts ou de leurs
+règlements intérieurs.
+
+La création ou la modification de toute section spécialisée au sein d'un fonds
+de mutualisation est soumise à l'accord du conseil d'administration du fonds.
+
+Les sections ont notamment pour mission :
+
+― de faire des propositions d'intervention au conseil d'administration du
+fonds de mutualisation pour les filières de production qui les concernent ;
+
+― d'assurer le suivi de l'utilisation de leurs ressources financières.
+
+Les ressources d'une section ne peuvent être utilisées qu'au bénéfice des
+agriculteurs ayant contribué au financement de cette section.
+
+Les différentes sections d'un même fonds de mutualisation tiennent des
+comptabilités séparées.

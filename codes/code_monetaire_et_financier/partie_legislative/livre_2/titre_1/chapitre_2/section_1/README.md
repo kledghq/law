@@ -1,0 +1,12 @@
+# Section 1 : Les titres de capital
+
+[Code monétaire et financier](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Les produits](../../../README.md) › [Titre Ier : Les instruments financiers](../../README.md) › [Chapitre II : Titres de capital et titres donnant accès au capital.](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Actions de numéraire et d'apport](sous_section_1/README.md): 1 article
+- [Sous-section 2 : Actions à forme nominative obligatoire](sous_section_2/README.md): 3 articles
+- [Sous-section 3 : Actions de préférence](sous_section_3/README.md): 1 article
+- [Sous-section 4 : Dispositions applicables aux catégories de titres en voie d'extinction](sous_section_4/README.md): 5 articles

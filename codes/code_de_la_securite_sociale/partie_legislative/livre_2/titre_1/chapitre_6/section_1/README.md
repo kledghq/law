@@ -1,0 +1,9 @@
+# Section 1 : Constitution.
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses](../../../README.md) › [Titre I : Organismes locaux et régionaux - Organismes à circonscription nationale](../../README.md) › [Chapitre 6 : Constitution, groupement de caisses et délégations](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L216-1](article_l216_1.md)

@@ -1,0 +1,10 @@
+# Sous-Section 3 : Rémunérations
+
+[Code du travail](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Septième partie : Dispositions particulières à certaines professions et activités](../../../../../README.md) › [Livre Ier : Journalistes professionnels, professions du spectacle, de la publicité et de la mode](../../../../README.md) › [Titre II : Professions du spectacle, de la publicité et de la mode](../../../README.md) › [Chapitre Ier : Artistes du spectacle](../../README.md) › [Section 1 : Placement](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D7121-7](article_d7121_7.md)
+- [Article D7121-8](article_d7121_8.md)

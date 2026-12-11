@@ -1,0 +1,43 @@
+# Sous-section 2 : Pièces complémentaires exigibles en fonction de la situation ou de la nature du projet
+
+[Code de l'urbanisme](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre IV : Régime applicable aux constructions, aménagements et démolitions](../../../../README.md) › [Titre III : Dispositions propres aux constructions](../../../README.md) › [Chapitre Ier : Dispositions générales](../../README.md) › [Section 2 : Dossier de demande de permis de construire](../README.md)
+
+35 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R431-14-1](article_r431_14_1.md)
+- [Article R431-16](article_r431_16.md)
+- [Article R431-16-2](article_r431_16_2.md)
+- [Article R431-31-3](article_r431_31_3.md)
+- [Article R*431-13](article_r_431_13.md)
+- [Article R*431-14](article_r_431_14.md)
+- [Article R*431-16-1](article_r_431_16_1.md)
+- [Article R*431-16-3](article_r_431_16_3.md)
+- [Article R*431-17](article_r_431_17.md)
+- [Article R*431-18](article_r_431_18.md)
+- [Article R*431-18-1](article_r_431_18_1.md)
+- [Article R*431-19](article_r_431_19.md)
+- [Article R*431-20](article_r_431_20.md)
+- [Article R*431-21](article_r_431_21.md)
+- [Article R*431-22](article_r_431_22.md)
+- [Article R*431-22-1](article_r_431_22_1.md)
+- [Article R*431-23](article_r_431_23.md)
+- [Article R*431-23-1](article_r_431_23_1.md)
+- [Article R*431-23-2](article_r_431_23_2.md)
+- [Article R*431-24](article_r_431_24.md)
+- [Article R*431-25-1](article_r_431_25_1.md)
+- [Article R*431-25-2](article_r_431_25_2.md)
+- [Article R*431-26](article_r_431_26.md)
+- [Article R*431-27](article_r_431_27.md)
+- [Article R*431-27-1](article_r_431_27_1.md)
+- [Article R*431-28](article_r_431_28.md)
+- [Article R*431-29](article_r_431_29.md)
+- [Article R*431-30](article_r_431_30.md)
+- [Article R*431-31](article_r_431_31.md)
+- [Article R*431-31-1](article_r_431_31_1.md)
+- [Article R*431-31-2](article_r_431_31_2.md)
+- [Article R*431-32](article_r_431_32.md)
+- [Article R*431-33](article_r_431_33.md)
+- [Article R*431-33-1](article_r_431_33_1.md)
+- [Article R*431-33-2](article_r_431_33_2.md)

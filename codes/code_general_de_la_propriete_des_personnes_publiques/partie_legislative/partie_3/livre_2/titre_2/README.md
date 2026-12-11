@@ -1,0 +1,10 @@
+# TITRE II : PROCÉDURES DE CESSION ET D'ÉCHANGE
+
+[Code général de la propriété des personnes publiques](../../../../README.md) › [Partie législative](../../../README.md) › [TROISIÈME PARTIE : CESSION](../../README.md) › [LIVRE II : BIENS RELEVANT DU DOMAINE PRIVÉ](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Ventes](chapitre_1/README.md): 7 articles
+- [Chapitre II : Echange](chapitre_2/README.md): 3 articles

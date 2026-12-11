@@ -1,0 +1,29 @@
+## Code de l'énergie, article L641-7
+
+_Partie législative ; LIVRE VI : LES DISPOSITIONS RELATIVES AU PETROLE ; TITRE IV : LE RAFFINAGE ET LE STOCKAGE ; Chapitre Ier : Le raffinage et les produits pétroliers ; Section 2 : Produits pétroliers et carburants renouvelables_
+
+### Version à compter du 2022-01-01 | LEGIARTI000044872884
+
+Les fournisseurs de carburants qui mettent à la consommation les carburants
+énumérés par arrêté du ministre chargé de l'énergie et relevant des catégories
+fiscales des gazoles et des essences, au sens de l'article L. 312-22 du code
+des impositions sur les biens et services réduisent de 10 %, au plus tard le
+31 décembre 2020, les émissions de gaz à effet de serre, produites sur
+l'ensemble du cycle de vie du carburant par unité d'énergie, par rapport à la
+moyenne des émissions de gaz à effet de serre constatée sur le territoire de
+l'Union européenne en 2010 par unité d'énergie produite à partir de carburants
+fossiles. Les conditions et modalités de réalisation de cet objectif sont
+déterminées par décret en Conseil d'Etat.
+
+Un groupe de fournisseurs qui décident de se conformer conjointement à ces
+obligations de réduction est regardé comme un fournisseur unique pour
+l'application du présent article.
+
+Un fournisseur d'électricité destinée au fonctionnement de véhicules routiers
+peut s'associer à un ou plusieurs fournisseurs qui mettent les carburants à la
+consommation pour contribuer aux obligations de réduction définies au présent
+article, s'il peut démontrer sa capacité à mesurer et à contrôler efficacement
+l'électricité fournie pour le fonctionnement de ces véhicules.
+
+Un arrêté conjoint des ministres chargés de l'écologie et de l'énergie précise
+les modalités d'application des deux alinéas précédents.

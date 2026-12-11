@@ -1,0 +1,16 @@
+## Code de l'éducation, article L719-8
+
+_Partie législative ; Troisième partie : Les enseignements supérieurs ; Livre VII : Les établissements d'enseignement supérieur ; Titre Ier : Les établissements publics à caractère scientifique, culturel et professionnel ; Chapitre IX : Dispositions communes ; Section 3 : Contrôle administratif et financier._
+
+### Version à compter du 2020-01-01 | LEGIARTI000038902747
+
+En cas de difficulté grave dans le fonctionnement des organes statutaires des
+établissements publics à caractère scientifique, culturel et professionnel ou
+de défaut d'exercice de leurs responsabilités, le ministre chargé de
+l'enseignement supérieur peut prendre, à titre exceptionnel, toutes
+dispositions imposées par les circonstances. Pour l'exercice de ces pouvoirs,
+le ministre informe le Conseil national de l'enseignement supérieur et de la
+recherche dans les meilleurs délais. Dans ces mêmes cas, le recteur de région
+académique, chancelier des universités, a qualité pour prendre, à titre
+provisoire, les mesures conservatoires nécessaires après avoir consulté le
+président ou le directeur de l'établissement.

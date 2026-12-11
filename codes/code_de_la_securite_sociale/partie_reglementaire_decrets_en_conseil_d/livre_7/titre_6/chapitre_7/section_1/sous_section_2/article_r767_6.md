@@ -1,0 +1,31 @@
+## Code de la sécurité sociale, article R767-6
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre VII : Régimes divers - Dispositions diverses ; Titre 6 : Français résidant à l'étranger - Travailleurs migrants ; Chapitre 7 : Travailleurs migrants ; Section 1 : Centre des liaisons européennes et internationales de sécurité sociale ; Sous-section 2 : Organisation administrative_
+
+### Version à compter du 2022-03-28 | LEGIARTI000045417237
+
+Le conseil d'administration se réunit sur convocation de son président au
+moins une fois par an. La réunion est de droit à la demande du ministre chargé
+de la sécurité sociale ou du ministre chargé du budget. Ceux-ci peuvent
+demander l'inscription d'une question à l'ordre du jour.
+
+Les délibérations du conseil sont prises à la majorité des membres présents ;
+en cas de partage des voix, celle du président est prépondérante.
+
+Les délibérations du conseil d'administration sont exécutoires vingt jours
+après leur communication au ministre chargé de la sécurité sociale et au
+ministre chargé du budget, à moins que ceux-ci n'y fassent opposition dans ce
+délai. Les délibérations portant sur le budget et le compte financier sont
+exécutoires dans les conditions prévues par le titre III du décret n°
+2012-1246 du 7 novembre 2012 relatif à la gestion budgétaire et comptable
+publique. En cas d'urgence, le ministre chargé de la sécurité sociale peut
+autoriser l'exécution immédiate d'une délibération après accord du ministre
+chargé du budget.
+
+Les délibérations du conseil d'administration portant sur les acquisitions,
+échanges et aliénations d'immeubles ne sont exécutoires qu'après approbation
+expresse par les ministres précités.
+
+Le directeur du centre, le membre du corps du contrôle général économique et
+financier et le directeur comptable et financier de l'établissement assistent
+aux séances du conseil d'administration avec voix consultative.

@@ -1,0 +1,12 @@
+## Code de la défense, article L4271-4
+
+_Partie législative ; PARTIE 4 : LE PERSONNEL MILITAIRE ; LIVRE II : RÉSERVE MILITAIRE ; TITRE VII : DISPOSITIONS PÉNALES ; Chapitre unique_
+
+### Version à compter du 2023-08-03 | LEGIARTI000047926052
+
+Le fait pour une personne, appelée ou maintenue à l'activité en application
+des articles L. 2151-3, L. 2171-1, L. 2171-2-1, L. 4231-4 ou L. 4231-5 du
+présent code ou de l'article L. 421-3 du code de la sécurité intérieure, de
+s'être irrégulièrement absentée du poste auquel elle a été appelée à servir,
+constitue un abandon de poste passible des peines prévues à l'article L. 324-4
+du code de justice militaire.

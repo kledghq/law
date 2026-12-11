@@ -1,0 +1,36 @@
+## Code de l'énergie, article R311-39
+
+_Partie réglementaire ; LIVRE III : LES DISPOSITIONS RELATIVES À L'ÉLECTRICITÉ ; TITRE Ier : LA PRODUCTION ; Chapitre Ier : Les dispositions générales relatives à la production ; Section 4 : Modalités de contrôle des installations de production d'électricité ; Sous-section 1 : Agrément et obligations des organismes de contrôle_
+
+### Version à compter du 2023-11-19 | LEGIARTI000048429122
+
+L'organisme agréé conserve, pour chaque installation contrôlée, les résultats
+des visites de l'année précédente et, au moins, de ses deux dernières visites.
+Il tient ces documents à la disposition des agents mentionnés à l'article L.
+142-21.
+
+Il transmet au préfet de région, au cours du premier trimestre de chaque
+année, la liste des contrôles mentionnés aux articles R. 311-44 à R. 311-46 et
+R. 311-70 qu'il a effectués au cours de l'année écoulée, indiquant l'article
+dont ils relèvent et, selon le cas, pour chaque installation concernée,
+l'issue du contrôle et, le cas échéant, si l'attestation de conformité
+mentionnée aux articles R. 311-44 et R. 311-45 a été délivrée ou refusée. Il
+précise également la prescription mentionnée à l'article R. 311-43 concernée
+par chaque non-conformité détectée. Ces données sont confidentielles.
+
+Il transmet à chaque cocontractant, au cours du premier trimestre de chaque
+année, la liste des contrôles mentionnés à l'article R. 311-46 qu'il a
+effectués au cours de l'année écoulée sur les installations faisant l'objet
+d'un contrat avec le cocontractant à la date du contrôle, en précisant ceux
+ayant conduit à la constatation d'une non-conformité.
+
+Il transmet au ministre chargé de l'énergie, au cours du premier trimestre de
+chaque année, un rapport sur son activité de l'année écoulée.
+
+Ce rapport précise, notamment, à l'échelle nationale et régionale, le nombre
+de contrôles effectués pour chacune des filières définies à l'article R.
+314-1, l'article du présent code dont ils relèvent, ainsi que la fréquence des
+non-conformités constatées pour chacune des prescriptions mentionnées à
+l'article R. 311-43. Il précise également le nombre de contrôles réalisés, à
+l'échelle nationale et régionale, en application de l'article R. 311-70, ainsi
+que la fréquence des non-conformités constatées.

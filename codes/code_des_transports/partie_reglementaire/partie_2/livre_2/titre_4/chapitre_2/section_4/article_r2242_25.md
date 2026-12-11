@@ -1,0 +1,24 @@
+## Code des transports, article R2242-25
+
+_PARTIE RÉGLEMENTAIRE ; DEUXIÈME PARTIE : TRANSPORT FERROVIAIRE OU GUIDE ; Livre II : INTEROPÉRABILITÉ, SÉCURITÉ, SÛRETÉ DES TRANSPORTS FERROVIAIRES OU GUIDES ; Titre IV : POLICE DU TRANSPORT FERROVIAIRE OU GUIDÉ ; Chapitre II : Sanctions pénales ; Section 4 : Dispositions diverses_
+
+### Version à compter du 2026-03-30 | LEGIARTI000053731713
+
+Toute personne qui aura refusé d'obtempérer aux injonctions adressées par les
+fonctionnaires et agents mentionnés à l'article L. 2241-1 et par les agents
+exerçant l'activité mentionnée au 1° de l'article L. 611-1 du code de la
+sécurité intérieure au profit d'un opérateur de transport public de personnes,
+en vue de faire respecter les dispositions du présent chapitre ou de faire
+cesser un trouble à l'ordre public, pourra, dans les conditions prévues à
+l'article L. 2241-6, se voir enjoindre de quitter sans délai les espaces,
+gares ou stations gérés par l'exploitant du réseau de transport public, sans
+accéder aux véhicules affectés au transport public de voyageurs, ou de
+descendre d'un de ces véhicules.
+
+Le fait de refuser d'obtempérer aux injonctions adressées par les agents
+mentionnés au I de l'article L. 2241-1 et par les agents exerçant l'activité
+mentionnée au 1° de l'article L. 611-1 du code de la sécurité intérieure au
+profit d'un opérateur de transport public de personnes conformément à
+l'article L. 2241-6 pour assurer l'observation des dispositions du présent
+chapitre est puni de l'amende prévue pour les contraventions de la quatrième
+classe.

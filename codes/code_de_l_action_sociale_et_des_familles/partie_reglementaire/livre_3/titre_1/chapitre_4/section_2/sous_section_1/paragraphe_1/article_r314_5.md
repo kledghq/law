@@ -1,0 +1,31 @@
+## Code de l'action sociale et des familles, article R314-5
+
+_Partie réglementaire ; Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services ; Titre Ier : Etablissements et services soumis à autorisation ; Chapitre IV : Dispositions financières ; Section 2 : Règles budgétaires de financement ; Sous-section 1 : Dispositions générales relatives à la comptabilité, au budget et à la tarification ; Paragraphe 1 : Principes comptables et budgétaires généraux._
+
+### Version à compter du 2025-12-31 | LEGIARTI000053295673
+
+La nomenclature budgétaire et comptable est établie par référence au plan
+comptable général.
+
+Elle comporte quatre niveaux :
+
+1° Les classes de comptes ;
+
+2° Les comptes principaux ;
+
+3° Les comptes divisionnaires ;
+
+4° Les comptes élémentaires.
+
+La liste des comptes obligatoirement ouverts dans le budget et la comptabilité
+des établissements et services gérés par une personne morale de droit public
+et l'instruction budgétaire et comptable sont fixées par arrêté conjoint des
+ministres chargés de la comptabilité publique, des collectivités territoriales
+et de l'action sociale.
+
+La liste des comptes obligatoirement ouverts dans le budget et la comptabilité
+des établissements et services gérés par une personne morale de droit privé
+est fixée par arrêté du ministre chargé de l'action sociale.
+
+Les comptes non prévus dans ces listes sont ouverts conformément au plan
+comptable général.

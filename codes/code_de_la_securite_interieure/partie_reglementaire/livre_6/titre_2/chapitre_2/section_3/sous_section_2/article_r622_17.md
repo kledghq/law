@@ -1,0 +1,19 @@
+## Code de la sécurité intérieure, article R622-17
+
+_Partie réglementaire ; LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ ; TITRE II : ACTIVITÉS DES AGENCES DE RECHERCHES PRIVÉES ; Chapitre II : Conditions d'exercice ; Section 3 : Autorisation d'exercice des employés ; Sous-section 2 : Autorisation préalable d'accès à la formation professionnelle et autorisation provisoire d'exercice_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045456868
+
+L'autorisation préalable d'accès à la formation professionnelle et
+l'autorisation provisoire d'exercice, mentionnées aux articles L. 622-21 et L.
+622-22, sont délivrées sous la forme dématérialisée d'un numéro
+d'enregistrement par le directeur du Conseil national des activités privées de
+sécurité.
+
+L'organisme ou l'employeur qui assure la formation, auquel la personne
+titulaire de l'autorisation préalable ou de l'autorisation provisoire a
+communiqué le numéro d'enregistrement, a accès aux informations mentionnées à
+l'article R. 622-21 par le biais d'un téléservice mis en œuvre par le Conseil
+national des activités privées de sécurité dans le respect des dispositions de
+la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et
+aux libertés.

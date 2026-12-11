@@ -1,0 +1,10 @@
+# Section 3 : Modifications aux limites territoriales des communes
+
+[Code des communes de la Nouvelle-Calédonie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE Ier : ORGANISATION COMMUNALE](../../../README.md) › [TITRE Ier : NOM, LIMITES TERRITORIALES ET POPULATION DES COMMUNES](../../README.md) › [Chapitre II : Limites territoriales, chef-lieu et fusion des communes](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L112-13](article_l112_13.md)
+- [Article L112-14](article_l112_14.md)

@@ -1,0 +1,43 @@
+# Sous-section 1 : Conditions de prise en charge
+
+[Code de la sécurité sociale](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../README.md) › [Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales](../../../README.md) › [Chapitre 5 : Dispositifs médicaux à usage individuel](../../README.md) › [Section 1 : Dispositions générales relatives aux fournitures et appareils pris en charge au titre des prestations sanitaires](../README.md)
+
+35 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L165-1](article_l165_1.md)
+- [Article L165-1-1](article_l165_1_1.md)
+- [Article L165-1-1-1](article_l165_1_1_1.md)
+- [Article L165-1-3](article_l165_1_3.md)
+- [Article L165-1-4](article_l165_1_4.md)
+- [Article L165-1-5](article_l165_1_5.md)
+- [Article L165-1-6](article_l165_1_6.md)
+- [Article L165-1-7](article_l165_1_7.md)
+- [Article L165-1-8](article_l165_1_8.md)
+- [Article L165-2](article_l165_2.md)
+- [Article L165-2-1](article_l165_2_1.md)
+- [Article L165-2-2](article_l165_2_2.md)
+- [Article L165-3](article_l165_3.md)
+- [Article L165-3-1](article_l165_3_1.md)
+- [Article L165-3-2](article_l165_3_2.md)
+- [Article L165-3-3](article_l165_3_3.md)
+- [Article L165-3-4](article_l165_3_4.md)
+- [Article L165-4](article_l165_4.md)
+- [Article L165-4-1](article_l165_4_1.md)
+- [Article L165-4-2](article_l165_4_2.md)
+- [Article L165-4-3](article_l165_4_3.md)
+- [Article L165-5-1](article_l165_5_1.md)
+- [Article L165-5-1-1](article_l165_5_1_1.md)
+- [Article L165-5-2](article_l165_5_2.md)
+- [Article L165-6](article_l165_6.md)
+- [Article L165-6-1](article_l165_6_1.md)
+- [Article L165-7](article_l165_7.md)
+- [Article L165-8](article_l165_8.md)
+- [Article L165-8-1](article_l165_8_1.md)
+- [Article L165-9](article_l165_9.md)
+- [Article L165-9-1](article_l165_9_1.md)
+- [Article L165-10](article_l165_10.md)
+- [Article L165-11](article_l165_11.md)
+- [Article L165-12](article_l165_12.md)
+- [Article L165-13](article_l165_13.md)

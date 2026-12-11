@@ -1,0 +1,8 @@
+## Code des transports, article L5785-5-17
+
+_PARTIE LÉGISLATIVE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE VIII : WALLIS-ET-FUTUNA ; Chapitre V : Les gens de mer_
+
+### Version à compter du 2017-07-01 | LEGIARTI000033199287
+
+Pour l'application à Wallis-et-Futuna de l'article L. 5623-11, les mots : “
+résidant hors de France ” ne sont pas applicables.

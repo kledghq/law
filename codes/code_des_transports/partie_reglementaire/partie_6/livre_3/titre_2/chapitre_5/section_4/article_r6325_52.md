@@ -1,0 +1,37 @@
+## Code des transports, article R6325-52
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre III : LES AÉRODROMES ; Titre II : EXPLOITATION DES AÉRODROMES OUVERTS À LA CIRCULATION AÉRIENNE PUBLIQUE ; Chapitre V : Redevances aéroportuaires ; Section 4 : Autres consultations des usagers_
+
+### Version à compter du 2026-08-08 | LEGIARTI000054638660
+
+Pour les aérodromes appartenant à l'Etat et concédés, l'exploitant consulte
+les usagers sur tout projet d'investissement devant faire l'objet d'une
+approbation du ministre chargé de l'aviation civile en vertu du cahier des
+charges applicable à l'aérodrome prévu par l'article R. 6321-41. A cette fin,
+l'exploitant d'aérodrome soumet aux usagers un dossier précisant la nature et
+la consistance du projet, sa localisation, les objectifs poursuivis, son
+impact sur l'exploitation de l'aérodrome et une estimation de son coût.
+L'exploitant transmet un procès-verbal de cette consultation au ministre
+chargé de l'aviation civile lors de la notification du projet.
+
+La consultation des usagers s'effectue dans le cadre de la commission
+consultative économique de l'aérodrome lorsque celui-ci en est doté.
+
+La consultation des usagers mentionnée au quatrième alinéa de l'article L.
+6325-2 s'effectue dans le cadre de la commission consultative économique de
+l'aérodrome. A cette fin, l'exploitant transmet aux membres de la commission,
+dans les conditions fixées par arrêté du ministre chargé de l'aviation civile,
+l'ensemble des pièces justifiant la durée dérogatoire du contrat au regard de
+la spécificité du projet industriel, de la durée de réalisation des
+investissements et de leur montant.
+
+La consultation des usagers mentionnée au cinquième alinéa de l'article L.
+6325-2 s'effectue dans le cadre de la commission consultative économique de
+l'aérodrome. A cette fin, quatre ans après la date de début du contrat,
+l'exploitant transmet aux membres de la commission et dans les conditions
+fixées par arrêté du ministre chargé de l'aviation civile, l'ensemble des
+pièces présentant les évolutions du projet industriel, les écarts observés sur
+les premières périodes tarifaires couvertes par le contrat et entièrement
+exécutées par rapport aux prévisions initiales de celui-ci et les ajustements
+réalisés en application des stipulations de ce dernier. La commission rend son
+avis au plus tard quatre ans et trois mois après la date de début du contrat.

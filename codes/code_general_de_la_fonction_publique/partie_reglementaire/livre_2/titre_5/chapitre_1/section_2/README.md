@@ -1,0 +1,10 @@
+# Section 2 : Comités sociaux territoriaux
+
+[Code général de la fonction publique](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre II : EXERCICE DU DROIT SYNDICAL ET DIALOGUE SOCIAL](../../../README.md) › [Titre V : COMITÉS SOCIAUX](../../README.md) › [Chapitre Ier : MISE EN PLACE](../README.md)
+
+7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Mise en place des comités sociaux territoriaux](sous_section_1/README.md): 4 articles
+- [Sous-section 2 : Mise en place des formations spécialisées des comités sociaux territoriaux](sous_section_2/README.md): 3 articles

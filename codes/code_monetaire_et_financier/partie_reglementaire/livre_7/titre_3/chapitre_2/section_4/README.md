@@ -1,0 +1,9 @@
+# Section 4 : Investissements étrangers soumis à autorisation préalable
+
+[Code monétaire et financier](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre VII : Dispositions relatives à l'Outre-mer](../../../README.md) › [Titre III : Conditions d'application en Outre-mer des dispositions du livre I relatif à la monnaie](../../README.md) › [Chapitre II : Dispositions particulières à la Nouvelle-Calédonie](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R732-14](article_r732_14.md)

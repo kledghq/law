@@ -1,0 +1,17 @@
+## Code des juridictions financières, article R272-40
+
+_Partie réglementaire ; LIVRE II : Les chambres régionales et territoriales des comptes ; DEUXIÈME PARTIE : Dispositions applicables aux territoires d'outre-mer et à la Nouvelle-Calédonie ; TITRE VII : Dispositions applicables en Polynésie française. ; Chapitre II : La chambre territoriale des comptes. ; Section 4 : Compétences et attributions juridictionnelles. ; Sous-section 2 : Condamnation des comptables à l'amende._
+
+### Version à compter du 2023-07-01 | LEGIARTI000047772559
+
+Lorsque la chambre territoriale des comptes, en application des dispositions
+de l'article L. 272-37, statue sur une amende pour retard dans la production
+du compte d'un comptable patent, ou de l'une des personnes mentionnées à
+l'article L. 131-10, dans sa rédaction antérieure à l'ordonnance n° 2022-408
+du 23 mars 2022 relative au régime de responsabilité financière des
+gestionnaires publics, elle le fait sur réquisition du ministère public et
+dans les conditions prévues aux articles R. 272-59 à R. 272-70. Le taux
+maximum de l'amende est celui prévu aux articles D. 131-25 à D. 131-27, dans
+leur rédaction antérieure au décret n° 2022-1604 du 22 décembre 2022 relatif à
+la chambre du contentieux de la Cour des comptes et à la Cour d'appel
+financière et modifiant le code des juridictions financières.

@@ -1,0 +1,10 @@
+# Section 2 : Politique alimentaire territoriale
+
+[Code rural et de la pêche maritime](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : Aménagement et équipement de l'espace rural](../../../README.md) › [Titre Ier : Développement et aménagement de l'espace rural](../../README.md) › [Chapitre Ier : Dispositions générales](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L111-2-1](article_l111_2_1.md)
+- [Article L111-2-2](article_l111_2_2.md)

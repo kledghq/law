@@ -1,0 +1,11 @@
+# Chapitre Ier : Archéologie terrestre et subaquatique
+
+[Code du patrimoine](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE V : ARCHÉOLOGIE](../../README.md) › [TITRE III : FOUILLES ARCHÉOLOGIQUES PROGRAMMÉES ET DÉCOUVERTES FORTUITES](../README.md)
+
+9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Autorisation de fouilles par l'Etat](section_1/README.md): 4 articles
+- [Section 2 : Exécution de fouilles par l'Etat](section_2/README.md): 3 articles
+- [Section 3 : Découvertes fortuites](section_3/README.md): 2 articles

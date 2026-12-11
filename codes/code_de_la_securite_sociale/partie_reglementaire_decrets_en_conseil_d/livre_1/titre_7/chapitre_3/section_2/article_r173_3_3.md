@@ -1,0 +1,28 @@
+## Code de la sécurité sociale, article R173-3-3
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes ; Chapitre 3 : Coordination en matière d'assurance vieillesse et d'assurance veuvage ; Section 2 : Coordination en matière d'assurance vieillesse entre le régime agricole et les autres régimes._
+
+### Version à compter du 2026-01-01 | LEGIARTI000053327917
+
+Dans le cas où l'assuré a relevé de l'assurance vieillesse du régime général
+de sécurité sociale, de celui des salariés agricoles, du régime social des
+indépendants pour la partie de la carrière accomplie depuis le 1er janvier
+1973 et du régime des non-salariés des professions agricoles, ou d'au moins
+deux de ces régimes, la majoration de sa durée d'assurance prévue au 2° de
+l'article R. 351-7 applicable au titre de chacun de ces régimes ne peut
+excéder le produit des deux termes suivants :
+
+-la différence entre la limite prévue au troisième alinéa de l'article L.
+351-1 et la durée totale d'assurance de l'assuré, avant majoration, dans ces
+régimes ;
+
+-le rapport entre la durée d'assurance accomplie dans ce régime, avant
+majoration, et la durée totale d'assurance accomplie par l'assuré dans
+l'ensemble de ces régimes avant majoration.
+
+Le nombre total de trimestres ainsi obtenu au titre de chaque régime est
+arrondi, s'il y a lieu, soit à l'entier supérieur si la première décimale de
+ce nombre est égale ou supérieure à 5, soit à l'entier inférieur dans le cas
+contraire. En cas de décimales égales entre régimes, ce nombre est arrondi à
+l'entier supérieur pour le régime où la durée d'assurance, avant majoration,
+est la plus élevée et à l'entier inférieur pour l'autre ou les autres régimes.

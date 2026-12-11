@@ -1,0 +1,11 @@
+# Section 1 : Facturation électronique
+
+[Code de la commande publique](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../README.md) › [Titre III : EXÉCUTION DU CONTRAT DE CONCESSION](../../README.md) › [Chapitre III : EXÉCUTION FINANCIÈRE](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Transmission et réception des factures sous forme électronique](sous_section_1/README.md): 2 articles
+- [Sous-section 2 : Portail public de facturation](sous_section_2/README.md): 1 article
+- [Sous-section 3 : Contrôles et transmission des factures et des données relatives à la facturation et au paiement](sous_section_3/README.md): 1 article

@@ -1,0 +1,10 @@
+# Paragraphe 1 : Commission consultative (R).
+
+[Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [DEUXIEME PARTIE : LA COMMUNE](../../../../../../README.md) › [LIVRE Ier : ORGANISATION DE LA COMMUNE](../../../../../README.md) › [TITRE Ier : NOM ET TERRITOIRE DE LA COMMUNE](../../../../README.md) › [CHAPITRE III : Fusion de communes](../../../README.md) › [Section 3 : Dotation globale de fonctionnement / Section 3 : Fusions comportant la création d'une ou plusieurs communes associées](../../README.md) › [Sous-section 3 : Dispositions relatives aux communes issues d'une fusion comptant 100 000 habitants ou moins](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2113-20](article_r2113_20.md)
+- [Article R2113-21](article_r2113_21.md)

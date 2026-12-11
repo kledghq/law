@@ -1,0 +1,11 @@
+## Code de l'éducation, article L777-2
+
+_Partie législative ; Troisième partie : Les enseignements supérieurs ; Livre VII : Les établissements d'enseignement supérieur ; Titre VII : Dispositions applicables dans les îles Wallis et Futuna, à Mayotte, en Polynésie française et en Nouvelle-Calédonie ; Chapitre VII : Nouvelle-Calédonie_
+
+### Version à compter du 2022-01-01 | LEGIARTI000043482074
+
+Afin de répondre aux besoins de recherche propres à la Nouvelle-Calédonie en
+cohérence avec les besoins économiques et sociaux locaux, l'université de
+Nouvelle-Calédonie organise une conférence trimestrielle permettant les
+échanges et la complémentarité entre ses laboratoires et l'ensemble des
+organismes de recherche implantés dans son territoire.

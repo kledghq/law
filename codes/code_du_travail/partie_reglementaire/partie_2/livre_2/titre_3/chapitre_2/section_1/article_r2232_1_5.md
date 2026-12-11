@@ -1,0 +1,30 @@
+## Code du travail, article R2232-1-5
+
+_Partie réglementaire ; Deuxième partie : Les relations collectives de travail ; Livre II : La négociation collective - Les conventions et accords collectifs de travail ; Titre III : Conditions de négociation et de conclusion des conventions et accords collectifs de travail ; Chapitre II : Règles applicables à chaque niveau de négociation ; Section 1 : Conventions de branche et accords professionnels_
+
+### Version à compter du 2018-01-01 | LEGIARTI000036405189
+
+La prise en charge par le fonds prévue à l'article L. 2232-8 est effectuée sur
+la base d'un montant forfaitaire par journée ou demi-journée de participation
+du salarié.
+
+Aux fins de la prise en charge par le fonds, l'employeur adresse une demande à
+l'association mentionnée à l'article L. 2135-15 comportant les éléments
+justificatifs de l'identité du salarié, de l'objet et de la date des réunions
+de négociation et l'attestation de participation nominative établie par
+l'organisation syndicale de salariés concernée.
+
+La rémunération correspondante du salarié est versée par l'employeur dans le
+mois suivant la réception de l'attestation transmise par l'organisation
+syndicale de salariés concernée.
+
+La demande de prise en charge est adressée par l'employeur dans les six mois
+suivant la réception de l'attestation de l'organisation syndicale de salariés.
+
+Le fonds rembourse l'employeur du montant total des sommes à sa charge pour
+l'ensemble de ses salariés ayant participé aux négociations dans les branches,
+dans un délai ne pouvant excéder quatre-vingt-dix jours à compter de la
+réception de la demande complète.
+
+Le modèle de demande de prise en charge par l'employeur est établi par arrêté
+du ministre chargé du travail.

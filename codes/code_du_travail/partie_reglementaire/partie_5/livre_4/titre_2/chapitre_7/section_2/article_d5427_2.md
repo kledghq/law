@@ -1,0 +1,12 @@
+## Code du travail, article D5427-2
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre IV : Le demandeur d'emploi ; Titre II : Indemnisation des travailleurs involontairement privés d'emploi ; Chapitre VII : Organisme gestionnaire du régime d'assurance chômage ; Section 2 : Gestion confiée à un établissement public en l'absence de convention._
+
+### Version à compter du 2008-05-01 | LEGIARTI000018524690
+
+Le conseil d'administration de l'établissement public mentionné à l'article L.
+5427-7 règle par ses délibérations les affaires de l'établissement.
+
+A l'exclusion de celles qui présentent le caractère d'actes d'administration
+courante, ces délibérations ne sont exécutoires qu'en l'absence d'opposition
+des ministres chargés de l'emploi ou du budget, dans un délai fixé par décret.

@@ -1,0 +1,12 @@
+## Code civil, article 2420
+
+_Livre IV : Des sûretés ; Titre II : Des sûretés réelles ; Sous-titre III : Des sûretés sur les immeubles ; Chapitre III : Des hypothèques ; Section 5 : Du classement des hypothèques_
+
+### Version à compter du 2022-01-01 | LEGIARTI000044072046
+
+Les créanciers titulaires d'une même hypothèque rechargeable bénéficient du
+rang de l'inscription de la convention constitutive de la sûreté.
+
+Toutefois, dans leurs relations réciproques, la date de publication des
+conventions de rechargement détermine leur rang. Il en va de même à l'égard
+des créanciers titulaires d'une hypothèque légale ou judiciaire.

@@ -1,0 +1,12 @@
+## Code rural et de la pêche maritime, article R751-1
+
+_Partie réglementaire ; Livre VII : Dispositions sociales ; Titre V : Accidents du travail et maladies professionnelles ; Chapitre Ier : Assurance obligatoire des salariés agricoles_
+
+### Version à compter du 2017-10-28 | LEGIARTI000035919090
+
+Pour l'application aux salariés agricoles des dispositions du code de la
+sécurité sociale mentionnées aux articles L. 751-7 à L. 751-9, R. 751-16, R.
+751-17, R. 751-40 et R. 751-69 du présent code, les caisses de mutualité
+sociale agricole exercent les fonctions dévolues aux caisses primaires
+d'assurance maladie et aux caisses d'assurance retraite et de la santé au
+travail.

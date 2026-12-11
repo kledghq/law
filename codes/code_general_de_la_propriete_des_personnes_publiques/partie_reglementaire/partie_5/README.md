@@ -1,0 +1,10 @@
+# CINQUIÈME PARTIE : DISPOSITIONS RELATIVES À L'OUTRE-MER
+
+[Code général de la propriété des personnes publiques](../../README.md) › [Partie réglementaire](../README.md)
+
+144 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [LIVRE Ier : DISPOSITIONS SPÉCIFIQUES À LA GUADELOUPE, LA GUYANE, LA MARTINIQUE ET LA RÉUNION](livre_1/README.md): 118 articles
+- [LIVRE II : DISPOSITIONS APPLICABLES À SAINT-PIERRE-ET-MIQUELON](livre_2/README.md): 26 articles

@@ -1,0 +1,10 @@
+## Code de la santé publique, article L1235-7
+
+_Partie législative ; Première partie : Protection générale de la santé ; Livre II : Don et utilisation des éléments et produits du corps humain ; Titre III : Organes ; Chapitre V : Dispositions communes._
+
+### Version à compter du 2004-08-07 | LEGIARTI000006686195
+
+Les dispositions du présent titre s'appliquent aux hôpitaux des armées. Un
+décret en Conseil d'Etat détermine les adaptations qui peuvent être apportées,
+en ce qui concerne ces hôpitaux, aux procédures d'autorisation applicables aux
+établissements de santé.

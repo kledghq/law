@@ -1,0 +1,42 @@
+# Sous-section 1 : Devoirs généraux des chirurgiens-dentistes.
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre Ier : Professions médicales](../../../../README.md) › [Titre II : Organisation des professions médicales](../../../README.md) › [Chapitre VII : Déontologie](../../README.md) › [Section 2 : Code de déontologie des chirurgiens-dentistes](../README.md)
+
+34 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4127-201](article_r4127_201.md)
+- [Article R4127-202](article_r4127_202.md)
+- [Article R4127-203](article_r4127_203.md)
+- [Article R4127-204](article_r4127_204.md)
+- [Article R4127-205](article_r4127_205.md)
+- [Article R4127-206](article_r4127_206.md)
+- [Article R4127-207](article_r4127_207.md)
+- [Article R4127-208](article_r4127_208.md)
+- [Article R4127-209](article_r4127_209.md)
+- [Article R4127-210](article_r4127_210.md)
+- [Article R4127-211](article_r4127_211.md)
+- [Article R4127-212](article_r4127_212.md)
+- [Article R4127-213](article_r4127_213.md)
+- [Article R4127-214](article_r4127_214.md)
+- [Article R4127-215](article_r4127_215.md)
+- [Article R4127-215-1](article_r4127_215_1.md)
+- [Article R4127-215-2](article_r4127_215_2.md)
+- [Article R4127-215-3](article_r4127_215_3.md)
+- [Article R4127-216](article_r4127_216.md)
+- [Article R4127-217](article_r4127_217.md)
+- [Article R4127-218](article_r4127_218.md)
+- [Article R4127-219](article_r4127_219.md)
+- [Article R4127-220](article_r4127_220.md)
+- [Article R4127-221](article_r4127_221.md)
+- [Article R4127-222](article_r4127_222.md)
+- [Article R4127-223](article_r4127_223.md)
+- [Article R4127-224](article_r4127_224.md)
+- [Article R4127-225](article_r4127_225.md)
+- [Article R4127-226](article_r4127_226.md)
+- [Article R4127-227](article_r4127_227.md)
+- [Article R4127-228](article_r4127_228.md)
+- [Article R4127-229](article_r4127_229.md)
+- [Article R4127-230](article_r4127_230.md)
+- [Article R4127-231](article_r4127_231.md)

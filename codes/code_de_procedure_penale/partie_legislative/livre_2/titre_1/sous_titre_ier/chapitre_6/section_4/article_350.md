@@ -1,0 +1,9 @@
+## Code de procédure pénale, article 350
+
+_Partie législative ; Livre II : Des juridictions de jugement ; Titre Ier : De la cour d'assises ; Sous-titre Ier : De la cour d'assises ; Chapitre VI : Des débats ; Section 4 : De la clôture des débats et de la lecture des questions_
+
+### Version du 2023-01-01 au 2029-01-01 | LEGIARTI000044568941
+
+S'il résulte des débats une ou plusieurs circonstances aggravantes, non
+mentionnées dans l'arrêt de renvoi, le président pose une ou plusieurs
+questions spéciales.

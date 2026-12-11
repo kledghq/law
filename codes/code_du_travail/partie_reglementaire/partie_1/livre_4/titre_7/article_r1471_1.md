@@ -1,0 +1,20 @@
+## Code du travail, article R1471-1
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre IV : La résolution des litiges - Le conseil de prud'hommes ; Titre VII : Médiation_
+
+### Version à compter du 2025-09-01 | LEGIARTI000051931002
+
+Les dispositions du livre V du code de procédure civile sont applicables aux
+différends qui s'élèvent à l'occasion d'un contrat de travail.
+
+Par exception, la tentative de conciliation ne peut être déléguée à un
+conciliateur de justice.
+
+Le bureau de conciliation et d'orientation homologue l'accord issu d'un mode
+de résolution amiable des différends, dans les conditions prévues par les
+dispositions précitées.
+
+Ces dispositions sont applicables à la transaction conclue sans qu'il ait été
+recouru à une médiation, une conciliation ou une procédure participative. Le
+bureau de conciliation est alors saisi par la partie la plus diligente ou
+l'ensemble des parties à la transaction.

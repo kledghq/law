@@ -1,0 +1,9 @@
+# Code pénitentiaire
+
+1877 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [ANNEXE](annexe/README.md): 1 article
+- [PARTIE RÉGLEMENTAIRE](partie_reglementaire/README.md): 1470 articles
+- [PARTIE LÉGISLATIVE](partie_legislative/README.md): 406 articles

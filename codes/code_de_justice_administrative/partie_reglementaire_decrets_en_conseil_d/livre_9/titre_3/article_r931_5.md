@@ -1,0 +1,17 @@
+## Code de justice administrative, article R931-5
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IX : L'exécution des décisions ; Titre III : Dispositions applicables au Conseil d'Etat_
+
+### Version à compter du 2024-03-03 | LEGIARTI000049228247
+
+Après l'ouverture de la procédure juridictionnelle prévue à l'article R.
+931-4, et sous réserve des pouvoirs conférés par le dernier alinéa de
+l'article L. 911-5 au président de la section du contentieux, qui statue par
+ordonnance motivée, l'affaire est instruite par une chambre conformément aux
+dispositions régissant la procédure devant le Conseil d'Etat statuant au
+contentieux.
+
+Les pièces produites devant la section des études, de la prospective et de la
+coopération et la note du président de cette section sont jointes au dossier.
+La note est communiquée aux parties par la chambre chargée de l'instruction.
+L'affaire est jugée en urgence.

@@ -1,0 +1,15 @@
+## Code de l'urbanisme, article A431-4
+
+_Partie réglementaire - Arrêtés ; Livre IV : Régime applicable aux constructions, aménagements et démolitions ; Titre III : Dispositions propres aux constructions ; Chapitre Ier : Dispositions générales ; Section 2 : Permis de construire_
+
+### Version à compter du 2023-05-04 | LEGIARTI000047518332
+
+La demande de permis de construire prévue aux articles R. 421-1 et R. 421-14 à
+R. 421-16 est établie conformément aux formulaires enregistrés par le
+secrétariat général pour la modernisation de l'action publique :
+
+a) Sous le numéro Cerfa 13406 lorsque la demande porte sur une maison
+individuelle ou ses annexes ;
+
+b) Sous le numéro Cerfa 13409 lorsque la demande porte sur une construction
+autre qu'une maison individuelle ou ses annexes.

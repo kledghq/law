@@ -1,0 +1,13 @@
+## Code de la santé publique, article R1232-11
+
+_Partie réglementaire ; Première partie : Protection générale de la santé ; Livre II : Don et utilisation des éléments et produits du corps humain ; Titre III : Organes ; Chapitre II : Prélèvement sur une personne décédée ; Section 2 : Registre national automatisé des refus de prélèvement. ; Sous-section 2 : Registre national automatisé des refus de prélèvement_
+
+### Version à compter du 2023-08-03 | LEGIARTI000047923274
+
+La demande d'interrogation du registre est formée par le directeur de
+l'établissement de santé dans lequel le prélèvement est envisagé ou, à défaut,
+par un autre responsable de l'établissement expressément habilité à cet effet
+par le directeur.
+
+La demande est accompagnée de la copie du procès-verbal du constat de la mort
+prévu par l'article R. 1232-3.

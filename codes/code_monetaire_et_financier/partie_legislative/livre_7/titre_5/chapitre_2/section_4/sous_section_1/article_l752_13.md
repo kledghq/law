@@ -1,0 +1,52 @@
+## Code monétaire et financier, article L752-13
+
+_Partie législative ; Livre VII : Dispositions relatives à l'outre-mer ; Titre V : CONDITIONS D'APPLICATION EN OUTRE-MER DES DISPOSITIONS DU LIVRE III RELATIF AUX SERVICES ; Chapitre II : DISPOSITIONS PARTICULIÈRES À LA NOUVELLE-CALÉDONIE ; Section 4 : Services d'investissements et leurs services connexes ; Sous-section 1 : Dispositions générales_
+
+### Version à compter du 2022-02-26 | LEGIARTI000045235819
+
+I.-Sont applicables en Nouvelle-Calédonie, sous réserve des dispositions
+prévues au II et au III, les dispositions des articles mentionnés dans la
+colonne de gauche du tableau ci-après, dans leur rédaction indiquée dans la
+colonne de droite du même tableau :
+
+Articles applicables
+
+Dans leur rédaction résultant de
+
+L. 321-1 et L. 321-2
+
+l'ordonnance n° 2016-827 du 23 juin 2016
+
+L. 321-3
+
+l'ordonnance n° 2007-544 du 12 avril 2007
+
+L. 321-4
+
+la loi n° 2021-219 du 26 février 2021
+
+II.-Pour l'application du I :
+
+1° Les références aux unités mentionnées à l'article L. 229-7 du code de
+l'environnement ne sont pas applicables ;
+
+2° Les références au règlement UE n° 909/2014 du Parlement européen et du
+Conseil du 23 juillet 2014 sont remplacées par les références aux articles L.
+712-7 et L. 712-9.
+
+III.-Pour l'application des articles mentionnés dans le tableau ci-dessus :
+
+1° A l'article L. 321-1, après les mots : « Banque de France » sont ajoutés
+les mots : « ainsi qu'à l'Institut d'émission d'outre-mer » ;
+
+2° A l'article L. 321-2, le 8 est ainsi rédigé :
+
+« 8. Le service de notation de crédit consistant à émettre un avis par
+application d'un système de classification préalablement défini et établi
+prévoyant différentes catégories de notation, concernant la qualité de crédit
+d'une entité, d'une dette ou obligation financière, d'un titre de créance,
+d'action privilégiée ou autre instrument financier, ou d'un émetteur d'une
+telle dette ou obligation financière, d'un tel titre de créance, de telles
+actions privilégiées ou d'un tel instrument financier. » ;
+
+3° A l'article L. 321-4, les mots : « et L. 312-21-1 » sont supprimés.

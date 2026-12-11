@@ -1,0 +1,23 @@
+## Code de justice administrative, article R122-19
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre Ier : Le Conseil d'Etat ; Titre II : Organisation et fonctionnement ; Chapitre II : Le Conseil d'Etat dans l'exercice de ses attributions contentieuses ; Section 2 : Les formations de jugement_
+
+### Version à compter du 2016-07-03 | LEGIARTI000032847788
+
+En cas d'absence ou d'empêchement du président de la section du contentieux,
+celle-ci est présidée par l'un des présidents adjoints pris dans l'ordre
+d'ancienneté de leurs fonctions ou, à défaut de l'un de ces derniers, par le
+président de chambre le plus ancien dans ses fonctions présent à la séance.
+
+En cas d'absence ou d'empêchement, le président de la chambre sur le rapport
+de laquelle l'affaire est jugée est remplacé par l'un des assesseurs de cette
+chambre pris dans l'ordre d'ancienneté dans ses fonctions.
+
+La section du contentieux ne peut statuer que si neuf au moins de ses membres
+ayant voix délibérative sont présents.
+
+La section du contentieux ne peut statuer qu'en nombre impair. Lorsque les
+membres présents à la séance ayant voix délibérative sont en nombre pair, la
+section est complétée par l'un des assesseurs pris dans l'ordre du tableau. Il
+en est de même lorsque, par suite de vacance, d'absence ou d'empêchement, les
+membres présents ne se trouvent pas en nombre pour délibérer.

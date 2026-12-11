@@ -1,0 +1,14 @@
+## Code des procédures civiles d'exécution, article L311-5
+
+_Partie législative ; LIVRE III : LA SAISIE IMMOBILIÈRE ; TITRE Ier : DISPOSITIONS GÉNÉRALES ; Chapitre unique_
+
+### Version à compter du 2019-03-25 | LEGIARTI000038310696
+
+Le créancier ne peut procéder à la saisie de plusieurs immeubles de son
+débiteur que dans le cas où la saisie d'un seul ou de certains d'entre eux
+n'est pas suffisante pour le désintéresser et désintéresser les créanciers
+inscrits.
+
+Le créancier ne peut saisir les immeubles qui ne sont pas hypothéqués en sa
+faveur que dans le cas où l'hypothèque dont il bénéficie ne lui permet pas
+d'être rempli de ses droits.

@@ -1,0 +1,11 @@
+# Chapitre III : Concours financier de l'Etat pour la suppression de l'insalubrité par travaux.
+
+[Code de la construction et de l'habitation](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre V : Bâtiments menaçant ruine et bâtiments insalubres.](../../README.md) › [Titre II : Bâtiments insalubres.](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R523-1](article_r523_1.md)
+- [Article R523-2](article_r523_2.md)
+- [Article R523-3](article_r523_3.md)

@@ -1,0 +1,7 @@
+## Code civil, article 1347-7
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre IV : Des engagements qui se forment sans convention ; Chapitre IV : L'extinction de l'obligation ; Section 2 : La compensation ; Sous-section 1 : Règles générales_
+
+### Version à compter du 2016-10-01 | LEGIARTI000032035659
+
+La compensation ne préjudicie pas aux droits acquis par des tiers.

@@ -1,0 +1,12 @@
+## Code de procédure civile, article 1425-9
+
+_Livre III : Dispositions particulières à certaines matières ; Titre IV : Les obligations et les contrats. ; Chapitre I : Les procédures d'injonction ; Section II : L'injonction de faire._
+
+### Version à compter du 2026-04-09 | LEGIARTI000053775887
+
+Si le juge rejette la requête, la décision est sans recours pour le requérant,
+sauf à celui-ci à procéder selon les voies de droit commun. La requête et les
+documents produits sont restitués au requérant. En application du IV de
+l'article 1635 bis Q du code général des impôts, il n'est pas dû de nouvelle
+contribution pour l'aide juridique par le requérant qui justifie l'avoir
+acquittée au titre de sa requête en injonction de faire.

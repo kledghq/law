@@ -1,0 +1,10 @@
+# Chapitre II : Enseignement militaire supérieur
+
+[Code de la défense](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [PARTIE 4 : LE PERSONNEL MILITAIRE](../../../README.md) › [LIVRE Ier : STATUT GÉNÉRAL DES MILITAIRES](../../README.md) › [TITRE V : FORMATION DES MILITAIRES](../README.md)
+
+11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Organisation générale](section_1/README.md): 8 articles
+- [Section 2 : Collège interarmées de défense](section_2/README.md): 3 articles

@@ -1,0 +1,10 @@
+# TITRE II : DISPOSITIONS PARTICULIÈRES AUX ÎLES WALLIS ET FUTUNA
+
+[Code de la défense](../../../../README.md) › [Partie législative](../../../README.md) › [PARTIE 6 : DISPOSITIONS RELATIVES À L'OUTRE-MER](../../README.md) › [LIVRE III : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA, EN POLYNÉSIE FRANÇAISE, EN NOUVELLE-CALÉDONIE ET DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Dispositions générales](chapitre_1/README.md): 1 article
+- [Chapitre III : Adaptation de la partie 2](chapitre_3/README.md): 2 articles

@@ -1,0 +1,9 @@
+# Section 3 : Le greffe
+
+[Code de l'organisation judiciaire](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE III : JURIDICTIONS DU SECOND DEGRE](../../../README.md) › [TITRE IER : LA COUR D'APPEL](../../README.md) › [Chapitre II : Organisation et fonctionnement](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R312-19](article_r312_19.md)

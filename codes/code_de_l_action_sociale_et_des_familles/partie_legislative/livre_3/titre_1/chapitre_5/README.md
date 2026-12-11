@@ -1,0 +1,10 @@
+# Chapitre V : Dispositions propres aux établissements et services sociaux et médico-sociaux relevant de personnes morales de droit public
+
+[Code de l'action sociale et des familles](../../../../README.md) › [Partie législative](../../../README.md) › [Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services](../../README.md) › [Titre Ier : Etablissements et services soumis à autorisation](../README.md)
+
+16 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions générales](section_1/README.md): 6 articles
+- [Section 2 : Statut des établissements publics sociaux et médico-sociaux dotés de la personnalité juridique](section_2/README.md): 10 articles

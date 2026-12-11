@@ -1,0 +1,20 @@
+## Code des assurances, article L132-9-2
+
+_Partie législative ; Livre Ier : Le contrat ; Titre III : Règles relatives aux assurances de personnes et aux opérations de capitalisation ; Chapitre II : Les assurances sur la vie et les opérations de capitalisation ; Section I : Dispositions générales._
+
+### Version à compter du 2018-04-01 | LEGIARTI000035731317
+
+Toute personne physique ou morale peut demander par lettre ou tout autre
+support durable à un ou plusieurs organismes professionnels représentatifs,
+habilités à cet effet par arrêté du ministre chargé de l'économie, à être
+informée de l'existence d'une stipulation effectuée à son bénéfice dans une
+police souscrite par une personne physique dont elle apporte, par tout moyen,
+la preuve du décès.
+
+Dans les quinze jours suivant la réception de la lettre mentionnée au premier
+alinéa, l'organisme transmet cette demande aux entreprises agréées pour
+exercer les opérations d'assurance dépendant de la durée de la vie humaine.
+Lorsque la personne morale ou physique mentionnée audit alinéa est désignée
+dans une police comme bénéficiaire, ces entreprises disposent d'un délai d'un
+mois pour l'informer de l'existence d'un capital ou d'une rente garantis
+payables à son bénéfice.

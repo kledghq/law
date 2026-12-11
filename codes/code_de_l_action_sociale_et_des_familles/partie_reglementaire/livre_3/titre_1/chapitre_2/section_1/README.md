@@ -1,0 +1,11 @@
+# Section 1 : Etablissements et services sociaux et médico-sociaux
+
+[Code de l'action sociale et des familles](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre III : Action sociale et médico-sociale mise en oeuvre par des établissements et des services](../../../README.md) › [Titre Ier : Etablissements et services soumis à autorisation](../../README.md) › [Chapitre II : Organisation de l'action sociale et médico-sociale](../README.md)
+
+264 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Prestations délivrées](sous_section_1/README.md): 18 articles
+- [Sous-section 2 : Conditions techniques minimales d'organisation et de fonctionnement des établissements](sous_section_2/README.md): 237 articles
+- [Sous-section 3 : Professionnels chargés de la direction d'établissements ou services sociaux ou médico-sociaux](sous_section_3/README.md): 9 articles

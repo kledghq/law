@@ -1,0 +1,27 @@
+## Code des procédures civiles d'exécution, article R213-11
+
+_Partie réglementaire ; LIVRE II : LES PROCÉDURES D'EXÉCUTION MOBILIÈRE ; TITRE Ier : LA SAISIE DES CRÉANCES DE SOMMES D'ARGENT ; Chapitre III : La procédure de paiement direct des pensions alimentaires ; Section 2 : Paiement direct à la demande d'un organisme débiteur de prestations familiales_
+
+### Version à compter du 2026-12-11 | LEGIARTI000055229992
+
+Lorsqu'un organisme débiteur de prestations familiales agit pour le compte
+d'un créancier d'aliments, il notifie la demande de paiement direct au tiers
+mentionné à l'article L. 213-1 par lettre recommandée avec demande d'avis de
+réception qui comprend, à peine de nullité, les mentions prévues par le
+deuxième alinéa de l'article R. 213-1 ainsi que les modalités de règlement des
+termes échus impayés.
+
+Le règlement des sommes dues au titre des termes échus impayés est effectué
+par fractions mensuelles égales sur une période minimale correspondant au
+nombre de termes échus impayés et sur une période maximale de soixante mois
+selon des modalités fixées par l'organisme débiteur des prestations familiales
+en tenant compte de l'exigence de célérité du paiement de la pension
+alimentaire et des capacités de paiement du débiteur.
+
+Par dérogation à l'alinéa qui précède, avec l'accord du débiteur, le règlement
+peut être effectué en une seule fois ou mensuellement par fractions égales sur
+une période maximale de six mois, lorsque le montant total des sommes dues par
+le débiteur au titre des pensions alimentaires impayées est inférieur à un
+montant, arrondi à l'euro supérieur, correspondant à 1,2 fois le montant de la
+base mensuelle de calcul des allocations familiales fixée en application de
+l'article L. 551-1 du code de la sécurité sociale.

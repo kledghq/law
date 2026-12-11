@@ -1,0 +1,9 @@
+# Chapitre IV : Les études odontologiques.
+
+[Code de l'éducation](../../../../../README.md) › [Partie législative](../../../../README.md) › [Troisième partie : Les enseignements supérieurs](../../../README.md) › [Livre VI : L'organisation des enseignements supérieurs](../../README.md) › [Titre III : Les formations de santé](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L634-1](article_l634_1.md)

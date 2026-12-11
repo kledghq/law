@@ -1,0 +1,10 @@
+# Section 3 : Concessions de logement
+
+[Code général de la propriété des personnes publiques](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [QUATRIÈME PARTIE : AUTRES OPÉRATIONS IMMOBILIÈRES DES PERSONNES PUBLIQUES](../../../../README.md) › [LIVRE Ier : RÉALISATION DES OPÉRATIONS IMMOBILIÈRES](../../../README.md) › [TITRE III : DISPOSITIONS APPLICABLES AUX BIENS DÉTENUS EN JOUISSANCE PAR L'ÉTAT](../../README.md) › [Chapitre unique](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4121-3](article_r4121_3.md)
+- [Article R4121-3-1](article_r4121_3_1.md)

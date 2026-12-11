@@ -1,0 +1,16 @@
+## Code de procédure civile, article 234
+
+_Livre Ier : Dispositions communes à toutes les juridictions ; Titre VII : L'administration judiciaire de la preuve. ; Sous-titre II : Les mesures d'instruction. ; Chapitre V : Mesures d'instruction exécutées par un technicien. ; Section I : Dispositions communes._
+
+### Version à compter du 1976-01-01 | LEGIARTI000006410364
+
+Les techniciens peuvent être récusés pour les mêmes causes que les juges. S'il
+s'agit d'une personne morale, la récusation peut viser tant la personne morale
+elle-même que la ou les personnes physiques agréées par le juge.
+
+La partie qui entend récuser le technicien doit le faire devant le juge qui
+l'a commis ou devant le juge chargé du contrôle avant le début des opérations
+ou dès la révélation de la cause de la récusation.
+
+Si le technicien s'estime récusable, il doit immédiatement le déclarer au juge
+qui l'a commis ou au juge chargé du contrôle.

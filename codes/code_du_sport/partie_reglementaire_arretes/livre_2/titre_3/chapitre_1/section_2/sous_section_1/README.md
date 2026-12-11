@@ -1,0 +1,9 @@
+# Sous-section 1 : Sportifs de haut niveau
+
+[Code du sport](../../../../../../README.md) › [Partie réglementaire - Arrêtés](../../../../../README.md) › [LIVRE II : ACTEURS DU SPORT](../../../../README.md) › [TITRE III SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE](../../../README.md) › [Chapitre Ier : Suivi médical des sportifs](../../README.md) › [Section 2 : Sportifs de haut niveau](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article A231-3](article_a231_3.md)

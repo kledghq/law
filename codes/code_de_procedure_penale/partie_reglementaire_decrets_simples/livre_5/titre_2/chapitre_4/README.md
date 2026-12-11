@@ -1,0 +1,9 @@
+# Chapitre IV : De l'administration des établissements pénitentiaires
+
+[Code de procédure pénale](../../../../README.md) › [Partie réglementaire - Décrets simples](../../../README.md) › [Livre V : Des procédures d'exécution](../../README.md) › [Titre II : De la détention](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 3 : Du contrôle des établissements pénitentiaires](section_3/README.md): 4 articles

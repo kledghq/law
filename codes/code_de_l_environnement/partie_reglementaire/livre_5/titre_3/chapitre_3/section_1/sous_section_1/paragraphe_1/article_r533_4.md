@@ -1,0 +1,11 @@
+## Code de l'environnement, article R533-4
+
+_Partie réglementaire ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre III : Organismes génétiquement modifiés ; Chapitre III : Dissémination volontaire et mise sur le marché d'organismes génétiquement modifiés ; Section 1 : Dissémination volontaire à toute autre fin que la mise sur le marché ; Sous-section 1 : Dispositions communes ; Paragraphe 1 : Procédure d'autorisation_
+
+### Version à compter du 2022-01-01 | LEGIARTI000044962688
+
+Le résumé du dossier mentionné à l'article R. 533-2 est établi conformément à
+la décision du Conseil 2002/813/ CE du 3 octobre 2002 instituant le formulaire
+de synthèse de la notification concernant la dissémination volontaire
+d'organismes génétiquement modifiés dans l'environnement à d'autres fins que
+leur mise sur le marché.

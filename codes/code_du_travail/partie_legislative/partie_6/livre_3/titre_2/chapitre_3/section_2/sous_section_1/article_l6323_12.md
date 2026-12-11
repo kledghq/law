@@ -1,0 +1,11 @@
+## Code du travail, article L6323-12
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre II : Dispositifs de formation professionnelle continue ; Chapitre III : Droit individuel à la formation ; Section 2 : Modalités de mise en oeuvre. ; Sous-section 1 : Alimentation et abondement du compte_
+
+### Version à compter du 2025-12-31 | LEGIARTI000053279322
+
+La période d'absence du salarié pour un congé de maternité, de paternité et
+d'accueil de l'enfant, d'adoption, d'un congé supplémentaire de naissance, de
+présence parentale, de proche aidant ou un congé parental d'éducation ou pour
+une maladie professionnelle ou un accident du travail est intégralement prise
+en compte pour le calcul de la durée du travail effectuée.

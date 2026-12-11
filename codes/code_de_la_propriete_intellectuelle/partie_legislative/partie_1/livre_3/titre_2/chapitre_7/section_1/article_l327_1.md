@@ -1,0 +1,33 @@
+## Code de la propriété intellectuelle, article L327-1
+
+_Partie législative ; Première partie : La propriété littéraire et artistique ; Livre III : Dispositions générales relatives au droit d'auteur, aux droits voisins et droits des producteurs de bases de données ; Titre II : Sociétés de perception et de répartition des droits ; Chapitre VII : Commission de contrôle des organismes de gestion des droits d'auteur et des droits voisins ; Section 1 : Missions et composition_
+
+### Version à compter du 2016-12-24 | LEGIARTI000033677830
+
+Il est institué une commission de contrôle des organismes de gestion des
+droits d'auteur et des droits voisins qui assure :
+
+1° Une mission permanente de contrôle des comptes et de la gestion des
+organismes de gestion collective et des organismes de gestion indépendants
+mentionnés au premier alinéa de l'article L. 321-4 et au deuxième alinéa de
+l'article L. 321-6 ainsi que de leurs filiales et des organismes contrôlés par
+elles ;
+
+2° Une mission de contrôle du respect des dispositions du présent titre par
+les organismes de gestion collective et leurs filiales, sans préjudice du
+contrôle exercé sur les organismes établis en France par le ministre en charge
+de la culture en application des articles L. 326-9 à L. 326-13, ainsi que du
+respect par les organismes de gestion indépendants et leurs filiales des
+dispositions qui leur sont applicables conformément aux deuxième, troisième,
+quatrième et cinquième alinéas de l'article L. 321-6 ;
+
+3° Une mission de médiation entre les organismes de gestion collective ainsi
+que les organismes de gestion indépendants et :
+
+a) Les prestataires de services en ligne, pour les litiges relatifs à l'octroi
+d'autorisations d'exploitation ;
+
+b) Les titulaires de droits, les prestataires de services en ligne ou les
+autres organismes de gestion collective, pour les litiges relatifs aux
+autorisations d'exploitation multiterritoriales de droits en ligne sur les
+œuvres musicales.

@@ -1,0 +1,23 @@
+## Code de la sécurité sociale, article L342-1
+
+_Partie législative ; Livre III : Dispositions relatives aux assurances sociales et à diverses catégories de personnes rattachées au régime général ; Titre IV : Assurance invalidité ; Chapitre 2 : Droits du conjoint survivant_
+
+### Version à compter du 2023-09-01 | LEGIARTI000047453698
+
+Le conjoint survivant de l'assuré ou du titulaire de droits à pension de
+vieillesse ou d'invalidité, qui est lui-même atteint d'une invalidité de
+nature à lui ouvrir droit à pension d'invalidité, bénéficie d'une pension de
+veuve ou de veuf. Lorsque l'assuré était retraité et, à la suite d'une reprise
+ou d'une poursuite d'activité dans les conditions prévues au 2° de l'article
+L. 161-22-1, titulaire de droits à une nouvelle pension de retraite, ceux-ci
+ouvrent droit à une pension de veuve ou de veuf dans les mêmes conditions.
+
+Le conjoint survivant invalide cumule, dans des limites fixées par décret, la
+pension de veuve ou de veuf avec des avantages personnels de vieillesse,
+d'invalidité ou d'accident du travail, notamment en application des
+dispositions des articles L. 434-8 et L. 434-9.
+
+Le conjoint survivant invalide ne peut cumuler une pension de veuve ou de veuf
+et une pension de réversion prévue au chapitre III du titre V du livre III du
+présent code, servies au titre de la carrière du même assuré décédé. Celle des
+deux pensions dont le montant est le plus élevé est alors servie.

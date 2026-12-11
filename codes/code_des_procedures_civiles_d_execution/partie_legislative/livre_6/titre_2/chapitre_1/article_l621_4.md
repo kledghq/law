@@ -1,0 +1,12 @@
+## Code des procédures civiles d'exécution, article L621-4
+
+_Partie législative ; LIVRE VI : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE II : DISPOSITIONS SPÉCIFIQUES À SAINT-BARTHÉLEMY ET SAINT-MARTIN ; Chapitre Ier : Dispositions communes_
+
+### Version à compter du 2012-06-01 | LEGIARTI000025026204
+
+Pour l'application de l'article L. 412-6, dans les collectivités de
+Saint-Barthélemy et Saint-Martin, la période pendant laquelle il est sursis à
+toute mesure d'expulsion est fixée par le représentant de l'Etat, après avis
+du conseil territorial, pour une durée de trois mois et demi, le cas échéant
+divisée de manière à tenir compte des particularités climatiques propres à
+chacun de ces départements et collectivités.

@@ -1,0 +1,19 @@
+## Code de la sécurité sociale, article L162-30
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre VI : Dispositions relatives aux prestations et aux soins - Contrôle médical - Tutelle aux prestations sociales ; Chapitre 2 : Dispositions générales relatives aux soins ; Section 5 : Etablissements de soins. ; Sous-section 4 : Dispositions diverses_
+
+### Version à compter du 2005-01-01 | LEGIARTI000006741387
+
+Les établissements publics de santé ou privés sont tenus d'aviser la caisse
+primaire intéressée, dans un délai lui permettant d'assurer son contrôle, si
+le séjour du malade paraît devoir être prolongé au-delà d'un délai déterminé,
+sauf s'il s'agit d'un malade mentionné aux 3° et 4° de l'article L. 322-3.
+
+En cas de carence de l'établissement, la caisse d'assurance maladie est fondée
+à refuser le remboursement de tout ou partie des éléments constituant les
+frais d'hospitalisation correspondant au séjour au-delà du délai prévu à
+l'alinéa précédent. L'établissement hospitalier ne peut alors réclamer à
+l'assuré le paiement de la partie des frais non remboursés.
+
+Les frais de séjour sont supportés par l'établissement sur ses ressources
+propres.

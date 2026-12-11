@@ -1,0 +1,15 @@
+# Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes
+
+[Code de la sécurité sociale](../../../README.md) › [Partie législative](../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../README.md)
+
+62 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre 1er : Dispositions générales - Dispositions communes à l'assurance vieillesse et à l'assurance invalidité](chapitre_1/README.md): 9 articles
+- [Chapitre 2 : Coordination en matière d'assurance maladie, maternité, invalidité, décès](chapitre_2/README.md): 5 articles
+- [Chapitre 3 : Coordination en matière d'assurance vieillesse et d'assurance veuvage](chapitre_3/README.md): 17 articles
+- [Chapitre 4 : Prise en charge par les régimes d'assurance maladie des dépenses afférentes aux soins médicaux dispensés dans certains établissements](chapitre_4/README.md): 24 articles
+- [Chapitre 5 : Dispositions diverses - Dispositions d'application](chapitre_5/README.md): 3 articles
+- [Chapitre 6 : Reversement forfaitaire à l'assurance maladie au titre des accidents du travail et des maladies professionnelles](chapitre_6/README.md): 2 articles
+- [Chapitre 7 : Action sanitaire et sociale des régimes](chapitre_7/README.md): 2 articles

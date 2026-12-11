@@ -1,0 +1,10 @@
+# Section 6 : Formation et habilitation
+
+[Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../README.md) › [Livre V : Prévention des risques liés à certaines activités ou opérations](../../../README.md) › [TITRE IV : AUTRES ACTIVITÉS ET MANUTENTION](../../README.md) › [Chapitre IV bis : Travaux d'ordre non électrique dans l'environnement d'ouvrages ou installations électriques aériens ou souterrains](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4544-32](article_r4544_32.md)
+- [Article R4544-33](article_r4544_33.md)

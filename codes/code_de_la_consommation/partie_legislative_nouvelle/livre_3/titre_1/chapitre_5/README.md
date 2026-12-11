@@ -1,0 +1,15 @@
+# Chapitre V : Prêt viager hypothécaire
+
+[Code de la consommation](../../../../README.md) › [Partie législative nouvelle](../../../README.md) › [Livre III : CRÉDIT](../../README.md) › [Titre Ier : OPÉRATIONS DE CRÉDIT](../README.md)
+
+23 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Définition et champ d'application](section_1/README.md): 3 articles
+- [Section 2 : Publicité](section_2/README.md): 5 articles
+- [Section 3 : Formation du contrat de crédit](section_3/README.md): 3 articles
+- [Section 4 : Affectation et entretien de l'immeuble](section_4/README.md): 3 articles
+- [Section 5 : Plafonnement de la dette](section_5/README.md): 1 article
+- [Section 6 : Remboursement anticipé](section_6/README.md): 4 articles
+- [Section 7 : Terme de l'opération](section_7/README.md): 4 articles

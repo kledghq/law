@@ -1,0 +1,9 @@
+# Section 2 : Attribution
+
+[Code général de la propriété des personnes publiques](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [QUATRIÈME PARTIE : AUTRES OPÉRATIONS IMMOBILIÈRES DES PERSONNES PUBLIQUES](../../../../README.md) › [LIVRE Ier : RÉALISATION DES OPÉRATIONS IMMOBILIÈRES](../../../README.md) › [TITRE III : DISPOSITIONS APPLICABLES AUX BIENS DÉTENUS EN JOUISSANCE PAR L'ÉTAT](../../README.md) › [Chapitre unique](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4121-2](article_r4121_2.md)

@@ -1,0 +1,9 @@
+# Section 5 : Dispositions finales
+
+[Code de l'énergie](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE III : LES DISPOSITIONS RELATIVES A L'ÉLECTRICITÉ](../../../README.md) › [TITRE III : LA COMMERCIALISATION](../../README.md) › [Chapitre VI : L'accès régulé à l'électricité nucléaire historique](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L336-16](article_l336_16.md)

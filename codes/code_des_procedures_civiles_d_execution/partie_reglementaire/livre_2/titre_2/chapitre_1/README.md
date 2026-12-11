@@ -1,0 +1,13 @@
+# Chapitre Ier : La saisie-vente
+
+[Code des procédures civiles d'exécution](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : LES PROCÉDURES D'EXÉCUTION MOBILIÈRE](../../README.md) › [TITRE II : LA SAISIE DES BIENS CORPORELS](../README.md)
+
+63 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions générales](section_1/README.md): 8 articles
+- [Section 2 : Les opérations de saisie](section_2/README.md): 22 articles
+- [Section 3 : La mise en vente des biens saisis](section_3/README.md): 11 articles
+- [Section 4 : Les incidents de saisie](section_4/README.md): 17 articles
+- [Section 5 : Dispositions particulières à la saisie des récoltes sur pieds](section_5/README.md): 5 articles

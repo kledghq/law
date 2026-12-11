@@ -1,0 +1,11 @@
+# Chapitre Ier : Du prêt à usage, ou commodat
+
+[Code civil](../../../README.md) › [Livre III : Des différentes manières dont on acquiert la propriété](../../README.md) › [Titre X : Du prêt](../README.md)
+
+17 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : De la nature du prêt à usage.](section_1/README.md): 5 articles
+- [Section 2 : Des engagements de l'emprunteur.](section_2/README.md): 8 articles
+- [Section 3 : Des engagements de celui qui prête à usage.](section_3/README.md): 4 articles

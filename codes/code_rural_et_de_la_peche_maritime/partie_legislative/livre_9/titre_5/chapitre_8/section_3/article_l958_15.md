@@ -1,0 +1,15 @@
+## Code rural et de la pêche maritime, article L958-15
+
+_Partie législative ; Livre IX : Pêche maritime et aquaculture marine ; Titre V : Dispositions applicables à l'outre-mer ; Chapitre VIII : Dispositions particulières aux Terres australes et antarctiques françaises et à l'île de Clipperton ; Section 3 : Dispositions particulières à l'île de Clipperton_
+
+### Version à compter du 2016-07-01 | LEGIARTI000032349307
+
+Le délai de trois jours ouvrés entre l'appréhension et la remise à l'autorité
+compétente pour les saisies, tel que fixé à l'article L. 943-1, est augmenté
+du temps de navigation nécessaire pour rejoindre le port de conduite désigné
+par l'autorité maritime.
+
+Le délai de six jours entre l'appréhension d'un navire ou d'un engin flottant
+et l'ordonnance de confirmation de la saisie prononcée par le juge des
+libertés et de la détention mentionné à l'article L. 943-4 est augmenté de la
+même durée.

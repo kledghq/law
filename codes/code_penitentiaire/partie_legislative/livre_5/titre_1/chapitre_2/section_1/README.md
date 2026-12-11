@@ -1,0 +1,9 @@
+# Section 1 : Information de la victime
+
+[Code pénitentiaire](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre V : LIBÉRATION DES PERSONNES DÉTENUES](../../../README.md) › [Titre Ier : GESTION ADMINISTRATIVE DE LA LIBÉRATION](../../README.md) › [Chapitre II : INFORMATIONS RELATIVES AUX PERSONNES LIBÉRÉES](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L512-1](article_l512_1.md)

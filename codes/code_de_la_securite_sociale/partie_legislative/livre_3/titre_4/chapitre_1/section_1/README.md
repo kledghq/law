@@ -1,0 +1,9 @@
+# Section 1 : Ouverture du droit
+
+[Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre III : Dispositions relatives aux assurances sociales et à diverses catégories de personnes rattachées au régime général](../../../README.md) › [Titre IV : Assurance invalidité](../../README.md) › [Chapitre 1er : Droits propres](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L341-2](article_l341_2.md)

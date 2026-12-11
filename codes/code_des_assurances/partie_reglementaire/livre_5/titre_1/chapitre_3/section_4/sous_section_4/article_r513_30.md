@@ -1,0 +1,13 @@
+## Code des assurances, article R513-30
+
+_Partie réglementaire ; Livre V : Intermédiaires d'assurance ; Titre Ier : Intermédiation en assurance ; Chapitre III : Dérogation aux principes généraux. ; Section IV : Agrément des associations professionnelles ; Sous-section 4 : Retrait d'agrément_
+
+### Version à compter du 2022-04-01 | LEGIARTI000044397858
+
+Lorsque l'Autorité de contrôle prudentiel et de résolution décide de retirer
+l'agrément à une association, elle lui notifie cette décision par lettre
+recommandée ou envoi recommandé électronique avec demande d'avis de réception.
+Cette décision précise les conditions de mise en œuvre du retrait.
+
+Le retrait d'agrément prend effet à l'issue d'un délai de trois mois à compter
+de sa notification.

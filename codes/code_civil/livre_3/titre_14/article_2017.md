@@ -1,0 +1,15 @@
+## Code civil, article 2017
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre XIV : De la fiducie_
+
+### Version à compter du 2020-02-14 | LEGIARTI000041578428
+
+Sauf stipulation contraire du contrat de fiducie, le constituant peut, à tout
+moment, désigner un tiers chargé de s'assurer de la préservation de ses
+intérêts dans le cadre de l'exécution du contrat et qui peut disposer des
+pouvoirs que la loi accorde au constituant.
+
+Lorsque le constituant est une personne physique, il ne peut renoncer à cette
+faculté.
+
+Le constituant doit informer le fiduciaire de la désignation de ce tiers.

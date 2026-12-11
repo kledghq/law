@@ -1,0 +1,14 @@
+## Code de la construction et de l'habitation, article R154-6
+
+_Partie réglementaire ; Livre Ier : Construction, entretien et rénovation des bâtiments ; Titre V : QUALITÉ SANITAIRE ; Chapitre IV : ACOUSTIQUE ; Section 3 : Acoustique des bâtiments d'habitation_
+
+### Version à compter du 2021-07-01 | LEGIARTI000043819209
+
+Compte-tenu des modes d'occupation normalement admissibles, l'isolation des
+logements doit être telle que le niveau de pression du bruit transmis à
+l'intérieur de chaque logement ne dépasse pas les limites fixées par un arrêté
+conjoint du ministre chargé de la construction et de l'habitation et du
+ministre chargé de la santé.
+
+Le bruit engendré par un équipement quelconque du bâtiment ne doit pas
+dépasser les limites fixées dans les conditions prévues à l'alinéa précédent.

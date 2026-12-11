@@ -1,0 +1,11 @@
+# Sous-section 2 : Les recours formés en application du 2° de l'article L. 841-1 du code de la sécurité intérieure
+
+[Code de justice administrative](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Livre VII : Le jugement](../../../../README.md) › [Titre VII : Dispositions spéciales](../../../README.md) › [Chapitre III bis : Le contentieux de la mise en œuvre des techniques de renseignement soumises à autorisation et des fichiers intéressant la sûreté de l'Etat](../../README.md) › [Section 2 : Dispositions sur les recours relatifs à la mise en œuvre des techniques de renseignement soumises à autorisation](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R773-32](article_r773_32.md)
+- [Article R773-33](article_r773_33.md)
+- [Article R773-34](article_r773_34.md)

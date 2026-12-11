@@ -1,0 +1,12 @@
+# Chapitre VII : Produits de tatouage.
+
+[Code de la santé publique](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Cinquième partie : Produits de santé](../../../README.md) › [Livre IV : Dispositions pénales](../../README.md) › [Titre III : Autres produits et substances pharmaceutiques réglementés](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R5437-1](article_r5437_1.md)
+- [Article R5437-2](article_r5437_2.md)
+- [Article R5437-3](article_r5437_3.md)
+- [Article R5437-4](article_r5437_4.md)

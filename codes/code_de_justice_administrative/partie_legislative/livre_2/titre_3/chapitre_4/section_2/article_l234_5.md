@@ -1,0 +1,17 @@
+## Code de justice administrative, article L234-5
+
+_Partie législative ; Livre II : Les tribunaux administratifs et les cours administratives d'appel ; Titre III : Dispositions statutaires ; Chapitre IV : Avancement ; Section 2 : Avancement_
+
+### Version à compter du 2023-07-21 | LEGIARTI000047863942
+
+Les fonctions de président ou de vice-président du tribunal administratif de
+Paris, de premier vice-président d'une cour administrative d'appel et de
+président d'un tribunal administratif comportant au moins cinq chambres sont
+accessibles aux magistrats des tribunaux administratifs et des cours
+administratives d'appel titulaires du grade de président depuis au moins
+quatre ans. La première nomination dans l'une de ces fonctions est subordonnée
+à l'inscription sur une liste d'aptitude annuelle établie par le Conseil
+supérieur des tribunaux administratifs et cours administratives d'appel.
+
+Ces nominations favorisent l'égal accès des femmes et des hommes à ces
+fonctions.

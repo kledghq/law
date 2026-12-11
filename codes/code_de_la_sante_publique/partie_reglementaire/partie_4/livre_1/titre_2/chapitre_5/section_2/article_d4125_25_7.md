@@ -1,0 +1,19 @@
+## Code de la santé publique, article D4125-25-7
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre II : Organisation des professions médicales ; Chapitre V : Dispositions communes aux différents conseils ; Section 2 : Dispositions communes relatives au vote électronique_
+
+### Version à compter du 2026-05-11 | LEGIARTI000054056399
+
+Les fichiers supports comprenant la copie des programmes sources et
+exécutables, les matériels de vote, les fichiers d'émargement, de résultats et
+de sauvegarde, sont conservés sous scellés sous le contrôle de la commission
+nationale de contrôle des opérations de vote électronique mentionnée à
+l'article D. 4125-25-2 pendant les trois mois qui suivent l'élection ou, si
+l'élection fait l'objet d'un recours juridictionnel, jusqu'au jugement
+définitif.
+
+La procédure de décompte des votes enregistrés est, si nécessaire, exécutée de
+nouveau.
+
+A l'expiration de ces délais, il est procédé à la destruction des fichiers
+supports sous le contrôle de la commission mentionnée au premier alinéa.

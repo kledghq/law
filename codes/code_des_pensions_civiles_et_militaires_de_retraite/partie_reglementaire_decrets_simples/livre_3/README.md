@@ -1,0 +1,10 @@
+# Livre III : Dispositions relatives au paiement des pensions.
+
+[Code des pensions civiles et militaires de retraite](../../README.md) › [Partie réglementaire - Décrets simples](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Paiement des pensions.](chapitre_1/README.md): 9 articles
+- [Chapitre II : Avances provisoires sur pensions en instance de liquidation.](chapitre_2/README.md): 1 article

@@ -1,0 +1,22 @@
+## Code de la route, article R325-12
+
+_Partie réglementaire ; Livre III : Le véhicule. ; Titre II : Dispositions administratives. ; Chapitre V : Immobilisation et mise en fourrière ; Section 3 : Fourrière ; Sous-section 1 : Dispositions générales._
+
+### Version à compter du 2001-06-01 | LEGIARTI000006841895
+
+I.-La mise en fourrière est le transfert d'un véhicule en un lieu désigné par
+l'autorité administrative ou judiciaire en vue d'y être retenu jusqu'à
+décision de celle-ci, aux frais du propriétaire de ce véhicule.
+
+II.-L'immobilisation matérielle visée à l'article R. 325-2 peut constituer
+l'une des opérations préalables au commencement d'exécution de la mise en
+fourrière.
+
+III.-La mise en fourrière est réputée avoir reçu un commencement d'exécution :
+
+1° A partir du moment où deux roues au moins du véhicule ont quitté le sol,
+lorsque le transfert du véhicule vers la fourrière est réalisé au moyen d'un
+véhicule d'enlèvement ;
+
+2° A partir du commencement du déplacement du véhicule vers la fourrière, quel
+que soit le procédé utilisé à cet effet.

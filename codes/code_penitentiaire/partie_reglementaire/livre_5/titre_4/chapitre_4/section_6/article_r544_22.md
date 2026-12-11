@@ -1,0 +1,17 @@
+## Code pénitentiaire, article R544-22
+
+_PARTIE RÉGLEMENTAIRE ; Livre V : LIBÉRATION DES PERSONNES DÉTENUES ; Titre IV : MESURES DE SURVEILLANCE DES PERSONNES LIBÉRÉES ; Chapitre IV : PLACEMENT SOUS SURVEILLANCE ÉLECTRONIQUE MOBILE À TITRE DE MESURE DE SÛRETÉ ; Section 6 : Traitement automatisé relatif au contrôle des personnes placées sous surveillance électronique mobile_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045491858
+
+Les informations enregistrées dans le traitement sont conservées pendant toute
+la durée de la mesure et pendant un délai de dix ans après que la surveillance
+électronique mobile a cessé à l'exception des données visées par les
+dispositions du 13° de l'article R. 544-21 qui sont conservées trois mois
+après leur enregistrement, de celles visées par les dispositions du 14° du
+même article qui ne sont conservées que jusqu'à la fin du placement sous
+surveillance électronique mobile et des informations enregistrées au titre de
+l'article R. 544-19 qui sont conservées pendant toute la durée de la mesure et
+pendant un délai de trois mois après que la surveillance électronique mobile a
+cessé. A l'issue de ce délai, l'autorité responsable du traitement procède à
+l'effacement des informations.

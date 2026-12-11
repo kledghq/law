@@ -1,0 +1,17 @@
+## Code de la commande publique, article R2322-5
+
+_Partie réglementaire ; DEUXIÈME PARTIE : MARCHÉS PUBLICS ; Livre III : DISPOSITIONS APPLICABLES AUX MARCHÉS DE DÉFENSE OU DE SÉCURITÉ ; Titre II : CHOIX DE LA PROCÉDURE DE PASSATION ; Chapitre II : MARCHÉS DE DÉFENSE OU DE SÉCURITÉ PASSÉS SANS PUBLICITÉ NI MISE EN CONCURRENCE PRÉALABLES_
+
+### Version à compter du 2019-04-01 | LEGIARTI000037729135
+
+L'acheteur peut passer un marché sans publicité ni mise en concurrence
+préalables lorsque le marché ne peut être confié qu'à un opérateur économique
+déterminé, pour des raisons tenant à la protection de droits d'exclusivité, ou
+pour des raisons techniques comme, par exemple, des exigences spécifiques
+d'interopérabilité ou de sécurité qui doivent être satisfaites pour garantir
+le fonctionnement des forces armées ou de sécurité, ou la stricte
+impossibilité technique, pour un candidat autre que l'opérateur économique
+retenu, de réaliser les objectifs requis, ou la nécessité de recourir à un
+savoir-faire, un outillage ou des moyens spécifiques dont ne dispose qu'un
+seul opérateur, notamment en cas de modification ou de mise en conformité
+rétroactive d'un équipement particulièrement complexe.

@@ -1,0 +1,7 @@
+## Code du sport, article D232-101
+
+_Partie réglementaire - Décrets ; LIVRE II : ACTEURS DU SPORT ; TITRE III : SANTÉ DES SPORTIFS ET LUTTE CONTRE LE DOPAGE ; Chapitre II : Lutte contre le dopage ; Section 5 : Coopération interministérielle et échanges de renseignements relatifs à la lutte contre le trafic de substances ou méthodes dopantes_
+
+### Version à compter du 2013-06-29 | LEGIARTI000027622771
+
+La commission régionale peut procéder à l'audition de personnes qualifiées.

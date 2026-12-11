@@ -1,0 +1,9 @@
+# Sous-section 3 : Dérogations à la durée maximale hebdomadaire
+
+[Code rural et de la pêche maritime](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Dispositions sociales](../../../../README.md) › [Titre Ier : Réglementation du travail salarié](../../../README.md) › [Chapitre III : Durée du travail](../../README.md) › [Section 2 : Equivalences / Section 2 : Heures supplémentaires](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R713-14](article_r713_14.md)

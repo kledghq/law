@@ -1,0 +1,13 @@
+## Code du travail, article D5316-1
+
+_Partie réglementaire ; Cinquième partie : L'emploi ; Livre III : Service public de l'emploi et placement ; Titre Ier : Le service public de l'emploi ; Chapitre VI : Organismes chargés du repérage et de l'accompagnement spécifique des personnes les plus éloignées de l'emploi ; Section 1 : Conventionnement ; Sous-section 1 : Procédure de conventionnement_
+
+### Version à compter du 2024-06-26 | LEGIARTI000049776762
+
+Pour bénéficier de la qualité d'organisme chargé du repérage et de
+l'accompagnement spécifique des personnes les plus éloignées de l'emploi
+mentionné à l'article L. 5316-1, tout organisme privé ou public intéressé
+répond aux conditions fixées dans le cahier des charges prévu à l'article L.
+5316-2 et conclut une convention pluriannuelle d'objectifs et de moyens avec
+le préfet de la région où l'organisme souhaite exercer son activité
+conventionnée.

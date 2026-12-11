@@ -1,0 +1,13 @@
+## Code de justice militaire (nouveau), article L222-78
+
+_Partie législative ; LIVRE II : PROCÉDURE PÉNALE MILITAIRE DISPOSITIONS PRÉLIMINAIRES ; TITRE II : PROCÉDURE DEVANT LES JURIDICTIONS DE JUGEMENT ; Chapitre II : En temps de guerre._
+
+### Version à compter du 2007-05-12 | LEGIARTI000006573716
+
+Les minutes des jugements rendus par les juridictions des forces armées ne
+peuvent faire l'objet d'aucune communication. Toutefois, l'apport de ces
+minutes au greffe de la Cour de cassation peut être ordonné par le président
+de la chambre criminelle.
+
+Il peut être délivré des expéditions ou extraits de jugement dans les
+conditions prévues par décret.

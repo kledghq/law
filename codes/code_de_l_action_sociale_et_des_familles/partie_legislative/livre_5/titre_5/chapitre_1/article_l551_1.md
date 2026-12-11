@@ -1,0 +1,30 @@
+## Code de l'action sociale et des familles, article L551-1
+
+_Partie législative ; Livre V : Dispositions particulières applicables à certaines parties du territoire ; Titre V : Territoire des îles Wallis et Futuna ; Chapitre Ier : Accès aux origines personnelles_
+
+### Version à compter du 2023-02-03 | LEGIARTI000047084390
+
+Les articles L. 147-1 à L. 147-11 sont applicables dans le territoire des îles
+Wallis-et-Futuna sous réserve des adaptations suivantes :
+
+-les articles L. 147-1 et L. 147-2 sont applicables dans leur rédaction
+résultant de la loi n° 2021-1017 du 2 août 2021 ;
+
+-à l'article L. 147-1, la référence : " L. 222-6 " est remplacée par la
+référence " L. 551-2 " ;
+
+-à l'article L. 147-3, les mots : " du président du conseil départemental "
+sont remplacés par les mots : " de l'administrateur supérieur des îles
+Wallis-et-Futuna " ;
+
+-à l'article L. 147-4, les mots : " au président du conseil départemental "
+sont remplacés par les mots : " à l'administrateur supérieur des îles
+Wallis-et-Futuna " ;
+
+-le second alinéa de l'article L. 147-8 est ainsi rédigé :
+
+" Sous réserve des dispositions de l'article 6 de la loi n° 51-711 du 7 juin
+1951 sur l'obligation, la coordination et le secret en matière de
+statistiques, les administrations ou services de l'Etat sont tenus de réunir
+et de communiquer au Conseil national les renseignements dont ils disposent
+permettant de déterminer les adresses de la mère et du père de naissance. "

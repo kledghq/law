@@ -1,0 +1,14 @@
+## Code du domaine de l'Etat, article R185
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre IV : Dispositions diverses ; Titre V : Dispositions particulières et finales._
+
+### Version à compter du 1970-12-15 | LEGIARTI000006351074
+
+Les dispositions des articles R. 176 à R. 184 s'appliquent dans les
+départements désignés par arrêtés conjoints du Premier ministre, du ministre
+de l'intérieur et du ministre de l'économie et des finances.
+
+Ces arrêtés précisent pour chaque département la date à partir de laquelle
+commence cette application. Seules sont prises en charge par la direction des
+services fiscaux les expropriations qui, à cette date, n'ont pas encore fait
+l'objet d'une déclaration d'utilité publique.

@@ -1,0 +1,16 @@
+## Code monétaire et financier, article R561-58
+
+_Partie réglementaire ; Livre V : Les prestataires de services ; Titre VI : Obligations relatives à la lutte contre le blanchiment des capitaux et le financement des activités terroristes. ; Chapitre Ier : Déclaration de certaines sommes ou opérations. ; Section 9 : Registre des bénéficiaires effectifs ; Sous-section 2 : Accès au registre des bénéficiaires effectifs_
+
+### Version à compter du 2026-04-26 | LEGIARTI000053964065
+
+En application du deuxième alinéa de l'article L. 561-46, dans le cadre de la
+mise en œuvre des mesures de vigilance prévues par les articles L. 561-4-1 à
+L. 561-14-2, les personnes assujetties à la lutte contre le blanchiment et le
+financement du terrorisme ont accès à l'intégralité des informations relatives
+aux bénéficiaires effectifs à condition d'avoir établi une déclaration signée
+par le représentant légal de la personne assujettie ou par une personne dûment
+habilitée en son sein. Cette déclaration comporte la désignation de la
+personne assujettie et, le cas échéant de son représentant légal, et indique
+que la personne assujettie appartient à l'une des catégories de personnes
+définies à l'article L. 561-2.

@@ -1,0 +1,9 @@
+# Sous-section 2 : Plafonds de garantie des contrats d'assurance.
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Première partie : Protection générale de la santé](../../../../../README.md) › [Livre Ier : Protection des personnes en matière de santé](../../../../README.md) › [Titre IV : Réparation des conséquences des risques sanitaires](../../../README.md) › [Chapitre II : Risques sanitaires résultant du fonctionnement du système de santé](../../README.md) › [Section 1 : Principes généraux](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R1142-4](article_r1142_4.md)

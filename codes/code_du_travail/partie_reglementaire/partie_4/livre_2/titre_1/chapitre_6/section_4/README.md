@@ -1,0 +1,12 @@
+# Section 4 : Chauffage des locaux
+
+[Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../README.md) › [Livre II : Dispositions applicables aux lieux de travail](../../../README.md) › [Titre Ier : Obligations du maître d'ouvrage pour la conception des lieux de travail](../../README.md) › [Chapitre VI : Risques d'incendies et d'explosions et évacuation](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4216-17](article_r4216_17.md)
+- [Article R4216-18](article_r4216_18.md)
+- [Article R4216-19](article_r4216_19.md)
+- [Article R4216-20](article_r4216_20.md)

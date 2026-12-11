@@ -1,0 +1,14 @@
+## Code de l'action sociale et des familles, article R474-23
+
+_Partie réglementaire ; Livre IV : Professions et activités d'accueil ; Titre VII : Mandataires judiciaires à la protection des majeurs et délégués aux prestations familiales. ; Chapitre IV ; Section 2 : Délégués aux prestations familiales à titre individuel._
+
+### Version à compter du 2020-01-01 | LEGIARTI000039344468
+
+Le délégué aux prestations familiales qui désire cesser ses fonctions en
+informe, avec un préavis de deux mois, le préfet ainsi que les juridictions
+qui lui ont confié des mesures judiciaires d'aide à la gestion du budget
+familial. Il lui est donné acte par le préfet de la cessation de son activité
+et l'agrément lui est retiré. Il est également radié de la liste prévue à
+l'article L. 474-1. Le retrait de l'agrément est notifié au procureur de la
+République près le tribunal judiciaire du chef-lieu de département. La
+radiation de la liste est notifiée aux juridictions intéressées.

@@ -1,0 +1,21 @@
+## Code des pensions militaires d'invalidité et des victimes de guerre, article R153-3
+
+_Partie réglementaire (nouvelle) ; Livre Ier : LE DROIT À PENSION ; Titre V : PROCÉDURE D'ATTRIBUTION ET DE RÉVISION DES PENSIONS ; Chapitre III : Procédure applicable aux ayants cause ; Section 1 : Ayants cause des militaires ; Sous-section 1 : Instruction des demandes et procédure d'attribution des pensions_
+
+### Version à compter du 2024-12-06 | LEGIARTI000050746420
+
+Le service mentionné au 1° de l'article R. 151-6 instruit la demande. Il
+recueille l'avis de la commission consultative médicale dans les cas prévus
+par arrêté des ministres chargé des anciens combattants et victimes de guerre
+et du budget et lorsque l'un ou l'autre des services mentionnés au présent
+article l'estime utile.
+
+Le dossier est ensuite transmis au service désigné par le ministre chargé du
+budget pour liquider et concéder les pensions du présent code, qui procède à
+l'attribution de la pension et à l'envoi du titre de pension, ou indique au
+service instructeur, s'il y a lieu, les raisons pour lesquelles il rejette, en
+tout ou partie, l'attribution de la pension.
+
+Lorsque les conditions d'attribution de la pension ne sont pas réunies, le
+chef du service mentionné au premier alinéa prend une décision de rejet de la
+demande.

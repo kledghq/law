@@ -1,0 +1,8 @@
+## Code de l'environnement, article L515-39
+
+_Partie législative ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre Ier : Installations classées pour la protection de l'environnement ; Chapitre V : Dispositions particulières à certaines installations ; Section 9 : Installations classées pour la protection de l'environnement susceptibles de créer des accidents majeurs impliquant des substances dangereuses ; Sous-section 2 : Dispositions spécifiques aux installations présentant des dangers particulièrement importants pour la sécurité et la santé des populations voisines et pour l'environnement_
+
+### Version à compter du 2017-03-01 | LEGIARTI000033933090
+
+L'étude de dangers mentionnée à l'article L. 181-25 est réexaminée
+périodiquement et mise à jour.

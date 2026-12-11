@@ -1,0 +1,13 @@
+# Titre II : Dispositifs de formation professionnelle continue
+
+[Code du travail](../../../../README.md) › [Partie législative](../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../README.md) › [Livre III : La formation professionnelle continue](../README.md)
+
+113 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Formations à l'initiative de l'employeur et plan de formation](chapitre_1/README.md): 10 articles
+- [Chapitre III : Droit individuel à la formation](chapitre_3/README.md): 62 articles
+- [Chapitre IV : Périodes de professionnalisation](chapitre_4/README.md): 11 articles
+- [Chapitre V : Contrats de professionnalisation](chapitre_5/README.md): 26 articles
+- [Chapitre VI : Préparation opérationnelle à l'emploi](chapitre_6/README.md): 4 articles

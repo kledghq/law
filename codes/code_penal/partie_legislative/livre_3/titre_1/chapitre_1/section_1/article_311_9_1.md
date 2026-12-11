@@ -1,0 +1,16 @@
+## Code pénal, article 311-9-1
+
+_Partie législative ; Livre III : Des crimes et délits contre les biens ; Titre Ier : Des appropriations frauduleuses ; Chapitre Ier : Du vol ; Section 1 : Du vol simple et des vols aggravés_
+
+### Version à compter du 2025-06-15 | LEGIARTI000051742414
+
+Toute personne qui a tenté de commettre un vol en bande organisée prévu par
+l'article 311-9 est exempte de peine si, ayant averti l'autorité
+administrative ou judiciaire, elle a permis d'éviter la réalisation de
+l'infraction.
+
+La peine privative de liberté encourue par l'auteur ou le complice d'un vol en
+bande organisée est réduite des deux tiers si, ayant averti l'autorité
+administrative ou judiciaire, il a permis de faire cesser l'infraction en
+cours ou d'éviter que l'infraction n'entraîne mort d'homme ou infirmité
+permanente ou d'identifier, le cas échéant, les autres auteurs ou complices.

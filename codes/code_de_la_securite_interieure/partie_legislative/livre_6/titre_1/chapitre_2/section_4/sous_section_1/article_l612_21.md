@@ -1,0 +1,17 @@
+## Code de la sécurité intérieure, article L612-21
+
+_Partie législative ; LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ ; TITRE Ier : ACTIVITÉS PRIVÉES DE SURVEILLANCE ET DE GARDIENNAGE, DE TRANSPORT DE FONDS ET DE PROTECTION PHYSIQUE DES PERSONNES ; Chapitre II : Conditions d'exercice ; Section 4 : Autorisation d'exercice des employés ; Sous-section 1 : Délivrance de la carte professionnelle_
+
+### Version à compter du 2012-05-01 | LEGIARTI000025506247
+
+Sous réserve des dispositions transitoires fixées par le décret en Conseil
+d'Etat prévu au 5° de l'article L. 612-20, le contrat de travail du salarié
+qui cesse de remplir les conditions posées aux 1° à 3° de cet article est
+rompu de plein droit.
+
+Cette rupture ouvre droit au versement, par l'employeur, de l'indemnité légale
+de licenciement dans les conditions prévues à l'article L. 1234-9 du code du
+travail, sauf dispositions conventionnelles plus favorables.
+
+Le salarié a également droit au revenu de remplacement dans les conditions
+prévues à l'article L. 5421-1 de ce code.

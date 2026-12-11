@@ -1,0 +1,14 @@
+## Code des transports, article L3521-4
+
+_PARTIE LÉGISLATIVE ; TROISIÈME PARTIE : TRANSPORT ROUTIER ; LIVRE V : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE II : MAYOTTE ; Chapitre unique_
+
+### Version à compter du 2026-01-01 | LEGIARTI000052093443
+
+Sont dispensés de l'obligation de qualification initiale prévue par l'article
+L. 3314-2 les conducteurs qui ont obtenu la catégorie C1, C1E, C, CE, D1, D1E,
+D ou DE du permis de conduire avant le 1er janvier 2016 lorsqu'ils conduisent,
+dans le Département-Région de Mayotte, un véhicule correspondant à l'une de
+ces catégories. Toutefois, ces dispositions ne s'appliquent pas aux
+conducteurs qui n'ont jamais exercé à titre professionnel une activité de
+conduite de véhicule des catégories considérées ou qui ont interrompu cette
+activité pendant plus de dix ans.

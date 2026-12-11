@@ -1,0 +1,9 @@
+# Livre IX : De la formation professionnelle continue dans le cadre de l'éducation permanente
+
+[Code du travail](../../README.md) › [Partie réglementaire ancienne - Décrets simples](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre VIII : Des contrats et des périodes de professionnalisation](titre_8/README.md): 1 article

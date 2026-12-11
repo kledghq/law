@@ -1,0 +1,9 @@
+## Code des juridictions financières, article R262-5
+
+_Partie réglementaire ; LIVRE II : Les chambres régionales et territoriales des comptes ; DEUXIÈME PARTIE : Dispositions applicables aux territoires d'outre-mer et à la Nouvelle-Calédonie ; TITRE VI : Dispositions applicables en Nouvelle-Calédonie ; CHAPITRE II : De la chambre territoriale des comptes ; Section 2 : Organisation ; Sous-section 1 : Organisation de la juridiction ; Paragraphe 1 : Le président ; Sous-paragraphe 1 : Le président_
+
+### Version à compter du 2017-05-01 | LEGIARTI000034610453
+
+En cas d'absence, d'empêchement ou de vacance, le président de la chambre
+territoriale des comptes est remplacé par le magistrat du siège, le plus
+ancien dans le grade le plus élevé.

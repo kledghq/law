@@ -1,0 +1,13 @@
+## Code du patrimoine, article R132-32
+
+_Partie réglementaire ; LIVRE Ier : DISPOSITIONS COMMUNES À L'ENSEMBLE DU PATRIMOINE CULTUREL ; TITRE III : DÉPÔT LÉGAL ; Chapitre II : Modalités et organisation du dépôt légal ; Section 2 : Dépôt légal au Centre national du cinéma et de l'image animée_
+
+### Version à compter du 2011-12-22 | LEGIARTI000025005305
+
+Lorsque, pour un document cinématographique fixé sur support photochimique, il
+existe des formats différents, le format assurant la meilleure définition et
+les meilleures conditions de conservation doit être déposé, à l'exclusion du
+format de 70 mm.
+
+Le ministre chargé de la culture fixe par arrêté les mentions que doivent
+porter les documents cités à la présente section.

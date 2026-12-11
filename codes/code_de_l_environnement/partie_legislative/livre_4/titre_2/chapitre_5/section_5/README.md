@@ -1,0 +1,9 @@
+# Section 5 : Plan de gestion cynégétique
+
+[Code de l'environnement](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre IV : Faune et flore](../../../README.md) › [Titre II : Chasse](../../README.md) › [Chapitre V : Gestion](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L425-15](article_l425_15.md)

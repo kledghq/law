@@ -1,0 +1,21 @@
+## Code de la santé publique, article L3322-11
+
+_Partie législative ; Troisième partie : Lutte contre les maladies et dépendances ; Livre III : Lutte contre l'alcoolisme ; Titre II : Boissons ; Chapitre II : Fabrication et commerce des boissons._
+
+### Version à compter du 2025-07-01 | LEGIARTI000048654763
+
+Sont déterminées par décrets en Conseil d'Etat, après avis de l'Agence
+nationale chargée de la sécurité sanitaire de l'alimentation, de
+l'environnement et du travail et de l'Académie nationale de médecine :
+
+1° Les modalités de fabrication, de détention en vue de la vente, de mise en
+vente et de vente de toute boisson mentionnée à l'article L. 3321-1, dans la
+préparation de laquelle interviennent des plantes, parties de plantes,
+extraits végétaux ou un autre produit d'origine végétale ;
+
+2° La liste des substances mentionnées au 1°, les conditions de leur emploi et
+leur teneur maximum en produits actifs.
+
+Il ne peut être en rien dérogé par ces textes aux dispositions établies par
+les décrets en Conseil d'Etat pris en application des articles L. 412-1, L.
+512-23, L. 512-39 et L. 512-50 du code de la consommation.

@@ -1,0 +1,57 @@
+## Code du travail, article R6123-28
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre Ier : Principes généraux et organisation institutionnelle de la formation professionnelle ; Titre II : Rôle des régions, de l'Etat et des institutions de la formation professionnelle ; Chapitre III : Institutions de la formation professionnelle ; Section 3 : Comité paritaire interprofessionnel national pour l'emploi et la formation ; Sous-section 4 : Fonctionnement ; Paragraphe 2 : Dotations financières versées par France compétences_
+
+### Version du 2025-06-23 au 2027-01-01 | LEGIARTI000051777098
+
+Les dotations aux régions mentionnées à l'article R. 6123-24 leur sont versées
+avant le 1 er juin de chaque année.
+
+La dotation au Centre national de la fonction publique territoriale prévue au
+1° de l'article L. 6123-5 est versée selon des modalités fixées par décret.
+
+Les dotations mentionnées à l'article R. 6123-25 sont versées en tenant compte
+notamment des besoins de financement et des situations de trésorerie transmis
+par les attributaires à France compétences, à l'exception de la dotation
+mentionnée au b du 3° de l'article L. 6123-5, qui est versée selon un
+calendrier défini par convention entre l'Etat et France compétences, de la
+dotation mentionnée au f du 3° du même article, qui est versée selon les
+conditions prévues par le marché mentionné à l'article R. 6123-27, et des
+fonds mentionnés au 5° de l'article L. 6123-5, qui sont versés selon les
+modalités fixées par le décret prévu à ce 5°.
+
+En fonction des besoins de financement et des situations de trésorerie
+transmis par les attributaires à France compétences selon une périodicité
+fixée par délibération de son conseil d'administration, les versements des
+dotations mentionnées au troisième alinéa peuvent être inférieurs aux montants
+fixés en application de l'article R. 6123-25.
+
+Ces versements ne peuvent couvrir un montant excédant les besoins de
+trésorerie estimés pour une période de trois mois.
+
+### Version à compter du 2027-01-01 | LEGIARTI000055061699
+
+Les dotations aux régions mentionnées à l'article R. 6123-24 leur sont versées
+avant le 1 er juin de chaque année.
+
+La dotation au Centre national de la fonction publique territoriale prévue au
+1° de l'article L. 6123-5 est versée selon des modalités fixées par décret.
+
+Les dotations mentionnées à l'article R. 6123-25 sont versées en tenant compte
+notamment des besoins de financement et des situations de trésorerie transmis
+par les attributaires à France compétences, à l'exception de la dotation
+mentionnée au b du 3° de l'article L. 6123-5, qui est versée selon un
+calendrier défini par convention entre l'Etat et France compétences, de la
+dotation mentionnée au f du 3° du même article, qui est versée selon les
+conditions prévues par le marché mentionné à l'article R. 6123-27, et des
+fonds mentionnés au 5° bis de l'article L. 6123-5, qui sont versés selon les
+modalités fixées par le décret prévu à ce 5° bis.
+
+En fonction des besoins de financement et des situations de trésorerie
+transmis par les attributaires à France compétences selon une périodicité
+fixée par délibération de son conseil d'administration, les versements des
+dotations mentionnées au troisième alinéa peuvent être inférieurs aux montants
+fixés en application de l'article R. 6123-25.
+
+Ces versements ne peuvent couvrir un montant excédant les besoins de
+trésorerie estimés pour une période de trois mois.

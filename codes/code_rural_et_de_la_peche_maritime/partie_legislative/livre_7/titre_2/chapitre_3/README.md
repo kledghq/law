@@ -1,0 +1,12 @@
+# Chapitre III : Organismes de protection sociale des professions agricoles
+
+[Code rural et de la pêche maritime](../../../../README.md) › [Partie législative](../../../README.md) › [Livre VII : Dispositions sociales](../../README.md) › [Titre II : Organisation générale des régimes de protection sociale des professions agricoles](../README.md)
+
+56 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Organisation générale de la mutualité sociale agricole](section_1/README.md): 20 articles
+- [Section 2 : Assemblées générales et conseils d'administration des caisses de mutualité sociale agricole.](section_2/README.md): 27 articles
+- [Section 3 : Fonctionnement administratif des caisses de mutualité sociale agricole et autres organismes habilités](section_3/README.md): 6 articles
+- [Section 4 : Fonctionnement financier et comptable des caisses de mutualité sociale agricole et autres organismes habilités.](section_4/README.md): 3 articles

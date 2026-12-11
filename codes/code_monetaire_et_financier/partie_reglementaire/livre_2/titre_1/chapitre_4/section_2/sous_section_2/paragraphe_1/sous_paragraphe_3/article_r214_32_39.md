@@ -1,0 +1,26 @@
+## Code monétaire et financier, article R214-32-39
+
+_Partie réglementaire ; Livre II : Les produits ; Titre Ier : Les instruments financiers ; Chapitre IV : Placements collectifs. ; Section 2 : Les fonds communs de créances ; Sous-section 2 : Règles générales de composition de l'actif et du passif du fonds commun de créances. ; Paragraphe 1 : Fonds d'investissement à vocation générale. ; Sous-paragraphe 3 : Règles d'investissement._
+
+### Version à compter du 2013-07-31 | LEGIARTI000027775757
+
+I. – Un fonds d'investissement à vocation générale à formule est un fonds
+d'investissement à vocation générale répondant aux deux conditions suivantes :
+
+1° Il est géré de façon passive et son objectif de gestion est d'atteindre, à
+l'expiration d'une période déterminée, un montant déterminé par application
+mécanique d'une formule de calcul prédéfinie faisant référence à des
+indicateurs de marchés financiers ou à des instruments financiers ainsi que,
+le cas échéant, de distribuer les rémunérations prédéfinies dans les documents
+réglementaires ;
+
+2° Il détient à tout moment les actifs nécessaires à la réalisation de son
+objectif de gestion.
+
+II. – Pour les fonds d'investissement à vocation générale relevant du présent
+article, le respect des limites fixées à l'article R. 214-32-24 s'apprécie à
+la date de conclusion des contrats financiers.
+
+III. – Les dispositions de l'article R. 214-32-30 sont applicables à un fonds
+d'investissement à vocation générale relevant du présent article dont l'actif
+réplique la composition d'un indice.

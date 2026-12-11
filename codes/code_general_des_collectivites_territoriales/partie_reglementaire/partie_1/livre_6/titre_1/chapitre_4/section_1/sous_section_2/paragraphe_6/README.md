@@ -1,0 +1,12 @@
+# Paragraphe 6 : Fonds de solidarité pour le logement (R)
+
+[Code général des collectivités territoriales](../../../../../../../../README.md) › [Partie réglementaire](../../../../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../../README.md) › [LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES](../../../../../README.md) › [TITRE Ier](../../../../README.md) › [CHAPITRE IV : Compensation des transferts de compétences](../../../README.md) › [Section 1 : Dispositions générales](../../README.md) › [Sous-section 2 : Modalités d'établissement de statistiques (R)](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R1614-40-1](article_r1614_40_1.md)
+- [Article R1614-40-2](article_r1614_40_2.md)
+- [Article R1614-40-3](article_r1614_40_3.md)
+- [Article R1614-40-4](article_r1614_40_4.md)

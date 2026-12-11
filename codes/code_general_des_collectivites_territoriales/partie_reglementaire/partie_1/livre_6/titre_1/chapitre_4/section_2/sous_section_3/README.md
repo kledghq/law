@@ -1,0 +1,9 @@
+# Sous-section 3 : Action sociale et santé (R).
+
+[Code général des collectivités territoriales](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES](../../../../../README.md) › [LIVRE VI : DISPOSITIONS FINANCIÈRES ET COMPTABLES](../../../../README.md) › [TITRE Ier](../../../README.md) › [CHAPITRE IV : Compensation des transferts de compétences](../../README.md) › [Section 2 : Dispositions particulières à certains transferts de compétences (R)](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R1614-64](article_r1614_64.md)

@@ -1,0 +1,13 @@
+## Code du tourisme, article L342-28
+
+_Partie législative ; LIVRE III : ÉQUIPEMENTS ET AMÉNAGEMENTS ; TITRE IV : AMÉNAGEMENTS ET RÉGLEMENTATION DES ESPACES À VOCATION TOURISTIQUE. ; Chapitre 2 : Montagne. ; Section 4 : Ski de fond._
+
+### Version à compter du 2016-12-30 | LEGIARTI000033746179
+
+L'association mentionnée au premier alinéa de l'article L. 342-27 peut
+regrouper les régions et les départements concernés, les communes ou syndicats
+de communes dont le territoire supporte ou peut supporter des équipements,
+installations ou pistes pour la pratique du ski de fond et des loisirs de
+neige non motorisés autres que le ski alpin, les gestionnaires de ces
+équipements et, le cas échéant, à leur demande, des associations
+représentatives des usagers.

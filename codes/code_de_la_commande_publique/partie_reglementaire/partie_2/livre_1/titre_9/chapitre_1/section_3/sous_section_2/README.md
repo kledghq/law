@@ -1,0 +1,9 @@
+# Sous-section 2 : Règlement partiel définitif
+
+[Code de la commande publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [DEUXIÈME PARTIE : MARCHÉS PUBLICS](../../../../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../../../../README.md) › [Titre IX : EXÉCUTION DU MARCHÉ](../../../README.md) › [Chapitre Ier : EXÉCUTION FINANCIÈRE](../../README.md) › [Section 3 : Régime des paiements](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R2191-26](article_r2191_26.md)

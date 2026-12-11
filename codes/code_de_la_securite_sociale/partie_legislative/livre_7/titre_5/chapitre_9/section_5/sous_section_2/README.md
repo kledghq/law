@@ -1,0 +1,9 @@
+# Sous-section 2 : Allocation aux adultes handicapés
+
+[Code de la sécurité sociale](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre VII : Régimes divers - Dispositions diverses](../../../../README.md) › [Titre 5 : Départements d'outre-mer](../../../README.md) › [Chapitre 9 : Dispositions particulières applicables à Mayotte entre le 1er janvier 2028 et le 31 mars 2036](../../README.md) › [Section 5 : Dispositifs de solidarité](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L759-25](article_l759_25.md)

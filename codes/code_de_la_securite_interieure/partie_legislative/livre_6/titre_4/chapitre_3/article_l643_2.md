@@ -1,0 +1,22 @@
+## Code de la sécurité intérieure, article L643-2
+
+_Partie législative ; LIVRE VI : ACTIVITÉS PRIVÉES DE SÉCURITÉ ; TITRE IV : DISPOSITIONS RELATIVES À L'OUTRE-MER ; Chapitre III : Dispositions particulières à Saint-Barthélemy et Saint-Martin_
+
+### Version à compter du 2025-03-01 | LEGIARTI000047555950
+
+Le présent livre est applicable à Saint-Barthélemy sous réserve des
+adaptations suivantes :
+
+1° Au 2° de l'article L. 612-1, à la fin du 4° de l'article L. 612-7 et au 4°
+de l'article L. 625-5, les mots : " ou un autre Etat partie à l'accord sur
+l'Espace économique européen " sont supprimés ;
+
+2° A la fin du 1° du même article L. 612-7, au 6° de l'article L. 612-20, au
+deuxième alinéa de l'article L. 612-22, au 1° de l'article L. 625-5 et au 7°
+de l'article L. 625-11, les mots : " ou d'un Etat partie à l'accord sur
+l'Espace économique européen " sont supprimés ;
+
+3° (Supprimé) ;
+
+4° Aux premier et second alinéas de l'article L. 612-24, les mots : " ou de
+l'Etat partie à l'accord sur l'Espace économique européen " sont supprimés.

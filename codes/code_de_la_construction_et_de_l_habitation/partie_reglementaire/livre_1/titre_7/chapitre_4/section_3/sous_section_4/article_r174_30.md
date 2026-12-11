@@ -1,0 +1,13 @@
+## Code de la construction et de l'habitation, article R174-30
+
+_Partie réglementaire ; Livre Ier : Construction, entretien et rénovation des bâtiments ; Titre VII : PERFORMANCE ÉNERGÉTIQUE ET ENVIRONNEMENTALE ; Chapitre IV : SUIVI DE L'EFFICACITÉ ÉNERGÉTIQUE ET ENVIRONNEMENTALE ; Section 3 : Obligations d'actions de réduction de la consommation d'énergie finale dans des bâtiments à usage tertiaire ; Sous-section 4 : Mise en place d'une plateforme informatique de recueil et de suivi de la réduction de la consommation d'énergie finale_
+
+### Version à compter du 2021-07-01 | LEGIARTI000043819523
+
+Les modalités de droits d'accès à la plateforme numérique, de transmission des
+données, d'exploitation, de capitalisation et de restitution de leur
+exploitation sont prévues par arrêté des ministres chargés de l'énergie et de
+la construction.
+
+Les données sont rendues anonymes et leur exploitation ainsi que leur
+publication respectent le secret des affaires.

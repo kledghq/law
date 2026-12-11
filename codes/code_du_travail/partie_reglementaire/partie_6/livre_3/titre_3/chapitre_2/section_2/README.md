@@ -1,0 +1,9 @@
+# Section 2 : Fonds d'assurance formation
+
+[Code du travail](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre III : La formation professionnelle continue](../../../README.md) › [Titre III : Financement de la formation professionnelle continue](../../README.md) › [Chapitre II : Organismes collecteurs paritaires agréés](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D6332-39](article_d6332_39.md)

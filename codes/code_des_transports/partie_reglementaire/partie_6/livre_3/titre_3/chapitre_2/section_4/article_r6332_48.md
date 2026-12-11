@@ -1,0 +1,17 @@
+## Code des transports, article R6332-48
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre III : LES AÉRODROMES ; Titre III : CONTRÔLE DE L'ETAT ; Chapitre II : Police des aérodromes et des installations à usage aéronautique ; Section 4 : Sanctions administratives_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048323904
+
+En cas de manquement constaté aux dispositions des arrêtés préfectoraux et de
+leurs mesures particulières d'application relatifs aux 1°, 2° et 7° de
+l'article R. 6332-6, et au 6° de ce même article lorsque le manquement est
+constaté en zone non librement accessible au public dont l'accès est
+réglementé, le préfet peut, en tenant compte de la nature et de la gravité des
+manquements et éventuellement des avantages qui en sont tirés, prononcer à
+l'encontre de la personne morale responsable une amende administrative d'un
+montant maximal de 7 500 euros.
+
+Ce plafond peut être doublé en cas de nouveau manquement de même nature commis
+dans le délai d'un an à compter de la notification de la décision du préfet.

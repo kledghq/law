@@ -1,0 +1,16 @@
+## Code du travail, article L1243-9
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre IV : Contrat de travail à durée déterminée ; Chapitre III : Rupture anticipée, échéance du terme et renouvellement du contrat ; Section 2 : Echéance du terme du contrat et poursuite après échéance._
+
+### Version à compter du 2019-01-01 | LEGIARTI000037387744
+
+En vue d'améliorer la formation professionnelle des salariés titulaires de
+contrat de travail à durée déterminée, une convention ou un accord collectif
+de branche étendu ou une convention ou un accord d'entreprise ou
+d'établissement peut également prévoir de limiter le montant de l'indemnité de
+fin de contrat à hauteur de 6 %, dès lors que des contreparties sont offertes
+à ces salariés, notamment sous la forme d'un accès privilégié à la formation
+professionnelle. Dans ce cas, la convention ou l'accord peut prévoir les
+conditions dans lesquelles ces salariés peuvent suivre, en dehors du temps de
+travail effectif, un bilan de compétences. Ce bilan de compétences est réalisé
+dans le cadre du plan de formation.

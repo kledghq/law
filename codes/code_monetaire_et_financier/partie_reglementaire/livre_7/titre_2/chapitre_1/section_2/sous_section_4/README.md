@@ -1,0 +1,9 @@
+# Sous-section 4 : Obligations de déclarations des comptes à Saint-Barthélemy, Saint-Martin et Saint-Pierre-et-Miquelon
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : Dispositions relatives à l'Outre-mer](../../../../README.md) › [Titre II : Organisation spécifique en Outre-mer de la politique monétaire, des opérations de paiement et des obligations de déclarations](../../../README.md) › [Chapitre Ier : Politique monétaire en outre-mer](../../README.md) › [Section 2 : Institut d'émission des départements d'outre-mer (IEDOM)](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R721-11](article_r721_11.md)

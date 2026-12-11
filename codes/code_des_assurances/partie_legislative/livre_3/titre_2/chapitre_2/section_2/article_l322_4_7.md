@@ -1,0 +1,13 @@
+## Code des assurances, article L322-4-7
+
+_Partie législative ; Livre III : Les entreprises. ; Titre II : Régime administratif. ; Chapitre II : Règles de constitution et de fonctionnement ; Section II : Sociétés anonymes d'assurance et de capitalisation._
+
+### Version à compter du 2013-07-28 | LEGIARTI000027759623
+
+En cas de cessation de mandat du président du conseil d'administration, à la
+suite d'une décision d'opposition prise par l'Autorité de contrôle prudentiel
+et de résolution en application de l'article L. 612-23-1 du code monétaire et
+financier, les entreprises mentionnées au 1° du III de l'article L. 310-1-1 et
+au 1° du I de l'article L. 310-2 du présent code et constituées sous forme de
+sociétés anonymes peuvent pourvoir les sièges vacants dans les conditions
+prévues à l'article L. 225-17 du code de commerce.

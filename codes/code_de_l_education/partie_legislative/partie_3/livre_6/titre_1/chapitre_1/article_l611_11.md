@@ -1,0 +1,23 @@
+## Code de l'éducation, article L611-11
+
+_Partie législative ; Troisième partie : Les enseignements supérieurs ; Livre VI : L'organisation des enseignements supérieurs ; Titre Ier : L'organisation générale des enseignements ; Chapitre Ier : Dispositions communes._
+
+### Version à compter du 2025-12-24 | LEGIARTI000053152541
+
+Des aménagements dans l'organisation et le déroulement des études et des
+droits spécifiques liés à l'exercice de responsabilités particulières sont
+prévus par les établissements d'enseignement supérieur, dans des conditions
+fixées par décret, afin de permettre aux étudiants exerçant des
+responsabilités au sein du bureau d'une association, aux étudiants
+accomplissant une activité militaire dans la réserve opérationnelle prévue au
+livre II de la quatrième partie du code de la défense, aux étudiants
+accomplissant des missions dans la réserve opérationnelle de la police
+nationale prévue à la section 4 du chapitre Ier du titre Ier du livre IV du
+code de la sécurité intérieure, aux étudiants réalisant une mission dans le
+cadre du service civique mentionné à l'article L. 120-1 du code du service
+national ou un volontariat militaire prévu à l'article L. 121-1 du même code,
+aux étudiants exerçant une activité professionnelle, aux étudiants
+accomplissant des missions en qualité de sapeur-pompier volontaire, aux
+étudiants titulaires d'un mandat électif public et aux étudiants élus dans les
+conseils des établissements et des centres régionaux des œuvres universitaires
+et scolaires de concilier leurs études et leur engagement.

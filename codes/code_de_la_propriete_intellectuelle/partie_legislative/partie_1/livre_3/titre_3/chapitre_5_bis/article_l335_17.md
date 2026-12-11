@@ -1,0 +1,9 @@
+## Code de la propriété intellectuelle, article L335-17
+
+_Partie législative ; Première partie : La propriété littéraire et artistique ; Livre III : Dispositions générales relatives au droit d'auteur, aux droits voisins et droits des producteurs de bases de données ; Titre III : Procédures et sanctions ; Chapitre V bis : La retenue_
+
+### Version à compter du 2014-03-13 | LEGIARTI000028715310
+
+En vue de prononcer les mesures prévues aux articles L. 335-10 à L. 335-13,
+les agents des douanes appliquent les pouvoirs qui leur sont dévolus par le
+code des douanes.

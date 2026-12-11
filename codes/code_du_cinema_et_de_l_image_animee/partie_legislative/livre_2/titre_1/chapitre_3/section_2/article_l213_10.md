@@ -1,0 +1,15 @@
+## Code du cinéma et de l'image animée, article L213-10
+
+_Partie législative ; Livre II : Professions et activités ; Titre Ier : Exercice des professions et activités du cinéma ; Chapitre III : Rapports entre exploitants d'établissements de spectacles cinématographiques et distributeurs d'œuvres cinématographiques ; Section 2 : Concession des droits de représentation cinématographique_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048637779
+
+L'assiette de la participation proportionnelle est déterminée par le produit
+de la vente des entrées ou, en cas de formule d'accès au cinéma donnant droit
+à des entrées multiples, des sommes correspondant au prix de référence par
+place déterminé dans les conditions prévues aux articles L. 212-28 à L.
+212-30, compte non tenu dedu terme prévu au 1° de l'article L. 452-5 du code
+des impositions sur les biens et service pour déterminer le montant de la taxe
+sur les spectacles cinématographiques. Elle est exprimée, ainsi que la
+participation proportionnelle qui en résulte au profit du concédant, en valeur
+hors taxe sur la valeur ajoutée.

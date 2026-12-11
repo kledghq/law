@@ -1,0 +1,33 @@
+## Code de la santé publique, article R5141-101
+
+_Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Dispositions générales ; Section 9 : Pharmacovigilance vétérinaire ; Sous-section 2 : Organisation et fonctionnement ; Paragraphe 3 : Centres de pharmacovigilance vétérinaire._
+
+### Version à compter du 2023-11-25 | LEGIARTI000048457114
+
+Les centres de pharmacovigilance vétérinaire sont chargés :
+
+1° De recevoir les déclarations transmises, en application de l'article R.
+5141-103, par les vétérinaires, par les pharmaciens ainsi que par tout membre
+d'une profession de santé ou par toute personne ayant constaté un effet
+indésirable chez l'animal ;
+
+2° De réunir les informations de même nature qui leur sont transmises par tout
+membre d'une profession de santé ;
+
+3° (Abrogé) ;
+
+4° De remplir auprès des ministres chargés de l'agriculture et de la santé et
+du directeur général de l'Agence nationale de sécurité sanitaire de
+l'alimentation, de l'environnement et du travail une mission d'expertise en
+conduisant les études et travaux qui leur sont demandés par ces autorités et
+en procédant à l'évaluation des informations relatives aux effets indésirables
+;
+
+5° De contribuer au développement des connaissances sur les méthodes de la
+pharmacovigilance et sur la nature et les mécanismes des effets indésirables
+des médicaments vétérinaires ;
+
+6° De mener, à la demande de l'Agence nationale de sécurité sanitaire de
+l'alimentation, de l'environnement et du travail, des actions de formation et
+d'information en matière de pharmacovigilance auprès des pharmaciens et des
+vétérinaires.

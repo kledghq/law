@@ -1,0 +1,9 @@
+# Chapitre II : Des juridictions régionales de la rétention de sûreté
+
+[Code de procédure pénale](../../../README.md) › [Partie Arrêtés](../../README.md) › [Livre III : Des mesures de sûreté](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article A37-35](article_a37_35.md)

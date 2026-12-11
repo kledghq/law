@@ -1,0 +1,17 @@
+## Code du patrimoine, article R132-23-2
+
+_Partie réglementaire ; LIVRE Ier : DISPOSITIONS COMMUNES À L'ENSEMBLE DU PATRIMOINE CULTUREL ; TITRE III : DÉPÔT LÉGAL ; Chapitre II : Modalités et organisation du dépôt légal ; Section 1 : Dépôt légal à la Bibliothèque nationale de France ; Sous-section 4 : Dispositions diverses_
+
+### Version à compter du 2011-12-22 | LEGIARTI000025004804
+
+La consultation sur place des services de communication au public en ligne et
+des services de médias audiovisuels à la demande collectés s'effectue :
+
+1° A la Bibliothèque nationale de France et dans tout organisme habilité à
+mettre en œuvre cette consultation par arrêté du ministre chargé de la culture
+;
+
+2° Sur des postes individuels équipés d'interfaces d'accès, de recherche et de
+traitement fournies par la Bibliothèque nationale de France ou les organismes
+habilités et dont l'usage est strictement réservé à des chercheurs dûment
+accrédités.

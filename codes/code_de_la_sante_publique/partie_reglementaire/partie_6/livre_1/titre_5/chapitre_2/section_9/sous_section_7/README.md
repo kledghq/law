@@ -1,0 +1,10 @@
+# Sous-section 7 : Discipline
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Sixième partie : Etablissements et services de santé](../../../../../README.md) › [Livre Ier : Etablissements de santé](../../../../README.md) › [Titre V : Personnels médicaux et pharmaceutiques](../../../README.md) › [Chapitre II : Praticiens hospitaliers](../../README.md) › [Section 9 : Praticiens associés](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R6152-930](article_r6152_930.md)
+- [Article R6152-931](article_r6152_931.md)

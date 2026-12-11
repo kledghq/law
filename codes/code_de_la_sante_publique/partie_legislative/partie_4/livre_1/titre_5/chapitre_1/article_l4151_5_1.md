@@ -1,0 +1,33 @@
+## Code de la santé publique, article L4151-5-1
+
+_Partie législative ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre V : Profession de sage-femme ; Chapitre Ier : Conditions d'exercice._
+
+### Version à compter du 2019-07-27 | LEGIARTI000038887867
+
+Le ministre chargé de la santé ou, sur délégation, le directeur général du
+Centre national de gestion peut, après avis d'une commission, composée
+notamment de professionnels, autoriser individuellement à exercer la
+profession de sage-femme les ressortissants d'un Etat membre de l'Union
+européenne ou d'un autre Etat partie à l'accord sur l'Espace économique
+européen, titulaires d'un titre de formation délivré par l'un de ces Etats, ne
+répondant pas aux conditions prévues à l'article L. 4151-5 mais permettant
+d'exercer légalement la profession de sage-femme dans cet Etat. Dans le cas où
+l'examen des qualifications professionnelles attestées par l'ensemble des
+titres de formation initiale, de l'expérience professionnelle pertinente et de
+la formation tout au long de la vie ayant fait l'objet d'une validation par un
+organisme compétent fait apparaître des différences substantielles au regard
+des qualifications requises pour l'accès à la profession et son exercice en
+France, le ministre chargé de la santé ou, sur délégation, le directeur
+général du Centre national de gestion exige que l'intéressé se soumette à une
+mesure de compensation.
+
+Selon le niveau de qualification exigé en France et celui détenu par
+l'intéressé, le ministre chargé de la santé ou, sur délégation, le directeur
+général du Centre national de gestion peut soit proposer au demandeur de
+choisir entre un stage d'adaptation ou une épreuve d'aptitude, soit imposer un
+stage d'adaptation ou une épreuve d'aptitude, soit imposer un stage
+d'adaptation et une épreuve d'aptitude.
+
+La nature des mesures de compensation selon les niveaux de qualification en
+France et dans les autres Etats, membres ou parties, est fixée par arrêté du
+ministre chargé de la santé.

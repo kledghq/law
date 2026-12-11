@@ -1,0 +1,19 @@
+## Code de procédure pénale, article 695-3
+
+_Partie législative ; Livre IV : De quelques procédures particulières ; Titre X : De l'entraide judiciaire internationale ; Chapitre II : Dispositions propres à l'entraide entre la France et les autres Etats membres de l'Union européenne ; Section 2 : Des équipes communes d'enquête_
+
+### Version du 2004-03-10 au 2029-01-01 | LEGIARTI000006577309
+
+Dans le cadre de l'équipe commune d'enquête, les officiers et agents de police
+judiciaire français détachés auprès d'une équipe commune d'enquête peuvent
+procéder aux opérations prescrites par le responsable d'équipe, sur toute
+l'étendue du territoire de l'Etat où ils interviennent, dans la limite des
+pouvoirs qui leur sont reconnus par le présent code.
+
+Leurs missions sont définies par l'autorité de l'Etat membre compétente pour
+diriger l'équipe commune d'enquête sur le territoire duquel l'équipe
+intervient.
+
+Ils peuvent recevoir les déclarations et constater les infractions dans les
+formes prévues par le présent code, sous réserve de l'accord de l'Etat sur le
+territoire duquel ils interviennent.

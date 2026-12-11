@@ -1,0 +1,37 @@
+## Code de l'éducation, article L241-4
+
+_Partie législative ; Première partie : Dispositions générales et communes ; Livre II : L'administration de l'éducation ; Titre IV : L'inspection et l'évaluation de l'éducation ; Chapitre Ier : L'exercice des missions d'inspection et d'évaluation._
+
+### Version à compter du 2025-11-21 | LEGIARTI000052625053
+
+I. - L'inspection des établissements d'enseignement du premier et du second
+degré publics ou privés est exercée :
+
+1° Par les inspecteurs généraux de l'éducation, du sport et de la recherche ;
+
+2° Par les recteurs d'académie et les directeurs académiques des services de
+l'éducation nationale agissant sur délégation de ces derniers, ainsi que les
+agents que ces autorités désignent ou les personnes privées qu'elles
+associent, choisis pour leur compétence ou leur expérience dans les domaines
+faisant l'objet de l'inspection ;
+
+3° Par les inspecteurs de l'éducation nationale ;
+
+4° Par les membres du conseil départemental de l'éducation nationale désignés
+à cet effet.
+
+Toutefois, les établissements d'enseignement privés ne peuvent être inspectés
+par les personnels enseignants de l'enseignement public qui font partie du
+conseil départemental ;
+
+5° Par le maire et les délégués départementaux de l'éducation nationale.
+Toutefois, lorsqu'ils exercent un mandat municipal, les délégués
+départementaux de l'éducation nationale ne peuvent intervenir dans les écoles
+situées sur le territoire de la commune dans laquelle ils sont élus, ni dans
+les écoles au fonctionnement desquelles cette commune participe.
+
+II. - L'inspection des établissements d'enseignement privés porte sur la
+moralité, l'hygiène, la salubrité et sur l'exécution des obligations imposées
+à ces établissements par le présent code. Elle ne peut porter sur
+l'enseignement que pour vérifier s'il n'est pas contraire à la morale, à la
+Constitution, aux lois et notamment à l'instruction obligatoire.

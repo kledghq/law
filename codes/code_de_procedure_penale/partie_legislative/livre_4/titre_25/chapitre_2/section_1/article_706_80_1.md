@@ -1,0 +1,33 @@
+## Code de procédure pénale, article 706-80-1
+
+_Partie législative ; Livre IV : De quelques procédures particulières ; Titre XXV : De la procédure applicable à la criminalité et à la délinquance organisées ; Chapitre II : Procédure ; Section 1 : De la surveillance_
+
+### Version du 2026-01-05 au 2029-01-01 | LEGIARTI000051751630
+
+Lorsqu'il existe une ou plusieurs raisons plausibles de soupçonner des
+personnes d'avoir commis l'une des infractions entrant dans le champ
+d'application des articles 706-73, 706-73-1 ou 706-74, dans le cadre d'une
+opération de surveillance, et lorsque les nécessités de l'enquête ou de
+l'instruction l'exigent, les officiers de police judiciaire et, sous leur
+autorité, les agents de police judiciaire en charge des investigations
+peuvent, avec l'autorisation du procureur de la République chargé de l'enquête
+ou du juge d'instruction saisi, qui en avise préalablement le parquet,
+demander à tout fonctionnaire ou agent public de ne pas procéder au contrôle
+et à l'interpellation de ces personnes afin de ne pas compromettre la
+poursuite des investigations.
+
+Dans le cadre d'une opération de surveillance de l'acheminement ou du
+transport des objets, biens ou produits tirés de la commission de l'une des
+infractions entrant dans le champ d'application des mêmes articles 706-73,
+706-73-1 ou 706-74 ou servant à les commettre, et lorsque les nécessités de
+l'enquête ou de l'instruction l'exigent, les officiers de police judiciaire
+et, sous leur autorité, les agents de police judiciaire en charge des
+investigations peuvent, avec l'autorisation du procureur de la République
+chargé de l'enquête ou du juge d'instruction saisi, qui en avise préalablement
+le parquet, demander à tout fonctionnaire ou agent public de ne pas procéder
+au contrôle et à la saisie de ces objets, biens ou produits afin de ne pas
+compromettre la poursuite des investigations.
+
+L'autorisation du procureur de la République ou du juge d'instruction, qui
+peut être donnée par tout moyen, est mentionnée ou versée au dossier de la
+procédure.

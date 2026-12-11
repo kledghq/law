@@ -1,0 +1,25 @@
+## Code rural et de la pêche maritime, article R912-93
+
+_Partie réglementaire ; Livre IX : Pêche maritime et aquaculture marine ; Titre Ier : Dispositions communes ; Chapitre II : Organisations professionnelles ; Section 1 : Organisation professionnelle des pêches maritimes et des élevages marins ; Sous-section 6 : Modalités d'organisation et de tenue des élections aux comités régionaux, départementaux ou interdépartementaux des pêches maritimes et des élevages marins ; Paragraphe 4 : Préparation et déroulement des opérations électorales_
+
+### Version à compter du 2026-03-05 | LEGIARTI000053615458
+
+Le vote pour l'élection des conseils des comités départementaux,
+interdépartementaux et régionaux des pêches maritimes et des élevages marins a
+lieu par voie électronique par internet, ou par vote à l'urne au siège de la
+commission électorale le jour du scrutin. Le vote électronique par internet
+est organisé dans le respect des principes fondamentaux qui commandent les
+opérations électorales, notamment la sincérité de ces opérations, l'accès au
+vote de tous les électeurs, le secret du scrutin, le caractère personnel,
+libre et anonyme du vote, l'intégrité des suffrages exprimés, la surveillance
+effective du scrutin et le contrôle par le juge de l'élection.
+
+Peuvent voter par procuration les électeurs qui participent à une campagne de
+pêche en mer pendant la période de vingt jours précédant le jour du scrutin. A
+cet effet, ils adressent une demande à la commission électorale, avant la
+clôture de la procédure d'établissement des listes électorales prévue à
+l'article R. 912-78-5, accompagnée d'une attestation sur l'honneur de leur
+participation à cette campagne de pêche. Dans cette demande, ils désignent un
+mandataire, qui doit être inscrit sur une des listes électorales pour
+l'élection du même conseil. Chaque mandataire ne peut disposer que d'une seule
+procuration.

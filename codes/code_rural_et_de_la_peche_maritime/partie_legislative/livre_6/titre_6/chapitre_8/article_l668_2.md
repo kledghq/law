@@ -1,0 +1,13 @@
+## Code rural et de la pêche maritime, article L668-2
+
+_Partie législative ; Livre VI : Production et marchés ; Titre VI : Les productions végétales ; Chapitre VIII : Les plantes à parfum, aromatiques et médicinales._
+
+### Version à compter du 2016-01-01 | LEGIARTI000031643295
+
+Aucun enlèvement à la propriété des produits énumérés par le décret pris en
+application de l'article L. 668-1 ne peut être effectué si le transporteur
+n'est pas muni d'un document établi par l'expéditeur et indiquant notamment
+les quantités et les qualités des produits transportés.
+
+Cette disposition ne s'applique pas aux transports effectués en vue de la
+livraison aux commerçants détaillant et aux particuliers.

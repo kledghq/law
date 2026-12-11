@@ -1,0 +1,16 @@
+## Code de procédure pénale, article R307
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre VI : Dispositions applicables à l'outre-mer ; Titre II : Dispositions applicables en Nouvelle-Calédonie, en Polynésie française et dans les îles Wallis et Futuna ; Chapitre VI : Du casier judiciaire_
+
+### Version à compter du 2005-04-30 | LEGIARTI000006518389
+
+L'article R. 83 est rédigé comme suit :
+
+" Art. R. 83.-Avant d'établir le bulletin n° 3 demandé, le greffier vérifie
+l'état civil de l'intéressé ; s'il ne découvre pas sur les registres de l'état
+civil d'acte de naissance applicable, il refuse la délivrance du bulletin et
+informe le procureur de la République.
+
+" Au cas où, pour une raison quelconque, l'autorité qui établit le bulletin n°
+3 ne dispose pas des actes de l'état civil, elle inscrit sur le bulletin,
+d'une façon apparente, la mention : " identité non vérifiée ". "

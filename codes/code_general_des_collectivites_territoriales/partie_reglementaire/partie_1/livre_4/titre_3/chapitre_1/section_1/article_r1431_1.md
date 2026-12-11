@@ -1,0 +1,18 @@
+## Code général des collectivités territoriales, article R1431-1
+
+_Partie réglementaire ; PREMIERE PARTIE : DISPOSITIONS GÉNÉRALES ; LIVRE IV : SERVICES PUBLICS LOCAUX ; TITRE III : ETABLISSEMENTS PUBLICS DE COOPERATION CULTURELLE ; CHAPITRE UNIQUE ; Section 1 : Dispositions générales_
+
+### Version à compter du 2017-03-30 | LEGIARTI000034302852
+
+Les délibérations par lesquelles les collectivités territoriales ou leurs
+groupements demandent la création d'un établissement public de coopération
+culturelle ou environnementale défini à l'article L. 1431-1 sont adressées au
+représentant de l'Etat qui décide de sa création par un arrêté auquel sont
+annexés les statuts approuvés par chacun des membres de l'établissement.
+
+Le préfet de département du siège de l'établissement décide par arrêté la
+création d'un établissement public de coopération culturelle ou
+environnementale lorsque ce dernier n'est constitué que du département, d'une
+ou plusieurs communes situées dans ce département, ou de leurs groupements.
+Dans les autres cas, le préfet de région du siège de l'établissement crée
+l'établissement public de coopération culturelle ou environnementale.

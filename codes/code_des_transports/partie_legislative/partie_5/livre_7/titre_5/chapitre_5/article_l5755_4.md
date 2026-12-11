@@ -1,0 +1,15 @@
+## Code des transports, article L5755-4
+
+_PARTIE LÉGISLATIVE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE VII : DISPOSITIONS RELATIVES À L'OUTRE-MER ; TITRE V : SAINT-PIERRE-ET-MIQUELON ; Chapitre V : Les gens de mer_
+
+### Version à compter du 2016-12-20 | LEGIARTI000032747433
+
+Les contributions et cotisations exigées en application des dispositions des
+articles L. 5553-1 à L. 5553-13 au titre des marins embarqués sur un navire
+immatriculé et armé à Saint-Pierre-et-Miquelon peuvent faire l'objet d'une
+réduction, si ce navire est affecté à certaines activités de pêche dans des
+conditions définies par voie réglementaire.
+
+La réduction est de droit pour le marin qui en fait la demande lors de son
+embarquement sur un des navires mentionnés au premier alinéa ; elle est
+maintenue tant que le marin est inscrit à l'état des services du navire.

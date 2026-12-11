@@ -1,0 +1,9 @@
+# Section 2 : Dispositions d'application.
+
+[Code du travail](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Quatrième partie : Santé et sécurité au travail](../../../../README.md) › [Livre III : Equipements de travail et moyens de protection](../../../README.md) › [Titre Ier : Conception et mise sur le marché des équipements de travail et des moyens de protection](../../README.md) › [Chapitre Ier : Règles générales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L4311-7](article_l4311_7.md)

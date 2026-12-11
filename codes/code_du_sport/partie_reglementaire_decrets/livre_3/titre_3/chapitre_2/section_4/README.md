@@ -1,0 +1,11 @@
+# Section 4 : Dispositions pénales
+
+[Code du sport](../../../../../README.md) › [Partie réglementaire - Décrets](../../../../README.md) › [LIVRE III : PRATIQUE SPORTIVE](../../../README.md) › [TITRE III : MANIFESTATIONS SPORTIVES](../../README.md) › [Chapitre II : Sécurité des manifestations sportives](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R332-21](article_r332_21.md)
+- [Article R332-22](article_r332_22.md)
+- [Article R332-23](article_r332_23.md)

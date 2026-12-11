@@ -1,0 +1,29 @@
+## Code rural et de la pêche maritime, article D243-3
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre IV : L'exercice de la médecine et de la chirurgie des animaux ; Chapitre III : Réalisation de certains actes de médecine et de chirurgie des animaux par des personnes n'ayant pas la qualité de vétérinaire ; Section 2 : Techniciens_
+
+### Version à compter du 2026-07-29 | LEGIARTI000054535763
+
+Sont réputés disposer de compétences adaptées au sens du 7° de l'article L.
+243-3 les techniciens salariés d'un vétérinaire ou d'une société de
+vétérinaires habilités à exercer, d'une organisation de producteurs reconnue,
+d'un organisme à vocation sanitaire reconnu ou d'un organisme relevant du
+chapitre III du titre V du livre VI qui remplissent l'une des conditions
+suivantes :
+
+1° Ils détiennent un enregistrement délivré conformément à l'article R. 653-57
+;
+
+2° Ils sont titulaires d'un certificat d'aptitude délivré conformément aux
+dispositions des articles R. 653-43 à R. 653-45 ;
+
+3° Ils sont titulaires d'un diplôme ou d'un titre homologué dans le domaine de
+l'élevage, de niveau égal ou supérieur au baccalauréat professionnel agricole
+ou d'un titre reconnu par un Etat membre de l'Union européenne ou par un Etat
+partie à l'accord sur l'Espace économique européen, conférant le niveau IV
+agricole ;
+
+4° Ils disposent d'une attestation de formation à la pratique des actes
+énumérés par l'arrêté prévu au 7° de l'article L. 243-3, délivrée par un
+organisme de formation continue enregistré conformément aux dispositions de
+l'article L. 6351-1 du code du travail.

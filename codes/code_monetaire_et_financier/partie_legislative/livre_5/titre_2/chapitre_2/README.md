@@ -1,0 +1,12 @@
+# Chapitre II : Les établissements de paiement
+
+[Code monétaire et financier](../../../../README.md) › [Partie législative](../../../README.md) › [Livre V : Les prestataires de services](../../README.md) › [Titre II : Les changeurs manuels.](../README.md)
+
+27 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Définition](section_1/README.md): 6 articles
+- [Section 2 : Conditions d'accès à la profession](section_2/README.md): 13 articles
+- [Section 3 : Dispositions prudentielles](section_3/README.md): 6 articles
+- [Section 4 : Secret professionnel, comptabilité et contrôle légal des comptes](section_4/README.md): 2 articles

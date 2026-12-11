@@ -1,0 +1,23 @@
+## Code général des collectivités territoriales, article L2213-1
+
+_Partie législative ; DEUXIÈME PARTIE : LA COMMUNE ; LIVRE II : ADMINISTRATION ET SERVICES COMMUNAUX ; TITRE Ier : POLICE ; CHAPITRE III : Pouvoirs de police portant sur des objets particuliers ; Section 1 : Police de la circulation et du stationnement_
+
+### Version à compter du 2019-12-29 | LEGIARTI000041411328
+
+Le maire exerce la police de la circulation sur les routes nationales, les
+routes départementales et l'ensemble des voies publiques ou privées ouvertes à
+la circulation publique à l'intérieur des agglomérations, sous réserve des
+pouvoirs dévolus au représentant de l'Etat dans le département sur les routes
+à grande circulation. A l'extérieur des agglomérations, le maire exerce
+également la police de la circulation sur les voies du domaine public routier
+communal et du domaine public routier intercommunal, sous réserve des pouvoirs
+dévolus au représentant de l'Etat dans le département sur les routes à grande
+circulation.
+
+Les conditions dans lesquelles le maire exerce la police de la circulation sur
+les routes à grande circulation sont fixées par décret en Conseil d'Etat.
+
+Par dérogation aux dispositions des deux alinéas précédents et à celles des
+articles L. 2213-2 et L. 2213-3, des décrets peuvent transférer, dans les
+attributions du représentant de l'Etat dans le département, la police de la
+circulation sur certaines sections des routes à grande circulation.

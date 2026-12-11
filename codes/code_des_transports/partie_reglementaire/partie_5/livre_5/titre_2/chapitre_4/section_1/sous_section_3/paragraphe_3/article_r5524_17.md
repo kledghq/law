@@ -1,0 +1,16 @@
+## Code des transports, article R5524-17
+
+_PARTIE RÉGLEMENTAIRE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE V : LES GENS DE MER ; TITRE II : L'ÉQUIPAGE ; Chapitre IV : Sanctions professionnelles des marins et des pilotes ; Section 1 : Dispositions communes ; Sous-section 3 : Suspension temporaire à titre conservatoire du droit d'exercice de la profession de marin ou de pilote ; Paragraphe 3 : Rapatriement suite à décision de suspension temporaire du droit d'exercer la profession de marin_
+
+### Version à compter du 2018-08-27 | LEGIARTI000037337670
+
+Lorsque la décision mentionnée à la présente-sous-section a pour conséquence
+le débarquement du marin, les frais de son rapatriement s'il y a lieu sont
+pris en charge par l'Etat dans les conditions prévues au dernier alinéa de
+l'article L. 5542-33.
+
+L'armateur ou l'employeur sollicite l'accord préalable du ministre compétent
+sur les modalités du rapatriement. A défaut d'initiative de l'armateur ou
+l'employeur, l'intéressé s'adresse directement au ministre compétent ou à
+l'autorité consulaire en vue de l'organisation et de la prise en charge de son
+rapatriement.

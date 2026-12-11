@@ -1,0 +1,25 @@
+## Code monétaire et financier, article L131-4
+
+_Partie législative ; Livre Ier : La monnaie ; Titre III : Les instruments de la monnaie scripturale ; Chapitre Ier : Le chèque bancaire et postal ; Section 2 : Création et forme du chèque_
+
+### Version à compter du 2018-01-03 | LEGIARTI000035042513
+
+Le chèque ne peut être tiré que sur un établissement de crédit, un prestataire
+de services d'investissement autre qu'une société de gestion de portefeuille,
+le Trésor public, la Caisse des dépôts et consignations, la Banque de France,
+ayant au moment de la création du titre, des fonds à la disposition du tireur
+et conformément à une convention expresse ou tacite d'après laquelle le tireur
+a le droit de disposer de ces fonds par chèque.
+
+La provision doit être faite par le tireur ou par celui pour le compte de qui
+le chèque sera tiré, sans que le tireur pour compte d'autrui cesse d'être
+personnellement obligé envers les endosseurs et le porteur seulement.
+
+Le tireur seul est tenu de prouver, en cas de dénégation, que ceux sur qui le
+chèque était tiré avaient provision au moment de la création du titre ; sinon
+il est tenu de le garantir quoique le protêt ait été fait après les délais
+fixés.
+
+Les titres tirés et payables en France sous forme de chèques sur toute autre
+personne que celles mentionnées au premier alinéa du présent article ne sont
+pas valables comme chèques.

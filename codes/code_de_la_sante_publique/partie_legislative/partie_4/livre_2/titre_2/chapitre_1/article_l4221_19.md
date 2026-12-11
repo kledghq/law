@@ -1,0 +1,19 @@
+## Code de la santé publique, article L4221-19
+
+_Partie législative ; Quatrième partie : Professions de santé ; Livre II : Professions de la pharmacie ; Titre II : Exercice de la profession de pharmacien ; Chapitre Ier : Conditions d'exercice._
+
+### Version à compter du 2019-07-27 | LEGIARTI000038888312
+
+Les pharmaciens exerçant en société doivent communiquer au conseil de l'ordre
+dont ils relèvent, outre les statuts de cette société et leurs avenants, les
+conventions et avenants relatifs à son fonctionnement, ou aux rapports entre
+associés et lorsqu'ils existent, entre associés et intervenants concourant au
+financement de l'officine ou du laboratoire de biologie médicale.
+
+Ces documents doivent être communiqués dans le mois suivant la conclusion de
+la convention ou de l'avenant.
+
+Les dispositions contractuelles incompatibles avec les règles de la profession
+ou susceptibles de priver les cocontractants de leur indépendance
+professionnelle les rendent passibles des sanctions disciplinaires prévues à
+l'article L. 4234-6.

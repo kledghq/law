@@ -1,0 +1,9 @@
+# Chapitre 1er : Dispositions générales - Dispositions communes à l'assurance vieillesse et à l'assurance invalidité
+
+[Code de la sécurité sociale](../../../../README.md) › [Partie réglementaire - Décrets simples](../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../README.md) › [Titre VII : Coordination entre les régimes - Prise en charge de certaines dépenses par les régimes](../README.md)
+
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Dispositions générales.](section_1/README.md): 15 articles

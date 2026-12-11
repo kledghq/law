@@ -1,0 +1,9 @@
+# Chapitre III : Retrait d'agrément
+
+[Code des assurances](../../../../README.md) › [Partie législative](../../../README.md) › [Livre III : Les entreprises.](../../README.md) › [Titre VIII : Dispositions applicables à Mayotte et dans les îles Wallis et Futuna](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L383-1](article_l383_1.md)

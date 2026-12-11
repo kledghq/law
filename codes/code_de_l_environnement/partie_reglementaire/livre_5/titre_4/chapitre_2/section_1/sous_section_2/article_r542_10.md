@@ -1,0 +1,16 @@
+## Code de l'environnement, article R542-10
+
+_Partie réglementaire ; Livre V : Prévention des pollutions, des risques et des nuisances ; Titre IV : Déchets ; Chapitre II : Dispositions particulières à la gestion durable des matières et des déchets radioactifs ; Section 1 : Agence nationale pour la gestion des déchets radioactifs ; Sous-section 2 : Organisation administrative._
+
+### Version à compter du 2013-01-01 | LEGIARTI000028457118
+
+Les délibérations du conseil d'administration de l'agence sont exécutoires de
+plein droit sauf si le commissaire du Gouvernement ou le contrôleur budgétaire
+y fait opposition dans le délai de quatorze jours qui suit la réception des
+procès-verbaux notifiés dans les conditions prévues au dernier alinéa de
+l'article R. 542-8.
+
+S'il forme opposition, le commissaire du Gouvernement ou le contrôleur
+budgétaire en réfère immédiatement, selon le cas, au ministre chargé de
+l'énergie ou au ministre chargé du budget, qui doit se prononcer dans le délai
+d'un mois. A défaut de décision dans ce délai, la délibération est exécutoire.

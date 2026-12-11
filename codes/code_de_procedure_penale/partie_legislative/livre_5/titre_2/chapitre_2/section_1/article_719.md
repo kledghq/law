@@ -1,0 +1,31 @@
+## Code de procédure pénale, article 719
+
+_Partie législative ; Livre V : Des procédures d'exécution ; Titre II : De la détention ; Chapitre II : De l'exécution des peines privatives de liberté ; Section 1 : Dispositions générales_
+
+### Version du 2026-05-11 au 2029-01-01 | LEGIARTI000054059206
+
+Les députés, les sénateurs, les représentants au Parlement européen élus en
+France, les bâtonniers sur leur ressort ou leur délégué spécialement désigné
+au sein du conseil de l'ordre sont autorisés à visiter à tout moment les lieux
+où une personne est privée de liberté dans le cadre d'une procédure pénale ou
+administrative.
+
+Les députés, les sénateurs et les représentants au Parlement européen
+mentionnés au premier alinéa peuvent être accompagnés par un ou plusieurs
+journalistes titulaires de la carte d'identité professionnelle mentionnée à
+l'article L. 7111-6 du code du travail, dans des conditions déterminées par
+décret en Conseil d'Etat. Toutefois, les journalistes ne peuvent les
+accompagner ni dans les locaux de garde à vue, ni dans les locaux des
+juridictions judiciaires dans lesquels des personnes sont privées de liberté
+et maintenues à la disposition de la justice dans l'attente de leur
+présentation à un magistrat ou à une formation de jugement, ni dans les
+établissements de santé mentionnés à l'article L. 3222-4-1 du code de la santé
+publique.
+
+Les députés, les sénateurs et les représentants au Parlement européen
+mentionnés au premier alinéa du présent article peuvent être accompagnés d'un
+collaborateur parlementaire ou d'un fonctionnaire ou d'un agent des assemblées
+parlementaires. Les bâtonniers ou leur délégué spécialement désigné peuvent
+être accompagnés d'un avocat préalablement désigné au sein du conseil de
+l'ordre. Les conditions d'application du présent alinéa sont déterminées par
+décret en Conseil d'Etat.

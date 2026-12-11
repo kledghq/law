@@ -1,0 +1,38 @@
+## Code des transports, article L1263-4
+
+_PARTIE LÉGISLATIVE ; PREMIÈRE PARTIE : DISPOSITIONS COMMUNES ; LIVRE II : LES PRINCIPES DIRECTEURS DE L'ORGANISATION DES TRANSPORTS ; TITRE VI : AUTORITÉ DE RÉGULATION DES ACTIVITÉS FERROVIAIRES ET ROUTIÈRES ; Chapitre III : Recours devant l'autorité de régulation des activités ferroviaires et routières ; Section 4 : Dispositions d'application_
+
+### Version à compter du 2025-05-03 | LEGIARTI000051561073
+
+Les personnes mentionnées au 1° de l'article L. 1115-1 du présent code peuvent
+saisir l'Autorité de régulation des transports d'un différend portant sur la
+mise en œuvre des articles L. 1115-1 et L. 1115-3, du second alinéa de
+l'article L. 1115-6 et de l'article L. 1115-7 du présent code ainsi que de
+l'avant-dernier alinéa de l'article L. 141-13 du code de la voirie routière.
+
+La décision de l'autorité, qui peut être assortie d'astreintes, précise les
+conditions d'ordre technique et financier de règlement du différend dans le
+délai qu'elle accorde. Lorsque cela est nécessaire, elle fixe, de manière
+objective, transparente, non discriminatoire et proportionnée, les modalités
+de fourniture, d'échange, de réutilisation, de mise à jour et de correction
+des données mentionnées aux articles L. 1115-1 et L. 1115-3, au second alinéa
+de l'article L. 1115-6 et à l'article L. 1115-7 du présent code ainsi qu'à
+l'avant-dernier alinéa de l'article L. 141-13 du code de la voirie routière
+et, le cas échéant, la compensation financière de la mise à disposition de ces
+mêmes données. Cette décision est notifiée aux parties et publiée au Journal
+officiel, sous réserve des secrets protégés par la loi.
+
+En cas d'atteinte grave et immédiate aux exigences des articles L. 1115-1 et
+L. 1115-3, du second alinéa de l'article L. 1115-6 et de l'article L. 1115-7
+du présent code ainsi que de l'avant-dernier alinéa de l'article L. 141-13 du
+code de la voirie routière, l'autorité peut, après avoir entendu les parties
+en cause, ordonner, le cas échéant sous astreinte, les mesures conservatoires
+nécessaires. Ces mesures peuvent consister en la suspension des pratiques
+portant atteinte à ces exigences.
+
+Lorsque le différend concerne une partie au titre des activités qu'elle exerce
+en tant que cocontractant d'une autorité organisatrice de la mobilité, d'une
+collectivité territoriale ou d'un groupement de collectivités territoriales,
+cette autorité, cette collectivité ou ce groupement a la qualité de partie
+devant l'Autorité de régulation des transports et, le cas échéant, devant la
+cour d'appel et la Cour de cassation.

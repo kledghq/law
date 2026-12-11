@@ -1,0 +1,7 @@
+## Code de la santé publique, article L1110-2
+
+_Partie législative ; Première partie : Protection générale de la santé ; Livre Ier : Protection des personnes en matière de santé ; Titre Ier : Droits des personnes malades et des usagers du système de santé ; Chapitre préliminaire : Droits de la personne_
+
+### Version à compter du 2002-03-05 | LEGIARTI000006685743
+
+La personne malade a droit au respect de sa dignité.

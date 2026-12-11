@@ -1,0 +1,14 @@
+## Code du service national, article L133
+
+_Partie législative ; LIVRE II ; TITRE IV : Dispositions pénales et disciplinaires ; Chapitre Ier : Dispositions générales ; Section I : Dispositions pénales ; Paragraphe 4 : Infractions aux obligations dans la réserve._
+
+### Version à compter du 2002-01-01 | LEGIARTI000006556050
+
+Tout assujetti au service national qui a refusé ou s'est mis dans
+l'impossibilité de recevoir sa carte du service national, son livret
+individuel, son titre ou tout autre document d'appel ou qui a détruit
+volontairement ces pièces après les avoir reçues ou qui a renvoyé ou s'est mis
+volontairement dans l'impossibilité de présenter ces pièces est puni d'un an
+d'emprisonnement et de 3 750 euros d'amende ou de l'une de ces deux peines
+seulement et peut, en outre, être interdit pendant cinq ans au plus des droits
+énumérés à l'article 131-26 du code pénal.

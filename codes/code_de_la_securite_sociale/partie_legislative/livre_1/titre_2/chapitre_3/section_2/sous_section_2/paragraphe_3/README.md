@@ -1,0 +1,9 @@
+# Paragraphe 3 : Personnel.
+
+[Code de la sécurité sociale](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../../../README.md) › [Titre II : Administration, fonctionnement et personnel des organismes](../../../../README.md) › [Chapitre 3 : Personnel](../../../README.md) › [Section 2 : Agents de direction et agents comptables](../../README.md) › [Sous-section 2 : Ecole nationale supérieure de sécurité sociale](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L123-4](article_l123_4.md)

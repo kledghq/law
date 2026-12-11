@@ -1,0 +1,38 @@
+## Code général des collectivités territoriales, article L2511-25
+
+_Partie législative ; DEUXIÈME PARTIE : LA COMMUNE ; LIVRE V : DISPOSITIONS PARTICULIÈRES ; TITRE Ier : PARIS, MARSEILLE ET LYON ; CHAPITRE Ier : Dispositions communes ; Section 1 : Organisation ; Sous-section 2 : Le maire d'arrondissement_
+
+### Version à compter du 2025-08-13 | LEGIARTI000052081361
+
+Le conseil d'arrondissement est présidé par le maire d'arrondissement. Le
+maire d'arrondissement est élu au sein du conseil d'arrondissement. Les
+fonctions de maire de la commune ou de maire de Paris et de maire
+d'arrondissement sont incompatibles.
+
+L'élection du maire d'arrondissement qui suit le renouvellement général du
+conseil municipal ou du conseil de Paris a lieu huit jours après celle du
+maire de la commune ou du maire de Paris. Le conseil d'arrondissement est, à
+cette occasion, exceptionnellement convoqué par le maire de la commune ou le
+maire de Paris.
+
+Le conseil d'arrondissement désigne également en son sein un ou plusieurs
+adjoints. Le nombre de ceux-ci ne peut excéder 30 % du nombre total des
+membres du conseil d'arrondissement sans pouvoir toutefois être inférieur à
+quatre.
+
+Sous réserve des dispositions des alinéas précédents, sont applicables au
+maire d'arrondissement et à ses adjoints les dispositions des articles L.
+2122-4 à L. 2122-7-2, des premier et deuxième alinéas de l'article L. 2122-8,
+des premier et troisième alinéas de l'article L. 2122-10, des articles L.
+2122-12, L. 2122-15, L. 2122-16, des deuxième et dernier alinéas de l'article
+L. 2122-18 de l'article L. 3122-3 et de l'article L. 4133-3. En cas
+d'application de l'article L. 2122-15, le représentant de l'Etat dans le
+département informe le maire de la commune ou le maire de Paris de la
+démission du maire d'arrondissement ou de ses adjoints.
+
+L'élection du maire d'arrondissement et de ses adjoints peut être arguée de
+nullité dans les conditions, formes et délais prescrits pour les réclamations
+contre les élections du conseil municipal. Lorsque l'élection est annulée ou
+que, pour toute autre cause, le maire d'arrondissement ou ses adjoints ont
+cessé leurs fonctions, le conseil d'arrondissement est convoqué pour procéder
+au remplacement dans le délai de quinzaine.

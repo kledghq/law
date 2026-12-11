@@ -1,0 +1,16 @@
+## Code de la santé publique, article D4111-22
+
+_Partie réglementaire ; Quatrième partie : Professions de santé ; Livre Ier : Professions médicales ; Titre Ier : Exercice des professions médicales ; Chapitre Ier : Conditions générales d'exercice ; Section 4 : Autorisation d'exercice des titulaires d'un titre de formation obtenu dans la province de Québec_
+
+### Version à compter du 2010-09-27 | LEGIARTI000022860314
+
+Les titulaires d'un titre de formation de médecin, dentiste ou sage-femme
+obtenu dans la province de Québec adressent une demande d'autorisation
+d'exercice en application de l'article L. 4111-3-1 par lettre recommandée avec
+avis de réception au Conseil national de l'ordre de leur profession.
+
+Les titulaires d'un titre de formation de médecin peuvent également adresser
+leur demande au conseil départemental du lieu d'établissement envisagé.
+
+Les formulaires de demande et la liste des pièces à fournir à l'appui de leur
+demande sont fixés par arrêté du ministre chargé de la santé.

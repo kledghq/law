@@ -1,0 +1,40 @@
+## Code rural et de la pêche maritime, article R255-32
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre V : La protection des végétaux ; Chapitre V : La mise sur le marché des matières fertilisantes et des supports de culture ; Section 2 : Dispositions pénales et diverses._
+
+### Version à compter du 2026-05-11 | LEGIARTI000054060415
+
+I. - Le responsable de la mise sur le marché d'un produit relevant d'une
+catégorie définie au 1° ou au 2° du I de l'article R. 255-1-1 s'assure de ses
+qualités agronomiques et de son innocuité par des analyses appropriées et une
+analyse des risques. A cet effet, il effectue, sur des échantillons
+représentatifs du produit tel qu'il est mis sur le marché, des analyses
+permettant d'assurer le respect des critères prévus à l'article L. 255-9-1, au
+moins tous les six mois, dans le respect des exigences prévues par l'arrêté
+mentionné au III ou, s'il s'agit d'un produit relevant d'une catégorie définie
+au 1° ou au 3° de l'article L. 255-5, selon la périodicité et les modalités
+fixées respectivement par la norme ou le cahier des charges dès lors que
+celles-ci présentent des garanties au moins équivalentes.
+
+II. - Le producteur d'un produit relevant de la catégorie définie au 4° du I
+de l'article R. 255-1-1 s'assure de ses qualités agronomiques et de son
+innocuité par des analyses appropriées et une analyse des risques. A cet
+effet, il effectue, sur des échantillons représentatifs du produit tel qu'il
+est épandu, des analyses permettant d'assurer le respect des critères prévus à
+l'article L. 255-9-1, avant le premier épandage puis une fois tous les trois
+ans au minimum, selon les prescriptions applicables pour l'épandage sur les
+sols agricoles des matières issues des installations mentionnées aux articles
+L. 214-1 et L. 511-1 du code de l'environnement et dans le respect des
+exigences prévues par l'arrêté mentionné au III. En cas d'événement majeur
+survenant sur l'installation ou de changement notable dans la composition ou
+la nature des intrants, de nouvelles analyses sont réalisées sans délai.
+
+III. - Un arrêté conjoint des ministres chargés de l'agriculture, de
+l'économie, de l'environnement et de la santé précise les modalités d'analyse
+minimales nécessaires pour s'assurer de l'innocuité des produits.
+
+IV. - Le responsable de la mise sur le marché ou, dans le cas mentionné au II,
+le producteur tient à la disposition des agents chargés des contrôles les
+données et résultats d'analyses effectuées sur les produits. Ces données et
+ces analyses sont conservées pendant une durée minimale de trois ans par le
+responsable de la mise sur le marché ou le producteur.

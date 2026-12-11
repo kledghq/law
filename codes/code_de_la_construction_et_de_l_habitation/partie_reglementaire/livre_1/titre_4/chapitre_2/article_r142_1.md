@@ -1,0 +1,25 @@
+## Code de la construction et de l'habitation, article R142-1
+
+_Partie réglementaire ; Livre Ier : Construction, entretien et rénovation des bâtiments ; Titre IV : SÉCURITÉ DES PERSONNES CONTRE LES RISQUES D'INCENDIE ; Chapitre II : BÂTIMENTS D'HABITATION_
+
+### Version à compter du 2025-11-21 | LEGIARTI000052644970
+
+La disposition des locaux, les structures, les matériaux et l'équipement des
+bâtiments d'habitation doivent permettre la protection des habitants contre
+l'incendie. Les logements doivent être isolés des locaux qui, par leur nature
+ou leur destination, peuvent constituer un danger d'incendie ou d'asphyxie. La
+construction doit permettre aux occupants, en cas d'incendie, soit de quitter
+l'immeuble sans secours extérieur, soit de recevoir un tel secours.
+
+Les installations, aménagements et dispositifs mécaniques, automatiques ou
+non, mis en place pour permettre la protection des habitants des immeubles
+doivent être entretenus et vérifiés de telle manière que le maintien de leurs
+caractéristiques et leur parfait fonctionnement soient assurés jusqu'à
+destruction desdits immeubles. Les propriétaires sont tenus d'assurer
+l'exécution de ces obligations d'entretien et de vérification. Ils doivent
+pouvoir en justifier, notamment par la tenue d'un registre, dans les
+conditions définies aux articles R. 141-10 et R. 141-11.
+
+Un arrêté conjoint du ministre chargé de la construction et de l'habitation et
+du ministre de l'intérieur fixe les modalités d'application du présent
+article.

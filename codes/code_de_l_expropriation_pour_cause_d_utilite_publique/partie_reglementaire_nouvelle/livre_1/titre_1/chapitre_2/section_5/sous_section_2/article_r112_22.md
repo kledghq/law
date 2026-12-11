@@ -1,0 +1,13 @@
+## Code de l'expropriation pour cause d'utilité publique, article R112-22
+
+_Partie réglementaire nouvelle ; LIVRE Ier : UTILITÉ PUBLIQUE ; TITRE Ier : ENQUÊTE PUBLIQUE ; Chapitre II : Déroulement de l'enquête ; Section 5 : Clôture de l'enquête ; Sous-section 2 : Dispositions particulières_
+
+### Version à compter du 2015-01-01 | LEGIARTI000029971085
+
+Lorsque l'opération projetée doit être réalisée sur le territoire et pour le
+compte d'une seule commune, le registre d'enquête est clos et signé par le
+commissaire enquêteur ou le président de la commission d'enquête.
+
+Le commissaire enquêteur ou le président de la commission, dans un délai d'un
+mois à compter de la date de la clôture de l'enquête, transmet au maire le
+dossier et le registre accompagnés de ses conclusions motivées.

@@ -1,0 +1,28 @@
+## Code général des collectivités territoriales, article LO6471-10
+
+_Partie législative ; SIXIÈME PARTIE : COLLECTIVITÉS D'OUTRE-MER RÉGIES PAR L'ARTICLE 74 DE LA CONSTITUTION ; LIVRE IV : SAINT-PIERRE-ET-MIQUELON ; TITRE VII : FINANCES DE LA COLLECTIVITÉ ; CHAPITRE Ier : Budgets et comptes ; Section 2 : Adoption du budget et règlement des comptes_
+
+### Version à compter du 2007-02-22 | LEGIARTI000006394466
+
+A compter de la saisine de la chambre territoriale des comptes et jusqu'au
+terme de la procédure prévue à l'article LO 6471-7, le conseil territorial ne
+peut se prononcer en matière budgétaire, sauf pour la délibération prévue au
+deuxième alinéa du même article LO 6471-7 et pour l'application de l'article
+LO 6471-13.
+
+Lorsque le budget de la collectivité a été réglé et rendu exécutoire par le
+représentant de l'Etat, les budgets supplémentaires afférents au même exercice
+sont transmis par le représentant de l'Etat à la chambre territoriale des
+comptes. En outre, le vote de l'organe délibérant sur le compte administratif
+prévu à l'article LO 6471-13 intervient avant le vote du budget primitif
+afférent à l'exercice suivant. Lorsque le compte administratif adopté dans les
+conditions ci-dessus mentionnées fait apparaître un déficit dans l'exécution
+du budget, ce déficit est reporté au budget primitif de l'exercice suivant. Ce
+budget primitif est transmis à la chambre territoriale des comptes par le
+représentant de l'Etat.
+
+S'il est fait application de la procédure définie au deuxième alinéa, les
+dates fixées au premier alinéa de l'article LO 6471-5 pour l'adoption du
+budget primitif sont reportées respectivement au 1er juin et au 15 juin. Dans
+ce cas, le délai limite de la transmission du compte de gestion du comptable
+prévu à l'article LO 6471-13 est ramené au 1er mai.

@@ -1,0 +1,11 @@
+# Chapitre II : Obligations et solidarité financière des donneurs d'ordre et des maîtres d'ouvrage
+
+[Code du travail](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Huitième partie : Contrôle de l'application de la législation du travail](../../../README.md) › [Livre II : Lutte contre le travail illégal](../../README.md) › [Titre II : Travail dissimulé](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 2 : Cocontractant établi en France](section_2/README.md): 2 articles
+- [Section 3 : Cocontractant établi à l'étranger](section_3/README.md): 3 articles
+- [Section 1 : Dispositions communes](section_1/README.md): 3 articles

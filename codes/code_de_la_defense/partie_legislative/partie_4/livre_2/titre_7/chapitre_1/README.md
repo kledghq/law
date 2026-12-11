@@ -1,0 +1,13 @@
+# Chapitre unique
+
+[Code de la défense](../../../../../README.md) › [Partie législative](../../../../README.md) › [PARTIE 4 : LE PERSONNEL MILITAIRE](../../../README.md) › [LIVRE II : RÉSERVE MILITAIRE](../../README.md) › [TITRE VII : DISPOSITIONS PÉNALES](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L4271-1](article_l4271_1.md)
+- [Article L4271-2](article_l4271_2.md)
+- [Article L4271-3](article_l4271_3.md)
+- [Article L4271-4](article_l4271_4.md)
+- [Article L4271-5](article_l4271_5.md)

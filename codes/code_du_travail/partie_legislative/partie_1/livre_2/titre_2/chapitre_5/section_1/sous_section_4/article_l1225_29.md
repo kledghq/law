@@ -1,0 +1,11 @@
+## Code du travail, article L1225-29
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre II : Formation et exécution du contrat de travail ; Chapitre V : Maternité, paternité, adoption et éducation des enfants ; Section 1 : Protection de la grossesse et de la maternité ; Sous-section 4 : Interdiction d'emploi prénatal et postnatal._
+
+### Version à compter du 2008-05-01 | LEGIARTI000006900910
+
+Il est interdit d'employer la salariée pendant une période de huit semaines au
+total avant et après son accouchement.
+
+Il est interdit d'employer la salariée dans les six semaines qui suivent son
+accouchement.

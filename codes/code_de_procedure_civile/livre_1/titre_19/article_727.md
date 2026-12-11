@@ -1,0 +1,20 @@
+## Code de procédure civile, article 727
+
+_Livre Ier : Dispositions communes à toutes les juridictions ; Titre XIX : Le secrétariat de la juridiction._
+
+### Version à compter du 2017-05-11 | LEGIARTI000034747984
+
+Pour chaque affaire inscrite au répertoire général, le greffier constitue un
+dossier sur lequel sont portés, outre les indications figurant à ce
+répertoire, le nom du ou des juges ayant à connaître de l'affaire et, s'il y a
+lieu, le nom des personnes qui représentent ou assistent les parties.
+
+Sont versés au dossier, après avoir été visés par le juge ou le greffier, les
+actes, notes et documents relatifs à l'affaire.
+
+Y sont mentionnés ou versés en copie les décisions auxquelles celle-ci donne
+lieu, les avis et les lettres adressés par la juridiction.
+
+Lorsque la procédure est orale, les prétentions des parties ou la référence
+qu'elles font aux prétentions qu'elles auraient formulées par écrit sont
+notées au dossier ou consignées dans un procès-verbal.

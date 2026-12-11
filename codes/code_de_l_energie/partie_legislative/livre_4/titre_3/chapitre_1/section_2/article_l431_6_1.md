@@ -1,0 +1,29 @@
+## Code de l'énergie, article L431-6-1
+
+_Partie législative ; LIVRE IV : LES DISPOSITIONS RELATIVES AU GAZ ; TITRE III : LE TRANSPORT ET LA DISTRIBUTION ; Chapitre Ier : Le transport ; Section 2 : Les missions des gestionnaires de réseaux de transport_
+
+### Version à compter du 2017-02-26 | LEGIARTI000034095288
+
+En cas de modification de la nature du gaz acheminé dans les réseaux de
+transport de gaz naturel, pour des motifs tenant à la sécurité
+d'approvisionnement du territoire, les gestionnaires de réseaux de transport
+de gaz naturel mettent en œuvre les dispositions nécessaires pour assurer le
+bon fonctionnement et l'équilibrage des réseaux, la continuité du service
+d'acheminement et de livraison du gaz et la sécurité des biens et des
+personnes. La décision et les modalités de mise en œuvre par les opérateurs et
+les gestionnaires de réseaux d'une telle modification font l'objet d'un
+décret, pris après une évaluation économique et technique de la Commission de
+régulation de l'énergie permettant de s'assurer de l'adéquation des mesures
+envisagées au bon fonctionnement du marché du gaz naturel au bénéfice des
+consommateurs finals.
+
+Afin d'assurer l'équilibrage des réseaux et la continuité du service
+d'acheminement tout au long du processus de modification de la nature du gaz
+acheminé, le gestionnaire de réseau de transport de gaz naturel peut conclure
+avec les opérateurs des stockages souterrains de gaz naturel raccordés à son
+réseau des contrats spécifiant la nature du gaz stocké durant la phase de
+modification. Ces contrats prévoient la compensation par le gestionnaire de
+réseau de transport des coûts induits pour l'opérateur de stockage par la
+modification de la nature du gaz. Un décret pris après avis de la Commission
+de régulation de l'énergie précise les coûts faisant l'objet d'une
+compensation.

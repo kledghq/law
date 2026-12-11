@@ -1,0 +1,11 @@
+## Code général des collectivités territoriales, article D5842-8
+
+_Partie réglementaire ; CINQUIEME PARTIE : LA COOPERATION LOCALE ; LIVRE VIII : DISPOSITIONS PARTICULIÈRES ; TITRE IV : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE. ; CHAPITRE II : La coopération intercommunale ; Section 1 : Etablissements publics de coopération intercommunale. ; Sous-section 1 : Dispositions communes. ; Paragraphe 10 : Dispositions diverses._
+
+### Version à compter du 2008-11-01 | LEGIARTI000019587753
+
+I. – Les articles R. 5211-49 à R. 5211-52 sont applicables en Polynésie
+française sous réserve des adaptations prévues au II.
+
+II. – Pour l'application de l'article R. 5211-51, les mots : " dans le mois
+qui suit ” sont remplacés par les mots : " dans les deux mois qui suivent ”.

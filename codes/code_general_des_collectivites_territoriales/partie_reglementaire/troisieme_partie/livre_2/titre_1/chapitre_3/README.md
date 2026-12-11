@@ -1,0 +1,10 @@
+# CHAPITRE III : Gestion du patrimoine
+
+[Code général des collectivités territoriales](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [TROISIEME PARTIE : LE DÉPARTEMENT](../../../README.md) › [LIVRE II : ADMINISTRATION ET SERVICES DÉPARTEMENTAUX](../../README.md) › [TITRE Ier : COMPÉTENCES DU CONSEIL GÉNÉRAL](../README.md)
+
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Domaine](section_1/README.md): 9 articles
+- [Section 4 : Dons et legs](section_4/README.md): 6 articles

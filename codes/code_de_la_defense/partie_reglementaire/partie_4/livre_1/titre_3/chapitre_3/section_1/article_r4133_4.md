@@ -1,0 +1,21 @@
+## Code de la défense, article R4133-4
+
+_Partie réglementaire ; PARTIE 4 : LE PERSONNEL MILITAIRE ; LIVRE Ier : STATUT GÉNÉRAL DES MILITAIRES ; TITRE III : DISPOSITIONS STATUTAIRES RELATIVES AUX DÉROULEMENTS DES CARRIÈRES ; Chapitre III : Changements d'armée ou de corps ; Section 1 : Dispositions générales_
+
+### Version à compter du 2017-05-06 | LEGIARTI000034691267
+
+Le militaire de carrière ou le militaire servant en vertu d'un contrat classé
+dans le personnel navigant peut être admis, dans les conditions fixées aux
+articles R. 4133-5 à R. 4133-9 :
+
+1° Sur sa demande ou d'office, dans un autre corps de la force armée ou de la
+formation rattachée à laquelle il appartient. Il peut être admis dans ce
+nouveau corps soit en tant que personnel non navigant, soit en tant que
+personnel navigant ;
+
+2° Sur sa demande, dans une force armée ou formation rattachée autre que celle
+à laquelle il appartient. Au sein de cette autre force armée ou formation
+rattachée, l'intéressé peut demander à être admis soit en tant que personnel
+non navigant, soit en tant que personnel navigant s'il remplit les conditions
+de classement dans le personnel navigant de la force armée ou de la formation
+rattachée considérée.

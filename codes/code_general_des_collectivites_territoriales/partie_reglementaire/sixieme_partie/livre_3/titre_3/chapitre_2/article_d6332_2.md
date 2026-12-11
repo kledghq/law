@@ -1,0 +1,36 @@
+## Code général des collectivités territoriales, article D6332-2
+
+_Partie réglementaire ; SIXIEME PARTIE : COLLECTIVITES D'OUTRE-MER REGIES PAR L'ARTICLE 74 DE LA CONSTITUTION ; LIVRE III : SAINT-MARTIN ; TITRE III : PARTICIPATION DES ÉLECTEURS À LA VIE DE LA COLLECTIVITÉ ; CHAPITRE II : Référendum local_
+
+### Version à compter du 2019-01-01 | LEGIARTI000036914127
+
+Pour participer à la campagne en vue du référendum, les groupes d'élus, partis
+et groupements politiques remplissant les conditions posées par l'article LO
+1112-10 présentent une demande d'habilitation au président du conseil
+territorial de Saint-Martin au plus tard avant 17 heures le troisième lundi
+qui précède le jour du scrutin.
+
+Chaque groupe d'élus joint à sa demande d'habilitation la liste de ses
+membres.
+
+Chaque parti ou groupement politique auquel ont déclaré se rattacher des élus
+ou des candidats dans les conditions prévues à l'article LO 1112-10 joint à sa
+demande d'habilitation la liste de ces élus ou de ces candidats ainsi que leur
+déclaration de rattachement.
+
+Un arrêté du président du conseil territorial, publié ou affiché au plus tard
+le troisième vendredi précédant le jour du scrutin, fixe la liste des groupes
+d'élus, partis et groupements politiques habilités à participer à la campagne
+ainsi que celle des personnes qui déclarent s'y rattacher.
+
+Tout électeur inscrit à Saint-Martin ainsi que tout groupe, parti ou
+groupement politique ayant déposé une demande d'habilitation peut, dans les
+vingt-quatre heures qui suivent la publication de la liste, saisir le tribunal
+administratif. Le tribunal statue en premier et dernier ressort dans les trois
+jours suivant le dépôt de la requête. S'il l'estime fondée, le tribunal
+procède à la réformation de l'arrêté.
+
+Pour l'application des articles du code électoral (partie Réglementaire) à la
+campagne organisée en vue d'un référendum local, les références aux candidats
+et listes de candidats sont remplacées par des références aux groupes d'élus,
+partis et groupements politiques.

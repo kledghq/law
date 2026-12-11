@@ -1,0 +1,13 @@
+## Code des transports, article L5253-3
+
+_PARTIE LÉGISLATIVE ; CINQUIÈME PARTIE : TRANSPORT ET NAVIGATION MARITIMES ; LIVRE II : LA NAVIGATION MARITIME ; TITRE V : SÛRETÉ DES NAVIRES ; Chapitre III : Sanctions pénales_
+
+### Version à compter du 2010-12-01 | LEGIARTI000023080866
+
+Les personnes morales reconnues pénalement responsables dans les conditions
+prévues par l'article 121-2 du code pénal des infractions définies par les
+dispositions du présent titre encourent :
+
+1° L'amende prévue par l'article 131-38 du code pénal ;
+
+2° Les peines mentionnées aux 5°, 6° et 9° de l'article 131-39 du même code.

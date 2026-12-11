@@ -1,0 +1,12 @@
+# Livre III : CARTES ET TITRES, RETRAITE DU COMBATTANT ET DÉCORATIONS
+
+[Code des pensions militaires d'invalidité et des victimes de guerre](../../README.md) › [Partie législative (nouvelle)](../README.md)
+
+51 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : LA CARTE DU COMBATTANT](titre_1/README.md): 6 articles
+- [Titre II : LA RETRAITE DU COMBATTANT](titre_2/README.md): 8 articles
+- [Titre III : LE TITRE DE RECONNAISSANCE DE LA NATION](titre_3/README.md): 2 articles
+- [Titre IV : AUTRES TITRES ET DROITS CORRESPONDANTS](titre_4/README.md): 35 articles

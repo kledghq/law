@@ -1,0 +1,9 @@
+# Section 3 : Parties civiles
+
+[Code de la santé publique](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Troisième partie : Lutte contre les maladies et dépendances](../../../../README.md) › [Livre V : Lutte contre le tabagisme et lutte contre le dopage](../../../README.md) › [Titre Ier : Lutte contre le tabagisme](../../README.md) › [Chapitre V : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3515-7](article_l3515_7.md)

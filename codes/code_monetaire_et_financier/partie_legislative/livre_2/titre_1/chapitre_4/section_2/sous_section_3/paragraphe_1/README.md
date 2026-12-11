@@ -1,0 +1,10 @@
+# Paragraphe 1 : Fonds agréés
+
+[Code monétaire et financier](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Livre II : Les produits](../../../../../README.md) › [Titre Ier : Les instruments financiers](../../../../README.md) › [Chapitre IV : Placements collectifs](../../../README.md) › [Section 2 : FIA](../../README.md) › [Sous-section 3 : Fonds ouverts à des investisseurs professionnels](../README.md)
+
+9 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-paragraphe 1 : Fonds professionnels à vocation générale](sous_paragraphe_1/README.md): 5 articles
+- [Sous-paragraphe 2 : Organismes professionnels de placement collectif immobilier](sous_paragraphe_2/README.md): 4 articles

@@ -1,0 +1,50 @@
+## Code de la consommation, article L132-1 A
+
+_Partie législative nouvelle ; Livre Ier : INFORMATION DES CONSOMMATEURS ET PRATIQUES COMMERCIALES ; Titre III : SANCTIONS ; Chapitre II : Pratiques commerciales interdites et pratiques commerciales réglementées ; Section 1 : Pratiques commerciales interdites ; Sous-section préliminaire : Dispositions applicables aux pratiques commerciales déloyales autres que les pratiques commerciales trompeuses ou agressives_
+
+### Version à compter du 2025-05-03 | LEGIARTI000051560139
+
+Sans préjudice de l'allocation de dommages et intérêts, une amende civile peut
+être prononcée, à la suite d'une demande d'assistance mutuelle prévue par
+l'article L. 511-10 portant sur une infraction de grande ampleur ou de grande
+ampleur à l'échelle de l'Union européenne, en application de l'article 21 du
+règlement (UE) 2017/2394 du Parlement européen et du Conseil du 12 décembre
+2017 sur la coopération entre les autorités nationales chargées de veiller à
+l'application de la législation en matière de protection des consommateurs, à
+l'encontre d'un professionnel qui a recours, de manière continue, à une
+pratique commerciale reconnue déloyale, au sens de l'article L. 121-1, autre
+que l'une de celles mentionnées au quatrième alinéa de cet article, par une
+décision de justice devenue définitive à son égard.
+
+Une amende civile peut également être prononcée, dans les mêmes conditions, à
+l'encontre d'un professionnel qui a recours, de manière continue, à une
+pratique commerciale reconnue déloyale, au sens de l'article L. 121-1, autre
+que l'une de celles mentionnées au quatrième alinéa de cet article, par une
+décision du Conseil d'Etat ou un avis rendu en application de l'article L.
+113-1 du code de justice administrative, ou un arrêt de la Cour de cassation
+ou un avis rendu en application de l'article L. 441-1 du code de
+l'organisation judiciaire.
+
+L'autorité administrative chargée de la concurrence et de la consommation,
+agissant sur le fondement de l'article L. 524-2 ou intervenant à l'instance,
+les associations de défense des consommateurs, agissant sur le fondement des
+articles L. 621-7, L. 621-9, et L. 622-1 du présent code et des I à XI de
+l'article 16 de la loi n° 2025-391 du 30 avril 2025 portant diverses
+dispositions d'adaptation au droit de l'Union européenne en matière
+économique, financière, environnementale, énergétique, de transport, de santé
+et de circulation des personnes, le ministère public ou le consommateur
+peuvent demander à la juridiction saisie de prononcer une amende civile dont
+le montant ne peut excéder 300 000 euros.
+
+Ce montant peut être porté, de manière proportionnée aux avantages tirés des
+pratiques en cause, à 4 % du chiffre d'affaires moyen annuel, calculé sur les
+trois derniers chiffres d'affaires annuels connus à la date de la décision. A
+défaut d'information disponible pour calculer l'amende sur le fondement du
+chiffre d'affaires, son montant peut être porté à deux millions d'euros.
+
+La juridiction peut ordonner la publication, la diffusion ou l'affichage de sa
+décision ou d'un extrait de celle-ci selon les modalités qu'elle précise. Elle
+peut ordonner l'insertion de la décision ou de l'extrait de celle-ci dans le
+rapport établi sur les opérations de l'exercice par les gérants, le conseil
+d'administration ou le directoire de l'entreprise. Les frais sont supportés
+par la personne condamnée.

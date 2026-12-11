@@ -1,0 +1,9 @@
+# Paragraphe 2 : Repos compensateur de remplacement.
+
+[Code du travail](../../../../../../../../README.md) › [Partie législative](../../../../../../../README.md) › [Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale](../../../../../../README.md) › [Livre Ier : Durée du travail, repos et congés](../../../../../README.md) › [Titre II : Durée du travail, répartition et aménagement des horaires](../../../../README.md) › [Chapitre Ier : Durée du travail](../../../README.md) › [Section 2 : Durée légale et heures supplémentaires](../../README.md) › [Sous-section 3 : Contreparties aux heures supplémentaires](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L3121-23](article_l3121_23.md)

@@ -1,0 +1,27 @@
+## Code de la sécurité sociale, article L133-4-4
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 3 : Recouvrement des cotisations et versement des prestations ; Section 3 : Dispositions diverses_
+
+### Version à compter du 2025-02-28 | LEGIARTI000051287902
+
+Lorsqu'un organisme chargé de la gestion d'un régime obligatoire d'assurance
+maladie prend en charge, pour des personnes accueillies dans les
+établissements mentionnés aux 2°, 3° et 5° à 7° du I de l'article L. 312-1 du
+code de l'action sociale et des familles ou pour des personnes prises en
+charge au sein des services mentionnés à l'article L. 313-1-3 du même code, à
+titre individuel, des prestations d'assurance maladie qui relèvent des tarifs
+afférents aux soins fixés en application des articles L. 314-1, L. 314-2 et L.
+314-2-1 dudit code, les sommes en cause, y compris lorsque celles-ci ont été
+prises en charge dans le cadre de la dispense d'avance des frais, sont
+déduites par la caisse mentionnée à l'article L. 174-8 du présent code, sous
+réserve que l'établissement n'en conteste pas le caractère indu, des
+versements ultérieurs que la caisse alloue à l'établissement au titre du
+forfait de soins. Les modalités de reversement de ces sommes aux différents
+organismes d'assurance maladie concernés sont définies par décret.
+
+L'action en recouvrement se prescrit par trois ans à compter de la date de
+paiement à la personne de la somme en cause. Elle s'ouvre par l'envoi à
+l'établissement d'une notification du montant réclamé.
+
+La commission de recours amiable de la caisse mentionnée à l'article L. 174-8
+est compétente pour traiter des réclamations relatives aux sommes en cause.

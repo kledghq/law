@@ -1,0 +1,9 @@
+# Sous-section 2 : Opérations d'augmentation de capital
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Livre II : Les produits](../../../../README.md) › [Titre Ier : Les instruments financiers](../../../README.md) › [Chapitre II : Titres de capital et titres donnant accès au capital.](../../README.md) › [Section 3 : Régimes particuliers d'accès au capital en faveur du personnel salarié](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L212-15](article_l212_15.md)

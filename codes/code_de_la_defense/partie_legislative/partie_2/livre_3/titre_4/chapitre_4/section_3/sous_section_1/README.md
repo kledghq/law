@@ -1,0 +1,9 @@
+# Sous-section 1 : Agents habilités à constater les infractions
+
+[Code de la défense](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [PARTIE 2 : RÉGIMES JURIDIQUES DE DÉFENSE](../../../../../README.md) › [LIVRE III : RÉGIMES JURIDIQUES DE DÉFENSE D'APPLICATION PERMANENTE](../../../../README.md) › [TITRE IV : ARMES SOUMISES À INTERDICTION](../../../README.md) › [Chapitre IV : Armes à sous-munitions](../../README.md) › [Section 3 : Dispositions pénales](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L2344-6](article_l2344_6.md)

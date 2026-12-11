@@ -1,0 +1,11 @@
+## Code des transports, article R6142-6
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre IER : L'AÉRONEF ; Titre IV : DISPOSITIONS ADMINISTRATIVES ET PÉNALES ; Chapitre II : Dispositions pénales ; Section 2 : Transaction pénale_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048322386
+
+La proposition de transaction est adressée au procureur de la République dans
+le délai de quatre mois à compter de la clôture du procès-verbal.
+
+Cette proposition précise la somme que l'auteur de l'infraction sera invité à
+payer au Trésor public ainsi que le délai correspondant.

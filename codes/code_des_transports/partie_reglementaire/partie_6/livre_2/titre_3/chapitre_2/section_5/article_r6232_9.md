@@ -1,0 +1,17 @@
+## Code des transports, article R6232-9
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre II : LA CIRCULATION AÉRIENNE ; Titre III : SANCTIONS ADMINISTRATIVES ET PÉNALES ; Chapitre II : Sanctions pénales ; Section 5 : Aéronefs sans équipage à bord_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048322978
+
+Est puni de l'amende prévue pour les contraventions de la quatrième classe le
+fait, pour un télépilote, de faire circuler, dans le cadre des scénarios
+standards nationaux mentionnés au paragraphe 4 de l'article 23 du règlement
+d'exécution (UE) 2019/947 de la Commission du 24 mai 2019, un aéronef sans
+équipage à bord sans avoir obtenu le certificat d'aptitude théorique de
+télépilote délivré par le ministre chargé de l'aviation civile ainsi que
+l'attestation de suivi de formation délivrée par l'exploitant en charge de la
+formation, prévus par l'article D. 6214-4, ou sans avoir obtenu l'attestation
+d'aptitude aux fonctions de télépilote dans le cadre du ou des scénarios
+opérationnels pour lesquels il opère, prévue par l'article D. 6214-6, ou tout
+autre justificatif équivalent prévu par l'article D. 6214-9.

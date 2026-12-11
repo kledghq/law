@@ -1,0 +1,18 @@
+## Code pénitentiaire, article D113-40
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : SERVICE PUBLIC PÉNITENTIAIRE ; Titre Ier : ACTEURS ; Chapitre III : PERSONNELS ; Section 2 : Missions et attributions ; Sous-section 3 : Missions et attributions des personnels d'insertion et de probation ; Paragraphe 4 : Evaluation des personnes confiées ; Sous-Paragraphe 2 : Aide à l'individualisation de la situation des personnes confiées_
+
+### Version à compter du 2022-05-01 | LEGIARTI000045494222
+
+Le service pénitentiaire d'insertion et de probation est chargé de rechercher
+les moyens propres à favoriser l'individualisation de la situation pénale des
+personnes détenues, notamment dans le cadre des orientations données par le
+juge de l'application des peines.
+
+Chaque fois que la demande leur en est faite ou à leur initiative, personnels
+du service pénitentiaire d'insertion et de probation fournissent à l'autorité
+judiciaire et aux services de l'administration pénitentiaire les éléments
+permettant de mieux individualiser l'exécution de la mesure privative de
+liberté de chaque personne détenue ; ils élaborent notamment des avis ou
+rapports sur les personnes prévenues ou les personnes détenues dont la
+situation pénale est examinée en commission d'application des peines.

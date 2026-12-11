@@ -1,0 +1,33 @@
+## Code rural et de la pêche maritime, article R231-45
+
+_Partie réglementaire ; Livre II : Santé publique vétérinaire et protection des végétaux ; Titre III : Le contrôle sanitaire des animaux et aliments ; Chapitre Ier : Dispositions générales ; Section 2 : Conditions techniques du transport de denrées alimentaires sous température dirigée Conditions techniques du transport de denrées alimentaires sous température dirigée_
+
+### Version à compter du 2021-12-30 | LEGIARTI000044909754
+
+I. - Les engins de transport sous température dirigée utilisés pour le
+transport de denrées périssables sur le territoire français sont construits,
+commercialisés, exploités, utilisés et entretenus de façon à assurer la
+sécurité sanitaire des denrées alimentaires, dans l'intérêt de la protection
+de la santé publique.
+
+II. - Seuls peuvent être utilisés pour le transport des denrées périssables
+les engins de transport suivants dont la conformité aux normes techniques
+déterminées par l' accord du 1er septembre 1970 relatif aux transports
+internationaux de denrées périssables et aux engins spéciaux à utiliser pour
+ces transports a été attestée dans les conditions fixées par cet accord :
+
+1° Pour le transport des denrées périssables à l'état congelé, les engins de
+transport appartenant aux catégories Frigorifique renforcé de classe C ou F,
+ou Réfrigérant renforcé de classe C ;
+
+2° Pour le transport des denrées périssables à l'état réfrigéré, les engins de
+transport appartenant à l'une des catégories isothermes, équipés ou non d'un
+dispositif thermique frigorifique ou réfrigérant ;
+
+III. - Seuls peuvent être utilisés pour le transport des denrées périssables
+en liaison chaude les engins de transport isothermes ou dotés d'un équipement
+spécial calorifique.
+
+IV. - Un arrêté du ministre chargé de l'agriculture précise en tant que de
+besoin les conditions dans lesquelles certaines catégories de denrées
+périssables doivent être transportées.

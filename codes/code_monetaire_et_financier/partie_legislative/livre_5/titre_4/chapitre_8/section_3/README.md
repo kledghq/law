@@ -1,0 +1,9 @@
+# Section 3 : Règles de bonne conduite et d'organisation
+
+[Code monétaire et financier](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre V : Les prestataires de services](../../../README.md) › [Titre IV : Autres prestataires de services](../../README.md) › [Chapitre VIII : Les intermédiaires en financement participatif](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L548-6](article_l548_6.md)

@@ -1,0 +1,9 @@
+# Sous-section 5 : Information des investisseurs
+
+[Code monétaire et financier](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre II : Les produits](../../../../README.md) › [Titre Ier : Les instruments financiers](../../../README.md) › [Chapitre IV : Placements collectifs.](../../README.md) › [Section 1 : Les organismes de placement collectif en valeurs mobilières.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D214-31-2](article_d214_31_2.md)

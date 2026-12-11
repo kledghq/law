@@ -1,0 +1,14 @@
+## Code de l'environnement, article R334-38
+
+_Partie réglementaire ; Livre III : Espaces naturels ; Titre III : Parcs et réserves ; Chapitre IV : Agence des aires marines protégées et parcs naturels marins ; Section 2 : Les parcs naturels marins ; Sous-section 2 : Administration ; Paragraphe 3 : Dispositions financières_
+
+### Version à compter du 2020-01-01 | LEGIARTI000041463346
+
+L'Office français de la biodiversité attribue les moyens financiers
+nécessaires à la mise en œuvre de celles des actions du programme d'actions du
+parc naturel marin qui relèvent de sa compétence. Ces moyens sont
+individualisés dans la comptabilité de l'office.
+
+Les sommes ainsi allouées par l'office peuvent être abondées par toute
+collectivité territoriale, organisme ou personne souhaitant soutenir l'action
+d'un parc naturel marin.

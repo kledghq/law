@@ -1,0 +1,16 @@
+## Code pénal, article 226-28
+
+_Partie législative ; Livre II : Des crimes et délits contre les personnes ; Titre II : Des atteintes à la personne humaine ; Chapitre VI : Des atteintes à la personnalité ; Section 6 : Des atteintes à la personne résultant de l'examen de ses caractéristiques génétiques ou de l'identification par ses empreintes génétiques_
+
+### Version à compter du 2021-05-01 | LEGIARTI000042919801
+
+Le fait de rechercher l'identification par ses empreintes génétiques d'une
+personne en dehors des cas prévus à l'article 16-11 du code civil est puni
+d'un an d'emprisonnement ou de 15 000 euros d'amende.
+
+Est puni des mêmes peines le fait de divulguer des informations relatives à
+l'identification d'une personne par ses empreintes génétiques ou de procéder à
+l'examen des caractéristiques génétiques d'une personne ou à l'identification
+d'une personne par ses empreintes génétiques sans être titulaire de l'agrément
+prévu à l'article L. 1131-3 du code de la santé publique et de l'autorisation
+prévue à l'article L. 1131-2-1 du même code.

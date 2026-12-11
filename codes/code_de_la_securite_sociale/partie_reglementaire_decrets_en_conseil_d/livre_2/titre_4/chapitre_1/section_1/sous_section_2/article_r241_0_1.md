@@ -1,0 +1,23 @@
+## Code de la sécurité sociale, article R241-0-1
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 1 : Assurances sociales ; Sous-section 2 : Assurance vieillesse - Assurance veuvage._
+
+### Version à compter du 2017-01-01 | LEGIARTI000033471281
+
+I.-Pour l'application des dispositions de l'article L. 241-3-1 aux salariés
+dont l'employeur est soumis à l'obligation édictée à l'article L. 351-4 du
+code du travail et à ceux mentionnés à l'article L. 351-12 du même code, ces
+salariés doivent être titulaires :
+
+1° Soit d'un contrat de travail à temps partiel défini par les dispositions de
+l'article L. 3123-1 du code du travail ;
+
+2° Soit d'un contrat de travail donnant lieu au versement d'une rémunération
+qui n'est pas déterminée en fonction du nombre d'heures de travail effectuées,
+à condition que cette rémunération soit inférieure à la rémunération
+considérée comme correspondant à celle d'une activité exercée à temps plein.
+
+II.-Pour l'application du même article, la durée de travail à temps plein est
+la durée légale de travail calculée sur le mois ou, si elle lui est
+inférieure, la durée mensuelle de travail fixée pour la branche ou
+l'entreprise ou la durée mensuelle de travail applicable dans l'établissement.

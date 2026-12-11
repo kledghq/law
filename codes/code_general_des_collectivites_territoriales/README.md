@@ -1,0 +1,9 @@
+# Code général des collectivités territoriales
+
+6654 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Partie réglementaire](partie_reglementaire/README.md): 2973 articles
+- [Annexes](annexes/README.md): 30 articles
+- [Partie législative](partie_legislative/README.md): 3651 articles

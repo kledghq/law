@@ -1,0 +1,15 @@
+# Livre VII : DISPOSITIONS RELATIVES À L'OUTRE-MER
+
+[Code pénitentiaire](../../README.md) › [PARTIE LÉGISLATIVE](../README.md)
+
+69 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : DISPOSITIONS PARTICULIÈRES AUX COLLECTIVITÉS RÉGIES PAR L'ARTICLE 73 DE LA CONSTITUTION](titre_1/README.md): 4 articles
+- [Titre II : DISPOSITIONS APPLICABLES À SAINT-BARTHÉLEMY](titre_2/README.md): 3 articles
+- [Titre III : DISPOSITIONS APPLICABLES À SAINT-MARTIN](titre_3/README.md): 3 articles
+- [Titre IV : DISPOSITIONS APPLICABLES À SAINT-PIERRE-ET-MIQUELON](titre_4/README.md): 7 articles
+- [Titre V : DISPOSITIONS APPLICABLES DANS LES ÎLES WALLIS ET FUTUNA](titre_5/README.md): 15 articles
+- [Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](titre_6/README.md): 18 articles
+- [Titre VII : DISPOSITIONS APPLICABLES EN NOUVELLE-CALÉDONIE](titre_7/README.md): 19 articles

@@ -1,0 +1,19 @@
+## Code des assurances, article R321-4
+
+_Partie réglementaire ; Livre III : Les entreprises ; Titre II : Régime administratif ; Chapitre Ier : Les agréments ; Section I : Agrément administratif des entreprises françaises. ; Sous-section 1 : Dispositions relatives aux entreprises d'assurance._
+
+### Version à compter du 2016-01-01 | LEGIARTI000030582734
+
+Toute décision de refus d'agrément administratif, total ou partiel, doit être
+motivée et notifiée par l'Autorité de contrôle prudentiel et de résolution à
+l'entreprise concernée, après que cette dernière a été mise préalablement en
+demeure par lettre recommandée de présenter ses observations par écrit dans un
+délai de quinzaine.
+
+L'entreprise peut se pourvoir devant le Conseil d'Etat dans les deux mois de
+la notification du refus d'agrément, total ou partiel, ou de la décision
+implicite de rejet résultant de l'absence de notification à l'expiration d'un
+délai de six mois à compter de la réception d'un dossier régulièrement
+constitué de demande d'agrément. Ce délai de six mois est prorogé lorsque
+l'Autorité sursoit à une décision d'agrément en application des dispositions
+de l'article L. 321-2.

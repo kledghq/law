@@ -1,0 +1,21 @@
+## Code de l'éducation, article D314-63
+
+_Partie réglementaire ; Livre III : L'organisation des enseignements scolaires. ; Titre Ier : L'organisation générale des enseignements. ; Chapitre IV : La recherche et la documentation pédagogiques. ; Section 4 : Le Centre international d'études pédagogiques ; Sous-section 1 : Organisation administrative._
+
+### Version à compter du 2020-08-03 | LEGIARTI000042205353
+
+Le directeur du centre de la Réunion est nommé par arrêté du ministre chargé
+de l'éducation, sur proposition du directeur général de France Education
+international.
+
+Il assure, dans le cadre de la politique générale de l'établissement et sous
+l'autorité de son directeur général, la gestion du centre. Il peut déléguer sa
+signature aux agents du centre, dont la liste est fixée par décision du
+directeur général de France Education international.
+
+Dans l'exercice de sa mission, il est assisté d'une commission consultative
+présidée par le recteur d'académie de la Réunion ou son représentant et dont
+la composition est fixée par le ministre chargé de l'éducation. Cette
+commission est associée à l'élaboration du programme d'action du centre local.
+Elle se réunit au moins deux fois par an sur convocation de son président. Le
+directeur du centre assiste aux réunions de la commission.

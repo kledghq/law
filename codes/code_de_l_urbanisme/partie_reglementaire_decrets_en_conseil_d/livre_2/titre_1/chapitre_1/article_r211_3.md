@@ -1,0 +1,15 @@
+## Code de l'urbanisme, article R211-3
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Préemption et réserves foncières ; Titre Ier : Droits de préemption ; Chapitre Ier : Droit de préemption urbain_
+
+### Version à compter du 2020-01-01 | LEGIARTI000039346727
+
+Le maire ou, le cas échéant, le président de l'établissement public de
+coopération intercommunale compétent adresse sans délai au directeur
+départemental ou, le cas échéant, régional des finances publiques, à la
+chambre départementale des notaires, aux barreaux constitués près les
+tribunaux judiciaires dans le ressort desquels est institué le droit de
+préemption urbain et au greffe des mêmes tribunaux copie des actes ayant pour
+effet d'instituer ou de supprimer le droit de préemption urbain ou d'en
+modifier le champ d'application. Cette copie est accompagnée, s'il y a lieu,
+d'un plan précisant le champ d'application du droit de préemption urbain.

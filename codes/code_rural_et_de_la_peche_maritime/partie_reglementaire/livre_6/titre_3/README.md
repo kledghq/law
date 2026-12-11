@@ -1,0 +1,10 @@
+# Titre III : Les accords interprofessionnels agricoles
+
+[Code rural et de la pêche maritime](../../../README.md) › [Partie réglementaire](../../README.md) › [Livre VI : Production et marchés](../README.md)
+
+72 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre II : Les organisations interprofessionnelles agricoles](chapitre_2/README.md): 22 articles
+- [Chapitre Ier : Le régime contractuel en agriculture](chapitre_1/README.md): 50 articles

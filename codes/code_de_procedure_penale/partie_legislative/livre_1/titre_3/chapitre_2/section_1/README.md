@@ -1,0 +1,41 @@
+# Section 1 : Dispositions générales
+
+[Code de procédure pénale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre Ier : De l'exercice de l'action publique et de l'instruction](../../../README.md) › [Titre III : Des juridictions d'instruction](../../README.md) › [Chapitre II : De la chambre de l'instruction : juridiction d'instruction du second degré](../README.md)
+
+33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 191](article_191.md)
+- [Article 192](article_192.md)
+- [Article 193](article_193.md)
+- [Article 194](article_194.md)
+- [Article 194-1](article_194_1.md)
+- [Article 195](article_195.md)
+- [Article 196](article_196.md)
+- [Article 197](article_197.md)
+- [Article 197-1](article_197_1.md)
+- [Article 198](article_198.md)
+- [Article 199](article_199.md)
+- [Article 200](article_200.md)
+- [Article 201](article_201.md)
+- [Article 202](article_202.md)
+- [Article 203](article_203.md)
+- [Article 204](article_204.md)
+- [Article 205](article_205.md)
+- [Article 206](article_206.md)
+- [Article 207](article_207.md)
+- [Article 207-1](article_207_1.md)
+- [Article 208](article_208.md)
+- [Article 209](article_209.md)
+- [Article 210](article_210.md)
+- [Article 211](article_211.md)
+- [Article 212](article_212.md)
+- [Article 212-1](article_212_1.md)
+- [Article 212-2](article_212_2.md)
+- [Article 213](article_213.md)
+- [Article 214](article_214.md)
+- [Article 215](article_215.md)
+- [Article 216](article_216.md)
+- [Article 217](article_217.md)
+- [Article 218](article_218.md)

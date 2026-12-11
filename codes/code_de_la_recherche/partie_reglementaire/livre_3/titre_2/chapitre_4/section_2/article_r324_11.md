@@ -1,0 +1,36 @@
+## Code de la recherche, article R324-11
+
+_Partie réglementaire ; Livre III : LES ÉTABLISSEMENTS ET ORGANISMES DE RECHERCHE ; Titre II : LES ÉTABLISSEMENTS PUBLICS À CARACTÈRE ADMINISTRATIF ; Chapitre IV : INSTITUT NATIONAL DE LA SANTÉ ET DE LA RECHERCHE MÉDICALE (INSERM) ; Section 2 : Organisation administrative_
+
+### Version à compter du 2024-01-01 | LEGIARTI000048770424
+
+Le président de l'institut exerce les fonctions de directeur général.
+
+Il nomme les directeurs généraux délégués.
+
+Il a autorité sur le personnel et assure sa gestion.
+
+Il représente l'institut en justice et dans tous les actes de la vie civile.
+
+Il prépare les délibérations du conseil d'administration et assure leur
+exécution.
+
+Il est ordonnateur principal des dépenses et des recettes. Il peut désigner
+des ordonnateurs secondaires qui peuvent déléguer leur signature.
+
+Il signe les marchés de fournitures, de services et de travaux.
+
+Il peut déléguer sa signature.
+
+Il peut déléguer une partie de ses pouvoirs aux directeurs généraux délégués,
+aux directeurs des agences et services mentionnés au 4° de l'article R. 324-6,
+aux délégués régionaux et à des agents désignés pour exercer des fonctions de
+responsabilité administrative ou scientifique dans l'établissement ou dans une
+unité commune avec d'autres organismes. Ces agents peuvent déléguer leur
+signature.
+
+Il peut nommer des directeurs ou des personnalités extérieures qui procèdent à
+toutes études et assurent toutes missions qu'il leur confie. Lorsque ces
+fonctions sont exercées à titre permanent, elles ne sont pas compatibles avec
+celles de membre du conseil d'administration, du conseil scientifique ou d'une
+commission scientifique spécialisée.

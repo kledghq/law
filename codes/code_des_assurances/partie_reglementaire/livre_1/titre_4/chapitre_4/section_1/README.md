@@ -1,0 +1,9 @@
+# Section I : Dispositions générales
+
+[Code des assurances](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [Livre Ier : Le contrat.](../../../README.md) › [Titre IV : Les assurances de groupe](../../README.md) › [Chapitre IV : Contrats de prévoyance et de retraite supplémentaires souscrits par des associations](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R144-1](article_r144_1.md)

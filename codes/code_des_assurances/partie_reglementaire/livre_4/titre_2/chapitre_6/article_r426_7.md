@@ -1,0 +1,15 @@
+## Code des assurances, article R426-7
+
+_Partie réglementaire ; Livre IV : Organisations et régimes particuliers d'assurance ; Titre II : Les fonds de garantie ; Chapitre VI : Fonds de garantie universelle des risques locatifs_
+
+### Version à compter du 2009-12-27 | LEGIARTI000021536821
+
+Les actifs du fonds de garantie universelle des risques locatifs, à
+l'exception de ceux mentionnés au 4° de l'article R. 426-5, sont soit inscrits
+en compte auprès d'un établissement de crédit agréé dans un Etat membre de la
+Communauté européenne ou dans un autre Etat partie à l'accord sur l'Espace
+économique européen, soit inscrits nominativement dans les comptes de
+l'organisme émetteur.
+
+Les revenus ou les produits de la vente des actifs du fonds de garantie
+universelle des risques locatifs sont acquis à ce fonds.

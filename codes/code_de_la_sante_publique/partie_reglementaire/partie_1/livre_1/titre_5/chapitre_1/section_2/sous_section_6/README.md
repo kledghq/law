@@ -1,0 +1,9 @@
+# Sous-section 6 : Sanctions administratives
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Première partie : Protection générale de la santé](../../../../../README.md) › [Livre Ier : Protection des personnes en matière de santé](../../../../README.md) › [Titre V : Prévention des risques liés à certaines activités diagnostiques et thérapeutiques](../../../README.md) › [Chapitre unique](../../README.md) › [Section II : Pratique médicale des actes, procédés, techniques et des méthodes à visée esthétique](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article D1152-10](article_d1152_10.md)

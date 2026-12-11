@@ -1,0 +1,35 @@
+## Code rural et de la pêche maritime, article L631-26
+
+_Partie législative ; Livre VI : Production et marchés ; Titre III : Les accords interprofessionnels agricoles ; Chapitre Ier : Le régime contractuel en agriculture ; Section 2 : Les contrats de vente de produits agricoles_
+
+### Version à compter du 2026-08-20 | LEGIARTI000054716186
+
+Les manquements mentionnés à l'article L. 631-25 sont constatés par des agents
+désignés dans des conditions fixées par décret en Conseil d'Etat. Ces
+manquements sont constatés par procès-verbal dans les conditions fixées par
+les articles L. 450-2 et L. 450-3 du code de commerce et les dispositions
+prises pour leur application. Le double du procès-verbal, accompagné de toutes
+les pièces utiles, est notifié à la personne physique ou morale concernée.
+
+Avant toute décision, l'autorité administrative informe par écrit l'intéressé
+de la sanction envisagée à son encontre, en lui indiquant qu'il peut se faire
+assister par le conseil de son choix et en l'invitant à présenter, dans un
+délai d'un mois, ses observations écrites et, éventuellement, orales. Passé ce
+délai, l'autorité administrative peut, par décision motivée, prononcer la
+sanction prévue à l'article L. 631-25 du présent code.
+
+Les agents mentionnés au premier alinéa du présent article peuvent, après une
+procédure contradictoire, enjoindre à l'auteur d'un des manquements mentionnés
+à l'article L. 631-25 de se conformer à ses obligations, en lui impartissant
+un délai raisonnable. Cette injonction peut faire l'objet d'une mesure de
+publicité selon des modalités définies par décret en Conseil d'Etat. Dans ce
+cas, l'intéressé est informé, lors de la procédure contradictoire préalable au
+prononcé de l'injonction, de la nature et des modalités de la publicité
+envisagée. La publicité est effectuée aux frais de l'intéressé.
+
+Lorsque l'intéressé ne s'est pas conformé à ses obligations dans le délai
+imparti par l'injonction qui lui a été notifiée, l'autorité administrative
+compétente peut prononcer à son encontre, dans les conditions et selon les
+modalités prévues au deuxième alinéa du présent article, une amende
+administrative dont le montant ne peut excéder 3 000 euros pour une personne
+physique et 15 000 euros pour une personne morale.

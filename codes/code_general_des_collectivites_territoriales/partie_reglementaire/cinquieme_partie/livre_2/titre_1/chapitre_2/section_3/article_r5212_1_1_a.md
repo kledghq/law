@@ -1,0 +1,16 @@
+## Code général des collectivités territoriales, article R5212-1-1-A
+
+_Partie réglementaire ; CINQUIEME PARTIE : LA COOPERATION LOCALE ; LIVRE II : LA COOPÉRATION INTERCOMMUNALE ; TITRE Ier : ÉTABLISSEMENTS PUBLICS DE COOPÉRATION INTERCOMMUNALE ; CHAPITRE II : Syndicat de communes ; Section 3 : Fonctionnement_
+
+### Version à compter du 2024-07-08 | LEGIARTI000049900644
+
+Lorsqu'un syndicat de communes ne dispose pas du site internet prévu à
+l'article R. 2131-1, la délibération par laquelle il choisit, sur le fondement
+du IV de l'article L. 2131-1, un des modes de publicité prévu au 1° ou au 2°
+de ce IV, est publiée sur le site de la commune où se situe le siège dudit
+syndicat. Si cette commune ne dispose pas de site internet, la délibération
+est publiée sur le site internet de l'établissement public de coopération
+intercommunale à fiscalité propre dont est membre la commune où se situe le
+siège du syndicat de communes. Le syndicat de communes informe le public, par
+tout moyen, de l'adresse du site internet sur lequel est publiée cette
+délibération.

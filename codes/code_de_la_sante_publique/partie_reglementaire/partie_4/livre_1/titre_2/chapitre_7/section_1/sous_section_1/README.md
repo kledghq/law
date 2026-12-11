@@ -1,0 +1,43 @@
+# Sous-section 1 : Devoirs généraux des médecins.
+
+[Code de la santé publique](../../../../../../../README.md) › [Partie réglementaire](../../../../../../README.md) › [Quatrième partie : Professions de santé](../../../../../README.md) › [Livre Ier : Professions médicales](../../../../README.md) › [Titre II : Organisation des professions médicales](../../../README.md) › [Chapitre VII : Déontologie](../../README.md) › [Section 1 : Code de déontologie médicale](../README.md)
+
+35 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R4127-1](article_r4127_1.md)
+- [Article R4127-2](article_r4127_2.md)
+- [Article R4127-3](article_r4127_3.md)
+- [Article R4127-4](article_r4127_4.md)
+- [Article R4127-5](article_r4127_5.md)
+- [Article R4127-6](article_r4127_6.md)
+- [Article R4127-7](article_r4127_7.md)
+- [Article R4127-8](article_r4127_8.md)
+- [Article R4127-9](article_r4127_9.md)
+- [Article R4127-10](article_r4127_10.md)
+- [Article R4127-11](article_r4127_11.md)
+- [Article R4127-12](article_r4127_12.md)
+- [Article R4127-13](article_r4127_13.md)
+- [Article R4127-13-1](article_r4127_13_1.md)
+- [Article R4127-14](article_r4127_14.md)
+- [Article R4127-15](article_r4127_15.md)
+- [Article R4127-16](article_r4127_16.md)
+- [Article R4127-17](article_r4127_17.md)
+- [Article R4127-18](article_r4127_18.md)
+- [Article R4127-19](article_r4127_19.md)
+- [Article R4127-19-1](article_r4127_19_1.md)
+- [Article R4127-19-2](article_r4127_19_2.md)
+- [Article R4127-20](article_r4127_20.md)
+- [Article R4127-21](article_r4127_21.md)
+- [Article R4127-22](article_r4127_22.md)
+- [Article R4127-23](article_r4127_23.md)
+- [Article R4127-24](article_r4127_24.md)
+- [Article R4127-25](article_r4127_25.md)
+- [Article R4127-26](article_r4127_26.md)
+- [Article R4127-27](article_r4127_27.md)
+- [Article R4127-28](article_r4127_28.md)
+- [Article R4127-29](article_r4127_29.md)
+- [Article R4127-30](article_r4127_30.md)
+- [Article R4127-30-1](article_r4127_30_1.md)
+- [Article R4127-31](article_r4127_31.md)

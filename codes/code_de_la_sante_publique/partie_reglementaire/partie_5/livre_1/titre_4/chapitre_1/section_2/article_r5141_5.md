@@ -1,0 +1,31 @@
+## Code de la santé publique, article R5141-5
+
+_Partie réglementaire ; Cinquième partie : Produits de santé ; Livre Ier : Produits pharmaceutiques ; Titre IV : Médicaments vétérinaires ; Chapitre Ier : Dispositions générales ; Section 2 : Expérimentation._
+
+### Version à compter du 2023-11-25 | LEGIARTI000048457296
+
+Le promoteur communique aux expérimentateurs au sens de l'article R. 5141-3
+les renseignements suivants :
+
+1° Le titre et l'objectif de l'étude demandée ;
+
+2° L'identification du médicament soumis à l'étude :
+
+a) Son nom ou son nom de code ;
+
+b) Sa forme pharmaceutique ;
+
+c) Sa composition qualitative et quantitative en substances actives en
+utilisant les dénominations communes ; pour les médicaments biologiques, la
+composition est exprimée en unités d'activité biologique ou en unité de masse
+pour les constituants protéiques ;
+
+d) Son ou ses numéros de lot ;
+
+e) Une synthèse des éléments d'information scientifique dont la connaissance
+est requise pour la mise en oeuvre de l'essai, selon sa nature, dans les
+domaines chimique, technologique, pharmaceutique, biologique, pharmacologique
+et toxicologique, dénommés prérequis, accompagnée des références des
+principaux travaux exploités pour cette synthèse ;
+
+3° Le protocole de l'étude demandée.

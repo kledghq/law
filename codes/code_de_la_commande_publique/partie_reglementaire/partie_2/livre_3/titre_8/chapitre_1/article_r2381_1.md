@@ -1,0 +1,7 @@
+## Code de la commande publique, article R2381-1
+
+_Partie réglementaire ; DEUXIÈME PARTIE : MARCHÉS PUBLICS ; Livre III : DISPOSITIONS APPLICABLES AUX MARCHÉS DE DÉFENSE OU DE SÉCURITÉ ; Titre VIII : ACHÈVEMENT DE LA PROCÉDURE DE PASSATION ; Chapitre Ier : INFORMATION DES CANDIDATS ET DES SOUMISSIONNAIRES ÉVINCÉS DE LA PROCÉDURE DE PASSATION_
+
+### Version à compter du 2019-04-01 | LEGIARTI000037728551
+
+Les dispositions des articles R. 2181-1 à R. 2181-4 s'appliquent.

@@ -1,0 +1,16 @@
+# Livre III : DISPOSITIONS RELATIVES À L'OUTRE-MER
+
+[Code de la commande publique](../../../README.md) › [Partie réglementaire](../../README.md) › [TROISIÈME PARTIE : CONCESSIONS](../README.md)
+
+25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Titre Ier : DISPOSITIONS PARTICULIÈRES A LA GUADELOUPE, LA GUYANE, LA MARTINIQUE, LA RÉUNION ET MAYOTTE](titre_1/README.md): 1 article
+- [Titre II : DISPOSITIONS PARTICULIÈRES À SAINT-BARTHÉLÉMY](titre_2/README.md): 3 articles
+- [Titre III : DISPOSITIONS PARTICULIÈRES A SAINT-MARTIN](titre_3/README.md): 1 article
+- [Titre IV : DISPOSITIONS PARTICULIÈRES À SAINT-PIERRE-ET-MIQUELON](titre_4/README.md): 3 articles
+- [Titre V : DISPOSITIONS APPLICABLES DANS LES ILES WALLIS ET FUTUNA](titre_5/README.md): 4 articles
+- [Titre VI : DISPOSITIONS APPLICABLES EN POLYNÉSIE FRANÇAISE](titre_6/README.md): 4 articles
+- [Titre VII : DISPOSITIONS APPLICABLES EN NOUVELLE-CALEDONIE](titre_7/README.md): 4 articles
+- [Titre VIII : DISPOSITIONS APPLICABLES DANS LES TERRES AUSTRALES ET ANTARCTIQUES FRANÇAISES](titre_8/README.md): 5 articles

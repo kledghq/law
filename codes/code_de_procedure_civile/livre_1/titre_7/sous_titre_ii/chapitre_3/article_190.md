@@ -1,0 +1,8 @@
+## Code de procédure civile, article 190
+
+_Livre Ier : Dispositions communes à toutes les juridictions ; Titre VII : L'administration judiciaire de la preuve. ; Sous-titre II : Les mesures d'instruction. ; Chapitre III : La comparution personnelle des parties._
+
+### Version à compter du 1976-01-01 | LEGIARTI000006410318
+
+Les parties peuvent être interrogées en présence d'un technicien et
+confrontées avec les témoins.

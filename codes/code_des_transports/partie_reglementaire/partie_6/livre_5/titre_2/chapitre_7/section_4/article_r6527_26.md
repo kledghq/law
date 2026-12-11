@@ -1,0 +1,19 @@
+## Code des transports, article R6527-26
+
+_PARTIE RÉGLEMENTAIRE ; SIXIÈME PARTIE : AVIATION CIVILE ; Livre V : LE PERSONNEL NAVIGANT ; Titre II : LE PERSONNEL NAVIGANT PROFESSIONNEL ; Chapitre VII : Retraites ; Section 4 : Constitution et liquidation des droits à pension_
+
+### Version à compter du 2023-11-01 | LEGIARTI000048325110
+
+En cas d'inaptitude permanente à exercer la profession de navigant résultant
+d'une des causes prévues par l'article L. 6526-5, le nombre d'annuités
+acquises pris en compte est égal à la somme des annuités acquises au titre de
+l'article R. 6527-28 et d'annuités complémentaires. Le nombre des annuités
+complémentaires est égal à la moitié de la différence entre vingt-cinq et le
+nombre d'annuités acquises à titre onéreux au titre de l'article R. 6527-28,
+sans pouvoir excéder la moitié de la différence entre l'âge fixé par l'article
+R. 6527-23 et l'âge atteint à la date de la décision d'inaptitude permanente
+du Conseil médical de l'aéronautique civile. En cas d'abandon de la profession
+pour des raisons autres que de santé, l'imputabilité au service aérien doit
+avoir été demandée dans les deux ans suivant la cessation d'activité. Par
+dérogation au second alinéa de l'article R. 6527-22, la pension est liquidée
+sans décote.

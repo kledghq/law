@@ -1,0 +1,9 @@
+# Section 6 : Opération intéressant plusieurs personnes publiques
+
+[Code de l'expropriation pour cause d'utilité publique](../../../../../README.md) › [Partie législative nouvelle](../../../../README.md) › [LIVRE Ier : UTILITÉ PUBLIQUE](../../../README.md) › [TITRE II : DÉCLARATION DE L'UTILITÉ PUBLIQUE](../../README.md) › [Chapitre II : Dispositions particulières à l'utilité publique de certaines opérations](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L122-7](article_l122_7.md)

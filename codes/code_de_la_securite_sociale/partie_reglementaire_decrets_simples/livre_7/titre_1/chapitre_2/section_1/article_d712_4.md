@@ -1,0 +1,13 @@
+## Code de la sécurité sociale, article D712-4
+
+_Partie réglementaire - Décrets simples ; Livre VII : Régimes divers - Dispositions diverses ; Titre I : Régimes spéciaux ; Chapitre 2 : Régime des fonctionnaires de l'Etat et des magistrats ; Section 1 : Bénéficiaires._
+
+### Version à compter du 1985-12-21 | LEGIARTI000006738811
+
+La veuve du fonctionnaire, titulaire d'une pension de réversion, bénéficie des
+mêmes prestations que le fonctionnaire retraité et dans les mêmes conditions.
+
+Elle adresse, dans les trois mois du décès de son conjoint, une déclaration à
+la caisse primaire d'assurance maladie dans la circonscription de laquelle
+elle réside, par l'intermédiaire de la section locale ou du correspondant
+d'entreprise du "de cujus".

@@ -1,0 +1,12 @@
+## Code de la commande publique, article L2191-4
+
+_Partie législative ; DEUXIÈME PARTIE : MARCHÉS PUBLICS ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre IX : EXÉCUTION DU MARCHÉ ; Chapitre Ier : EXÉCUTION FINANCIÈRE ; Section 2 : Acomptes_
+
+### Version à compter du 2019-04-01 | LEGIARTI000037703753
+
+Les marchés passés par les acheteurs mentionnés à l'article L. 2191-1 donnent
+lieu à des versements à titre d'acomptes dans les conditions prévues par voie
+réglementaire, dès lors que les prestations ont commencé à être exécutées.
+
+Le montant d'un acompte ne peut excéder la valeur des prestations auxquelles
+il se rapporte.

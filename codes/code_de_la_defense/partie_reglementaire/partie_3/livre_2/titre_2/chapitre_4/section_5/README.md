@@ -1,0 +1,10 @@
+# Section 5 : Dispositions particulières à certaines formations
+
+[Code de la défense](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [PARTIE 3 : LE MINISTÈRE DE LA DÉFENSE ET LES ORGANISMES SOUS TUTELLE](../../../../README.md) › [LIVRE II : LES FORCES ARMÉES](../../../README.md) › [TITRE II : LES ARMÉES ET LA GENDARMERIE NATIONALE](../../README.md) › [Chapitre IV : Organisation de l'armée de l'air](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Les bases aériennes](sous_section_1/README.md): 1 article
+- [Sous-section 2 : La direction des ressources humaines de l'armée de l'air](sous_section_2/README.md): 1 article

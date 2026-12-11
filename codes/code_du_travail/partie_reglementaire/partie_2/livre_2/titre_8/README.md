@@ -1,0 +1,9 @@
+# Titre VIII : Droit d'expression directe et collective des salariés
+
+[Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Deuxième partie : Les relations collectives de travail](../../README.md) › [Livre II : La négociation collective - Les conventions et accords collectifs de travail](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre II : Entreprises et établissements du secteur public](chapitre_2/README.md): 1 article

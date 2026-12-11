@@ -1,0 +1,9 @@
+# Sous-section 1 : En vue de la présentation de l'étranger aux autorités consulaires
+
+[Code de l'entrée et du séjour des étrangers et du droit d'asile](../../../../../../README.md) › [Partie réglementaire](../../../../../README.md) › [Livre VII : EXÉCUTION DES DÉCISIONS D'ÉLOIGNEMENT](../../../../README.md) › [Titre III : ASSIGNATION À RÉSIDENCE](../../../README.md) › [Chapitre III : MESURES APPLICABLES AUX ÉTRANGERS ASSIGNÉS À RÉSIDENCE](../../README.md) › [Section 2 : Dispositions applicables en cas d'obstruction de l'étranger](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R733-4](article_r733_4.md)

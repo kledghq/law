@@ -1,0 +1,9 @@
+# Chapitre Ier : Statut et missions
+
+[Code du cinéma et de l'image animée](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Livre Ier : Organisation administrative](../../README.md) › [Titre Ier : Centre national du cinéma et de l'image animée](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R111-1](article_r111_1.md)
