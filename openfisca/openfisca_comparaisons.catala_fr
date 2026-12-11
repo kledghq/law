@@ -1,0 +1,137 @@
+> Module Openfisca_comparaisons
+> Usage de Cgi_219
+> Usage de Openfisca_taxation_societes
+> Usage de Openfisca_ps_pss
+> Usage de Openfisca_ps_cotisations_securite_sociale_regime_general
+
+## Comparaisons avec OpenFisca
+
+Écrit à la main (scripts/openfisca.py ne le récrit pas). Chaque test
+compare une règle de Kledg, écrite depuis le texte de la loi (codes/), aux
+paramètres d'OpenFisca (openfisca/). Une différence fait échouer le test :
+soit la règle de Kledg est fausse, soit OpenFisca n'est pas à jour, et la
+différence est alors écrite ici comme différence connue, avec sa source.
+
+### Impôt sur les sociétés : code général des impôts, article 219
+
+Un exercice de douze mois, 100 000 € de bénéfice, une PME éligible au taux
+réduit : le plafond du taux réduit, et l'impôt à chaque taux, sont ceux que
+donnent les taux et le seuil d'OpenFisca.
+
+```catala
+déclaration champ d'application ComparaisonImpôtSociétés:
+  entrée date_appréciation contenu date
+  résultat r contenu Cgi_219.ImpôtSurLesSociétés
+  résultat taux_normal contenu décimal
+  résultat taux_réduit contenu décimal
+  résultat seuil_taux_réduit contenu argent
+  résultat plafond_chiffre_affaires contenu argent
+
+champ d'application ComparaisonImpôtSociétés:
+  définition r égal à résultat de Cgi_219.ImpôtSurLesSociétés avec {
+    -- date_appréciation: date_appréciation
+    -- bénéfice_imposable: 100 000 €
+    -- chiffre_affaires: 2 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  définition taux_normal égal à
+    (résultat de Openfisca_taxation_societes.ImpotSocieteTauxNormal avec
+      { -- date_appréciation: date_appréciation }).valeur
+  définition taux_réduit égal à
+    (résultat de Openfisca_taxation_societes.ImpotSocieteTauxReduit avec
+      { -- date_appréciation: date_appréciation }).valeur
+  définition seuil_taux_réduit égal à
+    (résultat de Openfisca_taxation_societes.ImpotSocieteSeuilSuperieurBeneficesTauxReduit
+      avec { -- date_appréciation: date_appréciation }).valeur
+  définition plafond_chiffre_affaires égal à
+    (résultat de Openfisca_taxation_societes.ImpotSocietePlafondCaTauxReduit avec
+      { -- date_appréciation: date_appréciation }).valeur
+  assertion r.plafond_taux_réduit = seuil_taux_réduit
+  assertion r.impôt_taux_réduit = seuil_taux_réduit * taux_réduit
+  assertion r.impôt_taux_normal = (100 000 € - seuil_taux_réduit) * taux_normal
+
+déclaration champ d'application PlafondChiffreAffaires:
+  entrée date_appréciation contenu date
+  résultat kledg contenu booléen
+  résultat plafond_openfisca contenu argent
+
+champ d'application PlafondChiffreAffaires:
+  # Chiffre d'affaires de 9 000 000 € : sous le plafond de l'article 219.
+  définition kledg égal à
+    (résultat de Cgi_219.ImpôtSurLesSociétés avec {
+      -- date_appréciation: date_appréciation
+      -- bénéfice_imposable: 100 000 €
+      -- chiffre_affaires: 9 000 000 €
+      -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+      -- capital_entièrement_libéré: vrai
+      -- détention_personnes_physiques: vrai
+    }).taux_réduit_applicable
+  définition plafond_openfisca égal à
+    (résultat de Openfisca_taxation_societes.ImpotSocietePlafondCaTauxReduit avec
+      { -- date_appréciation: date_appréciation }).valeur
+```
+
+Différence connue : pour le plafond de chiffre d'affaires du taux réduit,
+OpenFisca garde 7 630 000 € (paramètre
+taxation_societes.impot_societe.plafond_ca_taux_reduit), alors que
+l'article 219, I, b, le fixe à 10 millions d'euros dans ses rédactions
+depuis le 1er janvier 2023 (LEGIARTI000046868562, LEGIARTI000053542939).
+Les tests ci-dessous l'écrivent : quand OpenFisca sera corrigé, ils
+échoueront, et cette différence sera à retirer.
+
+```catala
+#[test]
+déclaration champ d'application TestImpôtSociétés2023:
+  résultat c contenu ComparaisonImpôtSociétés
+
+champ d'application TestImpôtSociétés2023:
+  définition c égal à résultat de ComparaisonImpôtSociétés avec
+    { -- date_appréciation: |2023-12-31| }
+
+#[test]
+déclaration champ d'application TestImpôtSociétés2026:
+  résultat c contenu ComparaisonImpôtSociétés
+
+champ d'application TestImpôtSociétés2026:
+  définition c égal à résultat de ComparaisonImpôtSociétés avec
+    { -- date_appréciation: |2026-12-31| }
+
+#[test]
+déclaration champ d'application TestPlafondChiffreAffaires2026:
+  résultat p contenu PlafondChiffreAffaires
+
+champ d'application TestPlafondChiffreAffaires2026:
+  définition p égal à résultat de PlafondChiffreAffaires avec
+    { -- date_appréciation: |2026-12-31| }
+  assertion p.kledg
+  assertion p.plafond_openfisca = 7 630 000 €
+```
+
+### Barèmes de cotisations : un exemple
+
+La cotisation salariale d'assurance vieillesse plafonnée, pour un salaire
+mensuel de deux plafonds de la sécurité sociale en 2026 : seule la part
+sous le plafond (4 005 € par mois selon OpenFisca) est soumise, à 6,90 %.
+Ce test vérifie la lecture des barèmes par scripts/openfisca.py, pas la loi.
+
+```catala
+#[test]
+déclaration champ d'application TestVieillessePlafonnée2026:
+  résultat pss contenu argent
+  résultat montant contenu argent
+
+champ d'application TestVieillessePlafonnée2026:
+  définition pss égal à
+    (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel avec
+      { -- date_appréciation: |2026-01-31| }).valeur
+  définition montant égal à
+    (résultat de Openfisca_ps_cotisations_securite_sociale_regime_general.CnavSalarieVieillessePlafonnee
+      avec {
+        -- date_appréciation: |2026-01-31|
+        -- assiette: pss * 2,0
+        -- plafond_sécurité_sociale: pss }).montant
+  assertion pss = 4 005 €
+  assertion montant = 276,35 €
+```

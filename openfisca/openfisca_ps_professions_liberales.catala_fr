@@ -1,0 +1,1205 @@
+> Module Openfisca_ps_professions_liberales
+
+## OpenFisca : Prélèvements sociaux : professions liberales
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/professions_liberales`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Taux de cotisations pour les professions libérales relevant du CIPAV | prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.cipav
+
+Champ d'application `AutoEntrepreneurCotisationsPrestationsCipav`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/cotisations_prestations/cipav.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-31.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2013-01-01 | 0,183 |
+| 2013-01-01 | 2014-01-01 | 0,213 |
+| 2014-01-01 | 2015-01-01 | 0,233 |
+| 2015-01-01 | 2017-04-01 | 0,229 |
+| 2017-04-01 | 2018-01-01 | 0,225 |
+| 2018-01-01 | 2021-06-14 | 0,22 |
+| 2021-06-14 | 2022-10-01 | 0,222 |
+| 2022-10-01 | 2024-07-01 | 0,212 |
+| 2024-07-01 |  | 0,232 |
+
+Références :
+
+- 2009-01-01 : [Décret 2008-1348 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951795)
+- 2009-01-01 : [Décret 2008-1349 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951825)
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012](https://www.legifrance.gouv.fr/eli/decret/2012/12/28/2012-1551/jo/texte)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4, 1°](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029921990&cidTexte=JORFTEXT000029920824)
+- 2017-04-01 : [Décret 2017-301 du 08/03/2017, art. 4, 1°](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000034161060/2017-03-11/)
+- 2017-04-01 : [Article D131-6-1, b) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034163589/2017-03-11)
+- 2018-01-01 : [Décret n° 2017-1894 du 30 décembre 2017 - art. 1](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000036456533/2018-01-01)
+- 2018-01-01 : [Article D131-5-1, b) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036466353/2018-01-01)
+- 2018-01-01 : [Décret n°2020-621 du 22 mai 2020 - art. 1](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000041911701/2020-05-25/)
+- 2018-01-01 : [Article D613-4, b) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000041918199/2020-05-25)
+- 2021-06-14 : [Décret n°2021-755 du 12 juin 2021 - art. 1](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000043650438/2021-06-14/)
+- 2021-06-14 : [Article D613-4, b) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2021-06-14)
+- 2022-10-01 : [Décret n° 2022-1529 du 7 décembre 2022](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000046710847)
+- 2024-07-01 : [Article D613-4 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2024-07-01/)
+- 2024-07-01 : [Décret n° 2024-484 du 30 mai 2024 - art. 1](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049622560/2024-06-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurCotisationsPrestationsCipav:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.cipav (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurCotisationsPrestationsCipav:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,183
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,213
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,233
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2017-04-01|
+  conséquence égal à 0,229
+  définition valeur sous condition date_appréciation >= |2017-04-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,225
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2021-06-14|
+  conséquence égal à 0,22
+  définition valeur sous condition date_appréciation >= |2021-06-14| et date_appréciation < |2022-10-01|
+  conséquence égal à 0,222
+  définition valeur sous condition date_appréciation >= |2022-10-01| et date_appréciation < |2024-07-01|
+  conséquence égal à 0,212
+  définition valeur sous condition date_appréciation >= |2024-07-01|
+  conséquence égal à 0,232
+```
+
+### Taux de cotisations pour les loueurs de meublé de tourisme classé, en micro-entreprise (régime micro-social) | prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.meuble_tour_class
+
+Champ d'application `AutoEntrepreneurCotisationsPrestationsMeubleTourClass`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/cotisations_prestations/meuble_tour_class.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-31.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2020-05-25 |  | 0,06 |
+
+Références :
+
+- 2020-05-25 : [Article D613-4 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2020-05-25/)
+- 2020-05-25 : [Décret n° 2020-621 du 22 mai 2020 - art. 1](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000049622560/2020-05-25/)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurCotisationsPrestationsMeubleTourClass:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.meuble_tour_class (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurCotisationsPrestationsMeubleTourClass:
+  définition valeur sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à 0,06
+```
+
+### Taux de cotisations pour les prestations sociales des auto-entrepreneurs pour les activités de prestations et de services BNC | prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.service
+
+Champ d'application `AutoEntrepreneurCotisationsPrestationsService`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/cotisations_prestations/service.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2013-01-01 | 0,213 |
+| 2013-01-01 | 2015-01-01 | 0,246 |
+| 2015-01-01 | 2016-01-01 | 0,229 |
+| 2016-01-01 | 2017-04-01 | 0,231 |
+| 2017-04-01 | 2018-01-01 | 0,227 |
+| 2018-01-01 | 2022-10-01 | 0,22 |
+| 2022-10-01 | 2024-07-01 | 0,211 |
+| 2024-07-01 | 2025-01-01 | 0,231 |
+| 2025-01-01 | 2026-01-01 | 0,246 |
+| 2026-01-01 |  | 0,256 |
+
+Références :
+
+- 2009-01-01 : [Décret 2008-1348 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951795)
+- 2009-01-01 : [Décret 2008-1349 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951825)
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012](https://www.legifrance.gouv.fr/eli/decret/2012/12/28/2012-1551/jo/texte)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4, 1°](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029921990&cidTexte=JORFTEXT000029920824)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4, 1°](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029921990&cidTexte=JORFTEXT000029920824)
+- 2017-04-01 : [Décret 2017-301 du 08/03/2017, art. 4, 1°](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000034161060/2017-03-11/)
+- 2017-04-01 : [Article D131-6-1, d) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034163589/2017-03-11)
+- 2018-01-01 : [Décret n° 2017-1894 du 30 décembre 2017 - art. 1](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000036456533/2018-01-01)
+- 2018-01-01 : [Article D131-5-1, d) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036466353/2018-01-01)
+- 2018-01-01 : [Décret n°2021-755 du 12 juin 2021 - art. 1](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000043650438/2021-06-14/)
+- 2018-01-01 : [Article D613-4, d) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2021-06-14)
+- 2022-10-01 : [Décret n° 2022-1529 du 7 décembre 2022](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000046710847)
+- 2024-07-01 : [Décret n° 2024-484 du 30 mai 2024 - art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049620959)
+- 2024-07-01 : [Article D613-4 du CSS](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2024-07-01/)
+- 2025-01-01 : [Décret n° 2024-484 du 30 mai 2024 - art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049620959)
+- 2025-01-01 : [Article D613-4 du CSS](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2025-01-01/)
+- 2026-01-01 : [Article D613-4 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052218738/2026-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurCotisationsPrestationsService:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.service (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurCotisationsPrestationsService:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,213
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,246
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,229
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-04-01|
+  conséquence égal à 0,231
+  définition valeur sous condition date_appréciation >= |2017-04-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,227
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2022-10-01|
+  conséquence égal à 0,22
+  définition valeur sous condition date_appréciation >= |2022-10-01| et date_appréciation < |2024-07-01|
+  conséquence égal à 0,211
+  définition valeur sous condition date_appréciation >= |2024-07-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 0,231
+  définition valeur sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 0,246
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 0,256
+```
+
+### Taux de cotisations pour les prestations sociales des auto-entrepreneurs pour les prestations de services commerciales et artisanales (BIC) | prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.service_bic
+
+Champ d'application `AutoEntrepreneurCotisationsPrestationsServiceBic`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/cotisations_prestations/service_bic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-31.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2022-10-01 |  | 0,212 |
+
+Références :
+
+- 2022-10-01 : [Article D613-4 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2020-05-25/)
+- 2022-10-01 : [Décret n° 2020-621 du 22 mai 2020 - art. 1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046714712/2022-12-10)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurCotisationsPrestationsServiceBic:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.service_bic (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurCotisationsPrestationsServiceBic:
+  définition valeur sous condition date_appréciation >= |2022-10-01|
+  conséquence égal à 0,212
+```
+
+### Taux de cotisations pour les prestations sociales des auto-entrepreneurs pour les activités BIC d'achat-vente, vente à consommer sur place, prestations d'hebergement (sauf location hebergement meublé) | prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.vente
+
+Champ d'application `AutoEntrepreneurCotisationsPrestationsVente`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/cotisations_prestations/vente.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-31.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2013-01-01 | 0,12 |
+| 2013-01-01 | 2014-01-01 | 0,14 |
+| 2014-01-01 | 2015-01-01 | 0,141 |
+| 2015-01-01 | 2016-01-01 | 0,133 |
+| 2016-01-01 | 2017-04-01 | 0,134 |
+| 2017-04-01 | 2018-01-01 | 0,131 |
+| 2018-01-01 | 2022-10-01 | 0,128 |
+| 2022-10-01 |  | 0,123 |
+
+Références :
+
+- 2009-01-01 : [Décret 2008-1348 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951795)
+- 2009-01-01 : [Décret 2008-1349 du 18/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019951825)
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012](https://www.legifrance.gouv.fr/eli/decret/2012/12/28/2012-1551/jo/texte)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4, 1°](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029921990&cidTexte=JORFTEXT000029920824)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4, 1°](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029921990&cidTexte=JORFTEXT000029920824)
+- 2017-04-01 : [Décret 2017-301 du 08/03/2017, art. 4, 1°](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000034161060/2017-03-11/)
+- 2017-04-01 : [Article D131-6-1, a) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000034163589/2017-03-11)
+- 2018-01-01 : [Décret n° 2017-1894 du 30 décembre 2017 - art. 1](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000036456533/2018-01-01)
+- 2018-01-01 : [Article D131-5-1, a) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036466353/2018-01-01)
+- 2018-01-01 : [Décret n°2021-755 du 12 juin 2021 - art. 1](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000043650438/2021-06-14/)
+- 2018-01-01 : [Article D613-4, a) du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043656794/2021-06-14)
+- 2022-10-01 : [Article D613-4 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046714712/2022-12-10/)
+- 2022-10-01 : [Décret n° 2022-1529 du 7 décembre 2022](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000046710847)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurCotisationsPrestationsVente:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.cotisations_prestations.vente (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurCotisationsPrestationsVente:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,12
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,14
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,141
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,133
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-04-01|
+  conséquence égal à 0,134
+  définition valeur sous condition date_appréciation >= |2017-04-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,131
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2022-10-01|
+  conséquence égal à 0,128
+  définition valeur sous condition date_appréciation >= |2022-10-01|
+  conséquence égal à 0,123
+```
+
+### Taux de la cotisation pour la formation professionnelle du régime des des auto-entrepreneurs pour la prestation de services (artisans) d'Alsace | prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.artisans_alsace_chiffre_affaires
+
+Champ d'application `AutoEntrepreneurFormationProfessionnelleArtisansAlsaceChiffreAffaires`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/formation_professionnelle/artisans_alsace_chiffre_affaires.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2017-01-01 | 0,00176 |
+| 2017-01-01 |  | 0,003 |
+
+Références :
+
+- 2011-01-01 : Loi 2010-1657 du 29/12/2010 de finances pour 2011, art. 137
+- 2011-01-01 : [Article 1609 quatervicies B du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023363626/2011-01-01)
+- 2017-01-01 : [LOI n° 2016-1917 du 29 décembre 2016 de finances pour 2017 - article 103](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000033760722/2017-01-01)
+- 2017-01-01 : [Article 1609 quatervicies B du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033814192/2017-01-01/)
+- 2017-01-01 : [LOI n°2021-1900 du 30 décembre 2021 - art. 121](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044794656/2022-01-01)
+- 2017-01-01 : [Article L6331-48 du code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981898/2022-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurFormationProfessionnelleArtisansAlsaceChiffreAffaires:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.artisans_alsace_chiffre_affaires (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurFormationProfessionnelleArtisansAlsaceChiffreAffaires:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,00176
+  définition valeur sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à 0,003
+```
+
+### Cotisation des auto-entrepreneurs (% du chiffre d'affaires) pour formation professionnelle (prestation de services et artisans, hors Alsace) | prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.artisans_hors_alsace_chiffre_affaires
+
+Champ d'application `AutoEntrepreneurFormationProfessionnelleArtisansHorsAlsaceChiffreAffaires`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/formation_professionnelle/artisans_hors_alsace_chiffre_affaires.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 |  | 0,003 |
+
+Références :
+
+- 2011-01-01 : Loi 2010-1657 du 29/12/2010 de finances pour 2011, art. 137
+- 2011-01-01 : [Article 1609 quatervicies B du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023363626/2011-01-01)
+- 2011-01-01 : [LOI n°2021-1900 du 30 décembre 2021 - art. 121](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000044794656/2022-01-01)
+- 2011-01-01 : [Article L6331-48 du code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981898/2022-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurFormationProfessionnelleArtisansHorsAlsaceChiffreAffaires:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.artisans_hors_alsace_chiffre_affaires (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurFormationProfessionnelleArtisansHorsAlsaceChiffreAffaires:
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,003
+```
+
+### Cotisation des auto-entrepreneurs (% du chiffre d'affaires) pour formation professionnelle (professions libérales) | prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.professions_liberales_chiffre_affaires
+
+Champ d'application `AutoEntrepreneurFormationProfessionnelleProfessionsLiberalesChiffreAffaires`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/formation_professionnelle/professions_liberales_chiffre_affaires.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 |  | 0,002 |
+
+Références :
+
+- 2011-01-01 : Loi 2010-1657 du 29/12/2010 de finances pour 2011, art. 137
+- 2011-01-01 : [Article L6331-48 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023382168/2011-01-01/)
+- 2011-01-01 : [LOI n°2021-1900 du 30 décembre 2021 - art. 121](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000044794656/2022-01-01/)
+- 2011-01-01 : [Article L6331-48 du code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981898/2022-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurFormationProfessionnelleProfessionsLiberalesChiffreAffaires:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.professions_liberales_chiffre_affaires (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurFormationProfessionnelleProfessionsLiberalesChiffreAffaires:
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,002
+```
+
+### Cotisation des auto-entrepreneurs (% du chiffre d'affaires) pour formation professionnelle (prestation de service, commerçants) | prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.servicecom_chiffre_affaires
+
+Champ d'application `AutoEntrepreneurFormationProfessionnelleServicecomChiffreAffaires`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/formation_professionnelle/servicecom_chiffre_affaires.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 |  | 0,002 |
+
+Références :
+
+- 2011-01-01 : Loi 2010-1657 du 29/12/2010 de finances pour 2011, art. 137
+- 2011-01-01 : [Article L6331-48 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023382168/2011-01-01/)
+- 2011-01-01 : [LOI n°2021-1900 du 30 décembre 2021 - art. 121](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000044794656/2022-01-01/)
+- 2011-01-01 : [Article L6331-48 du code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981898/2022-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurFormationProfessionnelleServicecomChiffreAffaires:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.servicecom_chiffre_affaires (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurFormationProfessionnelleServicecomChiffreAffaires:
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,002
+```
+
+### Cotisation des auto-entrepreneurs (% du chiffre d'affaires) pour formation professionnelle (Vente - commerçants- achat-vente, vente à consommer sur place, prestations d'hebergement) | prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.ventecom_chiffre_affaires
+
+Champ d'application `AutoEntrepreneurFormationProfessionnelleVentecomChiffreAffaires`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/auto_entrepreneur/formation_professionnelle/ventecom_chiffre_affaires.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-22.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 |  | 0,001 |
+
+Références :
+
+- 2011-01-01 : Loi 2010-1657 du 29/12/2010 de finances pour 2011, art. 137
+- 2011-01-01 : [Article L6331-48 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000023382168/2011-01-01/)
+- 2011-01-01 : [LOI n°2021-1900 du 30 décembre 2021 - art. 121](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000044794656/2022-01-01/)
+- 2011-01-01 : [Article L6331-48 du code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981898/2022-01-01)
+
+```catala-metadata
+déclaration champ d'application AutoEntrepreneurFormationProfessionnelleVentecomChiffreAffaires:
+  # prelevements_sociaux.professions_liberales.auto_entrepreneur.formation_professionnelle.ventecom_chiffre_affaires (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AutoEntrepreneurFormationProfessionnelleVentecomChiffreAffaires:
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,001
+```
+
+### Taux sous PSS de la participation des professions libérales à la formation professionnelle continue | prelevements_sociaux.professions_liberales.formation_pl.sous_pss
+
+Champ d'application `FormationPlSousPss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/formation_pl/sous_pss.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2012-08-18 | 0,0015 |
+| 2012-08-18 |  | 0,0025 |
+
+Références :
+
+- 1992-01-01 : [Loi 91-1405 du 31/12/1991, art. 32](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006657767&cidTexte=JORFTEXT000000721454)
+- 1992-01-01 : [Article L953-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006651549/1992-01-04)
+- 2012-08-18 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 38](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290023&cidTexte=JORFTEXT000026288927)
+- 2012-08-18 : [Article L6331-48 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026294815/2012-08-18/)
+
+```catala-metadata
+déclaration champ d'application FormationPlSousPss:
+  # prelevements_sociaux.professions_liberales.formation_pl.sous_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application FormationPlSousPss:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2012-08-18|
+  conséquence égal à 0,0015
+  définition valeur sous condition date_appréciation >= |2012-08-18|
+  conséquence égal à 0,0025
+```
+
+### Taux (au-delà de 1,1 PSS) de cotisation de sécurité sociale (SS) pour les assurés actifs, branche maladie, maternité, invalidité, décès (MMID) des professions libérales | prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.dela_11_pss
+
+Champ d'application `MmidPlAssuresActifsDela11Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/mmid_pl/assures_actifs/dela_11_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2018-01-01 |  | 0,065 |
+
+Références :
+
+- 2018-01-01 : [Décret 2017-1894 du 30/12/2017, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036456544&cidTexte=JORFTEXT000036342439)
+
+```catala-metadata
+déclaration champ d'application MmidPlAssuresActifsDela11Pss:
+  # prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.dela_11_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidPlAssuresActifsDela11Pss:
+  définition valeur sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à 0,065
+```
+
+### Taux sous 5 PSS de cotisation de sécurité sociale (SS) pour les assurés actifs, branche maladie, maternité, invalidité, décès (MMID) des professions libérales | prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.sous_5_pss
+
+Champ d'application `MmidPlAssuresActifsSous5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/mmid_pl/assures_actifs/sous_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2013-01-01 | 0,059 |
+
+Références :
+
+- 2001-01-01 : [Décret 2000-1285 du 26/12/2000 - art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006779708&cidTexte=JORFTEXT000000219610)
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012 - art. 2](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026881533&cidTexte=JORFTEXT000026864962)
+
+```catala-metadata
+déclaration champ d'application MmidPlAssuresActifsSous5Pss:
+  # prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.sous_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidPlAssuresActifsSous5Pss:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,059
+```
+
+### Taux sous PSS de cotisation de sécurité sociale (SS) pour les assurés actifs, branche maladie, maternité, invalidité, décès (MMID) des professions libérales | prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.sous_pss
+
+Champ d'application `MmidPlAssuresActifsSousPss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/mmid_pl/assures_actifs/sous_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2013-01-01 | 0,006 |
+
+Références :
+
+- 1998-01-01 : Décret 97-1252 du 29/121997 - art. 3
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012 - art. 2](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026881533&cidTexte=JORFTEXT000026864962)
+
+```catala-metadata
+déclaration champ d'application MmidPlAssuresActifsSousPss:
+  # prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.sous_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidPlAssuresActifsSousPss:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,006
+```
+
+### Taux (toute rémunération) de la cotisation de sécurité sociale (SS) pour les assurés actifs, branche maladie, maternité, invalidité, décès (MMID) des professions libérales | prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.toute_remuneration
+
+Champ d'application `MmidPlAssuresActifsTouteRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/mmid_pl/assures_actifs/toute_remuneration.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2013-01-01 | 0,0 |
+| 2013-01-01 | 2018-01-01 | 0,065 |
+
+Références :
+
+- 1974-10-01 : [Décret 74-810 du 28/09/1974](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000857732)
+- 1974-10-01 : [Loi 73-1193 du 27/12/1973](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000509757)
+- 2013-01-01 : [Décret 2012-1551 du 28/12/2012 - art. 2](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026881533&cidTexte=JORFTEXT000026864962)
+- 2018-01-01 : [Décret 2017-1894 du 30/12/2017, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036456544&cidTexte=JORFTEXT000036342439)
+
+```catala-metadata
+déclaration champ d'application MmidPlAssuresActifsTouteRemuneration:
+  # prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.toute_remuneration (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidPlAssuresActifsTouteRemuneration:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,0
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,065
+```
+
+### Taux contractuel de la cotisation sur commissions et rémunérations brutes dans la limite d'un plafond des agents généraux d'assurance pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_contractuel
+
+Champ d'application `RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxContractuel`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/agents_generaux_d_assurance/commissions_remunerations/taux_contractuel.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,063 |
+
+Références :
+
+- 1971-01-01 : Décret 71-878 du 22/10/1971
+
+```catala-metadata
+déclaration champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxContractuel:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_contractuel (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxContractuel:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,063
+```
+
+### Taux effectif de la cotisation sur commissions et rémunérations brutes dans la limite d'un plafond des agents généraux d'assurance pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_effectif
+
+Champ d'application `RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxEffectif`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/agents_generaux_d_assurance/commissions_remunerations/taux_effectif.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,081585 |
+| 2004-01-01 | 2019-01-01 | 0,09 |
+| 2019-01-01 |  | 0,0816 |
+
+Références :
+
+- 2002-01-01 : [Décret 2001-864 du 17/09/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000762798)
+- 2002-01-01 : [Décret 2002-1525 du 23/12/2002](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000599475)
+- 2004-01-01 : [Décret 2004-1095 du 15/10/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000445440)
+- 2004-01-01 : [Décret 2003-1273 du 26/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000431947)
+- 2019-01-01 : [Décret 2018-1033 du 26/11/2018](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037646684)
+
+```catala-metadata
+déclaration champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxEffectif:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_effectif (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxEffectif:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,081585
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,09
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,0816
+```
+
+### Taux de la cotisation invalidité-décès de la retraite complémentaire des agents généraux d'assurance | prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_inv_deces
+
+Champ d'application `RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxInvDeces`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/agents_generaux_d_assurance/commissions_remunerations/taux_inv_deces.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2012-01-01 | 0,01 |
+| 2012-01-01 |  | 0,007 |
+
+Références :
+
+- 2004-01-01 : [Décret 2004-1095 du 15/10/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000445440)
+- 2004-01-01 : [Décret 2003-1273 du 26/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000431947)
+- 2012-01-01 : [Décret 2011-1419 du 31/10/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024742187)
+- 2012-01-01 : [Décret 2012-478 du 12/04/2012](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000025687484)
+- 2012-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024851756)
+
+```catala-metadata
+déclaration champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxInvDeces:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.agents_generaux_d_assurance.commissions_remunerations.taux_inv_deces (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlAgentsGenerauxDAssuranceCommissionsRemunerationsTauxInvDeces:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,01
+  définition valeur sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à 0,007
+```
+
+### Taux (entre 0,85 et 5 PSS) de la cotisation pour la retraite complémentaire des chirurgiens-dentistes (et sages femmes depuis janvier 2009) | prelevements_sociaux.professions_liberales.ret_comp_pl.chir_dent_sage_femmes.entre_0_85_et_5_pss
+
+Champ d'application `RetCompPlChirDentSageFemmesEntre085Et5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/chir_dent_sage_femmes/entre_0_85_et_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,09 |
+| 2004-01-01 | 2009-01-01 | 0,095 |
+| 2009-01-01 | 2010-01-01 | 0,099 |
+| 2010-01-01 | 2011-01-01 | 0,0995 |
+| 2011-01-01 | 2012-01-01 | 0,1 |
+| 2012-01-01 | 2013-01-01 | 0,1005 |
+| 2013-01-01 | 2014-01-01 | 0,102 |
+| 2014-01-01 | 2015-01-01 | 0,103 |
+| 2015-01-01 | 2016-01-01 | 0,104 |
+| 2016-01-01 | 2017-01-01 | 0,105 |
+| 2017-01-01 | 2018-01-01 | 0,106 |
+| 2018-01-01 |  | 0,1065 |
+
+Références :
+
+- 2002-01-01 : [Décret 2001-864 du 17/09/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000762798)
+- 2002-01-01 : [Décret 2002-1525 du 23/12/2002](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000599475)
+- 2004-01-01 : [Décret 2004-1095 du 15/10/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000445440)
+- 2004-01-01 : [Décret 2003-1273 du 26/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000431947)
+- 2009-01-01 : [Décret 2009-1635 du 23/12/2009](https://www.legifrance.gouv.fr/eli/decret/2009/12/23/2009-1635/jo/texte)
+- 2010-01-01 : [Décret 2010-1253 du 21/10/2010](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000022941442)
+- 2010-01-01 : [Décret 2008-1044 du 10/10/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019599997)
+- 2011-01-01 : [Décret 2011-674 du 15/06/2011](https://www.legifrance.gouv.fr/eli/decret/2011/6/15/2011-674/jo/texte)
+- 2012-01-01 : [Décret 2011-1419 du 31/10/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024742187)
+- 2012-01-01 : [Décret 2012-478 du 12/04/2012](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000025687484)
+- 2012-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024851756)
+- 2013-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/eli/decret/2011/11/25/2011-1644/jo/texte)
+- 2014-01-01 : [Décret 2013-1081 du 29/11/2013](https://www.legifrance.gouv.fr/eli/decret/2013/11/29/2013-1081/jo/texte)
+- 2015-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1802/jo/texte)
+- 2016-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031733604)
+- 2016-01-01 : [Décret 2007-597 du 24/04/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000649843)
+- 2017-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/eli/decret/2017/5/3/2017-730/jo/texte)
+- 2018-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034579602)
+- 2018-01-01 : [Décret 2017-993 du 10/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034676865)
+
+```catala-metadata
+déclaration champ d'application RetCompPlChirDentSageFemmesEntre085Et5Pss:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.chir_dent_sage_femmes.entre_0_85_et_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlChirDentSageFemmesEntre085Et5Pss:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,09
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 0,095
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 0,099
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,0995
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,1
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,1005
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,102
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,103
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,104
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,105
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,106
+  définition valeur sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à 0,1065
+```
+
+### Régime supplémentaire (sous 5 PSS) pour les chirurgiens dentistes conventionnés de la cotisation des chirurgiens-dentistes (et sages femmes depuis janvier 2009) pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.chir_dent_sage_femmes.sous_5_pss
+
+Champ d'application `RetCompPlChirDentSageFemmesSous5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/chir_dent_sage_femmes/sous_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2008-01-01 | 2018-01-01 | 0,0075 |
+| 2018-01-01 | 2019-01-01 | 0,011 |
+| 2019-01-01 |  | 0,00725 |
+
+Références :
+
+- 1949-01-01 : Arrêté du 24/05/1949
+- 2008-01-01 : [Décret 2007-597 du 24/04/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000649843)
+- 2008-01-01 : [Décret 2007-458 du 25/03/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000824512)
+- 2018-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034579602)
+- 2018-01-01 : [Décret 2017-993 du 10/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034676865)
+- 2019-01-01 : [Décret 2018-1033 du 26/11/2018](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037646684)
+
+```catala-metadata
+déclaration champ d'application RetCompPlChirDentSageFemmesSous5Pss:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.chir_dent_sage_femmes.sous_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlChirDentSageFemmesSous5Pss:
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,0075
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,011
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,00725
+```
+
+### Cotisation de sécurité sociale (SS) retraite complémentaire des infirmiers, masseurs-kiné, orthophonistes et orthoptistes sur les commissions et rémunérations brutes | prelevements_sociaux.professions_liberales.ret_comp_pl.infirmiers_masseurs_kine_orthophon_orthopti.commissions_remunerations
+
+Champ d'application `RetCompPlInfirmiersMasseursKineOrthophonOrthoptiCommissionsRemunerations`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/infirmiers_masseurs_kine_orthophon_orthopti/commissions_remunerations.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,03 |
+
+Références :
+
+- 1996-01-01 : [Décret 96-654 du 16/07/1996](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000174034&categorieLien=id)
+
+```catala-metadata
+déclaration champ d'application RetCompPlInfirmiersMasseursKineOrthophonOrthoptiCommissionsRemunerations:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.infirmiers_masseurs_kine_orthophon_orthopti.commissions_remunerations (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlInfirmiersMasseursKineOrthophonOrthoptiCommissionsRemunerations:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,03
+```
+
+### Cotisation supplémentaire (sous 5 PSS) pour les auxiliaires médicaux conventionnés (ASV) de la cotisation de sécurité (SS) retraite complémentaire des infirmiers, masseurs-kiné, orthophonistes, orthoptistes | prelevements_sociaux.professions_liberales.ret_comp_pl.infirmiers_masseurs_kine_orthophon_orthopti.sous_5_pss
+
+Champ d'application `RetCompPlInfirmiersMasseursKineOrthophonOrthoptiSous5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/infirmiers_masseurs_kine_orthophon_orthopti/sous_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2010-01-01 | 2011-01-01 | 0,0025 |
+| 2011-01-01 |  | 0,004 |
+
+Références :
+
+- 2010-01-01 : [Décret 2010-1253 du 21/10/2010](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000022941442)
+- 2010-01-01 : [Décret 2008-1044 du 10/10/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019599997)
+- 2011-01-01 : [Décret 2011-674 du 15/06/2011](https://www.legifrance.gouv.fr/eli/decret/2011/6/15/2011-674/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetCompPlInfirmiersMasseursKineOrthophonOrthoptiSous5Pss:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.infirmiers_masseurs_kine_orthophon_orthopti.sous_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlInfirmiersMasseursKineOrthophonOrthoptiSous5Pss:
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,0025
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,004
+```
+
+### Taux de la cotisation (sous 3,5 PSS) de retraite complémentaire des médecins | prelevements_sociaux.professions_liberales.ret_comp_pl.medecins.sous_3_5_pss.retraite_complementaire
+
+Champ d'application `RetCompPlMedecinsSous35PssRetraiteComplementaire`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/medecins/sous_3_5_pss/retraite_complementaire.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2009-01-01 | 0,09 |
+| 2009-01-01 | 2013-01-01 | 0,092 |
+| 2013-01-01 | 2015-01-01 | 0,093 |
+| 2015-01-01 | 2016-01-01 | 0,095 |
+| 2016-01-01 | 2017-01-01 | 0,096 |
+| 2017-01-01 | 2018-01-01 | 0,097 |
+| 2018-01-01 |  | 0,098 |
+
+Références :
+
+- 2000-01-01 : [Décret 2000-1082 du 7/11/2000](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000767446&categorieLien=id)
+- 2009-01-01 : [Décret 2009-1635 du 23/12/2009](https://www.legifrance.gouv.fr/eli/decret/2009/12/23/2009-1635/jo/texte)
+- 2013-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/eli/decret/2011/11/25/2011-1644/jo/texte)
+- 2015-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1802/jo/texte)
+- 2016-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031733604)
+- 2016-01-01 : [Décret 2007-597 du 24/04/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000649843)
+- 2017-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/eli/decret/2017/5/3/2017-730/jo/texte)
+- 2018-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034579602)
+- 2018-01-01 : [Décret 2017-993 du 10/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034676865)
+
+```catala-metadata
+déclaration champ d'application RetCompPlMedecinsSous35PssRetraiteComplementaire:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.medecins.sous_3_5_pss.retraite_complementaire (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlMedecinsSous35PssRetraiteComplementaire:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2009-01-01|
+  conséquence égal à 0,09
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,092
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,093
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,095
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,096
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,097
+  définition valeur sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à 0,098
+```
+
+### Taux de la cotisation (sous 5 PSS) pour le régime supplémentaire obligatoire de retraite complémentaire des médecins conventionnés secteur 2 (ASV) | prelevements_sociaux.professions_liberales.ret_comp_pl.medecins.sous_5_pss.reg_supp_oblig_pour_conventionnes_asv
+
+Champ d'application `RetCompPlMedecinsSous5PssRegSuppObligPourConventionnesAsv`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/medecins/sous_5_pss/reg_supp_oblig_pour_conventionnes_asv.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-01-01 | 2013-01-01 | 0,0025 |
+| 2013-01-01 | 2014-01-01 | 0,009 |
+| 2014-01-01 | 2015-01-01 | 0,015 |
+| 2015-01-01 | 2016-01-01 | 0,021 |
+| 2016-01-01 | 2017-01-01 | 0,026 |
+| 2017-01-01 | 2018-01-01 | 0,028 |
+| 2018-01-01 | 2019-01-01 | 0,032 |
+| 2019-01-01 | 2020-01-01 | 0,036 |
+| 2020-01-01 |  | 0,038 |
+
+Références :
+
+- 1949-01-01 : Arrêté du 24/05/1949
+- 2012-01-01 : [Décret 2011-1419 du 31/10/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024742187)
+- 2012-01-01 : [Décret 2012-478 du 12/04/2012](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000025687484)
+- 2012-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000024851756)
+- 2013-01-01 : [Décret 2011-1644 du 25/11/2011](https://www.legifrance.gouv.fr/eli/decret/2011/11/25/2011-1644/jo/texte)
+- 2014-01-01 : [Décret 2013-1081 du 29/11/2013](https://www.legifrance.gouv.fr/eli/decret/2013/11/29/2013-1081/jo/texte)
+- 2015-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1802/jo/texte)
+- 2016-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031733604)
+- 2016-01-01 : [Décret 2007-597 du 24/04/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000649843)
+- 2017-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/eli/decret/2017/5/3/2017-730/jo/texte)
+- 2018-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034579602)
+- 2018-01-01 : [Décret 2017-993 du 10/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034676865)
+- 2019-01-01 : [Décret 2018-1033 du 26/11/2018](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037646684)
+
+```catala-metadata
+déclaration champ d'application RetCompPlMedecinsSous5PssRegSuppObligPourConventionnesAsv:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.medecins.sous_5_pss.reg_supp_oblig_pour_conventionnes_asv (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlMedecinsSous5PssRegSuppObligPourConventionnesAsv:
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,0025
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,009
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,021
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,026
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,028
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,032
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 0,036
+  définition valeur sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à 0,038
+```
+
+### Taux de la cotisation de sécurité sociale (SS) des notaires de Colmar-Metz pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.colmar_metz
+
+Champ d'application `RetCompPlNotairesMoyenne3DernieresAnneesColmarMetz`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/notaires/moyenne_3_dernieres_annees/colmar_metz.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2015-01-01 | 0,04 |
+| 2015-01-01 |  | 0,036 |
+
+Références :
+
+- 1963-01-01 : Décret 63-106 du 8/02/1963
+- 2015-01-01 : [Décret 2015-1802 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1802/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetCompPlNotairesMoyenne3DernieresAnneesColmarMetz:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.colmar_metz (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlNotairesMoyenne3DernieresAnneesColmarMetz:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,04
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,036
+```
+
+### Section A (allocation variable) - Moyenne des produits de base de l'office des 3 dernières années, limitée à 3*moyenne générale des produits des offices de France, pour la cotisation de sécurité sociale (SS) des notaires pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.section_a_allocation_variable
+
+Champ d'application `RetCompPlNotairesMoyenne3DernieresAnneesSectionAAllocationVariable`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/notaires/moyenne_3_dernieres_annees/section_a_allocation_variable.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2005-01-01 | 0,025 |
+
+Références :
+
+- 1962-01-01 : Décret 62-502 du 13/04/1962
+- 2005-01-01 : [Décret 2004-1142 du 20/10/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000257023)
+
+```catala-metadata
+déclaration champ d'application RetCompPlNotairesMoyenne3DernieresAnneesSectionAAllocationVariable:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.section_a_allocation_variable (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlNotairesMoyenne3DernieresAnneesSectionAAllocationVariable:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2005-01-01|
+  conséquence égal à 0,025
+```
+
+### Section U, puis C (allocation uniforme) - Moyenne des produits de base de l'office des 3 dernières années, limitée à 3*moyenne générale des produits des offices de France, pour la cotisation de sécurité sociale (SS) des notaires pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.section_u_allocation_uniforme
+
+Champ d'application `RetCompPlNotairesMoyenne3DernieresAnneesSectionUAllocationUniforme`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/notaires/moyenne_3_dernieres_annees/section_u_allocation_uniforme.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2005-01-01 | 0,02 |
+| 2005-01-01 | 2017-01-01 | 0,045 |
+| 2017-01-01 | 2018-01-01 | 0,0414 |
+| 2018-01-01 | 2019-01-01 | 0,041 |
+| 2019-01-01 |  | 0,04 |
+
+Références :
+
+- 1962-01-01 : Décret 62-502 du 13/04/1962
+- 2005-01-01 : [Décret 2004-1142 du 20/10/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000257023)
+- 2017-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/eli/decret/2017/5/3/2017-730/jo/texte)
+- 2018-01-01 : [Décret 2017-730 du 3/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034579602)
+- 2018-01-01 : [Décret 2017-993 du 10/05/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034676865)
+- 2019-01-01 : [Décret 2018-1033 du 26/11/2018](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037646684)
+
+```catala-metadata
+déclaration champ d'application RetCompPlNotairesMoyenne3DernieresAnneesSectionUAllocationUniforme:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.notaires.moyenne_3_dernieres_annees.section_u_allocation_uniforme (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlNotairesMoyenne3DernieresAnneesSectionUAllocationUniforme:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2005-01-01|
+  conséquence égal à 0,02
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,045
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,0414
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,041
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,04
+```
+
+### Régime supplémentaire pour les biologistes médicaux conventionnés uniquement (ASV) de la cotisation de sécurité sociale (SS) sous 5 PSS des pharmaciens pour la retraite complémentaire | prelevements_sociaux.professions_liberales.ret_comp_pl.pharmaciens.sous_5_pss
+
+Champ d'application `RetCompPlPharmaciensSous5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_comp_pl/pharmaciens/sous_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2008-01-01 |  | 0,003 |
+
+Références :
+
+- 2008-01-01 : [Décret 2007-597 du 24/04/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000649843)
+- 2008-01-01 : [Décret 2007-458 du 25/03/2007](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000824512)
+
+```catala-metadata
+déclaration champ d'application RetCompPlPharmaciensSous5Pss:
+  # prelevements_sociaux.professions_liberales.ret_comp_pl.pharmaciens.sous_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetCompPlPharmaciensSous5Pss:
+  définition valeur sous condition date_appréciation >= |2008-01-01|
+  conséquence égal à 0,003
+```
+
+### Taux entre 0,85 et 5 PSS de la cotisation de sécurité sociale (SS) branche vieillesse des professions libérales | prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.entre_0_85_et_5_pss
+
+Champ d'application `RetPlAssuranceVieillesseEntre085Et5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_pl/assurance_vieillesse/entre_0_85_et_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2013-01-01 | 0,016 |
+| 2013-01-01 | 2014-01-01 | 0,0181 |
+| 2014-01-01 | 2015-01-01 | 0,0187 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003 - art. 88](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758637&cidTexte=JORFTEXT000000781627)
+- 2004-01-01 : [Décret 2004-461 du 27/05/2004 - art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006230996&cidTexte=JORFTEXT000000437935)
+- 2013-01-01 : [Décret 2012-1323 du 28/11/2012](https://www.legifrance.gouv.fr/eli/decret/2012/11/28/2012-1323/jo/texte)
+- 2014-01-01 : [Décret 2012-1323 du 28/11/2012](https://www.legifrance.gouv.fr/eli/decret/2012/11/28/2012-1323/jo/texte)
+- 2015-01-01 : [Décret 2014-1413 du 27/11/2014](https://www.legifrance.gouv.fr/eli/decret/2014/11/27/2014-1413/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetPlAssuranceVieillesseEntre085Et5Pss:
+  # prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.entre_0_85_et_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetPlAssuranceVieillesseEntre085Et5Pss:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,0181
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,0187
+```
+
+### Taux entre 1 et 5 PSS de la cotisation de sécurité sociale (SS) branche vieillesse des professions libérales | prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.entre_1_et_5_pss
+
+Champ d'application `RetPlAssuranceVieillesseEntre1Et5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_pl/assurance_vieillesse/entre_1_et_5_pss.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-04-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 |  | 0,0187 |
+
+Références :
+
+- 2015-01-01 : [Article D642-3 du code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029825130/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1413 du 27/11/2014](https://www.legifrance.gouv.fr/eli/decret/2014/11/27/2014-1413/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetPlAssuranceVieillesseEntre1Et5Pss:
+  # prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.entre_1_et_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetPlAssuranceVieillesseEntre1Et5Pss:
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,0187
+```
+
+### Taux sous 0,85 PSS de la cotisation de sécurité sociale (SS) branche vieillesse des professions libérales | prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_0_85_pss
+
+Champ d'application `RetPlAssuranceVieillesseSous085Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_pl/assurance_vieillesse/sous_0_85_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2012-07-04 | 0,086 |
+| 2012-07-04 | 2013-01-01 | 0,0863 |
+| 2013-01-01 | 2014-01-01 | 0,0975 |
+| 2014-01-01 | 2015-01-01 | 0,101 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003 - art. 88](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758637&cidTexte=JORFTEXT000000781627)
+- 2004-01-01 : [Décret 2004-461 du 27/05/2004 - art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006230996&cidTexte=JORFTEXT000000437935)
+- 2012-07-04 : [Décret 2012-847 du 2/07/2012 - art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026116730&cidTexte=JORFTEXT000026106324)
+- 2013-01-01 : [Décret 2012-1323 du 28/11/2012](https://www.legifrance.gouv.fr/eli/decret/2012/11/28/2012-1323/jo/texte)
+- 2014-01-01 : [Décret 2012-1323 du 28/11/2012](https://www.legifrance.gouv.fr/eli/decret/2012/11/28/2012-1323/jo/texte)
+- 2015-01-01 : [Décret 2014-1413 du 27/11/2014](https://www.legifrance.gouv.fr/eli/decret/2014/11/27/2014-1413/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetPlAssuranceVieillesseSous085Pss:
+  # prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_0_85_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetPlAssuranceVieillesseSous085Pss:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2012-07-04|
+  conséquence égal à 0,086
+  définition valeur sous condition date_appréciation >= |2012-07-04| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,0863
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,0975
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,101
+```
+
+### Taux sous 1 PSS de la cotisation de sécurité sociale (SS) branche vieillesse des professions libérales | prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_1_pss
+
+Champ d'application `RetPlAssuranceVieillesseSous1Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_pl/assurance_vieillesse/sous_1_pss.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-04-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 |  | 0,0823 |
+
+Références :
+
+- 2015-01-01 : [Article D642-3 du code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029825130/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1413 du 27/11/2014](https://www.legifrance.gouv.fr/eli/decret/2014/11/27/2014-1413/jo/texte)
+
+```catala-metadata
+déclaration champ d'application RetPlAssuranceVieillesseSous1Pss:
+  # prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_1_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetPlAssuranceVieillesseSous1Pss:
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,0823
+```
+
+### Taux de la cotisation de sécurité sociale (SS) branche vieillesse des professions libérales | prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_5_pss
+
+Champ d'application `RetPlAssuranceVieillesseSous5Pss`, fichier `openfisca_france/parameters/prelevements_sociaux/professions_liberales/ret_pl/assurance_vieillesse/sous_5_pss.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,014 |
+
+Références :
+
+- 1993-01-01 : Loi 91-73 art. 21 du 18/01/1991
+- 1993-01-01 : Décret no 92-829 du 26/08/1992
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003 - art. 88](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758637&cidTexte=JORFTEXT000000781627)
+- 2004-01-01 : [Décret 2004-461 du 27/05/2004 - art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006230996&cidTexte=JORFTEXT000000437935)
+
+```catala-metadata
+déclaration champ d'application RetPlAssuranceVieillesseSous5Pss:
+  # prelevements_sociaux.professions_liberales.ret_pl.assurance_vieillesse.sous_5_pss (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetPlAssuranceVieillesseSous5Pss:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,014
+```
+
+### Paramètres non repris
+
+Sans valeur numérique à compter de 2002-03-31, ou barème d'un autre type :
+
+- prelevements_sociaux.professions_liberales.mmid_pl.assures_actifs.sous_4_pss
+- prelevements_sociaux.professions_liberales.mmid_pl.assures_retraites.pension_totale
+- prelevements_sociaux.professions_liberales.mmid_pl.assures_retraites.pensions_sous_4_pss
+- prelevements_sociaux.professions_liberales.mmid_pl.assures_retraites.pensions_sous_5_pss
+- prelevements_sociaux.professions_liberales.mmid_pl.assures_retraites.pensions_sous_pss

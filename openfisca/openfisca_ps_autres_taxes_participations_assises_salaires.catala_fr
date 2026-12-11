@@ -1,0 +1,2492 @@
+> Module Openfisca_ps_autres_taxes_participations_assises_salaires
+
+## OpenFisca : Prélèvements sociaux : autres taxes participations assises salaires
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/autres_taxes_participations_assises_salaires`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Contribution additionnelle au développement de l'apprentissage (toutes entreprises) | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_contribution_additionnelle
+
+Champ d'application `ApprentissageApprentissageContributionAdditionnelle`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/apprentissage_contribution_additionnelle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-05-16.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,0006 |
+| 2005-01-01 | 2006-01-01 | 0,0 | 0,0012 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0018 |
+
+Références :
+
+- 2004-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2005-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2006-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2014-01-01 : [Loi 2013-1279 du 29/12/2013 (LFR pour 2013), art. 60](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000028428572&cidTexte=JORFTEXT000028400921)
+- 2014-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+
+```catala-metadata
+déclaration champ d'application ApprentissageApprentissageContributionAdditionnelle:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_contribution_additionnelle : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ApprentissageApprentissageContributionAdditionnelle:
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0006
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0012
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0018
+```
+
+### Taxes d'apprentissage sur les salaires (toutes entreprises sauf régime Alsace-Moselle) | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_taxe
+
+Champ d'application `ApprentissageApprentissageTaxe`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/apprentissage_taxe.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0 € | 0,005 |
+| 2014-01-01 |  | 0 € | 0,0068 |
+
+Références :
+
+- 1997-01-01 : [Décret 97-222 du 13/03/1997, art. 2 I, II](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006667520&cidTexte=JORFTEXT000000381287)
+- 2004-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2005-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2006-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2007-01-01 : [Décret 2008-244 du 07/03/2008](https://www.legifrance.gouv.fr/eli/decret/2008/3/7/2008-244/jo/texte)
+- 2009-01-01 : [Loi 2009-1437 du 24/11/2009, art. 27](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021329825&cidTexte=JORFTEXT000021312490)
+- 2011-01-01 : [Loi 2011-900 du 29/07/2011 (LFR pour 2011), art. 23](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000024415833&cidTexte=JORFTEXT000024413775)
+- 2012-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2013-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2014-01-01 : [Article L6241-1-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981935)
+- 2014-01-01 : [Loi 2013-1279 du 29/12/2013 (LFR pour 2013), art. 60](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000028428572&cidTexte=JORFTEXT000028400921)
+- 2014-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2019-01-01 : [Article L6241-1-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981935)
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application ApprentissageApprentissageTaxe:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_taxe : barème à taux marginaux
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ApprentissageApprentissageTaxe:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 € sinon assiette - (0 €)) * 0,005
+  définition montant sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 € sinon assiette - (0 €)) * 0,0068
+```
+
+### Taxes d'apprentissage sur les salaires, pour les salariés du régime d'Alsace-Moselle | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_taxe_alsace_moselle
+
+Champ d'application `ApprentissageApprentissageTaxeAlsaceMoselle`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/apprentissage_taxe_alsace_moselle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2023-01-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2007-01-01 | 0,0 | 0,002 |
+| 2007-01-01 | 2014-01-01 | 0,0 | 0,0026 |
+| 2014-01-01 |  | 0,0 | 0,0044 |
+
+Références :
+
+- 1997-01-01 : [Décret 97-222 du 13/03/1997, art. 2 I, II](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006667520&cidTexte=JORFTEXT000000381287)
+- 2004-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2005-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2006-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2007-01-01 : [Décret 2008-244 du 07/03/2008](https://www.legifrance.gouv.fr/eli/decret/2008/3/7/2008-244/jo/texte)
+- 2009-01-01 : [Loi 2009-1437 du 24/11/2009, art. 27](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021329825&cidTexte=JORFTEXT000021312490)
+- 2011-01-01 : [Loi 2011-900 du 29/07/2011 (LFR pour 2011), art. 23](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000024415833&cidTexte=JORFTEXT000024413775)
+- 2012-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2013-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2014-01-01 : [Loi 2013-1279 du 29/12/2013 (LFR pour 2013), art. 60](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000028428572&cidTexte=JORFTEXT000028400921)
+- 2014-01-01 : [Article L6241-1-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981935)
+
+```catala-metadata
+déclaration champ d'application ApprentissageApprentissageTaxeAlsaceMoselle:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.apprentissage_taxe_alsace_moselle : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ApprentissageApprentissageTaxeAlsaceMoselle:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2007-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,002
+  définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0026
+  définition montant sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0044
+```
+
+### Taux pour les entreprises de moins de 2000 salariés et avec moins de 1% d'alternants | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.moins_de_2000_moins_de_1pc
+
+Champ d'application `ApprentissageCsaMoinsDe2000MoinsDe1pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/moins_de_2000_moins_de_1pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-05-16.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2012-01-01 | 0,002 |
+| 2012-01-01 | 2013-01-01 | 0,0025 |
+| 2013-01-01 | 2014-01-01 | 0,003 |
+| 2014-01-01 |  | 0,004 |
+
+Références :
+
+- 1997-01-01 : [Décret 97-222 du 13/03/1997, art. 2 I, II](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006667520&cidTexte=JORFTEXT000000381287)
+- 2004-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2005-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2006-01-01 : [Loi 2004-1484 du 30/12/2005 (LF pour 2005), art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322119&cidTexte=JORFTEXT000000789373)
+- 2007-01-01 : [Décret 2008-244 du 07/03/2008](https://www.legifrance.gouv.fr/eli/decret/2008/3/7/2008-244/jo/texte)
+- 2009-01-01 : [Loi 2009-1437 du 24/11/2009, art. 27](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021329825&cidTexte=JORFTEXT000021312490)
+- 2011-01-01 : [Loi 2011-900 du 29/07/2011 (LFR pour 2011), art. 23](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000024415833&cidTexte=JORFTEXT000024413775)
+- 2012-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2013-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2014-01-01 : [Loi 2013-1279 du 29/12/2013 (LFR pour 2013), art. 60](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000028428572&cidTexte=JORFTEXT000028400921)
+- 2014-01-01 : [Loi 2012-354 du 14/12/2012 (LFR pour 2012), art. 22](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025511700&cidTexte=JORFTEXT000025509584)
+- 2014-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaMoinsDe2000MoinsDe1pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.moins_de_2000_moins_de_1pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaMoinsDe2000MoinsDe1pc:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,002
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,0025
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,003
+  définition valeur sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à 0,004
+```
+
+### Multiplicateur CSA Alsace-Moselle | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.multiplicateur_alsace_moselle
+
+Champ d'application `ApprentissageCsaMultiplicateurAlsaceMoselle`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/multiplicateur_alsace_moselle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-01-01 |  | 0,52 |
+
+Références :
+
+- 2012-01-01 : [Article L6242-1, VI. du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2012-01-01 : [Article 230H, IV.§2. du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2012-01-01 : [LOI n° 2011-1977 du 28 décembre 2011 de finances pour 2012, art. 155](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000025044460)
+- 2012-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaMultiplicateurAlsaceMoselle:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.multiplicateur_alsace_moselle (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaMultiplicateurAlsaceMoselle:
+  définition valeur sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à 0,52
+```
+
+### Taux pour les entreprises de plus de 2000 salariés et avec moins de 1% d'alternants | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_2000_moins_de_1pc
+
+Champ d'application `ApprentissageCsaPlusDe2000MoinsDe1pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_2000_moins_de_1pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2012-01-01 | 0,003 |
+| 2012-01-01 | 2013-01-01 | 0,004 |
+| 2013-01-01 | 2014-01-01 | 0,005 |
+| 2014-01-01 |  | 0,006 |
+
+Références :
+
+- 2011-01-01 : [Article 230H - II-1º du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024430161/2011-07-31)
+- 2011-01-01 : [art.23, Loi n° 2011-900 du 29 juillet 2011 de finances rectificative pour 2011](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000024413922)
+- 2012-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2013-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2014-01-01 : [Article L6242-1, IV.1° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2014-01-01 : [Article 230H, II.1° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2014-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2014-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe2000MoinsDe1pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_2000_moins_de_1pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe2000MoinsDe1pc:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,003
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,004
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,005
+  définition valeur sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à 0,006
+```
+
+### Taux pour les entreprises comprenant plus de 250 et moins de 2000 salariés, et dont le pourcentage d'alternants est compris entre 1 et 2% | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_1_et_2pc
+
+Champ d'application `ApprentissageCsaPlusDe250Entre1Et2pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_250_entre_1_et_2pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2011-01-01 | 0,001 |
+| 2011-01-01 | 2012-01-01 | 0,001 |
+| 2012-01-01 | 2015-01-01 | 0,001 |
+| 2015-01-01 |  | 0,002 |
+
+Références :
+
+- 2009-01-01 : [Article 230 H - II du CGI](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000021342716/2009-11-26/)
+- 2009-01-01 : [art.27, LOI n° 2009-1437 du 24 novembre 2009 relative à l'orientation et à la formation professionnelle tout au long de la vie](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021312490)
+- 2011-01-01 : [Article 230H - II-2º du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024430161/2011-07-31)
+- 2011-01-01 : [art.23, Loi n° 2011-900 du 29 juillet 2011 de finances rectificative pour 2011](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000024413922)
+- 2012-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1, IV.2° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2015-01-01 : [Article 230H, II.2° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2015-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe250Entre1Et2pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_1_et_2pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe250Entre1Et2pc:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,002
+```
+
+### Taux pour les entreprises comprenant plus de 250 et moins de 2000 salariés, et dont le pourcentage d'alternants est compris entre 2 et 3% | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_2_et_3pc
+
+Champ d'application `ApprentissageCsaPlusDe250Entre2Et3pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_250_entre_2_et_3pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2011-01-01 | 0,001 |
+| 2011-01-01 | 2012-01-01 | 0,001 |
+| 2012-01-01 | 2015-01-01 | 0,001 |
+| 2015-01-01 |  | 0,001 |
+
+Références :
+
+- 2009-01-01 : [Article 230 H - II du CGI](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000021342716/2009-11-26/)
+- 2009-01-01 : [art.27, LOI n° 2009-1437 du 24 novembre 2009 relative à l'orientation et à la formation professionnelle tout au long de la vie](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021312490)
+- 2011-01-01 : [Article 230H - II-2º du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024430161/2011-07-31)
+- 2011-01-01 : [art.23, Loi n° 2011-900 du 29 juillet 2011 de finances rectificative pour 2011](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000024413922)
+- 2012-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1, IV.3° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2015-01-01 : [Article 230H, II.2° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2015-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe250Entre2Et3pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_2_et_3pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe250Entre2Et3pc:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,001
+```
+
+### Taux pour les entreprises comprenant plus de 250 et moins de 2000 salariés, et dont le pourcentage d'alternants est compris entre 3 et 4% | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_3_et_4pc
+
+Champ d'application `ApprentissageCsaPlusDe250Entre3Et4pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_250_entre_3_et_4pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2015-01-01 | 0,0005 |
+| 2015-01-01 |  | 0,0005 |
+
+Références :
+
+- 2011-01-01 : [Article 230H - II-3º du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000024430161/2011-07-31)
+- 2011-01-01 : [art.23, Loi n° 2011-900 du 29 juillet 2011 de finances rectificative pour 2011](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000024413922)
+- 2015-01-01 : [Article L6242-1, IV.4° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2015-01-01 : [Article 230H, II.3° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2015-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe250Entre3Et4pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_3_et_4pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe250Entre3Et4pc:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,0005
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,0005
+```
+
+### Taux pour les entreprises comprenant plus de 250 et moins de 2000 salariés, et dont le pourcentage d'alternants est compris entre 4 et 5% | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_4_et_5pc
+
+Champ d'application `ApprentissageCsaPlusDe250Entre4Et5pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_250_entre_4_et_5pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 |  | 0,0005 |
+
+Références :
+
+- 2015-01-01 : [Article L6242-1, IV.4° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2015-01-01 : [Article 230H, II.3° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2015-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2015-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe250Entre4Et5pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_entre_4_et_5pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe250Entre4Et5pc:
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,0005
+```
+
+### Taux pour les entreprises comprenant plus de 250 et moins de 2000 salariés, et dont le pourcentage d'alternants est inférieur à 1% | prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_moins_de_1pc
+
+Champ d'application `ApprentissageCsaPlusDe250MoinsDe1pc`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/apprentissage/csa/plus_de_250_moins_de_1pc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2011-01-01 | 0,001 |
+| 2011-01-01 | 2012-01-01 | 0,002 |
+| 2012-01-01 | 2013-01-01 | 0,0025 |
+| 2013-01-01 | 2014-01-01 | 0,003 |
+| 2014-01-01 |  | 0,004 |
+
+Références :
+
+- 2009-01-01 : [Article 230 H - II du CGI](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000021342716/2009-11-26/)
+- 2009-01-01 : [art.27, LOI n° 2009-1437 du 24 novembre 2009 relative à l'orientation et à la formation professionnelle tout au long de la vie](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000021312490)
+- 2011-01-01 : [art.23, Loi n° 2011-900 du 29 juillet 2011 de finances rectificative pour 2011](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000024413922)
+- 2012-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2013-01-01 : [art.22, LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2014-01-01 : [Article L6242-1, IV.1° du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000043701827/2022-01-01)
+- 2014-01-01 : [Article 230H, II.1° du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000025516217/2012-03-16/)
+- 2014-01-01 : [LOI n° 2012-354 du 14 mars 2012 de finances rectificative pour 2012, art.22](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000025509790)
+- 2014-01-01 : [Article L6242-1 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701803/2024-05-16/)
+
+```catala-metadata
+déclaration champ d'application ApprentissageCsaPlusDe250MoinsDe1pc:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.csa.plus_de_250_moins_de_1pc (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ApprentissageCsaPlusDe250MoinsDe1pc:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,002
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,0025
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,003
+  définition valeur sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à 0,004
+```
+
+### Part minimum de la contribution employeur dans la complémentaire santé obligatoire | prelevements_sociaux.autres_taxes_participations_assises_salaires.complementaire_sante.part_employeur
+
+Champ d'application `ComplementaireSantePartEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/complementaire_sante/part_employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-04-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2016-01-01 |  | 0,5 |
+
+Références :
+
+- 2016-01-01 : [Article 1, II, LOI n° 2013-504 du 14 juin 2013 relative à la sécurisation de l'emploi](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000027546718)
+
+```catala-metadata
+déclaration champ d'application ComplementaireSantePartEmployeur:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.complementaire_sante.part_employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ComplementaireSantePartEmployeur:
+  définition valeur sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à 0,5
+```
+
+### Participation des employeurs à l'effort de construction (PEEC) pour les entreprises de 10 à 19 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.10_19_salaries
+
+Champ d'application `Construction1019Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/construction/10_19_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2005-01-01 | 0,0 | 0,0045 |
+
+Références :
+
+- 1992-01-01 : [Décret 90-64 du 15/01/1990](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000342807&categorieLien=id)
+- 2005-01-01 : [Ordonnance 2005-895 du 02/08/2005](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000632642&categorieLien=id)
+
+```catala-metadata
+déclaration champ d'application Construction1019Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.10_19_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application Construction1019Salaries:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0045
+```
+
+### Participation des employeurs à l'effort de construction (PEEC) pour les entreprises de plus de 20 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.plus_20_salaries
+
+Champ d'application `ConstructionPlus20Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/construction/plus_20_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2020-01-01 | 0,0 | 0,0045 |
+
+Références :
+
+- 1992-01-01 : [Décret 90-64 du 15/01/1990](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000342807&categorieLien=id)
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019, art. 11](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038496156)
+
+```catala-metadata
+déclaration champ d'application ConstructionPlus20Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.plus_20_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ConstructionPlus20Salaries:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0045
+```
+
+### Participation des employeurs à l'effort de construction (PEEC) pour les entreprises de plus de 50 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.plus_50_salaries
+
+Champ d'application `ConstructionPlus50Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/construction/plus_50_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2020-01-01 |  | 0,0 | 0,0045 |
+
+Références :
+
+- 2020-01-01 : [Article L313-1 du Code de la construction et de l'habitation (régime général)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038610274)
+- 2020-01-01 : [Article L716-2 du Code rural et de la pêche maritime (régime agricole)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038610282)
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019, article 11, VIII. et IX.1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038496156)
+
+```catala-metadata
+déclaration champ d'application ConstructionPlus50Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.plus_50_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ConstructionPlus50Salaries:
+  définition montant sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0045
+```
+
+### Seuil en nombre de salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.seuil
+
+Champ d'application `ConstructionSeuil`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/construction/seuil.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2005-01-01 | 10,0 |
+| 2005-01-01 | 2020-01-01 | 20,0 |
+| 2020-01-01 |  | 50,0 |
+
+Références :
+
+- 1953-09-01 : Décret 53-701 du 09/08/1953
+- 2005-01-01 : [Ordonnance 2005-895 du 02/08/2005](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000632642&categorieLien=id)
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019, art. 11](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038496156)
+
+```catala-metadata
+déclaration champ d'application ConstructionSeuil:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.construction.seuil (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ConstructionSeuil:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2005-01-01|
+  conséquence égal à 10,0
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 20,0
+  définition valeur sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à 50,0
+```
+
+### Taux de la contribution à la formation professionnelle pour les employeurs de moins de 11 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.contrib_formation_pro.moins_11_salaries
+
+Champ d'application `ContributionUniqueFormationContribFormationProMoins11Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/contribution_unique_formation/contrib_formation_pro/moins_11_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,0055 |
+
+Références :
+
+- 2019-01-01 : [Article L6331-1 du Code du travail](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000043701773/2022-01-01/)
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application ContributionUniqueFormationContribFormationProMoins11Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.contrib_formation_pro.moins_11_salaries (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContributionUniqueFormationContribFormationProMoins11Salaries:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,0055
+```
+
+### Contribution à la formation professionnelle pour les employeurs de 11 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.contrib_formation_pro.onze_et_plus_salaries
+
+Champ d'application `ContributionUniqueFormationContribFormationProOnzeEtPlusSalaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/contribution_unique_formation/contrib_formation_pro/onze_et_plus_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,01 |
+
+Références :
+
+- 2019-01-01 : [Article L6331-3 du Code du Travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000043701759)
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application ContributionUniqueFormationContribFormationProOnzeEtPlusSalaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.contrib_formation_pro.onze_et_plus_salaries (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContributionUniqueFormationContribFormationProOnzeEtPlusSalaries:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,01
+```
+
+### Taxe d'apprentissage (en Alsace-Moselle) de la contribution unique à la formation professionnelle et à l'alternance (CUFPA) | prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.taxe_apprentissage.alsace_moselle
+
+Champ d'application `ContributionUniqueFormationTaxeApprentissageAlsaceMoselle`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/contribution_unique_formation/taxe_apprentissage/alsace_moselle.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,0044 |
+
+Références :
+
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application ContributionUniqueFormationTaxeApprentissageAlsaceMoselle:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.taxe_apprentissage.alsace_moselle (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContributionUniqueFormationTaxeApprentissageAlsaceMoselle:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,0044
+```
+
+### Taxe d'apprentissage (hors Alsace-Moselle) de la contribution unique à la formation professionnelle et à l'alternance (CUFPA) | prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.taxe_apprentissage.general
+
+Champ d'application `ContributionUniqueFormationTaxeApprentissageGeneral`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/contribution_unique_formation/taxe_apprentissage/general.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,0068 |
+
+Références :
+
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application ContributionUniqueFormationTaxeApprentissageGeneral:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.contribution_unique_formation.taxe_apprentissage.general (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContributionUniqueFormationTaxeApprentissageGeneral:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,0068
+```
+
+### Contribution patronale au financement des organisations syndicales | prelevements_sociaux.autres_taxes_participations_assises_salaires.fin_syndic.financement_organisations_syndicales
+
+Champ d'application `FinSyndicFinancementOrganisationsSyndicales`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fin_syndic/financement_organisations_syndicales.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2015-01-01 |  | 0,0 | 0,00016 |
+
+Références :
+
+- 2015-01-01 : [Décret 2014-1718 du 30/12/2014](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000030005593)
+- 2015-01-01 : [Article D2135-34 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030190792/)
+
+```catala-metadata
+déclaration champ d'application FinSyndicFinancementOrganisationsSyndicales:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fin_syndic.financement_organisations_syndicales : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FinSyndicFinancementOrganisationsSyndicales:
+  définition montant sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,00016
+```
+
+### Contribution pour le Fonds national d'aide au logement (FNAL), entreprises de moins de 20 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_moins_de_20_salaries
+
+Champ d'application `FnalContributionMoinsDe20Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/contribution_moins_de_20_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2015-01-01 | 2020-01-01 | 0,0 | 0,001 |
+| 2015-01-01 | 2020-01-01 | 1,0 | 0,0 |
+
+Références :
+
+- 2015-01-01 : [LOI n° 2014-1655 du 29 décembre 2014 de finances rectificative pour 2014, art. 29](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000030009397/2014-12-30#LEGIARTI000030009397)
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019 (dite "loi PACTE"), art.11](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038496102/#JORFARTI000038496156)
+
+```catala-metadata
+déclaration champ d'application FnalContributionMoinsDe20Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_moins_de_20_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalContributionMoinsDe20Salaries:
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,001
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Contribution pour le fonds national d'aide au logement (FNAL), entreprises de moins de 50 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_moins_de_50_salaries
+
+Champ d'application `FnalContributionMoinsDe50Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/contribution_moins_de_50_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2020-01-01 |  | 0,0 | 0,001 |
+| 2020-01-01 |  | 1,0 | 0,0 |
+
+Références :
+
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019 (dite "loi PACTE"), art.11](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038496102/#JORFARTI000038496156)
+- 2020-01-01 : [Article L813-5 du Code de la Construction et de l'Habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912/2020-01-01)
+
+```catala-metadata
+déclaration champ d'application FnalContributionMoinsDe50Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_moins_de_50_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalContributionMoinsDe50Salaries:
+  définition montant sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,001
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Contribution pour le Fonds national d'aide au logement (FNAL), entreprises de 10 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_10_salaries
+
+Champ d'application `FnalContributionPlusDe10Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/contribution_plus_de_10_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2007-01-01 | 0,0 | 0,004 |
+
+Références :
+
+- 1991-07-01 : [Loi 91-716 du 26/07/1991, art. 26](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006840531&cidTexte=JORFTEXT000000355163)
+- 2007-01-01 : [LOI n° 2006-1666 du 21 décembre 2006 de finances pour 2007](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000615000)
+
+```catala-metadata
+déclaration champ d'application FnalContributionPlusDe10Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_10_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalContributionPlusDe10Salaries:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2007-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
+```
+
+### Contribution pour le Fonds national d'aide au logement (FNAL), entreprises de 20 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_20_salaries
+
+Champ d'application `FnalContributionPlusDe20Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/contribution_plus_de_20_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2007-01-01 | 2011-01-01 | 0,0 | 0,004 |
+| 2007-01-01 | 2011-01-01 | 1,0 | 0,004 |
+| 2011-01-01 | 2015-01-01 | 0,0 | 0,004 |
+| 2011-01-01 | 2015-01-01 | 1,0 | 0,005 |
+| 2015-01-01 | 2020-01-01 | 0,0 | 0,005 |
+| 2015-01-01 | 2020-01-01 | 1,0 | 0,005 |
+
+Références :
+
+- 2007-01-01 : [LOI n° 2006-1666 du 21 décembre 2006 de finances pour 2007](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000615000)
+- 2011-01-01 : [LOI n° 2010-1657 du 29 décembre 2010 de finances pour 2011, art. 209](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000023315990#LEGIARTI000023347401)
+- 2015-01-01 : [LOI n° 2014-1655 du 29 décembre 2014 de finances rectificative pour 2014, art. 29](https://www.legifrance.gouv.fr/loda/id/LEGIARTI000030009397/2014-12-30#LEGIARTI000030009397)
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019 (dite "loi PACTE"), art.11](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038496102/#JORFARTI000038496156)
+
+```catala-metadata
+déclaration champ d'application FnalContributionPlusDe20Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_20_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalContributionPlusDe20Salaries:
+  définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,004
+  définition montant sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,005
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,005
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,005
+```
+
+### Contribution pour le fonds national d'aide au logement (FNAL), entreprises de 50 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_50_salaries
+
+Champ d'application `FnalContributionPlusDe50Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/contribution_plus_de_50_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2020-01-01 |  | 0,0 | 0,005 |
+
+Références :
+
+- 2020-01-01 : [Loi 2019-486 du 22/05/2019 (dite "loi PACTE"), art.11](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038496102/#JORFARTI000038496156)
+- 2020-01-01 : [Article L813-5 du Code de la Construction et de l'Habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912/2020-01-01)
+
+```catala-metadata
+déclaration champ d'application FnalContributionPlusDe50Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.contribution_plus_de_50_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalContributionPlusDe50Salaries:
+  définition montant sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,005
+```
+
+### Cotisation employeur pour le Fonds national d'aide au logement (FNAL) | prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.cotisation
+
+Champ d'application `FnalCotisation`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/fnal/cotisation.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2015-01-01 | 0,0 | 0,001 |
+| 2002-03-31 | 2015-01-01 | 1,0 | 0,0 |
+
+Références :
+
+- 1986-01-01 : [Loi 86-1317 du 30/12/1986, art. 82-II et III. (LF pour 1986)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000317305&categorieLien=id)
+- 2015-01-01 : [Loi 2014-1655 du 29/12/2014, art. 29 (LFR pour 2014)](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000030009397&cidTexte=JORFTEXT000029990432)
+
+```catala-metadata
+déclaration champ d'application FnalCotisation:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.fnal.cotisation : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FnalCotisation:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,001
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Congés individuels de formation (plus de 10 salariés) - Participation des employeurs à la formation professionnelle continue (PEFPC) | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.conges_formation
+
+Champ d'application `Formation10SalariesPlusCongesFormation`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/10_salaries_plus/conges_formation.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2015-01-01 | 0,002 |
+
+Références :
+
+- 1993-01-01 : [Loi 93-121 du 27/01/1993 , art. 92](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757797&cidTexte=JORFTEXT000000711603)
+- 1993-01-01 : Loi 92-675 du 17/07/1992, art. 2
+- 2015-01-01 : [Décret 2014-1240 du 24/10/2014, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029628107&cidTexte=JORFTEXT000029627087)
+
+```catala-metadata
+déclaration champ d'application Formation10SalariesPlusCongesFormation:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.conges_formation (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application Formation10SalariesPlusCongesFormation:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,002
+```
+
+### Contrats et périodes de professionnalisation et droits individuels à la formation (DIF) | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.contrats_periodes_professionnalisation_dif
+
+Champ d'application `Formation10SalariesPlusContratsPeriodesProfessionnalisationDif`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/10_salaries_plus/contrats_periodes_professionnalisation_dif.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2005-01-01 | 2015-01-01 | 0,005 |
+
+Références :
+
+- 2005-01-01 : Ordonnance 2005-895 du 02/08/2005, art. 3.II, et Loi 2004-391 du 04/05/2004, art. 18
+- 2015-01-01 : [Décret 2014-1240 du 24/10/2014, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029628107&cidTexte=JORFTEXT000029627087)
+
+```catala-metadata
+déclaration champ d'application Formation10SalariesPlusContratsPeriodesProfessionnalisationDif:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.contrats_periodes_professionnalisation_dif (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application Formation10SalariesPlusContratsPeriodesProfessionnalisationDif:
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,005
+```
+
+### Cotisation formation alternée (plus de 10 salariés) - Participation des employeurs à la formation professionnelle continue (PEFPC) | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.cotisation_formation_alternee
+
+Champ d'application `Formation10SalariesPlusCotisationFormationAlternee`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/10_salaries_plus/cotisation_formation_alternee.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2008-05-01 | 0,004 |
+
+Références :
+
+- 1993-01-01 : [Loi 93-121 du 27/01/1993 , art. 92](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757797&cidTexte=JORFTEXT000000711603)
+- 1993-01-01 : Loi 92-675 du 17/07/1992, art. 2
+
+```catala-metadata
+déclaration champ d'application Formation10SalariesPlusCotisationFormationAlternee:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.10_salaries_plus.cotisation_formation_alternee (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application Formation10SalariesPlusCotisationFormationAlternee:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2008-05-01|
+  conséquence égal à 0,004
+```
+
+### Participation des employeurs à la formation professionnelle continue (PEFPC), 11 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_11_salaries_et_plus
+
+Champ d'application `FormationEmployeurToutSalaireFormprof11SalariesEtPlus`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/employeur_tout_salaire/formprof_11_salaries_et_plus.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2016-01-01 | 2019-01-01 | 0,0 | 0,01 |
+
+Références :
+
+- 2016-01-01 : [Loi 2015-1785 du 29/12/2015, art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031734417&cidTexte=JORFTEXT000031732865)
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application FormationEmployeurToutSalaireFormprof11SalariesEtPlus:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_11_salaries_et_plus : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FormationEmployeurToutSalaireFormprof11SalariesEtPlus:
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,01
+```
+
+### Participation des employeurs à la formation professionnelle continue (PEFPC), 20 salariés et plus | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_20_salaries_et_plus
+
+Champ d'application `FormationEmployeurToutSalaireFormprof20SalariesEtPlus`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/employeur_tout_salaire/formprof_20_salaries_et_plus.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,015 |
+| 2004-01-01 | 2015-01-01 | 0,0 | 0,016 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,01 |
+
+Références :
+
+- 1993-01-01 : [Loi 93-121 du 27/01/1993 , art. 92](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757797&cidTexte=JORFTEXT000000711603)
+- 1993-01-01 : Loi 92-675 du 17/07/1992, art. 2
+- 2015-01-01 : [Décret 2014-1240 du 24/10/2014, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029628107&cidTexte=JORFTEXT000029627087)
+- 2016-01-01 : [Loi 2015-1785 du 29/12/2015, art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031734417&cidTexte=JORFTEXT000031732865)
+
+```catala-metadata
+déclaration champ d'application FormationEmployeurToutSalaireFormprof20SalariesEtPlus:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_20_salaries_et_plus : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FormationEmployeurToutSalaireFormprof20SalariesEtPlus:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,015
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,016
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,01
+```
+
+### Participation des employeurs à la formation professionnelle continue (PEFPC), de 10 à 19 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_entre_10_et_19_salaries
+
+Champ d'application `FormationEmployeurToutSalaireFormprofEntre10Et19Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/employeur_tout_salaire/formprof_entre_10_et_19_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,015 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,016 |
+| 2005-01-01 | 2015-01-01 | 0,0 | 0,0105 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,01 |
+
+Références :
+
+- 1993-01-01 : [Loi 93-121 du 27/01/1993 , art. 92](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757797&cidTexte=JORFTEXT000000711603)
+- 1993-01-01 : Loi 92-675 du 17/07/1992, art. 2
+- 2005-01-01 : Ordonnance 2005-895 du 02/08/2005, art. 3.II, et Loi 2004-391 du 04/05/2004, art. 18
+- 2015-01-01 : [Décret 2014-1240 du 24/10/2014, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029628107&cidTexte=JORFTEXT000029627087)
+- 2016-01-01 : [Loi 2015-1785 du 29/12/2015, art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031734417&cidTexte=JORFTEXT000031732865)
+
+```catala-metadata
+déclaration champ d'application FormationEmployeurToutSalaireFormprofEntre10Et19Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_entre_10_et_19_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FormationEmployeurToutSalaireFormprofEntre10Et19Salaries:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,015
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,016
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0105
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,01
+```
+
+### Participation des employeurs à la formation professionnelle continue (PEFPC), moins de 10 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_moins_de_10_salaries
+
+Champ d'application `FormationEmployeurToutSalaireFormprofMoinsDe10Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/employeur_tout_salaire/formprof_moins_de_10_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,0015 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,004 |
+| 2005-01-01 | 2016-01-01 | 0,0 | 0,0055 |
+
+Références :
+
+- 1992-01-01 : [Loi 91-1405 du 31/12/1991](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000721454)
+- 2005-01-01 : Ordonnance 2005-895 du 02/08/2005, art. 3.II, et Loi 2004-391 du 04/05/2004, art. 18
+- 2016-01-01 : [Loi 2015-1785 du 29/12/2015, art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031734417&cidTexte=JORFTEXT000031732865)
+
+```catala-metadata
+déclaration champ d'application FormationEmployeurToutSalaireFormprofMoinsDe10Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_moins_de_10_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FormationEmployeurToutSalaireFormprofMoinsDe10Salaries:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0015
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0055
+```
+
+### Participation des employeurs à la formation professionnelle continue (PEFPC), moins de 11 salariés | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_moins_de_11_salaries
+
+Champ d'application `FormationEmployeurToutSalaireFormprofMoinsDe11Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/employeur_tout_salaire/formprof_moins_de_11_salaries.yaml`.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2016-01-01 | 2019-01-01 | 0,0 | 0,0055 |
+
+Références :
+
+- 2016-01-01 : [Loi 2015-1785 du 29/12/2015, art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031734417&cidTexte=JORFTEXT000031732865)
+- 2019-01-01 : [Loi 2018-771 du 5/09/2018, art. 37](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037368540&cidTexte=JORFTEXT000037367660)
+
+```catala-metadata
+déclaration champ d'application FormationEmployeurToutSalaireFormprofMoinsDe11Salaries:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.employeur_tout_salaire.formprof_moins_de_11_salaries : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FormationEmployeurToutSalaireFormprofMoinsDe11Salaries:
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0055
+```
+
+### Contribution sur contrats d'insertion en alternance (Moins de 10 salariés) - Participation des employeurs à la formation professionnelle continue (PEFPC) | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.moins_10_salaries.contribution_contrats_insertion_en_alternance
+
+Champ d'application `FormationMoins10SalariesContributionContratsInsertionEnAlternance`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/moins_10_salaries/contribution_contrats_insertion_en_alternance.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,001 |
+| 2004-01-01 | 2008-05-01 | 0,0 |
+
+Références :
+
+- 1993-01-01 : [Loi 93-121 du 27/01/1993 , art. 92](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757797&cidTexte=JORFTEXT000000711603)
+- 1993-01-01 : Loi 92-675 du 17/07/1992, art. 2
+
+```catala-metadata
+déclaration champ d'application FormationMoins10SalariesContributionContratsInsertionEnAlternance:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.moins_10_salaries.contribution_contrats_insertion_en_alternance (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application FormationMoins10SalariesContributionContratsInsertionEnAlternance:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,001
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2008-05-01|
+  conséquence égal à 0,0
+```
+
+### Taux pour les salariés en contrat à durée déterminée (CDD) des taxes pour les congés individuels de formation | prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.toute_entreprise.cdd
+
+Champ d'application `FormationTouteEntrepriseCdd`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/formation/toute_entreprise/cdd.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,01 |
+
+Références :
+
+- 1990-07-14 : [Article L6331-3 du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044981918/2022-01-01/)
+- 1990-07-14 : [Loi 90-613 du 12/07/1990, art. 25](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006657521&cidTexte=JORFTEXT000000350807)
+
+```catala-metadata
+déclaration champ d'application FormationTouteEntrepriseCdd:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.formation.toute_entreprise.cdd (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application FormationTouteEntrepriseCdd:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,01
+```
+
+### Taux minimum de cotisation employeur pour la prevoyance des cadres | prelevements_sociaux.autres_taxes_participations_assises_salaires.prevoyance.prevoyance_obligatoire
+
+Champ d'application `PrevoyancePrevoyanceObligatoire`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/prevoyance/prevoyance_obligatoire.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2019-01-01 | 0,015 |
+| 2019-01-01 |  | 0,015 |
+
+Références :
+
+- 1947-03-14 : [Convention collective nationale de retraite et de prévoyance des cadres du 14 mars 1947](https://www.agirc-arrco.fr/wp-content/uploads/2021/11/CCN_14mars1947-1.pdf)
+- 2019-01-01 : [Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036732007/)
+
+```catala-metadata
+déclaration champ d'application PrevoyancePrevoyanceObligatoire:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.prevoyance.prevoyance_obligatoire (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application PrevoyancePrevoyanceObligatoire:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,015
+```
+
+### Abattement spécial, notamment pour les associations à but non lucratif | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.abattement_special
+
+Champ d'application `TaxsalAbattementSpecial`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/abattement_special.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-07-15.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2007-01-01 | 5 185 € |
+| 2007-01-01 | 2008-01-01 | 5 651 € |
+| 2008-01-01 | 2009-01-01 | 5 724 € |
+| 2009-01-01 | 2010-01-01 | 5 890 € |
+| 2010-01-01 | 2011-01-01 | 5 913 € |
+| 2011-01-01 | 2014-01-01 | 6 002 € |
+| 2014-01-01 | 2015-01-01 | 20 161 € |
+| 2015-01-01 | 2016-01-01 | 20 262 € |
+| 2016-01-01 | 2017-01-01 | 20 283 € |
+| 2017-01-01 | 2018-01-01 | 20 304 € |
+| 2018-01-01 | 2019-01-01 | 20 507 € |
+| 2019-01-01 | 2020-01-01 | 20 835 € |
+| 2020-01-01 | 2021-01-01 | 21 044 € |
+| 2021-01-01 | 2022-01-01 | 21 086 € |
+| 2022-01-01 | 2023-01-01 | 21 381 € |
+| 2023-01-01 | 2024-01-01 | 22 535 € |
+| 2024-01-01 | 2025-01-01 | 23 616 € |
+| 2025-01-01 | 2026-01-01 | 24 041 € |
+| 2026-01-01 |  | 24 256 € |
+
+Références :
+
+- 2018-01-01 : [Décret 2018-500 du 20/06/2018](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000037090902)
+- 2019-01-01 : [Décret 2019-559 du 06/06/2019, art.1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000038559371)
+- 2020-01-01 : [Décret 2020-897, art 1 du 22/07/2020](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000042143210)
+- 2021-01-01 : [Décret 2021-744, art 1 du 09/06/2021](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043641803)
+- 2022-01-01 : [Décret 2022-782 du 4/05/2022, art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000045757192)
+- 2023-01-01 : [Décret n° 2023-422 du 31/05/2023, art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047618675)
+- 2024-01-01 : [Décret n° 2024-496 du 30/05/2024, art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049629765)
+- 2024-01-01 : [Article 1679-A du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042160214)
+- 2025-01-01 : [Décret n° 2025-547 du 17/06/2025, art. 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051754167)
+- 2025-01-01 : [Article 1679-A du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051764500/2025-06-19)
+- 2026-01-01 : [Décret n° 2026-562 du 29/06/2026, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054341109)
+- 2026-01-01 : [Article 1679-A du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051764500/2026-07-15)
+
+```catala-metadata
+déclaration champ d'application TaxsalAbattementSpecial:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.abattement_special (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application TaxsalAbattementSpecial:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2007-01-01|
+  conséquence égal à 5 185 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 5 651 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 5 724 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 5 890 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 5 913 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 6 002 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 20 161 €
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 20 262 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 20 283 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 20 304 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 20 507 €
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 20 835 €
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 21 044 €
+  définition valeur sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à 21 086 €
+  définition valeur sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à 21 381 €
+  définition valeur sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 22 535 €
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 23 616 €
+  définition valeur sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 24 041 €
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 24 256 €
+```
+
+### La taxe sur les salaires est allégée entre la franchise et ce montant | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.decote_montant
+
+Champ d'application `TaxsalDecoteMontant`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/decote_montant.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 2 040 € |
+
+Références :
+
+- 2001-01-01 : [Article 1679 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950015/)
+
+```catala-metadata
+déclaration champ d'application TaxsalDecoteMontant:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.decote_montant (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application TaxsalDecoteMontant:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 2 040 €
+```
+
+### La décote se fait à ce taux | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.decote_taux
+
+Champ d'application `TaxsalDecoteTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/decote_taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,75 |
+
+Références :
+
+- 2001-01-01 : [Article 1679 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950015/)
+
+```catala-metadata
+déclaration champ d'application TaxsalDecoteTaux:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.decote_taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TaxsalDecoteTaux:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,75
+```
+
+### La taxe sur les salaires n'est pas exigible en-dessous de ce montant | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.franchise
+
+Champ d'application `TaxsalFranchise`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/franchise.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 1 200 € |
+
+Références :
+
+- 2001-01-01 : [Article 1679 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026950015/)
+
+```catala-metadata
+déclaration champ d'application TaxsalFranchise:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.franchise (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application TaxsalFranchise:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 1 200 €
+```
+
+### Taxes sur les salaires : Guyane | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.guy
+
+Champ d'application `TaxsalGuy`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/guy.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0255 |
+
+Références :
+
+- 1968-11-01 : [Loi 68-878 du 09/10/1968](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000878368)
+- 1968-11-01 : [Article 231 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051764961/)
+
+```catala-metadata
+déclaration champ d'application TaxsalGuy:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.guy (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TaxsalGuy:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0255
+```
+
+### Taxes sur les salaires : France métropolitaine | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.metro
+
+Champ d'application `TaxsalMetro`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/metro.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0425 |
+
+Références :
+
+- 1968-11-01 : [Loi 68-878 du 09/10/1968](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000878368)
+- 1968-11-01 : [Article 231 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051764961/)
+
+```catala-metadata
+déclaration champ d'application TaxsalMetro:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.metro (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TaxsalMetro:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0425
+```
+
+### Taxes sur les salaires : Guadeloupe, Martinique, Réunion | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.mgr
+
+Champ d'application `TaxsalMgr`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/mgr.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-17.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0295 |
+
+Références :
+
+- 1968-11-01 : [Loi 68-878 du 09/10/1968](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000000878368)
+- 1968-11-01 : [Article 231 du Code général des impôts](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051764961/)
+
+```catala-metadata
+déclaration champ d'application TaxsalMgr:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.mgr (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TaxsalMgr:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0295
+```
+
+### Taxes sur les salaires : taux majorés (France métropolitaine seulement) | prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.taux_maj
+
+Champ d'application `TaxsalTauxMaj`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/taxsal/taux_maj.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-07-15.
+
+| Du | Au | Seuil | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0 € | 0,0 |
+| 2002-03-31 | 2003-01-01 | 6 563 € | 0,0425 |
+| 2002-03-31 | 2003-01-01 | 13 113 € | 0,0935 |
+| 2003-01-01 | 2004-01-01 | 0 € | 0,0 |
+| 2003-01-01 | 2004-01-01 | 6 675 € | 0,0425 |
+| 2003-01-01 | 2004-01-01 | 13 337 € | 0,0935 |
+| 2004-01-01 | 2005-01-01 | 0 € | 0,0 |
+| 2004-01-01 | 2005-01-01 | 6 789 € | 0,0425 |
+| 2004-01-01 | 2005-01-01 | 13 563 € | 0,0935 |
+| 2005-01-01 | 2006-01-01 | 0 € | 0,0 |
+| 2005-01-01 | 2006-01-01 | 6 904 € | 0,0425 |
+| 2005-01-01 | 2006-01-01 | 13 793 € | 0,0935 |
+| 2006-01-01 | 2007-01-01 | 0 € | 0,0 |
+| 2006-01-01 | 2007-01-01 | 7 029 € | 0,0425 |
+| 2006-01-01 | 2007-01-01 | 14 042 € | 0,0935 |
+| 2007-01-01 | 2008-01-01 | 0 € | 0,0 |
+| 2007-01-01 | 2008-01-01 | 7 156 € | 0,0425 |
+| 2007-01-01 | 2008-01-01 | 14 295 € | 0,0935 |
+| 2008-01-01 | 2009-01-01 | 0 € | 0,0 |
+| 2008-01-01 | 2009-01-01 | 7 250 € | 0,0425 |
+| 2008-01-01 | 2009-01-01 | 14 481 € | 0,0935 |
+| 2009-01-01 | 2010-01-01 | 0 € | 0,0 |
+| 2009-01-01 | 2010-01-01 | 7 461 € | 0,0425 |
+| 2009-01-01 | 2010-01-01 | 14 902 € | 0,0935 |
+| 2010-01-01 | 2011-01-01 | 0 € | 0,0 |
+| 2010-01-01 | 2011-01-01 | 7 491 € | 0,0425 |
+| 2010-01-01 | 2011-01-01 | 14 960 € | 0,0935 |
+| 2011-01-01 | 2013-01-01 | 0 € | 0,0 |
+| 2011-01-01 | 2013-01-01 | 7 604 € | 0,0425 |
+| 2011-01-01 | 2013-01-01 | 15 185 € | 0,0935 |
+| 2013-01-01 | 2014-01-01 | 0 € | 0,0 |
+| 2013-01-01 | 2014-01-01 | 7 604 € | 0,0425 |
+| 2013-01-01 | 2014-01-01 | 15 185 € | 0,0935 |
+| 2013-01-01 | 2014-01-01 | 150 000 € | 0,1575 |
+| 2014-01-01 | 2015-01-01 | 0 € | 0,0 |
+| 2014-01-01 | 2015-01-01 | 7 666 € | 0,0425 |
+| 2014-01-01 | 2015-01-01 | 15 308 € | 0,0935 |
+| 2014-01-01 | 2015-01-01 | 151 208 € | 0,1575 |
+| 2015-01-01 | 2016-01-01 | 0 € | 0,0 |
+| 2015-01-01 | 2016-01-01 | 7 705 € | 0,0425 |
+| 2015-01-01 | 2016-01-01 | 15 385 € | 0,0935 |
+| 2015-01-01 | 2016-01-01 | 151 965 € | 0,1575 |
+| 2016-01-01 | 2017-01-01 | 0 € | 0,0 |
+| 2016-01-01 | 2017-01-01 | 7 713 € | 0,0425 |
+| 2016-01-01 | 2017-01-01 | 15 401 € | 0,0935 |
+| 2016-01-01 | 2017-01-01 | 152 122 € | 0,1575 |
+| 2017-01-01 | 2018-01-01 | 0 € | 0,0 |
+| 2017-01-01 | 2018-01-01 | 7 721 € | 0,0425 |
+| 2017-01-01 | 2018-01-01 | 15 417 € | 0,0935 |
+| 2017-01-01 | 2018-01-01 | 152 279 € | 0,1575 |
+| 2018-01-01 | 2019-01-01 | 0 € | 0,0 |
+| 2018-01-01 | 2019-01-01 | 7 799 € | 0,0425 |
+| 2018-01-01 | 2019-01-01 | 15 572 € | 0,0935 |
+| 2019-01-01 | 2020-01-01 | 0 € | 0,0 |
+| 2019-01-01 | 2020-01-01 | 7 924 € | 0,0425 |
+| 2019-01-01 | 2020-01-01 | 15 822 € | 0,0935 |
+| 2020-01-01 | 2021-01-01 | 0 € | 0,0 |
+| 2020-01-01 | 2021-01-01 | 8 004 € | 0,0425 |
+| 2020-01-01 | 2021-01-01 | 15 981 € | 0,0935 |
+| 2021-01-01 | 2022-01-01 | 0 € | 0,0 |
+| 2021-01-01 | 2022-01-01 | 8 020 € | 0,0425 |
+| 2021-01-01 | 2022-01-01 | 16 013 € | 0,0935 |
+| 2022-01-01 | 2023-01-01 | 0 € | 0,0 |
+| 2022-01-01 | 2023-01-01 | 8 133 € | 0,0425 |
+| 2022-01-01 | 2023-01-01 | 16 237 € | 0,0935 |
+| 2023-01-01 | 2024-01-01 | 0 € | 0,0 |
+| 2023-01-01 | 2024-01-01 | 8 573 € | 0,0425 |
+| 2023-01-01 | 2024-01-01 | 17 114 € | 0,0935 |
+| 2024-01-01 | 2025-01-01 | 0 € | 0,0 |
+| 2024-01-01 | 2025-01-01 | 8 985 € | 0,0425 |
+| 2024-01-01 | 2025-01-01 | 17 936 € | 0,0935 |
+| 2025-01-01 | 2026-01-01 | 0 € | 0,0 |
+| 2025-01-01 | 2026-01-01 | 9 147 € | 0,0425 |
+| 2025-01-01 | 2026-01-01 | 18 259 € | 0,0935 |
+| 2026-01-01 |  | 0 € | 0,0 |
+| 2026-01-01 |  | 9 229 € | 0,0425 |
+| 2026-01-01 |  | 18 423 € | 0,0935 |
+
+Références :
+
+- 2002-01-01 : BOI n°37 du 21/02/2002, 5 L-2-02
+- 2003-01-01 : BOI n°30du 14/02/2003, 5 L-2-03
+- 2004-01-01 : BOI n°36 du 24/02/2004, 5 L-2-04
+- 2005-01-01 : BOI n°18 du 27/01/2005, 5 L-1-05
+- 2006-01-01 : BOI n°6 du 16/01/2006, 5 L-2-06
+- 2007-01-01 : BOI n°4 du 11/01/2007, 5 L-1-07
+- 2008-01-01 : BOI n°132 du 28/12/2007, 5 L-3-07
+- 2009-01-01 : BOI n°5 du 16/01/2009, 5 L-1-09
+- 2010-01-01 : BOI n°99 du 18/12/2009, 5 L-3-09
+- 2011-01-01 : BOI n°105 du 14/12/2010, 5 L-1-10
+- 2013-01-01 : [Décret 2013-265 du 28/03/2013](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000027247140)
+- 2013-01-01 : [Loi 2012-1404 du 17/12/2012 (LFSS pour 2013)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000026785322)
+- 2014-01-01 : BOI-TPS-TS-30 du 25/03/2014 (§160)
+- 2015-01-01 : Décret 2015-606 du 9/06/2015, modifiant Art. 231 du CGI en conséquence de la Loi 2014-1654 du 29/12/2014 (LF pour 2015), art. 2-II
+- 2016-01-01 : BOI-TPS-TS-30 du 02/03/2016
+- 2017-01-01 : BOI-TPS-TS-30 du 01/03/2017
+- 2018-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 90](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377552&cidTexte=JORFTEXT000036339197)
+- 2018-01-01 : [Décret 2018-500 du 20/06/2018](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037090889)
+- 2019-01-01 : [Décret 2019-559 du 06/06/2019, art.1](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000038559363&categorieLien=id)
+- 2019-01-01 : BOI-TPS-TS-30 du 30/01/2019
+- 2020-01-01 : [BOI-TPS-TS-40 du 24/06/2020](https://bofip.impots.gouv.fr/bofip/6683-PGP.html/identifiant%3DBOI-TPS-TS-40-20200624)
+- 2020-01-01 : [Décret 2020-897, art 1 du 22/07/2020](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000042143210)
+- 2021-01-01 : [Décret 2021-744, art 1 du 09/06/2021](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000043641803)
+- 2022-01-01 : [Décret 2022-782 du 4/05/2022, art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000045757192)
+- 2023-01-01 : [Décret n° 2023-422 du 31/05/2023, art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000047618675)
+- 2024-01-01 : [Décret n° 2024-496 du 30/05/2024, art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000049629765)
+- 2024-01-01 : [Article 231 du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047622885)
+- 2025-01-01 : [Décret n° 2025-547 du 17/06/2025, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000051754167)
+- 2025-01-01 : [Article 231 du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047622885)
+- 2026-01-01 : [Décret n° 2026-562 du 29/06/2026, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054341109)
+- 2026-01-01 : [Article 231 du CGI](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047622885)
+
+```catala-metadata
+déclaration champ d'application TaxsalTauxMaj:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.taxsal.taux_maj : barème à taux marginaux
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application TaxsalTauxMaj:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 6 563 € alors 6 563 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 6 563 € alors 0 €
+       sinon si assiette >= 13 113 € alors 13 113 € - (6 563 €)
+       sinon assiette - (6 563 €)) * 0,0425
+    + (si assiette <= 13 113 € alors 0 € sinon assiette - (13 113 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 6 675 € alors 6 675 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 6 675 € alors 0 €
+       sinon si assiette >= 13 337 € alors 13 337 € - (6 675 €)
+       sinon assiette - (6 675 €)) * 0,0425
+    + (si assiette <= 13 337 € alors 0 € sinon assiette - (13 337 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 6 789 € alors 6 789 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 6 789 € alors 0 €
+       sinon si assiette >= 13 563 € alors 13 563 € - (6 789 €)
+       sinon assiette - (6 789 €)) * 0,0425
+    + (si assiette <= 13 563 € alors 0 € sinon assiette - (13 563 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 6 904 € alors 6 904 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 6 904 € alors 0 €
+       sinon si assiette >= 13 793 € alors 13 793 € - (6 904 €)
+       sinon assiette - (6 904 €)) * 0,0425
+    + (si assiette <= 13 793 € alors 0 € sinon assiette - (13 793 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 029 € alors 7 029 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 029 € alors 0 €
+       sinon si assiette >= 14 042 € alors 14 042 € - (7 029 €)
+       sinon assiette - (7 029 €)) * 0,0425
+    + (si assiette <= 14 042 € alors 0 € sinon assiette - (14 042 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 156 € alors 7 156 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 156 € alors 0 €
+       sinon si assiette >= 14 295 € alors 14 295 € - (7 156 €)
+       sinon assiette - (7 156 €)) * 0,0425
+    + (si assiette <= 14 295 € alors 0 € sinon assiette - (14 295 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 250 € alors 7 250 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 250 € alors 0 €
+       sinon si assiette >= 14 481 € alors 14 481 € - (7 250 €)
+       sinon assiette - (7 250 €)) * 0,0425
+    + (si assiette <= 14 481 € alors 0 € sinon assiette - (14 481 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 461 € alors 7 461 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 461 € alors 0 €
+       sinon si assiette >= 14 902 € alors 14 902 € - (7 461 €)
+       sinon assiette - (7 461 €)) * 0,0425
+    + (si assiette <= 14 902 € alors 0 € sinon assiette - (14 902 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 491 € alors 7 491 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 491 € alors 0 €
+       sinon si assiette >= 14 960 € alors 14 960 € - (7 491 €)
+       sinon assiette - (7 491 €)) * 0,0425
+    + (si assiette <= 14 960 € alors 0 € sinon assiette - (14 960 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 604 € alors 7 604 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 604 € alors 0 €
+       sinon si assiette >= 15 185 € alors 15 185 € - (7 604 €)
+       sinon assiette - (7 604 €)) * 0,0425
+    + (si assiette <= 15 185 € alors 0 € sinon assiette - (15 185 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 604 € alors 7 604 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 604 € alors 0 €
+       sinon si assiette >= 15 185 € alors 15 185 € - (7 604 €)
+       sinon assiette - (7 604 €)) * 0,0425
+    + (si assiette <= 15 185 € alors 0 €
+       sinon si assiette >= 150 000 € alors 150 000 € - (15 185 €)
+       sinon assiette - (15 185 €)) * 0,0935
+    + (si assiette <= 150 000 € alors 0 € sinon assiette - (150 000 €)) * 0,1575
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 666 € alors 7 666 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 666 € alors 0 €
+       sinon si assiette >= 15 308 € alors 15 308 € - (7 666 €)
+       sinon assiette - (7 666 €)) * 0,0425
+    + (si assiette <= 15 308 € alors 0 €
+       sinon si assiette >= 151 208 € alors 151 208 € - (15 308 €)
+       sinon assiette - (15 308 €)) * 0,0935
+    + (si assiette <= 151 208 € alors 0 € sinon assiette - (151 208 €)) * 0,1575
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 705 € alors 7 705 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 705 € alors 0 €
+       sinon si assiette >= 15 385 € alors 15 385 € - (7 705 €)
+       sinon assiette - (7 705 €)) * 0,0425
+    + (si assiette <= 15 385 € alors 0 €
+       sinon si assiette >= 151 965 € alors 151 965 € - (15 385 €)
+       sinon assiette - (15 385 €)) * 0,0935
+    + (si assiette <= 151 965 € alors 0 € sinon assiette - (151 965 €)) * 0,1575
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 713 € alors 7 713 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 713 € alors 0 €
+       sinon si assiette >= 15 401 € alors 15 401 € - (7 713 €)
+       sinon assiette - (7 713 €)) * 0,0425
+    + (si assiette <= 15 401 € alors 0 €
+       sinon si assiette >= 152 122 € alors 152 122 € - (15 401 €)
+       sinon assiette - (15 401 €)) * 0,0935
+    + (si assiette <= 152 122 € alors 0 € sinon assiette - (152 122 €)) * 0,1575
+  définition montant sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 721 € alors 7 721 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 721 € alors 0 €
+       sinon si assiette >= 15 417 € alors 15 417 € - (7 721 €)
+       sinon assiette - (7 721 €)) * 0,0425
+    + (si assiette <= 15 417 € alors 0 €
+       sinon si assiette >= 152 279 € alors 152 279 € - (15 417 €)
+       sinon assiette - (15 417 €)) * 0,0935
+    + (si assiette <= 152 279 € alors 0 € sinon assiette - (152 279 €)) * 0,1575
+  définition montant sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 799 € alors 7 799 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 799 € alors 0 €
+       sinon si assiette >= 15 572 € alors 15 572 € - (7 799 €)
+       sinon assiette - (7 799 €)) * 0,0425
+    + (si assiette <= 15 572 € alors 0 € sinon assiette - (15 572 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 7 924 € alors 7 924 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 7 924 € alors 0 €
+       sinon si assiette >= 15 822 € alors 15 822 € - (7 924 €)
+       sinon assiette - (7 924 €)) * 0,0425
+    + (si assiette <= 15 822 € alors 0 € sinon assiette - (15 822 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 8 004 € alors 8 004 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 8 004 € alors 0 €
+       sinon si assiette >= 15 981 € alors 15 981 € - (8 004 €)
+       sinon assiette - (8 004 €)) * 0,0425
+    + (si assiette <= 15 981 € alors 0 € sinon assiette - (15 981 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 8 020 € alors 8 020 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 8 020 € alors 0 €
+       sinon si assiette >= 16 013 € alors 16 013 € - (8 020 €)
+       sinon assiette - (8 020 €)) * 0,0425
+    + (si assiette <= 16 013 € alors 0 € sinon assiette - (16 013 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 8 133 € alors 8 133 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 8 133 € alors 0 €
+       sinon si assiette >= 16 237 € alors 16 237 € - (8 133 €)
+       sinon assiette - (8 133 €)) * 0,0425
+    + (si assiette <= 16 237 € alors 0 € sinon assiette - (16 237 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 8 573 € alors 8 573 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 8 573 € alors 0 €
+       sinon si assiette >= 17 114 € alors 17 114 € - (8 573 €)
+       sinon assiette - (8 573 €)) * 0,0425
+    + (si assiette <= 17 114 € alors 0 € sinon assiette - (17 114 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 8 985 € alors 8 985 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 8 985 € alors 0 €
+       sinon si assiette >= 17 936 € alors 17 936 € - (8 985 €)
+       sinon assiette - (8 985 €)) * 0,0425
+    + (si assiette <= 17 936 € alors 0 € sinon assiette - (17 936 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 9 147 € alors 9 147 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 9 147 € alors 0 €
+       sinon si assiette >= 18 259 € alors 18 259 € - (9 147 €)
+       sinon assiette - (9 147 €)) * 0,0425
+    + (si assiette <= 18 259 € alors 0 € sinon assiette - (18 259 €)) * 0,0935
+  définition montant sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 €
+       sinon si assiette >= 9 229 € alors 9 229 € - (0 €)
+       sinon assiette - (0 €)) * 0,0
+    + (si assiette <= 9 229 € alors 0 €
+       sinon si assiette >= 18 423 € alors 18 423 € - (9 229 €)
+       sinon assiette - (9 229 €)) * 0,0425
+    + (si assiette <= 18 423 € alors 0 € sinon assiette - (18 423 €)) * 0,0935
+```
+
+### Plafond du montant (en % du chiffre d'affaire de l'entreprises) de la taxe exceptionnelle de solidarité sur les hautes rémunérations (TEHR) versées par les entreprises | prelevements_sociaux.autres_taxes_participations_assises_salaires.tehr.plafond_en_chiffre_affaire_entreprises
+
+Champ d'application `TehrPlafondEnChiffreAffaireEntreprises`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/tehr/plafond_en_chiffre_affaire_entreprises.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2013-01-01 | 2015-01-01 | 0,05 |
+
+Références :
+
+- 2013-01-01 : [Art. 15 de la loi 2013-1278](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028402680/)
+- 2015-01-01 : [Loi 2013-1278 du 29/12/2013 (LF pour 2014), art. 15](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028402680/)
+
+```catala-metadata
+déclaration champ d'application TehrPlafondEnChiffreAffaireEntreprises:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.tehr.plafond_en_chiffre_affaire_entreprises (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TehrPlafondEnChiffreAffaireEntreprises:
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,05
+```
+
+### Barème de la Taxe exceptionnelle de solidarité sur les hautes rémunérations (TEHR) versées par les entreprises | prelevements_sociaux.autres_taxes_participations_assises_salaires.tehr.tehr
+
+Champ d'application `TehrTehr`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/tehr/tehr.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-27.
+
+| Du | Au | Seuil | Taux |
+|---|---|---|---|
+| 2013-01-01 | 2015-01-01 | 1 000 000 € | 0,5 |
+
+Références :
+
+- 2013-01-01 : [Art. 15 de la loi 2013-1278](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028402680/)
+- 2015-01-01 : [Loi 2013-1278 du 29/12/2013 (LF pour 2014), art. 15](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000028402680/)
+
+```catala-metadata
+déclaration champ d'application TehrTehr:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.tehr.tehr : barème à taux marginaux
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application TehrTehr:
+  définition montant sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= 1 000 000 € alors 0 € sinon assiette - (1 000 000 €)) * 0,5
+```
+
+### Effectif de l'entreprise à partir duquel le versement transport est dû | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.seuil_effectif
+
+Champ d'application `VersementTransportSeuilEffectif`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/seuil_effectif.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2016-01-01 | 10,0 |
+| 2016-01-01 |  | 11,0 |
+
+Références :
+
+- 2016-01-01 : [Article L2333-64 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031843605/2016-01-01)
+
+```catala-metadata
+déclaration champ d'application VersementTransportSeuilEffectif:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.seuil_effectif
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportSeuilEffectif:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2016-01-01|
+  conséquence égal à 10,0
+  définition valeur sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à 11,0
+```
+
+### Taux maximal sur tout salaires (hors Ile-de-France) du versement transport (VT) | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.taux_maximal.tout_salaire
+
+Champ d'application `VersementTransportTauxMaximalToutSalaire`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/taux_maximal/tout_salaire.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,0163 |
+| 2003-01-01 |  | 0,0175 |
+
+Références :
+
+- 1993-04-01 : [Loi 92-1376 du 30/12/1992, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006318658&cidTexte=JORFTEXT000000178406)
+- 2003-01-01 : [Lettre circulaire URSSAF 2002-218](https://www.urssaf.fr/portail/files/live/sites/urssaf/files/Lettres_circulaires/2002/ref_lc2002-218.pdf)
+
+```catala-metadata
+déclaration champ d'application VersementTransportTauxMaximalToutSalaire:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.taux_maximal.tout_salaire (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportTauxMaximalToutSalaire:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,0163
+  définition valeur sous condition date_appréciation >= |2003-01-01|
+  conséquence égal à 0,0175
+```
+
+### Versement transport (VT) pour la zone de Bourg-en-Bresse | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.bourg_en_bresse
+
+Champ d'application `VersementTransportZonesBourgEnBresse`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/bourg_en_bresse.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-07-01 | 0,005 |
+| 2004-07-01 | 2011-07-01 | 0,006 |
+| 2011-07-01 | 2017-07-01 | 0,0075 |
+| 2017-07-01 |  | 0,008 |
+
+Références :
+
+- 1983-07-01 : Référence manquante
+- 2004-07-01 : Lettre circulaire URSSAF 2004-102
+- 2011-07-01 : Lettre circulaire ACOSS 2011-0000075
+- 2017-07-01 : Lettre circulaire ACOSS 2016­0000014 du 24/05/2016
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesBourgEnBresse:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.bourg_en_bresse (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesBourgEnBresse:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-07-01|
+  conséquence égal à 0,005
+  définition valeur sous condition date_appréciation >= |2004-07-01| et date_appréciation < |2011-07-01|
+  conséquence égal à 0,006
+  définition valeur sous condition date_appréciation >= |2011-07-01| et date_appréciation < |2017-07-01|
+  conséquence égal à 0,0075
+  définition valeur sous condition date_appréciation >= |2017-07-01|
+  conséquence égal à 0,008
+```
+
+### Versement transport (VT) pour la zone de l'Essonne | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.essonne
+
+Champ d'application `VersementTransportZonesEssonne`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/essonne.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,013 |
+| 2004-01-01 | 2013-01-01 | 0,014 |
+| 2013-01-01 | 2013-07-01 | 0,015 |
+| 2013-07-01 | 2014-07-01 | 0,016 |
+| 2014-07-01 | 2015-07-01 | 0,017 |
+| 2015-07-01 | 2017-01-01 | 0,0191 |
+| 2017-01-01 |  | 0,0201 |
+
+Références :
+
+- 2001-01-01 : Référence manquante
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2013-07-01 : Lettre circulaire ACOSS 2013 - 0000046 du 30/05/2013
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesEssonne:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.essonne (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesEssonne:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,013
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,014
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2013-07-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2013-07-01| et date_appréciation < |2014-07-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2014-07-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0191
+  définition valeur sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à 0,0201
+```
+
+### Versement transport (VT) pour la zone des Hauts-de-Seine | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.hauts_de_seine
+
+Champ d'application `VersementTransportZonesHautsDeSeine`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/hauts_de_seine.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,025 |
+| 2004-01-01 | 2013-01-01 | 0,026 |
+| 2013-01-01 | 2015-07-01 | 0,027 |
+| 2015-07-01 | 2017-01-01 | 0,0285 |
+| 2017-01-01 | 2024-02-01 | 0,0295 |
+| 2024-02-01 |  | 0,032 |
+
+Références :
+
+- 2001-07-01 : Référence manquante
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2008-01-01 : Référence manquante
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+- 2024-02-01 : [Loi n°2023-1322 du 29/12/2023 de finances pour 2024, article 139](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727493)
+- 2024-02-01 : [Art. L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048837031/2023-12-31/)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesHautsDeSeine:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.hauts_de_seine (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesHautsDeSeine:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,025
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,026
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,027
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0285
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2024-02-01|
+  conséquence égal à 0,0295
+  définition valeur sous condition date_appréciation >= |2024-02-01|
+  conséquence égal à 0,032
+```
+
+### Versement transport (VT) pour la zone de Lyon | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.lyon
+
+Champ d'application `VersementTransportZonesLyon`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/lyon.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,0163 |
+| 2003-01-01 | 2016-01-01 | 0,0175 |
+| 2016-01-01 |  | 0,0185 |
+
+Références :
+
+- 1994-01-01 : Référence manquante
+- 2003-01-01 : Lettre circulaire URSSAF 2002-218
+- 2016-01-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesLyon:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.lyon (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesLyon:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,0163
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,0175
+  définition valeur sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à 0,0185
+```
+
+### Versement transport (VT) pour la zone de Marseille | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.marseille
+
+Champ d'application `VersementTransportZonesMarseille`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/marseille.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2011-01-01 | 0,018 |
+| 2011-01-01 |  | 0,02 |
+
+Références :
+
+- 2001-01-01 : Référence manquante
+- 2011-01-01 : Référence manquante
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesMarseille:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.marseille (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesMarseille:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 0,02
+```
+
+### Versement transport (VT) pour la zone de Paris | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.paris
+
+Champ d'application `VersementTransportZonesParis`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/paris.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,025 |
+| 2004-01-01 | 2013-01-01 | 0,026 |
+| 2013-01-01 | 2015-07-01 | 0,027 |
+| 2015-07-01 | 2017-01-01 | 0,0285 |
+| 2017-01-01 | 2024-02-01 | 0,0295 |
+| 2024-02-01 |  | 0,032 |
+
+Références :
+
+- 1996-01-01 : [Loi 95-1346 - art. 96 du 30/12/1995](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006319440&cidTexte=JORFTEXT000000191068)
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+- 2024-02-01 : [Loi n°2023-1322 du 29/12/2023 de finances pour 2024, article 139](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727493)
+- 2024-02-01 : [Art. L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048837031/2023-12-31/)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesParis:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.paris (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesParis:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,025
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,026
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,027
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0285
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2024-02-01|
+  conséquence égal à 0,0295
+  définition valeur sous condition date_appréciation >= |2024-02-01|
+  conséquence égal à 0,032
+```
+
+### Versement transport (VT) pour la zone de Seine-Saint-Denis | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.seine_saint_denis
+
+Champ d'application `VersementTransportZonesSeineSaintDenis`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/seine_saint_denis.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,016 |
+| 2004-01-01 | 2013-01-01 | 0,017 |
+| 2013-01-01 | 2015-07-01 | 0,018 |
+| 2015-07-01 | 2017-01-01 | 0,0191 |
+| 2017-01-01 | 2018-01-01 | 0,0212 |
+| 2018-01-01 | 2019-01-01 | 0,0233 |
+| 2019-01-01 | 2020-01-01 | 0,0254 |
+| 2020-01-01 | 2021-01-01 | 0,0274 |
+| 2021-01-01 | 2024-02-01 | 0,0295 |
+| 2024-02-01 |  | 0,032 |
+
+Références :
+
+- 1993-01-01 : [Loi 92-1376 du 30/12/1992 (LF pour 1993), art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006318658&cidTexte=JORFTEXT000000178406)
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+- 2018-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2020-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2021-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2024-02-01 : [Loi n°2023-1322 du 29/12/2023 de finances pour 2024, article 139](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727493)
+- 2024-02-01 : [Art. L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048837031/2023-12-31/)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesSeineSaintDenis:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.seine_saint_denis (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesSeineSaintDenis:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0191
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,0212
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,0233
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 0,0254
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 0,0274
+  définition valeur sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2024-02-01|
+  conséquence égal à 0,0295
+  définition valeur sous condition date_appréciation >= |2024-02-01|
+  conséquence égal à 0,032
+```
+
+### Versement transport (VT) pour la zone de Toulouse | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.toulouse
+
+Champ d'application `VersementTransportZonesToulouse`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/toulouse.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2007-01-01 | 0,0175 |
+| 2007-01-01 | 2011-07-01 | 0,018 |
+| 2011-07-01 |  | 0,02 |
+
+Références :
+
+- 1991-04-01 : Référence manquante
+- 2007-01-01 : Lettre circulaire URSSAF 2006-106
+- 2011-07-01 : Lettre circulaire ACOSS 2011-0000075
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesToulouse:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.toulouse (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesToulouse:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2007-01-01|
+  conséquence égal à 0,0175
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2011-07-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2011-07-01|
+  conséquence égal à 0,02
+```
+
+### Versement transport (VT) pour la zone du Val d'Oise | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.val_d_oise
+
+Champ d'application `VersementTransportZonesValDOise`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/val_d_oise.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,013 |
+| 2004-01-01 | 2013-01-01 | 0,014 |
+| 2013-01-01 | 2013-07-01 | 0,015 |
+| 2013-07-01 | 2014-07-01 | 0,016 |
+| 2014-07-01 | 2015-07-01 | 0,017 |
+| 2015-07-01 | 2017-01-01 | 0,0191 |
+| 2017-01-01 |  | 0,0201 |
+
+Références :
+
+- 1996-02-24 : [Art. L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006391169/1996-02-24/)
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2013-07-01 : Lettre circulaire ACOSS 2013 - 0000046 du 30/05/2013
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesValDOise:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.val_d_oise (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesValDOise:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,013
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,014
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2013-07-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2013-07-01| et date_appréciation < |2014-07-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2014-07-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0191
+  définition valeur sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à 0,0201
+```
+
+### Versement transport (VT) pour la zone du Val-de-Marne | prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.val_de_marne
+
+Champ d'application `VersementTransportZonesValDeMarne`, fichier `openfisca_france/parameters/prelevements_sociaux/autres_taxes_participations_assises_salaires/versement_transport/zones/val_de_marne.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,016 |
+| 2004-01-01 | 2013-01-01 | 0,017 |
+| 2013-01-01 | 2015-07-01 | 0,018 |
+| 2015-07-01 | 2017-01-01 | 0,0191 |
+| 2017-01-01 | 2018-01-01 | 0,0212 |
+| 2018-01-01 | 2019-01-01 | 0,0233 |
+| 2019-01-01 | 2020-01-01 | 0,0254 |
+| 2020-01-01 | 2021-01-01 | 0,0274 |
+| 2021-01-01 | 2024-02-01 | 0,0295 |
+| 2024-02-01 |  | 0,032 |
+
+Références :
+
+- 1993-01-01 : [Loi 92-1376 du 30/12/1992 (LF pour 1993), art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006318658&cidTexte=JORFTEXT000000178406)
+- 2004-01-01 : [Loi 2003-1311 du 30/12/2003 (LF pour 2004), art. 132](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006321875&cidTexte=JORFTEXT000000612133)
+- 2004-01-01 : [Décret 2003-1385 du 31/12/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000797506)
+- 2013-01-01 : [Loi 2012-1509 du 29/12/2012 - art. 84](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026872839&cidTexte=JORFTEXT000026856853)
+- 2015-07-01 : Lettre circulaire ACOSS 2015-0000024 du 07/05/2015
+- 2017-01-01 : [Article L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036432163/2018-01-01)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 91](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760644&cidTexte=JORFTEXT000033734169)
+- 2018-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2020-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2021-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 99](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377564&cidTexte=JORFTEXT000036339197)
+- 2024-02-01 : [Loi n°2023-1322 du 29/12/2023 de finances pour 2024, article 139](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727493)
+- 2024-02-01 : [Art. L2531-4 du Code général des collectivités territoriales](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048837031/2023-12-31/)
+
+```catala-metadata
+déclaration champ d'application VersementTransportZonesValDeMarne:
+  # prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.zones.val_de_marne (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VersementTransportZonesValDeMarne:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2015-07-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2015-07-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,0191
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,0212
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,0233
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 0,0254
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 0,0274
+  définition valeur sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2024-02-01|
+  conséquence égal à 0,0295
+  définition valeur sous condition date_appréciation >= |2024-02-01|
+  conséquence égal à 0,032
+```
+
+### Paramètres non repris
+
+Sans valeur numérique à compter de 2002-03-31, ou barème d'un autre type :
+
+- prelevements_sociaux.autres_taxes_participations_assises_salaires.apprentissage.cotisation_supplementaire
+- prelevements_sociaux.autres_taxes_participations_assises_salaires.versement_transport.taux_maximal.sous_pss
+- prelevements_sociaux.autres_taxes_participations_assises_salaires.vfs.bareme_pensions
+- prelevements_sociaux.autres_taxes_participations_assises_salaires.vfs.bareme_salaire

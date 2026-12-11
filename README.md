@@ -60,6 +60,30 @@ fails when it differs, or when the words of an article are not those of its
 lines in the PDF, in the same order. An article of `normes/` turns into Catala the same way
 as one of `codes/`.
 
+## OpenFisca parameters (openfisca/)
+
+A bridge from [OpenFisca](https://github.com/openfisca/openfisca-france)
+(AGPL-3.0): its parameters (rates, thresholds, scales of marginal rates, by
+date, with their references) as Catala modules, one per OpenFisca folder,
+one scope per parameter. Imported so far: VAT (`taxation_indirecte/tva`),
+corporate taxes (`taxation_societes`) and social contributions
+(`prelevements_sociaux`, one module per subfolder); `openfisca/README.md`
+lists the modules and the OpenFisca commit.
+
+They are OpenFisca's data, not the law: an article in Catala in `codes/` is
+still written from its LEGI text, and may start from these values.
+`openfisca/openfisca_comparaisons.catala_fr`, written by hand, checks
+articles against them in `#[test]` scopes; a difference fails the tests, or
+is written there as a known difference with its source (OpenFisca still has
+7 630 000 € as the turnover ceiling of the reduced corporate tax rate, CGI
+219 says 10 million euros since 2023).
+
+`python3 -I scripts/openfisca.py sync` writes `openfisca/` from a checkout
+of openfisca-france (`OPENFISCA_DIR`, default
+`~/legal-data/openfisca/repo`); `openfisca.py check` fails when it differs.
+Values start on 2002-03-31: before that date OpenFisca keeps amounts in
+francs.
+
 ## Layout
 
 ```

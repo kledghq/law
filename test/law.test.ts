@@ -10,6 +10,7 @@ import * as Cgi1657 from '../src/generated/Cgi_1657'
 import * as Ca3 from '../src/generated/Cgi_287'
 import * as Is from '../src/generated/Cgi_219'
 import * as Payment from '../src/generated/Ccom_l441_10'
+import * as OpenfiscaComparaisons from '../src/generated/Openfisca_comparaisons'
 
 const TWO_POW_31 = 2 ** 31
 
@@ -20,7 +21,7 @@ function applied<T>(r: Dated<T>): Applicable & T {
 }
 
 describe('Catala test scopes (results of the Catala interpreter, embedded by --autotest)', () => {
-  for (const [module, tests] of Object.entries({ Cgi_293_b: Cgi293B.__tests, Cibs_l233_3: CibsL2333.__tests, Cibs_l233_9: CibsL2339.__tests, Cibs_l233_10: CibsL23310.__tests, Cgi_287: Ca3.__tests, Cgi_219: Is.__tests, Cgi_1657: Cgi1657.__tests, Ccom_l441_10: Payment.__tests })) {
+  for (const [module, tests] of Object.entries({ Cgi_293_b: Cgi293B.__tests, Cibs_l233_3: CibsL2333.__tests, Cibs_l233_9: CibsL2339.__tests, Cibs_l233_10: CibsL23310.__tests, Cgi_287: Ca3.__tests, Cgi_219: Is.__tests, Cgi_1657: Cgi1657.__tests, Ccom_l441_10: Payment.__tests, Openfisca_comparaisons: OpenfiscaComparaisons.__tests })) {
     for (const [scope, run] of Object.entries(tests)) {
       it(`${module}.${scope}`, () => {
         expect(() => run()).not.toThrow()

@@ -12,6 +12,8 @@
     "check:law": "python3 -I scripts/law.py check",
     "check:structure": "python3 -I scripts/law.py check --structure-only",
     "sync": "python3 -I scripts/law.py sync",
+    "sync:openfisca": "python3 -I scripts/openfisca.py sync",
+    "check:openfisca": "python3 -I scripts/openfisca.py check",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

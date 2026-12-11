@@ -1,0 +1,2370 @@
+> Module Openfisca_ps_cotisations_securite_sociale_regime_general
+
+## OpenFisca : Prélèvements sociaux : cotisations securite sociale regime general
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/cotisations_securite_sociale_regime_general`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Abattement de cotisations de sécurité sociale du régime général pour les artistes et musiciens du spectale | prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.artistes
+
+Champ d'application `AbatRedArtistes`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/abat_red/artistes.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2016-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,3 |
+
+```catala-metadata
+déclaration champ d'application AbatRedArtistes:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.artistes (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AbatRedArtistes:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,3
+```
+
+### Abattement de cotisations de sécurité sociale du régime général pour les journalistes | prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.journalistes
+
+Champ d'application `AbatRedJournalistes`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/abat_red/journalistes.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2016-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,2 |
+
+```catala-metadata
+déclaration champ d'application AbatRedJournalistes:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.journalistes (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AbatRedJournalistes:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,2
+```
+
+### Abattement de cotisations de sécurité sociale du régime général pour les médecins | prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.medecins
+
+Champ d'application `AbatRedMedecins`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/abat_red/medecins.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2016-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,3 |
+
+```catala-metadata
+déclaration champ d'application AbatRedMedecins:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.abat_red.medecins (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AbatRedMedecins:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,3
+```
+
+### Taux employeur tout salaire des cotisations de sécurité sociale (SS) pour les accidents du travail et les maladies professionnelles (AT-MP) | prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.employeur_tout_salaire
+
+Champ d'application `AccidentsEmployeurToutSalaire`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/accidents/employeur_tout_salaire.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2020-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2008-01-01 | 0,01 |
+| 2008-01-01 | 2016-01-01 | 0,011 |
+| 2016-01-01 | 2018-01-01 | 0,01 |
+| 2018-01-01 |  | 0,009 |
+
+Références :
+
+- 1991-01-01 : [Loi 90-86 du 23/01/1990, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006756669&cidTexte=JORFTEXT000000707200)
+- 2008-01-01 : [Arrêté du 22/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019994990&categorieLien=id)
+- 2016-01-01 : [Arrêté du 21/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031665215&categorieLien=id)
+- 2018-01-01 : [Arrêté du 30/12/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036341681&categorieLien=id)
+- 2020-01-01 : [Arrêté du 15/02/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034104339&categorieLien=id)
+
+```catala-metadata
+déclaration champ d'application AccidentsEmployeurToutSalaire:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.employeur_tout_salaire (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AccidentsEmployeurToutSalaire:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2008-01-01|
+  conséquence égal à 0,01
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,011
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,01
+  définition valeur sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à 0,009
+```
+
+### Taux élevé des cotisations de sécurité sociale (SS) pour les accidents du travail et les maladies professionnelles (AT-MP) | prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.eleve
+
+Champ d'application `AccidentsTauxEleve`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/accidents/taux/eleve.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-01-01 | 2025-01-01 | 0,05 |
+| 2025-01-01 |  | 0,05 |
+
+Références :
+
+- 2025-01-01 : [Arrêté du 29/04/2025 relatif à la tarification des risques d'accidents du travail](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051533180)
+
+```catala-metadata
+déclaration champ d'application AccidentsTauxEleve:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.eleve (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AccidentsTauxEleve:
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 0,05
+  définition valeur sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à 0,05
+```
+
+### Taux bureau (déplafonné) des cotisations de sécurité sociale (SS) pour les accidents du travail et les maladies professionnelles (AT-MP) | prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.faible
+
+Champ d'application `AccidentsTauxFaible`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/accidents/taux/faible.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2008-01-01 | 0,01 |
+| 2008-01-01 | 2016-01-01 | 0,011 |
+| 2016-01-01 | 2018-01-01 | 0,01 |
+| 2018-01-01 | 2022-01-01 | 0,009 |
+| 2022-01-01 | 2023-01-01 | 0,0083 |
+| 2023-01-01 | 2024-01-01 | 0,008 |
+| 2024-01-01 | 2025-01-01 | 0,0064 |
+| 2025-01-01 |  | 0,007 |
+
+Références :
+
+- 1991-01-01 : [Loi 90-86 du 23/01/1990, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006756669&cidTexte=JORFTEXT000000707200)
+- 2008-01-01 : [Arrêté du 22/12/2008](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000019994990&categorieLien=id)
+- 2016-01-01 : [Arrêté du 21/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031665215&categorieLien=id)
+- 2018-01-01 : [Arrêté du 30/12/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036341681&categorieLien=id)
+- 2020-01-01 : [Arrêté du 15/02/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000034104339&categorieLien=id)
+- 2022-01-01 : [Arrêté du 24/12/2021](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044616004)
+- 2023-01-01 : [Arrêté du 26/12/2022](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000046821482)
+- 2024-01-01 : [Arrêté du 27/12/2023](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048708740)
+- 2025-01-01 : [Arrêté du 29/04/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051533180)
+
+```catala-metadata
+déclaration champ d'application AccidentsTauxFaible:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.faible (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AccidentsTauxFaible:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2008-01-01|
+  conséquence égal à 0,01
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,011
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,01
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à 0,009
+  définition valeur sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à 0,0083
+  définition valeur sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 0,008
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 0,0064
+  définition valeur sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à 0,007
+```
+
+### Taux moyen des cotisations de sécurité sociale (SS) pour les accidents du travail et les maladies professionnelles (AT-MP) | prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.moyen
+
+Champ d'application `AccidentsTauxMoyen`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/accidents/taux/moyen.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-01-01 | 2025-01-01 | 0,03 |
+| 2025-01-01 |  | 0,03 |
+
+Références :
+
+- 2025-01-01 : [Arrêté du 29/04/2025 relatif à la tarification des risques d'accidents du travail](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051533180)
+
+```catala-metadata
+déclaration champ d'application AccidentsTauxMoyen:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.moyen (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AccidentsTauxMoyen:
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 0,03
+  définition valeur sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à 0,03
+```
+
+### Taux très élevé des cotisations de sécurité sociale (SS) pour les accidents du travail et les maladies professionnelles (AT-MP) | prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.treseleve
+
+Champ d'application `AccidentsTauxTreseleve`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/accidents/taux/treseleve.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-01-01 | 2025-01-01 | 0,1 |
+| 2025-01-01 |  | 0,1 |
+
+Références :
+
+- 2025-01-01 : [Arrêté du 29/04/2025 relatif à la tarification des risques d'accidents du travail](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051533180)
+
+```catala-metadata
+déclaration champ d'application AccidentsTauxTreseleve:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.taux.treseleve (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AccidentsTauxTreseleve:
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 0,1
+  définition valeur sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à 0,1
+```
+
+### Seuil maximum de prise en charge par l'entreprise pour non intégration des cantines et titres restaurants dans l'assiette des cotisations sociales du régime général | prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.seuil_prix_titre
+
+Champ d'application `AssietteCantinesTitresRestaurantsSeuilPrixTitre`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/assiette/cantines_titres_restaurants/seuil_prix_titre.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-07-15.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2015-01-01 | 5,33 € |
+| 2015-01-01 | 2022-01-01 | 5,66 € |
+| 2022-01-01 | 2023-01-01 | 6,50 € |
+| 2023-01-01 | 2024-01-01 | 6,91 € |
+| 2024-01-01 | 2025-01-01 | 7,18 € |
+| 2025-01-01 | 2026-01-01 | 7,26 € |
+| 2026-01-01 |  | 7,32 € |
+
+Références :
+
+- 2022-01-01 : [Code général des impôts, art. 81 (19°)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048600731/2023-01-01)
+- 2023-01-01 : [Code général des impôts, art. 81 (19°)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048600731/2024-01-01)
+- 2024-01-01 : [Code général des impôts, art. 81 (19°)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048600731/2025-01-01)
+- 2025-01-01 : [Code général des impôts, art. 81 (19°)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048600731/2026-01-01)
+- 2026-01-01 : [Code général des impôts, art. 81 (19°)](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048600731/2026-07-15)
+- 2026-01-01 : [Décret n° 2026-562 du 29/06/2026, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054341109)
+
+```catala-metadata
+déclaration champ d'application AssietteCantinesTitresRestaurantsSeuilPrixTitre:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.seuil_prix_titre (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AssietteCantinesTitresRestaurantsSeuilPrixTitre:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2015-01-01|
+  conséquence égal à 5,33 €
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à 5,66 €
+  définition valeur sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à 6,50 €
+  définition valeur sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 6,91 €
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 7,18 €
+  définition valeur sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 7,26 €
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 7,32 €
+```
+
+### Taux maximum de prise en charge par l'entreprise pour non intégration des cantines et titres restaurants dans l'assiette des cotisations sociales du régime général | prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.taux_maximum_exoneration
+
+Champ d'application `AssietteCantinesTitresRestaurantsTauxMaximumExoneration`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/assiette/cantines_titres_restaurants/taux_maximum_exoneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-20.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,6 |
+
+Références :
+
+- 2000-01-01 : [Titres-restaurant : les 5 informations à connaître](https://www.economie.gouv.fr/entreprises/gerer-ses-ressources-humaines-et-ses-salaries/titres-restaurant-les-5-informations)
+
+```catala-metadata
+déclaration champ d'application AssietteCantinesTitresRestaurantsTauxMaximumExoneration:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.taux_maximum_exoneration (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AssietteCantinesTitresRestaurantsTauxMaximumExoneration:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,6
+```
+
+### Taux minimum de prise en charge par l'entreprise pour non intégration des cantines et titres restaurants dans l'assiette des cotisations sociales du régime général | prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.taux_minimum_exoneration
+
+Champ d'application `AssietteCantinesTitresRestaurantsTauxMinimumExoneration`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/assiette/cantines_titres_restaurants/taux_minimum_exoneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-20.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,5 |
+
+Références :
+
+- 2000-01-01 : [Titres-restaurant : les 5 informations à connaître](https://www.economie.gouv.fr/entreprises/gerer-ses-ressources-humaines-et-ses-salaries/titres-restaurant-les-5-informations)
+
+```catala-metadata
+déclaration champ d'application AssietteCantinesTitresRestaurantsTauxMinimumExoneration:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.assiette.cantines_titres_restaurants.taux_minimum_exoneration (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AssietteCantinesTitresRestaurantsTauxMinimumExoneration:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,5
+```
+
+### Contribution additionnelle solidarité autonomie (CASA) sur les pensions de retraite, préretraite et d'invalidité | prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.pensions_retraite_preretraite_invalidite
+
+Champ d'application `CasaPensionsRetraitePreretraiteInvalidite`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/casa/pensions_retraite_preretraite_invalidite.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-03-28.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2013-04-01 |  | 0,0 | 0,003 |
+
+Références :
+
+- 2013-04-01 : [Article L137-41 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042675242)
+- 2013-04-01 : [Loi 2012-1404 du 03/12/2012 (LFSS pour 2013), art. 17](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026787271&cidTexte=JORFTEXT000026785322)
+
+```catala-metadata
+déclaration champ d'application CasaPensionsRetraitePreretraiteInvalidite:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.pensions_retraite_preretraite_invalidite : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CasaPensionsRetraitePreretraiteInvalidite:
+  définition montant sous condition date_appréciation >= |2013-04-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,003
+```
+
+### Seuil d'exonération (sur l'impôt sur le revenu payé en N-1) de la contribution SS additionnelle solidarité autonomie (CASA) | prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.seuil_exoneration_irpp_paye_en_n_1
+
+Champ d'application `CasaSeuilExonerationIrppPayeEnN1`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/casa/seuil_exoneration_irpp_paye_en_n_1.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2013-04-01 |  | 61 € |
+
+Références :
+
+- 2013-04-01 : [Article L137-41 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042675242)
+- 2013-04-01 : [Loi 2012-1404 du 03/12/2012 (LFSS pour 2013), art. 17](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026787271&cidTexte=JORFTEXT000026785322)
+
+```catala-metadata
+déclaration champ d'application CasaSeuilExonerationIrppPayeEnN1:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.seuil_exoneration_irpp_paye_en_n_1 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application CasaSeuilExonerationIrppPayeEnN1:
+  définition valeur sous condition date_appréciation >= |2013-04-01|
+  conséquence égal à 61 €
+```
+
+### Seuil d'exonération (RFR pour 1 part de QF en N-2) de la contribution SS additionnelle solidarité autonomie (CASA) | prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.seuil_exoneration_rfr_1_part_qf_en_n_2
+
+Champ d'application `CasaSeuilExonerationRfr1PartQfEnN2`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/casa/seuil_exoneration_rfr_1_part_qf_en_n_2.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-12-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 | 2016-04-01 | 13 900 € |
+| 2016-04-01 | 2017-01-01 | 13 956 € |
+| 2017-01-01 | 2018-01-01 | 14 375 € |
+| 2018-01-01 | 2019-01-01 | 14 404 € |
+| 2019-01-01 | 2020-01-01 | 14 548 € |
+| 2020-01-01 | 2021-01-01 | 14 781 € |
+| 2021-01-01 |  | 14 914 € |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-1554 du 22/12/2014 (LFSS pour 2015), art. 7](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029954669&cidTexte=JORFTEXT000029953502)
+- 2016-04-01 : [Loi 2015-1702 du 21/12/2015 (LFSS pour 2016), art. 24](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000031666190&cidTexte=JORFTEXT000031663208)
+- 2017-01-01 : [Loi 2016-1827 du 23/12/2016 (LFSS pour 2017), art. 20](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033685422&cidTexte=JORFTEXT000033680665)
+- 2018-01-01 : [Circulaire CNAV 2017/34 du 20/10/2017](https://www.legislation.cnav.fr/Documents/circulaire_cnav_2017_34_20102017.pdf)
+- 2019-01-01 : [Loi 2018-1213 du 24/12/2018, art. 3](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037851899&idArticle=&categorieLien=id#JORFARTI000037851902)
+- 2020-01-01 : [Lettre ministérielle D-2019-025051 du 07/11/2019](https://www.legislation.cnav.fr/Documents/lettre_ministerielle_2019_025051_07112019.pdf)
+- 2021-01-01 : [Lettre ministérielle D-20-021991 du 04/12/2020](https://www.legislation.cnav.fr/Documents/lettre_ministerielle_04122020.pdf)
+
+```catala-metadata
+déclaration champ d'application CasaSeuilExonerationRfr1PartQfEnN2:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.casa.seuil_exoneration_rfr_1_part_qf_en_n_2 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application CasaSeuilExonerationRfr1PartQfEnN2:
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-04-01|
+  conséquence égal à 13 900 €
+  définition valeur sous condition date_appréciation >= |2016-04-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 13 956 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 14 375 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 14 404 €
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 14 548 €
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 14 781 €
+  définition valeur sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à 14 914 €
+```
+
+### Cotisation employeur déplafonnée pour la branche assurance vieillesse (CNAV) du régime général de sécurité sociale | prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.employeur.vieillesse_deplafonnee
+
+Champ d'application `CnavEmployeurVieillesseDeplafonnee`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/cnav/employeur/vieillesse_deplafonnee.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,016 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0175 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,018 |
+| 2016-01-01 | 2017-01-01 | 0,0 | 0,0185 |
+| 2017-01-01 | 2024-01-01 | 0,0 | 0,019 |
+| 2024-01-01 | 2026-01-01 | 0,0 | 0,0202 |
+| 2026-01-01 |  | 0,0 | 0,0211 |
+
+Références :
+
+- 1995-09-01 : [Loi 95-882 du 04/08/1995, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757266&cidTexte=JORFTEXT000000371685)
+- 2004-07-01 : [Décret 2004-858 du 24/08/2004, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006781393&cidTexte=JORFTEXT000000802356)
+- 2006-01-01 : [Décret 2005-1657 du 26/12/2005](https://www.legifrance.gouv.fr/eli/decret/2005/12/26/2005-1657/jo/texte)
+- 2012-11-01 : [Décret 2012-847 du 02/07/2012, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026116730&cidTexte=JORFTEXT000026106324)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2016-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2017-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2017-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2024-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2024-03-14/)
+- 2024-01-01 : [Décret 2023-1329 du 29/12/2023, art. 1](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048727897)
+- 2026-01-01 : [Décret 2025-1446 du 31/12/2025, art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053276542)
+
+```catala-metadata
+déclaration champ d'application CnavEmployeurVieillesseDeplafonnee:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.employeur.vieillesse_deplafonnee : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CnavEmployeurVieillesseDeplafonnee:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,016
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0175
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,018
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0185
+  définition montant sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,019
+  définition montant sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0202
+  définition montant sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0211
+```
+
+### Cotisation employeur sous plafond pour la branche assurance vieillesse (CNAV) du régime général de sécurité sociale | prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.employeur.vieillesse_plafonnee
+
+Champ d'application `CnavEmployeurVieillessePlafonnee`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/cnav/employeur/vieillesse_plafonnee.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,082 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,0 |
+| 2006-01-01 | 2012-11-01 | 0,0 | 0,083 |
+| 2006-01-01 | 2012-11-01 | 1,0 | 0,0 |
+| 2012-11-01 | 2014-01-01 | 0,0 | 0,084 |
+| 2012-11-01 | 2014-01-01 | 1,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0845 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,0 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,085 |
+| 2015-01-01 | 2016-01-01 | 1,0 | 0,0 |
+| 2016-01-01 |  | 0,0 | 0,0855 |
+| 2016-01-01 |  | 1,0 | 0,0 |
+
+Références :
+
+- 1995-09-01 : [Loi 95-882 du 04/08/1995, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006757266&cidTexte=JORFTEXT000000371685)
+- 2004-07-01 : [Décret 2004-858 du 24/08/2004, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006781393&cidTexte=JORFTEXT000000802356)
+- 2006-01-01 : [Décret 2005-1657 du 26/12/2005](https://www.legifrance.gouv.fr/eli/decret/2005/12/26/2005-1657/jo/texte)
+- 2012-11-01 : [Décret 2012-847 du 02/07/2012, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026116730&cidTexte=JORFTEXT000026106324)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2016-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+
+```catala-metadata
+déclaration champ d'application CnavEmployeurVieillessePlafonnee:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.employeur.vieillesse_plafonnee : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CnavEmployeurVieillessePlafonnee:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,082
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2012-11-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,083
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2012-11-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,084
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0845
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,085
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0855
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Cotisation salarié déplafonnée pour la branche assurance vieillesse (CNAV) du régime général de sécurité sociale | prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.salarie.vieillesse_deplafonnee
+
+Champ d'application `CnavSalarieVieillesseDeplafonnee`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/cnav/salarie/vieillesse_deplafonnee.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-13.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2004-07-01 | 2014-01-01 | 0,0 | 0,001 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0025 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,003 |
+| 2016-01-01 | 2017-01-01 | 0,0 | 0,0035 |
+| 2017-01-01 |  | 0,0 | 0,004 |
+
+Références :
+
+- 2004-07-01 : [Décret 2004-858 du 24/08/2004, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006781393&cidTexte=JORFTEXT000000802356)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2016-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2017-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2017-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+
+```catala-metadata
+déclaration champ d'application CnavSalarieVieillesseDeplafonnee:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.salarie.vieillesse_deplafonnee : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CnavSalarieVieillesseDeplafonnee:
+  définition montant sous condition date_appréciation >= |2004-07-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,001
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0025
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,003
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0035
+  définition montant sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,004
+```
+
+### Cotisation salarié sous plafond pour la branche assurance vieillesse (CNAV) du régime général de sécurité sociale | prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.salarie.vieillesse_plafonnee
+
+Champ d'application `CnavSalarieVieillessePlafonnee`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/cnav/salarie/vieillesse_plafonnee.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-13.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0655 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,0 |
+| 2006-01-01 | 2012-11-01 | 0,0 | 0,0665 |
+| 2006-01-01 | 2012-11-01 | 1,0 | 0,0 |
+| 2012-11-01 | 2014-01-01 | 0,0 | 0,0675 |
+| 2012-11-01 | 2014-01-01 | 1,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,068 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,0 |
+| 2015-01-01 | 2016-01-01 | 0,0 | 0,0685 |
+| 2015-01-01 | 2016-01-01 | 1,0 | 0,0 |
+| 2016-01-01 |  | 0,0 | 0,069 |
+| 2016-01-01 |  | 1,0 | 0,0 |
+
+Références :
+
+- 1991-02-01 : [Décret 91-91 du 23/01/1991](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000718256&categorieLien=id)
+- 2006-01-01 : [Décret 2005-1657 du 26/12/2005](https://www.legifrance.gouv.fr/eli/decret/2005/12/26/2005-1657/jo/texte)
+- 2012-11-01 : [Décret 2012-847 du 02/07/2012, art. 5](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026116730&cidTexte=JORFTEXT000026106324)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+- 2015-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2015-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+- 2016-01-01 : [Article D242-4 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000029924557/2015-01-01/)
+- 2016-01-01 : [Décret 2014-1531 du 17/12/2014, art. 4](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029920866)
+
+```catala-metadata
+déclaration champ d'application CnavSalarieVieillessePlafonnee:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.salarie.vieillesse_plafonnee : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CnavSalarieVieillessePlafonnee:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0655
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2012-11-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0665
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2012-11-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0675
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,068
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0685
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,069
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Contribution de solidarité autonomie (CSA) du régime général de la sécurité sociale (SS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.csa.employeur.csa
+
+Champ d'application `CsaEmployeurCsa`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/csa/employeur/csa.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2004-07-01 |  | 0,0 | 0,003 |
+
+Références :
+
+- 2004-07-01 : [Article L1374-40 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042675240)
+- 2004-07-01 : [Loi 2004-626 du 26/06/2004, art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006682208&cidTexte=JORFTEXT000000622485)
+
+```catala-metadata
+déclaration champ d'application CsaEmployeurCsa:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.csa.employeur.csa : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CsaEmployeurCsa:
+  définition montant sous condition date_appréciation >= |2004-07-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,003
+```
+
+### Assiette de la participation des cotisations de retraite complémentaire (affiliation 3-6 mois) des cotisations de sécurité sociale (SS) du régime général sur les allocations chômage | prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.assiette_sjr.affiliation_3_6_mois
+
+Champ d'application `CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation36Mois`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/css_chom/participation_retraite_complementaire/assiette_sjr/affiliation_3_6_mois.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1990-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 1,0 |
+
+Références :
+
+- 1990-01-01 : Arrêté du 14/05/1990 portant agrément de la convention du 01/01/1990
+
+```catala-metadata
+déclaration champ d'application CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation36Mois:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.assiette_sjr.affiliation_3_6_mois (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation36Mois:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 1,0
+```
+
+### Assiette de la participation des cotisations de retraite complémentaire (affiliation > 6 mois) des cotisations de sécurité sociale (SS) du régime général sur les allocations chômage | prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.assiette_sjr.affiliation_6_mois
+
+Champ d'application `CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation6Mois`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/css_chom/participation_retraite_complementaire/assiette_sjr/affiliation_6_mois.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1990-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 1,0 |
+
+Références :
+
+- 1990-01-01 : Arrêté du 14/05/1990 portant agrément de la convention du 01/01/1990
+
+```catala-metadata
+déclaration champ d'application CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation6Mois:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.assiette_sjr.affiliation_6_mois (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CssChomParticipationRetraiteComplementaireAssietteSjrAffiliation6Mois:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 1,0
+```
+
+### Taux des cotisations de retraite complémentaire (affiliation 3-6 mois) des cotisations de sécurité sociale (SS) du régime général sur les allocations chômage | prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.taux.affiliation_3_6_mois
+
+Champ d'application `CssChomParticipationRetraiteComplementaireTauxAffiliation36Mois`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/css_chom/participation_retraite_complementaire/taux/affiliation_3_6_mois.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,012 |
+| 2003-01-01 |  | 0,03 |
+
+Références :
+
+- 1993-01-01 : Arrêté du 04/01/1993 portant agrément de la convention du 01/01/1993
+
+```catala-metadata
+déclaration champ d'application CssChomParticipationRetraiteComplementaireTauxAffiliation36Mois:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.taux.affiliation_3_6_mois (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CssChomParticipationRetraiteComplementaireTauxAffiliation36Mois:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,012
+  définition valeur sous condition date_appréciation >= |2003-01-01|
+  conséquence égal à 0,03
+```
+
+### Taux des cotisations de retraite complémentaire (affiliation >6 mois) des cotisations de sécurité sociale (SS) du régime général sur les allocations chômage | prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.taux.affiliation_6_mois
+
+Champ d'application `CssChomParticipationRetraiteComplementaireTauxAffiliation6Mois`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/css_chom/participation_retraite_complementaire/taux/affiliation_6_mois.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,012 |
+| 2003-01-01 |  | 0,03 |
+
+Références :
+
+- 1993-01-01 : Arrêté du 04/01/1993 portant agrément de la convention du 01/01/1993
+
+```catala-metadata
+déclaration champ d'application CssChomParticipationRetraiteComplementaireTauxAffiliation6Mois:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.participation_retraite_complementaire.taux.affiliation_6_mois (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CssChomParticipationRetraiteComplementaireTauxAffiliation6Mois:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,012
+  définition valeur sous condition date_appréciation >= |2003-01-01|
+  conséquence égal à 0,03
+```
+
+### Barème employeur des cotisations de sécurité sociale (SS) du régime général pour la branche famille | prelevements_sociaux.cotisations_securite_sociale_regime_general.famille.employeur.famille
+
+Champ d'application `FamilleEmployeurFamille`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/famille/employeur/famille.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,054 |
+| 2014-01-01 |  | 0,0 | 0,0525 |
+
+Références :
+
+- 1991-02-01 : [Décret 91-91 du 23/01/1991](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000718256&categorieLien=id)
+- 2014-01-01 : [Article D241-3-1 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036475197/2018-01-01/)
+- 2014-01-01 : [Article D242-7 du Code de la sécurité sociale (abrogé en 2015)](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000028435883/2014-01-01/)
+- 2014-01-01 : [Décret 2013-1290 du 27/12/2013, article 1.4°](https://www.legifrance.gouv.fr/eli/decret/2013/12/27/2013-1290/jo/texte)
+
+```catala-metadata
+déclaration champ d'application FamilleEmployeurFamille:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.famille.employeur.famille : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application FamilleEmployeurFamille:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,054
+  définition montant sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0525
+```
+
+### Taux réduit des cotisations de sécurité sociale (SS) du régime général pour la branche famille | prelevements_sociaux.cotisations_securite_sociale_regime_general.famille.taux_reduit
+
+Champ d'application `FamilleTauxReduit`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/famille/taux_reduit.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 |  | 0,0345 |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-892 du 08/08/2014 (LFR pour 2014), art. 2](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029351504&cidTexte=JORFTEXT000029349687)
+
+```catala-metadata
+déclaration champ d'application FamilleTauxReduit:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.famille.taux_reduit (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application FamilleTauxReduit:
+  définition valeur sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à 0,0345
+```
+
+### Barème employeur des cotisations du régime d'assurance maladie | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.employeur.maladie
+
+Champ d'application `MmidEmployeurMaladie`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid/employeur/maladie.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2016-01-01 | 0,0 | 0,128 |
+| 2016-01-01 | 2017-01-01 | 0,0 | 0,1284 |
+| 2017-01-01 | 2018-01-01 | 0,0 | 0,1289 |
+| 2018-01-01 |  | 0,0 | 0,13 |
+
+Références :
+
+- 1992-01-01 : [Décret 91-1388 du 31/12/1991](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000539214&categorieLien=id)
+- 2016-01-01 : [Décret 2015-1852 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1852/jo/texte)
+- 2017-01-01 : [Décret 2016-1932 du 28/12/2016](https://www.legifrance.gouv.fr/eli/decret/2016/12/28/2016-1932/jo/texte)
+- 2018-01-01 : [Article D242-3 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036679615/)
+- 2018-01-01 : [Décret 2017-1891 du 30/12/2017, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036456485&cidTexte=JORFTEXT000036342284)
+- 2019-01-01 : [Article D242-3 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036679615/)
+- 2019-01-01 : [Loi 2017-1836 du 30/12/2017 (LFSS pour 2018), art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358458&cidTexte=JORFTEXT000036339090)
+
+```catala-metadata
+déclaration champ d'application MmidEmployeurMaladie:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.employeur.maladie : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application MmidEmployeurMaladie:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,128
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,1284
+  définition montant sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,1289
+  définition montant sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,13
+```
+
+### Barème salarié des cotisations du régime d'assurance maladie | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.salarie.maladie
+
+Champ d'application `MmidSalarieMaladie`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid/salarie/maladie.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-10-29.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2018-01-01 | 0,0 | 0,0075 |
+
+Références :
+
+- 1998-01-01 : [Décret 97-1249 du 29/12/1997](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000753405&categorieLien=id)
+- 2016-01-01 : [Décret 2015-1852 du 29/12/2015](https://www.legifrance.gouv.fr/eli/decret/2015/12/29/2015-1852/jo/texte)
+- 2017-01-01 : [Décret 2016-1932 du 28/12/2016](https://www.legifrance.gouv.fr/eli/decret/2016/12/28/2016-1932/jo/texte)
+- 2018-01-01 : [Article D242-3 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000036679615/)
+- 2018-01-01 : [Décret](https://www.legifrance.gouv.fr/eli/decret/2017/12/30/CPAS1732212D/jo/texte)
+- 2018-01-01 : [Décret 2017-1891 du 30/12/2017, art. 1](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036456485&cidTexte=JORFTEXT000036342284)
+
+```catala-metadata
+déclaration champ d'application MmidSalarieMaladie:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.salarie.maladie : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application MmidSalarieMaladie:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2018-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0075
+```
+
+### Taux normal (salaire supérieur à 2,5 Smic) des cotisations du régime d'assurance maladie | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.tx_normal
+
+Champ d'application `MmidTxNormal`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid/tx_normal.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1977-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,13 |
+
+Références :
+
+- 2019-01-01 : [Loi 2017-1836 du 30/12/2017 (LFSS pour 2018), art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358458&cidTexte=JORFTEXT000036339090)
+
+```catala-metadata
+déclaration champ d'application MmidTxNormal:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.tx_normal (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidTxNormal:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,13
+```
+
+### Taux réduit (salaire inférieur à 2,5 Smic) des cotisations du régime d'assurance maladie | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.tx_red
+
+Champ d'application `MmidTxRed`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid/tx_red.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1977-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,07 |
+
+Références :
+
+- 2019-01-01 : [Loi 2017-1836 du 30/12/2017 (LFSS pour 2018), art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358458&cidTexte=JORFTEXT000036339090)
+
+```catala-metadata
+déclaration champ d'application MmidTxRed:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.tx_red (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidTxRed:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,07
+```
+
+### Cotisations sur les allocations chômage et préretraite du régime local d'assurance maladie d'Alsace et Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.allocations_chomage_et_preretraite
+
+Champ d'application `MmidAmAllocationsChomageEtPreretraite`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid_am/allocations_chomage_et_preretraite.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1986-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,015 |
+| 2003-01-01 | 2006-01-01 | 0,017 |
+| 2006-01-01 | 2007-07-01 | 0,018 |
+| 2007-07-01 | 2008-01-01 | 0,017 |
+| 2008-01-01 | 2012-01-01 | 0,016 |
+| 2012-01-01 |  | 0,015 |
+
+Références :
+
+- 1999-07-01 : Décision du régime local du 26/10/1998 (Avis publié au JO)
+- 2003-01-01 : Décision du régime local du 18/11/2002 (Avis publié au JO)
+- 2006-01-01 : Décision du régime local du 19/12/2005 (Avis publié au JO)
+- 2007-07-01 : Décision du régime local du 27/11/2007 (Avis publié au JO)
+- 2008-01-01 : Décision du régime local du 16/04/2007 (Avis publié au JO)
+- 2012-01-01 : Décision du régime local du 28/11/2011 (Avis publié au JO)
+
+```catala-metadata
+déclaration champ d'application MmidAmAllocationsChomageEtPreretraite:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.allocations_chomage_et_preretraite (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidAmAllocationsChomageEtPreretraite:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-07-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2007-07-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à 0,015
+```
+
+### Cotisations sur les avantages vieillesse du régime local d'assurance maladie d'Alsace et Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.avantages_vieillesse
+
+Champ d'application `MmidAmAvantagesVieillesse`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid_am/avantages_vieillesse.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1986-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,015 |
+| 2003-01-01 | 2006-01-01 | 0,017 |
+| 2006-01-01 | 2007-07-01 | 0,018 |
+| 2007-07-01 | 2008-01-01 | 0,017 |
+| 2008-01-01 | 2012-01-01 | 0,016 |
+| 2012-01-01 |  | 0,015 |
+
+Références :
+
+- 1999-07-01 : Décision du régime local du 26/10/1998 (Avis publié au JO)
+- 2003-01-01 : Décision du régime local du 18/11/2002 (Avis publié au JO)
+- 2006-01-01 : Décision du régime local du 19/12/2005 (Avis publié au JO)
+- 2007-07-01 : Décision du régime local du 27/11/2007 (Avis publié au JO)
+- 2008-01-01 : Décision du régime local du 16/04/2007 (Avis publié au JO)
+- 2012-01-01 : Décision du régime local du 28/11/2011 (Avis publié au JO)
+
+```catala-metadata
+déclaration champ d'application MmidAmAvantagesVieillesse:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.avantages_vieillesse (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidAmAvantagesVieillesse:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 0,015
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-07-01|
+  conséquence égal à 0,018
+  définition valeur sous condition date_appréciation >= |2007-07-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 0,017
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,016
+  définition valeur sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à 0,015
+```
+
+### Barème salarié des cotisations du régime local d'assurance maladie d'Alsace et Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.maladie_alsace_moselle
+
+Champ d'application `MmidAmMaladieAlsaceMoselle`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid_am/maladie_alsace_moselle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-08-05.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2003-01-01 | 0,0 | 0,0165 |
+| 2003-01-01 | 2006-01-01 | 0,0 | 0,017 |
+| 2006-01-01 | 2007-07-01 | 0,0 | 0,018 |
+| 2007-07-01 | 2008-01-01 | 0,0 | 0,017 |
+| 2008-01-01 | 2012-01-01 | 0,0 | 0,016 |
+| 2012-01-01 |  | 0,0 | 0,015 |
+
+Références :
+
+- 2000-07-01 : Décision du régime local du 27/03/2000 (Avis publié au JO)
+- 2003-01-01 : Décision du régime local du 18/11/2002 (Avis publié au JO)
+- 2006-01-01 : Décision du régime local du 19/12/2005 (Avis publié au JO)
+- 2007-07-01 : Décision du régime local du 27/11/2007 (Avis publié au JO)
+- 2008-01-01 : Décision du régime local du 16/04/2007 (Avis publié au JO)
+- 2012-01-01 : Décision du régime local du 28/11/2011 (Avis publié au JO)
+
+```catala-metadata
+déclaration champ d'application MmidAmMaladieAlsaceMoselle:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_am.maladie_alsace_moselle : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application MmidAmMaladieAlsaceMoselle:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0165
+  définition montant sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,017
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-07-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,018
+  définition montant sous condition date_appréciation >= |2007-07-01| et date_appréciation < |2008-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,017
+  définition montant sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,016
+  définition montant sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,015
+```
+
+### Cotisations spéciales assurance maladie sur les avantages retraite (régimes complémentaires) | prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_ret.avantages_de_retraite.regimes_comp
+
+Champ d'application `MmidRetAvantagesDeRetraiteRegimesComp`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/mmid_ret/avantages_de_retraite/regimes_comp.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1998-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,01 |
+
+Références :
+
+- 1998-01-01 : [Décret 97-1252 du 29/12/1997, art. 4](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006771966&cidTexte=JORFTEXT000000753406)
+
+```catala-metadata
+déclaration champ d'application MmidRetAvantagesDeRetraiteRegimesComp:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_ret.avantages_de_retraite.regimes_comp (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application MmidRetAvantagesDeRetraiteRegimesComp:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,01
+```
+
+### Barème des mono-exposés pour les cotisations additionnelles de sécurité sociale (SS) du régime général au titre de la pénibilité (2015-2017) | prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_additionnelle
+
+Champ d'application `PenibilitePenibiliteAdditionnelle`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/penibilite/penibilite_additionnelle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2028-01-01.
+
+| Du | Au | Seuil | Taux |
+|---|---|---|---|
+| 2015-01-01 | 2017-01-01 | 0 € | 0,001 |
+| 2017-01-01 | 2018-01-01 | 0 € | 0,002 |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-40 du 20/01/2014 (voir Notes)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000028493476)
+- 2015-01-01 : [Loi 2015-994 du 17/08/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031046061)
+- 2015-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2015-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2017-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2017-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2018-01-01 : Ordonnance 2017-1389 du 22/09/2017, art. 1 et 5
+
+```catala-metadata
+déclaration champ d'application PenibilitePenibiliteAdditionnelle:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_additionnelle : barème à taux marginaux
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application PenibilitePenibiliteAdditionnelle:
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 € sinon assiette - (0 €)) * 0,001
+  définition montant sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à
+    (si assiette <= 0 € alors 0 € sinon assiette - (0 €)) * 0,002
+```
+
+### Barème de base des cotisations patronales de sécurité sociale (SS) du régime général au titre de la pénibilité (2015-2017) | prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_base
+
+Champ d'application `PenibilitePenibiliteBase`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/penibilite/penibilite_base.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2028-01-01.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2017-01-01 | 2018-01-01 | 0,0 | 0,0001 |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-40 du 20/01/2014 (voir Notes)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000028493476)
+- 2015-01-01 : [Loi 2015-994 du 17/08/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031046061)
+- 2015-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2015-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2017-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2017-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2018-01-01 : Ordonnance 2017-1389 du 22/09/2017, art. 1 et 5
+
+```catala-metadata
+déclaration champ d'application PenibilitePenibiliteBase:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_base : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application PenibilitePenibiliteBase:
+  définition montant sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0001
+```
+
+### Coefficient multiplicateur pour poly-exposés des cotisations de sécurité sociale (SS) du régime général au titre de la pénibilité | prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_multiplicateur_exposition_multiple
+
+Champ d'application `PenibilitePenibiliteMultiplicateurExpositionMultiple`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/penibilite/penibilite_multiplicateur_exposition_multiple.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2028-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 | 2018-01-01 | 2,0 |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-40 du 20/01/2014 (voir Notes)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000028493476)
+- 2015-01-01 : [Loi 2015-994 du 17/08/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031046061)
+- 2015-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2015-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2017-01-01 : [Décret 2016-953 du 11/07/2016 (cotisations additionnelles)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000032887383)
+- 2017-01-01 : [Décret 2014-1157 du 9/10/2014 (cotisation de base)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000029559255)
+- 2018-01-01 : Ordonnance 2017-1389 du 22/09/2017, art. 1 et 5
+
+```catala-metadata
+déclaration champ d'application PenibilitePenibiliteMultiplicateurExpositionMultiple:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.penibilite.penibilite_multiplicateur_exposition_multiple (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application PenibilitePenibiliteMultiplicateurExpositionMultiple:
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 2,0
+```
+
+### Taux employeur (hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des artistes du spectacle pour les accidents du travail, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.accidents_travail.sous_pss.employeurs_france_hors_am
+
+Champ d'application `RedAAccidentsTravailSousPssEmployeursFranceHorsAm`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/accidents_travail/sous_pss/employeurs_france_hors_am.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1973-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0315 |
+
+Références :
+
+- 1973-03-01 : Arrêté du 31/01/1973
+
+```catala-metadata
+déclaration champ d'application RedAAccidentsTravailSousPssEmployeursFranceHorsAm:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.accidents_travail.sous_pss.employeurs_france_hors_am (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAccidentsTravailSousPssEmployeursFranceHorsAm:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0315
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des artistes du spectacle pour les allocations familiales, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.allocations_familiales.sous_pss.employeur
+
+Champ d'application `RedAAllocationsFamilialesSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/allocations_familiales/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,063 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedAAllocationsFamilialesSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.allocations_familiales.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAllocationsFamilialesSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,063
+```
+
+### Taux employé (de moins de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_am.moins_de_65_ans
+
+Champ d'application `RedAAssuranceMaladieSousPssEmployeAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sous_pss/employe_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,028 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,028
+```
+
+### Taux employé (de plus de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_am.plus_de_65_ans
+
+Champ d'application `RedAAssuranceMaladieSousPssEmployeAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sous_pss/employe_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,021 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,021
+```
+
+### Taux employé (de moins de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans
+
+Champ d'application `RedAAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sous_pss/employe_hors_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0175 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0175
+```
+
+### Taux employé (de plus de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans
+
+Champ d'application `RedAAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sous_pss/employe_hors_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0105 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0105
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employeur
+
+Champ d'application `RedAAssuranceMaladieSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1971-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0732 |
+
+Références :
+
+- 1971-01-01 : Arrêté du 30/12/1970
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0732
+```
+
+### Taux employé des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sur tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sur_tout_salaire.employe
+
+Champ d'application `RedAAssuranceMaladieSurToutSalaireEmploye`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sur_tout_salaire/employe.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,007 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSurToutSalaireEmploye:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sur_tout_salaire.employe (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSurToutSalaireEmploye:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,007
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance maladie, sur tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sur_tout_salaire.employeur
+
+Champ d'application `RedAAssuranceMaladieSurToutSalaireEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_maladie/sur_tout_salaire/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,014 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceMaladieSurToutSalaireEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_maladie.sur_tout_salaire.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceMaladieSurToutSalaireEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,014
+```
+
+### Taux employé des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_vieillesse.sous_pss.employes
+
+Champ d'application `RedAAssuranceVieillesseSousPssEmployes`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_vieillesse/sous_pss/employes.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,021 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceVieillesseSousPssEmployes:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_vieillesse.sous_pss.employes (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceVieillesseSousPssEmployes:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,021
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des artistes du spectacle pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_vieillesse.sous_pss.employeur
+
+Champ d'application `RedAAssuranceVieillesseSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_a/assurance_vieillesse/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0508 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedAAssuranceVieillesseSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurance_vieillesse.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedAAssuranceVieillesseSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0508
+```
+
+### Taux employeur sous le plafond de la sécurité sociale (PSS) de cotisations de sécurité sociale (SS) pour les accidents du travail des journalistes pigistes de la presse périodique en Alsace-Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_am.presse_periodique
+
+Champ d'application `RedJAccidentsTravailEmployeursAmPressePeriodique`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/accidents_travail/employeurs_am/presse_periodique.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0144 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAccidentsTravailEmployeursAmPressePeriodique:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_am.presse_periodique (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAccidentsTravailEmployeursAmPressePeriodique:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0144
+```
+
+### Taux employeur sous le plafond de la sécurité sociale (PSS) de cotisations de sécurité sociale (SS) pour les accidents du travail des journalistes pigistes de la presse quotidienne en Alsace-Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_am.presse_quotidienne
+
+Champ d'application `RedJAccidentsTravailEmployeursAmPresseQuotidienne`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/accidents_travail/employeurs_am/presse_quotidienne.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0208 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAccidentsTravailEmployeursAmPresseQuotidienne:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_am.presse_quotidienne (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAccidentsTravailEmployeursAmPresseQuotidienne:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0208
+```
+
+### Taux employeur sous le plafond de la sécurité sociale (PSS) de cotisations de sécurité sociale (SS) pour les accidents du travail des journalistes pigistes de la presse périodique hors Alsace-Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_france_hors_am.presse_periodique
+
+Champ d'application `RedJAccidentsTravailEmployeursFranceHorsAmPressePeriodique`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/accidents_travail/employeurs_france_hors_am/presse_periodique.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0176 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAccidentsTravailEmployeursFranceHorsAmPressePeriodique:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_france_hors_am.presse_periodique (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAccidentsTravailEmployeursFranceHorsAmPressePeriodique:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0176
+```
+
+### Taux employeur sous le plafond de la sécurité sociale (PSS) de cotisations de sécurité sociale (SS) pour les accidents du travail des journalistes pigistes de la presse quotdienne hors Alsace-Moselle | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_france_hors_am.presse_quotidienne
+
+Champ d'application `RedJAccidentsTravailEmployeursFranceHorsAmPresseQuotidienne`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/accidents_travail/employeurs_france_hors_am/presse_quotidienne.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0248 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAccidentsTravailEmployeursFranceHorsAmPresseQuotidienne:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.accidents_travail.employeurs_france_hors_am.presse_quotidienne (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAccidentsTravailEmployeursFranceHorsAmPresseQuotidienne:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0248
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour les allocations familiales, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.allocations_familiales.sous_pss.employeur
+
+Champ d'application `RedJAllocationsFamilialesSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/allocations_familiales/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,072 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAllocationsFamilialesSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.allocations_familiales.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAllocationsFamilialesSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,072
+```
+
+### Taux employé (de moins de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_am.moins_de_65_ans
+
+Champ d'application `RedJAssuranceMaladieSousPssEmployeAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/sous_pss/employe_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,032 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,032
+```
+
+### Taux employé (de plus de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_am.plus_de_65_ans
+
+Champ d'application `RedJAssuranceMaladieSousPssEmployeAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/sous_pss/employe_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,024 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,024
+```
+
+### Taux employé (de moins de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans
+
+Champ d'application `RedJAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/sous_pss/employe_hors_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,02 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,02
+```
+
+### Taux employé (de plus de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans
+
+Champ d'application `RedJAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/sous_pss/employe_hors_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,012 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,012
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employeur
+
+Champ d'application `RedJAssuranceMaladieSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1971-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0836 |
+
+Références :
+
+- 1971-01-01 : Arrêté du 30/12/1970
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0836
+```
+
+### Taux employé des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.tout_salaire.employe
+
+Champ d'application `RedJAssuranceMaladieToutSalaireEmploye`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/tout_salaire/employe.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,008 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieToutSalaireEmploye:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.tout_salaire.employe (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieToutSalaireEmploye:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,008
+```
+
+### Taux employeur de cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance maladie, tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.tout_salaire.employeur
+
+Champ d'application `RedJAssuranceMaladieToutSalaireEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_maladie/tout_salaire/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,016 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceMaladieToutSalaireEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_maladie.tout_salaire.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceMaladieToutSalaireEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,016
+```
+
+### Taux employé des ctisations de sécurité sociale (SS) des journalistes pigistes pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_vieillesse.sous_pss.employes
+
+Champ d'application `RedJAssuranceVieillesseSousPssEmployes`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_vieillesse/sous_pss/employes.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,024 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceVieillesseSousPssEmployes:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_vieillesse.sous_pss.employes (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceVieillesseSousPssEmployes:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,024
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des journalistes pigistes (1964-1974) pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_vieillesse.sous_pss.employeur
+
+Champ d'application `RedJAssuranceVieillesseSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_j/assurance_vieillesse/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,058 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedJAssuranceVieillesseSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurance_vieillesse.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedJAssuranceVieillesseSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,058
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour les accidents du travail, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.accidents_travail.sous_pss.employeur
+
+Champ d'application `RedMAccidentsTravailSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/accidents_travail/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0147 |
+
+Références :
+
+- 1973-01-01 : Arrêté du 31/01/1973
+
+```catala-metadata
+déclaration champ d'application RedMAccidentsTravailSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.accidents_travail.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAccidentsTravailSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0147
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour les allocations familiales, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.allocations_familiales.sous_pss.employeur
+
+Champ d'application `RedMAllocationsFamilialesSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/allocations_familiales/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,063 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedMAllocationsFamilialesSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.allocations_familiales.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAllocationsFamilialesSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,063
+```
+
+### Taux employé (de moins de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_am.moins_de_65_ans
+
+Champ d'application `RedMAssuranceMaladieSousPssEmployeAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/sous_pss/employe_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,028 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieSousPssEmployeAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,028
+```
+
+### Taux employé (de plus de 65 ans, en Alsace-Moselle) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_am.plus_de_65_ans
+
+Champ d'application `RedMAssuranceMaladieSousPssEmployeAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/sous_pss/employe_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,021 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieSousPssEmployeAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,021
+```
+
+### Taux employé (de moins de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans
+
+Champ d'application `RedMAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/sous_pss/employe_hors_am/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0175 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_hors_am.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieSousPssEmployeHorsAmMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0175
+```
+
+### Taux employé (de plus de 65 ans, hors Alsace-Moselle) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans
+
+Champ d'application `RedMAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/sous_pss/employe_hors_am/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1969-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0105 |
+
+Références :
+
+- 1969-01-01 : Arrêté du 31/12/1968
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employe_hors_am.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieSousPssEmployeHorsAmPlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0105
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employeur
+
+Champ d'application `RedMAssuranceMaladieSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1971-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0732 |
+
+Références :
+
+- 1971-01-01 : Arrêté du 30/12/1970
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0732
+```
+
+### Taux employé des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.tout_salaire.employe
+
+Champ d'application `RedMAssuranceMaladieToutSalaireEmploye`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/tout_salaire/employe.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,007 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieToutSalaireEmploye:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.tout_salaire.employe (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieToutSalaireEmploye:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,007
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance maladie, tout salaire | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.tout_salaire.employeur
+
+Champ d'application `RedMAssuranceMaladieToutSalaireEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_maladie/tout_salaire/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1967-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,014 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceMaladieToutSalaireEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_maladie.tout_salaire.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceMaladieToutSalaireEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,014
+```
+
+### Taux employé (de moins de 65 ans) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employe.moins_de_65_ans
+
+Champ d'application `RedMAssuranceVieillesseSousPssEmployeMoinsDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_vieillesse/sous_pss/employe/moins_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,021 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceVieillesseSousPssEmployeMoinsDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employe.moins_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceVieillesseSousPssEmployeMoinsDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,021
+```
+
+### Taux employé (de plus de 65 ans) des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employe.plus_de_65_ans
+
+Champ d'application `RedMAssuranceVieillesseSousPssEmployePlusDe65Ans`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_vieillesse/sous_pss/employe/plus_de_65_ans.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0 |
+
+Références :
+
+- 1967-10-01 : Arrêté du 29/09/1967
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceVieillesseSousPssEmployePlusDe65Ans:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employe.plus_de_65_ans (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceVieillesseSousPssEmployePlusDe65Ans:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0
+```
+
+### Taux employeur des cotisations de sécurité sociale (SS) des professions médicales à temps partiel, pour l'assurance vieillesse, sous le plafond de la sécurité sociale (PSS) | prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employeur
+
+Champ d'application `RedMAssuranceVieillesseSousPssEmployeur`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/red_m/assurance_vieillesse/sous_pss/employeur.yaml`.
+Dernière valeur vérifiée par OpenFisca le 1974-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,0508 |
+
+Références :
+
+- 1974-01-01 : Arrêté du 15/01/1974
+
+```catala-metadata
+déclaration champ d'application RedMAssuranceVieillesseSousPssEmployeur:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurance_vieillesse.sous_pss.employeur (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RedMAssuranceVieillesseSousPssEmployeur:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,0508
+```
+
+### Taux salarié (sur tout salaire) des cotisations de sécurité sociale (SS) de l'assurance veuvage | prelevements_sociaux.cotisations_securite_sociale_regime_general.veuvage.salaries.sur_tout_salaire
+
+Champ d'application `VeuvageSalariesSurToutSalaire`, fichier `openfisca_france/parameters/prelevements_sociaux/cotisations_securite_sociale_regime_general/veuvage/salaries/sur_tout_salaire.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2004-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2004-07-01 | 0,001 |
+
+Références :
+
+- 1982-01-01 : [Loi 82-1 du 04/01/1982](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000319734)
+- 2004-07-01 : [Décret 2004-858 du 24/08/2004](https://www.legifrance.gouv.fr/eli/decret/2004/8/24/2004-858/jo/texte)
+
+```catala-metadata
+déclaration champ d'application VeuvageSalariesSurToutSalaire:
+  # prelevements_sociaux.cotisations_securite_sociale_regime_general.veuvage.salaries.sur_tout_salaire (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application VeuvageSalariesSurToutSalaire:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-07-01|
+  conséquence égal à 0,001
+```
+
+### Paramètres non repris
+
+Sans valeur numérique à compter de 2002-03-31, ou barème d'un autre type :
+
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.accidents.employeur_sous_pss
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.cnav.remise_forfaitaire_mensuelle_cotisation_salariale
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.css_chom.cotisation_speciale_assurance_maladie.taux
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid.salarie.reduction_plus_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.mmid_ret.avantages_de_retraite.regime_general
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurances_sociales_avant_1967.sous_pss.employe_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurances_sociales_avant_1967.sous_pss.employe_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurances_sociales_avant_1967.sous_pss.employe_hors_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurances_sociales_avant_1967.sous_pss.employe_hors_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_a.assurances_sociales_avant_1967.sous_pss.employeur
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurances_sociales_avant_1967.sous_pss.employe_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurances_sociales_avant_1967.sous_pss.employe_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurances_sociales_avant_1967.sous_pss.employe_hors_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurances_sociales_avant_1967.sous_pss.employe_hors_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_j.assurances_sociales_avant_1967.sous_pss.employeur
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurances_sociales_avant_1967.sous_pss.employe_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurances_sociales_avant_1967.sous_pss.employe_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurances_sociales_avant_1967.sous_pss.employe_hors_am.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurances_sociales_avant_1967.sous_pss.employe_hors_am.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.red_m.assurances_sociales_avant_1967.sous_pss.employeur
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.ss.salaire_sous_pss.cotisation_ouvriere.moins_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.ss.salaire_sous_pss.cotisation_ouvriere.plus_de_65_ans
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.ss.salaire_sous_pss.cotisation_patronale
+- prelevements_sociaux.cotisations_securite_sociale_regime_general.veuvage.salaries.sous_plafond

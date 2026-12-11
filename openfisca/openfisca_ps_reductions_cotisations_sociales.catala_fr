@@ -1,0 +1,1472 @@
+> Module Openfisca_ps_reductions_cotisations_sociales
+
+## OpenFisca : Prélèvements sociaux : reductions cotisations sociales
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/reductions_cotisations_sociales`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Plafond de ressources (en nombre de Smic) pour exonération travailleur occasionnel demandeur d'emploi (TO-DE) du secteur agricole | prelevements_sociaux.reductions_cotisations_sociales.agricole.tode.plafond
+
+Champ d'application `AgricoleTodePlafond`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/agricole/tode/plafond.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-02-21.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 1,6 |
+
+Références :
+
+- 2019-01-01 : [Article L741-16 du Code rural et de la pêche maritime](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006585701/2019-01-01/)
+- 2019-01-01 : [Article D741-60 du Code rural et de la pêche maritime](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038026966)
+
+```catala-metadata
+déclaration champ d'application AgricoleTodePlafond:
+  # prelevements_sociaux.reductions_cotisations_sociales.agricole.tode.plafond (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AgricoleTodePlafond:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 1,6
+```
+
+### Plafond de ressources (en nombre de Smic) d'exonération intégrale TO-DE (travailleur occasionnel demandeur d'emploi) du secteur agricole | prelevements_sociaux.reductions_cotisations_sociales.agricole.tode.plafond_exoneration_integrale
+
+Champ d'application `AgricoleTodePlafondExonerationIntegrale`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/agricole/tode/plafond_exoneration_integrale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-03-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 | 2024-05-01 | 1,2 |
+| 2024-05-01 |  | 1,25 |
+
+Références :
+
+- 2019-01-01 : [Article L741-16 du Code rural et de la pêche maritime](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006585701/2019-01-01/)
+- 2019-01-01 : [Article D741-60 du Code rural et de la pêche maritime](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038026966)
+- 2024-05-01 : [BOSS Relèvement du plafond TO-DE](https://boss.gouv.fr/portail/accueil/actualites-boss/2024/avril/relevement-du-plafond-to-de.html)
+- 2024-05-01 : [Annexe 9 du PLFSS 2025, page 16](https://www.securite-sociale.fr/files/live/sites/SSFR/files/medias/PLFSS/2025/PLFSS2025_Annexe%2009.pdf)
+
+```catala-metadata
+déclaration champ d'application AgricoleTodePlafondExonerationIntegrale:
+  # prelevements_sociaux.reductions_cotisations_sociales.agricole.tode.plafond_exoneration_integrale (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AgricoleTodePlafondExonerationIntegrale:
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2024-05-01|
+  conséquence égal à 1,2
+  définition valeur sous condition date_appréciation >= |2024-05-01|
+  conséquence égal à 1,25
+```
+
+### Plafond de rémunération (en nombre de Smic annuels) des salariés concernés par l'allègement des cotisations du régime d'assurance maladie (à partir de 2019) | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond
+
+Champ d'application `AllegGenMmidPlafond`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/mmid/plafond.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-09-13.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 | 2024-01-01 | 2,5 |
+
+Références :
+
+- 2019-01-01 : [Article L241-2-1 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037947559)
+- 2019-01-01 : [Loi 2017-1836 du 30/12/2017 (LFSS pour 2018), art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358458&cidTexte=JORFTEXT000036339090)
+- 2024-01-01 : [Loi 2023-1250 de financement de la sécurité sociale pour 2024, art. 20](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048668722)
+
+```catala-metadata
+déclaration champ d'application AllegGenMmidPlafond:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond (unité OpenFisca : smic_annuel)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenMmidPlafond:
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 2,5
+```
+
+### Première possibilité de plafond de rémunération (en nombre de Smic de décembre 2023) des salariés concernés par l'allègement des cotisations du régime d'assurance maladie (à partir de 2024). Ce plafond est retenu si son montant est plus élevé que la second possibilité proposée dans la loi. | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_2023_12_31
+
+Champ d'application `AllegGenMmidPlafondSmic20231231`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/mmid/plafond_smic_2023_12_31.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-03-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2024-01-01 | 2025-01-01 | 2,5 |
+
+Références :
+
+- 2024-01-01 : [Article D241-1-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048807182)
+- 2024-01-01 : [Décret n°2023-1329 du 29/12/2023, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048727890)
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegGenMmidPlafondSmic20231231:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_2023_12_31 (unité OpenFisca : smic_2023_12_31)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenMmidPlafondSmic20231231:
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 2,5
+```
+
+### Plafond de rémunération (en nombre de Smic du 01/01/2025) des salariés concernés par l'allègement des cotisations du régime d'assurance maladie | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_2025_01_01
+
+Champ d'application `AllegGenMmidPlafondSmic20250101`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/mmid/plafond_smic_2025_01_01.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2025-01-01 | 2026-01-01 | 2,25 |
+
+Références :
+
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+
+```catala-metadata
+déclaration champ d'application AllegGenMmidPlafondSmic20250101:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_2025_01_01 (unité OpenFisca : smic_2025_01_01)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenMmidPlafondSmic20250101:
+  définition valeur sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 2,25
+```
+
+### Deuxième possibilité de plafond de rémunération (en nombre de Smic courant) des salariés concernés par l'allègement des cotisations du régime d'assurance maladie (à partir de 2024). Ce plafond est retenu si son montant est plus élevé que la première possibilité proposée dans la loi. | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_courant
+
+Champ d'application `AllegGenMmidPlafondSmicCourant`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/mmid/plafond_smic_courant.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-09-13.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2024-01-01 | 2025-01-01 | 2,0 |
+
+Références :
+
+- 2024-01-01 : [Article D241-1-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048807182)
+- 2024-01-01 : [Décret n°2023-1329 du 29/12/2023, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048727890)
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegGenMmidPlafondSmicCourant:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.plafond_smic_courant (unité OpenFisca : smic_annuel)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenMmidPlafondSmicCourant:
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 2,0
+```
+
+### Taux d'allègement des cotisations du régime d'assurance maladie sous 2,5 Smic | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.taux
+
+Champ d'application `AllegGenMmidTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/mmid/taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 | 2026-01-01 | 0,06 |
+
+Références :
+
+- 2019-01-01 : [Article L241-2-1 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037069704/2019-01-01/)
+- 2019-01-01 : [Loi 2017-1836 du 30/12/2017 (LFSS pour 2018), art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358458&cidTexte=JORFTEXT000036339090)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+
+```catala-metadata
+déclaration champ d'application AllegGenMmidTaux:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.mmid.taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenMmidTaux:
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 0,06
+```
+
+### Plafond (en nombre de Smic) des ristournes Juppé (I, II et III) des allègements généraux de cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.plafond_en_nombre_de_smic
+
+Champ d'application `AllegGenRistournesJuppeIIiEtIii19952003PlafondEnNombreDeSmic`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/ristournes_juppe_i_ii_et_iii_1995_2003/plafond_en_nombre_de_smic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-07-01 | 1,3 |
+
+Références :
+
+- 1998-01-01 : [Loi 97-1269 du 30/12/1997](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000569621)
+- 1998-01-01 : [Décret 97-1330 du 31/12/1997](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000569809)
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AllegGenRistournesJuppeIIiEtIii19952003PlafondEnNombreDeSmic:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.plafond_en_nombre_de_smic (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenRistournesJuppeIIiEtIii19952003PlafondEnNombreDeSmic:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-07-01|
+  conséquence égal à 1,3
+```
+
+### Taux au Smic des ristournes Juppé (I, II et III) des allègements généraux de cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.taux
+
+Champ d'application `AllegGenRistournesJuppeIIiEtIii19952003Taux`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/ristournes_juppe_i_ii_et_iii_1995_2003/taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-07-01 | 0,607 |
+
+Références :
+
+- 1998-01-01 : [Loi 97-1269 du 30/12/1997](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000569621)
+- 1998-01-01 : [Décret 97-1330 du 31/12/1997](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000569809)
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AllegGenRistournesJuppeIIiEtIii19952003Taux:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenRistournesJuppeIIiEtIii19952003Taux:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-07-01|
+  conséquence égal à 0,607
+```
+
+### Taux max (au Smic) des ristournes Juppé (I, II et III) des allègements généraux de cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.taux_max_au_smic
+
+Champ d'application `AllegGenRistournesJuppeIIiEtIii19952003TauxMaxAuSmic`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/alleg_gen/ristournes_juppe_i_ii_et_iii_1995_2003/taux_max_au_smic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-07-01 | 0,182 |
+
+Références :
+
+- 1996-10-01 : Loi 95-1236 du 30/12/1995
+- 1996-10-01 : [Décret 95-835 du 20/09/1996](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000554907)
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AllegGenRistournesJuppeIIiEtIii19952003TauxMaxAuSmic:
+  # prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.ristournes_juppe_i_ii_et_iii_1995_2003.taux_max_au_smic (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegGenRistournesJuppeIIiEtIii19952003TauxMaxAuSmic:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-07-01|
+  conséquence égal à 0,182
+```
+
+### Plafond de rémunération (en nombre de Smic annuels) des salariés concernés par l'allègement des cotisations pour la branche famille des cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic
+
+Champ d'application `AllegementCotisationAllocationsFamilialesPlafondSmic`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_cotisation_allocations_familiales/plafond_smic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-09-13.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 | 2016-04-01 | 1,6 |
+| 2016-04-01 | 2024-01-01 | 3,5 |
+
+Références :
+
+- 2015-01-01 : [Loi 2014-892 du 08/08/2014 (LFRSS 2014), art. 2](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000029351504&cidTexte=JORFTEXT000029349687)
+- 2016-04-01 : [Article L241-6-1 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037947548)
+- 2016-04-01 : [Loi 2015-1702 du 21/12/2015 (LFSS 2016), art. 7](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000031663464)
+- 2024-01-01 : [Loi 2023-1250 de financement de la sécurité sociale pour 2024, art. 20](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000048668722)
+
+```catala-metadata
+déclaration champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic (unité OpenFisca : smic_annuel)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic:
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-04-01|
+  conséquence égal à 1,6
+  définition valeur sous condition date_appréciation >= |2016-04-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 3,5
+```
+
+### Première possibilité de plafond de rémunération (en nombre de Smic du 31 décembre 2023) des salariés concernés par l'allègement des cotisations pour la branche famille des cotisations de Sécurité sociale (SS). Ce plafond est retenu si son montant est plus élevé que la second possibilité proposée dans la loi. | prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_2023_12_31
+
+Champ d'application `AllegementCotisationAllocationsFamilialesPlafondSmic20231231`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_cotisation_allocations_familiales/plafond_smic_2023_12_31.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-03-07.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2024-01-01 | 2025-01-01 | 3,5 |
+
+Références :
+
+- 2024-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2024-01-01 : [Décret n°2023-1329 du 29/12/2023, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048727890)
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic20231231:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_2023_12_31 (unité OpenFisca : smic_2023_12_31)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic20231231:
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 3,5
+```
+
+### Plafond de rémunération (en nombre de Smic du 01/01/2025) des salariés concernés par l'allègement des cotisations pour la branche famille des cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_2025_01_01
+
+Champ d'application `AllegementCotisationAllocationsFamilialesPlafondSmic20250101`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_cotisation_allocations_familiales/plafond_smic_2025_01_01.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2025-01-01 | 2026-01-01 | 3,3 |
+
+Références :
+
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+
+```catala-metadata
+déclaration champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic20250101:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_2025_01_01 (unité OpenFisca : smic_2025_01_01)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementCotisationAllocationsFamilialesPlafondSmic20250101:
+  définition valeur sous condition date_appréciation >= |2025-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 3,3
+```
+
+### Deuxième possibilité de plafond de rémunération (en nombre de Smic courant) des salariés concernés par l'allègement des cotisations pour la branche famille des cotisations de Sécurité sociale (SS). Ce plafond est retenu si son montant est plus élevé que la première possibilité proposée dans la loi. | prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_courant
+
+Champ d'application `AllegementCotisationAllocationsFamilialesPlafondSmicCourant`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_cotisation_allocations_familiales/plafond_smic_courant.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-09-13.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2024-01-01 | 2025-01-01 | 2,0 |
+
+Références :
+
+- 2024-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2024-01-01 : [Décret n°2023-1329 du 29/12/2023, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000048727890)
+- 2025-01-01 : [Article D241-3-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852528)
+- 2025-01-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegementCotisationAllocationsFamilialesPlafondSmicCourant:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.plafond_smic_courant (unité OpenFisca : smic_annuel)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementCotisationAllocationsFamilialesPlafondSmicCourant:
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-01-01|
+  conséquence égal à 2,0
+```
+
+### Taux d'allègement des cotisations pour la branche famille des cotisations de Sécurité sociale | prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.reduction
+
+Champ d'application `AllegementCotisationAllocationsFamilialesReduction`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_cotisation_allocations_familiales/reduction.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-01-01 | 2026-01-01 | 0,018 |
+
+Références :
+
+- 2015-01-01 : [Article L241-6-1 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037947548)
+- 2015-01-01 : [Loi 2014-892 du 08/08/2014 (LFRSS 2014), art. 2 I.3°](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000029349696)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+
+```catala-metadata
+déclaration champ d'application AllegementCotisationAllocationsFamilialesReduction:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_cotisation_allocations_familiales.reduction (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementCotisationAllocationsFamilialesReduction:
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 0,018
+```
+
+### Valeur maximale du coefficient de l'allègement bas salaires pour toute entreprise de 20 salariés et plus, depuis 2003, des cotisations de sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_20_salaries_et_plus
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesEntreprisesDe20SalariesEtPlus`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/entreprises_de_20_salaries_et_plus.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2023-01-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2005-07-01 | 2015-01-01 | 0,26 |
+| 2015-01-01 | 2016-01-01 | 0,2835 |
+| 2016-01-01 | 2017-01-01 | 0,2842 |
+| 2017-01-01 | 2018-01-01 | 0,2849 |
+| 2018-01-01 | 2019-01-01 | 0,2854 |
+| 2019-01-01 | 2020-01-01 | 0,3254 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+- 2013-01-01 : [Loi 2012-354 (LFR pour 2012) du 14 mars 2012, art. 2](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000025509584)
+- 2015-01-01 : [Décret 2014-1688 du 29/12/2014](https://www.legifrance.gouv.fr/eli/decret/2014/12/29/2014-1688/jo/texte)
+- 2016-01-01 : [Décret 2015-1852 du 29/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031740354)
+- 2017-01-01 : [Décret 2016-1932 du 28/12/2016](https://www.legifrance.gouv.fr/eli/decret/2016/12/28/2016-1932/jo/texte)
+- 2018-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2018-11-19/)
+- 2018-01-01 : [Décret 2017-1891 du 30/12/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036342284)
+- 2019-01-01 : [Décret 2018-1356 du 28/12/2018, art. 1 et 4](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037884638&categorieLien=id)
+- 2019-01-01 : [Loi 2018-1203 du 22/12/2018 (LFSS pour 2019), art. 8](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037849612&cidTexte=JORFTEXT000037847585)
+- 2019-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000038043333/2019-01-01/)
+- 2020-01-01 : [Décret n° 2020-2 du 02/01/2020, art. 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000039749443)
+- 2020-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2020-01-01)
+- 2020-01-01 : [Article L813-5 du Code de la construction et de l'habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDe20SalariesEtPlus:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_20_salaries_et_plus (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDe20SalariesEtPlus:
+  définition valeur sous condition date_appréciation >= |2005-07-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,26
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,2835
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,2842
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,2849
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,2854
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 0,3254
+```
+
+### Valeur maximale du coefficient de l'allègement bas salaires pour toute entreprise de 50 salariés et plus, depuis 2020, des cotisations de sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_50_salaries_et_plus
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesEntreprisesDe50SalariesEtPlus`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/entreprises_de_50_salaries_et_plus.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2020-01-01 | 2021-01-01 | 0,3245 |
+| 2021-01-01 | 2022-01-01 | 0,3246 |
+| 2022-01-01 | 2023-01-01 | 0,3235 |
+| 2023-01-01 | 2024-01-01 | 0,3231 |
+| 2024-01-01 | 2025-05-01 | 0,3234 |
+| 2025-05-01 | 2026-01-01 | 0,3233 |
+
+Références :
+
+- 2020-01-01 : [Décret n° 2020-2 du 02/01/2020, art. 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000039749443)
+- 2020-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2020-01-01)
+- 2020-01-01 : [Article L813-5 du Code de la construction et de l'habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912)
+- 2021-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000042869486/2020-12-30/)
+- 2022-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044944431/2022-01-01/)
+- 2022-01-01 : [Article L241-13, III.§3. du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042912368/2021-01-01/)
+- 2022-01-01 : [Décret 2021-1936 du 30/12/2021, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044793095)
+- 2023-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046843821/2023-01-01/)
+- 2024-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852497/2023-12-31/)
+- 2025-05-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852497/2023-12-31/)
+- 2025-05-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDe50SalariesEtPlus:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_50_salaries_et_plus (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDe50SalariesEtPlus:
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 0,3245
+  définition valeur sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à 0,3246
+  définition valeur sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à 0,3235
+  définition valeur sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 0,3231
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-05-01|
+  conséquence égal à 0,3234
+  définition valeur sous condition date_appréciation >= |2025-05-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 0,3233
+```
+
+### Valeur maximale du coefficient de l'allègement bas salaires pour toute entreprise de moins de 20 salariés, depuis 2003, des cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_moins_de_20_salaries
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe20Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/entreprises_de_moins_de_20_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2023-01-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2005-07-01 | 2007-07-01 | 0,26 |
+| 2007-07-01 | 2015-01-01 | 0,281 |
+| 2015-01-01 | 2016-01-01 | 0,2795 |
+| 2016-01-01 | 2017-01-01 | 0,2802 |
+| 2017-01-01 | 2018-01-01 | 0,2809 |
+| 2018-01-01 | 2019-01-01 | 0,2814 |
+| 2019-01-01 | 2020-01-01 | 0,3214 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+- 2007-07-01 : [Loi 2006-1666 (LF pour 2007) du 21/12/2006, art. 41-V](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006322777&cidTexte=JORFTEXT000000615000)
+- 2013-01-01 : [Loi 2012-354 (LFR pour 2012) du 14 mars 2012, art. 2](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000025509584)
+- 2015-01-01 : [Décret 2014-1688 du 29/12/2014](https://www.legifrance.gouv.fr/eli/decret/2014/12/29/2014-1688/jo/texte)
+- 2016-01-01 : [Décret 2015-1852 du 29/12/2015](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000031740354)
+- 2017-01-01 : [Décret 2016-1932 du 28/12/2016](https://www.legifrance.gouv.fr/eli/decret/2016/12/28/2016-1932/jo/texte)
+- 2018-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2018-11-19/)
+- 2018-01-01 : [Décret 2017-1891 du 30/12/2017](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000036342284)
+- 2019-01-01 : [Décret 2018-1356 du 28/12/2018, art. 1 et 4](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000037884638&categorieLien=id)
+- 2019-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000038043333/2019-01-01/)
+- 2020-01-01 : [Décret n° 2020-2 du 02/01/2020, art. 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000039749443)
+- 2020-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2020-01-01)
+- 2020-01-01 : [Article L813-5 du Code de la construction et de l'habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe20Salaries:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_moins_de_20_salaries (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe20Salaries:
+  définition valeur sous condition date_appréciation >= |2005-07-01| et date_appréciation < |2007-07-01|
+  conséquence égal à 0,26
+  définition valeur sous condition date_appréciation >= |2007-07-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 0,281
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 0,2795
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,2802
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,2809
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,2814
+  définition valeur sous condition date_appréciation >= |2019-01-01| et date_appréciation < |2020-01-01|
+  conséquence égal à 0,3214
+```
+
+### Valeur maximale du coefficient de l'allègement bas salaires pour toute entreprise de moins de 50 salariés, depuis 2020, des cotisations de Sécurité sociale (SS) | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_moins_de_50_salaries
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe50Salaries`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/entreprises_de_moins_de_50_salaries.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-09-10.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2020-01-01 | 2021-01-01 | 0,3205 |
+| 2021-01-01 | 2022-01-01 | 0,3206 |
+| 2022-01-01 | 2023-01-01 | 0,3195 |
+| 2023-01-01 | 2024-01-01 | 0,3191 |
+| 2024-01-01 | 2025-05-01 | 0,3194 |
+| 2025-05-01 | 2026-01-01 | 0,3193 |
+
+Références :
+
+- 2020-01-01 : [Décret n° 2020-2 du 02/01/2020, art. 2](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000039749443)
+- 2020-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006073189/LEGISCTA000006185779/2020-01-01)
+- 2020-01-01 : [Article L813-5 du Code de la construction et de l'habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912)
+- 2021-01-01 : [Décret n° 2020-1719 du 28 décembre 2020, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFARTI000042748822)
+- 2021-01-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/id/LEGIARTI000042869486/2020-12-30/)
+- 2022-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044944431/2022-01-01/)
+- 2022-01-01 : [Article L241-13, III.§3. du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042912368/2021-01-01/)
+- 2022-01-01 : [Décret 2021-1936 du 30/12/2021, art. 2](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000044793095)
+- 2023-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046843821/2023-01-01/)
+- 2024-01-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852497/2023-12-31/)
+- 2025-05-01 : [Article D241-7 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048852497/2023-12-31/)
+- 2025-05-01 : [Décret n°2025-318 du 04/04/2025, Art. 1](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000051430146)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe50Salaries:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.entreprises_de_moins_de_50_salaries (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe50Salaries:
+  définition valeur sous condition date_appréciation >= |2020-01-01| et date_appréciation < |2021-01-01|
+  conséquence égal à 0,3205
+  définition valeur sous condition date_appréciation >= |2021-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à 0,3206
+  définition valeur sous condition date_appréciation >= |2022-01-01| et date_appréciation < |2023-01-01|
+  conséquence égal à 0,3195
+  définition valeur sous condition date_appréciation >= |2023-01-01| et date_appréciation < |2024-01-01|
+  conséquence égal à 0,3191
+  définition valeur sous condition date_appréciation >= |2024-01-01| et date_appréciation < |2025-05-01|
+  conséquence égal à 0,3194
+  définition valeur sous condition date_appréciation >= |2025-05-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 0,3193
+```
+
+### Plafond de rémunération (en nombre de Smic) des salariés concernés par l'allègement (toutes entreprises) de cotisations de sécurité sociale (SS) sur les bas salaires | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.plafond
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesPlafond`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/plafond.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-10-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2005-07-01 | 2026-01-01 | 1,6 |
+| 2026-01-01 |  | 3,0 |
+
+Références :
+
+- 2005-07-01 : [Article D241-7 du Code de la Sécurité Sociale](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006185779/)
+- 2005-07-01 : [Article L241-13, III.§3. du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000042912368/2021-01-01/)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Article D241-7 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054252241)
+- 2026-01-01 : [Décret n° 2026-509 du 12 juin 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054248488)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesPlafond:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.plafond (unité OpenFisca : smic_annuel)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesPlafond:
+  définition valeur sous condition date_appréciation >= |2005-07-01| et date_appréciation < |2026-01-01|
+  conséquence égal à 1,6
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 3,0
+```
+
+### Puissance dans la formule de calcul de la réduction générale dégressive unique | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.puissance
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesPuissance`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/puissance.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 1,75 |
+
+Références :
+
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesPuissance:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.puissance
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesPuissance:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 1,75
+```
+
+### Seuil de la taille de l'entreprise dans la formule de calcul de la réduction générale dégressive unique | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.seuil_taille_entreprise
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesSeuilTailleEntreprise`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/seuil_taille_entreprise.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 50,0 |
+
+Références :
+
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article L813-5 du Code de la construction et de l'habitation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000038839912)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesSeuilTailleEntreprise:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.seuil_taille_entreprise
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesSeuilTailleEntreprise:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 50,0
+```
+
+### Montant horaire brut du SMIC à retenir pour le calcul de la réduction générale des cotisations patronales en 2026 | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.smic_reference
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesSmicReference`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/smic_reference.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-10-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 12,02 € |
+
+Références :
+
+- 2026-01-01 : [Article D241-7 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000054252241)
+- 2026-01-01 : [Décret n° 2026-509 du 12 juin 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000054248488)
+- 2026-01-01 : [Décret n° 2025-1228 du 17/12/2025 portant relèvement du salaire minimum de croissance](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053014883)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesSmicReference:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.smic_reference (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesSmicReference:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 12,02 €
+```
+
+### Taux delta pour les grandes entreprises dans la formule de calcul de la réduction générale dégressive unique | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_delta_grandes_entreprises
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesTDeltaGrandesEntreprises`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/t_delta_grandes_entreprises.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 0,3821 |
+
+Références :
+
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Décret n° 2025-1446 du 31/12/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053276542)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesTDeltaGrandesEntreprises:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_delta_grandes_entreprises (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesTDeltaGrandesEntreprises:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 0,3821
+```
+
+### Taux delta pour les petites entreprises dans la formule de calcul de la réduction générale dégressive unique | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_delta_petites_entreprises
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesTDeltaPetitesEntreprises`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/t_delta_petites_entreprises.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 0,3781 |
+
+Références :
+
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Décret n° 2025-1446 du 31/12/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000053276542)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesTDeltaPetitesEntreprises:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_delta_petites_entreprises (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesTDeltaPetitesEntreprises:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 0,3781
+```
+
+### Taux minimum dans la formule de calcul de la réduction générale dégressive unique | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_min
+
+Champ d'application `AllegementGeneralEnsembleDesEntreprisesTMin`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/ensemble_des_entreprises/t_min.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-01-06.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2026-01-01 |  | 0,02 |
+
+Références :
+
+- 2026-01-01 : [Article L241-13 du Code de la Sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051285243)
+- 2026-01-01 : [Décret n° 2025-887 du 04/09/2025](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000052194026)
+- 2026-01-01 : [Article 18 III 2° de la Loi de financement de la sécurité sociale pour 2025](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000051269563)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEnsembleDesEntreprisesTMin:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.ensemble_des_entreprises.t_min (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEnsembleDesEntreprisesTMin:
+  définition valeur sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à 0,02
+```
+
+### Plafond (en nombre de Smic) des allègements (entreprises ayant signé un accord de RTT avant le 30/06/2003) des cotisations de Sécurité sociale (SS) sur les bas salaires | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_accord_de_rtt_avant_le_30_06_2003.plafond
+
+Champ d'application `AllegementGeneralEntreprisesAccordDeRttAvantLe30062003Plafond`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/entreprises_accord_de_rtt_avant_le_30_06_2003/plafond.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-11-19.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2003-07-01 | 2005-01-01 | 1,7 |
+| 2005-01-01 | 2005-07-01 | 1,6 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-01-01 : [Loi 2004-1484 (LF pour 2005) du 30/12/2004](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000789373)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005 - Article D. 241-9 abrogé](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEntreprisesAccordDeRttAvantLe30062003Plafond:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_accord_de_rtt_avant_le_30_06_2003.plafond (unité OpenFisca : smic_mensuel_brut)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEntreprisesAccordDeRttAvantLe30062003Plafond:
+  définition valeur sous condition date_appréciation >= |2003-07-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 1,7
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2005-07-01|
+  conséquence égal à 1,6
+```
+
+### Réduction maximale des allègements (entreprises ayant signé un accord de RTT avant le 30/06/2003) des cotisations de Sécurité sociale (SS) sur les bas salaires | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_accord_de_rtt_avant_le_30_06_2003.reduction_maximale
+
+Champ d'application `AllegementGeneralEntreprisesAccordDeRttAvantLe30062003ReductionMaximale`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/entreprises_accord_de_rtt_avant_le_30_06_2003/reduction_maximale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-11-19.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2003-07-01 | 2005-07-01 | 0,26 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005 - Article D. 241-9 abrogé](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEntreprisesAccordDeRttAvantLe30062003ReductionMaximale:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_accord_de_rtt_avant_le_30_06_2003.reduction_maximale (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEntreprisesAccordDeRttAvantLe30062003ReductionMaximale:
+  définition valeur sous condition date_appréciation >= |2003-07-01| et date_appréciation < |2005-07-01|
+  conséquence égal à 0,26
+```
+
+### Plafond (en nombre de Smic) des allégements (entreprises restées aux 39h hedbomadaires au 30/06/2003) des cotisations de Sécurité sociale (SS) sur les bas salaires | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_aux_39_heures_au_30_06_2003.plafond
+
+Champ d'application `AllegementGeneralEntreprisesAux39HeuresAu30062003Plafond`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/entreprises_aux_39_heures_au_30_06_2003/plafond.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-11-19.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2003-07-01 | 2004-07-01 | 1,5 |
+| 2004-07-01 | 2005-07-01 | 1,6 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2004-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2004-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005 - Article D. 241-9 abrogé](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEntreprisesAux39HeuresAu30062003Plafond:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_aux_39_heures_au_30_06_2003.plafond (unité OpenFisca : smic_mensuel_brut)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEntreprisesAux39HeuresAu30062003Plafond:
+  définition valeur sous condition date_appréciation >= |2003-07-01| et date_appréciation < |2004-07-01|
+  conséquence égal à 1,5
+  définition valeur sous condition date_appréciation >= |2004-07-01| et date_appréciation < |2005-07-01|
+  conséquence égal à 1,6
+```
+
+### Réduction maximale des allègements (entreprises restées aux 39h hedbomadaires au 30/06/2003) des cotisations de Sécurité sociale (SS) sur les bas salaires | prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_aux_39_heures_au_30_06_2003.reduction_maximale
+
+Champ d'application `AllegementGeneralEntreprisesAux39HeuresAu30062003ReductionMaximale`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/allegement_general/entreprises_aux_39_heures_au_30_06_2003/reduction_maximale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-11-19.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2003-07-01 | 2004-07-01 | 0,208 |
+| 2004-07-01 | 2005-07-01 | 0,234 |
+
+Références :
+
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2003-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2004-07-01 : [Loi 2003-47 du 17/01/2003, art. 9](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006658857&cidTexte=JORFTEXT000000594652)
+- 2004-07-01 : [Décret 2003-487 du 11/06/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000787738)
+- 2005-07-01 : [Décret 2005-88 du 04/02/2005 - Article D. 241-9 abrogé](https://www.legifrance.gouv.fr/eli/decret/2005/2/4/2005-88/jo/texte)
+
+```catala-metadata
+déclaration champ d'application AllegementGeneralEntreprisesAux39HeuresAu30062003ReductionMaximale:
+  # prelevements_sociaux.reductions_cotisations_sociales.allegement_general.entreprises_aux_39_heures_au_30_06_2003.reduction_maximale (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AllegementGeneralEntreprisesAux39HeuresAu30062003ReductionMaximale:
+  définition valeur sous condition date_appréciation >= |2003-07-01| et date_appréciation < |2004-07-01|
+  conséquence égal à 0,208
+  définition valeur sous condition date_appréciation >= |2004-07-01| et date_appréciation < |2005-07-01|
+  conséquence égal à 0,234
+```
+
+### Exonération annuelle minimale de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.exoneration_annuelle_minimale
+
+Champ d'application `AubryiiExonerationAnnuelleMinimale`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/exoneration_annuelle_minimale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 636,32 € |
+| 2002-07-01 | 2003-07-01 | 647,77 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiExonerationAnnuelleMinimale:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.exoneration_annuelle_minimale (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiExonerationAnnuelleMinimale:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 636,32 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 647,77 €
+```
+
+### Majoration 1 de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.majoration_1
+
+Champ d'application `AubryiiMajoration1`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/majoration_1.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 222,58 € |
+| 2002-07-01 | 2003-07-01 | 226,59 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiMajoration1:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.majoration_1 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiMajoration1:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 222,58 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 226,59 €
+```
+
+### Majoration 2 de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.majoration_2
+
+Champ d'application `AubryiiMajoration2`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/majoration_2.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 556,74 € |
+| 2002-07-01 | 2003-07-01 | 566,76 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiMajoration2:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.majoration_2 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiMajoration2:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 556,74 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 566,76 €
+```
+
+### Paramètre 1 de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_1
+
+Champ d'application `AubryiiParametre1`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/parametre_1.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 6 601,35 € |
+| 2002-07-01 | 2003-07-01 | 6 720,17 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiParametre1:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_1 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiParametre1:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 6 601,35 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 6 720,17 €
+```
+
+### Paramètre 2 de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_2
+
+Champ d'application `AubryiiParametre2`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/parametre_2.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 1 094,65 € |
+| 2002-07-01 | 2003-07-01 | 1 114,35 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiParametre2:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_2 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiParametre2:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 1 094,65 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 1 114,35 €
+```
+
+### Paramètre 3 de l'allègement de cotisations sociales des lois Aubry II | prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_3
+
+Champ d'application `AubryiiParametre3`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/aubryii/parametre_3.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2003-07-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2002-07-01 | 3 181,31 € |
+| 2002-07-01 | 2003-07-01 | 3 238,57 € |
+
+Références :
+
+- 2001-07-01 : [Décret 2001-1120 du 26/11/2001](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000393830&categorieLien=id)
+- 2002-07-01 : Arrêté du 20/12/2002
+- 2003-07-01 : [Loi 2003-47 du 17/01/2003](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000594652)
+
+```catala-metadata
+déclaration champ d'application AubryiiParametre3:
+  # prelevements_sociaux.reductions_cotisations_sociales.aubryii.parametre_3 (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application AubryiiParametre3:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2002-07-01|
+  conséquence égal à 3 181,31 €
+  définition valeur sous condition date_appréciation >= |2002-07-01| et date_appréciation < |2003-07-01|
+  conséquence égal à 3 238,57 €
+```
+
+### Plafond (en nombre de Smic) du crédit d'impôt sur la compétitivité et l'emploi (CICE) | prelevements_sociaux.reductions_cotisations_sociales.cice.plafond_smic
+
+Champ d'application `CicePlafondSmic`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/cice/plafond_smic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2018-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2013-01-01 | 2019-01-01 | 2,5 |
+
+Références :
+
+- 2013-01-01 : [Loi 2012-1510 du 29/12/2012 (LFR pour 2012), art. 66](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026887905&cidTexte=JORFTEXT000026857857)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 86](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377744&cidTexte=JORFTEXT000036339197)
+
+```catala-metadata
+déclaration champ d'application CicePlafondSmic:
+  # prelevements_sociaux.reductions_cotisations_sociales.cice.plafond_smic (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CicePlafondSmic:
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 2,5
+```
+
+### Taux du crédit d'impot sur la compétitivité et l'emploi (CICE) | prelevements_sociaux.reductions_cotisations_sociales.cice.taux
+
+Champ d'application `CiceTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/cice/taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2018-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2013-01-01 | 2014-01-01 | 0,04 |
+| 2014-01-01 | 2017-01-01 | 0,06 |
+| 2017-01-01 | 2018-01-01 | 0,07 |
+| 2018-01-01 | 2019-01-01 | 0,06 |
+
+Références :
+
+- 2013-01-01 : [Loi 2012-1510 du 29/12/2012 (LFR pour 2012), art. 66](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026887905&cidTexte=JORFTEXT000026857857)
+- 2014-01-01 : [Loi 2012-1510 du 29/12/2012 (LFR pour 2012), art. 66](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026887905&cidTexte=JORFTEXT000026857857)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LFR pour 2017)](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000033734169)
+- 2018-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 86](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377744&cidTexte=JORFTEXT000036339197)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 86](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377744&cidTexte=JORFTEXT000036339197)
+
+```catala-metadata
+déclaration champ d'application CiceTaux:
+  # prelevements_sociaux.reductions_cotisations_sociales.cice.taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CiceTaux:
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 0,04
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,06
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,07
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,06
+```
+
+### Plafond (en nombre de Smic) du crédit d'impôt de taxe sur les salaires (CITS) | prelevements_sociaux.reductions_cotisations_sociales.cits.plafond_smic
+
+Champ d'application `CitsPlafondSmic`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/cits/plafond_smic.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2019-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2017-01-01 | 2019-01-01 | 2,5 |
+
+Références :
+
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 88](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760638&cidTexte=JORFTEXT000033734169)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 87](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377546&cidTexte=JORFTEXT000036339197)
+
+```catala-metadata
+déclaration champ d'application CitsPlafondSmic:
+  # prelevements_sociaux.reductions_cotisations_sociales.cits.plafond_smic (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CitsPlafondSmic:
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 2,5
+```
+
+### Taux du crédit d'impôt de taxe sur les salaires (CITS) | prelevements_sociaux.reductions_cotisations_sociales.cits.taux
+
+Champ d'application `CitsTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/cits/taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2019-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2017-01-01 | 2019-01-01 | 0,04 |
+
+Références :
+
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 88](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760638&cidTexte=JORFTEXT000033734169)
+- 2019-01-01 : [Loi 2017-1837 du 30/12/2017 (LF pour 2018), art. 87](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036377546&cidTexte=JORFTEXT000036339197)
+
+```catala-metadata
+déclaration champ d'application CitsTaux:
+  # prelevements_sociaux.reductions_cotisations_sociales.cits.taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CitsTaux:
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 0,04
+```
+
+### Plafond de rémunération (en nombre de Smic) de l'exonération intégrale de cotisations employeur en zone de restructuration de la défense (ZRD) | prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrd.plafond_exoneration_integrale_part_remuneration
+
+Champ d'application `ExonerationsGeographiquesCotisZrdPlafondExonerationIntegralePartRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/exonerations_geographiques_cotis/zrd/plafond_exoneration_integrale_part_remuneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-08-12.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 |  | 1,4 |
+
+Références :
+
+- 2009-01-01 : [Article 34 de la loi n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008 (1)](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037075159/)
+- 2009-01-01 : [BOSS.gouv.fr](https://boss.gouv.fr/portail/accueil/exonerations/exonerations-zonees.html#titre-chapitre-3--exoneration-applicab)
+
+```catala-metadata
+déclaration champ d'application ExonerationsGeographiquesCotisZrdPlafondExonerationIntegralePartRemuneration:
+  # prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrd.plafond_exoneration_integrale_part_remuneration (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ExonerationsGeographiquesCotisZrdPlafondExonerationIntegralePartRemuneration:
+  définition valeur sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à 1,4
+```
+
+### Plafond de rémunération (en nombre de Smic) de l'exonération de cotisations employeur au titre des embauches en zone de restructuration de la défense (ZRD) | prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrd.plafond_part_remuneration
+
+Champ d'application `ExonerationsGeographiquesCotisZrdPlafondPartRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/exonerations_geographiques_cotis/zrd/plafond_part_remuneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-08-12.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 |  | 2,4 |
+
+Références :
+
+- 2009-01-01 : [Article 34 de la loi n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008 (1)](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037075159/)
+- 2009-01-01 : [BOSS.gouv.fr](https://boss.gouv.fr/portail/accueil/exonerations/exonerations-zonees.html#titre-chapitre-3--exoneration-applicab)
+
+```catala-metadata
+déclaration champ d'application ExonerationsGeographiquesCotisZrdPlafondPartRemuneration:
+  # prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrd.plafond_part_remuneration (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ExonerationsGeographiquesCotisZrdPlafondPartRemuneration:
+  définition valeur sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à 2,4
+```
+
+### Plafond de rémunération (en nombre de Smic) de l'exonération intégrale de cotisations employeur au titre des embauches en zone de revitalisation rurale (ZRR) | prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrr.plafond_exoneration_integrale_part_remuneration
+
+Champ d'application `ExonerationsGeographiquesCotisZrrPlafondExonerationIntegralePartRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/exonerations_geographiques_cotis/zrr/plafond_exoneration_integrale_part_remuneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-08-12.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2008-03-01 | 1,5 |
+| 2008-03-01 | 2009-01-01 | 1,5 |
+| 2009-01-01 |  | 1,5 |
+
+Références :
+
+- 1997-01-01 : [Article L322-13, I., du Code du travail](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006648287/1996-11-15/)
+- 2008-03-01 : [Article L131-4-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006741069/2008-03-01)
+- 2009-01-01 : [Article 6 du décret n° 97-127 du 12 février 1997](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037456942)
+- 2009-01-01 : [BOSS.gouv.fr](https://boss.gouv.fr/portail/accueil/exonerations/exonerations-zonees.html#titre-chapitre-1--exoneration-applicab-section-3--modalites-dapplicatio-b-calcul-du-montant-de-lexonerat)
+
+```catala-metadata
+déclaration champ d'application ExonerationsGeographiquesCotisZrrPlafondExonerationIntegralePartRemuneration:
+  # prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrr.plafond_exoneration_integrale_part_remuneration (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ExonerationsGeographiquesCotisZrrPlafondExonerationIntegralePartRemuneration:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2008-03-01|
+  conséquence égal à 1,5
+  définition valeur sous condition date_appréciation >= |2008-03-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 1,5
+  définition valeur sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à 1,5
+```
+
+### Plafond de rémunération (en nombre de Smic) de l'exonération de cotisations employeur au titre des embauches en zone de revitalisation rurale (ZRR) | prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrr.plafond_part_remuneration
+
+Champ d'application `ExonerationsGeographiquesCotisZrrPlafondPartRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/exonerations_geographiques_cotis/zrr/plafond_part_remuneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-08-12.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2008-03-01 | 2009-01-01 | 2,4 |
+| 2009-01-01 |  | 2,4 |
+
+Références :
+
+- 2008-03-01 : [Article L131-4-2 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006741069/2008-03-01)
+- 2009-01-01 : [Article 6 du décret n° 97-127 du 12 février 1997](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037456942)
+- 2009-01-01 : [BOSS.gouv.fr](https://boss.gouv.fr/portail/accueil/exonerations/exonerations-zonees.html#titre-chapitre-1--exoneration-applicab-section-3--modalites-dapplicatio-b-calcul-du-montant-de-lexonerat)
+
+```catala-metadata
+déclaration champ d'application ExonerationsGeographiquesCotisZrrPlafondPartRemuneration:
+  # prelevements_sociaux.reductions_cotisations_sociales.exonerations_geographiques_cotis.zrr.plafond_part_remuneration (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ExonerationsGeographiquesCotisZrrPlafondPartRemuneration:
+  définition valeur sous condition date_appréciation >= |2008-03-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 2,4
+  définition valeur sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à 2,4
+```
+
+### Plafond de la part de rémunération des salariés (en nombre de Smic) concernée par l'exonération de cotisation employeur pour les jeunes entreprises innovantes (JEI) | prelevements_sociaux.reductions_cotisations_sociales.jei.plafond_part_remuneration
+
+Champ d'application `JeiPlafondPartRemuneration`, fichier `openfisca_france/parameters/prelevements_sociaux/reductions_cotisations_sociales/jei/plafond_part_remuneration.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-08-12.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 |  | 4,5 |
+
+Références :
+
+- 2011-01-01 : [Article 131, I. de la loi n° 2003-1311 du 30 décembre 2003 de finances pour 2004 (1)](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000037075129/)
+- 2011-01-01 : [Article 175 de la loi n° 2010-1657 du 29 décembre 2010 de finances pour 2011 (Introduit ce plafond)](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000023315782)
+
+```catala-metadata
+déclaration champ d'application JeiPlafondPartRemuneration:
+  # prelevements_sociaux.reductions_cotisations_sociales.jei.plafond_part_remuneration (unité OpenFisca : smic)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application JeiPlafondPartRemuneration:
+  définition valeur sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à 4,5
+```
+
+### Paramètres non repris
+
+Sans valeur numérique à compter de 2002-03-31, ou barème d'un autre type :
+
+- prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.dispositifs_de_reductions_des_cotisations_famille_1993_1996.0_1_1_smic
+- prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.dispositifs_de_reductions_des_cotisations_famille_1993_1996.1_1_1_2_smic
+- prelevements_sociaux.reductions_cotisations_sociales.alleg_gen.dispositifs_de_reductions_des_cotisations_famille_1993_1996.1_2_1_3_smic
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord1.annee1
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord1.annee2
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord1.annee3
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord1.annee4
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord1.annee5
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord2.annee1
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord2.annee2
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord2.annee3
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord2.annee4
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord2.annee5
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord3.annee1
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord3.annee2
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord3.annee3
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord3.annee4
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord3.annee5
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord4.annee1
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord4.annee2
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord4.annee3
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord4.annee4
+- prelevements_sociaux.reductions_cotisations_sociales.aubryi.accord4.annee5
+- prelevements_sociaux.reductions_cotisations_sociales.robien.reduction_temps_travail_10.taux_6annees_suivantes
+- prelevements_sociaux.reductions_cotisations_sociales.robien.reduction_temps_travail_10.taux_annee1
+- prelevements_sociaux.reductions_cotisations_sociales.robien.reduction_temps_travail_15.taux_6annees_suivantes
+- prelevements_sociaux.reductions_cotisations_sociales.robien.reduction_temps_travail_15.taux_annee1

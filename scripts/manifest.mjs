@@ -1,5 +1,5 @@
 // manifest.json: the compiler commit and the SHA-256 of every Catala source
-// (the articles of modules/), generated file (src/generated) and runtime file (src/runtime).
+// (the articles of modules/ and the modules of openfisca/), generated file (src/generated) and runtime file (src/runtime).
 // `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
@@ -20,7 +20,7 @@ export function computeManifest() {
   const files = {}
   // Articles in Catala: the targets of modules/ (the rest of codes/ is text).
   const articles = readdirSync(join(root, 'modules')).sort().map((l) => normalize(join('modules', readlinkSync(join(root, 'modules', l)))))
-  for (const f of [...articles, ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
+  for (const f of [...articles, ...walk('openfisca', '.catala_fr'), ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
     files[f] = createHash('sha256').update(readFileSync(join(root, f))).digest('hex')
   }
   return files

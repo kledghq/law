@@ -6,7 +6,9 @@
 # "> Module Cgi_287". Catala reads only .catala_fr files named after their
 # module: modules/ holds one link per article (cgi_287.catala_fr ->
 # ../codes/.../article_287.catala_fr), written by law.py sync. MODULES lists the
-# links, INCS is "-I modules", and clerk.toml includes modules/.
+# links, INCS is "-I modules", and clerk.toml includes modules/. The
+# modules of openfisca/ (OpenFisca parameters, scripts/openfisca.py) are
+# included the same way.
 root=$(cd "$(dirname "$0")/.." && pwd)
 catala_repo=${CATALA_REPO:-$(cd "$root/.." && pwd)/catala}
 image=${CATALA_IMAGE:-kledg-catala-dev}
@@ -15,8 +17,8 @@ in_catala() {
   docker run --rm -v "$catala_repo":/src -v "$root":/law "$image" sh -ec '
     export PATH=/src/_install/bin:$PATH
     cd /law
-    MODULES=$(ls modules/*.catala_fr | sort)
-    INCS="-I modules"
+    MODULES=$(ls modules/*.catala_fr openfisca/*.catala_fr | sort)
+    INCS="-I modules -I openfisca"
     [ -d _build/libcatala ] || clerk start >/dev/null
     '"$1"
 }

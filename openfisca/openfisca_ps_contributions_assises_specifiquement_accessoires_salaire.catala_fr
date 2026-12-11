@@ -1,0 +1,524 @@
+> Module Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire
+
+## OpenFisca : Prélèvements sociaux : contributions assises specifiquement accessoires salaire
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Taux sur les attributions gratuites d'options des contributions patronales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_attributions_gratuites_options
+
+Champ d'application `ContSurOptionsEmployeurTauxAttributionsGratuitesOptions`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/employeur/taux_attributions_gratuites_options.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-08-08 | 2017-01-01 | 0,2 |
+| 2017-01-01 | 2018-01-01 | 0,3 |
+| 2018-01-01 |  | 0,2 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2015-08-08 : [Loi 2015-990 du 06/08/2015, art. 135](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000030981962&cidTexte=JORFTEXT000030978561)
+- 2017-01-01 : [Loi 2016-1917 du 29/12/2016 (LF pour 2017), art. 61](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000033760816&cidTexte=JORFTEXT000033734169)
+- 2018-01-01 : [Loi 2017-1836 du 30/12/2017 (LF pour 2018), art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000036358460&cidTexte=JORFTEXT000036339090)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsEmployeurTauxAttributionsGratuitesOptions:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_attributions_gratuites_options (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsEmployeurTauxAttributionsGratuitesOptions:
+  définition valeur sous condition date_appréciation >= |2015-08-08| et date_appréciation < |2017-01-01|
+  conséquence égal à 0,2
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 0,3
+  définition valeur sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à 0,2
+```
+
+### Taux plein des contributions patronales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_plein
+
+Champ d'application `ContSurOptionsEmployeurTauxPlein`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/employeur/taux_plein.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2007-10-16 | 2011-01-01 | 0,1 |
+| 2011-01-01 | 2012-07-11 | 0,14 |
+| 2012-07-11 | 2015-08-08 | 0,3 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2011-01-01 : [Loi 2010-1594 du 20/12/2010 (LFSS pour 2011), art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000023262236&cidTexte=JORFTEXT000023261006)
+- 2012-07-11 : [Loi 2012-958 du 16/08/2012(LFR pour 2012), art. 31](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290011&cidTexte=JORFTEXT000026288927)
+- 2015-08-08 : [Loi 2015-990 du 06/08/2015, art. 135](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000030981962&cidTexte=JORFTEXT000030978561)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsEmployeurTauxPlein:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_plein (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsEmployeurTauxPlein:
+  définition valeur sous condition date_appréciation >= |2007-10-16| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,1
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-07-11|
+  conséquence égal à 0,14
+  définition valeur sous condition date_appréciation >= |2012-07-11| et date_appréciation < |2015-08-08|
+  conséquence égal à 0,3
+```
+
+### Taux réduit des contributions patronales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_reduit
+
+Champ d'application `ContSurOptionsEmployeurTauxReduit`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/employeur/taux_reduit.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2012-07-11 | 0,1 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2011-01-01 : [Loi 2010-1594 du 20/12/2010 (LFSS pour 2011), art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000023262236&cidTexte=JORFTEXT000023261006)
+- 2012-07-11 : [Loi 2012-958 du 16/08/2012(LFR pour 2012), art. 31](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290011&cidTexte=JORFTEXT000026288927)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsEmployeurTauxReduit:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_reduit (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsEmployeurTauxReduit:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-07-11|
+  conséquence égal à 0,1
+```
+
+### Taux sur les stock-options des contributions patronales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_stock_options
+
+Champ d'application `ContSurOptionsEmployeurTauxStockOptions`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/employeur/taux_stock_options.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2015-08-08 |  | 0,3 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2015-08-08 : [Loi 2015-990 du 06/08/2015, art. 135](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000030981962&cidTexte=JORFTEXT000030978561)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsEmployeurTauxStockOptions:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.employeur.taux_stock_options (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsEmployeurTauxStockOptions:
+  définition valeur sous condition date_appréciation >= |2015-08-08|
+  conséquence égal à 0,3
+```
+
+### Taux plein des contributions salariales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.salarie.taux_plein
+
+Champ d'application `ContSurOptionsSalarieTauxPlein`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/salarie/taux_plein.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2007-10-16 | 2011-01-01 | 0,025 |
+| 2011-01-01 | 2012-07-11 | 0,08 |
+| 2012-07-11 |  | 0,1 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2011-01-01 : [Loi 2010-1594 du 20/12/2010 (LFSS pour 2011), art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000023262236&cidTexte=JORFTEXT000023261006)
+- 2012-07-11 : [Loi 2012-958 du 16/08/2012(LFR pour 2012), art. 31](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290011&cidTexte=JORFTEXT000026288927)
+- 2012-07-11 : [Article L137-14 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033812493)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsSalarieTauxPlein:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.salarie.taux_plein (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsSalarieTauxPlein:
+  définition valeur sous condition date_appréciation >= |2007-10-16| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,025
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-07-11|
+  conséquence égal à 0,08
+  définition valeur sous condition date_appréciation >= |2012-07-11|
+  conséquence égal à 0,1
+```
+
+### Taux réduit des contributions salariales sur options et actions attribuées gratuitement | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.salarie.taux_reduit
+
+Champ d'application `ContSurOptionsSalarieTauxReduit`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/cont_sur_options/salarie/taux_reduit.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2011-01-01 | 2012-07-11 | 0,025 |
+
+Références :
+
+- 2007-10-16 : Articles L 137-13 et L 137-14 du CSS, créés par la Loi 2007-1786 du 19/12/2007 (LFSS pour 2008), art. 13
+- 2011-01-01 : [Loi 2010-1594 du 20/12/2010 (LFSS pour 2011), art. 11](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000023262236&cidTexte=JORFTEXT000023261006)
+- 2012-07-11 : [Loi 2012-958 du 16/08/2012(LFR pour 2012), art. 31](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290011&cidTexte=JORFTEXT000026288927)
+
+```catala-metadata
+déclaration champ d'application ContSurOptionsSalarieTauxReduit:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.cont_sur_options.salarie.taux_reduit (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ContSurOptionsSalarieTauxReduit:
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-07-11|
+  conséquence égal à 0,025
+```
+
+### Seuil des effectifs de l'entreprise à partir duquel les contributions patronales de prévoyance complémentaire rentrent dans l'assiette du FNAL à taux réduit | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.seuil_effectif_prevoyance_complementaire
+
+Champ d'application `ForfaitSocialSeuilEffectifPrevoyanceComplementaire`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/forfait_social/seuil_effectif_prevoyance_complementaire.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-18.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2012-01-01 | 0,0 |
+| 2012-01-01 | 2016-01-01 | 10,0 |
+| 2016-01-01 |  | 11,0 |
+
+Références :
+
+- 2016-01-01 : [Article L137-15 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031843575/2016-01-01)
+
+```catala-metadata
+déclaration champ d'application ForfaitSocialSeuilEffectifPrevoyanceComplementaire:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.seuil_effectif_prevoyance_complementaire (unité OpenFisca : people)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ForfaitSocialSeuilEffectifPrevoyanceComplementaire:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,0
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 10,0
+  définition valeur sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à 11,0
+```
+
+### Taux plein du forfait social | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_plein
+
+Champ d'application `ForfaitSocialTauxPlein`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/forfait_social/taux_plein.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2009-01-01 | 2010-01-01 | 0,02 |
+| 2010-01-01 | 2011-01-01 | 0,04 |
+| 2011-01-01 | 2012-01-01 | 0,06 |
+| 2012-01-01 | 2012-08-01 | 0,08 |
+| 2012-08-01 |  | 0,2 |
+
+Références :
+
+- 2009-01-01 : Loi 2008-1330 du 17/12/2008 (LFSS pour 2009),art. 13
+- 2010-01-01 : [Loi 2009-1646 du 24/12/2009 (LFSS pour 2010), art. 16](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021530855&cidTexte=JORFTEXT000021528998)
+- 2011-01-01 : Loi 2010-1594 du 20/12/2010 (LFSS pour 2011), art. 16 et 19
+- 2012-01-01 : [Loi 2011-1906 du 21/12/2011, art. 12 (LFSS pour 2012)](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000025007614&cidTexte=JORFTEXT000025005833)
+- 2012-08-01 : [Article L137-16 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026296021/2012-08-18)
+- 2012-08-01 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 33](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000026289187)
+
+```catala-metadata
+déclaration champ d'application ForfaitSocialTauxPlein:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_plein (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ForfaitSocialTauxPlein:
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 0,02
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 0,04
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,06
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2012-08-01|
+  conséquence égal à 0,08
+  définition valeur sous condition date_appréciation >= |2012-08-01|
+  conséquence égal à 0,2
+```
+
+### Taux réduit 1 du forfait social | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_1
+
+Champ d'application `ForfaitSocialTauxReduit1`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/forfait_social/taux_reduit_1.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2026-03-27.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2012-08-01 |  | 0,08 |
+
+Références :
+
+- 2012-08-01 : [Article L137-16 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026296021/2012-08-18)
+- 2012-08-01 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 33](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000026289187)
+
+```catala-metadata
+déclaration champ d'application ForfaitSocialTauxReduit1:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_1 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ForfaitSocialTauxReduit1:
+  définition valeur sous condition date_appréciation >= |2012-08-01|
+  conséquence égal à 0,08
+```
+
+### Taux réduit 2 du forfait social | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_2
+
+Champ d'application `ForfaitSocialTauxReduit2`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/forfait_social/taux_reduit_2.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-18.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2016-01-01 |  | 0,16 |
+
+Références :
+
+- 2016-01-01 : [Loi 2015-990 du 06/08/2015 ("loi Macron"), art. 149](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000030982066&cidTexte=JORFTEXT000030978561)
+- 2016-01-01 : [Article L137-16 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000026296021/2016-01-01)
+
+```catala-metadata
+déclaration champ d'application ForfaitSocialTauxReduit2:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_2 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ForfaitSocialTauxReduit2:
+  définition valeur sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à 0,16
+```
+
+### Taux réduit 3 du forfait social | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_3
+
+Champ d'application `ForfaitSocialTauxReduit3`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/forfait_social/taux_reduit_3.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-11-18.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,1 |
+
+Références :
+
+- 2019-01-01 : [Loi 2018-1203 du 22/12/2018 (LFSS pour 2019), art. 16](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000037849628&cidTexte=JORFTEXT000037847585)
+- 2019-01-01 : [Article L137-16 du Code de la sécurité sociale](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000037947832/2019-01-01)
+
+```catala-metadata
+déclaration champ d'application ForfaitSocialTauxReduit3:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.forfait_social.taux_reduit_3 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ForfaitSocialTauxReduit3:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,1
+```
+
+### Taux pour les retraites à droits certains de la contribution spéciale sur les contributions versées par l'employeur pour les régimes de retraites supplémentaires à prestations définies | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.droits_certains
+
+Champ d'application `RetraitesChapeauDroitsCertains`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/retraites_chapeau/droits_certains.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2020-01-01 |  | 0,297 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758675&cidTexte=JORFTEXT000000781627)
+- 2020-01-01 : [Ordonnance 2019-697 du 03/07/2019](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000038720909&categorieLien=id)
+
+```catala-metadata
+déclaration champ d'application RetraitesChapeauDroitsCertains:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.droits_certains (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetraitesChapeauDroitsCertains:
+  définition valeur sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à 0,297
+```
+
+### Majoration de la contribution spéciale sur les contributions versées par l'employeur pour les régimes de retraites supplémentaires à prestations définies | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.majoration
+
+Champ d'application `RetraitesChapeauMajoration`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/retraites_chapeau/majoration.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2010-01-01 | 2015-11-20 | 0,3 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758675&cidTexte=JORFTEXT000000781627)
+- 2010-01-01 : [Loi 2009-1646 du 24/12/2009 (LFSS pour 2010), art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021530853&cidTexte=JORFTEXT000021528998)
+- 2015-11-20 : [Décision 2015-498 QPC du 20/11/2015](https://www.conseil-constitutionnel.fr/decision/2015/2015498QPC.htm)
+
+```catala-metadata
+déclaration champ d'application RetraitesChapeauMajoration:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.majoration (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetraitesChapeauMajoration:
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2015-11-20|
+  conséquence égal à 0,3
+```
+
+### Taux 1 de la contribution spéciale sur les contributions versées par l'employeur pour les régimes de retraites supplémentaires à prestations définies | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_1
+
+Champ d'application `RetraitesChapeauTaux1`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/retraites_chapeau/taux_1.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2010-01-01 | 0,08 |
+| 2010-01-01 | 2013-01-01 | 0,16 |
+| 2013-01-01 |  | 0,32 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758675&cidTexte=JORFTEXT000000781627)
+- 2010-01-01 : [Loi 2009-1646 du 24/12/2009 (LFSS pour 2010), art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021530853&cidTexte=JORFTEXT000021528998)
+- 2013-01-01 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 32](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290013&cidTexte=JORFTEXT000026288927)
+
+```catala-metadata
+déclaration champ d'application RetraitesChapeauTaux1:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_1 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetraitesChapeauTaux1:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 0,08
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,16
+  définition valeur sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à 0,32
+```
+
+### Taux 2 de la contribution spéciale sur les contributions versées par l'employeur pour les régimes de retraites supplémentaires à prestations définies | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_2
+
+Champ d'application `RetraitesChapeauTaux2`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/retraites_chapeau/taux_2.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2010-01-01 | 0,06 |
+| 2010-01-01 | 2013-01-01 | 0,12 |
+| 2013-01-01 |  | 0,24 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758675&cidTexte=JORFTEXT000000781627)
+- 2010-01-01 : [Loi 2009-1646 du 24/12/2009 (LFSS pour 2010), art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021530853&cidTexte=JORFTEXT000021528998)
+- 2013-01-01 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 32](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290013&cidTexte=JORFTEXT000026288927)
+
+```catala-metadata
+déclaration champ d'application RetraitesChapeauTaux2:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_2 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetraitesChapeauTaux2:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 0,06
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,12
+  définition valeur sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à 0,24
+```
+
+### Taux 3 de la contribution spéciale sur les contributions versées par l'employeur pour les régimes de retraites supplémentaires à prestations définies | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_3
+
+Champ d'application `RetraitesChapeauTaux3`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/retraites_chapeau/taux_3.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2004-01-01 | 2010-01-01 | 0,12 |
+| 2010-01-01 | 2013-01-01 | 0,24 |
+| 2013-01-01 |  | 0,48 |
+
+Références :
+
+- 2004-01-01 : [Loi 2003-775 du 21/08/2003, art. 115](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000006758675&cidTexte=JORFTEXT000000781627)
+- 2010-01-01 : [Loi 2009-1646 du 24/12/2009 (LFSS pour 2010), art. 15](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000021530853&cidTexte=JORFTEXT000021528998)
+- 2013-01-01 : [Loi 2012-958 du 16/08/2012 (LFR pour 2012), art. 32](https://www.legifrance.gouv.fr/affichTexteArticle.do?idArticle=LEGIARTI000026290013&cidTexte=JORFTEXT000026288927)
+
+```catala-metadata
+déclaration champ d'application RetraitesChapeauTaux3:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.retraites_chapeau.taux_3 (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application RetraitesChapeauTaux3:
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 0,12
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 0,24
+  définition valeur sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à 0,48
+```
+
+### Taxe spéciale sur les contributions patronales de prévoyance | prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.taxe_contribution_prevoyance.taux
+
+Champ d'application `TaxeContributionPrevoyanceTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire/taxe_contribution_prevoyance/taux.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2012-01-01 | 0,08 |
+
+Références :
+
+- 1998-01-01 : Loi 97-1164de FSS du 19/12/1997
+- 2012-01-01 : Circulaire Acoss du 20/02/2012
+
+```catala-metadata
+déclaration champ d'application TaxeContributionPrevoyanceTaux:
+  # prelevements_sociaux.contributions_assises_specifiquement_accessoires_salaire.taxe_contribution_prevoyance.taux (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application TaxeContributionPrevoyanceTaux:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2012-01-01|
+  conséquence égal à 0,08
+```

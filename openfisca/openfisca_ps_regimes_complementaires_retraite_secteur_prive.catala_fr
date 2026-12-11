@@ -1,0 +1,2834 @@
+> Module Openfisca_ps_regimes_complementaires_retraite_secteur_prive
+
+## OpenFisca : Prélèvements sociaux : regimes complementaires retraite secteur prive
+
+Paramètres d'openfisca-france, dossier `prelevements_sociaux/regimes_complementaires_retraite_secteur_prive`, commit f86d4d0a9f, écrits par `python3 -I scripts/openfisca.py sync` : ne pas modifier.
+Valeurs en vigueur à compter du 2002-03-31. Ce sont des données d'OpenFisca, pas le texte
+de la loi : chaque paramètre cite ses sources.
+
+### Barème (Tranches A, B et C) pour les employeurs, pour leurs salariés cadres, des cotisations pour l'association pour la gestion du fonds de financement (AGFF) des retraites complémentaires du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.employeur.cadre.agffc
+
+Champ d'application `AgffEmployeurCadreAgffc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agff/employeur/cadre/agffc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2016-01-01 | 0,0 | 0,012 |
+| 2002-03-31 | 2016-01-01 | 1,0 | 0,013 |
+| 2002-03-31 | 2016-01-01 | 4,0 | 0,0 |
+| 2016-01-01 | 2019-01-01 | 0,0 | 0,012 |
+| 2016-01-01 | 2019-01-01 | 4,0 | 0,013 |
+| 2016-01-01 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 2001-04-01 : Accord Arrco-Agirc du 10/02/2001 (ch. III) et du 12/11/2003
+- 2016-01-01 : Accord Arrco-Agirc du 30/10/2015 (art. 3)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgffEmployeurCadreAgffc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.employeur.cadre.agffc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgffEmployeurCadreAgffc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,012
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,013
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,012
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,013
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème non-cadre pour les employeurs, pour leurs salariés non-cadre, des cotisations pour l'association pour la gestion du fonds de financement (AGFF) des retraites complémentaires du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.employeur.noncadre.agffnc
+
+Champ d'application `AgffEmployeurNoncadreAgffnc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agff/employeur/noncadre/agffnc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2019-01-01 | 0,0 | 0,012 |
+| 2002-03-31 | 2019-01-01 | 1,0 | 0,013 |
+| 2002-03-31 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2001-04-01 : Accord Arrco-Agirc du 10/02/2001 (ch. III) et du 12/11/2003
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgffEmployeurNoncadreAgffnc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.employeur.noncadre.agffnc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgffEmployeurNoncadreAgffnc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,012
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,013
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Barème (Tranches A, B et C) pour les salariés cadres des cotisations pour l'association pour la gestion du fonds de financement (AGFF) des retraites complémentaires du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.salarie.cadre.agff
+
+Champ d'application `AgffSalarieCadreAgff`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agff/salarie/cadre/agff.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2016-01-01 | 0,0 | 0,008 |
+| 2002-03-31 | 2016-01-01 | 1,0 | 0,009 |
+| 2002-03-31 | 2016-01-01 | 4,0 | 0,0 |
+| 2016-01-01 | 2019-01-01 | 0,0 | 0,008 |
+| 2016-01-01 | 2019-01-01 | 4,0 | 0,009 |
+| 2016-01-01 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 2001-04-01 : Accord Arrco-Agirc du 10/02/2001 (ch. III) et du 12/11/2003
+- 2016-01-01 : Accord Arrco-Agirc du 30/10/2015 (art. 3)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgffSalarieCadreAgff:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.salarie.cadre.agff : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgffSalarieCadreAgff:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2016-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,008
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,009
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,008
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,009
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème non-cadre pour les salariés non-cadre des cotisations pour l'association pour la gestion du fonds de financement (AGFF) des retraites complémentaires du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.salarie.noncadre.agff
+
+Champ d'application `AgffSalarieNoncadreAgff`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agff/salarie/noncadre/agff.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2019-01-01 | 0,0 | 0,008 |
+| 2002-03-31 | 2019-01-01 | 1,0 | 0,009 |
+| 2002-03-31 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2001-04-01 : Accord Arrco-Agirc du 10/02/2001 (ch. III) et du 12/11/2003
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgffSalarieNoncadreAgff:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agff.salarie.noncadre.agff : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgffSalarieNoncadreAgff:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,008
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,009
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Taux d'appel des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_appel
+
+Champ d'application `AgircTauxAppel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_appel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2019-01-01 | 1,25 |
+
+Références :
+
+- 1995-01-01 : Accord AGIRC du 09/02/1994
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxAppel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_appel (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AgircTauxAppel:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à 1,25
+```
+
+### Taux contractuels (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_contractuels.entreprises_apres_01_01_1981.agirc
+
+Champ d'application `AgircTauxContractuelsEntreprisesApres01011981Agirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_contractuels/entreprises_apres_01_01_1981/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,16 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,16 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,1624 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,1624 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,1634 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,1634 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,1644 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,1644 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_contractuels.entreprises_apres_01_01_1981.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxContractuelsEntreprisesApres01011981Agirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1624
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1624
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1634
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1634
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1644
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1644
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux contractuels (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_contractuels.entreprises_avant_01_01_1981.agirc
+
+Champ d'application `AgircTauxContractuelsEntreprisesAvant01011981Agirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_contractuels/entreprises_avant_01_01_1981/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,16 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,16 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,1624 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,1624 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,1634 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,1634 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,1644 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,1644 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_contractuels.entreprises_avant_01_01_1981.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxContractuelsEntreprisesAvant01011981Agirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1624
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1624
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1634
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1634
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1644
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1644
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux effectifs (entreprises après 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_apres_01_01_1981.agirc
+
+Champ d'application `AgircTauxEffectifsEntreprisesApres01011981Agirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs/entreprises_apres_01_01_1981/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,2 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,2 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,20299999999999999 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,20299999999999999 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,20425 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,20425 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,2055 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,2055 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_apres_01_01_1981.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsEntreprisesApres01011981Agirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20299999999999999
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20299999999999999
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20425
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20425
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2055
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2055
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux effectifs (entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_avant_01_01_1981.agirc
+
+Champ d'application `AgircTauxEffectifsEntreprisesAvant01011981Agirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs/entreprises_avant_01_01_1981/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,2 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,2 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,20299999999999999 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,20299999999999999 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,20425 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,20425 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,2055 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,2055 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs.entreprises_avant_01_01_1981.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsEntreprisesAvant01011981Agirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20299999999999999
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20299999999999999
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20425
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,20425
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2055
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,2055
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux effectifs - barème employeur (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.employeur.agirc
+
+Champ d'application `AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs_salaries_employeurs/avant81/employeur/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,125 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,125 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,126 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,126 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,1268 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,1268 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,1275 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,1275 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.employeur.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsSalariesEmployeursAvant81EmployeurAgirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,125
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,125
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,126
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,126
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1268
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1268
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1275
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1275
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux effectifs - barème salarié (Entreprises avant 1981) des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.salarie.agirc
+
+Champ d'application `AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs_salaries_employeurs/avant81/salarie/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 1,0 | 0,075 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,075 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 1,0 | 0,077 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,077 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,0775 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,0775 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,078 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,078 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.avant81.salarie.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsSalariesEmployeursAvant81SalarieAgirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,077
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,077
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0775
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0775
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,078
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,078
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème employeur depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.depuis81.employeur.agirc
+
+Champ d'application `AgircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs_salaries_employeurs/depuis81/employeur/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,125 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,126 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,1268 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,1275 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+| 2019-01-01 |  | 0,0 | 0,0 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.depuis81.employeur.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsSalariesEmployeursDepuis81EmployeurAgirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,125
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,126
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1268
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,1275
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème salarié depuis 1981 des cotisations de régimes complémentaire de retraite des cades (AGIRC) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.depuis81.salarie.agirc
+
+Champ d'application `AgircTauxEffectifsSalariesEmployeursDepuis81SalarieAgirc`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc/taux_effectifs_salaries_employeurs/depuis81/salarie/agirc.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2006-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2006-01-01 | 4,0 | 0,075 |
+| 2002-03-31 | 2006-01-01 | 8,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 0,0 | 0,0 |
+| 2006-01-01 | 2014-01-01 | 4,0 | 0,077 |
+| 2006-01-01 | 2014-01-01 | 8,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 4,0 | 0,0775 |
+| 2014-01-01 | 2015-01-01 | 8,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 4,0 | 0,078 |
+| 2015-01-01 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 1999-01-01 : Accord AGIRC-ARRCO du 25/04/1996
+- 2006-01-01 : Accord AGIRC-ARRCO du 13/11/2003
+- 2014-01-01 : AGIRC-ARRCO Circulaire 2013-16-DRJ
+- 2015-01-01 : AGIRC-ARRCO Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : AGIRC-ARRCO Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : AGIRC-ARRCO Circulaire 2016-11-DRJ du 16/12/2016
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application AgircTauxEffectifsSalariesEmployeursDepuis81SalarieAgirc:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc.taux_effectifs_salaries_employeurs.depuis81.salarie.agirc : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircTauxEffectifsSalariesEmployeursDepuis81SalarieAgirc:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2006-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,077
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0775
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 4,0)
+       sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,078
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Cotisations employeur aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.employeur.agirc_arrco
+
+Champ d'application `AgircArrcoEmployeurAgircArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc_arrco/employeur/agirc_arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0472 |
+| 2019-01-01 |  | 1,0 | 0,1295 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000036731682/)
+
+```catala-metadata
+déclaration champ d'application AgircArrcoEmployeurAgircArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.employeur.agirc_arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircArrcoEmployeurAgircArrco:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0472
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1295
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Cotisations salarié aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.salarie.agirc_arrco
+
+Champ d'application `AgircArrcoSalarieAgircArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc_arrco/salarie/agirc_arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-13.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0315 |
+| 2019-01-01 |  | 1,0 | 0,0864 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire, art.35](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036731898#KALIARTI000036731898)
+- 2019-01-01 : [Paramètres du régime Agirc-Arrco](https://www.agirc-arrco.fr/nos-etudes-et-publications/documentation-institutionnelle/parametres-et-donnees-statistiques/)
+
+```catala-metadata
+déclaration champ d'application AgircArrcoSalarieAgircArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.salarie.agirc_arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircArrcoSalarieAgircArrco:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0315
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0864
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux d'appel des cotisations aux régimes complémentaires de retraite du secteur privé après fusion de l'AGIRC et de l'ARRCO | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_appel
+
+Champ d'application `AgircArrcoTxAppel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc_arrco/tx_appel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 1,27 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/conventions_accords/2017/ANI_Retraite_17nov2017_01012019.pdf)
+- 2025-08-20 : [Paramètres et chiffres du régime](https://www.agirc-arrco.fr/nous-connaitre/nos-etudes-et-publications/documentation-institutionnelle/parametres-et-donnees-statistiques/)
+
+```catala-metadata
+déclaration champ d'application AgircArrcoTxAppel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_appel (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application AgircArrcoTxAppel:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 1,27
+```
+
+### Taux de calcul de points des cotisations aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_calcul
+
+Champ d'application `AgircArrcoTxCalcul`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc_arrco/tx_calcul.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,062 |
+| 2019-01-01 |  | 1,0 | 0,17 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/conventions_accords/2017/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application AgircArrcoTxCalcul:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_calcul : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircArrcoTxCalcul:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,062
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,17
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Cotisations totales aux régimes complémentaires de retraite après fusion de l'AGIRC et de l'ARRCO (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_total
+
+Champ d'application `AgircArrcoTxTotal`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/agirc_arrco/tx_total.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0787 |
+| 2019-01-01 |  | 1,0 | 0,2159 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/conventions_accords/2017/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application AgircArrcoTxTotal:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco.tx_total : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application AgircArrcoTxTotal:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0787
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2159
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème employeur des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.employeur.apec
+
+Champ d'application `ApecEmployeurApec`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/apec/employeur/apec.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2011-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2011-01-01 | 1,0 | 0,00036 |
+| 2002-03-31 | 2011-01-01 | 4,0 | 0,0 |
+| 2011-01-01 |  | 0,0 | 0,00036 |
+| 2011-01-01 |  | 1,0 | 0,00036 |
+| 2011-01-01 |  | 4,0 | 0,0 |
+
+Références :
+
+- 2011-01-01 : [Circulaire AGIRC 2010-5-DF du 29/07/2010](https://web.archive.org/web/20160627184906/https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc/201005df.pdf)
+
+```catala-metadata
+déclaration champ d'application ApecEmployeurApec:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.employeur.apec : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ApecEmployeurApec:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2011-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00036
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,00036
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00036
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+```
+
+### Forfait annuel des cotisations employeur pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.employeur.forfait_annuel
+
+Champ d'application `ApecEmployeurForfaitAnnuel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/apec/employeur/forfait_annuel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 10,16 € |
+| 2003-01-01 | 2004-01-01 | 10,51 € |
+| 2004-01-01 | 2005-01-01 | 10,70 € |
+| 2005-01-01 | 2006-01-01 | 10,87 € |
+| 2006-01-01 | 2007-01-01 | 11,18 € |
+| 2007-01-01 | 2008-01-01 | 11,59 € |
+| 2008-01-01 | 2009-01-01 | 11,98 € |
+| 2009-01-01 | 2010-01-01 | 12,35 € |
+| 2010-01-01 |  | 12,46 € |
+
+Références :
+
+- 1976-01-01 : Protocole d'accord Agirc-Apec du 30/12/1975.
+- 1976-01-01 : [Avenant n°5 du 17/11/1975](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000668581&categorieLien=id)
+- 2006-01-01 : Circulaire AGIRC-ARRCO 2005-19-DRE du 13/12/2005
+- 2007-01-01 : Circulaire AGIRC-ARRCO 2006-17-DRE du 18/12/2006
+- 2008-01-01 : Circulaire AGIRC-ARRCO 2007-27-DRE du 14/12/2007
+- 2009-01-01 : Circulaire AGIRC-ARRCO 2009-1-DRE du 05/01/2009
+- 2010-01-01 : Circulaire AGIRC-ARRCO 2009-30- DRE du 16/12/2009
+- 2011-01-01 : Circulaire AGIRC 2010-5-DF du 29/07/2010
+
+```catala-metadata
+déclaration champ d'application ApecEmployeurForfaitAnnuel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.employeur.forfait_annuel (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application ApecEmployeurForfaitAnnuel:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 10,16 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 10,51 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 10,70 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 10,87 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 11,18 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 11,59 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 11,98 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 12,35 €
+  définition valeur sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à 12,46 €
+```
+
+### Barème salarié des cotisations pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.salarie.apec
+
+Champ d'application `ApecSalarieApec`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/apec/salarie/apec.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2011-01-01 | 0,0 | 0,0 |
+| 2002-03-31 | 2011-01-01 | 1,0 | 0,00024 |
+| 2002-03-31 | 2011-01-01 | 4,0 | 0,0 |
+| 2011-01-01 |  | 0,0 | 0,00024 |
+| 2011-01-01 |  | 1,0 | 0,00024 |
+| 2011-01-01 |  | 4,0 | 0,0 |
+
+Références :
+
+- 2011-01-01 : [Circulaire AGIRC 2010-5-DF du 29/07/2010](https://web.archive.org/web/20160627184906/https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc/201005df.pdf)
+
+```catala-metadata
+déclaration champ d'application ApecSalarieApec:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.salarie.apec : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ApecSalarieApec:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2011-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00024
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,00024
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 4,0 alors plafond_sécurité_sociale * 4,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,00024
+    + (si assiette <= plafond_sécurité_sociale * 4,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 4,0)) * 0,0
+```
+
+### Forfait annuel des cotisations salarié pour l'association pour l'emploi des cades (APEC), régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.salarie.forfait_annuel
+
+Champ d'application `ApecSalarieForfaitAnnuel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/apec/salarie/forfait_annuel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 6,77 € |
+| 2003-01-01 | 2004-01-01 | 7 € |
+| 2004-01-01 | 2005-01-01 | 7,13 € |
+| 2005-01-01 | 2006-01-01 | 7,25 € |
+| 2006-01-01 | 2007-01-01 | 7,46 € |
+| 2007-01-01 | 2008-01-01 | 7,72 € |
+| 2008-01-01 | 2009-01-01 | 7,99 € |
+| 2009-01-01 | 2010-01-01 | 8,23 € |
+| 2010-01-01 |  | 8,31 € |
+
+Références :
+
+- 1976-01-01 : Protocole d'accord Agirc-Apec du 30/12/1975.
+- 1976-01-01 : [Avenant n°5 du 17/11/1975](https://www.legifrance.gouv.fr/affichTexte.do?cidTexte=JORFTEXT000000668581&categorieLien=id)
+- 2006-01-01 : Circulaire AGIRC-ARRCO 2005-19-DRE du 13/12/2005
+- 2007-01-01 : Circulaire AGIRC-ARRCO 2006-17-DRE du 18/12/2006
+- 2008-01-01 : Circulaire AGIRC-ARRCO 2007-27-DRE du 14/12/2007
+- 2009-01-01 : Circulaire AGIRC-ARRCO 2009-1-DRE du 05/01/2009
+- 2010-01-01 : Circulaire AGIRC-ARRCO 2009-30- DRE du 16/12/2009
+- 2011-01-01 : Circulaire AGIRC 2010-5-DF du 29/07/2010
+
+```catala-metadata
+déclaration champ d'application ApecSalarieForfaitAnnuel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec.salarie.forfait_annuel (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application ApecSalarieForfaitAnnuel:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 6,77 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 7 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 7,13 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 7,25 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 7,46 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 7,72 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 7,99 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 8,23 €
+  définition valeur sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à 8,31 €
+```
+
+### Taux d'appel des cotisations au régimes complémentaire de retraite des non-cadres (ARRCO) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_appel
+
+Champ d'application `ArrcoTauxAppel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_appel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-01-01.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2019-01-01 | 1,25 |
+
+Références :
+
+- 1992-01-01 : Accords ARRCO du 12/11/86 et du 01/12/89
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxAppel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_appel (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application ArrcoTauxAppel:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à 1,25
+```
+
+### Taux contractuels (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_contractuels.entreprises_apres_01_01_1997.arrco
+
+Champ d'application `ArrcoTauxContractuelsEntreprisesApres01011997Arrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_contractuels/entreprises_apres_01_01_1997/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,06 |
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,16 |
+| 2002-03-31 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,061 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,161 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,062 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,162 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxContractuelsEntreprisesApres01011997Arrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_contractuels.entreprises_apres_01_01_1997.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxContractuelsEntreprisesApres01011997Arrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,06
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,061
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,161
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,062
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,162
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Taux contractuels (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_contractuels.entreprises_avant_01_01_1997.arrco
+
+Champ d'application `ArrcoTauxContractuelsEntreprisesAvant01011997Arrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_contractuels/entreprises_avant_01_01_1997/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,06 |
+| 2002-03-31 | 2004-01-01 | 1,0 | 0,12 |
+| 2002-03-31 | 2004-01-01 | 3,0 | 0,0 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,06 |
+| 2004-01-01 | 2005-01-01 | 1,0 | 0,14 |
+| 2004-01-01 | 2005-01-01 | 3,0 | 0,0 |
+| 2005-01-01 | 2014-01-01 | 0,0 | 0,06 |
+| 2005-01-01 | 2014-01-01 | 1,0 | 0,16 |
+| 2005-01-01 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,061 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,161 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,062 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,162 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxContractuelsEntreprisesAvant01011997Arrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_contractuels.entreprises_avant_01_01_1997.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxContractuelsEntreprisesAvant01011997Arrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,06
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,12
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,06
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,14
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,06
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,16
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,061
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,161
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,062
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,162
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Taux effectifs (entreprises après 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs.entreprises_apres_01_01_1997.arrco
+
+Champ d'application `ArrcoTauxEffectifsEntreprisesApres01011997Arrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs/entreprises_apres_01_01_1997/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,075 |
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,2 |
+| 2002-03-31 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,07625 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,20125 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0775 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,2025 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsEntreprisesApres01011997Arrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs.entreprises_apres_01_01_1997.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsEntreprisesApres01011997Arrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,07625
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20125
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0775
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2025
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Taux effectifs (entreprises avant 01/01/1997) des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs.entreprises_avant_01_01_1997.arrco
+
+Champ d'application `ArrcoTauxEffectifsEntreprisesAvant01011997Arrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs/entreprises_avant_01_01_1997/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,075 |
+| 2002-03-31 | 2004-01-01 | 1,0 | 0,15 |
+| 2002-03-31 | 2004-01-01 | 3,0 | 0,0 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,075 |
+| 2004-01-01 | 2005-01-01 | 1,0 | 0,17500000000000002 |
+| 2004-01-01 | 2005-01-01 | 3,0 | 0,0 |
+| 2005-01-01 | 2014-01-01 | 0,0 | 0,075 |
+| 2005-01-01 | 2014-01-01 | 1,0 | 0,2 |
+| 2005-01-01 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,07625 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,20125 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0775 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,2025 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsEntreprisesAvant01011997Arrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs.entreprises_avant_01_01_1997.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsEntreprisesAvant01011997Arrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,15
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,17500000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,075
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,07625
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,20125
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0775
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,2025
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Barème employeur pour les salariés cadres, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.cadre.arrco
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursEmployeurCadreArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/employeur/cadre/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,045 |
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,04575 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0465 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurCadreArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.cadre.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurCadreArrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,045
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,04575
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0465
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.noncadre.arrco
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursEmployeurNoncadreArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/employeur/noncadre/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-01-01.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,045 |
+| 2002-03-31 | 2004-01-01 | 1,0 | 0,09 |
+| 2002-03-31 | 2004-01-01 | 3,0 | 0,0 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,045 |
+| 2004-01-01 | 2005-01-01 | 1,0 | 0,10500000000000001 |
+| 2004-01-01 | 2005-01-01 | 3,0 | 0,0 |
+| 2005-01-01 | 2014-01-01 | 0,0 | 0,045 |
+| 2005-01-01 | 2014-01-01 | 1,0 | 0,12 |
+| 2005-01-01 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,04575 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,12075 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,0465 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,1215 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurNoncadreArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.noncadre.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurNoncadreArrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,045
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,09
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,045
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,10500000000000001
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,045
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,12
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,04575
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,12075
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0465
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1215
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Tranche 2 (après 1997) du barème employeur pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.tranche_2_apres_1997
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursEmployeurTranche2Apres1997`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/employeur/tranche_2_apres_1997.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-01-01.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,12 |
+| 2002-03-31 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,12075 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,1215 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurTranche2Apres1997:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.employeur.tranche_2_apres_1997 : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursEmployeurTranche2Apres1997:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,12
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,12075
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,1215
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Barème salarié cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.cadre.arrco
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursSalarieCadreArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/salarie/cadre/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 0,0 | 0,03 |
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0305 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,031 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieCadreArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.cadre.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieCadreArrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,03
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0305
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,031
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0
+```
+
+### Barème salarié non-cadre des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.noncadre.arrco
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursSalarieNoncadreArrco`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/salarie/noncadre/arrco.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2004-01-01 | 0,0 | 0,03 |
+| 2002-03-31 | 2004-01-01 | 1,0 | 0,06 |
+| 2002-03-31 | 2004-01-01 | 3,0 | 0,0 |
+| 2004-01-01 | 2005-01-01 | 0,0 | 0,03 |
+| 2004-01-01 | 2005-01-01 | 1,0 | 0,07 |
+| 2004-01-01 | 2005-01-01 | 3,0 | 0,0 |
+| 2005-01-01 | 2014-01-01 | 0,0 | 0,03 |
+| 2005-01-01 | 2014-01-01 | 1,0 | 0,08000000000000002 |
+| 2005-01-01 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 0,0 | 0,0305 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,08050000000000002 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 0,0 | 0,031 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,08100000000000002 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieNoncadreArrco:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.noncadre.arrco : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieNoncadreArrco:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2004-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,03
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,06
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,03
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,07
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,03
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08000000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0305
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08050000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,031
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08100000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Tranche 2 (après 1997) du barème salarié pour les employeurs non-cadre, des cotisations au régime complémentaire de retraite des non-cadres (ARRCO) du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.tranche_2_apres_1997
+
+Champ d'application `ArrcoTauxEffectifsSalariesEmployeursSalarieTranche2Apres1997`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/arrco/taux_effectifs_salaries_employeurs/salarie/tranche_2_apres_1997.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-01-01.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2014-01-01 | 1,0 | 0,08000000000000002 |
+| 2002-03-31 | 2014-01-01 | 3,0 | 0,0 |
+| 2014-01-01 | 2015-01-01 | 1,0 | 0,08050000000000002 |
+| 2014-01-01 | 2015-01-01 | 3,0 | 0,0 |
+| 2015-01-01 | 2019-01-01 | 1,0 | 0,08100000000000002 |
+| 2015-01-01 | 2019-01-01 | 3,0 | 0,0 |
+
+Références :
+
+- 2002-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2004-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2005-01-01 : Accord ARRCO du 25/04/1996, art. 26
+- 2014-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2015-01-01 : Accord AGIRC-ARRCO du 13/03/2013
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieTranche2Apres1997:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.arrco.taux_effectifs_salaries_employeurs.salarie.tranche_2_apres_1997 : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application ArrcoTauxEffectifsSalariesEmployeursSalarieTranche2Apres1997:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2014-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08000000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08050000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+  définition montant sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 3,0 alors plafond_sécurité_sociale * 3,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,08100000000000002
+    + (si assiette <= plafond_sécurité_sociale * 3,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 3,0)) * 0,0
+```
+
+### Barème employeur de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg.employeur.ceg
+
+Champ d'application `CegEmployeurCeg`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/ceg/employeur/ceg.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-14.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0129 |
+| 2019-01-01 |  | 1,0 | 0,0162 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire, art. 37](https://www.legifrance.gouv.fr/conv_coll/article/KALIARTI000036731900#KALIARTI000036731900)
+
+```catala-metadata
+déclaration champ d'application CegEmployeurCeg:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg.employeur.ceg : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CegEmployeurCeg:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0129
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0162
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème salarié de la contribution d'équilibre général (CEG) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg.salarie.ceg
+
+Champ d'application `CegSalarieCeg`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/ceg/salarie/ceg.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2024-03-13.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0086 |
+| 2019-01-01 |  | 1,0 | 0,0108 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/wp-content/uploads/2021/10/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application CegSalarieCeg:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg.salarie.ceg : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CegSalarieCeg:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 1,0 alors plafond_sécurité_sociale * 1,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0086
+    + (si assiette <= plafond_sécurité_sociale * 1,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 1,0)
+       sinon assiette - (plafond_sécurité_sociale * 1,0)) * 0,0108
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème employeur des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet.employeur.cet
+
+Champ d'application `CetEmployeurCet`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cet/employeur/cet.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2019-01-01 | 0,0 | 0,0022 |
+| 2002-03-31 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 1998-01-01 : Référence non trouvée
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/wp-content/uploads/2021/10/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application CetEmployeurCet:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet.employeur.cet : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CetEmployeurCet:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0022
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème salarié (sous 8 PSS) des cotisations retraites exceptionnelle et temporaire (CET) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet.salarie.cet
+
+Champ d'application `CetSalarieCet`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cet/salarie/cet.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2002-03-31 | 2019-01-01 | 0,0 | 0,0013 |
+| 2002-03-31 | 2019-01-01 | 8,0 | 0,0 |
+
+Références :
+
+- 1998-01-01 : Référence non trouvée
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/wp-content/uploads/2021/10/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application CetSalarieCet:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet.salarie.cet : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application CetSalarieCet:
+  définition montant sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0013
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème employeur de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.employeur.cet2019
+
+Champ d'application `Cet2019EmployeurCet2019`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cet2019/employeur/cet2019.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0021 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/wp-content/uploads/2021/10/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application Cet2019EmployeurCet2019:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.employeur.cet2019 : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application Cet2019EmployeurCet2019:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0021
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Barème salarié de la contribution d'équilibre technique (CET) aux régimes complémentaires de retraite (secteur privé) | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.salarie.cet2019
+
+Champ d'application `Cet2019SalarieCet2019`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cet2019/salarie/cet2019.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Seuil (en PSS) | Taux |
+|---|---|---|---|
+| 2019-01-01 |  | 0,0 | 0,0014 |
+| 2019-01-01 |  | 8,0 | 0,0 |
+
+Références :
+
+- 2019-01-01 : [Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire](https://www.agirc-arrco.fr/wp-content/uploads/2021/10/ANI_Retraite_17nov2017_01012019.pdf)
+
+```catala-metadata
+déclaration champ d'application Cet2019SalarieCet2019:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.salarie.cet2019 : barème à taux marginaux, seuils en plafonds de la sécurité sociale
+  entrée date_appréciation contenu date
+  entrée assiette contenu argent
+  entrée plafond_sécurité_sociale contenu argent
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application Cet2019SalarieCet2019:
+  définition montant sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à
+    (si assiette <= plafond_sécurité_sociale * 0,0 alors 0 €
+       sinon si assiette >= plafond_sécurité_sociale * 8,0 alors plafond_sécurité_sociale * 8,0 - (plafond_sécurité_sociale * 0,0)
+       sinon assiette - (plafond_sécurité_sociale * 0,0)) * 0,0014
+    + (si assiette <= plafond_sécurité_sociale * 8,0 alors 0 € sinon assiette - (plafond_sécurité_sociale * 8,0)) * 0,0
+```
+
+### Taux global de l contribution d'équilibre technique (CET) des régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.total
+
+Champ d'application `Cet2019Total`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cet2019/total.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2019-01-01 |  | 0,0035 |
+
+Références :
+
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application Cet2019Total:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019.total (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application Cet2019Total:
+  définition valeur sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à 0,0035
+```
+
+### Taux de cotisation à la retraite complémentaire pour demandeur d'emploi ou repreneur d'activité | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cotisation_retraite_complementaire.chomage.taux
+
+Champ d'application `CotisationRetraiteComplementaireChomageTaux`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/cotisation_retraite_complementaire/chomage/taux.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2025-08-20.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,03 |
+
+Références :
+
+- 2001-07-01 : [Arrêté du 4 décembre 2000 portant agrément de la convention du 1er janvier 2001 relative à l'aide au retour à l'emploi et à l'indemnisation du chômage et du règlement annexé à cette convention](https://www.legifrance.gouv.fr/jorf/article_jo/JORFARTI000002221609)
+- 2001-07-01 : [Règlement annexé à la Convention du 1er janvier 2001 relative à l'aide au retour à l'emploi et à l'indemnisation du chômage](https://www.unedic.org/ged/documents/regulatory_texts/pdf/RglACh01.pdf)
+- 2006-07-21 : [Circulaire Unédic n°2006-14 du 21 juillet 2006](https://www.unedic.org/ged/documents/circulars/pdf/ci200614.pdf)
+- 2009-04-22 : [Circulaire Unédic n°2009-10 du 22 avril 2009](https://www.unedic.org/ged/documents/circulars/pdf/ci200910.pdf)
+- 2011-05-06 : [Circulaire Unédic n°2011-25 DU 7 juillet 2011](https://www.unedic.org/ged/documents/circulars/pdf/ci201125.pdf)
+- 2014-09-30 : [Circulaire Unédic n°2014-26 DU 30 septembre 2014](https://www.unedic.org/ged/documents/circulars/pdf/ci201426.pdf)
+- 2017-07-24 : [Circulaire Unédic n°2017-20 du 24 juillet 2017](https://www.unedic.org/ged/documents/circulars/pdf/PRE-CIRC-Ci2017-20.pdf)
+- 2019-07-29 : [Article 31 du Décret n° 2019-797 du 26 juillet 2019 relatif au régime d'assurance chômage](https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000038869252)
+- 2019-07-29 : [Circulaire Unédic n°2019-12 du 1er novembre 2019](https://www.unedic.org/ged/documents/circulars/pdf/PRE-CIRC-Circulaire_n2019-12_du_1er_novembre_2019.pdf)
+- 2021-10-01 : [Circulaire Unédic n°2021-13 du 19 octobre 2021](https://www.unedic.org/ged/documents/circulars/pdf/PRE-CIRC-Circulaire_n_2021-13_du_19_octobre_2021.pdf)
+- 2025-04-01 : [Circulaire n° 2025-03 du 1er avril 2025](https://www.unedic.org/storage/uploads/2025/04/08/PRE-CIRC-Circulaire_n_2025-03_du_1er_avril_2025_uid_67f53cc00a07f.pdf)
+
+```catala-metadata
+déclaration champ d'application CotisationRetraiteComplementaireChomageTaux:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cotisation_retraite_complementaire.chomage.taux
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application CotisationRetraiteComplementaireChomageTaux:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,03
+```
+
+### Cotisation forfaitaire annuelle pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_annuelle
+
+Champ d'application `GmpCotisationForfaitaireAnnuelle`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/gmp/cotisation_forfaitaire_annuelle.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 622,50 € |
+| 2003-01-01 | 2004-01-01 | 633 € |
+| 2004-01-01 | 2005-01-01 | 648 € |
+| 2005-01-01 | 2006-01-01 | 663,96 € |
+| 2006-01-01 | 2007-01-01 | 682 € |
+| 2007-01-01 | 2008-01-01 | 707 € |
+| 2008-01-01 | 2009-01-01 | 731 € |
+| 2009-01-01 | 2010-01-01 | 744 € |
+| 2010-01-01 | 2011-01-01 | 753,72 € |
+| 2011-01-01 | 2012-01-01 | 770,28 € |
+| 2012-01-01 | 2013-01-01 | 787,68 € |
+| 2013-01-01 | 2014-01-01 | 795,12 € |
+| 2014-01-01 | 2016-01-01 | 796,08 € |
+| 2016-01-01 | 2017-01-01 | 816,84 € |
+| 2017-01-01 | 2018-01-01 | 844,56 € |
+| 2018-01-01 | 2019-01-01 | 872,52 € |
+
+Références :
+
+- 1989-01-01 : CCN des Cadres du 14/03/1947, art. 6 (§2, F.)
+- 2005-01-01 : Circulaires 2005-2-DT du 21/03/2005 et 2005-9-DRE du 09/12/2005
+- 2006-01-01 : Circulaire 2006-2-DRE du 19/05/2006
+- 2007-01-01 : Circulaire 2007-1-DT du 14/03/2007
+- 2008-01-01 : Circulaire 2008-4-DT du 14/03/2008
+- 2009-01-01 : Circulaire 2009-1-DT du 18/03/2009
+- 2010-01-01 : Circulaire 2010-2-DT du 18/03/2010
+- 2011-01-01 : Circulaire 2011-02-DT du 18/03/2011
+- 2012-01-01 : Circulaire 2012-09-DT du 20/03/2012
+- 2013-01-01 : Circulaire 2013-6-DT du 02/04/2013
+- 2014-01-01 : Circulaire 2014-2-DT du 20/03/2014
+- 2016-01-01 : Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : Circulaire 2016-4-DT du 10/10/2016
+- 2018-01-01 : [Circulaire 2017-07-DT du 16/10/2017](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc_arrco/2017/201710dt_parametres_Agirc-Arrco.pdf)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application GmpCotisationForfaitaireAnnuelle:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_annuelle (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application GmpCotisationForfaitaireAnnuelle:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 622,50 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 633 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 648 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 663,96 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 682 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 707 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 731 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 744 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 753,72 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 770,28 €
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 787,68 €
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 795,12 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 796,08 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 816,84 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 844,56 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 872,52 €
+```
+
+### Cotisation forfaitaire mensuelle totale pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.cotisation_totale
+
+Champ d'application `GmpCotisationForfaitaireMensuelleCotisationTotale`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/gmp/cotisation_forfaitaire_mensuelle/cotisation_totale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 51,88 € |
+| 2003-01-01 | 2004-01-01 | 52,75 € |
+| 2004-01-01 | 2005-01-01 | 54 € |
+| 2005-01-01 | 2006-01-01 | 55,33 € |
+| 2006-01-01 | 2007-01-01 | 56,83 € |
+| 2007-01-01 | 2008-01-01 | 58,92 € |
+| 2008-01-01 | 2009-01-01 | 60,92 € |
+| 2009-01-01 | 2010-01-01 | 62 € |
+| 2010-01-01 | 2011-01-01 | 62,81 € |
+| 2011-01-01 | 2012-01-01 | 64,19 € |
+| 2012-01-01 | 2013-01-01 | 65,64 € |
+| 2013-01-01 | 2014-01-01 | 66,26 € |
+| 2014-01-01 | 2016-01-01 | 66,34 € |
+| 2016-01-01 | 2017-01-01 | 68,07 € |
+| 2017-01-01 | 2018-01-01 | 70,38 € |
+| 2018-01-01 | 2019-01-01 | 72,71 € |
+
+Références :
+
+- 1989-01-01 : CCN des Cadres du 14/03/1947, art. 6 (§2, F.)
+- 2005-01-01 : Circulaires 2005-2-DT du 21/03/2005 et 2005-9-DRE du 09/12/2005
+- 2006-01-01 : Circulaire 2006-2-DRE du 19/05/2006
+- 2007-01-01 : Circulaire 2007-1-DT du 14/03/2007
+- 2008-01-01 : Circulaire 2008-4-DT du 14/03/2008
+- 2009-01-01 : Circulaire 2009-1-DT du 18/03/2009
+- 2010-01-01 : Circulaire 2010-2-DT du 18/03/2010
+- 2011-01-01 : Circulaire 2011-02-DT du 18/03/2011
+- 2012-01-01 : Circulaire 2012-09-DT du 20/03/2012
+- 2013-01-01 : Circulaire 2013-6-DT du 02/04/2013
+- 2014-01-01 : Circulaire 2014-2-DT du 20/03/2014
+- 2016-01-01 : Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : Circulaire 2016-4-DT du 10/10/2016
+- 2018-01-01 : [Circulaire 2017-07-DT du 16/10/2017](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc_arrco/2017/201710dt_parametres_Agirc-Arrco.pdf)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application GmpCotisationForfaitaireMensuelleCotisationTotale:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.cotisation_totale (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application GmpCotisationForfaitaireMensuelleCotisationTotale:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 51,88 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 52,75 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 54 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 55,33 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 56,83 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 58,92 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 60,92 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 62 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 62,81 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 64,19 €
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 65,64 €
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 66,26 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 66,34 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 68,07 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 70,38 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 72,71 €
+```
+
+### Part patronale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.part_patronale
+
+Champ d'application `GmpCotisationForfaitaireMensuellePartPatronale`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/gmp/cotisation_forfaitaire_mensuelle/part_patronale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 32,42 € |
+| 2003-01-01 | 2004-01-01 | 32,97 € |
+| 2004-01-01 | 2005-01-01 | 33,75 € |
+| 2005-01-01 | 2006-01-01 | 34,58 € |
+| 2006-01-01 | 2007-01-01 | 35,27 € |
+| 2007-01-01 | 2008-01-01 | 36,57 € |
+| 2008-01-01 | 2009-01-01 | 37,81 € |
+| 2009-01-01 | 2010-01-01 | 38,48 € |
+| 2010-01-01 | 2011-01-01 | 38,99 € |
+| 2011-01-01 | 2012-01-01 | 39,84 € |
+| 2012-01-01 | 2013-01-01 | 40,74 € |
+| 2013-01-01 | 2014-01-01 | 41,13 € |
+| 2014-01-01 | 2016-01-01 | 41,17 € |
+| 2016-01-01 | 2017-01-01 | 42,23 € |
+| 2017-01-01 | 2018-01-01 | 43,67 € |
+| 2018-01-01 | 2019-01-01 | 45,11 € |
+
+Références :
+
+- 1989-01-01 : CCN des Cadres du 14/03/1947, art. 6 (§2, F.)
+- 2005-01-01 : Circulaires 2005-2-DT du 21/03/2005 et 2005-9-DRE du 09/12/2005
+- 2006-01-01 : Circulaire 2006-2-DRE du 19/05/2006
+- 2007-01-01 : Circulaire 2007-1-DT du 14/03/2007
+- 2008-01-01 : Circulaire 2008-4-DT du 14/03/2008
+- 2009-01-01 : Circulaire 2009-1-DT du 18/03/2009
+- 2010-01-01 : Circulaire 2010-2-DT du 18/03/2010
+- 2011-01-01 : Circulaire 2011-02-DT du 18/03/2011
+- 2012-01-01 : Circulaire 2012-09-DT du 20/03/2012
+- 2013-01-01 : Circulaire 2013-6-DT du 02/04/2013
+- 2014-01-01 : Circulaire 2014-2-DT du 20/03/2014
+- 2016-01-01 : Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : Circulaire 2016-4-DT du 10/10/2016
+- 2018-01-01 : [Circulaire 2017-07-DT du 16/10/2017](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc_arrco/2017/201710dt_parametres_Agirc-Arrco.pdf)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application GmpCotisationForfaitaireMensuellePartPatronale:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.part_patronale (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application GmpCotisationForfaitaireMensuellePartPatronale:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 32,42 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 32,97 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 33,75 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 34,58 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 35,27 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 36,57 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 37,81 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 38,48 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 38,99 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 39,84 €
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 40,74 €
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 41,13 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 41,17 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 42,23 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 43,67 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 45,11 €
+```
+
+### Part salariale de la cotisation forfaitaire mensuelle pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.part_salariale
+
+Champ d'application `GmpCotisationForfaitaireMensuellePartSalariale`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/gmp/cotisation_forfaitaire_mensuelle/part_salariale.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 19,45 € |
+| 2003-01-01 | 2004-01-01 | 19,78 € |
+| 2004-01-01 | 2005-01-01 | 20,25 € |
+| 2005-01-01 | 2006-01-01 | 20,75 € |
+| 2006-01-01 | 2007-01-01 | 21,56 € |
+| 2007-01-01 | 2008-01-01 | 22,35 € |
+| 2008-01-01 | 2009-01-01 | 23,11 € |
+| 2009-01-01 | 2010-01-01 | 23,52 € |
+| 2010-01-01 | 2011-01-01 | 23,82 € |
+| 2011-01-01 | 2012-01-01 | 24,35 € |
+| 2012-01-01 | 2013-01-01 | 24,90 € |
+| 2013-01-01 | 2014-01-01 | 25,13 € |
+| 2014-01-01 | 2016-01-01 | 25,17 € |
+| 2016-01-01 | 2017-01-01 | 25,84 € |
+| 2017-01-01 | 2018-01-01 | 26,71 € |
+| 2018-01-01 | 2019-01-01 | 27,60 € |
+
+Références :
+
+- 1989-01-01 : CCN des Cadres du 14/03/1947, art. 6 (§2, F.)
+- 2005-01-01 : Circulaires 2005-2-DT du 21/03/2005 et 2005-9-DRE du 09/12/2005
+- 2006-01-01 : Circulaire 2006-2-DRE du 19/05/2006
+- 2007-01-01 : Circulaire 2007-1-DT du 14/03/2007
+- 2008-01-01 : Circulaire 2008-4-DT du 14/03/2008
+- 2009-01-01 : Circulaire 2009-1-DT du 18/03/2009
+- 2010-01-01 : Circulaire 2010-2-DT du 18/03/2010
+- 2011-01-01 : Circulaire 2011-02-DT du 18/03/2011
+- 2012-01-01 : Circulaire 2012-09-DT du 20/03/2012
+- 2013-01-01 : Circulaire 2013-6-DT du 02/04/2013
+- 2014-01-01 : Circulaire 2014-2-DT du 20/03/2014
+- 2016-01-01 : Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : Circulaire 2016-4-DT du 10/10/2016
+- 2018-01-01 : [Circulaire 2017-07-DT du 16/10/2017](https://www.agirc-arrco.fr/fileadmin/agircarrco/documents/circulaires/agirc_arrco/2017/201710dt_parametres_Agirc-Arrco.pdf)
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application GmpCotisationForfaitaireMensuellePartSalariale:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.cotisation_forfaitaire_mensuelle.part_salariale (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application GmpCotisationForfaitaireMensuellePartSalariale:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 19,45 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 19,78 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 20,25 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 20,75 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 21,56 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 22,35 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 23,11 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 23,52 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 23,82 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 24,35 €
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 24,90 €
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 25,13 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 25,17 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 25,84 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 26,71 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 27,60 €
+```
+
+### Salaire charnière annuel pour les cotisations pour la garantie minimale de points (GMP) aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.salaire_charniere_annuel
+
+Champ d'application `GmpSalaireCharniereAnnuel`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/gmp/salaire_charniere_annuel.yaml`.
+Dernière valeur vérifiée par OpenFisca le 2021-07-30.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 | 2003-01-01 | 31 337 € |
+| 2003-01-01 | 2004-01-01 | 32 349 € |
+| 2004-01-01 | 2005-01-01 | 32 952 € |
+| 2005-01-01 | 2006-01-01 | 33 512 € |
+| 2006-01-01 | 2007-01-01 | 34 428 € |
+| 2007-01-01 | 2008-01-01 | 35 666 € |
+| 2008-01-01 | 2009-01-01 | 36 877 € |
+| 2009-01-01 | 2010-01-01 | 37 973 € |
+| 2010-01-01 | 2011-01-01 | 38 332,92 € |
+| 2011-01-01 | 2012-01-01 | 39 146,63 € |
+| 2012-01-01 | 2013-01-01 | 40 251,98 € |
+| 2013-01-01 | 2014-01-01 | 40 948,70 € |
+| 2014-01-01 | 2015-01-01 | 41 444,64 € |
+| 2015-01-01 | 2016-01-01 | 41 913,84 € |
+| 2016-01-01 | 2017-01-01 | 42 590,88 € |
+| 2017-01-01 | 2018-01-01 | 43 337,76 € |
+| 2018-01-01 | 2019-01-01 | 43 977,84 € |
+
+Références :
+
+- 1989-01-01 : CCN des Cadres du 14/03/1947, art. 6 (§2, F.)
+- 2005-01-01 : Circulaires 2005-2-DT du 21/03/2005 et 2005-9-DRE du 09/12/2005
+- 2006-01-01 : Circulaire 2006-2-DRE du 19/05/2006
+- 2007-01-01 : Circulaire 2007-1-DT du 14/03/2007
+- 2008-01-01 : Circulaire 2008-4-DT du 14/03/2008
+- 2009-01-01 : Circulaire 2009-1-DT du 18/03/2009
+- 2010-01-01 : Circulaire 2010-2-DT du 18/03/2010
+- 2011-01-01 : Circulaire 2011-02-DT du 18/03/2011
+- 2012-01-01 : Circulaire 2012-09-DT du 20/03/2012
+- 2013-01-01 : Circulaire 2013-6-DT du 02/04/2013
+- 2014-01-01 : Circulaire 2014-2-DT du 20/03/2014
+- 2015-01-01 : Circulaire 2014-16-DRJ du 18/12/2014
+- 2016-01-01 : Circulaire 2015-15-DRJ du 28/12/2015
+- 2017-01-01 : Circulaire 2016-4-DT du 10/10/2016
+- 2018-01-01 : Circulaire 2017-07-DT du 16/10/2017
+- 2019-01-01 : Accord national interprofessionnel du 17/11/2017 relatif au régime Agirc-Arrco de retraite complémentaire
+
+```catala-metadata
+déclaration champ d'application GmpSalaireCharniereAnnuel:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.gmp.salaire_charniere_annuel (unité OpenFisca : currency)
+  entrée date_appréciation contenu date
+  résultat valeur contenu argent
+```
+
+```catala
+champ d'application GmpSalaireCharniereAnnuel:
+  définition valeur sous condition date_appréciation >= |2002-03-31| et date_appréciation < |2003-01-01|
+  conséquence égal à 31 337 €
+  définition valeur sous condition date_appréciation >= |2003-01-01| et date_appréciation < |2004-01-01|
+  conséquence égal à 32 349 €
+  définition valeur sous condition date_appréciation >= |2004-01-01| et date_appréciation < |2005-01-01|
+  conséquence égal à 32 952 €
+  définition valeur sous condition date_appréciation >= |2005-01-01| et date_appréciation < |2006-01-01|
+  conséquence égal à 33 512 €
+  définition valeur sous condition date_appréciation >= |2006-01-01| et date_appréciation < |2007-01-01|
+  conséquence égal à 34 428 €
+  définition valeur sous condition date_appréciation >= |2007-01-01| et date_appréciation < |2008-01-01|
+  conséquence égal à 35 666 €
+  définition valeur sous condition date_appréciation >= |2008-01-01| et date_appréciation < |2009-01-01|
+  conséquence égal à 36 877 €
+  définition valeur sous condition date_appréciation >= |2009-01-01| et date_appréciation < |2010-01-01|
+  conséquence égal à 37 973 €
+  définition valeur sous condition date_appréciation >= |2010-01-01| et date_appréciation < |2011-01-01|
+  conséquence égal à 38 332,92 €
+  définition valeur sous condition date_appréciation >= |2011-01-01| et date_appréciation < |2012-01-01|
+  conséquence égal à 39 146,63 €
+  définition valeur sous condition date_appréciation >= |2012-01-01| et date_appréciation < |2013-01-01|
+  conséquence égal à 40 251,98 €
+  définition valeur sous condition date_appréciation >= |2013-01-01| et date_appréciation < |2014-01-01|
+  conséquence égal à 40 948,70 €
+  définition valeur sous condition date_appréciation >= |2014-01-01| et date_appréciation < |2015-01-01|
+  conséquence égal à 41 444,64 €
+  définition valeur sous condition date_appréciation >= |2015-01-01| et date_appréciation < |2016-01-01|
+  conséquence égal à 41 913,84 €
+  définition valeur sous condition date_appréciation >= |2016-01-01| et date_appréciation < |2017-01-01|
+  conséquence égal à 42 590,88 €
+  définition valeur sous condition date_appréciation >= |2017-01-01| et date_appréciation < |2018-01-01|
+  conséquence égal à 43 337,76 €
+  définition valeur sous condition date_appréciation >= |2018-01-01| et date_appréciation < |2019-01-01|
+  conséquence égal à 43 977,84 €
+```
+
+### Taux employeur sous plafond des cotisations décès cadres aux régimes complémentaires de retraite du secteur privé | prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.prevoyance_deces_cadres.employeur_sous_plafond
+
+Champ d'application `PrevoyanceDecesCadresEmployeurSousPlafond`, fichier `openfisca_france/parameters/prelevements_sociaux/regimes_complementaires_retraite_secteur_prive/prevoyance_deces_cadres/employeur_sous_plafond.yaml`.
+
+| Du | Au | Valeur |
+|---|---|---|
+| 2002-03-31 |  | 0,015 |
+
+Références :
+
+- 1948-01-01 : Convention AGIRC du 14/03/1947, art. 7.
+
+```catala-metadata
+déclaration champ d'application PrevoyanceDecesCadresEmployeurSousPlafond:
+  # prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.prevoyance_deces_cadres.employeur_sous_plafond (unité OpenFisca : /1)
+  entrée date_appréciation contenu date
+  résultat valeur contenu décimal
+```
+
+```catala
+champ d'application PrevoyanceDecesCadresEmployeurSousPlafond:
+  définition valeur sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à 0,015
+```
