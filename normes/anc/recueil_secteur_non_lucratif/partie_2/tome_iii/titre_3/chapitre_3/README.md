@@ -1,0 +1,8 @@
+# Chapitre III : Comptes consolidés d’Action Logement Groupe (Règl. ANC n° 2017-02)
+
+2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 131-1](article_131_1.md)
+- [Article 131-2](article_131_2.md)

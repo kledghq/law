@@ -1,0 +1,10 @@
+# Section 1 : Principes généraux
+
+4 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 1031-1](article_1031_1.md)
+- [Article 1031-2](article_1031_2.md)
+- [Article 1031-3](article_1031_3.md)
+- [Article 1031-4](article_1031_4.md)

@@ -1,0 +1,7 @@
+# Sous-section 2 : Modèle de compte de résultat (produits et charges hors taxes)
+
+1 article. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 821-2](article_821_2.md)

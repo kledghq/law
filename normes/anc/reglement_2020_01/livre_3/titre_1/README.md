@@ -1,0 +1,9 @@
+# Titre I : Comptes combinés, dispositions de droit commun
+
+13 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Subdivisions
+
+- [Chapitre I : Principes généraux et périmètre](chapitre_1/README.md): 4 articles
+- [Chapitre 2 : Règles de combinaison](chapitre_2/README.md): 6 articles
+- [Chapitre III : Autres dispositions](chapitre_3/README.md): 3 articles

@@ -1,0 +1,9 @@
+# Section 1 : Charges
+
+3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 511-1](article_511_1.md)
+- [Article 511-2](article_511_2.md)
+- [Article 511-3](article_511_3.md)

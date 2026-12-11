@@ -28,6 +28,35 @@ app.
 
 [COVERAGE.md](COVERAGE.md) shows how much of each code is in Catala.
 
+## Accounting standards (normes/)
+
+The accounting standards of the Autorité des normes comptables (ANC) are not
+in LEGI. `normes/anc/` holds them, laid out the same way: one folder per
+heading (Livre, Titre, Chapitre, Section...), one `article_<n>.md` per
+article in force, from the ANC's consolidated versions:
+
+| Folder | Text | In force on |
+|---|---|---|
+| `reglement_2014_03` | Plan comptable général (PCG), with the ANC's commentary | 2026-01-01 |
+| `reglement_2014_07` | Banking sector | 2025-01-01 |
+| `reglement_2015_11` | Insurance | 2025-01-01 |
+| `reglement_2020_01` | Consolidated accounts | 2026-01-01 |
+| `recueil_gestion_actifs` | Asset management (2020-07, 2021-09, 2016-02, 2016-03, 2024-06) | 2026-01-01 |
+| `recueil_secteur_non_lucratif` | Nonprofit sector (2018-06 and the regulations for specific entities) | 2026-01-01 |
+| `reglement_2026_01` to `_05` | Regulations of 2026 amending the texts above, as published | |
+
+Each article file gives the ANC file and page it comes from. The ANC's
+commentary (doctrine, not binding: blue in its collections) follows the
+article under its own heading, "Commentaires de l'ANC". Tables are text
+extracted from the PDF: their layout is lost, see the page cited. The 2026
+regulations are not yet folded into the consolidated texts; each README
+lists those that amend it.
+
+`scripts/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
+`python3 -I scripts/normes.py sync` writes `normes/`; `normes.py check`
+fails when it differs. An article of `normes/` turns into Catala the same way
+as one of `codes/`.
+
 ## Layout
 
 ```
@@ -176,6 +205,11 @@ CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and
 `law.py check --structure-only` without Docker or LEGI.
 
 ## Sources and licences
+
+The accounting standards in `normes/` are reproduced from the Autorité des
+normes comptables (www.anc.gouv.fr), as its legal notice allows: source,
+title and date named in every file, text not altered, and the ANC's
+commentary kept apart from the regulation.
 
 - The text of the law under `codes/` comes from the LEGI database of the
   Direction de l'information légale et administrative (DILA), published at

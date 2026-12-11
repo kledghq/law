@@ -1,0 +1,8 @@
+# Section 1 : Acquisition antérieure d’entité
+
+2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 122-1](article_122_1.md)
+- [Article 122-2](article_122_2.md)
