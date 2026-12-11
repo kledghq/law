@@ -8,8 +8,10 @@
   "exports": { ".": "./src/index.ts" },
   "scripts": {
     "generate": "scripts/generate.sh",
-    "check:law": "python3 -I scripts/check_law.py",
-    "check:structure": "python3 -I scripts/check_law.py --structure-only",
+    "run:catala": "scripts/run.sh",
+    "check:law": "python3 -I scripts/law.py check",
+    "check:structure": "python3 -I scripts/law.py check --structure-only",
+    "coverage": "python3 -I scripts/law.py coverage",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

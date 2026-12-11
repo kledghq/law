@@ -5,47 +5,83 @@ next to the text of the law it implements, checked against the official text
 (LEGI database of the DILA), and compiled to typed TypeScript that Kledg
 calls. Any branch of law fits: tax, commercial, social, accounting.
 
+The repository is laid out like the law. Each code has a folder, nested as
+the code is (partie, livre, titre, chapitre, section...), and each article
+we implement is a file at its place, holding every version of its text with
+the Catala code of each. [COVERAGE.md](COVERAGE.md) lists, for every section
+we touch, the articles in force and those we hold.
+
 ```
-droit/                         the law, as Catala modules (French)
-  fiscal/
-    tva/
-      franchise_en_base/       one folder = one module = one rule
-        tva_franchise_en_base.catala_fr   the module: declarations, versions, shared code
-        cgi_293_b.catala_fr               one file per article, one section per version
-        cibs_l233_3.catala_fr
-        cibs_l233_9.catala_fr
-        cibs_l233_10.catala_fr
-        tests.catala_fr                   #[test] scopes
-      periodicite_ca3/
-    impot_societes/
-      taux/
-  commercial/
-    delais_paiement/
+codes/                                   the law, as LEGI lays it out
+  code_general_des_impots/
+    livre_1/partie_1/titre_2/chapitre_1/
+      section_7/i/b/
+        article_287.catala_fr            one file per article, one section per version
+      section_8_bis/
+        article_293_b.catala_fr
+    livre_1/partie_1/titre_1/chapitre_2/section_5/
+      article_219.catala_fr
+  code_des_impositions_sur_les_biens_et_services/
+    partie_legislative/livre_2/titre_3/chapitre_3/section_1/...
+  code_de_commerce/
+    partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/
+      article_l441_10.catala_fr
+regles/                                  what Kledg computes, one folder per rule
+  tva/periodicite_ca3/
+    tva_periodicite_ca3.catala_fr        the module: declarations, versions, includes
+    tests.catala_fr                      #[test] scopes
+  tva/franchise_en_base/                 uses CGI 293 B and CIBS L233-3, 9, 10
+  impot_societes/taux/
+  commerce/delais_paiement/
 src/
-  index.ts                     the API: typed functions, cents and yyyy-mm-dd
-  api/                         one file per area (tva, impot-societes, commerce)
-  generated/                   compiled modules and Catala stdlib (generated)
-  runtime/                     @kledg/catala-runtime (copied)
-test/                          interpreter results, API tests, manifest check
+  index.ts                               the API: typed functions, cents and yyyy-mm-dd
+  api/                                   one file per area (tva, impot-societes, commerce)
+  generated/                             compiled modules and Catala stdlib (generated)
+  runtime/                               @kledg/catala-runtime (copied)
+test/                                    interpreter results, API tests, manifest check
 scripts/
-  generate.sh                  droit/ -> src/generated, src/runtime, manifest.json
-  check_law.py                 structure and law text against LEGI
-  new_article.py               an article's versions, ready to paste
-manifest.json                  compiler commit, hash of every source and output
-clerk.toml                     every module folder
+  law.py                                 new article, check against LEGI, coverage
+  run.sh                                 run the #[test] scopes with the interpreter
+  generate.sh                            regles/ + codes/ -> src/generated, manifest.json
+COVERAGE.md                              written by law.py coverage
+manifest.json                            compiler commit, hash of every source and output
+clerk.toml                               every module folder of regles/
 ```
 
 ## Conventions
 
-**Folders.** `droit/<branch>/<area>/<rule>/`. Branches: `fiscal`,
-`commercial`, `social`, `comptable`... A rule folder holds exactly one
-module.
+**Articles (`codes/`).** The path of an article file is computed from LEGI:
+the code's folder, then one folder per heading above the article, then
+`article_<number>.catala_fr`. Folder names keep the kind and the number of
+the heading, numbers in Arabic digits: "Section VII" is `section_7`,
+"Chapitre premier" is `chapitre_1`, "Première Partie" is `partie_1`,
+"Section VIII bis" is `section_8_bis`; a bare number or letter is kept
+("I" is `i`, "B" is `b`); a heading without a number becomes its first
+words. Never place a file by hand: `law.py new` writes it at its place, and
+`law.py check` fails when an article is not where LEGI puts its latest
+version held (the code was reorganised: move it).
 
-**Module.** The module file is named after its folder path without the
-branch, and its first line names it: `tva_franchise_en_base.catala_fr` starts
-with `> Module Tva_franchise_en_base`. Module names are global and unique:
-the generated file is `src/generated/Tva_franchise_en_base.ts`. The module
-file holds:
+An article file starts with `## <Code>, article <number>` and the headings
+above it, then one section per version:
+
+```
+### Version du 2025-01-01 au 2027-01-01 | LEGIARTI000048826856
+### Version à compter du 2027-01-01 | LEGIARTI000051190827
+```
+
+The dates are LEGI's: the end date is the first day the version no longer
+applies. Under each heading, quote the text of that version word for word,
+then the code it makes, as labelled exceptions under `sous condition texte
+sous forme <Version>`. Editorial notes go in parentheses; `[...]` marks an
+omitted part; Markdown tables may reshape a table of the text.
+
+**Rules (`regles/`).** A rule is what Kledg computes, and it often reads
+several articles, of several codes (the VAT franchise reads CGI 293 B until
+2026, then CIBS L233-3, L233-9 and L233-10). A rule folder holds one module
+and its tests. The module file is named after the folder (`regles/tva/
+periodicite_ca3/tva_periodicite_ca3.catala_fr`, `> Module
+Tva_periodicite_ca3`, generated as `src/generated/Tva_periodicite_ca3.ts`)
+and holds:
 
 1. a `# Title` and a short summary listing the versions held;
 2. the `catala-metadata` declarations: a `Texte` enumeration (`AucunTexte`
@@ -54,29 +90,12 @@ file holds:
 3. `## Texte applicable`: one labelled exception per version, on the date of
    appreciation;
 4. the code shared by every version, if any;
-5. `> Inclusion: <article>.catala_fr` for each article, then
-   `> Inclusion: tests.catala_fr`.
+5. `> Inclusion: ../../../codes/.../article_<n>.catala_fr` for each article,
+   then `> Inclusion: tests.catala_fr`.
 
-**Articles.** One file per article, named `<code>_<number>.catala_fr`
-(`cgi_293_b`, `cibs_l233_9`, `ccom_l441_10`), included once by the module of
-its folder. It starts with `## <Code>, article <number>`, then one section per
-version:
-
-```
-### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488142
-### Version à compter du 2027-01-01 | LEGIARTI000054524584
-```
-
-The dates are LEGI's: the end date is the first day the version no longer
-applies. Under each heading, quote the text of that version, word for word,
-then the code it makes, as labelled exceptions under `sous condition texte
-sous forme <Version>`. Editorial notes go in parentheses; `[...]` marks an
-omitted part; Markdown tables may reshape a table of the text.
-
-**Shared law.** An article included by a module belongs to it. When two rules
-need the same provision (a definition of turnover, a rate), make it a module
-of its own and use it with `> Usage de <Module>`: never include a file from
-another folder.
+An article is included by exactly one module: its code defines the variables
+of that module's scope. When two rules need the same provision, make it a
+rule of its own and use it with `> Usage de <Module>`.
 
 **Tests.** `tests.catala_fr` holds `#[test]` scopes: both sides of every date
 where the law changes, a date before the first version (`AucunTexte`), limits
@@ -90,36 +109,39 @@ result with `version` and its `sources`, keyed by the generated `Texte` tags
 
 ## Adding or changing a rule
 
-1. Read every version: `python3 -I scripts/new_article.py CCOM L441-10
-   --from 2019-04-26 > droit/commercial/delais_paiement/ccom_l441_10.catala_fr`
-   writes the headings and the text.
-2. Write the code under each version, the module file, the tests. Add the
-   folder to `clerk.toml`.
-3. Run it while writing:
-   `docker run --rm -v ~/code/catala:/src -v "$PWD":/law kledg-catala-dev sh -c 'export PATH=/src/_install/bin:$PATH; cd /law && clerk run droit/.../module.catala_fr'`.
-4. `python3 -I scripts/check_law.py`: structure, dates and quotes against
-   LEGI.
+1. Write each article, every version from the first one you implement:
+   `python3 -I scripts/law.py new CCOM L441-10 --from 2019-04-26` writes
+   `codes/code_de_commerce/.../article_l441_10.catala_fr` with the headings
+   and the text (`law.py where CODE NUM` only prints the place).
+2. Write the code under each version, the module and its tests in
+   `regles/<domain>/<rule>/`. Add the folder to `clerk.toml`.
+3. While writing: `scripts/run.sh regles/<domain>/<rule>/<module>.catala_fr`
+   runs the test scopes with the interpreter.
+4. `python3 -I scripts/law.py check`: structure, places, dates and quotes
+   against LEGI. `python3 -I scripts/law.py coverage` updates COVERAGE.md.
 5. `scripts/generate.sh`, then the API function and its tests.
 6. `pnpm typecheck && pnpm test`.
 
 ## When the law changes
 
-`scripts/check_law.py` fails when LEGI holds a version of an article that
-`droit/` does not: "version LEGIARTI... from 2028-01-01 is not held". Run it
-after each update of the LEGI database. To follow the change: close the
-current section (`### Version du A au B`), add the new one with
-`new_article.py`, add a `Texte` constructor and its exception in
-`TexteApplicable`, write the code of the new version, add tests on both
+`law.py check` fails when LEGI holds a version of an article that the file
+does not ("version LEGIARTI... from 2028-01-01 is not held"), and when an
+article moved in its code. Run it after each update of the LEGI database. To
+follow a new version: close the current section (`### Version du A au B`),
+add the new one with its text, add a `Texte` constructor and its exception
+in `TexteApplicable`, write the code of the new version, add tests on both
 sides of the date.
 
 ## Requirements
 
 - The Catala fork, [kledghq/catala](https://github.com/kledghq/catala) branch
   `typescript-backend`, next to this repository (or `CATALA_REPO`), built in
-  its dev image `kledg-catala-dev` (see `kledg/README.md` there).
+  its dev image `kledg-catala-dev` (see `kledg/README.md` there). clerk
+  cannot follow an inclusion from another folder: use `scripts/run.sh` and
+  `scripts/generate.sh`, which call `catala` directly.
 - The LEGI database at `~/legal-data/legi/legi.sqlite` (or `LEGI_DB`), for
-  `check_law.py` and `new_article.py`.
+  `law.py`.
 - Node 20+ and pnpm, for the TypeScript package.
 
 CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and
-`check_law.py --structure-only` without Docker or LEGI.
+`law.py check --structure-only` without Docker or LEGI.

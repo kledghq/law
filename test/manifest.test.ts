@@ -17,7 +17,7 @@ describe('generated code is up to date (scripts/generate.sh)', () => {
     expect(Object.keys(manifest.files).sort()).toEqual(Object.keys(actual).sort())
   })
 
-  it('matches every file hash (run scripts/generate.sh after editing droit/)', () => {
+  it('matches every file hash (run scripts/generate.sh after editing codes/ or regles/)', () => {
     for (const [file, hash] of Object.entries(manifest.files)) expect(actual[file], file).toBe(hash)
   })
 })
