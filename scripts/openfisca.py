@@ -395,9 +395,9 @@ def fmt(x):
 # of date; the others explain why the figure is not in the article.
 REVIEWED = [
     (r"\.ret_pl\.assurance_vieillesse\.sous_1_pss$",
-     "Gap: D642-3, 1°, sets 8,73 % in its version in force since 2024-07-07 (LEGIARTI000049904651); 8,23 % before."),
+     "Gap: D642-3, 1°, sets 8,73 % in its version in force since 2024-07-07 (LEGIARTI000049904651); 8,23 % before. Reported: openfisca/openfisca-france#2861."),
     (r"\.taux_attributions_gratuites_options$",
-     "Gap: L137-13, II, 2°, sets 30 % in its version in force since 2025-03-01 (LEGIARTI000051284578); 20 % from 2018."),
+     "Gap: L137-13, II, 2°, sets 30 % in its version in force since 2025-03-01 (LEGIARTI000051284578); 20 % from 2018. Reported: openfisca/openfisca-france#2862."),
     (r"\.taxsal\.taux_maj$",
      "Not a gap: OpenFisca holds the increase over the 4,25 % rate (4,25 + 9,35 = 13,60 %, CGI 231, 2 bis)."),
     (r"\.csg\..*\bimposable\b",
