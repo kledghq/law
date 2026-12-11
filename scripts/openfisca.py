@@ -5,6 +5,9 @@ Catala modules in openfisca/, one module per OpenFisca folder.
 
   openfisca.py sync      write openfisca/ from the OpenFisca parameters
   openfisca.py check     check openfisca/ is what sync writes
+  openfisca.py audit     compare each parameter with the article it cites, in
+                         LEGI (~/legal-data/legi/legi.sqlite or LEGI_DB), and
+                         write openfisca/AUDIT.md
 
 The parameters come from a checkout of openfisca-france (OPENFISCA_DIR,
 default ~/legal-data/openfisca/repo; only openfisca_france/parameters is
@@ -46,7 +49,9 @@ PARAMS = os.path.join(REPO, "openfisca_france", "parameters")
 # OpenFisca changes amounts from francs to euros on 2002-03-31 (it cites
 # regulation (EC) 974/98, article 14): earlier amounts are in francs.
 SINCE = "2002-03-31"
-HAND_WRITTEN = {"openfisca_comparaisons.catala_fr"}
+# Files of openfisca/ that sync leaves alone: written by hand, or by audit.
+HAND_WRITTEN = {"openfisca_comparaisons.catala_fr", "AUDIT.md"}
+LEGI_DB = os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.sqlite"))
 
 # OpenFisca folder -> module. prelevements_sociaux: one module per subfolder.
 GROUPS = [
@@ -295,7 +300,8 @@ def module(name, title, folder, data_of, commit):
     return "\n".join(lines) + "\n", n, len(skipped)
 
 
-def plan():
+def sources():
+    """(folders [(folder, module, title)], {path: data}, commit)."""
     if not os.path.isdir(PARAMS):
         sys.exit(f"{PARAMS} missing: a checkout of openfisca-france (OPENFISCA_DIR)")
     commit = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or "unknown"
@@ -312,7 +318,11 @@ def plan():
     for f, _, _ in folders:
         for d, _, fs in os.walk(os.path.join(PARAMS, f)):
             paths += [os.path.join(d, x) for x in fs if x.endswith(".yaml")]
-    data_of = load_all(sorted(paths))
+    return folders, load_all(sorted(paths)), commit
+
+
+def plan():
+    folders, data_of, commit = sources()
     out, summary = {}, []
     for folder, mod, title in folders:
         text, n, skipped = module(mod, title, folder, data_of, commit)
@@ -330,6 +340,178 @@ def plan():
     readme += [f"| [{m}]({m.lower()}.catala_fr) | `{f}` | {n} | {s} |" for m, f, n, s in summary]
     out[os.path.join(OUT, "README.md")] = "\n".join(readme) + "\n"
     return out, summary
+
+
+# Amounts and rates in the text of an article.
+NUM = r"(\d{1,3}(?:[ \u00a0\u202f.]\d{3})+(?:,\d+)?|\d+(?:,\d+)?)"
+# Rates: "6,9 %", "6,9 pour cent", and "6,8 points" (CSG, CGI 154 quinquies).
+PERCENT = re.compile(NUM + r"\s*(?:%|pour cent|points?\b)")
+EUROS = re.compile(NUM + r"\s*(millions?|milliards?)?\s*(?:d'|d’|de\s)?\s*(?:€|euros?\b)")
+
+
+def number(s):
+    return float(re.sub(r"[ \u00a0\u202f.]", "", s).replace(",", "."))
+
+
+def amounts(text):
+    """({percentages}, {amounts in euros}) written in a text."""
+    pct = {number(m.group(1)) for m in PERCENT.finditer(text)}
+    eur = set()
+    for m in EUROS.finditer(text):
+        k = {"million": 1e6, "millions": 1e6, "milliard": 1e9, "milliards": 1e9}.get(m.group(2) or "", 1)
+        eur.add(number(m.group(1)) * k)
+    return pct, eur
+
+
+# "Article 219 du CGI", "art. L. 136-8 du code de la sécurité sociale":
+# references given as titles, without a LEGIARTI link.
+CODES = [(r"CGI|code g[ée]n[ée]ral des imp[ôo]ts", "CGI"), (r"CSS|code de la s[ée]curit[ée] sociale", "SECURITE_SOCIALE"),
+         (r"code du travail", "TRAVAIL")]
+TITLE_ARTICLE = re.compile(r"\b[Aa]rt(?:icle|\.)?s?\s+([LRD]\.?\s?)?(\d+(?:[-.]\d+)*(?:\s+(?:bis|ter|quater|quinquies|sexies|septies|octies|[A-Z]{1,2}))*)\b(.{0,80})")
+
+
+def title_articles(meta):
+    """(code, num) of the articles named in the titles of the references."""
+    out = set()
+    for t in re.findall(r'"title": "([^"]*)"', json.dumps(meta.get("reference") or {}, ensure_ascii=False)):
+        for m in TITLE_ARTICLE.finditer(t):
+            for pat, code in CODES:
+                if re.search(pat, m.group(3) + " " + t if not re.search(r"\bloi\b|\bLoi\b", m.group(3)[:5]) else "", re.I):
+                    out.add((code, (m.group(1) or "").replace(".", "").replace(" ", "") + m.group(2).replace(".", "-")))
+                    break
+    return out
+
+
+def close(x, ys):
+    return any(abs(x - y) <= 1e-6 * max(1, abs(x)) for y in ys)
+
+
+def fmt(x):
+    return (f"{x:,.6f}".rstrip("0").rstrip(".")).replace(",", " ").replace(".", ",")
+
+
+# What a reading of the article concluded, for parameters audit finds
+# absent: (pattern on the parameter, verdict). "Gap" means OpenFisca is out
+# of date; the others explain why the figure is not in the article.
+REVIEWED = [
+    (r"\.ret_pl\.assurance_vieillesse\.sous_1_pss$",
+     "Gap: D642-3, 1°, sets 8,73 % in its version in force since 2024-07-07 (LEGIARTI000049904651); 8,23 % before."),
+    (r"\.taux_attributions_gratuites_options$",
+     "Gap: L137-13, II, 2°, sets 30 % in its version in force since 2025-03-01 (LEGIARTI000051284578); 20 % from 2018."),
+    (r"\.taxsal\.taux_maj$",
+     "Not a gap: OpenFisca holds the increase over the 4,25 % rate (4,25 + 9,35 = 13,60 %, CGI 231, 2 bis)."),
+    (r"\.csg\..*\bimposable\b",
+     "Not a gap: the part of the CSG that is not deductible, the rate less the deductible part of CGI 154 quinquies."),
+    (r"\.allegement_general\.",
+     "Not a gap: the coefficients of the general reduction are computed from contribution rates, not written in L241-13."),
+    (r"\.seuil_superieur_benefices_taux_intermediaire$",
+     "Obsolete: the intermediate rate ends in OpenFisca on 2020-01-01, its threshold stays open; harmless."),
+]
+
+
+def reviewed(param):
+    return next((v for pat, v in REVIEWED if re.search(pat, param)), "")
+
+
+def audit_rows(today):
+    """One row per parameter citing a code article: its value in force today
+    (rates, amounts) against the current version of the article in LEGI."""
+    import sqlite3
+    db = sqlite3.connect(f"file:{LEGI_DB}?mode=ro", uri=True)
+    folders, data_of, _ = sources()
+    rows = []
+    for folder, mod, _ in folders:
+        for pname, path, data in params(folder, data_of):
+            meta = data.get("metadata") or {}
+            ids = sorted(set(re.findall(r"LEGIARTI\d{12}", json.dumps(meta.get("reference") or {}))))
+            keys = {db.execute("select code, num from art where id = ?", (i,)).fetchone() for i in ids} | title_articles(meta)
+            keys = sorted(k for k in keys if k)
+            if not keys:
+                continue
+            # The values to look for: a rate in percent or an amount in euros.
+            unit = meta.get("unit") if "values" in data else meta.get("rate_unit", "/1")
+            if "values" in data:
+                ps = periods(data["values"])
+                if not ps or ps[-1][1] is not None or isinstance(ps[-1][2], bool) or not isinstance(ps[-1][2], (int, float)):
+                    continue
+                since, wanted = ps[-1][0], [ps[-1][2]] if ps[-1][2] != 0 else []
+            else:
+                r = scale_param(pname, "X", data)
+                if r is None:
+                    continue
+                rates = [(l.split("|")[1].strip(), l.split("|")[4].strip()) for l in r[2][2:]]
+                last = [x for x in rates if x[0] == rates[-1][0]]
+                since, wanted = last[0][0], [number(x[1]) for x in last if number(x[1]) != 0]
+                unit = "/1"
+            if unit not in ("/1", "currency") or not wanted:
+                continue
+            arts, pct, eur, newer = [], set(), set(), False
+            for r in keys:
+                v = db.execute("select id, debut, body from art where code = ? and num = ? and debut <= ? and fin > ? order by debut desc limit 1",
+                               (r[0], r[1], today, today)).fetchone()
+                if not v or (r[0], r[1], v[0]) in arts:
+                    continue
+                arts.append((r[0], r[1], v[0]))
+                p, e = amounts(v[2] or "")
+                pct |= p
+                eur |= e
+                newer = newer or v[1] > since
+            if not arts:
+                continue
+            if unit == "/1":
+                look, have = [w * 100 for w in wanted], pct
+            else:
+                look, have = wanted, eur
+            missing = [w for w in look if not close(w, have)]
+            status = "found" if not missing else ("absent" if have else "no figure")
+            rows.append({"param": pname, "module": mod, "since": since, "unit": "%" if unit == "/1" else "€",
+                         "values": look, "missing": missing, "have": sorted(have), "articles": arts,
+                         "newer": newer, "status": status})
+    return rows
+
+
+def cmd_audit(args):
+    import datetime
+    today = args.date or datetime.date.today().isoformat()
+    rows = audit_rows(today)
+    by = {k: [r for r in rows if r["status"] == k] for k in ("absent", "no figure", "found")}
+
+    def art(r):
+        return ", ".join(f"{c} {n} ([{i}](https://www.legifrance.gouv.fr/codes/article_lc/{i}))" for c, n, i in r["articles"])
+
+    out = ["# Audit of the OpenFisca parameters against LEGI", "",
+           f"Written by `python3 -I scripts/openfisca.py audit --date {today}`: do not edit.", "",
+           "For each imported parameter whose references cite a code article, its value",
+           f"in force on {today} (a rate in percent, an amount in euros; for a scale, each",
+           "non-zero rate) is looked for in the version of the cited articles in force on",
+           "that date, in the LEGI database of the DILA. A value found there is likely right.",
+           "A value absent from a text that has other figures of the same kind is a",
+           "candidate gap: OpenFisca may be out of date, or the figure may come from another",
+           "text. Each candidate is to be read against the article before anything else.",
+           "Found only means the figure is written somewhere in the article. A parameter",
+           "whose references cite no code article (only a law, or a title without an article",
+           "number) is not audited.", "",
+           f"- absent: {len(by['absent'])} parameters, of which {sum(1 for r in by['absent'] if reviewed(r['param']).startswith('Gap'))} confirmed gaps and {sum(1 for r in by['absent'] if not reviewed(r['param']))} not read yet",
+           f"- no figure of that kind in the cited articles (set by another text): {len(by['no figure'])}",
+           f"- found: {len(by['found'])}", ""]
+    gaps = [r for r in by["absent"] if reviewed(r["param"]).startswith("Gap")]
+    out += ["## Gaps confirmed by reading the article", ""]
+    out += [f"- `{r['param']}`: {reviewed(r['param'])}" for r in gaps] or ["None."]
+    out += ["", "## Absent from the cited articles", "",
+            "Review: the conclusion of a reading of the article (REVIEWED in scripts/openfisca.py); empty: not read yet.", "",
+            "| Parameter | OpenFisca value (since) | Figures of the articles | Articles | Review |", "|---|---|---|---|---|"]
+    for r in sorted(by["absent"], key=lambda r: r["param"]):
+        have = ", ".join(fmt(x) for x in r["have"][:12]) + (", ..." if len(r["have"]) > 12 else "")
+        out.append(f"| `{r['param']}` | {', '.join(fmt(x) for x in r['missing'])} {r['unit']} ({r['since']}) | {have} {r['unit']} | {art(r)} | {reviewed(r['param'])} |")
+    out += ["", "## No figure of that kind in the cited articles", "", "| Parameter | Value (since) | Articles |", "|---|---|---|"]
+    for r in sorted(by["no figure"], key=lambda r: r["param"]):
+        out.append(f"| `{r['param']}` | {', '.join(fmt(x) for x in r['values'])} {r['unit']} ({r['since']}) | {art(r)} |")
+    out += ["", "## Found in the cited articles", "", "| Parameter | Value (since) | Articles |", "|---|---|---|"]
+    for r in sorted(by["found"], key=lambda r: r["param"]):
+        out.append(f"| `{r['param']}` | {', '.join(fmt(x) for x in r['values'])} {r['unit']} ({r['since']}) | {art(r)} |")
+    open(os.path.join(OUT, "AUDIT.md"), "w").write("\n".join(out) + "\n")
+    print(f"{len(rows)} parameters cite a code article: {len(by['absent'])} absent, {len(by['no figure'])} with no figure of that kind, {len(by['found'])} found")
+    print("written openfisca/AUDIT.md")
 
 
 def existing():
@@ -368,6 +550,9 @@ def main():
     sub = a.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
     sub.add_parser("check").set_defaults(fn=cmd_check)
+    au = sub.add_parser("audit", help="write openfisca/AUDIT.md: each parameter against the article it cites in LEGI")
+    au.add_argument("--date", help="the date of the values and texts compared (default: today)")
+    au.set_defaults(fn=cmd_audit)
     args = a.parse_args()
     args.fn(args)
 

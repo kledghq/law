@@ -84,6 +84,17 @@ of openfisca-france (`OPENFISCA_DIR`, default
 Values start on 2002-03-31: before that date OpenFisca keeps amounts in
 francs.
 
+`openfisca.py audit` reads LEGI (`~/legal-data/legi/legi.sqlite`): for each
+parameter whose references cite a code article, it looks for the value in
+force in the current version of that article, and writes
+`openfisca/AUDIT.md`. A value missing from the article is a candidate gap;
+once the article is read, the conclusion goes in `REVIEWED` in the script and
+shows in the report. Two gaps are confirmed so far: the basic pension rate of
+the liberal professions (D642-3, 8,73 % since 2024) and the employer
+contribution on free shares (L137-13, 30 % since 2025). The audit cannot see
+a parameter that cites no article, such as the corporate tax turnover
+ceiling, which `openfisca_comparaisons.catala_fr` covers instead.
+
 ## Layout
 
 ```

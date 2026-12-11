@@ -14,6 +14,7 @@
     "sync": "python3 -I scripts/law.py sync",
     "sync:openfisca": "python3 -I scripts/openfisca.py sync",
     "check:openfisca": "python3 -I scripts/openfisca.py check",
+    "audit:openfisca": "python3 -I scripts/openfisca.py audit",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
