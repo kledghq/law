@@ -1,7 +1,12 @@
 # Sourced by run.sh and generate.sh: runs a shell script in the Catala dev
 # image, with this repository at /law, the fork at /src, the Catala stdlib
-# built in /law/_build/libcatala, MODULES (the article modules of codes/,
-# every .catala_fr file) and INCS (their -I flags).
+# built in /law/_build/libcatala, MODULES and INCS.
+#
+# An article in Catala is its own file, article_287.catala_fr, starting with
+# "> Module Cgi_287". Catala reads only .catala_fr files named after their
+# module: modules/ holds one link per article (cgi_287.catala_fr ->
+# ../codes/.../article_287.catala_fr), written by law.py sync. MODULES lists the
+# links, INCS is "-I modules", and clerk.toml includes modules/.
 root=$(cd "$(dirname "$0")/.." && pwd)
 catala_repo=${CATALA_REPO:-$(cd "$root/.." && pwd)/catala}
 image=${CATALA_IMAGE:-kledg-catala-dev}
@@ -10,9 +15,8 @@ in_catala() {
   docker run --rm -v "$catala_repo":/src -v "$root":/law "$image" sh -ec '
     export PATH=/src/_install/bin:$PATH
     cd /law
-    MODULES=$(find codes -name "*.catala_fr" | sort)
-    INCS=""
-    for d in $(for m in $MODULES; do dirname $m; done | sort -u); do INCS="$INCS -I $d"; done
+    MODULES=$(ls modules/*.catala_fr | sort)
+    INCS="-I modules"
     [ -d _build/libcatala ] || clerk start >/dev/null
     '"$1"
 }

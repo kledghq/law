@@ -1,6 +1,6 @@
 #!/bin/sh
-# Regenerates src/generated and src/runtime from the article modules of
-# codes/ (every .catala_fr file), with the TypeScript
+# Regenerates src/generated and src/runtime from the articles in Catala
+# (modules/ links each one), with the TypeScript
 # backend of the Catala fork (https://github.com/kledghq/catala, branch
 # typescript-backend), and writes manifest.json.
 #
@@ -32,6 +32,14 @@ in_catala '
     catala typescript $opts --no-stdlib -I . "$f" -o /law/src/generated/$m.ts
   done
 '
+
+# Source positions: the link modules/cgi_287.catala_fr -> the article file.
+for l in "$root"/modules/*.catala_fr; do
+  target=$(readlink "$l" | sed 's#^\.\./##')
+  for f in "$out"/*.ts; do
+    sed "s#\"modules/$(basename "$l")\"#\"$target\"#g" "$f" > "$f.tmp" && mv "$f.tmp" "$f"
+  done
+done
 
 # Hand-written parts of the stdlib and the runtime, extensionless imports.
 for f in "$catala_repo"/stdlib/typescript/*.ts; do

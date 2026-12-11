@@ -5,9 +5,10 @@
                                     as Markdown, the folder READMEs and
                                     COVERAGE.md
   law.py implement CODE NUM [--from DAY]
-                                    turn an article into Catala: its .md
-                                    becomes a module, <code>_<n>.catala_fr,
-                                    with every version in force from DAY
+                                    turn an article into Catala, in its own
+                                    file: article_<n>.md becomes
+                                    article_<n>.catala_fr, a module with
+                                    every version in force from DAY
                                     and a version picker, ready for code
   law.py where CODE NUM             print the place of an article
   law.py check [--structure-only]   check the tree (see below)
@@ -15,23 +16,28 @@
 The tree follows the law. codes/<code>/ mirrors the plan of each code as
 LEGI gives it (partie, livre, titre, chapitre, section...), one folder per
 heading, with a README.md giving its title and contents. Each article in
-force is a file at its place: article_<n>.md holds the text of its versions
-in force today or later, written by sync, never by hand. An article Kledg
-computes is a Catala module instead, <code>_<n>.catala_fr (cgi_287.catala_fr,
-"> Module Cgi_287"): its declarations, a TexteApplicable scope picking the
-version in force on a day, the text of each version with its code, and its
-tests. An article that uses another one says "> Usage de Cgi_1657". sync
-never touches a .catala_fr file; it writes clerk.toml, listing their folders.
+force is one file at its place: article_<n>.md holds the text of its
+versions in force today or later, written by sync, never by hand. Once
+written in Catala, the article is article_<n>.catala_fr at the same place
+instead: it starts with "> Module Cgi_287" (module names are global, hence
+the code) and holds its declarations, a TexteApplicable scope picking the
+version in force on a day, the text of each version with its code under
+it, and its tests. Sync never touches it. An article that uses another
+says "> Usage de Cgi_1657".
+
+Catala wants a module's file named after the module: modules/ holds one
+link per article in Catala, cgi_287.catala_fr -> its article_287.catala_fr,
+written by sync and implement. The compiler reads the links.
 
 check, structure (no database needed):
-- every .catala_fr file of codes/ starts with "> Module Name", Name matching
-  the file name; module names are unique; every "> Usage de" names one;
+- every article in Catala starts with "> Module <Code>_<number>", module
+  names are unique, every "> Usage de" names one;
 - no "> Inclusion:" (articles share code as modules);
-- clerk.toml lists exactly the folders holding modules.
+- modules/ links exactly the articles in Catala.
 
 check, law text (needs LEGI):
 - the .md files, READMEs and COVERAGE.md are what sync writes;
-- every .catala_fr article sits at the place LEGI gives its latest version;
+- every article in Catala sits at the place LEGI gives its latest version;
 - every "### Version du A au B | LEGIARTI..." or "### Version à compter du A
   | LEGIARTI..." heading names an existing version with these dates (LEGI's
   end date is exclusive; 2999-01-01 means no end);
@@ -139,16 +145,14 @@ def short_slug(label):
     return "_".join(ascii_slug(label).split("_")[:6])
 
 
-def article_file(num, ext=".catala_fr", code=None):
-    """article_287.md; in Catala, cgi_287.catala_fr (a module: its name must
-    be unique across codes)."""
-    if ext == ".catala_fr":
-        return f"{ascii_slug(code)}_{ascii_slug(num)}.catala_fr"
+def article_file(num, ext=".md", code=None):
+    """article_287.md (text only) or article_287.catala_fr (in Catala)."""
     return f"article_{ascii_slug(num)}{ext}"
 
 
 def module_name(code, num):
-    return article_file(num, ".catala_fr", code)[: -len(".catala_fr")].capitalize()
+    """Cgi_287: module names are global in Catala, hence the code."""
+    return f"{ascii_slug(code)}_{ascii_slug(num)}".capitalize()
 
 
 def segments(path):
@@ -156,7 +160,7 @@ def segments(path):
     return [re.sub(r"\s+", " ", x).strip() for x in path.split(" > ") if x.strip()]
 
 
-def place(code, path, num, ext=".catala_fr"):
+def place(code, path, num, ext=".md"):
     """Folder and file of an article, from its LEGI path."""
     folders = [CODE_NAMES[code][0]] + [folder_name(x) for x in segments(path)]
     return os.path.join(CODES, *folders), article_file(num, ext, code)
@@ -173,11 +177,30 @@ def norm(s):
     return re.sub(r"\s+", " ", s).strip()
 
 
-def files(top, ext=".catala_fr"):
-    out = []
-    for d, _, fs in os.walk(top):
-        out += [os.path.join(d, f) for f in fs if f.endswith(ext)]
-    return sorted(out)
+_catala = None
+
+
+def catala_articles():
+    """Articles in Catala: every .catala_fr file of codes/."""
+    global _catala
+    if _catala is None:
+        out = []
+        for d, _, fs in os.walk(CODES):
+            out += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
+        _catala = sorted(out)
+    return _catala
+
+
+MODULES = os.path.join(ROOT, "modules")
+
+
+def module_links():
+    """What modules/ must hold: {cgi_287.catala_fr: relative target}."""
+    want = {}
+    for f, name in modules().items():
+        if name:
+            want[name.lower() + ".catala_fr"] = os.path.relpath(f, MODULES)
+    return want
 
 
 def db_open(path):
@@ -237,8 +260,8 @@ def cmd_where(args):
     code, num = args.code.upper(), " ".join(args.num)
     rows = in_force(db, code, num, args.date or datetime.date.today().isoformat())
     d, f = place(code, rows[-1][3], num)
-    impl = os.path.join(d, f)
-    print(rel(impl if os.path.exists(impl) else os.path.join(d, article_file(num, ".md"))))
+    impl = os.path.join(d, article_file(num, ".catala_fr"))
+    print(rel(impl if os.path.exists(impl) else os.path.join(d, f)))
 
 
 def cmd_implement(args):
@@ -247,14 +270,15 @@ def cmd_implement(args):
     in_force(db, code, num, args.date or datetime.date.today().isoformat())
     rows = latest(db, code, num, args.since)
     d, f = place(code, rows[-1][3], num)
-    out = os.path.join(d, f)
+    out = os.path.join(d, article_file(num, ".catala_fr"))
     if os.path.exists(out) and not args.force:
         sys.exit(f"{rel(out)} exists (--force to rewrite it from LEGI, losing its code)")
     os.makedirs(d, exist_ok=True)
     open(out, "w").write(module_skeleton(code, num, rows))
-    md = os.path.join(d, article_file(num, ".md"))
+    md = os.path.join(d, f)
     if os.path.exists(md):
         os.remove(md)
+    write_links()
     print(rel(out))
     print("Next: declare the scope, write the code under each version and the tests; scripts/run.sh runs them; then law.py sync.")
 
@@ -321,9 +345,9 @@ champ d'application TestAvant:
 # ---------------------------------------------------------------- sync
 
 def implemented(db):
-    """{(code, num): .catala_fr file} from the LEGIARTI ids of each file."""
+    """{(code, num): article file in Catala} from the LEGIARTI ids of each file."""
     out = {}
-    for f in files(CODES):
+    for f in catala_articles():
         ids = re.findall(r"^###\s.*\|\s*(LEGIARTI\d{12})\s*$", open(f).read(), re.M)
         for i in ids:
             row = db.execute("SELECT code, num FROM art WHERE id=?", (i,)).fetchone()
@@ -334,7 +358,7 @@ def implemented(db):
 
 
 def rule_of():
-    """{.catala_fr article: its module name}."""
+    """{article in Catala: its module name}."""
     return modules()
 
 
@@ -387,7 +411,7 @@ def plan(db, today, codes):
             return counts[p]
         fo = folders[p]
         total = len(fo["articles"])
-        done = sum(1 for _, _, f in fo["articles"] if f.endswith(".catala_fr"))
+        done = sum(1 for _, _, f in fo["articles"] if f in rules)
         keys = [k for k, _, _ in fo["articles"]]
         for c in fo["dirs"]:
             t, d = walk(c)
@@ -423,7 +447,7 @@ def plan(db, today, codes):
         if fo["articles"]:
             lines += ["", "## Articles", ""]
             for _, num, f in sorted(fo["articles"]):
-                if f.endswith(".catala_fr"):
+                if f in rules:
                     lines.append(f"- [Article {num}]({os.path.basename(f)}): in Catala, module {rules.get(f, '?')}")
                 else:
                     lines.append(f"- [Article {num}]({os.path.basename(f)})")
@@ -442,15 +466,7 @@ def plan(db, today, codes):
     for (code, num), f in sorted(impl.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
         cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): module {rules.get(f, '?')}")
     out[os.path.join(ROOT, "COVERAGE.md")] = "\n".join(cov) + "\n"
-    out[os.path.join(ROOT, "clerk.toml")] = clerk_toml()
     return out
-
-
-def clerk_toml():
-    dirs = sorted({rel(os.path.dirname(f)) for f in files(CODES)})
-    return ("# Every folder of codes/ holding an article in Catala (a module). Written by\n"
-            "# scripts/law.py sync: do not edit.\n[project]\ninclude_dirs = [\n"
-            + "".join(f'  "{d}",\n' for d in dirs) + "]\n")
 
 
 def generated_files():
@@ -459,6 +475,21 @@ def generated_files():
     for d, _, fs in os.walk(CODES):
         found += [os.path.join(d, f) for f in fs if f.endswith(".md")]
     return set(found)
+
+
+def write_links():
+    """modules/: one link per article in Catala, named after its module."""
+    global _catala
+    _catala = None
+    want = module_links()
+    os.makedirs(MODULES, exist_ok=True)
+    for f in os.listdir(MODULES):
+        p = os.path.join(MODULES, f)
+        if f not in want or not os.path.islink(p) or os.readlink(p) != want[f]:
+            os.remove(p)
+    for f, target in want.items():
+        if not os.path.lexists(os.path.join(MODULES, f)):
+            os.symlink(target, os.path.join(MODULES, f))
 
 
 def sync_codes(db, args):
@@ -481,6 +512,7 @@ def cmd_sync(args):
     for p in generated_files() - set(want):
         os.remove(p)
         removed += 1
+    write_links()
     for d, dirs, fs in sorted(os.walk(CODES), key=lambda x: -len(x[0])):
         if not os.listdir(d):
             os.rmdir(d)
@@ -491,23 +523,31 @@ def cmd_sync(args):
 # ---------------------------------------------------------------- check
 
 def modules():
-    """{.catala_fr file: module name} for every article in Catala."""
+    """{article file: module name} for every article in Catala."""
     found = {}
-    for f in files(CODES):
+    for f in catala_articles():
         m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
         found[f] = m.group(1) if m else None
     return found
 
 
 def check_structure(errors):
+    """Every article in Catala starts with "> Module <Code>_<number>",
+    module names are unique, "> Usage de" names a module, no inclusion,
+    modules/ holds exactly their links."""
     mods = modules()
     names = {}
     for f, name in mods.items():
-        if name is None:
-            errors.append(f"{rel(f)}: must start with > Module {os.path.basename(f)[: -len('.catala_fr')].capitalize()}")
+        num = os.path.basename(f)[len("article_"): -len(".catala_fr")]
+        if not os.path.basename(f).startswith("article_"):
+            errors.append(f"{rel(f)}: an article in Catala is article_<number>.catala_fr")
+        m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
+        if not m:
+            errors.append(f"{rel(f)}: the first line must be > Module <Code>_{num}")
             continue
-        if name.lower() != os.path.basename(f)[: -len(".catala_fr")]:
-            errors.append(f"{rel(f)}: module {name} must be in {name.lower()}.catala_fr")
+        name = m.group(1)
+        if not name.lower().endswith("_" + num) or len(name) == len(num) + 1:
+            errors.append(f"{rel(f)}: module {name} must be <Code>_{num}")
         if name in names:
             errors.append(f"{rel(f)}: module {name} already defined in {rel(names[name])}")
         names[name] = f
@@ -518,9 +558,10 @@ def check_structure(errors):
         for used in re.findall(r"^> Usage de (\S+)", text, re.M):
             if used not in names:
                 errors.append(f"{rel(f)}: uses {used}, which is no article module")
-    path = os.path.join(ROOT, "clerk.toml")
-    if not os.path.exists(path) or open(path).read() != clerk_toml():
-        errors.append("clerk.toml: does not list the folders holding modules (run law.py sync)")
+    want = module_links()
+    have = {f: os.readlink(os.path.join(MODULES, f)) for f in (os.listdir(MODULES) if os.path.isdir(MODULES) else []) if os.path.islink(os.path.join(MODULES, f))}
+    if have != want or len(have) != len(os.listdir(MODULES) if os.path.isdir(MODULES) else []):
+        errors.append("modules/: does not link every article in Catala (run law.py sync)")
     return mods, None
 
 
@@ -557,7 +598,7 @@ def sections(path):
 def held_articles(db, errors):
     """{article file: (code, num, [version rows held])}, checking each version."""
     held = {}
-    for f in files(CODES):
+    for f in catala_articles():
         versions = []
         for m, paras in sections(f):
             if paras is None:
@@ -585,7 +626,7 @@ def held_articles(db, errors):
             errors.append(f"{rel(f)}: versions of different articles in one file")
         code, num = versions[0][0], versions[0][1]
         last = max(versions, key=lambda v: v[2])
-        d, name = place(code, last[4], num)
+        d, name = place(code, last[4], num, ".catala_fr")
         if os.path.join(d, name) != f:
             errors.append(f"{rel(f)}: {code} {num} belongs at {rel(os.path.join(d, name))}")
         for art_id, debut in db.execute("SELECT id, debut FROM art WHERE code=? AND num=? AND debut>? ORDER BY debut", (code, num, last[2])):
@@ -597,7 +638,7 @@ def held_articles(db, errors):
 def cmd_check(args):
     errors = []
     mods, _ = check_structure(errors)
-    print(f"structure: {len(mods)} modules, {len(files(CODES))} articles")
+    print(f"structure: {len(mods)} modules, {len(catala_articles())} articles")
     if not args.structure_only:
         db = db_open(args.legi)
         held = held_articles(db, errors)

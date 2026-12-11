@@ -21,7 +21,7 @@
 
 ## Articles
 
-- [Article 219](cgi_219.catala_fr): in Catala, module Cgi_219
+- [Article 219](article_219.catala_fr): in Catala, module Cgi_219
 - [Article 219 bis](article_219_bis.md)
 - [Article 219 quinquies](article_219_quinquies.md)
 - [Article 219 ter](article_219_ter.md)

@@ -6,7 +6,7 @@
 
 ## Articles
 
-- [Article 1657](cgi_1657.catala_fr): in Catala, module Cgi_1657
+- [Article 1657](article_1657.catala_fr): in Catala, module Cgi_1657
 - [Article 1658](article_1658.md)
 - [Article 1659](article_1659.md)
 - [Article 1659 A](article_1659_a.md)

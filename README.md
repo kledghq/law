@@ -15,7 +15,8 @@ app.
   coverage. Text from the LEGI database of the DILA, updated with
   `law.py sync`.
 - **One article, one Catala module.** When an app needs an article, its
-  Markdown file becomes a Catala module at the same place: the same text,
+  file `article_<n>.md` becomes `article_<n>.catala_fr` at the same place,
+  a Catala module: the same text,
   each version followed by its code, a scope that picks the version in force
   on a day, and tests. Articles that use other articles import them, as the
   law refers to them. A script checks every quote and date against LEGI and
@@ -38,21 +39,21 @@ codes/
       section_7/i/b/
         README.md
         article_286.md                   text only, every version in force (generated)
-        cgi_287.catala_fr                > Module Cgi_287: text, code, tests
+        article_287.catala_fr            > Module Cgi_287: text, code, tests
       section_8_bis/
-        cgi_293_b.catala_fr              VAT franchise until 2026
+        article_293_b.catala_fr          VAT franchise until 2026
     livre_1/partie_1/titre_1/chapitre_2/section_5/
-      cgi_219.catala_fr                  IS rates, > Usage de Cgi_1657
+      article_219.catala_fr              IS rates, > Usage de Cgi_1657
     livre_2/chapitre_1/section_1/i/1/
-      cgi_1657.catala_fr                 rounding of direct taxes
+      article_1657.catala_fr             rounding of direct taxes
   code_des_impositions_sur_les_biens_et_services/
     partie_legislative/livre_2/titre_3/chapitre_3/section_1/
-      sous_section_1/cibs_l233_3.catala_fr          VAT franchise from 2027
-      sous_section_2/paragraphe_1/cibs_l233_9.catala_fr
-      sous_section_2/paragraphe_1/cibs_l233_10.catala_fr
+      sous_section_1/article_l233_3.catala_fr       VAT franchise from 2027
+      sous_section_2/paragraphe_1/article_l233_9.catala_fr
+      sous_section_2/paragraphe_1/article_l233_10.catala_fr
   code_de_commerce/
     partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/
-      ccom_l441_10.catala_fr             payment terms
+      article_l441_10.catala_fr          payment terms
 src/
   index.ts                               the API: typed functions, cents and yyyy-mm-dd
   api/                                   one file per area (tva, impot-societes, commerce)
@@ -62,9 +63,10 @@ test/                                    interpreter results, API tests, manifes
 scripts/
   law.py                                 sync, implement, where, check
   run.sh                                 run an article's tests with the interpreter
-  generate.sh                            codes/*.catala_fr -> src/generated, manifest.json
+  generate.sh                            articles in Catala -> src/generated, manifest.json
 COVERAGE.md                              written by law.py sync
-clerk.toml                               folders holding modules, written by law.py sync
+modules/                                 one link per article in Catala, named after its module
+clerk.toml                               includes modules/
 manifest.json                            compiler commit, hash of every source and output
 ```
 
@@ -83,10 +85,14 @@ in force today or later. Never place or edit one by hand: `law.py sync`
 writes them and the READMEs, removes repealed articles and moves those whose
 code was reorganised; `law.py check` fails when they differ from LEGI.
 
-**Articles in Catala.** An article Kledg computes is a module,
-`<code>_<number>.catala_fr` (`cgi_287.catala_fr`, `cibs_l233_9.catala_fr`),
-in place of its `.md`. Module names are global in Catala, hence the code in
-the name. The file holds, in this order:
+**Articles in Catala.** An article Kledg computes is
+`article_<number>.catala_fr`, in place of its `.md`: the same file, now with
+code. Its module is named after the code and the number (`> Module
+Cgi_287`, `Cibs_l233_9`), since Catala module names are global. Catala also
+wants a module's file named after the module, so `modules/` holds one link
+per article, `cgi_287.catala_fr -> ../codes/.../article_287.catala_fr`,
+written by `law.py sync`; the scripts compile the links. The file holds, in
+this order:
 
 1. `> Module Cgi_287`, then `> Usage de <Module>` for each article it uses;
 2. `## <Code>, article <number>`, the headings above it, a short summary in
@@ -131,14 +137,14 @@ article applies (never a guess), else the result with `version` and its
 ## Adding an article
 
 1. `python3 -I scripts/law.py implement CGI 289 --from 2024-01-01` turns
-   `article_289.md` into `cgi_289.catala_fr`: a module that already compiles,
+   `article_289.md` into `article_289.catala_fr`: a module that already compiles,
    with every version in force since that day, the version picker and a
    first test (`law.py where CODE NUM` prints the place of an article).
 2. Declare the article's scopes, write the code under each version and the
    tests. Add `> Usage de` for the articles it uses (implement them first).
-3. `scripts/run.sh codes/.../cgi_289.catala_fr` runs the tests with the
+3. `scripts/run.sh codes/.../article_289.catala_fr` runs the tests with the
    interpreter.
-4. `python3 -I scripts/law.py sync` (READMEs, COVERAGE.md, clerk.toml), then
+4. `python3 -I scripts/law.py sync` (READMEs, COVERAGE.md, modules/), then
    `python3 -I scripts/law.py check`: structure, places, dates and quotes
    against LEGI.
 5. `scripts/generate.sh`, then the API function and its tests.

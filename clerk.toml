@@ -1,12 +1,4 @@
-# Every folder of codes/ holding an article in Catala (a module). Written by
-# scripts/law.py sync: do not edit.
+# Catala modules: one link per article in Catala, named after its module
+# (modules/, written by scripts/law.py sync).
 [project]
-include_dirs = [
-  "codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2",
-  "codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1",
-  "codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1",
-  "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5",
-  "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b",
-  "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis",
-  "codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1",
-]
+include_dirs = ["modules"]

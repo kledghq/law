@@ -6,4 +6,4 @@
 
 ## Articles
 
-- [Article 287](cgi_287.catala_fr): in Catala, module Cgi_287
+- [Article 287](article_287.catala_fr): in Catala, module Cgi_287

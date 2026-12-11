@@ -1,11 +1,11 @@
 // manifest.json: the compiler commit and the SHA-256 of every Catala source
-// (codes/), generated file (src/generated) and runtime file (src/runtime).
+// (the articles of modules/), generated file (src/generated) and runtime file (src/runtime).
 // `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
-import { join, dirname, relative } from 'node:path'
+import { readdirSync, readFileSync, writeFileSync, statSync, readlinkSync } from 'node:fs'
+import { join, dirname, relative, normalize } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -18,7 +18,9 @@ function walk(dir, ext) {
 
 export function computeManifest() {
   const files = {}
-  for (const f of [...walk('codes', '.catala_fr'), ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
+  // Articles in Catala: the targets of modules/ (the rest of codes/ is text).
+  const articles = readdirSync(join(root, 'modules')).sort().map((l) => normalize(join('modules', readlinkSync(join(root, 'modules', l)))))
+  for (const f of [...articles, ...walk('src/generated', '.ts'), ...walk('src/runtime', '.ts')]) {
     files[f] = createHash('sha256').update(readFileSync(join(root, f))).digest('hex')
   }
   return files
