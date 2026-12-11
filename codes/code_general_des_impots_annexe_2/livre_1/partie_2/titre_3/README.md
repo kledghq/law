@@ -1,0 +1,9 @@
+# Titre III : Impositions perçues au profit des régions et de la collectivité territoriale de Corse
+
+[Code général des impôts, annexe II](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Deuxième partie : Impositions perçues au profit des collectivités locales et de divers organismes](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre II : Impôts directs](chapitre_2/README.md): 3 articles

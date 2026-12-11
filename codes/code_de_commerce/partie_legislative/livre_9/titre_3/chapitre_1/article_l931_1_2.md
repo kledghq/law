@@ -1,0 +1,16 @@
+## Code de commerce, article L931-1-2
+
+_Partie législative ; LIVRE IX : Dispositions relatives à l'outre-mer. ; TITRE III : Dispositions applicables en Nouvelle-Calédonie. ; Chapitre Ier : Dispositions d'adaptation du livre Ier._
+
+### Version à compter du 2009-07-17 | LEGIARTI000020860594
+
+Pour son application en Nouvelle-Calédonie, l'article L. 123-11-6 est rédigé
+comme suit :
+
+Art. L. 123-11-6.-Les agents des douanes sont qualifiés pour procéder à la
+recherche et à la constatation des infractions aux dispositions des articles
+de la présente sous-section et des règlements pris pour leur application. A
+cet effet, ils agissent, conformément aux règles de recherche et de
+constatation des infractions déterminées par le code des douanes. Les
+infractions sont constatées par des procès-verbaux faisant foi jusqu'à preuve
+du contraire et transmis directement au parquet.

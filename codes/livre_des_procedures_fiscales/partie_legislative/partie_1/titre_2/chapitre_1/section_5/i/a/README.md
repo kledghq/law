@@ -1,0 +1,14 @@
+# A : En cas de défaut ou de retard dans le dépôt des déclarations
+
+[Livre des procédures fiscales](../../../../../../../README.md) › [Partie législative](../../../../../../README.md) › [Première partie : Partie législative](../../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../../README.md) › [Chapitre premier : Le droit de contrôle de l'administration](../../../README.md) › [Section V : Procédures d'imposition d'office](../../README.md) › [I : Taxation d'office](../README.md)
+
+6 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L66](article_l66.md)
+- [Article L66 A](article_l66_a.md)
+- [Article L67](article_l67.md)
+- [Article L67 A](article_l67_a.md)
+- [Article L67 B](article_l67_b.md)
+- [Article L68](article_l68.md)

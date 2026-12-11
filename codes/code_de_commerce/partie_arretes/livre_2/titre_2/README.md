@@ -1,0 +1,9 @@
+# TITRE II : Dispositions particulières aux diverses sociétés commerciales.
+
+[Code de commerce](../../../README.md) › [Partie Arrêtés](../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre V : Des sociétés anonymes](chapitre_5/README.md): 4 articles

@@ -1,0 +1,12 @@
+## Code de commerce, article L622-32
+
+_Partie législative ; LIVRE VI : Des difficultés des entreprises. ; TITRE II : De la sauvegarde. ; Chapitre II : De l'entreprise au cours de la période d'observation._
+
+### Version à compter du 2006-01-01 | LEGIARTI000006236747
+
+Aucun recours pour les paiements effectués n'est ouvert aux coobligés soumis à
+une procédure de sauvegarde les uns contre les autres à moins que la réunion
+des sommes versées en vertu de chaque procédure n'excède le montant total de
+la créance, en principal et accessoire ; en ce cas, cet excédent est dévolu,
+suivant l'ordre des engagements, à ceux des coobligés qui auraient les autres
+pour garants.

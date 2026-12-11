@@ -1,0 +1,9 @@
+# D : Mayotte-Régime temporaire
+
+[Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre](../../../../README.md) › [Chapitre premier : Droits d'enregistrement et taxe de publicité foncière](../../../README.md) › [Section II : Les tarifs et leur application](../../README.md) › [V : Partages et opérations assimilées](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 750 bis C](article_750_bis_c.md)

@@ -1,0 +1,32 @@
+## Code de commerce, article L225-95-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 2 : De la direction et de l'administration des sociétés anonymes. ; Sous-section 3 : Dispositions communes aux mandataires sociaux des sociétés anonymes._
+
+### Version à compter du 2025-10-01 | LEGIARTI000051322599
+
+Par dérogation aux dispositions des articles L. 225-21, L. 225-77 et L.
+225-94-1, ne sont pas pris en compte les mandats de représentant permanent
+d'une société de capital-risque mentionnée à l'article 1er de la loi n° 85-695
+du 11 juillet 1985 portant diverses dispositions d'ordre économique et
+financier, d'une société financière d'innovation mentionnée au III (B) de
+l'article 4 de la loi n° 72-650 du 11 juillet 1972 portant diverses
+dispositions d'ordre économique et financier, d'une société de libre
+partenariat mentionnée à l'article L. 214-162-1 du code monétaire et financier
+ou d'une société de gestion habilitée à gérer les fonds communs de placement
+régis par les articles L. 214-28, L. 214-30 ou L. 214-31 du même code, les
+fonds professionnels spécialisés ou les fonds professionnels de capital
+investissement mentionnés, respectivement, aux articles L. 214-154 ou L.
+214-159 du même code.
+
+Dès lors que les conditions prévues au présent article ne sont plus remplies,
+toute personne physique doit se démettre des mandats ne répondant pas aux
+dispositions des articles L. 225-21, L. 225-77 et L. 225-94-1 dans un délai de
+trois mois. A l'expiration de ce délai, elle est réputée ne plus représenter
+la personne morale, et doit restituer les rémunérations perçues.
+
+Par dérogation aux articles L. 225-21, L. 225-54-1, L. 225-67 et L. 225-94-1,
+les mandats de président, de directeur général, de directeur général unique,
+de membre du directoire ou d'administrateur d'une société d'économie mixte
+locale, exercés par un représentant d'une collectivité territoriale ou d'un
+groupement de collectivités territoriales ne sont pas pris en compte pour
+l'application des règles relatives au cumul des mandats sociaux.

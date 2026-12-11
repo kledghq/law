@@ -1,0 +1,22 @@
+## Code de commerce, article R821-72
+
+_Partie réglementaire ; LIVRE VIII : De quelques professions réglementées. ; TITRE II : Des commissaires aux comptes. ; Chapitre Ier : De l'organisation et du contrôle de la profession ; Section 2 : Des contrôles et inspections des commissaires aux comptes. ; Sous-section 2 : De la déontologie et de l'indépendance des commissaires aux comptes_
+
+### Version à compter du 2024-02-01 | LEGIARTI000048878127
+
+Les commissaires aux comptes qui n'ont pas exercé de mission de certification
+des comptes pendant trois années consécutives et qui n'ont pas respecté durant
+cette période l'obligation prévue au I de l'article L. 821-24 déclarent à la
+compagnie régionale des commissaires aux comptes dont ils relèvent,
+préalablement à l'acceptation d'une nouvelle mission de certification des
+comptes ou de certification d'information en matière de durabilité, les
+conditions dans lesquelles ils ont satisfait à l'obligation de formation
+continue particulière mentionnée au II de l'article L. 821-24.
+
+Ils conservent pendant six ans à compter de l'acceptation de la nouvelle
+mission de certification des comptes les justificatifs relatifs au respect de
+cette obligation.
+
+Les compagnies régionales des commissaires aux comptes rendent annuellement
+compte à la Compagnie nationale du respect par les commissaires aux comptes de
+leur ressort de leur obligation déclarative.

@@ -1,0 +1,13 @@
+## Code de commerce, article L224-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre IV : Dispositions générales applicables aux sociétés par actions._
+
+### Version à compter du 2000-09-21 | LEGIARTI000006223375
+
+La société par actions est désignée par une dénomination sociale, qui doit
+être précédée ou suivie de la mention de la forme de la société et du montant
+du capital social.
+
+Le nom d'un ou plusieurs associés peut être inclus dans la dénomination
+sociale. Toutefois, dans la société en commandite par actions, le nom des
+associés commanditaires ne peut y figurer.

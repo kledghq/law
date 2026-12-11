@@ -1,0 +1,10 @@
+# Section 2 : Des effets de la responsabilité
+
+[Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE IV : De la liberté des prix et de la concurrence.](../../../README.md) › [TITRE VIII : Des actions en dommages et intérêts du fait des pratiques anticoncurrentielles](../../README.md) › [Chapitre Ier : De la responsabilité](../README.md)
+
+7 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : La réparation du préjudice](sous_section_1/README.md): 1 article
+- [Sous-section 2 : L'incidence de la pluralité de responsables et des transactions](sous_section_2/README.md): 6 articles

@@ -1,0 +1,9 @@
+# TITRE II : Des ventes aux enchères publiques.
+
+[Code de commerce](../../../README.md) › [Partie Arrêtés](../../README.md) › [LIVRE III : De certaines formes de ventes et des clauses d'exclusivité.](../README.md)
+
+30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Des ventes volontaires de meubles aux enchères publiques](chapitre_1/README.md): 30 articles

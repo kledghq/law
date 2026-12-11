@@ -1,0 +1,50 @@
+## Code de commerce, article R711-47
+
+_Partie réglementaire ; LIVRE VII : Des juridictions commerciales et de l'organisation du commerce. ; TITRE Ier : Du réseau des chambres de commerce et d'industrie. ; Chapitre Ier : De l'organisation et des missions du réseau des chambres de commerce et d'industrie. ; Section 2 : Des chambres régionales de commerce et d'industrie. ; Sous-section 3 : De l'organisation et du fonctionnement._
+
+### Version à compter du 2026-01-01 | LEGIARTI000053126877
+
+I.-Avant le 20 avril de l'année du renouvellement des chambres, un arrêté du
+préfet de la région où est situé le siège de la chambre de commerce et
+d'industrie de région détermine le nombre des membres de cette chambre et le
+nombre des sièges attribués en son sein aux élus de chacune des chambres de
+commerce et d'industrie territoriales, locales ou départementales
+d'Ile-de-France qui lui sont rattachées.
+
+Le nombre des membres de la chambre de commerce et d'industrie de région est
+déterminé sur proposition de la chambre de commerce et d'industrie de région
+en tenant compte des éléments économiques issus de l'étude prévue à l'article
+R. 713-66.
+
+II.-Au sein de la chambre de commerce et d'industrie de région, la répartition
+des sièges attribués à chaque chambre de commerce et d'industrie territoriale,
+locale ou départementale d'Ile-de-France est établie à la moyenne, arrondie à
+l'unité la plus proche, des proportions représentées par chacune d'elles au
+sein de l'ensemble, mesurées par le nombre des ressortissants, leurs bases de
+cotisation foncière des entreprises et leurs effectifs salariés. Ces
+proportions sont fondées sur l'étude économique de pondération régie par
+l'article R. 713-66.
+
+Toutefois, aucune chambre de commerce et d'industrie territoriale, locale ou
+départementale d'Ile-de-France ne peut disposer de moins de trois sièges, qui
+doivent être attribués à des représentants de chacune des catégories.
+
+Les effets de cette disposition sont répercutés sur la représentation des
+autres chambres au sein de la chambre de commerce et d'industrie de région, en
+suivant la règle de proportionnalité énoncée au premier alinéa.
+
+III.-Pour tenir compte des particularités locales, le préfet de région peut
+s'écarter, en ce qui concerne le nombre des sièges attribués aux différentes
+catégories, de la moyenne des proportions définie au II ci-dessus, dans la
+limite du dixième des sièges à pourvoir dans chaque catégorie et, le cas
+échéant, sous-catégorie.
+
+Lorsqu'il fait application de l'alinéa précédent, le préfet de région en
+informe les préfets de département intéressés.
+
+IV.- (Abrogé).
+
+V.-Le nombre de membres des chambres de commerce et d'industrie locales,
+départementales d'Ile-de-France et territoriales, et leur répartition entre
+catégories professionnelles et, le cas échéant, sous-catégories, est fixé dans
+les mêmes conditions.

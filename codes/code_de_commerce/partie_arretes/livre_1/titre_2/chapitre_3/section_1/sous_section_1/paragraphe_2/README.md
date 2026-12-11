@@ -1,0 +1,9 @@
+# Paragraphe 2 : Des déclarations incombant aux personnes tenues à l'immatriculation
+
+[Code de commerce](../../../../../../../README.md) › [Partie Arrêtés](../../../../../../README.md) › [LIVRE Ier : Du commerce en général.](../../../../../README.md) › [TITRE II : Des commerçants.](../../../../README.md) › [Chapitre III : Des obligations générales des commerçants](../../../README.md) › [Section 1 : Du registre du commerce et des sociétés](../../README.md) › [Sous-section 1 : Des personnes tenues à l'immatriculation](../README.md)
+
+15 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-paragraphe 2 : Des déclarations incombant aux personnes morales](sous_paragraphe_2/README.md): 15 articles

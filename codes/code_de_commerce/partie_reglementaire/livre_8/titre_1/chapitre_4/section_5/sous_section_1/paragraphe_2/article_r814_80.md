@@ -1,0 +1,27 @@
+## Code de commerce, article R814-80
+
+_Partie réglementaire ; LIVRE VIII : De quelques professions réglementées. ; TITRE Ier : Des administrateurs judiciaires, des mandataires judiciaires et des experts en diagnostic d'entreprise. ; Chapitre IV : Dispositions communes ; Section 5 : Des sociétés d'administrateurs judiciaires et de mandataires judiciaires ; Sous-section 1 : Dispositions communes aux diverses sociétés ; Paragraphe 2 : De l'organisation et du fonctionnement de la société._
+
+### Version à compter du 2024-11-16 | LEGIARTI000050497275
+
+L'associé qui a été radié de la liste en application de l'article L. 811-12 ou
+L. 812-9, qui a fait l'objet d'un retrait en application de l'article L. 811-6
+ou L. 812-4, ou qui a été contraint de se retirer de la société en application
+de l'article R. 814-93 ou R. 814-140, dispose d'un délai de six mois à
+compter, selon le cas, du jour de l'acceptation de sa démission, du jour où la
+décision de radiation ou de retrait est devenue définitive, ou de celui où la
+décision des autres associés de l'exclure de la société lui a été notifiée par
+lettre recommandée avec demande d'avis de réception, pour reprendre l'exercice
+d'une profession juridique ou judiciaire ou, à défaut, pour céder ses actions
+ou parts sociales à la société, à ses coassociés ou à un tiers à la société,
+afin de satisfaire aux conditions de détention du capital social et des droits
+de vote prévues à l'article L. 811-7 ou à l'article L. 812-5.
+
+Dans le cas d'une société pluri-professionnelle d'exercice, l'associé dispose
+du même délai pour reprendre l'exercice d'une profession mentionnée à
+l'article 96 de l'ordonnance n° 2023-77 du 8 février 2023 précitée et
+correspondant à l'objet social de la société ou, à défaut, pour céder ses
+actions ou parts sociales dans la société à ses coassociés ou à un tiers à la
+société, dans les conditions prévues à l'article R. 814-64, de façon à
+satisfaire les conditions de détention du capital social et des droits de vote
+prévues à l'article 101 de la même ordonnance.

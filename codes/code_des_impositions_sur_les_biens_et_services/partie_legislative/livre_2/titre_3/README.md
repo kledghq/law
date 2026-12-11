@@ -1,0 +1,12 @@
+# Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX
+
+[Code des impositions sur les biens et services](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../README.md)
+
+180 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS](chapitre_1/README.md): 103 articles
+- [Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPÉEN OU INTERNATIONAL](chapitre_2/README.md): 27 articles
+- [Chapitre III : ENTREPRISES FRANCHISÉES](chapitre_3/README.md): 24 articles, 3 in Catala
+- [Chapitre IV : ASSUJETTI UNIQUE](chapitre_4/README.md): 26 articles

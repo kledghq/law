@@ -1,0 +1,12 @@
+## Code de commerce, article R622-14
+
+_Partie réglementaire ; LIVRE VI : Des difficultés des entreprises. ; TITRE II : De la sauvegarde. ; Chapitre II : De l'entreprise au cours de la période d'observation. ; Section 3 : De la poursuite de l'activité._
+
+### Version à compter du 2021-10-01 | LEGIARTI000044952290
+
+La décision du juge-commissaire qui autorise les apports de trésorerie
+mentionnés au 2° et les délais de paiement mentionnés au 3° du III de
+l'article L. 622-17 est transcrite sur le registre tenu à cet effet au greffe
+du tribunal avec l'indication de l'identité du débiteur, du montant des
+apports de trésorerie, de l'identification de l'apporteur ou du cocontractant
+et de l'échéance du prêt ou des délais de paiement.

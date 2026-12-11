@@ -1,0 +1,11 @@
+# I : Aménagement rural
+
+[Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre](../../../README.md) › [Chapitre IV : Régimes spéciaux et exonérations de portée générale](../../README.md) › [Section I : Agriculture](../README.md)
+
+4 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [1° : Irrigation](1/README.md): 2 articles
+- [2° : Aménagement foncier agricole et forestier](2/README.md): 1 article
+- [3° : Terres incultes. Mise en valeur](3/README.md): 1 article

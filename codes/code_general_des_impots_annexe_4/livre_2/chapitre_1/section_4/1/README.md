@@ -1,0 +1,9 @@
+# 1 : Taxe spéciale sur les conventions d'assurances
+
+[Code général des impôts, annexe IV](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre premier : Paiement de l'impôt](../../README.md) › [Section IV : Enregistrement, publicité foncière et timbre](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 196 A](article_196_a.md)

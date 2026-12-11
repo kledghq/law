@@ -1,0 +1,11 @@
+## Code de commerce, article L631-10-1
+
+_Partie législative ; LIVRE VI : Des difficultés des entreprises. ; TITRE III : Du redressement judiciaire. ; Chapitre Ier : De l'ouverture et du déroulement du redressement judiciaire._
+
+### Version à compter du 2012-03-14 | LEGIARTI000025491832
+
+A la demande de l'administrateur ou du mandataire judiciaire, le président du
+tribunal saisi peut ordonner toute mesure conservatoire utile à l'égard des
+biens du dirigeant de droit ou de fait à l'encontre duquel l'administrateur ou
+le mandataire judiciaire a introduit une action en responsabilité fondée sur
+une faute ayant contribué à la cessation des paiements du débiteur.

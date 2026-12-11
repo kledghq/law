@@ -1,0 +1,13 @@
+# Chapitre II bis : Obligation et délais de conservation des documents
+
+[Livre des procédures fiscales](../../../../README.md) › [Partie législative](../../../README.md) › [Première partie : Partie législative](../../README.md) › [Titre II : Le contrôle de l'impôt](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L102 B](article_l102_b.md)
+- [Article L102 B bis](article_l102_b_bis.md)
+- [Article L102 C](article_l102_c.md)
+- [Article L102 D](article_l102_d.md)
+- [Article L102 E](article_l102_e.md)

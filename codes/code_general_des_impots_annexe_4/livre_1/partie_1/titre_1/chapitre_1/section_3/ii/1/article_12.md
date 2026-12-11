@@ -1,0 +1,18 @@
+## Code général des impôts, annexe IV, article 12
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section III : Revenus des capitaux mobiliers ; II : Contrôle des revenus mobiliers ; 1 : Justifications d'identité et de domicile_
+
+### Version à compter du 1979-07-01 | LEGIARTI000006300254
+
+Les femmes mariées peuvent produire une pièce d'identité au nom de leur mari.
+Dans ce cas, les coupons sont considérés comme présentés pour le compte du
+mari et la pièce de paiement libellée au nom de " Mme X..., pour compte de M.
+X... " (nom, prénoms, ou prénom usuel, et adresse du mari).
+
+La pièce de paiement est libellée de la même façon lorsque la femme, bien que
+produisant une pièce d'identité personnelle a déclaré présenter les coupons
+pour le compte de son mari.
+
+Par contre, la pièce de paiement doit être établie uniquement au nom de la
+femme dans le cas où cette dernière, ayant produit une pièce d'identité à son
+propre nom, n'a pas fait la déclaration ci-dessus.

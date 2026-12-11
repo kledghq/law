@@ -1,0 +1,17 @@
+# Paragraphe 4 : Tarifs de la taxe annuelle sur l'ancienneté des véhicules de tourisme
+
+[Code des impositions sur les biens et services](../../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../../README.md) › [Livre IV : AUTRES IMPOSITIONS SECTORIELLES](../../../../../README.md) › [Titre II : MOBILITÉS](../../../../README.md) › [Chapitre Ier : DÉPLACEMENTS ROUTIERS](../../../README.md) › [Section 3 : Taxes sur l'affectation des véhicules à des fins économiques](../../README.md) › [Sous-section 3 : Montant des taxes](../README.md)
+
+11 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-Paragraphe 1 : Barèmes](sous_paragraphe_1/README.md): 2 articles
+- [Sous-Paragraphe 2 : Exonérations pour certains véhicules](sous_paragraphe_2/README.md): 1 article
+- [Sous-Paragraphe 4 : Exonérations pour certaines formes d'exploitation](sous_paragraphe_4/README.md): 2 articles
+- [Sous-Paragraphe 5 : Exonérations pour la location](sous_paragraphe_5/README.md): 2 articles
+- [Sous-Paragraphe 6 : Exonérations pour certaines activités économiques](sous_paragraphe_6/README.md): 3 articles
+
+## Articles
+
+- [Article L421-133](article_l421_133.md)

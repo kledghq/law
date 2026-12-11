@@ -1,0 +1,12 @@
+# TITRE II : Du tribunal de commerce.
+
+[Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE VII : Des juridictions commerciales et de l'organisation du commerce.](../README.md)
+
+60 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : De l'institution de la compétence.](chapitre_1/README.md): 9 articles
+- [Chapitre II : De l'organisation et du fonctionnement.](chapitre_2/README.md): 26 articles
+- [Chapitre III : De l'élection des juges des tribunaux de commerce.](chapitre_3/README.md): 13 articles
+- [Chapitre IV : De la discipline des juges des tribunaux de commerce.](chapitre_4/README.md): 12 articles

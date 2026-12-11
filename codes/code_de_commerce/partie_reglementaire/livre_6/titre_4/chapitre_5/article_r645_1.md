@@ -1,0 +1,9 @@
+## Code de commerce, article R645-1
+
+_Partie réglementaire ; LIVRE VI : Des difficultés des entreprises. ; TITRE IV : De la liquidation judiciaire. ; Chapitre V : Du rétablissement professionnel_
+
+### Version à compter du 2021-10-01 | LEGIARTI000044096270
+
+La valeur de réalisation de l'actif mentionné au premier alinéa de l'article
+L. 645-1 est inférieure à 15 000 euros. Cet actif est déclaré conformément à
+l'article R. 640-1-1 .

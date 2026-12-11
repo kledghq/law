@@ -1,0 +1,22 @@
+## Livre des procédures fiscales, article L121
+
+_Partie législative ; Première partie : Partie législative ; Titre II : Le contrôle de l'impôt ; Chapitre III : Le secret professionnel en matière fiscale ; Section II : Dérogations à la règle du secret professionnel ; II : Dérogations au profit de certaines administrations, autorités administratives, collectivités, services et organismes publics_
+
+### Version à compter du 2026-06-27 | LEGIARTI000054331810
+
+Les fonctionnaires chargés des fonctions de commissaire du Gouvernement auprès
+d'un conseil de l'ordre des experts-comptables ou des commissions mentionnées
+aux articles 42 bis et 49 bis de l'ordonnance n° 45-2138 du 19 septembre 1945
+modifiée portant institution de l'ordre des experts-comptables et réglementant
+le titre et la profession d'expert-comptable peuvent recevoir de
+l'administration des impôts communication des renseignements nécessaires à
+l'accomplissement de leurs missions. Ces fonctionnaires peuvent communiquer
+indifféremment aux instances mentionnées ci-dessus ainsi qu'aux instances
+disciplinaires de l'ordre, les renseignements nécessaires à ces organismes
+pour se prononcer en connaissance de cause sur les demandes et sur les
+plaintes dont ils sont saisis ou sur les dossiers dont ils se saisissent
+concernant l'inscription au tableau et la discipline professionnelle. Ils
+peuvent également communiquer aux conseils, aux commissions et aux instances
+disciplinaires mentionnés au présent article les informations nécessaires à
+l'engagement de poursuites pour l'exercice illégal de la profession
+d'expert-comptable.

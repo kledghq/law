@@ -1,0 +1,14 @@
+# Section II : Dispositions particulières
+
+[Code général des impôts](../../../README.md) › [Livre II : Recouvrement de l'impôt](../../README.md) › [Chapitre II : Pénalités](../README.md)
+
+75 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [A : Impôts directs et taxes assimilées](a/README.md): 36 articles
+- [B : Taxes sur le chiffre d'affaires et taxes assimilées](b/README.md): 12 articles
+- [C : Contributions indirectes](c/README.md): 5 articles
+- [D : Enregistrement et publicité foncière](d/README.md): 13 articles
+- [E : Droits de timbre, autres droits et taxes](e/README.md): 7 articles
+- [G : Taxes sur les produits de l'industrie et de l'artisanat](g/README.md): 2 articles

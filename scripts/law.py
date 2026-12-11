@@ -1,27 +1,36 @@
 #!/usr/bin/env python3
 """Tools for the law tree, all reading the LEGI database of the DILA.
 
-  law.py new CODE NUM [--from DAY]   write an article file, every version
-                                     from DAY, at its place in codes/
-  law.py where CODE NUM              print that place
-  law.py check [--structure-only]    check the tree (see below)
-  law.py coverage                    write COVERAGE.md
+  law.py sync [--code CODE...]      write every article in force of every code
+                                    as Markdown, the folder READMEs and
+                                    COVERAGE.md
+  law.py implement CODE NUM [--from DAY]
+                                    turn an article into Catala: its .md
+                                    becomes .catala_fr, with every version
+                                    in force from DAY, ready for code
+  law.py where CODE NUM             print the place of an article
+  law.py check [--structure-only]   check the tree (see below)
 
 The tree follows the law. codes/<code>/ mirrors the plan of each code as
-LEGI gives it (livre, partie, titre, chapitre, section...): an article file
-lives at the place of the latest version it holds. regles/<domain>/<rule>/
-holds a Catala module (declarations, version picker, "> Inclusion:" of its
-articles) and its tests.
+LEGI gives it (partie, livre, titre, chapitre, section...), one folder per
+heading, with a README.md giving its title and contents. Each article in
+force is a file at its place: article_<n>.md holds the text of its versions
+in force today or later, written by sync, never by hand;
+article_<n>.catala_fr is an article Kledg computes, with the Catala code of
+each version under its text. sync never touches a .catala_fr file.
+regles/<domain>/<rule>/ holds a Catala module (declarations, version picker,
+"> Inclusion:" of its .catala_fr articles) and its tests.
 
 check, structure (no database needed):
 - every folder of regles/ holding a module is listed in clerk.toml, and
   every listed folder holds one;
 - a module file starts with "> Module Name", Name matching the file name,
   module names are unique;
-- every article file of codes/ is included exactly once, by a module.
+- every .catala_fr article of codes/ is included exactly once, by a module.
 
 check, law text (needs LEGI):
-- every article file sits at the place LEGI gives its latest version;
+- the .md files, READMEs and COVERAGE.md are what sync writes;
+- every .catala_fr article sits at the place LEGI gives its latest version;
 - every "### Version du A au B | LEGIARTI..." or "### Version à compter du A
   | LEGIARTI..." heading names an existing version with these dates (LEGI's
   end date is exclusive; 2999-01-01 means no end);
@@ -128,14 +137,19 @@ def short_slug(label):
     return "_".join(ascii_slug(label).split("_")[:6])
 
 
-def article_file(num):
-    return f"article_{ascii_slug(num)}.catala_fr"
+def article_file(num, ext=".catala_fr"):
+    return f"article_{ascii_slug(num)}{ext}"
 
 
-def place(code, path, num):
+def segments(path):
+    """The headings above an article (LEGI paths hold stray line breaks)."""
+    return [re.sub(r"\s+", " ", x).strip() for x in path.split(" > ") if x.strip()]
+
+
+def place(code, path, num, ext=".catala_fr"):
     """Folder and file of an article, from its LEGI path."""
-    folders = [CODE_NAMES[code][0]] + [folder_name(s) for s in path.split(" > ") if s.strip()]
-    return os.path.join(CODES, *folders), article_file(num)
+    folders = [CODE_NAMES[code][0]] + [folder_name(x) for x in segments(path)]
+    return os.path.join(CODES, *folders), article_file(num, ext)
 
 
 # ---------------------------------------------------------------- helpers
@@ -164,42 +178,221 @@ def db_open(path):
 
 def latest(db, code, num, since="0000-00-00"):
     return db.execute(
-        "SELECT id, debut, fin, path, body FROM art WHERE code=? AND num=? AND fin>? ORDER BY debut",
+        "SELECT id, debut, fin, path, body FROM art WHERE code=? AND num=? AND fin>? ORDER BY debut, id",
         (code, num, since),
     ).fetchall()
 
 
-# ---------------------------------------------------------------- new, where
+# ---------------------------------------------------------------- articles
+
+def article_content(code, num, rows):
+    """The Markdown of an article: heading, place in the code, one section
+    per version (rows: id, debut, fin, path, body, oldest first)."""
+    lines = [f"## {CODE_NAMES[code][1]}, article {num}", "", "_" + " ; ".join(segments(rows[-1][3])) + "_"]
+    for art_id, debut, fin, _, body in rows:
+        dates = f"à compter du {debut}" if fin == OPEN_END else f"du {debut} au {fin}"
+        lines += ["", f"### Version {dates} | {art_id}", ""]
+        paras = [re.sub(r"[ \t\r]+", " ", p).strip() for p in (body or "").split("\n") if p.strip()]
+        lines.append("\n\n".join(textwrap.fill(p, 78, break_long_words=False, break_on_hyphens=False) for p in paras))
+    return "\n".join(lines) + "\n"
+
+
+def in_force(db, code, num, today):
+    """Versions in force on today or later; exits when the article is not."""
+    rows = latest(db, code, num, today)
+    if not rows:
+        last = db.execute("SELECT MAX(fin) FROM art WHERE code=? AND num=?", (code, num)).fetchone()[0]
+        sys.exit(f"{code} {num} is not in LEGI" if last is None else f"{code} {num} is not in force (last version ended {last})")
+    return rows
+
 
 def cmd_where(args):
     db = db_open(args.legi)
     code, num = args.code.upper(), " ".join(args.num)
-    rows = latest(db, code, num)
-    if not rows:
-        sys.exit(f"{code} {num} not in LEGI")
+    rows = in_force(db, code, num, args.date or datetime.date.today().isoformat())
     d, f = place(code, rows[-1][3], num)
-    print(rel(os.path.join(d, f)))
+    impl = os.path.join(d, f)
+    print(rel(impl if os.path.exists(impl) else os.path.join(d, article_file(num, ".md"))))
 
 
-def cmd_new(args):
+def cmd_implement(args):
     db = db_open(args.legi)
     code, num = args.code.upper(), " ".join(args.num)
+    in_force(db, code, num, args.date or datetime.date.today().isoformat())
     rows = latest(db, code, num, args.since)
-    if not rows:
-        sys.exit(f"no version of {code} {num} after {args.since}")
     d, f = place(code, rows[-1][3], num)
     out = os.path.join(d, f)
     if os.path.exists(out) and not args.force:
-        sys.exit(f"{rel(out)} exists (--force to overwrite)")
-    lines = [f"## {CODE_NAMES[code][1]}, article {num}", "", "_" + rows[-1][3].replace(" > ", " ; ") + "_"]
-    for art_id, debut, fin, _, body in rows:
-        dates = f"à compter du {debut}" if fin == OPEN_END else f"du {debut} au {fin}"
-        lines += ["", f"### Version {dates} | {art_id}", ""]
-        paras = [p.strip() for p in body.split("\n") if p.strip()]
-        lines.append("\n\n".join(textwrap.fill(p, 78, break_long_words=False, break_on_hyphens=False) for p in paras))
+        sys.exit(f"{rel(out)} exists (--force to rewrite it from LEGI, losing its code)")
     os.makedirs(d, exist_ok=True)
-    open(out, "w").write("\n".join(lines) + "\n")
+    open(out, "w").write(article_content(code, num, rows))
+    md = os.path.join(d, article_file(num, ".md"))
+    if os.path.exists(md):
+        os.remove(md)
     print(rel(out))
+    print("Next: write the code under each version, include it from a module of regles/, then law.py sync.")
+
+
+# ---------------------------------------------------------------- sync
+
+def implemented(db):
+    """{(code, num): .catala_fr file} from the LEGIARTI ids of each file."""
+    out = {}
+    for f in files(CODES):
+        ids = re.findall(r"^###\s.*\|\s*(LEGIARTI\d{12})\s*$", open(f).read(), re.M)
+        for i in ids:
+            row = db.execute("SELECT code, num FROM art WHERE id=?", (i,)).fetchone()
+            if row:
+                out[tuple(row)] = f
+                break
+    return out
+
+
+def rule_of():
+    """{.catala_fr article: module name including it}."""
+    mods, included = check_structure([])
+    return {f: mods[by[0]] for f, by in included.items() if by}
+
+
+def plan(db, today, codes):
+    """Every file sync writes: {path: content}."""
+    impl = implemented(db)
+    rules = rule_of()
+    out = {}
+    folders = {}  # folder path -> {"titles": set, "dirs": set, "articles": [(key, num, file)]}
+
+    def folder(p):
+        return folders.setdefault(p, {"titles": set(), "dirs": set(), "articles": []})
+
+    stats = {}
+    for code in codes:
+        rows = db.execute(
+            "SELECT num, id, debut, fin, path, body FROM art WHERE code=? AND fin>? ORDER BY num, debut, id",
+            (code, today),
+        ).fetchall()
+        by_num = {}
+        for num, *r in rows:
+            by_num.setdefault(num, []).append(tuple(r))
+        root = os.path.join(CODES, CODE_NAMES[code][0])
+        folder(root)["titles"].add(CODE_NAMES[code][1])
+        n_impl = 0
+        for num, rs in by_num.items():
+            path = rs[-1][3]
+            if (code, num) in impl:
+                f = impl[(code, num)]
+                n_impl += 1
+            else:
+                d, name = place(code, path, num, ".md")
+                f = os.path.join(d, name)
+                out[f] = article_content(code, num, rs)
+            # folders on the way
+            parent = root
+            for seg, name in zip(segments(path), [folder_name(x) for x in segments(path)]):
+                child = os.path.join(parent, name)
+                folder(parent)["dirs"].add(child)
+                folder(child)["titles"].add(seg)
+                parent = child
+            folder(os.path.dirname(f))["articles"].append((natural(num), num, f))
+        stats[code] = (len(by_num), n_impl)
+
+    # counts and order of each folder: by its smallest article number
+    counts, first = {}, {}
+
+    def walk(p):
+        if p in counts:
+            return counts[p]
+        fo = folders[p]
+        total = len(fo["articles"])
+        done = sum(1 for _, _, f in fo["articles"] if f.endswith(".catala_fr"))
+        keys = [k for k, _, _ in fo["articles"]]
+        for c in fo["dirs"]:
+            t, d = walk(c)
+            total, done = total + t, done + d
+            keys.append(first[c])
+        first[p] = min(keys) if keys else [10**9]
+        counts[p] = (total, done)
+        return counts[p]
+
+    for p in list(folders):
+        walk(p)
+
+    def title(p):
+        return " / ".join(sorted(folders[p]["titles"]))
+
+    def count(p):
+        t, d = counts[p]
+        return f"{t} article{'s' if t > 1 else ''}" + (f", {d} in Catala" if d else "")
+
+    for p, fo in folders.items():
+        crumbs, q = [], os.path.dirname(p)
+        while q.startswith(CODES + os.sep) and q in folders:
+            crumbs.insert(0, f"[{title(q)}]({os.path.relpath(os.path.join(q, 'README.md'), p)})")
+            q = os.path.dirname(q)
+        lines = [f"# {title(p)}", ""]
+        if crumbs:
+            lines += [" › ".join(crumbs), ""]
+        lines += [count(p) + ". Written by `python3 -I scripts/law.py sync` from LEGI: do not edit."]
+        if fo["dirs"]:
+            lines += ["", "## Subdivisions", ""]
+            for c in sorted(fo["dirs"], key=lambda c: (first[c], c)):
+                lines.append(f"- [{title(c)}]({os.path.basename(c)}/README.md): {count(c)}")
+        if fo["articles"]:
+            lines += ["", "## Articles", ""]
+            for _, num, f in sorted(fo["articles"]):
+                if f.endswith(".catala_fr"):
+                    lines.append(f"- [Article {num}]({os.path.basename(f)}): in Catala, rule {rules.get(f, '?')}")
+                else:
+                    lines.append(f"- [Article {num}]({os.path.basename(f)})")
+        out[os.path.join(p, "README.md")] = "\n".join(lines) + "\n"
+
+    # codes/README.md and COVERAGE.md
+    lines = ["# Codes", "", f"Articles in force on {today} or later. Written by `python3 -I scripts/law.py sync`: do not edit.", ""]
+    cov = ["# Coverage", "", f"Articles in force on {today} or later, and those written in Catala. Written by", "`python3 -I scripts/law.py sync`: do not edit.", "", "| Code | Articles | In Catala |", "|---|---:|---:|"]
+    for code in codes:
+        root = os.path.join(CODES, CODE_NAMES[code][0])
+        n, d = stats[code]
+        lines.append(f"- [{CODE_NAMES[code][1]}]({CODE_NAMES[code][0]}/README.md): {count(root)}")
+        cov.append(f"| [{CODE_NAMES[code][1]}](codes/{CODE_NAMES[code][0]}/README.md) | {n} | {d} |")
+    out[os.path.join(CODES, "README.md")] = "\n".join(lines) + "\n"
+    cov += ["", "## Articles in Catala", ""]
+    for (code, num), f in sorted(impl.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
+        cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): rule {rules.get(f, '?')}")
+    out[os.path.join(ROOT, "COVERAGE.md")] = "\n".join(cov) + "\n"
+    return out
+
+
+def generated_files():
+    """Files sync owns: every .md under codes/, and COVERAGE.md."""
+    found = [os.path.join(ROOT, "COVERAGE.md")]
+    for d, _, fs in os.walk(CODES):
+        found += [os.path.join(d, f) for f in fs if f.endswith(".md")]
+    return set(found)
+
+
+def sync_codes(db, args):
+    return [c.upper() for c in args.code] if getattr(args, "code", None) else [
+        c for c in CODE_NAMES if db.execute("SELECT 1 FROM art WHERE code=? LIMIT 1", (c,)).fetchone()
+    ]
+
+
+def cmd_sync(args):
+    db = db_open(args.legi)
+    today = args.date or datetime.date.today().isoformat()
+    want = plan(db, today, sync_codes(db, args))
+    written = removed = 0
+    for p, content in want.items():
+        if not os.path.exists(p) or open(p).read() != content:
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w").write(content)
+            written += 1
+    for p in generated_files() - set(want):
+        os.remove(p)
+        removed += 1
+    for d, dirs, fs in sorted(os.walk(CODES), key=lambda x: -len(x[0])):
+        if not os.listdir(d):
+            os.rmdir(d)
+    n = sum(1 for p in want if os.path.basename(p) != "README.md" and p.endswith(".md")) - 1
+    print(f"{n} articles in Markdown, {len(implemented(db))} in Catala; {written} files written, {removed} removed")
 
 
 # ---------------------------------------------------------------- check
@@ -323,55 +516,17 @@ def cmd_check(args):
     mods, _ = check_structure(errors)
     print(f"structure: {len(mods)} modules, {len(files(CODES))} articles")
     if not args.structure_only:
-        held = held_articles(db_open(args.legi), errors)
-        print(f"law text: {sum(len(v[2]) for v in held.values())} versions of {len(held)} articles checked against LEGI")
-    for e in errors:
-        print("error:", e)
-    sys.exit(1 if errors else 0)
-
-
-# ---------------------------------------------------------------- coverage
-
-def cmd_coverage(args):
-    db = db_open(args.legi)
-    errors = []
-    mods, included = check_structure(errors)
-    held = held_articles(db, errors)
-    today = args.date or datetime.date.today().isoformat()
-    by_code = {}
-    for f, (code, num, versions) in held.items():
-        rule = mods[included[f][0]] if included.get(f) else "?"
-        by_code.setdefault(code, {})[num] = (f, rule)
-    out = [
-        "# Coverage",
-        "",
-        f"Articles in force on {today} or later, per code, in the sections where",
-        "the repository holds at least one article. Written by",
-        "`python3 -I scripts/law.py coverage`: do not edit.",
-    ]
-    for code in sorted(by_code):
-        rows = db.execute("SELECT num, path FROM art WHERE code=? AND fin>? GROUP BY num ORDER BY MAX(debut)", (code, today)).fetchall()
-        section_of = {}
-        for num, path in rows:
-            section_of[num] = path
-        total = len(section_of)
-        mine = by_code[code]
-        out += ["", f"## {CODE_NAMES[code][1]}", "", f"{len(mine)} of {total} articles in force."]
-        sections_held = sorted({section_of[n] for n in mine if n in section_of}, key=lambda sec: [natural(x) for x in place(code, sec, "x")[0].split(os.sep)])
-        for sec in sections_held:
-            nums = sorted([n for n, p in section_of.items() if p == sec], key=natural)
-            out += ["", "### " + sec.replace(" > ", " › "), ""]
-            for n in nums:
-                if n in mine:
-                    f, rule = mine[n]
-                    out.append(f"- [x] [{n}]({rel(f)}) ({rule})")
-                else:
-                    out.append(f"- [ ] {n}")
-        stale = [n for n in mine if n not in section_of]
-        for n in stale:
-            out.append(f"- [x] {n}: no longer in force on {today}")
-    open(os.path.join(ROOT, "COVERAGE.md"), "w").write("\n".join(out) + "\n")
-    print("COVERAGE.md written")
+        db = db_open(args.legi)
+        held = held_articles(db, errors)
+        print(f"law text: {sum(len(v[2]) for v in held.values())} versions of {len(held)} articles in Catala checked against LEGI")
+        want = plan(db, args.date or datetime.date.today().isoformat(), sync_codes(db, args))
+        stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c]
+        stale += sorted(generated_files() - set(want))
+        for p in stale[:20]:
+            errors.append(f"{rel(p)}: not what sync writes (run law.py sync)")
+        if len(stale) > 20:
+            errors.append(f"... and {len(stale) - 20} more files out of sync")
+        print(f"markdown: {len(want)} files compared with LEGI")
     for e in errors:
         print("error:", e)
     sys.exit(1 if errors else 0)
@@ -386,21 +541,22 @@ def natural(s):
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     a.add_argument("--legi", default=os.environ.get("LEGI_DB", DEFAULT_LEGI))
+    a.add_argument("--date", help="day the law is read on (default: today)")
     sub = a.add_subparsers(dest="cmd", required=True)
-    n = sub.add_parser("new")
-    n.add_argument("code")
-    n.add_argument("num", nargs="+")
-    n.add_argument("--from", dest="since", default="0000-00-00")
-    n.add_argument("--force", action="store_true")
+    i = sub.add_parser("implement")
+    i.add_argument("code")
+    i.add_argument("num", nargs="+")
+    i.add_argument("--from", dest="since", default="0000-00-00")
+    i.add_argument("--force", action="store_true")
     w = sub.add_parser("where")
     w.add_argument("code")
     w.add_argument("num", nargs="+")
     c = sub.add_parser("check")
     c.add_argument("--structure-only", action="store_true")
-    v = sub.add_parser("coverage")
-    v.add_argument("--date")
+    y = sub.add_parser("sync")
+    y.add_argument("--code", nargs="*")
     args = a.parse_args()
-    {"new": cmd_new, "where": cmd_where, "check": cmd_check, "coverage": cmd_coverage}[args.cmd](args)
+    {"implement": cmd_implement, "where": cmd_where, "check": cmd_check, "sync": cmd_sync}[args.cmd](args)
 
 
 if __name__ == "__main__":

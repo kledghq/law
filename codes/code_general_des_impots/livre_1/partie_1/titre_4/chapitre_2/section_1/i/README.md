@@ -1,0 +1,10 @@
+# I : Dispositions générales
+
+[Code général des impôts](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première Partie : Impôts d'État](../../../../README.md) › [Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre](../../../README.md) › [Chapitre II : Droits de timbre](../../README.md) › [Section I : Droits de timbre proprement dits](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [1° Généralités](1/README.md): 6 articles
+- [3° Prescriptions et prohibitions diverses](3/README.md): 2 articles

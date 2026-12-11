@@ -1,0 +1,16 @@
+## Code général des impôts, article 954
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre ; Chapitre II : Droits de timbre ; Section II : Droits de délivrance de documents et perceptions diverses ; III : Passeports et titres de voyage_
+
+### Version à compter du 2002-03-31 | LEGIARTI000006311185
+
+Chaque visa de passeport étranger, dont la durée de validité ne peut être
+supérieure à un an, donne lieu à la perception d'un droit de 12 €, si le visa
+est valable pour l'aller et retour, et de 6 €, s'il n'est valable que pour la
+sortie. Toutefois, le visa est délivré gratuitement, par mesure de
+réciprocité, aux ressortissants des puissances étrangères dont la liste est
+établie par arrêté du ministre des affaires étrangères, du ministre de
+l'intérieur et du ministre de l'économie et des finances.
+
+Les dispositions du présent article sont applicables aux visas des titres de
+voyage délivrés aux réfugiés et aux apatrides.

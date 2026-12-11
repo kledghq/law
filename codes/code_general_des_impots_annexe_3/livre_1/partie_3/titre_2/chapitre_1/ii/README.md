@@ -1,0 +1,10 @@
+# II : Commission départementale des impôts directs et des taxes sur le chiffre d'affaires
+
+[Code général des impôts, annexe III](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../../../README.md) › [Titre II : Dispositions diverses](../../README.md) › [Chapitre premier : Commissions administratives des impôts](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 347](article_347.md)
+- [Article 348](article_348.md)

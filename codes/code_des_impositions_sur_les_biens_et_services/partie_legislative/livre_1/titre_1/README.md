@@ -1,0 +1,11 @@
+# Titre Ier : ÉLÉMENTS TAXABLES ET TERRITOIRES
+
+[Code des impositions sur les biens et services](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../README.md)
+
+23 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : ÉLÉMENTS TAXABLES](chapitre_1/README.md): 8 articles
+- [Chapitre II : TERRITOIRES](chapitre_2/README.md): 12 articles
+- [Chapitre III : COMPÉTENCES TERRITORIALES](chapitre_3/README.md): 3 articles

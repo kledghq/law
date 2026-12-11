@@ -1,0 +1,16 @@
+## Code général des impôts, article 1464 H
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section V : Taxe professionnelle ; II : Exonérations et abattements_
+
+### Version à compter du 2015-06-06 | LEGIARTI000030701477
+
+Les communes et leurs établissements publics de coopération intercommunale
+dotés d'une fiscalité propre peuvent, par une délibération de portée générale
+prise dans les conditions définies au I de l'article 1639 A bis, exonérer de
+la cotisation foncière des entreprises les activités des établissements
+publics administratifs d'enseignement supérieur ou de recherche gérées par des
+services d'activités industrielles et commerciales mentionnés à l'article L.
+533-2 du code de la recherche et à l'article L. 711-1 du code de l'éducation.
+
+Les établissements concernés doivent déclarer chaque année, au service des
+impôts, les éléments entrant dans le champ de l'exonération.

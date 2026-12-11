@@ -1,0 +1,33 @@
+## Code de commerce, article L663-3
+
+_Partie législative ; LIVRE VI : Des difficultés des entreprises. ; TITRE VI : Des dispositions générales de procédure. ; Chapitre III : Des frais de procédure._
+
+### Version à compter du 2025-02-16 | LEGIARTI000051219975
+
+Lorsque le produit de la réalisation des actifs de l'entreprise ne permet pas
+au liquidateur ou au mandataire judiciaire d'obtenir, au titre de la
+rémunération qui lui est due en application des dispositions de l'article L.
+444-2, une somme au moins égale à un seuil fixé par décret en Conseil d'Etat,
+le dossier est déclaré impécunieux par décision du tribunal, sur proposition
+du juge-commissaire et au vu des justificatifs présentés par le liquidateur ou
+le mandataire judiciaire.
+
+La même décision fixe la somme correspondant à la différence entre la
+rémunération effectivement perçue par le liquidateur ou le mandataire
+judiciaire et le seuil visé au premier alinéa.
+
+Une quote-part égale à 90 % des intérêts servis par la Caisse des dépôts et
+consignations sur les fonds déposés en application des articles L. 622-18, L.
+626-25 et L. 641-8 est prélevée par la Caisse des dépôts et consignations pour
+le compte de l'Etat. Un fonds géré par la Caisse des dépôts et consignations
+dans le cadre d'une convention de mandat est chargé de verser la somme
+mentionnée au deuxième alinéa du présent article au mandataire judiciaire ou
+au liquidateur, sous le contrôle d'un comité d'administration. Le fonds reçoit
+à cette fin une subvention de l'Etat. Ce prélèvement est versé au comptable
+public compétent par la Caisse des dépôts et consignations dans les quinze
+jours qui suivent la fin de chaque trimestre au cours duquel les intérêts ont
+été décomptés. A cet effet, la Caisse des dépôts et consignations est
+habilitée à procéder, pour le compte de l'Etat, au versement de la somme
+mentionnée au même deuxième alinéa au mandataire judiciaire ou au liquidateur.
+Les conditions d'application du présent alinéa sont fixées par un décret en
+Conseil d'Etat.

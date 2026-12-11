@@ -1,0 +1,14 @@
+# LIVRE IV : De la liberté des prix et de la concurrence.
+
+[Code de commerce](../../README.md) › [Partie Arrêtés](../README.md)
+
+227 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées.](titre_4/README.md): 2 articles
+- [TITRE IV BIS : De certains tarifs réglementés](titre_4_bis/README.md): 219 articles
+- [TITRE V : Des pouvoirs d'enquête.](titre_5/README.md): 3 articles
+- [TITRE VI : Du Conseil de la concurrence.](titre_6/README.md): 1 article
+- [ANNEXE 4-2 (ANNEXE À L'ARTICLE A. 444-203)](annexe_4_2_annexe_a_l/README.md): 1 article
+- [ANNEXE 4-3 (ANNEXE À L'ARTICLE A. 462-1)](annexe_4_3_annexe_a_l/README.md): 1 article

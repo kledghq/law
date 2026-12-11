@@ -1,0 +1,16 @@
+# Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE
+
+[Code des impositions sur les biens et services](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../README.md)
+
+266 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Règles de calcul](section_1/README.md): 53 articles
+- [Section 2 : Base d'imposition](section_2/README.md): 23 articles
+- [Section 3 : Exonérations dérogatoires](section_3/README.md): 72 articles
+- [Section 4 : Taux](section_4/README.md): 117 articles
+
+## Articles
+
+- [Article L213-1](article_l213_1.md)

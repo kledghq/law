@@ -1,0 +1,9 @@
+# g : Immeubles situés à l'étranger
+
+[Code général des impôts](../../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../../README.md) › [Titre IV : Enregistrement, publicité foncière. Impôt de solidarité sur la fortune, timbre](../../../../../../README.md) › [Chapitre premier : Droits d'enregistrement et taxe de publicité foncière](../../../../../README.md) › [Section II : Les tarifs et leur application](../../../../README.md) › [II : Mutations de propriété à titre onéreux d'immeubles](../../../README.md) › [B : Régimes spéciaux et exonérations](../../README.md) › [2 : Mutations soumises à une taxation réduite ou exonérées](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 714](article_714.md)

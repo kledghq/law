@@ -1,0 +1,38 @@
+## Code général des impôts, article 73 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; IV : Bénéfices de l'exploitation agricole ; 3 : Imposition d'après le bénéfice réel ; B : Détermination du résultat imposable_
+
+### Version à compter du 2025-06-19 | LEGIARTI000051765347
+
+I. Le bénéfice imposable des exploitants soumis à un régime réel d'imposition
+qui bénéficient, au titre d'une première installation, des aides à
+l'installation des jeunes agriculteurs prévues à l'article L. 330-1 du code
+rural et de la pêche maritime, est déterminé, au titre des soixante premiers
+mois d'activité, à compter de la date d'octroi de la première aide, sous
+déduction d'un abattement de 75 % lorsque le bénéfice de l'exercice est
+inférieur ou égal à 50 700 € ou, dans les autres cas, de 50% pour la fraction
+du bénéfice inférieure ou égale à 50 700 € et de 30 % pour la fraction
+supérieure à 50 700 € et inférieure ou égale à 67 600 €. Ces abattements sont
+portés à 100 % pour la fraction du bénéfice inférieure ou égale à 50 700 € et
+à 60 % pour la fraction supérieure à 50 700 € et inférieure ou égale à 67 600
+€ et leur montant total ne peut être inférieur au montant de cette dotation au
+titre de l'exercice en cours à la date d'inscription en comptabilité de la
+dotation d'installation aux jeunes agriculteurs.
+
+Ces exploitants peuvent demander l'application des abattements sur les
+bénéfices des exercices non prescrits, clos avant l'attribution de ces aides.
+
+Ces abattements s'appliquent avant déduction des déficits reportables. Ils ne
+concernent pas les profits soumis à un taux réduit d'imposition et ne peuvent
+se cumuler avec d'autres abattements opérés sur le bénéfice.
+
+II. Les seuils mentionnés au I du présent article sont actualisés tous les
+trois ans dans la même proportion que l'évolution triennale de la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu et
+arrondis à la centaine d'euros la plus proche.
+
+III. Le bénéfice des abattements mentionnés au I est subordonné au respect de
+l'article 18 du règlement (UE) 2022/2472 de la Commission du 14 décembre 2022
+déclarant certaines catégories d'aides dans les secteurs agricole et forestier
+et dans les zones rurales compatibles avec le marché intérieur en application
+des articles 107 et 108 du traité sur le fonctionnement de l'Union européenne.

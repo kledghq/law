@@ -1,0 +1,11 @@
+## Code général des impôts, annexe III, article 41 G
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre Ier : Impôt sur le revenu ; Section II : Revenu global ; I : Monuments historiques - Charges déductibles_
+
+### Version à compter du 1979-07-01 | LEGIARTI000006297964
+
+Lorsque les travaux de réparation ou d'entretien donnent lieu à l'attribution
+de subventions, les dépenses correspondantes ne sont prises en compte, chaque
+année, que dans la mesure où elles doivent rester définitivement à la charge
+du propriétaire après déduction de la quote-part y afférente des subventions,
+quelle que soit la date de versement de celles-ci.

@@ -1,0 +1,9 @@
+# Partie réglementaire - Arrêtés
+
+[Livre des procédures fiscales](../README.md)
+
+39 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Troisième partie : Partie réglementaire, arrêtés](partie_3/README.md): 39 articles

@@ -1,0 +1,13 @@
+## Code des impositions sur les biens et services, article D421-2
+
+_PARTIE RÉGLEMENTAIRE ; Livre IV : DISPOSITIFS SECTORIELS ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 1 : Dispositions générales ; Sous-section unique : Eléments taxables et territoires ; Paragraphe 1 : Véhicules et catégories de véhicules_
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803878
+
+Les véhicules qui ne sont pas des véhicules de tourisme en application du
+dernier alinéa de l'article L. 421-2 sont ceux qui répondent aux conditions
+mentionnées aux 1° à 3° de l'article 84 A de l'annexe III au code général des
+impôts.
+
+L'exclusion est applicable sur la base d'une attestation sur l'honneur
+certifiant que ces conditions sont remplies.

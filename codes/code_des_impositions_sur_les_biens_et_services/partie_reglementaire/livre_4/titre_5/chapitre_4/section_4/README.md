@@ -1,0 +1,11 @@
+# Section 4 : Taxe sur la publicité extérieure
+
+[Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre IV : DISPOSITIFS SECTORIELS](../../../README.md) › [Titre V : COMMUNICATION, NUMÉRIQUE, CULTURE](../../README.md) › [Chapitre IV : PUBLICITÉ](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Montant de la taxe](sous_section_1/README.md): 3 articles
+- [Sous-section 2 : Personnes soumises aux obligations fiscales](sous_section_2/README.md): 3 articles
+- [Sous-section 3 : Paiement de la taxe](sous_section_3/README.md): 2 articles

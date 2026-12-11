@@ -1,0 +1,32 @@
+## Code général des impôts, annexe II, article 275 ter M
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre III : Contributions indirectes ; Chapitre I bis : Garantie des matières d'or, d'argent et de platine ; Section II : Organismes de contrôle agréés_
+
+### Version à compter du 2025-07-01 | LEGIARTI000051820192
+
+Les organismes de contrôle agréés garantissent le titre des ouvrages selon les
+trois modalités suivantes :
+
+1° Ils apposent eux-mêmes, après essais, le poinçon de garantie métallique ou
+appliquent un poinçon par marquage au laser sur les ouvrages dépourvus du
+poinçon de garantie français ou d'un poinçon de titre apposé dans un autre
+Etat membre de l'Union européenne, dans un autre Etat partie à l'accord
+instituant l'Espace économique européen ou en Turquie, par un organisme
+indépendant ou par l'administration compétente de l'Etat concerné selon des
+normes identiques ou équivalentes à celles exigées en France pour le contrôle
+et la certification du titre ;
+
+2° Ils essaient et, le cas échéant, apposent le poinçon de garantie métallique
+ou appliquent un poinçon par marquage au laser sur les ouvrages dépourvus du
+poinçon de garantie français ou d'un poinçon de titre apposé dans un autre
+Etat membre de l'Union européenne, dans un autre Etat partie à l'accord
+instituant l'Espace économique européen ou en Turquie, par un organisme
+indépendant ou par l'administration compétente de l'Etat concerné selon des
+normes identiques ou équivalentes à celles exigées en France pour le contrôle
+et la certification du titre apportés par des professionnels habilités par une
+convention passée avec l'administration dans les conditions prévues à
+l'article L. 832-4 du code de commerce ;
+
+3° Pour les ouvrages dispensés de poinçon en application des 2° et 3° de
+l'article L. 833-2 du code de commerce, ils délivrent un document certifiant
+le titre de l'ouvrage.

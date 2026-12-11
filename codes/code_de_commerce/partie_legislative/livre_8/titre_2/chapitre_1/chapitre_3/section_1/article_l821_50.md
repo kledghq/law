@@ -1,0 +1,20 @@
+## Code de commerce, article L821-50
+
+_Partie législative ; LIVRE VIII : De quelques professions réglementées. ; TITRE II : Des commissaires aux comptes. ; Chapitre Ier : De l'organisation et du contrôle de la profession. ; Chapitre III : De l'exercice du contrôle légal. ; Section 1 : De la nomination, de la récusation et de la révocation des commissaires aux comptes._
+
+### Version à compter du 2024-01-01 | LEGIARTI000048525358
+
+En cas de faute ou d'empêchement, les commissaires aux comptes peuvent, dans
+les conditions fixées par décret en Conseil d'Etat, être relevés de leurs
+missions de certification des comptes ou de certification d'informations en
+matière de durabilité avant l'expiration normale de celles-ci, sur décision de
+justice, à la demande de l'organe collégial chargé de l'administration, de
+l'organe chargé de la direction, d'un ou plusieurs actionnaires ou associés
+représentant au moins 5 % du capital social, du comité d'entreprise, du
+ministère public ou de l'Autorité des marchés financiers pour les personnes
+dont les titres financiers sont admis aux négociations sur un marché
+réglementé et entités.
+
+Les dispositions de l'alinéa précédent sont applicables, en ce qui concerne
+les personnes autres que les sociétés commerciales, sur demande du cinquième
+des membres de l'assemblée générale ou de l'organe compétent.

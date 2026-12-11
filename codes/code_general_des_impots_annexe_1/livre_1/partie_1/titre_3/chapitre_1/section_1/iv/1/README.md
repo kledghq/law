@@ -1,0 +1,9 @@
+# 1° : Généralités
+
+[Code général des impôts, annexe I](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première partie : Impôts d'État](../../../../../README.md) › [Titre III : Contributions indirectes et monopoles fiscaux](../../../../README.md) › [Chapitre Ier : Boissons](../../../README.md) › [Section I : Production des alcools](../../README.md) › [IV : Règlement des distilleries](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 57](article_57.md)

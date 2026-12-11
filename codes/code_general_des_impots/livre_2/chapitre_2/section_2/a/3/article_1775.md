@@ -1,0 +1,17 @@
+## Code général des impôts, article 1775
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section II : Dispositions particulières ; A : Impôts directs et taxes assimilées ; 3 : Sanctions pénales_
+
+### Version à compter du 2011-05-19 | LEGIARTI000024041690
+
+En cas de récidive ou de pluralité de délits constatée par un ou plusieurs
+jugements, la personne condamnée en vertu du 1° du 1 de l'article 1772 encourt
+l'interdiction d'exercer les professions d'agent d'affaires, de conseil
+fiscal, d'expert ou de comptable, même à titre de dirigeant ou d'employé et,
+s'il y a lieu, la fermeture de l'établissement.
+
+Toute personne qui contrevient à cette interdiction, soit en exerçant la
+profession qui lui est interdite, soit en employant sciemment les services
+d'un tiers auquel l'exercice de la profession est interdite en vertu du
+présent article, est passible d'une amende de 18 000 € et d'un emprisonnement
+de deux ans au plus.

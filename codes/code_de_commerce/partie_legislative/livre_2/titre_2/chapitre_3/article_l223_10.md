@@ -1,0 +1,10 @@
+## Code de commerce, article L223-10
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+### Version à compter du 2000-09-21 | LEGIARTI000006222984
+
+Les premiers gérants et les associés auxquels la nullité de la société est
+imputable sont solidairement responsables, envers les autres associés et les
+tiers, du dommage résultant de l'annulation. L'action se prescrit par le délai
+prévu au premier alinéa de l'article L. 235-13.

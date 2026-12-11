@@ -1,0 +1,9 @@
+# Section 7 : Du droit de préférence commercial
+
+[Code de commerce](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE Ier : Du commerce en général.](../../../README.md) › [TITRE IV : Du fonds de commerce.](../../README.md) › [Chapitre V : Du bail commercial.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R145-39](article_r145_39.md)

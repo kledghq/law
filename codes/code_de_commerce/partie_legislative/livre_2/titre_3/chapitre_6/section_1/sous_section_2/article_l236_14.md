@@ -1,0 +1,17 @@
+## Code de commerce, article L236-14
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre VI : De la fusion et de la scission ; Section 1 : Dispositions générales ; Sous-Section 2 : Des fusions comportant la participation de sociétés par actions ou de sociétés à responsabilité limitée_
+
+### Version à compter du 2023-05-26 | LEGIARTI000047590882
+
+Le projet de fusion est soumis aux assemblées d'obligataires des sociétés
+absorbées, à moins que le remboursement des titres sur simple demande de leur
+part ne soit offert auxdits obligataires. L'offre de remboursement est soumise
+à publicité, dont les modalités sont fixées par décret en Conseil d'Etat.
+
+Lorsqu'il y a lieu à remboursement sur simple demande, la société absorbante
+devient débitrice des obligataires de la société absorbée.
+
+Tout obligataire qui n'a pas demandé le remboursement dans le délai fixé par
+décret en Conseil d'Etat conserve sa qualité dans la société absorbante aux
+conditions fixées par le contrat de fusion.

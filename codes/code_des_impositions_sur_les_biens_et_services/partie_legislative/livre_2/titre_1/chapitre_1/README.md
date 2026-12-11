@@ -1,0 +1,18 @@
+# Chapitre Ier : CHAMP D'APPLICATION
+
+[Code des impositions sur les biens et services](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../README.md)
+
+158 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Principes de taxation](section_1/README.md): 7 articles
+- [Section 2 : Opérations relevant d'activités économiques](section_2/README.md): 24 articles
+- [Section 3 : Opérations imposables](section_3/README.md): 31 articles
+- [Section 4 : Lieu des opérations](section_4/README.md): 35 articles
+- [Section 5 : Dispositifs particuliers](section_5/README.md): 57 articles
+- [Section 6 : Dispositifs particuliers](section_6/README.md): 3 articles
+
+## Articles
+
+- [Article L211-1](article_l211_1.md)

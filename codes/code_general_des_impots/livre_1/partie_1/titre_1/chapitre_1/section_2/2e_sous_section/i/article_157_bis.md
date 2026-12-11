@@ -1,0 +1,24 @@
+## Code général des impôts, article 157 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 2e Sous-section : Revenu global ; I : Revenu imposable_
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373677
+
+Le contribuable âgé de plus de soixante-cinq ans au 31 décembre de l'année
+d'imposition, ou remplissant l'une des conditions d'invalidité mentionnées à
+l'article 195, peut déduire de son revenu global net une somme de :
+
+- 2 822 € si ce revenu n'excède pas 17 670 € ;
+
+- 1 411 € si ce revenu est compris entre 17 670 € et 28 430 €.
+
+Dans le cas de personnes mariées soumises à une imposition commune, la
+déduction prévue aux deuxième et troisième alinéas est doublée si les deux
+époux remplissent les conditions d'âge ou d'invalidité.
+
+Les abattements et plafonds de revenus mentionnés aux deuxième et troisième
+alinéas sont relevés chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu. Les
+montants obtenus sont arrondis, s'il y a lieu, à l'euro supérieur en ce qui
+concerne les abattements et à la dizaine d'euros supérieure en ce qui concerne
+les plafonds de revenus.

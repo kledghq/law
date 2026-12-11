@@ -1,0 +1,12 @@
+## Code de commerce, article L952-2
+
+_Partie législative ; LIVRE IX : Dispositions relatives à l'outre-mer. ; TITRE V : Dispositions applicables dans les îles Wallis et Futuna. ; Chapitre II : Dispositions d'adaptation du livre II._
+
+### Version à compter du 2015-08-08 | LEGIARTI000031012995
+
+I.-A l'article L. 223-1, les mots : " sur le territoire français " sont
+remplacés par les mots : " dans le territoire ".
+
+II.-Aux articles L. 225-36 et L. 225-65, les mots : " dans le même département
+ou dans un département limitrophe " sont remplacés par les mots : " dans le
+territoire ".

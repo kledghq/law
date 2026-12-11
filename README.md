@@ -5,18 +5,29 @@ next to the text of the law it implements, checked against the official text
 (LEGI database of the DILA), and compiled to typed TypeScript that Kledg
 calls. Any branch of law fits: tax, commercial, social, accounting.
 
-The repository is laid out like the law. Each code has a folder, nested as
-the code is (partie, livre, titre, chapitre, section...), and each article
-we implement is a file at its place, holding every version of its text with
-the Catala code of each. [COVERAGE.md](COVERAGE.md) lists, for every section
-we touch, the articles in force and those we hold.
+The repository holds the law itself, laid out like the law. Each code has a
+folder, nested as the code is (partie, livre, titre, chapitre, section...),
+and every article in force is a file at its place:
+
+- `article_<n>.md`: the text of its versions in force, written from LEGI by
+  `law.py sync`. Every article of every code we track is there, so the whole
+  law can be read and searched here.
+- `article_<n>.catala_fr`: an article Kledg computes. Same text, with the
+  Catala code of each version under it. `law.py implement` turns a `.md`
+  into a `.catala_fr` when a rule needs the article.
+
+Each folder has a `README.md` with the heading's title, its subdivisions and
+articles, and how many are in Catala. [COVERAGE.md](COVERAGE.md) sums it up
+per code.
 
 ```
 codes/                                   the law, as LEGI lays it out
   code_general_des_impots/
     livre_1/partie_1/titre_2/chapitre_1/
+      README.md                          title, subdivisions, articles (generated)
       section_7/i/b/
-        article_287.catala_fr            one file per article, one section per version
+        article_286.md                   text only, every version in force (generated)
+        article_287.catala_fr            text and Catala code, one section per version
       section_8_bis/
         article_293_b.catala_fr
     livre_1/partie_1/titre_1/chapitre_2/section_5/
@@ -40,10 +51,10 @@ src/
   runtime/                               @kledg/catala-runtime (copied)
 test/                                    interpreter results, API tests, manifest check
 scripts/
-  law.py                                 new article, check against LEGI, coverage
+  law.py                                 sync, implement, where, check
   run.sh                                 run the #[test] scopes with the interpreter
   generate.sh                            regles/ + codes/ -> src/generated, manifest.json
-COVERAGE.md                              written by law.py coverage
+COVERAGE.md                              written by law.py sync
 manifest.json                            compiler commit, hash of every source and output
 clerk.toml                               every module folder of regles/
 ```
@@ -52,14 +63,16 @@ clerk.toml                               every module folder of regles/
 
 **Articles (`codes/`).** The path of an article file is computed from LEGI:
 the code's folder, then one folder per heading above the article, then
-`article_<number>.catala_fr`. Folder names keep the kind and the number of
-the heading, numbers in Arabic digits: "Section VII" is `section_7`,
-"Chapitre premier" is `chapitre_1`, "Première Partie" is `partie_1`,
-"Section VIII bis" is `section_8_bis`; a bare number or letter is kept
-("I" is `i`, "B" is `b`); a heading without a number becomes its first
-words. Never place a file by hand: `law.py new` writes it at its place, and
-`law.py check` fails when an article is not where LEGI puts its latest
-version held (the code was reorganised: move it).
+`article_<number>.md` or `.catala_fr`. Folder names keep the kind and the
+number of the heading, numbers in Arabic digits: "Section VII" is
+`section_7`, "Chapitre premier" is `chapitre_1`, "Première Partie" is
+`partie_1`, "Section VIII bis" is `section_8_bis`; a bare number or letter is
+kept ("I" is `i`, "B" is `b`); a heading without a number becomes its first
+words. Never place or edit a `.md` file by hand: `law.py sync` writes them
+(and the READMEs), removes repealed articles and moves those whose code was
+reorganised; `law.py check` fails when they differ from LEGI. sync never
+touches a `.catala_fr` file: `check` fails when one is not where LEGI puts
+its latest version, or when LEGI holds a version it does not.
 
 An article file starts with `## <Code>, article <number>` and the headings
 above it, then one section per version:
@@ -109,24 +122,28 @@ result with `version` and its `sources`, keyed by the generated `Texte` tags
 
 ## Adding or changing a rule
 
-1. Write each article, every version from the first one you implement:
-   `python3 -I scripts/law.py new CCOM L441-10 --from 2019-04-26` writes
-   `codes/code_de_commerce/.../article_l441_10.catala_fr` with the headings
-   and the text (`law.py where CODE NUM` only prints the place).
+1. Turn each article into Catala, with every version from the first one
+   you implement: `python3 -I scripts/law.py implement CCOM L441-10 --from
+   2019-04-26` replaces `codes/code_de_commerce/.../article_l441_10.md` with
+   `article_l441_10.catala_fr`, holding the headings and the text
+   (`law.py where CODE NUM` prints the place of an article).
 2. Write the code under each version, the module and its tests in
    `regles/<domain>/<rule>/`. Add the folder to `clerk.toml`.
 3. While writing: `scripts/run.sh regles/<domain>/<rule>/<module>.catala_fr`
    runs the test scopes with the interpreter.
-4. `python3 -I scripts/law.py check`: structure, places, dates and quotes
-   against LEGI. `python3 -I scripts/law.py coverage` updates COVERAGE.md.
+4. `python3 -I scripts/law.py sync` updates the READMEs and COVERAGE.md;
+   `python3 -I scripts/law.py check`: structure, places, dates and quotes
+   against LEGI.
 5. `scripts/generate.sh`, then the API function and its tests.
 6. `pnpm typecheck && pnpm test`.
 
 ## When the law changes
 
-`law.py check` fails when LEGI holds a version of an article that the file
-does not ("version LEGIARTI... from 2028-01-01 is not held"), and when an
-article moved in its code. Run it after each update of the LEGI database. To
+After each update of the LEGI database, run `law.py sync`: the `.md` files
+follow the law by themselves (new articles, new versions, repeals, moves).
+For the `.catala_fr` files, `law.py check` fails when LEGI holds a version
+that the file does not ("version LEGIARTI... from 2028-01-01 is not held"), and when an
+article moved in its code. To
 follow a new version: close the current section (`### Version du A au B`),
 add the new one with its text, add a `Texte` constructor and its exception
 in `TexteApplicable`, write the code of the new version, add tests on both
@@ -140,7 +157,8 @@ sides of the date.
   cannot follow an inclusion from another folder: use `scripts/run.sh` and
   `scripts/generate.sh`, which call `catala` directly.
 - The LEGI database at `~/legal-data/legi/legi.sqlite` (or `LEGI_DB`), for
-  `law.py`.
+  `law.py`. The codes synced are those of `CODE_NAMES` in `scripts/law.py`
+  that the database holds.
 - Node 20+ and pnpm, for the TypeScript package.
 
 CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and

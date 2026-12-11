@@ -1,0 +1,20 @@
+## Code général des impôts, article 1735 quater
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 4 : Opposition à fonction et obstacle au contrôle de l'impôt_
+
+### Version à compter du 2023-12-31 | LEGIARTI000048834124
+
+L'obstacle à l'accès aux pièces ou documents sur support informatique, y
+compris distant, à leur lecture ou à leur saisie, mentionné au IV bis de
+l'article L. 16 B et aux 4 et 4 bis de l'article L. 38 du livre des procédures
+fiscales entraîne l'application d'une amende égale à :
+
+1° 50 000 €, ou 5 % des droits rappelés si ce dernier montant est plus élevé,
+lorsque cet obstacle est constaté dans les locaux occupés par le contribuable
+mentionné au I de l'article L. 16 B du même livre ou par la personne
+susceptible d'avoir commis les infractions mentionnées au 1 de l'article L. 38
+dudit livre ;
+
+2° 10 000 € dans les autres cas, portée à 50 000 € lorsque cet obstacle est
+constaté dans les locaux occupés par le représentant en droit ou en fait du
+contribuable ou de la personne mentionnés au 1° du présent article.

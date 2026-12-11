@@ -1,0 +1,21 @@
+## Code de commerce, article L812-1
+
+_Partie législative ; LIVRE VIII : De quelques professions réglementées. ; TITRE Ier : Des administrateurs judiciaires, mandataires judiciaires et experts en diagnostic d'entreprise. ; Chapitre II : Des mandataires judiciaires. ; Section 1 : Des missions, des conditions d'accès et d'exercice et des incompatibilités. ; Sous-section 1 : Des missions._
+
+### Version à compter du 2015-08-08 | LEGIARTI000031013376
+
+Les mandataires judiciaires sont les mandataires, personnes physiques ou
+morales, chargés par décision de justice de représenter les créanciers et de
+procéder à la liquidation d'une entreprise dans les conditions définies par le
+titre II du livre VI.
+
+Les tâches que comporte l'exécution de leur mandat incombent personnellement
+aux mandataires judiciaires désignés par le tribunal. Ils peuvent toutefois
+déléguer tout ou partie de ces tâches à un mandataire judiciaire salarié, sous
+leur responsabilité. Ils peuvent, en outre, lorsque le bon déroulement de la
+procédure le requiert et sur autorisation motivée du président du tribunal,
+confier sous leur responsabilité à des tiers une partie de ces tâches.
+
+Lorsque les mandataires judiciaires confient à des tiers des tâches qui
+relèvent de la mission que leur a confiée le tribunal, ils les rétribuent sur
+la rémunération qu'ils perçoivent.

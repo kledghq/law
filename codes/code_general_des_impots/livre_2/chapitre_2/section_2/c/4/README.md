@@ -1,0 +1,9 @@
+# 4 : Autres sanctions et mesures diverses
+
+[Code général des impôts](../../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../../README.md) › [Chapitre II : Pénalités](../../../README.md) › [Section II : Dispositions particulières](../../README.md) › [C : Contributions indirectes](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1824](article_1824.md)

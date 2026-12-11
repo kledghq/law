@@ -1,0 +1,11 @@
+# TITRE VI : Des dispositions générales de procédure.
+
+[Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE VI : Des difficultés des entreprises.](../README.md)
+
+25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : Des voies de recours.](chapitre_1/README.md): 11 articles
+- [Chapitre II : Autres dispositions.](chapitre_2/README.md): 8 articles
+- [Chapitre III : Des frais de procédure.](chapitre_3/README.md): 6 articles

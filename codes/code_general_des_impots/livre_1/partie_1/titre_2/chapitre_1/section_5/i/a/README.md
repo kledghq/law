@@ -1,0 +1,9 @@
+# A : Taux normal
+
+[Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../../../README.md) › [Section V : Calcul de la taxe](../../README.md) › [I : Taux](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 278](article_278.md)

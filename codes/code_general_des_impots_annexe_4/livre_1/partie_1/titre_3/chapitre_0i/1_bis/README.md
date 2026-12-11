@@ -1,0 +1,9 @@
+# 1° bis : Attestation de consignation
+
+[Code général des impôts, annexe IV](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre III : Contributions indirectes](../../README.md) › [Chapitre 0I : Alcools, boissons alcooliques et tabacs manufacturés](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 50-0 A](article_50_0_a.md)

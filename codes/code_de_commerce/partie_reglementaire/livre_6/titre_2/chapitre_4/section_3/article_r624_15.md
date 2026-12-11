@@ -1,0 +1,13 @@
+## Code de commerce, article R624-15
+
+_Partie réglementaire ; LIVRE VI : Des difficultés des entreprises. ; TITRE II : De la sauvegarde. ; Chapitre IV : De la détermination du patrimoine du débiteur. ; Section 3 : Des droits du vendeur de meubles, des revendications et des restitutions._
+
+### Version à compter du 2023-05-17 | LEGIARTI000047550510
+
+Pour bénéficier des dispositions de l'article L. 624-10, les contrats qui y
+sont mentionnés doivent avoir été publiés avant le jugement d'ouverture selon
+les modalités qui leur sont applicables. Aux mêmes fins, en l'absence de
+réglementation particulière, le propriétaire du bien doit avoir fait publier
+le contrat avant le jugement d'ouverture, selon le cas, au registre prévu aux
+articles R. 313-4 et R. 313-5 du code monétaire et financier ou au registre
+prévu au troisième alinéa de l'article R. 621-8 du présent code.

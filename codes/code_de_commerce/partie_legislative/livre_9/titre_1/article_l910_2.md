@@ -1,0 +1,18 @@
+## Code de commerce, article L910-2
+
+_Partie législative ; LIVRE IX : Dispositions relatives à l'outre-mer. ; TITRE Ier : Dispositions spécifiques à Saint-Pierre-et-Miquelon._
+
+### Version à compter du 2020-01-01 | LEGIARTI000039120019
+
+Pour l'application du présent code à Saint-Pierre-et-Miquelon, les termes
+énumérés ci-après sont remplacés comme suit :
+
+1° " Tribunal judiciaire " par " tribunal de première instance " ;
+
+2° " Tribunal de commerce " ou " justice consulaire " par " tribunal de
+première instance statuant en matière commerciale " ;
+
+3° " Département " ou " arrondissement " par " collectivité territoriale " ;
+
+4° " Bulletin officiel des annonces civiles et commerciales " par " Recueil
+des actes administratifs de la collectivité territoriale ".

@@ -1,0 +1,12 @@
+# Titre IV : Le recouvrement de l'impôt
+
+[Livre des procédures fiscales](../../../README.md) › [Partie législative](../../README.md) › [Première partie : Partie législative](../README.md)
+
+48 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre premier : Les procédures de recouvrement](chapitre_1/README.md): 34 articles
+- [Chapitre II : Le sursis de paiement](chapitre_2/README.md): 5 articles
+- [Chapitre III : Le contentieux du recouvrement](chapitre_3/README.md): 3 articles
+- [Chapitre IV : Assistance au recouvrement au sein de l'Union européenne](chapitre_4/README.md): 6 articles

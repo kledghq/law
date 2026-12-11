@@ -1,0 +1,11 @@
+# Section 8 : Contrôle, recouvrement et contentieux
+
+[Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../README.md) › [Livre III : ÉNERGIES, ALCOOLS ET TABACS](../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL D'ACCISE](../../README.md) › [Chapitre II : ÉNERGIES](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L312-105](article_l312_105.md)
+- [Article L312-106](article_l312_106.md)
+- [Article L312-106-1](article_l312_106_1.md)

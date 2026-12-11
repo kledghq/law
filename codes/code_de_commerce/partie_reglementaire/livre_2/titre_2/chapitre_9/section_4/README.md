@@ -1,0 +1,9 @@
+# Section 4 : De l'administration de la société européenne.
+
+[Code de commerce](../../../../../README.md) › [Partie réglementaire](../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../../README.md) › [Chapitre IX : De la société européenne.](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article R229-23](article_r229_23.md)

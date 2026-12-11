@@ -1,0 +1,12 @@
+# Titre VII : PAIEMENT DE L'IMPÔT
+
+[Code des impositions sur les biens et services](../../../README.md) › [PARTIE LÉGISLATIVE](../../README.md) › [Livre Ier : DISPOSITIONS GÉNÉRALES](../README.md)
+
+12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre Ier : DISPOSITIONS GÉNÉRALES](chapitre_1/README.md): 4 articles
+- [Chapitre II : ACOMPTES](chapitre_2/README.md): 4 articles
+- [Chapitre III : RÉGIMES DE MUTUALISATION DU PAIEMENT](chapitre_3/README.md): 1 article
+- [Chapitre IV : SOLIDARITÉS DE PAIEMENT](chapitre_4/README.md): 3 articles

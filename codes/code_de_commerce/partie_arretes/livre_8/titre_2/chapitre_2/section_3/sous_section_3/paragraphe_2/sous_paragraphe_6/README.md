@@ -1,0 +1,11 @@
+# Sous-paragraphe 6 : De l'utilisation des travaux d'autres intervenants
+
+[Code de commerce](../../../../../../../../README.md) › [Partie Arrêtés](../../../../../../../README.md) › [LIVRE VIII : De quelques professions réglementées.](../../../../../../README.md) › [TITRE II : Des commissaires aux comptes.](../../../../../README.md) › [Chapitre II : Des organismes tiers indépendants et des auditeurs des informations en matière de durabilité / Chapitre II : Du statut des commissaires aux comptes](../../../../README.md) › [Section 3 : De l'exercice du contrôle légal](../../../README.md) › [Sous-section 3 : Des modalités d'exercice de la mission](../../README.md) › [Paragraphe 2 : De la certification des comptes](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article A821-89](article_a821_89.md)
+- [Article A821-90](article_a821_90.md)
+- [Article A821-91](article_a821_91.md)

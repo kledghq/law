@@ -1,0 +1,10 @@
+# Sous-section 2 : Opérations fournies depuis l'étranger
+
+[Code des impositions sur les biens et services](../../../../../../README.md) › [PARTIE LÉGISLATIVE](../../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL / Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE](../../../README.md) › [Chapitre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES](../../README.md) › [Section 1 : Redevables](../README.md)
+
+2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L215-4](article_l215_4.md)
+- [Article L215-5](article_l215_5.md)

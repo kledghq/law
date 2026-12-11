@@ -1,0 +1,20 @@
+## Code de commerce, article A743-8
+
+_Partie Arrêtés ; LIVRE VII : Des juridictions commerciales et de l'organisation du commerce. ; TITRE IV : Du greffe du tribunal de commerce. ; Chapitre III : Des conditions d'exercice ; Section 3 : De la tarification des greffiers des tribunaux de commerce_
+
+### Version à compter du 2026-03-01 | LEGIARTI000053603341
+
+Les prestations figurant au tableau 2 de l'article annexe 4-7 donnent lieu à
+la perception par le greffier de tribunal de commerce d'émoluments fixés
+conformément aux dispositions des sous-sections 1 à 9 de la présente section.
+
+Les remboursements forfaitaires de frais et débours sont régis par la
+sous-section 10 de la présente section.
+
+En application du II de l'article R. 743-142, les émoluments mentionnés au
+premier alinéa s'appliquent aux redevances perçues par les secrétariats
+greffes des tribunaux judiciaires intervenant en matière commerciale ou par
+ceux des tribunaux mixtes de commerce.
+
+Les émoluments applicables jusqu'au 29 février 2028 sont ceux qui sont prévus
+par la présente section.

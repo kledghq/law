@@ -1,0 +1,234 @@
+## Code général des impôts, article 1384 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section II : Taxes foncières ; I : Taxe foncière sur les propriétés bâties ; C : Exonérations temporaires ; 2 : Exonérations supérieures à deux ans ; 3° : Constructions financées au moyen des prêts aidés par l'État_
+
+### Version du 2023-04-01 au 2027-01-01 | LEGIARTI000046900644
+
+I. – Les constructions neuves affectées à l'habitation principale et financées
+à concurrence de plus de 50 % au moyen des prêts aidés par l'Etat, prévus aux
+articles L. 301-1 et suivants du code de la construction et de l'habitation,
+sont exonérées de la taxe foncière sur les propriétés bâties pendant une durée
+de quinze ans à compter de l'année qui suit celle de leur achèvement.
+
+L'exonération s'applique aux constructions de logements locatifs sociaux, au
+sens du 1° du I de l'article 278 sexies, neufs et affectés à l'habitation
+principale, lorsqu'ils sont financés à concurrence de plus de 50 % au moyen
+d'un prêt réglementé, au sens du 2° du même I. Ce seuil est abaissé à 30 %
+lorsque ces logements ont fait l'objet d'une cession de droits immobiliers
+dans les conditions mentionnées au 1° du B du II du même article 278 sexies.
+En Guadeloupe, en Guyane, à la Martinique, à Mayotte et à La Réunion,
+l'exonération s'applique aux constructions de logements neufs à usage locatif
+et affectés à l'habitation principale lorsqu'elles sont financées à
+concurrence de plus de 50 % au moyen d'un prêt prévu à l'article R. 372-1 du
+code de la construction et de l'habitation. Pour les constructions financées
+dans les conditions prévues aux articles D. 331-14 à R. 331-16 ou aux articles
+D. 372-9 à D. 372-12 du code de la construction et de l'habitation, la
+condition de financement s'apprécie en tenant compte des subventions versées
+par l'Etat, L'Agence nationale pour la rénovation urbaine, les collectivités
+territoriales et les établissements publics de coopération intercommunale
+ainsi que des subventions ou prêts consentis au titre de la participation des
+employeurs à l'effort de construction.
+
+Toutefois, la durée de l'exonération est ramenée à dix ans pour les logements
+en accession à la propriété pour la réalisation desquels aucune demande de
+prêt n'a été déposée avant le 31 décembre 1983.
+
+Cette exonération ne s'applique pas aux logements financés au moyen de
+l'avance remboursable ne portant pas intérêt prévue par l'article D. 317-1 du
+code de la construction et de l'habitation.
+
+I bis. - Pour les constructions de logements mentionnées au deuxième alinéa du
+I, la durée de l'exonération est portée à vingt ans lorsque ces constructions
+satisfont à des critères de performance énergétique et environnementale
+supérieurs à ceux prévus au titre VII du livre Ier du code de la construction
+et de l'habitation.
+
+Pour bénéficier de cette durée d'exonération, le redevable de la taxe doit
+joindre à la déclaration prévue par l'article 1406 un certificat établi au
+niveau départemental par l'administration chargée de l'équipement constatant
+le respect des critères de performance énergétique et environnementale de la
+construction.
+
+La définition technique de ces critères, le contenu ainsi que les modalités de
+délivrance du certificat sont fixés par décret en Conseil d'Etat.
+
+I ter. – Pour les constructions de logements mentionnées au deuxième alinéa du
+I, la durée de l'exonération est portée à vingt-cinq ans, lorsqu'elles
+bénéficient d'une décision d'octroi de subvention ou de prêt aidé prise entre
+le 1er juillet 2004 et le 31 décembre 2026.
+
+La durée d'exonération mentionnée au I bis est portée à trente ans pour les
+constructions qui bénéficient d'une décision d'octroi de subvention ou de prêt
+aidé prise entre le 1er juillet 2004 et le 31 décembre 2026.
+
+I quater. – Sont exonérées de taxe foncière sur les propriétés bâties pendant
+une durée de quinze ans à compter de l'année qui suit celle de leur achèvement
+les constructions de logements neufs à usage locatif et affectés à
+l'habitation principale appartenant à l'association mentionnée à l'article L.
+313-34 du code de la construction et de l'habitation ou aux sociétés civiles
+immobilières dont cette association détient la majorité des parts lorsqu'elles
+sont financées à concurrence de plus de 50 % par des subventions versées au
+titre de la participation des employeurs à l'effort de construction et
+qu'elles bénéficient des dispositions de la seconde phrase du dernier alinéa
+du A du II de l'article 278 sexies. La durée d'exonération est portée à
+vingt-cinq ans pour les constructions qui bénéficient d'une décision d'octroi
+de subvention prise entre le 1er mars 2007 et le 31 décembre 2018.
+
+II. – Pour les logements en accession à la propriété situés dans un groupe
+d'immeubles ou un ensemble immobilier faisant l'objet des mesures de
+sauvegarde prévues aux articles L. 615-1 à L. 615-5 du code de la construction
+et de l'habitation, la durée d'exonération mentionnée au I est prolongée de
+cinq ans.
+
+Avant le 31 décembre de chaque année, la commission mentionnée à l'article L.
+615-1 du code de la construction et de l'habitation adresse à l'autorité
+compétente de l'Etat du lieu de situation de ces logements la liste des
+logements et de leurs propriétaires répondant aux conditions mentionnées au
+premier alinéa.
+
+III. – Les constructions de logements neufs affectés à l'habitation principale
+faisant l'objet d'un contrat de location-accession en application de la loi n°
+84-595 du 12 juillet 1984 définissant la location-accession à la propriété
+immobilière sont exonérées de taxe foncière sur les propriétés bâties pendant
+une durée de quinze ans à compter de l'année suivant celle de leur achèvement
+lorsqu'elles font l'objet, dans des conditions fixées par décret, d'une
+convention et d'une décision d'agrément prise par le représentant de l'Etat
+dans le département. L'exonération est maintenue pour la période restant à
+courir lorsque le locataire-accédant lève l'option, le cas échéant jusqu'à la
+date de cession du logement, ou lorsque le logement fait l'objet d'un nouveau
+contrat de location-accession respectant les mêmes conditions que le précédent
+contrat ou qu'il est remis en location en faisant l'objet d'une convention
+prévue par l'article L. 353-2 du code de la construction et de l'habitation.
+
+IV. - Sur délibération des communes et des établissements publics de
+coopération intercommunale à fiscalité propre, prise dans les conditions
+prévues à l'article 1639 A bis, les logements anciens réhabilités affectés à
+l'habitation principale et faisant l'objet d'un contrat de location-accession
+en application de la loi n° 84-595 du 12 juillet 1984 définissant la
+location-accession à la propriété immobilière sont exonérés de taxe foncière
+sur les propriétés bâties pendant une durée de quinze ans à compter de l'année
+suivant celle de l'achèvement des travaux de réhabilitation lorsqu'ils font
+l'objet, dans des conditions fixées par décret, d'une convention et d'une
+décision d'agrément prise par le représentant de l'Etat dans le département.
+L'exonération est maintenue pour la période restant à courir lorsque le
+locataire-accédant lève l'option, le cas échéant jusqu'à la date de cession du
+logement, ou lorsque le logement fait l'objet d'un nouveau contrat de
+location-accession respectant les mêmes conditions que le précédent contrat ou
+qu'il est remis en location en faisant l'objet d'une convention prévue à
+l'article L. 353-2 du code de la construction et de l'habitation.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567195
+
+I. – Les constructions neuves affectées à l'habitation principale et financées
+à concurrence de plus de 50 % au moyen des prêts aidés par l'Etat, prévus aux
+articles L. 301-1 et suivants du code de la construction et de l'habitation,
+sont exonérées de la taxe foncière sur les propriétés bâties pendant une durée
+de quinze ans à compter de l'année qui suit celle de leur achèvement.
+
+L'exonération s'applique aux constructions de logements locatifs sociaux, au
+sens de l'article L. 231-62 du code des impositions sur les biens et services,
+neufs et affectés à l'habitation principale, lorsqu'ils sont financés à
+concurrence de plus de 50 % au moyen d'un prêt réglementé, au sens de
+l'article L. 231-63 du même code. Ce seuil est abaissé à 30 % lorsque ces
+logements ont fait l'objet d'une cession de droits immobiliers dans les
+conditions mentionnées au 2° de l'article L. 231-69 du même code. En
+Guadeloupe, en Guyane, à la Martinique, à Mayotte et à La Réunion,
+l'exonération s'applique aux constructions de logements neufs à usage locatif
+et affectés à l'habitation principale lorsqu'elles sont financées à
+concurrence de plus de 50 % au moyen d'un prêt prévu à l'article R. 372-1 du
+code de la construction et de l'habitation. Pour les constructions financées
+dans les conditions prévues aux articles D. 331-14 à R. 331-16 ou aux articles
+D. 372-9 à D. 372-12 du code de la construction et de l'habitation, la
+condition de financement s'apprécie en tenant compte des subventions versées
+par l'Etat, L'Agence nationale pour la rénovation urbaine, les collectivités
+territoriales et les établissements publics de coopération intercommunale
+ainsi que des subventions ou prêts consentis au titre de la participation des
+employeurs à l'effort de construction.
+
+Toutefois, la durée de l'exonération est ramenée à dix ans pour les logements
+en accession à la propriété pour la réalisation desquels aucune demande de
+prêt n'a été déposée avant le 31 décembre 1983.
+
+Cette exonération ne s'applique pas aux logements financés au moyen de
+l'avance remboursable ne portant pas intérêt prévue par l'article D. 317-1 du
+code de la construction et de l'habitation.
+
+I bis. - Pour les constructions de logements mentionnées au deuxième alinéa du
+I, la durée de l'exonération est portée à vingt ans lorsque ces constructions
+satisfont à des critères de performance énergétique et environnementale
+supérieurs à ceux prévus au titre VII du livre Ier du code de la construction
+et de l'habitation.
+
+Pour bénéficier de cette durée d'exonération, le redevable de la taxe doit
+joindre à la déclaration prévue par l'article 1406 un certificat établi au
+niveau départemental par l'administration chargée de l'équipement constatant
+le respect des critères de performance énergétique et environnementale de la
+construction.
+
+La définition technique de ces critères, le contenu ainsi que les modalités de
+délivrance du certificat sont fixés par décret en Conseil d'Etat.
+
+I ter. – Pour les constructions de logements mentionnées au deuxième alinéa du
+I, la durée de l'exonération est portée à vingt-cinq ans, lorsqu'elles
+bénéficient d'une décision d'octroi de subvention ou de prêt aidé prise entre
+le 1er juillet 2004 et le 31 décembre 2026.
+
+La durée d'exonération mentionnée au I bis est portée à trente ans pour les
+constructions qui bénéficient d'une décision d'octroi de subvention ou de prêt
+aidé prise entre le 1er juillet 2004 et le 31 décembre 2026.
+
+I quater. – Sont exonérées de taxe foncière sur les propriétés bâties pendant
+une durée de quinze ans à compter de l'année qui suit celle de leur achèvement
+les constructions de logements neufs à usage locatif et affectés à
+l'habitation principale appartenant à l'association mentionnée à l'article L.
+313-34 du code de la construction et de l'habitation ou aux sociétés civiles
+immobilières dont cette association détient la majorité des parts lorsqu'elles
+sont financées à concurrence de plus de 50 % par des subventions versées au
+titre de la participation des employeurs à l'effort de construction et
+qu'elles bénéficient des dispositions du second alinéa de l'article L. 231-72
+du code des impositions sur les biens et services. La durée d'exonération est
+portée à vingt-cinq ans pour les constructions qui bénéficient d'une décision
+d'octroi de subvention prise entre le 1er mars 2007 et le 31 décembre 2018.
+
+II. – Pour les logements en accession à la propriété situés dans un groupe
+d'immeubles ou un ensemble immobilier faisant l'objet des mesures de
+sauvegarde prévues aux articles L. 615-1 à L. 615-5 du code de la construction
+et de l'habitation, la durée d'exonération mentionnée au I est prolongée de
+cinq ans.
+
+Avant le 31 décembre de chaque année, la commission mentionnée à l'article L.
+615-1 du code de la construction et de l'habitation adresse à l'autorité
+compétente de l'Etat du lieu de situation de ces logements la liste des
+logements et de leurs propriétaires répondant aux conditions mentionnées au
+premier alinéa.
+
+III. – Les constructions de logements neufs affectés à l'habitation principale
+faisant l'objet d'un contrat de location-accession en application de la loi n°
+84-595 du 12 juillet 1984 définissant la location-accession à la propriété
+immobilière sont exonérées de taxe foncière sur les propriétés bâties pendant
+une durée de quinze ans à compter de l'année suivant celle de leur achèvement
+lorsqu'elles font l'objet, dans des conditions fixées par décret, d'une
+convention et d'une décision d'agrément prise par le représentant de l'Etat
+dans le département. L'exonération est maintenue pour la période restant à
+courir lorsque le locataire-accédant lève l'option, le cas échéant jusqu'à la
+date de cession du logement, ou lorsque le logement fait l'objet d'un nouveau
+contrat de location-accession respectant les mêmes conditions que le précédent
+contrat ou qu'il est remis en location en faisant l'objet d'une convention
+prévue par l'article L. 353-2 du code de la construction et de l'habitation.
+
+IV. - Sur délibération des communes et des établissements publics de
+coopération intercommunale à fiscalité propre, prise dans les conditions
+prévues à l'article 1639 A bis, les logements anciens réhabilités affectés à
+l'habitation principale et faisant l'objet d'un contrat de location-accession
+en application de la loi n° 84-595 du 12 juillet 1984 définissant la
+location-accession à la propriété immobilière sont exonérés de taxe foncière
+sur les propriétés bâties pendant une durée de quinze ans à compter de l'année
+suivant celle de l'achèvement des travaux de réhabilitation lorsqu'ils font
+l'objet, dans des conditions fixées par décret, d'une convention et d'une
+décision d'agrément prise par le représentant de l'Etat dans le département.
+L'exonération est maintenue pour la période restant à courir lorsque le
+locataire-accédant lève l'option, le cas échéant jusqu'à la date de cession du
+logement, ou lorsque le logement fait l'objet d'un nouveau contrat de
+location-accession respectant les mêmes conditions que le précédent contrat ou
+qu'il est remis en location en faisant l'objet d'une convention prévue à
+l'article L. 353-2 du code de la construction et de l'habitation.

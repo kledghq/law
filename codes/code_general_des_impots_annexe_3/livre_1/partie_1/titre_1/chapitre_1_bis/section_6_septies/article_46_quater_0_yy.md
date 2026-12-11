@@ -1,0 +1,10 @@
+## Code général des impôts, annexe III, article 46 quater-0 YY
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre I bis : Impôt sur les sociétés ; Section VI septies : Crédit d'impôt pour le rachat du capital d'une société_
+
+### Version à compter du 2007-10-21 | LEGIARTI000006298278
+
+Les intérêts dus pris en compte dans le calcul du crédit d'impôt prévu à
+l'article 220 nonies du code général des impôts s'entendent de ceux qui
+viennent à échéance au cours de l'exercice au titre duquel le crédit d'impôt
+est calculé.

@@ -1,0 +1,26 @@
+## Code de commerce, article A321-3
+
+_Partie Arrêtés ; LIVRE III : De certaines formes de ventes et des clauses d'exclusivité. ; TITRE II : Des ventes aux enchères publiques. ; Chapitre Ier : Des ventes volontaires de meubles aux enchères publiques ; Section 1 : Dispositions générales ; Sous-section 1 : Les sociétés de ventes volontaires de meubles aux enchères publiques ; Paragraphe 3 : Des qualifications requises_
+
+### Version à compter du 2015-05-29 | LEGIARTI000030643208
+
+Sont admis en dispense d'un diplôme national de licence en droit requis pour
+diriger des ventes volontaires de meubles aux enchères publiques :
+
+1° Tout diplôme national sanctionnant un niveau de formation correspondant au
+moins à trois années d'études après le baccalauréat dans les disciplines
+juridiques, économiques, commerciales ou de gestion ;
+
+2° Tout diplôme conférant le grade de licence ou le grade de master,
+sanctionnant des études dans les disciplines juridiques, économiques,
+commerciales ou de gestion ;
+
+3° Tout diplôme visé par le ministre chargé de l'enseignement supérieur,
+sanctionnant un niveau de formation correspondant au moins à trois années
+d'études après le baccalauréat, dans les disciplines juridiques, économiques,
+commerciales ou de gestion ;
+
+4° Tout diplôme sanctionnant un niveau de formation correspondant au moins à
+trois années d'études après le baccalauréat dans les disciplines juridiques,
+économiques, commerciales ou de gestion délivrés par la faculté libre autonome
+et cogérée d'économie et de droit de Paris jusqu'en 2018 inclus.

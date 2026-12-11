@@ -1,0 +1,13 @@
+## Code de commerce, article L814-11
+
+_Partie législative ; LIVRE VIII : De quelques professions réglementées. ; TITRE Ier : Des administrateurs judiciaires, mandataires judiciaires et experts en diagnostic d'entreprise. ; Chapitre IV : Dispositions communes. ; Section 3 : Dispositions diverses._
+
+### Version à compter du 2006-01-01 | LEGIARTI000006242341
+
+Toute somme détenue par un administrateur judiciaire ou un mandataire
+judiciaire au titre d'un mandat amiable est versée, dès sa réception, en
+compte de dépôt à la Caisse des dépôts et consignations, sauf décision
+expresse du mandant de désigner un autre établissement financier. En cas de
+retard, l'administrateur judiciaire ou le mandataire judiciaire doit, pour les
+sommes qu'il n'a pas versées, un intérêt dont le taux est égal au taux de
+l'intérêt légal majoré de cinq points.

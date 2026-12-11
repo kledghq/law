@@ -1,0 +1,17 @@
+## Code des impositions sur les biens et services, article L245-3
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre IV : RÉGIMES SPÉCIFIQUES AUX ÉCHANGES INTRA-EUROPÉENS OU INTERNATIONAUX DE CERTAINS BIENS ; Chapitre V : AIDES PROCURÉES DANS LE CADRE D'UNE ACTION CHARITABLE OU PHILANTHROPIQUE ; Section 1 : Champ d'application ; Sous-section 1 : Entités et biens concernés ; Paragraphe 1 : Dispositions générales_
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524200
+
+L'entité éligible au taux nul de taxe, ci-après dénommée l'entité éligible,
+s'entend, pour chacune des catégories de biens mentionnées à l'article L.
+245-2, de l'une des personnes suivantes :
+
+1° Un organisme public au sens de l'article L. 211-19, dans le cadre de la
+réalisation d'actions charitables ou philanthropiques ;
+
+2° Un organisme privé à caractère charitable ou philanthropique autorisé par
+l'administration aux fins de l'application du présent chapitre à cette
+catégorie de biens. Un arrêté du ministre chargé du budget détermine les
+éléments à fournir dans la demande d'autorisation.

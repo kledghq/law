@@ -1,0 +1,9 @@
+# I : Taxation d'office
+
+[Livre des procédures fiscales](../../../../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../../../../README.md) › [Deuxième partie : Partie réglementaire, décrets](../../../../README.md) › [Titre II : Le contrôle de l'impôt](../../../README.md) › [Chapitre premier : Le droit de contrôle de l'administration](../../README.md) › [Section V : Procédures d'imposition d'office](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [C. En cas de défaut de justifications de l'origine et des modalités d'acquisition des avoirs à l'étranger](c_en_cas_de_defaut_de/README.md): 1 article

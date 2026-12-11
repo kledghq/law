@@ -1,0 +1,8 @@
+## Code des impositions sur les biens et services, article L211-65
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 1 : Opérations portant sur les biens_
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526770
+
+Le lieu d'une livraison de biens sans transport ou d'une opération assimilée
+est celui où se situent les biens.

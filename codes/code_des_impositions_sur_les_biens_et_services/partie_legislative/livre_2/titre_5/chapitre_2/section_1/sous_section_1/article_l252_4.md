@@ -1,0 +1,21 @@
+## Code des impositions sur les biens et services, article L252-4
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre V : RÉGIMES SECTORIELS ; Chapitre II : BIENS D'OCCASION ET OBJETS D'ART, DE COLLECTION OU D'ANTIQUITÉ ; Section 1 : Champ d'application ; Sous-section 1 : Biens éligibles et acteurs concernés_
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524010
+
+L'objet d'art s'entend du bien qui remplit les conditions déterminées par
+arrêté du ministre chargé du budget, tenant aux conditions matérielles
+d'intervention de l'artiste et à une limite maximale du nombre d'exemplaires
+et qui relève de l'une des catégories suivantes :
+
+1° L'objet d'art qualifié comme tel par le chapitre 97 de la nomenclature
+combinée mentionnée à l'article L. 111-3 ;
+
+2° La tapisserie ou le textile mural ;
+
+3° L'exemplaire de céramique ;
+
+4° L'émail sur cuivre ;
+
+5° La photographie.

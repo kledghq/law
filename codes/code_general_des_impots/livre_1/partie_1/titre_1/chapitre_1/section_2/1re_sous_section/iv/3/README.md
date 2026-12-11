@@ -1,0 +1,10 @@
+# 3 : Imposition d'après le bénéfice réel
+
+[Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [IV : Bénéfices de l'exploitation agricole](../README.md)
+
+24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [A : Régimes d'imposition](a/README.md): 6 articles
+- [B : Détermination du résultat imposable](b/README.md): 18 articles

@@ -1,0 +1,15 @@
+# Chapitre IV : EFFORTS DE DÉFENSE COMMUNS À PLUSIEURS ÉTATS MEMBRES DE L'UNION EUROPÉENNE
+
+[Code des impositions sur les biens et services](../../../../README.md) › [PARTIE LÉGISLATIVE](../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../README.md) › [Titre IV : RÉGIMES SECTORIELS / Titre IV : RÉGIMES SPÉCIFIQUES AUX ÉCHANGES INTRA-EUROPÉENS OU INTERNATIONAUX DE CERTAINS BIENS](../README.md)
+
+10 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Section 1 : Champ d'application](section_1/README.md): 6 articles
+- [Section 2 : Montant de la taxe sur la valeur ajoutée](section_2/README.md): 2 articles
+- [Section 3 : Autres dispositions](section_3/README.md): 1 article
+
+## Articles
+
+- [Article L244-1](article_l244_1.md)

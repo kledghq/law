@@ -1,0 +1,9 @@
+# VII A : Droits de timbre
+
+[Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre premier : Paiement de l'impôt](../../README.md) › [Section IV : Enregistrement, publicité foncière, impôt de solidarité sur la fortune, timbre](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1723 ter-0 A](article_1723_ter_0_a.md)

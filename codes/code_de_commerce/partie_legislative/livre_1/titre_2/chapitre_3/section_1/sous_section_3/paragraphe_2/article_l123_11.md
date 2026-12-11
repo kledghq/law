@@ -1,0 +1,20 @@
+## Code de commerce, article L123-11
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 1 : Du registre du commerce et des sociétés ; Sous-section 3 : Domiciliation des personnes immatriculées. ; Paragraphe 2 : Dispositions applicables aux personnes morales_
+
+### Version à compter du 2024-07-05 | LEGIARTI000049876781
+
+Toute personne morale demandant son immatriculation au registre du commerce et
+des sociétés doit justifier de la jouissance du ou des locaux où elle
+installe, seule ou avec d'autres, le siège de l'entreprise, ou, lorsque
+celui-ci est situé à l'étranger, l'agence, la succursale ou la représentation
+établie sur le territoire français.
+
+La domiciliation d'une personne morale dans des locaux occupés en commun par
+plusieurs entreprises est autorisée dans des conditions fixées par décret en
+Conseil d'Etat. Ce décret précise, en outre, les équipements ou services
+requis pour justifier la réalité du siège de la personne morale domiciliée.
+
+Les dispositions de la présente section applicable aux personnes morales sont
+également applicables à la société de libre partenariat spéciale mentionnée à
+l'article L. 214-162-13.

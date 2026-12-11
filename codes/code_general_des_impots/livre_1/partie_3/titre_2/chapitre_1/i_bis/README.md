@@ -1,0 +1,9 @@
+# I bis : Commission intercommunale des impôts directs
+
+[Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Troisième partie : Dispositions communes aux première et deuxième parties](../../../README.md) › [Titre II : Dispositions diverses](../../README.md) › [Chapitre premier : Commissions administratives des impôts et comité de l'abus de droit fiscal](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1650 A](article_1650_a.md)

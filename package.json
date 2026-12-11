@@ -11,7 +11,7 @@
     "run:catala": "scripts/run.sh",
     "check:law": "python3 -I scripts/law.py check",
     "check:structure": "python3 -I scripts/law.py check --structure-only",
-    "coverage": "python3 -I scripts/law.py coverage",
+    "sync": "python3 -I scripts/law.py sync",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

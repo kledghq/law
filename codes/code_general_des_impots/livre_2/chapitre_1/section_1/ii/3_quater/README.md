@@ -1,0 +1,9 @@
+# 3 quater : Prélèvement sur les dividendes
+
+[Code général des impôts](../../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../../README.md) › [Chapitre premier : Paiement de l'impôt](../../../README.md) › [Section I : Impôts directs et taxes assimilées](../../README.md) › [II : Exigibilité de l'impôt](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article 1671 C](article_1671_c.md)

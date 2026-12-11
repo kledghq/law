@@ -1,0 +1,21 @@
+## Code de commerce, article R622-11
+
+_Partie réglementaire ; LIVRE VI : Des difficultés des entreprises. ; TITRE II : De la sauvegarde. ; Chapitre II : De l'entreprise au cours de la période d'observation. ; Section 3 : De la poursuite de l'activité._
+
+### Version à compter du 2009-02-15 | LEGIARTI000020250136
+
+Pour l'application des deuxième et troisième alinéas de l'article L. 622-10,
+le tribunal est saisi par voie de requête ou, le cas échéant, dans les formes
+et selon la procédure prévues à l'article R. 631-3 ou R. 631-4.
+
+Le jugement qui convertit la procédure en redressement judiciaire ou prononce
+la liquidation judiciaire est notifié au débiteur dans les huit jours de son
+prononcé. Lorsqu'il n'est pas demandeur, il lui est signifié dans le même
+délai.
+
+Ce jugement est, en outre, signifié à la diligence du greffier, dans le même
+délai, aux personnes qui ont qualité pour interjeter appel, à l'exception du
+ministère public.
+
+Il est communiqué aux personnes citées à l'article R. 621-7 et fait l'objet
+des publicités prévues à l'article R. 621-8.

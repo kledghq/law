@@ -1,0 +1,8 @@
+## Code des impositions sur les biens et services, article L231-70
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 2 : Dispositions propres aux logements relevant de la politique sociale ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 2 : Logements locatifs ; Sous-Paragraphe 2 : Dispositions générales_
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524767
+
+Relève d'un taux dérogatoire le logement locatif social financé par un prêt
+locatif aidé d'intégration.

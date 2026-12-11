@@ -1,0 +1,9 @@
+# TITRE II : Des garanties.
+
+[Code de commerce](../../../README.md) › [Partie Arrêtés](../../README.md) › [LIVRE V : Des effets de commerce et des garanties.](../README.md)
+
+8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [Chapitre VI : De la protection de l'entrepreneur individuel et du conjoint](chapitre_6/README.md): 8 articles

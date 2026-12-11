@@ -1,0 +1,9 @@
+# Section I : Champ d'application
+
+[Code général des impôts, annexe IV](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les sociétés](../README.md)
+
+1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [2° : Exonérations et régimes particuliers. Sociétés agréées pour le financement des télécommunications](2/README.md): 1 article

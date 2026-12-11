@@ -1,0 +1,41 @@
+# Section 2 : Des actions.
+
+[Code de commerce](../../../../../README.md) › [Partie législative](../../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../../README.md) › [Chapitre VIII : Des valeurs mobilières émises par les sociétés par actions.](../README.md)
+
+33 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L228-7](article_l228_7.md)
+- [Article L228-8](article_l228_8.md)
+- [Article L228-9](article_l228_9.md)
+- [Article L228-10](article_l228_10.md)
+- [Article L228-11](article_l228_11.md)
+- [Article L228-12](article_l228_12.md)
+- [Article L228-12-1](article_l228_12_1.md)
+- [Article L228-13](article_l228_13.md)
+- [Article L228-14](article_l228_14.md)
+- [Article L228-15](article_l228_15.md)
+- [Article L228-16](article_l228_16.md)
+- [Article L228-17](article_l228_17.md)
+- [Article L228-18](article_l228_18.md)
+- [Article L228-19](article_l228_19.md)
+- [Article L228-21](article_l228_21.md)
+- [Article L228-22](article_l228_22.md)
+- [Article L228-23](article_l228_23.md)
+- [Article L228-24](article_l228_24.md)
+- [Article L228-26](article_l228_26.md)
+- [Article L228-27](article_l228_27.md)
+- [Article L228-28](article_l228_28.md)
+- [Article L228-29](article_l228_29.md)
+- [Article L228-29-1](article_l228_29_1.md)
+- [Article L228-29-2](article_l228_29_2.md)
+- [Article L228-29-3](article_l228_29_3.md)
+- [Article L228-29-4](article_l228_29_4.md)
+- [Article L228-29-5](article_l228_29_5.md)
+- [Article L228-29-6](article_l228_29_6.md)
+- [Article L228-29-7](article_l228_29_7.md)
+- [Article L228-29-7-1](article_l228_29_7_1.md)
+- [Article L228-29-7-2](article_l228_29_7_2.md)
+- [Article L228-29-7-3](article_l228_29_7_3.md)
+- [Article L228-29-7-4](article_l228_29_7_4.md)
