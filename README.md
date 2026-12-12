@@ -26,7 +26,6 @@ app.
   branch `typescript-backend`), to functions taking amounts in cents and
   dates, and naming the version of the law that applied.
 
-[COVERAGE.md](COVERAGE.md) shows how much of each code is in Catala.
 
 Beyond the codes, the same layout holds every other text French tax and
 accounting law rests on:
@@ -171,8 +170,7 @@ scripts/
   formulaires.py                         sync, implement, check (tax forms)
   run.sh                                 run an article's tests with the interpreter
   generate.sh                            articles in Catala -> src/generated, manifest.json
-COVERAGE.md                              written by law.py sync
-modules/                                 one link per article in Catala, named after its module
+modules/                                 derived, not in git: one link per article in Catala (law.py links)
 clerk.toml                               includes modules/
 manifest.json                            compiler commit, hash of every source and output
 ```
@@ -197,8 +195,9 @@ code was reorganised; `law.py check` fails when they differ from LEGI.
 code. Its module is named after the code and the number (`> Module
 Cgi_287`, `Cibs_l233_9`), since Catala module names are global. Catala also
 wants a module's file named after the module, so `modules/` holds one link
-per article, `cgi_287.catala_fr -> ../codes/.../article_287.catala_fr`,
-written by `law.py sync`; the scripts compile the links. The file holds, in
+per article, `cgi_287.catala_fr -> ../codes/.../article_287.catala_fr`.
+The folder is derived and not in git: `law.py links` writes it, and the
+scripts run it before compiling. The file holds, in
 this order:
 
 1. `> Module Cgi_287`, then `> Usage de <Module>` for each article it uses;
@@ -253,7 +252,7 @@ article applies (never a guess), else the result with `version` and its
    tests. Add `> Usage de` for the articles it uses (implement them first).
 3. `scripts/run.sh codes/.../article_289.catala_fr` runs the tests with the
    interpreter.
-4. `python3 -I scripts/law.py sync` (READMEs, COVERAGE.md, modules/), then
+4. `python3 -I scripts/law.py sync` (READMEs, modules/), then
    `python3 -I scripts/law.py check`: structure, places, dates and quotes
    against LEGI (`normes.py check` for the ANC regulations).
 5. `scripts/generate.sh`, then the API function and its tests.

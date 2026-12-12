@@ -102,7 +102,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 | 0 | 0 |
 
 Every ANC regulation held here is listed; 64 other codes hold articles Kledg
-does not cite ([COVERAGE.md](COVERAGE.md)).
+does not cite.
 
 ## By status
 

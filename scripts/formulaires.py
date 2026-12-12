@@ -17,7 +17,7 @@ them into lines of text with their position (IMPOTS_DIR as ANC_DIR):
                             turn a part into a part in Catala (Ca3_2026_cadre_b)
 
 A part in Catala (article_<part>.catala_fr) replaces its .md, as for the
-codes and the ANC regulations: law.py sync links it in modules/.
+codes and the ANC regulations: law.py links writes its link in modules/.
 """
 
 import argparse

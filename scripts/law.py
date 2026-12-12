@@ -2,8 +2,7 @@
 """Tools for the law tree, all reading the LEGI database of the DILA.
 
   law.py sync [--code CODE...]      write every article in force of every code
-                                    as Markdown, the folder READMEs and
-                                    COVERAGE.md
+                                    as Markdown and the folder READMEs
   law.py implement CODE NUM [--from DAY]
                                     turn an article into Catala, in its own
                                     file: article_<n>.md becomes
@@ -11,6 +10,7 @@
                                     every version in force from DAY
                                     and a version picker, ready for code
   law.py where CODE NUM             print the place of an article
+  law.py links                      write modules/ (no database needed)
   law.py check [--structure-only]   check the tree (see below)
 
 The tree follows the law. codes/<code>/ mirrors the plan of each code as
@@ -26,17 +26,17 @@ it, and its tests. Sync never touches it. An article that uses another
 says "> Usage de Cgi_1657".
 
 Catala wants a module's file named after the module: modules/ holds one
-link per article in Catala, cgi_287.catala_fr -> its article_287.catala_fr,
-written by sync and implement. The compiler reads the links.
+link per article in Catala, cgi_287.catala_fr -> its article_287.catala_fr.
+The folder is derived and not in git: sync, implement and links write it,
+and scripts/catala.sh runs links before the compiler reads it.
 
 check, structure (no database needed):
 - every article in Catala starts with "> Module <Code>_<number>", module
   names are unique, every "> Usage de" names one;
-- no "> Inclusion:" (articles share code as modules);
-- modules/ links exactly the articles in Catala.
+- no "> Inclusion:" (articles share code as modules).
 
 check, law text (needs LEGI):
-- the .md files, READMEs and COVERAGE.md are what sync writes;
+- the .md files and READMEs are what sync writes;
 - every article in Catala sits at the place LEGI gives its latest version;
 - every "### Version du A au B | LEGIARTI..." or "### Version à compter du A
   | LEGIARTI..." heading names an existing version with these dates (LEGI's
@@ -474,7 +474,7 @@ def plan(db, today, codes):
                     lines.append(f"- [Article {num}]({os.path.basename(f)})")
         out[os.path.join(p, "README.md")] = "\n".join(lines) + "\n"
 
-    # codes/README.md and COVERAGE.md
+    # codes/README.md
     lines = ["# Codes", "", f"Articles in force on {today} or later. Written by `python3 -I scripts/law.py sync`: do not edit.", ""]
     def pct(d, n):
         if not d or not n:
@@ -490,47 +490,12 @@ def plan(db, today, codes):
         lines.append(f"- [{CODE_NAMES[code][1]}]({CODE_NAMES[code][0]}/README.md): {count(root)}")
         code_rows.append(f"| [{CODE_NAMES[code][1]}](codes/{CODE_NAMES[code][0]}/README.md) | {n} | {d} | {pct(d, n)} |")
     out[os.path.join(CODES, "README.md")] = "\n".join(lines) + "\n"
-    # ANC regulations (normes/anc, written by scripts/normes.py): one row per regulation or collection.
-    anc_rows, anc_n, anc_d = [], 0, 0
-    anc = os.path.join(ROOT, "normes", "anc")
-    for reg in sorted(os.listdir(anc)) if os.path.isdir(anc) else []:
-        folder = os.path.join(anc, reg)
-        if not os.path.isdir(folder):
-            continue
-        n = d = 0
-        for dp, _, fs in os.walk(folder):
-            for f in fs:
-                if f.startswith("article_") and f.endswith(".catala_fr"):
-                    n, d = n + 1, d + 1
-                elif f.startswith("article_") and f.endswith(".md") and not os.path.exists(os.path.join(dp, f[:-3] + ".catala_fr")):
-                    n += 1
-        with open(os.path.join(folder, "README.md"), encoding="utf-8") as h:
-            name = h.readline().lstrip("# ").strip()
-        anc_n, anc_d = anc_n + n, anc_d + d
-        anc_rows.append(f"| [{name}](normes/anc/{reg}/README.md) | {n} | {d} | {pct(d, n)} |")
-    cov = ["# Coverage", "",
-           "How much of the law held here is written in Catala: for each code, the articles",
-           f"in force on {today} or later, and for each regulation of the Autorité des normes",
-           "comptables, its articles; then those written in Catala. Written by",
-           "`python3 -I scripts/law.py sync`: do not edit. What Kledg uses is in [MATRIX.md](MATRIX.md).", "",
-           "| | Articles | In Catala | Share |", "|---|---:|---:|---:|",
-           f"| Codes | {total_n} | {total_d} | {pct(total_d, total_n)} |",
-           f"| ANC regulations | {anc_n} | {anc_d} | {pct(anc_d, anc_n)} |",
-           f"| **All** | **{total_n + anc_n}** | **{total_d + anc_d}** | **{pct(total_d + anc_d, total_n + anc_n)}** |",
-           "", "## Codes", "", "| Code | Articles | In Catala | Share |", "|---|---:|---:|---:|"]
-    cov += code_rows
-    cov += ["", "## ANC regulations", "", "| Regulation | Articles | In Catala | Share |", "|---|---:|---:|---:|"]
-    cov += anc_rows
-    cov += ["", "## Articles in Catala", ""]
-    for (code, num), f in sorted(impl.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
-        cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): module {rules.get(f, '?')}")
-    out[os.path.join(ROOT, "COVERAGE.md")] = "\n".join(cov) + "\n"
     return out
 
 
 def generated_files():
-    """Files sync owns: every .md under codes/, and COVERAGE.md."""
-    found = [os.path.join(ROOT, "COVERAGE.md")]
+    """Files sync owns: every .md under codes/."""
+    found = []
     for d, _, fs in os.walk(CODES):
         found += [os.path.join(d, f) for f in fs if f.endswith(".md")]
     return set(found)
@@ -592,8 +557,7 @@ def modules():
 
 def check_structure(errors):
     """Every article in Catala starts with "> Module <Code>_<number>",
-    module names are unique, "> Usage de" names a module, no inclusion,
-    modules/ holds exactly their links."""
+    module names are unique, "> Usage de" names a module, no inclusion."""
     mods = modules()
     names = {}
     for f, name in mods.items():
@@ -617,10 +581,6 @@ def check_structure(errors):
         for used in re.findall(r"^> Usage de (\S+)", text, re.M):
             if used not in names:
                 errors.append(f"{rel(f)}: uses {used}, which is no article module")
-    want = module_links()
-    have = {f: os.readlink(os.path.join(MODULES, f)) for f in (os.listdir(MODULES) if os.path.isdir(MODULES) else []) if os.path.islink(os.path.join(MODULES, f))}
-    if have != want or len(have) != len(os.listdir(MODULES) if os.path.isdir(MODULES) else []):
-        errors.append("modules/: does not link every article in Catala (run law.py sync)")
     return mods, None
 
 
@@ -736,10 +696,11 @@ def main():
     w.add_argument("num", nargs="+")
     c = sub.add_parser("check")
     c.add_argument("--structure-only", action="store_true")
+    sub.add_parser("links")
     y = sub.add_parser("sync")
     y.add_argument("--code", nargs="*")
     args = a.parse_args()
-    {"implement": cmd_implement, "where": cmd_where, "check": cmd_check, "sync": cmd_sync}[args.cmd](args)
+    {"implement": cmd_implement, "where": cmd_where, "check": cmd_check, "sync": cmd_sync, "links": lambda _: write_links()}[args.cmd](args)
 
 
 if __name__ == "__main__":
