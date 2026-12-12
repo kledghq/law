@@ -1,0 +1,123 @@
+> Module Pcg_322_1
+
+## PCG (règlement ANC n° 2014-03), article 322-1
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre III : LE PASSIF ; Chapitre II : Passifs ; Section 2 : Comptabilisation des passifs ; Sous-section 1 : Critères de première comptabilisation_
+
+**Comptabilisation d'un passif.** PCG, article 322-1, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application dit si un passif est comptabilisé : une obligation à l'égard
+d'un tiers, dont il est probable ou certain qu'elle provoquera une sortie de
+ressources sans contrepartie au moins équivalente, sauf les deux exceptions
+que l'article réserve (article 322-4 : montant qui ne peut être évalué avec
+une fiabilité suffisante ; article 322-13 : pensions et retraites de l'article
+324-1). Chaque condition est une appréciation de l'entité, donnée en entrée ;
+le montant (meilleure estimation, article 323-2) n'est pas écrit ici.
+
+```catala-metadata
+déclaration champ d'application ComptabilisationDuPassif:
+  entrée obligation_envers_un_tiers contenu booléen
+  entrée sortie_de_ressources_probable_ou_certaine contenu booléen
+  # Contrepartie au moins équivalente attendue du tiers.
+  entrée contrepartie_équivalente_attendue contenu booléen
+  # Article 322-4 : cas exceptionnel où le montant de l'obligation ne peut
+  # être évalué avec une fiabilité suffisante.
+  entrée montant_non_évaluable contenu booléen
+  # Article 322-13 : pensions, retraites et versements assimilés que
+  # l'entité ne provisionne pas (article 324-1).
+  entrée retraite_non_provisionnée contenu booléen
+  résultat passif_comptabilisé contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 35
+
+À l'exception des cas prévus aux articles 322-4 et 322-13, un passif est
+comptabilisé lorsque l'entité a une obligation à l'égard d'un tiers, et qu'il
+est probable ou certain que cette obligation provoquera une sortie de
+ressources au bénéfice de ce tiers sans contrepartie au moins équivalente
+attendue de celui-ci.
+
+```catala
+champ d'application ComptabilisationDuPassif:
+  définition passif_comptabilisé égal à
+    obligation_envers_un_tiers
+    et sortie_de_ressources_probable_ou_certaine
+    et non contrepartie_équivalente_attendue
+    # « À l'exception des cas prévus aux articles 322-4 et 322-13 ».
+    et non montant_non_évaluable
+    et non retraite_non_provisionnée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestProvision:
+  résultat r contenu ComptabilisationDuPassif
+
+champ d'application TestProvision:
+  définition r égal à résultat de ComptabilisationDuPassif avec {
+    -- obligation_envers_un_tiers: vrai
+    -- sortie_de_ressources_probable_ou_certaine: vrai
+    -- contrepartie_équivalente_attendue: faux
+    -- montant_non_évaluable: faux
+    -- retraite_non_provisionnée: faux
+  }
+  assertion r.passif_comptabilisé
+
+#[test]
+déclaration champ d'application TestSortieImprobable:
+  résultat r contenu ComptabilisationDuPassif
+
+champ d'application TestSortieImprobable:
+  définition r égal à résultat de ComptabilisationDuPassif avec {
+    -- obligation_envers_un_tiers: vrai
+    -- sortie_de_ressources_probable_ou_certaine: faux
+    -- contrepartie_équivalente_attendue: faux
+    -- montant_non_évaluable: faux
+    -- retraite_non_provisionnée: faux
+  }
+  assertion non r.passif_comptabilisé
+
+#[test]
+déclaration champ d'application TestContrepartie:
+  résultat r contenu ComptabilisationDuPassif
+
+champ d'application TestContrepartie:
+  définition r égal à résultat de ComptabilisationDuPassif avec {
+    -- obligation_envers_un_tiers: vrai
+    -- sortie_de_ressources_probable_ou_certaine: vrai
+    -- contrepartie_équivalente_attendue: vrai
+    -- montant_non_évaluable: faux
+    -- retraite_non_provisionnée: faux
+  }
+  assertion non r.passif_comptabilisé
+
+#[test]
+déclaration champ d'application TestMontantNonÉvaluable:
+  résultat r contenu ComptabilisationDuPassif
+
+champ d'application TestMontantNonÉvaluable:
+  définition r égal à résultat de ComptabilisationDuPassif avec {
+    -- obligation_envers_un_tiers: vrai
+    -- sortie_de_ressources_probable_ou_certaine: vrai
+    -- contrepartie_équivalente_attendue: faux
+    -- montant_non_évaluable: vrai
+    -- retraite_non_provisionnée: faux
+  }
+  assertion non r.passif_comptabilisé
+
+#[test]
+déclaration champ d'application TestRetraite:
+  résultat r contenu ComptabilisationDuPassif
+
+champ d'application TestRetraite:
+  définition r égal à résultat de ComptabilisationDuPassif avec {
+    -- obligation_envers_un_tiers: vrai
+    -- sortie_de_ressources_probable_ou_certaine: vrai
+    -- contrepartie_équivalente_attendue: faux
+    -- montant_non_évaluable: faux
+    -- retraite_non_provisionnée: vrai
+  }
+  assertion non r.passif_comptabilisé
+```

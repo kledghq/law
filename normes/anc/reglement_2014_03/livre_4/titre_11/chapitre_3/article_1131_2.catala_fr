@@ -1,0 +1,117 @@
+> Module Pcg_1131_2
+
+## PCG (règlement ANC n° 2014-03), article 1131-2
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre III : Règles d’établissement d’un plan de comptes_
+
+**Numéros de compte : le zéro terminal.** PCG, article 1131-2, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application dit si un numéro de compte se termine par un
+zéro qui a la signification de l'article : dans les comptes à trois chiffres
+et plus, le zéro terminal désigne un compte de regroupement ou un compte
+global, qui porte les opérations du compte de niveau immédiatement supérieur
+(410 pour 41). Savoir s'il regroupe (des comptes de même niveau terminés par 1
+à 8 existent) ou s'il est global (aucune analyse) dépend du plan de comptes de
+l'entité : c'est une entrée.
+
+```catala-metadata
+déclaration énumération Zéro:
+  -- Regroupement
+  -- Global
+  -- SansObjet
+
+déclaration champ d'application ZéroTerminal:
+  entrée nombre_de_chiffres contenu entier
+  # Dernier chiffre du numéro de compte.
+  entrée terminaison contenu entier
+  # Des comptes de même niveau terminés par 1 à 8 existent dans le plan de
+  # comptes de l'entité.
+  entrée comptes_de_même_niveau contenu booléen
+  résultat signification contenu Zéro
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 149
+
+Dans les comptes à trois chiffres et plus, le zéro terminal ou la série
+terminale de zéros a une signification de regroupement de comptes ou de compte
+global.
+
+Le compte de terminaison zéro est utilisé comme compte de regroupement lorsque
+les opérations ont fait, pour des besoins d'analyse, l'objet d'un classement
+préalable dans des comptes de même niveau se terminant par les chiffres de 1 à
+8.
+
+Le compte de terminaison zéro est utilisé comme compte global lorsqu’aucune
+analyse ne s'impose pour les opérations à classer dans le compte de niveau
+immédiatement supérieur. Les entités peuvent inscrire directement la totalité
+des opérations concernées dans le compte de niveau supérieur ou, dans un souci
+d'homogénéité du plan de comptes, ouvrir un compte de même intitulé en lui
+adjoignant un ou plusieurs zéro à sa droite.
+
+Toutefois cette utilisation du zéro ne peut pas avoir pour effet de faire
+obstacle à la présentation normalisée des documents de synthèse.
+
+```catala
+champ d'application ZéroTerminal:
+  définition signification égal à
+    # Premier alinéa.
+    si nombre_de_chiffres < 3 ou terminaison != 0 alors SansObjet
+    # Deuxième alinéa.
+    sinon si comptes_de_même_niveau alors Regroupement
+    # Troisième alinéa.
+    sinon Global
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRegroupement:
+  résultat r contenu ZéroTerminal
+
+champ d'application TestRegroupement:
+  définition r égal à résultat de ZéroTerminal avec {
+    -- nombre_de_chiffres: 3
+    -- terminaison: 0
+    -- comptes_de_même_niveau: vrai
+  }
+  assertion r.signification sous forme Regroupement
+
+#[test]
+déclaration champ d'application TestGlobal:
+  résultat r contenu ZéroTerminal
+
+champ d'application TestGlobal:
+  # 401000 : compte global du compte 401.
+  définition r égal à résultat de ZéroTerminal avec {
+    -- nombre_de_chiffres: 6
+    -- terminaison: 0
+    -- comptes_de_même_niveau: faux
+  }
+  assertion r.signification sous forme Global
+
+#[test]
+déclaration champ d'application TestDeuxChiffres:
+  résultat r contenu ZéroTerminal
+
+champ d'application TestDeuxChiffres:
+  # Le compte 10 est un compte à deux chiffres du cadre comptable.
+  définition r égal à résultat de ZéroTerminal avec {
+    -- nombre_de_chiffres: 2
+    -- terminaison: 0
+    -- comptes_de_même_niveau: faux
+  }
+  assertion r.signification sous forme SansObjet
+
+#[test]
+déclaration champ d'application TestAutreTerminaison:
+  résultat r contenu ZéroTerminal
+
+champ d'application TestAutreTerminaison:
+  définition r égal à résultat de ZéroTerminal avec {
+    -- nombre_de_chiffres: 3
+    -- terminaison: 1
+    -- comptes_de_même_niveau: vrai
+  }
+  assertion r.signification sous forme SansObjet
+```

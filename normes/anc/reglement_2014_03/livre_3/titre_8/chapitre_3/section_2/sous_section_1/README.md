@@ -12,5 +12,5 @@
 - [Article 832-6](article_832_6.md)
 - [Article 832-7](article_832_7.md)
 - [Article 832-8](article_832_8.md)
-- [Article 832-9](article_832_9.md)
+- [Article 832-9](article_832_9.catala_fr): in Catala, module Pcg_832_9
 - [Article 832-10](article_832_10.md)

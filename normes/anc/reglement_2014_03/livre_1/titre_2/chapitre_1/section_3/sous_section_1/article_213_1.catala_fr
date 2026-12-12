@@ -1,0 +1,122 @@
+> Module Pcg_213_1
+
+## PCG (règlement ANC n° 2014-03), article 213-1
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 3 : Evaluation des actifs à la date d’entrée dans le patrimoine ; Sous-section 1 : Dispositions générales_
+
+**Valeur d'entrée d'un actif.** PCG, article 213-1, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application donne la base d'évaluation d'une immobilisation corporelle ou
+incorporelle ou d'un stock à sa date d'entrée, selon la façon dont l'actif est
+entré : coût d'acquisition, coût de production ou valeur vénale. Le montant
+lui-même se calcule ailleurs (articles 213-8 et suivants pour le coût
+d'acquisition ; la valeur vénale est une estimation). L'article ne s'applique
+pas aux immobilisations corporelles constamment renouvelées de l'article
+212-7.
+
+```catala-metadata
+déclaration énumération ModeEntrée:
+  -- AcquisTitreOnéreux
+  -- ProduitParLEntité
+  -- AcquisTitreGratuit
+  -- AcquisParVoieDÉchange
+
+déclaration énumération Base:
+  -- CoûtAcquisition
+  -- CoûtProduction
+  -- ValeurVénale
+
+déclaration champ d'application ValeurEntrée:
+  entrée mode contenu ModeEntrée
+  # Immobilisation corporelle constamment renouvelée (article 212-7).
+  entrée constamment_renouvelée contenu booléen
+  résultat applicable contenu booléen
+  résultat base contenu Base
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 16
+
+Les immobilisations corporelles ou incorporelles et les stocks, répondant aux
+conditions de définition et de comptabilisation définies aux articles 211-1 et
+suivants et 212-1 et suivants, doivent être évalués initialement à leur coût.
+
+A leur date d'entrée dans le patrimoine de l'entité, la valeur des actifs est
+déterminée dans les conditions suivantes :
+
+• les actifs acquis à titre onéreux sont comptabilisés à leur coût
+d'acquisition ;
+
+• les actifs produits par l'entité sont comptabilisés à leur coût de
+production ;
+
+• les actifs acquis à titre gratuit sont comptabilisés à leur valeur vénale ;
+
+• les actifs acquis par voie d’échange sont comptabilisés à leur valeur
+vénale.
+
+Les dispositions du présent article ne s’appliquent pas aux immobilisations
+corporelles constamment renouvelées visées à l’article 212-7.
+
+```catala
+champ d'application ValeurEntrée:
+  # Dernier alinéa.
+  définition applicable égal à non constamment_renouvelée
+
+  # Deuxième alinéa, quatre tirets.
+  définition base égal à
+    selon mode sous forme
+    -- AcquisTitreOnéreux: CoûtAcquisition
+    -- ProduitParLEntité: CoûtProduction
+    -- AcquisTitreGratuit: ValeurVénale
+    -- AcquisParVoieDÉchange: ValeurVénale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAchat:
+  résultat r contenu ValeurEntrée
+
+champ d'application TestAchat:
+  définition r égal à résultat de ValeurEntrée avec {
+    -- mode: AcquisTitreOnéreux
+    -- constamment_renouvelée: faux
+  }
+  assertion r.applicable
+  assertion r.base sous forme CoûtAcquisition
+
+#[test]
+déclaration champ d'application TestProduction:
+  résultat r contenu ValeurEntrée
+
+champ d'application TestProduction:
+  définition r égal à résultat de ValeurEntrée avec {
+    -- mode: ProduitParLEntité
+    -- constamment_renouvelée: faux
+  }
+  assertion r.base sous forme CoûtProduction
+
+#[test]
+déclaration champ d'application TestGratuit:
+  résultat r contenu ValeurEntrée
+
+champ d'application TestGratuit:
+  définition r égal à résultat de ValeurEntrée avec {
+    -- mode: AcquisTitreGratuit
+    -- constamment_renouvelée: faux
+  }
+  assertion r.base sous forme ValeurVénale
+
+#[test]
+déclaration champ d'application TestÉchangeRenouvelée:
+  résultat r contenu ValeurEntrée
+
+champ d'application TestÉchangeRenouvelée:
+  définition r égal à résultat de ValeurEntrée avec {
+    -- mode: AcquisParVoieDÉchange
+    -- constamment_renouvelée: vrai
+  }
+  assertion non r.applicable
+  assertion r.base sous forme ValeurVénale
+```

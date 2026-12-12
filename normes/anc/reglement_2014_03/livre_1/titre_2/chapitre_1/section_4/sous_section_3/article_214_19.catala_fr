@@ -1,0 +1,106 @@
+> Module Pcg_214_19
+
+## PCG (règlement ANC n° 2014-03), article 214-19
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 4 : Evaluation des actifs postérieurement à leur date d’entrée ; Sous-section 3 : Modalités d’évaluation des amortissements des immobilisations corporelles et incorporelles_
+
+**Reprise des dépréciations.** PCG, article 214-19, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application donne le mouvement qui porte une dépréciation comptabilisée au
+montant nécessaire à la clôture : une dotation quand il en faut plus, une
+reprise quand les raisons de la dépréciation ont cessé en tout ou partie, sauf
+pour le fonds commercial, dont les dépréciations ne sont jamais reprises. Le
+montant nécessaire vient de l'article 214-17 (valeur actuelle estimée par
+l'entité).
+
+```catala-metadata
+déclaration champ d'application MouvementDeDépréciation:
+  entrée dépréciation_comptabilisée contenu argent
+  entrée dépréciation_nécessaire contenu argent
+  entrée fonds_commercial contenu booléen
+  résultat dotation contenu argent
+  résultat reprise contenu argent
+  # Une reprise serait due mais le fonds commercial n'en admet pas.
+  résultat reprise_refusée contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 26
+
+Les dépréciations sont rapportées au résultat quand les raisons qui les ont
+motivées ont cessé d’exister.
+
+Par exception, les dépréciations comptabilisées sur le fonds commercial ne
+sont jamais reprises.
+
+```catala
+champ d'application MouvementDeDépréciation:
+  définition dotation égal à
+    si dépréciation_nécessaire > dépréciation_comptabilisée
+    alors dépréciation_nécessaire - dépréciation_comptabilisée
+    sinon 0 €
+
+  # Second alinéa.
+  définition reprise_refusée égal à
+    fonds_commercial et dépréciation_nécessaire < dépréciation_comptabilisée
+
+  # Premier alinéa.
+  définition reprise égal à
+    si dépréciation_nécessaire < dépréciation_comptabilisée et non fonds_commercial
+    alors dépréciation_comptabilisée - dépréciation_nécessaire
+    sinon 0 €
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**Reprise de dépréciation– Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
+
+Les dépréciations sur le fonds commercial incluent également les dépréciations
+sur la partie du mali technique affectée au fonds commercial.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestReprise:
+  résultat r contenu MouvementDeDépréciation
+
+champ d'application TestReprise:
+  définition r égal à résultat de MouvementDeDépréciation avec {
+    -- dépréciation_comptabilisée: 15 000 €
+    -- dépréciation_nécessaire: 4 000 €
+    -- fonds_commercial: faux
+  }
+  assertion r.dotation = 0 €
+  assertion r.reprise = 11 000 €
+  assertion non r.reprise_refusée
+
+#[test]
+déclaration champ d'application TestDotation:
+  résultat r contenu MouvementDeDépréciation
+
+champ d'application TestDotation:
+  définition r égal à résultat de MouvementDeDépréciation avec {
+    -- dépréciation_comptabilisée: 15 000 €
+    -- dépréciation_nécessaire: 40 000 000 €
+    -- fonds_commercial: vrai
+  }
+  assertion r.dotation = 39 985 000 €
+  assertion r.reprise = 0 €
+  assertion non r.reprise_refusée
+
+#[test]
+déclaration champ d'application TestFondsCommercial:
+  résultat r contenu MouvementDeDépréciation
+
+champ d'application TestFondsCommercial:
+  définition r égal à résultat de MouvementDeDépréciation avec {
+    -- dépréciation_comptabilisée: 15 000 €
+    -- dépréciation_nécessaire: 0 €
+    -- fonds_commercial: vrai
+  }
+  assertion r.dotation = 0 €
+  assertion r.reprise = 0 €
+  assertion r.reprise_refusée
+```

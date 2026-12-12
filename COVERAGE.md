@@ -8,8 +8,8 @@ comptables, its articles; then those written in Catala. Written by
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
 | Codes | 173166 | 261 | 0.15 % |
-| ANC regulations | 3223 | 6 | 0.19 % |
-| **All** | **176389** | **267** | **0.15 %** |
+| ANC regulations | 3223 | 29 | 0.90 % |
+| **All** | **176389** | **290** | **0.16 %** |
 
 ## Codes
 
@@ -121,7 +121,7 @@ comptables, its articles; then those written in Catala. Written by
 |---|---:|---:|---:|
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 % |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 % |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 6 | 1.06 % |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 29 | 5.13 % |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 % |
 | [Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2015_04/README.md) | 30 | 0 | 0 % |
 | [Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2015_11/README.md) | 317 | 0 | 0 % |

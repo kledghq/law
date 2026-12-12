@@ -1,0 +1,119 @@
+> Module Pcg_1031_4
+
+## PCG (règlement ANC n° 2014-03), article 1031-4
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre X : Organisation de la comptabilité ; Chapitre III : Enregistrement ; Section 1 : Principes généraux_
+
+**Procédure de clôture des périodes.** PCG, article 1031-4, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Deux champs d'application. Le premier donne le dernier jour pour
+clôturer une période : au plus tard avant l'expiration de la période suivante,
+soit son dernier jour. Le second donne, pour une comptabilité informatisée, la
+date d'enregistrement d'une opération : sa propre date, ou, quand elle tombe
+dans une période déjà figée par la clôture, le premier jour de la période non
+encore clôturée, avec mention de la date de survenance. La durée des périodes
+(le mois, par l'article 1031-2 et l'article 1021-2) est celle de l'entité :
+les bornes sont des entrées.
+
+```catala-metadata
+déclaration champ d'application DélaiDeClôture:
+  # Dernier jour de la période qui suit la période à clôturer.
+  entrée fin_de_la_période_suivante contenu date
+  entrée date_de_clôture_effective contenu date
+  résultat dernier_jour_pour_clôturer contenu date
+  résultat dans_le_délai contenu booléen
+
+déclaration champ d'application DateDEnregistrement:
+  entrée date_de_l_opération contenu date
+  # Premier jour de la période non encore clôturée.
+  entrée premier_jour_non_clôturé contenu date
+  résultat date_d_enregistrement contenu date
+  # La date de survenance doit être mentionnée expressément.
+  résultat mention_de_la_date_de_survenance contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 129
+
+Une procédure de clôture destinée à figer la chronologie et à garantir
+l'intangibilité des enregistrements est mise en œuvre au plus tard avant
+l'expiration de la période suivante.
+
+La procédure de clôture est appliquée au total des mouvements enregistrés
+conformément à l'article 1031-2.
+
+Pour les comptabilités informatisées lorsque la date de l'opération correspond
+à une période déjà figée par la clôture, l'opération concernée est enregistrée
+à la date du premier jour de la période non encore clôturée, avec mention
+expresse de sa date de survenance.
+
+```catala
+champ d'application DélaiDeClôture:
+  # Premier alinéa.
+  définition dernier_jour_pour_clôturer égal à fin_de_la_période_suivante
+
+  définition dans_le_délai égal à
+    date_de_clôture_effective <= dernier_jour_pour_clôturer
+
+champ d'application DateDEnregistrement:
+  # Troisième alinéa.
+  définition mention_de_la_date_de_survenance égal à
+    date_de_l_opération < premier_jour_non_clôturé
+
+  définition date_d_enregistrement égal à
+    si mention_de_la_date_de_survenance
+    alors premier_jour_non_clôturé
+    sinon date_de_l_opération
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestClôtureDansLeDélai:
+  résultat r contenu DélaiDeClôture
+
+champ d'application TestClôtureDansLeDélai:
+  # Janvier 2024 se clôture au plus tard le 29 février 2024.
+  définition r égal à résultat de DélaiDeClôture avec {
+    -- fin_de_la_période_suivante: |2024-02-29|
+    -- date_de_clôture_effective: |2024-02-29|
+  }
+  assertion r.dernier_jour_pour_clôturer = |2024-02-29|
+  assertion r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestClôtureTardive:
+  résultat r contenu DélaiDeClôture
+
+champ d'application TestClôtureTardive:
+  # Août 2025 clôturé le 1er octobre : hors délai.
+  définition r égal à résultat de DélaiDeClôture avec {
+    -- fin_de_la_période_suivante: |2025-09-30|
+    -- date_de_clôture_effective: |2025-10-01|
+  }
+  assertion non r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestPériodeFigée:
+  résultat r contenu DateDEnregistrement
+
+champ d'application TestPériodeFigée:
+  définition r égal à résultat de DateDEnregistrement avec {
+    -- date_de_l_opération: |2025-08-31|
+    -- premier_jour_non_clôturé: |2025-09-01|
+  }
+  assertion r.date_d_enregistrement = |2025-09-01|
+  assertion r.mention_de_la_date_de_survenance
+
+#[test]
+déclaration champ d'application TestPériodeOuverte:
+  résultat r contenu DateDEnregistrement
+
+champ d'application TestPériodeOuverte:
+  définition r égal à résultat de DateDEnregistrement avec {
+    -- date_de_l_opération: |2025-09-01|
+    -- premier_jour_non_clôturé: |2025-09-01|
+  }
+  assertion r.date_d_enregistrement = |2025-09-01|
+  assertion non r.mention_de_la_date_de_survenance
+```

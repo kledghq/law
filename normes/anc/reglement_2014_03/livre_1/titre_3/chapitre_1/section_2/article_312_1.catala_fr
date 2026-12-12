@@ -1,0 +1,203 @@
+> Module Pcg_312_1
+
+## PCG (règlement ANC n° 2014-03), article 312-1
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre III : LE PASSIF ; Chapitre I : Capitaux propres ; Section 2 : Subventions d’investissement inscrites dans les capitaux propres_
+
+**Reprise d'une subvention d'investissement au résultat.** PCG, article 312-1,
+dans la consolidation de l'ANC au 1er janvier 2026, la seule version que ce
+dépôt tient. Le champ d'application donne la modalité de reprise d'une
+subvention inscrite en capitaux propres et le montant qui doit avoir été
+repris à la clôture d'un exercice : au rythme de l'amortissement de
+l'immobilisation financée (en proportion des amortissements cumulés sur la
+base amortissable) ; pour une immobilisation non amortissable, sur le nombre
+d'années d'inaliénabilité du contrat ou, sans clause, par dixièmes. La quote-
+part d'un exercice est la différence entre deux montants cumulés. Les
+dérogations du dernier alinéa (circonstances particulières) relèvent du
+jugement de l'entité et ne sont pas écrites.
+
+```catala-metadata
+déclaration énumération Modalité:
+  -- RythmeDeLAmortissement
+  -- DuréeDInaliénabilité
+  -- ParDixièmes
+
+déclaration champ d'application RepriseDeSubvention:
+  entrée montant contenu argent
+  entrée immobilisation_amortissable contenu booléen
+  # Immobilisation amortissable : sa base amortissable et les
+  # amortissements cumulés à la clôture de l'exercice.
+  entrée base_amortissable contenu argent
+  entrée amortissements_cumulés contenu argent
+  # Immobilisation non amortissable : nombre d'années pendant lequel elle
+  # est inaliénable aux termes du contrat, s'il y a une clause.
+  entrée durée_d_inaliénabilité contenu optionnel de entier
+  # Immobilisation non amortissable : nombre d'exercices depuis l'octroi,
+  # celui de l'octroi et celui de la clôture compris.
+  entrée exercices_écoulés contenu entier
+  résultat modalité contenu Modalité
+  résultat reprise_cumulée contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 32
+
+Le montant des subventions d’investissement, lorsqu’il est inscrit dans les
+capitaux propres, est repris au compte de résultat selon les modalités qui
+suivent :
+
+1. La reprise de la subvention d’investissement qui finance une immobilisation
+amortissable s’effectue sur la même durée et au même rythme que
+l’amortissement de la valeur de l’immobilisation acquise ou créée au moyen de
+la subvention.
+
+2. La reprise de la subvention d’investissement qui finance une immobilisation
+non amortissable est étalée sur le nombre d’années pendant lequel
+l’immobilisation est inaliénable aux termes du contrat. À défaut de clause
+d’inaliénabilité, le montant de la reprise de chaque exercice est égal au
+dixième du montant de la subvention.
+
+Toutefois, des dérogations aux modalités de détermination de la durée et du
+rythme de reprise de la subvention mentionnée aux 1 et 2 peuvent être admises
+si des circonstances particulières le justifient, par exemple le régime
+juridique de l’entité, l’objet de son activité, les conditions posées ou les
+engagements demandés par l’autorité ou l’organisme ayant alloué la subvention.
+
+```catala
+champ d'application RepriseDeSubvention:
+  définition modalité égal à
+    si immobilisation_amortissable alors RythmeDeLAmortissement
+    sinon si durée_d_inaliénabilité sous forme Absent alors ParDixièmes
+    sinon DuréeDInaliénabilité
+
+  définition reprise_cumulée égal à
+    si immobilisation_amortissable alors
+      # 1. « sur la même durée et au même rythme que l'amortissement ».
+      (si base_amortissable <= 0 € ou amortissements_cumulés <= 0 € alors 0 €
+       sinon si amortissements_cumulés >= base_amortissable alors montant
+       sinon montant * (amortissements_cumulés / base_amortissable))
+    sinon
+      # 2. Durée d'inaliénabilité ; à défaut de clause, un dixième par
+      # exercice.
+      (soit durée égal à
+         (selon durée_d_inaliénabilité sous forme
+          -- Présent contenu n: n
+          -- Absent: 10)
+       dans
+       si exercices_écoulés <= 0 alors 0 €
+       sinon si exercices_écoulés >= durée alors montant
+       sinon montant * (décimal de exercices_écoulés / décimal de durée))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRythmeAmortissement:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestRythmeAmortissement:
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 10 000 €
+    -- immobilisation_amortissable: vrai
+    -- base_amortissable: 40 000 €
+    -- amortissements_cumulés: 12 000 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 2
+  }
+  assertion r.modalité sous forme RythmeDeLAmortissement
+  assertion r.reprise_cumulée = 3 000 €
+
+#[test]
+déclaration champ d'application TestArrondi:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestArrondi:
+  # Deux tiers de 1 000 € : arrondi au centime le plus proche.
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 1 000 €
+    -- immobilisation_amortissable: vrai
+    -- base_amortissable: 3 000 €
+    -- amortissements_cumulés: 2 000 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 1
+  }
+  assertion r.reprise_cumulée = 666,67 €
+
+#[test]
+déclaration champ d'application TestAmortissementAchevé:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestAmortissementAchevé:
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 30 000 000 €
+    -- immobilisation_amortissable: vrai
+    -- base_amortissable: 90 000 000 €
+    -- amortissements_cumulés: 90 000 000 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 5
+  }
+  assertion r.reprise_cumulée = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestGrandMontant:
+  # Montants au-delà de 2^31 centimes.
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 30 000 000 €
+    -- immobilisation_amortissable: vrai
+    -- base_amortissable: 90 000 000 €
+    -- amortissements_cumulés: 22 500 000 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 1
+  }
+  assertion r.reprise_cumulée = 7 500 000 €
+
+#[test]
+déclaration champ d'application TestInaliénabilité:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestInaliénabilité:
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 20 000 €
+    -- immobilisation_amortissable: faux
+    -- base_amortissable: 0 €
+    -- amortissements_cumulés: 0 €
+    -- durée_d_inaliénabilité: Présent contenu 8
+    -- exercices_écoulés: 3
+  }
+  assertion r.modalité sous forme DuréeDInaliénabilité
+  assertion r.reprise_cumulée = 7 500 €
+
+#[test]
+déclaration champ d'application TestDixièmes:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestDixièmes:
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 20 000 €
+    -- immobilisation_amortissable: faux
+    -- base_amortissable: 0 €
+    -- amortissements_cumulés: 0 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 1
+  }
+  assertion r.modalité sous forme ParDixièmes
+  assertion r.reprise_cumulée = 2 000 €
+
+#[test]
+déclaration champ d'application TestDixièmesAchevés:
+  résultat r contenu RepriseDeSubvention
+
+champ d'application TestDixièmesAchevés:
+  définition r égal à résultat de RepriseDeSubvention avec {
+    -- montant: 20 000 €
+    -- immobilisation_amortissable: faux
+    -- base_amortissable: 0 €
+    -- amortissements_cumulés: 0 €
+    -- durée_d_inaliénabilité: Absent
+    -- exercices_écoulés: 11
+  }
+  assertion r.reprise_cumulée = 20 000 €
+```

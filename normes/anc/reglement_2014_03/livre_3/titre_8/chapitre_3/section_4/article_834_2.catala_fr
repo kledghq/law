@@ -1,0 +1,127 @@
+> Module Pcg_834_2
+
+## PCG (règlement ANC n° 2014-03), article 834-2
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre III : Contenu de l’annexe des comptes annuels ; Section 4 : Informations au titre des transactions non conclues aux conditions normales de marché_
+
+**Transactions avec les parties liées des sociétés anonymes.** PCG, article
+834-2, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient. Le champ d'application dit si l'article s'applique à
+l'entité (société anonyme qui est une petite entreprise au sens de l'article
+L123-16 du code de commerce ou qui relève de son article L123-25) et si une
+transaction avec un principal actionnaire ou un membre des organes
+d'administration, de direction ou de surveillance doit figurer dans la liste :
+quand elle est significative et n'a pas été conclue aux conditions normales de
+marché. Ces deux qualités sont des appréciations de l'entité, données en
+entrée. « Et » entre les deux catégories est lu comme une énumération : l'une
+ou l'autre suffit.
+
+```catala-metadata
+déclaration champ d'application TransactionsPartiesLiées:
+  entrée société_anonyme contenu booléen
+  # Petite entreprise (C. com. L123-16).
+  entrée petite_entreprise contenu booléen
+  # Catégorie de l'article L123-25 du code de commerce (régime réel
+  # simplifié d'imposition).
+  entrée régime_simplifié contenu booléen
+  entrée transaction_significative contenu booléen
+  entrée conditions_normales_de_marché contenu booléen
+  résultat applicable contenu booléen
+  résultat transaction_à_mentionner contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 118
+
+Les sociétés anonymes relevant de la catégorie des petites entreprises prévues
+à l’article L. 123-16 et de la catégorie prévue à l’article L. 123-25 du code
+de commerce mentionnent dans l'annexe la liste des transactions effectuées
+entre, d'une part, la société et ses principaux actionnaires et, d'autre part,
+la société et les membres de ses organes d'administration, de direction ou de
+surveillance, lorsque ces transactions sont significatives et n’ont pas été
+conclues aux conditions normales de marché.
+
+Cette liste comprend les informations suivantes : la désignation du tiers
+concerné, la nature de la relation avec le tiers concerné, le montant des
+transactions réalisées avec le tiers concerné et toute autre information sur
+les transactions nécessaire à l’appréciation de la situation financière de la
+société. Les informations sur les différentes transactions peuvent être
+agrégées en fonction de leur nature, sauf lorsque des informations distinctes
+sont nécessaires pour comprendre les effets des transactions avec des parties
+liées sur la situation financière de la société.
+
+Pour renseigner les informations exigées au présent article, l’entité utilise
+le tableau suivant.
+
+```catala
+champ d'application TransactionsPartiesLiées:
+  # Premier alinéa.
+  définition applicable égal à
+    société_anonyme et (petite_entreprise ou régime_simplifié)
+
+  définition transaction_à_mentionner égal à
+    applicable et transaction_significative
+    et non conditions_normales_de_marché
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPetiteSA:
+  résultat r contenu TransactionsPartiesLiées
+
+champ d'application TestPetiteSA:
+  définition r égal à résultat de TransactionsPartiesLiées avec {
+    -- société_anonyme: vrai
+    -- petite_entreprise: vrai
+    -- régime_simplifié: faux
+    -- transaction_significative: vrai
+    -- conditions_normales_de_marché: faux
+  }
+  assertion r.applicable
+  assertion r.transaction_à_mentionner
+
+#[test]
+déclaration champ d'application TestConditionsNormales:
+  résultat r contenu TransactionsPartiesLiées
+
+champ d'application TestConditionsNormales:
+  définition r égal à résultat de TransactionsPartiesLiées avec {
+    -- société_anonyme: vrai
+    -- petite_entreprise: faux
+    -- régime_simplifié: vrai
+    -- transaction_significative: vrai
+    -- conditions_normales_de_marché: vrai
+  }
+  assertion r.applicable
+  assertion non r.transaction_à_mentionner
+
+#[test]
+déclaration champ d'application TestSARL:
+  résultat r contenu TransactionsPartiesLiées
+
+champ d'application TestSARL:
+  définition r égal à résultat de TransactionsPartiesLiées avec {
+    -- société_anonyme: faux
+    -- petite_entreprise: vrai
+    -- régime_simplifié: vrai
+    -- transaction_significative: vrai
+    -- conditions_normales_de_marché: faux
+  }
+  assertion non r.applicable
+  assertion non r.transaction_à_mentionner
+
+#[test]
+déclaration champ d'application TestGrandeSA:
+  résultat r contenu TransactionsPartiesLiées
+
+champ d'application TestGrandeSA:
+  définition r égal à résultat de TransactionsPartiesLiées avec {
+    -- société_anonyme: vrai
+    -- petite_entreprise: faux
+    -- régime_simplifié: faux
+    -- transaction_significative: vrai
+    -- conditions_normales_de_marché: faux
+  }
+  assertion non r.applicable
+```

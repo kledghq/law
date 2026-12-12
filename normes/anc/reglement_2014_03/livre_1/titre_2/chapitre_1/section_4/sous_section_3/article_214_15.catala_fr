@@ -1,0 +1,140 @@
+> Module Pcg_214_15
+
+## PCG (règlement ANC n° 2014-03), article 214-15
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 4 : Evaluation des actifs postérieurement à leur date d’entrée ; Sous-section 3 : Modalités d’évaluation des amortissements des immobilisations corporelles et incorporelles_
+
+**Test de dépréciation.** PCG, article 214-15, dans la consolidation de l'ANC
+au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application dit si un test de dépréciation est à faire à la clôture (indice
+de perte de valeur, ou fonds commercial à durée d'utilisation non limitée,
+testé à chaque exercice) et à quel niveau (l'actif, ou le groupe d'actifs
+auquel il appartient quand sa valeur actuelle ne peut être déterminée
+isolément). L'existence d'un indice (article 214-16) et la valeur actuelle
+(article 214-6) sont des appréciations de l'entité ; la comparaison et la
+dépréciation qui en résulte sont à l'article 214-17.
+
+```catala-metadata
+déclaration énumération Niveau:
+  -- Actif
+  -- GroupeDActifs
+
+déclaration champ d'application ObligationDeTest:
+  entrée indice_de_perte_de_valeur contenu booléen
+  # Fonds commercial dont la durée d'utilisation est non limitée.
+  entrée fonds_commercial_durée_non_limitée contenu booléen
+  # La valeur actuelle de l'actif pris isolément peut être déterminée.
+  entrée valeur_actuelle_isolée_déterminable contenu booléen
+  résultat test_requis contenu booléen
+  résultat niveau contenu Niveau
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 25
+
+L'entité doit apprécier à chaque clôture des comptes, s'il existe un indice
+montrant qu'un actif a pu perdre de sa valeur. Lorsqu'il existe un indice de
+perte de valeur, un test de dépréciation est effectué : la valeur nette
+comptable de l'actif est comparée à sa valeur actuelle.
+
+Pour les fonds commerciaux dont la durée d’utilisation est non limitée, ce
+test de dépréciation est réalisé au moins une fois par exercice qu’il existe
+ou non un indice de perte de valeur.
+
+S’il n’est pas possible de déterminer la valeur actuelle de l’actif pris
+isolément, il convient de déterminer la valeur actuelle du groupe d’actifs
+auquel il appartient.
+
+```catala
+champ d'application ObligationDeTest:
+  # Premier et deuxième alinéas.
+  définition test_requis égal à
+    indice_de_perte_de_valeur ou fonds_commercial_durée_non_limitée
+
+  # Troisième alinéa.
+  définition niveau égal à
+    si valeur_actuelle_isolée_déterminable alors Actif sinon GroupeDActifs
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**Critères de dépréciation des actifs – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
+
+Pour le test de dépréciation, il est généralement procédé comme suit :
+
+• si la valeur vénale est supérieure à la valeur comptable, aucune
+dépréciation n’est comptabilisée ;
+
+• si la valeur vénale est inférieure à la valeur comptable,
+
+o soit la valeur vénale est supérieure à la valeur d’usage et, dans ce cas, la
+valeur vénale est retenue comme base de calcul du montant de la dépréciation,
+
+o soit la valeur d’usage est supérieure à la valeur vénale et, dans ce cas, la
+valeur d’usage est retenue comme base de calcul du montant de la dépréciation
+si elle est inférieure à la valeur comptable.
+
+**Détermination des actifs ou groupes d’actifs – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
+
+Les actifs ou groupes d’actifs au niveau desquels est réalisé le test de
+dépréciation sont déterminés de façon cohérente et permanente à chaque
+évaluation de la valeur actuelle.
+
+Les actifs ou groupes d’actifs au niveau desquels est réalisé le test de
+dépréciation sont déterminés en fonction du mode de gestion et de suivi des
+activités de l’entité (par ligne de produits, secteurs d’activité,
+implantation géographique…). Le fait de générer des avantages économiques
+autonomes est un indicateur permettant d’identifier le niveau (d’actif ou
+groupe d’actifs) auquel un actif doit être testé.
+
+Les actifs d’un groupe d’actifs incluent, le cas échéant, tout ou partie des
+actifs de support qui peuvent leur être affectés de manière raisonnable et
+cohérente.
+
+Le fonds commercial est généralement affecté à un groupe d’actifs ou un
+regroupement de groupes d’actifs pour pouvoir être testé. Pour cette
+affectation, il convient de retenir le niveau pertinent de l’entité auquel le
+fonds commercial est géré et ses performances suivies.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestIndice:
+  résultat r contenu ObligationDeTest
+
+champ d'application TestIndice:
+  définition r égal à résultat de ObligationDeTest avec {
+    -- indice_de_perte_de_valeur: vrai
+    -- fonds_commercial_durée_non_limitée: faux
+    -- valeur_actuelle_isolée_déterminable: vrai
+  }
+  assertion r.test_requis
+  assertion r.niveau sous forme Actif
+
+#[test]
+déclaration champ d'application TestFondsCommercialSansIndice:
+  résultat r contenu ObligationDeTest
+
+champ d'application TestFondsCommercialSansIndice:
+  définition r égal à résultat de ObligationDeTest avec {
+    -- indice_de_perte_de_valeur: faux
+    -- fonds_commercial_durée_non_limitée: vrai
+    -- valeur_actuelle_isolée_déterminable: faux
+  }
+  assertion r.test_requis
+  assertion r.niveau sous forme GroupeDActifs
+
+#[test]
+déclaration champ d'application TestSansIndice:
+  résultat r contenu ObligationDeTest
+
+champ d'application TestSansIndice:
+  définition r égal à résultat de ObligationDeTest avec {
+    -- indice_de_perte_de_valeur: faux
+    -- fonds_commercial_durée_non_limitée: faux
+    -- valeur_actuelle_isolée_déterminable: vrai
+  }
+  assertion non r.test_requis
+```

@@ -1,0 +1,139 @@
+> Module Pcg_1131_4
+
+## PCG (règlement ANC n° 2014-03), article 1131-4
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre III : Règles d’établissement d’un plan de comptes_
+
+**Numéros de compte : la terminaison 9.** PCG, article 1131-4, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application donne la signification d'un numéro de compte
+terminé par 9 : pour un compte de bilan à deux chiffres des classes 2 à 5, les
+dépréciations de la classe (29, 39, 49, 59) ; pour un compte à trois chiffres
+et plus, les opérations de sens contraire à celles du compte de niveau
+immédiatement supérieur (409, fournisseurs débiteurs ; 709, rabais accordés).
+
+```catala-metadata
+déclaration énumération Signification:
+  -- Dépréciations
+  -- SensContraire
+  -- SansObjet
+
+déclaration champ d'application TerminaisonNeuf:
+  # Premier chiffre du numéro de compte.
+  entrée classe contenu entier
+  entrée nombre_de_chiffres contenu entier
+  # Dernier chiffre du numéro de compte.
+  entrée terminaison contenu entier
+  résultat signification contenu Signification
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 150
+
+I - Dans les comptes à deux chiffres, les comptes de bilan se terminant par 9
+identifient les dépréciations des classes 2 à 5 correspondantes.
+
+II - Dans les comptes à trois chiffres et plus, la terminaison 9 permet
+d'identifier les opérations de sens contraire à celles normalement couvertes
+par le compte de niveau immédiatement supérieur et classées dans les
+subdivisions se terminant par 1 à 8.
+
+```catala
+champ d'application TerminaisonNeuf:
+  définition signification égal à
+    si terminaison != 9 alors SansObjet
+    # I.
+    sinon si nombre_de_chiffres = 2 alors
+      (si classe >= 2 et classe <= 5 alors Dépréciations sinon SansObjet)
+    # II.
+    sinon si nombre_de_chiffres >= 3 alors SensContraire
+    sinon SansObjet
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCompte29:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte29:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 2
+    -- nombre_de_chiffres: 2
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme Dépréciations
+
+#[test]
+déclaration champ d'application TestCompte59:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte59:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 5
+    -- nombre_de_chiffres: 2
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme Dépréciations
+
+#[test]
+déclaration champ d'application TestCompte69:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte69:
+  # Le compte 69 n'est pas un compte de bilan.
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 6
+    -- nombre_de_chiffres: 2
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme SansObjet
+
+#[test]
+déclaration champ d'application TestCompte19:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte19:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 1
+    -- nombre_de_chiffres: 2
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme SansObjet
+
+#[test]
+déclaration champ d'application TestCompte409:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte409:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 4
+    -- nombre_de_chiffres: 3
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme SensContraire
+
+#[test]
+déclaration champ d'application TestCompte7097:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte7097:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 7
+    -- nombre_de_chiffres: 4
+    -- terminaison: 7
+  }
+  assertion r.signification sous forme SansObjet
+
+#[test]
+déclaration champ d'application TestCompte1209:
+  résultat r contenu TerminaisonNeuf
+
+champ d'application TestCompte1209:
+  définition r égal à résultat de TerminaisonNeuf avec {
+    -- classe: 1
+    -- nombre_de_chiffres: 4
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme SensContraire
+```

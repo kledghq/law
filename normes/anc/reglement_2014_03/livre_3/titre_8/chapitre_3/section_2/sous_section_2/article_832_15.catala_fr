@@ -1,0 +1,152 @@
+> Module Pcg_832_15
+
+## PCG (règlement ANC n° 2014-03), article 832-15
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre III : Contenu de l’annexe des comptes annuels ; Section 2 : Informations relatives aux postes du bilan et du compte de résultat ; Sous-section 2 : Informations relatives au passif_
+
+**État des échéances des dettes.** PCG, article 832-15, dans la consolidation
+de l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application classe une dette selon la durée restant à courir de la clôture à
+son échéance : à un an au plus, à plus d'un an et cinq ans au plus, à plus de
+cinq ans. Une échéance tombant le jour anniversaire de la clôture reste dans
+la tranche la plus courte ; pour une clôture un 29 février, l'anniversaire est
+le 28 février. L'état additionne ces montants par rubrique (emprunts,
+fournisseurs, autres dettes, produits constatés d'avance), ce que fait
+l'appelant.
+
+```catala-metadata
+déclaration champ d'application ÉchéanceDeDette:
+  entrée date_de_clôture contenu date
+  entrée date_d_échéance contenu date
+  entrée montant_brut contenu argent
+  résultat à_un_an_au_plus contenu argent
+  résultat à_plus_d_un_an_et_cinq_ans_au_plus contenu argent
+  résultat à_plus_de_cinq_ans contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 114
+
+L’annexe inclut un état des échéances des dettes à la clôture de l’exercice.
+Les dettes sont classées selon la durée restant à courir jusqu’à leur échéance
+en distinguant les dettes à un an au plus, à plus d’un an et cinq ans au plus
+et à plus de cinq ans.
+
+Pour l’application du présent article, l’entité utilise le tableau suivant.
+
+État des échéances des dettes à la clôture de l’exercice
+
+Dettes (a)
+
+Montant brut
+
+Échéance à un an au plus
+
+Échéance à plus d’un an et cinq ans au plus
+
+Échéance à plus de cinq ans Emprunts et dettes assimilées
+
+Fournisseurs et comptes rattachés
+
+Autres dettes
+
+Produits constatés d’avance
+
+Total
+
+(a) A développer si nécessaire.
+
+```catala
+champ d'application ÉchéanceDeDette:
+  définition à_un_an_au_plus égal à
+    si date_d_échéance <= Date.ajout_arrondi_inférieur de date_de_clôture, 1 an
+    alors montant_brut sinon 0 €
+
+  définition à_plus_de_cinq_ans égal à
+    si date_d_échéance > Date.ajout_arrondi_inférieur de date_de_clôture, 5 an
+    alors montant_brut sinon 0 €
+
+  définition à_plus_d_un_an_et_cinq_ans_au_plus égal à
+    montant_brut - à_un_an_au_plus - à_plus_de_cinq_ans
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestUnAn:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestUnAn:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2026-12-31|
+    -- montant_brut: 1 200 €
+  }
+  assertion r.à_un_an_au_plus = 1 200 €
+  assertion r.à_plus_d_un_an_et_cinq_ans_au_plus = 0 €
+  assertion r.à_plus_de_cinq_ans = 0 €
+
+#[test]
+déclaration champ d'application TestUnAnEtUnJour:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestUnAnEtUnJour:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2027-01-01|
+    -- montant_brut: 1 200 €
+  }
+  assertion r.à_un_an_au_plus = 0 €
+  assertion r.à_plus_d_un_an_et_cinq_ans_au_plus = 1 200 €
+  assertion r.à_plus_de_cinq_ans = 0 €
+
+#[test]
+déclaration champ d'application TestCinqAns:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestCinqAns:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2030-12-31|
+    -- montant_brut: 30 000 000 €
+  }
+  assertion r.à_plus_d_un_an_et_cinq_ans_au_plus = 30 000 000 €
+  assertion r.à_plus_de_cinq_ans = 0 €
+
+#[test]
+déclaration champ d'application TestCinqAnsEtUnJour:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestCinqAnsEtUnJour:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2031-01-01|
+    -- montant_brut: 30 000 000 €
+  }
+  assertion r.à_plus_d_un_an_et_cinq_ans_au_plus = 0 €
+  assertion r.à_plus_de_cinq_ans = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestClôtureLe29Février:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestClôtureLe29Février:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2024-02-29|
+    -- date_d_échéance: |2029-02-28|
+    -- montant_brut: 700 €
+  }
+  assertion r.à_plus_d_un_an_et_cinq_ans_au_plus = 700 €
+
+#[test]
+déclaration champ d'application TestClôtureLe29FévrierLendemain:
+  résultat r contenu ÉchéanceDeDette
+
+champ d'application TestClôtureLe29FévrierLendemain:
+  définition r égal à résultat de ÉchéanceDeDette avec {
+    -- date_de_clôture: |2024-02-29|
+    -- date_d_échéance: |2029-03-01|
+    -- montant_brut: 700 €
+  }
+  assertion r.à_plus_de_cinq_ans = 700 €
+```

@@ -1,0 +1,110 @@
+> Module Pcg_420_7
+
+## PCG (règlement ANC n° 2014-03), article 420-7
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre IV : Actifs et passifs dont la valeur dépend des fluctuations des monnaies étrangères ; Chapitre II : Règles spécifiques_
+
+**Liquidités en devises à la clôture.** PCG, article 420-7, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application convertit des liquidités ou exigibilités
+immédiates en devises au dernier cours de change au comptant et donne l'écart
+avec le montant comptabilisé : il passe dans le résultat de l'exercice (gain
+ou perte de change), sauf opération de couverture, dont le traitement (livre
+II, titre VI, chapitre II, section 8) n'est pas écrit ici. Le cours est une
+entrée : monnaie nationale pour une unité de devise.
+
+```catala-metadata
+déclaration champ d'application LiquiditésEnDevises:
+  entrée montant_en_devises contenu décimal
+  # Dernier cours de change au comptant : monnaie nationale pour une unité.
+  entrée cours_au_comptant contenu décimal
+  entrée montant_comptabilisé contenu argent
+  # Opération de couverture : l'écart ne suit pas le second alinéa.
+  entrée couverture contenu booléen
+  résultat montant_converti contenu argent
+  résultat gain_de_change contenu argent
+  résultat perte_de_change contenu argent
+  résultat en_résultat contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 39
+
+Les liquidités ou exigibilités immédiates en devises existant à la clôture de
+l’exercice sont converties en monnaie nationale sur la base du dernier cours
+de change au comptant.
+
+Les écarts de conversion constatés sont comptabilisés dans le résultat de
+l’exercice, sauf en cas d’application des dispositions relatives aux
+opérations de couverture mentionnées à la section 8 du chapitre II du titre VI
+du livre II.
+
+```catala
+champ d'application LiquiditésEnDevises:
+  # Premier alinéa ; arrondi au centime le plus proche.
+  définition montant_converti égal à
+    argent de (montant_en_devises * cours_au_comptant)
+
+  # Second alinéa.
+  définition en_résultat égal à non couverture
+
+  définition gain_de_change égal à
+    si en_résultat et montant_converti > montant_comptabilisé
+    alors montant_converti - montant_comptabilisé
+    sinon 0 €
+
+  définition perte_de_change égal à
+    si en_résultat et montant_converti < montant_comptabilisé
+    alors montant_comptabilisé - montant_converti
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestGain:
+  résultat r contenu LiquiditésEnDevises
+
+champ d'application TestGain:
+  définition r égal à résultat de LiquiditésEnDevises avec {
+    -- montant_en_devises: 10000,0
+    -- cours_au_comptant: 0,95
+    -- montant_comptabilisé: 9 200 €
+    -- couverture: faux
+  }
+  assertion r.montant_converti = 9 500 €
+  assertion r.gain_de_change = 300 €
+  assertion r.perte_de_change = 0 €
+  assertion r.en_résultat
+
+#[test]
+déclaration champ d'application TestPerte:
+  résultat r contenu LiquiditésEnDevises
+
+champ d'application TestPerte:
+  # Montants au-delà de 2^31 centimes.
+  définition r égal à résultat de LiquiditésEnDevises avec {
+    -- montant_en_devises: 50000000,0
+    -- cours_au_comptant: 0,90
+    -- montant_comptabilisé: 46 000 000 €
+    -- couverture: faux
+  }
+  assertion r.montant_converti = 45 000 000 €
+  assertion r.gain_de_change = 0 €
+  assertion r.perte_de_change = 1 000 000 €
+
+#[test]
+déclaration champ d'application TestCouverture:
+  résultat r contenu LiquiditésEnDevises
+
+champ d'application TestCouverture:
+  définition r égal à résultat de LiquiditésEnDevises avec {
+    -- montant_en_devises: 10000,0
+    -- cours_au_comptant: 0,95
+    -- montant_comptabilisé: 9 200 €
+    -- couverture: vrai
+  }
+  assertion non r.en_résultat
+  assertion r.gain_de_change = 0 €
+  assertion r.perte_de_change = 0 €
+```

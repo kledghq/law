@@ -4,8 +4,8 @@
 
 ## Articles
 
-- [Article 322-1](article_322_1.md)
-- [Article 322-2](article_322_2.md)
+- [Article 322-1](article_322_1.catala_fr): in Catala, module Pcg_322_1
+- [Article 322-2](article_322_2.catala_fr): in Catala, module Pcg_322_2
 - [Article 322-3](article_322_3.md)
 - [Article 322-4](article_322_4.md)
 - [Article 322-5](article_322_5.md)

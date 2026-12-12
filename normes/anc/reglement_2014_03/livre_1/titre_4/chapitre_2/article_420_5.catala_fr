@@ -1,0 +1,188 @@
+> Module Pcg_420_5
+
+## PCG (règlement ANC n° 2014-03), article 420-5
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre IV : Actifs et passifs dont la valeur dépend des fluctuations des monnaies étrangères ; Chapitre II : Règles spécifiques_
+
+**Créances et dettes en monnaies étrangères à la clôture.** PCG, article
+420-5, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient. Le champ d'application convertit une créance ou une dette
+au dernier cours du change et compare au montant déjà comptabilisé en monnaie
+nationale : la différence est un écart de conversion, inscrit à l'actif quand
+c'est une perte latente (la créance vaut moins, la dette plus), au passif
+quand c'est un gain latent, et la perte latente appelle une provision pour
+risques du même montant. Les ajustements de l'article 420-6 (couverture,
+position globale de change) réduisent cette provision : ils ne sont pas écrits
+ici. Le cours est une entrée : le nombre d'unités de monnaie nationale pour
+une unité de monnaie étrangère.
+
+```catala-metadata
+déclaration énumération Nature:
+  -- Créance
+  -- Dette
+
+déclaration énumération Sens:
+  -- PerteLatente
+  -- GainLatent
+  -- AucunÉcart
+
+déclaration champ d'application ConversionDeClôture:
+  entrée nature contenu Nature
+  entrée montant_en_monnaie_étrangère contenu décimal
+  # Dernier cours du change : monnaie nationale pour une unité.
+  entrée cours_de_clôture contenu décimal
+  # Montant précédemment comptabilisé en monnaie nationale.
+  entrée montant_comptabilisé contenu argent
+  résultat montant_converti contenu argent
+  résultat sens contenu Sens
+  # Différence de conversion à l'actif (perte latente).
+  résultat écart_actif contenu argent
+  # Différence de conversion au passif (gain latent).
+  résultat écart_passif contenu argent
+  # Avant les ajustements de l'article 420-6.
+  résultat provision_pour_risques contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 39
+
+Les créances et les dettes en monnaies étrangères sont converties et
+comptabilisées en monnaie nationale sur la base du dernier cours du change.
+
+Lorsque l’application du taux de conversion à la date de clôture de l’exercice
+a pour effet de modifier les montants en monnaie nationale précédemment
+comptabilisés, les différences de conversion sont inscrites à des comptes
+transitoires, en attente de régularisations ultérieures :
+
+• à l’actif du bilan pour les différences correspondant à une perte latente ;
+
+• au passif du bilan pour les différences correspondant à un gain latent.
+
+Les pertes de change latentes entraînent à due concurrence la constitution
+d’une provision pour risques, sous réserve des dispositions particulières de
+l’article 420-6.
+
+```catala
+champ d'application ConversionDeClôture:
+  # Premier alinéa ; arrondi au centime le plus proche.
+  définition montant_converti égal à
+    argent de (montant_en_monnaie_étrangère * cours_de_clôture)
+
+  # Deuxième alinéa : une créance qui baisse ou une dette qui monte est
+  # une perte latente.
+  définition sens égal à
+    si montant_converti = montant_comptabilisé alors AucunÉcart
+    sinon (selon nature sous forme
+           -- Créance:
+             si montant_converti < montant_comptabilisé
+             alors PerteLatente sinon GainLatent
+           -- Dette:
+             si montant_converti > montant_comptabilisé
+             alors PerteLatente sinon GainLatent)
+
+  définition écart_actif égal à
+    selon sens sous forme
+    -- PerteLatente:
+      si montant_converti > montant_comptabilisé
+      alors montant_converti - montant_comptabilisé
+      sinon montant_comptabilisé - montant_converti
+    -- GainLatent: 0 €
+    -- AucunÉcart: 0 €
+
+  définition écart_passif égal à
+    selon sens sous forme
+    -- GainLatent:
+      si montant_converti > montant_comptabilisé
+      alors montant_converti - montant_comptabilisé
+      sinon montant_comptabilisé - montant_converti
+    -- PerteLatente: 0 €
+    -- AucunÉcart: 0 €
+
+  # Troisième alinéa : « à due concurrence ».
+  définition provision_pour_risques égal à écart_actif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCréanceEnBaisse:
+  résultat r contenu ConversionDeClôture
+
+champ d'application TestCréanceEnBaisse:
+  définition r égal à résultat de ConversionDeClôture avec {
+    -- nature: Créance
+    -- montant_en_monnaie_étrangère: 1000,0
+    -- cours_de_clôture: 0,90
+    -- montant_comptabilisé: 950 €
+  }
+  assertion r.montant_converti = 900 €
+  assertion r.sens sous forme PerteLatente
+  assertion r.écart_actif = 50 €
+  assertion r.écart_passif = 0 €
+  assertion r.provision_pour_risques = 50 €
+
+#[test]
+déclaration champ d'application TestCréanceEnHausse:
+  résultat r contenu ConversionDeClôture
+
+champ d'application TestCréanceEnHausse:
+  définition r égal à résultat de ConversionDeClôture avec {
+    -- nature: Créance
+    -- montant_en_monnaie_étrangère: 1000,0
+    -- cours_de_clôture: 0,98
+    -- montant_comptabilisé: 950 €
+  }
+  assertion r.sens sous forme GainLatent
+  assertion r.écart_actif = 0 €
+  assertion r.écart_passif = 30 €
+  assertion r.provision_pour_risques = 0 €
+
+#[test]
+déclaration champ d'application TestDetteEnHausse:
+  résultat r contenu ConversionDeClôture
+
+champ d'application TestDetteEnHausse:
+  # Montants au-delà de 2^31 centimes.
+  définition r égal à résultat de ConversionDeClôture avec {
+    -- nature: Dette
+    -- montant_en_monnaie_étrangère: 40000000,0
+    -- cours_de_clôture: 0,925
+    -- montant_comptabilisé: 36 000 000 €
+  }
+  assertion r.montant_converti = 37 000 000 €
+  assertion r.sens sous forme PerteLatente
+  assertion r.écart_actif = 1 000 000 €
+  assertion r.provision_pour_risques = 1 000 000 €
+
+#[test]
+déclaration champ d'application TestDetteEnBaisse:
+  résultat r contenu ConversionDeClôture
+
+champ d'application TestDetteEnBaisse:
+  définition r égal à résultat de ConversionDeClôture avec {
+    -- nature: Dette
+    -- montant_en_monnaie_étrangère: 1000,0
+    -- cours_de_clôture: 0,90
+    -- montant_comptabilisé: 950 €
+  }
+  assertion r.sens sous forme GainLatent
+  assertion r.écart_passif = 50 €
+  assertion r.provision_pour_risques = 0 €
+
+#[test]
+déclaration champ d'application TestArrondiSansÉcart:
+  résultat r contenu ConversionDeClôture
+
+champ d'application TestArrondiSansÉcart:
+  # 123,45 x 0,8765 = 108,203925, soit 108,20 €.
+  définition r égal à résultat de ConversionDeClôture avec {
+    -- nature: Créance
+    -- montant_en_monnaie_étrangère: 123,45
+    -- cours_de_clôture: 0,8765
+    -- montant_comptabilisé: 108,20 €
+  }
+  assertion r.montant_converti = 108,20 €
+  assertion r.sens sous forme AucunÉcart
+  assertion r.écart_actif = 0 €
+  assertion r.écart_passif = 0 €
+```

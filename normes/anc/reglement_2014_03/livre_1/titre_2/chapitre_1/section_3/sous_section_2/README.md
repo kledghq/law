@@ -4,7 +4,7 @@
 
 ## Articles
 
-- [Article 213-8](article_213_8.md)
+- [Article 213-8](article_213_8.catala_fr): in Catala, module Pcg_213_8
 - [Article 213-9](article_213_9.md)
 - [Article 213-10](article_213_10.md)
 - [Article 213-11](article_213_11.md)

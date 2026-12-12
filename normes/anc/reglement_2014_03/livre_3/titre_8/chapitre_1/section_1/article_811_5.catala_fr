@@ -1,0 +1,106 @@
+> Module Pcg_811_5
+
+## PCG (règlement ANC n° 2014-03), article 811-5
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre I : Comptes annuels ; Section 1 : Etablissement et présentation des comptes annuels_
+
+**Présentation simplifiée du bilan et du compte de résultat.** PCG, article
+811-5, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient. Le champ d'application dit quels modèles une entité peut
+retenir selon sa catégorie (C. com. L123-16, module Ccom_l123_16, qui applique
+les seuils de l'article D123-200 et la règle des deux exercices) : une petite
+entreprise peut présenter bilan et compte de résultat selon le système abrégé
+; une moyenne entreprise peut présenter un compte de résultat simplifié
+(modèle de l'article 822-2) ; toute entité peut établir des documents plus
+détaillés que son obligation minimale. Une micro-entreprise répond aux
+critères de la petite entreprise.
+
+```catala-metadata
+déclaration champ d'application PrésentationDesComptes:
+  # Répond aux critères de la petite entreprise (C. com. L123-16), micro
+  # comprise.
+  entrée petite_entreprise contenu booléen
+  # Moyenne entreprise (C. com. L123-16).
+  entrée moyenne_entreprise contenu booléen
+  # Bilan et compte de résultat du système abrégé (chapitre II, section 2).
+  résultat système_abrégé_admis contenu booléen
+  # Compte de résultat simplifié de l'article 822-2.
+  résultat compte_de_résultat_simplifié_admis contenu booléen
+  résultat système_de_base_admis contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 92
+
+Le bilan et le compte de résultat sont présentés en conformité avec le système
+de base décrit à la section 1 du chapitre II du présent titre.
+
+Les petites entreprises définies à l’article L. 123-16 du code de commerce
+peuvent adopter une présentation simplifiée de leurs comptes annuels et ainsi
+présenter le bilan et le compte de résultat suivant le système abrégé décrit à
+la section 2 du chapitre II du présent titre.
+
+Les moyennes entreprises définies à l’article L. 123-16 du code de commerce
+peuvent adopter une présentation simplifiée de leur compte de résultat suivant
+le modèle proposé à l’article 822-2.
+
+Sous réserve de respecter l'ordonnancement général des rubriques et postes des
+modèles du présent titre, l'entité a la faculté d'établir des documents plus
+détaillés que ceux correspondant à l'obligation minimale à laquelle elle est
+soumise.
+
+```catala
+champ d'application PrésentationDesComptes:
+  # Deuxième alinéa.
+  définition système_abrégé_admis égal à petite_entreprise
+
+  # Troisième alinéa.
+  définition compte_de_résultat_simplifié_admis égal à
+    moyenne_entreprise et non petite_entreprise
+
+  # Premier et dernier alinéas : le système de base, ou des documents
+  # plus détaillés que l'obligation minimale, restent toujours admis.
+  définition système_de_base_admis égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPetite:
+  résultat r contenu PrésentationDesComptes
+
+champ d'application TestPetite:
+  définition r égal à résultat de PrésentationDesComptes avec {
+    -- petite_entreprise: vrai
+    -- moyenne_entreprise: faux
+  }
+  assertion r.système_abrégé_admis
+  assertion non r.compte_de_résultat_simplifié_admis
+  assertion r.système_de_base_admis
+
+#[test]
+déclaration champ d'application TestMoyenne:
+  résultat r contenu PrésentationDesComptes
+
+champ d'application TestMoyenne:
+  définition r égal à résultat de PrésentationDesComptes avec {
+    -- petite_entreprise: faux
+    -- moyenne_entreprise: vrai
+  }
+  assertion non r.système_abrégé_admis
+  assertion r.compte_de_résultat_simplifié_admis
+  assertion r.système_de_base_admis
+
+#[test]
+déclaration champ d'application TestGrande:
+  résultat r contenu PrésentationDesComptes
+
+champ d'application TestGrande:
+  définition r égal à résultat de PrésentationDesComptes avec {
+    -- petite_entreprise: faux
+    -- moyenne_entreprise: faux
+  }
+  assertion non r.système_abrégé_admis
+  assertion non r.compte_de_résultat_simplifié_admis
+  assertion r.système_de_base_admis
+```

@@ -1,0 +1,160 @@
+> Module Pcg_1131_3
+
+## PCG (règlement ANC n° 2014-03), article 1131-3
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre III : Règles d’établissement d’un plan de comptes_
+
+**Numéros de compte : les terminaisons 1 à 8.** PCG, article 1131-3, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application donne la signification d'un numéro de compte
+terminé par un chiffre de 1 à 8 : compte de regroupement pour un compte à deux
+chiffres, sauf le compte 28, qui fonctionne en sens contraire des comptes de
+sa classe ; détail des opérations du compte de niveau supérieur pour un compte
+à trois chiffres et plus ; dans la classe 4, la terminaison 8 est celle des
+charges à payer et des produits à recevoir rattachés au compte.
+
+```catala-metadata
+déclaration énumération Signification:
+  -- Regroupement
+  -- SensContraire
+  -- Détail
+  -- ChargesÀPayerEtProduitsÀRecevoir
+  -- SansObjet
+
+déclaration champ d'application TerminaisonUnÀHuit:
+  # Premier chiffre du numéro de compte.
+  entrée classe contenu entier
+  # Deuxième chiffre du numéro de compte.
+  entrée deuxième_chiffre contenu entier
+  entrée nombre_de_chiffres contenu entier
+  # Dernier chiffre du numéro de compte.
+  entrée terminaison contenu entier
+  résultat signification contenu Signification
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 149
+
+I - Dans les comptes à deux chiffres, les comptes de terminaison 1 à 8 ont une
+signification de regroupement. Par dérogation à cette règle, le compte 28 «
+Amortissements des immobilisations » fonctionne comme un compte de sens
+contraire de celui des comptes de la classe concernée.
+
+II - Dans les comptes à trois chiffres et plus, les terminaisons 1 à 8
+enregistrent le détail des opérations couvertes par le compte de niveau
+immédiatement supérieur ou par le compte de même niveau de terminaison zéro.
+
+Dans les comptes de la classe 4, la terminaison 8 est affectée à
+l'enregistrement des produits à recevoir et des charges à payer rattachés aux
+comptes qu'ils concernent.
+
+```catala
+champ d'application TerminaisonUnÀHuit:
+  définition signification égal à
+    si terminaison < 1 ou terminaison > 8 ou nombre_de_chiffres < 2 alors SansObjet
+    sinon si nombre_de_chiffres = 2 alors
+      # I : le compte 28 « Amortissements des immobilisations ».
+      (si classe = 2 et deuxième_chiffre = 8 alors SensContraire
+       sinon Regroupement)
+    # II, second alinéa.
+    sinon si classe = 4 et terminaison = 8
+    alors ChargesÀPayerEtProduitsÀRecevoir
+    # II, premier alinéa.
+    sinon Détail
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCompte41:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte41:
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 4
+    -- deuxième_chiffre: 1
+    -- nombre_de_chiffres: 2
+    -- terminaison: 1
+  }
+  assertion r.signification sous forme Regroupement
+
+#[test]
+déclaration champ d'application TestCompte28:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte28:
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 2
+    -- deuxième_chiffre: 8
+    -- nombre_de_chiffres: 2
+    -- terminaison: 8
+  }
+  assertion r.signification sous forme SensContraire
+
+#[test]
+déclaration champ d'application TestCompte48:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte48:
+  # À deux chiffres, la terminaison 8 de la classe 4 reste un regroupement.
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 4
+    -- deuxième_chiffre: 8
+    -- nombre_de_chiffres: 2
+    -- terminaison: 8
+  }
+  assertion r.signification sous forme Regroupement
+
+#[test]
+déclaration champ d'application TestCompte408:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte408:
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 4
+    -- deuxième_chiffre: 0
+    -- nombre_de_chiffres: 3
+    -- terminaison: 8
+  }
+  assertion r.signification sous forme ChargesÀPayerEtProduitsÀRecevoir
+
+#[test]
+déclaration champ d'application TestCompte4181:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte4181:
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 4
+    -- deuxième_chiffre: 1
+    -- nombre_de_chiffres: 4
+    -- terminaison: 1
+  }
+  assertion r.signification sous forme Détail
+
+#[test]
+déclaration champ d'application TestCompte218:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte218:
+  # Hors de la classe 4, la terminaison 8 est un détail comme les autres.
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 2
+    -- deuxième_chiffre: 1
+    -- nombre_de_chiffres: 3
+    -- terminaison: 8
+  }
+  assertion r.signification sous forme Détail
+
+#[test]
+déclaration champ d'application TestCompte409:
+  résultat r contenu TerminaisonUnÀHuit
+
+champ d'application TestCompte409:
+  définition r égal à résultat de TerminaisonUnÀHuit avec {
+    -- classe: 4
+    -- deuxième_chiffre: 0
+    -- nombre_de_chiffres: 3
+    -- terminaison: 9
+  }
+  assertion r.signification sous forme SansObjet
+```

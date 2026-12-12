@@ -5,4 +5,4 @@
 ## Articles
 
 - [Article 834-1](article_834_1.md)
-- [Article 834-2](article_834_2.md)
+- [Article 834-2](article_834_2.catala_fr): in Catala, module Pcg_834_2

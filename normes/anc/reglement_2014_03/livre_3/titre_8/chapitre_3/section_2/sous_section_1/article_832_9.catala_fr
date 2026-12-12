@@ -1,0 +1,126 @@
+> Module Pcg_832_9
+
+## PCG (règlement ANC n° 2014-03), article 832-9
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre III : Contenu de l’annexe des comptes annuels ; Section 2 : Informations relatives aux postes du bilan et du compte de résultat ; Sous-section 1 : Informations relatives à l’actif_
+
+**État des échéances des créances.** PCG, article 832-9, dans la consolidation
+de l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application classe une créance selon la durée restant à courir de la clôture
+à son échéance : à un an au plus, ou à plus d'un an. Une échéance tombant le
+jour anniversaire de la clôture est à un an au plus ; pour une clôture un 29
+février, l'anniversaire est le 28 février. L'état additionne ces montants par
+rubrique (créances de l'actif immobilisé, de l'actif circulant, charges
+constatées d'avance), ce que fait l'appelant.
+
+```catala-metadata
+déclaration champ d'application ÉchéanceDeCréance:
+  entrée date_de_clôture contenu date
+  entrée date_d_échéance contenu date
+  entrée montant_brut contenu argent
+  résultat à_un_an_au_plus contenu argent
+  résultat à_plus_d_un_an contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 112
+
+L’annexe inclut un état des échéances des créances à la clôture de l’exercice.
+Les créances sont classées selon la durée restant à courir jusqu’à leur
+échéance en distinguant, d’une part les créances à un an au plus et d’autre
+part les créances à plus d’un an.
+
+Pour renseigner les informations exigées au présent article, l’entité utilise
+le tableau suivant.
+
+État des échéances des créances à la clôture de l’exercice
+
+Créances (a)
+
+Montant brut
+
+Échéance à un an au plus
+
+Échéance à plus d’un an Créances de l’actif immobilisé
+
+Créances de l’actif circulant
+
+Charges constatées d’avance
+
+Total
+
+(a) A développer si nécessaire.
+
+```catala
+champ d'application ÉchéanceDeCréance:
+  définition à_un_an_au_plus égal à
+    si date_d_échéance <= Date.ajout_arrondi_inférieur de date_de_clôture, 1 an
+    alors montant_brut sinon 0 €
+
+  définition à_plus_d_un_an égal à montant_brut - à_un_an_au_plus
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestUnAnJourPourJour:
+  résultat r contenu ÉchéanceDeCréance
+
+champ d'application TestUnAnJourPourJour:
+  définition r égal à résultat de ÉchéanceDeCréance avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2026-12-31|
+    -- montant_brut: 1 200 €
+  }
+  assertion r.à_un_an_au_plus = 1 200 €
+  assertion r.à_plus_d_un_an = 0 €
+
+#[test]
+déclaration champ d'application TestLendemain:
+  résultat r contenu ÉchéanceDeCréance
+
+champ d'application TestLendemain:
+  définition r égal à résultat de ÉchéanceDeCréance avec {
+    -- date_de_clôture: |2025-12-31|
+    -- date_d_échéance: |2027-01-01|
+    -- montant_brut: 25 000 000 €
+  }
+  assertion r.à_un_an_au_plus = 0 €
+  assertion r.à_plus_d_un_an = 25 000 000 €
+
+#[test]
+déclaration champ d'application TestClôtureLe29Février:
+  résultat r contenu ÉchéanceDeCréance
+
+champ d'application TestClôtureLe29Février:
+  définition r égal à résultat de ÉchéanceDeCréance avec {
+    -- date_de_clôture: |2024-02-29|
+    -- date_d_échéance: |2025-02-28|
+    -- montant_brut: 500 €
+  }
+  assertion r.à_un_an_au_plus = 500 €
+
+#[test]
+déclaration champ d'application TestClôtureLe29FévrierLendemain:
+  résultat r contenu ÉchéanceDeCréance
+
+champ d'application TestClôtureLe29FévrierLendemain:
+  définition r égal à résultat de ÉchéanceDeCréance avec {
+    -- date_de_clôture: |2024-02-29|
+    -- date_d_échéance: |2025-03-01|
+    -- montant_brut: 500 €
+  }
+  assertion r.à_plus_d_un_an = 500 €
+
+#[test]
+déclaration champ d'application TestÉchue:
+  résultat r contenu ÉchéanceDeCréance
+
+champ d'application TestÉchue:
+  définition r égal à résultat de ÉchéanceDeCréance avec {
+    -- date_de_clôture: |2025-08-31|
+    -- date_d_échéance: |2025-06-30|
+    -- montant_brut: 500 €
+  }
+  assertion r.à_un_an_au_plus = 500 €
+```
