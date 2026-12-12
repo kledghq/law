@@ -2,6 +2,8 @@
   "compiler": "kledghq/catala@c9d867e7d",
   "runtime": "@kledg/catala-runtime@0.1.0",
   "files": {
+    "formulaires/dgfip/3310_ca3_sd/2026/article_arrondis.catala_fr": "96cbf5a6bc99898c18d396be0f72229808bb75d5da296fe04e85cfc09a7426af",
+    "formulaires/dgfip/3310_ca3_sd/2026/article_cadre_b.catala_fr": "9c23caa6c3745517e91c2d64ebfb85940c67180b392b52c00f78cd30cc19d611",
     "codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.catala_fr": "1714245a43e766bb1dcfaf4782119da782b17a9399738776e24d49908ee71bff",
     "codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr": "3e2133d6a082928a2e89a62ee5c47e848b7470da34ec72189c23bd24d83e664d",
     "codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.catala_fr": "5f6b01fc9177b92a32f108b4e53fb85b50a18e9c542c8d39aee01cae8ae5b910",
@@ -33,6 +35,8 @@
     "openfisca/openfisca_ps_regimes_complementaires_retraite_secteur_prive.catala_fr": "3361738d93325bddced807b000b29ca9c4c50296ca4446455f328cdaa0dd7ec6",
     "openfisca/openfisca_taxation_societes.catala_fr": "6123a135ed90861d93ea973759e0e965dbfb8d335867c2404491f35fad665a33",
     "openfisca/openfisca_tva.catala_fr": "291315ad465dd2d973823793ea76446d9647d3bb543af91b92baef4a30ba8a86",
+    "src/generated/Ca3_2026_arrondis.ts": "2229c9c99537b82d15adea7711ccbd71687759708a12a6d47fdddc02ea1b614e",
+    "src/generated/Ca3_2026_cadre_b.ts": "af5cecff58a03bb7f86869528f66c1bfd204ce5162f3af41b2ee7cd33330ddfa",
     "src/generated/Ccom_d123_200.ts": "69bb03f8d03cfdeeb55fe8e6c113a69e75821f636db025392f0dad1bff0541f1",
     "src/generated/Ccom_l123_16.ts": "51df4317814acd7f362bf4638b2159a792273f14b26229f602443fd97eba3fe5",
     "src/generated/Ccom_l123_16_1.ts": "0f6ce02c38116b380ba94ba3f68048de486bd2b7cf3aef72cb7971088fcaab34",

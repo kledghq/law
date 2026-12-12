@@ -62,6 +62,27 @@ Catala with `normes.py implement` (see Adding an article); its `.catala_fr`
 must quote the regulation's text word for word, which `normes.py check`
 verifies. The modules are named `Pcg_214_13` for the PCG.
 
+## Tax forms (formulaires/)
+
+The forms of the DGFiP Kledg fills, laid out like the codes: one folder per
+form and millésime (`formulaires/dgfip/3310_ca3_sd/2026/`), one file per part
+of the form (a cadre, or a section of the notice that applies to the whole
+form). Each file holds the lines printed on the form for that part (" | "
+between the cells of a row, without the dotted fields), then the text of
+its notice. A form's arithmetic is not law: its source is the form and its
+notice, which the parts in Catala quote word for word.
+
+The PDF files come from impots.gouv.fr (URLs in `scripts/formulaires.py`)
+and live in `~/legal-data/impots/pdf` (`IMPOTS_DIR`);
+`ANC_DIR=~/legal-data/impots scripts/anc_lines.sh` turns them into lines.
+`python3 -I scripts/formulaires.py sync` writes `formulaires/`;
+`formulaires.py check` fails when it differs, or when a part in Catala does
+not quote its text; `formulaires.py implement` turns a part into Catala
+(module `Ca3_2026_cadre_b`).
+
+Held: 3310-CA3-SD 2026 (cerfa n° 10963*31, notice n° 50449#29), cadre B and
+the rounding rule in Catala (`ca3Totals`).
+
 ## OpenFisca parameters (openfisca/)
 
 A bridge from [OpenFisca](https://github.com/openfisca/openfisca-france)
@@ -129,12 +150,13 @@ codes/
       article_l441_10.catala_fr          payment terms
 src/
   index.ts                               the API: typed functions, cents and yyyy-mm-dd
-  api/                                   one file per area (tva, impot-societes, commerce, comptabilite)
+  api/                                   one file per area (tva, impot-societes, commerce, comptabilite, formulaires)
   generated/                             one file per article module, and the Catala stdlib
 test/                                    interpreter results, API tests, manifest check
 scripts/
   law.py                                 sync, implement, where, check
   normes.py                              sync, implement, check (ANC regulations)
+  formulaires.py                         sync, implement, check (tax forms)
   run.sh                                 run an article's tests with the interpreter
   generate.sh                            articles in Catala -> src/generated, manifest.json
 COVERAGE.md                              written by law.py sync
@@ -289,6 +311,11 @@ commentary kept apart from the regulation.
   The official text is the one published on
   [Légifrance](https://www.legifrance.gouv.fr); each version heading gives its
   LEGIARTI id (`https://www.legifrance.gouv.fr/codes/article_lc/<id>`).
+- The tax forms under `formulaires/` and their notices are public
+  information of the DGFiP, reused as the Code des relations entre le public
+  et l'administration allows (art. L321-1 and L322-1): text not altered,
+  source (impots.gouv.fr, form and notice numbers) and date named in every
+  file.
 - Everything else (Catala code, scripts, TypeScript) is under the
   [GNU AGPL 3.0](LICENSE), like Kledg.
 - This repository is not legal advice. Rules are checked against the text

@@ -27,7 +27,9 @@
  * - annexRequirements: the annex the annual accounts carry (PCG art. 811-7
  *   to 811-9);
  * - depreciationPeriod, depreciableAmount, depreciationMethod: PCG art.
- *   214-3, 214-4 and 214-13.
+ *   214-3, 214-4 and 214-13;
+ * - ca3Totals: cadre B of the VAT return 3310-CA3-SD (form and notice of
+ *   the 2026 millésime, formulaires/).
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -36,3 +38,4 @@ export * from './api/tva.js'
 export * from './api/impot-societes.js'
 export * from './api/commerce.js'
 export * from './api/comptabilite.js'
+export * from './api/formulaires.js'

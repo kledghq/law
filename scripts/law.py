@@ -182,16 +182,17 @@ _catala = None
 
 def catala_articles(normes=False):
     """Articles in Catala: every .catala_fr file of codes/ (checked against
-    LEGI here), and with normes=True those of normes/ too (the ANC
-    regulations, checked against their texts by scripts/normes.py)."""
+    LEGI here), and with normes=True those of normes/ and formulaires/ too
+    (the ANC regulations and the tax forms, checked against their texts by
+    scripts/normes.py and scripts/formulaires.py)."""
     global _catala
     if _catala is None:
-        out = {"codes": [], "normes": []}
+        out = {"codes": [], "normes": [], "formulaires": []}
         for top in out:
             for d, _, fs in os.walk(os.path.join(ROOT, top)):
                 out[top] += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
         _catala = {k: sorted(v) for k, v in out.items()}
-    return _catala["codes"] + (_catala["normes"] if normes else [])
+    return _catala["codes"] + (_catala["normes"] + _catala["formulaires"] if normes else [])
 
 
 MODULES = os.path.join(ROOT, "modules")
@@ -564,7 +565,7 @@ def cmd_sync(args):
 # ---------------------------------------------------------------- check
 
 def modules():
-    """{article file: module name} for every article in Catala, codes and ANC regulations."""
+    """{article file: module name} for every article in Catala: codes, ANC regulations, tax forms."""
     found = {}
     for f in catala_articles(normes=True):
         m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
