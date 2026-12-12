@@ -455,7 +455,7 @@ def plan(db, today, codes):
 
     # codes/README.md and COVERAGE.md
     lines = ["# Codes", "", f"Articles in force on {today} or later. Written by `python3 -I scripts/law.py sync`: do not edit.", ""]
-    cov = ["# Coverage", "", f"Articles in force on {today} or later, and those written in Catala. Written by", "`python3 -I scripts/law.py sync`: do not edit.", "", "| Code | Articles | In Catala |", "|---|---:|---:|"]
+    cov = ["# Coverage", "", f"Articles in force on {today} or later, and those written in Catala. Written by", "`python3 -I scripts/law.py sync`: do not edit. The articles Kledg cites, the ANC", "regulations and what can be written in Catala are in [MATRIX.md](MATRIX.md).", "", "| Code | Articles | In Catala |", "|---|---:|---:|"]
     for code in codes:
         root = os.path.join(CODES, CODE_NAMES[code][0])
         n, d = stats[code]

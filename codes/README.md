@@ -1,6 +1,6 @@
 # Codes
 
-Articles in force on 2026-12-11 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Code civil](code_civil/README.md): 2900 articles
 - [Code de commerce](code_de_commerce/README.md): 7267 articles, 1 in Catala

@@ -1,7 +1,8 @@
 # Coverage
 
-Articles in force on 2026-12-11 or later, and those written in Catala. Written by
-`python3 -I scripts/law.py sync`: do not edit.
+Articles in force on 2026-12-12 or later, and those written in Catala. Written by
+`python3 -I scripts/law.py sync`: do not edit. The articles Kledg cites, the ANC
+regulations and what can be written in Catala are in [MATRIX.md](MATRIX.md).
 
 | Code | Articles | In Catala |
 |---|---:|---:|

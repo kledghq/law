@@ -231,6 +231,18 @@ current section (`### Version du A au B`), add the new one with its text, a
 `Texte` constructor and its exception in `TexteApplicable`, write the code of
 the new version, add tests on both sides of the date.
 
+## Kledg compatibility matrix
+
+[MATRIX.md](MATRIX.md) lists every article Kledg's code cites (codes and ANC
+regulations, the PCG included), where Kledg cites it, and whether it is in
+Catala here, a candidate (it computes a threshold, a rate, a date, an amount
+or a yes or no from facts), partly computable, or not suited (a definition, a
+procedure, a form). It also gives the coverage of each text, and lists
+Kledg's citations that point to a former PCG number, to a version no longer
+in force, or to no article. `python3 -I scripts/kledg.py matrix` writes it
+from a Kledg checkout (`KLEDG_REPO`, default `../kledg`) and the
+classification in `kledg-matrix.json`, the one file to edit by hand.
+
 ## The npm package
 
 The typed API and the generated code are published as
