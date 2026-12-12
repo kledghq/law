@@ -21,7 +21,13 @@
  * - corporateTax: IS at the rates of CGI art. 219, I (versions of 2023 and
  *   2026);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
- *   commerce art. L441-10, I (versions of 2019 and 2027).
+ *   commerce art. L441-10, I (versions of 2019 and 2027);
+ * - companySize: micro, small, medium or large company (Code de commerce
+ *   L123-16, L123-16-1, D123-200 in its 2020 and 2024 versions);
+ * - annexRequirements: the annex the annual accounts carry (PCG art. 811-7
+ *   to 811-9);
+ * - depreciationPeriod, depreciableAmount, depreciationMethod: PCG art.
+ *   214-3, 214-4 and 214-13.
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -29,3 +35,4 @@ export * from './api/common.js'
 export * from './api/tva.js'
 export * from './api/impot-societes.js'
 export * from './api/commerce.js'
+export * from './api/comptabilite.js'

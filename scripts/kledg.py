@@ -87,8 +87,8 @@ def index():
                 by_num[key] = os.path.relpath(catala if os.path.exists(catala) else p, ROOT)
                 for i in re.findall(r"LEGIARTI\d{12}", head):
                     by_id.setdefault(i, key)
-    # Articles already in Catala (the .md is replaced by the .catala_fr).
-    for d, _, fs in os.walk(os.path.join(ROOT, "codes")):
+    # Articles already in Catala (the .md is replaced by the .catala_fr), codes and ANC regulations.
+    for d, _, fs in (w for top in ("codes", "normes") for w in os.walk(os.path.join(ROOT, top))):
         for f in fs:
             if f.endswith(".catala_fr"):
                 p = os.path.join(d, f)

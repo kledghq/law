@@ -1,0 +1,170 @@
+> Module Pcg_214_3
+
+## PCG (règlement ANC n° 2014-03), article 214-3
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 4 : Evaluation des actifs postérieurement à leur date d’entrée ; Sous-section 1 : Définitions et principes_
+
+**Durée d'amortissement des frais de développement et du fonds commercial.**
+PCG, article 214-3, dans la consolidation de l'ANC au 1er janvier 2026, la
+seule version que ce dépôt tient (pas de date d'appréciation).
+
+Le champ d'application donne si l'actif s'amortit et sur combien d'années,
+à partir de ce que l'article laisse au jugement de l'entité : la durée
+d'utilisation estimée, quand elle peut être déterminée de façon fiable, et,
+pour le fonds commercial, si sa durée d'utilisation est limitée (critères de
+l'article 214-1). La qualité de petite entreprise (C. com. L123-16) se lit
+au module Ccom_l123_16 ; l'option des dix ans se prend à tout moment et vaut
+pour tous les fonds commerciaux inscrits au bilan à son adoption.
+
+```catala-metadata
+déclaration énumération Nature:
+  -- FraisDeDéveloppement
+  -- FondsCommercial
+
+déclaration champ d'application DuréeAmortissement:
+  entrée nature contenu Nature
+  # Durée d'utilisation estimée, en années, quand elle peut être
+  # déterminée de façon fiable.
+  entrée durée_estimée contenu optionnel de entier
+  # Fonds commercial : durée d'utilisation limitée au regard des critères
+  # de l'article 214-1 (la présomption de durée non limitée est réfutée).
+  entrée durée_limitée contenu booléen
+  # Fonds commercial d'une petite entreprise (L123-16) qui a pris l'option
+  # d'amortir ses fonds commerciaux sur dix ans, ou qui l'avait prise et
+  # maintient le plan d'un fonds inscrit avant le dépassement des seuils.
+  entrée option_dix_ans contenu booléen
+  résultat amorti contenu booléen
+  résultat durée_années contenu optionnel de entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 22
+
+Les frais de développement définis à l’article 212-3/1 sont amortis sur la
+durée d’utilisation estimée du projet. Si cette durée ne peut être déterminée
+de façon fiable, ils sont amortis sur une durée maximale de 5 ans.
+
+Le fonds commercial, tel que défini à l’article 212-3, en ce compris la part
+du mali technique lui étant affecté, est présumé avoir une durée d’utilisation
+non limitée.
+
+Lorsque la durée d’utilisation de ce dernier est limitée au regard des
+critères cités à l'article 214-1, cette présomption est réfutée.
+
+Dans ce cas, le fonds commercial est amorti sur la durée d’utilisation ou, si
+cette durée ne peut être déterminée de manière fiable, sur 10 ans.
+
+Dans les comptes individuels, les petites entreprises, définies à l’article L
+123-16 du code de commerce, peuvent amortir sur 10 ans tous leurs fonds
+commerciaux. Cette mesure de simplification peut être adoptée à tout moment.
+Elle est appliquée de manière prospective à tous les fonds commerciaux
+inscrits au bilan au moment de son adoption.
+
+Lorsque l’entité dépasse les seuils prévus à l’article L.123-16 du code de
+commerce et qu’elle a pris antérieurement l’option d’amortir sur 10 ans ses
+fonds commerciaux, elle peut maintenir le plan d’amortissement des fonds
+commerciaux inscrits à son bilan à la date de dépassement des seuils. En
+revanche, le plan d’amortissement des fonds commerciaux inscrits au bilan de
+l’entité postérieurement à la date de dépassement des seuils, est défini
+conformément aux deuxième, troisième et quatrième alinéas du présent article.
+
+```catala
+champ d'application DuréeAmortissement:
+  définition amorti égal à
+    selon nature sous forme
+    -- FraisDeDéveloppement: vrai
+    -- FondsCommercial: durée_limitée ou option_dix_ans
+
+  définition durée_années égal à
+    selon nature sous forme
+    -- FraisDeDéveloppement:
+      # « Si cette durée ne peut être déterminée de façon fiable, ils sont
+      # amortis sur une durée maximale de 5 ans. »
+      (selon durée_estimée sous forme
+       -- Présent contenu d: Présent contenu d
+       -- Absent: Présent contenu 5)
+    -- FondsCommercial:
+      si option_dix_ans alors Présent contenu 10
+      sinon si durée_limitée alors
+        (selon durée_estimée sous forme
+         -- Présent contenu d: Présent contenu d
+         -- Absent: Présent contenu 10)
+      sinon Absent
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**Présomption de durée d’utilisation – Note de présentation du règlement ANC n° 2015-06 du 23 novembre 2015 modifiant le plan comptable général**
+
+A titre d’exemples, la présomption de durée d’utilisation du fonds commercial
+non limitée est réfutée notamment lorsque :
+
+• ce dernier est adossé à un contrat ou à une autorisation légale ayant une
+durée d’utilisation limitée comme par exemple un contrat de concession ou une
+autorisation d’extraction d’une mine.
+
+• lorsqu’une décision d’arrêter l’activité à laquelle le fonds commercial est
+rattaché est prise par l’entité.
+
+Dans ces deux cas, le fonds commercial est amorti sur sa durée d’utilisation.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestFraisDeDéveloppement:
+  résultat r contenu DuréeAmortissement
+
+champ d'application TestFraisDeDéveloppement:
+  # Durée du projet non déterminable : 5 ans au plus.
+  définition r égal à résultat de DuréeAmortissement avec {
+    -- nature: FraisDeDéveloppement
+    -- durée_estimée: Absent
+    -- durée_limitée: faux
+    -- option_dix_ans: faux
+  }
+  assertion r.amorti
+  assertion r.durée_années = Présent contenu 5
+
+#[test]
+déclaration champ d'application TestFondsNonLimité:
+  résultat r contenu DuréeAmortissement
+
+champ d'application TestFondsNonLimité:
+  définition r égal à résultat de DuréeAmortissement avec {
+    -- nature: FondsCommercial
+    -- durée_estimée: Absent
+    -- durée_limitée: faux
+    -- option_dix_ans: faux
+  }
+  assertion non r.amorti
+  assertion r.durée_années = Absent
+
+#[test]
+déclaration champ d'application TestFondsLimitéSansDurée:
+  résultat r contenu DuréeAmortissement
+
+champ d'application TestFondsLimitéSansDurée:
+  définition r égal à résultat de DuréeAmortissement avec {
+    -- nature: FondsCommercial
+    -- durée_estimée: Absent
+    -- durée_limitée: vrai
+    -- option_dix_ans: faux
+  }
+  assertion r.durée_années = Présent contenu 10
+
+#[test]
+déclaration champ d'application TestOptionPetiteEntreprise:
+  résultat r contenu DuréeAmortissement
+
+champ d'application TestOptionPetiteEntreprise:
+  définition r égal à résultat de DuréeAmortissement avec {
+    -- nature: FondsCommercial
+    -- durée_estimée: Présent contenu 7
+    -- durée_limitée: faux
+    -- option_dix_ans: vrai
+  }
+  assertion r.amorti
+  assertion r.durée_années = Présent contenu 10
+```

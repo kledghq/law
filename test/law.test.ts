@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src/index.js'
@@ -20,9 +21,21 @@ function applied<T>(r: Dated<T>): Applicable & T {
   return r
 }
 
+// Every generated module, read from disk: a new article in Catala is tested without editing this list.
+const GENERATED = new URL('../src/generated/', import.meta.url)
+const MODULES = await Promise.all(
+  readdirSync(GENERATED)
+    .filter((f) => f.endsWith('.ts') && !f.endsWith('_internal.ts'))
+    .sort()
+    .map(async (f) => [f.slice(0, -3), (await import(new URL(f, GENERATED).href)) as { __tests?: Record<string, () => unknown> }] as const),
+)
+
 describe('Catala test scopes (results of the Catala interpreter, embedded by --autotest)', () => {
-  for (const [module, tests] of Object.entries({ Cgi_293_b: Cgi293B.__tests, Cibs_l233_3: CibsL2333.__tests, Cibs_l233_9: CibsL2339.__tests, Cibs_l233_10: CibsL23310.__tests, Cgi_287: Ca3.__tests, Cgi_219: Is.__tests, Cgi_1657: Cgi1657.__tests, Ccom_l441_10: Payment.__tests, Openfisca_comparaisons: OpenfiscaComparaisons.__tests })) {
-    for (const [scope, run] of Object.entries(tests)) {
+  it('finds the modules of the articles in Catala', () => {
+    expect(MODULES.filter(([, m]) => m.__tests).length).toBeGreaterThanOrEqual(19)
+  })
+  for (const [module, { __tests: tests }] of MODULES) {
+    for (const [scope, run] of Object.entries(tests ?? {})) {
       it(`${module}.${scope}`, () => {
         expect(() => run()).not.toThrow()
       })

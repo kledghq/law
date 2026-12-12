@@ -1,0 +1,74 @@
+> Module Pcg_811_8
+
+## PCG (règlement ANC n° 2014-03), article 811-8
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre I : Comptes annuels ; Section 1 : Etablissement et présentation des comptes annuels_
+
+**Annexe des personnes morales au régime réel simplifié.** PCG, article
+811-8, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient : le champ d'application n'a pas de date d'appréciation.
+Il donne la liste des informations que l'annexe d'une personne morale
+relevant de l'article L123-25 du code de commerce (régime réel simplifié
+d'imposition) doit indiquer. Le régime d'imposition est une donnée de
+l'entreprise.
+
+La structure ArticleAnnexe, qui désigne un article du chapitre III, sert
+aussi aux articles 811-9 et 811-7.
+
+```catala-metadata
+# Un article du chapitre III du titre VIII du PCG : 832-1 donne chapitre
+# 832, numéro 1 ; « 838-1 et suivants » donne et_suivants.
+déclaration structure ArticleAnnexe:
+  donnée chapitre contenu entier
+  donnée numéro contenu entier
+  donnée et_suivants contenu booléen
+
+déclaration champ d'application AnnexeRégimeSimplifié:
+  # Personne morale relevant du régime réel simplifié d'imposition
+  # (C. com. L123-25).
+  entrée régime_réel_simplifié contenu booléen
+  résultat applicable contenu booléen
+  résultat informations contenu liste de ArticleAnnexe
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 93
+
+Les personnes morales relevant de l’article L. 123-25 du code de commerce, à
+savoir les personnes morales relevant du régime réel simplifié d’imposition,
+indiquent dans l’annexe de leurs comptes annuels les informations prévues aux
+articles 831-1, 831-2, 832-1, 832-3, 832-8, 832-9, 832-12, 832-13, 832-15,
+834-2, 836-1, 836-3, 836-5, 838-1 et suivants.
+
+```catala
+champ d'application AnnexeRégimeSimplifié:
+  définition applicable égal à régime_réel_simplifié
+  définition informations égal à [
+    ArticleAnnexe { -- chapitre: 831 -- numéro: 1 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 831 -- numéro: 2 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 1 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 3 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 8 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 9 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 12 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 13 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 832 -- numéro: 15 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 834 -- numéro: 2 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 836 -- numéro: 1 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 836 -- numéro: 3 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 836 -- numéro: 5 -- et_suivants: faux };
+    ArticleAnnexe { -- chapitre: 838 -- numéro: 1 -- et_suivants: vrai }
+  ]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestListe:
+  résultat r contenu AnnexeRégimeSimplifié
+
+champ d'application TestListe:
+  définition r égal à résultat de AnnexeRégimeSimplifié avec { -- régime_réel_simplifié: vrai }
+  assertion r.applicable
+  assertion nombre de r.informations = 14
+```

@@ -7,16 +7,16 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 171008 | 8 | 0.0047 % |
-| ANC regulations | 2313 | 0 | 0 % |
-| **All** | **173321** | **8** | **0.0046 %** |
+| Codes | 171008 | 11 | 0.0064 % |
+| ANC regulations | 2313 | 6 | 0.26 % |
+| **All** | **173321** | **17** | **0.0098 %** |
 
 ## Codes
 
 | Code | Articles | In Catala | Share |
 |---|---:|---:|---:|
 | [Code civil](codes/code_civil/README.md) | 2900 | 0 | 0 % |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 1 | 0.014 % |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 4 | 0.055 % |
 | [Code de déontologie des architectes](codes/code_de_deontologie_des_architectes/README.md) | 48 | 0 | 0 % |
 | [Code de justice administrative](codes/code_de_justice_administrative/README.md) | 1280 | 0 | 0 % |
 | [Code de justice militaire (nouveau)](codes/code_de_justice_militaire_nouveau/README.md) | 735 | 0 | 0 % |
@@ -98,7 +98,7 @@ comptables, its articles; then those written in Catala. Written by
 |---|---:|---:|---:|
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 % |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 % |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 0 | 0 % |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 6 | 1.06 % |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 % |
 | [Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2015_11/README.md) | 317 | 0 | 0 % |
 | [Règlement ANC n° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés](normes/anc/reglement_2020_01/README.md) | 228 | 0 | 0 % |
@@ -110,6 +110,9 @@ comptables, its articles; then those written in Catala. Written by
 
 ## Articles in Catala
 
+- Code de commerce, [article D123-200](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.catala_fr): module Ccom_d123_200
+- Code de commerce, [article L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr): module Ccom_l123_16
+- Code de commerce, [article L123-16-1](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.catala_fr): module Ccom_l123_16_1
 - Code de commerce, [article L441-10](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr): module Ccom_l441_10
 - Code général des impôts, [article 219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr): module Cgi_219
 - Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): module Cgi_287

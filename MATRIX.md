@@ -17,8 +17,8 @@ Articles: files of the text held here. The other columns count the articles Kled
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 4 | 54 | 20 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 1 | 25 | 5 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 0 | 5 | 29 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 0 | 7 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 7 | 0 | 6 | 1 |
@@ -45,9 +45,9 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 8 |
-| Candidate | 110 |
-| Partly computable | 59 |
+| In Catala | 15 |
+| Candidate | 106 |
+| Partly computable | 56 |
 | Not suited | 43 |
 
 ## Articles
@@ -57,10 +57,10 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | Code civil | [1852](codes/code_civil/livre_3/titre_9/chapitre_2/section_3/article_1852.md) | Partly computable |  | `components/features/approval/approval-form.tsx`, `lib/approval/legal-regime.ts`, `lib/approval/votes.ts` | Decisions of a société civile beyond management: unanimity unless the statutes say otherwise |
 | Code civil | [1853](codes/code_civil/livre_3/titre_9/chapitre_2/section_3/article_1853.md) | Candidate |  | `lib/approval/votes.ts` | Majority of a société civile's decisions |
 | Code civil | [1856](codes/code_civil/livre_3/titre_9/chapitre_2/section_4/article_1856.md) | Not suited |  | `lib/approval/pack.ts` | Approval of the accounts of a société civile: procedure |
-| Code de commerce | [D123-200](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.md) | Candidate |  | `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts`, `lib/approval/size.ts` | Size thresholds (balance sheet, turnover, employees) of micro and small companies |
+| Code de commerce | [D123-200](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts`, `lib/approval/size.ts` | Thresholds of micro, small and medium companies (balance sheet, turnover, employees) |
 | Code de commerce | [L123-12](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_12.md) | Not suited |  | `components/features/onboarding/company-wizard.tsx`, `lib/accounting/default-fiscal-year-dates.ts`, `lib/accounting/entry-guards.ts` and 2 more | Obligation to keep accounts |
-| Code de commerce | [L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.md) | Candidate |  | `components/features/approval/approval-form.tsx`, `lib/annexe/build-annexe.ts`, `lib/approval/size.ts` and 1 more | Small company category: thresholds over two consecutive years |
-| Code de commerce | [L123-16-1](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.md) | Candidate |  | `lib/annexe/build-annexe.ts`, `lib/approval/get-approval.service.ts` | Micro company category: thresholds over two consecutive years |
+| Code de commerce | [L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/annexe/build-annexe.ts`, `lib/approval/size.ts` and 1 more | Small and medium company categories: two of three thresholds, two consecutive fiscal years |
+| Code de commerce | [L123-16-1](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/approval/get-approval.service.ts` | Micro company category and annex exemption |
 | Code de commerce | [L123-19](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_19.md) | Not suited |  | `components/features/onboarding/opening-balances-form.tsx`, `lib/accounting/fiscal-year-closure/closing-entries.ts`, `lib/accounting/fiscal-year-closure/recorded-opening.ts` and 1 more | Opening balance equals the closing balance: an accounting principle |
 | Code de commerce | [L123-20](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_20.md) | Not suited |  | `lib/provisions/doubtful-receivables.service.ts`, `lib/provisions/rules.ts`, `lib/year-end/inventory.ts` | Prudence principle |
 | Code de commerce | [L123-22](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_22.md) | Candidate |  | `app/(company)/[companyId]/banking/missing-receipts/page.tsx`, `app/api/banking/missing-receipts/route.ts`, `components/features/companies/persons-privacy-card.tsx` and 8 more | Retention period of accounting documents (10 years) |
@@ -240,7 +240,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | PCG | [213-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_1.md) | Partly computable |  | `lib/fixed-assets/acquisition-entry.ts`, `lib/fixed-assets/create-fixed-asset.service.ts` | Acquisition cost: what is included |
 | PCG | [214-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_1/article_214_1.md) | Not suited |  | `lib/simple/asset-lifetimes.ts` | Depreciation: definitions |
 | PCG | [214-10](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_2/article_214_10.md) | Candidate |  | `lib/fixed-assets/disposal.ts` | Depreciation start: date the asset is ready for use |
-| PCG | [214-13](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_13.md) | Candidate |  | `components/features/fixed-assets/fixed-asset-form-dialog.tsx`, `lib/fixed-assets/depreciation-entries.ts`, `lib/fixed-assets/depreciation-plan.ts` and 4 more | Depreciation plan: straight line, prorata temporis |
+| PCG | [214-13](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_13.catala_fr) | In Catala |  | `components/features/fixed-assets/fixed-asset-form-dialog.tsx`, `lib/fixed-assets/depreciation-entries.ts`, `lib/fixed-assets/depreciation-plan.ts` and 4 more | Depreciation plan: straight line, prorata temporis |
 | PCG | [214-14](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_14.md) | Candidate |  | `lib/fixed-assets/depreciation-plan.ts` | Depreciation plan: residual value, components |
 | PCG | [214-15](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_15.md) | Partly computable |  | `lib/fixed-assets/cumulative-depreciation.ts`, `lib/mcp/drafts/year-end.ts`, `lib/provisions/doubtful-receivables.service.ts` and 2 more | Impairment: test computes, the value is an estimate |
 | PCG | [214-19](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_19.md) | Partly computable |  | `lib/mcp/drafts/year-end.ts`, `lib/provisions/manage-provisions.service.ts`, `lib/provisions/rules.ts` and 1 more | Impairment of other assets |
@@ -249,9 +249,9 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | PCG | [420-1](normes/anc/reglement_2014_03/livre_1/titre_4/chapitre_2/article_420_1.md) | Not suited |  | `lib/invoices/stripe-payments.service.ts` | Cited for a payment account |
 | PCG | [420-5](normes/anc/reglement_2014_03/livre_1/titre_4/chapitre_2/article_420_5.md) | Not suited |  | `lib/banking/postable.ts` | Cited for bank postings |
 | PCG | [811-6](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_6.md) | Candidate |  | `lib/annexe/annexe-document.ts`, `lib/annexe/build-annexe.ts`, `lib/mcp/annexe-tools.ts` | Small companies' annex: who may present it |
-| PCG | [811-7](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_7.md) | Partly computable |  | `lib/annexe/build-annexe.ts`, `lib/mcp/annexe-tools.ts` | Small companies' annex: contents |
-| PCG | [811-8](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_8.md) | Partly computable |  | `lib/annexe/build-annexe.ts` | Micro companies: annex exemption |
-| PCG | [811-9](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_9.md) | Partly computable |  | `lib/annexe/build-annexe.ts` | Annex of medium companies |
+| PCG | [811-7](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_7.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/mcp/annexe-tools.ts` | Micro companies: optional annex, statements after the balance sheet |
+| PCG | [811-8](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_8.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts` | Abridged annex under the régime réel simplifié (C. com. L123-25) |
+| PCG | [811-9](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_9.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts` | Annex of small companies (C. com. L123-16) |
 | PCG | [821-1](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_2/section_1/sous_section_1/article_821_1.md) | Candidate |  | `app/(company)/[companyId]/reports/balance-sheet/page.tsx`, `lib/budgets/prefixes.ts`, `lib/budgets/report.ts` and 8 more | Balance sheet and income statement: accounts to lines |
 | PCG | [831-1](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_1/article_831_1.md) | Partly computable |  | `components/features/annexe/accounting-methods-page.tsx`, `components/features/annexe/annexe-page.tsx`, `lib/annexe/build-annexe.ts` and 2 more | Annex item: the figures come from the books, the text is written |
 | PCG | [831-2](normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_3/section_1/article_831_2.md) | Partly computable |  | `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/build-annexe.ts`, `lib/mcp/drafts/annexe.ts` | Annex item: the figures come from the books, the text is written |

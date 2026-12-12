@@ -5,6 +5,8 @@ Markdown file per article, with the text of the regulation in force.
 
   normes.py sync      write normes/ from the ANC texts
   normes.py check     check normes/ is what sync writes
+  normes.py implement normes/.../article_214_13.md
+                      turn an article into an article in Catala (Pcg_214_13)
 
 The ANC regulations are not in LEGI: the source is the ANC's own consolidated
 texts (www.anc.gouv.fr), as PDF files in ~/legal-data/anc/pdf (or ANC_DIR).
@@ -462,6 +464,7 @@ def plan(srcs):
                 continue
             seen.add((d, a["num"]))
             f = os.path.join(d, f"article_{ascii_slug(a['num'])}.md")
+            catala = f[:-3] + ".catala_fr"
             crumbs = " ; ".join(clean_heading(h) for h in a["headings"])
             title = f"## {src['short']}, article {a['num']}" + (f" : {a['title']}" if a["title"] else "")
             text = [title, ""]
@@ -473,7 +476,12 @@ def plan(srcs):
             if com:
                 text += ["", "### Commentaires de l'ANC (doctrine, non réglementaire)", "",
                          f"_Recueil des normes comptables, {src.get('doctrine') or src['file']}.pdf._", "", doctrine_text(com, right if src.get("inline_doctrine") else dright)]
-            out[f] = "\n".join(text) + "\n"
+            if os.path.exists(catala):
+                # Written in Catala: the .catala_fr replaces the .md and must quote the regulation's text.
+                IN_CATALA[catala] = wrap(body)
+                f = catala
+            else:
+                out[f] = "\n".join(text) + "\n"
             order[0] += 1
             folder(d)["articles"].append((order[0], a["num"], f))
         summary.append((src, len(seen), repealed, sum(1 for a in arts if a["doctrine"]) if src.get("inline_doctrine") else sum(1 for _, n in seen if doctrine.get(n)), left_out))
@@ -511,7 +519,11 @@ def plan(srcs):
         if fo["articles"]:
             lines += ["", "## Articles", ""]
             for _, num, f in sorted(fo["articles"]):
-                lines.append(f"- [Article {num}]({os.path.basename(f)})")
+                if f.endswith(".catala_fr"):
+                    m = re.match(r"^> Module (\S+)", open(f).readline())
+                    lines.append(f"- [Article {num}]({os.path.basename(f)}): in Catala, module {m.group(1) if m else '?'}")
+                else:
+                    lines.append(f"- [Article {num}]({os.path.basename(f)})")
         out[os.path.join(p, "README.md")] = "\n".join(lines) + "\n"
     top = ["# Normes", "", "Standards that are not in the codes, laid out like them: one folder per", "heading, one file per article. Written by `python3 -I scripts/normes.py sync`: do not edit.", "",
            "- [Autorité des normes comptables](anc/README.md): accounting standards, " + f"{count(os.path.join(NORMES, 'anc'))} articles"]
@@ -521,6 +533,16 @@ def plan(srcs):
 
 def words(t):
     return re.findall(r"\w+", t.replace("\\|", " "))
+
+
+IN_CATALA = {}
+
+
+def unquoted(path, body):
+    """Paragraphs of the regulation's text an article in Catala does not quote word for word."""
+    text = re.sub(r"```.*?```", "\n\n", open(path).read(), flags=re.S)
+    flat = " ".join(text.split())
+    return [p for p in re.split(r"\n\s*\n", body) if " ".join(p.split()) not in flat]
 
 
 def existing():
@@ -551,14 +573,66 @@ def cmd_sync(args):
     print(f"{written} files written, {len(removed)} removed")
 
 
+def module_prefix(path):
+    """Module names are global in Catala: Pcg_214_13 for the PCG, Anc201407_1121_1 for another regulation."""
+    reg = os.path.relpath(path, os.path.join(NORMES, "anc")).split(os.sep)[0]
+    return "Pcg" if reg == "reglement_2014_03" else "Anc" + re.sub(r"[^0-9a-z]", "", reg.replace("reglement_", "").replace("recueil_", ""))
+
+
+def cmd_implement(args):
+    """Turns an article of normes/ into an article in Catala: its text, a
+    module heading, empty declarations and a Tests section to fill in."""
+    md = os.path.abspath(args.article)
+    if not (md.startswith(NORMES + os.sep) and os.path.basename(md).startswith("article_") and md.endswith(".md")):
+        sys.exit("give the article_<number>.md of an article under normes/")
+    out = md[:-3] + ".catala_fr"
+    if os.path.exists(out):
+        sys.exit(f"{os.path.relpath(out, ROOT)} exists")
+    num = os.path.basename(md)[len("article_"):-3]
+    name = f"{module_prefix(md)}_{num}"
+    text = open(md).read().rstrip()
+    regulation, _, doctrine = text.partition("\n### Commentaires de l'ANC")
+    head, _, version = regulation.partition("\n### ")
+    body = f"""> Module {name}
+
+{head.rstrip()}
+
+**What this article computes.** (Say what the scopes give, from what, and
+what the article leaves to judgment.)
+
+```catala-metadata
+déclaration champ d'application À_écrire:
+  résultat fait contenu booléen
+```
+
+```catala
+champ d'application À_écrire:
+  définition fait égal à faux
+```
+
+### {version.rstrip()}
+"""
+    if doctrine:
+        body += f"\n### Commentaires de l'ANC{doctrine.rstrip()}\n"
+    body += "\n### Tests\n"
+    open(out, "w").write(body)
+    os.remove(md)
+    print(os.path.relpath(out, ROOT))
+    print("Next: declare the scopes, write the code and the #[test] scopes; then normes.py sync and law.py sync (modules/ links).")
+
+
 def cmd_check(args):
     want, _, altered = plan(SOURCES)
     stale = [p for p, c in want.items() if not os.path.exists(p) or open(p).read() != c] + sorted(existing() - set(want))
     for p in stale[:20]:
         print("error:", os.path.relpath(p, ROOT), "is not what sync writes")
+    for p, body in sorted(IN_CATALA.items()):
+        for para in unquoted(p, body):
+            stale.append(p)
+            print("error:", os.path.relpath(p, ROOT), "does not quote:", para[:80])
     for a in altered:
         print("error: words of", a, "differ from its PDF lines")
-    print(f"normes: {len(want)} files compared with the ANC texts, the words of each article with its PDF lines")
+    print(f"normes: {len(want)} files compared with the ANC texts, the words of each article with its PDF lines; {len(IN_CATALA)} articles in Catala quote their text")
     sys.exit(1 if stale or altered else 0)
 
 
@@ -567,6 +641,9 @@ def main():
     sub = a.add_subparsers(dest="cmd", required=True)
     sub.add_parser("sync").set_defaults(fn=cmd_sync)
     sub.add_parser("check").set_defaults(fn=cmd_check)
+    i = sub.add_parser("implement", help="turn normes/.../article_<n>.md into an article in Catala")
+    i.add_argument("article")
+    i.set_defaults(fn=cmd_implement)
     args = a.parse_args()
     args.fn(args)
 

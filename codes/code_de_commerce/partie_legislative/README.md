@@ -2,12 +2,12 @@
 
 [Code de commerce](../README.md)
 
-2814 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2814 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](livre_2/README.md): 901 articles
-- [LIVRE Ier : Du commerce en général.](livre_1/README.md): 364 articles
+- [LIVRE Ier : Du commerce en général.](livre_1/README.md): 364 articles, 2 in Catala
 - [LIVRE III : De certaines formes de ventes et des clauses d'exclusivité.](livre_3/README.md): 67 articles
 - [LIVRE IV : De la liberté des prix et de la concurrence.](livre_4/README.md): 179 articles, 1 in Catala
 - [LIVRE V : Des effets de commerce et des garanties.](livre_5/README.md): 166 articles

@@ -1,0 +1,247 @@
+> Module Ccom_l123_16
+
+> Usage de Ccom_d123_200
+
+> Usage de Ccom_l123_16_1
+
+## Code de commerce, article L123-16
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Petites et moyennes entreprises, et la catégorie d'une entreprise.** Code
+de commerce, article L123-16, rédaction en vigueur depuis le 24 mai 2019
+(LEGIARTI000038611029), vérifiée le 12 décembre 2026 dans la base LEGI. Les
+seuils sont ceux de l'article D123-200, à la date d'ouverture de l'exercice
+dont on établit les comptes ; « deux des trois seuils », « sur une base
+annuelle » et « deux exercices consécutifs » se lisent comme à l'article
+L123-16-1 (champ DansLesSeuils du module Ccom_l123_16_1).
+
+Le champ CatégorieEntreprise donne la catégorie au sens des articles L123-16
+et L123-16-1 : micro, petite, moyenne, ou au-delà (« grande », que ces
+articles ne nomment pas). Chaque jeu de seuils se lit séparément : la
+situation au regard de l'un ne change que si elle change sur les deux
+derniers exercices ; sinon vaut celle que donnait la catégorie de
+l'exercice précédent (entrée `catégorie_antérieure`).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccom2019
+
+déclaration énumération Catégorie:
+  -- Micro
+  -- Petite
+  -- Moyenne
+  -- Grande
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Situation:
+  # Dans un jeu de seuils, au regard des deux derniers exercices.
+  entrée exercice contenu Ccom_l123_16_1.Exercice
+  entrée exercice_précédent contenu optionnel de Ccom_l123_16_1.Exercice
+  entrée seuil contenu Ccom_d123_200.Seuil
+  entrée dans_les_seuils_antérieurement contenu booléen
+  résultat dans_les_seuils_exercice contenu booléen
+  résultat dans_les_seuils contenu booléen
+
+déclaration champ d'application CatégorieEntreprise:
+  entrée date_appréciation contenu date
+  entrée exercice contenu Ccom_l123_16_1.Exercice
+  entrée exercice_précédent contenu optionnel de Ccom_l123_16_1.Exercice
+  entrée catégorie_antérieure contenu Catégorie
+  interne texte contenu Texte
+  interne seuils contenu Ccom_d123_200.Seuils
+  résultat micro contenu booléen
+  résultat petite contenu booléen
+  résultat moyenne contenu booléen
+  résultat catégorie contenu Catégorie
+  # La catégorie que donneraient les chiffres du seul dernier exercice.
+  résultat catégorie_de_l_exercice contenu Catégorie
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-05-24|
+  conséquence égal à Ccom2019
+
+champ d'application CatégorieEntreprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition seuils égal à
+    résultat de Ccom_d123_200.Seuils avec
+      { -- date_appréciation: date_appréciation }
+```
+
+### Version à compter du 2019-05-24 | LEGIARTI000038611029
+
+Les petites entreprises peuvent, dans des conditions fixées par un règlement
+de l'Autorité des normes comptables, adopter une présentation simplifiée de
+leurs comptes annuels.
+
+Les moyennes entreprises peuvent, dans des conditions fixées par un règlement
+de l'Autorité des normes comptables, adopter une présentation simplifiée de
+leur compte de résultat.
+
+Sont des petites entreprises au sens du présent article les commerçants,
+personnes physiques ou personnes morales, pour lesquels, au titre du dernier
+exercice comptable clos et sur une base annuelle, deux des trois seuils
+suivants, dont le niveau et les modalités de calcul sont fixés par décret, ne
+sont pas dépassés : le total du bilan, le montant net du chiffre d'affaires ou
+le nombre moyen de salariés employés au cours de l'exercice.
+
+Sont des moyennes entreprises au sens du présent article les commerçants,
+personnes physiques ou personnes morales, pour lesquels, au titre du dernier
+exercice comptable clos et sur une base annuelle, deux des trois seuils
+suivants, dont le niveau et les modalités de calcul sont fixés par décret, ne
+sont pas dépassés : le total du bilan, le montant net du chiffre d'affaires ou
+le nombre moyen de salariés employés au cours de l'exercice.
+
+Lorsqu'une entreprise dépasse ou cesse de dépasser deux de ces trois seuils,
+cette circonstance n'a d'incidence que si elle se produit pendant deux
+exercices consécutifs.
+
+```catala
+champ d'application Situation:
+  définition dans_les_seuils_exercice égal à
+    (résultat de Ccom_l123_16_1.DansLesSeuils avec
+      { -- exercice: exercice -- seuil: seuil }).dans_les_seuils
+
+  # « Lorsqu'une entreprise dépasse ou cesse de dépasser deux de ces trois
+  # seuils, cette circonstance n'a d'incidence que si elle se produit
+  # pendant deux exercices consécutifs. »
+  définition dans_les_seuils égal à
+    selon exercice_précédent sous forme
+    -- Absent: dans_les_seuils_exercice
+    -- Présent contenu précédent:
+      si dans_les_seuils_exercice =
+        (résultat de Ccom_l123_16_1.DansLesSeuils avec
+          { -- exercice: précédent -- seuil: seuil }).dans_les_seuils
+      alors dans_les_seuils_exercice
+      sinon dans_les_seuils_antérieurement
+
+champ d'application CatégorieEntreprise:
+  définition micro égal à
+    (résultat de Ccom_l123_16_1.MicroEntreprise avec {
+      -- date_appréciation: date_appréciation
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- micro_antérieurement: catégorie_antérieure sous forme Micro
+      -- gestion_de_titres: faux
+    }).micro
+
+  définition petite sous condition texte sous forme Ccom2019 conséquence égal à
+    (résultat de Situation avec {
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- seuil: seuils.petite
+      -- dans_les_seuils_antérieurement:
+        catégorie_antérieure sous forme Micro ou catégorie_antérieure sous forme Petite
+    }).dans_les_seuils
+
+  définition moyenne sous condition texte sous forme Ccom2019 conséquence égal à
+    (résultat de Situation avec {
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- seuil: seuils.moyenne
+      -- dans_les_seuils_antérieurement: non (catégorie_antérieure sous forme Grande)
+    }).dans_les_seuils
+
+  définition catégorie égal à
+    si micro alors Micro
+    sinon si petite alors Petite
+    sinon si moyenne alors Moyenne
+    sinon Grande
+
+  définition catégorie_de_l_exercice égal à
+    si (résultat de Ccom_l123_16_1.DansLesSeuils avec
+        { -- exercice: exercice -- seuil: seuils.micro }).dans_les_seuils alors Micro
+    sinon si (résultat de Ccom_l123_16_1.DansLesSeuils avec
+        { -- exercice: exercice -- seuil: seuils.petite }).dans_les_seuils alors Petite
+    sinon si (résultat de Ccom_l123_16_1.DansLesSeuils avec
+        { -- exercice: exercice -- seuil: seuils.moyenne }).dans_les_seuils alors Moyenne
+    sinon Grande
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-05-23| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPetiteDeuxAns:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestPetiteDeuxAns:
+  # Seuils de 2024 : 2 M€ de bilan, 3 M€ de chiffre d'affaires, 20 salariés,
+  # deux années de suite : petite entreprise.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2025-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 2 000 000 € -- chiffre_affaires: 3 000 000 € -- salariés: 20 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 1 800 000 € -- chiffre_affaires: 2 500 000 € -- salariés: 18 -- durée_mois: 12 }
+    -- catégorie_antérieure: Petite
+  }
+  assertion r.catégorie sous forme Petite
+
+#[test]
+déclaration champ d'application TestMoyenneUnAnSeulement:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestMoyenneUnAnSeulement:
+  # Petite en 2024 ; 2025 dépasse les seuils des petites entreprises (bilan
+  # et chiffre d'affaires) : un seul exercice, elle reste petite.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2025-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 8 000 000 € -- chiffre_affaires: 16 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- catégorie_antérieure: Petite
+  }
+  assertion r.catégorie_de_l_exercice sous forme Moyenne
+  assertion r.catégorie sous forme Petite
+
+#[test]
+déclaration champ d'application TestMoyenneRedevientPetite:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestMoyenneRedevientPetite:
+  # Moyenne jusque-là, sous les seuils des petites deux années de suite :
+  # petite entreprise.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2025-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 40 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 6 000 000 € -- chiffre_affaires: 11 000 000 € -- salariés: 45 -- durée_mois: 12 }
+    -- catégorie_antérieure: Moyenne
+  }
+  assertion r.catégorie sous forme Petite
+
+#[test]
+déclaration champ d'application TestGrande:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestGrande:
+  # Au-delà des seuils des moyennes entreprises deux ans de suite.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2025-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 30 000 000 € -- chiffre_affaires: 60 000 000 € -- salariés: 300 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 28 000 000 € -- chiffre_affaires: 55 000 000 € -- salariés: 260 -- durée_mois: 12 }
+    -- catégorie_antérieure: Moyenne
+  }
+  assertion r.catégorie sous forme Grande
+```

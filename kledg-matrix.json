@@ -12,7 +12,7 @@
   "status": "not-suited"
  },
  "Code de commerce|D123-200": {
-  "note": "Size thresholds (balance sheet, turnover, employees) of micro and small companies",
+  "note": "Thresholds of micro, small and medium companies (balance sheet, turnover, employees)",
   "status": "candidate"
  },
  "Code de commerce|L123-12": {
@@ -20,11 +20,11 @@
   "status": "not-suited"
  },
  "Code de commerce|L123-16": {
-  "note": "Small company category: thresholds over two consecutive years",
+  "note": "Small and medium company categories: two of three thresholds, two consecutive fiscal years",
   "status": "candidate"
  },
  "Code de commerce|L123-16-1": {
-  "note": "Micro company category: thresholds over two consecutive years",
+  "note": "Micro company category and annex exemption",
   "status": "candidate"
  },
  "Code de commerce|L123-19": {
@@ -752,15 +752,15 @@
   "status": "candidate"
  },
  "PCG (règlement ANC n° 2014-03)|811-7": {
-  "note": "Small companies' annex: contents",
+  "note": "Micro companies: optional annex, statements after the balance sheet",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|811-8": {
-  "note": "Micro companies: annex exemption",
+  "note": "Abridged annex under the régime réel simplifié (C. com. L123-25)",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|811-9": {
-  "note": "Annex of medium companies",
+  "note": "Annex of small companies (C. com. L123-16)",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|821-1": {

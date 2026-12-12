@@ -180,15 +180,18 @@ def norm(s):
 _catala = None
 
 
-def catala_articles():
-    """Articles in Catala: every .catala_fr file of codes/."""
+def catala_articles(normes=False):
+    """Articles in Catala: every .catala_fr file of codes/ (checked against
+    LEGI here), and with normes=True those of normes/ too (the ANC
+    regulations, checked against their texts by scripts/normes.py)."""
     global _catala
     if _catala is None:
-        out = []
-        for d, _, fs in os.walk(CODES):
-            out += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
-        _catala = sorted(out)
-    return _catala
+        out = {"codes": [], "normes": []}
+        for top in out:
+            for d, _, fs in os.walk(os.path.join(ROOT, top)):
+                out[top] += [os.path.join(d, f) for f in fs if f.endswith(".catala_fr")]
+        _catala = {k: sorted(v) for k, v in out.items()}
+    return _catala["codes"] + (_catala["normes"] if normes else [])
 
 
 MODULES = os.path.join(ROOT, "modules")
@@ -561,9 +564,9 @@ def cmd_sync(args):
 # ---------------------------------------------------------------- check
 
 def modules():
-    """{article file: module name} for every article in Catala."""
+    """{article file: module name} for every article in Catala, codes and ANC regulations."""
     found = {}
-    for f in catala_articles():
+    for f in catala_articles(normes=True):
         m = re.match(r"^> Module (\S+)$", open(f).readline().strip())
         found[f] = m.group(1) if m else None
     return found
@@ -676,7 +679,7 @@ def held_articles(db, errors):
 def cmd_check(args):
     errors = []
     mods, _ = check_structure(errors)
-    print(f"structure: {len(mods)} modules, {len(catala_articles())} articles")
+    print(f"structure: {len(mods)} modules, {len(catala_articles(normes=True))} articles")
     if not args.structure_only:
         db = db_open(args.legi)
         held = held_articles(db, errors)

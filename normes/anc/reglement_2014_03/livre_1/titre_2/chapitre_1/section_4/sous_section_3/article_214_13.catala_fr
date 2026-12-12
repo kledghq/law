@@ -1,6 +1,39 @@
+> Module Pcg_214_13
+
 ## PCG (règlement ANC n° 2014-03), article 214-13
 
 _Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 4 : Evaluation des actifs postérieurement à leur date d’entrée ; Sous-section 3 : Modalités d’évaluation des amortissements des immobilisations corporelles et incorporelles_
+
+**Mode et durée du plan d'amortissement.** PCG, article 214-13, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application dit quel mode s'applique (linéaire à défaut
+de mode mieux adapté, que l'entité détermine) et si la durée d'usage
+fiscale (CGI art. 39, 1, 2°) peut servir à la place de la durée
+d'utilisation : pour une petite entreprise (C. com. L123-16), dans ses
+comptes individuels, et, après le dépassement des seuils, pour les seuls
+actifs déjà inscrits au bilan à cette date.
+
+Le calcul des dotations (prorata temporis) relève du plan établi par
+l'entité et, pour la durée d'usage, de l'article 39 du CGI : il n'est pas
+écrit ici.
+
+```catala-metadata
+déclaration énumération Mode:
+  -- Linéaire
+  -- MieuxAdapté
+
+déclaration champ d'application PlanAmortissement:
+  # Un mode mieux adapté au rythme de consommation des avantages (temps ou
+  # unités d'œuvre) a été déterminé par l'entité.
+  entrée mode_mieux_adapté contenu booléen
+  # Comptes individuels (et non consolidés).
+  entrée comptes_individuels contenu booléen
+  # Petite entreprise (C. com. L123-16) au titre de l'exercice d'entrée de
+  # l'actif.
+  entrée petite_entreprise_à_l_entrée contenu booléen
+  résultat mode contenu Mode
+  résultat durée_d_usage_admise contenu booléen
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 24
 
@@ -30,6 +63,17 @@ inscrits à son bilan à la date de dépassement des seuils. En revanche, le pla
 d’amortissement des actifs inscrits au bilan de l’entité postérieurement à la
 date de dépassement des seuils, est défini conformément aux quatre premiers
 alinéas du présent article.
+
+```catala
+champ d'application PlanAmortissement:
+  # « Le mode linéaire est appliqué à défaut de mode mieux adapté. »
+  définition mode égal à si mode_mieux_adapté alors MieuxAdapté sinon Linéaire
+
+  # Cinquième alinéa ; le sixième garde le plan des actifs inscrits avant le
+  # dépassement des seuils, d'où l'appréciation à l'entrée de l'actif.
+  définition durée_d_usage_admise égal à
+    comptes_individuels et petite_entreprise_à_l_entrée
+```
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -129,3 +173,33 @@ dépréciation », comme la provision prévue à l’article 39 quinquies I du C
 détenues et exploitées en propre par les sociétés et entités susvisées qui
 sont soumises aux dispositions du présent règlement et ne peuvent pas
 bénéficier, bien entendu, de l’option de l’article 39.C.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPetiteEntreprise:
+  résultat r contenu PlanAmortissement
+
+champ d'application TestPetiteEntreprise:
+  définition r égal à résultat de PlanAmortissement avec {
+    -- mode_mieux_adapté: faux
+    -- comptes_individuels: vrai
+    -- petite_entreprise_à_l_entrée: vrai
+  }
+  assertion r.mode sous forme Linéaire
+  assertion r.durée_d_usage_admise
+
+#[test]
+déclaration champ d'application TestComptesConsolidés:
+  résultat r contenu PlanAmortissement
+
+champ d'application TestComptesConsolidés:
+  définition r égal à résultat de PlanAmortissement avec {
+    -- mode_mieux_adapté: vrai
+    -- comptes_individuels: faux
+    -- petite_entreprise_à_l_entrée: vrai
+  }
+  assertion r.mode sous forme MieuxAdapté
+  assertion non r.durée_d_usage_admise
+```

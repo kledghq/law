@@ -1,0 +1,81 @@
+> Module Pcg_811_9
+
+> Usage de Pcg_811_8
+
+## PCG (règlement ANC n° 2014-03), article 811-9
+
+_Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre I : Comptes annuels ; Section 1 : Etablissement et présentation des comptes annuels_
+
+**Annexe des petites entreprises.** PCG, article 811-9, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application donne la liste des informations que l'annexe
+d'une personne morale répondant aux critères de la petite entreprise
+(C. com. L123-16, module Ccom_l123_16) doit indiquer.
+
+```catala-metadata
+déclaration champ d'application AnnexePetiteEntreprise:
+  # Répond aux critères de la petite entreprise (C. com. L123-16) : petite,
+  # ou micro-entreprise qui établit une annexe.
+  entrée petite_entreprise contenu booléen
+  résultat applicable contenu booléen
+  résultat informations contenu liste de Pcg_811_8.ArticleAnnexe
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 93
+
+Les personnes morales répondant aux critères de la petite entreprise prévus à
+l’article L. 123-16 du code de commerce indiquent dans l’annexe de leurs
+comptes annuels les informations prévues aux articles 831-1, 831-2, 832-1,
+832-2, 832-3, 832-4, 832-5, 832-6, 832-7, 832-8, 832-9, 832-10, 832-11,
+832-12, 832-13, 832-14, 832-15, 832-17, 832-19, 832-21, 833-1, 833-2, 834-2,
+835-1, 836-1, 836-2, 836-3, 836-5, 837-1, 838-1 et suivants.
+
+```catala
+champ d'application AnnexePetiteEntreprise:
+  définition applicable égal à petite_entreprise
+  définition informations égal à [
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 831 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 831 -- numéro: 2 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 2 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 3 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 4 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 5 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 6 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 7 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 8 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 9 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 10 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 11 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 12 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 13 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 14 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 15 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 17 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 19 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 832 -- numéro: 21 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 833 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 833 -- numéro: 2 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 834 -- numéro: 2 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 835 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 836 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 836 -- numéro: 2 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 836 -- numéro: 3 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 836 -- numéro: 5 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 837 -- numéro: 1 -- et_suivants: faux };
+    Pcg_811_8.ArticleAnnexe { -- chapitre: 838 -- numéro: 1 -- et_suivants: vrai }
+  ]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestListe:
+  résultat r contenu AnnexePetiteEntreprise
+
+champ d'application TestListe:
+  définition r égal à résultat de AnnexePetiteEntreprise avec { -- petite_entreprise: vrai }
+  assertion r.applicable
+  assertion nombre de r.informations = 30
+```

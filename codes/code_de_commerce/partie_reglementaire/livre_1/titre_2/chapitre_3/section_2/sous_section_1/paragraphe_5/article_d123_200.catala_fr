@@ -1,0 +1,189 @@
+> Module Ccom_d123_200
+
+## Code de commerce, article D123-200
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 5 : De la présentation comptable simplifiée._
+
+**Seuils des micro, petites et moyennes entreprises.** Code de commerce,
+article D123-200, en deux rédactions vérifiées le 12 décembre 2026 dans la
+base LEGI de la DILA :
+
+- LEGIARTI000041553396 (décret n° 2020-101) : « à compter du premier exercice
+  ouvert à compter de son entrée en vigueur » (9 février 2020, article 15) ;
+- LEGIARTI000049216681 (décret n° 2024-152) : « aux comptes et rapports
+  afférents aux exercices ouverts à compter du 1er janvier 2024 » (article 4).
+
+La date d'appréciation est donc la date d'ouverture de l'exercice dont on
+établit les comptes, et non la date d'entrée en vigueur du texte : un
+exercice ouvert le 1er janvier 2024 relève des seuils de 2024. Les deux
+exercices comparés par la règle des deux exercices consécutifs (L123-16,
+L123-16-1) sont appréciés aux mêmes seuils, ceux de l'exercice dont on
+établit les comptes. Avant les exercices ouverts le 9 février 2020, Kledg ne
+tient pas de règle.
+
+Le texte définit aussi le total du bilan, le chiffre d'affaires net et le
+nombre moyen de salariés : Kledg les lit dans ses comptes (et demande
+l'effectif), ce champ d'application ne donne que les seuils.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccom2020
+  -- Ccom2024
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure Seuil:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu entier
+
+déclaration champ d'application Seuils:
+  # Date d'ouverture de l'exercice dont on établit les comptes.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat micro contenu Seuil
+  résultat petite contenu Seuil
+  résultat moyenne contenu Seuil
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette ccom_2020
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-02-09|
+  conséquence égal à Ccom2020
+
+  exception ccom_2020
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Ccom2024
+
+champ d'application Seuils:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2020-02-09 au 2024-03-01 | LEGIARTI000041553396
+
+Pour l'application des articles L. 123-16 et L. 123-16-1 :
+
+1° En ce qui concerne les micro-entreprises, le total du bilan est fixé à 350
+000 euros, le montant net du chiffre d'affaires à 700 000 euros et le nombre
+moyen de salariés employés au cours de l'exercice à 10 ;
+
+2° En ce qui concerne les petites entreprises, le total du bilan est fixé à 6
+000 000 euros, le montant net du chiffre d'affaires à 12 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 50.
+
+En ce qui concerne les moyennes entreprises, le total du bilan est fixé à 20
+000 000 euros, le montant net du chiffre d'affaires à 40 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 250.
+
+Le total du bilan est égal à la somme des montants nets des éléments d'actif.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante, diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+Sauf disposition contraire, le nombre moyen de salariés est apprécié selon les
+modalités prévues au I de l'article L. 130-1 du code de la sécurité sociale.
+Par dérogation, il est apprécié sur le dernier exercice comptable lorsque
+celui-ci ne correspond pas à l'année civile précédente.
+
+```catala
+champ d'application Seuils:
+  étiquette ccom_2020
+  définition micro sous condition texte sous forme Ccom2020 conséquence égal à
+    Seuil { -- total_bilan: 350 000 € -- chiffre_affaires: 700 000 € -- salariés: 10 }
+  étiquette ccom_2020
+  définition petite sous condition texte sous forme Ccom2020 conséquence égal à
+    Seuil { -- total_bilan: 6 000 000 € -- chiffre_affaires: 12 000 000 € -- salariés: 50 }
+  étiquette ccom_2020
+  définition moyenne sous condition texte sous forme Ccom2020 conséquence égal à
+    Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
+```
+
+### Version à compter du 2024-03-01 | LEGIARTI000049216681
+
+Pour l'application des articles L. 123-16 et L. 123-16-1 :
+
+1° En ce qui concerne les micro-entreprises, le total du bilan est fixé à 450
+000 euros, le montant net du chiffre d'affaires à 900 000 euros et le nombre
+moyen de salariés employés au cours de l'exercice à 10 ;
+
+2° En ce qui concerne les petites entreprises, le total du bilan est fixé à 7
+500 000 euros, le montant net du chiffre d'affaires à 15 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 50.
+
+En ce qui concerne les moyennes entreprises, le total du bilan est fixé à 25
+000 000 euros, le montant net du chiffre d'affaires à 50 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 250.
+
+Le total du bilan est égal à la somme des montants nets des éléments d'actif.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante, diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+Sauf disposition contraire, le nombre moyen de salariés est apprécié selon les
+modalités prévues au I de l'article L. 130-1 du code de la sécurité sociale.
+Par dérogation, il est apprécié sur le dernier exercice comptable lorsque
+celui-ci ne correspond pas à l'année civile précédente.
+
+```catala
+champ d'application Seuils:
+  exception ccom_2020
+  définition micro sous condition texte sous forme Ccom2024 conséquence égal à
+    Seuil { -- total_bilan: 450 000 € -- chiffre_affaires: 900 000 € -- salariés: 10 }
+  exception ccom_2020
+  définition petite sous condition texte sous forme Ccom2024 conséquence égal à
+    Seuil { -- total_bilan: 7 500 000 € -- chiffre_affaires: 15 000 000 € -- salariés: 50 }
+  exception ccom_2020
+  définition moyenne sous condition texte sous forme Ccom2024 conséquence égal à
+    Seuil { -- total_bilan: 25 000 000 € -- chiffre_affaires: 50 000 000 € -- salariés: 250 }
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2020:
+  résultat texte contenu Texte
+
+champ d'application TestAvant2020:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-02-08| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestExercice2023:
+  résultat s contenu Seuils
+
+champ d'application TestExercice2023:
+  # Exercice ouvert le 1er janvier 2023 : seuils de 2020.
+  définition s égal à résultat de Seuils avec { -- date_appréciation: |2023-01-01| }
+  assertion s.micro.total_bilan = 350 000 €
+  assertion s.petite.chiffre_affaires = 12 000 000 €
+  assertion s.moyenne.salariés = 250
+
+#[test]
+déclaration champ d'application TestExercice2024:
+  résultat s contenu Seuils
+
+champ d'application TestExercice2024:
+  # Exercice ouvert le 1er janvier 2024, avant l'entrée en vigueur du décret
+  # (1er mars 2024) : seuils de 2024, par son article 4.
+  définition s égal à résultat de Seuils avec { -- date_appréciation: |2024-01-01| }
+  assertion s.micro.chiffre_affaires = 900 000 €
+  assertion s.petite.total_bilan = 7 500 000 €
+  assertion s.moyenne.chiffre_affaires = 50 000 000 €
+```

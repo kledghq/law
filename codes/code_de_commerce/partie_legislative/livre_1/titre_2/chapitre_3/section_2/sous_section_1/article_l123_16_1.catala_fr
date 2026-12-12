@@ -1,0 +1,228 @@
+> Module Ccom_l123_16_1
+
+> Usage de Ccom_d123_200
+
+## Code de commerce, article L123-16-1
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Micro-entreprises.** Code de commerce, article L123-16-1, rédaction en
+vigueur depuis le 2 février 2014 (LEGIARTI000028556285), vérifiée le 12
+décembre 2026 dans la base LEGI. Les seuils sont ceux de l'article D123-200
+(module Ccom_d123_200), à la date d'ouverture de l'exercice dont on établit
+les comptes.
+
+Ce module tient aussi ce que l'article L123-16 dit dans les mêmes termes
+(« deux des trois seuils », « sur une base annuelle », « deux exercices
+consécutifs ») : le champ DansLesSeuils sert aux deux articles.
+
+- **Sur une base annuelle** : le chiffre d'affaires d'un exercice qui ne dure
+  pas douze mois est ramené à douze mois. Le total du bilan est une valeur à
+  la clôture et l'effectif une moyenne : ils ne sont pas ramenés.
+- **Deux exercices consécutifs** : le franchissement des seuils, dans un
+  sens ou dans l'autre, ne compte que s'il se produit sur le dernier exercice
+  clos et sur le précédent ; sinon l'entreprise garde la situation qu'elle
+  avait (entrée `micro_antérieurement`, que la loi ne permet pas de déduire
+  des deux seuls derniers exercices). Pour un premier exercice, il n'y a pas
+  d'exercice précédent : sa situation est celle de ses chiffres.
+- **Annexe** : une micro-entreprise n'est pas tenue d'établir d'annexe, sauf
+  si son activité consiste à gérer des titres de participations et de
+  valeurs mobilières.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccom2014
+
+déclaration structure Exercice:
+  donnée total_bilan contenu argent
+  donnée chiffre_affaires contenu argent
+  donnée salariés contenu entier
+  donnée durée_mois contenu entier
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DansLesSeuils:
+  entrée exercice contenu Exercice
+  entrée seuil contenu Ccom_d123_200.Seuil
+  résultat chiffre_affaires_annuel contenu argent
+  résultat seuils_dépassés contenu entier
+  résultat dans_les_seuils contenu booléen
+
+déclaration champ d'application MicroEntreprise:
+  # Date d'ouverture de l'exercice dont on établit les comptes (dernier
+  # exercice clos).
+  entrée date_appréciation contenu date
+  entrée exercice contenu Exercice
+  entrée exercice_précédent contenu optionnel de Exercice
+  # Micro-entreprise au titre de l'exercice précédent.
+  entrée micro_antérieurement contenu booléen
+  entrée gestion_de_titres contenu booléen
+  interne texte contenu Texte
+  interne seuil contenu Ccom_d123_200.Seuil
+  résultat dans_les_seuils_exercice contenu booléen
+  résultat micro contenu booléen
+  résultat dispensée_d_annexe contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-02-02|
+  conséquence égal à Ccom2014
+
+champ d'application MicroEntreprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition seuil égal à
+    (résultat de Ccom_d123_200.Seuils avec
+      { -- date_appréciation: date_appréciation }).micro
+```
+
+### Version à compter du 2014-02-02 | LEGIARTI000028556285
+
+Par dérogation aux dispositions du troisième alinéa de l'article L. 123-12,
+les micro-entreprises, à l'exception de celles dont l'activité consiste à
+gérer des titres de participations et de valeurs mobilières, ne sont pas
+tenues d'établir d'annexe.
+
+Sont des micro-entreprises au sens du présent article les commerçants,
+personnes physiques ou personnes morales, pour lesquels, au titre du dernier
+exercice comptable clos et sur une base annuelle, deux des trois seuils
+suivants, dont le niveau et les modalités de calcul sont fixés par décret, ne
+sont pas dépassés : le total du bilan, le montant net du chiffre d'affaires ou
+le nombre moyen de salariés employés au cours de l'exercice.
+
+Lorsqu'une entreprise dépasse ou cesse de dépasser deux de ces trois seuils,
+cette circonstance n'a d'incidence que si elle se produit pendant deux
+exercices consécutifs.
+
+```catala
+champ d'application DansLesSeuils:
+  définition chiffre_affaires_annuel égal à
+    si exercice.durée_mois = 12 alors exercice.chiffre_affaires
+    sinon exercice.chiffre_affaires * (12,0 / décimal de exercice.durée_mois)
+
+  définition seuils_dépassés égal à
+    (si exercice.total_bilan > seuil.total_bilan alors 1 sinon 0)
+    + (si chiffre_affaires_annuel > seuil.chiffre_affaires alors 1 sinon 0)
+    + (si exercice.salariés > seuil.salariés alors 1 sinon 0)
+
+  # « deux des trois seuils [...] ne sont pas dépassés »
+  définition dans_les_seuils égal à seuils_dépassés <= 1
+
+champ d'application MicroEntreprise:
+  définition dans_les_seuils_exercice égal à
+    (résultat de DansLesSeuils avec
+      { -- exercice: exercice -- seuil: seuil }).dans_les_seuils
+
+  définition micro sous condition texte sous forme Ccom2014 conséquence égal à
+    selon exercice_précédent sous forme
+    -- Absent: dans_les_seuils_exercice
+    -- Présent contenu précédent:
+      si dans_les_seuils_exercice =
+        (résultat de DansLesSeuils avec
+          { -- exercice: précédent -- seuil: seuil }).dans_les_seuils
+      alors dans_les_seuils_exercice
+      sinon micro_antérieurement
+
+  définition dispensée_d_annexe égal à micro et non gestion_de_titres
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-02-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDeuxSeuilsSurTrois:
+  résultat r contenu DansLesSeuils
+
+champ d'application TestDeuxSeuilsSurTrois:
+  # Seuils de 2024 : bilan dépassé, chiffre d'affaires et effectif non.
+  définition r égal à résultat de DansLesSeuils avec {
+    -- exercice: Exercice { -- total_bilan: 500 000 € -- chiffre_affaires: 900 000 € -- salariés: 10 -- durée_mois: 12 }
+    -- seuil: Ccom_d123_200.Seuil { -- total_bilan: 450 000 € -- chiffre_affaires: 900 000 € -- salariés: 10 }
+  }
+  assertion r.seuils_dépassés = 1
+  assertion r.dans_les_seuils
+
+#[test]
+déclaration champ d'application TestBaseAnnuelle:
+  résultat r contenu DansLesSeuils
+
+champ d'application TestBaseAnnuelle:
+  # 600 000 € sur six mois font 1 200 000 € sur une base annuelle : avec le
+  # bilan, deux seuils dépassés.
+  définition r égal à résultat de DansLesSeuils avec {
+    -- exercice: Exercice { -- total_bilan: 500 000 € -- chiffre_affaires: 600 000 € -- salariés: 3 -- durée_mois: 6 }
+    -- seuil: Ccom_d123_200.Seuil { -- total_bilan: 450 000 € -- chiffre_affaires: 900 000 € -- salariés: 10 }
+  }
+  assertion r.chiffre_affaires_annuel = 1 200 000 €
+  assertion non r.dans_les_seuils
+
+#[test]
+déclaration champ d'application TestUnSeulExerciceNeComptePas:
+  résultat r contenu MicroEntreprise
+
+champ d'application TestUnSeulExerciceNeComptePas:
+  # Micro jusque-là ; 2024 dépasse deux seuils, 2023 non : elle reste micro.
+  définition r égal à résultat de MicroEntreprise avec {
+    -- date_appréciation: |2024-01-01|
+    -- exercice: Exercice { -- total_bilan: 500 000 € -- chiffre_affaires: 1 000 000 € -- salariés: 4 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Exercice { -- total_bilan: 200 000 € -- chiffre_affaires: 400 000 € -- salariés: 4 -- durée_mois: 12 }
+    -- micro_antérieurement: vrai
+    -- gestion_de_titres: faux
+  }
+  assertion non r.dans_les_seuils_exercice
+  assertion r.micro
+  assertion r.dispensée_d_annexe
+
+#[test]
+déclaration champ d'application TestDeuxExercicesConsécutifs:
+  résultat r contenu MicroEntreprise
+
+champ d'application TestDeuxExercicesConsécutifs:
+  # 2023 et 2024 dépassent tous deux deux seuils (à ceux de 2024) : elle
+  # n'est plus micro.
+  définition r égal à résultat de MicroEntreprise avec {
+    -- date_appréciation: |2024-01-01|
+    -- exercice: Exercice { -- total_bilan: 500 000 € -- chiffre_affaires: 1 000 000 € -- salariés: 4 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Exercice { -- total_bilan: 460 000 € -- chiffre_affaires: 950 000 € -- salariés: 4 -- durée_mois: 12 }
+    -- micro_antérieurement: vrai
+    -- gestion_de_titres: faux
+  }
+  assertion non r.micro
+
+#[test]
+déclaration champ d'application TestGestionDeTitres:
+  résultat r contenu MicroEntreprise
+
+champ d'application TestGestionDeTitres:
+  # Une holding micro-entreprise reste tenue d'établir une annexe.
+  définition r égal à résultat de MicroEntreprise avec {
+    -- date_appréciation: |2025-01-01|
+    -- exercice: Exercice { -- total_bilan: 100 000 € -- chiffre_affaires: 0 € -- salariés: 0 -- durée_mois: 12 }
+    -- exercice_précédent: Absent
+    -- micro_antérieurement: faux
+    -- gestion_de_titres: vrai
+  }
+  assertion r.micro
+  assertion non r.dispensée_d_annexe
+```

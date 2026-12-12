@@ -3,7 +3,7 @@
 Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
 - [Code civil](code_civil/README.md): 2900 articles
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 1 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 4 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles

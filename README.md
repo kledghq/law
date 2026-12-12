@@ -57,8 +57,10 @@ lists those that amend it.
 `scripts/anc_lines.sh` extracts the PDF files (macOS, PDFKit), and
 `python3 -I scripts/normes.py sync` writes `normes/`; `normes.py check`
 fails when it differs, or when the words of an article are not those of its
-lines in the PDF, in the same order. An article of `normes/` turns into Catala the same way
-as one of `codes/`.
+lines in the PDF, in the same order. An article of `normes/` turns into
+Catala with `normes.py implement` (see Adding an article); its `.catala_fr`
+must quote the regulation's text word for word, which `normes.py check`
+verifies. The modules are named `Pcg_214_13` for the PCG.
 
 ## OpenFisca parameters (openfisca/)
 
@@ -127,11 +129,12 @@ codes/
       article_l441_10.catala_fr          payment terms
 src/
   index.ts                               the API: typed functions, cents and yyyy-mm-dd
-  api/                                   one file per area (tva, impot-societes, commerce)
+  api/                                   one file per area (tva, impot-societes, commerce, comptabilite)
   generated/                             one file per article module, and the Catala stdlib
 test/                                    interpreter results, API tests, manifest check
 scripts/
   law.py                                 sync, implement, where, check
+  normes.py                              sync, implement, check (ANC regulations)
   run.sh                                 run an article's tests with the interpreter
   generate.sh                            articles in Catala -> src/generated, manifest.json
 COVERAGE.md                              written by law.py sync
@@ -210,13 +213,15 @@ article applies (never a guess), else the result with `version` and its
    `article_289.md` into `article_289.catala_fr`: a module that already compiles,
    with every version in force since that day, the version picker and a
    first test (`law.py where CODE NUM` prints the place of an article).
+   For an ANC regulation, `python3 -I scripts/normes.py implement
+   normes/.../article_214_13.md` does the same, with the one version held.
 2. Declare the article's scopes, write the code under each version and the
    tests. Add `> Usage de` for the articles it uses (implement them first).
 3. `scripts/run.sh codes/.../article_289.catala_fr` runs the tests with the
    interpreter.
 4. `python3 -I scripts/law.py sync` (READMEs, COVERAGE.md, modules/), then
    `python3 -I scripts/law.py check`: structure, places, dates and quotes
-   against LEGI.
+   against LEGI (`normes.py check` for the ANC regulations).
 5. `scripts/generate.sh`, then the API function and its tests.
 6. `pnpm typecheck && pnpm test`.
 
