@@ -2,8 +2,7 @@
  * Liasse fiscale of the companies at the impôt sur les sociétés, millésime
  * 2026: the arithmetic printed on the declaration n° 2065-SD, its annexe
  * 2065 bis-SD, the tables 2033-A-SD to 2033-G-SD (régime simplifié) and the
- * tables 2050-SD to 2053-SD, 2058-A-SD to 2058-C-SD and 2059-E-SD to
- * 2059-G-SD (régime réel normal), and in their notices.
+ * tables 2050-SD to 2059-G-SD (régime réel normal), and in their notices.
  *
  * Inputs: the value of each box in cents, as Kledg's books hold them, keyed
  * by the code printed on the form ('010', 'WA'; the slashed zero of the form
@@ -27,9 +26,18 @@ import * as T2050 from '../generated/F2050_2026_2050.js'
 import * as T2051 from '../generated/F2050_2026_2051.js'
 import * as T2052 from '../generated/F2050_2026_2052.js'
 import * as T2053 from '../generated/F2050_2026_2053.js'
+import * as T2054 from '../generated/F2050_2026_2054.js'
+import * as Bis2054 from '../generated/F2050_2026_2054_bis.js'
+import * as T2055 from '../generated/F2050_2026_2055.js'
+import * as T2056 from '../generated/F2050_2026_2056.js'
+import * as T2057 from '../generated/F2050_2026_2057.js'
 import * as A58 from '../generated/F2050_2026_2058_a.js'
 import * as B58 from '../generated/F2050_2026_2058_b.js'
 import * as C58 from '../generated/F2050_2026_2058_c.js'
+import * as A59 from '../generated/F2050_2026_2059_a.js'
+import * as B59 from '../generated/F2050_2026_2059_b.js'
+import * as C59 from '../generated/F2050_2026_2059_c.js'
+import * as D59 from '../generated/F2050_2026_2059_d.js'
 import * as E59 from '../generated/F2050_2026_2059_e.js'
 import * as F59 from '../generated/F2050_2026_2059_f.js'
 import * as G59 from '../generated/F2050_2026_2059_g.js'
@@ -558,6 +566,673 @@ export function form2053Result(input: {
       ligneGuIn: b.one('GU'), ligneHdIn: b.one('HD'), ligneHhIn: b.one('HH'), ligneHjIn: b.one('HJ'), ligneHkIn: b.one('HK'),
     })
     return { lines: { HI: euros(r.ligneHi), HL: euros(r.ligneHl), HM: euros(r.ligneHm), HN: euros(r.ligneHn) } }
+  })
+}
+
+// ---------------------------------------------------------------- 2054-SD
+
+/** Writes the values of a list under the codes of a column of the form. */
+const keyed = <K extends string>(codes: readonly K[], values: readonly bigint[]): Euros<K> =>
+  Object.fromEntries(codes.map((code, i) => [code, euros(values[i] ?? 0n)])) as Euros<K>
+
+// Lines in the order of the form: total I and total II; terrains to avances et acomptes; the four financial lines.
+const T2054_INTANGIBLE = {
+  opening: ['CZ', 'KD'], revaluation: ['D8', 'KE'], increase: ['D9', 'KF'],
+  transferOut: ['IN', 'IO'], disposal: ['C0', 'LV'], closing: ['D0', 'LW'], origin: ['D7', '1X'],
+} as const
+const T2054_TANGIBLE = {
+  opening: ['KG', 'KJ', 'KM', 'KP', 'KS', 'KV', 'KY', 'LB', 'LE', 'LH', 'LK'],
+  revaluation: ['KH', 'KK', 'KN', 'KQ', 'KT', 'KW', 'KZ', 'LC', 'LF', 'LI', 'LL'],
+  increase: ['KI', 'KL', 'KO', 'KR', 'KU', 'KX', 'LA', 'LD', 'LG', 'LJ', 'LM'],
+  transferOut: ['IP', 'IQ', 'IR', 'IS', 'IT', 'IU', 'IV', 'IW', 'IX', 'MY', 'NC'],
+  disposal: ['LX', 'MA', 'MD', 'MG', 'MJ', 'MM', 'MP', 'MS', 'MV', 'MZ', 'ND'],
+  closing: ['LY', 'MB', 'ME', 'MH', 'MK', 'MN', 'MQ', 'MT', 'MW', 'NA', 'NE'],
+  origin: ['LZ', 'MC', 'MF', 'MI', 'ML', 'MO', 'MR', 'MU', 'MX', 'NB', 'NF'],
+} as const
+const T2054_FINANCIAL = {
+  opening: ['8G', '8U', '1P', '1T'], revaluation: ['8M', '8V', '1R', '1U'], increase: ['8T', '8W', '1S', '1V'],
+  transferOut: ['IZ', 'I0', 'I1', 'I2'], disposal: ['0U', '0X', '2B', '2E'], closing: ['M7', '0Y', '2C', '2F'], origin: ['0W', '0Z', '2D', '2G'],
+} as const
+type T2054Group = typeof T2054_INTANGIBLE | typeof T2054_TANGIBLE | typeof T2054_FINANCIAL
+type T2054Taken = 'opening' | 'revaluation' | 'increase' | 'transferOut' | 'disposal' | 'origin'
+type T2054In = T2054Group[T2054Taken][number]
+type T2054Out =
+  | T2054Group['closing'][number]
+  | 'LN' | 'LO' | 'LP' | 'IY' | 'NG' | 'NH' | 'NI'
+  | 'LQ' | 'LR' | 'LS' | 'I3' | 'NJ' | 'NK' | '2H'
+  | '0G' | '0H' | '0J' | 'I4' | '0K' | '0L' | '0M'
+
+/**
+ * 2054-SD, immobilisations: the gross value at the end of each line (cadre
+ * B, column 3: opening + revaluation + acquisitions − transfers − disposals),
+ * total III (LN, LO, LP, IY, NG, NH, NI), total IV (LQ, LR, LS, I3, NJ, NK,
+ * 2H) and the grand total (0G, 0H, 0J, I4, 0K, 0L, 0M). The boxes taken are
+ * those of columns 1 to 3 of cadre A and 1, 2 and 4 of cadre B; the "dont
+ * composants" boxes (L9, M1, M2, M3) are not taken.
+ */
+export function form2054FixedAssets(input: { millesime: number; boxes: Boxes<T2054In> }): ForMillesime<{ lines: Euros<T2054Out>; negativeValue: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const taken: T2054Taken[] = ['opening', 'revaluation', 'increase', 'transferOut', 'disposal', 'origin']
+    const groups = [T2054_INTANGIBLE, T2054_TANGIBLE, T2054_FINANCIAL] as const
+    const b = reader<T2054In>('2054-SD', input.boxes, groups.flatMap((g) => taken.map((column): readonly T2054In[] => g[column])))
+    const r = T2054.immobilisations({
+      incorporellesDebutIn: b.list(T2054_INTANGIBLE.opening),
+      incorporellesReevaluationsIn: b.list(T2054_INTANGIBLE.revaluation),
+      incorporellesAcquisitionsIn: b.list(T2054_INTANGIBLE.increase),
+      incorporellesVirementsIn: b.list(T2054_INTANGIBLE.transferOut),
+      incorporellesCessionsIn: b.list(T2054_INTANGIBLE.disposal),
+      incorporellesOrigineIn: b.list(T2054_INTANGIBLE.origin),
+      corporellesDebutIn: b.list(T2054_TANGIBLE.opening),
+      corporellesReevaluationsIn: b.list(T2054_TANGIBLE.revaluation),
+      corporellesAcquisitionsIn: b.list(T2054_TANGIBLE.increase),
+      corporellesVirementsIn: b.list(T2054_TANGIBLE.transferOut),
+      corporellesCessionsIn: b.list(T2054_TANGIBLE.disposal),
+      corporellesOrigineIn: b.list(T2054_TANGIBLE.origin),
+      financieresDebutIn: b.list(T2054_FINANCIAL.opening),
+      financieresReevaluationsIn: b.list(T2054_FINANCIAL.revaluation),
+      financieresAcquisitionsIn: b.list(T2054_FINANCIAL.increase),
+      financieresVirementsIn: b.list(T2054_FINANCIAL.transferOut),
+      financieresCessionsIn: b.list(T2054_FINANCIAL.disposal),
+      financieresOrigineIn: b.list(T2054_FINANCIAL.origin),
+    })
+    const t3 = r.corporelles
+    const t4 = r.financieres
+    return {
+      lines: {
+        ...keyed(T2054_INTANGIBLE.closing, r.incorporelles.fin),
+        ...keyed(T2054_TANGIBLE.closing, t3.fin),
+        ...keyed(T2054_FINANCIAL.closing, t4.fin),
+        LN: euros(t3.totalDebut), LO: euros(t3.totalReevaluations), LP: euros(t3.totalAcquisitions), IY: euros(t3.totalVirements),
+        NG: euros(t3.totalCessions), NH: euros(t3.totalFin), NI: euros(t3.totalOrigine),
+        LQ: euros(t4.totalDebut), LR: euros(t4.totalReevaluations), LS: euros(t4.totalAcquisitions), I3: euros(t4.totalVirements),
+        NJ: euros(t4.totalCessions), NK: euros(t4.totalFin), '2H': euros(t4.totalOrigine),
+        '0G': euros(r.ligne0g), '0H': euros(r.ligne0h), '0J': euros(r.ligne0j), I4: euros(r.ligneI4),
+        '0K': euros(r.ligne0k), '0L': euros(r.ligne0l), '0M': euros(r.ligne0m),
+      },
+      negativeValue: r.valeurNegative,
+    }
+  })
+}
+
+// ---------------------------------------------------------------- 2054 bis-SD
+
+/** One of the lines 1 to 9 of cadre A of the 2054 bis-SD, in cents. */
+export interface RevaluationRow {
+  /** Column 1: increase of the gross amount. */
+  grossIncreaseCents: number
+  /** Column 2: increase of the depreciation. */
+  depreciationIncreaseCents?: number
+  /** Column 3: extra depreciation of the year. */
+  extraDepreciationCents?: number
+  /** Column 4: residual fraction of the items sold. */
+  residualFractionCents?: number
+  /** Column 5 of the previous year, for the items still held at the opening. */
+  previousCumulativeCents?: number
+}
+
+export interface Form2054Bis {
+  /** By line: column 1 − column 2, column 5 and column 6. */
+  rows: Array<{ gap: number; cumulative: number; specialProvision: number }>
+  /** Line 10: totals of columns 1 to 6. The total of column 6 goes to "Provisions réglementées" of the 2051-SD. */
+  totals: [number, number, number, number, number, number]
+  /** A line has used more than its gap. */
+  negativeProvision: boolean
+}
+
+/** 2054 bis-SD, cadre A: gap (col. 1 − col. 2), cumulative use at the end (col. 5: previous + col. 3 + col. 4), special provision (col. 6: gap − col. 5) and line 10. */
+export function form2054BisRevaluation(input: { millesime: number; rows: RevaluationRow[] }): ForMillesime<Form2054Bis> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const column = (pick: (row: RevaluationRow) => number | undefined, name: string) => input.rows.map((row, i) => money(pick(row) ?? 0, `rows[${i}].${name}`))
+    const r = Bis2054.ecartsDeReevaluation({
+      augmentationsDuBrutIn: column((x) => x.grossIncreaseCents, 'grossIncreaseCents'),
+      augmentationsDesAmortissementsIn: column((x) => x.depreciationIncreaseCents, 'depreciationIncreaseCents'),
+      supplementsDAmortissementIn: column((x) => x.extraDepreciationCents, 'extraDepreciationCents'),
+      fractionsResiduellesIn: column((x) => x.residualFractionCents, 'residualFractionCents'),
+      cumulsPrecedentsIn: column((x) => x.previousCumulativeCents, 'previousCumulativeCents'),
+    })
+    return {
+      rows: r.ecarts.map((gap, i) => ({ gap: euros(gap), cumulative: euros(r.cumulsFin[i]), specialProvision: euros(r.provisionsSpeciales[i]) })),
+      totals: [euros(r.totalColonne1), euros(r.totalColonne2), euros(r.totalColonne3), euros(r.totalColonne4), euros(r.totalColonne5), euros(r.totalColonne6)],
+      negativeProvision: r.provisionNegative,
+    }
+  })
+}
+
+/**
+ * 2054 bis-SD, cadre B: line 2 (columns 3 and 4 of cadre A times the deficit
+ * imputed over the provision it was imputed on, both fixed at the
+ * imputation) and line 3 (line 1 − line 2).
+ */
+export function form2054BisImputedDeficits(input: {
+  millesime: number
+  /** Line 1. */
+  openingFractionCents: number
+  column3TotalCents: number
+  column4TotalCents: number
+  imputedDeficitCents: number
+  provisionAtImputationCents: number
+}): ForMillesime<{ line2: number; line3: number }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = Bis2054.deficitsImputesSurLaProvisionSpeciale({
+      ligne1In: money(input.openingFractionCents, 'openingFractionCents'),
+      totalColonne3In: money(input.column3TotalCents, 'column3TotalCents'),
+      totalColonne4In: money(input.column4TotalCents, 'column4TotalCents'),
+      deficitImputeIn: money(input.imputedDeficitCents, 'imputedDeficitCents'),
+      provisionALImputationIn: money(input.provisionAtImputationCents, 'provisionAtImputationCents'),
+    })
+    return { line2: euros(r.ligne2), line3: euros(r.ligne3) }
+  })
+}
+
+// ---------------------------------------------------------------- 2055-SD
+
+const T2055_INTANGIBLE = { opening: ['CY', 'RE', 'PE'], allowance: ['EL', 'RF', 'PF'], decrease: ['EM', 'RI', 'PG'], closing: ['EN', 'RJ', 'PH'] } as const
+const T2055_TANGIBLE = {
+  opening: ['PI', 'PM', 'PR', 'PV', 'PZ', 'QD', 'QH', 'QL', 'QP'],
+  allowance: ['PJ', 'PN', 'PS', 'PW', 'QA', 'QE', 'QI', 'QM', 'QR'],
+  decrease: ['PK', 'PO', 'PT', 'PX', 'QB', 'QF', 'QJ', 'QN', 'QS'],
+  closing: ['PL', 'PQ', 'PU', 'PY', 'QC', 'QG', 'QK', 'QO', 'QT'],
+} as const
+type T2055Group = typeof T2055_INTANGIBLE | typeof T2055_TANGIBLE
+type T2055In = T2055Group['opening' | 'allowance' | 'decrease'][number]
+type T2055Out = T2055Group['closing'][number] | 'RK' | 'RM' | 'RN' | 'RO' | 'QU' | 'QV' | 'QW' | 'QX' | '0N' | '0P' | '0Q' | '0R'
+
+/** 2055-SD, cadre A, amortissements techniques: the amount at the end of each line (opening + dotations − decreases), total I (RK, RM, RN, RO), total II (QU, QV, QW, QX) and the grand total (0N, 0P, 0Q, 0R). */
+export function form2055Depreciation(input: { millesime: number; boxes: Boxes<T2055In> }): ForMillesime<{ lines: Euros<T2055Out>; negativeAmount: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const i = T2055_INTANGIBLE
+    const t = T2055_TANGIBLE
+    const b = reader<T2055In>('2055-SD (A)', input.boxes, [i.opening, i.allowance, i.decrease, t.opening, t.allowance, t.decrease])
+    const r = T2055.amortissementsTechniques({
+      incorporellesDebutIn: b.list(i.opening),
+      incorporellesDotationsIn: b.list(i.allowance),
+      incorporellesDiminutionsIn: b.list(i.decrease),
+      corporellesDebutIn: b.list(t.opening),
+      corporellesDotationsIn: b.list(t.allowance),
+      corporellesDiminutionsIn: b.list(t.decrease),
+    })
+    const [t1, t2] = [r.incorporelles, r.corporelles]
+    return {
+      lines: {
+        ...keyed(i.closing, t1.fin),
+        ...keyed(t.closing, t2.fin),
+        RK: euros(t1.totalDebut), RM: euros(t1.totalDotations), RN: euros(t1.totalDiminutions), RO: euros(t1.totalFin),
+        QU: euros(t2.totalDebut), QV: euros(t2.totalDotations), QW: euros(t2.totalDiminutions), QX: euros(t2.totalFin),
+        '0N': euros(r.ligne0n), '0P': euros(r.ligne0p), '0Q': euros(r.ligne0q), '0R': euros(r.ligne0r),
+      },
+      negativeAmount: r.montantNegatif,
+    }
+  })
+}
+
+// Cadre B, by column (dotations 1 to 3, reprises 4 to 6, net movement), lines in the order of the form.
+const T2055B_INTANGIBLE = [['M9', 'RP', 'N7'], ['N1', 'RQ', 'N8'], ['N2', 'RR', 'P6'], ['N3', 'RS', 'P7'], ['N4', 'RT', 'P8'], ['N5', 'RU', 'P9'], ['N6', 'RV', 'Q1']] as const
+const T2055B_TANGIBLE = [
+  ['Q2', 'Q9', 'R7', 'S5', 'T3', 'U1', 'U8', 'V6', 'W4'],
+  ['Q3', 'R1', 'R8', 'S6', 'T4', 'U2', 'U9', 'V7', 'W5'],
+  ['Q4', 'R2', 'R9', 'S7', 'T5', 'U3', 'V1', 'V8', 'W6'],
+  ['Q5', 'R3', 'S1', 'S8', 'T6', 'U4', 'V2', 'V9', 'W7'],
+  ['Q6', 'R4', 'S2', 'S9', 'T7', 'U5', 'V3', 'W1', 'W8'],
+  ['Q7', 'R5', 'S3', 'T1', 'T8', 'U6', 'V4', 'W2', 'W9'],
+  ['Q8', 'R6', 'S4', 'T2', 'T9', 'U7', 'V5', 'W3', 'X1'],
+] as const
+type T2055BGroup = typeof T2055B_INTANGIBLE | typeof T2055B_TANGIBLE
+type T2055BIn = T2055BGroup[0 | 1 | 2 | 3 | 4 | 5][number] | 'NL' | 'NM'
+type T2055BOut =
+  | T2055BGroup[6][number]
+  | 'RW' | 'RX' | 'RY' | 'RZ' | 'SB' | 'SC' | 'SD'
+  | 'X2' | 'X3' | 'X4' | 'X5' | 'X6' | 'X7' | 'X8'
+  | 'NO' | 'NP' | 'NQ' | 'NR' | 'NS' | 'NT' | 'NU' | 'NV' | 'NW' | 'NY' | 'NZ'
+
+/**
+ * 2055-SD, cadre B, amortissements dérogatoires: the net movement of each
+ * line (columns 1 to 3 minus columns 4 to 6), total I (RW to SD), total II
+ * (X2 to X8), total III (NO: NL − NM), the grand total (NP to NV) and the
+ * totals NW (NP + NQ + NR), NY (NS + NT + NU) and NZ (NW − NY).
+ * `matches2056`: NZ is TM − TN of the 2056-SD, when those two are given.
+ */
+export function form2055DerogatoryDepreciation(input: {
+  millesime: number
+  boxes: Boxes<T2055BIn>
+  /** Boxes TM (dotations) and TN (reprises) of the 2056-SD, in cents. */
+  provisions2056?: { TM: number; TN: number }
+}): ForMillesime<{ lines: Euros<T2055BOut>; matches2056: boolean | null }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const i = T2055B_INTANGIBLE
+    const t = T2055B_TANGIBLE
+    const b = reader<T2055BIn>('2055-SD (B)', input.boxes, [i[0], i[1], i[2], i[3], i[4], i[5], t[0], t[1], t[2], t[3], t[4], t[5], ['NL', 'NM']])
+    const r = T2055.amortissementsDerogatoires({
+      incorporellesDotationsDureeIn: b.list(i[0]),
+      incorporellesDotationsDegressifIn: b.list(i[1]),
+      incorporellesDotationsExceptionnelIn: b.list(i[2]),
+      incorporellesReprisesDureeIn: b.list(i[3]),
+      incorporellesReprisesDegressifIn: b.list(i[4]),
+      incorporellesReprisesExceptionnelIn: b.list(i[5]),
+      corporellesDotationsDureeIn: b.list(t[0]),
+      corporellesDotationsDegressifIn: b.list(t[1]),
+      corporellesDotationsExceptionnelIn: b.list(t[2]),
+      corporellesReprisesDureeIn: b.list(t[3]),
+      corporellesReprisesDegressifIn: b.list(t[4]),
+      corporellesReprisesExceptionnelIn: b.list(t[5]),
+      ligneNlIn: b.one('NL'),
+      ligneNmIn: b.one('NM'),
+      ligneTmIn: money(input.provisions2056?.TM ?? 0, 'provisions2056.TM'),
+      ligneTnIn: money(input.provisions2056?.TN ?? 0, 'provisions2056.TN'),
+    })
+    const [t1, t2] = [r.incorporelles, r.corporelles]
+    return {
+      lines: {
+        ...keyed(i[6], t1.mouvementsNets),
+        ...keyed(t[6], t2.mouvementsNets),
+        RW: euros(t1.totalDotationsDuree), RX: euros(t1.totalDotationsDegressif), RY: euros(t1.totalDotationsExceptionnel),
+        RZ: euros(t1.totalReprisesDuree), SB: euros(t1.totalReprisesDegressif), SC: euros(t1.totalReprisesExceptionnel), SD: euros(t1.totalMouvementNet),
+        X2: euros(t2.totalDotationsDuree), X3: euros(t2.totalDotationsDegressif), X4: euros(t2.totalDotationsExceptionnel),
+        X5: euros(t2.totalReprisesDuree), X6: euros(t2.totalReprisesDegressif), X7: euros(t2.totalReprisesExceptionnel), X8: euros(t2.totalMouvementNet),
+        NO: euros(r.ligneNo), NP: euros(r.ligneNp), NQ: euros(r.ligneNq), NR: euros(r.ligneNr), NS: euros(r.ligneNs), NT: euros(r.ligneNt),
+        NU: euros(r.ligneNu), NV: euros(r.ligneNv), NW: euros(r.ligneNw), NY: euros(r.ligneNy), NZ: euros(r.ligneNz),
+      },
+      matches2056: input.provisions2056 ? r.concordeAvecLe2056 : null,
+    }
+  })
+}
+
+/** Columns 1 and 2 of a line of cadre C of the 2055-SD, in cents: net amount at the opening, increases. */
+export interface DeferredCharge {
+  openingCents?: number
+  increasesCents?: number
+}
+
+/** 2055-SD, cadre C, charges réparties sur plusieurs exercices: the net amount at the end, Z8 (frais d'émission d'emprunt) and SR (primes de remboursement), col. 1 + col. 2 − col. 3 (Z9, SP). */
+export function form2055DeferredCharges(input: {
+  millesime: number
+  issueCosts?: DeferredCharge
+  redemptionPremiums?: DeferredCharge
+  boxes?: Boxes<'Z9' | 'SP'>
+}): ForMillesime<{ lines: Euros<'Z8' | 'SR'> }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const b = reader('2055-SD (C)', input.boxes, [['Z9', 'SP']])
+    const r = T2055.chargesReparties({
+      fraisDEmissionDebutIn: money(input.issueCosts?.openingCents ?? 0, 'issueCosts.openingCents'),
+      fraisDEmissionAugmentationsIn: money(input.issueCosts?.increasesCents ?? 0, 'issueCosts.increasesCents'),
+      ligneZ9In: b.one('Z9'),
+      primesDebutIn: money(input.redemptionPremiums?.openingCents ?? 0, 'redemptionPremiums.openingCents'),
+      primesAugmentationsIn: money(input.redemptionPremiums?.increasesCents ?? 0, 'redemptionPremiums.increasesCents'),
+      ligneSpIn: b.one('SP'),
+    })
+    return { lines: { Z8: euros(r.ligneZ8), SR: euros(r.ligneSr) } }
+  })
+}
+
+// ---------------------------------------------------------------- 2056-SD
+
+const T2056_REGULATED = { opening: ['3T', '3U', '3V', '3X', 'IJ', '3Y'], dotations: ['TA', 'TD', 'TG', 'TM', 'IK', 'TP'], reprises: ['TB', 'TE', 'TH', 'TN', 'IL', 'TQ'], closing: ['TC', 'TF', 'TI', 'TO', 'IM', 'TR'] } as const
+const T2056_RISKS = {
+  opening: ['4A', '4E', '4N', '4T', '4X', '5B', '5F', 'EO', '5R', '5V'],
+  dotations: ['4B', '4F', '4P', '4U', '4Y', '5C', '5H', 'EP', '5S', '5W'],
+  reprises: ['4C', '4G', '4R', '4V', '4Z', '5D', '5J', 'EQ', '5T', '5X'],
+  closing: ['4D', '4H', '4S', '4W', '5A', '5E', '5K', 'ER', '5U', '5Y'],
+} as const
+const T2056_IMPAIRMENT = {
+  opening: ['6A', '6E', '02', '9U', '06', '6N', '6T', '6X'],
+  dotations: ['6B', '6F', '03', '9V', '07', '6P', '6U', '6Y'],
+  reprises: ['6C', '6G', '04', '9W', '08', '6R', '6V', '6Z'],
+  closing: ['6D', '6H', '05', '9X', '09', '6S', '6W', '7A'],
+} as const
+const T2056_OTHER = ['D3', 'D4', 'D5', 'UE', 'UG', 'UJ', 'UF', 'UH', 'UK'] as const
+type T2056Group = typeof T2056_REGULATED | typeof T2056_RISKS | typeof T2056_IMPAIRMENT
+type T2056In = T2056Group['opening' | 'dotations' | 'reprises'][number] | (typeof T2056_OTHER)[number]
+type T2056Out = T2056Group['closing'][number] | 'D6' | '3Z' | 'TS' | 'TT' | 'TU' | '5Z' | 'TV' | 'TW' | 'TX' | '7B' | 'TY' | 'TZ' | 'UA' | '7C' | 'UB' | 'UC' | 'UD'
+
+export interface Form2056 {
+  lines: Euros<T2056Out>
+  /** UE + UG + UJ make the total of the dotations (UB). */
+  dotationsSplit: boolean
+  /** UF + UH + UK make the total of the reprises (UC). */
+  reprisesSplit: boolean
+  /** A line ends below zero: more reprises than the provision. */
+  negativeAmount: boolean
+}
+
+/**
+ * 2056-SD, provisions inscrites au bilan: the amount at the end of each line
+ * (opening + dotations − reprises), D6 (the "dont majorations de 30 %" line,
+ * not added to total I), total I (3Z, TS, TT, TU), total II (5Z, TV, TW, TX),
+ * total III (7B, TY, TZ, UA) and the grand total (7C, UB, UC, UD).
+ */
+export function form2056Provisions(input: { millesime: number; boxes: Boxes<T2056In> }): ForMillesime<Form2056> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const [g1, g2, g3] = [T2056_REGULATED, T2056_RISKS, T2056_IMPAIRMENT]
+    const b = reader<T2056In>('2056-SD', input.boxes, [g1.opening, g1.dotations, g1.reprises, g2.opening, g2.dotations, g2.reprises, g3.opening, g3.dotations, g3.reprises, T2056_OTHER])
+    const r = T2056.provisionsInscritesAuBilan({
+      reglementeesDebutIn: b.list(g1.opening),
+      reglementeesDotationsIn: b.list(g1.dotations),
+      reglementeesReprisesIn: b.list(g1.reprises),
+      ligneD3In: b.one('D3'),
+      ligneD4In: b.one('D4'),
+      ligneD5In: b.one('D5'),
+      risquesDebutIn: b.list(g2.opening),
+      risquesDotationsIn: b.list(g2.dotations),
+      risquesReprisesIn: b.list(g2.reprises),
+      depreciationsDebutIn: b.list(g3.opening),
+      depreciationsDotationsIn: b.list(g3.dotations),
+      depreciationsReprisesIn: b.list(g3.reprises),
+      ligneUeIn: b.one('UE'),
+      ligneUgIn: b.one('UG'),
+      ligneUjIn: b.one('UJ'),
+      ligneUfIn: b.one('UF'),
+      ligneUhIn: b.one('UH'),
+      ligneUkIn: b.one('UK'),
+    })
+    const [t1, t2, t3] = [r.reglementees, r.risques, r.depreciations]
+    return {
+      lines: {
+        ...keyed(g1.closing, t1.fin),
+        ...keyed(g2.closing, t2.fin),
+        ...keyed(g3.closing, t3.fin),
+        D6: euros(r.ligneD6),
+        '3Z': euros(t1.totalDebut), TS: euros(t1.totalDotations), TT: euros(t1.totalReprises), TU: euros(t1.totalFin),
+        '5Z': euros(t2.totalDebut), TV: euros(t2.totalDotations), TW: euros(t2.totalReprises), TX: euros(t2.totalFin),
+        '7B': euros(t3.totalDebut), TY: euros(t3.totalDotations), TZ: euros(t3.totalReprises), UA: euros(t3.totalFin),
+        '7C': euros(r.ligne7c), UB: euros(r.ligneUb), UC: euros(r.ligneUc), UD: euros(r.ligneUd),
+      },
+      dotationsSplit: r.dotationsVentilees,
+      reprisesSplit: r.reprisesVentilees,
+      negativeAmount: r.montantNegatif,
+    }
+  })
+}
+
+// ---------------------------------------------------------------- 2057-SD
+
+const T2057_RECEIVABLES = ['UL', 'UP', 'UT', 'VA', 'UX', 'Z1', 'UY', 'UZ', 'VM', 'VB', 'VN', 'VP', 'VC', 'VR', 'VS'] as const
+const T2057_DEBTS = ['7Y', '7Z', 'VG', 'VH', '8A', '8B', '8C', '8D', '8E', 'VW', 'VX', 'VQ', '8J', 'VI', '8K', 'Z2', '8L'] as const
+type T2057Receivable = (typeof T2057_RECEIVABLES)[number]
+type T2057Debt = (typeof T2057_DEBTS)[number]
+
+/**
+ * 2057-SD, cadre A, état des créances. The form prints a code for the gross
+ * amount of each line only (and for the split of the first three): every
+ * column is keyed here by the code of the gross amount of its line. Gives
+ * the part at more than one year of each line (gross − within one year),
+ * the totals VT, VU and VV, and UN, US and UW (the part at more than one
+ * year of UL, UP and UT).
+ */
+export function form2057Receivables(input: {
+  millesime: number
+  gross: Boxes<T2057Receivable>
+  withinOneYear?: Boxes<T2057Receivable>
+}): ForMillesime<{ lines: Euros<'VT' | 'VU' | 'VV' | 'UN' | 'US' | 'UW'>; overOneYear: Euros<T2057Receivable>; excessMaturity: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = T2057.etatDesCreances({
+      brutIn: reader('2057-SD (A), montant brut', input.gross, [T2057_RECEIVABLES]).list(T2057_RECEIVABLES),
+      aUnAnAuPlusIn: reader('2057-SD (A), à 1 an au plus', input.withinOneYear, [T2057_RECEIVABLES]).list(T2057_RECEIVABLES),
+    })
+    const overOneYear = keyed(T2057_RECEIVABLES, r.aPlusDUnAn)
+    return {
+      lines: { VT: euros(r.ligneVt), VU: euros(r.ligneVu), VV: euros(r.ligneVv), UN: overOneYear.UL, US: overOneYear.UP, UW: overOneYear.UT },
+      overOneYear,
+      excessMaturity: r.echeanceExcessive,
+    }
+  })
+}
+
+/**
+ * 2057-SD, cadre B, état des dettes, every column keyed by the code of the
+ * gross amount of its line: the part at more than five years of each line
+ * (gross − within one year − one to five years), the totals VY and VZ and
+ * those of columns 3 and 4, which have no code.
+ */
+export function form2057Debts(input: {
+  millesime: number
+  gross: Boxes<T2057Debt>
+  withinOneYear?: Boxes<T2057Debt>
+  oneToFiveYears?: Boxes<T2057Debt>
+}): ForMillesime<{ lines: Euros<'VY' | 'VZ'>; overFiveYears: Euros<T2057Debt>; oneToFiveYearsTotal: number; overFiveYearsTotal: number; excessMaturity: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = T2057.etatDesDettes({
+      brutIn: reader('2057-SD (B), montant brut', input.gross, [T2057_DEBTS]).list(T2057_DEBTS),
+      aUnAnAuPlusIn: reader('2057-SD (B), à 1 an au plus', input.withinOneYear, [T2057_DEBTS]).list(T2057_DEBTS),
+      aPlusDUnAnEtCinqAnsAuPlusIn: reader("2057-SD (B), à plus d'1 an et 5 ans au plus", input.oneToFiveYears, [T2057_DEBTS]).list(T2057_DEBTS),
+    })
+    return {
+      lines: { VY: euros(r.ligneVy), VZ: euros(r.ligneVz) },
+      overFiveYears: keyed(T2057_DEBTS, r.aPlusDeCinqAns),
+      oneToFiveYearsTotal: euros(r.totalAPlusDUnAnEtCinqAnsAuPlus),
+      overFiveYearsTotal: euros(r.totalAPlusDeCinqAns),
+      excessMaturity: r.echeanceExcessive,
+    }
+  })
+}
+
+// ---------------------------------------------------------------- 2059-A-SD to 2059-D-SD
+
+/** Columns 9, 10 and 11 of a line of the 2059-A-SD, in cents: a gain is positive, a loss negative. */
+export interface GainQualification {
+  shortTermCents?: number
+  longTerm19Cents?: number
+  /** 15 % or 12,80 %. */
+  longTerm15Cents?: number
+  longTerm0Cents?: number
+  /** Column 11: gain taxable at 19 % (CGI art. 208 C). */
+  taxableAt19Cents?: number
+}
+
+export interface Form2059AInput {
+  millesime: number
+  /** Lines 1 to 12, one entry per asset sold: columns 2, 3, 4, 5 and 7, then its qualification. */
+  disposals: Array<
+    GainQualification & {
+      originalValueCents: number
+      /** Column 3; left out or 0 when the asset was not revalued. */
+      revaluedNetValueCents?: number
+      taxFreeDepreciationCents?: number
+      otherDepreciationCents?: number
+      salePriceCents: number
+    }
+  >
+  /** Lines 13 to 20 (autres éléments). */
+  otherItems?: GainQualification[]
+}
+
+export interface Form2059A {
+  /** By asset sold: column 6 (revalued net value if given, else original value, minus columns 4 and 5) and column 8 (sale price − column 6). */
+  disposals: Array<{ residualValue: number; gainOrLoss: number }>
+  /** Columns 9, 10 and 11 add up to column 8 on every line 1 to 12. */
+  fullyQualified: boolean
+  /** Cadre A: total of column 9, lines 1 to 20. */
+  netShortTerm: number
+  /** Cadre B: total of column 10, lines 1 to 20, and its split by rate. */
+  netLongTerm: { total: number; at19: number; at15: number; at0: number }
+  /** Cadre C: total of column 11. */
+  otherTaxableAt19: number
+}
+
+/** 2059-A-SD, détermination des plus et moins-values: residual value and gain or loss of each asset sold, cadres A, B and C. */
+export function form2059AGains(input: Form2059AInput): ForMillesime<Form2059A> {
+  return held(input.millesime, SOURCES_2050, () => {
+    type Disposal = Form2059AInput['disposals'][number]
+    const column = (pick: (d: Disposal) => number | undefined, name: string) => input.disposals.map((d, i) => money(pick(d) ?? 0, `disposals[${i}].${name}`))
+    const other = (pick: (d: GainQualification) => number | undefined, name: string) => (input.otherItems ?? []).map((d, i) => money(pick(d) ?? 0, `otherItems[${i}].${name}`))
+    const r = A59.plusEtMoinsValues({
+      valeursDOrigineIn: column((d) => d.originalValueCents, 'originalValueCents'),
+      valeursNettesReevalueesIn: column((d) => d.revaluedNetValueCents, 'revaluedNetValueCents'),
+      amortissementsEnFranchiseIn: column((d) => d.taxFreeDepreciationCents, 'taxFreeDepreciationCents'),
+      autresAmortissementsIn: column((d) => d.otherDepreciationCents, 'otherDepreciationCents'),
+      prixDeVenteIn: column((d) => d.salePriceCents, 'salePriceCents'),
+      courtTermeIn: column((d) => d.shortTermCents, 'shortTermCents'),
+      longTerme19In: column((d) => d.longTerm19Cents, 'longTerm19Cents'),
+      longTerme15In: column((d) => d.longTerm15Cents, 'longTerm15Cents'),
+      longTerme0In: column((d) => d.longTerm0Cents, 'longTerm0Cents'),
+      taxablesA19In: column((d) => d.taxableAt19Cents, 'taxableAt19Cents'),
+      autresCourtTermeIn: other((d) => d.shortTermCents, 'shortTermCents'),
+      autresLongTerme19In: other((d) => d.longTerm19Cents, 'longTerm19Cents'),
+      autresLongTerme15In: other((d) => d.longTerm15Cents, 'longTerm15Cents'),
+      autresLongTerme0In: other((d) => d.longTerm0Cents, 'longTerm0Cents'),
+      autresTaxablesA19In: other((d) => d.taxableAt19Cents, 'taxableAt19Cents'),
+    })
+    return {
+      disposals: r.valeursResiduelles.map((v, i) => ({ residualValue: euros(v), gainOrLoss: euros(r.plusOuMoinsValues[i]) })),
+      fullyQualified: r.qualificationComplete,
+      netShortTerm: euros(r.cadreA),
+      netLongTerm: { total: euros(r.cadreB), at19: euros(r.cadreB19), at15: euros(r.cadreB15), at0: euros(r.cadreB0) },
+      otherTaxableAt19: euros(r.cadreC),
+    }
+  })
+}
+
+export interface Form2059B {
+  /** By line: amount left to reintegrate. */
+  remaining: number[]
+  /** Totals of the four columns (TOTAL 1, TOTAL 2 or TOTAL of cadre B). */
+  totals: { netGains: number; previouslyReintegrated: number; reintegratedThisYear: number; remaining: number }
+  /** A line has reintegrated more than its gain. */
+  excessReintegration: boolean
+}
+
+/**
+ * 2059-B-SD, for one group of lines (gains of the year, TOTAL 1; gains of
+ * earlier years, TOTAL 2; cadre B, TOTAL): the amount left to reintegrate
+ * (gain at the origin − reintegrated earlier − reintegrated this year) and
+ * the totals of the four columns.
+ */
+export function form2059BDeferredGains(input: {
+  millesime: number
+  rows: Array<{ netGainCents: number; previouslyReintegratedCents?: number; reintegratedThisYearCents?: number }>
+}): ForMillesime<Form2059B> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = B59.suiviDesPlusValues({
+      montantsNetsIn: input.rows.map((x, i) => money(x.netGainCents, `rows[${i}].netGainCents`)),
+      anterieurementReintegresIn: input.rows.map((x, i) => money(x.previouslyReintegratedCents ?? 0, `rows[${i}].previouslyReintegratedCents`)),
+      rapportesAuResultatIn: input.rows.map((x, i) => money(x.reintegratedThisYearCents ?? 0, `rows[${i}].reintegratedThisYearCents`)),
+    })
+    return {
+      remaining: r.restantAReintegrer.map(euros),
+      totals: {
+        netGains: euros(r.totalMontantsNets),
+        previouslyReintegrated: euros(r.totalAnterieurementReintegres),
+        reintegratedThisYear: euros(r.totalRapportesAuResultat),
+        remaining: euros(r.totalRestantAReintegrer),
+      },
+      excessReintegration: r.reintegrationExcessive,
+    }
+  })
+}
+
+export interface LongTermLosses<T> {
+  /** By line (N, then N − 1 to N − 10): balance left. */
+  balances: number[]
+  /** Totals of the columns, which the table does not print. */
+  totals: T
+  /** A line has imputed more than its losses. */
+  excessImputation: boolean
+  /** The imputations on long-term gains stay within the long-term gain of the year. */
+  withinYearGain: boolean
+}
+
+/** 2059-C-SD, cadre I (impôt sur le revenu): balance of the losses at 12,8 % of each line, column 1 − column 2. */
+export function form2059CIncomeTaxLosses(input: {
+  millesime: number
+  /** Long-term gain of the year at 12,8 %, recalled at the top of the table. */
+  yearGainCents: number
+  rows: Array<{ lossesCents: number; imputedCents?: number }>
+}): ForMillesime<LongTermLosses<{ losses: number; imputed: number; balance: number }>> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = C59.moinsValuesImpotSurLeRevenu({
+      plusValueDeLExerciceIn: money(input.yearGainCents, 'yearGainCents'),
+      moinsValuesIn: input.rows.map((x, i) => money(x.lossesCents, `rows[${i}].lossesCents`)),
+      imputationsIn: input.rows.map((x, i) => money(x.imputedCents ?? 0, `rows[${i}].imputedCents`)),
+    })
+    return {
+      balances: r.soldes.map(euros),
+      totals: { losses: euros(r.totalMoinsValues), imputed: euros(r.totalImputations), balance: euros(r.totalSoldes) },
+      excessImputation: r.imputationExcessive,
+      withinYearGain: r.imputationsDansLaLimite,
+    }
+  })
+}
+
+/** 2059-C-SD, cadre II (impôt sur les sociétés): balance to carry forward of each line, column 6 = 2 + 3 − 4 − 5. */
+export function form2059CCorporateTaxLosses(input: {
+  millesime: number
+  /** Long-term gain of the year at 15 % (or 19 %), recalled at the top of the table. */
+  yearGainCents: number
+  /** Columns 2 to 5. */
+  rows: Array<{ lossesCents?: number; lossesImputableOnResultCents?: number; imputedOnGainsCents?: number; imputedOnResultCents?: number }>
+}): ForMillesime<LongTermLosses<{ losses: number; lossesImputableOnResult: number; imputedOnGains: number; imputedOnResult: number; balance: number }>> {
+  return held(input.millesime, SOURCES_2050, () => {
+    type Row = (typeof input.rows)[number]
+    const column = (pick: (x: Row) => number | undefined, name: string) => input.rows.map((x, i) => money(pick(x) ?? 0, `rows[${i}].${name}`))
+    const r = C59.moinsValuesImpotSurLesSocietes({
+      plusValueDeLExerciceIn: money(input.yearGainCents, 'yearGainCents'),
+      moinsValuesIn: column((x) => x.lossesCents, 'lossesCents'),
+      moinsValuesImputablesSurLeResultatIn: column((x) => x.lossesImputableOnResultCents, 'lossesImputableOnResultCents'),
+      imputationsSurLesPlusValuesIn: column((x) => x.imputedOnGainsCents, 'imputedOnGainsCents'),
+      imputationsSurLeResultatIn: column((x) => x.imputedOnResultCents, 'imputedOnResultCents'),
+    })
+    return {
+      balances: r.soldes.map(euros),
+      totals: {
+        losses: euros(r.totalMoinsValues),
+        lossesImputableOnResult: euros(r.totalMoinsValuesImputablesSurLeResultat),
+        imputedOnGains: euros(r.totalImputationsSurLesPlusValues),
+        imputedOnResult: euros(r.totalImputationsSurLeResultat),
+        balance: euros(r.totalSoldes),
+      },
+      excessImputation: r.imputationExcessive,
+      withinYearGain: r.imputationsDansLaLimite,
+    }
+  })
+}
+
+/** Sub-accounts of the réserve spéciale, by the rate their gains were taxed at. */
+const D59_RATES = ['10', '15', '18', '19', '25'] as const
+type D59Rate = (typeof D59_RATES)[number]
+
+/** Lines 1, 2, 4 and 5 of a sub-account of cadre I of the 2059-D-SD, in cents. */
+export interface SpecialReserveAccount {
+  previousClosingCents?: number
+  absorbedCents?: number
+  withdrawnWithTaxCents?: number
+  withdrawnWithoutTaxCents?: number
+}
+
+/** 2059-D-SD, cadre I, by sub-account ('10', '15', '18', '19', '25'): line 3 (1 + 2), line 6 (4 + 5) and line 7 (3 − 6). */
+export function form2059DSpecialReserve(input: {
+  millesime: number
+  accounts: Partial<Record<D59Rate, SpecialReserveAccount>>
+}): ForMillesime<{ accounts: Record<D59Rate, { line3: number; line6: number; line7: number }>; excessWithdrawal: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    for (const rate of Object.keys(input.accounts)) {
+      if (!(D59_RATES as readonly string[]).includes(rate)) throw new RangeError(`2059-D-SD has no sub-account at ${rate} %`)
+    }
+    const line = (pick: (a: SpecialReserveAccount) => number | undefined, name: string) => D59_RATES.map((rate) => money(pick(input.accounts[rate] ?? {}) ?? 0, `accounts[${rate}].${name}`))
+    const r = D59.reserveSpecialeDesPlusValues({
+      ligne1In: line((a) => a.previousClosingCents, 'previousClosingCents'),
+      ligne2In: line((a) => a.absorbedCents, 'absorbedCents'),
+      ligne4In: line((a) => a.withdrawnWithTaxCents, 'withdrawnWithTaxCents'),
+      ligne5In: line((a) => a.withdrawnWithoutTaxCents, 'withdrawnWithoutTaxCents'),
+    })
+    const accounts = Object.fromEntries(D59_RATES.map((rate, i) => [rate, { line3: euros(r.ligne3[i]), line6: euros(r.ligne6[i]), line7: euros(r.ligne7[i]) }])) as Record<D59Rate, { line3: number; line6: number; line7: number }>
+    return { accounts, excessWithdrawal: r.prelevementExcessif }
+  })
+}
+
+/** 2059-D-SD, cadre II, réserve spéciale des provisions pour fluctuation des cours: closing = opening + absorbed − withdrawn (columns 3 and 4). */
+export function form2059DPriceFluctuationReserve(input: {
+  millesime: number
+  openingCents: number
+  absorbedCents?: number
+  withdrawnWithTaxCents?: number
+  withdrawnWithoutTaxCents?: number
+}): ForMillesime<{ closing: number; excessWithdrawal: boolean }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = D59.reserveSpecialeFluctuationDesCours({
+      ouvertureIn: money(input.openingCents, 'openingCents'),
+      societesAbsorbeesIn: money(input.absorbedCents ?? 0, 'absorbedCents'),
+      prelevesAvecComplementIn: money(input.withdrawnWithTaxCents ?? 0, 'withdrawnWithTaxCents'),
+      prelevesSansComplementIn: money(input.withdrawnWithoutTaxCents ?? 0, 'withdrawnWithoutTaxCents'),
+    })
+    return { closing: euros(r.cloture), excessWithdrawal: r.prelevementExcessif }
   })
 }
 

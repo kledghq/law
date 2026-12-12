@@ -18,11 +18,26 @@ import {
   form2051Liabilities,
   form2052IncomeStatement,
   form2053Result,
+  form2054BisImputedDeficits,
+  form2054BisRevaluation,
+  form2054FixedAssets,
+  form2055DeferredCharges,
+  form2055Depreciation,
+  form2055DerogatoryDepreciation,
+  form2056Provisions,
+  form2057Debts,
+  form2057Receivables,
   form2058ATaxResult,
   form2058BDeficits,
   form2058BNonDeductibleProvisions,
   form2058CAllocation,
   form2058CDetail,
+  form2059AGains,
+  form2059BDeferredGains,
+  form2059CCorporateTaxLosses,
+  form2059CIncomeTaxLosses,
+  form2059DPriceFluctuationReserve,
+  form2059DSpecialReserve,
   form2059EValueAdded,
   form2059FCapital,
   form2059GSubsidiaries,
@@ -232,6 +247,225 @@ describe('2058-A-SD, 2058-B-SD and 2058-C-SD', () => {
     expect(r).toMatchObject({ lines: { '0F': 30_002_000, ZH: 30_002_000 }, totalsEqual: true })
     expect(held(form2058CAllocation({ millesime: m, boxes: { '0D': -500_000 } }))).toMatchObject({ lines: { '0F': -5_000, ZH: 0 }, totalsEqual: false })
     expect(held(form2058CDetail({ millesime: m, boxes: { YT: 100_000, XQ: 1_200_050, SS: 300_000, ST: 800_049, YW: 70_000, '9Z': 130_000 } })).lines).toEqual({ ZJ: 24_001, YX: 2_000 })
+  })
+})
+
+describe('2054-SD to 2057-SD', () => {
+  it('closes each line of the fixed assets and totals the seven columns', () => {
+    const r = held(
+      form2054FixedAssets({
+        millesime: m,
+        boxes: {
+          KD: 5_000_000, KF: 1_000_000, LV: 500_000,
+          KS: 8_000_000, KU: 3_500_000, MJ: 1_000_000, LH: 1_500_000, LJ: 2_000_000, MY: 1_500_000,
+          '8U': 3 * MD, '0X': 500 * M, '1T': 120_050, '1V': 30_000,
+        },
+      }),
+    )
+    expect(Object.keys(r.lines)).toHaveLength(38)
+    expect(r.lines).toMatchObject({ D0: 0, LW: 55_000, MK: 105_000, NA: 20_000, '0Y': 2_500_000_000, '2F': 1_501 })
+    expect(r.lines).toMatchObject({ LN: 95_000, LO: 0, LP: 55_000, IY: 15_000, NG: 10_000, NH: 125_000, NI: 0 })
+    expect(r.lines).toMatchObject({ LQ: 3_000_001_201, LS: 300, I3: 0, NJ: 500_000_000, NK: 2_500_001_501 })
+    expect(r.lines).toMatchObject({ '0G': 3_000_146_201, '0H': 0, '0J': 65_300, I4: 15_000, '0K': 500_015_000, '0L': 2_500_181_501, '0M': 0 })
+    expect(r.lines['0L']).toBe(r.lines['0G'] + r.lines['0H'] + r.lines['0J'] - r.lines.I4 - r.lines['0K'])
+    expect(r.negativeValue).toBe(false)
+    const out = held(form2054FixedAssets({ millesime: m, boxes: { KY: 100_000, MP: 150_000, MR: 100_000 } }))
+    expect(out.lines).toMatchObject({ MQ: -500, NH: -500, NI: 1_000, '0M': 1_000 })
+    expect(out.negativeValue).toBe(true)
+    // A closing value or a total is computed, never taken.
+    expect(() => form2054FixedAssets({ millesime: m, boxes: { MQ: 100 } as never })).toThrow(/takes no box MQ/)
+    expect(() => form2054FixedAssets({ millesime: m, boxes: { L9: 100 } as never })).toThrow(/takes no box L9/)
+    expect(form2054FixedAssets({ millesime: 2025, boxes: {} })).toEqual({ available: false, millesime: 2025 })
+  })
+
+  it('follows the revaluation gaps and the special provision of the 2054 bis', () => {
+    const r = held(
+      form2054BisRevaluation({
+        millesime: m,
+        rows: [
+          { grossIncreaseCents: 40 * M, depreciationIncreaseCents: 10 * M, extraDepreciationCents: M, previousCumulativeCents: 12 * M },
+          { grossIncreaseCents: 10_000_050, depreciationIncreaseCents: 4_000_000, extraDepreciationCents: 500_000, residualFractionCents: 1_500_100, previousCumulativeCents: 4_000_000 },
+          { grossIncreaseCents: 100_000, previousCumulativeCents: 120_000 },
+        ],
+      }),
+    )
+    expect(r.rows).toEqual([
+      { gap: 30_000_000, cumulative: 13_000_000, specialProvision: 17_000_000 },
+      { gap: 60_001, cumulative: 60_001, specialProvision: 0 },
+      { gap: 1_000, cumulative: 1_200, specialProvision: -200 },
+    ])
+    expect(r.totals).toEqual([40_101_001, 10_040_000, 1_005_000, 15_001, 13_061_201, 16_999_800])
+    expect(r.negativeProvision).toBe(true)
+    const b = held(form2054BisImputedDeficits({ millesime: m, openingFractionCents: 3_400_000 * EUR, column3TotalCents: 1_005_000 * EUR, column4TotalCents: 15_001 * EUR, imputedDeficitCents: 6 * M, provisionAtImputationCents: 30 * M }))
+    expect(b).toMatchObject({ line2: 204_000, line3: 3_196_000 })
+    expect(held(form2054BisImputedDeficits({ millesime: m, openingFractionCents: 0, column3TotalCents: 100_000, column4TotalCents: 0, imputedDeficitCents: 0, provisionAtImputationCents: 0 }))).toMatchObject({ line2: 0, line3: 0 })
+  })
+
+  it('closes the depreciation of cadre A of the 2055', () => {
+    const r = held(
+      form2055Depreciation({
+        millesime: m,
+        boxes: { RE: 1_000_000, RF: 200_000, PE: 3_000_050, PF: 1_000_000, PG: 500_000, PM: 25 * M, PN: 1_250_000 * EUR, QH: 4_000_000, QI: 800_049, QJ: 4_800_000 },
+      }),
+    )
+    expect(Object.keys(r.lines)).toHaveLength(24)
+    expect(r.lines).toMatchObject({ EN: 0, RJ: 12_000, PH: 35_001, RK: 40_001, RM: 12_000, RN: 5_000, RO: 47_001 })
+    expect(r.lines).toMatchObject({ PQ: 26_250_000, QK: 0, QU: 25_040_000, QV: 1_258_000, QW: 48_000, QX: 26_250_000 })
+    expect(r.lines).toMatchObject({ '0N': 25_080_001, '0P': 1_270_000, '0Q': 53_000, '0R': 26_297_001 })
+    expect(r.negativeAmount).toBe(false)
+    expect(held(form2055Depreciation({ millesime: m, boxes: { QD: 100_000, QF: 130_000 } }))).toMatchObject({ lines: { QG: -300, '0R': -300 }, negativeAmount: true })
+  })
+
+  it('nets the derogatory depreciation of cadre B and compares it with the 2056', () => {
+    const boxes = { P9: 1_200_050, Q9: 500_000, T4: 30 * M, T7: 4 * M, NL: 2_000_000 }
+    const r = held(form2055DerogatoryDepreciation({ millesime: m, boxes, provisions2056: { TM: 30_025_000 * EUR, TN: 4_012_001 * EUR } }))
+    expect(Object.keys(r.lines)).toHaveLength(37)
+    expect(r.lines).toMatchObject({ Q1: -12_001, SC: 12_001, SD: -12_001, R6: 5_000, T9: 26_000_000, X2: 5_000, X3: 30_000_000, X6: 4_000_000, X8: 26_005_000 })
+    expect(r.lines).toMatchObject({ NO: 20_000, NP: 25_000, NQ: 30_000_000, NR: 0, NS: 0, NT: 4_000_000, NU: 12_001, NV: 26_012_999, NW: 30_025_000, NY: 4_012_001, NZ: 26_012_999 })
+    expect(r.matches2056).toBe(true)
+    expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes, provisions2056: { TM: 30 * M, TN: 0 } })).matches2056).toBe(false)
+    expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes })).matches2056).toBeNull()
+    expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes: { NM: 300_000 } })).lines).toMatchObject({ NO: -3_000, NS: 3_000, NV: -3_000, NY: 3_000, NZ: -3_000 })
+  })
+
+  it('closes the charges spread over several years', () => {
+    const r = held(form2055DeferredCharges({ millesime: m, issueCosts: { increasesCents: 50 * M }, redemptionPremiums: { openingCents: 900_050 }, boxes: { Z9: 5 * M, SP: 300_000 } }))
+    expect(r.lines).toEqual({ Z8: 45_000_000, SR: 6_001 })
+  })
+
+  it('closes and totals the provisions, and checks the split of dotations and reprises', () => {
+    const r = held(
+      form2056Provisions({
+        millesime: m,
+        boxes: {
+          '3X': 26 * M, TM: 3 * M, TN: M, D3: 300_000, D4: 60_000, D5: 10_000,
+          '4A': 5_000_000, '4B': 1_000_050, '4C': 5_000_000, '5W': 400_000,
+          '6T': 800_000, '6U': 250_000, '6V': 100_000,
+          UE: 1_650_100, UJ: 3 * M, UF: 5_100_000, UK: M,
+        },
+      }),
+    )
+    expect(Object.keys(r.lines)).toHaveLength(41)
+    expect(r.lines).toMatchObject({ TO: 28_000_000, D6: 3_500, '4D': 10_001, '5Y': 4_000, '6W': 9_500, '05': 0 })
+    expect(r.lines).toMatchObject({ '3Z': 26_000_000, TS: 3_000_000, TT: 1_000_000, TU: 28_000_000, '5Z': 50_000, TV: 14_001, TW: 50_000, TX: 14_001, '7B': 8_000, TY: 2_500, TZ: 1_000, UA: 9_500 })
+    expect(r.lines).toMatchObject({ '7C': 26_058_000, UB: 3_016_501, UC: 1_051_000, UD: 28_023_501 })
+    expect(r).toMatchObject({ dotationsSplit: true, reprisesSplit: true, negativeAmount: false })
+    const off = held(form2056Provisions({ millesime: m, boxes: { '4A': 100_000, '4C': 120_000, UF: 100_000 } }))
+    expect(off).toMatchObject({ lines: { '4D': -200, TX: -200, UC: 1_200 }, dotationsSplit: true, reprisesSplit: false, negativeAmount: true })
+    expect(() => form2056Provisions({ millesime: m, boxes: { TO: 100 } as never })).toThrow(/takes no box TO/)
+  })
+
+  it('splits the receivables and the debts by maturity', () => {
+    const a = held(
+      form2057Receivables({
+        millesime: m,
+        gross: { UP: 30 * M, UX: 12_000_050, VB: 800_000, VS: 150_000 },
+        withinOneYear: { UP: 2 * M, UX: 12_000_050, VB: 800_000, VS: 100_000 },
+      }),
+    )
+    expect(a.lines).toEqual({ VT: 30_129_501, VU: 2_129_001, VV: 28_000_500, UN: 0, US: 28_000_000, UW: 0 })
+    expect(Object.keys(a.overOneYear)).toHaveLength(15)
+    expect(a.overOneYear).toMatchObject({ UP: 28_000_000, UX: 0, VS: 500 })
+    expect(a.excessMaturity).toBe(false)
+    expect(held(form2057Receivables({ millesime: m, gross: { VA: 100_000 }, withinOneYear: { VA: 120_000 } }))).toMatchObject({ overOneYear: { VA: -200 }, excessMaturity: true })
+    // Nothing said of the maturities: everything is at more than one year.
+    expect(held(form2057Receivables({ millesime: m, gross: { Z1: 100_000 } })).lines).toMatchObject({ VT: 1_000, VU: 0, VV: 1_000 })
+    expect(() => form2057Receivables({ millesime: m, gross: { UM: 100 } as never })).toThrow(/takes no box UM/)
+
+    const b = held(
+      form2057Debts({
+        millesime: m,
+        gross: { VH: 50 * M, '8B': 9_000_049, VW: 1_200_000 },
+        withinOneYear: { VH: 5 * M, '8B': 9_000_049, VW: 1_200_000 },
+        oneToFiveYears: { VH: 20 * M },
+      }),
+    )
+    expect(b.lines).toEqual({ VY: 50_102_000, VZ: 5_102_000 })
+    expect(Object.keys(b.overFiveYears)).toHaveLength(17)
+    expect(b).toMatchObject({ overFiveYears: { VH: 25_000_000, '8B': 0 }, oneToFiveYearsTotal: 20_000_000, overFiveYearsTotal: 25_000_000, excessMaturity: false })
+    expect(held(form2057Debts({ millesime: m, gross: { '8A': 1_000_000 }, withinOneYear: { '8A': 600_000 }, oneToFiveYears: { '8A': 500_000 } }))).toMatchObject({ overFiveYears: { '8A': -1_000 }, excessMaturity: true })
+  })
+})
+
+describe('2059-A-SD to 2059-D-SD', () => {
+  it('computes the residual values, the gains and the three cadres of the 2059-A', () => {
+    const r = held(
+      form2059AGains({
+        millesime: m,
+        disposals: [
+          { originalValueCents: 5_000_000, taxFreeDepreciationCents: 3_000_050, salePriceCents: 1_200_000, shortTermCents: -799_900 },
+          { originalValueCents: 35 * M, salePriceCents: 60 * M, longTerm0Cents: 25 * M },
+          { originalValueCents: 40_000_000, revaluedNetValueCents: 65_000_000, taxFreeDepreciationCents: 15_000_000, otherDepreciationCents: 2_000_000, salePriceCents: 70_000_000, shortTermCents: 17_000_000, longTerm15Cents: 5_000_000 },
+        ],
+        otherItems: [{}, {}, { shortTermCents: 120_000 }, {}, {}, { longTerm15Cents: -1_000_000 }, {}],
+      }),
+    )
+    expect(r.disposals).toEqual([
+      { residualValue: 19_999, gainOrLoss: -7_999 },
+      { residualValue: 35_000_000, gainOrLoss: 25_000_000 },
+      { residualValue: 480_000, gainOrLoss: 220_000 },
+    ])
+    expect(r).toMatchObject({ fullyQualified: true, netShortTerm: 163_201, netLongTerm: { total: 25_040_000, at19: 0, at15: 40_000, at0: 25_000_000 }, otherTaxableAt19: 0 })
+    const partial = held(form2059AGains({ millesime: m, disposals: [{ originalValueCents: 1_000_000, taxFreeDepreciationCents: 400_000, salePriceCents: 1_000_000, shortTermCents: 300_000 }], otherItems: [{ taxableAt19Cents: 900_000 * EUR }] }))
+    expect(partial).toMatchObject({ disposals: [{ residualValue: 6_000, gainOrLoss: 4_000 }], fullyQualified: false, netShortTerm: 3_000, otherTaxableAt19: 900_000 })
+    expect(held(form2059AGains({ millesime: m, disposals: [] }))).toMatchObject({ disposals: [], fullyQualified: true, netShortTerm: 0 })
+  })
+
+  it('follows the gains left to reintegrate of the 2059-B', () => {
+    const r = held(
+      form2059BDeferredGains({
+        millesime: m,
+        rows: [
+          { netGainCents: 900_050, previouslyReintegratedCents: 300_000, reintegratedThisYearCents: 300_000 },
+          { netGainCents: 30 * M, previouslyReintegratedCents: 6 * M, reintegratedThisYearCents: 3 * M },
+        ],
+      }),
+    )
+    expect(r.remaining).toEqual([3_001, 21_000_000])
+    expect(r.totals).toEqual({ netGains: 30_009_001, previouslyReintegrated: 6_003_000, reintegratedThisYear: 3_003_000, remaining: 21_003_001 })
+    expect(r.excessReintegration).toBe(false)
+    expect(held(form2059BDeferredGains({ millesime: m, rows: [{ netGainCents: 900_000, previouslyReintegratedCents: 600_000, reintegratedThisYearCents: 400_000 }] }))).toMatchObject({ remaining: [-1_000], excessReintegration: true })
+    expect(held(form2059BDeferredGains({ millesime: m, rows: [] })).totals.remaining).toBe(0)
+  })
+
+  it('carries the long-term losses of the 2059-C forward', () => {
+    const ir = held(form2059CIncomeTaxLosses({ millesime: m, yearGainCents: 500_000, rows: [{ lossesCents: 0 }, { lossesCents: 800_050, imputedCents: 300_000 }, { lossesCents: 200_000, imputedCents: 200_000 }] }))
+    expect(ir).toMatchObject({ balances: [0, 5_001, 0], totals: { losses: 10_001, imputed: 5_000, balance: 5_001 }, excessImputation: false, withinYearGain: true })
+    const is = held(
+      form2059CCorporateTaxLosses({
+        millesime: m,
+        yearGainCents: 10 * M,
+        rows: [{}, {}, {}, { lossesCents: 40 * M, imputedOnGainsCents: 10 * M }, {}, { lossesImputableOnResultCents: 600_000 * EUR, imputedOnResultCents: 10_000_050 }],
+      }),
+    )
+    expect(is.balances).toEqual([0, 0, 0, 30_000_000, 0, 499_999])
+    expect(is.totals).toEqual({ losses: 40_000_000, lossesImputableOnResult: 600_000, imputedOnGains: 10_000_000, imputedOnResult: 100_001, balance: 30_499_999 })
+    expect(is).toMatchObject({ excessImputation: false, withinYearGain: true })
+    expect(held(form2059CCorporateTaxLosses({ millesime: m, yearGainCents: 250_000, rows: [{ lossesCents: 200_000, imputedOnGainsCents: 300_000 }] }))).toMatchObject({ balances: [-1_000], excessImputation: true, withinYearGain: false })
+  })
+
+  it('closes the special reserves of the 2059-D', () => {
+    const r = held(
+      form2059DSpecialReserve({
+        millesime: m,
+        accounts: {
+          '15': { previousClosingCents: 100_000_050, withdrawnWithTaxCents: 20_000_000 },
+          '19': { previousClosingCents: 250 * M, absorbedCents: 30 * M, withdrawnWithTaxCents: 50 * M, withdrawnWithoutTaxCents: 10 * M },
+          '25': { previousClosingCents: 100_000, withdrawnWithTaxCents: 150_000 },
+        },
+      }),
+    )
+    expect(r.accounts).toEqual({
+      '10': { line3: 0, line6: 0, line7: 0 },
+      '15': { line3: 1_000_001, line6: 200_000, line7: 800_001 },
+      '18': { line3: 0, line6: 0, line7: 0 },
+      '19': { line3: 280_000_000, line6: 60_000_000, line7: 220_000_000 },
+      '25': { line3: 1_000, line6: 1_500, line7: -500 },
+    })
+    expect(r.excessWithdrawal).toBe(true)
+    expect(() => form2059DSpecialReserve({ millesime: m, accounts: { '12': {} } as never })).toThrow(/no sub-account at 12 %/)
+    expect(held(form2059DPriceFluctuationReserve({ millesime: m, openingCents: 40 * M, absorbedCents: 2 * M, withdrawnWithTaxCents: 500_000_049, withdrawnWithoutTaxCents: M }))).toMatchObject({ closing: 36_000_000, excessWithdrawal: false })
+    expect(held(form2059DPriceFluctuationReserve({ millesime: m, openingCents: 100_000, withdrawnWithTaxCents: 60_000, withdrawnWithoutTaxCents: 50_000 }))).toMatchObject({ closing: -100, excessWithdrawal: true })
   })
 })
 

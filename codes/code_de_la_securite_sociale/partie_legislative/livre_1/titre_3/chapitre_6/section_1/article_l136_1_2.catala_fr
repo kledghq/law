@@ -1,0 +1,568 @@
+> Module Securite_sociale_l136_1_2
+
+## Code de la sécurité sociale, article L136-1-2
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
+
+**What this article computes.** The floor of the second paragraph of II, 4° (scope PlancherSmic): the
+contribution due on an unemployment allowance (and, from 16 December 2020, on
+the advantages of 2° of article L. 131-2) cannot bring its net amount, or the
+allowance added to the pay of a partial stop of work, under the salaire
+minimum de croissance; the contribution is reduced to the part above it. The
+rest of the article is not computed here: the I is the principle (the CSG is
+due on replacement income) and the II a list of excluded incomes, two of them
+by the income thresholds of article L. 136-8, III, 1° (an input of that
+article). The 1,75 % reduction of the base of earned income is not in this
+article but in article L. 136-2, I (module Securite_sociale_l136_2). Readings
+kept: the amount compared is the one left before the contribution (the
+caller deducts the other levies); the salaire minimum is an input, on the
+same period as the allowance; the same floor is used for the CRDS by the
+caller (ordonnance n° 96-50, article 14). Versions held: one section per version
+below. Before 2018-09-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13612_2018_09_01
+  -- Securitesocialel13612_2019_10_01
+  -- Securitesocialel13612_2020_12_16
+  -- Securitesocialel13612_2023_03_11
+  -- Securitesocialel13612_2023_07_01
+  -- Securitesocialel13612_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlancherSmic:
+  entrée date_appréciation contenu date
+  # Allocation (ou avantage), ajoutée à la rémunération d'activité en cas
+  # de cessation partielle d'activité, avant la contribution.
+  entrée montant_avant_contribution contenu argent
+  # Contribution calculée sur l'allocation.
+  entrée contribution_calculée contenu argent
+  # Salaire minimum de croissance de la même période.
+  entrée salaire_minimum contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat contribution_maximale contenu argent
+  résultat contribution_due contenu argent
+  résultat montant_net contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-09-01|
+  conséquence égal à Securitesocialel13612_2018_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Securitesocialel13612_2019_10_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-12-16|
+  conséquence égal à Securitesocialel13612_2020_12_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-03-11|
+  conséquence égal à Securitesocialel13612_2023_03_11
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-07-01|
+  conséquence égal à Securitesocialel13612_2023_07_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-02-28|
+  conséquence égal à Securitesocialel13612_2025_02_28
+```
+
+### Version du 2018-09-01 au 2019-10-01 | LEGIARTI000037065622
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que la retraite du
+combattant mentionnée aux articles L. 321-1 à L. 321-3 du même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage et avantages attachés à la cessation d'activité,
+versés aux travailleurs privés d'emploi, totalement ou partiellement, hors
+ceux mentionnés au 3° de l'article L. 131-2 du présent code, perçus par des
+personnes dont le montant des revenus de l'avant-dernière année tels que
+définis au IV de l'article 1417 du code général des impôts n'excède pas les
+seuils mentionnés au 1° du III de l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ne peut avoir pour effet de
+porter le montant net de celles-ci ou, en cas de cessation partielle
+d'activité, le montant cumulé de la rémunération d'activité et de l'allocation
+perçue, en deçà du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code et à
+l'article L. 722-16 du code rural et de la pêche maritime ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1.
+
+### Version du 2019-10-01 au 2020-12-16 | LEGIARTI000038836947
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que la retraite du
+combattant mentionnée aux articles L. 321-1 à L. 321-3 du même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage et avantages attachés à la cessation d'activité,
+versés aux travailleurs privés d'emploi, totalement ou partiellement, hors
+ceux mentionnés au 3° de l'article L. 131-2 du présent code, perçus par des
+personnes dont le montant des revenus de l'avant-dernière année tels que
+définis au IV de l'article 1417 du code général des impôts n'excède pas les
+seuils mentionnés au 1° du III de l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ne peut avoir pour effet de
+porter le montant net de celles-ci ou, en cas de cessation partielle
+d'activité, le montant cumulé de la rémunération d'activité et de l'allocation
+perçue, en deçà du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code et à
+l'article L. 722-16 du code rural et de la pêche maritime ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1 ;
+
+11° Les prestations de retraite, versées sous forme de rente ou de capital,
+issues d'un plan d'épargne retraite mentionné à l'article L. 224-1 du code
+monétaire et financier, lorsque ces prestations correspondent à des versements
+mentionnés au 1° de l'article L. 224-2 du même code n'ayant pas fait l'objet
+de l'option prévue au deuxième alinéa de l'article L. 224-20 du code précité.
+
+### Version du 2020-12-16 au 2023-03-11 | LEGIARTI000042683588
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que la retraite du
+combattant mentionnée aux articles L. 321-1 à L. 321-3 du même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage perçues par des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ainsi que sur les avantages
+mentionnés au 2° de l'article L. 131-2 ne peut avoir pour effet de porter leur
+montant net ou, en cas de cessation partielle d'activité, le montant cumulé de
+la rémunération d'activité et de l'allocation ou de l'avantage perçu, en deçà
+du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code et à
+l'article L. 722-16 du code rural et de la pêche maritime ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1 ;
+
+11° Les prestations de retraite, versées sous forme de rente ou de capital,
+issues d'un plan d'épargne retraite mentionné à l'article L. 224-1 du code
+monétaire et financier, lorsque ces prestations correspondent à des versements
+mentionnés au 1° de l'article L. 224-2 du même code n'ayant pas fait l'objet
+de l'option prévue au deuxième alinéa de l'article L. 224-20 du code précité.
+
+### Version du 2023-03-11 au 2023-07-01 | LEGIARTI000047288526
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que la retraite du
+combattant mentionnée aux articles L. 321-1 à L. 321-3 du même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage perçues par des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ainsi que sur les avantages
+mentionnés au 2° de l'article L. 131-2 ne peut avoir pour effet de porter leur
+montant net ou, en cas de cessation partielle d'activité, le montant cumulé de
+la rémunération d'activité et de l'allocation ou de l'avantage perçu, en deçà
+du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code et à
+l'article L. 722-16 du code rural et de la pêche maritime ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1 ;
+
+11° Les prestations de retraite, versées sous forme de rente ou de capital,
+issues d'un plan d'épargne retraite mentionné à l'article L. 224-1 du code
+monétaire et financier ou d'un sous-compte français du produit paneuropéen
+d'épargne-retraite individuelle mentionné à l'article L. 225-1 du même code,
+lorsque ces prestations correspondent à des versements mentionnés au 1° de
+l'article L. 224-2 dudit code n'ayant pas fait l'objet de l'option prévue au
+deuxième alinéa de l'article L. 224-20 du code précité.
+
+### Version du 2023-07-01 au 2025-02-28 | LEGIARTI000047770460
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que l'allocation de
+reconnaissance du combattant mentionnée aux articles L. 321-1 à L. 321-3 du
+même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage perçues par des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ainsi que sur les avantages
+mentionnés au 2° de l'article L. 131-2 ne peut avoir pour effet de porter leur
+montant net ou, en cas de cessation partielle d'activité, le montant cumulé de
+la rémunération d'activité et de l'allocation ou de l'avantage perçu, en deçà
+du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code et à
+l'article L. 722-16 du code rural et de la pêche maritime ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1 ;
+
+11° Les prestations de retraite, versées sous forme de rente ou de capital,
+issues d'un plan d'épargne retraite mentionné à l'article L. 224-1 du code
+monétaire et financier ou d'un sous-compte français du produit paneuropéen
+d'épargne-retraite individuelle mentionné à l'article L. 225-1 du même code,
+lorsque ces prestations correspondent à des versements mentionnés au 1° de
+l'article L. 224-2 dudit code n'ayant pas fait l'objet de l'option prévue au
+deuxième alinéa de l'article L. 224-20 du code précité.
+
+### Version à compter du 2025-02-28 | LEGIARTI000051289679
+
+I.-La contribution prévue à l'article L. 136-1 est due sur toute somme
+destinée à compenser la perte de revenu d'activité, y compris en tant qu'ayant
+droit, et versée sous quelque forme que ce soit et quelle qu'en soit la
+dénomination.
+
+II.-Par dérogation au I, sont exclus de l'assiette de la contribution les
+revenus suivants :
+
+1° Les pensions de retraite et d'invalidité des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code ou qui sont titulaires d'un avantage de
+vieillesse ou d'invalidité non contributif attribué par un régime de base de
+sécurité sociale sous conditions de ressources ou par le service mentionné à
+l'article L. 815-7 ;
+
+2° Les pensions servies en vertu des dispositions du code des pensions
+militaires d'invalidité et des victimes de guerre ainsi que l'allocation de
+reconnaissance du combattant mentionnée aux articles L. 321-1 à L. 321-3 du
+même code ;
+
+3° Les retraites mutuelles servies aux anciens combattants et victimes de la
+guerre dans le cadre des dispositions de l'article L. 222-2 du code de la
+mutualité ;
+
+4° Les allocations de chômage perçues par des personnes dont le montant des
+revenus de l'avant-dernière année tels que définis au IV de l'article 1417 du
+code général des impôts n'excède pas les seuils mentionnés au 1° du III de
+l'article L. 136-8 du présent code.
+
+En outre, la contribution due sur ces allocations ainsi que sur les avantages
+mentionnés au 2° de l'article L. 131-2 ne peut avoir pour effet de porter leur
+montant net ou, en cas de cessation partielle d'activité, le montant cumulé de
+la rémunération d'activité et de l'allocation ou de l'avantage perçu, en deçà
+du montant du salaire minimum de croissance ;
+
+5° L'allocation de solidarité spécifique prévue à l'article L. 5423-1 du code
+du travail ;
+
+6° Les rentes viagères et indemnités en capital servies aux victimes
+d'accident du travail ou de maladie professionnelle, ou à leurs ayants droit,
+par les organismes de sécurité sociale ou, pour leur compte, par les
+employeurs ;
+
+7° L'indemnité de cessation d'activité des travailleurs de l'amiante prévue au
+V de l'article 41 de la loi n° 98-1194 du 23 décembre 1998 de financement de
+la sécurité sociale pour 1999 ;
+
+8° L'allocation veuvage mentionnée à l'article L. 356-1 du présent code ;
+
+9° Le capital versé au titre de l'assurance décès prévue à l'article L. 361-1
+du présent code ainsi que le capital décès versé par un organisme habilité et
+bénéficiant d'un financement patronal délivré dans le cadre d'un régime
+collectif et obligatoire de protection sociale complémentaire ;
+
+10° Les revenus de remplacement versés à des bénéficiaires redevables de la
+cotisation mentionnée au deuxième alinéa du IV de l'article L. 380-3-1 ;
+
+11° Les prestations de retraite, versées sous forme de rente ou de capital,
+issues d'un plan d'épargne retraite mentionné à l'article L. 224-1 du code
+monétaire et financier ou d'un sous-compte français du produit paneuropéen
+d'épargne-retraite individuelle mentionné à l'article L. 225-1 du même code,
+lorsque ces prestations correspondent à des versements mentionnés au 1° de
+l'article L. 224-2 dudit code n'ayant pas fait l'objet de l'option prévue au
+deuxième alinéa de l'article L. 224-20 du code précité.
+
+
+```catala
+# II, 4°, second alinéa : même règle dans les six rédactions (celle du 16
+# décembre 2020 l'étend aux avantages du 2° de l'article L. 131-2).
+champ d'application PlancherSmic:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition contribution_maximale égal à
+    si montant_avant_contribution > salaire_minimum
+    alors montant_avant_contribution - salaire_minimum
+    sinon 0 €
+  définition contribution_due égal à
+    si non applicable alors contribution_calculée
+    sinon (si contribution_calculée < contribution_maximale
+           alors contribution_calculée sinon contribution_maximale)
+  définition montant_net égal à montant_avant_contribution - contribution_due
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancher:
+  résultat au_dessus contenu PlancherSmic
+  résultat écrêtée contenu PlancherSmic
+  résultat sous_le_smic contenu PlancherSmic
+  résultat grand contenu PlancherSmic
+  résultat première_rédaction contenu PlancherSmic
+  résultat avant contenu PlancherSmic
+
+champ d'application TestPlancher:
+  définition au_dessus égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- montant_avant_contribution: 2 500 € -- contribution_calculée: 152,28 €
+    -- salaire_minimum: 1 801,80 € }
+  définition écrêtée égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- montant_avant_contribution: 1 850 € -- contribution_calculée: 112,69 €
+    -- salaire_minimum: 1 801,80 € }
+  définition sous_le_smic égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2025-02-28|
+    -- montant_avant_contribution: 1 500 € -- contribution_calculée: 91,37 €
+    -- salaire_minimum: 1 801,80 € }
+  définition grand égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2023-07-01|
+    -- montant_avant_contribution: 30 000 000 €
+    -- contribution_calculée: 1 827 450 € -- salaire_minimum: 1 747,20 € }
+  définition première_rédaction égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2018-09-01|
+    -- montant_avant_contribution: 1 500 € -- contribution_calculée: 91,37 €
+    -- salaire_minimum: 1 498,47 € }
+  définition avant égal à résultat de PlancherSmic avec {
+    -- date_appréciation: |2018-08-31|
+    -- montant_avant_contribution: 1 500 € -- contribution_calculée: 91,37 €
+    -- salaire_minimum: 1 498,47 € }
+  assertion au_dessus.contribution_due = 152,28 €
+  assertion écrêtée.contribution_due = 48,20 €
+  assertion écrêtée.montant_net = 1 801,80 €
+  assertion sous_le_smic.contribution_due = 0 €
+  assertion grand.contribution_due = 1 827 450 €
+  assertion grand.montant_net = 28 172 550 €
+  assertion première_rédaction.contribution_due = 1,53 €
+  assertion non avant.applicable
+  assertion avant.contribution_due = 91,37 €
+```

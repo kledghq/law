@@ -1,0 +1,152 @@
+> Module Cgian2_22
+
+## Code général des impôts, annexe II, article 22
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; I bis : Bénéfices industriels et commerciaux ; 6 : Amortissement dégressif des biens d'équipement_
+
+**What this article computes.** Whether a fixed asset may be depreciated by the declining method (scope
+AmortissementDégressifOuvert): it belongs to one of the listed categories, it
+was not already used when the company acquired it, and its normal duration of
+use is three years at least (last paragraph). Left to judgment: whether the
+asset belongs to a listed category (an input), and the normal duration of
+use. The coefficients are in CGI art. 39 A (module Cgi_39_a). Versions held: one section per version
+below. Before 1996-07-18, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian222_1996_07_18
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AmortissementDégressifOuvert:
+  entrée date_appréciation contenu date
+  # Le bien est de l'une des catégories énumérées (matériels et outillages
+  # industriels, matériels de manutention, machines de bureau, etc.).
+  entrée catégorie_énumérée contenu booléen
+  # Dernier alinéa : bien déjà usagé au moment de son acquisition.
+  entrée bien_usagé_à_l_acquisition contenu booléen
+  # Durée normale d'utilisation, en années.
+  entrée durée_normale contenu décimal
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat durée_minimale contenu décimal
+  résultat exclu_bien_usagé contenu booléen
+  résultat exclu_durée contenu booléen
+  résultat ouvert contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1996-07-18|
+  conséquence égal à Cgian222_1996_07_18
+```
+
+### Version à compter du 1996-07-18 | LEGIARTI000006293688
+
+Les entreprises passibles de l'impôt sur les sociétés ou de l'impôt sur le
+revenu au titre des bénéfices industriels et commerciaux peuvent amortir
+suivant un système dégressif, dans les conditions fixées aux articles 23 à 25,
+les immobilisations acquises ou fabriquées par elles à compter du 1er janvier
+1960 et énumérées ci-après :
+
+Matériels et outillages utilisés pour des opérations industrielles de
+fabrication, de transformation ou de transport ;
+
+Matériels de manutention ;
+
+Installations destinées à l'épuration des eaux et à l'assainissement de
+l'atmosphère ;
+
+Installations productrices de vapeur, chaleur ou énergie ;
+
+Installations de sécurité et installations à caractère médico-social ;
+
+Machines de bureau, à l'exclusion des machines à écrire ;
+
+Matériels et outillages utilisés à des opérations de recherche scientifique ou
+technique ;
+
+Installations de magasinage et de stockage sans que puissent y être compris
+les locaux servant à l'exercice de la profession ;
+
+Immeubles et matériels des entreprises hôtelières.
+
+Sont exclus du bénéfice de l'amortissement dégressif les biens qui étaient
+déjà usagés au moment de leur acquisition par l'entreprise ainsi que ceux dont
+la durée normale d'utilisation est inférieure à trois ans.
+
+
+```catala
+champ d'application AmortissementDégressifOuvert:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Dernier alinéa : durée normale d'utilisation inférieure à trois ans.
+  définition durée_minimale égal à 3,0
+  définition exclu_bien_usagé égal à bien_usagé_à_l_acquisition
+  définition exclu_durée égal à durée_normale < durée_minimale
+  définition ouvert égal à
+    applicable et catégorie_énumérée et non exclu_bien_usagé
+    et non exclu_durée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1996-07-17| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDurée:
+  résultat trois_ans contenu AmortissementDégressifOuvert
+  résultat moins_de_trois_ans contenu AmortissementDégressifOuvert
+  résultat usagé contenu AmortissementDégressifOuvert
+  résultat hors_liste contenu AmortissementDégressifOuvert
+  résultat avant contenu AmortissementDégressifOuvert
+
+champ d'application TestDurée:
+  définition trois_ans égal à résultat de AmortissementDégressifOuvert avec {
+    -- date_appréciation: |2026-12-12| -- catégorie_énumérée: vrai
+    -- bien_usagé_à_l_acquisition: faux -- durée_normale: 3,0 }
+  définition moins_de_trois_ans égal à
+    résultat de AmortissementDégressifOuvert avec {
+    -- date_appréciation: |2026-12-12| -- catégorie_énumérée: vrai
+    -- bien_usagé_à_l_acquisition: faux -- durée_normale: 2,99 }
+  définition usagé égal à résultat de AmortissementDégressifOuvert avec {
+    -- date_appréciation: |2019-01-01| -- catégorie_énumérée: vrai
+    -- bien_usagé_à_l_acquisition: vrai -- durée_normale: 5,0 }
+  définition hors_liste égal à résultat de AmortissementDégressifOuvert avec {
+    -- date_appréciation: |2027-06-30| -- catégorie_énumérée: faux
+    -- bien_usagé_à_l_acquisition: faux -- durée_normale: 10,0 }
+  définition avant égal à résultat de AmortissementDégressifOuvert avec {
+    -- date_appréciation: |1996-07-17| -- catégorie_énumérée: vrai
+    -- bien_usagé_à_l_acquisition: faux -- durée_normale: 5,0 }
+  assertion trois_ans.ouvert
+  assertion non moins_de_trois_ans.ouvert
+  assertion moins_de_trois_ans.exclu_durée
+  assertion non usagé.ouvert
+  assertion usagé.exclu_bien_usagé et non usagé.exclu_durée
+  assertion non hors_liste.ouvert
+  assertion non avant.applicable et non avant.ouvert
+```

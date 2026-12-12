@@ -1,0 +1,322 @@
+> Module F2050_2026_2054_bis
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2054 bis-SD : Tableau des écarts de réévaluation sur immobilisations amortissables
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 6._
+
+**Écarts de réévaluation sur immobilisations amortissables, tableau n° 2054
+bis-SD (millésime 2026).**
+
+- Champ ÉcartsDeRéévaluation (cadre A, lignes 1 à 9) : pour chaque ligne, le
+  montant de l'écart (« col. 1 – col. 2 »), le montant cumulé de la marge
+  supplémentaire d'amortissement utilisée à la fin de l'exercice (colonne 5 :
+  « le montant total des sommes portées aux colonnes 3 et 4 » et « le montant
+  cumulé à la fin de l'exercice précédent ») et la provision spéciale à la
+  fin de l'exercice (colonne 6 : « (col. 1 – col. 2) – col. 5 ») ; les totaux
+  de la ligne 10 pour les six colonnes. Le total de la colonne 6 est à
+  reporter au passif du bilan (tableau n° 2051-SD), ligne « Provisions
+  réglementées ». `provision_négative` signale une ligne dont la marge
+  utilisée dépasse l'écart.
+- Champ DéficitsImputésSurLaProvisionSpéciale (cadre B) : la fraction
+  rattachée au résultat de l'exercice (ligne 2 : les montants des colonnes 3
+  et 4 du cadre A multipliés par « une fraction dont les éléments sont fixés
+  au moment de l'imputation, le numérateur étant le montant du déficit imputé
+  et le dénominateur celui de la provision ») et la fraction incluse dans la
+  provision spéciale en fin d'exercice (ligne 3 : ligne 1 moins ligne 2).
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
+augmentations dues à la réévaluation, les suppléments d'amortissement, la
+fraction résiduelle des éléments cédés et la part du cumul précédent qui
+correspond à des éléments encore à l'actif sont laissés au déclarant.
+
+```catala-metadata
+déclaration champ d'application ÉcartsDeRéévaluation:
+  # Une valeur par ligne, lignes 1 à 9 du cadre A.
+  # Colonnes 1 et 2 : augmentation du montant brut, des amortissements.
+  entrée augmentations_du_brut contenu liste de argent
+  entrée augmentations_des_amortissements contenu liste de argent
+  # Colonnes 3 et 4 : suppléments d'amortissement de l'exercice, fraction
+  # résiduelle correspondant aux éléments cédés.
+  entrée suppléments_d_amortissement contenu liste de argent
+  entrée fractions_résiduelles contenu liste de argent
+  # Montant cumulé à la fin de l'exercice précédent, pour les éléments
+  # figurant à l'actif au début de l'exercice.
+  entrée cumuls_précédents contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat écarts contenu liste de argent
+  # Colonnes 5 et 6.
+  résultat cumuls_fin contenu liste de argent
+  résultat provisions_spéciales contenu liste de argent
+  résultat provision_négative contenu booléen
+  # Ligne 10, colonnes 1 à 6.
+  résultat total_colonne_1 contenu argent
+  résultat total_colonne_2 contenu argent
+  résultat total_colonne_3 contenu argent
+  résultat total_colonne_4 contenu argent
+  résultat total_colonne_5 contenu argent
+  résultat total_colonne_6 contenu argent
+
+déclaration champ d'application DéficitsImputésSurLaProvisionSpéciale:
+  # Ligne 1 : fraction incluse dans la provision spéciale au début de l'exercice.
+  entrée ligne_1 contenu argent
+  # Totaux des colonnes 3 et 4 du cadre A.
+  entrée total_colonne_3 contenu argent
+  entrée total_colonne_4 contenu argent
+  # Fraction fixée au moment de l'imputation : déficit imputé, provision.
+  entrée déficit_imputé contenu argent
+  entrée provision_à_l_imputation contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_2 contenu argent
+  résultat ligne_3 contenu argent
+```
+
+```catala
+champ d'application ÉcartsDeRéévaluation:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Détermination du montant des écarts (col. 1 – col. 2) (1) »
+  définition écarts égal à
+    transforme chaque (b, a)
+    parmi (augmentations_du_brut, augmentations_des_amortissements)
+    en arrondi_de de b - arrondi_de de a
+
+  # « (4) Ce montant comprend : - le montant total des sommes portées aux
+  # colonnes 3 et 4; - le montant cumulé à la fin de l'exercice précédent »
+  définition cumuls_fin égal à
+    transforme chaque (p, s, f)
+    parmi (cumuls_précédents, suppléments_d_amortissement, fractions_résiduelles)
+    en arrondi_de de p + arrondi_de de s + arrondi_de de f
+
+  # « Montant de la provision spéciale à la fin de l'exercice [(col .1– col.
+  # 2) – col. 5] (5) »
+  définition provisions_spéciales égal à
+    transforme chaque (e, c) parmi (écarts, cumuls_fin) en e - c
+  définition provision_négative égal à
+    combine tout x parmi provisions_spéciales dans b initialement faux
+    avec b ou x < 0 €
+
+  # « 10 TOTAUX »
+  définition total_colonne_1 égal à
+    combine tout x parmi augmentations_du_brut dans total initialement 0 €
+    avec total + arrondi_de de x
+  définition total_colonne_2 égal à
+    combine tout x parmi augmentations_des_amortissements dans total
+    initialement 0 € avec total + arrondi_de de x
+  définition total_colonne_3 égal à
+    combine tout x parmi suppléments_d_amortissement dans total
+    initialement 0 € avec total + arrondi_de de x
+  définition total_colonne_4 égal à
+    combine tout x parmi fractions_résiduelles dans total initialement 0 €
+    avec total + arrondi_de de x
+  définition total_colonne_5 égal à
+    combine tout x parmi cumuls_fin dans total initialement 0 € avec total + x
+  définition total_colonne_6 égal à
+    combine tout x parmi provisions_spéciales dans total initialement 0 €
+    avec total + x
+
+champ d'application DéficitsImputésSurLaProvisionSpéciale:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Ligne 2 : [...] Cette partie est obtenue en multipliant les montants
+  # portés aux colonnes 3 et 4 par une fraction dont les éléments sont fixés
+  # au moment de l'imputation, le numérateur étant le montant du déficit
+  # imputé et le dénominateur celui de la provision. »
+  définition ligne_2 égal à
+    si provision_à_l_imputation = 0 € alors 0 €
+    sinon arrondi_de de (
+      (arrondi_de de total_colonne_3 + arrondi_de de total_colonne_4)
+      * (déficit_imputé / provision_à_l_imputation))
+
+  # « 3 – FRACTION INCLUSE DANS LA PROVISION SPÉCIALE EN FIN D'EXERCICE | = »
+  définition ligne_3 égal à arrondi_de de ligne_1 - ligne_2
+```
+
+### Formulaire
+
+DGFiP N° 2054 bis-SD 2026
+
+TABLEAU DES ÉCARTS DE RÉEVALUATION SUR
+
+IMMOBILISATIONS AMORTISSABLES | Formulaire obligatoire (article 53 A du
+
+Code général des impôts)
+
+Les entreprises ayant pratiqué la réévaluation légale de leurs immobilisations amortissables (art. 238 bis J du CGI)
+
+doivent joindre ce tableau à leur déclaration jusqu'à (et y compris) l'exercice au cours duquel la provision spéciale (col.
+
+6) devient nulle.
+
+Désignation de l'entreprise | Néant  *
+
+Exercice N clos le
+
+Détermination du montant des écarts
+
+Utilisation de la marge supplémentaire d'amortissement
+
+(col. 1 – col. 2) (1)
+
+Montant de la provision
+
+Au cours de l'exercice | spéciale à la fin de
+
+Augmentation | du | Augmentation du | l'exercice [(col .1– col.
+
+CADRE A | Montant cumulé à la
+
+montant brut des | montant des | Montant des | Fraction résiduelle | 2) – col. 5] (5)
+
+fin de l'exercice (4)
+
+immobilisations | amortissements | suppléments | correspondant aux
+
+d'amortissement (2) | éléments cédés (3)
+
+ |  |  |  |  | 
+
+Concessions, brevets et
+
+1
+
+droits similaires
+
+2 Fonds commercial
+
+3 Terrains
+
+4 Constructions
+
+Installations techniques
+
+5
+
+mat. et out. industriels
+
+Autres immobilisations
+
+6
+
+corporelles
+
+7 Immobilisations en cours
+
+8 Participations
+
+9 Autres titres immobilisés
+
+10 TOTAUX
+
+(1) Les augmentations du montant brut et des amortissements à inscrire respectivement aux colonnes 1 et 2 sont celles qui ont été apportées au montant des
+
+immobilisations amortissables réévaluées dans les conditions définies à l'article 238 bis J du CGI et figurent à l'actif de l'entreprise au début de l'exercice.
+
+Le montant des écarts est obtenu en soustrayant des montants portés colonne 1, ceux portés colonne 2.
+
+(2) Porter dans cette colonne le supplément de dotation de l'exercice aux comptes d'amortissement (compte de résultat) consécutif à la réévaluation.
+
+(3) Cette colonne ne concerne que les immobilisations réévaluées cédées au cours de l'exercice. Il convient d'y reporter, l'année de la cession de l'élément, le solde non
+
+utilisé de la marge supplémentaire d'amortissement.
+
+(4) Ce montant comprend :
+
+- le montant total des sommes portées aux colonnes 3 et 4;
+
+- le montant cumulé à la fin de l'exercice précédent, dans la mesure où ce montant correspond à des éléments figurant à l'actif de l'entreprise au début de l'exercice.
+
+(5) Le montant total de la provision spéciale en fin d'exercice est à reporter au passif du bilan (tableau n° 2051-SD), à la ligne « Provisions réglementées ».
+
+DÉFICITS REPORTABLES AU 31 DÉCEMBRE 1976 IMPUTÉS SUR LA PROVISION SPÉCIALE AU POINT DE VUE
+
+CADRE B
+
+FISCAL
+
+1 – FRACTION INCLUSE DANS LA PROVISION SPÉCIALE AU DÉBUT DE L'EXERCICE
+
+2 – FRACTION RATTACHÉE AU RÉSULTAT DE L'EXERCICE | _
+
+3 – FRACTION INCLUSE DANS LA PROVISION SPÉCIALE EN FIN D'EXERCICE | =
+
+Le cadre B est servi par les seules entreprises qui ont imputé leurs déficits fiscalement reportables au 31 décembre sur la provision spéciale.
+
+Il est rappelé que cette imputation est purement fiscale et ne modifie pas les montants de la provision spéciale figurant au bilan. De même, les entreprises en cause
+
+continuent à réintégrer chaque année dans leur résultat comptable le supplément d'amortissement consécutif à la réévaluation.
+
+Ligne 2 : inscrire la partie de ce déficit incluse chaque année dans les montants portés aux colonnes 3 et 4 du cadre A. Cette partie est obtenue en multipliant les montants
+
+portés aux colonnes 3 et 4 par une fraction dont les éléments sont fixés au moment de l'imputation, le numérateur étant le montant du déficit imputé et le dénominateur
+
+celui de la provision.
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2032-NOT-SD
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestÉcarts:
+  résultat r contenu ÉcartsDeRéévaluation
+
+champ d'application TestÉcarts:
+  # Des constructions réévaluées de 40 000 000 € (au-delà de
+  # 21 474 836,47 €), du matériel dont la marge est épuisée, une ligne dont
+  # la marge utilisée dépasse l'écart.
+  définition r égal à résultat de ÉcartsDeRéévaluation avec {
+    -- augmentations_du_brut: [40 000 000 €; 100 000,50 €; 1 000 €]
+    -- augmentations_des_amortissements: [10 000 000 €; 40 000 €; 0 €]
+    -- suppléments_d_amortissement: [1 000 000 €; 5 000 €; 0 €]
+    -- fractions_résiduelles: [0 €; 15 001 €; 0 €]
+    -- cumuls_précédents: [12 000 000 €; 40 000 €; 1 200 €]
+  }
+  assertion r.écarts = [30 000 000 €; 60 001 €; 1 000 €]
+  assertion r.cumuls_fin = [13 000 000 €; 60 001 €; 1 200 €]
+  assertion r.provisions_spéciales = [17 000 000 €; 0 €; -200 €]
+  assertion r.provision_négative
+  assertion r.total_colonne_1 = 40 101 001 €
+  assertion r.total_colonne_2 = 10 040 000 €
+  assertion r.total_colonne_3 = 1 005 000 €
+  assertion r.total_colonne_4 = 15 001 €
+  assertion r.total_colonne_5 = 13 061 201 €
+  assertion r.total_colonne_6 = 16 999 800 €
+  assertion r.total_colonne_6 =
+    r.total_colonne_1 - r.total_colonne_2 - r.total_colonne_5
+
+#[test]
+déclaration champ d'application TestDéficits:
+  résultat r contenu DéficitsImputésSurLaProvisionSpéciale
+
+champ d'application TestDéficits:
+  # Un déficit de 6 000 000 € imputé sur une provision de 30 000 000 € : un
+  # cinquième des colonnes 3 et 4 (1 005 000 € + 15 001 €).
+  définition r égal à résultat de DéficitsImputésSurLaProvisionSpéciale avec {
+    -- ligne_1: 3 400 000 €
+    -- total_colonne_3: 1 005 000 €
+    -- total_colonne_4: 15 001 €
+    -- déficit_imputé: 6 000 000 €
+    -- provision_à_l_imputation: 30 000 000 €
+  }
+  assertion r.ligne_2 = 204 000 €
+  assertion r.ligne_3 = 3 196 000 €
+
+#[test]
+déclaration champ d'application TestSansImputation:
+  résultat r contenu DéficitsImputésSurLaProvisionSpéciale
+
+champ d'application TestSansImputation:
+  définition r égal à résultat de DéficitsImputésSurLaProvisionSpéciale avec {
+    -- ligne_1: 0 €
+    -- total_colonne_3: 1 000 €
+    -- total_colonne_4: 0 €
+    -- déficit_imputé: 0 €
+    -- provision_à_l_imputation: 0 €
+  }
+  assertion r.ligne_2 = 0 €
+  assertion r.ligne_3 = 0 €
+```

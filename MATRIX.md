@@ -19,14 +19,14 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 80 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 31 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 29 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 52 | 0 | 1 |
-| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 8 | 1 | 0 |
-| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 45 | 1 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 52 | 0 | 0 |
+| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 9 | 0 | 0 |
+| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 2 | 0 | 0 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 1 | 0 | 0 |
-| [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 1 | 1 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 1 | 1 | 0 |
+| [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 2 | 0 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 2 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Textes non codifies](codes/textes_non_codifies) | 2154 | 0 | 1 | 0 | 0 |
@@ -108,10 +108,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 147 |
-| Candidate | 4 |
-| Partly computable | 1 |
-| Not suited | 68 |
+| In Catala | 151 |
+| Not suited | 69 |
 
 ## Articles
 
@@ -169,12 +167,12 @@ does not cite.
 | Code de la sécurité sociale | [D621-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_1.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution rates of the self-employed |
 | Code de la sécurité sociale | [D633-3](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution rates of the self-employed (pension) |
 | Code de la sécurité sociale | [L131-6](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_1/section_5/article_l131_6.catala_fr) | In Catala |  | `components/features/remuneration/remuneration-page.tsx`, `lib/mcp/remuneration-tools.ts`, `lib/remuneration/rules.ts` and 3 more | Contribution base of a majority manager's pay |
-| Code de la sécurité sociale | [L136-1-2](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_1_2.md) | Candidate |  | `lib/remuneration/rules.ts` | CSG and CRDS base |
+| Code de la sécurité sociale | [L136-1-2](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_1_2.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | CSG and CRDS base |
 | Code de la sécurité sociale | [L136-8](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr) | In Catala |  | `lib/remuneration/rules.ts`, `lib/remuneration/sources.ts` | CSG rates |
 | Code de la sécurité sociale | [L311-3](codes/code_de_la_securite_sociale/partie_legislative/livre_3/titre_1/chapitre_1/article_l311_3.catala_fr) | In Catala |  | `lib/remuneration/load-remuneration.service.ts` | Managers treated as employees: the list of cases |
 | CIBS | [A161-28](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/vat-returns/periods.ts` | Annual VAT return: due date by closing date |
 | CIBS | [D162-2](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_2/section_1/article_d162_2.catala_fr) | In Catala |  | `lib/deadlines/engine.ts` | VAT due dates |
-| CIBS | [L213-78](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/article_l213_78.md) | Partly computable |  | `lib/companies/vat-regime-on.ts`, `lib/invoices/manage-invoices.service.ts` | Cited for the franchise regime by date |
+| CIBS | [L213-78](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/article_l213_78.md) | Not suited |  | `lib/companies/vat-regime-on.ts`, `lib/invoices/manage-invoices.service.ts` | States that the exemptions of the section give no right to deduct: a qualification, nothing to compute; applies from 2027-01-01 |
 | CIBS | [L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.catala_fr) | In Catala |  | `lib/simple/categories.ts` | Cited for VAT on fuel and vehicles |
 | CIBS | [L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr) | In Catala |  | `lib/invoices/manage-invoices.service.ts`, `lib/vat-returns/franchise.ts` |  |
 | CIBS | [L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr) | In Catala |  | `components/features/deadlines/deadline-settings-card.tsx`, `lib/payroll-tax/load-payroll-tax.service.ts`, `lib/payroll-tax/rules.ts` and 1 more |  |
@@ -212,7 +210,7 @@ does not cite.
 | CGI | [213](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_213.md) | Not suited |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/sources.ts`, `lib/provisions/rules.ts` | IS not deductible from its own base |
 | CGI | [216](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_216.catala_fr) | In Catala |  | `lib/corporate-tax/sources.ts`, `lib/group/tax-integration.ts` | Parent-subsidiary: 5 % share of costs |
 | CGI | [217 octies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_217_octies.catala_fr) | In Catala |  | `lib/liasse/form-2033d.ts`, `lib/liasse/form-2058c.ts` | Investment in innovative SMEs: deduction caps |
-| CGI | [219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr) | In Catala |  | `components/features/remuneration/remuneration-page.tsx`, `lib/annexe/fixed-asset-report.ts`, `lib/corporate-tax/checks.ts` and 12 more | In Catala (rates); the long-term gains rates are not |
+| CGI | [219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr) | In Catala |  | `components/features/remuneration/remuneration-page.tsx`, `lib/annexe/fixed-asset-report.ts`, `lib/corporate-tax/checks.ts` and 12 more | In Catala: rates, and the long-term gains rates of I, a to a sexies |
 | CGI | [220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/forms.ts` | Carry-back: 1 M€ cap, undistributed profit; the créance amount is not written |
 | CGI | [222 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_222_bis.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
 | CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/liasse/form-2065.ts` | IS return due date |
@@ -278,7 +276,7 @@ does not cite.
 | CGI | [1695](codes/code_general_des_impots/livre_2/chapitre_1/section_2/iv/article_1695.catala_fr) | In Catala |  | `lib/vat-returns/classify.ts`, `lib/vat-returns/compute.ts` | VAT on imports: self-assessment |
 | CGI | [1736](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/5/article_1736.catala_fr) | In Catala |  | `lib/deadlines/rules.ts` | Fines for undeclared fees (DAS2) |
 | CGI | [1738](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.catala_fr) | In Catala |  | `lib/deadlines/rules.ts` | Fine for paper filing: 15 € per entry |
-| CGI ann. II | [22](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_22.md) | Candidate |  | `lib/fixed-assets/depreciation-plan.ts`, `lib/fixed-assets/update-fixed-asset.service.ts` | Declining depreciation: coefficients |
+| CGI ann. II | [22](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_22.catala_fr) | In Catala |  | `lib/fixed-assets/depreciation-plan.ts`, `lib/fixed-assets/update-fixed-asset.service.ts` | Declining depreciation: coefficients |
 | CGI ann. II | [205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.catala_fr) | In Catala |  | `app/api/companies/[id]/vat-deduction/route.ts`, `components/features/expense-reports/expense-report-detail.tsx`, `components/features/expense-reports/expense-report-editor.tsx` and 12 more | VAT deduction: coefficients |
 | CGI ann. II | [206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr) | In Catala |  | `components/features/expense-reports/expense-report-editor.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/expense-reports/vat-recovery.ts` and 12 more | VAT deduction: taxation and admission coefficients |
 | CGI ann. II | [207](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/b/article_207.catala_fr) | In Catala |  | `lib/mcp/drafts/training.ts`, `lib/mcp/training-tools.ts`, `lib/vat-deduction/load-vat-deduction.service.ts` and 1 more | VAT deduction: regularisations |
@@ -286,9 +284,9 @@ does not cite.
 | CGI ann. II | [242 nonies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.md) | Not suited |  | `app/api/companies/[id]/invoice-numbering/route.ts`, `components/features/companies/vat-on-debits-card.tsx`, `components/features/invoices/invoice-detail.tsx` and 10 more | Invoice mentions |
 | CGI ann. II | [242 septies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/2/article_242_septies_a.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` | VAT acomptes of the simplified regime |
 | CGI ann. II | [242-0 E](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/2_bis/article_242_0_e.catala_fr) | In Catala |  | `lib/vat-returns/compute.ts`, `lib/vat-returns/settlement.ts` | VAT credit refund: thresholds |
-| CGI ann. III | [369](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.md) | Candidate |  | `lib/deadlines/engine.ts`, `lib/payroll-tax/load-payroll-tax.service.ts` | Taxe sur les salaires: no return when nothing is due |
+| CGI ann. III | [369](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/payroll-tax/load-payroll-tax.service.ts` | Taxe sur les salaires: no return when nothing is due |
 | CGI ann. IV | [28-00 A](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_3/0i/article_28_00_a.catala_fr) | In Catala |  | `lib/expense-reports/vat-recovery.ts` | Gift of very low value: 73 € a year per beneficiary since 2021-06-12 |
-| CGI ann. IV | [39](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_39.md) | Candidate |  | `lib/deadlines/rules.ts`, `lib/deadlines/settings.ts` | VAT due dates by SIREN and form |
+| CGI ann. IV | [39](codes/code_general_des_impots_annexe_4/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_39.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/deadlines/settings.ts` | VAT due dates by SIREN and form |
 | LPF | [A47 A-1](codes/livre_des_procedures_fiscales/partie_reglementaire_arretes/partie_3/titre_2/chapitre_1/section_3/article_a47_a_1.md) | Not suited |  | `app/api/fec/route.ts`, `lib/accounting/account-code.ts`, `lib/accounting/entry-date.ts` and 20 more | FEC format |
 | LPF | [L47 A](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_1/section_3/1/article_l47_a.md) | Not suited |  | `lib/lettering/lettering.service.ts` | FEC handed to the tax office |
 | LPF | [L102 B](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b.catala_fr) | In Catala |  | `lib/invoices/import-e-invoice.service.ts` | Retention of records: 6 years, 10 for documents dated from 2027-01-01 |

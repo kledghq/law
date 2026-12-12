@@ -1,0 +1,351 @@
+> Module Cgian3_369
+
+## Code général des impôts, annexe III, article 369
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires ; a : Remise au Trésor de la taxe sur les salaires_
+
+**What this article computes.** Payment and filing of the taxe sur les salaires. PériodicitéVersements:
+yearly, quarterly or monthly payments from the tax paid the year before
+(1: under 4 000 €, from 4 000 € to 10 000 €, above 10 000 €).
+DateLimiteVersement: the 15th day after the period (year, quarter or month)
+of the pay. DéclarationAnnuelle: 15 January of the following year (3), or,
+after a transfer or an end of business, sixty days, and after the death of
+the employer, six months, both capped at 15 January of the following year
+(4, b and c). DispenseDépôt: no relevé for the employer who expects the tax
+of the year not to exceed the franchise of CGI art. 1679 or the abattement of
+art. 1679 A, no annual return when it does not exceed them (5). Readings
+kept: "dans les quinze premiers jours" ends on the 15th; "dans les soixante
+jours" ends sixty days after the day of the event, "dans les six mois" on
+the same day six months later (the last day of the month when that day does
+not exist); the franchise and the abattement are inputs (modules Cgi_1679
+and Cgi_1679_a hold them), the abattement counted only for the employers
+art. 1679 A names. Days falling on a weekend or a holiday are not moved, and
+the relevé that goes with a monthly or quarterly payment (2) has no date of
+its own. Versions held: one section per version
+below. Before 2013-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian3369_2013_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Périodicité:
+  -- Annuelle
+  -- Trimestrielle
+  -- Mensuelle
+
+déclaration champ d'application PériodicitéVersements:
+  entrée date_appréciation contenu date
+  # Montant total de la taxe sur les salaires acquittée l'année précédente.
+  entrée taxe_année_précédente contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat seuil_trimestriel contenu argent
+  résultat seuil_mensuel contenu argent
+  résultat périodicité contenu Périodicité
+
+déclaration champ d'application DateLimiteVersement:
+  entrée date_appréciation contenu date
+  # Dernier jour de l'année, du trimestre ou du mois des rémunérations.
+  entrée fin_période contenu date
+  résultat date_limite contenu date
+
+déclaration énumération Événement:
+  -- Aucun
+  # 4, b : cession ou cessation d'activité.
+  -- CessionOuCessation contenu date
+  # 4, c : décès de l'employeur.
+  -- Décès contenu date
+
+déclaration champ d'application DéclarationAnnuelle:
+  entrée date_appréciation contenu date
+  # Année au titre de laquelle la taxe est due.
+  entrée année_taxe contenu entier
+  entrée événement contenu Événement
+  interne quinze_janvier contenu date
+  interne délai contenu date
+  résultat date_limite contenu date
+
+déclaration champ d'application DispenseDépôt:
+  entrée date_appréciation contenu date
+  # Montant annuel de la taxe (estimé pour les relevés, constaté pour la
+  # déclaration annuelle).
+  entrée taxe_annuelle contenu argent
+  # Franchise du deuxième alinéa de l'article 1679 du code général des impôts.
+  entrée franchise contenu argent
+  # L'employeur est de ceux que vise l'article 1679 A du même code.
+  entrée bénéficie_abattement contenu booléen
+  # Abattement de l'article 1679 A.
+  entrée abattement contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dispensé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Cgian3369_2013_01_01
+```
+
+### Version à compter du 2013-01-01 | LEGIARTI000026848794
+
+1. Sous réserve des dispositions de l'article 406 terdecies, les sommes dues
+au titre de la taxe sur les salaires sont versées au comptable chargé du
+service des impôts des entreprises du lieu dont relève le siège de
+l'entreprise ou le principal établissement ou le domicile de l'employeur, ou,
+pour les entreprises qui relèvent des dispositions de l'article 344-0 A, le
+comptable de la direction des grandes entreprises.
+
+Lorsque le montant total de la taxe sur les salaires acquittée l'année
+précédente :
+
+a) Est inférieur à 4 000 €, les employeurs versent les sommes dues au titre de
+la taxe sur les salaires à raison des rémunérations payées pendant l'année en
+cours dans les quinze premiers jours de l'année suivante ;
+
+b) Est compris entre 4 000 € et 10 000 €, les employeurs versent les sommes
+dues au titre de la taxe sur les salaires à raison des rémunérations payées
+pendant un trimestre déterminé dans les quinze premiers jours du trimestre
+suivant ;
+
+c) Est supérieur à 10 000 €, les employeurs versent les sommes dues au titre
+de la taxe sur les salaires à raison des rémunérations payées pendant un mois
+déterminé dans les quinze premiers jours du mois suivant.
+
+2. Chaque versement, mensuel ou trimestriel, est accompagné d'un relevé dont
+le modèle est fixé par l'administration, daté et signé par l'employeur et
+indiquant notamment sa désignation, sa profession et son adresse, la période à
+laquelle s'applique ce versement et le montant de la taxe sur les salaires
+versés.
+
+3. Une déclaration annuelle permettant la liquidation et la régularisation de
+la taxe sur les salaires, dont le modèle est fixé par l'administration, est
+déposée, datée et signée par l'employeur, au lieu fixé au 1 au plus tard le 15
+janvier de l'année qui suit celle au titre de laquelle la taxe est due.
+
+Cette déclaration indique, notamment, la désignation, la profession et
+l'adresse de l'employeur, le montant des rémunérations versées au cours de
+l'année concernée, le montant de la taxe correspondante, le montant des sommes
+restant dues ou devant être restituées après déduction, le cas échéant, des
+sommes déjà versées mensuellement ou trimestriellement au titre de la même
+année.
+
+Elle est accompagnée, le cas échéant, de l'impôt ou du complément d'impôt
+exigible au titre de cette même année.
+
+4. En cas de :
+
+a) Transfert du siège, du principal établissement ou du domicile, les
+versements s'effectuent auprès du comptable du service des impôts des
+entreprises dont dépend la nouvelle adresse ;
+
+b) Cession ou de cessation d'activité, l'employeur est tenu de souscrire dans
+les soixante jours, et au plus tard le 15 janvier de l'année suivante, la
+déclaration prévue au 3 accompagnée du paiement y afférent ;
+
+c) Décès de l'employeur, la déclaration visée au 3 s'effectue dans les six
+mois du décès et au plus tard le 15 janvier de l'année suivante accompagnée du
+versement y afférent.
+
+5. Les redevables qui estiment que le montant annuel de leur taxe sur les
+salaires n'excédera pas celui de la franchise en impôt prévue au deuxième
+alinéa de l'article 1679 du code général des impôts ou de l'abattement
+mentionné à l'article 1679 A du même code ne sont pas tenus de déposer chaque
+mois ou trimestre le relevé mentionné au 2. Les redevables dont le montant
+annuel de taxe sur les salaires n'excède pas ces mêmes franchise ou abattement
+sont dispensés du dépôt de la déclaration mentionnée au 3.
+
+
+```catala
+champ d'application PériodicitéVersements:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition seuil_trimestriel égal à 4 000 €
+  définition seuil_mensuel égal à 10 000 €
+  # 1, a : inférieur à 4 000 € ; b : compris entre 4 000 € et 10 000 € ;
+  # c : supérieur à 10 000 €.
+  définition périodicité égal à
+    si taxe_année_précédente < seuil_trimestriel alors Annuelle
+    sinon (si taxe_année_précédente <= seuil_mensuel alors Trimestrielle
+           sinon Mensuelle)
+
+# 1, a à c : « dans les quinze premiers jours » de l'année, du trimestre ou
+# du mois suivant.
+champ d'application DateLimiteVersement:
+  définition date_limite égal à fin_période + 15 jour
+
+champ d'application DéclarationAnnuelle:
+  # 3 : au plus tard le 15 janvier de l'année qui suit celle au titre de
+  # laquelle la taxe est due.
+  définition quinze_janvier égal à
+    Date.depuis_année_mois_jour de (année_taxe + 1), 1, 15
+  définition délai égal à
+    selon événement sous forme
+    -- Aucun: quinze_janvier
+    # 4, b : dans les soixante jours.
+    -- CessionOuCessation contenu jour_événement: jour_événement + 60 jour
+    # 4, c : dans les six mois du décès.
+    -- Décès contenu jour_décès:
+      Date.ajout_arrondi_inférieur de jour_décès, 6 mois
+  # 4, b et c : « et au plus tard le 15 janvier de l'année suivante ».
+  définition date_limite égal à
+    si délai < quinze_janvier alors délai sinon quinze_janvier
+
+champ d'application DispenseDépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # 5 : le montant annuel n'excède pas la franchise ou l'abattement.
+  définition dispensé égal à
+    applicable
+    et (taxe_annuelle <= franchise
+        ou (bénéficie_abattement et taxe_annuelle <= abattement))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPériodicité:
+  résultat a contenu PériodicitéVersements
+  résultat b contenu PériodicitéVersements
+  résultat c contenu PériodicitéVersements
+  résultat d contenu PériodicitéVersements
+  résultat e contenu PériodicitéVersements
+
+champ d'application TestPériodicité:
+  définition a égal à résultat de PériodicitéVersements avec {
+    -- date_appréciation: |2026-12-12| -- taxe_année_précédente: 3 999,99 € }
+  définition b égal à résultat de PériodicitéVersements avec {
+    -- date_appréciation: |2026-12-12| -- taxe_année_précédente: 4 000 € }
+  définition c égal à résultat de PériodicitéVersements avec {
+    -- date_appréciation: |2019-01-01| -- taxe_année_précédente: 10 000 € }
+  définition d égal à résultat de PériodicitéVersements avec {
+    -- date_appréciation: |2027-01-01| -- taxe_année_précédente: 10 000,01 € }
+  définition e égal à résultat de PériodicitéVersements avec {
+    -- date_appréciation: |2026-12-12|
+    -- taxe_année_précédente: 30 000 000 € }
+  assertion a.périodicité sous forme Annuelle
+  assertion b.périodicité sous forme Trimestrielle
+  assertion c.périodicité sous forme Trimestrielle
+  assertion d.périodicité sous forme Mensuelle
+  assertion e.périodicité sous forme Mensuelle
+
+#[test]
+déclaration champ d'application TestDates:
+  résultat mois_ contenu DateLimiteVersement
+  résultat trimestre contenu DateLimiteVersement
+  résultat annuelle contenu DéclarationAnnuelle
+  résultat cessation contenu DéclarationAnnuelle
+  résultat cessation_tardive contenu DéclarationAnnuelle
+  résultat décès contenu DéclarationAnnuelle
+  résultat décès_fin_août contenu DéclarationAnnuelle
+  résultat décès_tardif contenu DéclarationAnnuelle
+
+champ d'application TestDates:
+  définition mois_ égal à résultat de DateLimiteVersement avec {
+    -- date_appréciation: |2026-12-12| -- fin_période: |2026-02-28| }
+  définition trimestre égal à résultat de DateLimiteVersement avec {
+    -- date_appréciation: |2026-12-12| -- fin_période: |2026-09-30| }
+  définition annuelle égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-12| -- année_taxe: 2026
+    -- événement: Aucun }
+  définition cessation égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-12| -- année_taxe: 2026
+    -- événement: CessionOuCessation contenu |2026-06-30| }
+  définition cessation_tardive égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-12| -- année_taxe: 2026
+    -- événement: CessionOuCessation contenu |2026-12-01| }
+  définition décès égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-12| -- année_taxe: 2026
+    -- événement: Décès contenu |2026-03-10| }
+  définition décès_fin_août égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2023-12-12| -- année_taxe: 2023
+    -- événement: Décès contenu |2023-08-31| }
+  définition décès_tardif égal à résultat de DéclarationAnnuelle avec {
+    -- date_appréciation: |2026-12-12| -- année_taxe: 2026
+    -- événement: Décès contenu |2026-08-31| }
+  assertion mois_.date_limite = |2026-03-15|
+  assertion trimestre.date_limite = |2026-10-15|
+  assertion annuelle.date_limite = |2027-01-15|
+  assertion cessation.date_limite = |2026-08-29|
+  assertion cessation_tardive.date_limite = |2027-01-15|
+  assertion décès.date_limite = |2026-09-10|
+  # 31 août 2023 + 6 mois : le 29 février 2024, après le 15 janvier.
+  assertion décès_fin_août.date_limite = |2024-01-15|
+  assertion décès_tardif.date_limite = |2027-01-15|
+
+#[test]
+déclaration champ d'application TestSixMois:
+  résultat fin_février contenu date
+
+champ d'application TestSixMois:
+  # 31 août + 6 mois : dernier jour de février (année bissextile ou non).
+  définition fin_février égal à
+    Date.ajout_arrondi_inférieur de |2023-08-31|, 6 mois
+  assertion fin_février = |2024-02-29|
+  assertion Date.ajout_arrondi_inférieur de |2024-08-31|, 6 mois = |2025-02-28|
+  assertion Date.ajout_arrondi_inférieur de |2024-02-29|, 6 mois = |2024-08-29|
+
+#[test]
+déclaration champ d'application TestDispense:
+  résultat franchise contenu DispenseDépôt
+  résultat au_dessus contenu DispenseDépôt
+  résultat association contenu DispenseDépôt
+  résultat sans_abattement contenu DispenseDépôt
+  résultat grand contenu DispenseDépôt
+
+champ d'application TestDispense:
+  définition franchise égal à résultat de DispenseDépôt avec {
+    -- date_appréciation: |2026-12-12| -- taxe_annuelle: 1 200 €
+    -- franchise: 1 200 € -- bénéficie_abattement: faux
+    -- abattement: 0 € }
+  définition au_dessus égal à résultat de DispenseDépôt avec {
+    -- date_appréciation: |2026-12-12| -- taxe_annuelle: 1 200,01 €
+    -- franchise: 1 200 € -- bénéficie_abattement: faux
+    -- abattement: 0 € }
+  définition association égal à résultat de DispenseDépôt avec {
+    -- date_appréciation: |2026-12-12| -- taxe_annuelle: 24 256 €
+    -- franchise: 1 200 € -- bénéficie_abattement: vrai
+    -- abattement: 24 256 € }
+  définition sans_abattement égal à résultat de DispenseDépôt avec {
+    -- date_appréciation: |2026-12-12| -- taxe_annuelle: 24 256 €
+    -- franchise: 1 200 € -- bénéficie_abattement: faux
+    -- abattement: 24 256 € }
+  définition grand égal à résultat de DispenseDépôt avec {
+    -- date_appréciation: |2026-12-12| -- taxe_annuelle: 25 000 000 €
+    -- franchise: 1 200 € -- bénéficie_abattement: vrai
+    -- abattement: 24 256 € }
+  assertion franchise.dispensé
+  assertion non au_dessus.dispensé
+  assertion association.dispensé
+  assertion non sans_abattement.dispensé
+  assertion non grand.dispensé
+```

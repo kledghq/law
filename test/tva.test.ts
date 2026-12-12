@@ -122,9 +122,34 @@ describe('vatFilingDay', () => {
     expect(on({ place: 'other', legalForm: 'company', importVat: true })).toBe(24)
     expect(on({ place: 'non_residents', legalForm: 'sa' })).toBe(19)
   })
-  it('needs the SIREN in Paris and has no rule before 2025', () => {
+  it('treats petroleum VAT as import VAT from 2025 (A161-30, 1°)', () => {
+    expect(on({ place: 'other', legalForm: 'company', petroleumVat: true })).toBe(24)
+    expect(applied(vatFilingDay({ asOf: '2026-12-12', place: 'other', legalForm: 'company', petroleumVat: true })).sources.map((x) => x.url.slice(-20))).toEqual(['LEGIARTI000051359495', 'LEGIARTI000049803722'])
+  })
+  it('uses CGI ann. IV art. 39 until 2024', () => {
+    const at = (asOf: string, i: Omit<Parameters<typeof vatFilingDay>[0], 'asOf'>) => applied(vatFilingDay({ asOf, ...i }))
+    expect(at('2024-12-31', { place: 'other', legalForm: 'company' })).toMatchObject({ day: 21, version: 'Cgian439_2022_02_05', sources: [{ label: 'CGI, annexe IV, art. 39', url: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045120090' }] })
+    expect(at('2025-01-01', { place: 'other', legalForm: 'company' })).toMatchObject({ day: 21, version: 'Cibsa16129_2025_01_01' })
+    expect(at('2014-01-01', { place: 'paris_inner_ring', legalForm: 'company', siren: '691234567' })).toMatchObject({ day: 20, version: 'Cgian439_2012_02_23' })
+    expect(at('2019-06-30', { place: 'paris_inner_ring', legalForm: 'sa', siren: '741234567' })).toMatchObject({ day: 23, version: 'Cgian439_2015_01_01' })
+    expect(at('2019-06-30', { place: 'paris_inner_ring', legalForm: 'sole_trader', surname: 'Hébert' }).day).toBe(15)
+    expect(at('2019-06-30', { place: 'other', legalForm: 'sole_trader', surname: 'Imbert' }).day).toBe(19)
+    expect(at('2019-06-30', { place: 'non_residents', legalForm: 'sa' }).day).toBe(19)
+    expect(at('2019-06-30', { place: 'other', legalForm: 'other' }).day).toBe(24)
+  })
+  it('gives the 24th to petroleum VAT from 16 January 2021 and to imports from 5 February 2022', () => {
+    const d = (asOf: string, i: { importVat?: boolean; petroleumVat?: boolean }) => applied(vatFilingDay({ asOf, place: 'other', legalForm: 'company', ...i })).day
+    expect(d('2021-01-15', { petroleumVat: true })).toBe(21)
+    expect(d('2021-01-16', { petroleumVat: true })).toBe(24)
+    expect(d('2022-02-04', { importVat: true })).toBe(21)
+    expect(d('2022-02-05', { importVat: true })).toBe(24)
+    expect(d('2024-12-31', { importVat: true })).toBe(24)
+  })
+  it('needs the SIREN in Paris and has no rule before 23 February 2012', () => {
     expect(() => on({ place: 'paris_inner_ring', legalForm: 'company' })).toThrow(TypeError)
-    expect(vatFilingDay({ asOf: '2024-12-31', place: 'other', legalForm: 'company' }).applicable).toBe(false)
+    expect(() => vatFilingDay({ asOf: '2020-01-01', place: 'paris_inner_ring', legalForm: 'company' })).toThrow(TypeError)
+    expect(vatFilingDay({ asOf: '2012-02-22', place: 'other', legalForm: 'company' }).applicable).toBe(false)
+    expect(vatFilingDay({ asOf: '2012-02-23', place: 'other', legalForm: 'company' }).applicable).toBe(true)
     expect(vatFilingPlaceOfPostalCode('92100')).toBe('paris_inner_ring')
     expect(vatFilingPlaceOfPostalCode('69001')).toBe('other')
   })

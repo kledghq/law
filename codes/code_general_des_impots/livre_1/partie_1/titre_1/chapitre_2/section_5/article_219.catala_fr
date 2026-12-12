@@ -16,6 +16,30 @@ l'historique se lise dans la règle.
 - du 1er janvier 2023 au 20 février 2026 : LEGIARTI000046868562 ;
 - à compter du 21 février 2026 : LEGIARTI000053542939.
 
+**Plus-values à long terme (I, a à a sexies, et IV).** Le champ
+TauxPlusValueLongTerme donne, selon la nature du gain, s'il relève du régime
+des plus-values à long terme et son taux : 15 % (a, premier alinéa), 10 %
+pour le résultat net de l'article 238 (a, deuxième alinéa), 19 % pour les
+titres de sociétés à prépondérance immobilière cotées (a, troisième alinéa,
+et IV), 25 % pour les titres de sociétés titulaires d'une autorisation de
+télévision numérique terrestre (a, quatrième à sixième alinéas), 0 % pour les
+titres de participation, avec une quote-part de frais et charges de 12 % du
+montant brut des plus-values (a quinquies), 0 % pour la fraction éligible des
+parts et distributions de capital-risque (a sexies) ; hors du régime, donc au
+taux normal, pour les autres éléments d'actif (a ter, a quater), les titres
+du a sexies-0, les titres de sociétés à prépondérance immobilière non cotées
+(a sexies-0 bis) et ceux de sociétés d'un État ou territoire non coopératif
+(a sexies-0 ter). Le champ ImpositionPlusValueLongTerme en tire l'impôt
+séparé, la quote-part et le montant à comprendre dans le résultat au taux
+normal. Restent à l'appréciation : la nature du gain (titres de participation
+au sens du a quinquies, prépondérance immobilière, délai de deux ans de
+l'article 39 duodecies), la compensation des plus et moins-values qui donne
+le montant net, l'imputation des moins-values antérieures, l'emploi du
+résultat net de l'article 238 à compenser le déficit d'exploitation, et la
+fraction du 2 du a sexies. Le texte ne fixe pas d'arrondi propre à ces
+impositions : les produits sont au centime le plus proche, l'arrondi de la
+cotisation (article 1657) est laissé à l'appelant.
+
 La date d'appréciation est celle de la clôture de l'exercice. Avant le 1er
 janvier 2023, Kledg ne tient pas de règle.
 
@@ -35,6 +59,75 @@ déclaration énumération DuréeExercice:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+# Nature du gain, pour le régime des plus-values à long terme du I.
+déclaration énumération NatureGain:
+  # a, premier alinéa, et a ter, premier alinéa : parts de fonds commun de
+  # placement à risques, de fonds professionnel de capital investissement
+  # ou de société de capital-risque détenues depuis au moins cinq ans, hors
+  # la fraction du a sexies.
+  -- PartsDeCapitalRisque
+  # a sexies : fraction des sommes réparties, des distributions ou de la
+  # plus-value afférente à des actions ou parts détenues depuis deux ans au
+  # moins, le fonds ou la société ayant détenu 5 % au moins du capital de la
+  # société émettrice pendant deux ans au moins.
+  -- FractionCapitalRisqueÉligible
+  # a, deuxième alinéa : résultat net bénéficiaire de l'article 238.
+  -- RésultatNetArticle238
+  # a, troisième alinéa : titres de sociétés à prépondérance immobilière
+  # cotées.
+  -- TitresPrépondéranceImmobilièreCotés
+  # a, quatrième à sixième alinéas : titres de sociétés titulaires d'une
+  # autorisation de télévision numérique terrestre, ou les contrôlant.
+  -- TitresAutorisationAudiovisuelle
+  # a quinquies : titres de participation du troisième alinéa.
+  -- TitresDeParticipation
+  # a sexies-0 : titres dont le prix de revient est au moins égal à
+  # 22 800 000 €, sans détention de 5 % du capital.
+  -- TitresPrixDeRevientÉlevé
+  # a sexies-0 bis : titres de sociétés à prépondérance immobilière non
+  # cotées.
+  -- TitresPrépondéranceImmobilièreNonCotés
+  # a sexies-0 ter : titres de sociétés établies dans un État ou territoire
+  # non coopératif.
+  -- TitresÉtatNonCoopératif
+  # a ter et a quater : autres titres du portefeuille et autres éléments
+  # d'actif.
+  -- AutreÉlémentActif
+
+déclaration champ d'application TauxPlusValueLongTerme:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureGain
+  interne texte contenu Texte
+  interne taux_normal contenu décimal
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Faux : le gain est compris dans le résultat imposable au taux normal
+  # (ou au taux réduit du b).
+  résultat régime_long_terme contenu booléen
+  # Taux de l'imposition séparée ; le taux normal hors du régime.
+  résultat taux contenu décimal
+  # a quinquies, deuxième alinéa : 12 % du montant brut des plus-values.
+  résultat taux_quote_part contenu décimal
+
+déclaration champ d'application ImpositionPlusValueLongTerme:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureGain
+  # Montant net des plus-values à long terme de cette nature (ou résultat
+  # net de l'article 238) ; négatif pour une moins-value nette.
+  entrée montant_net contenu argent
+  # Montant brut des plus-values de cession de titres de participation.
+  entrée plus_values_brutes contenu argent
+  interne taux_applicable contenu TauxPlusValueLongTerme
+  résultat applicable contenu booléen
+  résultat régime_long_terme contenu booléen
+  résultat taux contenu décimal
+  résultat impôt_séparé contenu argent
+  résultat quote_part_frais_et_charges contenu argent
+  # Montant à comprendre dans le résultat soumis au taux normal : le gain
+  # exclu du régime, ou la quote-part de frais et charges.
+  résultat montant_au_taux_normal contenu argent
 
 déclaration champ d'application ImpôtSurLesSociétés:
   # Date de clôture de l'exercice.
@@ -139,6 +232,147 @@ plus proche. La fraction d'euro égale à 0,50 est comptée pour 1.
 
 Le taux normal de l'impôt est fixé à 25 %.
 
+a. Le montant net des plus-values à long terme fait l'objet d'une imposition
+séparée au taux de 15 %.
+
+Le résultat net bénéficiaire déterminé en application de l'article 238 est
+soustrait du résultat soumis au taux normal et fait l'objet d'une imposition
+séparée au taux de 10 %. Toutefois, ce résultat net n'est pas imposable
+lorsqu'il est utilisé pour compenser le déficit d'exploitation de l'exercice.
+Le déficit ainsi imputé ne peut plus être reporté sur les bénéfices des
+exercices ultérieurs.
+
+Pour les exercices ouverts à compter du 31 décembre 2007, le montant net des
+plus-values à long terme afférentes aux titres des sociétés à prépondérance
+immobilière définies au a sexies-0 bis cotées est imposé au taux prévu au IV.
+
+Est imposé au taux de 25 % le montant net des plus-values à long terme
+provenant de la cession :
+
+1° Des titres de sociétés dont l'actif est, à la date de la cession, constitué
+pour plus de 50 % de sa valeur réelle par une autorisation d'usage de
+ressources radioélectriques pour la diffusion de tout service de télévision
+par voie hertzienne terrestre en mode numérique délivrée par l'Autorité de
+régulation de la communication audiovisuelle et numérique dans les conditions
+prévues à l'article 30-1 de la loi n° 86-1067 du 30 septembre 1986 relative à
+la liberté de communication ;
+
+2° Des titres de sociétés contrôlant une société définie au 1° du présent a et
+dont l'actif est, à la date de la cession, constitué pour plus de 50 % de sa
+valeur réelle par les titres d'une société mentionnée au même 1°.
+
+[...]
+
+a ter. Le régime des plus-values et moins-values à long terme cesse de
+s'appliquer au résultat de la cession de titres du portefeuille réalisée au
+cours d'un exercice ouvert à compter du 1er janvier 1994 à l'exclusion des
+parts ou actions de sociétés revêtant le caractère de titres de participation
+et des parts de fonds commun de placement à risques, de fonds professionnel de
+capital investissement ou de société de capital risque qui remplissent les
+conditions prévues au II ou au III bis de l'article 163 quinquies B ou à
+l'article 1er-1 de la loi n° 85-695 du 11 juillet 1985 portant diverses
+dispositions d'ordre économique et financier et qui sont détenues par
+l'entreprise depuis au moins cinq ans.
+
+[...]
+
+a quater. Pour les exercices ouverts à compter du 1er janvier 1997, le régime
+des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession des éléments d'actif, à l'exception des
+parts ou actions visées aux premier et troisième alinéas du a ter.
+
+[...]
+
+a quinquies. Pour les exercices ouverts à compter du 1er janvier 2006, le
+montant net des plus-values à long terme afférentes à des titres de
+participation fait l'objet d'une imposition séparée au taux de 8 %. Ce taux
+est fixé à 0 % pour les exercices ouverts à compter du 1er janvier 2007.
+
+Une quote-part de frais et charges égale à 12 % du montant brut des
+plus-values de cession est prise en compte pour la détermination du résultat
+imposable.
+
+Les titres de participation mentionnés au premier alinéa sont les titres de
+participation revêtant ce caractère sur le plan comptable, les actions
+acquises en exécution d'une offre publique d'achat ou d'échange par
+l'entreprise qui en est l'initiatrice et les titres ouvrant droit au régime
+des sociétés mères à condition de détenir au moins 5 % des droits de vote de
+la société émettrice, si ces actions ou titres sont inscrits en comptabilité
+au compte titres de participation ou à une subdivision spéciale d'un autre
+compte du bilan correspondant à leur qualification comptable, à l'exception
+des titres des sociétés à prépondérance immobilière définis au troisième
+alinéa du a.
+
+[...]
+
+a sexies-0) Pour les exercices clos à compter du 31 décembre 2006, le régime
+des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession des titres, autres que ceux mentionnés au
+troisième alinéa du a quinquies, dont le prix de revient est au moins égal à
+22 800 000 € et qui satisfont aux conditions ouvrant droit au régime des
+sociétés mères autres que la détention de 5 % au moins du capital de la
+société émettrice.
+
+[...]
+
+a sexies-0 bis) Le régime des plus et moins-values à long terme cesse de
+s'appliquer à la plus ou moins-value provenant des cessions de titres de
+sociétés à prépondérance immobilière non cotées réalisées à compter du 26
+septembre 2007. Sont considérées comme des sociétés à prépondérance
+immobilière les sociétés dont l'actif est, à la date de la cession de ces
+titres ou a été à la clôture du dernier exercice précédant cette cession,
+constitué pour plus de 50 % de sa valeur réelle par des immeubles, des droits
+portant sur des immeubles, des droits afférents à un contrat de crédit-bail
+conclu dans les conditions prévues au 2 de l'article L. 313-7 du code
+monétaire et financier ou par des titres d'autres sociétés à prépondérance
+immobilière. Pour l'application de ces dispositions, ne sont pas pris en
+considération les immeubles ou les droits mentionnés à la phrase précédente
+lorsque ces biens ou droits sont affectés par l'entreprise à sa propre
+exploitation industrielle, commerciale ou agricole ou à l'exercice d'une
+profession non commerciale.
+
+[...]
+
+a sexies-0 ter)-Pour les exercices ouverts à compter du 1er janvier 2011, le
+régime des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession de titres de sociétés établies dans un
+Etat ou territoire non coopératif au sens de l'article 238-0 A autre que ceux
+mentionnés au 2° du 2 bis du même article 238-0 A, sauf si la société
+détentrice des titres apporte la preuve que les opérations de la société
+établie hors de France dans laquelle est prise la participation correspondent
+à des opérations réelles qui n'ont ni pour objet ni pour effet de permettre,
+dans un but de fraude fiscale, la localisation de bénéfices dans un tel Etat
+ou territoire.
+
+[...]
+
+a sexies. 1. Pour les exercices ouverts à compter du 1er janvier 2006, les
+sommes réparties par un fonds commun de placement à risques ou par un fonds
+professionnel de capital investissement et les distributions de sociétés de
+capital-risque soumises au régime fiscal des plus-values à long terme en
+application du 2° du 5 de l'article 38 ou du 5 de l'article 39 terdecies sont
+soumises à l'impôt au taux de 8 % pour la fraction des sommes ou distributions
+afférentes aux cessions d'actions ou de parts de sociétés, à l'exception des
+titres des sociétés à prépondérance immobilière mentionnées au a sexies-0 bis
+et des titres des sociétés mentionnées au a sexies-0 ter, détenues depuis deux
+ans au moins et si le fonds ou la société a détenu au moins 5 % du capital de
+la société émettrice pendant deux ans au moins. Le taux de 8 % est fixé à 0 %
+pour les exercices ouverts à compter du 1er janvier 2007.
+
+[...]
+
+2. Pour les exercices ouverts à compter du 1er janvier 2006, la plus-value
+réalisée sur la cession de parts de fonds communs de placement à risques, de
+parts de fonds professionnels de capital investissement ou d'actions de
+sociétés de capital-risque mentionnées au premier alinéa du a ter est soumise
+au taux de 8 % à hauteur du rapport existant à la date de la cession entre la
+valeur des actions ou parts de sociétés mentionnées au premier alinéa du 1
+inscrites à l'actif du fonds ou de la société augmentée des sommes en instance
+de distribution depuis moins de six mois représentative de la cession
+d'actions ou de parts de sociétés mentionnées au premier alinéa du 1 et la
+valeur de l'actif total de ce fonds ou de cette société. Ce taux est fixé à 0
+% pour les exercices ouverts à compter du 1er janvier 2007.
+
 [...]
 
 b. Par exception au deuxième alinéa du présent I et au premier alinéa du a,
@@ -156,6 +390,18 @@ des sociétés mentionnées au premier alinéa du présent b doit être
 entièrement libéré et détenu de manière continue pour 75 % au moins par des
 personnes physiques ou par une société répondant aux mêmes conditions dont
 le capital est détenu, pour 75 % au moins, par des personnes physiques.
+
+[...]
+
+IV.-Le taux de l'impôt est fixé à 19 % en ce qui concerne les plus-values
+imposables en application du 2 de l'article 221, du deuxième alinéa de
+l'article 223 F, du troisième alinéa du IV de l'article 208 C, et de l'article
+208 C ter, relatives aux immeubles, droits afférents à un contrat de
+crédit-bail, droits portant sur un immeuble dont la jouissance a été conférée
+à titre temporaire par l'Etat, une collectivité territoriale ou un de leurs
+établissements publics et parts des organismes mentionnés au cinquième alinéa
+du II de l'article 208 C inscrits à l'actif des sociétés qui ont opté pour le
+régime prévu au II de ce même article.
 
 ```catala
 champ d'application ImpôtSurLesSociétés:
@@ -185,6 +431,147 @@ plus proche. La fraction d'euro égale à 0,50 est comptée pour 1.
 
 Le taux normal de l'impôt est fixé à 25 %.
 
+a. Le montant net des plus-values à long terme fait l'objet d'une imposition
+séparée au taux de 15 %.
+
+Le résultat net bénéficiaire déterminé en application de l'article 238 est
+soustrait du résultat soumis au taux normal et fait l'objet d'une imposition
+séparée au taux de 10 %. Toutefois, ce résultat net n'est pas imposable
+lorsqu'il est utilisé pour compenser le déficit d'exploitation de l'exercice.
+Le déficit ainsi imputé ne peut plus être reporté sur les bénéfices des
+exercices ultérieurs.
+
+Pour les exercices ouverts à compter du 31 décembre 2007, le montant net des
+plus-values à long terme afférentes aux titres des sociétés à prépondérance
+immobilière définies au a sexies-0 bis cotées est imposé au taux prévu au IV.
+
+Est imposé au taux de 25 % le montant net des plus-values à long terme
+provenant de la cession :
+
+1° Des titres de sociétés dont l'actif est, à la date de la cession, constitué
+pour plus de 50 % de sa valeur réelle par une autorisation d'usage de
+ressources radioélectriques pour la diffusion de tout service de télévision
+par voie hertzienne terrestre en mode numérique délivrée par l'Autorité de
+régulation de la communication audiovisuelle et numérique dans les conditions
+prévues à l'article 30-1 de la loi n° 86-1067 du 30 septembre 1986 relative à
+la liberté de communication ;
+
+2° Des titres de sociétés contrôlant une société définie au 1° du présent a et
+dont l'actif est, à la date de la cession, constitué pour plus de 50 % de sa
+valeur réelle par les titres d'une société mentionnée au même 1°.
+
+[...]
+
+a ter. Le régime des plus-values et moins-values à long terme cesse de
+s'appliquer au résultat de la cession de titres du portefeuille réalisée au
+cours d'un exercice ouvert à compter du 1er janvier 1994 à l'exclusion des
+parts ou actions de sociétés revêtant le caractère de titres de participation
+et des parts de fonds commun de placement à risques, de fonds professionnel de
+capital investissement ou de société de capital risque qui remplissent les
+conditions prévues au II ou au III bis de l'article 163 quinquies B ou à
+l'article 1er-1 de la loi n° 85-695 du 11 juillet 1985 portant diverses
+dispositions d'ordre économique et financier et qui sont détenues par
+l'entreprise depuis au moins cinq ans.
+
+[...]
+
+a quater. Pour les exercices ouverts à compter du 1er janvier 1997, le régime
+des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession des éléments d'actif, à l'exception des
+parts ou actions visées aux premier et troisième alinéas du a ter.
+
+[...]
+
+a quinquies. Pour les exercices ouverts à compter du 1er janvier 2006, le
+montant net des plus-values à long terme afférentes à des titres de
+participation fait l'objet d'une imposition séparée au taux de 8 %. Ce taux
+est fixé à 0 % pour les exercices ouverts à compter du 1er janvier 2007.
+
+Une quote-part de frais et charges égale à 12 % du montant brut des
+plus-values de cession est prise en compte pour la détermination du résultat
+imposable.
+
+Les titres de participation mentionnés au premier alinéa sont les titres de
+participation revêtant ce caractère sur le plan comptable, les actions
+acquises en exécution d'une offre publique d'achat ou d'échange par
+l'entreprise qui en est l'initiatrice et les titres ouvrant droit au régime
+des sociétés mères à condition de détenir au moins 5 % des droits de vote de
+la société émettrice, si ces actions ou titres sont inscrits en comptabilité
+au compte titres de participation ou à une subdivision spéciale d'un des
+comptes de titres quelle que soit, dans ce dernier cas, leur qualification
+comptable, à l'exception des titres des sociétés à prépondérance immobilière
+définis au troisième alinéa du a.
+
+[...]
+
+a sexies-0) Pour les exercices clos à compter du 31 décembre 2006, le régime
+des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession des titres, autres que ceux mentionnés au
+troisième alinéa du a quinquies, dont le prix de revient est au moins égal à
+22 800 000 € et qui satisfont aux conditions ouvrant droit au régime des
+sociétés mères autres que la détention de 5 % au moins du capital de la
+société émettrice.
+
+[...]
+
+a sexies-0 bis) Le régime des plus et moins-values à long terme cesse de
+s'appliquer à la plus ou moins-value provenant des cessions de titres de
+sociétés à prépondérance immobilière non cotées réalisées à compter du 26
+septembre 2007. Sont considérées comme des sociétés à prépondérance
+immobilière les sociétés dont l'actif est, à la date de la cession de ces
+titres ou a été à la clôture du dernier exercice précédant cette cession,
+constitué pour plus de 50 % de sa valeur réelle par des immeubles, des droits
+portant sur des immeubles, des droits afférents à un contrat de crédit-bail
+conclu dans les conditions prévues au 2 de l'article L. 313-7 du code
+monétaire et financier ou par des titres d'autres sociétés à prépondérance
+immobilière. Pour l'application de ces dispositions, ne sont pas pris en
+considération les immeubles ou les droits mentionnés à la phrase précédente
+lorsque ces biens ou droits sont affectés par l'entreprise à sa propre
+exploitation industrielle, commerciale ou agricole ou à l'exercice d'une
+profession non commerciale.
+
+[...]
+
+a sexies-0 ter)-Pour les exercices ouverts à compter du 1er janvier 2011, le
+régime des plus et moins-values à long terme cesse de s'appliquer à la plus ou
+moins-value provenant de la cession de titres de sociétés établies dans un
+Etat ou territoire non coopératif au sens de l'article 238-0 A autre que ceux
+mentionnés au 2° du 2 bis du même article 238-0 A, sauf si la société
+détentrice des titres apporte la preuve que les opérations de la société
+établie hors de France dans laquelle est prise la participation correspondent
+à des opérations réelles qui n'ont ni pour objet ni pour effet de permettre,
+dans un but de fraude fiscale, la localisation de bénéfices dans un tel Etat
+ou territoire.
+
+[...]
+
+a sexies. 1. Pour les exercices ouverts à compter du 1er janvier 2006, les
+sommes réparties par un fonds commun de placement à risques ou par un fonds
+professionnel de capital investissement et les distributions de sociétés de
+capital-risque soumises au régime fiscal des plus-values à long terme en
+application du 2° du 5 de l'article 38 ou du 5 de l'article 39 terdecies sont
+soumises à l'impôt au taux de 8 % pour la fraction des sommes ou distributions
+afférentes aux cessions d'actions ou de parts de sociétés, à l'exception des
+titres des sociétés à prépondérance immobilière mentionnées au a sexies-0 bis
+et des titres des sociétés mentionnées au a sexies-0 ter, détenues depuis deux
+ans au moins et si le fonds ou la société a détenu au moins 5 % du capital de
+la société émettrice pendant deux ans au moins. Le taux de 8 % est fixé à 0 %
+pour les exercices ouverts à compter du 1er janvier 2007.
+
+[...]
+
+2. Pour les exercices ouverts à compter du 1er janvier 2006, la plus-value
+réalisée sur la cession de parts de fonds communs de placement à risques, de
+parts de fonds professionnels de capital investissement ou d'actions de
+sociétés de capital-risque mentionnées au premier alinéa du a ter est soumise
+au taux de 8 % à hauteur du rapport existant à la date de la cession entre la
+valeur des actions ou parts de sociétés mentionnées au premier alinéa du 1
+inscrites à l'actif du fonds ou de la société augmentée des sommes en instance
+de distribution depuis moins de six mois représentative de la cession
+d'actions ou de parts de sociétés mentionnées au premier alinéa du 1 et la
+valeur de l'actif total de ce fonds ou de cette société. Ce taux est fixé à 0
+% pour les exercices ouverts à compter du 1er janvier 2007.
+
 [...]
 
 b. Par exception au deuxième alinéa du présent I et au premier alinéa du a,
@@ -202,6 +589,18 @@ des sociétés mentionnées au premier alinéa du présent b doit être
 entièrement libéré et détenu de manière continue pour 75 % au moins par des
 personnes physiques ou par une société répondant aux mêmes conditions dont
 le capital est détenu, pour 75 % au moins, par des personnes physiques.
+
+[...]
+
+IV.-Le taux de l'impôt est fixé à 19 % en ce qui concerne les plus-values
+imposables en application du 2 de l'article 221, du deuxième alinéa de
+l'article 223 F, du troisième alinéa du IV de l'article 208 C, et de l'article
+208 C ter, relatives aux immeubles, droits afférents à un contrat de
+crédit-bail, droits portant sur un immeuble dont la jouissance a été conférée
+à titre temporaire par l'Etat, une collectivité territoriale ou un de leurs
+établissements publics et parts des organismes mentionnés au cinquième alinéa
+du II de l'article 208 C inscrits à l'actif des sociétés qui ont opté pour le
+régime prévu au II de ce même article.
 
 ```catala
 champ d'application ImpôtSurLesSociétés:
@@ -222,6 +621,87 @@ champ d'application ImpôtSurLesSociétés:
   définition plafond_chiffre_affaires
   sous condition texte sous forme Cgi219_2026
   conséquence égal à 10 000 000 €
+```
+
+### Plus-values à long terme (I, a à a sexies, et IV)
+
+Les deux rédactions fixent les mêmes taux ; le taux normal est celui de
+chacune.
+
+```catala
+champ d'application TauxPlusValueLongTerme:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I, deuxième alinéa.
+  définition taux_normal égal à 25%
+
+  définition régime_long_terme égal à
+    selon nature sous forme
+    -- PartsDeCapitalRisque: vrai
+    -- FractionCapitalRisqueÉligible: vrai
+    -- RésultatNetArticle238: vrai
+    -- TitresPrépondéranceImmobilièreCotés: vrai
+    -- TitresAutorisationAudiovisuelle: vrai
+    -- TitresDeParticipation: vrai
+    # a sexies-0, a sexies-0 bis, a sexies-0 ter, a ter et a quater : le
+    # régime cesse de s'appliquer.
+    -- TitresPrixDeRevientÉlevé: faux
+    -- TitresPrépondéranceImmobilièreNonCotés: faux
+    -- TitresÉtatNonCoopératif: faux
+    -- AutreÉlémentActif: faux
+
+  définition taux égal à
+    selon nature sous forme
+    # a, premier alinéa.
+    -- PartsDeCapitalRisque: 15%
+    # a sexies, 1 et 2 : 0 % pour les exercices ouverts à compter du 1er
+    # janvier 2007.
+    -- FractionCapitalRisqueÉligible: 0%
+    # a, deuxième alinéa.
+    -- RésultatNetArticle238: 10%
+    # a, troisième alinéa : taux prévu au IV.
+    -- TitresPrépondéranceImmobilièreCotés: 19%
+    # a, quatrième alinéa.
+    -- TitresAutorisationAudiovisuelle: 25%
+    # a quinquies, premier alinéa : 0 % pour les exercices ouverts à
+    # compter du 1er janvier 2007.
+    -- TitresDeParticipation: 0%
+    -- TitresPrixDeRevientÉlevé: taux_normal
+    -- TitresPrépondéranceImmobilièreNonCotés: taux_normal
+    -- TitresÉtatNonCoopératif: taux_normal
+    -- AutreÉlémentActif: taux_normal
+
+  # a quinquies, deuxième alinéa.
+  définition taux_quote_part égal à
+    selon nature sous forme
+    -- TitresDeParticipation: 12%
+    -- n'importe quel: 0%
+
+champ d'application ImpositionPlusValueLongTerme:
+  définition taux_applicable égal à
+    résultat de TauxPlusValueLongTerme avec {
+      -- date_appréciation: date_appréciation
+      -- nature: nature }
+  définition applicable égal à taux_applicable.applicable
+  définition régime_long_terme égal à taux_applicable.régime_long_terme
+  définition taux égal à taux_applicable.taux
+  # Imposition séparée du montant net ; une moins-value nette ne donne
+  # aucun impôt.
+  définition impôt_séparé égal à
+    si applicable et régime_long_terme et montant_net > 0 €
+    alors montant_net * taux
+    sinon 0 €
+  définition quote_part_frais_et_charges égal à
+    si applicable et plus_values_brutes > 0 €
+    alors plus_values_brutes * taux_applicable.taux_quote_part
+    sinon 0 €
+  définition montant_au_taux_normal égal à
+    si non applicable alors 0 €
+    sinon (si régime_long_terme alors quote_part_frais_et_charges
+           sinon montant_net)
 ```
 
 ### Tests
@@ -303,4 +783,129 @@ champ d'application TestGrandGroupe2027:
     -- détention_personnes_physiques: faux
   }
   assertion r.impôt = 12 500 000 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxLongTerme:
+  résultat capital_risque contenu TauxPlusValueLongTerme
+  résultat fraction_éligible contenu TauxPlusValueLongTerme
+  résultat brevets contenu TauxPlusValueLongTerme
+  résultat immobilier_coté contenu TauxPlusValueLongTerme
+  résultat audiovisuel contenu TauxPlusValueLongTerme
+  résultat participation contenu TauxPlusValueLongTerme
+  résultat immobilier_non_coté contenu TauxPlusValueLongTerme
+  résultat prix_élevé contenu TauxPlusValueLongTerme
+  résultat non_coopératif contenu TauxPlusValueLongTerme
+  résultat machine contenu TauxPlusValueLongTerme
+  résultat avant contenu TauxPlusValueLongTerme
+
+champ d'application TestTauxLongTerme:
+  définition capital_risque égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: PartsDeCapitalRisque }
+  définition fraction_éligible égal à
+    résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31|
+    -- nature: FractionCapitalRisqueÉligible }
+  définition brevets égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2023-01-01| -- nature: RésultatNetArticle238 }
+  définition immobilier_coté égal à
+    résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-02-20|
+    -- nature: TitresPrépondéranceImmobilièreCotés }
+  définition audiovisuel égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-02-21|
+    -- nature: TitresAutorisationAudiovisuelle }
+  définition participation égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2027-12-31| -- nature: TitresDeParticipation }
+  définition immobilier_non_coté égal à
+    résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31|
+    -- nature: TitresPrépondéranceImmobilièreNonCotés }
+  définition prix_élevé égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: TitresPrixDeRevientÉlevé }
+  définition non_coopératif égal à
+    résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: TitresÉtatNonCoopératif }
+  définition machine égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2025-12-31| -- nature: AutreÉlémentActif }
+  définition avant égal à résultat de TauxPlusValueLongTerme avec {
+    -- date_appréciation: |2022-12-31| -- nature: TitresDeParticipation }
+  assertion capital_risque.régime_long_terme et capital_risque.taux = 15%
+  assertion fraction_éligible.régime_long_terme
+  assertion fraction_éligible.taux = 0%
+  assertion brevets.régime_long_terme et brevets.taux = 10%
+  assertion immobilier_coté.régime_long_terme et immobilier_coté.taux = 19%
+  assertion audiovisuel.régime_long_terme et audiovisuel.taux = 25%
+  assertion participation.régime_long_terme et participation.taux = 0%
+  assertion participation.taux_quote_part = 12%
+  assertion capital_risque.taux_quote_part = 0%
+  assertion non immobilier_non_coté.régime_long_terme
+  assertion immobilier_non_coté.taux = 25%
+  assertion non prix_élevé.régime_long_terme
+  assertion non non_coopératif.régime_long_terme
+  assertion non machine.régime_long_terme et machine.taux = 25%
+  assertion non avant.applicable
+
+#[test]
+déclaration champ d'application TestImpositionLongTerme:
+  résultat participation contenu ImpositionPlusValueLongTerme
+  résultat participation_perte contenu ImpositionPlusValueLongTerme
+  résultat brevets contenu ImpositionPlusValueLongTerme
+  résultat immobilier_coté contenu ImpositionPlusValueLongTerme
+  résultat capital_risque contenu ImpositionPlusValueLongTerme
+  résultat moins_value contenu ImpositionPlusValueLongTerme
+  résultat machine contenu ImpositionPlusValueLongTerme
+  résultat avant contenu ImpositionPlusValueLongTerme
+
+champ d'application TestImpositionLongTerme:
+  # Au-delà de 21 474 836,47 € (2^31 centimes).
+  définition participation égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: TitresDeParticipation
+    -- montant_net: 40 000 000 € -- plus_values_brutes: 50 000 000 € }
+  # Moins-value nette : la quote-part reste due sur le montant brut des
+  # plus-values.
+  définition participation_perte égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: TitresDeParticipation
+    -- montant_net: -20 000 € -- plus_values_brutes: 100 000 € }
+  définition brevets égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2025-12-31| -- nature: RésultatNetArticle238
+    -- montant_net: 123 456,78 € -- plus_values_brutes: 0 € }
+  définition immobilier_coté égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31|
+    -- nature: TitresPrépondéranceImmobilièreCotés
+    -- montant_net: 30 000 000 € -- plus_values_brutes: 0 € }
+  définition capital_risque égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: PartsDeCapitalRisque
+    -- montant_net: 10 000 € -- plus_values_brutes: 10 000 € }
+  définition moins_value égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: PartsDeCapitalRisque
+    -- montant_net: -10 000 € -- plus_values_brutes: 0 € }
+  définition machine égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2026-12-31| -- nature: AutreÉlémentActif
+    -- montant_net: 8 000 € -- plus_values_brutes: 8 000 € }
+  définition avant égal à
+    résultat de ImpositionPlusValueLongTerme avec {
+    -- date_appréciation: |2022-12-31| -- nature: PartsDeCapitalRisque
+    -- montant_net: 10 000 € -- plus_values_brutes: 0 € }
+  assertion participation.impôt_séparé = 0 €
+  assertion participation.quote_part_frais_et_charges = 6 000 000 €
+  assertion participation.montant_au_taux_normal = 6 000 000 €
+  assertion participation_perte.quote_part_frais_et_charges = 12 000 €
+  assertion brevets.impôt_séparé = 12 345,68 €
+  assertion brevets.montant_au_taux_normal = 0 €
+  assertion immobilier_coté.impôt_séparé = 5 700 000 €
+  assertion capital_risque.impôt_séparé = 1 500 €
+  assertion capital_risque.quote_part_frais_et_charges = 0 €
+  assertion moins_value.impôt_séparé = 0 €
+  assertion machine.impôt_séparé = 0 €
+  assertion machine.montant_au_taux_normal = 8 000 €
+  assertion non avant.applicable et avant.impôt_séparé = 0 €
 ```

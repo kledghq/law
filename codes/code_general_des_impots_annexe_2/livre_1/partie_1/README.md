@@ -2,11 +2,11 @@
 
 [Code général des impôts, annexe II](../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../README.md)
 
-475 articles, 8 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+475 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre premier : Impôts directs et taxes assimilées](titre_1/README.md): 244 articles
+- [Titre premier : Impôts directs et taxes assimilées](titre_1/README.md): 244 articles, 1 in Catala
 - [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](titre_2/README.md): 132 articles, 8 in Catala
 - [Titre III : Contributions indirectes](titre_3/README.md): 61 articles
 - [Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires](titre_2_bis/README.md): 3 articles

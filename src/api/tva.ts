@@ -17,6 +17,7 @@ import * as Rate2780bis from '../generated/Cgi_278_0_bis.js'
 import * as RateDom from '../generated/Cgi_296.js'
 import * as FilingDay from '../generated/Cibs_a161_29.js'
 import * as FilingDayImport from '../generated/Cibs_a161_30.js'
+import * as FilingDayCgi from '../generated/Cgian4_39.js'
 import * as RateCibs from '../generated/Cibs_l213_151.js'
 import * as PartDom from '../generated/Cgi_296_bis.js'
 import * as PartCorse from '../generated/Cgi_297.js'
@@ -410,7 +411,7 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
     normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(particularBp ? { particularBp } : {}) }
 }
 
-// Day of the monthly or quarterly return (CIBS art. A161-29 and A161-30)
+// Day of the monthly or quarterly return (CIBS art. A161-29 and A161-30; CGI ann. IV art. 39 until 2024)
 
 export type VatFilingPlace = 'paris_inner_ring' | 'other' | 'non_residents'
 export type VatFilingLegalForm = 'sole_trader' | 'company' | 'sa' | 'other'
@@ -418,29 +419,66 @@ export type VatFilingLegalForm = 'sole_trader' | 'company' | 'sa' | 'other'
 /** Paris, Hauts-de-Seine, Seine-Saint-Denis and Val-de-Marne. */
 export const vatFilingPlaceOfPostalCode = (postalCode: string): VatFilingPlace => (/^(75|92|93|94)\d{3}$/.test(postalCode.trim()) ? 'paris_inner_ring' : 'other')
 
+/** The versions of CGI ann. IV art. 39 that set the day themselves (the one of 2025 refers to the CIBS). */
+const FILING_DAY_CGI_IDS: Record<Exclude<FilingDayCgi.Texte['tag'], 'AucunTexte' | 'Cgian439_2025_01_01'>, string> = {
+  Cgian439_2012_02_23: 'LEGIARTI000025393144',
+  Cgian439_2015_01_01: 'LEGIARTI000030190488',
+  Cgian439_2021_01_16: 'LEGIARTI000043055856',
+  Cgian439_2022_02_05: 'LEGIARTI000045120090',
+}
+
 /**
  * The day of the month following the period, from the 15th to the 24th, by
  * which the CA3 is due: by place of filing, legal form, SIREN (companies) or
- * first letter of the name (sole traders); the 24th when VAT became due on
- * an import in the period (A161-30). Weekends and holidays are not applied.
+ * first letter of the name (sole traders); the 19th for the taxpayers not
+ * established in France. From 2025 (CIBS art. A161-29 and A161-30), the 24th
+ * when VAT became due in the period on an import or on petroleum products
+ * leaving suspension. Until 2024 (CGI ann. IV art. 39, from its version of
+ * 23 February 2012), the 24th for a return showing imports (from 5 February
+ * 2022) and for a taxpayer liable to the VAT of petroleum products (from 16
+ * January 2021). Weekends and holidays are not applied.
  */
-export function vatFilingDay(input: { asOf: string; place: VatFilingPlace; legalForm: VatFilingLegalForm; siren?: string; surname?: string; importVat?: boolean }): Dated<{ day: number }> {
+export function vatFilingDay(input: { asOf: string; place: VatFilingPlace; legalForm: VatFilingLegalForm; siren?: string; surname?: string; importVat?: boolean; petroleumVat?: boolean }): Dated<{ day: number }> {
   const asOf = day(input.asOf)
   const { texte } = FilingDay.texteApplicable({ dateAppreciationIn: asOf })
-  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const cgi = FilingDayCgi.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (texte.tag === 'AucunTexte' && (cgi.tag === 'AucunTexte' || cgi.tag === 'Cgian439_2025_01_01')) return { applicable: false, asOf: input.asOf }
   const paris = input.place === 'paris_inner_ring'
   const needsSiren = paris && (input.legalForm === 'company' || input.legalForm === 'sa')
   if (needsSiren && !/^\d{9}$/.test(input.siren ?? '')) throw new TypeError('siren (9 digits) is required for a company filing in Paris, Hauts-de-Seine, Seine-Saint-Denis or Val-de-Marne')
   const needsName = input.place !== 'non_residents' && input.legalForm === 'sole_trader'
   const initial = (input.surname ?? '').trim().normalize('NFD').charAt(0).toUpperCase()
   if (needsName && !/^[A-Z]$/.test(initial)) throw new TypeError('surname is required for a sole trader')
+  const nameAToH = needsName && initial <= 'H'
+  const sirenStart = BigInt(needsSiren ? Number(input.siren!.slice(0, 2)) : 0)
+  if (texte.tag === 'AucunTexte') {
+    // Before the CIBS: the grid of CGI ann. IV art. 39, 1, 1°, b, c and e.
+    if (cgi.tag === 'AucunTexte' || cgi.tag === 'Cgian439_2025_01_01') return { applicable: false, asOf: input.asOf }
+    const L = FilingDayCgi.LieuImposition
+    const F = FilingDayCgi.FormeJuridique
+    const lieu = { paris_inner_ring: L.ParisPetiteCouronne, other: L.AutresDepartements, non_residents: L.NonEtablis }[input.place]
+    const forme = { sole_trader: F.EntrepriseIndividuelle, company: F.SocieteAutreQueSA, sa: F.SocieteAnonyme, other: F.Autre }[input.legalForm]
+    const r = FilingDayCgi.jourLimite({
+      dateAppreciationIn: asOf,
+      lieuIn: lieu(null),
+      formeIn: forme(null),
+      nomDeAAHIn: nameAToH,
+      sirenDeuxPremiersChiffresIn: sirenStart,
+      declarationRecapitulativeGroupeIn: false,
+      tvaProduitsPetroliersIn: input.petroleumVat ?? false,
+      importationsDeclareesIn: input.importVat ?? false,
+    })
+    if (r.jourLimite.tag !== 'Present') return { applicable: false, asOf: input.asOf }
+    return { applicable: true, asOf: input.asOf, version: cgi.tag, sources: [art('CGI, annexe IV, art. 39', FILING_DAY_CGI_IDS[cgi.tag])], day: Number(r.jourLimite.value) }
+  }
   const L = FilingDay.LieuDepot
   const F = FilingDay.FormeJuridique
   const lieu = { paris_inner_ring: L.ParisPetiteCouronne, other: L.AutresDepartements, non_residents: L.NonResidents }[input.place]
   const forme = { sole_trader: F.EntrepriseIndividuelle, company: F.SocieteAutreQueSA, sa: F.SocieteAnonyme, other: F.Autre }[input.legalForm]
-  const base = FilingDay.jourLimite({ dateAppreciationIn: asOf, lieuIn: lieu(null), formeIn: forme(null), nomDeAAHIn: needsName && initial <= 'H', sirenDeuxPremiersChiffresIn: BigInt(needsSiren ? Number(input.siren!.slice(0, 2)) : 0) })
-  const r = FilingDayImport.jour({ dateAppreciationIn: asOf, jourA161_29In: base.jourLimite, tvaImportationOuSortieDeSuspensionIn: input.importVat ?? false })
+  const base = FilingDay.jourLimite({ dateAppreciationIn: asOf, lieuIn: lieu(null), formeIn: forme(null), nomDeAAHIn: nameAToH, sirenDeuxPremiersChiffresIn: sirenStart })
+  const on24 = (input.importVat ?? false) || (input.petroleumVat ?? false)
+  const r = FilingDayImport.jour({ dateAppreciationIn: asOf, jourA161_29In: base.jourLimite, tvaImportationOuSortieDeSuspensionIn: on24 })
   const sources = [art('CIBS, art. A161-29', texte.tag === 'Cibsa16129_2025_01_01' ? 'LEGIARTI000049803720' : 'LEGIARTI000051359495')]
-  if (input.importVat) sources.push(art('CIBS, art. A161-30', 'LEGIARTI000049803722'))
+  if (on24) sources.push(art('CIBS, art. A161-30', 'LEGIARTI000049803722'))
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources, day: Number(r.jourLimite) }
 }

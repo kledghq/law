@@ -1,0 +1,275 @@
+> Module F2050_2026_2059_b
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2059-B-SD : Suivi des plus-values à court terme et des plus-values de fusion ou d'apport
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 14; 2032-not-sd_5323.pdf, page 17._
+
+**Suivi des plus-values à court terme et des plus-values de fusion ou
+d'apport, tableau n° 2059-B-SD (millésime 2026).**
+
+Champ SuiviDesPlusValues, pour un groupe de lignes du tableau (les
+plus-values réalisées au cours de l'exercice du cadre A, « TOTAL 1 » ; celles
+des exercices antérieurs, « TOTAL 2 » ; celles du cadre B, « TOTAL ») : le
+montant restant à réintégrer de chaque ligne (le montant net des plus-values
+réalisées, « montant total de la plus-value réalisée à l'origine et non du
+solde restant à réintégrer à la clôture de l'exercice précédent », moins le
+montant antérieurement réintégré et le montant compris dans le résultat de
+l'exercice) et le total des quatre colonnes. `réintégration_excessive`
+signale une ligne réintégrée pour plus que la plus-value.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. La
+durée de la répartition (3 ans, 10 ans ou une durée différente) et la
+fraction rapportée au résultat de l'exercice sont laissées au déclarant.
+
+```catala-metadata
+déclaration champ d'application SuiviDesPlusValues:
+  # Une valeur par ligne : montant net des plus-values réalisées (à
+  # l'origine), montant antérieurement réintégré, montant compris dans le
+  # résultat de l'exercice (ou rapporté au résultat de l'exercice).
+  entrée montants_nets contenu liste de argent
+  entrée antérieurement_réintégrés contenu liste de argent
+  entrée rapportés_au_résultat contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat restant_à_réintégrer contenu liste de argent
+  résultat réintégration_excessive contenu booléen
+  résultat total_montants_nets contenu argent
+  résultat total_antérieurement_réintégrés contenu argent
+  résultat total_rapportés_au_résultat contenu argent
+  résultat total_restant_à_réintégrer contenu argent
+```
+
+```catala
+champ d'application SuiviDesPlusValues:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Montant net des plus-values réalisées à l'origine | Montant
+  # antérieurement réintégré | Montant rapporté au résultat de l'exercice |
+  # Montant restant à réintégrer »
+  définition restant_à_réintégrer égal à
+    transforme chaque (n, a, e)
+    parmi (montants_nets, antérieurement_réintégrés, rapportés_au_résultat)
+    en arrondi_de de n - arrondi_de de a - arrondi_de de e
+  définition réintégration_excessive égal à
+    combine tout x parmi restant_à_réintégrer dans b initialement faux
+    avec b ou x < 0 €
+
+  # « TOTAL 1 », « TOTAL 2 », « TOTAL »
+  définition total_montants_nets égal à
+    combine tout x parmi montants_nets dans total initialement 0 €
+    avec total + arrondi_de de x
+  définition total_antérieurement_réintégrés égal à
+    combine tout x parmi antérieurement_réintégrés dans total
+    initialement 0 € avec total + arrondi_de de x
+  définition total_rapportés_au_résultat égal à
+    combine tout x parmi rapportés_au_résultat dans total initialement 0 €
+    avec total + arrondi_de de x
+  définition total_restant_à_réintégrer égal à
+    combine tout x parmi restant_à_réintégrer dans total initialement 0 €
+    avec total + x
+```
+
+### Formulaire
+
+SUIVI DES PLUS-VALUES A COURT TERME ET DES PLUS- | DGFiP N° 2059-B-SD 2026
+
+VALUES DE FUSION OU D'APPORT
+
+Formulaire obligatoire (article 53 A du
+
+Code général des impôts)
+
+Désignation de l'entreprise | Formulaire déposé au titre de l'IR EU | Néant  *
+
+A – ÉLÉMENTS ASSUJETIS AU RÉGIME FISCAL DES PLUS-VALUES À COURT TERME
+
+(à l'exclusion des plus-values de fusion dont l'imposition est prise en charge par les sociétés absorbantes) (cf. cadre B)
+
+Origine
+
+Montant net des plus-values | Montant | antérieurement | Montant compris dans le
+
+Montant restant à réintégrer
+
+réalisées* | réintégré | résultat de l'exercice
+
+Imposition répartie
+
+Sur 3 ans (entreprises à l'IR)
+
+Plus-values
+
+réalisées | au
+
+Sur 10 ans
+
+cours | de
+
+l'exercice | sur une durée différente (art. 39 quaterdecies 1 ter
+
+du CGI)
+
+TOTAL 1
+
+Montant net des plus-values | Montant | antérieurement | Montant rapporté au résultat
+
+Imposition répartie | Montant restant à réintégrer
+
+réalisées à l'origine | réintégré | de l'exercice
+
+N-1
+
+Sur 3 ans au titre de
+
+N-2
+
+N-1
+
+N-2
+
+N-3
+
+Plus-values
+
+réalisées | au
+
+cours | des | N-4
+
+exercices | Sur 10 ans ou sur une durée
+
+antérieurs | N-5
+
+différente (art. 39 quaterdecies 1 ter
+
+et 1 bis du CGI)
+
+N-6
+
+N-7
+
+N-8
+
+N-9
+
+TOTAL 2
+
+B – PLUS-VALUES RÉINTÉGRÉES DANS LES RÉSULTATS DES SOCIÉTES BÉNÉFICIAIRES DES APPORTS
+
+(Cette rubrique ne comprend pas les plus-values afférentes aux biens non amortissables ou taxées lors des opérations de fusion ou d'apport)
+
+Plus-values de fusion, d'apport partiel ou de scission (personnes morales soumises à l'impôt | Plus-values d'apport à une société d'une activité professionnelle exercée
+
+sur les sociétés seulement), cochez la case ci-contre | à titre individuel (toutes sociétés), cochez la case ci-contre
+
+Montant net des plus-values | Montant antérieurement | Montant rapporté au résultat
+
+Origine des plus-values et date des fusions ou des apports | Montant restant à réintégrer
+
+réalisées à l'origine | réintégré | de l'exercice
+
+TOTAL
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2032-NOT-SD
+
+### Notice
+
+**AFFECTATION DES PLUS-VALUES A COURT TERME ET DES PLUS-VALUES DE FUSION OU D'APPORT**
+
+**N° 2059-B**
+
+**Cadres A et B**
+
+**Col. 1**
+
+**Cadre B**
+
+**Montant net des plus-values réalisées**
+
+Il s'agit du montant total de la plus-value réalisée à l'origine et non du
+solde restant à réintégrer à la clôture de l'exercice précédent.
+
+Le dispositif d'étalement de l'imposition des plus-values à court terme n'est
+pas applicable aux plus-values réalisées par les entreprises soumises à
+l'impôt sur les sociétés.
+
+Les plus-values nettes à court terme afférentes à des éléments amortissables
+réalisées à la suite de la perception d'indemnités d'assurances ou
+d'expropriation d'immeubles peuvent être réparties par fractions égales à
+compter de l'exercice suivant la réalisation de la plus-value, sur la durée
+d'amortissement déjà pratiquée à raison des biens détruits ou expropriés (CGI,
+art 39 quaterdecies - 1 ter). Ces plus-values doivent être portées à la ligne
+"sur une durée différente" du cadre A.
+
+**Plus-values réintégrées dans les résultats des sociétés bénéficiaires des apports:**
+
+Le report d'imposition des plus-values réalisées lors de l'apport en société
+de l'ensemble des éléments de l'actif immobilisé affectés à l'exercice d'une
+activité professionnelle (art. 151 octies du CGI) est maintenu en cas de
+transmission à titre gratuit à une personne physique des droits sociaux
+rémunérant l'apport, si le bénéficiaire de la transmission prend l'engagement
+d'acquitter l'impôt sur la plus-value à la date de la cession ou du rachat des
+droits sociaux, ou de la cession des immobilisations par la société si elle
+est antérieure.
+
+Le tableau permet le suivi des plus-values constatées au cours de la période
+antérieure à l'entrée en vigueur de l'état prévu à l'article 54 septies du CGI
+qui n'est exigé que pour les opérations intervenues à compter du 1er août 1993
+(BOI-FORM-000017).
+
+Ce report est également maintenu en cas d'échange de droits sociaux résultant
+d'une opération de fusion ou de scission qui entre dans le champ d'application
+du régime prévu à l'article 210-0 A du CGI.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestExercicesAntérieurs:
+  résultat r contenu SuiviDesPlusValues
+
+champ d'application TestExercicesAntérieurs:
+  # Une plus-value de 30 000 000 € (au-delà de 21 474 836,47 €) répartie sur
+  # dix ans, réalisée en N-3 ; une plus-value de N-1 répartie sur trois ans.
+  définition r égal à résultat de SuiviDesPlusValues avec {
+    -- montants_nets: [9 000,50 €; 30 000 000 €]
+    -- antérieurement_réintégrés: [3 000 €; 6 000 000 €]
+    -- rapportés_au_résultat: [3 000 €; 3 000 000 €]
+  }
+  assertion r.restant_à_réintégrer = [3 001 €; 21 000 000 €]
+  assertion r.total_montants_nets = 30 009 001 €
+  assertion r.total_antérieurement_réintégrés = 6 003 000 €
+  assertion r.total_rapportés_au_résultat = 3 003 000 €
+  assertion r.total_restant_à_réintégrer = 21 003 001 €
+  assertion r.total_restant_à_réintégrer =
+    r.total_montants_nets - r.total_antérieurement_réintégrés
+    - r.total_rapportés_au_résultat
+  assertion non r.réintégration_excessive
+
+#[test]
+déclaration champ d'application TestRéintégrationExcessive:
+  résultat r contenu SuiviDesPlusValues
+
+champ d'application TestRéintégrationExcessive:
+  définition r égal à résultat de SuiviDesPlusValues avec {
+    -- montants_nets: [9 000 €]
+    -- antérieurement_réintégrés: [6 000 €]
+    -- rapportés_au_résultat: [4 000 €]
+  }
+  assertion r.restant_à_réintégrer = [-1 000 €]
+  assertion r.réintégration_excessive
+
+#[test]
+déclaration champ d'application TestNéant:
+  résultat r contenu SuiviDesPlusValues
+
+champ d'application TestNéant:
+  définition r égal à résultat de SuiviDesPlusValues avec {
+    -- montants_nets: []
+    -- antérieurement_réintégrés: []
+    -- rapportés_au_résultat: []
+  }
+  assertion r.total_restant_à_réintégrer = 0 €
+  assertion non r.réintégration_excessive
+```
