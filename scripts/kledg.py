@@ -248,7 +248,7 @@ def matrix():
         if c or d or folder.startswith("normes/"):
             lines.append(f"| [{readme_title(folder)}]({folder}/README.md) | {n} | {c} | {d} | {k} | {q} |")
     rest = sum(1 for f in totals if not totals[f][1] and not totals[f][2] and not f.startswith("normes/"))
-    lines += ["", f"Every ANC regulation held here is listed; {rest} other codes hold articles Kledg", "does not cite ([COVERAGE.md](COVERAGE.md)).", ""]
+    lines += ["", f"Every ANC regulation held here is listed; {rest} other codes hold articles Kledg", "does not cite.", ""]
 
     counts = defaultdict(int)
     for key in cited:

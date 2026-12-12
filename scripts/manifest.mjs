@@ -1,12 +1,12 @@
 // manifest.json: the compiler commit, the runtime package the generated code
-// was compiled for, and the SHA-256 of every Catala source (the articles of
-// modules/ and the modules of openfisca/) and generated file (src/generated).
+// was compiled for, and the SHA-256 of every Catala source (the articles in
+// Catala of codes/, normes/ and formulaires/, and the modules of openfisca/) and generated file (src/generated).
 // `write` records it (scripts/generate.sh); test/manifest.test.ts checks it,
 // so a source edited without regenerating, or a generated file edited by
 // hand, fails the tests.
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, writeFileSync, statSync, readlinkSync } from 'node:fs'
-import { join, dirname, relative, normalize } from 'node:path'
+import { readdirSync, readFileSync, writeFileSync, statSync } from 'node:fs'
+import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -19,8 +19,8 @@ function walk(dir, ext) {
 
 export function computeManifest() {
   const files = {}
-  // Articles in Catala: the targets of modules/ (the rest of codes/ is text).
-  const articles = readdirSync(join(root, 'modules')).sort().map((l) => normalize(join('modules', readlinkSync(join(root, 'modules', l)))))
+  // Articles in Catala: every .catala_fr next to its text (the rest is text).
+  const articles = ['codes', 'normes', 'formulaires'].flatMap((d) => walk(d, '.catala_fr')).sort()
   for (const f of [...articles, ...walk('openfisca', '.catala_fr'), ...walk('src/generated', '.ts')]) {
     files[f] = createHash('sha256').update(readFileSync(join(root, f))).digest('hex')
   }
