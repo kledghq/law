@@ -227,6 +227,16 @@ current section (`### Version du A au B`), add the new one with its text, a
 `Texte` constructor and its exception in `TexteApplicable`, write the code of
 the new version, add tests on both sides of the date.
 
+## The npm package
+
+The typed API and the generated code are published as
+[`@kledg/law`](https://www.npmjs.com/package/@kledg/law) (built to `dist/`,
+without the OpenFisca modules, which only the audit uses). It depends on
+[`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime).
+To release: bump `version` in `package.json`, commit, and push a tag
+`vX.Y.Z`; the `publish` workflow checks that the generated code is up to
+date, runs the tests and publishes.
+
 ## Requirements
 
 - The Catala fork, [kledghq/catala](https://github.com/kledghq/catala) branch

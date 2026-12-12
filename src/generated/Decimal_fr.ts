@@ -3,7 +3,7 @@
 // @ts-nocheck is not used: the generated code is type checked.
 
 import * as R from "@kledg/catala-runtime"
-import * as decimalInternal from "./Decimal_internal"
+import * as decimalInternal from "./Decimal_internal.js"
 
 
 export function min(d1: R.Decimal, d2: R.Decimal): R.Decimal {

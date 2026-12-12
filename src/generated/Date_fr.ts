@@ -3,9 +3,9 @@
 // @ts-nocheck is not used: the generated code is type checked.
 
 import * as R from "@kledg/catala-runtime"
-import * as dateInternal from "./Date_internal"
-import * as listInternal from "./List_internal"
-import * as listFr from "./List_fr"
+import * as dateInternal from "./Date_internal.js"
+import * as listInternal from "./List_internal.js"
+import * as listFr from "./List_fr.js"
 
 const $P0 = R.pos("date_fr.catala_fr", 142, 5, 142, 27, ["Aller vers le passé ou le futur", "Dates"])
 const $P1 = R.pos("date_fr.catala_fr", 159, 5, 159, 27, ["Aller vers le passé ou le futur", "Dates"])

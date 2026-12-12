@@ -1,7 +1,7 @@
 /** Commercial law: payment terms between professionals. */
 
-import { art, day, type Dated, type LawSource } from './common'
-import * as Payment from '../generated/Ccom_l441_10'
+import { art, day, type Dated, type LawSource } from './common.js'
+import * as Payment from '../generated/Ccom_l441_10.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 

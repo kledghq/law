@@ -3,10 +3,10 @@
 // @ts-nocheck is not used: the generated code is type checked.
 
 import * as R from "@kledg/catala-runtime"
-import * as dateInternal from "./Date_internal"
-import * as listInternal from "./List_internal"
-import * as listFr from "./List_fr"
-import * as dateFr from "./Date_fr"
+import * as dateInternal from "./Date_internal.js"
+import * as listInternal from "./List_internal.js"
+import * as listFr from "./List_fr.js"
+import * as dateFr from "./Date_fr.js"
 
 const $P0 = R.pos("monthyear_fr.catala_fr", 18, 20, 18, 38, ["Mois d'années spécifiques"])
 const $P1 = R.pos("monthyear_fr.catala_fr", 26, 5, 26, 29, ["Mois d'années spécifiques"])

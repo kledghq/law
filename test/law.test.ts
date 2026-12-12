@@ -1,16 +1,16 @@
 import { describe, expect, it } from 'vitest'
 
-import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src'
+import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src/index.js'
 import * as R from '@kledg/catala-runtime'
-import * as Cgi293B from '../src/generated/Cgi_293_b'
-import * as CibsL2333 from '../src/generated/Cibs_l233_3'
-import * as CibsL2339 from '../src/generated/Cibs_l233_9'
-import * as CibsL23310 from '../src/generated/Cibs_l233_10'
-import * as Cgi1657 from '../src/generated/Cgi_1657'
-import * as Ca3 from '../src/generated/Cgi_287'
-import * as Is from '../src/generated/Cgi_219'
-import * as Payment from '../src/generated/Ccom_l441_10'
-import * as OpenfiscaComparaisons from '../src/generated/Openfisca_comparaisons'
+import * as Cgi293B from '../src/generated/Cgi_293_b.js'
+import * as CibsL2333 from '../src/generated/Cibs_l233_3.js'
+import * as CibsL2339 from '../src/generated/Cibs_l233_9.js'
+import * as CibsL23310 from '../src/generated/Cibs_l233_10.js'
+import * as Cgi1657 from '../src/generated/Cgi_1657.js'
+import * as Ca3 from '../src/generated/Cgi_287.js'
+import * as Is from '../src/generated/Cgi_219.js'
+import * as Payment from '../src/generated/Ccom_l441_10.js'
+import * as OpenfiscaComparaisons from '../src/generated/Openfisca_comparaisons.js'
 
 const TWO_POW_31 = 2 ** 31
 

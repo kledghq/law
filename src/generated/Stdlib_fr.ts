@@ -3,19 +3,19 @@
 // @ts-nocheck is not used: the generated code is type checked.
 
 import * as R from "@kledg/catala-runtime"
-import * as dateInternal from "./Date_internal"
-import * as listInternal from "./List_internal"
-import * as listFr from "./List_fr"
-import * as dateFr from "./Date_fr"
-import * as durationFr from "./Duration_fr"
-import * as monthYearFr from "./MonthYear_fr"
-import * as periodInternal from "./Period_internal"
-import * as periodFr from "./Period_fr"
-import * as moneyInternal from "./Money_internal"
-import * as moneyFr from "./Money_fr"
-import * as integerFr from "./Integer_fr"
-import * as decimalInternal from "./Decimal_internal"
-import * as decimalFr from "./Decimal_fr"
+import * as dateInternal from "./Date_internal.js"
+import * as listInternal from "./List_internal.js"
+import * as listFr from "./List_fr.js"
+import * as dateFr from "./Date_fr.js"
+import * as durationFr from "./Duration_fr.js"
+import * as monthYearFr from "./MonthYear_fr.js"
+import * as periodInternal from "./Period_internal.js"
+import * as periodFr from "./Period_fr.js"
+import * as moneyInternal from "./Money_internal.js"
+import * as moneyFr from "./Money_fr.js"
+import * as integerFr from "./Integer_fr.js"
+import * as decimalInternal from "./Decimal_internal.js"
+import * as decimalFr from "./Decimal_fr.js"
 
 
 /** Test scopes: each returns the scope's output. */

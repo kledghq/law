@@ -25,7 +25,7 @@
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
-export * from './api/common'
-export * from './api/tva'
-export * from './api/impot-societes'
-export * from './api/commerce'
+export * from './api/common.js'
+export * from './api/tva.js'
+export * from './api/impot-societes.js'
+export * from './api/commerce.js'

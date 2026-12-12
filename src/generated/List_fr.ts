@@ -3,7 +3,7 @@
 // @ts-nocheck is not used: the generated code is type checked.
 
 import * as R from "@kledg/catala-runtime"
-import * as listInternal from "./List_internal"
+import * as listInternal from "./List_internal.js"
 
 
 export function sequence(debut: R.Integer, fin: R.Integer): readonly (R.Integer)[] {

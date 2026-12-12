@@ -17,7 +17,7 @@ rm -rf "$out"
 mkdir -p "$out"
 
 in_catala '
-  opts="--runtime @kledg/catala-runtime --import-ext="
+  opts="--runtime @kledg/catala-runtime --import-ext=.js"
   # --autotest runs the interpreter, which needs the modules an article uses
   # compiled: clerk run compiles them.
   for f in $MODULES; do clerk run $f >/dev/null; done

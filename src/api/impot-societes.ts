@@ -1,8 +1,8 @@
 /** Impôt sur les sociétés. */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, money, type Dated, type LawSource } from './common'
-import * as Is from '../generated/Cgi_219'
+import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
+import * as Is from '../generated/Cgi_219.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
