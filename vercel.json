@@ -4,5 +4,5 @@
   "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "pnpm reference",
   "outputDirectory": "docs/site",
-  "cleanUrls": true
+  "ignoreCommand": "sh scripts/vercel-ignore.sh"
 }
