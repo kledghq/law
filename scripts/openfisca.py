@@ -57,7 +57,6 @@ LEGI_DB = os.environ.get("LEGI_DB", os.path.expanduser("~/legal-data/legi/legi.s
 
 # OpenFisca folder -> module. prelevements_sociaux: one module per subfolder.
 GROUPS = [
-    ("taxation_indirecte/tva", "Openfisca_tva", "TVA"),
     ("taxation_societes", "Openfisca_taxation_societes", "Taxation des sociétés"),
     ("prelevements_sociaux/*", "Openfisca_ps_{}", "Prélèvements sociaux : {}"),
 ]

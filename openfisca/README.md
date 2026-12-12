@@ -11,7 +11,6 @@ law: an article in Catala (codes/) may use them as a starting point, and
 
 | Module | OpenFisca folder | Parameters | Left out |
 |---|---|---|---|
-| [Openfisca_tva](openfisca_tva.catala_fr) | `taxation_indirecte/tva` | 4 | 3 |
 | [Openfisca_taxation_societes](openfisca_taxation_societes.catala_fr) | `taxation_societes` | 12 | 1 |
 | [Openfisca_ps_autres_taxes_participations_assises_salaires](openfisca_ps_autres_taxes_participations_assises_salaires.catala_fr) | `prelevements_sociaux/autres_taxes_participations_assises_salaires` | 60 | 4 |
 | [Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire](openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.catala_fr) | `prelevements_sociaux/contributions_assises_specifiquement_accessoires_salaire` | 17 | 0 |
