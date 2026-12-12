@@ -1,6 +1,69 @@
+> Module Cgi_298
+
 ## Code général des impôts, article 298
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; III : Produits pétroliers_
+
+**TVA non déductible sur les carburants (4, 1° et 1° bis).** Le champ
+DéductionCarburant donne la part de la TVA sur un carburant ou un lubrifiant
+qui n'est pas déductible quand il sert à un véhicule ou engin exclu du droit
+à déduction (ou pris en location sans déduction de la taxe de la location) :
+20 % pour les gazoles et essences, 50 % pour les gaz naturels et les gaz de
+pétrole liquéfiés, la totalité pour les carburéacteurs et les lubrifiants. La
+limitation ne s'applique pas aux produits revendus en l'état (1° bis) ni aux
+véhicules qui ouvrent droit à déduction. L'exception des essais de moteurs
+(a) est une entrée.
+
+LEGI date l'abrogation de cette rédaction au 22 février 2222 (abrogation
+différée) : à compter du 1er janvier 2027, la règle est à l'article L221-38 du
+code des impositions sur les biens et services, que l'API appelle à sa place.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi298_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Carburant:
+  -- Gazole
+  -- Essence
+  -- GazNaturel
+  -- GazDePétroleLiquéfié
+  -- Carburéacteur
+  -- Lubrifiant
+
+déclaration champ d'application DéductionCarburant:
+  entrée date_appréciation contenu date
+  entrée carburant contenu Carburant
+  # Véhicule ou engin exclu du droit à déduction, ou pris en location sans déduction de la taxe de la location.
+  entrée véhicule_exclu contenu booléen
+  # Produit livré ou vendu ensuite en l'état (1° bis), ou essence d'essais de moteurs (a).
+  entrée hors_limitation contenu booléen
+  entrée taxe contenu argent
+  interne texte contenu Texte
+  résultat fraction_non_déductible contenu décimal
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi298_2022_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
 
 ### Version du 2022-01-01 au 2222-02-22 | LEGIARTI000044873424
 
@@ -117,6 +180,31 @@ location.
 ultérieurement livrés ou vendus en l'état ou sous forme d'autres produits
 pétroliers.
 
+```catala
+champ d'application DéductionCarburant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition fraction_non_déductible égal à 0,0
+
+  # a, c, d et e du 1° ; le 1° bis et les véhicules ouvrant droit à
+  # déduction restent à 0.
+  exception
+  définition fraction_non_déductible sous condition
+    texte sous forme Cgi298_2022_01_01 et véhicule_exclu et non hors_limitation
+  conséquence égal à
+    selon carburant sous forme
+    -- Gazole: 20 %
+    -- Essence: 20 %
+    -- GazNaturel: 50 %
+    -- GazDePétroleLiquéfié: 50 %
+    -- Carburéacteur: 100 %
+    -- Lubrifiant: 100 %
+
+  définition taxe_déductible égal à taxe - taxe * fraction_non_déductible
+```
+
 1° ter à 1° sexies (Abrogés à compter du 1er janvier 1993) ;
 
 2° (Abrogé)
@@ -130,3 +218,110 @@ pétroliers.
 6. (Abrogé)
 
 7. (Transféré sous l'article L. 45 C du Livre des procédures fiscales).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGazoleVoiture:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestGazoleVoiture:
+  # Gazole d'une voiture particulière : 80 % déductible.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: Gazole
+    -- véhicule_exclu: vrai
+    -- hors_limitation: faux
+    -- taxe: 12,35 €
+  }
+  assertion r.fraction_non_déductible = 0,2
+  assertion r.taxe_déductible = 9,88 €
+
+#[test]
+déclaration champ d'application TestGplVoiture:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestGplVoiture:
+  # GPL d'une voiture particulière : 50 %.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: GazDePétroleLiquéfié
+    -- véhicule_exclu: vrai
+    -- hors_limitation: faux
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 5 €
+
+#[test]
+déclaration champ d'application TestUtilitaire:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestUtilitaire:
+  # Gazole d'un utilitaire : tout est déductible.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: Gazole
+    -- véhicule_exclu: faux
+    -- hors_limitation: faux
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 10 €
+
+#[test]
+déclaration champ d'application TestLubrifiant:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestLubrifiant:
+  # Huile moteur d'une voiture particulière.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: Lubrifiant
+    -- véhicule_exclu: vrai
+    -- hors_limitation: faux
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 0 €
+
+#[test]
+déclaration champ d'application TestRevente:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestRevente:
+  # Produit revendu en l'état.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: Essence
+    -- véhicule_exclu: vrai
+    -- hors_limitation: vrai
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 10 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Taxe de 2^33 centimes.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2026-06-30|
+    -- carburant: Essence
+    -- véhicule_exclu: vrai
+    -- hors_limitation: faux
+    -- taxe: 85 899 345,92 €
+  }
+  assertion r.taxe_déductible = 68 719 476,74 €
+```

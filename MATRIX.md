@@ -16,10 +16,10 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 9 | 49 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 10 | 48 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 4 | 6 | 1 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 2 | 5 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 7 | 0 | 6 | 1 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 1 | 2 | 0 |
@@ -45,9 +45,9 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 23 |
-| Candidate | 98 |
-| Partly computable | 56 |
+| In Catala | 25 |
+| Candidate | 97 |
+| Partly computable | 55 |
 | Not suited | 43 |
 
 ## Articles
@@ -112,7 +112,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CIBS | [A161-28](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.md) | Candidate |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts`, `lib/vat-returns/periods.ts` | Annual VAT return: due date by closing date |
 | CIBS | [D162-2](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_2/section_1/article_d162_2.md) | Candidate |  | `lib/deadlines/engine.ts` | VAT due dates |
 | CIBS | [L213-78](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_3/article_l213_78.md) | Partly computable |  | `lib/companies/vat-regime-on.ts`, `lib/invoices/manage-invoices.service.ts` | Cited for the franchise regime by date |
-| CIBS | [L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.md) | Partly computable |  | `lib/simple/categories.ts` | Cited for VAT on fuel and vehicles |
+| CIBS | [L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.catala_fr) | In Catala |  | `lib/simple/categories.ts` | Cited for VAT on fuel and vehicles |
 | CIBS | [L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr) | In Catala |  | `lib/invoices/manage-invoices.service.ts`, `lib/vat-returns/franchise.ts` |  |
 | CIBS | [L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr) | In Catala |  | `components/features/deadlines/deadline-settings-card.tsx`, `lib/payroll-tax/load-payroll-tax.service.ts`, `lib/payroll-tax/rules.ts` and 1 more |  |
 | CIBS | [L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_10.catala_fr) | In Catala |  | `lib/deadlines/settings.ts`, `lib/vat-returns/franchise.ts` |  |
@@ -188,7 +188,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [289 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/c/article_289_bis.md) | Not suited |  | `lib/invoices/e-invoice/normalize.ts`, `lib/invoices/e-invoice/parse-e-invoice.ts`, `lib/invoices/import-e-invoice.service.ts` | E-invoicing |
 | CGI | [293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr) | In Catala |  | `components/features/companies/vat-on-debits-card.tsx`, `components/features/deadlines/deadline-settings-card.tsx`, `components/features/expense-reports/expense-report-editor.tsx` and 21 more |  |
 | CGI | [293 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_d.md) | Candidate |  | `lib/vat-returns/franchise.ts` | Franchise: ceilings prorated, first year |
-| CGI | [298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.md) | Candidate |  | `lib/expense-reports/vat-recovery.ts`, `lib/invoices/oss.ts`, `lib/mcp/vat-return-tools.ts` and 3 more | Fuel VAT deduction: rates by fuel and vehicle |
+| CGI | [298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.catala_fr) | In Catala |  | `lib/expense-reports/vat-recovery.ts`, `lib/invoices/oss.ts`, `lib/mcp/vat-return-tools.ts` and 3 more | Fuel VAT deduction: rates by fuel and vehicle |
 | CGI | [298 septies](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/vi/article_298_septies.md) | Candidate |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` | Press VAT rate |
 | CGI | [302 septies A](codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/1/article_302_septies_a.md) | Candidate |  | `lib/liasse/form-2033d.ts` | Simplified VAT regime: ceilings |
 | CGI | [302 septies A bis](codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/2/article_302_septies_a_bis.md) | Candidate |  | `lib/annexe/fixed-asset-forms.ts`, `lib/liasse/tables.ts` | Simplified profit regime: ceilings |

@@ -7,6 +7,8 @@ import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
 import * as Ded from '../generated/Cgian2_205.js'
+import * as FuelCgi from '../generated/Cgi_298.js'
+import * as FuelCibs from '../generated/Cibs_l221_38.js'
 
 // Franchise en base de TVA
 
@@ -264,4 +266,39 @@ export function deductibleVat(input: { asOf: string; vatCents: number; deduction
   if (!Number.isInteger(input.deductionPercent) || input.deductionPercent < 0 || input.deductionPercent > 100) throw new RangeError('deductionPercent must be a whole percent')
   const r = Ded.taxeDeductible({ dateAppreciationIn: asOf, taxeIn: money(input.vatCents, 'vatCents'), coefficientDeductionIn: new R.Decimal(BigInt(input.deductionPercent), 100n) })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, ann. II, art. 205', 'LEGIARTI000006294407')], deductibleCents: cents(r.taxeDeductible) }
+}
+
+// VAT on fuel (CGI art. 298, 4, 1°; CIBS art. L221-38 from 2027)
+
+export type Fuel = 'diesel' | 'petrol' | 'natural_gas' | 'lpg' | 'jet_fuel' | 'lubricant'
+
+export interface FuelVatInput {
+  asOf: string
+  fuel: Fuel
+  /** Vehicle or engine excluded from the right to deduct (a passenger car), or rented without deduction of the rental's VAT. */
+  excludedVehicle: boolean
+  /** Resold as is (CGI 298, 4, 1° bis), engine tests (a), or a case of CIBS L221-39. */
+  outsideLimit?: boolean
+  vatCents: number
+}
+
+/** VAT deductible on a fuel: 80 % for diesel and petrol, 50 % for gas, none for jet fuel (and lubricants until 2026) when the vehicle is excluded from deduction. */
+export function fuelVatDeduction(input: FuelVatInput): Dated<{ nonDeductiblePercent: number; deductibleCents: number }> {
+  const asOf = day(input.asOf)
+  const cibs = FuelCibs.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const pct = (d: R.Decimal) => Number((d.num * 100n) / d.den)
+  if (cibs.tag !== 'AucunTexte') {
+    const C = FuelCibs.CategorieCarburant
+    const category = { diesel: C.Gazoles, petrol: C.Essences, natural_gas: C.GazNaturels, lpg: C.GazDePetrolesLiquefies, jet_fuel: C.Carbureacteurs, lubricant: null }[input.fuel]
+    // CIBS L221-38 names fuels only; lubricants are not written here.
+    if (category === null) return { applicable: false, asOf: input.asOf }
+    const r = FuelCibs.deductionCarburant({ dateAppreciationIn: asOf, categorieIn: category(null), vehiculeExcluIn: input.excludedVehicle, exceptionL221_39In: input.outsideLimit ?? false, taxeIn: money(input.vatCents, 'vatCents') })
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L221-38', 'LEGIARTI000054525189')], nonDeductiblePercent: pct(r.fractionNonDeductible), deductibleCents: cents(r.taxeDeductible) }
+  }
+  const { texte } = FuelCgi.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const K = FuelCgi.Carburant
+  const fuel = { diesel: K.Gazole, petrol: K.Essence, natural_gas: K.GazNaturel, lpg: K.GazDePetroleLiquefie, jet_fuel: K.Carbureacteur, lubricant: K.Lubrifiant }[input.fuel]
+  const r = FuelCgi.deductionCarburant({ dateAppreciationIn: asOf, carburantIn: fuel(null), vehiculeExcluIn: input.excludedVehicle, horsLimitationIn: input.outsideLimit ?? false, taxeIn: money(input.vatCents, 'vatCents') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 298, 4, 1°', 'LEGIARTI000044873424')], nonDeductiblePercent: pct(r.fractionNonDeductible), deductibleCents: cents(r.taxeDeductible) }
 }

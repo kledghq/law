@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deductibleVat, deductionCoefficient, type Applicable, type Dated } from '../src/index.js'
+import { deductibleVat, deductionCoefficient, fuelVatDeduction, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -29,5 +29,22 @@ describe('deductibleVat', () => {
   it('applies the coefficient, rounded to the cent', () => {
     expect(applied(deductibleVat({ asOf: '2025-12-31', vatCents: 78_400, deductionPercent: 45 })).deductibleCents).toBe(35_280)
     expect(applied(deductibleVat({ asOf: '2025-12-31', vatCents: 2 ** 33, deductionPercent: 57 })).deductibleCents).toBe(4_896_262_717)
+  })
+})
+
+describe('fuelVatDeduction', () => {
+  it('keeps 80 % on diesel and petrol of a passenger car, 50 % on gas', () => {
+    expect(applied(fuelVatDeduction({ asOf: '2026-06-30', fuel: 'diesel', excludedVehicle: true, vatCents: 1_235 }))).toMatchObject({ nonDeductiblePercent: 20, deductibleCents: 988 })
+    expect(applied(fuelVatDeduction({ asOf: '2026-06-30', fuel: 'lpg', excludedVehicle: true, vatCents: 1_000 })).deductibleCents).toBe(500)
+  })
+  it('deducts all for a utility vehicle and nothing on lubricants of a car until 2026', () => {
+    expect(applied(fuelVatDeduction({ asOf: '2026-06-30', fuel: 'diesel', excludedVehicle: false, vatCents: 1_000 })).deductibleCents).toBe(1_000)
+    expect(applied(fuelVatDeduction({ asOf: '2026-06-30', fuel: 'lubricant', excludedVehicle: true, vatCents: 1_000 })).deductibleCents).toBe(0)
+  })
+  it('follows CIBS L221-38 from 2027', () => {
+    const r = applied(fuelVatDeduction({ asOf: '2027-03-31', fuel: 'petrol', excludedVehicle: true, vatCents: 2 ** 33 }))
+    expect(r.deductibleCents).toBe(6_871_947_674)
+    expect(r.sources[0].label).toContain('L221-38')
+    expect(fuelVatDeduction({ asOf: '2027-03-31', fuel: 'lubricant', excludedVehicle: true, vatCents: 1 }).applicable).toBe(false)
   })
 })

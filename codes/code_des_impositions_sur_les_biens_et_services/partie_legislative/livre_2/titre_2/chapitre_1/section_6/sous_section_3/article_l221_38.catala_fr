@@ -1,0 +1,190 @@
+> Module Cibs_l221_38
+
+## Code des impositions sur les biens et services, article L221-38
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre I : CHAMP D'APPLICATION ; Section 6 : Exclusions du droit à déduction ; Sous-section 3 : Exclusions à raison de la nature des biens ou services_
+
+**TVA non déductible sur les carburants, à compter de 2027.** Le champ
+DéductionCarburant donne la fraction non déductible de la TVA sur un
+carburant utilisé pour un véhicule exclu du droit à déduction (article
+L221-36), selon sa catégorie fiscale : 20 % pour les gazoles et essences,
+50 % pour les gaz de pétrole liquéfiés et les gaz naturels, 100 % pour les
+carburéacteurs. Les exceptions de l'article L221-39 sont une entrée. Succède
+au 4 de l'article 298 du code général des impôts (module Cgi_298), qui
+traitait aussi les lubrifiants : cet article ne les nomme pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22138_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CatégorieCarburant:
+  -- Gazoles
+  -- Carburéacteurs
+  -- Essences
+  -- GazDePétrolesLiquéfiés
+  -- GazNaturels
+
+déclaration champ d'application DéductionCarburant:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégorieCarburant
+  # Véhicule exclu du droit à déduction (article L221-36).
+  entrée véhicule_exclu contenu booléen
+  # Cas réservés par l'article L221-39.
+  entrée exception_l221_39 contenu booléen
+  entrée taxe contenu argent
+  interne texte contenu Texte
+  résultat fraction_non_déductible contenu décimal
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22138_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525189
+
+Lorsqu'il est utilisé pour l'alimentation d'un véhicule exclu du droit à
+déduction mentionné à l'article L. 221-36, le produit soumis à l'accise en
+tant que carburant mentionné au 1° de l'article L. 312-2 est, sous réserve de
+l'article L. 221-39, exclu du droit à déduction, partiellement ou
+intégralement selon la catégorie fiscale mentionnée à l'article L. 312-22 dont
+il relève, à hauteur de la proportion suivante :
+
+CATÉGORIE FISCALE DU CARBURANT
+
+FRACTION DE LA TAXE NON DÉDUCTIBLE
+
+(%)
+
+Gazoles
+
+20 %
+
+Carburéacteurs
+
+100 %
+
+Essences
+
+20 %
+
+Gaz de pétroles liquéfiés carburant
+
+50 %
+
+Gaz naturels carburant
+
+50 %
+
+```catala
+champ d'application DéductionCarburant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition fraction_non_déductible égal à 0,0
+
+  exception
+  définition fraction_non_déductible sous condition
+    texte sous forme Cibsl22138_2027_01_01 et véhicule_exclu
+    et non exception_l221_39
+  conséquence égal à
+    selon catégorie sous forme
+    -- Gazoles: 20 %
+    -- Carburéacteurs: 100 %
+    -- Essences: 20 %
+    -- GazDePétrolesLiquéfiés: 50 %
+    -- GazNaturels: 50 %
+
+  définition taxe_déductible égal à taxe - taxe * fraction_non_déductible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestEssence:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestEssence:
+  # Essence d'une voiture particulière.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-03-31|
+    -- catégorie: Essences
+    -- véhicule_exclu: vrai
+    -- exception_l221_39: faux
+    -- taxe: 12,35 €
+  }
+  assertion r.taxe_déductible = 9,88 €
+
+#[test]
+déclaration champ d'application TestGaz:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestGaz:
+  # Gaz naturel.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-03-31|
+    -- catégorie: GazNaturels
+    -- véhicule_exclu: vrai
+    -- exception_l221_39: faux
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 5 €
+
+#[test]
+déclaration champ d'application TestUtilitaire:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestUtilitaire:
+  # Véhicule ouvrant droit à déduction.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-03-31|
+    -- catégorie: Gazoles
+    -- véhicule_exclu: faux
+    -- exception_l221_39: faux
+    -- taxe: 10 €
+  }
+  assertion r.taxe_déductible = 10 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu DéductionCarburant
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Taxe de 2^33 centimes.
+  définition r égal à résultat de DéductionCarburant avec {
+    -- date_appréciation: |2027-03-31|
+    -- catégorie: Gazoles
+    -- véhicule_exclu: vrai
+    -- exception_l221_39: faux
+    -- taxe: 85 899 345,92 €
+  }
+  assertion r.taxe_déductible = 68 719 476,74 €
+```
