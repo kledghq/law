@@ -1,0 +1,115 @@
+> Module Cgian2_242_0_i
+
+## Code général des impôts, annexe II, article 242-0 I
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 bis : Remboursement de crédits de taxe déductible non imputable_
+
+**Sociétés de crédit-bail : remboursement trimestriel du crédit de TVA.** Le
+champ DemandeTrimestrielle dit si une société qui effectue à titre habituel
+et principal des opérations de crédit-bail (article L313-7, 1, du code
+monétaire et financier) peut demander, au titre d'un trimestre civil, la
+restitution de son crédit de taxe déductible non imputable : la demande doit
+porter sur 760 € au moins (premier alinéa). Une rédaction tenue, en vigueur
+depuis le 31 mars 2002.
+
+Les crédits détenus au 31 décembre 1971 (deuxième alinéa) et la tenue de la
+comptabilité (troisième alinéa) ne sont pas écrits ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420i_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DemandeTrimestrielle:
+  entrée date_appréciation contenu date
+  # Crédit de taxe déductible non imputable (droits nés depuis le 1er janvier
+  # 1972) dont la restitution est demandée.
+  entrée crédit contenu argent
+  interne texte contenu Texte
+  résultat montant_minimal contenu argent
+  résultat recevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgian22420i_2002_03_31
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006294440
+
+Les sociétés qui effectuent à titre habituel et principal les opérations de
+crédit-bail visées au 1 de l'article L. 313-7 du code monétaire et financier
+bénéficient du remboursement de leur crédit de taxe déductible non imputable
+résultant de droits à déduction nés depuis le 1er janvier 1972. Une demande de
+restitution peut être déposée, au titre de chaque trimestre civil, dès lors
+qu'elle porte sur un montant minimum de 760 €.
+
+Les crédits de taxe déductible au 31 décembre 1971 détenus par ces sociétés ne
+peuvent faire l'objet d'aucun remboursement.
+
+Ces sociétés sont tenues de distinguer en comptabilité les recettes provenant
+de contrats conclus postérieurement au 1er janvier 1972 ainsi que les droits à
+déduction visés au premier alinéa.
+
+```catala
+champ d'application DemandeTrimestrielle:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa.
+  définition montant_minimal
+  sous condition texte sous forme Cgian22420i_2002_03_31
+  conséquence égal à 760 €
+
+  définition recevable
+  sous condition texte sous forme Cgian22420i_2002_03_31
+  conséquence égal à crédit >= montant_minimal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuil:
+  résultat au_seuil contenu DemandeTrimestrielle
+  résultat dessous contenu DemandeTrimestrielle
+  résultat grand contenu DemandeTrimestrielle
+
+champ d'application TestSeuil:
+  définition au_seuil égal à résultat de DemandeTrimestrielle avec
+    { -- date_appréciation: |2026-06-30| -- crédit: 760 € }
+  définition dessous égal à résultat de DemandeTrimestrielle avec
+    { -- date_appréciation: |2014-01-01| -- crédit: 759,99 € }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de DemandeTrimestrielle avec
+    { -- date_appréciation: |2026-06-30| -- crédit: 85 899 345,92 € }
+  assertion au_seuil.montant_minimal = 760 € et au_seuil.recevable
+  assertion non dessous.recevable
+  assertion grand.recevable
+```

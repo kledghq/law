@@ -1,0 +1,146 @@
+> Module Securite_sociale_d632_1
+
+## Code de la sécurité sociale, article D632-1
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 2 : L'assurance vieillesse des professions industrielles et commerciales_
+
+**What this article computes.** Le champ AssietteInvaliditéDécès donne
+l'assiette de la cotisation annuelle d'assurance invalidité-décès des
+travailleurs indépendants (artisans, commerçants, gérants majoritaires) : les
+revenus de l'article L. 131-6 dans la limite du plafond de la sécurité
+sociale, et jamais moins de 11,5 % de ce plafond. Les deux rédactions donnent
+le même calcul ; le taux est à l'article D. 632-2.
+
+Lecture retenue : la date d'appréciation est un jour de l'année au titre de
+laquelle la cotisation est due. L'assiette minimale est arrondie au centime le
+plus proche ; l'arrondi à l'euro (article L. 133-10) est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6321_2018_01_01
+  -- Securitesocialed6321_2020_05_25
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AssietteInvaliditéDécès:
+  entrée date_appréciation contenu date
+  # Revenus définis par l'article L. 131-6.
+  entrée revenu contenu argent
+  # Plafond annuel de la sécurité sociale.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat assiette_minimale contenu argent
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6321_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6321_2020_05_25
+```
+
+### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036475376
+
+La cotisation annuelle au régime d'assurance invalidité-décès prévue à
+l'article L. 632-1 est assise sur les revenus définis par l'article L. 131-6,
+dans la limite du plafond de la sécurité sociale. La valeur de ce plafond est
+déterminée conformément à l'article D. 613-2. Sous réserve des dispositions
+des articles D. 632-2 et D. 632-3, elle est recouvrée dans les conditions
+prévues aux articles R. 133-2-1 et R. 133-2-2 et sous les garanties de la
+cotisation vieillesse de base, y compris les dispositions de l'article D.
+633-9. La cotisation annuelle ne peut être calculée sur une assiette
+inférieure à 11,5 % de la valeur du plafond de la sécurité sociale déterminée
+conformément à l'article D. 613-2.
+
+### Version à compter du 2020-05-25 | LEGIARTI000041966755
+
+La cotisation annuelle au régime d'assurance invalidité-décès prévue à
+l'article L. 632-1 est assise sur les revenus définis par l'article L. 131-6,
+dans la limite du plafond de la sécurité sociale. La cotisation annuelle ne
+peut être calculée sur une assiette inférieure à 11,5 % de la valeur du
+plafond de la sécurité sociale.
+
+```catala
+champ d'application AssietteInvaliditéDécès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Dernière phrase : 11,5 % du plafond.
+  définition assiette_minimale égal à
+    si texte sous forme AucunTexte alors 0 € sinon plafond * 0,115
+  # Première phrase : dans la limite du plafond.
+  définition assiette égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si revenu < assiette_minimale alors assiette_minimale
+    sinon si revenu > plafond alors plafond
+    sinon revenu
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMinimum:
+  résultat r contenu AssietteInvaliditéDécès
+
+champ d'application TestMinimum:
+  # 11,5 % de 48 060 € = 5 526,90 €.
+  définition r égal à résultat de AssietteInvaliditéDécès avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 0 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette = 5 526,90 €
+
+#[test]
+déclaration champ d'application TestMilieu:
+  résultat r contenu AssietteInvaliditéDécès
+
+champ d'application TestMilieu:
+  définition r égal à résultat de AssietteInvaliditéDécès avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenu: 30 000 €
+    -- plafond: 40 524 €
+  }
+  assertion r.assiette = 30 000 €
+
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat r contenu AssietteInvaliditéDécès
+
+champ d'application TestPlafond:
+  # Revenu au-delà de 2^31 centimes : assiette au plafond.
+  définition r égal à résultat de AssietteInvaliditéDécès avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 30 000 000 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette = 48 060 €
+```

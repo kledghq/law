@@ -1,0 +1,98 @@
+> Module Securite_sociale_d632_2
+
+## Code de la sécurité sociale, article D632-2
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 2 : L'assurance vieillesse des professions industrielles et commerciales_
+
+**What this article computes.** Le champ CotisationInvaliditéDécès applique
+le taux de 1,3 % de la cotisation annuelle d'assurance invalidité-décès des
+travailleurs indépendants à l'assiette de l'article D. 632-1.
+
+Lecture retenue : la cotisation est arrondie au centime le plus proche ;
+l'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé à
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6322_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationInvaliditéDécès:
+  entrée date_appréciation contenu date
+  # Assiette de l'article D. 632-1.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6322_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000036471466
+
+Le taux de la cotisation annuelle au régime d'assurance invalidité-décès
+prévue à l'article L. 632-1 est fixé à 1,3 %.
+
+```catala
+champ d'application CotisationInvaliditéDécès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,013
+  définition cotisation égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu CotisationInvaliditéDécès
+
+champ d'application Test2026:
+  définition r égal à résultat de CotisationInvaliditéDécès avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 48 060 €
+  }
+  assertion r.taux = 0,013
+  assertion r.cotisation = 624,78 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CotisationInvaliditéDécès
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de CotisationInvaliditéDécès avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 30 000 000 €
+  }
+  assertion r.cotisation = 390 000 €
+```

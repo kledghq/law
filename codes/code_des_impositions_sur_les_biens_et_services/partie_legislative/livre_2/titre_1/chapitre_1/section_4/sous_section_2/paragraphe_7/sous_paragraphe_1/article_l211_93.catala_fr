@@ -1,0 +1,140 @@
+> Module Cibs_l211_93
+
+> Usage de Cibs_l211_30
+
+## Code des impositions sur les biens et services, article L211-93
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 4 : Lieu des opérations ; Sous-section 2 : Prestations de services ; Paragraphe 7 : Autres services ; Sous-Paragraphe 1 : Dispositions générales_
+
+**What this article computes.** Le champ LieuPrestation dit si une prestation de
+services est située sur le territoire de taxation lorsque le destinataire est un particulier :
+elle l'est lorsque l'établissement fournisseur y est situé (article
+L211-30, module Cibs_l211_30). L'appelant ne l'utilise que pour les services qui
+relèvent du sous-paragraphe (article L211-91 : ni lieu d'exécution matérielle
+des paragraphes 2 à 6, ni services numériques).
+Succède au 2° de l'article 259 du code général des impôts. Les dérogations des
+articles L211-94 à L211-98 (fournisseur ou particulier en territoire tiers)
+ne sont pas calculées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21193_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LieuPrestation:
+  entrée date_appréciation contenu date
+  # Siège, établissement stable et résidence du fournisseur (article
+  # L211-30).
+  entrée siège contenu Cibs_l211_30.Implantation
+  entrée établissement_stable contenu Cibs_l211_30.Implantation
+  entrée résidence_sur_le_territoire contenu booléen
+  interne texte contenu Texte
+  interne établissement contenu Cibs_l211_30.ÉtablissementFournisseur
+  résultat situé_sur_le_territoire_de_taxation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction du 2026-09-01 (LEGIARTI000053105165) n'est jamais entrée en vigueur : elle n'a pas
+# d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21193_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053105165
+
+Lorsque le destinataire est un particulier, le lieu de la prestation de
+services est celui de l'établissement fournisseur de la prestation de
+services.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526696
+
+Lorsque le destinataire est un particulier, le lieu de la prestation de
+services est celui de l'établissement fournisseur de la prestation de
+services.
+
+```catala
+champ d'application LieuPrestation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition établissement égal à résultat de Cibs_l211_30.ÉtablissementFournisseur avec {
+    -- date_appréciation: date_appréciation
+    -- siège: siège
+    -- établissement_stable: établissement_stable
+    -- résidence_sur_le_territoire: résidence_sur_le_territoire
+  }
+
+  # Le lieu de la prestation est celui de l'établissement fournisseur.
+  définition situé_sur_le_territoire_de_taxation égal à
+    (texte sous forme Cibsl21193_2027_01_01)
+    et établissement.sur_le_territoire_de_taxation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestEnFrance:
+  résultat r contenu LieuPrestation
+
+champ d'application TestEnFrance:
+  # Siège du fournisseur en France.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: Cibs_l211_30.Implantation.SurLeTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_30.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion r.situé_sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestÀLÉtranger:
+  résultat r contenu LieuPrestation
+
+champ d'application TestÀLÉtranger:
+  # Siège du fournisseur à l'étranger.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2027-06-30|
+    -- siège: Cibs_l211_30.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_30.Implantation.Aucune
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion non r.situé_sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestÉtablissementStable:
+  résultat r contenu LieuPrestation
+
+champ d'application TestÉtablissementStable:
+  # Établissement stable du fournisseur en France, siège à l'étranger.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2027-06-30|
+    -- siège: Cibs_l211_30.Implantation.HorsDuTerritoireDeTaxation
+    -- établissement_stable: Cibs_l211_30.Implantation.SurLeTerritoireDeTaxation
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion r.situé_sur_le_territoire_de_taxation
+```

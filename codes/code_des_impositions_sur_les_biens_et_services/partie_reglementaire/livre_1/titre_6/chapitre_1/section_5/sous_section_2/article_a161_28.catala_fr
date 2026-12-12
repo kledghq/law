@@ -1,0 +1,528 @@
+> Module Cibs_a161_28
+
+> Usage de Travail_l3133_1
+
+## Code des impositions sur les biens et services, article A161-28
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
+
+**What this article computes.** The échéance déclarative of a period (scope
+ÉchéanceDéclarative), from the regime (mensuel ou trimestriel, agricole,
+simplifié, annuel), the kind and last day of the period, the closing of the
+exercice and the day of article A161-29: the month after the period (April
+for a calendar year), the second working day of May, three months after the
+closing, the 5th or the 25th of a later month. Versions held: one section per version
+below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+
+Lecture retenue. Dans le tableau publié, la cellule « Entre le 15 et le 24 du
+mois suivant, au jour mentionné à l'article A. 161-29 » couvre deux lignes :
+« Toute autre que l'année civile » du régime mensuel ou trimestriel et « Mois
+civil » du régime agricole. « Trois mois après la clôture » : une clôture le
+dernier jour d'un mois donne le dernier jour du troisième mois suivant (30
+septembre : 31 décembre), une autre date garde son quantième. « Jour ouvré » :
+ni samedi, ni dimanche, ni jour férié de l'article L. 3133-1 du code du
+travail. Pour le régime simplifié, quand l'exercice n'est pas clos le 31
+décembre et que la période ne s'achève pas à la clôture (2° et 3° de l'article
+D. 162-2), le texte renvoie aux « adaptations » de cet article sans fixer de
+date : le résultat est Absent. Le report d'une échéance qui tombe un samedi,
+un dimanche ou un jour férié n'est pas dans cet article.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsa16128_2025_01_01
+  -- Cibsa16128_2025_03_22
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Régime déclaratif du redevable (première colonne du tableau).
+déclaration énumération Régime:
+  -- MensuelOuTrimestriel
+  -- Agricole
+  -- Simplifié
+  -- Annuel
+
+# Période déclarative de l'imposition (deuxième colonne du tableau).
+déclaration énumération Période:
+  -- AnnéeCivile
+  -- TrimestreCivil
+  -- MoisCivil
+  -- AutrePériode
+
+déclaration champ d'application ÉchéanceDéclarative:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  entrée période contenu Période
+  # Dernier jour de la période déclarative (son achèvement).
+  entrée fin_période contenu date
+  # Clôture de l'exercice comptable en cours à la fin de la période (régimes
+  # agricole et simplifié ; sans effet pour les autres).
+  entrée clôture_exercice contenu date
+  # Le jour, du 15 au 24, donné par les articles A. 161-29 et A. 161-30
+  # (régime mensuel ou trimestriel, mois civil du régime agricole).
+  entrée jour_a161_29 contenu entier
+  interne texte contenu Texte
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  interne exercice_clos_31_décembre contenu booléen
+  interne le_jour_du_mois_suivant contenu date
+    dépend de rang contenu entier, quantième contenu entier
+  interne deuxième_jour_ouvré_de_mai contenu date
+  interne trois_mois_après_clôture contenu date
+  # Absent : le texte ne fixe pas de date (régime simplifié, période de début
+  # ou de fin de régime de l'article D. 162-2 qui ne s'achève pas à la clôture
+  # de l'exercice).
+  résultat échéance contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsa16128_2025_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-03-22|
+  conséquence égal à Cibsa16128_2025_03_22
+```
+
+### Version du 2025-01-01 au 2025-03-22 | LEGIARTI000049803718
+
+L'échéance déclarative d'une imposition est fixée à une date déterminée à
+partir de l'achèvement de la période déclarative, en fonction du régime
+déclaratif du redevable et de cette période déclarative, dans les conditions
+suivantes :
+
+RÉGIME DÉCLARATIF
+
+DU REDEVABLE
+
+PÉRIODE DÉCLARATIVE DE L'IMPOSITION
+
+POUR CE REDEVABLE
+
+ÉCHÉANCE DÉCLARATIVE À COMPTER
+
+DE L'ACHÈVEMENT DE LA PÉRIODE DÉCLARATIVE
+
+Mensuel ou trimestriel
+
+Année civile
+
+Entre le 15 et le 24 avril suivant, au jour mentionné à l'article A. 161-29
+
+Toute autre que l'année civile
+
+Entre le 15 et le 24 du mois suivant, au jour mentionné à l'article A. 161-29
+
+Agricole
+
+Mois civil
+
+Trimestre civil
+
+5 du deuxième mois suivant
+
+Toute autre que le mois civil ou le trimestre civil, lorsque l'exercice
+comptable est clôturé le 31 décembre
+
+Deuxième jour ouvré du mois de mai de l'année suivante
+
+Toute autre que le mois civil ou le trimestre civil, lorsque l'exercice
+comptable est clôturé à une date autre que le 31 décembre
+
+Cinquième jour du cinquième mois qui suit celui au cours duquel est intervenue
+la clôture de l'exercice
+
+Simplifié
+
+Toute, lorsque l'exercice comptable est clôturé le 31 décembre
+
+Deuxième jour ouvré du mois de mai de l'année suivante
+
+Toute, lorsque l'exercice comptable est clôturé à une date autre que le 31
+décembre
+
+Trois mois après la clôture, sous réserve des adaptations prévues au dernier
+alinéa de l'article D. 162-2 pour les périodes de début et de fin de régime
+
+Annuel
+
+Mois civil ou trimestre civil
+
+25 du mois suivant
+
+Toute, autre que le mois civil ou le trimestre civil
+
+25 du quatrième mois suivant
+
+### Version à compter du 2025-03-22 | LEGIARTI000051359502
+
+L'échéance déclarative d'une imposition est fixée à une date déterminée à
+partir de l'achèvement de la période déclarative, en fonction du régime
+déclaratif du redevable et de cette période déclarative, dans les conditions
+suivantes :
+
+RÉGIME DÉCLARATIF
+
+DU REDEVABLE
+
+PÉRIODE DÉCLARATIVE DE L'IMPOSITION
+
+POUR CE REDEVABLE
+
+ÉCHÉANCE DÉCLARATIVE À COMPTER
+
+DE L'ACHÈVEMENT DE LA PÉRIODE DÉCLARATIVE
+
+Mensuel ou trimestriel
+
+Année civile
+
+Entre le 15 et le 24 avril suivant, au jour mentionné à l'article A. 161-29
+
+Toute autre que l'année civile
+
+Entre le 15 et le 24 du mois suivant, au jour mentionné à l'article A. 161-29
+
+Agricole
+
+Mois civil
+
+Trimestre civil
+
+5 du deuxième mois suivant
+
+Toute autre que le mois civil ou le trimestre civil, lorsque l'exercice
+comptable est clôturé le 31 décembre
+
+Deuxième jour ouvré du mois de mai de l'année suivante
+
+Toute autre que le mois civil ou le trimestre civil, lorsque l'exercice
+comptable est clôturé à une date autre que le 31 décembre
+
+Cinquième jour du cinquième mois qui suit celui au cours duquel est intervenue
+la clôture de l'exercice
+
+Simplifié
+
+Toute, lorsque l'exercice comptable est clôturé le 31 décembre
+
+Deuxième jour ouvré du mois de mai de l'année suivante
+
+Toute, lorsque l'exercice comptable est clôturé à une date autre que le 31
+décembre
+
+Trois mois après la clôture, sous réserve des adaptations prévues au dernier
+alinéa de l'article D. 162-2 pour les périodes de début et de fin de régime
+
+Annuel
+
+Toutes les périodes déclaratives
+
+25 du quatrième mois suivant
+
+```catala
+champ d'application ÉchéanceDéclarative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  définition exercice_clos_31_décembre égal à
+    Date.accès_mois de clôture_exercice = 12
+    et Date.accès_jour de clôture_exercice = 31
+
+  # Le quantième du rang-ième mois qui suit celui où la période s'achève.
+  définition le_jour_du_mois_suivant de rang, quantième égal à
+    soit premier égal à
+      Date.ajout_arrondi_inférieur de
+        (Date.premier_jour_du_mois de fin_période), (rang * 1 mois) dans
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de premier), (Date.accès_mois de premier), quantième
+
+  # « Deuxième jour ouvré du mois de mai de l'année suivante »
+  définition deuxième_jour_ouvré_de_mai égal à
+    soit premier_mai égal à
+      Date.depuis_année_mois_jour de (Date.accès_année de fin_période + 1), 5, 1 dans
+    soit jours_de_mai égal à
+      transforme chaque n parmi [0; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi jours_de_mai tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+
+  # « Trois mois après la clôture »
+  définition trois_mois_après_clôture égal à
+    soit trois_mois égal à Date.ajout_arrondi_inférieur de clôture_exercice, 3 mois dans
+    si clôture_exercice = Date.dernier_jour_du_mois de clôture_exercice
+    alors Date.dernier_jour_du_mois de trois_mois
+    sinon trois_mois
+
+  # « + 0 jour » : le compilateur vers TypeScript refuse une variable du
+  # champ placée telle quelle dans « Présent contenu ».
+  étiquette tableau
+  définition échéance sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon régime sous forme
+    -- MensuelOuTrimestriel:
+      (selon période sous forme
+       # « Entre le 15 et le 24 avril suivant »
+       -- AnnéeCivile:
+         Présent contenu
+           (Date.depuis_année_mois_jour de
+             (Date.accès_année de fin_période + 1), 4, jour_a161_29)
+       # « Entre le 15 et le 24 du mois suivant »
+       -- n'importe quel:
+         Présent contenu (le_jour_du_mois_suivant de 1, jour_a161_29))
+    -- Agricole:
+      (selon période sous forme
+       # Même cellule que la ligne précédente du tableau.
+       -- MoisCivil: Présent contenu (le_jour_du_mois_suivant de 1, jour_a161_29)
+       # « 5 du deuxième mois suivant »
+       -- TrimestreCivil: Présent contenu (le_jour_du_mois_suivant de 2, 5)
+       -- n'importe quel:
+         si exercice_clos_31_décembre
+         alors Présent contenu (deuxième_jour_ouvré_de_mai + 0 jour)
+         # « Cinquième jour du cinquième mois qui suit celui au cours duquel
+         # est intervenue la clôture de l'exercice »
+         sinon
+           (soit premier égal à
+              Date.ajout_arrondi_inférieur de
+                (Date.premier_jour_du_mois de clôture_exercice), 5 mois dans
+            Présent contenu
+              (Date.depuis_année_mois_jour de
+                (Date.accès_année de premier), (Date.accès_mois de premier), 5)))
+    -- Simplifié:
+      (si exercice_clos_31_décembre
+       alors Présent contenu (deuxième_jour_ouvré_de_mai + 0 jour)
+       sinon
+         (si fin_période = clôture_exercice
+          alors Présent contenu (trois_mois_après_clôture + 0 jour)
+          sinon Absent))
+    # « Toutes les périodes déclaratives : 25 du quatrième mois suivant »
+    -- Annuel: Présent contenu (le_jour_du_mois_suivant de 4, 25)
+
+  # Version du 2025-01-01 au 2025-03-22, régime annuel : « Mois civil ou
+  # trimestre civil : 25 du mois suivant ».
+  exception tableau
+  définition échéance sous condition
+    texte sous forme Cibsa16128_2025_01_01
+    et régime sous forme Annuel
+    et (période sous forme MoisCivil ou période sous forme TrimestreCivil)
+  conséquence égal à Présent contenu (le_jour_du_mois_suivant de 1, 25)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMensuel:
+  résultat a contenu ÉchéanceDéclarative
+  résultat b contenu ÉchéanceDéclarative
+  résultat c contenu ÉchéanceDéclarative
+  résultat d contenu ÉchéanceDéclarative
+
+champ d'application TestMensuel:
+  # Novembre 2026, jour 19 : 19 décembre 2026.
+  définition a égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-11-30| -- régime: MensuelOuTrimestriel
+    -- période: MoisCivil -- fin_période: |2026-11-30|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 19 }
+  # Décembre 2026 : janvier 2027.
+  définition b égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: MensuelOuTrimestriel
+    -- période: MoisCivil -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 24 }
+  # 1er trimestre 2027 : avril 2027.
+  définition c égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2027-03-31| -- régime: MensuelOuTrimestriel
+    -- période: TrimestreCivil -- fin_période: |2027-03-31|
+    -- clôture_exercice: |2027-06-30| -- jour_a161_29: 21 }
+  # Année civile 2026 : avril 2027.
+  définition d égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: MensuelOuTrimestriel
+    -- période: AnnéeCivile -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 15 }
+  assertion a.échéance = Présent contenu |2026-12-19|
+  assertion b.échéance = Présent contenu |2027-01-24|
+  assertion c.échéance = Présent contenu |2027-04-21|
+  assertion d.échéance = Présent contenu |2027-04-15|
+
+#[test]
+déclaration champ d'application TestSimplifiéAnnéeCivile:
+  résultat a contenu ÉchéanceDéclarative
+  résultat b contenu ÉchéanceDéclarative
+  résultat c contenu ÉchéanceDéclarative
+  résultat d contenu ÉchéanceDéclarative
+
+champ d'application TestSimplifiéAnnéeCivile:
+  # 1er mai 2025 un jeudi : vendredi 2, lundi 5.
+  définition a égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-01-01| -- régime: Simplifié
+    -- période: AnnéeCivile -- fin_période: |2024-12-31|
+    -- clôture_exercice: |2024-12-31| -- jour_a161_29: 19 }
+  # 1er mai 2026 un vendredi : lundi 4, mardi 5.
+  définition b égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-12-31| -- régime: Simplifié
+    -- période: AnnéeCivile -- fin_période: |2025-12-31|
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  # 1er mai 2027 un samedi : lundi 3, mardi 4.
+  définition c égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: Simplifié
+    -- période: AnnéeCivile -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 19 }
+  # 1er mai 2028 un lundi : mardi 2, mercredi 3.
+  définition d égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2027-12-31| -- régime: Simplifié
+    -- période: AnnéeCivile -- fin_période: |2027-12-31|
+    -- clôture_exercice: |2027-12-31| -- jour_a161_29: 19 }
+  assertion a.échéance = Présent contenu |2025-05-05|
+  assertion b.échéance = Présent contenu |2026-05-05|
+  assertion c.échéance = Présent contenu |2027-05-04|
+  assertion d.échéance = Présent contenu |2028-05-03|
+
+#[test]
+déclaration champ d'application TestSimplifiéExerciceDécalé:
+  résultat a contenu ÉchéanceDéclarative
+  résultat b contenu ÉchéanceDéclarative
+  résultat c contenu ÉchéanceDéclarative
+  résultat d contenu ÉchéanceDéclarative
+  résultat e contenu ÉchéanceDéclarative
+
+champ d'application TestSimplifiéExerciceDécalé:
+  # Clos le 30 septembre 2026 : 31 décembre 2026.
+  définition a égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-09-30| -- régime: Simplifié
+    -- période: AutrePériode -- fin_période: |2026-09-30|
+    -- clôture_exercice: |2026-09-30| -- jour_a161_29: 19 }
+  # Clos le 28 février 2027 : 31 mai 2027.
+  définition b égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2027-02-28| -- régime: Simplifié
+    -- période: AutrePériode -- fin_période: |2027-02-28|
+    -- clôture_exercice: |2027-02-28| -- jour_a161_29: 19 }
+  # Clos le 30 novembre 2025 : 28 février 2026.
+  définition c égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-11-30| -- régime: Simplifié
+    -- période: AutrePériode -- fin_période: |2025-11-30|
+    -- clôture_exercice: |2025-11-30| -- jour_a161_29: 19 }
+  # Clos le 15 juin 2026 : 15 septembre 2026.
+  définition d égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-06-15| -- régime: Simplifié
+    -- période: AutrePériode -- fin_période: |2026-06-15|
+    -- clôture_exercice: |2026-06-15| -- jour_a161_29: 19 }
+  # Dernière période du 2° de l'article D. 162-2 (du 1er juillet au 31
+  # décembre 2025, exercice clos le 30 juin 2026) : pas de date fixée.
+  définition e égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-12-31| -- régime: Simplifié
+    -- période: AutrePériode -- fin_période: |2025-12-31|
+    -- clôture_exercice: |2026-06-30| -- jour_a161_29: 19 }
+  assertion a.échéance = Présent contenu |2026-12-31|
+  assertion b.échéance = Présent contenu |2027-05-31|
+  assertion c.échéance = Présent contenu |2026-02-28|
+  assertion d.échéance = Présent contenu |2026-09-15|
+  assertion e.échéance = Absent
+
+#[test]
+déclaration champ d'application TestAgricole:
+  résultat a contenu ÉchéanceDéclarative
+  résultat b contenu ÉchéanceDéclarative
+  résultat c contenu ÉchéanceDéclarative
+  résultat d contenu ÉchéanceDéclarative
+  résultat e contenu ÉchéanceDéclarative
+
+champ d'application TestAgricole:
+  # Mois civil : jour de l'article A. 161-29 le mois suivant.
+  définition a égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-01-31| -- régime: Agricole
+    -- période: MoisCivil -- fin_période: |2026-01-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 16 }
+  # 4e trimestre 2025 : 5 février 2026.
+  définition b égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-12-31| -- régime: Agricole
+    -- période: TrimestreCivil -- fin_période: |2025-12-31|
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 16 }
+  # Année civile 2025, exercice clos le 31 décembre : 5 mai 2026.
+  définition c égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-12-31| -- régime: Agricole
+    -- période: AnnéeCivile -- fin_période: |2025-12-31|
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 16 }
+  # Exercice clos le 30 juin 2026 : 5 novembre 2026.
+  définition d égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-06-30| -- régime: Agricole
+    -- période: AutrePériode -- fin_période: |2026-06-30|
+    -- clôture_exercice: |2026-06-30| -- jour_a161_29: 16 }
+  # Exercice clos le 30 septembre 2026 : 5 février 2027.
+  définition e égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-09-30| -- régime: Agricole
+    -- période: AutrePériode -- fin_période: |2026-09-30|
+    -- clôture_exercice: |2026-09-30| -- jour_a161_29: 16 }
+  assertion a.échéance = Présent contenu |2026-02-16|
+  assertion b.échéance = Présent contenu |2026-02-05|
+  assertion c.échéance = Présent contenu |2026-05-05|
+  assertion d.échéance = Présent contenu |2026-11-05|
+  assertion e.échéance = Présent contenu |2027-02-05|
+
+#[test]
+déclaration champ d'application TestAnnuelVersions:
+  résultat a contenu ÉchéanceDéclarative
+  résultat b contenu ÉchéanceDéclarative
+  résultat c contenu ÉchéanceDéclarative
+  résultat d contenu ÉchéanceDéclarative
+
+champ d'application TestAnnuelVersions:
+  # Version du 2025-01-01, mois civil : 25 du mois suivant.
+  définition a égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-03-21| -- régime: Annuel
+    -- période: MoisCivil -- fin_période: |2025-02-28|
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  # Version du 2025-03-22, mois civil : 25 du quatrième mois suivant.
+  définition b égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-03-22| -- régime: Annuel
+    -- période: MoisCivil -- fin_période: |2025-02-28|
+    -- clôture_exercice: |2025-12-31| -- jour_a161_29: 19 }
+  # Version du 2025-01-01, année civile : 25 avril.
+  définition c égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2025-01-01| -- régime: Annuel
+    -- période: AnnéeCivile -- fin_période: |2024-12-31|
+    -- clôture_exercice: |2024-12-31| -- jour_a161_29: 19 }
+  # Version du 2025-03-22, année civile : 25 avril.
+  définition d égal à résultat de ÉchéanceDéclarative avec {
+    -- date_appréciation: |2026-12-31| -- régime: Annuel
+    -- période: AnnéeCivile -- fin_période: |2026-12-31|
+    -- clôture_exercice: |2026-12-31| -- jour_a161_29: 19 }
+  assertion a.échéance = Présent contenu |2025-03-25|
+  assertion b.échéance = Présent contenu |2025-06-25|
+  assertion c.échéance = Présent contenu |2025-04-25|
+  assertion d.échéance = Présent contenu |2027-04-25|
+```

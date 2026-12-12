@@ -1,0 +1,163 @@
+> Module Cibs_l231_38
+
+## Code des impositions sur les biens et services, article L231-38
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 4 : Autres dispositions_
+
+**What this article computes.** Le champ Redevable dit si le destinataire est redevable
+de la taxe sur des travaux immobiliers sous-traités : travaux immobiliers
+(1°), fournis par une entreprise sous-traitante au sens de la loi n° 75-1334
+du 31 décembre 1975 (2°), à un assujetti (3°), l'opération n'étant pas fournie
+depuis l'étranger (article L215-4 ; elle relève alors de l'article L215-5).
+Succède, à compter du 1er janvier 2027, au 2 nonies de l'article 283 du code
+général des impôts (module Cgi_283).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23138_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée travaux_immobiliers contenu booléen
+  entrée fournisseur_sous_traitant contenu booléen
+  entrée destinataire_assujetti contenu booléen
+  # Opération fournie depuis l'étranger au sens de l'article L215-4.
+  entrée fournie_depuis_l_étranger contenu booléen
+  interne texte contenu Texte
+  résultat destinataire_redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23138_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524863
+
+Par dérogation à l'article L. 215-2, le destinataire est redevable de la taxe
+à laquelle est soumise l'opération, autre qu'une opération fournie depuis
+l'étranger au sens de l'article L. 215-4, qui remplit l'ensemble des
+conditions suivantes :
+
+1° Il s'agit de travaux immobiliers ;
+
+2° Le fournisseur est une entreprise sous-traitante au sens de l'article 1er
+de la loi n° 75-1334 du 31 décembre 1975 relative à la sous-traitance ;
+
+3° Le destinataire est un assujetti.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition destinataire_redevable égal à
+    (texte sous forme Cibsl23138_2027_01_01)
+    et non fournie_depuis_l_étranger
+    et travaux_immobiliers
+    et fournisseur_sous_traitant
+    et destinataire_assujetti
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSousTraitant:
+  résultat r contenu Redevable
+
+champ d'application TestSousTraitant:
+  # Sous-traitant du bâtiment, donneur d'ordre assujetti.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01|
+    -- travaux_immobiliers: vrai
+    -- fournisseur_sous_traitant: vrai
+    -- destinataire_assujetti: vrai
+    -- fournie_depuis_l_étranger: faux
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestParticulier:
+  résultat r contenu Redevable
+
+champ d'application TestParticulier:
+  # 3° : destinataire non assujetti.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- travaux_immobiliers: vrai
+    -- fournisseur_sous_traitant: vrai
+    -- destinataire_assujetti: faux
+    -- fournie_depuis_l_étranger: faux
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestEntreprisePrincipale:
+  résultat r contenu Redevable
+
+champ d'application TestEntreprisePrincipale:
+  # 2° : le fournisseur n'est pas sous-traitant.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- travaux_immobiliers: vrai
+    -- fournisseur_sous_traitant: faux
+    -- destinataire_assujetti: vrai
+    -- fournie_depuis_l_étranger: faux
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestDepuisLÉtranger:
+  résultat r contenu Redevable
+
+champ d'application TestDepuisLÉtranger:
+  # Opération fournie depuis l'étranger : article L215-5.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- travaux_immobiliers: vrai
+    -- fournisseur_sous_traitant: vrai
+    -- destinataire_assujetti: vrai
+    -- fournie_depuis_l_étranger: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat r contenu Redevable
+
+champ d'application TestAvant2027:
+  # Avant 2027 : 2 nonies de l'article 283 du code général des impôts.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31|
+    -- travaux_immobiliers: vrai
+    -- fournisseur_sous_traitant: vrai
+    -- destinataire_assujetti: vrai
+    -- fournie_depuis_l_étranger: faux
+  }
+  assertion non r.destinataire_redevable
+```

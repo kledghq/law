@@ -2,9 +2,9 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires](../../README.md) › [Chapitre I bis : Régimes simplifiés d'imposition](../README.md)
 
-2 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+2 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article 302 septies A](article_302_septies_a.md)
+- [Article 302 septies A](article_302_septies_a.catala_fr): in Catala, module Cgi_302_septies_a
 - [Article 302 septies AA](article_302_septies_aa.md)

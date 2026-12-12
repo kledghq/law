@@ -1,0 +1,522 @@
+> Module Securite_sociale_d621_3
+
+## Code de la sécurité sociale, article D621-3
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
+
+**What this article computes.** Le champ CotisationIndemnitésJournalières
+calcule la cotisation qui finance les indemnités journalières des
+travailleurs indépendants (article L. 621-2) :
+- rédactions du 7 juillet 2024 et du 4 novembre 2026 (I) : 0,50 % pour les
+  artisans et commerçants (article L. 631-1, dont les gérants majoritaires),
+  sur l'assiette de cotisations dans la limite de cinq plafonds annuels de la
+  sécurité sociale ; 0,30 % pour les professions libérales (article L. 640-1),
+  dans la limite de trois plafonds ; assiette d'au moins 40 % du plafond. Le
+  décret n° 2024-688 (article 6) ne les applique qu'aux périodes courant à
+  compter du 1er janvier 2025 ;
+- rédactions de 2021 et 2022 (III), et période de 2024 : 0,30 % pour les
+  seules professions libérales, dans la limite de trois plafonds, assiette
+  d'au moins 40 % du plafond ; la cotisation des artisans et commerçants
+  n'était pas dans cet article (« prévue : faux ») ;
+- rédactions de 2018 et 2020 : pas de cotisation d'indemnités journalières
+  dans cet article.
+
+Hors du champ : le taux de la cotisation maladie des professions libérales
+que les I et II des rédactions de 2018 à 2022 fixaient (6,50 % et sa
+réduction), et les dispenses du II (pensionnés d'invalidité).
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la cotisation est due ; le plafond est celui en vigueur au 1er
+janvier de cette année. La cotisation est arrondie au centime le plus proche ;
+l'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé à
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6213_2018_01_01
+  -- Securitesocialed6213_2020_05_25
+  -- Securitesocialed6213_2021_06_14
+  -- Securitesocialed6213_2022_12_10
+  -- Securitesocialed6213_2024_07_07
+  -- Securitesocialed6213_2026_11_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  # Article L. 631-1 : artisans, commerçants, gérants majoritaires.
+  -- ArtisanCommerçant
+  # Article L. 640-1 : professions libérales.
+  -- ProfessionLibérale
+
+déclaration champ d'application CotisationIndemnitésJournalières:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu Catégorie
+  # Assiette annuelle de cotisations (articles L. 131-6 à L. 131-6-2).
+  entrée assiette contenu argent
+  # Plafond annuel de la sécurité sociale en vigueur au 1er janvier.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  interne règle_2024 contenu booléen
+  interne règle_2021 contenu booléen
+  résultat prévue contenu booléen
+  résultat taux contenu décimal
+  résultat assiette_retenue contenu argent
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6213_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6213_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-06-14|
+  conséquence égal à Securitesocialed6213_2021_06_14
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-12-10|
+  conséquence égal à Securitesocialed6213_2022_12_10
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed6213_2024_07_07
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2026-11-04|
+  conséquence égal à Securitesocialed6213_2026_11_04
+```
+
+### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036469693
+
+I.-Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 6,50 % pour
+les travailleurs indépendants relevant des articles L. 640-1 et L. 723-1.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis à l'article L. 131-6.
+
+II.-En application de l'article L. 621-3, lorsque le montant annuel de leur
+revenu d'activité est inférieur à 110 % de la valeur annuelle du plafond de la
+sécurité sociale déterminée conformément à l'article D. 613-2, le taux prévu
+au I est déterminé selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + T2
+
+où :
+
+-T1 est égal au taux de cotisation fixé au I ;
+
+-T2 est égal à 1,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale déterminée
+conformément à l'article D. 613-2 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+### Version du 2020-05-25 au 2021-06-14 | LEGIARTI000041966801
+
+I.-Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 6,50 % pour
+les travailleurs indépendants relevant des articles L. 640-1 et L. 651-1.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis à l'article L. 131-6.
+
+II.-En application de l'article L. 621-3, lorsque le montant annuel de leur
+revenu d'activité est inférieur à 110 % de la valeur annuelle du plafond de la
+sécurité sociale mentionné au premier alinéa de l'article L. 241-3, le taux
+prévu au I est déterminé selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + T2
+
+où :
+
+-T1 est égal au taux de cotisation fixé au I ;
+
+-T2 est égal à 1,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+### Version du 2021-06-14 au 2022-12-10 | LEGIARTI000043656764
+
+I.-Le taux de la cotisation prévue au premier alinéa de l'article L. 621-2 est
+fixé à 6,50 % pour les travailleurs indépendants relevant des articles L.
+640-1 et L. 651-1.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis aux articles L. 131-6 à L. 131-6-2.
+
+II.-En application de l'article L. 621-3, lorsque le montant annuel de leur
+revenu d'activité est inférieur à 110 % de la valeur annuelle du plafond de la
+sécurité sociale mentionné au premier alinéa de l'article L. 241-3, le taux
+prévu au I est déterminé selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + T2
+
+où :
+
+-T1 est égal au taux de cotisation fixé au I ;
+
+-T2 est égal à 1,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+III.-Le taux de la cotisation prévue au dernier alinéa de l'article L. 621-2
+est fixé à 0,30 %. Cette cotisation est assise sur les revenus définis aux
+articles L. 131-6 à L. 131-6-2 pour la part de ces revenus n'excédant pas
+trois fois le plafond annuel prévu au premier alinéa de l'article L. 241-3 en
+vigueur au 1er janvier de l'année au titre de laquelle la cotisation est due.
+
+La cotisation annuelle, y compris celle due au titre des première et deuxième
+années d'activité, ne peut être calculée sur une assiette inférieure à 40 % de
+la valeur annuelle du plafond de la sécurité sociale mentionné au premier
+alinéa de l'article L. 241-3.
+
+Les personnes relevant de l'article L. 643-6 sont assujetties à la cotisation
+prévue au dernier alinéa de l'article L. 621-2.
+
+Les personnes mentionnées à l'article L. 640-1 bénéficiaires d'une pension
+d'invalidité servie par les régimes prévus à l'article L. 644-2 peuvent, sur
+demande, ne pas être assujettis à la cotisation prévue au dernier alinéa de
+l'article L. 621-2. Aucun droit aux prestations prévues à l'article L. 622-1
+ne leur est dans ce cas ouvert. Cette demande doit être adressée à l'organisme
+mentionné à l'article L. 213-1 dans les trois mois suivant la date de prise
+d'effet de la pension. Elle est renouvelée tacitement chaque année, sauf
+renonciation demandée par le bénéficiaire avant le 31 octobre de l'année
+précédant celle au titre de laquelle ladite cotisation est due. Cette
+renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
+effet au 1er janvier de l'année suivante.
+
+### Version du 2022-12-10 au 2024-07-07 | LEGIARTI000046714732
+
+I.-Le taux de base de cotisation pour la couverture des risques d'assurance
+maladie et maternité mentionnée au deuxième alinéa de l'article L. 621-1, est
+fixé à 6,50 % pour les travailleurs indépendants mentionnés au 2° du même
+article.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis aux articles L. 131-6 à L. 131-6-2.
+
+II.-En application du I de l'article L. 621-3, le taux de la cotisation
+d'assurance maladie et maternité des travailleurs indépendants mentionnés au
+2° de l'article L. 621-1 et qui bénéficient du droit aux prestations
+mentionnées à l'article L. 622-1 dans les conditions mentionnées aux articles
+L. 621-2 et L. 622-2 fait l'objet d'une réduction lorsque le montant annuel de
+leur revenu d'activité est inférieur à 110 % de la valeur annuelle du plafond
+mentionné au premier alinéa de l'article L. 241-3, dans les conditions
+suivantes :
+
+1° Lorsque le montant annuel de leur revenu d'activité est inférieur à 40 % de
+la valeur annuelle du plafond mentionné au premier alinéa de l'article L.
+241-3, le taux prévu au I est nul en application du deuxième alinéa du I de
+l'article L. 621-3 ;
+
+2° Lorsque le montant annuel de leur revenu d'activité est compris entre 40 %
+et 60 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux prévu au I est déterminé selon la formule suivante
+:
+
+Taux = [(T1/ (0,2 × PSS)] × [r-(0,4 × PSS)]
+
+Où :
+
+-T1 est égal à 4 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+3° Lorsque le montant annuel de leur revenu d'activité est supérieur à 60 % et
+inférieur à 110 % de la valeur annuelle du plafond mentionné au premier alinéa
+de l'article L. 241-3, le taux prévu au I est déterminé selon la formule
+suivante :
+
+Taux = { [(T2-T1)/ (0,5 × PSS)] × [r-(0,6 × PSS)] } + T1
+
+Où :
+
+-T2 est égal au taux de cotisation fixé au I ;
+
+-T1 est égal à 4 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+III.-Le taux de la cotisation prévue au dernier alinéa de l'article L. 621-2
+est fixé à 0,30 %. Cette cotisation est assise sur les revenus définis aux
+articles L. 131-6 à L. 131-6-2 pour la part de ces revenus n'excédant pas
+trois fois le plafond annuel prévu au premier alinéa de l'article L. 241-3 en
+vigueur au 1er janvier de l'année au titre de laquelle la cotisation est due.
+
+La cotisation annuelle, y compris celle due au titre des première et deuxième
+années d'activité, ne peut être calculée sur une assiette inférieure à 40 % de
+la valeur annuelle du plafond de la sécurité sociale mentionné au premier
+alinéa de l'article L. 241-3.
+
+Les personnes relevant de l'article L. 643-6 sont assujetties à la cotisation
+prévue au dernier alinéa de l'article L. 621-2.
+
+Les personnes mentionnées à l'article L. 640-1 bénéficiaires d'une pension
+d'invalidité servie par les régimes prévus à l'article L. 644-2 peuvent, sur
+demande, ne pas être assujettis à la cotisation prévue au dernier alinéa de
+l'article L. 621-2. Aucun droit aux prestations prévues à l'article L. 622-1
+ne leur est dans ce cas ouvert. Cette demande doit être adressée à l'organisme
+mentionné à l'article L. 213-1 dans les trois mois suivant la date de prise
+d'effet de la pension. Elle est renouvelée tacitement chaque année, sauf
+renonciation demandée par le bénéficiaire avant le 31 octobre de l'année
+précédant celle au titre de laquelle ladite cotisation est due. Cette
+renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
+effet au 1er janvier de l'année suivante.
+
+### Version du 2024-07-07 au 2026-11-04 | LEGIARTI000049904537
+
+I.-Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 0,50 % pour
+les travailleurs indépendants mentionnés à l'article L. 631-1 et à 0,30 % pour
+ceux mentionnés à l'article L. 640-1. Cette cotisation est assise sur
+l'assiette de cotisations définie aux articles L. 131-6 à L. 131-6-2 pour la
+part de cette assiette n'excédant pas cinq fois le plafond annuel prévu au
+premier alinéa de l'article L. 241-3 en vigueur au 1er janvier de l'année au
+titre de laquelle la cotisation est due pour les travailleurs indépendants
+mentionnés à l'article L. 631-1 et trois fois ce même plafond pour ceux
+mentionnés à l'article L. 640-1.
+
+La cotisation prévue au premier alinéa, y compris celle due au titre des
+première et deuxième années d'activité, ne peut être calculée sur une assiette
+inférieure à 40 % de la valeur annuelle du plafond de la sécurité sociale
+mentionné au premier alinéa de l'article L. 241-3.
+
+II.-Les personnes relevant de l'article L. 643-6 sont assujetties à la
+cotisation prévue au dernier alinéa de l'article L. 621-2.
+
+Les personnes mentionnées à l'article L. 640-1 bénéficiaires d'une pension
+d'invalidité servie par les régimes prévus à l'article L. 644-2 peuvent, sur
+demande, ne pas être assujetties à la cotisation prévue au deuxième alinéa de
+l'article L. 621-2. Aucun droit aux prestations prévues à l'article L. 622-1
+ne leur est dans ce cas ouvert. Cette demande doit être adressée à l'organisme
+mentionné à l'article L. 213-1 dans les trois mois suivant la date de prise
+d'effet de la pension. Elle est renouvelée tacitement chaque année, sauf
+renonciation demandée par le bénéficiaire avant le 31 octobre de l'année
+précédant celle au titre de laquelle ladite cotisation est due. Cette
+renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
+effet au 1er janvier de l'année suivante.
+
+### Version à compter du 2026-11-04 | LEGIARTI000055052937
+
+I. - Le taux de la cotisation prévue à l'article L. 621-2 est fixé à 0,50 %
+pour les travailleurs indépendants mentionnés à l'article L. 631-1 et à 0,30 %
+pour ceux mentionnés à l'article L. 640-1. Cette cotisation est assise sur
+l'assiette de cotisations définie aux articles L. 131-6 à L. 131-6-2 pour la
+part de cette assiette n'excédant pas cinq fois le plafond annuel prévu au
+premier alinéa de l'article L. 241-3 en vigueur au 1er janvier de l'année au
+titre de laquelle la cotisation est due pour les travailleurs indépendants
+mentionnés à l'article L. 631-1 et trois fois ce même plafond pour ceux
+mentionnés à l'article L. 640-1.
+
+La cotisation prévue au premier alinéa, y compris celle due au titre des
+première et deuxième années d'activité, ne peut être calculée sur une assiette
+inférieure à 40 % de la valeur annuelle du plafond de la sécurité sociale
+mentionné au premier alinéa de l'article L. 241-3.
+
+II. - Les personnes relevant de l'article L. 161-22 sont assujetties à la
+cotisation prévue au dernier alinéa de l'article L. 621-2.
+
+Les personnes mentionnées à l'article L. 640-1 bénéficiaires d'une pension
+d'invalidité servie par les régimes prévus à l'article L. 644-2 peuvent, sur
+demande, ne pas être assujetties à la cotisation prévue au deuxième alinéa de
+l'article L. 621-2. Aucun droit aux prestations prévues à l'article L. 622-1
+ne leur est dans ce cas ouvert. Cette demande doit être adressée à l'organisme
+mentionné à l'article L. 213-1 dans les trois mois suivant la date de prise
+d'effet de la pension. Elle est renouvelée tacitement chaque année, sauf
+renonciation demandée par le bénéficiaire avant le 31 octobre de l'année
+précédant celle au titre de laquelle ladite cotisation est due. Cette
+renonciation, adressée à l'organisme mentionné à l'article L. 213-1, prend
+effet au 1er janvier de l'année suivante.
+
+```catala
+champ d'application CotisationIndemnitésJournalières:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Décret n° 2024-688, article 6 : périodes courant à compter du 1er janvier
+  # 2025.
+  définition règle_2024 égal à
+    (texte sous forme Securitesocialed6213_2024_07_07
+     ou texte sous forme Securitesocialed6213_2026_11_04)
+    et date_appréciation >= |2025-01-01|
+  définition règle_2021 égal à
+    texte sous forme Securitesocialed6213_2021_06_14
+    ou texte sous forme Securitesocialed6213_2022_12_10
+    ou (texte sous forme Securitesocialed6213_2024_07_07
+        et non règle_2024)
+
+  définition prévue égal à
+    règle_2024 ou (règle_2021 et catégorie sous forme ProfessionLibérale)
+
+  définition taux égal à 0,0
+  # III des rédactions de 2021 et 2022 ; I des rédactions de 2024 et 2026 pour
+  # les professions libérales : 0,30 %.
+  exception
+  définition taux sous condition
+    prévue et catégorie sous forme ProfessionLibérale
+  conséquence égal à 0,003
+  # I des rédactions de 2024 et 2026 pour les artisans et commerçants : 0,50 %.
+  exception
+  définition taux sous condition
+    prévue et catégorie sous forme ArtisanCommerçant
+  conséquence égal à 0,005
+
+  # Assiette d'au moins 40 % du plafond, dans la limite de cinq plafonds
+  # (artisans et commerçants) ou de trois plafonds (professions libérales).
+  définition assiette_retenue égal à
+    si non prévue alors 0 €
+    sinon si assiette < plafond * 0,4 alors plafond * 0,4
+    sinon (selon catégorie sous forme
+           -- ArtisanCommerçant :
+             (si assiette > plafond * 5,0 alors plafond * 5,0 sinon assiette)
+           -- ProfessionLibérale :
+             (si assiette > plafond * 3,0 alors plafond * 3,0 sinon assiette))
+
+  définition cotisation égal à assiette_retenue * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGérant2026:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestGérant2026:
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2026-12-12|
+    -- catégorie: ArtisanCommerçant
+    -- assiette: 44 400 €
+    -- plafond: 48 060 €
+  }
+  assertion r.prévue
+  assertion r.taux = 0,005
+  assertion r.cotisation = 222 €
+
+#[test]
+déclaration champ d'application TestAssietteMinimale:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestAssietteMinimale:
+  # 40 % de 48 060 € = 19 224 €.
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: ArtisanCommerçant
+    -- assiette: 0 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette_retenue = 19 224 €
+  assertion r.cotisation = 96,12 €
+
+#[test]
+déclaration champ d'application TestCinqPlafonds:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestCinqPlafonds:
+  # Au-delà de 2^31 centimes : assiette limitée à 240 300 €.
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: ArtisanCommerçant
+    -- assiette: 30 000 000 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette_retenue = 240 300 €
+  assertion r.cotisation = 1 201,50 €
+
+#[test]
+déclaration champ d'application TestLibéral2026:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestLibéral2026:
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: ProfessionLibérale
+    -- assiette: 200 000 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette_retenue = 144 180 €
+  assertion r.cotisation = 432,54 €
+
+#[test]
+déclaration champ d'application TestArtisan2024:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestArtisan2024:
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2024-09-30|
+    -- catégorie: ArtisanCommerçant
+    -- assiette: 40 000 €
+    -- plafond: 46 368 €
+  }
+  assertion non r.prévue
+  assertion r.cotisation = 0 €
+
+#[test]
+déclaration champ d'application TestLibéral2022:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestLibéral2022:
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2022-06-30|
+    -- catégorie: ProfessionLibérale
+    -- assiette: 50 000 €
+    -- plafond: 41 136 €
+  }
+  assertion r.prévue
+  assertion r.cotisation = 150 €
+
+#[test]
+déclaration champ d'application TestLibéral2019:
+  résultat r contenu CotisationIndemnitésJournalières
+
+champ d'application TestLibéral2019:
+  définition r égal à résultat de CotisationIndemnitésJournalières avec {
+    -- date_appréciation: |2019-06-30|
+    -- catégorie: ProfessionLibérale
+    -- assiette: 50 000 €
+    -- plafond: 40 524 €
+  }
+  assertion non r.prévue
+```

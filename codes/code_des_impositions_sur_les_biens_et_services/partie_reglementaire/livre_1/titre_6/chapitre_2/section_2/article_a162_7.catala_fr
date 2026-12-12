@@ -1,0 +1,297 @@
+> Module Cibs_a162_7
+
+## Code des impositions sur les biens et services, article A162-7
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre II : RÉGIME SIMPLIFIÉ DE DÉCLARATION ; Section 2 : Conditions du régime simplifié_
+
+**Seuils indexés du régime simplifié de déclaration, années 2023 à 2026.** Le
+champ SeuilsIndexés donne, pour une année civile, les quatre seuils de
+chiffre d'affaires des articles L162-4 (année civile précédente) et L162-5
+(année civile en cours) après indexation, tels que l'arrêté en vigueur à la
+date d'appréciation les constate : années 2023 à 2025 dans la rédaction du
+1er janvier 2025, année 2026 dans celle du 29 janvier 2026. Pour toute autre
+année, `fixés` est faux et les montants sont nuls. L'article est abrogé au
+1er janvier 2027 (fin du régime simplifié de TVA).
+
+Lecture retenue : la rédaction en vigueur du 1er janvier 2025 au 28 janvier
+2026 ne dit rien de l'année 2026, celle du 29 janvier 2026 ne reprend pas les
+années 2023 à 2025 ; chaque rédaction ne répond que pour les années qu'elle
+nomme. Avant le 1er janvier 2025, les seuils indexés ne figuraient pas dans
+le code : aucun texte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsa1627_2025_01_01
+  -- Cibsa1627_2026_01_29
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SeuilsIndexés:
+  entrée date_appréciation contenu date
+  # Année civile pour laquelle les seuils sont demandés.
+  entrée année contenu entier
+  interne texte contenu Texte
+  # Vrai quand la rédaction en vigueur fixe les seuils de cette année.
+  résultat fixés contenu booléen
+  # Vente de biens corporels, restauration, mise à disposition de logements.
+  résultat vente_année_précédente contenu argent
+  résultat vente_année_en_cours contenu argent
+  # Autres activités.
+  résultat autres_année_précédente contenu argent
+  résultat autres_année_en_cours contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsa1627_2025_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-01-29|
+  conséquence égal à Cibsa1627_2026_01_29
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2025-01-01 au 2026-01-29 | LEGIARTI000049803752
+
+Les seuils mentionnés aux articles L. 162-4 et L. 162-5, déterminés en
+fonction des activités concernées et de la période d'appréciation, sont, pour
+les années 2023 à 2025, les suivants :
+
+ACTIVITÉS CONCERNÉES
+
+PÉRIODE D'APPRÉCIATION DU SEUIL
+
+RÉFÉRENCE JURIDIQUE
+
+SEUIL POUR LES ANNÉES
+
+2023 À 2025 (€)
+
+Activités de vente de biens corporels, de restauration ou de mise à
+disposition de logements
+
+Année civile précédente
+
+1° de l'article L. 162-4
+
+840 000
+
+Année civile en cours
+
+1° de l'article L. 162-5
+
+925 000
+
+Autres activités
+
+Année civile précédente
+
+2° de l'article L. 162-4
+
+254 000
+
+Année civile en cours
+
+2° de l'article L. 162-5
+
+287 000
+
+```catala
+champ d'application SeuilsIndexés:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition fixés égal à faux
+  définition vente_année_précédente égal à 0 €
+  définition vente_année_en_cours égal à 0 €
+  définition autres_année_précédente égal à 0 €
+  définition autres_année_en_cours égal à 0 €
+
+  # Tableau, colonne « seuil pour les années 2023 à 2025 ».
+  exception
+  définition fixés sous condition
+    texte sous forme Cibsa1627_2025_01_01 et année >= 2023 et année <= 2025
+  conséquence égal à vrai
+
+  exception
+  définition vente_année_précédente sous condition
+    texte sous forme Cibsa1627_2025_01_01 et année >= 2023 et année <= 2025
+  conséquence égal à 840 000 €
+
+  exception
+  définition vente_année_en_cours sous condition
+    texte sous forme Cibsa1627_2025_01_01 et année >= 2023 et année <= 2025
+  conséquence égal à 925 000 €
+
+  exception
+  définition autres_année_précédente sous condition
+    texte sous forme Cibsa1627_2025_01_01 et année >= 2023 et année <= 2025
+  conséquence égal à 254 000 €
+
+  exception
+  définition autres_année_en_cours sous condition
+    texte sous forme Cibsa1627_2025_01_01 et année >= 2023 et année <= 2025
+  conséquence égal à 287 000 €
+```
+
+### Version du 2026-01-29 au 2027-01-01 | LEGIARTI000053410100
+
+Les seuils mentionnés aux articles L. 162-4 et L. 162-5, déterminés en
+fonction des activités concernées et de la période d'appréciation, sont, pour
+l'année 2026, les suivants :
+
+ACTIVITÉS CONCERNÉES
+
+PÉRIODE D'APPRÉCIATION DU SEUIL
+
+RÉFÉRENCE JURIDIQUE
+
+SEUIL POUR L'ANNÉE 2026 (€)
+
+Activités de vente de biens corporels, de restauration ou de mise à
+disposition de logements
+
+Année civile précédente
+
+1° de l'article L. 162-4
+
+945 000
+
+Année civile en cours
+
+1° de l'article L. 162-5
+
+1 040 000
+
+Autres activités
+
+Année civile précédente
+
+2° de l'article L. 162-4
+
+286 000
+
+Année civile en cours
+
+2° de l'article L. 162-5
+
+323 000
+
+```catala
+champ d'application SeuilsIndexés:
+  # Tableau, colonne « seuil pour l'année 2026 ».
+  exception
+  définition fixés sous condition
+    texte sous forme Cibsa1627_2026_01_29 et année = 2026
+  conséquence égal à vrai
+
+  exception
+  définition vente_année_précédente sous condition
+    texte sous forme Cibsa1627_2026_01_29 et année = 2026
+  conséquence égal à 945 000 €
+
+  exception
+  définition vente_année_en_cours sous condition
+    texte sous forme Cibsa1627_2026_01_29 et année = 2026
+  conséquence égal à 1 040 000 €
+
+  exception
+  définition autres_année_précédente sous condition
+    texte sous forme Cibsa1627_2026_01_29 et année = 2026
+  conséquence égal à 286 000 €
+
+  exception
+  définition autres_année_en_cours sous condition
+    texte sous forme Cibsa1627_2026_01_29 et année = 2026
+  conséquence égal à 323 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAprès:
+  résultat texte contenu Texte
+
+champ d'application TestAprès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application Test2023À2025:
+  résultat premier contenu SeuilsIndexés
+  résultat dernier contenu SeuilsIndexés
+
+champ d'application Test2023À2025:
+  définition premier égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2025-01-01| -- année: 2023 }
+  définition dernier égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2026-01-28| -- année: 2025 }
+  assertion premier.fixés et dernier.fixés
+  assertion premier.vente_année_précédente = 840 000 €
+  assertion premier.vente_année_en_cours = 925 000 €
+  assertion dernier.autres_année_précédente = 254 000 €
+  assertion dernier.autres_année_en_cours = 287 000 €
+
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu SeuilsIndexés
+
+champ d'application Test2026:
+  définition r égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2026-01-29| -- année: 2026 }
+  assertion r.fixés
+  assertion r.vente_année_précédente = 945 000 €
+  assertion r.vente_année_en_cours = 1 040 000 €
+  assertion r.autres_année_précédente = 286 000 €
+  assertion r.autres_année_en_cours = 323 000 €
+
+#[test]
+déclaration champ d'application TestAnnéeNonFixée:
+  résultat avant contenu SeuilsIndexés
+  résultat après contenu SeuilsIndexés
+  résultat ancienne contenu SeuilsIndexés
+
+champ d'application TestAnnéeNonFixée:
+  # La rédaction de 2025 ne fixe pas 2026 ; celle de 2026 ne fixe ni 2025
+  # ni 2027.
+  définition avant égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2026-01-28| -- année: 2026 }
+  définition après égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2026-12-31| -- année: 2027 }
+  définition ancienne égal à résultat de SeuilsIndexés avec
+    { -- date_appréciation: |2026-12-31| -- année: 2025 }
+  assertion non avant.fixés et non après.fixés et non ancienne.fixés
+  assertion avant.vente_année_précédente = 0 €
+```

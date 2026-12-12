@@ -1,0 +1,594 @@
+> Module Cgi_258_a
+
+> Usage de Cgi_259_d
+
+## Code général des impôts, article 258 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
+
+**What this article computes.** Le champ LieuVenteÀDistance dit si une vente à distance
+de biens entre la France et un autre État membre est située en France.
+Depuis le 1er juillet 2021 : au départ de la France, elle cesse d'y être
+située lorsque le seuil de 10 000 € de l'article 259 D (module Cgi_259_d) est
+dépassé pendant l'année civile en cours ou l'a été pendant la précédente, ou
+sur option (1° du I) ; à destination de la France, elle y est située dans les
+mêmes cas (2° du I). Avant cette date, l'article ne traite que les ventes au
+départ de la France : le seuil est celui fixé par l'État membre d'arrivée
+(article 34 de la directive 2006/112/CE), passé en entrée.
+
+Lecture retenue : le seuil ne profite qu'à l'assujetti établi dans un seul
+État membre (article 59 quater de la directive, « valeur totale prévue au 1 du
+II de l'article 259 D ») ; sinon la vente est taxée à l'arrivée. Les
+exclusions (biens d'occasion sous le régime de la marge, II ; avant 2021,
+moyens de transport neufs, produits soumis à accises et acquéreurs autres que
+ceux du 1° du I) sont une entrée : la règle ne s'applique alors pas. À
+compter du 1er janvier 2027, la règle est aux articles L211-142, L232-16 et
+L232-18 du code des impositions sur les biens et services (modules
+Cibs_l232_16 et Cibs_l232_18).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi258a_2008_01_01
+  -- Cgi258a_2015_06_20
+  -- Cgi258a_2021_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Sens:
+  -- DepuisLaFrance
+  -- VersLaFrance
+
+déclaration champ d'application LieuVenteÀDistance:
+  entrée date_appréciation contenu date
+  entrée sens contenu Sens
+  # Depuis le 1er juillet 2021 : valeur totale de l'article 259 D (ventes à
+  # distance intracommunautaires de biens et services des 10°, 11° et 12° de
+  # l'article 259 B vers les autres États membres). Avant : montant des
+  # livraisons du vendeur à destination de l'État membre d'arrivée.
+  entrée valeur_année_précédente contenu argent
+  entrée valeur_année_en_cours contenu argent
+  # Avant le 1er juillet 2021 : seuil fixé par l'État membre d'arrivée.
+  entrée seuil_état_d_arrivée contenu argent
+  entrée option contenu booléen
+  # Depuis le 1er juillet 2021 : assujetti établi dans un seul État membre.
+  entrée établi_dans_un_seul_état_membre contenu booléen
+  # Livraison exclue : II (III avant 2021) ou, avant 2021, biens ou
+  # acquéreurs hors du I.
+  entrée exclue contenu booléen
+  interne texte contenu Texte
+  interne seuil_259_d contenu Cgi_259_d.Seuil
+  résultat règle_applicable contenu booléen
+  résultat seuil contenu argent
+  résultat seuil_dépassé contenu booléen
+  # Sans portée lorsque règle_applicable est faux.
+  résultat situé_en_france contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction LEGIARTI000041471084 (2021-01-01, jamais entrée en vigueur)
+# n'a pas d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-01-01|
+  conséquence égal à Cgi258a_2008_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-06-20|
+  conséquence égal à Cgi258a_2015_06_20
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi258a_2021_07_01
+
+  exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2008-01-01 au 2015-06-20 | LEGIARTI000018035985
+
+I. - Par dérogation aux dispositions du I de l'article 258, est réputé ne pas
+se situer en France le lieu de la livraison des biens meubles corporels,
+autres que des moyens de transport neufs, des alcools, des boissons
+alcooliques, des huiles minérales et des tabacs manufacturés, expédiés ou
+transportés sur le territoire d'un autre Etat membre de la Communauté
+européenne par le vendeur ou pour son compte, lorsque les conditions
+mentionnées aux 1° et 2° ci-après sont réunies.
+
+1° La livraison doit être effectuée :
+
+a) Soit à destination d'une personne morale non assujettie ou d'un assujetti
+qui, sur le territoire de cet Etat membre, bénéficie du régime forfaitaire des
+producteurs agricoles, ou ne réalise que des opérations n'ouvrant pas droit à
+déduction, et n'a pas opté pour le paiement de la taxe sur ses acquisitions
+intracommunautaires.
+
+Au moment de la livraison, le montant des acquisitions intracommunautaires de
+ces personnes ne doit pas avoir dépassé, pendant l'année civile en cours ou au
+cours de l'année civile précédente, le seuil en dessous duquel ces
+acquisitions ne sont pas soumises à la taxe sur la valeur ajoutée dans l'Etat
+membre dont ces personnes relèvent.
+
+b) Soit à destination de toute autre personne non assujettie.
+
+2° Le montant des livraisons effectuées par le vendeur à destination du
+territoire de cet Etat membre excède, pendant l'année civile en cours au
+moment de la livraison, ou a excédé pendant l'année civile précédente, le
+seuil fixé par cet Etat en application des stipulations de l'article 34 de la
+directive 2006 / 112 / CE du Conseil, du 28 novembre 2006.
+
+Cette condition de seuil ne s'applique pas lorsque le vendeur a opté pour que
+le lieu des livraisons prévues au présent article se situe sur le territoire
+de l'Etat membre où est arrivé le bien expédié ou transporté.
+
+Cette option prend effet au premier jour du mois au cours duquel elle est
+exercée. Elle couvre obligatoirement une période expirant le 31 décembre de la
+deuxième année qui suit celle au cours de laquelle elle a été exercée. Elle
+est renouvelée, par tacite reconduction, par période de deux années civiles,
+sauf dénonciation formulée deux mois au moins avant l'expiration de chaque
+période.
+
+II. - Par dérogation aux dispositions du I de l'article 258, est réputé ne pas
+se situer en France le lieu de la livraison des alcools, boissons alcooliques,
+huiles minérales et tabacs manufacturés expédiés ou transportés sur le
+territoire d'un autre Etat membre de la Communauté européenne par le vendeur
+ou pour son compte, lorsque la livraison est effectuée à destination d'une
+personne physique non assujettie.
+
+III. - Les dispositions du I et du II ne sont pas applicables aux livraisons
+de biens d'occasion, d'oeuvres d'art, d'objets de collection ou d'antiquité
+effectuées par un assujetti revendeur qui applique les dispositions de
+l'article 297 A.
+
+### Version du 2015-06-20 au 2021-07-01 | LEGIARTI000030752166
+
+I. - Par dérogation aux dispositions du I de l'article 258, est réputé ne pas
+se situer en France le lieu de la livraison des biens meubles corporels,
+autres que des moyens de transport neufs, des alcools, des boissons
+alcooliques, des huiles minérales et des tabacs manufacturés, expédiés ou
+transportés sur le territoire d'un autre Etat membre de la Communauté
+européenne par le vendeur ou pour son compte, lorsque les conditions
+mentionnées aux 1° et 2° ci-après sont réunies.
+
+1° La livraison doit être effectuée :
+
+a) Soit à destination d'une personne morale non assujettie ou d'un assujetti
+qui, sur le territoire de cet Etat membre, bénéficie du régime forfaitaire des
+producteurs agricoles, ou ne réalise que des opérations n'ouvrant pas droit à
+déduction, et n'a pas opté pour le paiement de la taxe sur ses acquisitions
+intracommunautaires.
+
+Au moment de la livraison, le montant des acquisitions intracommunautaires de
+ces personnes ne doit pas avoir dépassé, pendant l'année civile en cours ou au
+cours de l'année civile précédente, le seuil en dessous duquel ces
+acquisitions ne sont pas soumises à la taxe sur la valeur ajoutée dans l'Etat
+membre dont ces personnes relèvent.
+
+b) Soit à destination de toute autre personne non assujettie.
+
+2° Le montant des livraisons effectuées par le vendeur à destination du
+territoire de cet Etat membre excède, pendant l'année civile en cours au
+moment de la livraison, ou a excédé pendant l'année civile précédente, le
+seuil fixé par cet Etat en application des stipulations de l'article 34 de la
+directive 2006/112/CE du Conseil, du 28 novembre 2006.
+
+Cette condition de seuil ne s'applique pas lorsque le vendeur a opté pour que
+le lieu des livraisons prévues au présent article se situe sur le territoire
+de l'Etat membre où est arrivé le bien expédié ou transporté.
+
+Cette option prend effet au premier jour du mois au cours duquel elle est
+exercée. Elle couvre obligatoirement une période expirant le 31 décembre de la
+deuxième année qui suit celle au cours de laquelle elle a été exercée. Elle
+est renouvelée, par tacite reconduction, par période de deux années civiles,
+sauf dénonciation formulée avant l'expiration de chaque période.
+
+II. - Par dérogation aux dispositions du I de l'article 258, est réputé ne pas
+se situer en France le lieu de la livraison des alcools, boissons alcooliques,
+huiles minérales et tabacs manufacturés expédiés ou transportés sur le
+territoire d'un autre Etat membre de la Communauté européenne par le vendeur
+ou pour son compte, lorsque la livraison est effectuée à destination d'une
+personne physique non assujettie.
+
+III. - Les dispositions du I et du II ne sont pas applicables aux livraisons
+de biens d'occasion, d'œuvres d'art, d'objets de collection ou d'antiquité
+effectuées par un assujetti revendeur qui applique les dispositions de
+l'article 297 A.
+
+### Version du 2021-01-01 au 2020-12-31 | LEGIARTI000041471084
+
+I. - Par dérogation aux dispositions du I de l'article 258 :
+
+1° Le lieu de livraison de biens expédiés ou transportés à partir de la France
+à destination d'un autre Etat membre dans le cadre de ventes à distance
+intracommunautaires est réputé ne pas se situer en France lorsque :
+
+a) La valeur totale prévue au 1 du II de l'article 259 D des prestations de
+services mentionnées aux 10°, 11° et 12° de l'article 259 B et des ventes à
+distance intracommunautaires de biens effectuées par l'assujetti est dépassée
+pendant l'année civile en cours ou l'a été pendant l'année civile précédente ;
+
+b) Ou l'assujetti a fait usage de l'option prévue soit au 2 du II de l'article
+259 D, soit dans les conditions prévues au 3 de l'article 59 quater de la
+directive 2006/112/ CE du Conseil du 28 novembre 2006 relative au système
+commun de taxe sur la valeur ajoutée ;
+
+2° Le lieu de livraison de biens expédiés ou transportés à partir d'un autre
+Etat membre à destination de la France dans le cadre de ventes à distance
+intracommunautaires est réputé se situer en France lorsque :
+
+a) La valeur totale prévue au 2 du I de l'article 259 D du présent code des
+prestations de services mentionnées aux 10°, 11° et 12° de l'article 259 B et
+des ventes à distance intracommunautaires de biens effectuées par l'assujetti
+est dépassée pendant l'année civile en cours ou l'a été pendant l'année civile
+précédente ;
+
+b) Ou l'assujetti a fait usage de l'option prévue soit au 3 du I de l'article
+259 D, soit dans les conditions prévues au 3 de l'article 59 quater de la
+directive 2006/112/ CE du Conseil du 28 novembre 2006 précitée.
+
+II. - Les dispositions du I du présent article ne sont pas applicables aux
+livraisons de biens d'occasion, d'objets d'art, d'objets de collection ou
+d'antiquités et aux livraisons de moyens de transport d'occasion.
+
+### Version du 2021-07-01 au 2027-01-01 | LEGIARTI000042886596
+
+I. - Par dérogation aux dispositions du I de l'article 258 :
+
+1° Le lieu de livraison de biens expédiés ou transportés à partir de la France
+à destination d'un autre Etat membre dans le cadre de ventes à distance
+intracommunautaires est réputé ne pas se situer en France lorsque :
+
+a) La valeur totale prévue au 1 du II de l'article 259 D des prestations de
+services mentionnées aux 10°, 11° et 12° de l'article 259 B et des ventes à
+distance intracommunautaires de biens effectuées par l'assujetti est dépassée
+pendant l'année civile en cours ou l'a été pendant l'année civile précédente ;
+
+b) Ou l'assujetti a fait usage de l'option prévue soit au 2 du II de l'article
+259 D, soit dans les conditions prévues au 3 de l'article 59 quater de la
+directive 2006/112/ CE du Conseil du 28 novembre 2006 relative au système
+commun de taxe sur la valeur ajoutée ;
+
+2° Le lieu de livraison de biens expédiés ou transportés à partir d'un autre
+Etat membre à destination de la France dans le cadre de ventes à distance
+intracommunautaires est réputé se situer en France lorsque :
+
+a) La valeur totale prévue au 2 du I de l'article 259 D du présent code des
+prestations de services mentionnées aux 10°, 11° et 12° de l'article 259 B et
+des ventes à distance intracommunautaires de biens effectuées par l'assujetti
+est dépassée pendant l'année civile en cours ou l'a été pendant l'année civile
+précédente ;
+
+b) Ou l'assujetti a fait usage de l'option prévue soit au 3 du I de l'article
+259 D, soit dans les conditions prévues au 3 de l'article 59 quater de la
+directive 2006/112/ CE du Conseil du 28 novembre 2006 précitée.
+
+II.-Les dispositions du I du présent article ne sont pas applicables aux
+livraisons de biens d'occasion, d'œuvres d'art, d'objets de collection ou
+d'antiquité effectuées par un assujetti revendeur qui applique les
+dispositions de l'article 297 A ainsi qu'aux livraisons de moyens de transport
+d'occasion effectuées par un assujetti revendeur qui applique les dispositions
+de l'article 297 G ou qui a appliqué dans l'Etat membre de l'Union européenne
+de départ de l'expédition ou du transport de ces biens les dispositions de la
+législation de cet Etat prises pour l'application des régimes particuliers
+prévus aux sections 2 et 3 du chapitre 4 du titre XII de la directive
+2006/112/ CE du Conseil du 28 novembre 2006 précitée.
+
+```catala
+champ d'application LieuVenteÀDistance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition seuil_259_d égal à résultat de Cgi_259_d.Seuil avec {
+    -- date_appréciation: date_appréciation
+    -- valeur_année_précédente: valeur_année_précédente
+    -- valeur_année_en_cours: valeur_année_en_cours
+  }
+
+  définition règle_applicable égal à faux
+
+  # Avant le 1er juillet 2021, l'article ne traite que les ventes au départ
+  # de la France (l'article 258 B traite les autres).
+  exception
+  définition règle_applicable sous condition (texte sous forme Cgi258a_2008_01_01 ou texte sous forme Cgi258a_2015_06_20)
+  conséquence égal à (sens sous forme DepuisLaFrance) et non exclue
+
+  exception
+  définition règle_applicable sous condition
+    texte sous forme Cgi258a_2021_07_01
+  conséquence égal à non exclue
+
+  définition seuil égal à 0 €
+
+  # 2° du I : seuil fixé par l'État membre d'arrivée.
+  exception
+  définition seuil sous condition (texte sous forme Cgi258a_2008_01_01 ou texte sous forme Cgi258a_2015_06_20)
+  conséquence égal à seuil_état_d_arrivée
+
+  # a du 1° et a du 2° du I : valeur totale de l'article 259 D.
+  exception
+  définition seuil sous condition texte sous forme Cgi258a_2021_07_01
+  conséquence égal à seuil_259_d.seuil
+
+  définition seuil_dépassé égal à faux
+
+  # 2° du I : « excède, pendant l'année civile en cours [...], ou a excédé
+  # pendant l'année civile précédente ».
+  exception
+  définition seuil_dépassé sous condition (texte sous forme Cgi258a_2008_01_01 ou texte sous forme Cgi258a_2015_06_20)
+  conséquence égal à
+    valeur_année_en_cours > seuil ou valeur_année_précédente > seuil
+
+  exception
+  définition seuil_dépassé sous condition texte sous forme Cgi258a_2021_07_01
+  conséquence égal à seuil_259_d.dépassé
+
+  définition situé_en_france égal à faux
+
+  # Rédactions de 2008 et 2015 : le lieu n'est pas en France lorsque le seuil
+  # est dépassé ou que le vendeur a opté.
+  exception
+  définition situé_en_france sous condition
+    (texte sous forme Cgi258a_2008_01_01 ou texte sous forme Cgi258a_2015_06_20) et règle_applicable
+  conséquence égal à non (seuil_dépassé ou option)
+
+  # Rédaction de 2021. 1° du I, au départ de la France : pas en France si le
+  # seuil est dépassé (a) ou sur option (b). 2° du I, à destination de la
+  # France : en France dans les mêmes cas.
+  exception
+  définition situé_en_france sous condition
+    texte sous forme Cgi258a_2021_07_01 et règle_applicable
+  conséquence égal à
+    selon sens sous forme
+    -- DepuisLaFrance:
+      non (seuil_dépassé ou option ou non établi_dans_un_seul_état_membre)
+    -- VersLaFrance:
+      seuil_dépassé ou option ou non établi_dans_un_seul_état_membre
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSousLeSeuil:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestSousLeSeuil:
+  # Vendeur français, 9 000 € de ventes aux particuliers de l'Union : taxé en France.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 3 000 €
+    -- valeur_année_en_cours: 9 000 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion r.règle_applicable
+  assertion r.seuil = 10 000 €
+  assertion non r.seuil_dépassé
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestSeuilAtteint:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestSeuilAtteint:
+  # 10 000 € tout rond : pas dépassé.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2021-07-01|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 10 000 €
+    -- valeur_année_en_cours: 10 000 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestAuDessusDuSeuil:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestAuDessusDuSeuil:
+  # Seuil dépassé pendant l'année en cours : taxé dans l'État membre d'arrivée.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 3 000 €
+    -- valeur_année_en_cours: 10 000,01 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion r.seuil_dépassé
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestAnnéePrécédente:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestAnnéePrécédente:
+  # Seuil dépassé l'année précédente, au-delà de 2^31 centimes.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 85 899 345,92 €
+    -- valeur_année_en_cours: 0 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestOption:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestOption:
+  # b du 1° du I : option.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 100 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: vrai
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestVersLaFrance:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestVersLaFrance:
+  # 2° du I : vendeur allemand au-dessus du seuil, client en France.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: VersLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 25 000 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestVersLaFranceSousLeSeuil:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestVersLaFranceSousLeSeuil:
+  # 2° du I : vendeur allemand sous le seuil.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: VersLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 2 500 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestExclue:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestExclue:
+  # II : biens d'occasion sous le régime de la marge.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 50 000 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: vrai
+  }
+  assertion non r.règle_applicable
+
+#[test]
+déclaration champ d'application TestAncienSeuil:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestAncienSeuil:
+  # 2020 : ventes vers l'Allemagne sous son seuil de 100 000 €.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2020-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 60 000 €
+    -- valeur_année_en_cours: 100 000 €
+    -- seuil_état_d_arrivée: 100 000 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion r.règle_applicable
+  assertion r.seuil = 100 000 €
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestAncienSeuilDépassé:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestAncienSeuilDépassé:
+  # 2014 : ventes vers la Belgique au-dessus de son seuil de 35 000 €.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2014-06-30|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 35 000,01 €
+    -- valeur_année_en_cours: 0 €
+    -- seuil_état_d_arrivée: 35 000 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestAncienVersLaFrance:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestAncienVersLaFrance:
+  # Avant le 1er juillet 2021, les ventes vers la France relèvent de l'article 258 B.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2021-06-30|
+    -- sens: VersLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- seuil_état_d_arrivée: 35 000 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.règle_applicable
+
+#[test]
+déclaration champ d'application TestApresAbrogation:
+  résultat r contenu LieuVenteÀDistance
+
+champ d'application TestApresAbrogation:
+  # Abrogé au 1er janvier 2027.
+  définition r égal à résultat de LieuVenteÀDistance avec {
+    -- date_appréciation: |2027-01-01|
+    -- sens: DepuisLaFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- seuil_état_d_arrivée: 0 €
+    -- option: faux
+    -- établi_dans_un_seul_état_membre: vrai
+    -- exclue: faux
+  }
+  assertion non r.règle_applicable
+```

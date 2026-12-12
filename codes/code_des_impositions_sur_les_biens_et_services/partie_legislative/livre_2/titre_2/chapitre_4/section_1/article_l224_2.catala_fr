@@ -1,0 +1,161 @@
+> Module Cibs_l224_2
+
+## Code des impositions sur les biens et services, article L224-2
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre IV : EXIGIBILITÉ ; Section 1 : Dispositions générales_
+
+**Quand le droit à déduction devient exigible, à compter du 1er janvier
+2027.** Le champ ExigibilitéDroitDéduction dit si le droit à déduction de la
+taxe d'une opération est exigible : son fait générateur est intervenu (la
+taxe est devenue exigible, article L222-2) et l'assujetti détient la facture
+ou le document de l'article L224-3, ou l'administration a accepté les preuves
+de l'article L224-5. Succède au 2 du I de l'article 271 du code général des
+impôts (module Cgi_271), en y ajoutant la détention du document.
+
+Une rédaction tenue, en vigueur le 1er janvier 2027 (ordonnance n° 2026-671
+du 27 juillet 2026, article 19, I) ; la rédaction que LEGI date du 1er
+septembre 2026 au 29 juillet 2026 n'est jamais entrée en vigueur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2242_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExigibilitéDroitDéduction:
+  entrée date_appréciation contenu date
+  # La taxe de l'opération d'amont est devenue exigible (article L222-2).
+  entrée fait_générateur_intervenu contenu booléen
+  # Facture ou document de l'article L224-3.
+  entrée document_détenu contenu booléen
+  # Preuves de l'article L224-5 acceptées par l'administration.
+  entrée preuves_acceptées contenu booléen
+  interne texte contenu Texte
+  résultat exigible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2242_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525059
+
+Par dérogation à l'article L. 141-2, le droit à déduction de la taxe grevant
+une opération devient exigible au moment où l'ensemble des conditions
+suivantes sont remplies :
+
+1° Son fait générateur mentionné à l'article L. 222-2 est intervenu ;
+
+2° L'un des critères suivants est satisfait :
+
+a) L'assujetti qui supporte la taxe détient le document mentionné à l'article
+L. 224-3 ;
+
+b) L'administration a accepté les preuves mentionnées à l'article L. 224-5.
+
+```catala
+champ d'application ExigibilitéDroitDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : le fait générateur est intervenu ; 2° : a) le document est détenu
+  # ou b) l'administration a accepté les preuves.
+  définition exigible égal à
+    texte sous forme Cibsl2242_2027_01_01
+    et fait_générateur_intervenu
+    et (document_détenu ou preuves_acceptées)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFacture:
+  résultat r contenu ExigibilitéDroitDéduction
+
+champ d'application TestFacture:
+  définition r égal à résultat de ExigibilitéDroitDéduction avec {
+    -- date_appréciation: |2027-01-01|
+    -- fait_générateur_intervenu: vrai
+    -- document_détenu: vrai
+    -- preuves_acceptées: faux
+  }
+  assertion r.exigible
+
+#[test]
+déclaration champ d'application TestPreuves:
+  résultat r contenu ExigibilitéDroitDéduction
+
+champ d'application TestPreuves:
+  définition r égal à résultat de ExigibilitéDroitDéduction avec {
+    -- date_appréciation: |2027-01-01|
+    -- fait_générateur_intervenu: vrai
+    -- document_détenu: faux
+    -- preuves_acceptées: vrai
+  }
+  assertion r.exigible
+
+#[test]
+déclaration champ d'application TestSansDocument:
+  résultat r contenu ExigibilitéDroitDéduction
+
+champ d'application TestSansDocument:
+  définition r égal à résultat de ExigibilitéDroitDéduction avec {
+    -- date_appréciation: |2027-01-01|
+    -- fait_générateur_intervenu: vrai
+    -- document_détenu: faux
+    -- preuves_acceptées: faux
+  }
+  assertion non r.exigible
+
+#[test]
+déclaration champ d'application TestAvantFaitGénérateur:
+  résultat r contenu ExigibilitéDroitDéduction
+
+champ d'application TestAvantFaitGénérateur:
+  définition r égal à résultat de ExigibilitéDroitDéduction avec {
+    -- date_appréciation: |2027-01-01|
+    -- fait_générateur_intervenu: faux
+    -- document_détenu: vrai
+    -- preuves_acceptées: faux
+  }
+  assertion non r.exigible
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu ExigibilitéDroitDéduction
+
+champ d'application TestVeille:
+  définition r égal à résultat de ExigibilitéDroitDéduction avec {
+    -- date_appréciation: |2026-12-31|
+    -- fait_générateur_intervenu: vrai
+    -- document_détenu: vrai
+    -- preuves_acceptées: faux
+  }
+  assertion non r.exigible
+```

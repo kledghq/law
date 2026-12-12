@@ -1,0 +1,188 @@
+> Module Cibs_l214_3
+
+## Code des impositions sur les biens et services, article L214-3
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre IV : EXIGIBILITÉ ; Section 1 : Opérations portant sur des biens_
+
+**Date d'exigibilité des livraisons et acquisitions intra-européennes de
+biens, à compter du 1er janvier 2027.** Le champ ExigibilitéIntraEuropéenne
+donne la date d'exigibilité : l'émission de la facture, ou le 15 du mois
+suivant celui du fait générateur lorsque tout ou partie des contreparties
+n'est pas facturé avant cette date ou lorsque l'opération est un transfert
+intra-européen de biens. Succède au d du 2 de l'article 269 du code général
+des impôts (module Cgi_269), qui écartait la facture d'acompte : ici, la
+facture compte si elle couvre toutes les contreparties.
+
+Lecture retenue : la facture donnée en entrée est celle qui achève de
+facturer toutes les contreparties.
+
+Une rédaction tenue, en vigueur le 1er janvier 2027 (ordonnance n° 2026-671
+du 27 juillet 2026, article 19, I) ; la rédaction que LEGI date du 1er
+septembre 2026 au 29 juillet 2026 n'est jamais entrée en vigueur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2143_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExigibilitéIntraEuropéenne:
+  entrée date_appréciation contenu date
+  entrée date_fait_générateur contenu date
+  # Toutes les contreparties ont fait l'objet d'une facture.
+  entrée tout_facturé contenu booléen
+  # Émission de la facture qui achève de facturer les contreparties ; lue
+  # seulement si tout_facturé.
+  entrée date_facture contenu date
+  entrée transfert contenu booléen
+  interne texte contenu Texte
+  résultat quinze_du_mois_suivant contenu date
+  résultat date_exigibilité contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2143_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525655
+
+Par dérogation aux articles L. 141-2 et L. 214-2, devient exigible lors de
+l'émission de la facture au sens de l'article L. 216-25, la taxe à laquelle
+est soumise l'opération suivante :
+
+1° La livraison intra-européenne de biens exonérée en application de l'article
+L. 213-13 ;
+
+2° L'acquisition intra-européenne de biens.
+
+Toutefois, la taxe devient exigible au 15 du mois suivant celui au cours
+duquel le fait générateur intervient lorsque tout ou partie des contreparties
+n'a pas fait l'objet d'une facture émise avant cette date ou lorsque
+l'opération est un transfert intra-européen de biens.
+
+```catala
+champ d'application ExigibilitéIntraEuropéenne:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition quinze_du_mois_suivant égal à
+    Date.premier_jour_du_mois de date_fait_générateur + 1 mois + 14 jour
+
+  # Dernier alinéa : le 15 du mois suivant celui du fait générateur, lorsque
+  # tout ou partie des contreparties n'a pas fait l'objet d'une facture émise
+  # avant cette date, ou pour un transfert intra-européen de biens.
+  # Avant le 1er janvier 2027, pas de règle ici : la date du fait générateur.
+  définition date_exigibilité égal à
+    si texte sous forme AucunTexte alors date_fait_générateur
+    sinon quinze_du_mois_suivant
+
+  # Premier alinéa : lors de l'émission de la facture.
+  exception
+  définition date_exigibilité sous condition
+    non (texte sous forme AucunTexte)
+    et tout_facturé et non transfert
+    et date_facture < quinze_du_mois_suivant
+  conséquence égal à date_facture
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFacture:
+  résultat r contenu ExigibilitéIntraEuropéenne
+
+champ d'application TestFacture:
+  définition r égal à résultat de ExigibilitéIntraEuropéenne avec {
+    -- date_appréciation: |2027-01-20|
+    -- date_fait_générateur: |2027-01-20|
+    -- tout_facturé: vrai
+    -- date_facture: |2027-02-14|
+    -- transfert: faux
+  }
+  assertion r.quinze_du_mois_suivant = |2027-02-15|
+  assertion r.date_exigibilité = |2027-02-14|
+
+#[test]
+déclaration champ d'application TestFactureLeQuinze:
+  résultat r contenu ExigibilitéIntraEuropéenne
+
+champ d'application TestFactureLeQuinze:
+  définition r égal à résultat de ExigibilitéIntraEuropéenne avec {
+    -- date_appréciation: |2027-01-20|
+    -- date_fait_générateur: |2027-01-20|
+    -- tout_facturé: vrai
+    -- date_facture: |2027-02-15|
+    -- transfert: faux
+  }
+  assertion r.date_exigibilité = |2027-02-15|
+
+#[test]
+déclaration champ d'application TestSansFacture:
+  résultat r contenu ExigibilitéIntraEuropéenne
+
+champ d'application TestSansFacture:
+  # Fait générateur le 31 décembre 2027 : 15 janvier 2028.
+  définition r égal à résultat de ExigibilitéIntraEuropéenne avec {
+    -- date_appréciation: |2027-12-31|
+    -- date_fait_générateur: |2027-12-31|
+    -- tout_facturé: faux
+    -- date_facture: |2027-12-31|
+    -- transfert: faux
+  }
+  assertion r.date_exigibilité = |2028-01-15|
+
+#[test]
+déclaration champ d'application TestTransfert:
+  résultat r contenu ExigibilitéIntraEuropéenne
+
+champ d'application TestTransfert:
+  définition r égal à résultat de ExigibilitéIntraEuropéenne avec {
+    -- date_appréciation: |2027-03-10|
+    -- date_fait_générateur: |2027-03-10|
+    -- tout_facturé: vrai
+    -- date_facture: |2027-03-10|
+    -- transfert: vrai
+  }
+  assertion r.date_exigibilité = |2027-04-15|
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu ExigibilitéIntraEuropéenne
+
+champ d'application TestVeille:
+  # Avant 2027, la règle est à l'article 269 du code général des impôts.
+  définition r égal à résultat de ExigibilitéIntraEuropéenne avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_fait_générateur: |2026-12-20|
+    -- tout_facturé: vrai
+    -- date_facture: |2026-12-28|
+    -- transfert: faux
+  }
+  assertion r.date_exigibilité = |2026-12-20|
+```

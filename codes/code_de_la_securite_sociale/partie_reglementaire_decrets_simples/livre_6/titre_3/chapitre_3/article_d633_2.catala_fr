@@ -1,0 +1,229 @@
+> Module Securite_sociale_d633_2
+
+## Code de la sécurité sociale, article D633-2
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 3 : Dispositions communes en matière d'organisation administrative et financière_
+
+**What this article computes.** Le champ AssietteRetraiteBase donne les deux
+assiettes de la cotisation d'assurance vieillesse de base d'un travailleur
+indépendant (artisan, commerçant, gérant majoritaire) : le revenu d'activité
+dans la limite du plafond annuel de la sécurité sociale, et sa totalité
+(premier alinéa), avec l'assiette minimale du second alinéa pour qui est
+affilié au moins quatre-vingt-dix jours dans l'année : 11,5 % du plafond dans
+les rédactions de 2016 et 2020 ; 450 fois le montant horaire du salaire
+minimum de croissance en vigueur le 1er janvier de l'année dans la rédaction
+du 31 décembre 2023. Les taux sont à l'article D. 633-3.
+
+Lecture retenue : la date d'appréciation est un jour de l'année au titre de
+laquelle la cotisation est due ; le plafond et le SMIC horaire du 1er janvier
+de cette année sont des entrées. L'assiette minimale est arrondie au centime
+le plus proche ; l'arrondi à l'euro des assiettes déclarées (article
+L. 133-10) est laissé à l'appelant. La réduction du plafond au prorata de la
+durée d'affiliation (article R. 613-17) est faite par l'appelant ; le texte
+l'écarte pour l'assiette minimale.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6332_2016_01_01
+  -- Securitesocialed6332_2020_05_25
+  -- Securitesocialed6332_2023_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AssietteRetraiteBase:
+  entrée date_appréciation contenu date
+  # Revenu d'activité annuel (assiette de cotisations, article L. 131-6).
+  entrée revenu contenu argent
+  # Plafond annuel de la sécurité sociale (article L. 241-3).
+  entrée plafond contenu argent
+  # Montant horaire du SMIC en vigueur le 1er janvier de l'année.
+  entrée smic_horaire contenu argent
+  # Jours d'affiliation au cours de l'année.
+  entrée jours_affiliation contenu entier
+  interne texte contenu Texte
+  résultat assiette_minimale contenu argent
+  résultat assiette_totale contenu argent
+  résultat assiette_plafonnée contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Securitesocialed6332_2016_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6332_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Securitesocialed6332_2023_12_31
+```
+
+### Version du 2016-01-01 au 2020-05-25 | LEGIARTI000031799409
+
+Pour les assurés en activité, autres que les aides familiaux des entreprises
+artisanales, la cotisation annuelle est assise pour partie sur le revenu
+d'activité, tel que défini à l'article L. 131-6, dans la limite du plafond
+mentionné au premier alinéa de l'article L. 241-3 et pour partie sur la
+totalité de ce revenu d'activité. La valeur de ce plafond est déterminée
+conformément à l'article D. 612-6.
+
+La cotisation annuelle ne peut être calculée sur une assiette inférieure à
+11,5 % de la valeur du plafond déterminée conformément au premier alinéa du
+présent article et sans application du deuxième alinéa de l'article D. 612-6.
+Le présent alinéa s'applique aux travailleurs indépendants dont la durée
+d'affiliation est au moins égale à quatre-vingt-dix jours au cours de cette
+même année.
+
+### Version du 2020-05-25 au 2023-12-31 | LEGIARTI000041966730
+
+Pour les assurés en activité, autres que ceux mentionnés à l'article D.
+633-12, la cotisation annuelle est assise pour partie sur le revenu
+d'activité, tel que défini à l'article L. 131-6, dans la limite du plafond
+mentionné au premier alinéa de l'article L. 241-3 et pour partie sur la
+totalité de ce revenu d'activité.
+
+La cotisation annuelle ne peut être calculée sur une assiette inférieure à
+11,5 % de la valeur du même plafond et sans application du deuxième alinéa de
+l'article R. 613-17. Le présent alinéa s'applique aux travailleurs
+indépendants dont la durée d'affiliation est au moins égale à quatre-vingt-dix
+jours au cours de cette même année.
+
+### Version à compter du 2023-12-31 | LEGIARTI000048838330
+
+Pour les assurés en activité, autres que ceux mentionnés à l'article D.
+633-12, la cotisation annuelle est assise pour partie sur le revenu
+d'activité, tel que défini à l'article L. 131-6, dans la limite du plafond
+mentionné au premier alinéa de l'article L. 241-3 et pour partie sur la
+totalité de ce revenu d'activité.
+
+La cotisation annuelle ne peut être calculée sur une assiette inférieure à 450
+fois le montant horaire du salaire minimum de croissance en vigueur le 1er
+janvier de l'année considérée et sans application du deuxième alinéa de
+l'article R. 613-17. Le présent alinéa s'applique aux travailleurs
+indépendants dont la durée d'affiliation est au moins égale à quatre-vingt-dix
+jours au cours de cette même année.
+
+```catala
+champ d'application AssietteRetraiteBase:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition assiette_minimale égal à 0 €
+
+  # Second alinéa des rédactions de 2016 et 2020 : 11,5 % du plafond, pour une
+  # affiliation d'au moins quatre-vingt-dix jours.
+  exception
+  définition assiette_minimale sous condition
+    (texte sous forme Securitesocialed6332_2016_01_01
+     ou texte sous forme Securitesocialed6332_2020_05_25)
+    et jours_affiliation >= 90
+  conséquence égal à plafond * 0,115
+
+  # Second alinéa de la rédaction de 2023 : 450 fois le SMIC horaire du
+  # 1er janvier.
+  exception
+  définition assiette_minimale sous condition
+    texte sous forme Securitesocialed6332_2023_12_31
+    et jours_affiliation >= 90
+  conséquence égal à smic_horaire * 450,0
+
+  # Premier alinéa : la totalité du revenu, et le revenu dans la limite du
+  # plafond.
+  définition assiette_totale égal à
+    si revenu < assiette_minimale alors assiette_minimale sinon revenu
+  définition assiette_plafonnée égal à
+    si assiette_totale > plafond alors plafond sinon assiette_totale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026Minimum:
+  résultat r contenu AssietteRetraiteBase
+
+champ d'application Test2026Minimum:
+  # SMIC horaire au 1er janvier 2026 : 12,02 € ; 450 × 12,02 € = 5 409 €.
+  définition r égal à résultat de AssietteRetraiteBase avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 1 000 €
+    -- plafond: 48 060 €
+    -- smic_horaire: 12,02 €
+    -- jours_affiliation: 365
+  }
+  assertion r.assiette_minimale = 5 409 €
+  assertion r.assiette_totale = 5 409 €
+  assertion r.assiette_plafonnée = 5 409 €
+
+#[test]
+déclaration champ d'application Test2023Minimum:
+  résultat r contenu AssietteRetraiteBase
+
+champ d'application Test2023Minimum:
+  # 11,5 % de 43 992 € = 5 059,08 €.
+  définition r égal à résultat de AssietteRetraiteBase avec {
+    -- date_appréciation: |2023-06-30|
+    -- revenu: 0 €
+    -- plafond: 43 992 €
+    -- smic_horaire: 11,27 €
+    -- jours_affiliation: 90
+  }
+  assertion r.assiette_minimale = 5 059,08 €
+
+#[test]
+déclaration champ d'application TestMoinsDe90Jours:
+  résultat r contenu AssietteRetraiteBase
+
+champ d'application TestMoinsDe90Jours:
+  définition r égal à résultat de AssietteRetraiteBase avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 1 000 €
+    -- plafond: 48 060 €
+    -- smic_horaire: 12,02 €
+    -- jours_affiliation: 89
+  }
+  assertion r.assiette_minimale = 0 €
+  assertion r.assiette_totale = 1 000 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AssietteRetraiteBase
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de AssietteRetraiteBase avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenu: 30 000 000 €
+    -- plafond: 40 524 €
+    -- smic_horaire: 10,03 €
+    -- jours_affiliation: 365
+  }
+  assertion r.assiette_totale = 30 000 000 €
+  assertion r.assiette_plafonnée = 40 524 €
+```

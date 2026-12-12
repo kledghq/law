@@ -1,0 +1,914 @@
+> Module Cgi_269
+
+## Code général des impôts, article 269
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Fait générateur et exigibilité_
+
+**Quand la TVA devient exigible (2).** Trois champs :
+
+- Exigibilité donne, pour une livraison de biens (2, a), une prestation de
+  services (2, c), une prestation dont la taxe est due par le preneur (2, b bis)
+  ou une acquisition intracommunautaire (2, d), le moment où la taxe devient
+  exigible et si l'encaissement d'un acompte avant ce moment la rend exigible.
+  Pour les livraisons de biens, l'acompte rend la taxe exigible depuis le
+  1er janvier 2023 (acomptes encaissés à compter de cette date) ;
+- ExigibilitéIntracommunautaire donne la date d'exigibilité d'une acquisition
+  intracommunautaire ou d'une livraison exonérée par le I de l'article 262 ter
+  (2, d) : le 15 du mois suivant le fait générateur, ou la date de la facture
+  si elle la précède et n'est pas une facture d'acompte ;
+- TaxeExigibleEncaissement donne la taxe exigible lors d'un encaissement
+  partiel, « à concurrence du montant encaissé ».
+
+Lectures retenues. Sous l'option pour les débits, l'encaissement d'un acompte
+avant le débit rend la taxe exigible : le texte cite les acomptes avant
+l'option, et l'article L214-9 du code des impositions sur les biens et
+services l'écrit à compter de 2027. La taxe d'un encaissement partiel est la
+taxe de l'opération à proportion de l'encaissement dans le prix toutes taxes
+comprises, arrondie au centime le plus proche : le texte ne donne pas de
+formule.
+
+Non écrits ici : le fait générateur lui-même (1), les livraisons d'énergie à
+décomptes (2, a, second alinéa), les immeubles à construire (2, a bis), les
+livraisons par une interface électronique et les livraisons à soi-même (2, b),
+l'option des entrepreneurs de travaux immobiliers (2, c) et le bail à
+construction (2, c bis).
+
+À compter du 1er janvier 2027, ces règles sont aux articles L214-2, L214-3,
+L214-6, L214-7 et L214-9 du code des impositions sur les biens et services
+(ordonnance n° 2025-1247 du 17 décembre 2025, articles 9 et 49) ; les premier
+et dernier alinéas du c du 2 restent en vigueur jusqu'à leur reprise par
+décret (article 15 de la même ordonnance). LEGI ne donne pas encore de date de
+fin à cette rédaction.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi269_2013_01_01
+  -- Cgi269_2014_12_22
+  -- Cgi269_2021_07_01
+  -- Cgi269_2022_01_01
+  -- Cgi269_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Opération:
+  -- LivraisonDeBiens
+  -- PrestationDeServices
+  # Prestation dont la taxe est due par le preneur (2 de l'article 283).
+  -- PrestationDueParLePreneur
+  -- AcquisitionIntracommunautaire
+
+déclaration énumération Moment:
+  -- FaitGénérateur
+  -- Encaissement
+  -- Débit
+  # Ou la facture si elle précède : champ ExigibilitéIntracommunautaire.
+  -- QuinzeDuMoisSuivant
+
+déclaration champ d'application Exigibilité:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  # Option du redevable pour les débits (2, c) : prestations de services.
+  entrée option_débits contenu booléen
+  interne texte contenu Texte
+  résultat moment contenu Moment
+  # L'encaissement d'un acompte avant ce moment rend la taxe exigible.
+  résultat acompte_exigible contenu booléen
+
+déclaration champ d'application ExigibilitéIntracommunautaire:
+  entrée date_appréciation contenu date
+  entrée date_fait_générateur contenu date
+  entrée facture_délivrée contenu booléen
+  # Lue seulement si facture_délivrée.
+  entrée date_facture contenu date
+  entrée facture_acompte contenu booléen
+  interne texte contenu Texte
+  résultat quinze_du_mois_suivant contenu date
+  résultat date_exigibilité contenu date
+
+déclaration champ d'application TaxeExigibleEncaissement:
+  entrée date_appréciation contenu date
+  # Taxe de l'opération entière.
+  entrée taxe contenu argent
+  # Prix de l'opération, toutes taxes comprises.
+  entrée prix contenu argent
+  entrée encaissement contenu argent
+  interne texte contenu Texte
+  résultat taxe_exigible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Cgi269_2013_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2014-12-22|
+  conséquence égal à Cgi269_2014_12_22
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi269_2021_07_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi269_2022_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi269_2023_01_01
+
+  exception version_5
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2013-01-01 au 2014-12-22 | LEGIARTI000026949891
+
+1 Le fait générateur de la taxe se produit :
+
+a) Au moment où la livraison, l'acquisition intracommunautaire du bien ou la
+prestation de services est effectué ;
+
+a bis) Pour les livraisons autres que celles qui sont visées au c du 3° du II
+de l'article 256 ainsi que pour les prestations de services qui donnent lieu à
+l'établissement de décomptes ou à des encaissements successifs, au moment de
+l'expiration des périodes auxquelles ces décomptes ou encaissements se
+rapportent ;
+
+a ter) Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires réputées effectuées en application des
+dispositions du V de l'article 256 et du III de l'article 256 bis, au moment
+où l'opération dans laquelle l'assujetti s'entremet est effectuée ;
+
+a quater) Pour les prestations de services pour lesquelles la taxe est due par
+le preneur de services en application du 2 de l'article 283, qui ont lieu de
+manière continue sur une période supérieure à une année et qui ne donnent pas
+lieu à des décomptes ou à des paiements durant cette période, à l'expiration
+de chaque année civile, tant qu'il n'est pas mis fin à la prestation de
+services ;
+
+a quinquies) Pour les livraisons et transferts mentionnés au I de l'article
+262 ter effectués de manière continue pendant une période de plus d'un mois
+civil, à l'expiration de chaque mois civil ;
+
+b) Pour les livraisons à soi-même d'immeubles visées au I de l'article 257, au
+moment de la livraison qui intervient lors du dépôt à la mairie de la
+déclaration prévue par la réglementation relative au permis de construire ;
+
+c) (Abrogé) ;
+
+d) Pour les livraisons à soi-même de travaux immobiliers visées au b du 1° du
+3 du I de l'article 257, au moment de l'achèvement de l'ensemble des travaux.
+Toutefois, par dérogation au précédent alinéa, le fait générateur de la taxe
+intervient au dernier jour de chaque trimestre pour les livraisons à soi-même
+de travaux d'entretien effectués au cours de ce trimestre.
+
+e) (Abrogé).
+
+2. La taxe est exigible :
+
+a) Pour les livraisons et les achats visés au a du 1 et pour les opérations
+mentionnées aux b et d du même 1, lors de la réalisation du fait générateur ;
+
+Toutefois, pour les livraisons d'électricité, de gaz, de chaleur, de froid ou
+de biens similaires donnant lieu à des décomptes ou à des encaissements
+successifs, l'exigibilité peut, sur option du redevable, intervenir au moment
+du débit ; elle intervient en tout état de cause dès la perception d'acomptes
+et à concurrence de leur montant, lorsqu'il en est demandé avant
+l'intervention du fait générateur ou du débit ;
+
+a bis) Pour les livraisons d'immeubles à construire, lors de chaque versement
+des sommes correspondant aux différentes échéances prévues par le contrat en
+fonction de l'avancement des travaux ;
+
+b) (Abrogé) ;
+
+b bis) Pour les prestations de services pour lesquelles la taxe est due par le
+preneur en application du 2 de l'article 283, lors du fait générateur, ou lors
+de l'encaissement des acomptes ;
+
+c) Pour les prestations de services autres que celles visées au b bis, lors de
+l'encaissement des acomptes, du prix, de la rémunération ou, sur option du
+redevable, d'après les débits.
+
+En cas d'escompte d'effet de commerce ou de transmission de créance,
+l'exigibilité intervient respectivement à la date du paiement de l'effet par
+le client ou à celle du paiement de la dette transmise entre les mains du
+bénéficiaire de la transmission.
+
+Les entrepreneurs de travaux immobiliers peuvent, dans des conditions et pour
+les travaux qui sont fixés par décret, opter pour le paiement de la taxe sur
+les livraisons.
+
+c bis) Pour le bail à construction, lors de sa conclusion s'agissant de la
+valeur du droit de reprise visée au 5 de l'article 266 et, s'il y a lieu, lors
+de l'encaissement pour les loyers ;
+
+d) Pour les acquisitions intracommunautaires et pour les livraisons et les
+transferts exonérés en application du I de l'article 262 ter, le 15 du mois
+suivant celui au cours duquel s'est produit le fait générateur.
+
+Toutefois, la taxe devient exigible lors de la délivrance de la facture, à
+condition qu'elle précède la date d'exigibilité prévue au premier alinéa et
+qu'il ne s'agisse pas d'une facture d'acompte.
+
+### Version du 2014-12-22 au 2021-07-01 | LEGIARTI000029946758
+
+1 Le fait générateur de la taxe se produit :
+
+a) Au moment où la livraison, l'acquisition intracommunautaire du bien ou la
+prestation de services est effectué ;
+
+a bis) Pour les livraisons autres que celles qui sont visées au c du 3° du II
+de l'article 256 ainsi que pour les prestations de services qui donnent lieu à
+l'établissement de décomptes ou à des encaissements successifs, au moment de
+l'expiration des périodes auxquelles ces décomptes ou encaissements se
+rapportent ;
+
+a ter) Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires réputées effectuées en application des
+dispositions du V de l'article 256 et du III de l'article 256 bis, au moment
+où l'opération dans laquelle l'assujetti s'entremet est effectuée ;
+
+a quater) Pour les prestations de services pour lesquelles la taxe est due par
+le preneur de services en application du 2 de l'article 283, qui ont lieu de
+manière continue sur une période supérieure à une année et qui ne donnent pas
+lieu à des décomptes ou à des paiements durant cette période, à l'expiration
+de chaque année civile, tant qu'il n'est pas mis fin à la prestation de
+services ;
+
+a quinquies) Pour les livraisons et transferts mentionnés au I de l'article
+262 ter effectués de manière continue pendant une période de plus d'un mois
+civil, à l'expiration de chaque mois civil ;
+
+b) Pour les livraisons à soi-même d'immeubles neufs taxées en application du
+2° du 1 du II de l'article 257, au moment où le dépôt à la mairie de la
+déclaration prévue par la réglementation relative au permis de construire est
+exigé ;
+
+c) (Abrogé) ;
+
+d) Pour les livraisons à soi-même de travaux immobiliers mentionnées au 1° du
+3 du I de l'article 257, au moment de l'achèvement de l'ensemble des travaux.
+
+Toutefois, par dérogation au précédent alinéa, le fait générateur de la taxe
+intervient au dernier jour de chaque trimestre pour les livraisons à soi-même
+de travaux d'entretien effectués au cours de ce trimestre.
+
+e) (Abrogé).
+
+2. La taxe est exigible :
+
+a) Pour les livraisons et les achats visés au a du 1 et pour les opérations
+mentionnées aux b et d du même 1, lors de la réalisation du fait générateur ;
+
+Toutefois, pour les livraisons d'électricité, de gaz, de chaleur, de froid ou
+de biens similaires donnant lieu à des décomptes ou à des encaissements
+successifs, l'exigibilité peut, sur option du redevable, intervenir au moment
+du débit ; elle intervient en tout état de cause dès la perception d'acomptes
+et à concurrence de leur montant, lorsqu'il en est demandé avant
+l'intervention du fait générateur ou du débit ;
+
+a bis) Pour les livraisons d'immeubles à construire, lors de chaque versement
+des sommes correspondant aux différentes échéances prévues par le contrat en
+fonction de l'avancement des travaux ;
+
+b) (Abrogé) ;
+
+b bis) Pour les prestations de services pour lesquelles la taxe est due par le
+preneur en application du 2 de l'article 283, lors du fait générateur, ou lors
+de l'encaissement des acomptes ;
+
+c) Pour les prestations de services autres que celles visées au b bis, lors de
+l'encaissement des acomptes, du prix, de la rémunération ou, sur option du
+redevable, d'après les débits.
+
+En cas d'escompte d'effet de commerce ou de transmission de créance,
+l'exigibilité intervient respectivement à la date du paiement de l'effet par
+le client ou à celle du paiement de la dette transmise entre les mains du
+bénéficiaire de la transmission.
+
+Les entrepreneurs de travaux immobiliers peuvent, dans des conditions et pour
+les travaux qui sont fixés par décret, opter pour le paiement de la taxe sur
+les livraisons.
+
+c bis) Pour le bail à construction, lors de sa conclusion s'agissant de la
+valeur du droit de reprise visée au 5 de l'article 266 et, s'il y a lieu, lors
+de l'encaissement pour les loyers ;
+
+d) Pour les acquisitions intracommunautaires et pour les livraisons et les
+transferts exonérés en application du I de l'article 262 ter, le 15 du mois
+suivant celui au cours duquel s'est produit le fait générateur.
+
+Toutefois, la taxe devient exigible lors de la délivrance de la facture, à
+condition qu'elle précède la date d'exigibilité prévue au premier alinéa et
+qu'il ne s'agisse pas d'une facture d'acompte.
+
+### Version du 2021-07-01 au 2022-01-01 | LEGIARTI000041471093
+
+1 Le fait générateur de la taxe se produit :
+
+a) Au moment où la livraison, l'acquisition intracommunautaire du bien ou la
+prestation de services est effectué ;
+
+a bis) Pour les livraisons autres que celles qui sont visées au c du 3° du II
+de l'article 256 ainsi que pour les prestations de services qui donnent lieu à
+l'établissement de décomptes ou à des encaissements successifs, au moment de
+l'expiration des périodes auxquelles ces décomptes ou encaissements se
+rapportent ;
+
+a ter) Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires réputées effectuées en application du 1° du V
+de l'article 256 et du III de l'article 256 bis, au moment où l'opération dans
+laquelle l'assujetti s'entremet est effectuée ;
+
+a quater) Pour les prestations de services pour lesquelles la taxe est due par
+le preneur de services en application du 2 de l'article 283, qui ont lieu de
+manière continue sur une période supérieure à une année et qui ne donnent pas
+lieu à des décomptes ou à des paiements durant cette période, à l'expiration
+de chaque année civile, tant qu'il n'est pas mis fin à la prestation de
+services ;
+
+a quinquies) Pour les livraisons et transferts mentionnés au I de l'article
+262 ter effectués de manière continue pendant une période de plus d'un mois
+civil, à l'expiration de chaque mois civil ;
+
+a sexies) Pour les livraisons de biens par un assujetti réputé avoir acquis et
+livré les biens conformément aux a et b du 2° du V de l'article 256 et pour la
+livraison à cet assujetti, au moment où le paiement a été accepté ;
+
+b) Pour les livraisons à soi-même d'immeubles neufs taxées en application du
+2° du 1 du II de l'article 257, au moment où le dépôt à la mairie de la
+déclaration prévue par la réglementation relative au permis de construire est
+exigé ;
+
+c) (Abrogé) ;
+
+d) Pour les livraisons à soi-même de travaux immobiliers mentionnées au 1° du
+3 du I de l'article 257, au moment de l'achèvement de l'ensemble des travaux.
+
+Toutefois, par dérogation au précédent alinéa, le fait générateur de la taxe
+intervient au dernier jour de chaque trimestre pour les livraisons à soi-même
+de travaux d'entretien effectués au cours de ce trimestre.
+
+e) (Abrogé).
+
+2. La taxe est exigible :
+
+a) Pour les livraisons et les achats mentionnés aux a et a sexies du 1 et pour
+les opérations mentionnées aux b et d du même 1, lors de la réalisation du
+fait générateur ;
+
+Toutefois, pour les livraisons d'électricité, de gaz, de chaleur, de froid ou
+de biens similaires donnant lieu à des décomptes ou à des encaissements
+successifs, l'exigibilité peut, sur option du redevable, intervenir au moment
+du débit ; elle intervient en tout état de cause dès la perception d'acomptes
+et à concurrence de leur montant, lorsqu'il en est demandé avant
+l'intervention du fait générateur ou du débit ;
+
+a bis) Pour les livraisons d'immeubles à construire, lors de chaque versement
+des sommes correspondant aux différentes échéances prévues par le contrat en
+fonction de l'avancement des travaux ;
+
+b) (Abrogé) ;
+
+b bis) Pour les prestations de services pour lesquelles la taxe est due par le
+preneur en application du 2 de l'article 283, lors du fait générateur, ou lors
+de l'encaissement des acomptes ;
+
+c) Pour les prestations de services autres que celles visées au b bis, lors de
+l'encaissement des acomptes, du prix, de la rémunération ou, sur option du
+redevable, d'après les débits.
+
+En cas d'escompte d'effet de commerce ou de transmission de créance,
+l'exigibilité intervient respectivement à la date du paiement de l'effet par
+le client ou à celle du paiement de la dette transmise entre les mains du
+bénéficiaire de la transmission.
+
+Les entrepreneurs de travaux immobiliers peuvent, dans des conditions et pour
+les travaux qui sont fixés par décret, opter pour le paiement de la taxe sur
+les livraisons.
+
+c bis) Pour le bail à construction, lors de sa conclusion s'agissant de la
+valeur du droit de reprise visée au 5 de l'article 266 et, s'il y a lieu, lors
+de l'encaissement pour les loyers ;
+
+d) Pour les acquisitions intracommunautaires et pour les livraisons et les
+transferts exonérés en application du I de l'article 262 ter, le 15 du mois
+suivant celui au cours duquel s'est produit le fait générateur.
+
+Toutefois, la taxe devient exigible lors de la délivrance de la facture, à
+condition qu'elle précède la date d'exigibilité prévue au premier alinéa et
+qu'il ne s'agisse pas d'une facture d'acompte.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000042914678
+
+1 Le fait générateur de la taxe se produit :
+
+a) Au moment où la livraison, l'acquisition intracommunautaire du bien ou la
+prestation de services est effectué ;
+
+a bis) Pour les livraisons autres que celles qui sont visées au c du 3° du II
+de l'article 256 ainsi que pour les prestations de services qui donnent lieu à
+l'établissement de décomptes ou à des encaissements successifs, au moment de
+l'expiration des périodes auxquelles ces décomptes ou encaissements se
+rapportent ;
+
+a ter) Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires réputées effectuées en application du 1° du V
+de l'article 256 et du III de l'article 256 bis, au moment où l'opération dans
+laquelle l'assujetti s'entremet est effectuée ;
+
+a quater) Pour les prestations de services pour lesquelles la taxe est due par
+le preneur de services en application du 2 de l'article 283, qui ont lieu de
+manière continue sur une période supérieure à une année et qui ne donnent pas
+lieu à des décomptes ou à des paiements durant cette période, à l'expiration
+de chaque année civile, tant qu'il n'est pas mis fin à la prestation de
+services ;
+
+a quinquies) Pour les livraisons et transferts mentionnés au I de l'article
+262 ter effectués de manière continue pendant une période de plus d'un mois
+civil, à l'expiration de chaque mois civil ;
+
+a sexies) Pour les livraisons de biens par un assujetti réputé avoir acquis et
+livré les biens conformément aux a et b du 2° du V de l'article 256 et pour la
+livraison à cet assujetti, au moment où le paiement a été accepté ;
+
+b) Pour les livraisons à soi-même d'immeubles neufs taxées en application du
+2° du 1 du II de l'article 257, au moment où le dépôt à la mairie de la
+déclaration prévue par la réglementation relative au permis de construire est
+exigé ;
+
+c) (Abrogé) ;
+
+d) Pour les livraisons à soi-même de travaux immobiliers mentionnées au 1° du
+3 du I de l'article 257, au moment de l'achèvement de l'ensemble des travaux.
+
+Toutefois, par dérogation au précédent alinéa, le fait générateur de la taxe
+intervient au dernier jour de chaque trimestre pour les livraisons à soi-même
+de travaux d'entretien effectués au cours de ce trimestre.
+
+e) (Abrogé).
+
+2. La taxe est exigible :
+
+a) Pour les livraisons et les achats mentionnés aux a et a sexies du 1 et pour
+les opérations mentionnées aux b et d du même 1, lors de la réalisation du
+fait générateur ;
+
+Toutefois, pour les livraisons d'électricité, de gaz, de chaleur, de froid ou
+de biens similaires donnant lieu à des décomptes ou à des encaissements
+successifs, l'exigibilité peut, sur option du redevable, intervenir au moment
+du débit ; elle intervient en tout état de cause dès la perception d'acomptes
+et à concurrence de leur montant, lorsqu'il en est demandé avant
+l'intervention du fait générateur ou du débit ;
+
+a bis) Pour les livraisons d'immeubles à construire, lors de chaque versement
+des sommes correspondant aux différentes échéances prévues par le contrat en
+fonction de l'avancement des travaux ;
+
+b) (Abrogé) ;
+
+b bis) Pour les prestations de services pour lesquelles la taxe est due par le
+preneur en application du 2 de l'article 283, lors du fait générateur, ou lors
+de l'encaissement des acomptes ;
+
+c) Pour les prestations de services autres que celles visées au b bis, lors de
+l'encaissement des acomptes, du prix, de la rémunération ou, sur option du
+redevable, d'après les débits.
+
+En cas d'escompte d'effet de commerce ou de transmission de créance,
+l'exigibilité intervient respectivement à la date du paiement de l'effet par
+le client ou à celle du paiement de la dette transmise entre les mains du
+bénéficiaire de la transmission.
+
+Les entrepreneurs de travaux immobiliers peuvent, dans des conditions et pour
+les travaux qui sont fixés par décret, opter pour le paiement de la taxe sur
+les livraisons.
+
+Par dérogation au premier alinéa du présent c, l'option formulée par un
+assujetti unique constitué en application de l'article 256 C peut être exercée
+par secteur d'activité.
+
+c bis) Pour le bail à construction, lors de sa conclusion s'agissant de la
+valeur du droit de reprise visée au 5 de l'article 266 et, s'il y a lieu, lors
+de l'encaissement pour les loyers ;
+
+d) Pour les acquisitions intracommunautaires et pour les livraisons et les
+transferts exonérés en application du I de l'article 262 ter, le 15 du mois
+suivant celui au cours duquel s'est produit le fait générateur.
+
+Toutefois, la taxe devient exigible lors de la délivrance de la facture, à
+condition qu'elle précède la date d'exigibilité prévue au premier alinéa et
+qu'il ne s'agisse pas d'une facture d'acompte.
+
+### Version du 2023-01-01 au 2222-02-22 | LEGIARTI000044983827
+
+1 Le fait générateur de la taxe se produit :
+
+a) Au moment où la livraison, l'acquisition intracommunautaire du bien ou la
+prestation de services est effectué ;
+
+a bis) Pour les livraisons autres que celles qui sont visées au c du 3° du II
+de l'article 256 ainsi que pour les prestations de services qui donnent lieu à
+l'établissement de décomptes ou à des encaissements successifs, au moment de
+l'expiration des périodes auxquelles ces décomptes ou encaissements se
+rapportent ;
+
+a ter) Pour les livraisons de biens, les prestations de services et les
+acquisitions intracommunautaires réputées effectuées en application du 1° du V
+de l'article 256 et du III de l'article 256 bis, au moment où l'opération dans
+laquelle l'assujetti s'entremet est effectuée ;
+
+a quater) Pour les prestations de services pour lesquelles la taxe est due par
+le preneur de services en application du 2 de l'article 283, qui ont lieu de
+manière continue sur une période supérieure à une année et qui ne donnent pas
+lieu à des décomptes ou à des paiements durant cette période, à l'expiration
+de chaque année civile, tant qu'il n'est pas mis fin à la prestation de
+services ;
+
+a quinquies) Pour les livraisons et transferts mentionnés au I de l'article
+262 ter effectués de manière continue pendant une période de plus d'un mois
+civil, à l'expiration de chaque mois civil ;
+
+a sexies) Pour les livraisons de biens par un assujetti réputé avoir acquis et
+livré les biens conformément aux a et b du 2° du V de l'article 256 et pour la
+livraison à cet assujetti, au moment où le paiement a été accepté ;
+
+b) Pour les livraisons à soi-même d'immeubles neufs taxées en application du
+2° du 1 du II de l'article 257, au moment où le dépôt à la mairie de la
+déclaration prévue par la réglementation relative au permis de construire est
+exigé ;
+
+c) (Abrogé) ;
+
+d) Pour les livraisons à soi-même de travaux immobiliers mentionnées au 1° du
+3 du I de l'article 257, au moment de l'achèvement de l'ensemble des travaux.
+
+Toutefois, par dérogation au précédent alinéa, le fait générateur de la taxe
+intervient au dernier jour de chaque trimestre pour les livraisons à soi-même
+de travaux d'entretien effectués au cours de ce trimestre.
+
+e) (Abrogé).
+
+2. La taxe est exigible :
+
+a) Pour les livraisons mentionnées aux a et a ter du 1, lors de la réalisation
+du fait générateur. Toutefois, en cas de versement préalable d'un acompte, la
+taxe devient exigible au moment de son encaissement, à concurrence du montant
+encaissé.
+
+Toutefois, pour les livraisons d'électricité, de gaz, de chaleur, de froid ou
+de biens similaires donnant lieu à des décomptes ou à des encaissements
+successifs, l'exigibilité peut, sur option du redevable, intervenir au moment
+du débit ; elle intervient en tout état de cause dès la perception d'acomptes
+et à concurrence de leur montant, lorsqu'il en est demandé avant
+l'intervention du fait générateur ou du débit ;
+
+a bis) Pour les livraisons d'immeubles à construire, lors de chaque versement
+des sommes correspondant aux différentes échéances prévues par le contrat en
+fonction de l'avancement des travaux ;
+
+b) Pour les opérations mentionnées aux a sexies, b et d du 1, lors de la
+réalisation du fait générateur ;
+
+b bis) Pour les prestations de services pour lesquelles la taxe est due par le
+preneur en application du 2 de l'article 283, lors du fait générateur, ou lors
+de l'encaissement des acomptes ;
+
+c) Pour les prestations de services autres que celles visées au b bis, lors de
+l'encaissement des acomptes, du prix, de la rémunération ou, sur option du
+redevable, d'après les débits.
+
+En cas d'escompte d'effet de commerce ou de transmission de créance,
+l'exigibilité intervient respectivement à la date du paiement de l'effet par
+le client ou à celle du paiement de la dette transmise entre les mains du
+bénéficiaire de la transmission.
+
+Les entrepreneurs de travaux immobiliers peuvent, dans des conditions et pour
+les travaux qui sont fixés par décret, opter pour le paiement de la taxe sur
+les livraisons.
+
+Par dérogation au premier alinéa du présent c, l'option formulée par un
+assujetti unique constitué en application de l'article 256 C peut être exercée
+par secteur d'activité ;
+
+c bis) Pour le bail à construction, lors de sa conclusion s'agissant de la
+valeur du droit de reprise visée au 5 de l'article 266 et, s'il y a lieu, lors
+de l'encaissement pour les loyers ;
+
+d) Pour les acquisitions intracommunautaires et pour les livraisons et les
+transferts exonérés en application du I de l'article 262 ter, le 15 du mois
+suivant celui au cours duquel s'est produit le fait générateur.
+
+Toutefois, la taxe devient exigible lors de la délivrance de la facture, à
+condition qu'elle précède la date d'exigibilité prévue au premier alinéa et
+qu'il ne s'agisse pas d'une facture d'acompte.
+
+```catala
+champ d'application Exigibilité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2, a : livraisons, lors de la réalisation du fait générateur.
+  # 2, c : prestations de services, lors de l'encaissement ou, sur option,
+  # d'après les débits.
+  # 2, b bis : taxe due par le preneur, lors du fait générateur.
+  # 2, d : acquisitions intracommunautaires, le 15 du mois suivant.
+  définition moment égal à
+    selon opération sous forme
+    -- LivraisonDeBiens: FaitGénérateur
+    -- PrestationDeServices:
+      (si option_débits alors Débit sinon Encaissement)
+    -- PrestationDueParLePreneur: FaitGénérateur
+    -- AcquisitionIntracommunautaire: QuinzeDuMoisSuivant
+
+  # 2, c et 2, b bis : « lors de l'encaissement des acomptes ». 2, d : une
+  # facture d'acompte n'avance pas l'exigibilité. 2, a, jusqu'au 31 décembre
+  # 2022 : l'acompte sur une livraison de biens ne rend pas la taxe exigible.
+  définition acompte_exigible égal à
+    selon opération sous forme
+    -- LivraisonDeBiens: faux
+    -- PrestationDeServices: vrai
+    -- PrestationDueParLePreneur: vrai
+    -- AcquisitionIntracommunautaire: faux
+
+  # 2, a, seconde phrase, à compter du 1er janvier 2023 : « en cas de
+  # versement préalable d'un acompte, la taxe devient exigible au moment de
+  # son encaissement, à concurrence du montant encaissé ».
+  exception
+  définition acompte_exigible sous condition
+    texte sous forme Cgi269_2023_01_01
+    et opération sous forme LivraisonDeBiens
+  conséquence égal à vrai
+
+champ d'application ExigibilitéIntracommunautaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2, d, premier alinéa : le 15 du mois suivant celui du fait générateur.
+  définition quinze_du_mois_suivant égal à
+    Date.premier_jour_du_mois de date_fait_générateur + 1 mois + 14 jour
+
+  # Hors des rédactions tenues, pas de règle : la date du fait générateur.
+  définition date_exigibilité égal à
+    si texte sous forme AucunTexte alors date_fait_générateur
+    sinon quinze_du_mois_suivant
+
+  # 2, d, second alinéa : la délivrance de la facture, si elle précède cette
+  # date et n'est pas une facture d'acompte.
+  exception
+  définition date_exigibilité sous condition
+    non (texte sous forme AucunTexte)
+    et facture_délivrée et non facture_acompte
+    et date_facture < quinze_du_mois_suivant
+  conséquence égal à date_facture
+
+champ d'application TaxeExigibleEncaissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2, c (acomptes, prix, rémunération) et 2, a (acompte sur une livraison, à
+  # compter de 2023) : à concurrence du montant encaissé.
+  définition taxe_exigible égal à
+    si prix = 0 € ou texte sous forme AucunTexte alors 0 €
+    sinon taxe * (encaissement / prix)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBiensAvant2023:
+  résultat r contenu Exigibilité
+
+champ d'application TestBiensAvant2023:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2022-12-31|
+    -- opération: LivraisonDeBiens
+    -- option_débits: faux
+  }
+  assertion r.moment sous forme FaitGénérateur
+  assertion non r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestBiens2014:
+  résultat r contenu Exigibilité
+
+champ d'application TestBiens2014:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2014-06-30|
+    -- opération: LivraisonDeBiens
+    -- option_débits: vrai
+  }
+  assertion r.moment sous forme FaitGénérateur
+  assertion non r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestBiens2023:
+  résultat r contenu Exigibilité
+
+champ d'application TestBiens2023:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2023-01-01|
+    -- opération: LivraisonDeBiens
+    -- option_débits: faux
+  }
+  assertion r.moment sous forme FaitGénérateur
+  assertion r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestServicesEncaissement:
+  résultat r contenu Exigibilité
+
+champ d'application TestServicesEncaissement:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2021-07-01|
+    -- opération: PrestationDeServices
+    -- option_débits: faux
+  }
+  assertion r.moment sous forme Encaissement
+  assertion r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestServicesDébits:
+  résultat r contenu Exigibilité
+
+champ d'application TestServicesDébits:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2026-12-12|
+    -- opération: PrestationDeServices
+    -- option_débits: vrai
+  }
+  assertion r.moment sous forme Débit
+  assertion r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestPreneur:
+  résultat r contenu Exigibilité
+
+champ d'application TestPreneur:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2022-01-01|
+    -- opération: PrestationDueParLePreneur
+    -- option_débits: faux
+  }
+  assertion r.moment sous forme FaitGénérateur
+  assertion r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestAcquisition:
+  résultat r contenu Exigibilité
+
+champ d'application TestAcquisition:
+  définition r égal à résultat de Exigibilité avec {
+    -- date_appréciation: |2014-12-22|
+    -- opération: AcquisitionIntracommunautaire
+    -- option_débits: faux
+  }
+  assertion r.moment sous forme QuinzeDuMoisSuivant
+  assertion non r.acompte_exigible
+
+#[test]
+déclaration champ d'application TestQuinzeSansFacture:
+  résultat r contenu ExigibilitéIntracommunautaire
+
+champ d'application TestQuinzeSansFacture:
+  # Fait générateur le 31 janvier 2024 : 15 février 2024.
+  définition r égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2024-01-31|
+    -- date_fait_générateur: |2024-01-31|
+    -- facture_délivrée: faux
+    -- date_facture: |2024-01-31|
+    -- facture_acompte: faux
+  }
+  assertion r.date_exigibilité = |2024-02-15|
+
+#[test]
+déclaration champ d'application TestFactureAvantLeQuinze:
+  résultat r contenu ExigibilitéIntracommunautaire
+
+champ d'application TestFactureAvantLeQuinze:
+  # Fait générateur le 20 décembre 2025, facture le 14 janvier 2026.
+  définition r égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2025-12-20|
+    -- date_fait_générateur: |2025-12-20|
+    -- facture_délivrée: vrai
+    -- date_facture: |2026-01-14|
+    -- facture_acompte: faux
+  }
+  assertion r.quinze_du_mois_suivant = |2026-01-15|
+  assertion r.date_exigibilité = |2026-01-14|
+
+#[test]
+déclaration champ d'application TestFactureLeQuinze:
+  résultat r contenu ExigibilitéIntracommunautaire
+
+champ d'application TestFactureLeQuinze:
+  # Une facture du 15 ne précède pas le 15.
+  définition r égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2025-12-20|
+    -- date_fait_générateur: |2025-12-20|
+    -- facture_délivrée: vrai
+    -- date_facture: |2026-01-15|
+    -- facture_acompte: faux
+  }
+  assertion r.date_exigibilité = |2026-01-15|
+
+#[test]
+déclaration champ d'application TestFactureAcompte:
+  résultat r contenu ExigibilitéIntracommunautaire
+
+champ d'application TestFactureAcompte:
+  définition r égal à résultat de ExigibilitéIntracommunautaire avec {
+    -- date_appréciation: |2016-03-10|
+    -- date_fait_générateur: |2016-03-10|
+    -- facture_délivrée: vrai
+    -- date_facture: |2016-03-01|
+    -- facture_acompte: vrai
+  }
+  assertion r.date_exigibilité = |2016-04-15|
+
+#[test]
+déclaration champ d'application TestEncaissementPartiel:
+  résultat r contenu TaxeExigibleEncaissement
+
+champ d'application TestEncaissementPartiel:
+  # 200 € de taxe sur 1 200 € ; 400 € encaissés : 66,67 €.
+  définition r égal à résultat de TaxeExigibleEncaissement avec {
+    -- date_appréciation: |2024-05-02|
+    -- taxe: 200 €
+    -- prix: 1 200 €
+    -- encaissement: 400 €
+  }
+  assertion r.taxe_exigible = 66,67 €
+
+#[test]
+déclaration champ d'application TestEncaissementTotal:
+  résultat r contenu TaxeExigibleEncaissement
+
+champ d'application TestEncaissementTotal:
+  définition r égal à résultat de TaxeExigibleEncaissement avec {
+    -- date_appréciation: |2019-05-02|
+    -- taxe: 19,60 €
+    -- prix: 119,60 €
+    -- encaissement: 119,60 €
+  }
+  assertion r.taxe_exigible = 19,60 €
+
+#[test]
+déclaration champ d'application TestEncaissementAuDelàDe2Puissance31:
+  résultat r contenu TaxeExigibleEncaissement
+
+champ d'application TestEncaissementAuDelàDe2Puissance31:
+  # 20 % sur 150 000 000 € hors taxe ; la moitié du prix encaissée.
+  définition r égal à résultat de TaxeExigibleEncaissement avec {
+    -- date_appréciation: |2026-12-12|
+    -- taxe: 30 000 000 €
+    -- prix: 180 000 000 €
+    -- encaissement: 90 000 000 €
+  }
+  assertion r.taxe_exigible = 15 000 000 €
+
+#[test]
+déclaration champ d'application TestPrixNul:
+  résultat r contenu TaxeExigibleEncaissement
+
+champ d'application TestPrixNul:
+  définition r égal à résultat de TaxeExigibleEncaissement avec {
+    -- date_appréciation: |2026-12-12|
+    -- taxe: 0 €
+    -- prix: 0 €
+    -- encaissement: 0 €
+  }
+  assertion r.taxe_exigible = 0 €
+```

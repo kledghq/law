@@ -1,0 +1,278 @@
+> Module Cgian2_242_0_c
+
+## Code général des impôts, annexe II, article 242-0 C
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 bis : Remboursement de crédits de taxe déductible non imputable_
+
+**Remboursement de crédit de TVA : montant minimal de la demande.** Le champ
+MontantMinimal donne le plancher de la demande selon sa nature : 150 € pour
+la demande annuelle déposée en janvier (I, 1) et pour celle du régime
+simplifié jointe à la déclaration annuelle (I, 2) ; 760 € pour la demande
+faite sur une déclaration mensuelle ou trimestrielle du régime normal (II) et
+pour le remboursement de la taxe sur immobilisations des assujettis placés
+sous le régime d'acomptes (III) ; aucun plancher (II bis) pour les membres
+d'un groupe de l'article 1693 ter, s'agissant des demandes du premier alinéa
+de l'article 1693 ter A. `recevable` dit si le crédit atteint le plancher.
+Les montants sont les mêmes dans les deux rédactions tenues (7 juin 2013 et
+1er janvier 2015).
+
+Lectures retenues. Le I, 2 ne répète pas de montant : la demande du régime
+simplifié suit le plancher de 150 € du I, 1, dont elle n'aménage que le dépôt.
+Le II bis ne vise que les planchers du 1 du I et du II : celui du III reste
+dû. Un crédit nul ou négatif n'est jamais recevable. Les délais de dépôt
+(janvier, avec la déclaration) ne sont pas écrits ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420c_2013_06_07
+  -- Cgian22420c_2015_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Demande:
+  # I, 1 : demande annuelle, déposée en janvier.
+  -- Annuelle
+  # I, 2 : régime simplifié, avec la déclaration annuelle.
+  -- RégimeSimplifié
+  # II : régime normal, déclaration mensuelle ou trimestrielle.
+  -- RégimeNormal
+  # III : régime d'acomptes, taxe ayant grevé des immobilisations.
+  -- AcomptesImmobilisations
+
+déclaration champ d'application MontantMinimal:
+  entrée date_appréciation contenu date
+  entrée demande contenu Demande
+  # II bis : membre d'un groupe (article 1693 ter du CGI), demande du premier
+  # alinéa de l'article 1693 ter A.
+  entrée membre_de_groupe contenu booléen
+  entrée crédit contenu argent
+  interne texte contenu Texte
+  résultat montant_minimal contenu argent
+  résultat recevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-06-07|
+  conséquence égal à Cgian22420c_2013_06_07
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgian22420c_2015_01_01
+```
+
+### Version du 2013-06-07 au 2015-01-01 | LEGIARTI000027518867
+
+I. 1. Les demandes de remboursement doivent être déposées au cours du mois de
+janvier et porter sur un montant au moins égal à 150 €.
+
+2. Pour les assujettis placés sous le régime simplifié d'imposition, le crédit
+de taxe déductible résulte des énonciations de leur déclaration annuelle. La
+demande de remboursement est déposée avec cette déclaration.
+
+Pour les assujettis qui ont exercé l'option prévue au 2 de l'article 204 ter
+A, le remboursement du crédit de taxe déductible apparaissant le 31 décembre
+peut être demandé dans les conditions déterminées au 1.
+
+II. - Par dérogation aux dispositions du I, les assujettis soumis de plein
+droit ou sur option au régime normal d'imposition peuvent demander un
+remboursement lorsque la déclaration mentionnée au 2 de l'article 287 du code
+général des impôts fait apparaître un crédit de taxe déductible. La demande de
+remboursement doit porter sur un montant au moins égal à 760 €.
+
+Les dispositions de du premier alinéa s'appliquent également aux exploitants
+agricoles ayant exercé l'option prévue au quatrième alinéa du I de l'article
+1693 bis du code général des impôts pour acquitter l'impôt au vu de
+déclarations mensuelles ou trimestrielles.
+
+II bis. - Il n'est pas fait application des montants minimaux prévus au 1 du I
+et au II aux assujettis membres du groupe désignés au 1 de l'article 1693 ter
+du code général des impôts, s'agissant des demandes de remboursement
+mentionnées au premier alinéa de l'article 1693 ter A du même code.
+
+III. - Par dérogation aux dispositions du I, les assujettis placés sous le
+régime d'acomptes prévu au 3 de l'article 287 du code général des impôts
+peuvent demander un remboursement trimestriel du crédit constitué par la taxe
+déductible ayant grevé l'acquisition de biens constituant des immobilisations
+lorsque son montant est au moins égal à 760 €.
+
+Les remboursements s'effectuent dans les conditions prévues à l'article 242
+septies J.
+
+### Version à compter du 2015-01-01 | LEGIARTI000030066036
+
+I. – 1. Les demandes de remboursement doivent être déposées au cours du mois
+de janvier et porter sur un montant au moins égal à 150 €.
+
+2. Pour les assujettis placés sous le régime simplifié d'imposition, le crédit
+de taxe déductible résulte des énonciations de leur déclaration annuelle. La
+demande de remboursement est déposée avec cette déclaration.
+
+Pour les assujettis qui ont renoncé au régime simplifié dans les conditions
+prévues aux articles D. 162-10 à D. 162-12 du code des impositions sur les
+biens et services, le remboursement du crédit de taxe déductible apparaissant
+le 31 décembre peut être demandé dans les conditions déterminées au 1.
+
+II. – Par dérogation aux dispositions du I, les assujettis soumis de plein
+droit ou sur option au régime normal d'imposition peuvent demander un
+remboursement lorsque la déclaration mentionnée au 2 de l'article 287 du code
+général des impôts fait apparaître un crédit de taxe déductible. La demande de
+remboursement doit porter sur un montant au moins égal à 760 €.
+
+Les dispositions de du premier alinéa s'appliquent également aux exploitants
+agricoles ayant exercé l'option prévue au quatrième alinéa du I de l'article
+1693 bis du code général des impôts pour acquitter l'impôt au vu de
+déclarations mensuelles ou trimestrielles.
+
+II bis. – Il n'est pas fait application des montants minimaux prévus au 1 du I
+et au II aux assujettis membres du groupe désignés au 1 de l'article 1693 ter
+du code général des impôts, s'agissant des demandes de remboursement
+mentionnées au premier alinéa de l'article 1693 ter A du même code.
+
+III. – Par dérogation aux dispositions du I, les assujettis placés sous le
+régime d'acomptes prévu au 3 de l'article 287 du code général des impôts
+peuvent demander, lors du dépôt du relevé mentionné au dernier alinéa de
+l'article 242 sexies relatif à l'acompte de juillet ou d'un relevé mentionné
+au 3 de l'article 242 septies A, un remboursement du crédit constitué par la
+taxe déductible ayant grevé l'acquisition de biens constituant des
+immobilisations lorsque son montant est au moins égal à 760 €.
+
+Les remboursements s'effectuent dans les conditions prévues à l'article 242
+septies J.
+
+```catala
+champ d'application MontantMinimal:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1 et 2 ; II ; III : mêmes montants dans les deux rédactions.
+  étiquette plancher
+  définition montant_minimal
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon demande sous forme
+    -- Annuelle: 150 €
+    -- RégimeSimplifié: 150 €
+    -- RégimeNormal: 760 €
+    -- AcomptesImmobilisations: 760 €
+
+  # II bis : pas de montant minimal du 1 du I ni du II.
+  exception plancher
+  définition montant_minimal
+  sous condition
+    non (texte sous forme AucunTexte) et membre_de_groupe
+    et non (demande sous forme AcomptesImmobilisations)
+  conséquence égal à 0 €
+
+  définition recevable
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à crédit > 0 € et crédit >= montant_minimal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-06-06| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlanchers:
+  résultat annuelle contenu MontantMinimal
+  résultat simplifié contenu MontantMinimal
+  résultat normal contenu MontantMinimal
+  résultat acomptes contenu MontantMinimal
+
+champ d'application TestPlanchers:
+  définition annuelle égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-01-15|
+    -- demande: Annuelle
+    -- membre_de_groupe: faux
+    -- crédit: 150 €
+  }
+  définition simplifié égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2014-06-30|
+    -- demande: RégimeSimplifié
+    -- membre_de_groupe: faux
+    -- crédit: 149,99 €
+  }
+  définition normal égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: RégimeNormal
+    -- membre_de_groupe: faux
+    -- crédit: 759,99 €
+  }
+  définition acomptes égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2014-12-31|
+    -- demande: AcomptesImmobilisations
+    -- membre_de_groupe: faux
+    -- crédit: 760 €
+  }
+  assertion annuelle.montant_minimal = 150 € et annuelle.recevable
+  assertion simplifié.montant_minimal = 150 € et non simplifié.recevable
+  assertion normal.montant_minimal = 760 € et non normal.recevable
+  assertion acomptes.montant_minimal = 760 € et acomptes.recevable
+
+#[test]
+déclaration champ d'application TestGroupe:
+  résultat normal contenu MontantMinimal
+  résultat acomptes contenu MontantMinimal
+  résultat nul contenu MontantMinimal
+
+champ d'application TestGroupe:
+  définition normal égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: RégimeNormal
+    -- membre_de_groupe: vrai
+    -- crédit: 0,01 €
+  }
+  définition acomptes égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: AcomptesImmobilisations
+    -- membre_de_groupe: vrai
+    -- crédit: 500 €
+  }
+  définition nul égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: Annuelle
+    -- membre_de_groupe: vrai
+    -- crédit: 0 €
+  }
+  assertion normal.montant_minimal = 0 € et normal.recevable
+  assertion acomptes.montant_minimal = 760 € et non acomptes.recevable
+  assertion non nul.recevable
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu MontantMinimal
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de MontantMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- demande: RégimeNormal
+    -- membre_de_groupe: faux
+    -- crédit: 85 899 345,92 €
+  }
+  assertion r.recevable
+```

@@ -1,0 +1,143 @@
+> Module Securite_sociale_d136_5
+
+## Code de la sécurité sociale, article D136-5
+
+_Partie réglementaire - Décrets simples ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 3 : Modalités de calcul de l'assiette de la contribution sociale généralisée due sur les revenus d'activité des travailleurs indépendants_
+
+**What this article computes.** Le champ BornesAbattement donne le plancher
+(1,76 % du plafond annuel de la sécurité sociale, I) et le plafond (130 % de
+ce plafond, II) de l'abattement de 26 % de l'article L. 136-3, III, sur
+l'assiette des travailleurs indépendants. Le décret n° 2024-688 du 5 juillet
+2024 (article 6) n'applique l'article qu'aux cotisations et contributions
+dues au titre des périodes courant à compter du 1er janvier 2025 : avant, le
+champ dit « applicable : faux ».
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la contribution est due ; le plafond de la sécurité sociale de cette
+période est une entrée (module Openfisca_ps_pss) ; les deux montants sont
+arrondis au centime le plus proche, le texte ne fixant pas d'arrondi.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed1365_2024_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BornesAbattement:
+  entrée date_appréciation contenu date
+  # Valeur annuelle du plafond de la sécurité sociale (article L. 241-3).
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat plancher contenu argent
+  résultat plafond_abattement contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed1365_2024_07_07
+```
+
+### Version à compter du 2024-07-07 | LEGIARTI000049899286
+
+I. - Le montant plancher prévu au III de l'article L. 136-3 est fixé à 1,76 %
+de la valeur annuelle du plafond de la sécurité sociale mentionné au premier
+alinéa de l'article L. 241-3.
+
+II. - Le montant plafond mentionné au III de l'article L. 136-3 est fixé à 130
+% de la valeur annuelle du plafond de la sécurité sociale mentionné au premier
+alinéa de l'article L. 241-3.
+
+```catala
+champ d'application BornesAbattement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Décret n° 2024-688, article 6 : périodes courant à compter du 1er janvier
+  # 2025.
+  définition applicable égal à
+    texte sous forme Securitesocialed1365_2024_07_07
+    et date_appréciation >= |2025-01-01|
+  # I : 1,76 % du plafond.
+  définition plancher égal à si applicable alors plafond * 0,0176 sinon 0 €
+  # II : 130 % du plafond.
+  définition plafond_abattement égal à
+    si applicable alors plafond * 1,3 sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-07-06| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu BornesAbattement
+
+champ d'application Test2026:
+  définition r égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2026-06-30|
+    -- plafond: 48 060 €
+  }
+  assertion r.applicable
+  assertion r.plancher = 845,86 €
+  assertion r.plafond_abattement = 62 478 €
+
+#[test]
+déclaration champ d'application Test2025:
+  résultat r contenu BornesAbattement
+
+champ d'application Test2025:
+  définition r égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2025-01-01|
+    -- plafond: 47 100 €
+  }
+  assertion r.plancher = 828,96 €
+  assertion r.plafond_abattement = 61 230 €
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu BornesAbattement
+
+champ d'application Test2024:
+  # En vigueur depuis le 7 juillet 2024, applicable aux périodes de 2025.
+  définition r égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2024-12-31|
+    -- plafond: 46 368 €
+  }
+  assertion non r.applicable
+  assertion r.plancher = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu BornesAbattement
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de BornesAbattement avec {
+    -- date_appréciation: |2026-06-30|
+    -- plafond: 30 000 000 €
+  }
+  assertion r.plancher = 528 000 €
+  assertion r.plafond_abattement = 39 000 000 €
+```

@@ -1,0 +1,629 @@
+> Module Cgi_259_d
+
+## Code général des impôts, article 259 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
+
+**What this article computes.** Deux champs pour les services de télécommunication, de
+radiodiffusion et de télévision et les services fournis par voie électronique
+(10°, 11° et 12° de l'article 259 B) rendus à des personnes non assujetties.
+Le champ Seuil donne le seuil de 10 000 € hors taxe et dit s'il est dépassé
+pendant l'année civile en cours ou l'a été pendant la précédente ; depuis le
+1er juillet 2021 la valeur comparée comprend aussi les ventes à distance
+intracommunautaires de biens, et l'article 258 A renvoie à ce seuil (module
+Cgi_258_a). Le champ LieuServiceNumérique dit si le service est situé en
+France.
+
+Lecture retenue : la rédaction de 2018 dit « établi dans un autre État
+membre » et « établi en France » ; elle est lue comme celles de 2021 (« un
+seul », « uniquement »), conformément à l'article 58 de la directive
+2006/112/CE. Le seuil cesse de jouer à compter du jour du dépassement : la
+valeur de l'année en cours passée en entrée comprend l'opération examinée. Le
+III (activités diffusées virtuellement, 2025) n'est pas calculé. À compter du
+1er janvier 2027, seul le 2 du II (durée de l'option) reste en vigueur ; la
+règle est aux articles L232-16 et L232-18 du code des impositions sur les
+biens et services (modules Cibs_l232_16 et Cibs_l232_18).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi259d_2010_01_01
+  -- Cgi259d_2015_01_01
+  -- Cgi259d_2018_12_31
+  -- Cgi259d_2021_07_01
+  -- Cgi259d_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Prestataire:
+  -- UniquementEnFrance
+  -- DansUnSeulAutreÉtatMembre
+  -- DansPlusieursÉtatsMembres
+  -- PrestataireHorsUnion
+
+déclaration énumération Preneur:
+  -- EnFrance
+  -- DansUnAutreÉtatMembre
+  -- PreneurHorsUnion
+
+déclaration champ d'application Seuil:
+  entrée date_appréciation contenu date
+  # Valeur totale hors taxe des prestations des 10°, 11° et 12° de l'article
+  # 259 B (et, depuis le 1er juillet 2021, des ventes à distance
+  # intracommunautaires de biens) à des personnes non assujetties d'autres
+  # États membres que celui du prestataire.
+  entrée valeur_année_précédente contenu argent
+  entrée valeur_année_en_cours contenu argent
+  interne texte contenu Texte
+  résultat prévu contenu booléen
+  résultat seuil contenu argent
+  résultat dépassé contenu booléen
+
+déclaration champ d'application LieuServiceNumérique:
+  entrée date_appréciation contenu date
+  entrée prestataire contenu Prestataire
+  # Lieu d'établissement, de domicile ou de résidence habituelle du preneur
+  # non assujetti.
+  entrée preneur contenu Preneur
+  entrée valeur_année_précédente contenu argent
+  entrée valeur_année_en_cours contenu argent
+  # Option du 3 du I (exercée dans l'État du prestataire) ou du 2 du II.
+  entrée option contenu booléen
+  interne texte contenu Texte
+  interne seuil_applicable contenu Seuil
+  résultat situé_en_france contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# Les rédactions LEGIARTI000041471091 (2021-01-01, jamais entrée en vigueur)
+# n'ont pas d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi259d_2010_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi259d_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi259d_2018_12_31
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi259d_2021_07_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi259d_2025_01_01
+
+  # Ordonnance n° 2025-1247 du 17 décembre 2025 : abrogé au 1er janvier 2027,
+  # sauf le 2 du II (durée de l'option), qui ne porte aucune règle calculée ici.
+  exception version_5
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-01-01 au 2015-01-01 | LEGIARTI000021642637
+
+Le lieu des services mentionnés au 12° de l'article 259 B est réputé se situer
+en France, lorsqu'ils sont effectués en faveur de personnes non assujetties
+qui sont établies, ont leur domicile ou leur résidence habituelle en France
+par un assujetti qui a établi le siège de son activité économique ou dispose
+d'un établissement stable à partir duquel le service est fourni hors de la
+Communauté européenne, ou qui, à défaut d'un tel siège ou d'un tel
+établissement stable, a son domicile ou sa résidence habituelle hors de la
+Communauté européenne.
+
+### Version du 2015-01-01 au 2018-12-31 | LEGIARTI000021644811
+
+Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est réputé situé en France, lorsqu'elles sont effectuées en
+faveur de personnes non assujetties qui sont établies, ont leur domicile ou
+leur résidence habituelle en France.
+
+### Version du 2018-12-31 au 2021-07-01 | LEGIARTI000037989002
+
+I.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est réputé situé en France lorsqu'elles sont fournies à des
+personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle en France.
+
+2. Par dérogation au 1 du présent article, le lieu de ces prestations n'est
+pas réputé situé en France lorsqu'elles sont fournies par un prestataire qui
+est établi dans un autre Etat membre de l'Union européenne ou, en l'absence
+d'établissement, qui a dans cet autre Etat membre son domicile ou sa résidence
+habituelle, à des personnes non assujetties qui sont établies ou ont leur
+domicile ou leur résidence habituelle en France, et que la valeur totale de
+ces prestations n'a pas excédé, pendant l'année civile en cours au moment de
+la prestation et pendant l'année civile précédente, le seuil de 10 000 € hors
+taxe sur la valeur ajoutée. Ce seuil s'apprécie en tenant compte de l'ensemble
+des prestations concernées fournies à des personnes non assujetties établies
+ou ayant leur domicile ou leur résidence habituelle dans des Etats membres
+autres que celui dans lequel le prestataire est établi ou a son domicile ou sa
+résidence habituelle.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 2 est dépassé, les dispositions du 1 s'appliquent aux prestations
+fournies à compter du jour de ce dépassement.
+
+3. Le 2 ne s'applique pas lorsque le prestataire a opté, dans l'Etat membre
+dans lequel il est établi ou dans lequel il a son domicile ou sa résidence
+habituelle, pour que le lieu de ces prestations se situe en France
+conformément au 1.
+
+II.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est également réputé situé en France lorsqu'elles sont
+fournies par un prestataire qui est établi en France ou, en l'absence
+d'établissement, qui a en France son domicile ou sa résidence habituelle, à
+des personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle dans d'autres Etats membres de l'Union européenne et que
+la valeur totale de ces prestations n'a pas excédé, pendant l'année civile en
+cours au moment de la prestation et pendant l'année civile précédente, le
+seuil de 10 000 € hors taxe sur la valeur ajoutée.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 1 est dépassé, les dispositions du présent 1 cessent de s'appliquer
+aux prestations fournies à compter du jour de ce dépassement.
+
+2. Toutefois, ce prestataire peut opter pour que le lieu de ces prestations
+fournies à des personnes non assujetties se situe dans l'Etat membre où ces
+personnes sont établies, ont leur domicile ou leur résidence habituelle. Cette
+option couvre une période de deux années civiles.
+
+### Version du 2021-01-01 au 2020-12-31 | LEGIARTI000041471091
+
+I.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est réputé situé en France lorsqu'elles sont fournies à des
+personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle en France.
+
+2. Par dérogation au 1 du présent article, le lieu de ces prestations n'est
+pas réputé situé en France lorsqu'elles sont fournies par un prestataire qui
+est établi dans un autre Etat membre de l'Union européenne ou, en l'absence
+d'établissement, qui a dans cet autre Etat membre son domicile ou sa résidence
+habituelle, à des personnes non assujetties qui sont établies ou ont leur
+domicile ou leur résidence habituelle en France, et que la valeur totale de
+ces prestations ainsi que des ventes à distance intracommunautaires de biens
+effectuées par cet assujetti n'a pas excédé, pendant l'année civile en cours
+au moment de la prestation ou de la vente à distance intracommunautaire de
+biens et pendant l'année civile précédente, le seuil de 10 000 € hors taxe sur
+la valeur ajoutée. Ce seuil s'apprécie en tenant compte de l'ensemble des
+opérations concernées fournies à des personnes non assujetties établies ou
+ayant leur domicile ou leur résidence habituelle dans des Etats membres autres
+que celui dans lequel l'assujetti est établi ou a son domicile ou sa résidence
+habituelle.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 2 est dépassé, les dispositions du 1 s'appliquent aux prestations
+fournies à compter du jour de ce dépassement.
+
+3. Le 2 ne s'applique pas lorsque l'assujetti a opté, dans l'Etat membre dans
+lequel il est établi ou dans lequel il a son domicile ou sa résidence
+habituelle, pour que le lieu de ces prestations se situe en France
+conformément au 1 et pour que le lieu de ses ventes à distance
+intracommunautaires de biens soit situé dans l'Etat membre à destination
+duquel les biens vendus sont expédiés.
+
+II.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est également réputé situé en France lorsqu'elles sont
+fournies par un prestataire qui est établi en France ou, en l'absence
+d'établissement, qui a en France son domicile ou sa résidence habituelle, à
+des personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle dans d'autres Etats membres de l'Union européenne et que
+la valeur totale de ces prestations ainsi que des ventes à distance
+intracommunautaires de biens effectuées par cet assujetti n'a pas excédé,
+pendant l'année civile en cours au moment de la prestation ou de la vente à
+distance intracommunautaire de biens et pendant l'année civile précédente, le
+seuil de 10 000 € hors taxe sur la valeur ajoutée.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 1 est dépassé, les dispositions du présent 1 cessent de s'appliquer
+aux prestations fournies à compter du jour de ce dépassement.
+
+2. Toutefois, cet assujetti peut opter pour que le lieu de ces prestations
+fournies à des personnes non assujetties se situe dans l'Etat membre où ces
+personnes sont établies, ont leur domicile ou leur résidence habituelle et que
+le lieu des ventes à distance intracommunautaires de biens soit situé dans
+l'Etat membre à destination duquel les biens sont expédiés ou transportés.
+Cette option couvre une période de deux années civiles et est renouvelable par
+tacite reconduction, sauf dénonciation à l'expiration de chaque période.
+
+### Version du 2021-07-01 au 2025-01-01 | LEGIARTI000042886735
+
+I.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est réputé situé en France lorsqu'elles sont fournies à des
+personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle en France.
+
+2. Par dérogation au 1 du présent article, le lieu de ces prestations n'est
+pas réputé situé en France lorsqu'elles sont fournies par un prestataire qui
+est établi dans un seul autre Etat membre de l'Union européenne ou, en
+l'absence d'établissement, qui a dans ce seul Etat membre son domicile ou sa
+résidence habituelle, à des personnes non assujetties qui sont établies ou ont
+leur domicile ou leur résidence habituelle en France, et que la valeur totale
+de ces prestations ainsi que des ventes à distance intracommunautaires de
+biens effectuées par cet assujetti n'a pas excédé, pendant l'année civile en
+cours au moment de la prestation ou de la vente à distance intracommunautaire
+de biens et pendant l'année civile précédente, le seuil de 10 000 € hors taxe
+sur la valeur ajoutée. Ce seuil s'apprécie en tenant compte de l'ensemble des
+opérations concernées fournies à des personnes non assujetties établies ou
+ayant leur domicile ou leur résidence habituelle dans des Etats membres autres
+que celui dans lequel l'assujetti est établi ou a son domicile ou sa résidence
+habituelle.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 2 est dépassé, les dispositions du 1 s'appliquent aux prestations
+fournies à compter du jour de ce dépassement.
+
+3. Le 2 ne s'applique pas lorsque l'assujetti a opté, dans l'Etat membre dans
+lequel il est établi ou dans lequel il a son domicile ou sa résidence
+habituelle, pour que le lieu de ces prestations se situe en France
+conformément au 1 et pour que le lieu de ses ventes à distance
+intracommunautaires de biens soit situé dans l'Etat membre à destination
+duquel les biens vendus sont expédiés.
+
+II.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est également réputé situé en France lorsqu'elles sont
+fournies par un prestataire qui est établi uniquement en France ou, en
+l'absence d'établissement, qui a uniquement en France son domicile ou sa
+résidence habituelle, à des personnes non assujetties qui sont établies, ont
+leur domicile ou leur résidence habituelle dans d'autres Etats membres de
+l'Union européenne et que la valeur totale de ces prestations ainsi que des
+ventes à distance intracommunautaires de biens effectuées par cet assujetti
+n'a pas excédé, pendant l'année civile en cours au moment de la prestation ou
+de la vente à distance intracommunautaire de biens et pendant l'année civile
+précédente, le seuil de 10 000 € hors taxe sur la valeur ajoutée.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 1 est dépassé, les dispositions du présent 1 cessent de s'appliquer
+aux prestations fournies à compter du jour de ce dépassement.
+
+2. Toutefois, cet assujetti peut opter pour que le lieu de ces prestations
+fournies à des personnes non assujetties se situe dans l'Etat membre où ces
+personnes sont établies, ont leur domicile ou leur résidence habituelle et que
+le lieu des ventes à distance intracommunautaires de biens soit situé dans
+l'Etat membre à destination duquel les biens sont expédiés ou transportés.
+Cette option couvre une période de deux années civiles et est renouvelable par
+tacite reconduction, sauf dénonciation à l'expiration de chaque période.
+
+### Version du 2025-01-01 au 2222-02-22 | LEGIARTI000048835152
+
+I.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est réputé situé en France lorsqu'elles sont fournies à des
+personnes non assujetties qui sont établies, ont leur domicile ou leur
+résidence habituelle en France.
+
+2. Par dérogation au 1 du présent article, le lieu de ces prestations n'est
+pas réputé situé en France lorsqu'elles sont fournies par un prestataire qui
+est établi dans un seul autre Etat membre de l'Union européenne ou, en
+l'absence d'établissement, qui a dans ce seul Etat membre son domicile ou sa
+résidence habituelle, à des personnes non assujetties qui sont établies ou ont
+leur domicile ou leur résidence habituelle en France, et que la valeur totale
+de ces prestations ainsi que des ventes à distance intracommunautaires de
+biens effectuées par cet assujetti n'a pas excédé, pendant l'année civile en
+cours au moment de la prestation ou de la vente à distance intracommunautaire
+de biens et pendant l'année civile précédente, le seuil de 10 000 € hors taxe
+sur la valeur ajoutée. Ce seuil s'apprécie en tenant compte de l'ensemble des
+opérations concernées fournies à des personnes non assujetties établies ou
+ayant leur domicile ou leur résidence habituelle dans des Etats membres autres
+que celui dans lequel l'assujetti est établi ou a son domicile ou sa résidence
+habituelle.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 2 est dépassé, les dispositions du 1 s'appliquent aux prestations
+fournies à compter du jour de ce dépassement.
+
+3. Le 2 ne s'applique pas lorsque l'assujetti a opté, dans l'Etat membre dans
+lequel il est établi ou dans lequel il a son domicile ou sa résidence
+habituelle, pour que le lieu de ces prestations se situe en France
+conformément au 1 et pour que le lieu de ses ventes à distance
+intracommunautaires de biens soit situé dans l'Etat membre à destination
+duquel les biens vendus sont expédiés.
+
+II.-1. Le lieu des prestations de services mentionnées aux 10°, 11° et 12° de
+l'article 259 B est également réputé situé en France lorsqu'elles sont
+fournies par un prestataire qui est établi uniquement en France ou, en
+l'absence d'établissement, qui a uniquement en France son domicile ou sa
+résidence habituelle, à des personnes non assujetties qui sont établies, ont
+leur domicile ou leur résidence habituelle dans d'autres Etats membres de
+l'Union européenne et que la valeur totale de ces prestations ainsi que des
+ventes à distance intracommunautaires de biens effectuées par cet assujetti
+n'a pas excédé, pendant l'année civile en cours au moment de la prestation ou
+de la vente à distance intracommunautaire de biens et pendant l'année civile
+précédente, le seuil de 10 000 € hors taxe sur la valeur ajoutée.
+
+Lorsque, au cours d'une année civile, le seuil mentionné au premier alinéa du
+présent 1 est dépassé, les dispositions du présent 1 cessent de s'appliquer
+aux prestations fournies à compter du jour de ce dépassement.
+
+2. Toutefois, cet assujetti peut opter pour que le lieu de ces prestations
+fournies à des personnes non assujetties se situe dans l'Etat membre où ces
+personnes sont établies, ont leur domicile ou leur résidence habituelle et que
+le lieu des ventes à distance intracommunautaires de biens soit situé dans
+l'Etat membre à destination duquel les biens sont expédiés ou transportés.
+Cette option couvre une période de deux années civiles et est renouvelable par
+tacite reconduction, sauf dénonciation à l'expiration de chaque période.
+
+III. - Le lieu des prestations de services fournies à une personne non
+assujettie qui est établie, a son domicile ou sa résidence habituelle en
+France, ayant pour objet des activités culturelles, artistiques, sportives,
+scientifiques, éducatives, de divertissement ou similaires, telles que les
+foires et les expositions, y compris les prestations de services des
+organisateurs de telles activités, ainsi que les prestations de services
+accessoires à ces activités, est situé en France lorsque ces prestations se
+rapportent à des activités diffusées ou mises à disposition virtuellement.
+
+```catala
+champ d'application Seuil:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition prévu égal à (texte sous forme Cgi259d_2018_12_31 ou texte sous forme Cgi259d_2021_07_01 ou texte sous forme Cgi259d_2025_01_01)
+
+  définition seuil égal à 0 €
+
+  # 2 du I et 1 du II : seuil de 10 000 € hors taxe.
+  exception
+  définition seuil sous condition prévu
+  conséquence égal à 10 000 €
+
+  # « n'a pas excédé, pendant l'année civile en cours [...] et pendant l'année
+  # civile précédente » : le seuil est dépassé dès que l'une des deux années
+  # l'excède.
+  définition dépassé égal à
+    prévu
+    et (valeur_année_précédente > seuil ou valeur_année_en_cours > seuil)
+
+champ d'application LieuServiceNumérique:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition seuil_applicable égal à résultat de Seuil avec {
+    -- date_appréciation: date_appréciation
+    -- valeur_année_précédente: valeur_année_précédente
+    -- valeur_année_en_cours: valeur_année_en_cours
+  }
+
+  définition situé_en_france égal à faux
+
+  # Rédaction de 2010 : services du 12° de l'article 259 B rendus par un
+  # prestataire établi hors de la Communauté européenne à un preneur en France.
+  exception
+  définition situé_en_france sous condition
+    texte sous forme Cgi259d_2010_01_01
+  conséquence égal à
+    (preneur sous forme EnFrance) et (prestataire sous forme PrestataireHorsUnion)
+
+  # Rédaction de 2015 : toujours chez le preneur établi en France.
+  exception
+  définition situé_en_france sous condition
+    texte sous forme Cgi259d_2015_01_01
+  conséquence égal à preneur sous forme EnFrance
+
+  # Depuis la rédaction de 2018. Preneur en France : 1 du I, sauf prestataire
+  # d'un seul autre État membre sous le seuil (2 du I) qui n'a pas opté (3 du
+  # I). Preneur d'un autre État membre : 1 du II, prestataire établi
+  # uniquement en France sous le seuil, sauf option (2 du II).
+  exception
+  définition situé_en_france sous condition (texte sous forme Cgi259d_2018_12_31 ou texte sous forme Cgi259d_2021_07_01 ou texte sous forme Cgi259d_2025_01_01)
+  conséquence égal à
+    selon preneur sous forme
+    -- EnFrance:
+      non ((prestataire sous forme DansUnSeulAutreÉtatMembre)
+           et non seuil_applicable.dépassé et non option)
+    -- DansUnAutreÉtatMembre:
+      (prestataire sous forme UniquementEnFrance)
+      et non seuil_applicable.dépassé et non option
+    -- PreneurHorsUnion: faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSeuilAvant2019:
+  résultat r contenu Seuil
+
+champ d'application TestSeuilAvant2019:
+  # Rédaction de 2015 : pas de seuil.
+  définition r égal à résultat de Seuil avec {
+    -- date_appréciation: |2018-12-30|
+    -- valeur_année_précédente: 50 000 €
+    -- valeur_année_en_cours: 50 000 €
+  }
+  assertion non r.prévu
+  assertion non r.dépassé
+
+#[test]
+déclaration champ d'application TestSeuilAtteint:
+  résultat r contenu Seuil
+
+champ d'application TestSeuilAtteint:
+  # 10 000 € tout rond : le seuil n'est pas excédé.
+  définition r égal à résultat de Seuil avec {
+    -- date_appréciation: |2018-12-31|
+    -- valeur_année_précédente: 10 000 €
+    -- valeur_année_en_cours: 10 000 €
+  }
+  assertion r.prévu
+  assertion r.seuil = 10 000 €
+  assertion non r.dépassé
+
+#[test]
+déclaration champ d'application TestSeuilDépasséAnnéeEnCours:
+  résultat r contenu Seuil
+
+champ d'application TestSeuilDépasséAnnéeEnCours:
+  # Un centime de plus pendant l'année en cours.
+  définition r égal à résultat de Seuil avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 10 000,01 €
+  }
+  assertion r.dépassé
+
+#[test]
+déclaration champ d'application TestSeuilDépasséAnnéePrécédente:
+  résultat r contenu Seuil
+
+champ d'application TestSeuilDépasséAnnéePrécédente:
+  # Dépassé l'année précédente, au-delà de 2^31 centimes.
+  définition r égal à résultat de Seuil avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_année_précédente: 85 899 345,92 €
+    -- valeur_année_en_cours: 0 €
+  }
+  assertion r.dépassé
+
+#[test]
+déclaration champ d'application TestSeuilAbrogé:
+  résultat r contenu Seuil
+
+champ d'application TestSeuilAbrogé:
+  # Abrogé au 1er janvier 2027.
+  définition r égal à résultat de Seuil avec {
+    -- date_appréciation: |2027-01-01|
+    -- valeur_année_précédente: 50 000 €
+    -- valeur_année_en_cours: 0 €
+  }
+  assertion non r.prévu
+  assertion non r.dépassé
+
+#[test]
+déclaration champ d'application TestLieu2014:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieu2014:
+  # 2014 : prestataire américain, preneur en France.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2014-06-30|
+    -- prestataire: PrestataireHorsUnion
+    -- preneur: EnFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- option: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieu2016:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieu2016:
+  # 2016 : prestataire allemand, preneur en France.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2016-06-30|
+    -- prestataire: DansUnSeulAutreÉtatMembre
+    -- preneur: EnFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- option: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieuFrançaisSousLeSeuil:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieuFrançaisSousLeSeuil:
+  # 1 du II : prestataire français sous le seuil, client belge.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2026-06-30|
+    -- prestataire: UniquementEnFrance
+    -- preneur: DansUnAutreÉtatMembre
+    -- valeur_année_précédente: 4 000 €
+    -- valeur_année_en_cours: 9 999,99 €
+    -- option: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieuFrançaisAuDessusDuSeuil:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieuFrançaisAuDessusDuSeuil:
+  # 1 du II : seuil dépassé, le service n'est plus situé en France.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2026-06-30|
+    -- prestataire: UniquementEnFrance
+    -- preneur: DansUnAutreÉtatMembre
+    -- valeur_année_précédente: 4 000 €
+    -- valeur_année_en_cours: 10 000,01 €
+    -- option: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieuFrançaisOption:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieuFrançaisOption:
+  # 2 du II : option pour l'État membre du preneur.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2026-06-30|
+    -- prestataire: UniquementEnFrance
+    -- preneur: DansUnAutreÉtatMembre
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- option: vrai
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieuAllemandSousLeSeuil:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieuAllemandSousLeSeuil:
+  # 2 du I : prestataire allemand sous le seuil, client en France.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2019-06-30|
+    -- prestataire: DansUnSeulAutreÉtatMembre
+    -- preneur: EnFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 500 €
+    -- option: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestLieuAméricain:
+  résultat r contenu LieuServiceNumérique
+
+champ d'application TestLieuAméricain:
+  # 1 du I : prestataire hors de l'Union, client en France.
+  définition r égal à résultat de LieuServiceNumérique avec {
+    -- date_appréciation: |2026-06-30|
+    -- prestataire: PrestataireHorsUnion
+    -- preneur: EnFrance
+    -- valeur_année_précédente: 0 €
+    -- valeur_année_en_cours: 0 €
+    -- option: faux
+  }
+  assertion r.situé_en_france
+```

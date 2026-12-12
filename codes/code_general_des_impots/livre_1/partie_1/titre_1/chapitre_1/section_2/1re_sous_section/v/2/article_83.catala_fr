@@ -1,0 +1,3241 @@
+> Module Cgi_83
+
+## Code général des impôts, article 83
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; V : Traitements, salaires, pensions et rentes viagères ; 2 : Détermination du revenu imposable_
+
+**What this article computes.** Le champ DéductionForfaitaire calcule la
+déduction forfaitaire de 10 % pour frais professionnels sur les traitements
+et salaires d'une personne (3°, deuxième et troisième alinéas), que l'article
+62 étend à la rémunération du gérant majoritaire : 10 % du revenu brut après
+défalcation des cotisations, dans la limite d'un plafond, et au moins un
+minimum sans excéder le revenu brut. Le plafond et le minimum sont ceux que
+chaque rédaction écrit (de 12 305 € et 430 € pour les rémunérations de 2017 à
+14 555 € et 509 € pour celles de 2025).
+
+Hors du champ : l'option pour les frais réels, le minimum propre aux
+demandeurs d'emploi depuis plus d'un an, et les déductions des 1° à 2° ter
+(cotisations sociales), faites par l'appelant.
+
+Lecture retenue : la date d'appréciation est le jour où l'impôt est calculé ;
+chaque rédaction donne les montants des rémunérations d'une année passée, et
+le texte prévoit leur relèvement annuel sans donner les montants suivants. La
+déduction se calcule séparément pour chaque membre du foyer. Elle est
+arrondie au centime le plus proche ; l'arrondi fiscal est laissé à
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi83_2018_12_31
+  -- Cgi83_2019_06_08
+  -- Cgi83_2019_10_01
+  -- Cgi83_2020_01_01
+  -- Cgi83_2020_07_25
+  -- Cgi83_2021_06_12
+  -- Cgi83_2022_01_01
+  -- Cgi83_2022_03_01
+  -- Cgi83_2022_05_07
+  -- Cgi83_2022_08_18
+  -- Cgi83_2023_06_03
+  -- Cgi83_2024_06_02
+  -- Cgi83_2025_06_19
+  -- Cgi83_2026_02_21
+  -- Cgi83_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéductionForfaitaire:
+  entrée date_appréciation contenu date
+  # Traitements et salaires d'une personne, après défalcation des
+  # cotisations et contributions des 1° à 2° ter.
+  entrée revenu_brut contenu argent
+  interne texte contenu Texte
+  résultat plafond contenu argent
+  résultat plancher contenu argent
+  résultat déduction contenu argent
+  résultat revenu_net contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi83_2018_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi83_2019_06_08
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Cgi83_2019_10_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi83_2020_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi83_2020_07_25
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi83_2021_06_12
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi83_2022_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2022-03-01|
+  conséquence égal à Cgi83_2022_03_01
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi83_2022_05_07
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2022-08-18|
+  conséquence égal à Cgi83_2022_08_18
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi83_2023_06_03
+
+  étiquette version_12
+  exception version_11
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi83_2024_06_02
+
+  étiquette version_13
+  exception version_12
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi83_2025_06_19
+
+  étiquette version_14
+  exception version_13
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi83_2026_02_21
+
+  étiquette version_15
+  exception version_14
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi83_2026_07_01
+```
+
+### Version du 2018-12-31 au 2019-06-08 | LEGIARTI000037985819
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Les cotisations ou les primes mentionnées à l'alinéa précédent sont
+déductibles dans la limite, y compris les versements de l'employeur, de 8 % de
+la rémunération annuelle brute retenue à concurrence de huit fois le montant
+annuel du plafond mentionné à l'article L. 241-3 du code de la sécurité
+sociale. En cas d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au deuxième alinéa est réduite, le cas échéant, des
+sommes versées par l'entreprise ou le salarié au plan d'épargne pour la
+retraite collectif défini aux articles L. 3334-1 à L. 3334-16 du code du
+travail et exonérées en application du 18° de l'article 81 ;
+
+2°-0 bis Par dérogation aux 1° quater et 2° et jusqu'à l'imposition des
+revenus de 2008, les dispositions du 2° dans leur rédaction en vigueur jusqu'à
+l'imposition des revenus de 2003 continuent de s'appliquer, si elles sont plus
+favorables, aux cotisations ou primes versées aux régimes de retraite et de
+prévoyance complémentaires auxquels le salarié était affilié à titre
+obligatoire avant le 25 septembre 2003, pour leur taux en vigueur avant la
+même date ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 305 € pour l'imposition des
+rémunérations perçues en 2017 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 430 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0 Aou 199 terdecies-0 B, ainsi que les
+souscriptions et acquisitions de titres figurant dans un plan d'épargne en
+actions défini à l'article 163 quinquies D ou dans un plan d'épargne salariale
+prévu au titre III du livre III de la troisième partie du code du travail, ne
+peuvent donner lieu à aucune déduction d'intérêts d'emprunt.
+
+### Version du 2019-06-08 au 2019-10-01 | LEGIARTI000038687715
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Les cotisations ou les primes mentionnées à l'alinéa précédent sont
+déductibles dans la limite, y compris les versements de l'employeur, de 8 % de
+la rémunération annuelle brute retenue à concurrence de huit fois le montant
+annuel du plafond mentionné à l'article L. 241-3 du code de la sécurité
+sociale. En cas d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au deuxième alinéa est réduite, le cas échéant, des
+sommes versées par l'entreprise ou le salarié au plan d'épargne pour la
+retraite collectif défini aux articles L. 3334-1 à L. 3334-16 du code du
+travail et exonérées en application du 18° de l'article 81 ;
+
+2°-0 bis Par dérogation aux 1° quater et 2° et jusqu'à l'imposition des
+revenus de 2008, les dispositions du 2° dans leur rédaction en vigueur jusqu'à
+l'imposition des revenus de 2003 continuent de s'appliquer, si elles sont plus
+favorables, aux cotisations ou primes versées aux régimes de retraite et de
+prévoyance complémentaires auxquels le salarié était affilié à titre
+obligatoire avant le 25 septembre 2003, pour leur taux en vigueur avant la
+même date ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 502 € pour l'imposition des
+rémunérations perçues en 2018 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 437 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0 Aou 199 terdecies-0 B, ainsi que les
+souscriptions et acquisitions de titres figurant dans un plan d'épargne en
+actions défini à l'article 163 quinquies D ou dans un plan d'épargne salariale
+prévu au titre III du livre III de la troisième partie du code du travail, ne
+peuvent donner lieu à aucune déduction d'intérêts d'emprunt.
+
+### Version du 2019-10-01 au 2020-01-01 | LEGIARTI000038836866
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 502 € pour l'imposition des
+rémunérations perçues en 2018 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 437 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0 Aou 199 terdecies-0 B, ainsi que les
+souscriptions et acquisitions de titres figurant dans un plan d'épargne en
+actions défini à l'article 163 quinquies D ou dans un plan d'épargne salariale
+prévu au titre III du livre III de la troisième partie du code du travail, ne
+peuvent donner lieu à aucune déduction d'intérêts d'emprunt.
+
+### Version du 2020-01-01 au 2020-07-25 | LEGIARTI000041471577
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 502 € pour l'imposition des
+rémunérations perçues en 2018 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 437 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042159036
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 627 € pour l'imposition des
+rémunérations perçues en 2019 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 441 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2021-06-12 au 2022-01-01 | LEGIARTI000043662712
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 652 € pour l'imposition des
+rémunérations perçues en 2020 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 442 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2022-01-01 au 2022-03-01 | LEGIARTI000044626684
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu au II de
+l'article 22 bis de la loi n° 83-634 du 13 juillet 1983 portant droits et
+obligations des fonctionnaires ou en application de l'arrêté mentionné au II
+de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 652 € pour l'imposition des
+rémunérations perçues en 2020 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 442 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2022-03-01 au 2022-05-07 | LEGIARTI000046559951
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux deuxième et troisième alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 652 € pour l'imposition des
+rémunérations perçues en 2020 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 442 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2022-05-07 au 2022-08-18 | LEGIARTI000045765903
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 829 € pour l'imposition des
+rémunérations perçues en 2021 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 448 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2022-08-18 au 2023-06-03 | LEGIARTI000046197322
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 12 829 € pour l'imposition des
+rémunérations perçues en 2021 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 448 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047622408
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 13 522 € pour l'imposition des
+rémunérations perçues en 2022 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 472 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641925
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 14 171 € pour l'imposition des
+rémunérations perçues en 2023 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 495 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2025-06-19 au 2026-02-21 | LEGIARTI000051765287
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, ainsi que les cotisations
+versées, à compter du 1er janvier 1993, à titre obligatoire au régime de
+prévoyance des joueurs professionnels de football institué par la charte du
+football professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 14 426 € pour l'imposition des
+rémunérations perçues en 2024 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 504 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version du 2026-02-21 au 2026-07-01 | LEGIARTI000053545390
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, les cotisations versées,
+à compter du 1er janvier 1993, à titre obligatoire au régime de prévoyance des
+joueurs professionnels de football institué par la charte du football
+professionnel ainsi que les cotisations versées, à compter du 1er janvier
+2026, par les joueurs professionnels de rugby au titre du pécule de
+reconversion institué par la convention collective du rugby professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 14 426 € pour l'imposition des
+rémunérations perçues en 2024 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 504 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373766
+
+Le montant net du revenu imposable est déterminé en déduisant du montant brut
+des sommes payées et des avantages en argent ou en nature accordés :
+
+1° Les cotisations de sécurité sociale, y compris :
+
+a) Les cotisations d'assurance vieillesse versées en exercice des facultés de
+rachat prévues aux articles L. 351-14-1 du code de la sécurité sociale, L. 9
+bis du code des pensions civiles et militaires de retraite, ainsi que celles
+prévues par des dispositions réglementaires ayant le même objet prises sur le
+fondement de l'article L. 711-1 du code de la sécurité sociale ;
+
+b) Les cotisations versées aux régimes de retraite complémentaire mentionnés
+au chapitre Ier du titre II du livre IX du code de la sécurité sociale ;
+
+c) Les cotisations au régime public de retraite additionnel obligatoire
+institué par l'article 76 de la loi n° 2003-775 du 21 août 2003 portant
+réforme des retraites ;
+
+1° 0 bis Les cotisations versées conformément aux dispositions du règlement
+CEE n° 1408/71 du Conseil du 14 juin 1971 relatif à l'application des régimes
+de sécurité sociale aux travailleurs salariés et aux membres de leur famille
+qui se déplacent à l'intérieur de la Communauté ou conformément aux
+stipulations d'une convention ou d'un accord international relatif à
+l'application des régimes de sécurité sociale ;
+
+1° bis (Abrogé)
+
+1° ter (Abrogé à compter de l'entrée en vigueur de la loi n° 2002-73 du 17
+janvier 2002).
+
+1° quater Les cotisations ou primes versées aux régimes de prévoyance
+complémentaire obligatoires et collectifs, au sens du sixième alinéa de
+l'article L. 242-1 du code de la sécurité sociale, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du code de la sécurité sociale. Il en va de même des cotisations ou
+primes versées par les employeurs publics et leurs agents aux contrats
+collectifs de protection sociale complémentaire pour lesquels la souscription
+des agents est rendue obligatoire en application d'un accord prévu à l'article
+L. 827-2 du code général de la fonction publique ou en application de l'arrêté
+mentionné au II de l'article L. 4123-3 du code de la défense.
+
+Les cotisations ou les primes mentionnées au premier alinéa s'entendent,
+s'agissant des cotisations à la charge de l'employeur, de celles correspondant
+à des garanties autres que celles portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident.
+
+Les cotisations à la charge de l'employeur correspondant à des garanties
+portant sur le remboursement ou l'indemnisation de frais occasionnés par une
+maladie, une maternité ou un accident sont ajoutées à la rémunération prise en
+compte pour la détermination des bases d'imposition.
+
+Les cotisations ou les primes déductibles en application des premier et
+deuxième alinéas le sont dans la limite d'un montant égal à la somme de 5 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 2 % de la rémunération annuelle brute, sans que le
+total ainsi obtenu puisse excéder 2 % de huit fois le montant annuel du
+plafond précité. En cas d'excédent, celui-ci est ajouté à la rémunération.
+
+2° Les cotisations ou primes versées aux régimes de retraite supplémentaire, y
+compris ceux gérés par une institution mentionnée à l'article L. 370-1 du code
+des assurances pour les contrats mentionnés à l'article L. 143-1 dudit code
+lorsqu'ils ont pour objet l'acquisition et la jouissance de droits viagers,
+auxquels le salarié est affilié à titre obligatoire, les cotisations versées,
+à compter du 1er janvier 1993, à titre obligatoire au régime de prévoyance des
+joueurs professionnels de football institué par la charte du football
+professionnel ainsi que les cotisations versées, à compter du 1er janvier
+2026, par les joueurs professionnels de rugby au titre du pécule de
+reconversion institué par la convention collective du rugby professionnel.
+
+Il en va de même des versements mentionnés au 3° de l'article L. 224-2 du code
+monétaire et financier dans un plan d'épargne retraite mentionné à l'article
+L. 224-13 ou à l'article L. 224-23 du même code.
+
+Les versements mentionnés aux alinéas précédents sont déductibles dans la
+limite, y compris les versements de l'employeur, de 8 % de la rémunération
+annuelle brute retenue à concurrence de huit fois le montant annuel du plafond
+mentionné à l'article L. 241-3 du code de la sécurité sociale. En cas
+d'excédent, celui-ci est ajouté à la rémunération ;
+
+La limite mentionnée au troisième alinéa est réduite, le cas échéant, des
+sommes versées aux plans d'épargne retraite qui sont exonérées en application
+du 18° de l'article 81 ;
+
+2°-0 bis (Abrogé) ;
+
+2°-0 ter Dans les limites prévues au quatrième alinéa du 1° quater, les
+cotisations versées aux régimes de prévoyance complémentaire et, dans les
+limites prévues aux troisième et dernier alinéas du 2°, les cotisations
+versées aux régimes de retraite complémentaire répondant aux conditions fixées
+à l'article 3 de la directive 98/49/ CE du Conseil du 29 juin 1998 relative à
+la sauvegarde des droits à pension complémentaire des travailleurs salariés et
+non salariés qui se déplacent à l'intérieur de la Communauté ou à celles
+prévues par les conventions ou accords internationaux de sécurité sociale,
+auxquels les personnes désignées au 1 du I de l'article 155 B étaient
+affiliées ès qualités dans un autre Etat avant leur prise de fonctions en
+France. Les cotisations sont déductibles jusqu'au 31 décembre de la huitième
+année suivant celle de leur prise de fonctions ;
+
+2°-0 quater La contribution prévue à l'article L. 137-11-1 du code de la
+sécurité sociale dans la limite de la fraction acquittée au titre des premiers
+1 000 € de rente mensuelle ;
+
+2° bis Les contributions versées par les salariés en application des
+dispositions de l'article L. 5422-9 du code du travail et destinées à financer
+le régime d'assurance des travailleurs privés d'emploi ;
+
+2° ter (Abrogé).
+
+2° quater (Abrogé).
+
+2° quinquies (Abrogé).
+
+3° Les frais inhérents à la fonction ou à l'emploi lorsqu'ils ne sont pas
+couverts par des allocations spéciales.
+
+La déduction à effectuer du chef des frais professionnels est calculée
+forfaitairement en fonction du revenu brut, après défalcation des cotisations,
+contributions et intérêts mentionnés aux 1° à 2° ter ; elle est fixée à 10 %
+du montant de ce revenu. Elle est limitée à 14 555 € pour l'imposition des
+rémunérations perçues en 2025 ; chaque année, le plafond retenu pour
+l'imposition des revenus de l'année précédente est relevé dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Le montant de la déduction forfaitaire pour frais professionnels ne peut être
+inférieur à 509 €, sans pouvoir excéder le montant brut des traitements et
+salaires. Cette disposition s'applique séparément aux rémunérations perçues
+par chaque membre du foyer fiscal désigné aux 1 et 3 de l'article 6.
+
+La somme figurant au troisième alinéa est révisée chaque année dans la même
+proportion que la limite supérieure de la première tranche du barème de
+l'impôt sur le revenu.
+
+Les bénéficiaires de traitements et salaires sont également admis à justifier
+du montant de leurs frais réels, soit dans la déclaration visée à l'article
+170, soit sous forme de réclamation adressée au service des impôts dans le
+délai prévu aux articles R* 196-1 et R* 196-3 du livre des procédures
+fiscales. Le montant des frais réels à prendre en compte au titre de
+l'acquisition des immeubles, des véhicules et autres biens dont la durée
+d'utilisation est supérieure à un an s'entend de la dépréciation que ces biens
+ont subie au cours de l'année d'imposition.
+
+Sont assimilées à des frais professionnels réels les dépenses exposées en vue
+de l'obtention d'un diplôme ou d'une qualification professionnelle dans la
+perspective d'une insertion ou d'une conversion professionnelle par les
+personnes tirant un revenu de la pratique d'un sport.
+
+Les frais de déplacement de moins de quarante kilomètres entre le domicile et
+le lieu de travail sont admis, sur justificatifs, au titre des frais
+professionnels réels. Lorsque la distance est supérieure, la déduction admise
+porte sur les quarante premiers kilomètres, sauf circonstances particulières
+notamment liées à l'emploi justifiant une prise en compte complète. Les frais
+de déplacement mentionnés au présent alinéa engagés par un passager au titre
+du partage des frais dans le cadre d'un covoiturage défini à l'article L.
+3132-1 du code des transports sont admis, sur justificatifs, au titre des
+frais professionnels réels.
+
+Lorsque les bénéficiaires de traitements et salaires optent pour le régime des
+frais réels, l'évaluation des frais de déplacement, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, peut s'effectuer sur le fondement d'un barème
+forfaitaire fixé par arrêté du ministre chargé du budget en fonction de la
+puissance administrative du véhicule, retenue dans la limite maximale de sept
+chevaux, du type de motorisation du véhicule, et de la distance annuelle
+parcourue.
+
+Lorsque les bénéficiaires mentionnés au huitième alinéa ne font pas
+application dudit barème, les frais réels déductibles, autres que les frais de
+péage, de garage ou de parking et d'intérêts annuels afférents à l'achat à
+crédit du véhicule utilisé, ne peuvent excéder le montant qui serait admis en
+déduction en application du barème précité, à distance parcourue identique,
+pour un véhicule de la puissance administrative maximale retenue par le
+barème.
+
+Les frais, droits et intérêts d'emprunt versés pour acquérir ou souscrire des
+parts ou des actions d'une société ayant une activité industrielle,
+commerciale, artisanale, agricole ou libérale dans laquelle le salarié ou le
+dirigeant exerce son activité professionnelle principale sont admis, sur
+justificatifs, au titre des frais professionnels réels dès lors que ces
+dépenses sont utiles à l'acquisition ou à la conservation de ses revenus. Les
+intérêts admis en déduction sont ceux qui correspondent à la part de l'emprunt
+dont le montant est proportionné à la rémunération annuelle perçue ou
+escomptée au moment où l'emprunt est contracté. La rémunération prise en
+compte s'entend des revenus mentionnés à l'article 79 et imposés sur le
+fondement de cet article. La fraction des versements effectués au titre des
+souscriptions ou acquisitions de titres donnant lieu aux réductions d'impôt
+prévues aux articles 199 terdecies-0 A, 199 terdecies-0 AB ou 199 terdecies-0
+B, ainsi que les souscriptions et acquisitions de titres figurant dans un plan
+d'épargne en actions défini à l'article 163 quinquies D ou dans un plan
+d'épargne salariale prévu au titre III du livre III de la troisième partie du
+code du travail, ne peuvent donner lieu à aucune déduction d'intérêts
+d'emprunt.
+
+```catala
+champ d'application DéductionForfaitaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 3°, deuxième alinéa : limite de la déduction (relevée chaque année comme
+  # la première tranche du barème).
+  définition plafond égal à 0 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2018_12_31
+  conséquence égal à 12 305 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2019_06_08
+    ou texte sous forme Cgi83_2019_10_01
+    ou texte sous forme Cgi83_2020_01_01
+  conséquence égal à 12 502 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2020_07_25
+  conséquence égal à 12 627 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2021_06_12
+    ou texte sous forme Cgi83_2022_01_01
+    ou texte sous forme Cgi83_2022_03_01
+  conséquence égal à 12 652 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2022_05_07
+    ou texte sous forme Cgi83_2022_08_18
+  conséquence égal à 12 829 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2023_06_03
+  conséquence égal à 13 522 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2024_06_02
+  conséquence égal à 14 171 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2025_06_19
+    ou texte sous forme Cgi83_2026_02_21
+  conséquence égal à 14 426 €
+  exception
+  définition plafond sous condition
+    texte sous forme Cgi83_2026_07_01
+  conséquence égal à 14 555 €
+
+  # 3°, troisième alinéa : minimum de la déduction.
+  définition plancher égal à 0 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2018_12_31
+  conséquence égal à 430 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2019_06_08
+    ou texte sous forme Cgi83_2019_10_01
+    ou texte sous forme Cgi83_2020_01_01
+  conséquence égal à 437 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2020_07_25
+  conséquence égal à 441 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2021_06_12
+    ou texte sous forme Cgi83_2022_01_01
+    ou texte sous forme Cgi83_2022_03_01
+  conséquence égal à 442 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2022_05_07
+    ou texte sous forme Cgi83_2022_08_18
+  conséquence égal à 448 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2023_06_03
+  conséquence égal à 472 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2024_06_02
+  conséquence égal à 495 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2025_06_19
+    ou texte sous forme Cgi83_2026_02_21
+  conséquence égal à 504 €
+  exception
+  définition plancher sous condition
+    texte sous forme Cgi83_2026_07_01
+  conséquence égal à 509 €
+
+  # 3°, deuxième alinéa : 10 % du revenu brut, dans la limite du plafond ;
+  # troisième alinéa : au moins le minimum, sans excéder le revenu brut.
+  définition déduction égal à
+    si texte sous forme AucunTexte ou revenu_brut <= 0 € alors 0 €
+    sinon
+      (soit dix_pour_cent égal à revenu_brut * 0,10 dans
+       si dix_pour_cent > plafond alors plafond
+       sinon si dix_pour_cent < plancher alors
+         (si plancher > revenu_brut alors revenu_brut sinon plancher)
+       sinon dix_pour_cent)
+  définition revenu_net égal à revenu_brut - déduction
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDixPourCent:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestDixPourCent:
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- revenu_brut: 40 000 €
+  }
+  assertion r.plafond = 14 555 €
+  assertion r.plancher = 509 €
+  assertion r.déduction = 4 000 €
+  assertion r.revenu_net = 36 000 €
+
+#[test]
+déclaration champ d'application TestMinimum:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestMinimum:
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- revenu_brut: 3 000 €
+  }
+  assertion r.déduction = 509 €
+  assertion r.revenu_net = 2 491 €
+
+#[test]
+déclaration champ d'application TestSousLeMinimum:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestSousLeMinimum:
+  # La déduction ne peut excéder le revenu brut.
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- revenu_brut: 300 €
+  }
+  assertion r.déduction = 300 €
+  assertion r.revenu_net = 0 €
+
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestPlafond:
+  # Au-delà de 2^31 centimes.
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- revenu_brut: 30 000 000 €
+  }
+  assertion r.déduction = 14 555 €
+  assertion r.revenu_net = 29 985 445 €
+
+#[test]
+déclaration champ d'application TestMars2026:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestMars2026:
+  # Avant le 1er juillet 2026, la rédaction donne encore les montants des
+  # rémunérations de 2024.
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-03-01|
+    -- revenu_brut: 200 000 €
+  }
+  assertion r.déduction = 14 426 €
+  assertion r.plancher = 504 €
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application Test2019:
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2019-03-01|
+    -- revenu_brut: 200 000 €
+  }
+  assertion r.déduction = 12 305 €
+  assertion r.plancher = 430 €
+
+#[test]
+déclaration champ d'application Test2023:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application Test2023:
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2023-12-31|
+    -- revenu_brut: 2 000 €
+  }
+  assertion r.déduction = 472 €
+  assertion r.plafond = 13 522 €
+```

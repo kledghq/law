@@ -1,0 +1,1642 @@
+> Module Cgi_283
+
+## Code général des impôts, article 283
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VI : Redevables de la taxe_
+
+**What this article computes.** Le champ Redevable dit qui doit acquitter la taxe sur une
+opération imposable en France : celui qui la réalise (1, premier alinéa) ou
+son destinataire (autoliquidation : 1, second alinéa, et 2 à 2 decies), et si
+le vendeur reste solidairement tenu (2 bis, 2 ter, 2 quater). L'appelant
+classe l'opération (énumération Opération) et donne quatre faits : fournisseur
+établi en France, destinataire assujetti, destinataire identifié à la TVA en
+France, destinataire établi en France. Le champ SolidaritéFaçon applique le 5 :
+le donneur d'ordre est solidaire lorsque le façonnier réalise avec lui plus de
+50 % de son chiffre d'affaires de la période déclarée.
+
+Lecture retenue : avant qu'une catégorie de certificats n'entre au second
+alinéa du 2 septies (garanties d'origine et de capacité en 2020, certificats
+de production fin 2023 ; garanties de capacité retirées le 14 mars 2026), leur
+transfert à un assujetti est traité comme une prestation du 1° de l'article
+259 (2). Le 2 nonies vaut pour les contrats de sous-traitance conclus à
+compter du 1er janvier 2014 (loi n° 2013-1278, article 25, II). Les 3, 4, 4 bis
+et 4 ter (taxe facturée à tort, solidarité en cas de fraude) ne sont pas
+calculés. À compter du 1er janvier 2027, seul le 2 septies reste en vigueur
+(ordonnance n° 2025-1247) : le résultat en_vigueur est faux pour les autres
+cas, repris aux articles L215-2 à L215-12, L217-4, L217-7 et L231-38 du code
+des impositions sur les biens et services (modules Cibs_l215_5, Cibs_l231_38
+et Cibs_l217_7).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi283_2014_01_01
+  -- Cgi283_2016_01_01
+  -- Cgi283_2020_01_01
+  -- Cgi283_2020_12_31
+  -- Cgi283_2022_05_07
+  -- Cgi283_2023_12_31
+  -- Cgi283_2026_03_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Opération:
+  # 1 : livraison de biens qui ne relève d'aucun cas ci-dessous.
+  -- LivraisonDeBiens
+  # 1 : prestation de services mentionnée à l'article 259 A.
+  -- PrestationArticle259A
+  # 2 : prestation mentionnée au 1° de l'article 259 (preneur assujetti).
+  -- PrestationArticle259_1
+  # Toute autre prestation (2° de l'article 259, articles 259 B à 259 D).
+  -- AutrePrestation
+  # 2 bis : acquisition intracommunautaire de biens (article 258 C).
+  -- AcquisitionIntracommunautaire
+  # 2 ter : livraison du 2° du I de l'article 258 D (opération triangulaire).
+  -- LivraisonTriangulaire
+  # 2 quater : or, matière première ou produit semi-ouvré, d'une pureté d'au
+  # moins 325 millièmes.
+  -- OrIndustriel
+  # 2 quinquies, premier alinéa : livraison du III de l'article 258 (gaz
+  # naturel, électricité, chaleur ou froid).
+  -- EnergieArticle258_III
+  # 2 quinquies, second alinéa : gaz naturel ou électricité du b du III de
+  # l'article 258 et services du 13° de l'article 259 B directement liés.
+  -- GazOuElectriciteArticle258_III_b
+  # 2 sexies : livraison ou prestation de façon portant sur des déchets neufs
+  # d'industrie et des matières de récupération.
+  -- DechetsEtMatieresDeRecuperation
+  # 2 septies, premier alinéa : quotas d'émission de gaz à effet de serre.
+  -- QuotasDEmission
+  # 2 septies, second alinéa.
+  -- GarantiesDOrigine
+  -- GarantiesDeCapacite
+  -- CertificatsDeProduction
+  # 2 octies : services de communications électroniques, hors ceux soumis à
+  # la taxe de l'article 302 bis KH (L453-1 du CIBS).
+  -- CommunicationsElectroniques
+  # 2 nonies : travaux de construction en relation avec un bien immobilier
+  # effectués par une entreprise sous-traitante.
+  -- TravauxImmobiliersSousTraites
+  # 2 decies : opération visée par un arrêté pris en cas de fraude.
+  -- OperationViseeParArreteAntifraude
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  entrée fournisseur_établi_en_france contenu booléen
+  # Acquéreur, destinataire ou preneur qui agit en tant qu'assujetti.
+  entrée destinataire_assujetti contenu booléen
+  # Qui dispose d'un numéro d'identification à la TVA en France.
+  entrée destinataire_identifié_en_france contenu booléen
+  entrée destinataire_établi_en_france contenu booléen
+  interne texte contenu Texte
+  interne certificat_visé contenu booléen
+  interne fournisseur_étranger_et_client_identifié contenu booléen
+  interne prestation_entre_assujettis contenu booléen
+  # Faux lorsque la disposition est abrogée à la date (1er janvier 2027, sauf
+  # le 2 septies) ou qu'aucun texte n'est tenu.
+  résultat en_vigueur contenu booléen
+  résultat destinataire_redevable contenu booléen
+  résultat fournisseur_solidaire contenu booléen
+
+déclaration champ d'application SolidaritéFaçon:
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires du façonnier sur la période de la déclaration
+  # mensuelle ou trimestrielle.
+  entrée chiffre_affaires_façonnier contenu argent
+  # Part réalisée, directement ou indirectement, avec le donneur d'ordre.
+  entrée chiffre_affaires_avec_donneur_ordre contenu argent
+  # Le donneur d'ordre établit qu'il n'a pas eu connaissance du non-respect
+  # par le façonnier de ses obligations fiscales.
+  entrée donneur_ordre_sans_connaissance contenu booléen
+  interne texte contenu Texte
+  résultat seuil_dépassé contenu booléen
+  résultat donneur_ordre_solidaire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction LEGIARTI000048651406 (2024-01-01, jamais entrée en vigueur)
+# n'a pas d'étiquette. LEGI ne donne pas de date de fin à la dernière
+# rédaction : le 2 septies reste en vigueur après le 1er janvier 2027.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi283_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgi283_2016_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi283_2020_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi283_2020_12_31
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi283_2022_05_07
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi283_2023_12_31
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-03-14|
+  conséquence égal à Cgi283_2026_03_14
+```
+
+### Version du 2014-01-01 au 2016-01-01 | LEGIARTI000028418301
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe prévue à l'article 302 bis KH, la taxe est acquittée par
+l'acquéreur qui dispose d'un numéro d'identification à la taxe sur la valeur
+ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2016-01-01 au 2020-01-01 | LEGIARTI000031817232
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe prévue à l'article 302 bis KH, la taxe est acquittée par
+l'acquéreur qui dispose d'un numéro d'identification à la taxe sur la valeur
+ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2020-01-01 au 2020-12-31 | LEGIARTI000041471895
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine et de garanties de
+capacités mentionnées aux articles L. 314-14 et L. 335-3 du code de l'énergie,
+la taxe est acquittée par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe prévue à l'article 302 bis KH, la taxe est acquittée par
+l'acquéreur qui dispose d'un numéro d'identification à la taxe sur la valeur
+ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2020-12-31 au 2022-05-07 | LEGIARTI000042914996
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine et de garanties de
+capacités mentionnées aux articles L. 314-14, L. 335-3, L. 446-18 et L. 446-20
+du code de l'énergie, la taxe est acquittée par l'assujetti bénéficiaire du
+transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe prévue à l'article 302 bis KH, la taxe est acquittée par
+l'acquéreur qui dispose d'un numéro d'identification à la taxe sur la valeur
+ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2022-05-07 au 2024-01-01 | LEGIARTI000045765255
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine et de garanties de
+capacités mentionnées aux articles L. 335-3, L. 446-18 et L. 446-20 du code de
+l'énergie, la taxe est acquittée par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe prévue à l'article 302 bis KH, la taxe est acquittée par
+l'acquéreur qui dispose d'un numéro d'identification à la taxe sur la valeur
+ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2023-12-31 au 2026-03-14 | LEGIARTI000048838530
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine mentionnées aux
+articles L. 311-20, L. 311-22, L. 445-3, L. 445-15, L. 446-18, L. 446-22-1, L.
+821-3, L. 824-1 et L. 824-2 du code de l'énergie, de certificats de garanties
+de capacité mentionnées à l'article L. 335-3 du même code et de certificats de
+production mentionnés à l'article L. 446-31 dudit code, la taxe est acquittée
+par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe mentionnée à l'article L. 453-1 du code des impositions
+sur les biens et services, la taxe est acquittée par l'acquéreur qui dispose
+d'un numéro d'identification à la taxe sur la valeur ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2024-01-01 au 2023-12-31 | LEGIARTI000048651406
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine et de garanties de
+capacités mentionnées aux articles L. 335-3, L. 446-18 et L. 446-20 du code de
+l'énergie, la taxe est acquittée par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe mentionnée à l'article L. 453-1 du code des impositions
+sur les biens et services, la taxe est acquittée par l'acquéreur qui dispose
+d'un numéro d'identification à la taxe sur la valeur ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+### Version du 2026-03-14 au 2222-02-22 | LEGIARTI000051214570
+
+1. La taxe sur la valeur ajoutée doit être acquittée par les personnes qui
+réalisent les opérations imposables, sous réserve des cas visés aux articles
+275 à 277 A où le versement de la taxe peut être suspendu.
+
+Toutefois, lorsqu'une livraison de biens ou une prestation de services
+mentionnée à l'article 259 A est effectuée par un assujetti établi hors de
+France, la taxe est acquittée par l'acquéreur, le destinataire ou le preneur
+qui agit en tant qu'assujetti et qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France. Le montant dû est identifié sur la
+déclaration mentionnée à l'article 287.
+
+2. Lorsque les prestations mentionnées au 1° de l'article 259 sont fournies
+par un assujetti qui n'est pas établi en France, la taxe doit être acquittée
+par le preneur.
+
+2 bis. Pour les acquisitions intracommunautaires de biens imposables
+mentionnées à l'article 258 C, la taxe doit être acquittée par l'acquéreur.
+Toutefois, le vendeur est solidairement tenu avec ce dernier au paiement de la
+taxe, lorsque l'acquéreur est établi hors de France.
+
+2 ter. Pour les livraisons mentionnées au 2° du I de l'article 258 D, la taxe
+doit être acquittée par le destinataire. Toutefois, le vendeur est
+solidairement tenu au paiement de la taxe.
+
+2 quater. Pour les livraisons à un autre assujetti d'or sous forme de matière
+première ou de produits semi-ouvrés d'une pureté égale ou supérieure à 325
+millièmes, la taxe est acquittée par le destinataire. Toutefois, le vendeur
+est solidairement tenu au paiement de la taxe.
+
+2 quinquies. Pour les livraisons mentionnées au III de l'article 258, la taxe
+est acquittée par l'acquéreur qui dispose d'un numéro d'identification à la
+taxe sur la valeur ajoutée en France lorsque son fournisseur est établi hors
+de France.
+
+Pour les livraisons de gaz naturel ou d'électricité mentionnées au b du même
+III, ainsi que pour les services définis au 13° de l'article 259 B qui leur
+sont directement liés, la taxe est acquittée par l'acquéreur qui dispose d'un
+numéro d'identification à la taxe sur la valeur ajoutée en France, y compris
+lorsque son fournisseur est établi en France.
+
+2 sexies. Pour les livraisons et les prestations de façon portant sur des
+déchets neufs d'industrie et des matières de récupération, la taxe est
+acquittée par le destinataire ou le preneur qui dispose d'un numéro
+d'identification à la taxe sur la valeur ajoutée en France.
+
+2 septies. Pour les transferts de quotas autorisant les exploitants à émettre
+des gaz à effet de serre, au sens de l'article 3 de la directive 2003/87/ CE
+du Parlement européen et du Conseil du 13 octobre 2003 établissant un système
+d'échange de quotas d'émission de gaz à effet de serre dans la Communauté et
+modifiant la directive 96/61/ CE du Conseil, et d'autres unités pouvant être
+utilisées par les opérateurs en vue de se conformer à cette directive, la taxe
+est acquittée par l'assujetti bénéficiaire du transfert.
+
+Pour les transferts de certificats de garanties d'origine mentionnées aux
+articles L. 311-20, L. 311-22, L. 445-3, L. 445-15, L. 446-18, L. 446-22-1, L.
+821-3, L. 824-1 et L. 824-2 du code de l'énergie et de certificats de
+production mentionnés à l'article L. 446-31 dudit code, la taxe est acquittée
+par l'assujetti bénéficiaire du transfert.
+
+2 octies. Pour les services de communications électroniques, à l'exclusion de
+ceux soumis à la taxe mentionnée à l'article L. 453-1 du code des impositions
+sur les biens et services, la taxe est acquittée par l'acquéreur qui dispose
+d'un numéro d'identification à la taxe sur la valeur ajoutée en France.
+
+2 nonies. Pour les travaux de construction, y compris ceux de réparation, de
+nettoyage, d'entretien, de transformation et de démolition effectués en
+relation avec un bien immobilier par une entreprise sous-traitante, au sens de
+l'article 1er de la loi n° 75-1334 du 31 décembre 1975 relative à la
+sous-traitance, pour le compte d'un preneur assujetti, la taxe est acquittée
+par le preneur.
+
+2 decies. Lorsqu'il est constaté une urgence impérieuse tenant à un risque de
+fraude à la taxe sur la valeur ajoutée présentant un caractère soudain, massif
+et susceptible d'entraîner pour le Trésor des pertes financières considérables
+et irréparables, un arrêté du ministre chargé du budget prévoit que la taxe
+est acquittée par l'assujetti destinataire des biens ou preneur des services.
+
+3. Toute personne qui mentionne la taxe sur la valeur ajoutée sur une facture
+est redevable de la taxe du seul fait de sa facturation.
+
+4. Lorsque la facture ne correspond pas à la livraison d'une marchandise ou à
+l'exécution d'une prestation de services, ou fait état d'un prix qui ne doit
+pas être acquitté effectivement par l'acheteur, la taxe est due par la
+personne qui l'a facturée.
+
+4 bis L'assujetti en faveur duquel a été effectuée une livraison de biens ou
+une prestation de services et qui savait ou ne pouvait ignorer que tout ou
+partie de la taxe sur la valeur ajoutée due sur cette livraison ou sur toute
+livraison antérieure des mêmes biens, ou sur cette prestation ou toute
+prestation antérieure des mêmes services, ne serait pas reversée de manière
+frauduleuse est solidairement tenu, avec la personne redevable, d'acquitter
+cette taxe.
+
+Les dispositions du premier alinéa et celles prévues au 3 de l'article 272 ne
+peuvent pas être cumulativement mises en oeuvre pour un même bien ou pour un
+même service.
+
+4 ter. L'assujetti en faveur duquel a été effectuée une livraison de véhicules
+terrestres à moteur et qui savait ou ne pouvait ignorer que tout ou partie de
+cette livraison ou de toute livraison antérieure des mêmes véhicules ne
+pouvait pas bénéficier du régime prévu à l'article 297 A est solidairement
+tenu d'acquitter, avec tout assujetti partie à cette livraison ou à toute
+autre livraison antérieure des mêmes véhicules, la taxe frauduleusement
+éludée.
+
+5. Pour les opérations de façon, lorsque le façonnier réalise directement ou
+indirectement plus de 50 % de son chiffre d'affaires avec un même donneur
+d'ordre, ce dernier est solidairement tenu au paiement de la taxe à raison des
+opérations qu'ils ont réalisées ensemble. Le pourcentage de 50 % s'apprécie
+pour chaque déclaration mensuelle ou trimestrielle.
+
+Toutefois, ces dispositions ne sont pas applicables lorsque le donneur d'ordre
+établit qu'il n'a pas eu connaissance du non-respect par le façonnier de ses
+obligations fiscales.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2 septies, second alinéa : certificats visés à la date.
+  définition certificat_visé égal à
+    selon opération sous forme
+    -- GarantiesDOrigine: (non (texte sous forme AucunTexte) et non (texte sous forme Cgi283_2014_01_01) et non (texte sous forme Cgi283_2016_01_01))
+    -- GarantiesDeCapacite: (texte sous forme Cgi283_2020_01_01 ou texte sous forme Cgi283_2020_12_31 ou texte sous forme Cgi283_2022_05_07 ou texte sous forme Cgi283_2023_12_31)
+    -- CertificatsDeProduction: (texte sous forme Cgi283_2023_12_31 ou texte sous forme Cgi283_2026_03_14)
+    -- n'importe quel: faux
+
+  # Ordonnance n° 2025-1247 du 17 décembre 2025 : abrogé au 1er janvier 2027,
+  # sauf le 2 septies.
+  définition en_vigueur égal à
+    non (texte sous forme AucunTexte)
+    et (date_appréciation < |2027-01-01|
+        ou (opération sous forme QuotasDEmission)
+        ou certificat_visé)
+
+  # 1, second alinéa : fournisseur établi hors de France, client qui agit en
+  # tant qu'assujetti et dispose d'un numéro de TVA en France.
+  définition fournisseur_étranger_et_client_identifié égal à
+    non fournisseur_établi_en_france
+    et destinataire_assujetti et destinataire_identifié_en_france
+
+  # 2 : prestation du 1° de l'article 259 fournie par un assujetti qui n'est
+  # pas établi en France.
+  définition prestation_entre_assujettis égal à
+    non fournisseur_établi_en_france et destinataire_assujetti
+
+  définition destinataire_redevable égal à
+    en_vigueur
+    et (selon opération sous forme
+        -- LivraisonDeBiens: fournisseur_étranger_et_client_identifié
+        -- PrestationArticle259A: fournisseur_étranger_et_client_identifié
+        -- PrestationArticle259_1: non fournisseur_établi_en_france
+        -- AutrePrestation: faux
+        # 2 bis.
+        -- AcquisitionIntracommunautaire: vrai
+        # 2 ter.
+        -- LivraisonTriangulaire: vrai
+        # 2 quater : livraison à un autre assujetti.
+        -- OrIndustriel: destinataire_assujetti
+        # 2 quinquies, premier alinéa : fournisseur établi hors de France.
+        -- EnergieArticle258_III:
+          destinataire_identifié_en_france et non fournisseur_établi_en_france
+        # 2 quinquies, second alinéa : y compris fournisseur établi en France.
+        -- GazOuElectriciteArticle258_III_b: destinataire_identifié_en_france
+        # 2 sexies.
+        -- DechetsEtMatieresDeRecuperation: destinataire_identifié_en_france
+        # 2 septies : assujetti bénéficiaire du transfert.
+        -- QuotasDEmission: destinataire_assujetti
+        -- GarantiesDOrigine:
+          si certificat_visé alors destinataire_assujetti
+          sinon prestation_entre_assujettis
+        -- GarantiesDeCapacite:
+          si certificat_visé alors destinataire_assujetti
+          sinon prestation_entre_assujettis
+        -- CertificatsDeProduction:
+          si certificat_visé alors destinataire_assujetti
+          sinon prestation_entre_assujettis
+        # 2 octies.
+        -- CommunicationsElectroniques: destinataire_identifié_en_france
+        # 2 nonies : pour le compte d'un preneur assujetti.
+        -- TravauxImmobiliersSousTraites: destinataire_assujetti
+        # 2 decies : assujetti destinataire des biens ou preneur des services.
+        -- OperationViseeParArreteAntifraude: destinataire_assujetti)
+
+  # 2 bis (acquéreur établi hors de France), 2 ter et 2 quater : le vendeur
+  # est solidairement tenu au paiement de la taxe.
+  définition fournisseur_solidaire égal à
+    destinataire_redevable
+    et (selon opération sous forme
+        -- AcquisitionIntracommunautaire: non destinataire_établi_en_france
+        -- LivraisonTriangulaire: vrai
+        -- OrIndustriel: vrai
+        -- n'importe quel: faux)
+
+champ d'application SolidaritéFaçon:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 5 : « plus de 50 % de son chiffre d'affaires avec un même donneur
+  # d'ordre », apprécié pour chaque déclaration.
+  définition seuil_dépassé égal à
+    chiffre_affaires_avec_donneur_ordre + chiffre_affaires_avec_donneur_ordre
+    > chiffre_affaires_façonnier
+
+  # 5, second alinéa. Abrogé au 1er janvier 2027 (repris à l'article L217-7
+  # du code des impositions sur les biens et services).
+  définition donneur_ordre_solidaire égal à
+    non (texte sous forme AucunTexte)
+    et date_appréciation < |2027-01-01|
+    et seuil_dépassé et non donneur_ordre_sans_connaissance
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestServiceÉtranger:
+  résultat r contenu Redevable
+
+champ d'application TestServiceÉtranger:
+  # 2 : abonnement logiciel facturé d'Irlande à une société française.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: PrestationArticle259_1
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.en_vigueur
+  assertion r.destinataire_redevable
+  assertion non r.fournisseur_solidaire
+
+#[test]
+déclaration champ d'application TestServiceFrançais:
+  résultat r contenu Redevable
+
+champ d'application TestServiceFrançais:
+  # 1 : prestataire établi en France.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: PrestationArticle259_1
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu Redevable
+
+champ d'application TestPremierJour:
+  # 2 : premier jour tenu.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2014-01-01|
+    -- opération: PrestationArticle259_1
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestBiensFournisseurÉtranger:
+  résultat r contenu Redevable
+
+champ d'application TestBiensFournisseurÉtranger:
+  # 1, second alinéa : biens livrés en France par un fournisseur établi hors de France à un client identifié.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: LivraisonDeBiens
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestBiensClientNonIdentifié:
+  résultat r contenu Redevable
+
+champ d'application TestBiensClientNonIdentifié:
+  # 1, second alinéa : client sans numéro de TVA en France, le fournisseur reste redevable.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: LivraisonDeBiens
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: faux
+    -- destinataire_établi_en_france: faux
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestAutrePrestation:
+  résultat r contenu Redevable
+
+champ d'application TestAutrePrestation:
+  # 1, premier alinéa : prestation à un particulier.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: AutrePrestation
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: faux
+    -- destinataire_identifié_en_france: faux
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestAcquisition:
+  résultat r contenu Redevable
+
+champ d'application TestAcquisition:
+  # 2 bis : acquisition intracommunautaire, acquéreur établi en France.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: AcquisitionIntracommunautaire
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+  assertion non r.fournisseur_solidaire
+
+#[test]
+déclaration champ d'application TestAcquisitionAcquéreurÉtranger:
+  résultat r contenu Redevable
+
+champ d'application TestAcquisitionAcquéreurÉtranger:
+  # 2 bis : acquéreur établi hors de France, vendeur solidaire.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: AcquisitionIntracommunautaire
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: faux
+  }
+  assertion r.destinataire_redevable
+  assertion r.fournisseur_solidaire
+
+#[test]
+déclaration champ d'application TestOr:
+  résultat r contenu Redevable
+
+champ d'application TestOr:
+  # 2 quater : or industriel entre assujettis, fournisseur français.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: OrIndustriel
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+  assertion r.fournisseur_solidaire
+
+#[test]
+déclaration champ d'application TestÉlectricitéFournisseurFrançais:
+  résultat r contenu Redevable
+
+champ d'application TestÉlectricitéFournisseurFrançais:
+  # 2 quinquies, second alinéa : y compris fournisseur établi en France.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: GazOuElectriciteArticle258_III_b
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestChaleurFournisseurFrançais:
+  résultat r contenu Redevable
+
+champ d'application TestChaleurFournisseurFrançais:
+  # 2 quinquies, premier alinéa : fournisseur établi en France, pas d'autoliquidation.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: EnergieArticle258_III
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestDéchets:
+  résultat r contenu Redevable
+
+champ d'application TestDéchets:
+  # 2 sexies : ferraille vendue à un client identifié.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: DechetsEtMatieresDeRecuperation
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestSousTraitance:
+  résultat r contenu Redevable
+
+champ d'application TestSousTraitance:
+  # 2 nonies : sous-traitant du bâtiment, donneur d'ordre assujetti.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2014-01-01|
+    -- opération: TravauxImmobiliersSousTraites
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestSousTraitanceParticulier:
+  résultat r contenu Redevable
+
+champ d'application TestSousTraitanceParticulier:
+  # 2 nonies : preneur non assujetti.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: TravauxImmobiliersSousTraites
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: faux
+    -- destinataire_identifié_en_france: faux
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestTélécoms:
+  résultat r contenu Redevable
+
+champ d'application TestTélécoms:
+  # 2 octies : communications électroniques, acquéreur identifié.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-06-30|
+    -- opération: CommunicationsElectroniques
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestGarantiesOrigine2019:
+  résultat r contenu Redevable
+
+champ d'application TestGarantiesOrigine2019:
+  # 2 septies : garanties d'origine avant 2020, fournisseur français : pas d'autoliquidation.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2019-12-31|
+    -- opération: GarantiesDOrigine
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestGarantiesOrigine2020:
+  résultat r contenu Redevable
+
+champ d'application TestGarantiesOrigine2020:
+  # 2 septies, second alinéa : à compter du 1er janvier 2020.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2020-01-01|
+    -- opération: GarantiesDOrigine
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestGarantiesCapacitéDernierJour:
+  résultat r contenu Redevable
+
+champ d'application TestGarantiesCapacitéDernierJour:
+  # 2 septies : garanties de capacité, dernier jour.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-13|
+    -- opération: GarantiesDeCapacite
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestGarantiesCapacitéRetirées:
+  résultat r contenu Redevable
+
+champ d'application TestGarantiesCapacitéRetirées:
+  # 2 septies : garanties de capacité retirées le 14 mars 2026.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-03-14|
+    -- opération: GarantiesDeCapacite
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestCertificatsProduction:
+  résultat r contenu Redevable
+
+champ d'application TestCertificatsProduction:
+  # 2 septies : certificats de production de biogaz, à compter du 31 décembre 2023.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2023-12-31|
+    -- opération: CertificatsDeProduction
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestCertificatsProductionAvant:
+  résultat r contenu Redevable
+
+champ d'application TestCertificatsProductionAvant:
+  # 2 septies : la veille.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2023-12-30|
+    -- opération: CertificatsDeProduction
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestAbrogé2027:
+  résultat r contenu Redevable
+
+champ d'application TestAbrogé2027:
+  # Abrogé au 1er janvier 2027 : le 2 n'est plus ici.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: PrestationArticle259_1
+    -- fournisseur_établi_en_france: faux
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion non r.en_vigueur
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestQuotas2027:
+  résultat r contenu Redevable
+
+champ d'application TestQuotas2027:
+  # Le 2 septies reste en vigueur après le 1er janvier 2027.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération: QuotasDEmission
+    -- fournisseur_établi_en_france: vrai
+    -- destinataire_assujetti: vrai
+    -- destinataire_identifié_en_france: vrai
+    -- destinataire_établi_en_france: vrai
+  }
+  assertion r.en_vigueur
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestFaçonMoitié:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestFaçonMoitié:
+  # 5 : exactement 50 %, pas plus.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2026-06-30|
+    -- chiffre_affaires_façonnier: 100 000 €
+    -- chiffre_affaires_avec_donneur_ordre: 50 000 €
+    -- donneur_ordre_sans_connaissance: faux
+  }
+  assertion non r.seuil_dépassé
+  assertion non r.donneur_ordre_solidaire
+
+#[test]
+déclaration champ d'application TestFaçonAuDessus:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestFaçonAuDessus:
+  # 5 : un centime au-dessus de la moitié.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2026-06-30|
+    -- chiffre_affaires_façonnier: 100 000 €
+    -- chiffre_affaires_avec_donneur_ordre: 50 000,01 €
+    -- donneur_ordre_sans_connaissance: faux
+  }
+  assertion r.seuil_dépassé
+  assertion r.donneur_ordre_solidaire
+
+#[test]
+déclaration champ d'application TestFaçonSansConnaissance:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestFaçonSansConnaissance:
+  # 5, second alinéa : le donneur d'ordre n'a pas eu connaissance des manquements.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2026-06-30|
+    -- chiffre_affaires_façonnier: 100 000 €
+    -- chiffre_affaires_avec_donneur_ordre: 80 000 €
+    -- donneur_ordre_sans_connaissance: vrai
+  }
+  assertion r.seuil_dépassé
+  assertion non r.donneur_ordre_solidaire
+
+#[test]
+déclaration champ d'application TestFaçonAuDelàDe2Puissance31:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestFaçonAuDelàDe2Puissance31:
+  # 5 : chiffre d'affaires de 2^33 centimes.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2014-01-01|
+    -- chiffre_affaires_façonnier: 85 899 345,92 €
+    -- chiffre_affaires_avec_donneur_ordre: 42 949 672,97 €
+    -- donneur_ordre_sans_connaissance: faux
+  }
+  assertion r.donneur_ordre_solidaire
+
+#[test]
+déclaration champ d'application TestFaçon2027:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestFaçon2027:
+  # 5 : abrogé au 1er janvier 2027.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2027-01-01|
+    -- chiffre_affaires_façonnier: 100 000 €
+    -- chiffre_affaires_avec_donneur_ordre: 80 000 €
+    -- donneur_ordre_sans_connaissance: faux
+  }
+  assertion non r.donneur_ordre_solidaire
+```

@@ -1,0 +1,320 @@
+> Module Cibs_l162_5
+
+> Usage de Cibs_a162_7
+
+## Code des impositions sur les biens et services, article L162-5
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre II : RÉGIME SIMPLIFIÉ DE DÉCLARATION ; Section 2 : Conditions du régime_
+
+**Régime simplifié de déclaration : seuil de l'année civile en cours (2022 à
+2026).** Le champ ConditionAnnéeEnCours dit si le montant des opérations
+réalisées depuis le début de l'année civile est inférieur ou égal au seuil de
+l'activité principale : 901 000 € (vente de biens corporels, restauration,
+mise à disposition de logements) ou 279 000 € (autres activités) pour les
+années 2020 à 2022, puis les valeurs indexées que constate l'article A162-7
+(module Cibs_a162_7) : 925 000 € et 287 000 € de 2023 à 2025, 1 040 000 € et
+323 000 € en 2026. Succède au second alinéa du II de l'article 302 septies A
+du code général des impôts (module Cgi_302_septies_a). L'article est abrogé
+au 1er janvier 2027.
+
+Lecture retenue : `année` est l'année civile dont le seuil est appliqué
+(celle au cours de laquelle la condition est appréciée). Quand le seuil
+indexé de cette année n'est pas dans le code à la date d'appréciation (années
+2023 et 2024 avant le 1er janvier 2025, année 2026 avant le 29 janvier 2026),
+`seuil_connu` est faux et la condition n'est pas tranchée. Le montant des
+opérations est celui de l'article L162-6 (module Cibs_l162_6) : recettes
+exceptionnelles et impositions du régime simplifié déduites ; le seuil n'est
+pas corrigé ici de la durée d'exploitation (même module).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1625_2022_01_01
+  -- Cibsl1625_2024_01_01
+  -- Cibsl1625_2025_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Activité:
+  # 1° : vente de biens corporels, restauration, mise à disposition de
+  # logement.
+  -- VenteRestaurationLogement
+  # 2° : autres activités.
+  -- Autres
+
+déclaration champ d'application ConditionAnnéeEnCours:
+  entrée date_appréciation contenu date
+  # Année civile dont le seuil est appliqué.
+  entrée année contenu entier
+  # Activité principale du déclarant.
+  entrée activité contenu Activité
+  entrée montant_opérations_année_en_cours contenu argent
+  interne texte contenu Texte
+  interne indexés contenu Cibs_a162_7.SeuilsIndexés
+  # Faux quand le seuil indexé de l'année n'est pas dans le code.
+  résultat seuil_connu contenu booléen
+  résultat seuil contenu argent
+  résultat condition_remplie contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1625_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cibsl1625_2024_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cibsl1625_2025_03_01
+
+  # L'article est abrogé au 1er janvier 2027. La rédaction LEGIARTI000053150379
+  # (ordonnance de recodification, mort-née : début le 1er janvier 2027, fin
+  # le 29 juillet 2026) n'est jamais entrée en vigueur : pas d'étiquette.
+  exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2022-01-01 au 2024-01-01 | LEGIARTI000044604087
+
+Au cours de l'exercice comptable, le montant des opérations réalisées par le
+déclarant depuis le début de l'année civile est inférieur ou égal à l'un des
+seuils suivants, déterminé en fonction de son activité principale :
+
+1° 901 000 € pour les activités de vente de biens corporels, de restauration
+ou de mise à disposition de logements ;
+
+2° 279 000 € pour les autres activités.
+
+Les valeurs mentionnées au 1° et 2° sont celles de l'année 2021. Elles sont
+indexées dans les conditions prévues par le chapitre II du titre III, avec une
+évolution tous les trois ans. Les valeurs révisées sont arrondies au millier
+d'euros.
+
+Les références aux seuils prévus au présent article s'entendent de références
+aux seuils mentionnés aux 1° et 2° après application de l'indexation.
+
+### Version du 2024-01-01 au 2025-03-01 | LEGIARTI000048637559
+
+Au cours de l'exercice comptable, le montant des opérations réalisées par le
+déclarant depuis le début de l'année civile est inférieur ou égal à l'un des
+seuils suivants, déterminé en fonction de son activité principale :
+
+1° 901 000 € pour les activités de vente de biens corporels, de restauration
+ou de mise à disposition de logements ;
+
+2° 279 000 € pour les autres activités.
+
+Les valeurs mentionnées au 1° et 2° sont celles applicables aux années 2020,
+2021 et 2022. Pour les années suivantes, elles sont indexées sur l'inflation
+dans les conditions prévues par le chapitre II du titre III, avec une
+évolution tous les trois ans. Les valeurs révisées sont arrondies au millier
+d'euros.
+
+Les références aux seuils prévus au présent article s'entendent de références
+aux seuils mentionnés aux 1° et 2° après application de l'indexation.
+
+### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000051216648
+
+Au cours de l'exercice comptable, le montant des opérations réalisées par le
+déclarant depuis le début de l'année civile est inférieur ou égal à l'un des
+seuils suivants, déterminé en fonction de son activité principale :
+
+1° 901 000 € pour les activités de vente de biens corporels, de restauration
+ou de mise à disposition de logements ;
+
+2° 279 000 € pour les autres activités.
+
+Les valeurs mentionnées aux 1° et 2° sont celles applicables aux années 2020,
+2021 et 2022. Pour les années suivantes, elles sont indexées sur l'inflation
+dans les conditions prévues par le chapitre II du titre III, avec une
+évolution tous les trois ans. Les valeurs révisées sont arrondies au millier
+d'euros.
+
+Les références aux seuils prévus au présent article s'entendent de références
+aux seuils mentionnés aux 1° et 2° après application de l'indexation.
+
+```catala
+champ d'application ConditionAnnéeEnCours:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition indexés égal à résultat de Cibs_a162_7.SeuilsIndexés avec
+    { -- date_appréciation: date_appréciation -- année: année }
+
+  définition seuil_connu égal à faux
+  définition seuil égal à 0 €
+
+  # 1° et 2°, dans les trois rédactions : valeurs des années 2020 à 2022.
+  exception
+  définition seuil_connu sous condition
+    non (texte sous forme AucunTexte) et année >= 2020 et année <= 2022
+  conséquence égal à vrai
+
+  exception
+  définition seuil sous condition
+    non (texte sous forme AucunTexte) et année >= 2020 et année <= 2022
+  conséquence égal à
+    selon activité sous forme
+    -- VenteRestaurationLogement: 901 000 €
+    -- Autres: 279 000 €
+
+  # Quatrième et cinquième alinéas : valeurs indexées tous les trois ans,
+  # constatées par l'article A162-7.
+  exception
+  définition seuil_connu sous condition
+    non (texte sous forme AucunTexte) et année >= 2023 et indexés.fixés
+  conséquence égal à vrai
+
+  exception
+  définition seuil sous condition
+    non (texte sous forme AucunTexte) et année >= 2023 et indexés.fixés
+  conséquence égal à
+    selon activité sous forme
+    -- VenteRestaurationLogement: indexés.vente_année_en_cours
+    -- Autres: indexés.autres_année_en_cours
+
+  # Premier alinéa : inférieur ou égal au seuil.
+  définition condition_remplie égal à
+    seuil_connu et montant_opérations_année_en_cours <= seuil
+```
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053150379
+
+(Rédaction mort-née, jamais entrée en vigueur : aucune règle.)
+
+Au cours de l'exercice comptable, le montant des opérations réalisées par le
+déclarant depuis le début de l'année civile est inférieur ou égal à l'un des
+seuils suivants, déterminé en fonction de son activité principale :
+
+1° 901 000 € pour les activités de vente de biens corporels, de restauration
+ou de mise à disposition de logements ;
+
+2° 279 000 € pour les autres activités.
+
+Les valeurs mentionnées aux 1° et 2° sont celles applicables aux années 2020,
+2021 et 2022. Pour les années suivantes, elles sont indexées sur l'inflation
+dans les conditions prévues par le chapitre II du titre III du présent livre,
+avec une évolution tous les trois ans. Les valeurs révisées sont arrondies au
+millier d'euros.
+
+Les références aux seuils prévus au présent article s'entendent de références
+aux seuils mentionnés aux 1° et 2° après application de l'indexation.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAprès:
+  résultat texte contenu Texte
+
+champ d'application TestAprès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application Test2022:
+  résultat au_seuil contenu ConditionAnnéeEnCours
+  résultat au_dessus contenu ConditionAnnéeEnCours
+
+champ d'application Test2022:
+  définition au_seuil égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2022-06-30|
+    -- année: 2022
+    -- activité: VenteRestaurationLogement
+    -- montant_opérations_année_en_cours: 901 000 €
+  }
+  définition au_dessus égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2022-06-30|
+    -- année: 2022
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 279 000 € + 0,01 €
+  }
+  assertion au_seuil.seuil_connu et au_seuil.seuil = 901 000 €
+  assertion au_seuil.condition_remplie
+  assertion au_dessus.seuil = 279 000 €
+  assertion non au_dessus.condition_remplie
+
+#[test]
+déclaration champ d'application TestIndexés:
+  résultat en_2025 contenu ConditionAnnéeEnCours
+  résultat en_2026 contenu ConditionAnnéeEnCours
+  résultat grand contenu ConditionAnnéeEnCours
+
+champ d'application TestIndexés:
+  définition en_2025 égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2025-06-30|
+    -- année: 2025
+    -- activité: VenteRestaurationLogement
+    -- montant_opérations_année_en_cours: 925 000 €
+  }
+  définition en_2026 égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 323 000 € + 0,01 €
+  }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- activité: VenteRestaurationLogement
+    -- montant_opérations_année_en_cours: 85 899 345,92 €
+  }
+  assertion en_2025.seuil = 925 000 € et en_2025.condition_remplie
+  assertion en_2026.seuil = 323 000 € et non en_2026.condition_remplie
+  assertion grand.seuil = 1 040 000 € et non grand.condition_remplie
+
+#[test]
+déclaration champ d'application TestSeuilInconnu:
+  résultat en_2024 contenu ConditionAnnéeEnCours
+  résultat début_2026 contenu ConditionAnnéeEnCours
+
+champ d'application TestSeuilInconnu:
+  # Le seuil indexé de 2023 n'est dans le code qu'à compter du 1er janvier
+  # 2025, celui de 2026 qu'à compter du 29 janvier 2026.
+  définition en_2024 égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2024-06-30|
+    -- année: 2023
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 1 €
+  }
+  définition début_2026 égal à résultat de ConditionAnnéeEnCours avec {
+    -- date_appréciation: |2026-01-28|
+    -- année: 2026
+    -- activité: Autres
+    -- montant_opérations_année_en_cours: 1 €
+  }
+  assertion non en_2024.seuil_connu et non en_2024.condition_remplie
+  assertion non début_2026.seuil_connu
+```

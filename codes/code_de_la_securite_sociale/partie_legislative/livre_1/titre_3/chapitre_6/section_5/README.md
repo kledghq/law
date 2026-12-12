@@ -2,8 +2,8 @@
 
 [Code de la sécurité sociale](../../../../../README.md) › [Partie législative](../../../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../../../README.md) › [Titre III : Dispositions communes relatives au financement](../../README.md) › [Chapitre 6 : Contribution sociale généralisée](../README.md)
 
-1 article. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1 article, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article L136-8](article_l136_8.md)
+- [Article L136-8](article_l136_8.catala_fr): in Catala, module Securite_sociale_l136_8

@@ -1,0 +1,97 @@
+> Module Cibs_l233_21
+
+## Code des impositions sur les biens et services, article L233-21
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 2 : Montant de la taxe sur la valeur ajoutée_
+
+**Opération soumise à la franchise française : exonération dérogatoire, à
+compter de 2027.** Le champ OpérationFranchisée qualifie l'opération soumise
+à la franchise française (article L233-18) : elle relève d'une exonération
+dérogatoire. La conséquence sur la déduction n'est pas dans cet article :
+l'opération d'aval qui relève d'une exonération dérogatoire n'ouvre pas droit
+à déduction de la taxe d'amont (article L221-4, 1°). Une rédaction tenue
+(1er janvier 2027) ; la rédaction du 1er septembre 2026, mort-née, portait
+sur un autre objet et n'est pas reprise. Avant 2027 : article 293 E du code
+général des impôts (aucune déduction, aucune taxe sur les factures).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23321_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application OpérationFranchisée:
+  entrée date_appréciation contenu date
+  # Opération soumise à la franchise française au sens de l'article L233-18.
+  entrée soumise_à_la_franchise_française contenu booléen
+  interne texte contenu Texte
+  résultat exonération_dérogatoire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # La rédaction LEGIARTI000053107441 (début le 1er septembre 2026, fin le
+  # 29 juillet 2026) est mort-née : elle n'est pas reprise.
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23321_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524534
+
+L'opération soumise à la franchise française relève d'une exonération
+dérogatoire.
+
+```catala
+champ d'application OpérationFranchisée:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition exonération_dérogatoire
+  sous condition texte sous forme Cibsl23321_2027_01_01
+  conséquence égal à soumise_à_la_franchise_française
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat franchisée contenu OpérationFranchisée
+  résultat autre contenu OpérationFranchisée
+
+champ d'application TestFranchise:
+  définition franchisée égal à résultat de OpérationFranchisée avec {
+    -- date_appréciation: |2027-01-01|
+    -- soumise_à_la_franchise_française: vrai
+  }
+  définition autre égal à résultat de OpérationFranchisée avec {
+    -- date_appréciation: |2027-06-30|
+    -- soumise_à_la_franchise_française: faux
+  }
+  assertion franchisée.exonération_dérogatoire
+  assertion non autre.exonération_dérogatoire
+```

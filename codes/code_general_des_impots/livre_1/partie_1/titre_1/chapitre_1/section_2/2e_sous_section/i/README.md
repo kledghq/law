@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../README.md) › [Section II : Revenus imposables](../../README.md) › [2e Sous-section : Revenu global](../README.md)
 
-28 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+28 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -16,7 +16,7 @@
 - [Article 156 bis](article_156_bis.md)
 - [Article 157](article_157.md)
 - [Article 157 bis](article_157_bis.md)
-- [Article 158](article_158.md)
+- [Article 158](article_158.catala_fr): in Catala, module Cgi_158
 - [Article 159 quinquies](article_159_quinquies.md)
 - [Article 160 bis](article_160_bis.md)
 - [Article 160 quater](article_160_quater.md)

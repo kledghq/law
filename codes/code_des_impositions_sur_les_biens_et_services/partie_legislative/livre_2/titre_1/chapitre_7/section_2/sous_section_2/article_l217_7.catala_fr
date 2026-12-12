@@ -1,0 +1,165 @@
+> Module Cibs_l217_7
+
+## Code des impositions sur les biens et services, article L217-7
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre VII : PAIEMENT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 2 : Solidarités de paiement ; Sous-section 2 : Solidarités en cas de manquements_
+
+**What this article computes.** Le champ SolidaritéFaçon dit si le destinataire d'une
+prestation de travail à façon est solidairement tenu au paiement de la taxe :
+plus de la moitié du volume d'affaires du façonnier sur la période déclarative
+est réalisée avec lui (premier alinéa) et il savait ou ne pouvait ignorer les
+manquements du façonnier (second alinéa). Succède, à compter du 1er janvier
+2027, au 5 de l'article 283 du code général des impôts (module Cgi_283), où
+c'était au donneur d'ordre d'établir qu'il n'en avait pas eu connaissance.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2177_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SolidaritéFaçon:
+  entrée date_appréciation contenu date
+  # Volume d'affaires de travail à façon du fournisseur sur la période
+  # déclarative.
+  entrée volume_affaires_fournisseur contenu argent
+  # Part effectuée, directement ou indirectement, avec le destinataire.
+  entrée volume_affaires_avec_destinataire contenu argent
+  # Le destinataire savait ou ne pouvait ignorer les manquements.
+  entrée destinataire_savait contenu booléen
+  interne texte contenu Texte
+  résultat seuil_dépassé contenu booléen
+  résultat destinataire_solidaire contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction du 2026-09-01 (LEGIARTI000053106747) n'est jamais entrée en vigueur : elle n'a pas
+# d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2177_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053106747
+
+Est solidairement tenu au paiement de la taxe le destinataire de la prestation
+de travail à façon au sens de l'article L. 211-49 lorsque, au cours d'une même
+période déclarative, plus de la moitié du volume d'affaires du fournisseur de
+ces opérations est effectuée directement ou indirectement avec ce
+destinataire.
+
+Le premier alinéa est applicable uniquement lorsque le destinataire savait ou
+ne pouvait ignorer les manquements du fournisseur de la prestation de travail
+à façon de nature à affecter le montant de la taxe perçue par le Trésor
+public.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525332
+
+Est solidairement tenu au paiement de la taxe le destinataire de la prestation
+de travail à façon au sens de l'article L. 211-49 lorsque, au cours d'une même
+période déclarative, plus de la moitié du volume d'affaires du fournisseur de
+ces opérations est effectuée directement ou indirectement avec ce
+destinataire.
+
+Le premier alinéa est applicable uniquement lorsque le destinataire savait ou
+ne pouvait ignorer les manquements du fournisseur de la prestation de travail
+à façon de nature à affecter le montant de la taxe perçue par le Trésor
+public.
+
+```catala
+champ d'application SolidaritéFaçon:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « plus de la moitié ».
+  définition seuil_dépassé égal à
+    volume_affaires_avec_destinataire + volume_affaires_avec_destinataire
+    > volume_affaires_fournisseur
+
+  définition destinataire_solidaire égal à
+    (texte sous forme Cibsl2177_2027_01_01)
+    et seuil_dépassé et destinataire_savait
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestMoitié:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestMoitié:
+  # Exactement la moitié : pas plus.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2027-01-01|
+    -- volume_affaires_fournisseur: 100 000 €
+    -- volume_affaires_avec_destinataire: 50 000 €
+    -- destinataire_savait: vrai
+  }
+  assertion non r.seuil_dépassé
+  assertion non r.destinataire_solidaire
+
+#[test]
+déclaration champ d'application TestAuDessus:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestAuDessus:
+  # Un centime au-dessus de la moitié.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2027-01-01|
+    -- volume_affaires_fournisseur: 100 000 €
+    -- volume_affaires_avec_destinataire: 50 000,01 €
+    -- destinataire_savait: vrai
+  }
+  assertion r.destinataire_solidaire
+
+#[test]
+déclaration champ d'application TestNeSavaitPas:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestNeSavaitPas:
+  # Second alinéa : le destinataire ne savait pas.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2027-06-30|
+    -- volume_affaires_fournisseur: 100 000 €
+    -- volume_affaires_avec_destinataire: 80 000 €
+    -- destinataire_savait: faux
+  }
+  assertion r.seuil_dépassé
+  assertion non r.destinataire_solidaire
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu SolidaritéFaçon
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Volume d'affaires de 2^33 centimes.
+  définition r égal à résultat de SolidaritéFaçon avec {
+    -- date_appréciation: |2027-06-30|
+    -- volume_affaires_fournisseur: 85 899 345,92 €
+    -- volume_affaires_avec_destinataire: 42 949 672,97 €
+    -- destinataire_savait: vrai
+  }
+  assertion r.destinataire_solidaire
+```

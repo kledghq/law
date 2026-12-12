@@ -1,0 +1,1104 @@
+> Module Cgi_271
+
+> Usage de Cgi_269
+
+## Code général des impôts, article 271
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IV : Liquidation de la taxe ; II : Déductions_
+
+**Quand la TVA devient déductible (I, 2).** Le champ NaissanceDroitDéduction
+donne le moment où naît le droit à déduction de la taxe d'un achat : celui où
+cette taxe devient exigible chez le redevable, soit l'exigibilité de
+l'article 269 (module Cgi_269) appliquée à l'opération, avec l'option pour
+les débits du redevable (le fournisseur). Pour un achat de services, le droit
+naît donc au paiement, sauf si le fournisseur a opté pour les débits ; pour un
+achat de biens, à la livraison et, depuis 2023, au paiement d'un acompte.
+
+Le I, 2 est le même dans toutes les rédactions tenues ; celle que LEGI date du
+1er janvier 2022 au 31 décembre 2021 (LEGIARTI000041529042) n'est jamais
+entrée en vigueur et n'est pas reprise. Non écrits ici : les opérations
+occasionnelles (I, 2, second alinéa), le mois d'imputation (I, 3), les
+conditions tenant aux factures et documents (II), les régularisations (III),
+le remboursement (IV) et les opérations ouvrant droit à déduction (V) : leurs
+entrées ne se lisent pas dans une comptabilité.
+
+À compter du 1er janvier 2027, la règle est aux articles L222-2 et L224-2 du
+code des impositions sur les biens et services (ordonnance n° 2025-1247 du 17
+décembre 2025, articles 9 et 49) ; le 3 du I, les 2 et 3 du II et le IV
+restent en vigueur jusqu'à leur reprise par décret (article 15). LEGI ne
+donne pas encore de date de fin à cette rédaction.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi271_2013_01_01
+  -- Cgi271_2020_01_01
+  -- Cgi271_2021_01_01
+  -- Cgi271_2021_07_01
+  -- Cgi271_2022_01_01
+  -- Cgi271_2023_01_01
+  -- Cgi271_2023_12_31
+  -- Cgi271_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application NaissanceDroitDéduction:
+  entrée date_appréciation contenu date
+  entrée opération contenu Cgi_269.Opération
+  # Option pour les débits du redevable de la taxe (le fournisseur).
+  entrée option_débits_redevable contenu booléen
+  interne texte contenu Texte
+  interne exigibilité contenu Cgi_269.Exigibilité
+  résultat moment contenu Cgi_269.Moment
+  # Le paiement d'un acompte avant ce moment ouvre le droit à déduction.
+  résultat acompte_ouvre_droit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Cgi271_2013_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi271_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi271_2021_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi271_2021_07_01
+
+  étiquette version_6
+  exception version_4
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi271_2022_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi271_2023_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi271_2023_12_31
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi271_2026_02_21
+
+  exception version_9
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2013-01-01 au 2020-01-01 | LEGIARTI000026949958
+
+I. 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est due à l'importation ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287.
+
+2. La déduction ne peut pas être opérée si les redevables ne sont pas en
+possession soit desdites factures, soit de la déclaration d'importation sur
+laquelle ils sont désignés comme destinataires réels. Pour les acquisitions
+intracommunautaires, la déduction ne peut être opérée que si les redevables
+ont fait figurer sur la déclaration mentionnée au d du 1 toutes les données
+nécessaires pour constater le montant de la taxe due au titre de ces
+acquisitions et détiennent des factures établies conformément à la
+réglementation communautaire. Toutefois, les redevables qui n'ont pas porté
+sur la déclaration mentionnée au d du 1 le montant de la taxe due au titre
+d'acquisitions intracommunautaires sont autorisés à opérer la déduction
+lorsque les conditions de fond sont remplies et sous réserve de l'application
+de l'amende prévue au 4 de l'article 1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. La taxe déductible dont l'imputation n'a pu être opérée peut faire l'objet
+d'un remboursement dans les conditions, selon les modalités et dans les
+limites fixées par décret en Conseil d'Etat.
+
+V. Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions des articles 262
+et 262 bis, du I de l'article 262 ter, de l'article 263, du 1° du II et du 2°
+du III de l'article 291 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. Pour l'application du présent article, une opération légalement effectuée
+en suspension du paiement de la taxe sur la valeur ajoutée est considérée
+comme en ayant été grevée à concurrence du montant de la somme dont le
+paiement a été suspendu.
+
+### Version du 2020-01-01 au 2021-01-01 | LEGIARTI000037993421
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est acquittée par les redevables eux-mêmes, dans les conditions
+prévues au II de l'article 1695, pour les importations ou les sorties de
+régimes suspensifs mentionnés au 1°, au a du 2° et au 7° du I de l'article 277
+A ou, dans le cas contraire, celle qui est due pour les importations ou les
+sorties de ces régimes ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287.
+
+2. La déduction ne peut pas être opérée si les redevables ne sont pas en
+possession soit desdites factures, soit de la déclaration d'importation sur
+laquelle ils sont désignés comme destinataires réels. Pour les acquisitions
+intracommunautaires et les sorties des régimes suspensifs prévus au 1°, au a
+du 2° et au 7° du I de l'article 277 A, la déduction ne peut être opérée que
+si les redevables ont fait figurer sur la déclaration prévue à l'article 287,
+conformément aux b et b quinquies de son 5, toutes les données nécessaires
+pour constater le montant de la taxe due au titre de ces opérations et
+détiennent des factures établies conformément à la réglementation
+communautaire ou les documents attestant de la sortie de ces régimes
+suspensifs. Toutefois, les redevables qui n'ont pas porté sur cette
+déclaration le montant de la taxe due au titre de ces opérations sont
+autorisés à opérer la déduction lorsque les conditions de fond sont remplies
+et sous réserve de l'application de l'amende prévue au 4 de l'article 1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions des articles 262
+et 262 bis, du I de l'article 262 ter, de l'article 263, du 1° du II et du 2°
+du III de l'article 291 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en suspension du paiement de la taxe sur la valeur ajoutée est
+considérée comme en ayant été grevée à concurrence du montant de la somme dont
+le paiement a été suspendu.
+
+### Version du 2021-01-01 au 2021-07-01 | LEGIARTI000038049454
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Sauf pour les opérations mentionnées au e, celle qui est acquittée par les
+redevables eux-mêmes, dans les conditions prévues au II de l'article 1695,
+pour les importations ou les sorties de régimes suspensifs mentionnés au 1°,
+au a du 2° et au 7° du I de l'article 277 A ou, dans le cas contraire, celle
+qui est due pour les importations ou les sorties de ces régimes ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+de produits pétroliers définis au 1° du 1 de l'article 298 ou pour les sorties
+de ces mêmes produits du régime suspensif prévu au a du 2° du I de l'article
+277 A.
+
+2. La déduction ne peut pas être opérée si les redevables ne sont pas en
+possession soit desdites factures, soit de la déclaration d'importation sur
+laquelle ils sont désignés comme destinataires réels. Pour les acquisitions
+intracommunautaires et les sorties des régimes suspensifs prévus au 1°, au a
+du 2° et au 7° du I de l'article 277 A, la déduction ne peut être opérée que
+si les redevables ont fait figurer sur la déclaration prévue à l'article 287,
+conformément aux b et b quinquies de son 5, toutes les données nécessaires
+pour constater le montant de la taxe due au titre de ces opérations et
+détiennent des factures établies conformément à la réglementation
+communautaire ou les documents attestant de la sortie de ces régimes
+suspensifs. Toutefois, les redevables qui n'ont pas porté sur cette
+déclaration le montant de la taxe due au titre de ces opérations sont
+autorisés à opérer la déduction lorsque les conditions de fond sont remplies
+et sous réserve de l'application de l'amende prévue au 4 de l'article 1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions des articles 262
+et 262 bis, du I de l'article 262 ter, de l'article 263, du 1° du II et du 2°
+du III de l'article 291 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en suspension du paiement de la taxe sur la valeur ajoutée est
+considérée comme en ayant été grevée à concurrence du montant de la somme dont
+le paiement a été suspendu.
+
+### Version du 2021-07-01 au 2022-01-01 | LEGIARTI000043011939
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Sauf pour les opérations mentionnées au e, celle qui est acquittée par les
+redevables eux-mêmes, dans les conditions prévues au II de l'article 1695,
+pour les importations ou les sorties de régimes suspensifs mentionnés au 1°,
+au a du 2° et au 7° du I de l'article 277 A ou, dans le cas contraire, celle
+qui est due pour les importations ou les sorties de ces régimes ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+de produits pétroliers définis au 1° du 1 de l'article 298 ou pour les sorties
+de ces mêmes produits du régime suspensif prévu au a du 2° du I de l'article
+277 A.
+
+2. La déduction ne peut pas être opérée si les redevables ne sont pas en
+possession soit desdites factures, soit de la déclaration d'importation sur
+laquelle ils sont désignés comme destinataires réels. Pour les acquisitions
+intracommunautaires et les sorties des régimes suspensifs prévus au 1°, au a
+du 2° et au 7° du I de l'article 277 A, la déduction ne peut être opérée que
+si les redevables ont fait figurer sur la déclaration prévue à l'article 287,
+conformément aux b et b quinquies de son 5, toutes les données nécessaires
+pour constater le montant de la taxe due au titre de ces opérations et
+détiennent des factures établies conformément à la réglementation
+communautaire ou les documents attestant de la sortie de ces régimes
+suspensifs. Toutefois, les redevables qui n'ont pas porté sur cette
+déclaration le montant de la taxe due au titre de ces opérations sont
+autorisés à opérer la déduction lorsque les conditions de fond sont remplies
+et sous réserve de l'application de l'amende prévue au 4 de l'article 1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions des articles 262
+et 262 bis, des I et III de l'article 262 ter, de l'article 263, du 1° du II
+et du 2° du III de l'article 291 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en suspension du paiement de la taxe sur la valeur ajoutée est
+considérée comme en ayant été grevée à concurrence du montant de la somme dont
+le paiement a été suspendu.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044983808
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+ou sorties des régimes suspensifs mentionnés au I de l'article 277 A ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) (Abrogé).
+
+2. La déduction peut être opérée :
+
+a) Pour les livraisons de biens et les prestations de services, si les
+redevables sont en possession des factures ;
+
+b) Pour les autres opérations, si les redevables ont fait figurer sur la
+déclaration prévue à l'article 287, conformément au 5 du même article 287,
+toutes les données nécessaires pour constater le montant de la taxe due au
+titre de ces opérations et s'ils détiennent :
+
+1° Pour les acquisitions intracommunautaires, des factures établies
+conformément à la réglementation de l'Union européenne ;
+
+2° Pour les importations, soit la déclaration d'importation, soit les
+documents mentionnant le numéro, la date de cette déclaration et la base
+imposable constatée conformément au dernier alinéa de l'article 292, au moyen
+desquels leur rend compte la personne remplissant, pour leur compte, les
+obligations prévues au 3 de l'article 293 A ;
+
+3° Pour les sorties des régimes suspensifs mentionnés au I de l'article 277 A,
+les documents attestant de la sortie de ces régimes ainsi que les factures,
+déclarations d'importation ou autres documents à partir desquels la base
+d'imposition a été calculée.
+
+Toutefois, dans les cas prévus au b du présent 2, les redevables qui n'ont pas
+porté sur la déclaration le montant de la taxe due au titre de ces opérations
+sont autorisés à opérer la déduction lorsque les conditions de fond sont
+remplies, sans préjudice de l'application de l'amende prévue au 4 de l'article
+1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions des articles 262,
+262-00 bis et 262 bis, des I et III de l'article 262 ter, de l'article 263, du
+1° du II et du 2° du III de l'article 291 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en franchise, conformément à l'article 275, ou en suspension de
+paiement, conformément au I de l'article 277 A, de la taxe sur la valeur
+ajoutée est considérée comme en ayant été grevée à concurrence du montant de
+la somme bénéficiant de la franchise ou dont le paiement a été suspendu.
+
+### Version du 2023-01-01 au 2023-12-31 | LEGIARTI000046869042
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+ou sorties des régimes suspensifs mentionnés au I de l'article 277 A ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) (Abrogé).
+
+2. La déduction peut être opérée :
+
+a) Pour les livraisons de biens et les prestations de services, si les
+redevables sont en possession des factures ;
+
+b) Pour les autres opérations, si les redevables ont fait figurer sur la
+déclaration prévue à l'article 287, conformément au 5 du même article 287,
+toutes les données nécessaires pour constater le montant de la taxe due au
+titre de ces opérations et s'ils détiennent :
+
+1° Pour les acquisitions intracommunautaires, des factures établies
+conformément à la réglementation de l'Union européenne ;
+
+2° Pour les importations, soit la déclaration d'importation, soit les
+documents mentionnant le numéro, la date de cette déclaration et la base
+imposable constatée conformément au dernier alinéa de l'article 292, au moyen
+desquels leur rend compte la personne remplissant, pour leur compte, les
+obligations prévues au 3 de l'article 293 A ;
+
+3° Pour les sorties des régimes suspensifs mentionnés au I de l'article 277 A,
+les documents attestant de la sortie de ces régimes ainsi que les factures,
+déclarations d'importation ou autres documents à partir desquels la base
+d'imposition a été calculée.
+
+Toutefois, dans les cas prévus au b du présent 2, les redevables qui n'ont pas
+porté sur la déclaration le montant de la taxe due au titre de ces opérations
+sont autorisés à opérer la déduction lorsque les conditions de fond sont
+remplies, sans préjudice de l'application de l'amende prévue au 4 de l'article
+1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions du 8 de l'article
+261, des articles 262, 262-00 bis et 262 bis, des I et III de l'article 262
+ter, de l'article 263, des 1° et 2° bis du II et du 2° du III de l'article 291
+;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en franchise, conformément à l'article 275, ou en suspension de
+paiement, conformément au I de l'article 277 A, de la taxe sur la valeur
+ajoutée est considérée comme en ayant été grevée à concurrence du montant de
+la somme bénéficiant de la franchise ou dont le paiement a été suspendu.
+
+### Version du 2023-12-31 au 2026-02-21 | LEGIARTI000048835114
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+ou sorties des régimes suspensifs mentionnés au I de l'article 277 A ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) (Abrogé).
+
+2. La déduction peut être opérée :
+
+a) Pour les livraisons de biens et les prestations de services, si les
+redevables sont en possession des factures ;
+
+b) Pour les autres opérations, si les redevables ont fait figurer sur la
+déclaration prévue à l'article 287, conformément au 5 du même article 287,
+toutes les données nécessaires pour constater le montant de la taxe due au
+titre de ces opérations et s'ils détiennent :
+
+1° Pour les acquisitions intracommunautaires, des factures établies
+conformément à la réglementation de l'Union européenne ;
+
+2° Pour les importations, soit la déclaration d'importation, soit les
+documents mentionnant le numéro, la date de cette déclaration et la base
+imposable constatée conformément au dernier alinéa de l'article 292, au moyen
+desquels leur rend compte la personne remplissant, pour leur compte, les
+obligations prévues au 3 de l'article 293 A ;
+
+3° Pour les sorties des régimes suspensifs mentionnés au I de l'article 277 A,
+les documents attestant de la sortie de ces régimes ainsi que les factures,
+déclarations d'importation ou autres documents à partir desquels la base
+d'imposition a été calculée.
+
+Toutefois, dans les cas prévus au b du présent 2, les redevables qui n'ont pas
+porté sur la déclaration le montant de la taxe due au titre de ces opérations
+sont autorisés à opérer la déduction lorsque les conditions de fond sont
+remplies, sans préjudice de l'application de l'amende prévue au 4 de l'article
+1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions du 8 de l'article
+261, des articles 262, 262-00 bis et 262 bis, des I et III de l'article 262
+ter, de l'article 263, des 1° et 2° bis du II et du 2° du III de l'article 291
+;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays ;
+
+e) Les opérations exonérées en application du 4° du 2 de l'article 261.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en franchise, conformément à l'article 275, ou en suspension de
+paiement, conformément au I de l'article 277 A, de la taxe sur la valeur
+ajoutée est considérée comme en ayant été grevée à concurrence du montant de
+la somme bénéficiant de la franchise ou dont le paiement a été suspendu.
+
+### Version du 2026-02-21 au 2222-02-22 | LEGIARTI000053545646
+
+I. - 1. La taxe sur la valeur ajoutée qui a grevé les éléments du prix d'une
+opération imposable est déductible de la taxe sur la valeur ajoutée applicable
+à cette opération.
+
+2. Le droit à déduction prend naissance lorsque la taxe déductible devient
+exigible chez le redevable.
+
+Toutefois, les personnes qui effectuent des opérations occasionnelles soumises
+à la taxe sur la valeur ajoutée n'exercent le droit à déduction qu'au moment
+de la livraison.
+
+3. La déduction de la taxe ayant grevé les biens et les services est opérée
+par imputation sur la taxe due par le redevable au titre du mois pendant
+lequel le droit à déduction a pris naissance.
+
+II. - 1. Dans la mesure où les biens et les services sont utilisés pour les
+besoins de leurs opérations imposables, et à la condition que ces opérations
+ouvrent droit à déduction, la taxe dont les redevables peuvent opérer la
+déduction est, selon le cas :
+
+a) Celle qui figure sur les factures établies conformément aux dispositions de
+l'article 289 et si la taxe pouvait légalement figurer sur lesdites factures ;
+
+b) Celle qui est acquittée par les redevables eux-mêmes pour les importations
+ou sorties des régimes suspensifs mentionnés au I de l'article 277 A ;
+
+c) Celle qui est acquittée par les redevables eux-mêmes lors de l'achat ou de
+la livraison à soi-même des biens ou des services ;
+
+d) Celle qui correspond aux factures d'acquisition intracommunautaire établies
+conformément à la réglementation communautaire dont le montant figure sur la
+déclaration de recettes conformément au b du 5 de l'article 287 ;
+
+e) (Abrogé).
+
+2. La déduction peut être opérée :
+
+a) Pour les livraisons de biens et les prestations de services, si les
+redevables sont en possession des factures ;
+
+b) Pour les autres opérations, si les redevables ont fait figurer sur la
+déclaration prévue à l'article 287, conformément au 5 du même article 287,
+toutes les données nécessaires pour constater le montant de la taxe due au
+titre de ces opérations et s'ils détiennent :
+
+1° Pour les acquisitions intracommunautaires, des factures établies
+conformément à la réglementation de l'Union européenne ;
+
+2° Pour les importations, soit la déclaration d'importation, soit les
+documents mentionnant le numéro, la date de cette déclaration et la base
+imposable constatée conformément au dernier alinéa de l'article 292, au moyen
+desquels leur rend compte la personne remplissant, pour leur compte, les
+obligations prévues au 3 de l'article 293 A ;
+
+3° Pour les sorties des régimes suspensifs mentionnés au I de l'article 277 A,
+les documents attestant de la sortie de ces régimes ainsi que les factures,
+déclarations d'importation ou autres documents à partir desquels la base
+d'imposition a été calculée.
+
+Toutefois, dans les cas prévus au b du présent 2, les redevables qui n'ont pas
+porté sur la déclaration le montant de la taxe due au titre de ces opérations
+sont autorisés à opérer la déduction lorsque les conditions de fond sont
+remplies, sans préjudice de l'application de l'amende prévue au 4 de l'article
+1788 A.
+
+3. Lorsque ces factures ou ces documents font l'objet d'une rectification, les
+redevables doivent apporter les rectifications correspondantes dans leurs
+déductions et les mentionner sur la déclaration qu'ils souscrivent au titre du
+mois au cours duquel ils ont eu connaissance de cette rectification.
+
+III. - A cet effet, les assujettis, qui sont autorisés à opérer globalement
+l'imputation de la taxe sur la valeur ajoutée, sont tenus de procéder à une
+régularisation :
+
+a) Si les marchandises ont disparu ;
+
+b) Lorsque l'opération n'est pas effectivement soumise à l'impôt ;
+
+IV. - La taxe déductible dont l'imputation n'a pu être opérée peut faire
+l'objet d'un remboursement dans les conditions, selon les modalités et dans
+les limites fixées par décret en Conseil d'Etat.
+
+V. - Ouvrent droit à déduction dans les mêmes conditions que s'ils étaient
+soumis à la taxe sur la valeur ajoutée :
+
+a) Les opérations d'assurances et de réassurances et les opérations de
+courtages d'assurances et de réassurances lorsqu'elles concernent :
+
+1° Les assurés ou réassurés domiciliés ou établis en dehors de l'Union
+européenne ;
+
+2° Des exportations de biens ;
+
+b) Les services bancaires et financiers exonérés en application des
+dispositions des a à e du 1° de l'article 261 C lorsqu'ils sont rendus à des
+personnes domiciliées ou établies en dehors de l'Union européenne ou se
+rapportent à des exportations de biens ;
+
+c) Les opérations exonérées en application des dispositions du 8 de l'article
+261, des articles 262, 262-00 bis et 262 bis, des I et III de l'article 262
+ter, de l'article 263, des 1° et 2° bis du II et du 2° du III de l'article 291
+et du 1° du 1 de l'article 295 ;
+
+d) Les opérations non imposables en France réalisées par des assujettis dans
+la mesure où elles ouvriraient droit à déduction si leur lieu d'imposition se
+situait en France. Un décret en Conseil d'Etat fixe les modalités et les
+limites du remboursement de la taxe déductible au titre de ces opérations ; ce
+décret peut instituer des règles différentes suivant que les assujettis sont
+domiciliés ou établis dans les Etats membres de l'Union européenne ou dans
+d'autres pays ;
+
+e) Les opérations exonérées en application du 4° du 2 de l'article 261.
+
+VI. - Pour l'application du présent article, une opération légalement
+effectuée en franchise, conformément à l'article 275, ou en suspension de
+paiement, conformément au I de l'article 277 A, de la taxe sur la valeur
+ajoutée est considérée comme en ayant été grevée à concurrence du montant de
+la somme bénéficiant de la franchise ou dont le paiement a été suspendu.
+
+```catala
+champ d'application NaissanceDroitDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 2, premier alinéa : « Le droit à déduction prend naissance lorsque la
+  # taxe déductible devient exigible chez le redevable. »
+  définition exigibilité égal à résultat de Cgi_269.Exigibilité avec {
+    -- date_appréciation: date_appréciation
+    -- opération: opération
+    -- option_débits: option_débits_redevable
+  }
+  définition moment égal à exigibilité.moment
+  définition acompte_ouvre_droit égal à
+    non (texte sous forme AucunTexte) et exigibilité.acompte_exigible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAchatServices:
+  résultat r contenu NaissanceDroitDéduction
+
+champ d'application TestAchatServices:
+  définition r égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2026-02-21|
+    -- opération: Cgi_269.Opération.PrestationDeServices
+    -- option_débits_redevable: faux
+  }
+  assertion r.moment sous forme Cgi_269.Moment.Encaissement
+  assertion r.acompte_ouvre_droit
+
+#[test]
+déclaration champ d'application TestAchatServicesDébits:
+  résultat r contenu NaissanceDroitDéduction
+
+champ d'application TestAchatServicesDébits:
+  définition r égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2020-01-01|
+    -- opération: Cgi_269.Opération.PrestationDeServices
+    -- option_débits_redevable: vrai
+  }
+  assertion r.moment sous forme Cgi_269.Moment.Débit
+
+#[test]
+déclaration champ d'application TestAchatBiens2022:
+  résultat r contenu NaissanceDroitDéduction
+
+champ d'application TestAchatBiens2022:
+  définition r égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2022-12-31|
+    -- opération: Cgi_269.Opération.LivraisonDeBiens
+    -- option_débits_redevable: faux
+  }
+  assertion r.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion non r.acompte_ouvre_droit
+
+#[test]
+déclaration champ d'application TestAchatBiens2023:
+  résultat r contenu NaissanceDroitDéduction
+
+champ d'application TestAchatBiens2023:
+  définition r égal à résultat de NaissanceDroitDéduction avec {
+    -- date_appréciation: |2023-12-31|
+    -- opération: Cgi_269.Opération.LivraisonDeBiens
+    -- option_débits_redevable: faux
+  }
+  assertion r.moment sous forme Cgi_269.Moment.FaitGénérateur
+  assertion r.acompte_ouvre_droit
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat ok contenu booléen
+
+champ d'application TestVersions:
+  définition ok égal à vrai
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2013-01-01| }).texte sous forme Cgi271_2013_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2020-12-31| }).texte sous forme Cgi271_2020_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2021-01-01| }).texte sous forme Cgi271_2021_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2021-07-01| }).texte sous forme Cgi271_2021_07_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2022-01-01| }).texte sous forme Cgi271_2022_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2023-12-30| }).texte sous forme Cgi271_2023_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2023-12-31| }).texte sous forme Cgi271_2023_12_31
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2026-02-21| }).texte sous forme Cgi271_2026_02_21
+```

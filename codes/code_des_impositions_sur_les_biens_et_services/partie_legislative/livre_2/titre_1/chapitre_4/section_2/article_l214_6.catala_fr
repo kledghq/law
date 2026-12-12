@@ -1,0 +1,137 @@
+> Module Cibs_l214_6
+
+> Usage de Cibs_l214_9
+
+## Code des impositions sur les biens et services, article L214-6
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre IV : EXIGIBILITÉ ; Section 2 : Prestations de services_
+
+**Quand la TVA d'une prestation de services devient exigible, à compter du
+1er janvier 2027.** Le champ ExigibilitéPrestation donne les moments
+d'exigibilité : chaque perception d'une contrepartie par le fournisseur et,
+s'il a exercé l'option pour les débits (article L214-9, module Cibs_l214_9),
+l'émission de la facture pour ce qui n'est pas déjà perçu. Succède au c du 2
+de l'article 269 du code général des impôts (module Cgi_269).
+
+Une rédaction tenue, en vigueur le 1er janvier 2027 (ordonnance n° 2026-671
+du 27 juillet 2026, article 19, I) ; la rédaction que LEGI date du 1er
+septembre 2026 au 29 juillet 2026 n'est jamais entrée en vigueur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2146_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExigibilitéPrestation:
+  entrée date_appréciation contenu date
+  entrée option_débits contenu booléen
+  interne texte contenu Texte
+  interne option contenu Cibs_l214_9.OptionDébits
+  résultat exigible_à_la_perception contenu booléen
+  résultat exigible_à_l_émission_de_la_facture contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2146_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525647
+
+Par dérogation à l'article L. 141-2 et sous réserve des autres dispositions de
+la présente sous-section, la taxe à laquelle est soumise une prestation de
+services, autre qu'une opération assimilée, devient exigible au moment de
+chaque perception par le fournisseur d'une contrepartie de cette opération. Le
+fournisseur d'une prestation de services peut, toutefois, exercer l'option
+pour les débits prévue à l'article L. 214-9.
+
+En cas de restitution d'une contrepartie par le fournisseur, le droit à
+minoration de taxe devient exigible à ce moment.
+
+```catala
+champ d'application ExigibilitéPrestation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, seconde phrase : l'option pour les débits de l'article
+  # L214-9.
+  définition option égal à résultat de Cibs_l214_9.OptionDébits avec {
+    -- date_appréciation: date_appréciation
+    -- option_exercée: option_débits
+  }
+
+  # Premier alinéa : « au moment de chaque perception par le fournisseur
+  # d'une contrepartie de cette opération ». Sous l'option, la perception qui
+  # précède la facture garde son effet (L214-9, troisième alinéa).
+  définition exigible_à_la_perception égal à
+    texte sous forme Cibsl2146_2027_01_01
+
+  définition exigible_à_l_émission_de_la_facture égal à
+    texte sous forme Cibsl2146_2027_01_01
+    et option.exigible_à_l_émission_de_la_facture
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPerception:
+  résultat r contenu ExigibilitéPrestation
+
+champ d'application TestPerception:
+  définition r égal à résultat de ExigibilitéPrestation avec {
+    -- date_appréciation: |2027-01-01|
+    -- option_débits: faux
+  }
+  assertion r.exigible_à_la_perception
+  assertion non r.exigible_à_l_émission_de_la_facture
+
+#[test]
+déclaration champ d'application TestDébits:
+  résultat r contenu ExigibilitéPrestation
+
+champ d'application TestDébits:
+  définition r égal à résultat de ExigibilitéPrestation avec {
+    -- date_appréciation: |2027-06-30|
+    -- option_débits: vrai
+  }
+  assertion r.exigible_à_la_perception
+  assertion r.exigible_à_l_émission_de_la_facture
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu ExigibilitéPrestation
+
+champ d'application TestVeille:
+  définition r égal à résultat de ExigibilitéPrestation avec {
+    -- date_appréciation: |2026-12-31|
+    -- option_débits: vrai
+  }
+  assertion non r.exigible_à_la_perception
+  assertion non r.exigible_à_l_émission_de_la_facture
+```

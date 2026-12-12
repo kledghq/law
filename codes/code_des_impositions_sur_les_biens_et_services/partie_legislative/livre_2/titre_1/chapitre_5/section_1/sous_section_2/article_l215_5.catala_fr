@@ -1,0 +1,237 @@
+> Module Cibs_l215_5
+
+> Usage de Cibs_l215_4
+
+## Code des impositions sur les biens et services, article L215-5
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES ; Section 1 : Redevables ; Sous-section 2 : Opérations fournies depuis l'étranger_
+
+**What this article computes.** Le champ Redevable dit si le destinataire est redevable
+de la taxe (autoliquidation) : l'opération est fournie depuis l'étranger
+(article L215-4, module Cibs_l215_4) à un assujetti ou à une personne morale
+non assujettie, sauf petit acquéreur non identifié en France (article
+L232-10). Sinon le redevable est celui qui effectue l'opération (article
+L215-2), sous réserve des cas particuliers des articles L215-7 à L215-12 et
+L231-38, qui ne sont pas calculés ici. Succède, à compter du 1er janvier
+2027, au second alinéa du 1 et au 2 de l'article 283 du code général des
+impôts (module Cgi_283) : la condition d'un numéro de TVA en France du
+destinataire a disparu.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2155_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Destinataire:
+  -- Assujetti
+  -- PersonneMoraleNonAssujettie
+  -- Particulier
+
+déclaration champ d'application Redevable:
+  entrée date_appréciation contenu date
+  # Livraison de biens ou prestation de services, autre qu'une opération
+  # assimilée.
+  entrée opération_assimilée contenu booléen
+  # 1° : située sur l'un des trois territoires de taxation (article L211-7).
+  entrée située_sur_un_territoire_de_taxation contenu booléen
+  # 2° : siège des activités du fournisseur sur l'un de ces territoires.
+  entrée siège_fournisseur_sur_un_territoire_de_taxation contenu booléen
+  # 3° : établissement fournisseur de l'opération, différent du siège, situé
+  # sur l'un de ces territoires.
+  entrée établissement_fournisseur_sur_un_territoire_de_taxation contenu booléen
+  entrée destinataire contenu Destinataire
+  # Petit acquéreur non identifié en France (article L232-10).
+  entrée petit_acquéreur_non_identifié contenu booléen
+  interne texte contenu Texte
+  interne l215_4 contenu Cibs_l215_4.OpérationFournieDepuisLÉtranger
+  résultat fournie_depuis_l_étranger contenu booléen
+  résultat destinataire_redevable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction du 2026-09-01 (LEGIARTI000053106461) n'est jamais entrée en vigueur : elle n'a pas
+# d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2155_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053106461
+
+Par dérogation à l'article L. 215-1, le destinataire est redevable de la taxe
+à laquelle est soumise l'opération fournie depuis l'étranger à un assujetti ou
+une personne morale non assujettie.
+
+Le premier alinéa n'est pas applicable lorsque le destinataire est un petit
+acquéreur non identifié en France au sens de l'article L. 222-10.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525595
+
+Par dérogation à l'article L. 215-2, le destinataire est redevable de la taxe
+à laquelle est soumise l'opération fournie depuis l'étranger à un assujetti ou
+une personne morale non assujettie.
+
+Le premier alinéa n'est pas applicable lorsque le destinataire est un petit
+acquéreur non identifié en France au sens de l'article L. 232-10.
+
+```catala
+champ d'application Redevable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition l215_4 égal à
+    résultat de Cibs_l215_4.OpérationFournieDepuisLÉtranger avec {
+      -- date_appréciation: date_appréciation
+      -- opération_assimilée: opération_assimilée
+      -- située_sur_un_territoire_de_taxation:
+        située_sur_un_territoire_de_taxation
+      -- siège_fournisseur_sur_un_territoire_de_taxation:
+        siège_fournisseur_sur_un_territoire_de_taxation
+      -- établissement_fournisseur_sur_un_territoire_de_taxation:
+        établissement_fournisseur_sur_un_territoire_de_taxation
+    }
+
+  définition fournie_depuis_l_étranger égal à l215_4.fournie_depuis_l_étranger
+
+  # Premier alinéa : opération fournie depuis l'étranger à un assujetti ou
+  # une personne morale non assujettie. Second alinéa : sauf petit acquéreur
+  # non identifié en France.
+  définition destinataire_redevable égal à
+    (texte sous forme Cibsl2155_2027_01_01)
+    et fournie_depuis_l_étranger
+    et non petit_acquéreur_non_identifié
+    et (selon destinataire sous forme
+        -- Assujetti: vrai
+        -- PersonneMoraleNonAssujettie: vrai
+        -- Particulier: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAssujetti:
+  résultat r contenu Redevable
+
+champ d'application TestAssujetti:
+  # Service d'un fournisseur irlandais à une société française.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-01-01|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: Assujetti
+    -- petit_acquéreur_non_identifié: faux
+  }
+  assertion r.fournie_depuis_l_étranger
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestPersonneMorale:
+  résultat r contenu Redevable
+
+champ d'application TestPersonneMorale:
+  # Personne morale non assujettie.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: PersonneMoraleNonAssujettie
+    -- petit_acquéreur_non_identifié: faux
+  }
+  assertion r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestParticulier:
+  résultat r contenu Redevable
+
+champ d'application TestParticulier:
+  # Particulier : le fournisseur reste redevable.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: Particulier
+    -- petit_acquéreur_non_identifié: faux
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestPetitAcquéreur:
+  résultat r contenu Redevable
+
+champ d'application TestPetitAcquéreur:
+  # Second alinéa : petit acquéreur non identifié en France.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: PersonneMoraleNonAssujettie
+    -- petit_acquéreur_non_identifié: vrai
+  }
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestFournisseurFrançais:
+  résultat r contenu Redevable
+
+champ d'application TestFournisseurFrançais:
+  # Fournisseur dont le siège est en France.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2027-06-30|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: vrai
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: Assujetti
+    -- petit_acquéreur_non_identifié: faux
+  }
+  assertion non r.fournie_depuis_l_étranger
+  assertion non r.destinataire_redevable
+
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat r contenu Redevable
+
+champ d'application TestAvant2027:
+  # Avant 2027 : article 283 du code général des impôts.
+  définition r égal à résultat de Redevable avec {
+    -- date_appréciation: |2026-12-31|
+    -- opération_assimilée: faux
+    -- située_sur_un_territoire_de_taxation: vrai
+    -- siège_fournisseur_sur_un_territoire_de_taxation: faux
+    -- établissement_fournisseur_sur_un_territoire_de_taxation: faux
+    -- destinataire: Assujetti
+    -- petit_acquéreur_non_identifié: faux
+  }
+  assertion non r.destinataire_redevable
+```

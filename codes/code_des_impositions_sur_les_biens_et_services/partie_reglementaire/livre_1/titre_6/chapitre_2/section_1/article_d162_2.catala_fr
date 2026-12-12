@@ -1,0 +1,198 @@
+> Module Cibs_d162_2
+
+## Code des impositions sur les biens et services, article D162-2
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre II : RÉGIME SIMPLIFIÉ DE DÉCLARATION ; Section 1 : Effets du régime simplifié_
+
+**What this article computes.** The periods of the start and the end of the
+simplified regime when the exercice does not coincide with the calendar year:
+the first period, from 1 January to the closing of the exercice that year
+(scope PremièrePériode); the last one, from the opening of the exercice to
+31 December (scope DernièrePériode); the calendar year without any closing,
+an additional period (scope PériodeAdditionnelle). Versions held: one section per version
+below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+
+Lecture retenue. L'article vaut pour les redevables dont l'exercice comptable
+ne coïncide pas avec l'année civile : les champs ne le vérifient pas. L'échéance
+de ces périodes est à l'article A. 161-28.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd1622_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# 1° : première période déclarative relevant du régime simplifié.
+déclaration champ d'application PremièrePériode:
+  entrée date_appréciation contenu date
+  # Clôture de l'exercice comptable intervenant l'année du début du régime.
+  entrée clôture_exercice contenu date
+  interne texte contenu Texte
+  résultat début_période contenu date
+  résultat fin_période contenu date
+
+# 2° : dernière période déclarative relevant du régime simplifié.
+déclaration champ d'application DernièrePériode:
+  entrée date_appréciation contenu date
+  # Ouverture de l'exercice comptable en cours au 31 décembre, dernier jour
+  # du régime.
+  entrée ouverture_exercice contenu date
+  interne texte contenu Texte
+  résultat début_période contenu date
+  résultat fin_période contenu date
+
+# 3° : année civile sans clôture d'exercice.
+déclaration champ d'application PériodeAdditionnelle:
+  entrée date_appréciation contenu date
+  entrée année_civile contenu entier
+  # Les dates de clôture des exercices comptables du redevable.
+  entrée clôtures contenu liste de date
+  interne texte contenu Texte
+  # Vrai quand aucun exercice n'est clôturé pendant l'année civile.
+  résultat additionnelle contenu booléen
+  résultat début_période contenu date
+  résultat fin_période contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd1622_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803740
+
+Les impositions sont déclarées dans les conditions prévues par les
+dispositions de la section 5 du chapitre Ier du présent titre. En outre, pour
+les périodes de début et de fin de régime des redevables pour lesquelles
+l'exercice comptable ne coïncide pas avec l'année civile :
+
+1° La première période déclarative relevant du régime simplifié débute le 1er
+janvier et s'achève à la clôture de l'exercice comptable intervenant la même
+année ;
+
+2° La dernière période déclarative relevant du régime simplifié débute à
+l'ouverture de l'exercice comptable et s'achève le 31 décembre de la même
+année ;
+
+3° Lorsqu'au cours d'une année civile, aucun exercice comptable n'est clôturé,
+cette année civile constitue une période déclarative additionnelle à celles
+intervenant, le cas échéant, au titre du même exercice au cours de l'année
+précédente et de l'année suivante.
+
+```catala
+champ d'application PremièrePériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1° : « débute le 1er janvier et s'achève à la clôture de l'exercice
+  # comptable intervenant la même année »
+  définition début_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de clôture_exercice), 1, 1
+  définition fin_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à clôture_exercice
+
+champ d'application DernièrePériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 2° : « débute à l'ouverture de l'exercice comptable et s'achève le 31
+  # décembre de la même année »
+  définition début_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à ouverture_exercice
+  définition fin_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de ouverture_exercice), 12, 31
+
+champ d'application PériodeAdditionnelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 3° : « Lorsqu'au cours d'une année civile, aucun exercice comptable n'est
+  # clôturé, cette année civile constitue une période déclarative
+  # additionnelle »
+  définition additionnelle sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à
+    non (existe clôture parmi clôtures tel que
+      Date.accès_année de clôture = année_civile)
+  définition début_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à Date.depuis_année_mois_jour de année_civile, 1, 1
+  définition fin_période sous condition texte sous forme Cibsd1622_2025_01_01
+  conséquence égal à Date.depuis_année_mois_jour de année_civile, 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièrePériode:
+  résultat r contenu PremièrePériode
+
+champ d'application TestPremièrePériode:
+  # Régime simplifié à compter du 1er janvier 2025, exercice clos le 30 juin.
+  définition r égal à résultat de PremièrePériode avec {
+    -- date_appréciation: |2025-01-01|
+    -- clôture_exercice: |2025-06-30| }
+  assertion r.début_période = |2025-01-01|
+  assertion r.fin_période = |2025-06-30|
+
+#[test]
+déclaration champ d'application TestDernièrePériode:
+  résultat r contenu DernièrePériode
+
+champ d'application TestDernièrePériode:
+  # Exercice ouvert le 1er juillet 2025, régime quitté au 1er janvier 2026.
+  définition r égal à résultat de DernièrePériode avec {
+    -- date_appréciation: |2025-12-31|
+    -- ouverture_exercice: |2025-07-01| }
+  assertion r.début_période = |2025-07-01|
+  assertion r.fin_période = |2025-12-31|
+
+#[test]
+déclaration champ d'application TestPériodeAdditionnelle:
+  résultat a contenu PériodeAdditionnelle
+  résultat b contenu PériodeAdditionnelle
+  résultat c contenu PériodeAdditionnelle
+
+champ d'application TestPériodeAdditionnelle:
+  # Exercice du 1er octobre 2024 au 31 mars 2026 : aucune clôture en 2025.
+  définition a égal à résultat de PériodeAdditionnelle avec {
+    -- date_appréciation: |2025-12-31| -- année_civile: 2025
+    -- clôtures: [|2024-09-30|; |2026-03-31|] }
+  # Une clôture le 31 décembre 2025 : pas de période additionnelle.
+  définition b égal à résultat de PériodeAdditionnelle avec {
+    -- date_appréciation: |2025-12-31| -- année_civile: 2025
+    -- clôtures: [|2024-09-30|; |2025-12-31|] }
+  # Une clôture le 1er janvier 2026 ne compte pas pour 2025.
+  définition c égal à résultat de PériodeAdditionnelle avec {
+    -- date_appréciation: |2025-12-31| -- année_civile: 2025
+    -- clôtures: [|2024-12-31|; |2026-01-01|] }
+  assertion a.additionnelle
+  assertion a.début_période = |2025-01-01|
+  assertion a.fin_période = |2025-12-31|
+  assertion non b.additionnelle
+  assertion c.additionnelle
+```

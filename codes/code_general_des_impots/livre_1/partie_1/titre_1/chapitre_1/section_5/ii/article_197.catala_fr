@@ -1,0 +1,1734 @@
+> Module Cgi_197
+
+## Code général des impôts, article 197
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu_
+
+**What this article computes.** Le champ ImpôtBarème calcule l'impôt sur le
+revenu d'un foyer par le barème progressif, pour ce que le simulateur de
+rémunération de Kledg en utilise :
+- I, 1 : le barème par part de quotient familial (limites des tranches et
+  taux de chaque rédaction ; 14 % puis 11 % pour la première tranche imposée,
+  30 %, 41 % et 45 % ensuite) ;
+- I, 2, premier alinéa : le plafonnement général de la réduction d'impôt due
+  aux demi-parts qui s'ajoutent à une part (contribuable seul) ou à deux
+  parts (imposition commune) ;
+- I, 4, a : la décote (montant diminué des trois quarts de l'impôt jusqu'à la
+  rédaction de juillet 2020, de 45,25 % de l'impôt ensuite), dans la limite de
+  l'impôt.
+
+Hors du champ : les plafonds particuliers du 2 (parent isolé, anciens
+combattants, invalides) et leurs réductions complémentaires, la réfaction des
+départements d'outre-mer (3), la réduction de 20 % sous condition de revenu
+du b du 4 (rédactions de 2018 à juillet 2020), les réductions et crédits
+d'impôt (5), les contributions des articles 223 sexies et 224.
+
+Lecture retenue : la date d'appréciation est le jour où l'impôt est calculé ;
+chaque loi de finances écrit ici le barème des revenus de l'année
+précédente (la rédaction du 21 février 2026 est celle des revenus de 2025).
+Le revenu imposable est arrondi par l'appelant (article 1657 : à l'euro le
+plus proche). L'article ne dit pas comment arrondir les calculs
+intermédiaires : chaque tranche, le quotient et la décote sont arrondis au
+centime le plus proche, et l'arrondi à l'euro de la cotisation (article 1657)
+est laissé à l'appelant. Le nombre de parts est une entrée (articles 194 et
+195).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi197_2018_12_31
+  -- Cgi197_2019_06_08
+  -- Cgi197_2020_01_01
+  -- Cgi197_2020_07_25
+  -- Cgi197_2020_12_31
+  -- Cgi197_2022_01_01
+  -- Cgi197_2023_01_01
+  -- Cgi197_2024_01_01
+  -- Cgi197_2025_02_16
+  -- Cgi197_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImpôtBarème:
+  entrée date_appréciation contenu date
+  # Revenu net imposable du foyer.
+  entrée revenu_imposable contenu argent
+  # Nombre de parts de quotient familial (articles 194 et 195).
+  entrée nombre_parts contenu décimal
+  # Contribuables mariés ou pacsés soumis à une imposition commune.
+  entrée imposition_commune contenu booléen
+  interne texte contenu Texte
+  interne limite_1 contenu argent
+  interne limite_2 contenu argent
+  interne limite_3 contenu argent
+  interne limite_4 contenu argent
+  interne taux_1 contenu décimal
+  interne plafond_demi_part contenu argent
+  interne décote_seul contenu argent
+  interne décote_commune contenu argent
+  interne décote_taux contenu décimal
+  interne droits contenu argent dépend de quotient contenu argent
+  interne parts_de_base contenu décimal
+  interne impôt_plancher contenu argent
+  résultat impôt_avec_quotient contenu argent
+  résultat impôt_parts_de_base contenu argent
+  résultat plafonnement_appliqué contenu booléen
+  résultat impôt_brut contenu argent
+  résultat décote contenu argent
+  résultat impôt contenu argent
+  résultat taux_marginal contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi197_2018_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi197_2019_06_08
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi197_2020_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi197_2020_07_25
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi197_2020_12_31
+
+  étiquette version_7
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi197_2022_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi197_2023_01_01
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi197_2024_01_01
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi197_2025_02_16
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi197_2026_02_21
+
+  # La rédaction LEGIARTI000041479341 (du 2021-01-01 au 2020-12-31) n'a jamais été en vigueur :
+  # elle n'a pas d'étiquette.
+```
+
+### Version du 2018-12-31 au 2019-06-08 | LEGIARTI000037985566
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 9 964 € le taux de :
+
+– 14 % pour la fraction supérieure à 9 964 € et inférieure ou égale à 27 519 €
+;
+
+– 30 % pour la fraction supérieure à 27 519 € et inférieure ou égale à 73 779
+€ ;
+
+– 41 % pour la fraction supérieure à 73 779 € et inférieure ou égale à 156 244
+€ ;
+
+– 45 % pour la fraction supérieure à 156 244 €
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 551 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 660 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 927 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 547 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 728 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+1 196 € et les trois quarts de son montant pour les contribuables
+célibataires, divorcés ou veufs et de la différence entre 1 970 € et les trois
+quarts de son montant pour les contribuables soumis à imposition commune.
+
+b. Le montant de l'impôt résultant du a est réduit dans les conditions prévues
+au sixième alinéa du présent b pour les contribuables dont le montant des
+revenus du foyer fiscal, au sens du 1° du IV de l'article 1417, est inférieur
+à 20 500 €, pour la première part de quotient familial des personnes
+célibataires, veuves ou divorcées, et à 41 000 €, pour les deux premières
+parts de quotient familial des personnes soumises à une imposition commune.
+Ces seuils sont majorés de 3 700 € pour chacune des demi-parts suivantes et de
+la moitié de ce montant pour chacun des quarts de part suivants.
+
+Pour l'application des seuils mentionnés au premier alinéa du présent b, le
+montant des revenus du foyer fiscal est majoré :
+
+1° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés au 1 de l'article 150-0 D
+ou à l'article 150-0 D ter et pour lesquelles il est mis fin au report
+d'imposition dans les conditions prévues à l'article 150-0 D bis, dans leur
+rédaction en vigueur jusqu'au 31 décembre 2013 ;
+
+2° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés aux 1 ter ou 1 quater de
+l'article 150-0 D ou à l'article 150-0 D ter, et des créances mentionnées aux
+I et II de l'article 167 bis, pour la seule détermination du premier terme de
+la différence mentionnée au deuxième alinéa du 1 du II bis du même article 167
+bis ;
+
+3° Du montant des plus-values mentionnées au I de l'article 150-0 B ter,
+déterminées le cas échéant avant application de l'abattement pour durée de
+détention mentionné aux 1 ter ou 1 quater de l'article 150-0 D, pour la seule
+détermination du premier terme de la différence mentionné au deuxième alinéa
+du 2° du a du 2 ter de l'article 200 A pour l'application de la seconde phrase
+du 3° du même a.
+
+Le taux de la réduction prévue au premier alinéa du présent b est de 20 %.
+Toutefois, pour les contribuables dont les revenus du foyer fiscal, au sens du
+1° du IV de l'article 1417, excèdent 18 500 €, pour la première part de
+quotient familial des personnes célibataires, veuves ou divorcées, ou 37 000
+€, pour les deux premières parts de quotient familial des personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues au même premier alinéa, le taux de la réduction d'impôt est
+égal à 20 % multiplié par le rapport entre :
+
+– au numérateur, la différence entre 20 500 €, pour les personnes
+célibataires, veuves ou divorcées, ou 41 000 €, pour les personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues audit premier alinéa, et le montant des revenus mentionnés
+au troisième alinéa du présent b, et ;
+
+– au dénominateur, 2 000 €, pour les personnes célibataires, veuves ou
+divorcées, ou 4 000 €, pour les personnes soumises à une imposition commune.
+
+Les montants de revenus mentionnés au présent b sont révisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2019-06-08 au 2020-01-01 | LEGIARTI000038687475
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 9 964 € le taux de :
+
+– 14 % pour la fraction supérieure à 9 964 € et inférieure ou égale à 27 519 €
+;
+
+– 30 % pour la fraction supérieure à 27 519 € et inférieure ou égale à 73 779
+€ ;
+
+– 41 % pour la fraction supérieure à 73 779 € et inférieure ou égale à 156 244
+€ ;
+
+– 45 % pour la fraction supérieure à 156 244 €
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 551 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 660 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 927 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 547 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 728 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+1 196 € et les trois quarts de son montant pour les contribuables
+célibataires, divorcés ou veufs et de la différence entre 1 970 € et les trois
+quarts de son montant pour les contribuables soumis à imposition commune.
+
+b. Le montant de l'impôt résultant du a est réduit dans les conditions prévues
+au sixième alinéa du présent b pour les contribuables dont le montant des
+revenus du foyer fiscal, au sens du 1° du IV de l'article 1417, est inférieur
+à 21 037 €, pour la première part de quotient familial des personnes
+célibataires, veuves ou divorcées, et à 42 074 €, pour les deux premières
+parts de quotient familial des personnes soumises à une imposition commune.
+Ces seuils sont majorés de 3 797 € pour chacune des demi-parts suivantes et de
+la moitié de ce montant pour chacun des quarts de part suivants.
+
+Pour l'application des seuils mentionnés au premier alinéa du présent b, le
+montant des revenus du foyer fiscal est majoré :
+
+1° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés au 1 de l'article 150-0 D
+ou à l'article 150-0 D ter et pour lesquelles il est mis fin au report
+d'imposition dans les conditions prévues à l'article 150-0 D bis, dans leur
+rédaction en vigueur jusqu'au 31 décembre 2013 ;
+
+2° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés aux 1 ter ou 1 quater de
+l'article 150-0 D ou à l'article 150-0 D ter, et des créances mentionnées aux
+I et II de l'article 167 bis, pour la seule détermination du premier terme de
+la différence mentionnée au deuxième alinéa du 1 du II bis du même article 167
+bis ;
+
+3° Du montant des plus-values mentionnées au I de l'article 150-0 B ter,
+déterminées le cas échéant avant application de l'abattement pour durée de
+détention mentionné aux 1 ter ou 1 quater de l'article 150-0 D, pour la seule
+détermination du premier terme de la différence mentionné au deuxième alinéa
+du 2° du a du 2 ter de l'article 200 A pour l'application de la seconde phrase
+du 3° du même a.
+
+Le taux de la réduction prévue au premier alinéa du présent b est de 20 %.
+Toutefois, pour les contribuables dont les revenus du foyer fiscal, au sens du
+1° du IV de l'article 1417, excèdent 18 985 €, pour la première part de
+quotient familial des personnes célibataires, veuves ou divorcées, ou 37 970
+€, pour les deux premières parts de quotient familial des personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues au même premier alinéa, le taux de la réduction d'impôt est
+égal à 20 % multiplié par le rapport entre :
+
+– au numérateur, la différence entre 21 037 €, pour les personnes
+célibataires, veuves ou divorcées, ou 42 074 €, pour les personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues audit premier alinéa, et le montant des revenus mentionnés
+au troisième alinéa du présent b, et ;
+
+– au dénominateur, 2 052 €, pour les personnes célibataires, veuves ou
+divorcées, ou 4 104 €, pour les personnes soumises à une imposition commune.
+
+Les montants de revenus mentionnés au présent b sont révisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2020-01-01 au 2020-07-25 | LEGIARTI000041464047
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 064 € le taux de :
+
+– 14 % pour la fraction supérieure à 10 064 € et inférieure ou égale à 27 794
+€ ;
+
+– 30 % pour la fraction supérieure à 27 794 € et inférieure ou égale à 74 517
+€ ;
+
+– 41 % pour la fraction supérieure à 74 517 € et inférieure ou égale à 157 806
+€ ;
+
+– 45 % pour la fraction supérieure à 157 806 €
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 567 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 697 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 936 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 562 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 745 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+1 208 € et les trois quarts de son montant pour les contribuables
+célibataires, divorcés ou veufs et de la différence entre 1 990 € et les trois
+quarts de son montant pour les contribuables soumis à imposition commune.
+
+b. Le montant de l'impôt résultant du a est réduit dans les conditions prévues
+au sixième alinéa du présent b pour les contribuables dont le montant des
+revenus du foyer fiscal, au sens du 1° du IV de l'article 1417, est inférieur
+à 21 037 €, pour la première part de quotient familial des personnes
+célibataires, veuves ou divorcées, et à 42 074 €, pour les deux premières
+parts de quotient familial des personnes soumises à une imposition commune.
+Ces seuils sont majorés de 3 797 € pour chacune des demi-parts suivantes et de
+la moitié de ce montant pour chacun des quarts de part suivants.
+
+Pour l'application des seuils mentionnés au premier alinéa du présent b, le
+montant des revenus du foyer fiscal est majoré :
+
+1° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés au 1 de l'article 150-0 D
+ou à l'article 150-0 D ter et pour lesquelles il est mis fin au report
+d'imposition dans les conditions prévues à l'article 150-0 D bis, dans leur
+rédaction en vigueur jusqu'au 31 décembre 2013 ;
+
+2° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés aux 1 ter ou 1 quater de
+l'article 150-0 D ou à l'article 150-0 D ter, et des créances mentionnées aux
+I et II de l'article 167 bis, pour la seule détermination du premier terme de
+la différence mentionnée au deuxième alinéa du 1 du II bis du même article 167
+bis ;
+
+3° Du montant des plus-values mentionnées au I de l'article 150-0 B ter,
+déterminées le cas échéant avant application de l'abattement pour durée de
+détention mentionné aux 1 ter ou 1 quater de l'article 150-0 D, pour la seule
+détermination du premier terme de la différence mentionné au deuxième alinéa
+du 2° du a du 2 ter de l'article 200 A pour l'application de la seconde phrase
+du 3° du même a.
+
+Le taux de la réduction prévue au premier alinéa du présent b est de 20 %.
+Toutefois, pour les contribuables dont les revenus du foyer fiscal, au sens du
+1° du IV de l'article 1417, excèdent 18 985 €, pour la première part de
+quotient familial des personnes célibataires, veuves ou divorcées, ou 37 970
+€, pour les deux premières parts de quotient familial des personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues au même premier alinéa, le taux de la réduction d'impôt est
+égal à 20 % multiplié par le rapport entre :
+
+– au numérateur, la différence entre 21 037 €, pour les personnes
+célibataires, veuves ou divorcées, ou 42 074 €, pour les personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues audit premier alinéa, et le montant des revenus mentionnés
+au troisième alinéa du présent b, et ;
+
+– au dénominateur, 2 052 €, pour les personnes célibataires, veuves ou
+divorcées, ou 4 104 €, pour les personnes soumises à une imposition commune.
+
+Les montants de revenus mentionnés au présent b sont révisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2020-07-25 au 2020-12-31 | LEGIARTI000042159500
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 064 € le taux de :
+
+– 14 % pour la fraction supérieure à 10 064 € et inférieure ou égale à 27 794
+€ ;
+
+– 30 % pour la fraction supérieure à 27 794 € et inférieure ou égale à 74 517
+€ ;
+
+– 41 % pour la fraction supérieure à 74 517 € et inférieure ou égale à 157 806
+€ ;
+
+– 45 % pour la fraction supérieure à 157 806 €
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 567 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 697 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 936 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 562 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 745 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+1 208 € et les trois quarts de son montant pour les contribuables
+célibataires, divorcés ou veufs et de la différence entre 1 990 € et les trois
+quarts de son montant pour les contribuables soumis à imposition commune.
+
+b. Le montant de l'impôt résultant du a est réduit dans les conditions prévues
+au sixième alinéa du présent b pour les contribuables dont le montant des
+revenus du foyer fiscal, au sens du 1° du IV de l'article 1417, est inférieur
+à 21 249 €, pour la première part de quotient familial des personnes
+célibataires, veuves ou divorcées, et à 42 498 €, pour les deux premières
+parts de quotient familial des personnes soumises à une imposition commune.
+Ces seuils sont majorés de 3 836 € pour chacune des demi-parts suivantes et de
+la moitié de ce montant pour chacun des quarts de part suivants.
+
+Pour l'application des seuils mentionnés au premier alinéa du présent b, le
+montant des revenus du foyer fiscal est majoré :
+
+1° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés au 1 de l'article 150-0 D
+ou à l'article 150-0 D ter et pour lesquelles il est mis fin au report
+d'imposition dans les conditions prévues à l'article 150-0 D bis, dans leur
+rédaction en vigueur jusqu'au 31 décembre 2013 ;
+
+2° Du montant des plus-values, déterminées le cas échéant avant application
+des abattements pour durée de détention mentionnés aux 1 ter ou 1 quater de
+l'article 150-0 D ou à l'article 150-0 D ter, et des créances mentionnées aux
+I et II de l'article 167 bis, pour la seule détermination du premier terme de
+la différence mentionnée au deuxième alinéa du 1 du II bis du même article 167
+bis ;
+
+3° Du montant des plus-values mentionnées au I de l'article 150-0 B ter,
+déterminées le cas échéant avant application de l'abattement pour durée de
+détention mentionné aux 1 ter ou 1 quater de l'article 150-0 D, pour la seule
+détermination du premier terme de la différence mentionné au deuxième alinéa
+du 2° du a du 2 ter de l'article 200 A pour l'application de la seconde phrase
+du 3° du même a.
+
+Le taux de la réduction prévue au premier alinéa du présent b est de 20 %.
+Toutefois, pour les contribuables dont les revenus du foyer fiscal, au sens du
+1° du IV de l'article 1417, excèdent 19 176 €, pour la première part de
+quotient familial des personnes célibataires, veuves ou divorcées, ou 38 352
+€, pour les deux premières parts de quotient familial des personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues au même premier alinéa, le taux de la réduction d'impôt est
+égal à 20 % multiplié par le rapport entre :
+
+– au numérateur, la différence entre 21 249 €, pour les personnes
+célibataires, veuves ou divorcées, ou 42 498 €, pour les personnes soumises à
+une imposition commune, ces seuils étant majorés le cas échéant dans les
+conditions prévues audit premier alinéa, et le montant des revenus mentionnés
+au troisième alinéa du présent b, et ;
+
+– au dénominateur, 2 073 €, pour les personnes célibataires, veuves ou
+divorcées, ou 4 146 €, pour les personnes soumises à une imposition commune.
+
+Les montants de revenus mentionnés au présent b sont révisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2020-12-31 au 2022-01-01 | LEGIARTI000042907517
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 084 € le taux de :
+
+– 11 % pour la fraction supérieure à 10 084 € € et inférieure ou égale à 25
+710 € ;
+
+– 30 % pour la fraction supérieure à 25 710 € et inférieure ou égale à 73 516
+€ ;
+
+– 41 % pour la fraction supérieure à 73 516 € et inférieure ou égale à 158 122
+€ ;
+
+– 45 % pour la fraction supérieure à 158 122 €€
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 570 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 704 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 938 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 565 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 748 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+779 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 289 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2021-01-01 au 2020-12-31 | LEGIARTI000041479341
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 064 € le taux de :
+
+– 11 % pour la fraction supérieure à 10 064 € et inférieure ou égale à 25 659
+€ ;
+
+– 30 % pour la fraction supérieure à 25 659 € et inférieure ou égale à 73 369
+€ ;
+
+– 41 % pour la fraction supérieure à 73 369 € et inférieure ou égale à 157 806
+€ ;
+
+– 45 % pour la fraction supérieure à 157 806 €
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 567 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 697 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 936 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 562 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 745 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+777 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 286 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044978323
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 225 € le taux de :
+
+– 11 % pour la fraction supérieure à 10 225 € et inférieure ou égale à 26 070
+€ ;
+
+– 30 % pour la fraction supérieure à 26 070 € et inférieure ou égale à 74 545
+€ ;
+
+– 41 % pour la fraction supérieure à 74 545 € et inférieure ou égale à 160 336
+€ ;
+
+– 45 % pour la fraction supérieure à 160 336 €.
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 592 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 756 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 951 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 587 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 772 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+790 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 307 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046860759
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 10 777 € le taux de :
+
+– 11 % pour la fraction supérieure à 10 777 € et inférieure ou égale à 27 478
+€ ;
+
+– 30 % pour la fraction supérieure à 27 478 € et inférieure ou égale à 78 570
+€ ;
+
+– 41 % pour la fraction supérieure à 78 570 € et inférieure ou égale à 168 994
+€ ;
+
+– 45 % pour la fraction supérieure à 168 994 € .
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 678 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 3 959 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 1 002 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 673 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 868 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+833 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 378 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2024-01-01 au 2025-02-16 | LEGIARTI000048805432
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 11 294 € le taux de :
+
+– 11 % pour la fraction supérieure à 11 294 € et inférieure ou égale à 28 797
+€ ;
+
+– 30 % pour la fraction supérieure à 28 797 € et inférieure ou égale à 82 341
+€ ;
+
+– 41 % pour la fraction supérieure à 82 341 € et inférieure ou égale à 177 106
+€ ;
+
+– 45 % pour la fraction supérieure à 177 106 € .
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 759 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 4 149 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 1 050 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 753 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 958 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+873 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 444 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater B à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051212954
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 11 497 € le taux de :
+
+– 11 % pour la fraction supérieure à 11 497 € et inférieure ou égale à 29 315
+€ ;
+
+– 30 % pour la fraction supérieure à 29 315 € et inférieure ou égale à 83 823
+€ ;
+
+– 41 % pour la fraction supérieure à 83 823 € et inférieure ou égale à 180 294
+€ ;
+
+– 45 % pour la fraction supérieure à 180 294 €.
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 791 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 4 224 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 1 069 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 785 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 1 993 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+889 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 470 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater F à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+### Version à compter du 2026-02-21 | LEGIARTI000053542636
+
+I. – En ce qui concerne les contribuables visés à l'article 4 B, il est fait
+application des règles suivantes pour le calcul de l'impôt sur le revenu :
+
+1. L'impôt est calculé en appliquant à la fraction de chaque part de revenu
+qui excède 11 600 € le taux de :
+
+– 11 % pour la fraction supérieure à 11 600 € et inférieure ou égale à 29 579
+€ ;
+
+– 30 % pour la fraction supérieure à 29 579 € et inférieure ou égale à 84 577
+€ ;
+
+– 41 % pour la fraction supérieure à 84 577 € et inférieure ou égale à 181 917
+€ ;
+
+– 45 % pour la fraction supérieure à 181 917 €.
+
+2. La réduction d'impôt résultant de l'application du quotient familial ne
+peut excéder 1 807 € par demi-part ou la moitié de cette somme par quart de
+part s'ajoutant à une part pour les contribuables célibataires, divorcés,
+veufs ou soumis à l'imposition distincte prévue au 4 de l'article 6 et à deux
+parts pour les contribuables mariés soumis à une imposition commune.
+
+Toutefois, pour les contribuables célibataires, divorcés, ou soumis à
+l'imposition distincte prévue au 4 de l'article 6 qui répondent aux conditions
+fixées au II de l'article 194, la réduction d'impôt correspondant à la part
+accordée au titre du premier enfant à charge est limitée à 4 262 €. Lorsque
+les contribuables entretiennent uniquement des enfants dont la charge est
+réputée également partagée entre l'un et l'autre des parents, la réduction
+d'impôt correspondant à la demi-part accordée au titre de chacun des deux
+premiers enfants est limitée à la moitié de cette somme.
+
+Par dérogation aux dispositions du premier alinéa, la réduction d'impôt
+résultant de l'application du quotient familial, accordée aux contribuables
+qui bénéficient des dispositions des a, b et e du 1 de l'article 195, ne peut
+excéder 1 079 € ;
+
+Les contribuables qui bénéficient d'une demi-part au titre des a, b, c, d, d
+bis, e et f du 1 ainsi que des 2 à 6 de l'article 195 ont droit à une
+réduction d'impôt égale à 1 801 € pour chacune de ces demi-parts lorsque la
+réduction de leur cotisation d'impôt est plafonnée en application du premier
+alinéa. La réduction d'impôt est égale à la moitié de cette somme lorsque la
+majoration visée au 2 de l'article 195 est de un quart de part. Cette
+réduction d'impôt ne peut toutefois excéder l'augmentation de la cotisation
+d'impôt résultant du plafonnement.
+
+Les contribuables veufs ayant des enfants à charge qui bénéficient d'une part
+supplémentaire de quotient familial en application du I de l'article 194 ont
+droit à une réduction d'impôt égale à 2 011 € pour cette part supplémentaire
+lorsque la réduction de leur cotisation d'impôt est plafonnée en application
+du premier alinéa du présent 2. Cette réduction d'impôt ne peut toutefois
+excéder l'augmentation de la cotisation d'impôt résultant du plafonnement.
+
+3. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est réduit de 30 %, dans la limite de 2 450 €, pour les
+contribuables domiciliés dans les départements de la Guadeloupe, de la
+Martinique et de la Réunion ; cette réduction est égale à 40 %, dans la limite
+de 4 050 €, pour les contribuables domiciliés dans les départements de la
+Guyane et de Mayotte ;
+
+4. a. Le montant de l'impôt résultant de l'application des dispositions
+précédentes est diminué, dans la limite de son montant, de la différence entre
+897 € et 45,25 % de son montant pour les contribuables célibataires, divorcés
+ou veufs et de la différence entre 1 483 € et 45,25 % de son montant pour les
+contribuables soumis à imposition commune.
+
+b. (Abrogé)
+
+5. Les réductions d'impôt mentionnées aux articles 199 quater F à 200
+s'imputent sur l'impôt résultant de l'application des dispositions précédentes
+avant imputation des crédits d'impôt et des prélèvements ou retenues non
+libératoires ; elles ne peuvent pas donner lieu à remboursement.
+
+II. – (Abrogé)
+
+```catala
+champ d'application ImpôtBarème:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1 : limites des tranches, par part.
+
+  définition limite_1 égal à 0 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 9 964 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 10 064 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 10 084 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 10 225 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 10 777 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 11 294 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 11 497 €
+  exception
+  définition limite_1 sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 11 600 €
+
+  définition limite_2 égal à 0 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 27 519 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 27 794 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 25 710 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 26 070 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 27 478 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 28 797 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 29 315 €
+  exception
+  définition limite_2 sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 29 579 €
+
+  définition limite_3 égal à 0 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 73 779 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 74 517 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 73 516 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 74 545 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 78 570 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 82 341 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 83 823 €
+  exception
+  définition limite_3 sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 84 577 €
+
+  définition limite_4 égal à 0 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 156 244 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 157 806 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 158 122 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 160 336 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 168 994 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 177 106 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 180 294 €
+  exception
+  définition limite_4 sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 181 917 €
+
+  # I, 1 : taux de la première tranche imposée (14 % puis 11 %).
+  définition taux_1 égal à 0,0
+  exception
+  définition taux_1 sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+    ou texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 0,14
+  exception
+  définition taux_1 sous condition
+    texte sous forme Cgi197_2020_12_31
+    ou texte sous forme Cgi197_2022_01_01
+    ou texte sous forme Cgi197_2023_01_01
+    ou texte sous forme Cgi197_2024_01_01
+    ou texte sous forme Cgi197_2025_02_16
+    ou texte sous forme Cgi197_2026_02_21
+  conséquence égal à 0,11
+
+  # I, 2, premier alinéa : plafond de la réduction par demi-part.
+  définition plafond_demi_part égal à 0 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 1 551 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 1 567 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 1 570 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 1 592 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 1 678 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 1 759 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 1 791 €
+  exception
+  définition plafond_demi_part sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 1 807 €
+
+  # I, 4, a : montants et taux de la décote.
+  définition décote_seul égal à 0 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 1 196 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 1 208 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 779 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 790 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 833 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 873 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 889 €
+  exception
+  définition décote_seul sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 897 €
+
+  définition décote_commune égal à 0 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+  conséquence égal à 1 970 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 1 990 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2020_12_31
+  conséquence égal à 1 289 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2022_01_01
+  conséquence égal à 1 307 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2023_01_01
+  conséquence égal à 1 378 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2024_01_01
+  conséquence égal à 1 444 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2025_02_16
+  conséquence égal à 1 470 €
+  exception
+  définition décote_commune sous condition
+    texte sous forme Cgi197_2026_02_21
+  conséquence égal à 1 483 €
+
+  définition décote_taux égal à 0,0
+  exception
+  définition décote_taux sous condition
+    texte sous forme Cgi197_2018_12_31
+    ou texte sous forme Cgi197_2019_06_08
+    ou texte sous forme Cgi197_2020_01_01
+    ou texte sous forme Cgi197_2020_07_25
+  conséquence égal à 0,75
+  exception
+  définition décote_taux sous condition
+    texte sous forme Cgi197_2020_12_31
+    ou texte sous forme Cgi197_2022_01_01
+    ou texte sous forme Cgi197_2023_01_01
+    ou texte sous forme Cgi197_2024_01_01
+    ou texte sous forme Cgi197_2025_02_16
+    ou texte sous forme Cgi197_2026_02_21
+  conséquence égal à 0,4525
+
+  # I, 1 : droits d'une part, tranche par tranche (30 %, 41 % et 45 % dans
+  # toutes les rédactions tenues).
+  définition droits de quotient égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon
+      ((si quotient > limite_2 alors limite_2 - limite_1
+        sinon si quotient > limite_1 alors quotient - limite_1
+        sinon 0 €) * taux_1
+       + (si quotient > limite_3 alors limite_3 - limite_2
+          sinon si quotient > limite_2 alors quotient - limite_2
+          sinon 0 €) * 0,30
+       + (si quotient > limite_4 alors limite_4 - limite_3
+          sinon si quotient > limite_3 alors quotient - limite_3
+          sinon 0 €) * 0,41
+       + (si quotient > limite_4 alors quotient - limite_4 sinon 0 €) * 0,45)
+
+  # I, 2 : une part pour un contribuable seul, deux pour une imposition
+  # commune.
+  définition parts_de_base égal à si imposition_commune alors 2,0 sinon 1,0
+  définition impôt_avec_quotient égal à
+    (droits de (revenu_imposable / nombre_parts)) * nombre_parts
+  définition impôt_parts_de_base égal à
+    (droits de (revenu_imposable / parts_de_base)) * parts_de_base
+
+  # I, 2, premier alinéa : la réduction due aux demi-parts au-delà des parts
+  # de base ne peut excéder le plafond par demi-part (la moitié par quart de
+  # part).
+  définition impôt_plancher égal à
+    impôt_parts_de_base
+    - plafond_demi_part * ((nombre_parts - parts_de_base) * 2,0)
+  définition plafonnement_appliqué égal à
+    nombre_parts > parts_de_base et impôt_plancher > impôt_avec_quotient
+  définition impôt_brut égal à
+    si plafonnement_appliqué alors impôt_plancher sinon impôt_avec_quotient
+
+  # I, 4, a : décote, dans la limite de l'impôt.
+  définition décote égal à
+    si impôt_brut <= 0 € alors 0 €
+    sinon
+      (soit base égal à
+         (si imposition_commune alors décote_commune sinon décote_seul)
+       dans
+       soit brute égal à base - impôt_brut * décote_taux dans
+       si brute <= 0 € alors 0 €
+       sinon si brute > impôt_brut alors impôt_brut
+       sinon brute)
+
+  définition impôt égal à impôt_brut - décote
+
+  # Taux de la dernière tranche atteinte par part.
+  définition taux_marginal égal à
+    (soit quotient égal à revenu_imposable / nombre_parts dans
+     si texte sous forme AucunTexte ou quotient <= limite_1 alors 0,0
+     sinon si quotient <= limite_2 alors taux_1
+     sinon si quotient <= limite_3 alors 0,30
+     sinon si quotient <= limite_4 alors 0,41
+     sinon 0,45)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeul2026:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestSeul2026:
+  # Barème des revenus de 2025 : 17 979 € à 11 % et 421 € à 30 %.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 30 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt_brut = 2 103,99 €
+  assertion r.décote = 0 €
+  assertion r.impôt = 2 103,99 €
+  assertion r.taux_marginal = 0,30
+  assertion non r.plafonnement_appliqué
+
+#[test]
+déclaration champ d'application TestCoupleDécote2026:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestCoupleDécote2026:
+  # Deux parts de 20 000 € : 924 € par part ; décote 1 483 € - 45,25 % × 1 848 €.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 40 000 €
+    -- nombre_parts: 2,0
+    -- imposition_commune: vrai
+  }
+  assertion r.impôt_brut = 1 848 €
+  assertion r.décote = 646,78 €
+  assertion r.impôt = 1 201,22 €
+  assertion r.taux_marginal = 0,11
+
+#[test]
+déclaration champ d'application TestPlafonnement2026:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestPlafonnement2026:
+  # Couple, deux enfants (3 parts) : l'avantage des deux demi-parts est
+  # plafonné à 2 × 1 807 €.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 150 000 €
+    -- nombre_parts: 3,0
+    -- imposition_commune: vrai
+  }
+  assertion r.impôt_avec_quotient = 24 311,97 €
+  assertion r.impôt_parts_de_base = 31 207,98 €
+  assertion r.plafonnement_appliqué
+  assertion r.impôt = 27 593,98 €
+
+#[test]
+déclaration champ d'application TestNonImposable:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestNonImposable:
+  # Sous la première limite.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 11 600 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt = 0 €
+  assertion r.taux_marginal = 0,0
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 30 000 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt = 13 476 523,84 €
+  assertion r.taux_marginal = 0,45
+
+#[test]
+déclaration champ d'application TestSeul2025:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestSeul2025:
+  # Barème des revenus de 2024 : (29 315 - 11 497) × 11 % + 685 × 30 %.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2025-06-30|
+    -- revenu_imposable: 30 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt = 2 165,48 €
+
+#[test]
+déclaration champ d'application TestSeul2024:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestSeul2024:
+  # Barème des revenus de 2023 : (28 797 - 11 294) × 11 % + 1 203 × 30 %.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2024-06-30|
+    -- revenu_imposable: 30 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt = 2 286,23 €
+
+#[test]
+déclaration champ d'application TestDécote2019:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestDécote2019:
+  # Barème des revenus de 2018 : 10 036 € à 14 % ; décote 1 196 € - 3/4 × 1 405,04 €.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2019-03-01|
+    -- revenu_imposable: 20 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt_brut = 1 405,04 €
+  assertion r.décote = 142,22 €
+  assertion r.impôt = 1 262,82 €
+
+#[test]
+déclaration champ d'application TestDécote2021:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestDécote2021:
+  # Barème des revenus de 2020 : (20 000 - 10 084) × 11 % ; décote 779 € - 45,25 % × 1 090,76 €.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2021-06-30|
+    -- revenu_imposable: 20 000 €
+    -- nombre_parts: 1,0
+    -- imposition_commune: faux
+  }
+  assertion r.impôt_brut = 1 090,76 €
+  assertion r.décote = 285,43 €
+  assertion r.impôt = 805,33 €
+
+#[test]
+déclaration champ d'application TestQuartDePart:
+  résultat r contenu ImpôtBarème
+
+champ d'application TestQuartDePart:
+  # Un quart de part en plus (enfant en résidence alternée) : plafond de
+  # 903,50 €.
+  définition r égal à résultat de ImpôtBarème avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_imposable: 100 000 €
+    -- nombre_parts: 1,25
+    -- imposition_commune: faux
+  }
+  assertion r.plafonnement_appliqué
+  assertion r.impôt = 23 897,02 €
+```

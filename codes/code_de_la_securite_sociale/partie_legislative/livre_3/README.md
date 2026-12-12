@@ -2,11 +2,11 @@
 
 [Code de la sécurité sociale](../../README.md) › [Partie législative](../README.md)
 
-241 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+241 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre I : Généralités](titre_1/README.md): 17 articles
+- [Titre I : Généralités](titre_1/README.md): 17 articles, 1 in Catala
 - [Titre II : Assurance maladie](titre_2/README.md): 26 articles
 - [Titre 3 : Assurance maternité et congé de paternité](titre_3/README.md): 18 articles
 - [Titre IV : Assurance invalidité](titre_4/README.md): 24 articles

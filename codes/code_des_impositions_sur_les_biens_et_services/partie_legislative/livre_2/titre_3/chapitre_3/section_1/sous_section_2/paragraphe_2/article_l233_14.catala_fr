@@ -1,0 +1,126 @@
+> Module Cibs_l233_14
+
+## Code des impositions sur les biens et services, article L233-14
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 2 : Plafonds de franchise ; Paragraphe 2 : Règles d'évaluation_
+
+**Franchise de TVA : montants comparés aux plafonds, à compter de 2027.** Le
+champ MontantsDeRéférence donne les deux sommes à comparer aux plafonds de
+franchise (articles L233-9 à L233-11) : pour un plafond français, la somme
+des contrevaleurs des opérations de l'article L233-15 situées sur les trois
+territoires de taxation nationaux (premier alinéa) ; pour le plafond
+européen, cette somme augmentée des opérations de l'article L233-17 situées
+dans les autres États membres de l'Union européenne (second alinéa). Une
+rédaction tenue (1er janvier 2027) ; la rédaction du 1er septembre 2026,
+mort-née, n'est pas reprise. Avant 2027 : I et II de l'article 293 D du code
+général des impôts (module Cgi_293_d).
+
+Les opérations à compter (articles L233-15 à L233-17 : opérations à titre
+onéreux, hors exonérations dérogatoires et cessions de biens
+d'investissement) restent le tri de l'appelant : ce sont des listes, pas un
+calcul.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23314_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantsDeRéférence:
+  entrée date_appréciation contenu date
+  # Somme des contrevaleurs des opérations de l'article L233-15 situées sur
+  # les trois territoires de taxation nationaux.
+  entrée opérations_territoires_nationaux contenu argent
+  # Somme des contrevaleurs des opérations de l'article L233-17 situées sur
+  # le territoire des autres États membres de l'Union européenne.
+  entrée opérations_autres_états_membres contenu argent
+  interne texte contenu Texte
+  résultat montant_plafond_français contenu argent
+  résultat montant_plafond_européen contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # La rédaction LEGIARTI000053107423 (début le 1er septembre 2026, fin le
+  # 29 juillet 2026) est mort-née : elle n'est pas reprise.
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23314_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524552
+
+Le dépassement d'un plafond français de franchise est apprécié à partir de la
+somme des contrevaleurs des opérations mentionnées à l'article L. 233-15 qui
+sont situées sur l'un des trois territoires de taxation nationaux mentionnés
+au premier alinéa de l'article L. 211-7.
+
+Le dépassement d'un plafond européen de franchise est apprécié à partir de la
+somme des contrevaleurs de ces mêmes opérations et de celles mentionnées à
+l'article L. 233-17 qui sont situées sur le territoire des autres Etats
+membres de l'Union européenne.
+
+```catala
+champ d'application MontantsDeRéférence:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa.
+  définition montant_plafond_français
+  sous condition texte sous forme Cibsl23314_2027_01_01
+  conséquence égal à opérations_territoires_nationaux
+
+  # Second alinéa.
+  définition montant_plafond_européen
+  sous condition texte sous forme Cibsl23314_2027_01_01
+  conséquence égal à
+    opérations_territoires_nationaux + opérations_autres_états_membres
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSommes:
+  résultat r contenu MontantsDeRéférence
+  résultat grand contenu MontantsDeRéférence
+
+champ d'application TestSommes:
+  définition r égal à résultat de MontantsDeRéférence avec {
+    -- date_appréciation: |2027-01-01|
+    -- opérations_territoires_nationaux: 60 000 €
+    -- opérations_autres_états_membres: 45 000,50 €
+  }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de MontantsDeRéférence avec {
+    -- date_appréciation: |2027-06-30|
+    -- opérations_territoires_nationaux: 85 899 345,92 €
+    -- opérations_autres_états_membres: 85 899 345,92 €
+  }
+  assertion r.montant_plafond_français = 60 000 €
+  assertion r.montant_plafond_européen = 105 000,50 €
+  assertion grand.montant_plafond_européen = 171 798 691,84 €
+```

@@ -1,0 +1,286 @@
+> Module Securite_sociale_d621_1
+
+## Code de la sécurité sociale, article D621-1
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
+
+**What this article computes.** Le champ CotisationMaladie calcule la cotisation
+d'assurance maladie et maternité d'un travailleur indépendant qui n'est pas
+micro-entrepreneur (artisan, commerçant, gérant majoritaire ; depuis 2025,
+tout travailleur indépendant) :
+- rédactions de 2018 à 2022 : taux de base de 7,20 %, 6,5 % sur la fraction
+  des revenus au-delà de cinq plafonds annuels de la sécurité sociale,
+  assiette d'au moins 40 % du plafond ;
+- rédaction du 7 juillet 2024 : 8,50 % jusqu'à trois plafonds, 6,5 % au-delà,
+  sans assiette minimale. Le décret n° 2024-688 (article 6) ne l'applique
+  qu'aux périodes courant à compter du 1er janvier 2025 : en 2024 le calcul de
+  la rédaction de 2022 continue.
+Le taux de la fraction sous le seuil est une entrée : c'est le taux de base,
+ou le taux réduit que donne l'article D. 621-2 selon le revenu.
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la cotisation est due. La rédaction de 2018 dit que « le taux est
+fixé à 6,5 % lorsque le revenu est supérieur à cinq fois » le plafond ; elle
+est lue comme celle de 2020, qui précise « pour la fraction des revenus qui
+dépasse ». Les rédactions de 2018 à 2022 visent les seuls artisans et
+commerçants (le taux des professions libérales est à l'article D. 621-3).
+Chaque part de la cotisation est arrondie au centime le plus proche ;
+l'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé à
+l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6211_2018_01_01
+  -- Securitesocialed6211_2020_05_25
+  -- Securitesocialed6211_2022_12_10
+  -- Securitesocialed6211_2024_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationMaladie:
+  entrée date_appréciation contenu date
+  # Assiette de cotisations annuelle (article L. 131-6).
+  entrée assiette contenu argent
+  # Valeur annuelle du plafond de la sécurité sociale (article L. 241-3).
+  entrée plafond contenu argent
+  # Taux applicable sous le seuil : taux de base, ou taux réduit de l'article
+  # D. 621-2.
+  entrée taux_sous_le_seuil contenu décimal
+  interne texte contenu Texte
+  interne réforme_applicable contenu booléen
+  résultat taux_base contenu décimal
+  résultat taux_au_delà contenu décimal
+  résultat seuil contenu argent
+  résultat assiette_minimale contenu argent
+  résultat assiette_retenue contenu argent
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6211_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6211_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-12-10|
+  conséquence égal à Securitesocialed6211_2022_12_10
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed6211_2024_07_07
+```
+
+### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036469673
+
+I.-Le taux de la cotisation d'assurance maladie et maternité prévue à
+l'article L. 621-1 est fixé à 7,20 % sous réserve des dispositions prévues à
+l'article D. 621-3.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis à l'article L. 131-6.
+
+La cotisation annuelle, y compris celle due au titre des première et deuxième
+années d'activité, ne peut être calculée sur une assiette inférieure à 40 % de
+la valeur annuelle du plafond de la sécurité sociale.
+
+II.-Par dérogation au premier alinéa, le taux de la cotisation est fixé à 6,5
+% lorsque le revenu d'activité est supérieur à cinq fois la valeur annuelle du
+plafond de la sécurité sociale déterminée conformément à l'article D. 613-2.
+
+### Version du 2020-05-25 au 2022-12-10 | LEGIARTI000041966835
+
+I.-Le taux de la cotisation d'assurance maladie et maternité prévue à
+l'article L. 621-1 est fixé à 7,20 % sous réserve des dispositions prévues à
+l'article D. 621-3.
+
+Cette cotisation est assise sur l'ensemble des revenus d'activité, tels qu'ils
+sont définis à l'article L. 131-6.
+
+La cotisation annuelle, y compris celle due au titre des première et deuxième
+années d'activité, ne peut être calculée sur une assiette inférieure à 40 % de
+la valeur annuelle du plafond de la sécurité sociale.
+
+II.-Par dérogation au premier alinéa, le taux de la cotisation est fixé à 6,5
+% pour la fraction des revenus qui dépasse cinq fois la valeur annuelle du
+plafond mentionné au premier alinéa de l'article L. 241-3.
+
+### Version du 2022-12-10 au 2024-07-07 | LEGIARTI000046714760
+
+I.-Le taux de base de la cotisation pour la couverture des risques d'assurance
+maladie et maternité mentionnée au premier alinéa de l'article L. 621-1 est
+fixé à 7,20 % pour les travailleurs indépendants mentionnés au 1° du même
+article.
+
+Le montant mentionné au dernier alinéa de l'article L. 621-1 est fixé à 40 %
+de la valeur annuelle du plafond mentionné au premier alinéa de l'article L.
+241-3. Ce montant est pris en compte y compris pour les cotisations dues au
+titre des première et deuxième années d'activité.
+
+II.-En application du cinquième alinéa de l'article L. 621-1, le taux de la
+cotisation est fixé à 6,5 % pour la fraction des revenus qui dépasse cinq fois
+la valeur annuelle du plafond mentionné au premier alinéa de l'article L.
+241-3.
+
+### Version à compter du 2024-07-07 | LEGIARTI000049904610
+
+Le taux de base de la cotisation pour la couverture des risques d'assurance
+maladie et maternité mentionnée à l'article L. 621-1 est fixé à 8,50 % pour la
+fraction des revenus qui n'excède pas trois fois la valeur annuelle du plafond
+mentionné au premier alinéa de l'article L. 241-3 et à 6,5 % pour la part
+au-delà de ce montant.
+
+```catala
+champ d'application CotisationMaladie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Décret n° 2024-688, article 6 : périodes courant à compter du 1er janvier
+  # 2025.
+  définition réforme_applicable égal à
+    texte sous forme Securitesocialed6211_2024_07_07
+    et date_appréciation >= |2025-01-01|
+
+  # I des rédactions de 2018 à 2022 : 7,20 %.
+  définition taux_base égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,072
+  # Rédaction de 2024 : 8,50 %.
+  exception
+  définition taux_base sous condition réforme_applicable
+  conséquence égal à 0,085
+
+  # II des rédactions de 2018 à 2022 et rédaction de 2024 : 6,5 % au-delà du
+  # seuil.
+  définition taux_au_delà égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,065
+
+  # II des rédactions de 2018 à 2022 : cinq fois le plafond.
+  définition seuil égal à plafond * 5,0
+  # Rédaction de 2024 : trois fois le plafond.
+  exception
+  définition seuil sous condition réforme_applicable
+  conséquence égal à plafond * 3,0
+
+  # I des rédactions de 2018 à 2022 : assiette d'au moins 40 % du plafond.
+  définition assiette_minimale égal à
+    si texte sous forme AucunTexte alors 0 € sinon plafond * 0,4
+  # Rédaction de 2024 : pas d'assiette minimale.
+  exception
+  définition assiette_minimale sous condition réforme_applicable
+  conséquence égal à 0 €
+
+  définition assiette_retenue égal à
+    si assiette < assiette_minimale alors assiette_minimale sinon assiette
+
+  définition cotisation égal à
+    si assiette_retenue > seuil alors
+      seuil * taux_sous_le_seuil + (assiette_retenue - seuil) * taux_au_delà
+    sinon assiette_retenue * taux_sous_le_seuil
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu CotisationMaladie
+
+champ d'application Test2026:
+  # 200 000 € en 2026 : 3 × 48 060 € à 8,5 %, le reste à 6,5 %.
+  définition r égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 200 000 €
+    -- plafond: 48 060 €
+    -- taux_sous_le_seuil: 0,085
+  }
+  assertion r.taux_base = 0,085
+  assertion r.seuil = 144 180 €
+  assertion r.assiette_minimale = 0 €
+  assertion r.cotisation = 15 883,60 €
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu CotisationMaladie
+
+champ d'application Test2024:
+  # Période de 2024 : calcul de la rédaction de 2022 (7,20 %, cinq plafonds).
+  définition r égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2024-09-30|
+    -- assiette: 60 000 €
+    -- plafond: 46 368 €
+    -- taux_sous_le_seuil: 0,072
+  }
+  assertion r.taux_base = 0,072
+  assertion r.seuil = 231 840 €
+  assertion r.cotisation = 4 320 €
+
+#[test]
+déclaration champ d'application TestAssietteMinimale2019:
+  résultat r contenu CotisationMaladie
+
+champ d'application TestAssietteMinimale2019:
+  # 40 % de 40 524 € = 16 209,60 €.
+  définition r égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 5 000 €
+    -- plafond: 40 524 €
+    -- taux_sous_le_seuil: 0,0085
+  }
+  assertion r.assiette_retenue = 16 209,60 €
+  assertion r.cotisation = 137,78 €
+
+#[test]
+déclaration champ d'application TestAuDelàDeCinqPlafonds2023:
+  résultat r contenu CotisationMaladie
+
+champ d'application TestAuDelàDeCinqPlafonds2023:
+  # PASS 2023 : 43 992 € ; 5 PASS = 219 960 €.
+  définition r égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2023-06-30|
+    -- assiette: 319 960 €
+    -- plafond: 43 992 €
+    -- taux_sous_le_seuil: 0,072
+  }
+  assertion r.cotisation = 22 337,12 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CotisationMaladie
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+    -- plafond: 48 060 €
+    -- taux_sous_le_seuil: 0,085
+  }
+  assertion r.cotisation = 1 952 883,60 €
+```

@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe II](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'Etat](../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../README.md)
 
-40 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+40 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,5 +12,5 @@
 - [III bis : Factures électroniques et obligations particulières de transmission d'informations à l'administration fiscale](iii_bis/README.md): 18 articles
 - [VI.-Accréditation des représentants fiscaux :](vi_accreditation_des_representants_fiscaux/README.md): 3 articles
 - [II : Organismes sans but lucratif](ii/README.md): 1 article
-- [I : Régime simplifié d'imposition](i/README.md): 7 articles
+- [I : Régime simplifié d'imposition](i/README.md): 7 articles, 1 in Catala
 - [VII - Tenue des registres](vii_tenue_des_registres/README.md): 2 articles

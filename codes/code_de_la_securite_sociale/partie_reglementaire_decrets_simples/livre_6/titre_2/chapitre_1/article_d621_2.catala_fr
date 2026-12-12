@@ -1,0 +1,619 @@
+> Module Securite_sociale_d621_2
+
+## Code de la sécurité sociale, article D621-2
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 2 : Généralités relatives aux organisations autonomes d'assurance vieillesse ; Chapitre 1 : Dispositions institutionnelles_
+
+**What this article computes.** Le champ TauxRéduitMaladie donne le taux réduit
+de la cotisation d'assurance maladie et maternité d'un travailleur
+indépendant selon son assiette annuelle (a ou r) et le plafond annuel de la
+sécurité sociale (PSS) ; le taux s'applique à toute l'assiette (jusqu'au seuil
+de l'article D. 621-1) :
+- rédactions de 2018 et 2020 : sous 40 % du PSS,
+  [(T1-T2)/(1,1 × PSS)] × r + [(T2-T3)/(0,4 × PSS)] × r + T3 ; de 40 % à 110 %,
+  [(T1-T2)/(1,1 × PSS)] × r + T2 ; T1 taux de base, T2 = 2,2 %, T3 = 0,85 % ;
+- rédaction de 2022 : 0,50 % sous 40 % ; de 0,5 % à 4,5 % entre 40 % et 60 % ;
+  de 4,5 % au taux de base entre 60 % et 110 % ;
+- rédaction du 7 juillet 2024 : nul sous 20 % ; puis linéaire par morceaux
+  jusqu'à 1,5 % à 40 %, 4 % à 60 %, 6,5 % à 110 %, 7,7 % à 200 % et 8,5 % à
+  300 %. Le décret n° 2024-688 (article 6) ne l'applique qu'aux périodes
+  courant à compter du 1er janvier 2025 : en 2024 le calcul de la rédaction de
+  2022 continue.
+Au-delà de la dernière borne, le champ rend le taux de base reçu en entrée
+(article D. 621-1).
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la cotisation est due. Aux bornes communes à deux formules, les deux
+donnent le même taux. Le texte ne fixe pas d'arrondi du taux : il reste une
+fraction exacte. Les rédactions de 2018 à 2022 visent les artisans et
+commerçants ; celle de 2024 tous les travailleurs indépendants.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6212_2018_01_01
+  -- Securitesocialed6212_2020_05_25
+  -- Securitesocialed6212_2022_12_10
+  -- Securitesocialed6212_2024_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxRéduitMaladie:
+  entrée date_appréciation contenu date
+  # Assiette annuelle de cotisations (revenu d'activité, article L. 131-6).
+  entrée assiette contenu argent
+  # Valeur annuelle du plafond de la sécurité sociale (article L. 241-3).
+  entrée plafond contenu argent
+  # Taux de base fixé par l'article D. 621-1 (7,20 % puis 8,50 %).
+  entrée taux_base contenu décimal
+  interne texte contenu Texte
+  interne règle_2018 contenu booléen
+  interne règle_2022 contenu booléen
+  interne règle_2024 contenu booléen
+  résultat réduction_applicable contenu booléen
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6212_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6212_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-12-10|
+  conséquence égal à Securitesocialed6212_2022_12_10
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed6212_2024_07_07
+```
+
+### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036469691
+
+I.-En application des articles L. 621-1 et L. 621-3, le taux de la cotisation
+d'assurance maladie et maternité des travailleurs indépendants qui ne relèvent
+pas des articles L. 640-1 et L. 723-1 fait l'objet d'une exonération et d'une
+réduction supplémentaire lorsque le montant annuel de leur revenu d'activité
+est inférieur à 40 % de la valeur annuelle du plafond déterminée conformément
+à l'article D. 613-2.
+
+Le taux prévu à l'alinéa précédent est déterminé selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + [(T2-T3)/ (0,4 × PSS) × r] + T3
+
+où :
+
+-T1 est égal au taux de cotisation fixé au I de l'article D. 621-1 ;
+
+-T2 est égal à 2,2 % ;
+
+-T3 est égal à 0,85 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale déterminée
+conformément à l'article D. 613-2 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+II.-En application de l'article L. 621-3, lorsque le montant annuel de leur
+revenu d'activité est compris entre 40 % et 110 % de la valeur annuelle du
+plafond de la sécurité sociale déterminée conformément à l'article D. 613-2,
+le taux de la cotisation d'assurance maladie et maternité des travailleurs
+indépendants qui ne relèvent pas des articles L. 640-1 et L. 723-1 est
+déterminé, selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + T2
+
+où :
+
+-T1 est égal au taux de la cotisation fixé au I de l'article D. 621-1 ;
+
+-T2 est égal à 2,2 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale déterminée
+conformément à l'article D. 613-2 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+### Version du 2020-05-25 au 2022-12-10 | LEGIARTI000041966818
+
+I.-En application des articles L. 621-1 et L. 621-3, le taux de la cotisation
+d'assurance maladie et maternité des travailleurs indépendants qui ne relèvent
+pas des articles L. 640-1 et L. 651-1 fait l'objet d'une exonération et d'une
+réduction supplémentaire lorsque le montant annuel de leur revenu d'activité
+est inférieur à 40 % de la valeur annuelle du plafond mentionné au premier
+alinéa de l'article L. 241-3.
+
+Le taux prévu à l'alinéa précédent est déterminé selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + [(T2-T3)/ (0,4 × PSS) × r] + T3
+
+où :
+
+-T1 est égal au taux de cotisation fixé au I de l'article D. 621-1 ;
+
+-T2 est égal à 2,2 % ;
+
+-T3 est égal à 0,85 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+II.-En application de l'article L. 621-3, lorsque le montant annuel de leur
+revenu d'activité est compris entre 40 % et 110 % de la valeur annuelle du
+plafond de la sécurité sociale mentionné au premier alinéa de l'article L.
+241-3, le taux de la cotisation d'assurance maladie et maternité des
+travailleurs indépendants qui ne relèvent pas des articles L. 640-1 et L.
+651-1 est déterminé, selon la formule suivante :
+
+Taux = [(T1-T2)/ (1,1 × PSS)] × r + T2
+
+où :
+
+-T1 est égal au taux de la cotisation fixé au I de l'article D. 621-1 ;
+
+-T2 est égal à 2,2 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+### Version du 2022-12-10 au 2024-07-07 | LEGIARTI000046714747
+
+En application du I de l'article L. 621-3, le taux de base de la cotisation
+d'assurance maladie et maternité des travailleurs indépendants mentionnés au
+1° de l'article L. 621-1 fait l'objet d'une réduction lorsque le montant
+annuel de leur revenu d'activité est inférieur à 110 % de la valeur annuelle
+du plafond mentionné au premier alinéa de l'article L. 241-3, dans les
+conditions suivantes :
+
+1° Lorsque le montant annuel de leur revenu d'activité est inférieur à 40 % de
+la valeur annuelle du plafond mentionné au premier alinéa de l'article L.
+241-3, le taux prévu au I est égal à 0,50 % ;
+
+2° Lorsque le montant annuel de leur revenu d'activité est compris entre 40 %
+et 60 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux prévu au I est déterminé selon la formule suivante
+:
+
+Taux = { [(T2-T1)/ (0,2 × PSS)] × [r-(0,4 × PSS)] } + T1
+
+Où :
+
+-T2 est égal à 4,5 % ;
+
+-T1 est égal à 0,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+3° Lorsque le montant annuel de leur revenu d'activité est supérieur à 60 % et
+inférieur à 110 % de la valeur annuelle du plafond mentionné au premier alinéa
+de l'article L. 241-3, le taux prévu au I est déterminé selon la formule
+suivante :
+
+Taux = { [(T3-T2)/ (0,5 × PSS)] × [r-(0,6 × PSS)] } + T2
+
+Où :
+
+-T3 est égal au taux de cotisation fixé au I de l'article D. 621-1 ;
+
+-T2 est égal à 4,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+### Version à compter du 2024-07-07 | LEGIARTI000049904592
+
+En application du I de l'article L. 621-3, le taux de base de la cotisation
+d'assurance maladie et maternité des travailleurs indépendants fait l'objet
+d'une réduction lorsque le montant annuel de leur assiette de cotisations est
+inférieur à trois fois la valeur annuelle du plafond mentionné au premier
+alinéa de l'article L. 241-3, dans les conditions suivantes :
+
+1° Lorsque le montant annuel de leur assiette de cotisations est inférieur à
+20 % de la valeur annuelle du plafond mentionné au premier alinéa de l'article
+L. 241-3, le taux est nul ;
+
+2° Lorsque le montant annuel de leur assiette de cotisations est compris entre
+20 % et 40 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux est déterminé selon la formule suivante :
+
+Taux = { T1 × [a-(0,2 × PSS)]/ (0,2 × PSS) }
+
+Où :
+
+-T1 est égal à 1,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-a est l'assiette, telle que définie à l'article L. 131-6.
+
+3° Lorsque le montant annuel de leur assiette de cotisations est compris entre
+40 % et 60 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux est déterminé selon la formule suivante :
+
+Taux = { (T2-T1) × [a-(0,4 × PSS)]/ (0,2 × PSS) } + T1
+
+Où :
+
+-T2 est égal à 4 % ;
+
+-T1 est égal à 1,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-a est l'assiette, telle que définie à l'article L. 131-6.
+
+4° Lorsque le montant annuel de leur assiette de cotisations est compris entre
+60 % et 110 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux est déterminé selon la formule suivante :
+
+Taux = { (T3-T2) × [a-(0,6 × PSS)]/ (0,5 × PSS) } + T2
+
+Où :
+
+-T3 est égal à 6,5 % ;
+
+-T2 est égal à 4 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-a est l'assiette, telle que définie à l'article L. 131-6.
+
+5° Lorsque le montant annuel de leur assiette de cotisations est compris entre
+110 % et 200 % de la valeur annuelle du plafond mentionné au premier alinéa de
+l'article L. 241-3, le taux est déterminé selon la formule suivante :
+
+Taux = { (T4-T3) × [a-(1,1 × PSS)]/ (0,9 × PSS) } + T3
+
+Où :
+
+-T4 est égal à 7,7 % ;
+
+-T3 est égal à 6,5 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-a est l'assiette, telle que définie à l'article L. 131-6.
+
+6° Lorsque le montant annuel de leur assiette de cotisations est supérieur à
+200 % et inférieur à 300 % de la valeur annuelle du plafond mentionné au
+premier alinéa de l'article L. 241-3, le taux est déterminé selon la formule
+suivante :
+
+Taux = { (T5-T4) × [a-(2 × PSS)]/ (1 × PSS) } + T4
+
+Où :
+
+-T5 est égal à 8,5 % ;
+
+-T4 est égal à 7,7 % ;
+
+-PSS est la valeur annuelle du plafond de la sécurité sociale mentionné au
+premier alinéa de l'article L. 241-3 ;
+
+-a est l'assiette, telle que définie à l'article L. 131-6.
+
+```catala
+champ d'application TauxRéduitMaladie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition règle_2018 égal à
+    texte sous forme Securitesocialed6212_2018_01_01
+    ou texte sous forme Securitesocialed6212_2020_05_25
+  # Décret n° 2024-688, article 6 : périodes courant à compter du 1er janvier
+  # 2025 ; avant, la rédaction de 2022 continue.
+  définition règle_2024 égal à
+    texte sous forme Securitesocialed6212_2024_07_07
+    et date_appréciation >= |2025-01-01|
+  définition règle_2022 égal à
+    texte sous forme Securitesocialed6212_2022_12_10
+    ou (texte sous forme Securitesocialed6212_2024_07_07
+        et non règle_2024)
+
+  définition réduction_applicable égal à
+    ((règle_2018 ou règle_2022) et assiette < plafond * 1,1)
+    ou (règle_2024 et assiette < plafond * 3,0)
+
+  définition taux égal à taux_base
+
+  # Rédactions de 2018 et 2020, I : sous 40 % du plafond.
+  exception
+  définition taux sous condition
+    règle_2018 et assiette < plafond * 0,4
+  conséquence égal à
+    (taux_base - 0,022) * (assiette / (plafond * 1,1))
+    + (0,022 - 0,0085) * (assiette / (plafond * 0,4))
+    + 0,0085
+
+  # Rédactions de 2018 et 2020, II : de 40 % à 110 % du plafond.
+  exception
+  définition taux sous condition
+    règle_2018 et assiette >= plafond * 0,4 et assiette < plafond * 1,1
+  conséquence égal à
+    (taux_base - 0,022) * (assiette / (plafond * 1,1)) + 0,022
+
+  # Rédaction de 2022, 1° : 0,50 % sous 40 % du plafond.
+  exception
+  définition taux sous condition
+    règle_2022 et assiette < plafond * 0,4
+  conséquence égal à 0,005
+
+  # Rédaction de 2022, 2° : T2 = 4,5 %, T1 = 0,5 %.
+  exception
+  définition taux sous condition
+    règle_2022 et assiette >= plafond * 0,4 et assiette <= plafond * 0,6
+  conséquence égal à
+    (0,045 - 0,005) * ((assiette - plafond * 0,4) / (plafond * 0,2)) + 0,005
+
+  # Rédaction de 2022, 3° : T3 taux de base, T2 = 4,5 %.
+  exception
+  définition taux sous condition
+    règle_2022 et assiette > plafond * 0,6 et assiette < plafond * 1,1
+  conséquence égal à
+    (taux_base - 0,045) * ((assiette - plafond * 0,6) / (plafond * 0,5))
+    + 0,045
+
+  # Rédaction de 2024, 1° : nul sous 20 % du plafond.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette < plafond * 0,2
+  conséquence égal à 0,0
+
+  # Rédaction de 2024, 2° : T1 = 1,5 %.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette >= plafond * 0,2 et assiette < plafond * 0,4
+  conséquence égal à
+    0,015 * ((assiette - plafond * 0,2) / (plafond * 0,2))
+
+  # Rédaction de 2024, 3° : T2 = 4 %, T1 = 1,5 %.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette >= plafond * 0,4 et assiette < plafond * 0,6
+  conséquence égal à
+    (0,04 - 0,015) * ((assiette - plafond * 0,4) / (plafond * 0,2)) + 0,015
+
+  # Rédaction de 2024, 4° : T3 = 6,5 %, T2 = 4 %.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette >= plafond * 0,6 et assiette < plafond * 1,1
+  conséquence égal à
+    (0,065 - 0,04) * ((assiette - plafond * 0,6) / (plafond * 0,5)) + 0,04
+
+  # Rédaction de 2024, 5° : T4 = 7,7 %, T3 = 6,5 %.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette >= plafond * 1,1 et assiette <= plafond * 2,0
+  conséquence égal à
+    (0,077 - 0,065) * ((assiette - plafond * 1,1) / (plafond * 0,9)) + 0,065
+
+  # Rédaction de 2024, 6° : T5 = 8,5 %, T4 = 7,7 %.
+  exception
+  définition taux sous condition
+    règle_2024 et assiette > plafond * 2,0 et assiette < plafond * 3,0
+  conséquence égal à
+    (0,085 - 0,077) * ((assiette - plafond * 2,0) / plafond) + 0,077
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026Nul:
+  résultat r contenu TauxRéduitMaladie
+
+champ d'application Test2026Nul:
+  définition r égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 9 000 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  assertion r.réduction_applicable
+  assertion r.taux = 0,0
+
+#[test]
+déclaration champ d'application Test2026Trente:
+  résultat r contenu TauxRéduitMaladie
+
+champ d'application Test2026Trente:
+  # 30 % du plafond : la moitié de 1,5 %.
+  définition r égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 14 418 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  assertion r.taux = 0,0075
+
+#[test]
+déclaration champ d'application Test2026Cinquante:
+  résultat r contenu TauxRéduitMaladie
+
+champ d'application Test2026Cinquante:
+  # 50 % du plafond : (1,5 % + 4 %) / 2.
+  définition r égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 24 030 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  assertion r.taux = 0,0275
+
+#[test]
+déclaration champ d'application Test2026Bornes:
+  résultat a contenu TauxRéduitMaladie
+  résultat b contenu TauxRéduitMaladie
+  résultat c contenu TauxRéduitMaladie
+  résultat d contenu TauxRéduitMaladie
+  résultat e contenu TauxRéduitMaladie
+
+champ d'application Test2026Bornes:
+  # 60 %, 110 %, 200 %, 250 % et 300 % du plafond.
+  définition a égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 28 836 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  définition b égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 52 866 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  définition c égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 96 120 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  définition d égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 120 150 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  définition e égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 144 180 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  assertion a.taux = 0,04
+  assertion b.taux = 0,065
+  assertion c.taux = 0,077
+  assertion d.taux = 0,081
+  assertion e.taux = 0,085
+  assertion non e.réduction_applicable
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu TauxRéduitMaladie
+
+champ d'application Test2024:
+  # Période de 2024 : rédaction de 2022 ; 50 % du plafond : 2,5 %.
+  définition r égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2024-09-30|
+    -- assiette: 23 184 €
+    -- plafond: 46 368 €
+    -- taux_base: 0,072
+  }
+  assertion r.taux = 0,025
+
+#[test]
+déclaration champ d'application Test2023:
+  résultat a contenu TauxRéduitMaladie
+  résultat b contenu TauxRéduitMaladie
+  résultat c contenu TauxRéduitMaladie
+
+champ d'application Test2023:
+  # PASS 2023 : 43 992 €. Sous 40 % : 0,5 % ; à 85 % : 5,85 % ; à 110 % : 7,2 %.
+  définition a égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2023-06-30|
+    -- assiette: 10 000 €
+    -- plafond: 43 992 €
+    -- taux_base: 0,072
+  }
+  définition b égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2023-06-30|
+    -- assiette: 37 393,20 €
+    -- plafond: 43 992 €
+    -- taux_base: 0,072
+  }
+  définition c égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2023-06-30|
+    -- assiette: 48 391,20 €
+    -- plafond: 43 992 €
+    -- taux_base: 0,072
+  }
+  assertion a.taux = 0,005
+  assertion b.taux = 0,0585
+  assertion c.taux = 0,072
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat a contenu TauxRéduitMaladie
+  résultat b contenu TauxRéduitMaladie
+  résultat c contenu TauxRéduitMaladie
+
+champ d'application Test2019:
+  # PASS 2019 : 40 524 €. Revenu nul : 0,85 % ; 40 % du plafond : 2,2 % + 5 % ×
+  # 0,4 / 1,1 ; 55 % du plafond : 2,2 % + 2,5 % = 4,7 %.
+  définition a égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 0 €
+    -- plafond: 40 524 €
+    -- taux_base: 0,072
+  }
+  définition b égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 16 209,60 €
+    -- plafond: 40 524 €
+    -- taux_base: 0,072
+  }
+  définition c égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2021-06-30|
+    -- assiette: 22 624,80 €
+    -- plafond: 41 136 €
+    -- taux_base: 0,072
+  }
+  assertion a.taux = 0,0085
+  assertion b.taux = 0,022 + 0,05 * (4,0 / 11,0)
+  assertion c.taux = 0,047
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu TauxRéduitMaladie
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de TauxRéduitMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+    -- plafond: 48 060 €
+    -- taux_base: 0,085
+  }
+  assertion r.taux = 0,085
+  assertion non r.réduction_applicable
+```

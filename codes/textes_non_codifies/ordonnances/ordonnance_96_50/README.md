@@ -1,0 +1,12 @@
+# Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale
+
+21 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Subdivisions
+
+- [CHAPITRE Ier : De la Caisse d'amortissement de la dette sociale.](chapitre_1/README.md): 13 articles
+- [CHAPITRE II : Des contributions pour le remboursement de la dette sociale.](chapitre_2/README.md): 7 articles
+
+## Articles
+
+- [Article 21](article_21.md)

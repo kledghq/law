@@ -1,0 +1,116 @@
+> Module Cibs_l214_7
+
+## Code des impositions sur les biens et services, article L214-7
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre IV : EXIGIBILITÉ ; Section 2 : Prestations de services_
+
+**Quand la TVA d'un service fourni depuis l'étranger, due par le destinataire, devient exigible, à compter du 1er janvier 2027.**
+Le champ ExigibilitéServiceÉtranger donne les deux moments d'exigibilité : toute perception
+d'une contrepartie par le fournisseur avant le fait générateur (1°), puis le
+fait générateur (2°). Succède au b bis du 2 de l'article 269 du code général des impôts (module
+Cgi_269).
+
+Une rédaction tenue, en vigueur le 1er janvier 2027 (ordonnance n° 2026-671
+du 27 juillet 2026, article 19, I) ; la rédaction que LEGI date du 1er
+septembre 2026 au 29 juillet 2026 n'est jamais entrée en vigueur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl2147_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExigibilitéServiceÉtranger:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # 1° : la perception d'une contrepartie avant le fait générateur.
+  résultat exigible_à_la_perception_anticipée contenu booléen
+  # 2° : l'intervention du fait générateur.
+  résultat exigible_au_fait_générateur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl2147_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525645
+
+Par dérogation à l'article L. 141-2, pour la prestation de services qui relève
+de l'article L. 211-92, fournie depuis l'étranger et dont le destinataire est
+le redevable en application de l'article L. 215-5, la taxe devient exigible à
+chacun des moments suivants :
+
+1° Lors de toute perception par le fournisseur avant le fait générateur d'une
+contrepartie de l'opération ;
+
+2° Lors de l'intervention du fait générateur.
+
+En cas de restitution d'une contrepartie par le fournisseur avant
+l'intervention du fait générateur, le droit à minoration de taxe devient
+exigible à ce moment.
+
+```catala
+champ d'application ExigibilitéServiceÉtranger:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : « Lors de toute perception par le fournisseur, avant le fait
+  # générateur, d'une contrepartie de l'opération ».
+  définition exigible_à_la_perception_anticipée égal à
+    texte sous forme Cibsl2147_2027_01_01
+
+  # 2° : « Lors de l'intervention du fait générateur ».
+  définition exigible_au_fait_générateur égal à
+    texte sous forme Cibsl2147_2027_01_01
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu ExigibilitéServiceÉtranger
+
+champ d'application Test2027:
+  définition r égal à résultat de ExigibilitéServiceÉtranger avec {
+    -- date_appréciation: |2027-01-01|
+  }
+  assertion r.exigible_à_la_perception_anticipée
+  assertion r.exigible_au_fait_générateur
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu ExigibilitéServiceÉtranger
+
+champ d'application TestVeille:
+  définition r égal à résultat de ExigibilitéServiceÉtranger avec {
+    -- date_appréciation: |2026-12-31|
+  }
+  assertion non r.exigible_à_la_perception_anticipée
+  assertion non r.exigible_au_fait_générateur
+```

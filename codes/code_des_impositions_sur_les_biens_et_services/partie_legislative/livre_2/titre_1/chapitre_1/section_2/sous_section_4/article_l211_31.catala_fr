@@ -1,0 +1,189 @@
+> Module Cibs_l211_31
+
+## Code des impositions sur les biens et services, article L211-31
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre Ier : CHAMP D'APPLICATION ; Section 2 : Opérations relevant d'activités économiques ; Sous-section 4 : Lieux d'exercice d'une activité_
+
+**What this article computes.** Le champ ÉtablissementDestinataire dit si l'établissement
+destinataire d'une opération est situé sur le territoire de taxation : le siège des
+activités du destinataire ; par dérogation, l'établissement stable dont les moyens
+servent de manière autonome à l'opération ; en l'absence de siège ou
+d'établissement stable, le lieu de résidence. Le lieu des prestations de
+services en dépend (module Cibs_l211_92). Reprend, à compter du 1er janvier
+2027, l'ordre du 1° de l'article 259 du code général des impôts (module Cgi_259).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21131_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Implantation:
+  -- Aucune
+  -- SurLeTerritoireDeTaxation
+  -- HorsDuTerritoireDeTaxation
+
+déclaration champ d'application ÉtablissementDestinataire:
+  entrée date_appréciation contenu date
+  # Siège des activités du destinataire (article L211-28).
+  entrée siège contenu Implantation
+  # Établissement stable (article L211-29) dont les moyens servent de manière
+  # autonome à l'opération ; Aucune sinon.
+  entrée établissement_stable contenu Implantation
+  # Lieu de résidence (article L211-32) sur le territoire de taxation.
+  entrée résidence_sur_le_territoire contenu booléen
+  interne texte contenu Texte
+  résultat sur_le_territoire_de_taxation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+# La rédaction du 2026-09-01 (LEGIARTI000053104999) n'est jamais entrée en vigueur : elle n'a pas
+# d'étiquette.
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21131_2027_01_01
+```
+
+### Version du 2026-09-01 au 2026-07-29 | LEGIARTI000053104999
+
+Un établissement destinataire s'entend, pour une opération effectuée à titre
+onéreux donnée, du siège des activités du destinataire de cette opération.
+
+Par dérogation au premier alinéa, lorsque l'avantage procuré par l'opération
+est reçu et utilisé de manière autonome en recourant aux moyens, mentionnés à
+l'article L. 211-29, d'un établissement stable, l'établissement destinataire
+s'entend de cet autre établissement stable.
+
+En l'absence d'établissement stable, le lieu de résidence est assimilé à un
+établissement destinataire.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526862
+
+Un établissement destinataire s'entend, pour une opération effectuée à titre
+onéreux, du siège des activités du destinataire de cette opération.
+
+Par dérogation au premier alinéa, lorsque l'avantage procuré par l'opération
+est reçu et utilisé de manière autonome en recourant aux moyens, mentionnés à
+l'article L. 211-29, d'un établissement stable, l'établissement destinataire
+s'entend de cet autre établissement stable.
+
+En l'absence de siège ou d'établissement stable, le lieu de résidence est
+assimilé à un établissement destinataire.
+
+```catala
+champ d'application ÉtablissementDestinataire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition sur_le_territoire_de_taxation égal à faux
+
+  # Deuxième alinéa : l'établissement stable ; premier alinéa : le siège ;
+  # troisième alinéa : à défaut, le lieu de résidence.
+  exception
+  définition sur_le_territoire_de_taxation sous condition
+    texte sous forme Cibsl21131_2027_01_01
+  conséquence égal à
+    selon établissement_stable sous forme
+    -- SurLeTerritoireDeTaxation: vrai
+    -- HorsDuTerritoireDeTaxation: faux
+    -- Aucune:
+      (selon siège sous forme
+       -- SurLeTerritoireDeTaxation: vrai
+       -- HorsDuTerritoireDeTaxation: faux
+       -- Aucune: résidence_sur_le_territoire)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSiège:
+  résultat r contenu ÉtablissementDestinataire
+
+champ d'application TestSiège:
+  # Premier alinéa : siège en France.
+  définition r égal à résultat de ÉtablissementDestinataire avec {
+    -- date_appréciation: |2027-01-01|
+    -- siège: SurLeTerritoireDeTaxation
+    -- établissement_stable: Aucune
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion r.sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestÉtablissementStableÉtranger:
+  résultat r contenu ÉtablissementDestinataire
+
+champ d'application TestÉtablissementStableÉtranger:
+  # Deuxième alinéa : établissement stable à l'étranger.
+  définition r égal à résultat de ÉtablissementDestinataire avec {
+    -- date_appréciation: |2027-06-30|
+    -- siège: SurLeTerritoireDeTaxation
+    -- établissement_stable: HorsDuTerritoireDeTaxation
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion non r.sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestÉtablissementStableFrançais:
+  résultat r contenu ÉtablissementDestinataire
+
+champ d'application TestÉtablissementStableFrançais:
+  # Deuxième alinéa : siège à l'étranger, établissement stable en France.
+  définition r égal à résultat de ÉtablissementDestinataire avec {
+    -- date_appréciation: |2027-06-30|
+    -- siège: HorsDuTerritoireDeTaxation
+    -- établissement_stable: SurLeTerritoireDeTaxation
+    -- résidence_sur_le_territoire: faux
+  }
+  assertion r.sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestRésidence:
+  résultat r contenu ÉtablissementDestinataire
+
+champ d'application TestRésidence:
+  # Troisième alinéa : ni siège ni établissement stable.
+  définition r égal à résultat de ÉtablissementDestinataire avec {
+    -- date_appréciation: |2027-06-30|
+    -- siège: Aucune
+    -- établissement_stable: Aucune
+    -- résidence_sur_le_territoire: vrai
+  }
+  assertion r.sur_le_territoire_de_taxation
+
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat r contenu ÉtablissementDestinataire
+
+champ d'application TestAvant2027:
+  # Avant 2027 : pas de règle ici.
+  définition r égal à résultat de ÉtablissementDestinataire avec {
+    -- date_appréciation: |2026-12-31|
+    -- siège: SurLeTerritoireDeTaxation
+    -- établissement_stable: Aucune
+    -- résidence_sur_le_territoire: vrai
+  }
+  assertion non r.sur_le_territoire_de_taxation
+```

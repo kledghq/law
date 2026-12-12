@@ -1,0 +1,211 @@
+> Module Cibs_l232_16
+
+## Code des impositions sur les biens et services, article L232-16
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPÉEN OU INTERNATIONAL ; Section 3 : Petits vendeurs à distance ; Sous-section 1 : Opérations et assujettis concernés_
+
+**What this article computes.** Le champ PetitVendeurÀDistance dit si un assujetti est
+un petit vendeur à distance : établi dans un seul État membre (1°), opérations
+de l'article L232-15 n'excédant 10 000 € ni l'année civile précédente ni
+depuis le début de l'année en cours (2°), sans renonciation (3°). Ses ventes à
+distance intra-européennes et ses services numériques sont alors situés dans
+son État membre (article L232-18, module Cibs_l232_18). En cas de
+dépassement en cours d'année, la qualification cesse à la date du
+dépassement : la contrevaleur de l'année en cours passée en entrée comprend
+l'opération examinée. Succède, à compter du 1er janvier 2027, au seuil des
+articles 258 A et 259 D du code général des impôts (modules Cgi_258_a et
+Cgi_259_d).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23216_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PetitVendeurÀDistance:
+  entrée date_appréciation contenu date
+  # 1° : tous les lieux d'exercice des activités économiques (article
+  # L211-27) sont sur le territoire d'un seul État membre.
+  entrée établi_dans_un_seul_état_membre contenu booléen
+  # 2° : somme des contrevaleurs des opérations de l'article L232-15 (ventes
+  # à distance intra-européennes de biens et services numériques à des
+  # particuliers d'autres États membres).
+  entrée contrevaleurs_année_précédente contenu argent
+  entrée contrevaleurs_année_en_cours contenu argent
+  # 3° : renonciation (article L232-17).
+  entrée renonciation contenu booléen
+  interne texte contenu Texte
+  résultat plafond contenu argent
+  résultat plafond_dépassé contenu booléen
+  résultat petit_vendeur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23216_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524622
+
+Le petit vendeur à distance s'entend de l'assujetti qui remplit l'ensemble des
+conditions suivantes :
+
+1° Les lieux d'exercice de ses activités économiques au sens de l'article L.
+211-27 sont tous situés sur le territoire d'un seul Etat membre de l'Union
+européenne ;
+
+2° La somme des contrevaleurs des opérations mentionnées à l'article L. 232-15
+n'excède pas 10 000 € ni au cours de l'année civile précédente, ni depuis le
+début de l'année civile en cours ;
+
+3° Il n'a pas renoncé à être qualifié de petit vendeur à distance dans les
+conditions prévues à l'article L. 232-17.
+
+En cas de dépassement du plafond mentionné au 2° pendant l'année civile en
+cours, la qualification de petit vendeur à distance ne s'applique plus à
+compter de la date du dépassement.
+
+```catala
+champ d'application PetitVendeurÀDistance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition plafond égal à 0 €
+
+  # 2° : 10 000 €.
+  exception
+  définition plafond sous condition texte sous forme Cibsl23216_2027_01_01
+  conséquence égal à 10 000 €
+
+  # 2° : « n'excède pas 10 000 € ni au cours de l'année civile précédente, ni
+  # depuis le début de l'année civile en cours ».
+  définition plafond_dépassé égal à
+    (texte sous forme Cibsl23216_2027_01_01)
+    et (contrevaleurs_année_précédente > plafond
+        ou contrevaleurs_année_en_cours > plafond)
+
+  définition petit_vendeur égal à
+    (texte sous forme Cibsl23216_2027_01_01)
+    et établi_dans_un_seul_état_membre
+    et non plafond_dépassé
+    et non renonciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSousLePlafond:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestSousLePlafond:
+  # 10 000 € tout rond : le plafond n'est pas excédé.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2027-01-01|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 10 000 €
+    -- contrevaleurs_année_en_cours: 10 000 €
+    -- renonciation: faux
+  }
+  assertion r.plafond = 10 000 €
+  assertion non r.plafond_dépassé
+  assertion r.petit_vendeur
+
+#[test]
+déclaration champ d'application TestAuDessus:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestAuDessus:
+  # Un centime de plus depuis le début de l'année.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 0 €
+    -- contrevaleurs_année_en_cours: 10 000,01 €
+    -- renonciation: faux
+  }
+  assertion r.plafond_dépassé
+  assertion non r.petit_vendeur
+
+#[test]
+déclaration champ d'application TestAnnéePrécédente:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestAnnéePrécédente:
+  # Dépassé l'année précédente, au-delà de 2^31 centimes.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 85 899 345,92 €
+    -- contrevaleurs_année_en_cours: 0 €
+    -- renonciation: faux
+  }
+  assertion non r.petit_vendeur
+
+#[test]
+déclaration champ d'application TestPlusieursÉtats:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestPlusieursÉtats:
+  # 1° : établi dans plusieurs États membres.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: faux
+    -- contrevaleurs_année_précédente: 0 €
+    -- contrevaleurs_année_en_cours: 0 €
+    -- renonciation: faux
+  }
+  assertion non r.petit_vendeur
+
+#[test]
+déclaration champ d'application TestRenonciation:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestRenonciation:
+  # 3° : renonciation.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 0 €
+    -- contrevaleurs_année_en_cours: 0 €
+    -- renonciation: vrai
+  }
+  assertion non r.petit_vendeur
+
+#[test]
+déclaration champ d'application TestAvant2027:
+  résultat r contenu PetitVendeurÀDistance
+
+champ d'application TestAvant2027:
+  # Avant 2027 : articles 258 A et 259 D du code général des impôts.
+  définition r égal à résultat de PetitVendeurÀDistance avec {
+    -- date_appréciation: |2026-12-31|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 0 €
+    -- contrevaleurs_année_en_cours: 0 €
+    -- renonciation: faux
+  }
+  assertion non r.petit_vendeur
+```

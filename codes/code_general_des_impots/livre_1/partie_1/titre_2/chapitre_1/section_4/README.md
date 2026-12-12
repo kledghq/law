@@ -2,10 +2,10 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre II : Taxes sur le chiffre d'affaires et taxes assimilées](../../README.md) › [Chapitre premier : Taxe sur la valeur ajoutée](../README.md)
 
-12 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+12 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [I : Dispositions générales](i/README.md): 1 article
-- [II : Déductions](ii/README.md): 8 articles
+- [II : Déductions](ii/README.md): 8 articles, 2 in Catala
 - [III : Régime suspensif](iii/README.md): 3 articles

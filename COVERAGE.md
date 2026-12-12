@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 173028 | 36 | 0.021 % |
+| Codes | 173166 | 96 | 0.055 % |
 | ANC regulations | 3223 | 6 | 0.19 % |
-| **All** | **176251** | **42** | **0.024 %** |
+| **All** | **176389** | **102** | **0.058 %** |
 
 ## Codes
 
@@ -50,7 +50,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code de la route](codes/code_de_la_route/README.md) | 1174 | 0 | 0 % |
 | [Code de la santé publique](codes/code_de_la_sante_publique/README.md) | 13697 | 0 | 0 % |
 | [Code de la sécurité intérieure](codes/code_de_la_securite_interieure/README.md) | 2933 | 0 | 0 % |
-| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 0 | 0 % |
+| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 15 | 0.20 % |
 | [Code de la voirie routière](codes/code_de_la_voirie_routiere/README.md) | 446 | 0 | 0 % |
 | [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 0 % |
 | [Code de procédure pénale](codes/code_de_procedure_penale/README.md) | 8817 | 0 | 0 % |
@@ -58,7 +58,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code des communes](codes/code_des_communes/README.md) | 178 | 0 | 0 % |
 | [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 | 0 % |
 | [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 | 0 % |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 12 | 0.42 % |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 39 | 1.36 % |
 | [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 | 0 % |
 | [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 | 0 % |
 | [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 | 0 % |
@@ -78,16 +78,16 @@ comptables, its articles; then those written in Catala. Written by
 | [Code du service national](codes/code_du_service_national/README.md) | 624 | 0 | 0 % |
 | [Code du sport](codes/code_du_sport/README.md) | 1915 | 0 | 0 % |
 | [Code du tourisme](codes/code_du_tourisme/README.md) | 654 | 0 | 0 % |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 1 | 0.0086 % |
+| [Code du travail](codes/code_du_travail/README.md) | 11625 | 2 | 0.017 % |
 | [Code du travail maritime](codes/code_du_travail_maritime/README.md) | 4 | 0 | 0 % |
 | [Code électoral](codes/code_electoral/README.md) | 1255 | 0 | 0 % |
 | [Code forestier (nouveau)](codes/code_forestier_nouveau/README.md) | 1380 | 0 | 0 % |
 | [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
 | [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 16 | 0.66 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 29 | 1.20 % |
 | [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
-| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 2 | 0.30 % |
+| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 6 | 0.89 % |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0.09 % |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 0 | 0 % |
 | [Code minier](codes/code_minier/README.md) | 167 | 0 | 0 % |
@@ -106,12 +106,14 @@ comptables, its articles; then those written in Catala. Written by
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 0 | 0 % |
 | [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](codes/textes_non_codifies/lois/loi_90_1258/README.md) | 10 | 0 | 0 % |
 | [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](codes/textes_non_codifies/lois/loi_2005_882/README.md) | 100 | 0 | 0 % |
+| [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](codes/textes_non_codifies/lois/loi_2023_1250/README.md) | 117 | 0 | 0 % |
 | [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](codes/textes_non_codifies/lois/loi_2025_127/README.md) | 199 | 0 | 0 % |
 | [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](codes/textes_non_codifies/lois/loi_2025_1403/README.md) | 116 | 0 | 0 % |
 | [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](codes/textes_non_codifies/lois/loi_2026_103/README.md) | 209 | 0 | 0 % |
 | [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](codes/textes_non_codifies/lois/loi_2026_403/README.md) | 84 | 0 | 0 % |
 | [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](codes/textes_non_codifies/lois/loi_2026_534/README.md) | 115 | 0 | 0 % |
 | [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md) | 1061 | 0 | 0 % |
+| [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](codes/textes_non_codifies/ordonnances/ordonnance_96_50/README.md) | 21 | 0 | 0 % |
 
 ## ANC regulations
 
@@ -196,14 +198,25 @@ comptables, its articles; then those written in Catala. Written by
 - Code de commerce, [article L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr): module Ccom_l123_16
 - Code de commerce, [article L123-16-1](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16_1.catala_fr): module Ccom_l123_16_1
 - Code de commerce, [article L441-10](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr): module Ccom_l441_10
+- Code général des impôts, [article 83](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/v/2/article_83.catala_fr): module Cgi_83
+- Code général des impôts, [article 158](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/2e_sous_section/i/article_158.catala_fr): module Cgi_158
+- Code général des impôts, [article 197](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_5/ii/article_197.catala_fr): module Cgi_197
+- Code général des impôts, [article 200 A](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_5/iv/article_200_a.catala_fr): module Cgi_200_a
 - Code général des impôts, [article 209](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr): module Cgi_209
 - Code général des impôts, [article 219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr): module Cgi_219
 - Code général des impôts, [article 220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr): module Cgi_220_quinquies
 - Code général des impôts, [article 223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr): module Cgi_223
 - Code général des impôts, [article 235 ter ZC](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.catala_fr): module Cgi_235_ter_zc
+- Code général des impôts, [article 258 A](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i_bis/article_258_a.catala_fr): module Cgi_258_a
+- Code général des impôts, [article 259](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i_bis/article_259.catala_fr): module Cgi_259
+- Code général des impôts, [article 259 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/i_bis/article_259_d.catala_fr): module Cgi_259_d
+- Code général des impôts, [article 269](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_3/article_269.catala_fr): module Cgi_269
+- Code général des impôts, [article 271](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_4/ii/article_271.catala_fr): module Cgi_271
+- Code général des impôts, [article 272](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_4/ii/article_272.catala_fr): module Cgi_272
 - Code général des impôts, [article 278](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_278.catala_fr): module Cgi_278
 - Code général des impôts, [article 278-0 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/b/article_278_0_bis.catala_fr): module Cgi_278_0_bis
 - Code général des impôts, [article 279](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/b/article_279.catala_fr): module Cgi_279
+- Code général des impôts, [article 283](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_6/article_283.catala_fr): module Cgi_283
 - Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): module Cgi_287
 - Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): module Cgi_293_b
 - Code général des impôts, [article 293 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_d.catala_fr): module Cgi_293_d
@@ -211,21 +224,70 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, [article 296 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/i/article_296_bis.catala_fr): module Cgi_296_bis
 - Code général des impôts, [article 297](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr): module Cgi_297
 - Code général des impôts, [article 298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.catala_fr): module Cgi_298
+- Code général des impôts, [article 302 septies A](codes/code_general_des_impots/livre_1/partie_1/titre_2_bis/chapitre_1_bis/1/article_302_septies_a.catala_fr): module Cgi_302_septies_a
 - Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr): module Cgi_1657
 - Code général des impôts, [article 1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr): module Cgi_1668
+- Code général des impôts, [article 1695](codes/code_general_des_impots/livre_2/chapitre_1/section_2/iv/article_1695.catala_fr): module Cgi_1695
 - Code général des impôts, annexe II, [article 205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.catala_fr): module Cgian2_205
 - Code général des impôts, annexe II, [article 206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr): module Cgian2_206
+- Code général des impôts, annexe II, [article 242 septies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/2/article_242_septies_a.catala_fr): module Cgian2_242_septies_a
+- Code général des impôts, annexe II, [article 242-0 C](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/2_bis/article_242_0_c.catala_fr): module Cgian2_242_0_c
+- Code général des impôts, annexe II, [article 242-0 E](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/2_bis/article_242_0_e.catala_fr): module Cgian2_242_0_e
+- Code général des impôts, annexe II, [article 242-0 I](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/2_bis/article_242_0_i.catala_fr): module Cgian2_242_0_i
 - Code général des impôts, annexe III, [article 359](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_359.catala_fr): module Cgian3_359
+- Code des impositions sur les biens et services, [article A161-28](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_28.catala_fr): module Cibs_a161_28
 - Code des impositions sur les biens et services, [article A161-29](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr): module Cibs_a161_29
 - Code des impositions sur les biens et services, [article A161-30](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_30.catala_fr): module Cibs_a161_30
+- Code des impositions sur les biens et services, [article A162-7](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_2/section_2/article_a162_7.catala_fr): module Cibs_a162_7
+- Code des impositions sur les biens et services, [article D162-2](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_2/section_1/article_d162_2.catala_fr): module Cibs_d162_2
+- Code des impositions sur les biens et services, [article L162-4](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_4.catala_fr): module Cibs_l162_4
+- Code des impositions sur les biens et services, [article L162-5](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_5.catala_fr): module Cibs_l162_5
+- Code des impositions sur les biens et services, [article L162-6](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_1/titre_6/chapitre_2/section_2/article_l162_6.catala_fr): module Cibs_l162_6
+- Code des impositions sur les biens et services, [article L211-30](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_1/section_2/sous_section_4/article_l211_30.catala_fr): module Cibs_l211_30
+- Code des impositions sur les biens et services, [article L211-31](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_1/section_2/sous_section_4/article_l211_31.catala_fr): module Cibs_l211_31
+- Code des impositions sur les biens et services, [article L211-92](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_1/section_4/sous_section_2/paragraphe_7/sous_paragraphe_1/article_l211_92.catala_fr): module Cibs_l211_92
+- Code des impositions sur les biens et services, [article L211-93](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_1/section_4/sous_section_2/paragraphe_7/sous_paragraphe_1/article_l211_93.catala_fr): module Cibs_l211_93
 - Code des impositions sur les biens et services, [article L213-151](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_1/article_l213_151.catala_fr): module Cibs_l213_151
 - Code des impositions sur les biens et services, [article L213-167](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_2/paragraphe_3/article_l213_167.catala_fr): module Cibs_l213_167
 - Code des impositions sur les biens et services, [article L213-190](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr): module Cibs_l213_190
 - Code des impositions sur les biens et services, [article L213-212](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr): module Cibs_l213_212
 - Code des impositions sur les biens et services, [article L213-230](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_4/article_l213_230.catala_fr): module Cibs_l213_230
+- Code des impositions sur les biens et services, [article L214-2](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_1/article_l214_2.catala_fr): module Cibs_l214_2
+- Code des impositions sur les biens et services, [article L214-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_1/article_l214_3.catala_fr): module Cibs_l214_3
+- Code des impositions sur les biens et services, [article L214-6](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_2/article_l214_6.catala_fr): module Cibs_l214_6
+- Code des impositions sur les biens et services, [article L214-7](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_2/article_l214_7.catala_fr): module Cibs_l214_7
+- Code des impositions sur les biens et services, [article L214-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_3/article_l214_9.catala_fr): module Cibs_l214_9
+- Code des impositions sur les biens et services, [article L214-12](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_4/sous_section_1/article_l214_12.catala_fr): module Cibs_l214_12
+- Code des impositions sur les biens et services, [article L214-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_4/section_4/sous_section_1/article_l214_14.catala_fr): module Cibs_l214_14
+- Code des impositions sur les biens et services, [article L215-4](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_5/section_1/sous_section_2/article_l215_4.catala_fr): module Cibs_l215_4
+- Code des impositions sur les biens et services, [article L215-5](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_5/section_1/sous_section_2/article_l215_5.catala_fr): module Cibs_l215_5
+- Code des impositions sur les biens et services, [article L216-7](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_6/section_1/sous_section_2/article_l216_7.catala_fr): module Cibs_l216_7
+- Code des impositions sur les biens et services, [article L217-7](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_7/section_2/sous_section_2/article_l217_7.catala_fr): module Cibs_l217_7
 - Code des impositions sur les biens et services, [article L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.catala_fr): module Cibs_l221_38
+- Code des impositions sur les biens et services, [article L224-2](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_4/section_1/article_l224_2.catala_fr): module Cibs_l224_2
+- Code des impositions sur les biens et services, [article L231-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_1/section_1/sous_section_4/article_l231_38.catala_fr): module Cibs_l231_38
+- Code des impositions sur les biens et services, [article L232-16](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_2/section_3/sous_section_1/article_l232_16.catala_fr): module Cibs_l232_16
+- Code des impositions sur les biens et services, [article L232-18](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_2/section_3/sous_section_2/article_l232_18.catala_fr): module Cibs_l232_18
 - Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): module Cibs_l233_3
 - Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): module Cibs_l233_9
 - Code des impositions sur les biens et services, [article L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_10.catala_fr): module Cibs_l233_10
 - Code des impositions sur les biens et services, [article L233-13](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_13.catala_fr): module Cibs_l233_13
+- Code des impositions sur les biens et services, [article L233-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_14.catala_fr): module Cibs_l233_14
+- Code des impositions sur les biens et services, [article L233-21](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_2/article_l233_21.catala_fr): module Cibs_l233_21
+- Code de la sécurité sociale, [article D136-5](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_1/titre_3/chapitre_6/section_3/article_d136_5.catala_fr): module Securite_sociale_d136_5
+- Code de la sécurité sociale, [article D613-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_1/chapitre_3/section_1/article_d613_1.catala_fr): module Securite_sociale_d613_1
+- Code de la sécurité sociale, [article D621-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_1.catala_fr): module Securite_sociale_d621_1
+- Code de la sécurité sociale, [article D621-2](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_2.catala_fr): module Securite_sociale_d621_2
+- Code de la sécurité sociale, [article D621-3](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_3.catala_fr): module Securite_sociale_d621_3
+- Code de la sécurité sociale, [article D632-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_2/article_d632_1.catala_fr): module Securite_sociale_d632_1
+- Code de la sécurité sociale, [article D632-2](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_2/article_d632_2.catala_fr): module Securite_sociale_d632_2
+- Code de la sécurité sociale, [article D633-2](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_2.catala_fr): module Securite_sociale_d633_2
+- Code de la sécurité sociale, [article D633-3](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_3/article_d633_3.catala_fr): module Securite_sociale_d633_3
+- Code de la sécurité sociale, [article D635-7](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_3/chapitre_5/section_1/article_d635_7.catala_fr): module Securite_sociale_d635_7
+- Code de la sécurité sociale, [article L131-6](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_1/section_5/article_l131_6.catala_fr): module Securite_sociale_l131_6
+- Code de la sécurité sociale, [article L136-2](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_2.catala_fr): module Securite_sociale_l136_2
+- Code de la sécurité sociale, [article L136-3](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_1/article_l136_3.catala_fr): module Securite_sociale_l136_3
+- Code de la sécurité sociale, [article L136-8](codes/code_de_la_securite_sociale/partie_legislative/livre_1/titre_3/chapitre_6/section_5/article_l136_8.catala_fr): module Securite_sociale_l136_8
+- Code de la sécurité sociale, [article L311-3](codes/code_de_la_securite_sociale/partie_legislative/livre_3/titre_1/chapitre_1/article_l311_3.catala_fr): module Securite_sociale_l311_3
 - Code du travail, [article L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr): module Travail_l3133_1
+- Code du travail, [article L6331-48](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_3/chapitre_1/section_4/sous_section_2/article_l6331_48.catala_fr): module Travail_l6331_48

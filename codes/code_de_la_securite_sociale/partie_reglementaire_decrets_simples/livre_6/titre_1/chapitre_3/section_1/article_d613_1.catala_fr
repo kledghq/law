@@ -1,0 +1,208 @@
+> Module Securite_sociale_d613_1
+
+## Code de la sécurité sociale, article D613-1
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 1 : Régime social des indépendants ; Chapitre 3 : Champ d'application et prestations d'assurance maladie et maternité ; Section 1 : Généralités_
+
+**What this article computes.** Le champ TauxAllocationsFamiliales
+donne le taux de la cotisation d'allocations familiales d'un travailleur
+indépendant selon son revenu d'activité (son assiette de cotisations, article
+L. 131-6) et le plafond annuel de la sécurité sociale : nul jusqu'à 110 % du
+plafond, croissant linéairement entre 110 % et 140 %, 3,10 % au-delà. Le taux
+s'applique à tout le revenu. Les deux rédactions donnent le même calcul.
+
+Lecture retenue : le texte ne dit pas comment arrondir le taux ; il reste une
+fraction exacte, et la cotisation est arrondie au centime le plus proche.
+L'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé à
+l'appelant. Avant le 1er janvier 2018, aucune règle : TexteApplicable donne
+AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6131_2018_01_01
+  -- Securitesocialed6131_2020_05_25
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxAllocationsFamiliales:
+  entrée date_appréciation contenu date
+  # Revenu d'activité annuel (assiette de cotisations, article L. 131-6).
+  entrée revenu contenu argent
+  # Plafond annuel de la sécurité sociale.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat seuil_bas contenu argent
+  résultat seuil_haut contenu argent
+  résultat taux contenu décimal
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed6131_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6131_2020_05_25
+```
+
+### Version du 2018-01-01 au 2020-05-25 | LEGIARTI000036475218
+
+I.-En application de l'article L. 613-1, le taux des cotisations d'allocations
+familiales des travailleurs indépendants est :
+
+1° Nul lorsque le montant annuel du revenu d'activité est inférieur ou égal à
+110 % de la valeur du plafond de la sécurité sociale ;
+
+2° Egal à un taux croissant, déterminé par application de la formule suivante,
+lorsque le montant annuel du revenu d'activité est compris entre le seuil
+mentionné au 1° du présent article et le seuil mentionné au 3° du présent
+article :
+
+Taux = [(T1)/ (0,3 × PSS)] × (r-1,1 × PSS) où :
+
+-T1 est égal au taux de cotisation fixé au 3° du présent article ;
+
+-PSS est la valeur du plafond de la sécurité sociale ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+3° Egal à 3,10 % lorsque le montant annuel du revenu est supérieur à 140 % de
+la valeur annuelle du plafond de la sécurité sociale ;
+
+II.-La valeur du plafond de la sécurité sociale mentionnée au I est déterminée
+conformément à l'article D. 613-2.
+
+### Version à compter du 2020-05-25 | LEGIARTI000041966324
+
+En application de l'article L. 613-1, le taux des cotisations d'allocations
+familiales des travailleurs indépendants est :
+
+1° Nul lorsque le montant annuel du revenu d'activité est inférieur ou égal à
+110 % de la valeur du plafond de la sécurité sociale ;
+
+2° Egal à un taux croissant, déterminé par application de la formule suivante,
+lorsque le montant annuel du revenu d'activité est compris entre le seuil
+mentionné au 1° du présent article et le seuil mentionné au 3° du présent
+article :
+
+Taux = [(T1)/ (0,3 × PSS)] × (r-1,1 × PSS) où :
+
+-T1 est égal au taux de cotisation fixé au 3° du présent article ;
+
+-PSS est la valeur du plafond de la sécurité sociale ;
+
+-r est le revenu d'activité, tel que défini à l'article L. 131-6.
+
+3° Egal à 3,10 % lorsque le montant annuel du revenu est supérieur à 140 % de
+la valeur annuelle du plafond de la sécurité sociale ;
+
+```catala
+champ d'application TauxAllocationsFamiliales:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1° : 110 % du plafond ; 3° : 140 % du plafond.
+  définition seuil_bas égal à plafond * 1,1
+  définition seuil_haut égal à plafond * 1,4
+
+  définition taux égal à 0,0
+
+  # 2° : Taux = [T1 / (0,3 × PSS)] × (r - 1,1 × PSS), T1 = 3,10 %.
+  exception
+  définition taux sous condition
+    non (texte sous forme AucunTexte)
+    et revenu > seuil_bas et revenu <= seuil_haut
+  conséquence égal à
+    0,031 * ((revenu - seuil_bas) / (plafond * 0,3))
+
+  # 3° : 3,10 % au-delà de 140 % du plafond.
+  exception
+  définition taux sous condition
+    non (texte sous forme AucunTexte) et revenu > seuil_haut
+  conséquence égal à 0,031
+
+  définition cotisation égal à revenu * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSousLeSeuil:
+  résultat r contenu TauxAllocationsFamiliales
+
+champ d'application TestSousLeSeuil:
+  # PASS 2026 : 48 060 € ; 110 % : 52 866 €.
+  définition r égal à résultat de TauxAllocationsFamiliales avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 52 866 €
+    -- plafond: 48 060 €
+  }
+  assertion r.taux = 0,0
+  assertion r.cotisation = 0 €
+
+#[test]
+déclaration champ d'application TestMilieu:
+  résultat r contenu TauxAllocationsFamiliales
+
+champ d'application TestMilieu:
+  # 125 % du plafond : la moitié de 3,10 %.
+  définition r égal à résultat de TauxAllocationsFamiliales avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 60 075 €
+    -- plafond: 48 060 €
+  }
+  assertion r.taux = 0,0155
+  assertion r.cotisation = 931,16 €
+
+#[test]
+déclaration champ d'application TestSeuilHaut:
+  résultat r contenu TauxAllocationsFamiliales
+
+champ d'application TestSeuilHaut:
+  # 140 % du plafond exactement : la formule du 2° donne 3,10 %.
+  définition r égal à résultat de TauxAllocationsFamiliales avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenu: 56 733,60 €
+    -- plafond: 40 524 €
+  }
+  assertion r.taux = 0,031
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu TauxAllocationsFamiliales
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de TauxAllocationsFamiliales avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu: 30 000 000 €
+    -- plafond: 48 060 €
+  }
+  assertion r.taux = 0,031
+  assertion r.cotisation = 930 000 €
+```

@@ -1,0 +1,450 @@
+> Module Securite_sociale_l136_3
+
+## Code de la sécurité sociale, article L136-3
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
+
+**What this article computes.** Deux champs pour la contribution sociale généralisée (CSG) des travailleurs
+indépendants non agricoles, dont le gérant majoritaire d'une société soumise
+à l'impôt sur les sociétés.
+
+PartDividendesAssujettie (II, 2° depuis le 28 décembre 2023 ; auparavant par
+renvoi à l'article L. 131-6) : la part des dividendes et revenus assimilés
+perçus par le travailleur indépendant, son conjoint ou partenaire de pacte
+civil de solidarité et leurs enfants mineurs non émancipés qui dépasse 10 %
+du montant de référence (capital social et primes d'émission détenus par ces
+mêmes personnes, plus les sommes inscrites à leurs comptes courants
+d'associés) entre dans l'assiette ; le reste suit le régime des revenus de
+capitaux.
+
+AssietteContribution (III) : l'abattement de 26 % sur l'assiette des I et II,
+borné par un plancher et un plafond fixés par décret (article D. 136-5, pris
+en entrée). La loi n° 2023-1250 du 26 décembre 2023 (article 18, VII)
+n'applique cette rédaction qu'aux cotisations et contributions dues au titre
+des périodes courant à compter du 1er janvier 2025 : avant, pas d'abattement
+(l'assiette est celle de l'article L. 131-6, cotisations réintégrées).
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la contribution est due. Le texte ne dit pas quoi faire d'un montant
+inférieur au plancher de l'abattement : l'assiette est alors nulle, jamais
+négative ; un montant nul ou négatif ne reçoit pas d'abattement. L'arrondi à
+l'euro des assiettes déclarées (article L. 133-10) est laissé à l'appelant ;
+ici l'abattement est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1363_2018_09_01
+  -- Securitesocialel1363_2020_01_01
+  -- Securitesocialel1363_2023_12_28
+  -- Securitesocialel1363_2025_02_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PartDividendesAssujettie:
+  entrée date_appréciation contenu date
+  # Dividendes et revenus des a et b de l'article 111, de l'article 111 bis et
+  # du 4° de l'article 124 du code général des impôts perçus par le
+  # travailleur indépendant, son conjoint ou partenaire et leurs enfants
+  # mineurs non émancipés.
+  entrée dividendes contenu argent
+  # Capital social, primes d'émission incluses, détenu en toute propriété ou
+  # en usufruit par ces mêmes personnes.
+  entrée capital_et_primes contenu argent
+  # Sommes inscrites dans leurs comptes courants d'associés.
+  entrée comptes_courants contenu argent
+  interne texte contenu Texte
+  résultat seuil contenu argent
+  résultat part_assujettie contenu argent
+  résultat part_revenus_de_capitaux contenu argent
+
+déclaration champ d'application AssietteContribution:
+  entrée date_appréciation contenu date
+  # Assiette résultant des I et II, avant abattement.
+  entrée montant contenu argent
+  # Montants plancher et plafond de l'abattement (article D. 136-5).
+  entrée plancher contenu argent
+  entrée plafond_abattement contenu argent
+  interne texte contenu Texte
+  résultat abattement_applicable contenu booléen
+  résultat abattement contenu argent
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-09-01|
+  conséquence égal à Securitesocialel1363_2018_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialel1363_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-12-28|
+  conséquence égal à Securitesocialel1363_2023_12_28
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-02-28|
+  conséquence égal à Securitesocialel1363_2025_02_28
+```
+
+### Version du 2018-09-01 au 2020-01-01 | LEGIARTI000037074479
+
+La contribution due par les travailleurs indépendants non agricoles autres que
+ceux mentionnés à l'article L. 613-7 est assise sur les revenus déterminés par
+application des dispositions de l'article L. 131-6. Les cotisations
+personnelles de sécurité sociale mentionnées à l'article 154 bis du code
+général des impôts ainsi que les sommes mentionnées aux articles L. 3312-4, L.
+3324-5 et L. 3332-27 du code du travail et versées au bénéfice du travailleur
+indépendant sont ajoutées à ces revenus pour le calcul de la contribution.
+
+La contribution est due dans les conditions définies aux articles L. 131-6-1,
+L. 131-6-2 et L. 613-7, ainsi que par leurs dispositions réglementaires
+d'application dans leur rédaction en vigueur à la date de la publication de la
+dernière loi de financement de la sécurité sociale.
+
+### Version du 2020-01-01 au 2023-12-28 | LEGIARTI000037948717
+
+La contribution due par les travailleurs indépendants non agricoles autres que
+ceux mentionnés à l'article L. 613-7 est assise sur les revenus déterminés par
+application des dispositions des II à IV de l'article L. 131-6. Les sommes
+mentionnées aux articles L. 3312-4, L. 3324-5 et L. 3332-27 du code du travail
+et versées au bénéfice du travailleur indépendant sont ajoutées à ces revenus
+pour le calcul de la contribution.
+
+La contribution est due dans les conditions définies aux articles L. 131-6-1,
+L. 131-6-2 et L. 613-7, ainsi que par leurs dispositions réglementaires
+d'application dans leur rédaction en vigueur à la date de la publication de la
+dernière loi de financement de la sécurité sociale.
+
+### Version du 2023-12-28 au 2025-02-28 | LEGIARTI000048683641
+
+I.-La contribution due par les travailleurs indépendants non agricoles au
+titre des activités autres que celles relevant des articles 50-0 ou 102 ter du
+code général des impôts est assise, sous réserve du III du présent article :
+
+1° Au titre des activités relevant du premier alinéa de l'article 34 et de
+l'article 35 du code général des impôts, sur le montant, hors plus-values et
+moins-values de long terme, des produits tirés de ces mêmes activités, diminué
+du montant des charges que l'acquisition de ces produits nécessitent, tels que
+ces éléments résultent des articles 36 à 40 du même code, autres que celles,
+déterminées par décret en Conseil d'Etat, permettant des déductions ou des
+provisions exceptionnelles ou l'étalement ou le report de parties des
+bénéfices ou des plus-values ;
+
+2° Au titre des activités relevant de l'article 92 dudit code, sur le montant,
+hors plus-values et moins-values de long terme, des recettes perçues ou de
+celles acquises en cas d'exercice de l'option mentionnée à l'article 93 A du
+même code, au cours de l'année, diminué du montant des dépenses exposées ou de
+celles engagées en cas d'exercice de la même option, au cours de l'année, pour
+l'acquisition de ces recettes, tels que ces éléments résultent du 1 de
+l'article 93 et des I et III de l'article 93 quater du même code.
+
+En cas d'exercice en société, ces montants sont retenus en proportion des
+droits aux bénéfices dans la société dont disposent ces travailleurs
+indépendants, au sens de l'article 8 du même code, et à hauteur des
+rémunérations et des avantages personnels non déductibles des résultats de la
+société qu'ils ont perçus.
+
+II.-Par dérogation au I du présent article, la contribution due au titre des
+activités donnant lieu à assujettissement à l'impôt sur les sociétés est
+assise, sous réserve du III :
+
+1° Sur les sommes ainsi que sur les avantages et accessoires en nature ou en
+argent qui y sont associés perçus par les travailleurs indépendants pour
+l'exercice de leurs fonctions ;
+
+2° Sur la part des dividendes et des revenus mentionnés aux a et b de
+l'article 111, à l'article 111 bis et au 4° de l'article 124 du code général
+des impôts perçus par les travailleurs indépendants, leurs conjoints ou les
+partenaires auxquels ils sont liés par un pacte civil de solidarité ou leurs
+enfants mineurs non émancipés qui est supérieure à 10 % d'un montant de
+référence constitué du capital social, primes d'émission incluses, détenu en
+toute propriété ou en usufruit par ces mêmes personnes et des sommes inscrites
+dans leurs comptes courants d'associés. Par dérogation, pour les entrepreneurs
+individuels, ce montant de référence est égal au montant net défini au I du
+présent article ou, lorsque ces travailleurs indépendants font application de
+la section 2 du chapitre VI du titre II du livre V du code de commerce et que
+ce montant est supérieur, à la valeur des biens du patrimoine affecté constaté
+en fin d'exercice.
+
+III.-L'assiette résultant de l'application des I et II du présent article fait
+l'objet d'un abattement de 26 %. Toutefois, cet abattement ne peut être ni
+inférieur à un montant plancher, fixé par décret, qui ne peut dépasser le
+montant mentionné à la dernière phrase de l'article L. 633-1 du présent code,
+ni supérieur à un montant plafond fixé, également par décret, à une valeur au
+moins égale au plafond annuel mentionné à l'article L. 241-3.
+
+IV.-La contribution due par les travailleurs indépendants au titre des
+activités relevant des articles 50-0 ou 102 ter du code général des impôts
+mais ne relevant pas du dispositif prévu à l'article L. 613-7 du présent code
+est assise sur le montant des bénéfices déterminés aux articles 50-0 et 102
+ter du code général des impôts.
+
+### Version à compter du 2025-02-28 | LEGIARTI000051284498
+
+I.-La contribution due par les travailleurs indépendants non agricoles au
+titre des activités autres que celles relevant des articles 50-0 ou 102 ter du
+code général des impôts est assise, sous réserve du III du présent article :
+
+1° Au titre des activités relevant du premier alinéa de l'article 34 et de
+l'article 35 du code général des impôts, sur le montant, hors plus-values et
+moins-values de long terme, des produits tirés de ces mêmes activités, diminué
+du montant des charges que l'acquisition de ces produits nécessitent, tels que
+ces éléments résultent des articles 36 à 40 et 42 septies du même code, autres
+que celles, déterminées par décret en Conseil d'Etat, permettant des
+déductions ou des provisions exceptionnelles ou l'étalement ou le report de
+parties des bénéfices ou des plus-values ;
+
+2° Au titre des activités relevant de l'article 92 dudit code, sur le montant,
+hors plus-values et moins-values de long terme, des recettes perçues ou de
+celles acquises en cas d'exercice de l'option mentionnée à l'article 93 A du
+même code, au cours de l'année, diminué du montant des dépenses exposées ou de
+celles engagées en cas d'exercice de la même option, au cours de l'année, pour
+l'acquisition de ces recettes, tels que ces éléments résultent du 1 de
+l'article 93 et des I et III de l'article 93 quater du même code.
+
+En cas d'exercice en société, ces montants sont retenus en proportion des
+droits aux bénéfices dans la société dont disposent ces travailleurs
+indépendants, au sens de l'article 8 du même code, et à hauteur des
+rémunérations et des avantages personnels non déductibles des résultats de la
+société qu'ils ont perçus.
+
+II.-Par dérogation au I du présent article, la contribution due au titre des
+activités donnant lieu à assujettissement à l'impôt sur les sociétés est
+assise, sous réserve du III :
+
+1° Sur les sommes ainsi que sur les avantages et accessoires en nature ou en
+argent qui y sont associés perçus par les travailleurs indépendants pour
+l'exercice de leurs fonctions ;
+
+2° Sur la part des dividendes et des revenus mentionnés aux a et b de
+l'article 111, à l'article 111 bis et au 4° de l'article 124 du code général
+des impôts perçus par les travailleurs indépendants, leurs conjoints ou les
+partenaires auxquels ils sont liés par un pacte civil de solidarité ou leurs
+enfants mineurs non émancipés qui est supérieure à 10 % d'un montant de
+référence constitué du capital social, primes d'émission incluses, détenu en
+toute propriété ou en usufruit par ces mêmes personnes et des sommes inscrites
+dans leurs comptes courants d'associés. Par dérogation, pour les entrepreneurs
+individuels, ce montant de référence est égal au montant net défini au I du
+présent article ou, lorsque ces travailleurs indépendants font application de
+la section 2 du chapitre VI du titre II du livre V du code de commerce et que
+ce montant est supérieur, à la valeur des biens du patrimoine affecté constaté
+en fin d'exercice.
+
+III.-L'assiette résultant de l'application des I et II du présent article fait
+l'objet d'un abattement de 26 %. Toutefois, cet abattement ne peut être ni
+inférieur à un montant plancher, fixé par décret, qui ne peut dépasser le
+montant mentionné à la dernière phrase de l'article L. 633-1 du présent code,
+ni supérieur à un montant plafond fixé, également par décret, à une valeur au
+moins égale au plafond annuel mentionné à l'article L. 241-3.
+
+IV.-La contribution due par les travailleurs indépendants au titre des
+activités relevant des articles 50-0 ou 102 ter du code général des impôts
+mais ne relevant pas du dispositif prévu à l'article L. 613-7 du présent code
+est assise sur le montant des bénéfices déterminés aux articles 50-0 et 102
+ter du code général des impôts.
+
+```catala
+champ d'application PartDividendesAssujettie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # II, 2° : 10 % du montant de référence (rédactions de 2023 et 2025) ; les
+  # rédactions antérieures renvoient à l'article L. 131-6, qui pose le même
+  # seuil.
+  définition seuil égal à (capital_et_primes + comptes_courants) * 0,1
+  définition part_assujettie égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si dividendes > seuil alors dividendes - seuil
+    sinon 0 €
+  définition part_revenus_de_capitaux égal à dividendes - part_assujettie
+
+champ d'application AssietteContribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # III, rédactions de 2023 et 2025, pour les périodes courant à compter du
+  # 1er janvier 2025 (loi n° 2023-1250, article 18, VII).
+  définition abattement_applicable égal à
+    (texte sous forme Securitesocialel1363_2023_12_28
+     ou texte sous forme Securitesocialel1363_2025_02_28)
+    et date_appréciation >= |2025-01-01|
+
+  définition abattement égal à 0 €
+
+  # III : 26 %, ni inférieur au plancher ni supérieur au plafond.
+  exception
+  définition abattement sous condition
+    abattement_applicable et montant > 0 €
+  conséquence égal à
+    si montant * 0,26 < plancher alors plancher
+    sinon si montant * 0,26 > plafond_abattement alors plafond_abattement
+    sinon montant * 0,26
+
+  définition assiette égal à
+    si abattement_applicable et montant - abattement < 0 € alors 0 €
+    sinon montant - abattement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDividendes:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestDividendes:
+  # Capital 10 000 €, compte courant 5 000 € : seuil de 1 500 €.
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2026-06-30|
+    -- dividendes: 20 000 €
+    -- capital_et_primes: 10 000 €
+    -- comptes_courants: 5 000 €
+  }
+  assertion r.seuil = 1 500 €
+  assertion r.part_assujettie = 18 500 €
+  assertion r.part_revenus_de_capitaux = 1 500 €
+
+#[test]
+déclaration champ d'application TestDividendesSousLeSeuil:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestDividendesSousLeSeuil:
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2019-06-30|
+    -- dividendes: 1 500 €
+    -- capital_et_primes: 10 000 €
+    -- comptes_courants: 5 000 €
+  }
+  assertion r.part_assujettie = 0 €
+  assertion r.part_revenus_de_capitaux = 1 500 €
+
+#[test]
+déclaration champ d'application TestDividendesAuDelàDe2Puissance31:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestDividendesAuDelàDe2Puissance31:
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2026-06-30|
+    -- dividendes: 50 000 000 €
+    -- capital_et_primes: 100 000 000 €
+    -- comptes_courants: 0 €
+  }
+  assertion r.part_assujettie = 40 000 000 €
+
+#[test]
+déclaration champ d'application TestAbattement:
+  résultat r contenu AssietteContribution
+
+champ d'application TestAbattement:
+  # PASS 2026 : 48 060 € ; plancher 845,86 €, plafond 62 478 €.
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 60 000 €
+    -- plancher: 845,86 €
+    -- plafond_abattement: 62 478 €
+  }
+  assertion r.abattement_applicable
+  assertion r.abattement = 15 600 €
+  assertion r.assiette = 44 400 €
+
+#[test]
+déclaration champ d'application TestAbattementPlancher:
+  résultat r contenu AssietteContribution
+
+champ d'application TestAbattementPlancher:
+  # 26 % de 2 000 € = 520 €, sous le plancher.
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 2 000 €
+    -- plancher: 845,86 €
+    -- plafond_abattement: 62 478 €
+  }
+  assertion r.abattement = 845,86 €
+  assertion r.assiette = 1 154,14 €
+
+#[test]
+déclaration champ d'application TestAbattementSousLePlancher:
+  résultat r contenu AssietteContribution
+
+champ d'application TestAbattementSousLePlancher:
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 500 €
+    -- plancher: 845,86 €
+    -- plafond_abattement: 62 478 €
+  }
+  assertion r.abattement = 845,86 €
+  assertion r.assiette = 0 €
+
+#[test]
+déclaration champ d'application TestAbattementPlafond:
+  résultat r contenu AssietteContribution
+
+champ d'application TestAbattementPlafond:
+  # Au-delà de 2^31 centimes : l'abattement est au plafond.
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 30 000 000 €
+    -- plancher: 845,86 €
+    -- plafond_abattement: 62 478 €
+  }
+  assertion r.abattement = 62 478 €
+  assertion r.assiette = 29 937 522 €
+
+#[test]
+déclaration champ d'application TestAvantLaRéforme:
+  résultat r contenu AssietteContribution
+
+champ d'application TestAvantLaRéforme:
+  # Période de 2024 : la rédaction de 2023 est en vigueur mais ne s'applique
+  # qu'aux périodes courant à compter du 1er janvier 2025.
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2024-06-30|
+    -- montant: 60 000 €
+    -- plancher: 816,08 €
+    -- plafond_abattement: 60 278,40 €
+  }
+  assertion non r.abattement_applicable
+  assertion r.abattement = 0 €
+  assertion r.assiette = 60 000 €
+
+#[test]
+déclaration champ d'application TestPremierJanvier2025:
+  résultat r contenu AssietteContribution
+
+champ d'application TestPremierJanvier2025:
+  définition r égal à résultat de AssietteContribution avec {
+    -- date_appréciation: |2025-01-01|
+    -- montant: 10 000 €
+    -- plancher: 828,96 €
+    -- plafond_abattement: 61 230 €
+  }
+  assertion r.abattement = 2 600 €
+```

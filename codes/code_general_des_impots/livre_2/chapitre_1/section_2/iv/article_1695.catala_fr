@@ -1,0 +1,1033 @@
+> Module Cgi_1695
+
+## Code général des impôts, article 1695
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section II : Taxes sur le chiffre d'affaires et taxes assimilées ; IV : Dispositions applicables aux taxes à l'importation, aux produits pétroliers et à la sortie d'un régime d'entrepôt_
+
+**What this article computes.** Trois champs sur la TVA à l'importation. PerceptionImportation
+dit si la taxe est déclarée et perçue comme en matière de douane ou portée sur
+la déclaration de l'article 287 (autoliquidation) : toujours en douane
+jusqu'en 2014 ; sur option (2015) puis sur autorisation (2017) du II jusqu'au
+31 décembre 2021 ; depuis le 1er janvier 2022, en douane seulement lorsque le
+redevable est une personne non assujettie et non identifiée (1° du I), donc
+sur la déclaration pour tous les autres, sans option. ÉligibilitéOption
+applique les conditions du II (2015 à 2021). PériodeOption donne la période
+couverte par l'option ou l'autorisation : du premier jour du mois suivant la
+demande (2015, 2016) ou la décision (2017 à 2021) au 31 décembre de la
+troisième année suivante.
+
+Lecture retenue : « la troisième année suivante » est comptée à partir de
+l'année de la prise d'effet. Les produits pétroliers, les transports désignés
+par décret (3° du I) et les sorties de régimes suspensifs ne sont pas
+calculés. L'ordonnance n° 2025-1247 abroge l'article au 1er janvier 2027 mais
+maintient ses trois premiers alinéas (I, 1° et 2°) jusqu'à leur reprise par
+voie réglementaire : la règle de 2022 reste donc tenue après cette date.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1695_2011_01_01
+  -- Cgi1695_2015_01_01
+  -- Cgi1695_2016_06_22
+  -- Cgi1695_2017_01_01
+  -- Cgi1695_2020_01_01
+  -- Cgi1695_2021_07_01
+  -- Cgi1695_2022_01_01
+  -- Cgi1695_2023_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PerceptionImportation:
+  entrée date_appréciation contenu date
+  # Redevable de la taxe à l'importation : assujetti à la TVA.
+  entrée redevable_assujetti contenu booléen
+  # Identifié à la TVA (articles 286 ter et 286 ter A).
+  entrée redevable_identifié contenu booléen
+  # II (2015 à 2021) : option exercée ou autorisation délivrée, en cours.
+  entrée option_ou_autorisation contenu booléen
+  interne texte contenu Texte
+  résultat perçue_comme_en_douane contenu booléen
+  résultat portée_sur_la_déclaration contenu booléen
+
+déclaration champ d'application ÉligibilitéOption:
+  entrée date_appréciation contenu date
+  # Établi sur le territoire (douanier) de l'Union européenne.
+  entrée établi_dans_l_union contenu booléen
+  # 2015 : agrément à la procédure simplifiée de dédouanement avec
+  # domiciliation unique ; pour un non-établi (2015, 2016), agrément obtenu
+  # pour son compte par son représentant en douane.
+  entrée agrément_domiciliation_unique contenu booléen
+  # 2017 à 2021, a du 1° du II : importations au sein de l'Union au cours des
+  # douze mois précédant la demande.
+  entrée nombre_importations_douze_mois contenu entier
+  # b, c et d du 1° du II.
+  entrée système_de_gestion contenu booléen
+  entrée absence_d_infractions contenu booléen
+  entrée solvabilité contenu booléen
+  # Statut d'opérateur économique agréé du redevable (1° du II, dernier
+  # alinéa) ou, pour un non-établi, de son représentant en douane (2° du II).
+  entrée opérateur_économique_agréé contenu booléen
+  interne texte contenu Texte
+  résultat éligible contenu booléen
+
+déclaration champ d'application PériodeOption:
+  entrée date_appréciation contenu date
+  # Date de la demande d'option (2015, 2016) ou de la décision d'autorisation
+  # (2017 à 2021).
+  entrée date_demande_ou_décision contenu date
+  interne texte contenu Texte
+  résultat prévue contenu booléen
+  résultat début contenu date
+  résultat fin contenu date
+```
+
+### Texte applicable
+
+```catala
+# Les rédactions LEGIARTI000037993374 (2020-01-01) et LEGIARTI000041471222
+# (2022-01-01), jamais entrées en vigueur, n'ont pas d'étiquette. LEGI ne donne
+# pas de date de fin à la dernière rédaction (voir ci-dessus).
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1695_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi1695_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2016-06-22|
+  conséquence égal à Cgi1695_2016_06_22
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi1695_2017_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi1695_2020_01_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgi1695_2021_07_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi1695_2022_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi1695_2023_12_31
+```
+
+### Version du 2011-01-01 au 2015-01-01 | LEGIARTI000021948744
+
+La taxe sur la valeur ajoutée est perçue, à l'importation, comme en matière de
+douane.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+Pour les transports qui sont désignés par décret (1), la perception est opérée
+lors du passage en douane et selon les règles, garanties et sanctions prévues
+en matière douanière.
+
+La taxe sur la valeur ajoutée due lors de la sortie de l'un des régimes
+mentionnés aux 1°, a du 2° et 7° du I de l'article 277 A ou lors du retrait de
+l'autorisation d'ouverture du régime fiscal suspensif mentionné au a du 2° du
+même I est perçue comme en matière de douane.
+
+(1) Annexe III, art. 384 A bis.
+
+### Version du 2015-01-01 au 2016-06-22 | LEGIARTI000030061481
+
+I. - La taxe sur la valeur ajoutée est perçue, à l'importation, comme en
+matière de douane.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+Pour les transports qui sont désignés par décret (1), la perception est opérée
+lors du passage en douane et selon les règles, garanties et sanctions prévues
+en matière douanière.
+
+La taxe sur la valeur ajoutée due lors de la sortie de l'un des régimes
+mentionnés aux 1°, a du 2° et 7° du I de l'article 277 A ou lors du retrait de
+l'autorisation d'ouverture du régime fiscal suspensif mentionné au a du 2° du
+même I est perçue comme en matière de douane.
+
+II. - Par dérogation aux premier et dernier alinéas du I, les personnes
+assujetties à la taxe sur la valeur ajoutée établies sur le territoire de
+l'Union européenne et redevables de la taxe pour des opérations d'importation
+réalisées en France peuvent, sur option, porter le montant de la taxe
+constatée par l'administration des douanes sur la déclaration mentionnée à
+l'article 287, lorsqu'elles sont titulaires d'un agrément à la procédure
+simplifiée de dédouanement avec domiciliation unique instituée en application
+de l'article 76 du règlement (CEE) n° 2913/92 du Conseil, du 12 octobre 1992,
+établissant le code des douanes communautaire et des paragraphes 2 et 3 de
+l'article 253 du règlement (CEE) n° 2454/93 de la Commission, du 2 juillet
+1993, fixant certaines dispositions d'application du règlement (CEE) n°
+2913/92 du Conseil établissant le code des douanes communautaire.
+
+Les personnes assujetties à la taxe sur la valeur ajoutée non établies sur le
+territoire de l'Union européenne et redevables de la taxe pour des opérations
+d'importation réalisées en France peuvent bénéficier de l'option mentionnée au
+premier alinéa du présent II lorsque le représentant en douane, au sens de
+l'article 5 du règlement (CEE) n° 2913/92 du Conseil, du 12 octobre 1992,
+précité, auquel elles ont recours pour effectuer ces opérations a obtenu, pour
+leur compte, l'agrément à la procédure simplifiée de dédouanement avec
+domiciliation unique.
+
+L'option prévue aux deux premiers alinéas du présent II prend effet le premier
+jour du mois suivant celui de la demande et prend fin le 31 décembre de la
+troisième année suivante. Elle est renouvelable par tacite reconduction, par
+période de trois années civiles, sauf dénonciation formulée au moins deux mois
+avant l'expiration de chaque période.
+
+(1) Annexe III, art. 384 A bis.
+
+### Version du 2016-06-22 au 2017-01-01 | LEGIARTI000032747589
+
+I. - La taxe sur la valeur ajoutée est perçue, à l'importation, comme en
+matière de douane.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+Pour les transports qui sont désignés par décret (1), la perception est opérée
+lors du passage en douane et selon les règles, garanties et sanctions prévues
+en matière douanière.
+
+La taxe sur la valeur ajoutée due lors de la sortie de l'un des régimes
+mentionnés aux 1°, a du 2° et 7° du I de l'article 277 A ou lors du retrait de
+l'autorisation d'ouverture du régime fiscal suspensif mentionné au a du 2° du
+même I est perçue comme en matière de douane.
+
+II. - Par dérogation aux premier et dernier alinéas du I, l'ensemble des
+personnes, physiques ou morales, assujetties à la taxe sur la valeur ajoutée
+établies sur le territoire de l'Union européenne et redevables de la taxe pour
+des opérations d'importation réalisées en France peuvent, sur option, porter
+le montant de la taxe constatée par l'administration des douanes sur la
+déclaration mentionnée à l'article 287.
+
+Les personnes assujetties à la taxe sur la valeur ajoutée non établies sur le
+territoire de l'Union européenne et redevables de la taxe pour des opérations
+d'importation réalisées en France peuvent bénéficier de l'option mentionnée au
+premier alinéa du présent II lorsque le représentant en douane, au sens de
+l'article 5 du règlement (CEE) n° 2913/92 du Conseil, du 12 octobre 1992,
+établissant le code des douanes communautaire, auquel elles ont recours pour
+effectuer ces opérations a obtenu, pour leur compte, l'agrément à la procédure
+simplifiée de dédouanement avec domiciliation unique.
+
+L'option prévue aux deux premiers alinéas du présent II prend effet le premier
+jour du mois suivant celui de la demande et prend fin le 31 décembre de la
+troisième année suivante. Elle est renouvelable par tacite reconduction, par
+période de trois années civiles, sauf dénonciation formulée au moins deux mois
+avant l'expiration de chaque période.
+
+(1) Annexe III, art. 384 A bis.
+
+### Version du 2017-01-01 au 2020-01-01 | LEGIARTI000033816991
+
+I. – La taxe sur la valeur ajoutée est perçue, à l'importation, comme en
+matière de douane.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+Pour les transports qui sont désignés par décret (1), la perception est opérée
+lors du passage en douane et selon les règles, garanties et sanctions prévues
+en matière douanière.
+
+La taxe sur la valeur ajoutée due lors de la sortie de l'un des régimes
+mentionnés aux 1°, a du 2° et 7° du I de l'article 277 A ou lors du retrait de
+l'autorisation d'ouverture du régime fiscal suspensif mentionné au a du 2° du
+même I est perçue comme en matière de douane.
+
+II. – Lorsqu'elles sont assujetties à la taxe sur la valeur ajoutée et
+redevables de la taxe pour des opérations mentionnées aux premier et dernier
+alinéas du I du présent article, peuvent, sur autorisation et par dérogation
+aux mêmes alinéas, porter sur la déclaration mentionnée à l'article 287 le
+montant de la taxe constatée par l'administration des douanes au titre de ces
+opérations :
+
+1° Les personnes établies sur le territoire douanier de l'Union européenne,
+lorsque les conditions suivantes sont cumulativement réunies :
+
+a) Elles ont effectué au moins quatre importations au sein du territoire de
+l'Union européenne au cours des douze mois précédant la demande ;
+
+b) Elles disposent d'un système de gestion des écritures douanières et
+fiscales permettant le suivi des opérations d'importation. Cette condition est
+considérée comme remplie dès lors que le demandeur atteste de cette gestion
+sur le formulaire de demande ;
+
+c) Elles justifient d'une absence d'infractions graves ou répétées aux
+dispositions douanières et fiscales ;
+
+d) Elles justifient d'une solvabilité financière leur permettant de
+s'acquitter de leurs engagements au cours des douze derniers mois précédant la
+demande. Cette condition est examinée directement par l'administration des
+douanes au regard des informations disponibles. Elle est réputée remplie dès
+lors que le demandeur n'a pas fait l'objet de défaut de paiement auprès des
+services fiscaux et douaniers et ne fait pas l'objet d'une procédure
+collective. Si le demandeur est établi depuis moins de douze mois, sa
+solvabilité est appréciée sur la base des informations disponibles au moment
+du dépôt de la demande.
+
+Ces conditions sont réputées remplies pour les personnes titulaires du statut
+d'opérateur économique agréé, mentionné au 2 de l'article 38 du règlement (UE)
+n° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant
+le code des douanes de l'Union ;
+
+2° Les personnes non établies sur le territoire de l'Union européenne,
+lorsqu'elles dédouanent par l'intermédiaire d'un représentant en douane
+titulaire d'une autorisation d'opérateur économique agréé pour les
+simplifications douanières mentionnée au a du 2 de l'article 38 du même
+règlement.
+
+III.-La demande d'autorisation, effectuée sur un formulaire conforme à un
+modèle fixé par l'administration, est adressée à l'administration des douanes,
+qui vérifie le respect des conditions prévues, selon le cas, aux 1° ou 2° du
+II et délivre l'autorisation.
+
+L'autorisation s'applique aux opérations intervenant à compter du premier jour
+du mois suivant la décision et jusqu'au 31 décembre de la troisième année
+suivante. Elle est renouvelable par tacite reconduction, par période de trois
+années civiles, sauf dénonciation formulée au moins deux mois avant
+l'expiration de chaque période. Elle peut être rapportée lorsque
+l'administration des douanes constate que les conditions prévues, selon le
+cas, aux 1° ou 2° du II ne sont plus remplies.
+
+(1) Annexe III, art. 384 A bis.
+
+### Version du 2020-01-01 au 2019-12-30 | LEGIARTI000037993374
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations ;
+
+2° La sortie de l'un des régimes mentionnés au 1°, au a du 2° et au 7° du I de
+l'article 277 A ou le retrait de l'autorisation prévue pour le régime prévu au
+a du 2° du même I ;
+
+3° Les transports entre la France et les territoires situés en dehors du
+territoire communautaire, au sens de l'article 256-0, qui sont listés par
+décret.
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+II. – Par dérogation aux premier à troisième alinéas du I du présent article,
+lorsqu'elles sont assujetties à la taxe sur la valeur ajoutée, peuvent, sur
+autorisation, porter sur la déclaration mentionnée à l'article 287 le montant
+de taxe dû au titre des opérations mentionnées aux 1° et 2° du même I dont
+elles sont redevables et l'acquitter dans les conditions prévues à l'article
+287 :
+
+1° Les personnes établies sur le territoire douanier de l'Union européenne,
+lorsque les conditions suivantes sont cumulativement réunies :
+
+a) Elles ont effectué au moins quatre importations au sein du territoire de
+l'Union européenne au cours des douze mois précédant la demande ou ont au
+moins douze mois d'existence ;
+
+b) Elles disposent d'un système de gestion des écritures douanières et
+fiscales permettant le suivi des opérations d'importation. Cette condition est
+considérée comme remplie dès lors que le demandeur atteste de cette gestion
+sur le formulaire de demande ;
+
+c) Elles justifient, ainsi que leur dirigeant, d'une absence d'infractions
+graves ou répétées aux dispositions douanières et fiscales ;
+
+d) Elles justifient d'une solvabilité financière leur permettant de
+s'acquitter de leurs engagements au cours des douze derniers mois précédant la
+demande. Cette condition est examinée directement par l'administration des
+douanes au regard des informations disponibles. Elle est réputée remplie dès
+lors que le demandeur n'a pas fait l'objet de défaut de paiement auprès des
+services fiscaux et douaniers et ne fait pas l'objet d'une procédure
+collective. Si le demandeur est établi depuis moins de douze mois, sa
+solvabilité est appréciée sur la base des informations disponibles au moment
+du dépôt de la demande.
+
+Ces conditions sont réputées remplies pour les personnes titulaires du statut
+d'opérateur économique agréé, mentionné au 2 de l'article 38 du règlement (UE)
+n° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant
+le code des douanes de l'Union ;
+
+2° Les personnes non établies sur le territoire de l'Union européenne,
+lorsqu'elles dédouanent par l'intermédiaire d'un représentant en douane
+titulaire d'une autorisation d'opérateur économique agréé pour les
+simplifications douanières mentionnée au a du 2 de l'article 38 du même
+règlement.
+
+III.-La demande d'autorisation, effectuée sur un formulaire conforme à un
+modèle fixé par l'administration, est adressée à l'administration des douanes,
+qui vérifie le respect des conditions prévues, selon le cas, aux 1° ou 2° du
+II et délivre l'autorisation.
+
+L'autorisation s'applique aux opérations intervenant à compter du premier jour
+du mois suivant la décision et jusqu'au 31 décembre de la troisième année
+suivante. Elle est renouvelable par tacite reconduction, par période de trois
+années civiles, sauf dénonciation formulée au moins deux mois avant
+l'expiration de chaque période. Elle peut être rapportée lorsque
+l'administration des douanes constate que les conditions prévues, selon le
+cas, aux 1° ou 2° du II ne sont plus remplies.
+
+IV.-Par dérogation aux articles 352 et 352 bis du code des douanes, les
+régularisations de taxe relatives aux opérations des assujettis mentionnées
+aux 1° à 3° du I du présent article sont effectuées sur la déclaration prévue
+à l'article 287 du présent code, dans les mêmes conditions que pour les autres
+opérations.
+
+V.-Les dispositions des II et IV ne sont pas applicables aux créances faisant
+l'objet d'un avis de mise en recouvrement.
+
+### Version du 2020-01-01 au 2021-07-01 | LEGIARTI000041534638
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations ;
+
+2° La sortie de l'un des régimes mentionnés au 1°, au a du 2° et au 7° du I de
+l'article 277 A ou le retrait de l'autorisation prévue pour le régime prévu au
+a du 2° du même I ;
+
+3° Les transports entre la France et les territoires situés en dehors du
+territoire communautaire, au sens de l'article 256-0, qui sont listés par
+décret.
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+La taxe sur la valeur ajoutée exigible lors de la mise à la consommation des
+produits pétroliers visés au 1° du 1 de l'article 298 est perçue par la
+direction générale des douanes et droits indirects.
+
+II. – Par dérogation aux premier à troisième alinéas du I du présent article,
+lorsqu'elles sont assujetties à la taxe sur la valeur ajoutée, peuvent, sur
+autorisation, porter sur la déclaration mentionnée à l'article 287 le montant
+de taxe dû au titre des opérations mentionnées aux 1° et 2° du même I dont
+elles sont redevables et l'acquitter dans les conditions prévues à l'article
+287 :
+
+1° Les personnes établies sur le territoire douanier de l'Union européenne,
+lorsque les conditions suivantes sont cumulativement réunies :
+
+a) Elles ont effectué au moins quatre importations au sein du territoire de
+l'Union européenne au cours des douze mois précédant la demande ;
+
+b) Elles disposent d'un système de gestion des écritures douanières et
+fiscales permettant le suivi des opérations d'importation. Cette condition est
+considérée comme remplie dès lors que le demandeur atteste de cette gestion
+sur le formulaire de demande ;
+
+c) Elles justifient d'une absence d'infractions graves ou répétées aux
+dispositions douanières et fiscales ;
+
+d) Elles justifient d'une solvabilité financière leur permettant de
+s'acquitter de leurs engagements au cours des douze derniers mois précédant la
+demande. Cette condition est examinée directement par l'administration des
+douanes au regard des informations disponibles. Elle est réputée remplie dès
+lors que le demandeur n'a pas fait l'objet de défaut de paiement auprès des
+services fiscaux et douaniers et ne fait pas l'objet d'une procédure
+collective. Si le demandeur est établi depuis moins de douze mois, sa
+solvabilité est appréciée sur la base des informations disponibles au moment
+du dépôt de la demande.
+
+Ces conditions sont réputées remplies pour les personnes titulaires du statut
+d'opérateur économique agréé, mentionné au 2 de l'article 38 du règlement (UE)
+n° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant
+le code des douanes de l'Union ;
+
+2° Les personnes non établies sur le territoire de l'Union européenne,
+lorsqu'elles dédouanent par l'intermédiaire d'un représentant en douane
+titulaire d'une autorisation d'opérateur économique agréé pour les
+simplifications douanières mentionnée au a du 2 de l'article 38 du même
+règlement.
+
+III.-La demande d'autorisation, effectuée sur un formulaire conforme à un
+modèle fixé par l'administration, est adressée à l'administration des douanes,
+qui vérifie le respect des conditions prévues, selon le cas, aux 1° ou 2° du
+II et délivre l'autorisation.
+
+L'autorisation s'applique aux opérations intervenant à compter du premier jour
+du mois suivant la décision et jusqu'au 31 décembre de la troisième année
+suivante. Elle est renouvelable par tacite reconduction, par période de trois
+années civiles, sauf dénonciation formulée au moins deux mois avant
+l'expiration de chaque période. Elle peut être rapportée lorsque
+l'administration des douanes constate que les conditions prévues, selon le
+cas, aux 1° ou 2° du II ne sont plus remplies.
+
+IV.-Par dérogation aux articles 352 et 352 bis du code des douanes, les
+régularisations de taxe relatives aux opérations des assujettis mentionnées
+aux 1° à 3° du I du présent article sont effectuées sur la déclaration prévue
+à l'article 287 du présent code, dans les mêmes conditions que pour les autres
+opérations.
+
+V.-Les dispositions des II et IV ne sont pas applicables aux créances faisant
+l'objet d'un avis de mise en recouvrement.
+
+### Version du 2021-07-01 au 2022-01-01 | LEGIARTI000038049774
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations ;
+
+2° La sortie de l'un des régimes mentionnés au 1°, au a du 2° et au 7° du I de
+l'article 277 A ou le retrait de l'autorisation prévue pour le régime prévu au
+a du 2° du même I ;
+
+3° Les transports entre la France et les territoires situés en dehors du
+territoire communautaire, au sens de l'article 256-0, qui sont listés par
+décret.
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+II. – Par dérogation aux premier à troisième alinéas du I du présent article,
+lorsqu'elles sont assujetties à la taxe sur la valeur ajoutée, peuvent, sur
+autorisation, porter sur la déclaration mentionnée à l'article 287 le montant
+de taxe dû au titre des opérations mentionnées aux 1° et 2° du même I dont
+elles sont redevables lorsqu'elles ne sont pas exonérées en application du 11°
+de l'article 291 et l'acquitter dans les conditions prévues à l'article 287 :
+
+1° Les personnes établies sur le territoire douanier de l'Union européenne,
+lorsque les conditions suivantes sont cumulativement réunies :
+
+a) Elles ont effectué au moins quatre importations au sein du territoire de
+l'Union européenne au cours des douze mois précédant la demande ;
+
+b) Elles disposent d'un système de gestion des écritures douanières et
+fiscales permettant le suivi des opérations d'importation. Cette condition est
+considérée comme remplie dès lors que le demandeur atteste de cette gestion
+sur le formulaire de demande ;
+
+c) Elles justifient d'une absence d'infractions graves ou répétées aux
+dispositions douanières et fiscales ;
+
+d) Elles justifient d'une solvabilité financière leur permettant de
+s'acquitter de leurs engagements au cours des douze derniers mois précédant la
+demande. Cette condition est examinée directement par l'administration des
+douanes au regard des informations disponibles. Elle est réputée remplie dès
+lors que le demandeur n'a pas fait l'objet de défaut de paiement auprès des
+services fiscaux et douaniers et ne fait pas l'objet d'une procédure
+collective. Si le demandeur est établi depuis moins de douze mois, sa
+solvabilité est appréciée sur la base des informations disponibles au moment
+du dépôt de la demande.
+
+Ces conditions sont réputées remplies pour les personnes titulaires du statut
+d'opérateur économique agréé, mentionné au 2 de l'article 38 du règlement (UE)
+n° 952/2013 du Parlement européen et du Conseil du 9 octobre 2013 établissant
+le code des douanes de l'Union ;
+
+2° Les personnes non établies sur le territoire de l'Union européenne,
+lorsqu'elles dédouanent par l'intermédiaire d'un représentant en douane
+titulaire d'une autorisation d'opérateur économique agréé pour les
+simplifications douanières mentionnée au a du 2 de l'article 38 du même
+règlement.
+
+III.-La demande d'autorisation, effectuée sur un formulaire conforme à un
+modèle fixé par l'administration, est adressée à l'administration des douanes,
+qui vérifie le respect des conditions prévues, selon le cas, aux 1° ou 2° du
+II et délivre l'autorisation.
+
+L'autorisation s'applique aux opérations intervenant à compter du premier jour
+du mois suivant la décision et jusqu'au 31 décembre de la troisième année
+suivante. Elle est renouvelable par tacite reconduction, par période de trois
+années civiles, sauf dénonciation formulée au moins deux mois avant
+l'expiration de chaque période. Elle peut être rapportée lorsque
+l'administration des douanes constate que les conditions prévues, selon le
+cas, aux 1° ou 2° du II ne sont plus remplies.
+
+IV.-Par dérogation aux articles 352 et 352 bis du code des douanes, les
+régularisations de taxe relatives aux opérations des assujettis mentionnées
+aux 1° à 3° du I du présent article sont effectuées sur la déclaration prévue
+à l'article 287 du présent code, dans les mêmes conditions que pour les autres
+opérations.
+
+V.-Les dispositions des II et IV ne sont pas applicables aux créances faisant
+l'objet d'un avis de mise en recouvrement.
+
+### Version du 2022-01-01 au 2021-12-31 | LEGIARTI000041471222
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations pour lesquelles le redevable est une personne non
+assujettie ;
+
+2° (Abrogé) ;
+
+3° Les transports entre la France et les territoires situés en dehors du
+territoire communautaire, au sens de l'article 256-0, qui sont listés par
+décret.
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+II. – (Abrogé).
+
+III.-(Abrogé).
+
+IV.-(Abrogé).
+
+V.-(Abrogé).
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000044983717
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations pour lesquelles le redevable est une personne non
+assujettie et non identifiée conformément aux dispositions combinées des
+articles 286 ter et 286 ter A ;
+
+2° (Abrogé) ;
+
+3° Les transports entre la France et les territoires situés en dehors du
+territoire communautaire, au sens de l'article 256-0, qui sont listés par
+décret.
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+II. – (Abrogé).
+
+III.-(Abrogé).
+
+IV.-(Abrogé).
+
+V.-(Abrogé).
+
+### Version du 2023-12-31 au 2222-02-22 | LEGIARTI000048838491
+
+I. – La taxe sur la valeur ajoutée est déclarée et perçue lorsqu'elle devient
+exigible, pour les opérations suivantes :
+
+1° Les importations pour lesquelles le redevable est une personne non
+assujettie et non identifiée conformément aux dispositions combinées des
+articles 286 ter et 286 ter A ;
+
+2° Les opérations mentionnées aux 6° et 7° du II de l'article 286 ter A,
+lorsque le redevable est un assujetti qui n'est pas tenu d'être identifié,
+conformément aux dispositions combinées des articles 286 ter et 286 ter A ;
+
+3° (Abrogé).
+
+Dans ces situations, la taxe sur la valeur ajoutée est recouvrée et contrôlée
+selon les mêmes procédures et sous les mêmes sanctions, garanties, sûretés et
+privilèges que les droits de douanes.
+
+II. – (Abrogé).
+
+III.-(Abrogé).
+
+IV.-(Abrogé).
+
+V.-(Abrogé).
+
+```catala
+champ d'application PerceptionImportation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition perçue_comme_en_douane égal à faux
+
+  # Rédaction de 2011 : toujours perçue comme en matière de douane.
+  exception
+  définition perçue_comme_en_douane sous condition
+    texte sous forme Cgi1695_2011_01_01
+  conséquence égal à vrai
+
+  # 2015 à 2021 : I, sauf l'assujetti qui porte la taxe sur la déclaration de
+  # l'article 287 sur option ou autorisation (II).
+  exception
+  définition perçue_comme_en_douane sous condition (texte sous forme Cgi1695_2015_01_01 ou texte sous forme Cgi1695_2016_06_22 ou texte sous forme Cgi1695_2017_01_01 ou texte sous forme Cgi1695_2020_01_01 ou texte sous forme Cgi1695_2021_07_01)
+  conséquence égal à non (redevable_assujetti et option_ou_autorisation)
+
+  # Depuis 2022, 1° du I : seulement lorsque le redevable est une personne
+  # non assujettie et non identifiée.
+  exception
+  définition perçue_comme_en_douane sous condition (texte sous forme Cgi1695_2022_01_01 ou texte sous forme Cgi1695_2023_12_31)
+  conséquence égal à non redevable_assujetti et non redevable_identifié
+
+  définition portée_sur_la_déclaration égal à
+    non (texte sous forme AucunTexte) et non perçue_comme_en_douane
+
+champ d'application ÉligibilitéOption:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition éligible égal à faux
+
+  # Rédaction de 2015, II : titulaires d'un agrément à la procédure de
+  # domiciliation unique (leur représentant en douane pour les non-établis).
+  exception
+  définition éligible sous condition texte sous forme Cgi1695_2015_01_01
+  conséquence égal à agrément_domiciliation_unique
+
+  # Rédaction de 2016, II : tous les assujettis établis dans l'Union ; les
+  # non-établis par leur représentant en douane agréé.
+  exception
+  définition éligible sous condition texte sous forme Cgi1695_2016_06_22
+  conséquence égal à établi_dans_l_union ou agrément_domiciliation_unique
+
+  # 2017 à 2021, II : 1° établis, quatre conditions cumulatives (a à d),
+  # réputées remplies pour un opérateur économique agréé ; 2° non-établis,
+  # représentant en douane opérateur économique agréé.
+  exception
+  définition éligible sous condition (texte sous forme Cgi1695_2017_01_01 ou texte sous forme Cgi1695_2020_01_01 ou texte sous forme Cgi1695_2021_07_01)
+  conséquence égal à
+    si établi_dans_l_union alors
+      opérateur_économique_agréé
+      ou (nombre_importations_douze_mois >= 4 et système_de_gestion
+          et absence_d_infractions et solvabilité)
+    sinon opérateur_économique_agréé
+
+champ d'application PériodeOption:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition prévue égal à (texte sous forme Cgi1695_2015_01_01 ou texte sous forme Cgi1695_2016_06_22 ou texte sous forme Cgi1695_2017_01_01 ou texte sous forme Cgi1695_2020_01_01 ou texte sous forme Cgi1695_2021_07_01)
+
+  # II, dernier alinéa (2015, 2016) et III, second alinéa (2017 à 2021).
+  définition début égal à
+    (Date.premier_jour_du_mois de date_demande_ou_décision) + 1 mois
+
+  définition fin égal à
+    Date.depuis_année_mois_jour de ((Date.accès_année de début) + 3), 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application Test2014:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2014:
+  # Rédaction de 2011 : toujours en douane.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2014-12-31|
+    -- redevable_assujetti: vrai
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: vrai
+  }
+  assertion r.perçue_comme_en_douane
+  assertion non r.portée_sur_la_déclaration
+
+#[test]
+déclaration champ d'application Test2015Option:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2015Option:
+  # 2015 : assujetti qui a opté.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2015-01-01|
+    -- redevable_assujetti: vrai
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: vrai
+  }
+  assertion non r.perçue_comme_en_douane
+  assertion r.portée_sur_la_déclaration
+
+#[test]
+déclaration champ d'application Test2021SansAutorisation:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2021SansAutorisation:
+  # 2021 : assujetti sans autorisation, taxe payée en douane.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2021-12-31|
+    -- redevable_assujetti: vrai
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: faux
+  }
+  assertion r.perçue_comme_en_douane
+
+#[test]
+déclaration champ d'application Test2022Assujetti:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2022Assujetti:
+  # 1er janvier 2022 : autoliquidation de droit pour l'assujetti identifié.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2022-01-01|
+    -- redevable_assujetti: vrai
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: faux
+  }
+  assertion non r.perçue_comme_en_douane
+  assertion r.portée_sur_la_déclaration
+
+#[test]
+déclaration champ d'application Test2026Particulier:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2026Particulier:
+  # 1° du I : particulier, non assujetti et non identifié.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2026-06-30|
+    -- redevable_assujetti: faux
+    -- redevable_identifié: faux
+    -- option_ou_autorisation: faux
+  }
+  assertion r.perçue_comme_en_douane
+  assertion non r.portée_sur_la_déclaration
+
+#[test]
+déclaration champ d'application Test2026PersonneMoraleIdentifiée:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2026PersonneMoraleIdentifiée:
+  # 1° du I : personne morale non assujettie mais identifiée.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2026-06-30|
+    -- redevable_assujetti: faux
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: faux
+  }
+  assertion non r.perçue_comme_en_douane
+
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu PerceptionImportation
+
+champ d'application Test2027:
+  # Les trois premiers alinéas restent en vigueur après le 1er janvier 2027.
+  définition r égal à résultat de PerceptionImportation avec {
+    -- date_appréciation: |2027-06-30|
+    -- redevable_assujetti: vrai
+    -- redevable_identifié: vrai
+    -- option_ou_autorisation: faux
+  }
+  assertion r.portée_sur_la_déclaration
+
+#[test]
+déclaration champ d'application TestÉligible2015:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestÉligible2015:
+  # 2015 : agrément de domiciliation unique.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2015-06-30|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: vrai
+    -- nombre_importations_douze_mois: 0
+    -- système_de_gestion: faux
+    -- absence_d_infractions: faux
+    -- solvabilité: faux
+    -- opérateur_économique_agréé: faux
+  }
+  assertion r.éligible
+
+#[test]
+déclaration champ d'application TestNonÉligible2015:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestNonÉligible2015:
+  # 2015 : sans agrément.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2016-06-21|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 10
+    -- système_de_gestion: vrai
+    -- absence_d_infractions: vrai
+    -- solvabilité: vrai
+    -- opérateur_économique_agréé: vrai
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestÉligible2016:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestÉligible2016:
+  # 22 juin 2016 : tous les assujettis établis dans l'Union.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2016-06-22|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 0
+    -- système_de_gestion: faux
+    -- absence_d_infractions: faux
+    -- solvabilité: faux
+    -- opérateur_économique_agréé: faux
+  }
+  assertion r.éligible
+
+#[test]
+déclaration champ d'application TestQuatreImportations:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestQuatreImportations:
+  # 2017 : quatre importations et les trois autres conditions.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2017-01-01|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 4
+    -- système_de_gestion: vrai
+    -- absence_d_infractions: vrai
+    -- solvabilité: vrai
+    -- opérateur_économique_agréé: faux
+  }
+  assertion r.éligible
+
+#[test]
+déclaration champ d'application TestTroisImportations:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestTroisImportations:
+  # 2017 : trois importations seulement.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2019-12-31|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 3
+    -- système_de_gestion: vrai
+    -- absence_d_infractions: vrai
+    -- solvabilité: vrai
+    -- opérateur_économique_agréé: faux
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestOpérateurAgréé:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestOpérateurAgréé:
+  # 2020 : opérateur économique agréé, conditions réputées remplies.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2020-06-30|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 0
+    -- système_de_gestion: faux
+    -- absence_d_infractions: faux
+    -- solvabilité: faux
+    -- opérateur_économique_agréé: vrai
+  }
+  assertion r.éligible
+
+#[test]
+déclaration champ d'application TestNonÉtabli:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestNonÉtabli:
+  # 2021 : non-établi dont le représentant n'est pas opérateur économique agréé.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2021-07-01|
+    -- établi_dans_l_union: faux
+    -- agrément_domiciliation_unique: faux
+    -- nombre_importations_douze_mois: 12
+    -- système_de_gestion: vrai
+    -- absence_d_infractions: vrai
+    -- solvabilité: vrai
+    -- opérateur_économique_agréé: faux
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestPlusDOption2022:
+  résultat r contenu ÉligibilitéOption
+
+champ d'application TestPlusDOption2022:
+  # 2022 : le II est abrogé.
+  définition r égal à résultat de ÉligibilitéOption avec {
+    -- date_appréciation: |2022-01-01|
+    -- établi_dans_l_union: vrai
+    -- agrément_domiciliation_unique: vrai
+    -- nombre_importations_douze_mois: 12
+    -- système_de_gestion: vrai
+    -- absence_d_infractions: vrai
+    -- solvabilité: vrai
+    -- opérateur_économique_agréé: vrai
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestPériode2015:
+  résultat r contenu PériodeOption
+
+champ d'application TestPériode2015:
+  # Demande du 15 mars 2015 : du 1er avril 2015 au 31 décembre 2018.
+  définition r égal à résultat de PériodeOption avec {
+    -- date_appréciation: |2015-03-15|
+    -- date_demande_ou_décision: |2015-03-15|
+  }
+  assertion r.prévue
+  assertion r.début = |2015-04-01|
+  assertion r.fin = |2018-12-31|
+
+#[test]
+déclaration champ d'application TestPériodeDécembre:
+  résultat r contenu PériodeOption
+
+champ d'application TestPériodeDécembre:
+  # Décision du 31 décembre 2019 : du 1er janvier 2020 au 31 décembre 2023.
+  définition r égal à résultat de PériodeOption avec {
+    -- date_appréciation: |2019-12-31|
+    -- date_demande_ou_décision: |2019-12-31|
+  }
+  assertion r.prévue
+  assertion r.début = |2020-01-01|
+  assertion r.fin = |2023-12-31|
+
+#[test]
+déclaration champ d'application TestPériode2022:
+  résultat r contenu PériodeOption
+
+champ d'application TestPériode2022:
+  # 2022 : plus d'option.
+  définition r égal à résultat de PériodeOption avec {
+    -- date_appréciation: |2022-01-01|
+    -- date_demande_ou_décision: |2022-01-01|
+  }
+  assertion non r.prévue
+```

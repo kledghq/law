@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Première Partie : Impôts d'État](../README.md)
 
-197 articles, 9 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+197 articles, 16 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre premier : Taxe sur la valeur ajoutée](chapitre_1/README.md): 159 articles, 9 in Catala
+- [Chapitre premier : Taxe sur la valeur ajoutée](chapitre_1/README.md): 159 articles, 16 in Catala
 - [Chapitre II : Taxe spéciale sur les activités bancaires et financières](chapitre_2/README.md): 7 articles
 - [Chapitre III : Taxe incitative relative à l'utilisation d'énergie renouvelable dans les transports](chapitre_3/README.md): 1 article
 - [Chapitre VIII ter : Taxe sur le chiffre d'affaires des exploitants agricoles](chapitre_8_ter/README.md): 1 article

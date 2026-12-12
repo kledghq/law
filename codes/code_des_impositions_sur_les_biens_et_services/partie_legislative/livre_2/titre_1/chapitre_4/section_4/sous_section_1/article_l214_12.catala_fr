@@ -1,0 +1,142 @@
+> Module Cibs_l214_12
+
+## Code des impositions sur les biens et services, article L214-12
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre IV : EXIGIBILITÉ ; Section 4 : Régularisations ; Sous-section 1 : Dispositions générales_
+
+**Minoration de TVA d'une opération non réalisée, à compter du 1er janvier
+2027.** Le champ MinorationAbsenceRéalisation dit si le droit à minoration de
+taxe est exigible : le fournisseur et le destinataire s'accordent sur
+l'extinction de l'obligation de fournir, ou le juge constate cette absence
+d'obligation. Succède, pour les ventes résiliées ou annulées, au 1 de
+l'article 272 du code général des impôts (module Cgi_272).
+
+Une rédaction tenue, en vigueur le 1er janvier 2027 (ordonnance n° 2026-671
+du 27 juillet 2026, article 19, I) ; la rédaction que LEGI date du 1er
+septembre 2026 au 29 juillet 2026 n'est jamais entrée en vigueur.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl21412_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MinorationAbsenceRéalisation:
+  entrée date_appréciation contenu date
+  # Accord du fournisseur et du destinataire sur l'extinction de l'obligation.
+  entrée accord_des_parties contenu booléen
+  # Absence d'obligation constatée par le juge.
+  entrée constat_du_juge contenu booléen
+  # Taxe de l'opération non réalisée.
+  entrée taxe contenu argent
+  interne texte contenu Texte
+  résultat exigible contenu booléen
+  résultat minoration contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl21412_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525629
+
+Le droit à minoration de taxe résultant de l'absence de réalisation de
+l'opération devient exigible au moment où le fournisseur et le destinataire
+s'accordent sur l'extinction de l'obligation de fournir les biens ou services
+en cause, ou en cas de désaccord, lorsque cette absence d'obligation est
+constatée par le juge.
+
+```catala
+champ d'application MinorationAbsenceRéalisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition exigible égal à
+    texte sous forme Cibsl21412_2027_01_01
+    et (accord_des_parties ou constat_du_juge)
+
+  définition minoration égal à si exigible alors taxe sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAccord:
+  résultat r contenu MinorationAbsenceRéalisation
+
+champ d'application TestAccord:
+  définition r égal à résultat de MinorationAbsenceRéalisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- accord_des_parties: vrai
+    -- constat_du_juge: faux
+    -- taxe: 200 €
+  }
+  assertion r.exigible
+  assertion r.minoration = 200 €
+
+#[test]
+déclaration champ d'application TestJugeAuDelàDe2Puissance31:
+  résultat r contenu MinorationAbsenceRéalisation
+
+champ d'application TestJugeAuDelàDe2Puissance31:
+  définition r égal à résultat de MinorationAbsenceRéalisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- accord_des_parties: faux
+    -- constat_du_juge: vrai
+    -- taxe: 30 000 000 €
+  }
+  assertion r.minoration = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestDésaccord:
+  résultat r contenu MinorationAbsenceRéalisation
+
+champ d'application TestDésaccord:
+  définition r égal à résultat de MinorationAbsenceRéalisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- accord_des_parties: faux
+    -- constat_du_juge: faux
+    -- taxe: 200 €
+  }
+  assertion non r.exigible
+  assertion r.minoration = 0 €
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu MinorationAbsenceRéalisation
+
+champ d'application TestVeille:
+  définition r égal à résultat de MinorationAbsenceRéalisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- accord_des_parties: vrai
+    -- constat_du_juge: faux
+    -- taxe: 200 €
+  }
+  assertion non r.exigible
+```

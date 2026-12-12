@@ -1,0 +1,529 @@
+> Module Securite_sociale_l131_6
+
+## Code de la sécurité sociale, article L131-6
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 1er : Assiette et régime fiscal des cotisations ; Section 5 : Cotisations sur les revenus d'activité des travailleurs non salariés des professions non agricoles_
+
+**What this article computes.** Assiette des cotisations de sécurité sociale des travailleurs indépendants
+non agricoles (dont le gérant majoritaire de SARL), en deux champs.
+
+PartDividendesAssujettie : jusqu'à la rédaction de 2022 (II, 3° puis III, 2°),
+la part des dividendes perçus par le travailleur indépendant, son conjoint ou
+partenaire et leurs enfants mineurs qui dépasse 10 % du capital social, des
+primes d'émission et des sommes versées en compte courant détenus par ces
+mêmes personnes est un revenu d'activité. Depuis la rédaction du 28 décembre
+2023, la règle est à l'article L. 136-3, II, 2°, auquel le I renvoie : le champ
+donne le même calcul.
+
+AssietteCotisations :
+- rédaction de 2018 : les revenus d'activité retenus pour l'impôt sur le
+  revenu, retraités (II et III), sans autre calcul ;
+- rédactions de 2020 et 2022 (I et V) : ces revenus diminués d'un montant de
+  cotisations égal à revenus × T / (1 + T), T étant la somme des taux de
+  cotisations de l'année applicables à l'assiette nette ;
+- rédaction de 2023 (I) : l'assiette de la CSG de l'article L. 136-3 (après
+  son abattement de 26 %), moins les sommes d'intéressement, de participation
+  et d'abondement versées au travailleur indépendant, plus certains revenus
+  de remplacement. La loi n° 2023-1250 (article 18, VII) ne l'applique qu'aux
+  périodes courant à compter du 1er janvier 2025 : en 2024 le calcul de la
+  rédaction de 2022 continue.
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle les cotisations sont dues. Les retraitements fiscaux (exonérations,
+reports déficitaires, plus-values à long terme) sont faits par l'appelant :
+le champ part du montant déjà retraité. Le montant de cotisations du V est
+arrondi au centime le plus proche ; l'arrondi à l'euro des assiettes déclarées
+(article L. 133-10) est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1316_2018_12_23
+  -- Securitesocialel1316_2020_01_01
+  -- Securitesocialel1316_2022_05_15
+  -- Securitesocialel1316_2023_12_28
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PartDividendesAssujettie:
+  entrée date_appréciation contenu date
+  # Dividendes perçus par le travailleur indépendant, son conjoint ou
+  # partenaire et leurs enfants mineurs non émancipés.
+  entrée dividendes contenu argent
+  # Capital social et primes d'émission détenus par ces mêmes personnes.
+  entrée capital_et_primes contenu argent
+  # Sommes versées en compte courant détenues par ces mêmes personnes.
+  entrée comptes_courants contenu argent
+  interne texte contenu Texte
+  résultat seuil contenu argent
+  résultat part_assujettie contenu argent
+
+déclaration champ d'application AssietteCotisations:
+  entrée date_appréciation contenu date
+  # Rédactions de 2018 à 2022 : revenus d'activité indépendante retraités
+  # (II à IV), cotisations non déduites à partir de 2020. Rédaction de 2023 :
+  # assiette de l'article L. 136-3, après abattement.
+  entrée montant contenu argent
+  # Somme des taux de cotisations de l'année applicables à l'assiette nette
+  # (V des rédactions de 2020 et 2022) ; sans effet ailleurs.
+  entrée somme_taux contenu décimal
+  # Sommes des articles L. 3312-4, L. 3324-5 et L. 3332-27 du code du travail
+  # versées au travailleur indépendant (I de la rédaction de 2023).
+  entrée épargne_salariale contenu argent
+  # Revenus de remplacement des 1° et 2° du I de la rédaction de 2023.
+  entrée revenus_remplacement contenu argent
+  interne texte contenu Texte
+  interne réforme_applicable contenu booléen
+  résultat cotisations_déduites contenu argent
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-23|
+  conséquence égal à Securitesocialel1316_2018_12_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialel1316_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-05-15|
+  conséquence égal à Securitesocialel1316_2022_05_15
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-12-28|
+  conséquence égal à Securitesocialel1316_2023_12_28
+```
+
+### Version du 2018-12-23 au 2020-01-01 | LEGIARTI000038039727
+
+I.-L'assiette des cotisations d'assurance maladie et maternité, d'allocations
+familiales, d'assurance invalidité-décès et d'assurance vieillesse des
+travailleurs indépendants non agricoles ne relevant pas du dispositif prévu à
+l'article L. 613-7 du présent code est constituée des revenus d'activité
+indépendante à retenir pour le calcul de l'impôt sur le revenu, sous réserve
+des dispositions des présents II et III.
+
+II.-L'assiette prévue au I inclut :
+
+1° Les sommes qui ont été déduites pour le calcul de l'impôt sur le revenu :
+
+a) Les exonérations fiscales ;
+
+b) Les moins-values à long terme prévues à l'article 39 quindecies du code
+général des impôts ;
+
+c) Les reports déficitaires ;
+
+d) Les déductions du chef des frais professionnels prévues au deuxième alinéa
+du 3° de l'article 83 du même code ;
+
+e) Les frais, droits et intérêts d'emprunt prévus au dernier alinéa du 3° de
+l'article 83 du même code ;
+
+f) Les cotisations versées aux régimes facultatifs mentionnés au second alinéa
+du I de l'article 154 bis du même code pour les assurés ayant adhéré aux
+régimes en cause à compter du 13 février 1994 ;
+
+2° Les revenus tirés de la location de tout ou partie d'un fonds de commerce,
+d'un établissement artisanal, commercial ou industriel muni du mobilier ou du
+matériel nécessaire à son exploitation, que la location, dans ce dernier cas,
+comprenne ou non tout ou partie des éléments incorporels du fonds de commerce
+ou d'industrie, lorsque ces revenus sont perçus par une personne qui réalise
+des actes de commerce au titre de l'entreprise louée ou y exerce une activité
+;
+
+3° La part des revenus mentionnés aux articles 108 à 115 du même code perçus
+par le travailleur indépendant non agricole, son conjoint ou le partenaire
+auquel il est lié par un pacte civil de solidarité ou leurs enfants mineurs
+non émancipés et des revenus mentionnés au 4° de l'article 124 du même code
+qui est supérieure à 10 % du capital social et des primes d'émission et des
+sommes versées en compte courant détenus en toute propriété ou en usufruit par
+ces mêmes personnes. Un décret en Conseil d'Etat précise la nature des apports
+retenus pour la détermination du capital social au sens du présent 3° ainsi
+que les modalités de prise en compte des sommes versées en compte courant ;
+
+4° Pour les travailleurs indépendants non agricoles qui font application de la
+section 2 du chapitre VI du titre II du livre V du code de commerce et sont
+assujettis à ce titre à l'impôt sur les sociétés, la part des revenus
+mentionnés aux articles 108 à 115 du code général des impôts qui excède 10 %
+du montant de la valeur des biens du patrimoine affecté constaté en fin
+d'exercice ou la part de ces revenus qui excède 10 % du montant du bénéfice
+net au sens de l'article 38 du même code si ce dernier montant est supérieur.
+Un décret en Conseil d'Etat précise les modalités d'application du présent 4°.
+
+III.-Sont exclus de l'assiette prévue au I :
+
+1° Le montant des plus-values professionnelles à long terme prévues à
+l'article 39 quindecies et au a du I de l'article 219 quinquies du code
+général des impôts ;
+
+2° La majoration de 25 % prévue au 7 de l'article 158 du même code.
+
+### Version du 2020-01-01 au 2022-05-15 | LEGIARTI000037948729
+
+I.-Les cotisations de sécurité sociale dues par les travailleurs indépendants
+non agricoles ne relevant pas du dispositif prévu à l'article L. 613-7 sont
+assises sur une assiette nette constituée du montant des revenus d'activité
+indépendante à retenir, sous réserve des dispositions des II à IV du présent
+article, pour le calcul de l'impôt sur le revenu, diminuée du montant de
+cotisations calculé selon les modalités fixées au V.
+
+II.-Les revenus mentionnés au I sont établis avant déduction au titre de
+l'impôt sur le revenu des sommes suivantes :
+
+1° Les exonérations fiscales ;
+
+2° Les moins-values à long terme prévues à l'article 39 quindecies du code
+général des impôts ;
+
+3° Les reports déficitaires ;
+
+4° Les déductions du chef des frais professionnels prévues au deuxième alinéa
+du 3° de l'article 83 du même code ;
+
+5° Les frais, droits et intérêts d'emprunt prévus au dernier alinéa du 3° de
+l'article 83 du même code ;
+
+6° Les cotisations versées à des régimes obligatoires, de base ou
+complémentaires, de sécurité sociale et les autres sommes mentionnées au I de
+l'article 154 bis du même code.
+
+III.-Les revenus mentionnés au I comprennent en outre :
+
+1° Les revenus tirés de la location de tout ou partie d'un fonds de commerce,
+d'un établissement artisanal, commercial ou industriel muni du mobilier ou du
+matériel nécessaire à son exploitation, que la location, dans ce dernier cas,
+comprenne ou non tout ou partie des éléments incorporels du fonds de commerce
+ou d'industrie, lorsque ces revenus sont perçus par une personne qui réalise
+des actes de commerce au titre de l'entreprise louée ou y exerce une activité
+;
+
+2° La part des revenus mentionnés aux articles 108 à 115 du même code perçus
+par le travailleur indépendant non agricole, son conjoint ou le partenaire
+auquel il est lié par un pacte civil de solidarité ou leurs enfants mineurs
+non émancipés et des revenus mentionnés au 4° de l'article 124 du même code
+qui est supérieure à 10 % du capital social et des primes d'émission et des
+sommes versées en compte courant détenus en toute propriété ou en usufruit par
+ces mêmes personnes. Un décret en Conseil d'Etat précise la nature des apports
+retenus pour la détermination du capital social au sens du présent 3° ainsi
+que les modalités de prise en compte des sommes versées en compte courant ;
+
+3° Pour les travailleurs indépendants non agricoles qui font application de la
+section 2 du chapitre VI du titre II du livre V du code de commerce et sont
+assujettis à ce titre à l'impôt sur les sociétés, la part des revenus
+mentionnés aux articles 108 à 115 du code général des impôts qui excède 10 %
+du montant de la valeur des biens du patrimoine affecté constaté en fin
+d'exercice ou la part de ces revenus qui excède 10 % du montant du bénéfice
+net au sens de l'article 38 du même code si ce dernier montant est supérieur.
+Un décret en Conseil d'Etat précise les modalités d'application du présent 4°.
+
+IV.-Sont exclus des revenus mentionnés au I :
+
+1° Le montant des plus-values professionnelles à long terme prévues à
+l'article 39 quindecies et au a du I de l'article 219 quinquies du code
+général des impôts ;
+
+2° La majoration de 25 % prévue au 7 de l'article 158 du même code.
+
+V.-Le montant de cotisations mentionné au I est égal au produit du montant des
+revenus établi en application des II à IV et de la somme des taux de
+cotisations en vigueur l'année au titre de laquelle les cotisations sont dues,
+applicables pour l'assiette nette mentionnée au I, rapporté à cette même somme
+de taux de cotisations augmentée de un.
+
+En vue de l'établissement des comptes des travailleurs indépendants dont le
+bénéfice est déterminé en application des articles 38 et 93 A du code général
+des impôts, les organismes mentionnés aux articles L. 213-1 et L. 752-4 du
+présent code communiquent à l'issue de la déclaration des revenus énumérés aux
+II et III du présent article le montant de cotisations calculé selon les
+modalités fixées au premier alinéa du présent V. Ces organismes mettent en
+place, avec le concours des organismes mentionnés aux articles L. 641-2, L.
+641-5 et L. 651-1, un téléservice permettant de procéder à tout moment à ce
+calcul.
+
+### Version du 2022-05-15 au 2023-12-28 | LEGIARTI000044978581
+
+I.-Les cotisations de sécurité sociale dues par les travailleurs indépendants
+non agricoles ne relevant pas du dispositif prévu à l'article L. 613-7 sont
+assises sur une assiette nette constituée du montant des revenus d'activité
+indépendante à retenir, sous réserve des dispositions des II à IV du présent
+article, pour le calcul de l'impôt sur le revenu, diminuée du montant de
+cotisations calculé selon les modalités fixées au V.
+
+II.-Les revenus mentionnés au I sont établis avant déduction au titre de
+l'impôt sur le revenu des sommes suivantes :
+
+1° Les exonérations fiscales ;
+
+2° Les moins-values à long terme prévues à l'article 39 quindecies du code
+général des impôts ;
+
+3° Les reports déficitaires ;
+
+4° Les déductions du chef des frais professionnels prévues au deuxième alinéa
+du 3° de l'article 83 du même code ;
+
+5° Les frais, droits et intérêts d'emprunt prévus au dernier alinéa du 3° de
+l'article 83 du même code ;
+
+6° Les cotisations versées à des régimes obligatoires, de base ou
+complémentaires, de sécurité sociale et les autres sommes mentionnées au I de
+l'article 154 bis du même code.
+
+III.-Les revenus mentionnés au I comprennent en outre :
+
+1° Les revenus tirés de la location de tout ou partie d'un fonds de commerce,
+d'un établissement artisanal, commercial ou industriel muni du mobilier ou du
+matériel nécessaire à son exploitation, que la location, dans ce dernier cas,
+comprenne ou non tout ou partie des éléments incorporels du fonds de commerce
+ou d'industrie, lorsque ces revenus sont perçus par une personne qui réalise
+des actes de commerce au titre de l'entreprise louée ou y exerce une activité
+;
+
+2° La part des revenus mentionnés aux articles 108 à 115 du même code perçus
+par le travailleur indépendant non agricole, son conjoint ou le partenaire
+auquel il est lié par un pacte civil de solidarité ou leurs enfants mineurs
+non émancipés et des revenus mentionnés au 4° de l'article 124 du même code
+qui est supérieure à 10 % du capital social et des primes d'émission et des
+sommes versées en compte courant détenus en toute propriété ou en usufruit par
+ces mêmes personnes. Un décret en Conseil d'Etat précise la nature des apports
+retenus pour la détermination du capital social au sens du présent 3° ainsi
+que les modalités de prise en compte des sommes versées en compte courant ;
+
+3° Pour les travailleurs indépendants non agricoles qui relèvent des articles
+L. 526-22 et suivants du code de commerce et qui sont assujettis à l'impôt sur
+les sociétés, la part des revenus mentionnés aux articles 108 à 115 du code
+général des impôts qui excède 10 % du montant du bénéfice net au sens de
+l'article 38 du même code ou, lorsque ces travailleurs indépendants font
+application de la section 2 du chapitre VI du titre II du livre V du code de
+commerce et si ce montant est supérieur, la part de ces revenus qui excède 10
+% du montant de la valeur des biens du patrimoine affecté constaté en fin
+d'exercice. Un décret en Conseil d'Etat précise les modalités d'application du
+présent 3°.
+
+IV.-Sont exclus des revenus mentionnés au I :
+
+1° Le montant des plus-values professionnelles à long terme prévues à
+l'article 39 quindecies et au a du I de l'article 219 quinquies du code
+général des impôts ;
+
+2° La majoration de 25 % prévue au 7 de l'article 158 du même code.
+
+V.-Le montant de cotisations mentionné au I est égal au produit du montant des
+revenus établi en application des II à IV et de la somme des taux de
+cotisations en vigueur l'année au titre de laquelle les cotisations sont dues,
+applicables pour l'assiette nette mentionnée au I, rapporté à cette même somme
+de taux de cotisations augmentée de un.
+
+En vue de l'établissement des comptes des travailleurs indépendants dont le
+bénéfice est déterminé en application des articles 38 et 93 A du code général
+des impôts, les organismes mentionnés aux articles L. 213-1 et L. 752-4 du
+présent code communiquent à l'issue de la déclaration des revenus énumérés aux
+II et III du présent article le montant de cotisations calculé selon les
+modalités fixées au premier alinéa du présent V. Ces organismes mettent en
+place, avec le concours des organismes mentionnés aux articles L. 641-2, L.
+641-5 et L. 651-1, un téléservice permettant de procéder à tout moment à ce
+calcul.
+
+### Version à compter du 2023-12-28 | LEGIARTI000048683707
+
+I.-Les cotisations de sécurité sociale dues par les travailleurs indépendants
+non agricoles ne relevant pas du dispositif prévu à l'article L. 613-7 sont
+assises sur l'assiette définie à l'article L. 136-3. En sont toutefois
+déduites les sommes mentionnées aux articles L. 3312-4, L. 3324-5 et L.
+3332-27 du code du travail qui leur sont versées.
+
+Cette assiette inclut également le montant des revenus de remplacement sans
+lien avec une affection de longue durée, au sens des 3° et 4° de l'article L.
+160-14 du présent code, qui leur sont versés :
+
+1° A l'occasion de la maladie, de la maternité, de la paternité et de
+l'accueil de l'enfant au titre des contrats mentionnés aux deux derniers
+alinéas du I de l'article 154 bis du code général des impôts ;
+
+2° Par les organismes de sécurité sociale.
+
+II.-En vue de l'établissement des comptes des travailleurs indépendants dont
+le bénéfice est déterminé en application des articles 38 et 93 A du code
+général des impôts, les organismes mentionnés aux articles L. 213-1 et L.
+752-4 du présent code communiquent à l'issue de la déclaration des éléments
+énumérés à l'article L. 136-3 et au I du présent article le montant de
+cotisations et de contributions sociales dues selon les règles fixées à
+l'article L. 136-3 et au I du présent article. Ces organismes mettent en
+place, avec le concours des organismes mentionnés aux articles L. 641-2, L.
+641-5 et L. 651-1, un téléservice permettant de procéder à tout moment à ce
+calcul.
+
+```catala
+champ d'application PartDividendesAssujettie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # II, 3° (2018) ; III, 2° (2020 et 2022) ; depuis 2023, article L. 136-3,
+  # II, 2°, par le renvoi du I.
+  définition seuil égal à (capital_et_primes + comptes_courants) * 0,1
+  définition part_assujettie égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si dividendes > seuil alors dividendes - seuil
+    sinon 0 €
+
+champ d'application AssietteCotisations:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Loi n° 2023-1250, article 18, VII : périodes courant à compter du
+  # 1er janvier 2025.
+  définition réforme_applicable égal à
+    texte sous forme Securitesocialel1316_2023_12_28
+    et date_appréciation >= |2025-01-01|
+
+  définition cotisations_déduites égal à 0 €
+
+  # V des rédactions de 2020 et 2022 : revenus × T / (1 + T). La rédaction de
+  # 2022 continue pour les périodes de 2024.
+  exception
+  définition cotisations_déduites sous condition
+    texte sous forme Securitesocialel1316_2020_01_01
+    ou texte sous forme Securitesocialel1316_2022_05_15
+    ou (texte sous forme Securitesocialel1316_2023_12_28
+        et non réforme_applicable)
+  conséquence égal à montant * (somme_taux / (1,0 + somme_taux))
+
+  définition assiette égal à montant - cotisations_déduites
+
+  # I de la rédaction de 2023.
+  exception
+  définition assiette sous condition réforme_applicable
+  conséquence égal à montant - épargne_salariale + revenus_remplacement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDividendes:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestDividendes:
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2019-06-30|
+    -- dividendes: 20 000 €
+    -- capital_et_primes: 10 000 €
+    -- comptes_courants: 5 000 €
+  }
+  assertion r.seuil = 1 500 €
+  assertion r.part_assujettie = 18 500 €
+
+#[test]
+déclaration champ d'application TestDividendesAuDelàDe2Puissance31:
+  résultat r contenu PartDividendesAssujettie
+
+champ d'application TestDividendesAuDelàDe2Puissance31:
+  définition r égal à résultat de PartDividendesAssujettie avec {
+    -- date_appréciation: |2026-06-30|
+    -- dividendes: 50 000 000 €
+    -- capital_et_primes: 100 000 000 €
+    -- comptes_courants: 0 €
+  }
+  assertion r.part_assujettie = 40 000 000 €
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu AssietteCotisations
+
+champ d'application Test2019:
+  définition r égal à résultat de AssietteCotisations avec {
+    -- date_appréciation: |2019-06-30|
+    -- montant: 40 000 €
+    -- somme_taux: 0,3
+    -- épargne_salariale: 0 €
+    -- revenus_remplacement: 0 €
+  }
+  assertion r.assiette = 40 000 €
+
+#[test]
+déclaration champ d'application Test2022:
+  résultat r contenu AssietteCotisations
+
+champ d'application Test2022:
+  # 52 000 € × 0,3 / 1,3 = 12 000 €.
+  définition r égal à résultat de AssietteCotisations avec {
+    -- date_appréciation: |2022-06-30|
+    -- montant: 52 000 €
+    -- somme_taux: 0,3
+    -- épargne_salariale: 0 €
+    -- revenus_remplacement: 0 €
+  }
+  assertion r.cotisations_déduites = 12 000 €
+  assertion r.assiette = 40 000 €
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu AssietteCotisations
+
+champ d'application Test2024:
+  # La rédaction de 2023 est en vigueur, le calcul de 2022 continue.
+  définition r égal à résultat de AssietteCotisations avec {
+    -- date_appréciation: |2024-06-30|
+    -- montant: 52 000 €
+    -- somme_taux: 0,3
+    -- épargne_salariale: 1 000 €
+    -- revenus_remplacement: 0 €
+  }
+  assertion r.assiette = 40 000 €
+
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu AssietteCotisations
+
+champ d'application Test2026:
+  définition r égal à résultat de AssietteCotisations avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 44 400 €
+    -- somme_taux: 0,3
+    -- épargne_salariale: 1 000 €
+    -- revenus_remplacement: 600 €
+  }
+  assertion r.cotisations_déduites = 0 €
+  assertion r.assiette = 44 000 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AssietteCotisations
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de AssietteCotisations avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant: 30 000 000 €
+    -- somme_taux: 0,0
+    -- épargne_salariale: 0 €
+    -- revenus_remplacement: 0 €
+  }
+  assertion r.assiette = 30 000 000 €
+```

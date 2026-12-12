@@ -1,0 +1,221 @@
+> Module Cgi_272
+
+## Code général des impôts, article 272
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IV : Liquidation de la taxe ; II : Déductions_
+
+**Quand la TVA d'une vente annulée ou impayée se récupère (1).** Le champ
+RécupérationTaxe dit si la taxe perçue sur une vente ou un service peut être
+imputée ou remboursée : la vente est résiliée ou annulée, la créance est
+devenue définitivement irrécouvrable, ou la liquidation judiciaire du client
+est prononcée (dès la date du jugement) ; dans tous les cas, la facture
+initiale doit d'abord être rectifiée. Un simple impayé ne suffit pas. La taxe
+récupérable est alors la taxe donnée en entrée (celle de la part annulée ou
+impayée), sinon zéro.
+
+Le 1 est le même dans les deux rédactions tenues. Non écrits ici : les
+refus de déduction des 2 et 3 (taxe facturée à tort, participation à une
+fraude), dont les entrées ne se lisent pas dans une comptabilité.
+
+À compter du 1er janvier 2027, la règle est aux articles L214-12 et L214-14 du
+code des impositions sur les biens et services (ordonnance n° 2025-1247 du 17
+décembre 2025, articles 9 et 49) ; le deuxième alinéa du 1 (liquidation
+judiciaire) reste en vigueur jusqu'à sa reprise par décret (article 15). LEGI
+ne donne pas encore de date de fin à cette rédaction.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi272_2007_01_01
+  -- Cgi272_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Événement:
+  # Créance impayée, sans autre événement.
+  -- SimpleImpayé
+  -- VenteRésiliéeOuAnnulée
+  -- CréanceDéfinitivementIrrécouvrable
+  -- LiquidationJudiciairePrononcée
+
+déclaration champ d'application RécupérationTaxe:
+  entrée date_appréciation contenu date
+  entrée événement contenu Événement
+  # La facture initiale a été rectifiée (1, troisième alinéa).
+  entrée facture_rectifiée contenu booléen
+  # Taxe perçue sur la part annulée ou impayée.
+  entrée taxe contenu argent
+  interne texte contenu Texte
+  résultat récupérable contenu booléen
+  résultat taxe_récupérable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-01-01|
+  conséquence égal à Cgi272_2007_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgi272_2016_01_01
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2007-01-01 au 2016-01-01 | LEGIARTI000006309466
+
+1. La taxe sur la valeur ajoutée qui a été perçue à l'occasion de ventes ou de
+services est imputée ou remboursée dans les conditions prévues à l'article 271
+lorsque ces ventes ou services sont par la suite résiliés ou annulés ou
+lorsque les créances correspondantes sont devenues définitivement
+irrecouvrables.
+
+Toutefois, l'imputation ou le remboursement de la taxe peuvent être effectués
+dès la date de la décision de justice qui prononce la liquidation judiciaire.
+
+L'imputation ou la restitution est subordonnée à la justification, auprès de
+l'administration, de la rectification préalable de la facture initiale.
+
+2. La taxe sur la valeur ajoutée facturée dans les conditions définies au 4 de
+l'article 283 ne peut faire l'objet d'aucune déduction par celui qui a reçu la
+facture.
+
+3. La taxe sur la valeur ajoutée afférente à une livraison de biens ne peut
+faire l'objet d'aucune déduction lorsqu'il est démontré que l'acquéreur savait
+ou ne pouvait ignorer que, par son acquisition, il participait à une fraude
+consistant à ne pas reverser la taxe due à raison de cette livraison.
+
+### Version du 2016-01-01 au 2222-02-22 | LEGIARTI000031817248
+
+1. La taxe sur la valeur ajoutée qui a été perçue à l'occasion de ventes ou de
+services est imputée ou remboursée dans les conditions prévues à l'article 271
+lorsque ces ventes ou services sont par la suite résiliés ou annulés ou
+lorsque les créances correspondantes sont devenues définitivement
+irrecouvrables.
+
+Toutefois, l'imputation ou le remboursement de la taxe peuvent être effectués
+dès la date de la décision de justice qui prononce la liquidation judiciaire.
+
+L'imputation ou la restitution est subordonnée à la justification, auprès de
+l'administration, de la rectification préalable de la facture initiale.
+
+2. La taxe sur la valeur ajoutée facturée dans les conditions définies au 4 de
+l'article 283 ne peut faire l'objet d'aucune déduction par celui qui a reçu la
+facture.
+
+3. La taxe sur la valeur ajoutée afférente à une livraison de biens ou à une
+prestation de services ne peut faire l'objet d'aucune déduction lorsqu'il est
+démontré que l'acquéreur savait ou ne pouvait ignorer que, par son
+acquisition, il participait à une fraude consistant à ne pas reverser la taxe
+due à raison de cette livraison ou de cette prestation.
+
+```catala
+champ d'application RécupérationTaxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1, premier alinéa : ventes ou services résiliés ou annulés, créances
+  # devenues définitivement irrécouvrables. Deuxième alinéa : dès la date de
+  # la décision de justice qui prononce la liquidation judiciaire. Troisième
+  # alinéa : après rectification de la facture initiale.
+  définition récupérable égal à
+    non (texte sous forme AucunTexte)
+    et non (événement sous forme SimpleImpayé)
+    et facture_rectifiée
+
+  définition taxe_récupérable égal à si récupérable alors taxe sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSimpleImpayé:
+  résultat r contenu RécupérationTaxe
+
+champ d'application TestSimpleImpayé:
+  définition r égal à résultat de RécupérationTaxe avec {
+    -- date_appréciation: |2026-12-12|
+    -- événement: SimpleImpayé
+    -- facture_rectifiée: vrai
+    -- taxe: 200 €
+  }
+  assertion non r.récupérable
+  assertion r.taxe_récupérable = 0 €
+
+#[test]
+déclaration champ d'application TestAnnulée:
+  résultat r contenu RécupérationTaxe
+
+champ d'application TestAnnulée:
+  définition r égal à résultat de RécupérationTaxe avec {
+    -- date_appréciation: |2015-12-31|
+    -- événement: VenteRésiliéeOuAnnulée
+    -- facture_rectifiée: vrai
+    -- taxe: 200 €
+  }
+  assertion r.récupérable
+  assertion r.taxe_récupérable = 200 €
+
+#[test]
+déclaration champ d'application TestIrrécouvrableSansRectification:
+  résultat r contenu RécupérationTaxe
+
+champ d'application TestIrrécouvrableSansRectification:
+  définition r égal à résultat de RécupérationTaxe avec {
+    -- date_appréciation: |2016-01-01|
+    -- événement: CréanceDéfinitivementIrrécouvrable
+    -- facture_rectifiée: faux
+    -- taxe: 200 €
+  }
+  assertion non r.récupérable
+  assertion r.taxe_récupérable = 0 €
+
+#[test]
+déclaration champ d'application TestLiquidationAuDelàDe2Puissance31:
+  résultat r contenu RécupérationTaxe
+
+champ d'application TestLiquidationAuDelàDe2Puissance31:
+  définition r égal à résultat de RécupérationTaxe avec {
+    -- date_appréciation: |2026-12-12|
+    -- événement: LiquidationJudiciairePrononcée
+    -- facture_rectifiée: vrai
+    -- taxe: 30 000 000 €
+  }
+  assertion r.récupérable
+  assertion r.taxe_récupérable = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat ok contenu booléen
+
+champ d'application TestVersions:
+  définition ok égal à vrai
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2015-12-31| }).texte sous forme Cgi272_2007_01_01
+  assertion (résultat de TexteApplicable avec { -- date_appréciation: |2016-01-01| }).texte sous forme Cgi272_2016_01_01
+```

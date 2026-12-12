@@ -1,0 +1,134 @@
+> Module Cgian2_242_0_e
+
+## Code général des impôts, annexe II, article 242-0 E
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 2 bis : Remboursement de crédits de taxe déductible non imputable_
+
+**Crédit de TVA dont le remboursement est demandé : plus d'imputation.** Le
+champ CréditAprèsDemande retranche du crédit de taxe déductible la part dont
+le remboursement est demandé : elle ne peut plus être imputée ni reportée sur
+les déclarations suivantes ; le reste demeure imputable. Une rédaction,
+inchangée depuis le 1er juillet 1979.
+
+Lecture retenue : la demande ne peut porter que sur le crédit constaté
+(article 242-0 A) ; une demande supérieure au crédit est retenue pour le
+crédit. L'annulation du crédit « lors du remboursement » est l'écriture
+comptable du remboursement, hors de ce champ.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian22420e_1979_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CréditAprèsDemande:
+  entrée date_appréciation contenu date
+  # Crédit de taxe déductible constaté.
+  entrée crédit contenu argent
+  entrée remboursement_demandé contenu argent
+  interne texte contenu Texte
+  résultat remboursement_retenu contenu argent
+  résultat crédit_imputable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1979-07-01|
+  conséquence égal à Cgian22420e_1979_07_01
+```
+
+### Version à compter du 1979-07-01 | LEGIARTI000006294437
+
+Le crédit de taxe déductible dont le remboursement a été demandé ne peut
+donner lieu à imputation ; il est annulé lors du remboursement.
+
+```catala
+champ d'application CréditAprèsDemande:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition remboursement_retenu
+  sous condition texte sous forme Cgian22420e_1979_07_01
+  conséquence égal à
+    si remboursement_demandé <= 0 € alors 0 €
+    sinon (si remboursement_demandé > crédit alors crédit
+      sinon remboursement_demandé)
+
+  définition crédit_imputable
+  sous condition texte sous forme Cgian22420e_1979_07_01
+  conséquence égal à crédit - remboursement_retenu
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1979-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPartiel:
+  résultat r contenu CréditAprèsDemande
+
+champ d'application TestPartiel:
+  définition r égal à résultat de CréditAprèsDemande avec {
+    -- date_appréciation: |2026-06-30|
+    -- crédit: 1 200 €
+    -- remboursement_demandé: 760 €
+  }
+  assertion r.remboursement_retenu = 760 € et r.crédit_imputable = 440 €
+
+#[test]
+déclaration champ d'application TestBornes:
+  résultat total contenu CréditAprèsDemande
+  résultat aucun contenu CréditAprèsDemande
+  résultat trop contenu CréditAprèsDemande
+  résultat grand contenu CréditAprèsDemande
+
+champ d'application TestBornes:
+  définition total égal à résultat de CréditAprèsDemande avec {
+    -- date_appréciation: |2014-01-01|
+    -- crédit: 1 200 €
+    -- remboursement_demandé: 1 200 €
+  }
+  définition aucun égal à résultat de CréditAprèsDemande avec {
+    -- date_appréciation: |2026-06-30|
+    -- crédit: 1 200 €
+    -- remboursement_demandé: 0 €
+  }
+  définition trop égal à résultat de CréditAprèsDemande avec {
+    -- date_appréciation: |2026-06-30|
+    -- crédit: 1 200 €
+    -- remboursement_demandé: 1 500 €
+  }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de CréditAprèsDemande avec {
+    -- date_appréciation: |2026-06-30|
+    -- crédit: 85 899 345,92 €
+    -- remboursement_demandé: 42 949 672,96 €
+  }
+  assertion total.crédit_imputable = 0 €
+  assertion aucun.crédit_imputable = 1 200 €
+  assertion trop.remboursement_retenu = 1 200 € et trop.crédit_imputable = 0 €
+  assertion grand.crédit_imputable = 42 949 672,96 €
+```

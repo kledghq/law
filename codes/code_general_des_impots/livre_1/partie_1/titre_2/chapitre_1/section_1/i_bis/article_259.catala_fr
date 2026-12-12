@@ -1,0 +1,249 @@
+> Module Cgi_259
+
+## Code général des impôts, article 259
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; I bis : Territorialité_
+
+**What this article computes.** Le champ LieuPrestation dit si une prestation de services
+est située en France par la règle générale : chez le preneur lorsqu'il est
+assujetti (1°), chez le prestataire sinon (2°). Dans les deux cas, on regarde
+l'établissement stable auquel (ou à partir duquel) le service est fourni, à
+défaut le siège de l'activité économique, à défaut le domicile ou la résidence
+habituelle. La qualité d'assujetti du preneur s'apprécie selon l'article
+259-0 ; c'est une entrée.
+
+Les dérogations des articles 259 A à 259 D (immeubles, transports,
+restauration, services électroniques, etc.) ne sont pas calculées ici :
+l'appelant n'utilise ce champ que pour une prestation qui n'en relève pas. À
+compter du 1er janvier 2027, la règle est aux articles L211-92 et L211-93 du
+code des impositions sur les biens et services (modules Cibs_l211_92 et
+Cibs_l211_93).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi259_2010_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Implantation:
+  -- Aucune
+  -- EnFrance
+  -- HorsDeFrance
+
+déclaration énumération Partie:
+  -- LePreneur
+  -- LePrestataire
+
+déclaration champ d'application LieuPrestation:
+  entrée date_appréciation contenu date
+  # Preneur assujetti agissant en tant que tel (article 259-0).
+  entrée preneur_assujetti contenu booléen
+  # Siège de l'activité économique du preneur (1°) ou du prestataire (2°).
+  entrée siège contenu Implantation
+  # Établissement stable du preneur auquel les services sont fournis (1°) ou
+  # du prestataire à partir duquel ils sont fournis (2°).
+  entrée établissement_stable contenu Implantation
+  # Domicile ou résidence habituelle en France, du preneur (1°) ou du
+  # prestataire (2°).
+  entrée domicile_en_france contenu booléen
+  interne texte contenu Texte
+  # Partie dont le siège, l'établissement stable et le domicile comptent.
+  résultat partie_déterminante contenu Partie
+  résultat situé_en_france contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-01-01|
+  conséquence égal à Cgi259_2010_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-01-01 au 2027-01-01 | LEGIARTI000021642728
+
+Le lieu des prestations de services est situé en France :
+
+1° Lorsque le preneur est un assujetti agissant en tant que tel et qu'il a en
+France :
+
+a) Le siège de son activité économique, sauf lorsqu'il dispose d'un
+établissement stable non situé en France auquel les services sont fournis ;
+
+b) Ou un établissement stable auquel les services sont fournis ;
+
+c) Ou, à défaut du a ou du b, son domicile ou sa résidence habituelle ;
+
+2° Lorsque le preneur est une personne non assujettie, si le prestataire :
+
+a) A établi en France le siège de son activité économique, sauf lorsqu'il
+dispose d'un établissement stable non situé en France à partir duquel les
+services sont fournis ;
+
+b) Ou dispose d'un établissement stable en France à partir duquel les services
+sont fournis ;
+
+c) Ou, à défaut du a ou du b, a en France son domicile ou sa résidence
+habituelle.
+
+```catala
+champ d'application LieuPrestation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : le preneur assujetti ; 2° : le prestataire.
+  définition partie_déterminante égal à
+    si preneur_assujetti alors LePreneur sinon LePrestataire
+
+  définition situé_en_france égal à faux
+
+  # 1° (preneur assujetti) et 2° (preneur non assujetti) suivent le même
+  # ordre : b, établissement stable en France ; a, siège en France sauf
+  # établissement stable hors de France ; c, à défaut, domicile ou résidence.
+  exception
+  définition situé_en_france sous condition
+    texte sous forme Cgi259_2010_01_01
+  conséquence égal à
+    selon établissement_stable sous forme
+    -- EnFrance: vrai
+    -- HorsDeFrance: faux
+    -- Aucune:
+      (selon siège sous forme
+       -- EnFrance: vrai
+       -- HorsDeFrance: faux
+       -- Aucune: domicile_en_france)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestApresAbrogation:
+  résultat r contenu LieuPrestation
+
+champ d'application TestApresAbrogation:
+  # Abrogé au 1er janvier 2027 : plus de règle ici.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2027-01-01|
+    -- preneur_assujetti: vrai
+    -- siège: EnFrance
+    -- établissement_stable: Aucune
+    -- domicile_en_france: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestPreneurAssujettiFrançais:
+  résultat r contenu LieuPrestation
+
+champ d'application TestPreneurAssujettiFrançais:
+  # 1°, a : société française qui achète un service à un prestataire irlandais.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2026-06-30|
+    -- preneur_assujetti: vrai
+    -- siège: EnFrance
+    -- établissement_stable: Aucune
+    -- domicile_en_france: faux
+  }
+  assertion r.partie_déterminante sous forme LePreneur
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestÉtablissementStableÉtranger:
+  résultat r contenu LieuPrestation
+
+champ d'application TestÉtablissementStableÉtranger:
+  # 1°, a : siège en France, service fourni à un établissement stable hors de France.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2026-06-30|
+    -- preneur_assujetti: vrai
+    -- siège: EnFrance
+    -- établissement_stable: HorsDeFrance
+    -- domicile_en_france: faux
+  }
+  assertion non r.situé_en_france
+
+#[test]
+déclaration champ d'application TestÉtablissementStableFrançais:
+  résultat r contenu LieuPrestation
+
+champ d'application TestÉtablissementStableFrançais:
+  # 1°, b : siège hors de France, service fourni à un établissement stable en France.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2014-01-01|
+    -- preneur_assujetti: vrai
+    -- siège: HorsDeFrance
+    -- établissement_stable: EnFrance
+    -- domicile_en_france: faux
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestParticulierPrestataireFrançais:
+  résultat r contenu LieuPrestation
+
+champ d'application TestParticulierPrestataireFrançais:
+  # 2°, a : prestataire dont le siège est en France, client particulier.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2026-12-31|
+    -- preneur_assujetti: faux
+    -- siège: EnFrance
+    -- établissement_stable: Aucune
+    -- domicile_en_france: faux
+  }
+  assertion r.partie_déterminante sous forme LePrestataire
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestDomicile:
+  résultat r contenu LieuPrestation
+
+champ d'application TestDomicile:
+  # c : ni siège ni établissement stable, domicile en France.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2026-06-30|
+    -- preneur_assujetti: faux
+    -- siège: Aucune
+    -- établissement_stable: Aucune
+    -- domicile_en_france: vrai
+  }
+  assertion r.situé_en_france
+
+#[test]
+déclaration champ d'application TestSiègeÉtranger:
+  résultat r contenu LieuPrestation
+
+champ d'application TestSiègeÉtranger:
+  # 1° : preneur assujetti dont le siège est hors de France.
+  définition r égal à résultat de LieuPrestation avec {
+    -- date_appréciation: |2026-06-30|
+    -- preneur_assujetti: vrai
+    -- siège: HorsDeFrance
+    -- établissement_stable: Aucune
+    -- domicile_en_france: vrai
+  }
+  assertion non r.situé_en_france
+```

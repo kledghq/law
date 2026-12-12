@@ -1,0 +1,248 @@
+> Module Cibs_l162_6
+
+## Code des impositions sur les biens et services, article L162-6
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre II : RÉGIME SIMPLIFIÉ DE DÉCLARATION ; Section 2 : Conditions du régime_
+
+**Régime simplifié de déclaration : montant comparé aux seuils et seuils
+d'une année incomplète (2022 à 2026).** Le champ MontantRetenu retranche du
+montant des opérations les recettes à caractère exceptionnel et les
+impositions relevant du régime simplifié devenues exigibles dans l'année
+(premier alinéa). Le champ SeuilCorrigé réduit un seuil des articles L162-4
+et L162-5 à proportion de la durée d'exploitation dans l'année civile,
+comptée en jours, en cas de création ou de cessation (second alinéa).
+L'article est abrogé au 1er janvier 2027.
+
+Lecture retenue : le premier et le dernier jour d'exploitation comptent ; une
+date de début antérieure à l'année vaut 1er janvier, une date de fin
+postérieure vaut 31 décembre (pas de création, pas de cessation dans
+l'année) ; le texte ne dit pas comment arrondir, le seuil corrigé est arrondi
+au centime le plus proche. L'arrêt saisonnier n'est ni une création ni une
+cessation : l'appelant ne le déclare pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1626_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantRetenu:
+  entrée date_appréciation contenu date
+  entrée montant_opérations contenu argent
+  entrée recettes_exceptionnelles contenu argent
+  # Impositions relevant du régime simplifié devenues exigibles au cours de
+  # l'année civile.
+  entrée impositions_exigibles contenu argent
+  interne texte contenu Texte
+  résultat montant contenu argent
+
+déclaration champ d'application SeuilCorrigé:
+  entrée date_appréciation contenu date
+  # Année civile d'appréciation du seuil.
+  entrée année contenu entier
+  # Premier jour d'exploitation (création).
+  entrée début_exploitation contenu date
+  # Dernier jour d'exploitation (cessation).
+  entrée fin_exploitation contenu date
+  entrée seuil contenu argent
+  interne texte contenu Texte
+  interne premier_jour contenu date
+  interne dernier_jour contenu date
+  interne début_retenu contenu date
+  interne fin_retenue contenu date
+  résultat proportion contenu décimal
+  résultat seuil_corrigé contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1626_2022_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2022-01-01 au 2027-01-01 | LEGIARTI000044604085
+
+Les seuils mentionnés aux articles L. 162-4 et L. 162-5 sont appréciés
+déduction faite des recettes à caractère exceptionnel et du montant des
+impositions relevant du régime simplifié devenues exigibles au cours de
+l'année civile.
+
+En cas de création ou de cessation d'activité, les seuils sont corrigés à
+proportion de la durée d'exploitation, évaluée en jours, au cours de l'année
+civile. A cette fin, l'arrêt temporaire ou la reprise résultant du caractère
+saisonnier de l'activité ne constituent pas une création ou une cessation.
+
+```catala
+champ d'application MontantRetenu:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition montant égal à montant_opérations
+
+  # Premier alinéa.
+  exception
+  définition montant sous condition texte sous forme Cibsl1626_2022_01_01
+  conséquence égal à
+    montant_opérations - recettes_exceptionnelles - impositions_exigibles
+
+champ d'application SeuilCorrigé:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
+  définition début_retenu égal à
+    si début_exploitation > premier_jour alors début_exploitation
+    sinon premier_jour
+  définition fin_retenue égal à
+    si fin_exploitation < dernier_jour alors fin_exploitation
+    sinon dernier_jour
+
+  définition proportion égal à 1,0
+
+  # Second alinéa : durée d'exploitation en jours dans l'année civile.
+  exception
+  définition proportion sous condition
+    texte sous forme Cibsl1626_2022_01_01 et fin_retenue >= début_retenu
+  conséquence égal à
+    (fin_retenue - début_retenu + 1 jour)
+    / (dernier_jour - premier_jour + 1 jour)
+
+  # Aucun jour d'exploitation dans l'année.
+  exception
+  définition proportion sous condition
+    texte sous forme Cibsl1626_2022_01_01 et fin_retenue < début_retenu
+  conséquence égal à 0,0
+
+  définition seuil_corrigé égal à seuil * proportion
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAprès:
+  résultat texte contenu Texte
+
+champ d'application TestAprès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestMontantRetenu:
+  résultat r contenu MontantRetenu
+  résultat grand contenu MontantRetenu
+
+champ d'application TestMontantRetenu:
+  définition r égal à résultat de MontantRetenu avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant_opérations: 300 000 €
+    -- recettes_exceptionnelles: 20 000 €
+    -- impositions_exigibles: 12 345,67 €
+  }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de MontantRetenu avec {
+    -- date_appréciation: |2026-06-30|
+    -- montant_opérations: 85 899 345,92 €
+    -- recettes_exceptionnelles: 0,92 €
+    -- impositions_exigibles: 45 €
+  }
+  assertion r.montant = 267 654,33 €
+  assertion grand.montant = 85 899 300 €
+
+#[test]
+déclaration champ d'application TestCréation:
+  résultat r contenu SeuilCorrigé
+
+champ d'application TestCréation:
+  # Création le 1er juillet 2026 : 184 jours sur 365.
+  définition r égal à résultat de SeuilCorrigé avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_exploitation: |2026-07-01|
+    -- fin_exploitation: |2999-12-31|
+    -- seuil: 945 000 €
+  }
+  assertion r.seuil_corrigé = 476 383,56 €
+
+#[test]
+déclaration champ d'application TestCessation:
+  résultat r contenu SeuilCorrigé
+
+champ d'application TestCessation:
+  # Cessation le 31 mars 2026 : 90 jours sur 365.
+  définition r égal à résultat de SeuilCorrigé avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_exploitation: |2019-05-02|
+    -- fin_exploitation: |2026-03-31|
+    -- seuil: 286 000 €
+  }
+  assertion r.seuil_corrigé = 70 520,55 €
+
+#[test]
+déclaration champ d'application TestAnnéeEntière:
+  résultat r contenu SeuilCorrigé
+  résultat bissextile contenu SeuilCorrigé
+  résultat grand contenu SeuilCorrigé
+
+champ d'application TestAnnéeEntière:
+  définition r égal à résultat de SeuilCorrigé avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_exploitation: |2026-01-01|
+    -- fin_exploitation: |2026-12-31|
+    -- seuil: 323 000 €
+  }
+  # Création le 1er mars 2024 : 306 jours sur 366.
+  définition bissextile égal à résultat de SeuilCorrigé avec {
+    -- date_appréciation: |2024-12-31|
+    -- année: 2024
+    -- début_exploitation: |2024-03-01|
+    -- fin_exploitation: |2999-12-31|
+    -- seuil: 254 000 €
+  }
+  # Seuil de 2^33 centimes, création le 31 décembre.
+  définition grand égal à résultat de SeuilCorrigé avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_exploitation: |2026-12-31|
+    -- fin_exploitation: |2999-12-31|
+    -- seuil: 85 899 345,92 €
+  }
+  assertion r.seuil_corrigé = 323 000 €
+  assertion bissextile.seuil_corrigé = 212 360,66 €
+  assertion grand.seuil_corrigé = 235 340,67 €
+```

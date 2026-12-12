@@ -1,0 +1,183 @@
+> Module Securite_sociale_d633_3
+
+## Code de la sécurité sociale, article D633-3
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 3 : Dispositions communes en matière d'organisation administrative et financière_
+
+**What this article computes.** Le champ CotisationRetraiteBase calcule la
+cotisation d'assurance vieillesse de base d'un travailleur indépendant
+(artisan, commerçant, gérant majoritaire) : 17,15 % de l'assiette dans la
+limite du plafond (I) et, sur la totalité de l'assiette (II), 0,60 % dans les
+rédactions de 2016 et 2020, 0,72 % dans celle du 7 juillet 2024. Le décret
+n° 2024-688 (article 6) n'applique cette dernière qu'aux périodes courant à
+compter du 1er janvier 2025 : en 2024 le taux reste 0,60 %. Les deux
+assiettes viennent de l'article D. 633-2.
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la cotisation est due. Chaque part est arrondie au centime le plus
+proche ; l'arrondi à l'euro du montant déclaré (article L. 133-10) est laissé
+à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6333_2016_01_01
+  -- Securitesocialed6333_2020_05_25
+  -- Securitesocialed6333_2024_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationRetraiteBase:
+  entrée date_appréciation contenu date
+  # Assiette dans la limite du plafond, et totalité de l'assiette (article
+  # D. 633-2).
+  entrée assiette_plafonnée contenu argent
+  entrée assiette_totale contenu argent
+  interne texte contenu Texte
+  résultat taux_plafonné contenu décimal
+  résultat taux_total contenu décimal
+  résultat cotisation_plafonnée contenu argent
+  résultat cotisation_totale contenu argent
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Securitesocialed6333_2016_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6333_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed6333_2024_07_07
+```
+
+### Version du 2016-01-01 au 2020-05-25 | LEGIARTI000031799496
+
+I.-Le taux des cotisations assises sur le revenu d'activité dans la limite du
+plafond est fixé à 17,15 %.
+
+II.-Le taux des cotisations assises sur la totalité du revenu d'activité est
+fixé à 0,60 %.
+
+### Version du 2020-05-25 au 2024-07-07 | LEGIARTI000041967101
+
+I.-Le taux des cotisations assises sur le revenu d'activité dans la limite du
+plafond est fixé à 17,15 %.
+
+II.-Le taux des cotisations assises sur la totalité du revenu d'activité est
+fixé à 0,60 %.
+
+### Version à compter du 2024-07-07 | LEGIARTI000049904636
+
+I.-Le taux des cotisations assises sur l'assiette de cotisations dans la
+limite du plafond est fixé à 17,15 %.
+
+II.-Le taux des cotisations assises sur la totalité de l'assiette de
+cotisations est fixé à 0,72 %.
+
+```catala
+champ d'application CotisationRetraiteBase:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # I : 17,15 %.
+  définition taux_plafonné égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,1715
+  # II des rédactions de 2016 et 2020 : 0,60 %.
+  définition taux_total égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,006
+  # II de la rédaction de 2024, pour les périodes courant à compter du
+  # 1er janvier 2025 (décret n° 2024-688, article 6) : 0,72 %.
+  exception
+  définition taux_total sous condition
+    texte sous forme Securitesocialed6333_2024_07_07
+    et date_appréciation >= |2025-01-01|
+  conséquence égal à 0,0072
+
+  définition cotisation_plafonnée égal à assiette_plafonnée * taux_plafonné
+  définition cotisation_totale égal à assiette_totale * taux_total
+  définition cotisation égal à cotisation_plafonnée + cotisation_totale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu CotisationRetraiteBase
+
+champ d'application Test2026:
+  définition r égal à résultat de CotisationRetraiteBase avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette_plafonnée: 48 060 €
+    -- assiette_totale: 60 000 €
+  }
+  assertion r.taux_total = 0,0072
+  assertion r.cotisation_plafonnée = 8 242,29 €
+  assertion r.cotisation_totale = 432 €
+  assertion r.cotisation = 8 674,29 €
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu CotisationRetraiteBase
+
+champ d'application Test2024:
+  définition r égal à résultat de CotisationRetraiteBase avec {
+    -- date_appréciation: |2024-12-31|
+    -- assiette_plafonnée: 40 000 €
+    -- assiette_totale: 40 000 €
+  }
+  assertion r.taux_total = 0,006
+  assertion r.cotisation = 7 100 €
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu CotisationRetraiteBase
+
+champ d'application Test2019:
+  définition r égal à résultat de CotisationRetraiteBase avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette_plafonnée: 10 000 €
+    -- assiette_totale: 10 000 €
+  }
+  assertion r.cotisation = 1 775 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CotisationRetraiteBase
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de CotisationRetraiteBase avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette_plafonnée: 48 060 €
+    -- assiette_totale: 30 000 000 €
+  }
+  assertion r.cotisation = 224 242,29 €
+```

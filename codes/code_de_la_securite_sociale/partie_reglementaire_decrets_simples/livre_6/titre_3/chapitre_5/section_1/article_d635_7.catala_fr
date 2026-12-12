@@ -1,0 +1,265 @@
+> Module Securite_sociale_d635_7
+
+## Code de la sécurité sociale, article D635-7
+
+_Partie réglementaire - Décrets simples ; Livre 6 : Régimes des travailleurs non-salariés ; Titre 3 : Assurance vieillesse et invalidité-décès des professions artisanales, industrielles et commerciales ; Chapitre 5 : Régimes complémentaires d'assurance vieillesse - Régimes d'assurance invalidité-décès ; Section 1 : Régimes complémentaires d'assurance vieillesse_
+
+**What this article computes.** Le champ CotisationRetraiteComplémentaire
+calcule la cotisation du régime complémentaire obligatoire d'assurance
+vieillesse des travailleurs indépendants (artisans, commerçants, gérants
+majoritaires) :
+- rédactions de 2017 et 2020 : 7,0 % sur la part du revenu d'activité
+  n'excédant pas un plafond propre au régime (fixé à partir du plafond de la
+  sécurité sociale de 2013, revalorisé chaque année : il n'est pas dans le
+  texte, c'est une entrée), 8,0 % au-delà dans la limite de quatre plafonds
+  de la sécurité sociale ;
+- rédaction du 7 juillet 2024 : 8,1 % jusqu'au plafond annuel de la sécurité
+  sociale, 9,1 % au-delà dans la limite de quatre plafonds. Le décret
+  n° 2024-688 (article 6) ne l'applique qu'aux périodes courant à compter du
+  1er janvier 2025 : en 2024 le calcul de la rédaction de 2020 continue.
+
+Lecture retenue : la date d'appréciation est un jour de la période au titre de
+laquelle la cotisation est due. En cas d'affiliation inférieure à une année,
+l'appelant réduit au prorata le plafond de la première tranche (avant-dernier
+alinéa) ; la limite de quatre plafonds n'est pas réduite par le texte. Hors du
+champ : les aides familiaux (dernier alinéa). Chaque tranche est arrondie au
+centime le plus proche ; l'arrondi à l'euro du montant déclaré (article
+L. 133-10) est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed6357_2017_05_06
+  -- Securitesocialed6357_2020_05_25
+  -- Securitesocialed6357_2024_07_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationRetraiteComplémentaire:
+  entrée date_appréciation contenu date
+  # Assiette de cotisations annuelle (revenu d'activité, article L. 131-6).
+  entrée assiette contenu argent
+  # Plafond de la première tranche : plafond propre au régime (rédactions de
+  # 2017 et 2020) ou plafond annuel de la sécurité sociale (rédaction de 2024),
+  # réduit au prorata de la durée d'affiliation s'il y a lieu.
+  entrée plafond_première_tranche contenu argent
+  # Plafond annuel de la sécurité sociale (article L. 241-3).
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  interne réforme_applicable contenu booléen
+  résultat taux_première_tranche contenu décimal
+  résultat taux_seconde_tranche contenu décimal
+  résultat première_tranche contenu argent
+  résultat seconde_tranche contenu argent
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-05-06|
+  conséquence égal à Securitesocialed6357_2017_05_06
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-05-25|
+  conséquence égal à Securitesocialed6357_2020_05_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-07-07|
+  conséquence égal à Securitesocialed6357_2024_07_07
+```
+
+### Version du 2017-05-06 au 2020-05-25 | LEGIARTI000034624601
+
+Le taux de la cotisation annuelle du régime complémentaire obligatoire
+d'assurance vieillesse est fixé à :
+
+1° 7,0 % pour la part du revenu d'activité n'excédant pas le plafond prévu au
+quatrième alinéa du présent article ;
+
+2° 8,0 % pour la part du revenu d'activité excédant le seuil fixé au 1°, dans
+la limite de quatre fois la valeur du plafond de la sécurité sociale
+déterminée conformément à l'article D. 612-6.
+
+Au titre de l'exercice 2013, le montant du plafond mentionné au 1° est fixé au
+plafond annuel prévu à l'article L. 241-3 en vigueur au 1er janvier 2013. Pour
+les années suivantes, ce montant est indexé sur la dernière valeur du revenu
+de référence, dans la limite du coefficient annuel de revalorisation des
+pensions fixé dans les conditions prévues à l'article L. 161-23-1. En cas de
+période d'affiliation inférieure à une année, la valeur du plafond mentionné
+au 1° est réduite au prorata de la durée d'affiliation.
+
+Pour les aides familiaux mentionnés au 2° de l'article R. 622-2, la cotisation
+annuelle est assise sur un revenu égal au tiers de la valeur du plafond de la
+sécurité sociale déterminée conformément à l'article D. 612-6 ou sur un revenu
+égal à celui du chef d'entreprise, si celui-ci est inférieur.
+
+### Version du 2020-05-25 au 2024-07-07 | LEGIARTI000041966498
+
+Le taux de la cotisation annuelle du régime complémentaire obligatoire
+d'assurance vieillesse est fixé à :
+
+1° 7,0 % pour la part du revenu d'activité n'excédant pas le plafond prévu au
+quatrième alinéa du présent article ;
+
+2° 8,0 % pour la part du revenu d'activité excédant le seuil fixé au 1°, dans
+la limite de quatre fois la valeur du plafond de la sécurité sociale.
+
+Au titre de l'exercice 2013, le montant du plafond mentionné au 1° est fixé au
+plafond annuel prévu à l'article L. 241-3 en vigueur au 1er janvier 2013. Pour
+les années suivantes, ce montant est revalorisé par application du plus petit
+des coefficients de revalorisation annuels d'une part du revenu de référence
+mentionné au deuxième alinéa de l'article D. 635-9 et d'autre part des
+pensions dans les conditions prévues à l'article L. 161-23-1. En cas de
+période d'affiliation inférieure à une année, la valeur du plafond mentionné
+au 1° est réduite au prorata de la durée d'affiliation.
+
+Pour les aides familiaux mentionnés au 2° de l'article R. 622-2, la cotisation
+annuelle est assise sur un revenu égal au tiers de la valeur du plafond de la
+sécurité sociale ou sur un revenu égal à celui du chef d'entreprise, si
+celui-ci est inférieur.
+
+### Version à compter du 2024-07-07 | LEGIARTI000049904623
+
+Le taux de la cotisation annuelle du régime complémentaire obligatoire
+d'assurance vieillesse est fixé à :
+
+1° 8,1 % pour la part de l'assiette de cotisations n'excédant pas le plafond
+annuel prévu au premier alinéa de l'article L. 241-3 ;
+
+2° 9,1 % pour la part de l'assiette de cotisations excédant le seuil fixé au
+1°, dans la limite de de quatre fois le plafond annuel prévu au premier alinéa
+de l'article L. 241-3.
+
+En cas de période d'affiliation inférieure à une année, la valeur du plafond
+mentionné au 1° est réduite au prorata de la durée d'affiliation.
+
+Pour les aides familiaux mentionnés au 2° de l'article R. 622-2, la cotisation
+annuelle est assise sur un revenu égal au tiers de la valeur du plafond de la
+sécurité sociale ou sur un revenu égal à celui du chef d'entreprise, si
+celui-ci est inférieur.
+
+```catala
+champ d'application CotisationRetraiteComplémentaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition réforme_applicable égal à
+    texte sous forme Securitesocialed6357_2024_07_07
+    et date_appréciation >= |2025-01-01|
+
+  # 1° : 7,0 % (rédactions de 2017 et 2020), 8,1 % (rédaction de 2024).
+  définition taux_première_tranche égal à
+    si texte sous forme AucunTexte alors 0,0
+    sinon si réforme_applicable alors 0,081
+    sinon 0,07
+  # 2° : 8,0 % (rédactions de 2017 et 2020), 9,1 % (rédaction de 2024).
+  définition taux_seconde_tranche égal à
+    si texte sous forme AucunTexte alors 0,0
+    sinon si réforme_applicable alors 0,091
+    sinon 0,08
+
+  # 1° : part n'excédant pas le plafond de la première tranche.
+  définition première_tranche égal à
+    si assiette > plafond_première_tranche alors plafond_première_tranche
+    sinon si assiette < 0 € alors 0 €
+    sinon assiette
+  # 2° : part excédant ce seuil, dans la limite de quatre plafonds de la
+  # sécurité sociale.
+  définition seconde_tranche égal à
+    si assiette <= plafond_première_tranche alors 0 €
+    sinon si assiette > plafond * 4,0 alors
+      (si plafond * 4,0 > plafond_première_tranche
+       alors plafond * 4,0 - plafond_première_tranche sinon 0 €)
+    sinon assiette - plafond_première_tranche
+
+  définition cotisation égal à
+    première_tranche * taux_première_tranche
+    + seconde_tranche * taux_seconde_tranche
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2026:
+  résultat r contenu CotisationRetraiteComplémentaire
+
+champ d'application Test2026:
+  # 48 060 € × 8,1 % + 11 940 € × 9,1 %.
+  définition r égal à résultat de CotisationRetraiteComplémentaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 60 000 €
+    -- plafond_première_tranche: 48 060 €
+    -- plafond: 48 060 €
+  }
+  assertion r.première_tranche = 48 060 €
+  assertion r.seconde_tranche = 11 940 €
+  assertion r.cotisation = 4 979,40 €
+
+#[test]
+déclaration champ d'application Test2026QuatrePlafonds:
+  résultat r contenu CotisationRetraiteComplémentaire
+
+champ d'application Test2026QuatrePlafonds:
+  # Au-delà de 2^31 centimes : seconde tranche limitée à 3 × 48 060 €.
+  définition r égal à résultat de CotisationRetraiteComplémentaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+    -- plafond_première_tranche: 48 060 €
+    -- plafond: 48 060 €
+  }
+  assertion r.seconde_tranche = 144 180 €
+  assertion r.cotisation = 17 013,24 €
+
+#[test]
+déclaration champ d'application Test2024:
+  résultat r contenu CotisationRetraiteComplémentaire
+
+champ d'application Test2024:
+  # Période de 2024 : 7 % jusqu'au plafond propre au régime (ici 42 946 €),
+  # 8 % au-delà.
+  définition r égal à résultat de CotisationRetraiteComplémentaire avec {
+    -- date_appréciation: |2024-09-30|
+    -- assiette: 50 000 €
+    -- plafond_première_tranche: 42 946 €
+    -- plafond: 46 368 €
+  }
+  assertion r.taux_première_tranche = 0,07
+  assertion r.cotisation = 3 570,54 €
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu CotisationRetraiteComplémentaire
+
+champ d'application Test2019:
+  définition r égal à résultat de CotisationRetraiteComplémentaire avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 20 000 €
+    -- plafond_première_tranche: 37 960 €
+    -- plafond: 40 524 €
+  }
+  assertion r.cotisation = 1 400 €
+```

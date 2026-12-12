@@ -1,0 +1,158 @@
+/**
+ * VAT due dates: the échéance déclarative of a period (CIBS art. A161-28),
+ * the periods of the start and the end of the simplified regime (CIBS art.
+ * D162-2), and, for an exercice that does not end in December, the annual
+ * return and the acomptes it determines (CGI ann. II art. 242 septies A).
+ * Dates are the ones of the text: a day falling on a weekend or a public
+ * holiday is not moved here.
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { art, day, iso, type Dated, type LawSource } from './common.js'
+import * as Due from '../generated/Cibs_a161_28.js'
+import * as Bounds from '../generated/Cibs_d162_2.js'
+import * as Shifted from '../generated/Cgian2_242_septies_a.js'
+
+const optionalDay = (o: R.Option<R.CDate>): string | null => (o.tag === 'Present' ? iso(o.value) : null)
+
+const DUE_SOURCES: Record<Exclude<Due.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cibsa16128_2025_01_01: art('CIBS, art. A161-28 (version du 1er janvier 2025)', 'LEGIARTI000049803718'),
+  Cibsa16128_2025_03_22: art('CIBS, art. A161-28', 'LEGIARTI000051359502'),
+}
+const BOUNDS_SOURCE = art('CIBS, art. D162-2', 'LEGIARTI000049803740')
+const SHIFTED_SOURCES: Record<Exclude<Shifted.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgian2242septiesa2011_12_31: art('CGI, annexe II, art. 242 septies A (version 2011-2014)', 'LEGIARTI000025082820'),
+  Cgian2242septiesa2015_01_01: art('CGI, annexe II, art. 242 septies A (version 2015-2024)', 'LEGIARTI000030066024'),
+  Cgian2242septiesa2025_01_01: art('CGI, annexe II, art. 242 septies A', 'LEGIARTI000049826453'),
+}
+
+// Échéance déclarative (CIBS art. A161-28)
+
+/** Régime déclaratif: mensuel ou trimestriel (CA3), agricole, simplifié (CA12), annuel. */
+export type FilingRegime = 'monthly_or_quarterly' | 'agricultural' | 'simplified' | 'annual'
+/** Période déclarative: calendar year, quarter or month, or any other (an exercice, a start or end period). */
+export type FilingPeriodKind = 'calendar_year' | 'calendar_quarter' | 'calendar_month' | 'other'
+
+export interface VatReturnDueDateInput {
+  asOf: string
+  regime: FilingRegime
+  period: FilingPeriodKind
+  /** Last day of the period, yyyy-mm-dd. */
+  periodEnd: string
+  /** Closing of the exercice running at the end of the period: needed for the simplified regime and the annual return of the agricultural one. */
+  exerciceEnd?: string
+  /** The day from the 15th to the 24th (`vatFilingDay`): needed for the monthly or quarterly regime and the monthly agricultural return. */
+  filingDay?: number
+}
+
+/**
+ * The échéance déclarative of a period: the filing day of the month after
+ * it for a CA3 (of April for a calendar year), the second working day of
+ * May or three months after the closing for the simplified regime, the 5th
+ * or the 25th of a later month for the agricultural and annual regimes.
+ * `dueDate` is null when the text sets no date: simplified regime, exercice
+ * not closed on 31 December, period not ending at the closing (CIBS art.
+ * D162-2, 2° and 3°).
+ */
+export function vatReturnDueDate(input: VatReturnDueDateInput): Dated<{ dueDate: string | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Due.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const periodEnd = day(input.periodEnd)
+  const needsDay = input.regime === 'monthly_or_quarterly' || (input.regime === 'agricultural' && input.period === 'calendar_month')
+  if (needsDay && !(Number.isInteger(input.filingDay) && input.filingDay! >= 15 && input.filingDay! <= 24)) throw new TypeError('filingDay (15 to 24) is required for this regime and period')
+  const needsExercice = input.regime === 'simplified' || (input.regime === 'agricultural' && (input.period === 'calendar_year' || input.period === 'other'))
+  if (needsExercice && input.exerciceEnd === undefined) throw new TypeError('exerciceEnd is required for this regime and period')
+  const G = Due.Regime
+  const P = Due.Periode
+  const regime = { monthly_or_quarterly: G.MensuelOuTrimestriel, agricultural: G.Agricole, simplified: G.Simplifie, annual: G.Annuel }[input.regime]
+  const period = { calendar_year: P.AnneeCivile, calendar_quarter: P.TrimestreCivil, calendar_month: P.MoisCivil, other: P.AutrePeriode }[input.period]
+  const r = Due.echeanceDeclarative({
+    dateAppreciationIn: asOf,
+    regimeIn: regime(null),
+    periodeIn: period(null),
+    finPeriodeIn: periodEnd,
+    clotureExerciceIn: needsExercice ? day(input.exerciceEnd!) : periodEnd,
+    jourA161_29In: BigInt(needsDay ? input.filingDay! : 15),
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [DUE_SOURCES[texte.tag]], dueDate: optionalDay(r.echeance) }
+}
+
+// Start and end of the simplified regime (CIBS art. D162-2)
+
+export interface FilingPeriod {
+  /** First and last day, both included (yyyy-mm-dd). */
+  start: string
+  end: string
+}
+
+/** First period under the simplified regime of an exercice that is not the calendar year: from 1 January to the closing of that year (D162-2, 1°). */
+export function simplifiedRegimeFirstPeriod(input: { asOf: string; exerciceEnd: string }): Dated<FilingPeriod> {
+  const asOf = day(input.asOf)
+  const { texte } = Bounds.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Bounds.premierePeriode({ dateAppreciationIn: asOf, clotureExerciceIn: day(input.exerciceEnd) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [BOUNDS_SOURCE], start: iso(r.debutPeriode), end: iso(r.finPeriode) }
+}
+
+/** Last period under the simplified regime: from the opening of the exercice to 31 December of that year (D162-2, 2°). */
+export function simplifiedRegimeLastPeriod(input: { asOf: string; exerciceStart: string }): Dated<FilingPeriod> {
+  const asOf = day(input.asOf)
+  const { texte } = Bounds.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Bounds.dernierePeriode({ dateAppreciationIn: asOf, ouvertureExerciceIn: day(input.exerciceStart) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [BOUNDS_SOURCE], start: iso(r.debutPeriode), end: iso(r.finPeriode) }
+}
+
+/** Whether a calendar year without any closing is an additional period of the simplified regime (D162-2, 3°), from the closings of the company's exercices. */
+export function simplifiedRegimeAdditionalPeriod(input: { asOf: string; year: number; closings: string[] }): Dated<FilingPeriod & { additional: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Bounds.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isInteger(input.year) || input.year < 1 || input.year > 9999) throw new RangeError(`year must be a calendar year, got ${input.year}`)
+  const r = Bounds.periodeAdditionnelle({ dateAppreciationIn: asOf, anneeCivileIn: BigInt(input.year), cloturesIn: input.closings.map(day) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [BOUNDS_SOURCE], additional: r.additionnelle, start: iso(r.debutPeriode), end: iso(r.finPeriode) }
+}
+
+// Exercice not closed in December (CGI ann. II art. 242 septies A)
+
+/**
+ * The last day to file the annual return of an exercice closed at the end
+ * of a month other than December (242 septies A, 1): three months after
+ * the closing; from 2025 the date of CIBS art. A161-28. `concerned` is
+ * false, and `dueDate` null, for a closing in December or within a month.
+ */
+export function shiftedExerciceVatReturnDueDate(input: { asOf: string; exerciceEnd: string }): Dated<{ concerned: boolean; dueDate: string | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Shifted.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Shifted.declarationExercice({ dateAppreciationIn: asOf, clotureExerciceIn: day(input.exerciceEnd) })
+  const sources = [SHIFTED_SOURCES[texte.tag]]
+  if (texte.tag === 'Cgian2242septiesa2025_01_01') {
+    const due = Due.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (due.tag !== 'AucunTexte') sources.push(DUE_SOURCES[due.tag])
+  }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources, concerned: r.concernee, dueDate: optionalDay(r.dateLimite) }
+}
+
+export interface VatInstalmentMonth {
+  year: number
+  /** 1 to 12. */
+  month: number
+}
+
+/**
+ * The acomptes that the annual return of a shifted exercice determines,
+ * from the month and year of its last filing day (table of 242 septies A,
+ * 2): July and December from 2015, four quarterly acomptes before. Empty
+ * for March, which the table does not hold (a closing in December).
+ */
+export function vatInstalmentsOfShiftedExercice(input: { asOf: string; deadlineYear: number; deadlineMonth: number }): Dated<{ instalments: VatInstalmentMonth[] }> {
+  const asOf = day(input.asOf)
+  const { texte } = Shifted.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isInteger(input.deadlineMonth) || input.deadlineMonth < 1 || input.deadlineMonth > 12) throw new RangeError(`deadlineMonth must be 1 to 12, got ${input.deadlineMonth}`)
+  if (!Number.isInteger(input.deadlineYear) || input.deadlineYear < 1 || input.deadlineYear > 9998) throw new RangeError(`deadlineYear must be a calendar year, got ${input.deadlineYear}`)
+  const r = Shifted.acomptesDetermines({ dateAppreciationIn: asOf, moisLimiteIn: BigInt(input.deadlineMonth), anneeLimiteIn: BigInt(input.deadlineYear) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SHIFTED_SOURCES[texte.tag]], instalments: r.acomptes.map((a) => ({ year: Number(a.anneeAcompte), month: Number(a.moisAcompte) })) }
+}

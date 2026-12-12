@@ -1,0 +1,197 @@
+> Module Securite_sociale_l136_2
+
+## Code de la sécurité sociale, article L136-2
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
+
+**What this article computes.** Le champ AssietteContributionActivité
+calcule l'assiette de la CSG (et, par renvoi de l'ordonnance n° 96-50, de la
+CRDS) sur les revenus d'activité salariés ou assimilés, dont la rémunération
+d'un dirigeant assimilé salarié : réduction représentative de frais
+professionnels de 1,75 % sur la part du revenu brut inférieure à quatre fois
+le plafond de la sécurité sociale (I), aucune réduction au-delà ni sur les
+sommes que le 1° du I exclut (II de l'article L. 242-1 : contributions
+patronales de prévoyance et de retraite supplémentaire, notamment ; indemnités
+de mandat électif). Les deux rédactions donnent le même calcul.
+
+Lecture retenue : le plafond en entrée est celui de la période de paie (quatre
+plafonds mensuels pour une paie mensuelle, régularisés sur l'année par
+l'appelant). Le texte ne fixe pas d'arrondi : la réduction est arrondie au
+centime le plus proche ; l'arrondi à l'euro du montant déclaré (article
+L. 133-10) est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1362_2018_09_01
+  -- Securitesocialel1362_2020_12_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AssietteContributionActivité:
+  entrée date_appréciation contenu date
+  # Revenus bruts ouvrant droit à la réduction (1° à 3° du I).
+  entrée revenu_brut contenu argent
+  # Revenus soumis à la contribution sans réduction (exclus par le 1° du I).
+  entrée revenu_sans_réduction contenu argent
+  # Plafond de la sécurité sociale de la période (article L. 241-3).
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  résultat part_réduite contenu argent
+  résultat réduction contenu argent
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-09-01|
+  conséquence égal à Securitesocialel1362_2018_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-12-16|
+  conséquence égal à Securitesocialel1362_2020_12_16
+```
+
+### Version du 2018-09-01 au 2020-12-16 | LEGIARTI000037074485
+
+I.-Pour le calcul de l'assiette de la contribution prévue à l'article L. 136-1
+du présent code, les revenus bruts suivants bénéficient d'une réduction
+représentative de frais professionnels fixée à 1,75 % pour leur montant
+inférieur à quatre fois la valeur du plafond mentionné à l'article L. 241-3 :
+
+1° Les revenus d'activité, à l'exception de ceux mentionnés au II de l'article
+L. 242-1, de ceux perçus par les travailleurs indépendants assujettis dans les
+conditions prévues aux articles L. 136-3 et L. 136-4, et des indemnités
+perçues à l'occasion d'un mandat ou d'une fonction élective ;
+
+2° Les revenus d'activité assimilés fiscalement à des traitements et salaires
+des artistes-auteurs mentionnées à l'article L. 382-1 ;
+
+3° Les allocations de chômage mentionnées au I de l'article L. 136-1-2.
+
+II.-La contribution est établie sur l'assiette correspondant aux cotisations
+forfaitaires applicables aux catégories de salariés ou assimilés visées par
+les décrets pris en application de l'article L. 242-4-4, dans leur rédaction
+en vigueur à la date de publication de la dernière loi de financement de la
+sécurité sociale.
+
+### Version à compter du 2020-12-16 | LEGIARTI000042683568
+
+I.-Pour le calcul de l'assiette de la contribution prévue à l'article L. 136-1
+du présent code, les revenus bruts suivants bénéficient d'une réduction
+représentative de frais professionnels fixée à 1,75 % pour leur montant
+inférieur à quatre fois la valeur du plafond mentionné à l'article L. 241-3 :
+
+1° Les revenus d'activité, à l'exception de ceux mentionnés au II de l'article
+L. 242-1, de ceux perçus par les travailleurs indépendants assujettis dans les
+conditions prévues aux articles L. 136-3 et L. 136-4, et des indemnités
+perçues à l'occasion d'un mandat ou d'une fonction élective ;
+
+2° Les revenus d'activité assimilés fiscalement à des traitements et salaires
+des artistes-auteurs mentionnées à l'article L. 382-1 ;
+
+3° Les allocations et avantages mentionnés au a du 1° du II de l'article L.
+136-8.
+
+II.-La contribution est établie sur l'assiette correspondant aux cotisations
+forfaitaires applicables aux catégories de salariés ou assimilés visées par
+les décrets pris en application de l'article L. 242-4-4, dans leur rédaction
+en vigueur à la date de publication de la dernière loi de financement de la
+sécurité sociale.
+
+```catala
+champ d'application AssietteContributionActivité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # I : la réduction porte sur le montant inférieur à quatre fois le plafond.
+  définition part_réduite égal à
+    si revenu_brut > plafond * 4,0 alors plafond * 4,0 sinon revenu_brut
+  # I : 1,75 %.
+  définition réduction égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon part_réduite * 0,0175
+  définition assiette égal à revenu_brut - réduction + revenu_sans_réduction
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSalaire:
+  résultat r contenu AssietteContributionActivité
+
+champ d'application TestSalaire:
+  définition r égal à résultat de AssietteContributionActivité avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_brut: 60 000 €
+    -- revenu_sans_réduction: 0 €
+    -- plafond: 48 060 €
+  }
+  assertion r.réduction = 1 050 €
+  assertion r.assiette = 58 950 €
+
+#[test]
+déclaration champ d'application TestAuDelàDeQuatrePlafonds:
+  résultat r contenu AssietteContributionActivité
+
+champ d'application TestAuDelàDeQuatrePlafonds:
+  # 4 × 48 060 € = 192 240 € ; 1,75 % = 3 364,20 €.
+  définition r égal à résultat de AssietteContributionActivité avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_brut: 250 000 €
+    -- revenu_sans_réduction: 720,90 €
+    -- plafond: 48 060 €
+  }
+  assertion r.part_réduite = 192 240 €
+  assertion r.réduction = 3 364,20 €
+  assertion r.assiette = 247 356,70 €
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu AssietteContributionActivité
+
+champ d'application Test2019:
+  définition r égal à résultat de AssietteContributionActivité avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenu_brut: 2 000 €
+    -- revenu_sans_réduction: 0 €
+    -- plafond: 3 377 €
+  }
+  assertion r.assiette = 1 965 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AssietteContributionActivité
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de AssietteContributionActivité avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_brut: 30 000 000 €
+    -- revenu_sans_réduction: 0 €
+    -- plafond: 48 060 €
+  }
+  assertion r.assiette = 29 996 635,80 €
+```

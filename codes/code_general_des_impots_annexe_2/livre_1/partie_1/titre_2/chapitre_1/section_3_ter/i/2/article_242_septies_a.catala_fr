@@ -1,0 +1,467 @@
+> Module Cgian2_242_septies_a
+
+> Usage de Cibs_a161_28
+
+## Code général des impôts, annexe II, article 242 septies A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III ter : Obligations des redevables ; I : Régime simplifié d'imposition ; 2° : Entreprises dont l'exercice comptable ne coïncide pas avec l'année civile_
+
+**What this article computes.** For a company under the simplified regime
+whose exercice ends at the end of a month other than December: the last day
+to file the annual return of the exercice (1, scope DéclarationExercice:
+three months after the closing until 2024, the échéance of CIBS A161-28
+from 2025) and the months of the acomptes that this return determines, from
+the month of its last filing day (table of 2, scope AcomptesDéterminés: four
+quarterly acomptes until 2014, July and December from 2015). Versions held: one section per version
+below. Before 2011-12-31, no rule: TexteApplicable gives AucunTexte.
+
+Lecture retenue. « Dans les trois mois qui suivent sa clôture » : une clôture
+le dernier jour d'un mois donne le dernier jour du troisième mois suivant (30
+septembre : 31 décembre). Le tableau du 2 ne cite pas le mois de mars (date
+limite d'un exercice clos en décembre, qui relève de l'article 242 sexies) :
+la liste est alors vide. Le mois de la date limite est celui du texte, avant
+tout report à un jour ouvrable. Le montant des acomptes est au 3 de l'article
+287 du code général des impôts, leur jour aux articles A. 161-29 du code des
+impositions sur les biens et services et D. 172-2 du même code.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2242septiesa_2011_12_31
+  -- Cgian2242septiesa_2015_01_01
+  -- Cgian2242septiesa_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# 1 : la déclaration de l'exercice clos au terme d'un mois autre que décembre.
+déclaration champ d'application DéclarationExercice:
+  entrée date_appréciation contenu date
+  entrée clôture_exercice contenu date
+  interne texte contenu Texte
+  # L'exercice est clos au terme d'un mois autre que celui de décembre.
+  résultat concernée contenu booléen
+  # Absent quand l'entreprise n'est pas concernée.
+  résultat date_limite contenu optionnel de date
+
+# Un acompte du tableau du 2 : son mois (1 à 12) et son année.
+déclaration structure Acompte:
+  donnée mois_acompte contenu entier
+  donnée année_acompte contenu entier
+
+# 2 : les acomptes que détermine la déclaration annuelle.
+déclaration champ d'application AcomptesDéterminés:
+  entrée date_appréciation contenu date
+  # Mois (1 à 12) et année n de la date limite de dépôt de la déclaration
+  # annuelle.
+  entrée mois_limite contenu entier
+  entrée année_limite contenu entier
+  interne texte contenu Texte
+  interne acompte contenu Acompte
+    dépend de mois_dû contenu entier, décalage contenu entier
+  # Liste vide quand le tableau ne prévoit pas le mois (mars).
+  résultat acomptes contenu liste de Acompte
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-12-31|
+  conséquence égal à Cgian2242septiesa_2011_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgian2242septiesa_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgian2242septiesa_2025_01_01
+```
+
+### Version du 2011-12-31 au 2015-01-01 | LEGIARTI000025082820
+
+1. Les entreprises soumises au régime simplifié d'imposition des taxes sur le
+chiffre d'affaires qui clôturent leur exercice au terme d'un mois autre que
+celui de décembre doivent déposer, dans les trois mois qui suivent sa clôture,
+une déclaration conforme au modèle prescrit par l'administration et faisant
+ressortir les taxes sur le chiffre d'affaires dues au titre de cet exercice.
+Cette déclaration se substitue à celle prévue à l'article 242 sexies.
+
+2. La déclaration annuelle, déposée dans le délai prévu au 1, détermine les
+acomptes ultérieurement exigibles selon la périodicité suivante :
+
+DATE LIMITE DE DEPOT DE LA DECLARATION ANNUELLE AU COURS DE L'ANNEE N :
+Janvier, février, N
+
+ACOMPTES DES ANNEES N ET N + 1 DETERMINES PAR CETTE DECLARATION :
+
+Avril N, juillet N, octobre N, décembre N
+
+DATE LIMITE DE DEPOT DE LA DECLARATION ANNUELLE AU COURS DE L'ANNEE N : Avril,
+mai, N
+
+ACOMPTES DES ANNEES N ET N + 1 DETERMINES PAR CETTE DECLARATION :
+
+Juillet N, octobre N, décembre N, avril N + 1
+
+DATE LIMITE DE DEPOT DE LA DECLARATION ANNUELLE AU COURS DE L'ANNEE N : Juin,
+juillet, août, N
+
+ACOMPTES DES ANNEES N ET N + 1 DETERMINES PAR CETTE DECLARATION :
+
+Octobre N, décembre N, avril N + 1, juillet N + 1
+
+DATE LIMITE DE DEPOT DE LA DECLARATION ANNUELLE AU COURS DE L'ANNEE N :
+Septembre, octobre, N
+
+ACOMPTES DES ANNEES N ET N + 1 DETERMINES PAR CETTE DECLARATION :
+
+Décembre N, avril N + 1, juillet N + 1, octobre N + 1
+
+DATE LIMITE DE DEPOT DE LA DECLARATION ANNUELLE AU COURS DE L'ANNEE N :
+Novembre, décembre, N
+
+ACOMPTES DES ANNEES N ET N + 1 DETERMINES PAR CETTE DECLARATION :
+
+Avril N + 1, juillet N + 1, octobre N + 1, décembre N + 1
+
+Lorsque deux déclarations successives déterminent des acomptes pour des mois
+identiques, la nouvelle périodicité se substitue à l'ancienne.
+
+### Version du 2015-01-01 au 2025-01-01 | LEGIARTI000030066024
+
+1. Les entreprises soumises au régime simplifié d'imposition des taxes sur le
+chiffre d'affaires qui clôturent leur exercice au terme d'un mois autre que
+celui de décembre doivent déposer, dans les trois mois qui suivent sa clôture,
+une déclaration conforme au modèle prescrit par l'administration et faisant
+ressortir les taxes sur le chiffre d'affaires dues au titre de cet exercice.
+Cette déclaration se substitue à celle prévue à l'article 242 sexies.
+
+2. La déclaration annuelle, déposée dans le délai prévu au 1, détermine les
+acomptes ultérieurement exigibles selon la périodicité suivante :
+
+DATE LIMITE DE DÉPÔT
+
+de la déclaration annuelle
+
+au cours de l'année n
+
+ACOMPTES DES ANNÉES N
+
+et n + 1 déterminés
+
+par cette déclaration
+
+Janvier, février, avril, mai n
+
+Juillet n, décembre n
+
+Juin, juillet, août, septembre, octobre n
+
+Décembre n, juillet n + 1
+
+Novembre, décembre n
+
+Juillet n + 1, décembre n + 1
+
+Lorsque deux déclarations successives déterminent des acomptes pour des mois
+identiques, la nouvelle périodicité se substitue à l'ancienne.
+
+3. Chaque versement des acomptes est accompagné d'un relevé indiquant son
+échéance, son montant et, le cas échéant, les éléments permettant de
+déterminer le montant du crédit de taxe déductible sur les immobilisations
+mentionné au III de l'article 242-0 C.
+
+### Version à compter du 2025-01-01 | LEGIARTI000049826453
+
+1. La déclaration commune des entreprises qui relèvent du régime simplifié et
+qui clôturent leur exercice au terme d'un mois autre que celui de décembre est
+souscrite aux échéances particulières déterminées par l'arrêté mentionné au
+deuxième alinéa de l'article L. 161-2 du code des impositions sur les biens et
+services.
+
+2. La déclaration annuelle, déposée dans le délai prévu au 1, détermine les
+acomptes ultérieurement exigibles selon la périodicité suivante :
+
+DATE LIMITE DE DÉPÔT
+
+de la déclaration annuelle
+
+au cours de l'année n
+
+ACOMPTES DES ANNÉES N
+
+et n + 1 déterminés
+
+par cette déclaration
+
+Janvier, février, avril, mai n
+
+Juillet n, décembre n
+
+Juin, juillet, août, septembre, octobre n
+
+Décembre n, juillet n + 1
+
+Novembre, décembre n
+
+Juillet n + 1, décembre n + 1
+
+Lorsque deux déclarations successives déterminent des acomptes pour des mois
+identiques, la nouvelle périodicité se substitue à l'ancienne.
+
+3. Chaque versement des acomptes est accompagné d'un relevé indiquant son
+échéance, son montant et, le cas échéant, les éléments permettant de
+déterminer le montant du crédit de taxe déductible sur les immobilisations
+mentionné au III de l'article 242-0 C.
+
+```catala
+champ d'application DéclarationExercice:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1 : « qui clôturent leur exercice au terme d'un mois autre que celui de
+  # décembre »
+  définition concernée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    clôture_exercice = Date.dernier_jour_du_mois de clôture_exercice
+    et Date.accès_mois de clôture_exercice != 12
+
+  # 1, versions de 2011 et de 2015 : « dans les trois mois qui suivent sa
+  # clôture »
+  étiquette trois_mois
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si concernée
+    alors Présent contenu
+      (Date.dernier_jour_du_mois de
+        (Date.ajout_arrondi_inférieur de clôture_exercice, 3 mois))
+    sinon Absent
+
+  # 1, version de 2025 : « aux échéances particulières déterminées par
+  # l'arrêté » (article A. 161-28 du code des impositions sur les biens et
+  # services, régime simplifié).
+  exception trois_mois
+  définition date_limite sous condition
+    texte sous forme Cgian2242septiesa_2025_01_01 et concernée
+  conséquence égal à
+    (résultat de Cibs_a161_28.ÉchéanceDéclarative avec {
+      -- date_appréciation: date_appréciation
+      -- régime: Cibs_a161_28.Régime.Simplifié
+      -- période: Cibs_a161_28.Période.AutrePériode
+      -- fin_période: clôture_exercice
+      -- clôture_exercice: clôture_exercice
+      -- jour_a161_29: 15 }).échéance
+
+champ d'application AcomptesDéterminés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition acompte de mois_dû, décalage égal à
+    Acompte {
+      -- mois_acompte: mois_dû
+      -- année_acompte: année_limite + décalage }
+
+  # 2, versions de 2015 et de 2025 : acomptes de juillet et de décembre.
+  étiquette semestriels
+  définition acomptes sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    # « Janvier, février, avril, mai n : Juillet n, décembre n »
+    si mois_limite = 1 ou mois_limite = 2 ou mois_limite = 4 ou mois_limite = 5
+    alors [acompte de 7, 0; acompte de 12, 0]
+    # « Juin, juillet, août, septembre, octobre n : Décembre n, juillet n + 1 »
+    sinon (si mois_limite >= 6 et mois_limite <= 10
+    alors [acompte de 12, 0; acompte de 7, 1]
+    # « Novembre, décembre n : Juillet n + 1, décembre n + 1 »
+    sinon (si mois_limite = 11 ou mois_limite = 12
+    alors [acompte de 7, 1; acompte de 12, 1]
+    sinon []))
+
+  # 2, version de 2011 : acomptes d'avril, de juillet, d'octobre et de
+  # décembre.
+  exception semestriels
+  définition acomptes sous condition texte sous forme Cgian2242septiesa_2011_12_31
+  conséquence égal à
+    # « Janvier, février, N : Avril N, juillet N, octobre N, décembre N »
+    si mois_limite = 1 ou mois_limite = 2
+    alors [acompte de 4, 0; acompte de 7, 0; acompte de 10, 0; acompte de 12, 0]
+    # « Avril, mai, N : Juillet N, octobre N, décembre N, avril N + 1 »
+    sinon (si mois_limite = 4 ou mois_limite = 5
+    alors [acompte de 7, 0; acompte de 10, 0; acompte de 12, 0; acompte de 4, 1]
+    # « Juin, juillet, août, N : Octobre N, décembre N, avril N + 1, juillet
+    # N + 1 »
+    sinon (si mois_limite >= 6 et mois_limite <= 8
+    alors [acompte de 10, 0; acompte de 12, 0; acompte de 4, 1; acompte de 7, 1]
+    # « Septembre, octobre, N : Décembre N, avril N + 1, juillet N + 1,
+    # octobre N + 1 »
+    sinon (si mois_limite = 9 ou mois_limite = 10
+    alors [acompte de 12, 0; acompte de 4, 1; acompte de 7, 1; acompte de 10, 1]
+    # « Novembre, décembre, N : Avril N + 1, juillet N + 1, octobre N + 1,
+    # décembre N + 1 »
+    sinon (si mois_limite = 11 ou mois_limite = 12
+    alors [acompte de 4, 1; acompte de 7, 1; acompte de 10, 1; acompte de 12, 1]
+    sinon []))))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclaration:
+  résultat a contenu DéclarationExercice
+  résultat b contenu DéclarationExercice
+  résultat c contenu DéclarationExercice
+  résultat d contenu DéclarationExercice
+  résultat e contenu DéclarationExercice
+  résultat f contenu DéclarationExercice
+
+champ d'application TestDéclaration:
+  # Version de 2011, clos le 30 septembre 2014 : 31 décembre 2014.
+  définition a égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2014-09-30| -- clôture_exercice: |2014-09-30| }
+  # Version de 2015, clos le 30 novembre 2023 : 29 février 2024.
+  définition b égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2023-11-30| -- clôture_exercice: |2023-11-30| }
+  # Version de 2015, dernier jour : clos le 30 juin 2024, 30 septembre 2024.
+  définition c égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2024-12-31| -- clôture_exercice: |2024-06-30| }
+  # Version de 2025, clos le 31 mars 2026 : 30 juin 2026 (A. 161-28).
+  définition d égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2026-03-31| -- clôture_exercice: |2026-03-31| }
+  # Clos le 31 décembre : l'article ne s'applique pas.
+  définition e égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2026-12-31| -- clôture_exercice: |2026-12-31| }
+  # Clos le 15 juin : pas au terme d'un mois.
+  définition f égal à résultat de DéclarationExercice avec {
+    -- date_appréciation: |2020-06-15| -- clôture_exercice: |2020-06-15| }
+  assertion a.concernée
+  assertion a.date_limite = Présent contenu |2014-12-31|
+  assertion b.date_limite = Présent contenu |2024-02-29|
+  assertion c.date_limite = Présent contenu |2024-09-30|
+  assertion d.date_limite = Présent contenu |2026-06-30|
+  assertion non e.concernée
+  assertion e.date_limite = Absent
+  assertion non f.concernée
+  assertion f.date_limite = Absent
+
+#[test]
+déclaration champ d'application TestAcomptes2015:
+  résultat janvier contenu AcomptesDéterminés
+  résultat mai contenu AcomptesDéterminés
+  résultat juin contenu AcomptesDéterminés
+  résultat octobre contenu AcomptesDéterminés
+  résultat novembre contenu AcomptesDéterminés
+  résultat décembre contenu AcomptesDéterminés
+  résultat mars contenu AcomptesDéterminés
+  résultat premier_jour contenu AcomptesDéterminés
+
+champ d'application TestAcomptes2015:
+  définition janvier égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2026-01-31| -- mois_limite: 1 -- année_limite: 2026 }
+  définition mai égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2026-05-31| -- mois_limite: 5 -- année_limite: 2026 }
+  définition juin égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2026-06-30| -- mois_limite: 6 -- année_limite: 2026 }
+  définition octobre égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2024-10-31| -- mois_limite: 10 -- année_limite: 2024 }
+  définition novembre égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2025-11-30| -- mois_limite: 11 -- année_limite: 2025 }
+  définition décembre égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2025-12-31| -- mois_limite: 12 -- année_limite: 2025 }
+  définition mars égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2026-03-31| -- mois_limite: 3 -- année_limite: 2026 }
+  # Premier jour de la version de 2015.
+  définition premier_jour égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2015-01-01| -- mois_limite: 1 -- année_limite: 2015 }
+  assertion janvier.acomptes = [
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2026 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2026 }]
+  assertion mai.acomptes = janvier.acomptes
+  assertion juin.acomptes = [
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2026 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2027 }]
+  assertion octobre.acomptes = [
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2024 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2025 }]
+  assertion novembre.acomptes = [
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2026 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2026 }]
+  assertion décembre.acomptes = novembre.acomptes
+  assertion mars.acomptes = []
+  assertion premier_jour.acomptes = [
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2015 }]
+
+#[test]
+déclaration champ d'application TestAcomptes2011:
+  résultat février contenu AcomptesDéterminés
+  résultat avril contenu AcomptesDéterminés
+  résultat août contenu AcomptesDéterminés
+  résultat septembre contenu AcomptesDéterminés
+  résultat décembre contenu AcomptesDéterminés
+  résultat mars contenu AcomptesDéterminés
+
+champ d'application TestAcomptes2011:
+  définition février égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-02-28| -- mois_limite: 2 -- année_limite: 2014 }
+  définition avril égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-04-30| -- mois_limite: 4 -- année_limite: 2014 }
+  définition août égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-08-31| -- mois_limite: 8 -- année_limite: 2014 }
+  définition septembre égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-09-30| -- mois_limite: 9 -- année_limite: 2014 }
+  # Dernier jour de la version de 2011.
+  définition décembre égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-12-31| -- mois_limite: 12 -- année_limite: 2014 }
+  définition mars égal à résultat de AcomptesDéterminés avec {
+    -- date_appréciation: |2014-03-31| -- mois_limite: 3 -- année_limite: 2014 }
+  assertion février.acomptes = [
+    Acompte { -- mois_acompte: 4 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 10 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2014 }]
+  assertion avril.acomptes = [
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 10 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 4 -- année_acompte: 2015 }]
+  assertion août.acomptes = [
+    Acompte { -- mois_acompte: 10 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 4 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2015 }]
+  assertion septembre.acomptes = [
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2014 };
+    Acompte { -- mois_acompte: 4 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 10 -- année_acompte: 2015 }]
+  assertion décembre.acomptes = [
+    Acompte { -- mois_acompte: 4 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 7 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 10 -- année_acompte: 2015 };
+    Acompte { -- mois_acompte: 12 -- année_acompte: 2015 }]
+  assertion mars.acomptes = []
+```

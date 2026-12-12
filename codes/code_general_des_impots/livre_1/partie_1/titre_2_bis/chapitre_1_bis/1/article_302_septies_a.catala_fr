@@ -1,0 +1,679 @@
+> Module Cgi_302_septies_a
+
+## Code général des impôts, article 302 septies A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II bis : Dispositions communes aux impôts directs et aux taxes sur le chiffre d'affaires ; Chapitre I bis : Régimes simplifiés d'imposition ; 1° : Taxes sur le chiffre d'affaires_
+
+**Régime simplifié de TVA : seuils de chiffre d'affaires de 2011 à 2021.** Le
+champ Seuils donne, selon l'activité principale, le seuil du I et le seuil
+majoré du second alinéa du II, hors taxes : 777 000 € / 234 000 € et
+856 000 € / 265 000 € (2011), 783 000 € / 236 000 € et 863 000 € / 267 000 €
+(30 mai 2014, repris au 1er janvier 2015), 789 000 € / 238 000 € et
+869 000 € / 269 000 € (5 mai 2017), 818 000 € / 247 000 € et 901 000 € /
+279 000 € (25 juillet 2020). Le champ RégimeSimplifié applique le I (régime
+de plein droit) et le II (maintien une année après le dépassement). À compter
+du 1er janvier 2022 l'article ne fixe plus rien : il renvoie à l'article
+L162-1 du code des impositions sur les biens et services, dont les seuils sont
+aux articles L162-4 et L162-5 (modules Cibs_l162_4 et Cibs_l162_5) ; `fixés`
+est alors faux. L'article est abrogé au 1er janvier 2027.
+
+Lectures retenues. Les chiffres d'affaires en entrée sont hors TVA et déjà
+ajustés au prorata du temps d'exploitation (I). Jusqu'au 31 décembre 2014 le
+I vise le chiffre d'affaires de l'année civile, à compter du 1er janvier 2015
+celui de l'année civile précédente. Le maintien du II ne vaut que pour la
+première année : l'année d'avant doit avoir respecté le seuil, apprécié avec
+le seuil de la rédaction en vigueur à la date d'appréciation. Le second
+alinéa du II n'écarte que le maintien : `dépassement_seuil_majoré` est donné à
+part, sans effet sur `de_plein_droit`. Le III (régularisation dans les trois
+mois de la clôture) n'est pas écrit ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi302septiesa_2011_06_12
+  -- Cgi302septiesa_2014_05_30
+  -- Cgi302septiesa_2015_01_01
+  -- Cgi302septiesa_2017_05_05
+  -- Cgi302septiesa_2020_07_25
+  -- Cgi302septiesa_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Activité:
+  # Commerce principal : vendre des marchandises, objets, fournitures et
+  # denrées à emporter ou à consommer sur place, ou fournir le logement.
+  -- VenteOuLogement
+  -- Autres
+
+déclaration champ d'application Seuils:
+  entrée date_appréciation contenu date
+  entrée activité contenu Activité
+  interne texte contenu Texte
+  # Faux à compter du 1er janvier 2022 : renvoi à l'article L162-1 du CIBS.
+  résultat fixés contenu booléen
+  résultat seuil contenu argent
+  résultat seuil_majoré contenu argent
+
+déclaration champ d'application RégimeSimplifié:
+  entrée date_appréciation contenu date
+  entrée activité contenu Activité
+  # Chiffres d'affaires hors taxes, ajustés au prorata du temps
+  # d'exploitation.
+  entrée chiffre_affaires_avant_dernière_année contenu argent
+  entrée chiffre_affaires_année_précédente contenu argent
+  entrée chiffre_affaires_année_en_cours contenu argent
+  interne texte contenu Texte
+  interne seuils contenu Seuils
+  résultat seuil contenu argent
+  résultat seuil_majoré contenu argent
+  # I.
+  résultat de_plein_droit contenu booléen
+  # II, premier alinéa.
+  résultat maintien contenu booléen
+  # II, second alinéa.
+  résultat dépassement_seuil_majoré contenu booléen
+  résultat applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-06-12|
+  conséquence égal à Cgi302septiesa_2011_06_12
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Cgi302septiesa_2014_05_30
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi302septiesa_2015_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi302septiesa_2017_05_05
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi302septiesa_2020_07_25
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi302septiesa_2022_01_01
+
+  exception version_6
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2011-06-12 au 2014-05-30 | LEGIARTI000024189090
+
+I. Il est institué par décret en Conseil d'Etat un régime simplifié de
+liquidation des taxes sur le chiffre d'affaires dues par les personnes dont le
+chiffre d'affaires, ajusté s'il y a lieu au prorata du temps d'exploitation au
+cours de l'année civile, n'excède pas 777 000 €, s'il s'agit d'entreprises
+dont le commerce principal est de vendre des marchandises, objets, fournitures
+et denrées à emporter ou à consommer sur place ou de fournir le logement, ou
+234 000 €, s'il s'agit d'autres entreprises. Ces limites s'apprécient en
+faisant abstraction de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+II. Le régime simplifié prévu au I demeure applicable pour l'établissement de
+l'imposition due au titre de la première année au cours de laquelle les
+chiffres d'affaires limites prévus pour ce régime sont dépassés. Cette
+imposition est établie compte tenu de ces dépassements.
+
+Ces dispositions ne sont pas applicables si le chiffre d'affaires excède 856
+000 € s'il s'agit d'entreprises dont le commerce principal est de vendre des
+marchandises, objets, fournitures et denrées à emporter ou à consommer sur
+place ou de fournir le logement, et 265 000 € s'il s'agit d'autres
+entreprises.
+
+II bis. - Les seuils mentionnés aux I et II sont actualisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu et arrondis au millier d'euros le plus proche.
+
+III. La régularisation de la taxe sur la valeur ajoutée due au titre d'un
+exercice doit intervenir dans les trois mois qui suivent la clôture de cet
+exercice. Un décret en Conseil d'Etat fixe les modalités d'application
+pratique du présent paragraphe; il procède aux adaptations nécessaires de la
+législation en vigueur, notamment pour les entreprises qui n'ont clôturé aucun
+exercice au cours d'une année civile.
+
+Cette obligation s'applique pour la première fois pour les exercices clos à
+compter du 30 septembre 2011.
+
+```catala
+champ d'application Seuils:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition fixés égal à faux
+  définition seuil égal à 0 €
+  définition seuil_majoré égal à 0 €
+
+  exception
+  définition fixés sous condition texte sous forme Cgi302septiesa_2011_06_12
+  conséquence égal à vrai
+
+  # I.
+  exception
+  définition seuil sous condition texte sous forme Cgi302septiesa_2011_06_12
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 777 000 €
+    -- Autres: 234 000 €
+
+  # II, second alinéa.
+  exception
+  définition seuil_majoré sous condition texte sous forme Cgi302septiesa_2011_06_12
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 856 000 €
+    -- Autres: 265 000 €
+```
+
+### Version du 2014-05-30 au 2015-01-01 | LEGIARTI000029042581
+
+I. Il est institué par décret en Conseil d'Etat un régime simplifié de
+liquidation des taxes sur le chiffre d'affaires dues par les personnes dont le
+chiffre d'affaires, ajusté s'il y a lieu au prorata du temps d'exploitation au
+cours de l'année civile, n'excède pas 783 000 €, s'il s'agit d'entreprises
+dont le commerce principal est de vendre des marchandises, objets, fournitures
+et denrées à emporter ou à consommer sur place ou de fournir le logement, ou
+236 000 €, s'il s'agit d'autres entreprises. Ces limites s'apprécient en
+faisant abstraction de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+II. Le régime simplifié prévu au I demeure applicable pour l'établissement de
+l'imposition due au titre de la première année au cours de laquelle les
+chiffres d'affaires limites prévus pour ce régime sont dépassés. Cette
+imposition est établie compte tenu de ces dépassements.
+
+Ces dispositions ne sont pas applicables si le chiffre d'affaires excède 863
+000 € s'il s'agit d'entreprises dont le commerce principal est de vendre des
+marchandises, objets, fournitures et denrées à emporter ou à consommer sur
+place ou de fournir le logement, et 267 000 € s'il s'agit d'autres
+entreprises.
+
+II bis. - Les seuils mentionnés aux I et II sont actualisés chaque année dans
+la même proportion que la limite supérieure de la première tranche du barème
+de l'impôt sur le revenu et arrondis au millier d'euros le plus proche.
+
+III. La régularisation de la taxe sur la valeur ajoutée due au titre d'un
+exercice doit intervenir dans les trois mois qui suivent la clôture de cet
+exercice. Un décret en Conseil d'Etat fixe les modalités d'application
+pratique du présent paragraphe; il procède aux adaptations nécessaires de la
+législation en vigueur, notamment pour les entreprises qui n'ont clôturé aucun
+exercice au cours d'une année civile.
+
+Cette obligation s'applique pour la première fois pour les exercices clos à
+compter du 30 septembre 2011.
+
+```catala
+champ d'application Seuils:
+  exception
+  définition fixés sous condition texte sous forme Cgi302septiesa_2014_05_30
+  conséquence égal à vrai
+
+  # I.
+  exception
+  définition seuil sous condition texte sous forme Cgi302septiesa_2014_05_30
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 783 000 €
+    -- Autres: 236 000 €
+
+  # II, second alinéa.
+  exception
+  définition seuil_majoré sous condition texte sous forme Cgi302septiesa_2014_05_30
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 863 000 €
+    -- Autres: 267 000 €
+
+champ d'application RégimeSimplifié:
+
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition seuils égal à résultat de Seuils avec
+    { -- date_appréciation: date_appréciation -- activité: activité }
+  définition seuil égal à seuils.seuil
+  définition seuil_majoré égal à seuils.seuil_majoré
+
+  définition de_plein_droit égal à faux
+  définition maintien égal à faux
+  définition dépassement_seuil_majoré égal à
+    seuils.fixés et chiffre_affaires_année_en_cours > seuil_majoré
+  définition applicable égal à de_plein_droit ou maintien
+
+  # I, rédactions de 2011 et de 2014 : chiffre d'affaires de l'année civile.
+  exception
+  définition de_plein_droit sous condition
+    texte sous forme Cgi302septiesa_2011_06_12
+    ou texte sous forme Cgi302septiesa_2014_05_30
+  conséquence égal à chiffre_affaires_année_en_cours <= seuil
+
+  # II, mêmes rédactions : première année du dépassement, sauf au-delà du
+  # seuil majoré.
+  exception
+  définition maintien sous condition
+    texte sous forme Cgi302septiesa_2011_06_12
+    ou texte sous forme Cgi302septiesa_2014_05_30
+  conséquence égal à
+    chiffre_affaires_année_en_cours > seuil
+    et chiffre_affaires_année_précédente <= seuil
+    et chiffre_affaires_année_en_cours <= seuil_majoré
+```
+
+### Version du 2015-01-01 au 2017-05-05 | LEGIARTI000028447677
+
+I. - Il est institué par décret en Conseil d'Etat un régime simplifié de
+liquidation des taxes sur le chiffre d'affaires dues par les personnes dont le
+chiffre d'affaires, ajusté s'il y a lieu au prorata du temps d'exploitation au
+titre de l'année civile précédente, n'excède pas 783 000 €, s'il s'agit
+d'entreprises dont le commerce principal est de vendre des marchandises,
+objets, fournitures et denrées à emporter ou à consommer sur place ou de
+fournir le logement, ou 236 000 €, s'il s'agit d'autres entreprises. Ces
+limites s'apprécient en faisant abstraction de la taxe sur la valeur ajoutée
+et des taxes assimilées.
+
+II. - Le régime simplifié prévu au I demeure applicable pour l'établissement
+de l'imposition due au titre de la première année suivant celle au cours de
+laquelle les chiffres d'affaires limites prévus pour ce régime sont dépassés.
+Cette imposition est établie compte tenu de ces dépassements.
+
+Ces dispositions ne sont pas applicables si le chiffre d'affaires de l'année
+en cours excède 863 000 € s'il s'agit d'entreprises dont le commerce principal
+est de vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, et 267 000 € s'il s'agit
+d'autres entreprises.
+
+II bis. - Les seuils mentionnés aux I et II sont actualisés tous les trois ans
+dans la même proportion que l'évolution triennale de la limite supérieure de
+la première tranche du barème de l'impôt sur le revenu et arrondis au millier
+d'euros le plus proche.
+
+III. - La régularisation de la taxe sur la valeur ajoutée due au titre d'un
+exercice doit intervenir dans les trois mois qui suivent la clôture de cet
+exercice. Un décret en Conseil d'Etat fixe les modalités d'application
+pratique du présent paragraphe ; il procède aux adaptations nécessaires de la
+législation en vigueur, notamment pour les entreprises qui n'ont clôturé aucun
+exercice au cours d'une année civile.
+
+Cette obligation s'applique pour la première fois pour les exercices clos à
+compter du 30 septembre 2011.
+
+```catala
+champ d'application Seuils:
+  exception
+  définition fixés sous condition texte sous forme Cgi302septiesa_2015_01_01
+  conséquence égal à vrai
+
+  # I.
+  exception
+  définition seuil sous condition texte sous forme Cgi302septiesa_2015_01_01
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 783 000 €
+    -- Autres: 236 000 €
+
+  # II, second alinéa.
+  exception
+  définition seuil_majoré sous condition texte sous forme Cgi302septiesa_2015_01_01
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 863 000 €
+    -- Autres: 267 000 €
+```
+
+### Version du 2017-05-05 au 2020-07-25 | LEGIARTI000034596854
+
+I. - Il est institué par décret en Conseil d'Etat un régime simplifié de
+liquidation des taxes sur le chiffre d'affaires dues par les personnes dont le
+chiffre d'affaires, ajusté s'il y a lieu au prorata du temps d'exploitation au
+titre de l'année civile précédente, n'excède pas 789 000 €, s'il s'agit
+d'entreprises dont le commerce principal est de vendre des marchandises,
+objets, fournitures et denrées à emporter ou à consommer sur place ou de
+fournir le logement, ou 238 000 €, s'il s'agit d'autres entreprises. Ces
+limites s'apprécient en faisant abstraction de la taxe sur la valeur ajoutée
+et des taxes assimilées.
+
+II. - Le régime simplifié prévu au I demeure applicable pour l'établissement
+de l'imposition due au titre de la première année suivant celle au cours de
+laquelle les chiffres d'affaires limites prévus pour ce régime sont dépassés.
+Cette imposition est établie compte tenu de ces dépassements.
+
+Ces dispositions ne sont pas applicables si le chiffre d'affaires de l'année
+en cours excède 869 000 € s'il s'agit d'entreprises dont le commerce principal
+est de vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, et 269 000 € s'il s'agit
+d'autres entreprises.
+
+II bis. - Les seuils mentionnés aux I et II sont actualisés tous les trois ans
+dans la même proportion que l'évolution triennale de la limite supérieure de
+la première tranche du barème de l'impôt sur le revenu et arrondis au millier
+d'euros le plus proche.
+
+III. - La régularisation de la taxe sur la valeur ajoutée due au titre d'un
+exercice doit intervenir dans les trois mois qui suivent la clôture de cet
+exercice. Un décret en Conseil d'Etat fixe les modalités d'application
+pratique du présent paragraphe ; il procède aux adaptations nécessaires de la
+législation en vigueur, notamment pour les entreprises qui n'ont clôturé aucun
+exercice au cours d'une année civile.
+
+(Sans objet).
+
+```catala
+champ d'application Seuils:
+  exception
+  définition fixés sous condition texte sous forme Cgi302septiesa_2017_05_05
+  conséquence égal à vrai
+
+  # I.
+  exception
+  définition seuil sous condition texte sous forme Cgi302septiesa_2017_05_05
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 789 000 €
+    -- Autres: 238 000 €
+
+  # II, second alinéa.
+  exception
+  définition seuil_majoré sous condition texte sous forme Cgi302septiesa_2017_05_05
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 869 000 €
+    -- Autres: 269 000 €
+```
+
+### Version du 2020-07-25 au 2022-01-01 | LEGIARTI000042159557
+
+I. - Il est institué par décret en Conseil d'Etat un régime simplifié de
+liquidation des taxes sur le chiffre d'affaires dues par les personnes dont le
+chiffre d'affaires, ajusté s'il y a lieu au prorata du temps d'exploitation au
+titre de l'année civile précédente, n'excède pas 818 000 €, s'il s'agit
+d'entreprises dont le commerce principal est de vendre des marchandises,
+objets, fournitures et denrées à emporter ou à consommer sur place ou de
+fournir le logement, ou 247 000 €, s'il s'agit d'autres entreprises. Ces
+limites s'apprécient en faisant abstraction de la taxe sur la valeur ajoutée
+et des taxes assimilées.
+
+II. - Le régime simplifié prévu au I demeure applicable pour l'établissement
+de l'imposition due au titre de la première année suivant celle au cours de
+laquelle les chiffres d'affaires limites prévus pour ce régime sont dépassés.
+Cette imposition est établie compte tenu de ces dépassements.
+
+Ces dispositions ne sont pas applicables si le chiffre d'affaires de l'année
+en cours excède 901 000 € s'il s'agit d'entreprises dont le commerce principal
+est de vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, et 279 000 € s'il s'agit
+d'autres entreprises.
+
+II bis. - Les seuils mentionnés aux I et II sont actualisés tous les trois ans
+dans la même proportion que l'évolution triennale de la limite supérieure de
+la première tranche du barème de l'impôt sur le revenu et arrondis au millier
+d'euros le plus proche.
+
+III. - La régularisation de la taxe sur la valeur ajoutée due au titre d'un
+exercice doit intervenir dans les trois mois qui suivent la clôture de cet
+exercice. Un décret en Conseil d'Etat fixe les modalités d'application
+pratique du présent paragraphe ; il procède aux adaptations nécessaires de la
+législation en vigueur, notamment pour les entreprises qui n'ont clôturé aucun
+exercice au cours d'une année civile.
+
+(Sans objet).
+
+```catala
+champ d'application Seuils:
+  exception
+  définition fixés sous condition texte sous forme Cgi302septiesa_2020_07_25
+  conséquence égal à vrai
+
+  # I.
+  exception
+  définition seuil sous condition texte sous forme Cgi302septiesa_2020_07_25
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 818 000 €
+    -- Autres: 247 000 €
+
+  # II, second alinéa.
+  exception
+  définition seuil_majoré sous condition texte sous forme Cgi302septiesa_2020_07_25
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 901 000 €
+    -- Autres: 279 000 €
+
+champ d'application RégimeSimplifié:
+  # I, rédactions de 2015, 2017 et 2020 : chiffre d'affaires de l'année
+  # civile précédente.
+  exception
+  définition de_plein_droit sous condition
+    texte sous forme Cgi302septiesa_2015_01_01
+    ou texte sous forme Cgi302septiesa_2017_05_05
+    ou texte sous forme Cgi302septiesa_2020_07_25
+  conséquence égal à chiffre_affaires_année_précédente <= seuil
+
+  # II, mêmes rédactions : première année suivant celle du dépassement, sauf
+  # si le chiffre d'affaires de l'année en cours excède le seuil majoré.
+  exception
+  définition maintien sous condition
+    texte sous forme Cgi302septiesa_2015_01_01
+    ou texte sous forme Cgi302septiesa_2017_05_05
+    ou texte sous forme Cgi302septiesa_2020_07_25
+  conséquence égal à
+    chiffre_affaires_année_précédente > seuil
+    et chiffre_affaires_avant_dernière_année <= seuil
+    et chiffre_affaires_année_en_cours <= seuil_majoré
+```
+
+### Version du 2022-01-01 au 2027-01-01 | LEGIARTI000044873380
+
+Le régime simplifié de déclaration des taxes sur le chiffre d'affaires est le
+régime simplifié de déclaration prévu à l'article L. 162-1 du code des
+impositions sur les biens et services.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-06-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAprès:
+  résultat texte contenu Texte
+
+champ d'application TestAprès:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSeuilsParVersion:
+  résultat v2011 contenu Seuils
+  résultat v2014 contenu Seuils
+  résultat v2015 contenu Seuils
+  résultat v2017 contenu Seuils
+  résultat v2020 contenu Seuils
+  résultat v2022 contenu Seuils
+
+champ d'application TestSeuilsParVersion:
+  définition v2011 égal à résultat de Seuils avec
+    { -- date_appréciation: |2014-05-29| -- activité: VenteOuLogement }
+  définition v2014 égal à résultat de Seuils avec
+    { -- date_appréciation: |2014-05-30| -- activité: Autres }
+  définition v2015 égal à résultat de Seuils avec
+    { -- date_appréciation: |2017-05-04| -- activité: VenteOuLogement }
+  définition v2017 égal à résultat de Seuils avec
+    { -- date_appréciation: |2017-05-05| -- activité: Autres }
+  définition v2020 égal à résultat de Seuils avec
+    { -- date_appréciation: |2021-12-31| -- activité: VenteOuLogement }
+  définition v2022 égal à résultat de Seuils avec
+    { -- date_appréciation: |2022-01-01| -- activité: VenteOuLogement }
+  assertion v2011.seuil = 777 000 € et v2011.seuil_majoré = 856 000 €
+  assertion v2014.seuil = 236 000 € et v2014.seuil_majoré = 267 000 €
+  assertion v2015.seuil = 783 000 € et v2015.seuil_majoré = 863 000 €
+  assertion v2017.seuil = 238 000 € et v2017.seuil_majoré = 269 000 €
+  assertion v2020.seuil = 818 000 € et v2020.seuil_majoré = 901 000 €
+  assertion v2020.fixés et non v2022.fixés
+  assertion v2022.seuil = 0 €
+
+#[test]
+déclaration champ d'application TestSeuilsAutres:
+  résultat v2011 contenu Seuils
+  résultat v2014 contenu Seuils
+  résultat v2017 contenu Seuils
+  résultat v2020 contenu Seuils
+
+champ d'application TestSeuilsAutres:
+  définition v2011 égal à résultat de Seuils avec
+    { -- date_appréciation: |2014-01-01| -- activité: Autres }
+  définition v2014 égal à résultat de Seuils avec
+    { -- date_appréciation: |2014-12-31| -- activité: VenteOuLogement }
+  définition v2017 égal à résultat de Seuils avec
+    { -- date_appréciation: |2020-07-24| -- activité: VenteOuLogement }
+  définition v2020 égal à résultat de Seuils avec
+    { -- date_appréciation: |2020-07-25| -- activité: Autres }
+  assertion v2011.seuil = 234 000 € et v2011.seuil_majoré = 265 000 €
+  assertion v2014.seuil = 783 000 € et v2014.seuil_majoré = 863 000 €
+  assertion v2017.seuil = 789 000 € et v2017.seuil_majoré = 869 000 €
+  assertion v2020.seuil = 247 000 € et v2020.seuil_majoré = 279 000 €
+
+#[test]
+déclaration champ d'application TestRégime2014:
+  résultat sous_le_seuil contenu RégimeSimplifié
+  résultat première_année contenu RégimeSimplifié
+  résultat deuxième_année contenu RégimeSimplifié
+  résultat au_delà contenu RégimeSimplifié
+
+champ d'application TestRégime2014:
+  # Rédaction du 30 mai 2014 : le I vise l'année civile en cours.
+  définition sous_le_seuil égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2014-12-31|
+    -- activité: Autres
+    -- chiffre_affaires_avant_dernière_année: 0 €
+    -- chiffre_affaires_année_précédente: 300 000 €
+    -- chiffre_affaires_année_en_cours: 236 000 €
+  }
+  définition première_année égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2014-12-31|
+    -- activité: Autres
+    -- chiffre_affaires_avant_dernière_année: 0 €
+    -- chiffre_affaires_année_précédente: 200 000 €
+    -- chiffre_affaires_année_en_cours: 267 000 €
+  }
+  définition deuxième_année égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2014-12-31|
+    -- activité: Autres
+    -- chiffre_affaires_avant_dernière_année: 0 €
+    -- chiffre_affaires_année_précédente: 250 000 €
+    -- chiffre_affaires_année_en_cours: 260 000 €
+  }
+  définition au_delà égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2014-12-31|
+    -- activité: Autres
+    -- chiffre_affaires_avant_dernière_année: 0 €
+    -- chiffre_affaires_année_précédente: 200 000 €
+    -- chiffre_affaires_année_en_cours: 267 000,01 €
+  }
+  assertion sous_le_seuil.de_plein_droit et sous_le_seuil.applicable
+  assertion non première_année.de_plein_droit et première_année.maintien
+  assertion première_année.applicable
+  assertion non deuxième_année.applicable
+  assertion non au_delà.applicable et au_delà.dépassement_seuil_majoré
+
+#[test]
+déclaration champ d'application TestRégime2021:
+  résultat sous_le_seuil contenu RégimeSimplifié
+  résultat première_année contenu RégimeSimplifié
+  résultat deuxième_année contenu RégimeSimplifié
+  résultat au_delà contenu RégimeSimplifié
+  résultat grand contenu RégimeSimplifié
+
+champ d'application TestRégime2021:
+  # Rédaction du 25 juillet 2020 : le I vise l'année civile précédente.
+  définition sous_le_seuil égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2021-06-30|
+    -- activité: VenteOuLogement
+    -- chiffre_affaires_avant_dernière_année: 900 000 €
+    -- chiffre_affaires_année_précédente: 818 000 €
+    -- chiffre_affaires_année_en_cours: 950 000 €
+  }
+  définition première_année égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2021-06-30|
+    -- activité: VenteOuLogement
+    -- chiffre_affaires_avant_dernière_année: 800 000 €
+    -- chiffre_affaires_année_précédente: 818 000,01 €
+    -- chiffre_affaires_année_en_cours: 901 000 €
+  }
+  définition deuxième_année égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2021-06-30|
+    -- activité: VenteOuLogement
+    -- chiffre_affaires_avant_dernière_année: 830 000 €
+    -- chiffre_affaires_année_précédente: 840 000 €
+    -- chiffre_affaires_année_en_cours: 850 000 €
+  }
+  définition au_delà égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2021-06-30|
+    -- activité: VenteOuLogement
+    -- chiffre_affaires_avant_dernière_année: 800 000 €
+    -- chiffre_affaires_année_précédente: 830 000 €
+    -- chiffre_affaires_année_en_cours: 901 000,01 €
+  }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2021-06-30|
+    -- activité: VenteOuLogement
+    -- chiffre_affaires_avant_dernière_année: 85 899 345,92 €
+    -- chiffre_affaires_année_précédente: 85 899 345,92 €
+    -- chiffre_affaires_année_en_cours: 85 899 345,92 €
+  }
+  assertion sous_le_seuil.de_plein_droit et sous_le_seuil.applicable
+  assertion sous_le_seuil.dépassement_seuil_majoré
+  assertion non première_année.de_plein_droit et première_année.maintien
+  assertion non deuxième_année.applicable
+  assertion non au_delà.applicable et au_delà.dépassement_seuil_majoré
+  assertion non grand.applicable et grand.dépassement_seuil_majoré
+
+#[test]
+déclaration champ d'application TestRégime2022:
+  résultat r contenu RégimeSimplifié
+
+champ d'application TestRégime2022:
+  # À compter de 2022 l'article renvoie au CIBS : rien n'est tranché ici.
+  définition r égal à résultat de RégimeSimplifié avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: Autres
+    -- chiffre_affaires_avant_dernière_année: 1 €
+    -- chiffre_affaires_année_précédente: 1 €
+    -- chiffre_affaires_année_en_cours: 1 €
+  }
+  assertion non r.applicable et non r.dépassement_seuil_majoré
+```

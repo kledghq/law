@@ -1,0 +1,902 @@
+> Module Securite_sociale_l136_8
+
+## Code de la sécurité sociale, article L136-8
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 5 : Dispositions communes_
+
+**What this article computes.** Le champ TauxContribution donne le taux de la
+CSG pour ce que Kledg calcule de la rémunération et des dividendes d'un
+dirigeant : 9,2 % sur les revenus d'activité (I, 1°), et sur les produits de
+placement de l'article L. 136-7, dont les dividendes, 9,2 % jusqu'en 2025 puis
+10,6 % (I, 2°, loi n° 2025-1403 du 30 décembre 2025, article 12), sauf les
+produits que le IV garde à 9,2 % (intérêts et primes d'épargne logement,
+produits d'assurance-vie, plus-values immobilières, notamment). L'article 12,
+II, 2° de la loi applique le taux de 10,6 % aux produits de placement à
+compter du 1er janvier 2026 : le 31 décembre 2025, premier jour de la
+rédaction, le taux reste 9,2 %.
+
+Hors du champ : les revenus de remplacement et leurs taux réduits (II à
+III ter), les revenus du patrimoine de l'article L. 136-6 (10,6 % dès
+l'imposition des revenus de 2025), les jeux (I, 3°), le taux de 25 % du IV bis
+et la répartition du produit (VI). La CRDS (0,5 %, ordonnance n° 96-50 du 24
+janvier 1996) et le prélèvement de solidarité (7,5 %, article 235 ter du code
+général des impôts) s'ajoutent et ne sont pas dans cet article.
+
+Lecture retenue : la date d'appréciation est le jour du fait générateur (le
+versement de la rémunération ou du dividende).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1368_2019_01_01
+  -- Securitesocialel1368_2019_12_28
+  -- Securitesocialel1368_2020_12_16
+  -- Securitesocialel1368_2025_07_01
+  -- Securitesocialel1368_2025_12_31
+  -- Securitesocialel1368_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureRevenu:
+  # Article L. 136-1 : revenus d'activité (I, 1°).
+  -- RevenuActivité
+  # Article L. 136-7 : produits de placement, dont les dividendes (I, 2°).
+  -- ProduitPlacement
+  # Produits de placement que le IV laisse à 9,2 % (2° à 5° du IV).
+  -- ProduitPlacementDuIV
+
+déclaration champ d'application TauxContribution:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureRevenu
+  interne texte contenu Texte
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel1368_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-12-28|
+  conséquence égal à Securitesocialel1368_2019_12_28
+
+  étiquette version_4
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-12-16|
+  conséquence égal à Securitesocialel1368_2020_12_16
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2025-07-01|
+  conséquence égal à Securitesocialel1368_2025_07_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Securitesocialel1368_2025_12_31
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Securitesocialel1368_2026_06_27
+
+  # La rédaction LEGIARTI000038589439 (du 2020-01-01 au 2019-12-28) n'a jamais été en vigueur :
+  # elle n'a pas d'étiquette.
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037947799
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 9,2 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 8,6 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujetties à la contribution au taux de 6,2 % les allocations de
+chômage ainsi que les indemnités journalières et allocations versées par les
+organismes de sécurité sociale ou, pour leur compte, par les employeurs, à
+l'occasion de la maladie, de la maternité ou de la paternité et de l'accueil
+de l'enfant, des accidents du travail et des maladies professionnelles ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés aux 1° et 4° du II de
+l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs à 14 548 € pour la première part de quotient familial, majorés de 3
+884 € pour chaque demi-part supplémentaire. Pour la Martinique, la Guadeloupe
+et La Réunion, les montants des revenus sont fixés à 15 915 € pour la première
+part, majorés de 4 271 € pour la première demi-part et 3 884 € pour chaque
+demi-part supplémentaire à compter de la deuxième. Pour la Guyane et Mayotte,
+ces montants sont fixés, respectivement, à 16 672 €, 4 467 € et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Abrogé
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version du 2019-12-28 au 2020-12-16 | LEGIARTI000041398360
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 9,2 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 6,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujetties à la contribution au taux de 6,2 % les allocations de
+chômage, les indemnités journalières et allocations versées par les organismes
+de sécurité sociale ou, pour leur compte, par les employeurs, à l'occasion de
+la maladie, de la maternité ou de la paternité et de l'accueil de l'enfant,
+des accidents du travail et des maladies professionnelles ainsi que les
+allocations mentionnées aux articles L. 168-1 et L. 168-8 ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés aux 1° et 4° du II de
+l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs à 14 548 € pour la première part de quotient familial, majorés de 3
+884 € pour chaque demi-part supplémentaire. Pour la Martinique, la Guadeloupe
+et La Réunion, les montants des revenus sont fixés à 15 915 € pour la première
+part, majorés de 4 271 € pour la première demi-part et 3 884 € pour chaque
+demi-part supplémentaire à compter de la deuxième. Pour la Guyane et Mayotte,
+ces montants sont fixés, respectivement, à 16 672 €, 4 467 € et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Abrogé
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version du 2020-01-01 au 2019-12-28 | LEGIARTI000038589439
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 9,2 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 6,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujetties à la contribution au taux de 6,2 % les allocations de
+chômage ainsi que les indemnités journalières et allocations versées par les
+organismes de sécurité sociale ou, pour leur compte, par les employeurs, à
+l'occasion de la maladie, de la maternité ou de la paternité et de l'accueil
+de l'enfant, des accidents du travail et des maladies professionnelles ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés aux 1° et 4° du II de
+l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs à 14 548 € pour la première part de quotient familial, majorés de 3
+884 € pour chaque demi-part supplémentaire. Pour la Martinique, la Guadeloupe
+et La Réunion, les montants des revenus sont fixés à 15 915 € pour la première
+part, majorés de 4 271 € pour la première demi-part et 3 884 € pour chaque
+demi-part supplémentaire à compter de la deuxième. Pour la Guyane et Mayotte,
+ces montants sont fixés, respectivement, à 16 672 €, 4 467 € et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Abrogé
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version du 2020-12-16 au 2025-07-01 | LEGIARTI000042683546
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 9,2 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 6,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujettis à la contribution au taux de 6,2 % :
+
+a) Les allocations de chômage et les avantages mentionnés au 2° de l'article
+L. 131-2 ;
+
+b) Les indemnités journalières et allocations versées par les organismes de
+sécurité sociale ou, pour leur compte, par les employeurs, à l'occasion de la
+maladie, de la maternité ou de la paternité et de l'accueil de l'enfant, des
+accidents du travail et des maladies professionnelles ;
+
+c) Les allocations mentionnées aux articles L. 168-1 et L. 168-8 ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés au 1° et au premier alinéa du
+4° du II de l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs ou égaux à 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Abrogé
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version du 2025-07-01 au 2025-12-31 | LEGIARTI000051287395
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 9,2 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 7,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujettis à la contribution au taux de 6,2 % :
+
+a) Les allocations de chômage et les avantages mentionnés au 2° de l'article
+L. 131-2 ;
+
+b) Les indemnités journalières et allocations versées par les organismes de
+sécurité sociale ou, pour leur compte, par les employeurs, à l'occasion de la
+maladie, de la maternité ou de la paternité et de l'accueil de l'enfant, des
+accidents du travail et des maladies professionnelles ;
+
+c) Les allocations mentionnées aux articles L. 168-1 et L. 168-8 ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés au 1° et au premier alinéa du
+4° du II de l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs ou égaux à 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Abrogé
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version du 2025-12-31 au 2026-06-27 | LEGIARTI000053278668
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 10,6 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 7,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujettis à la contribution au taux de 6,2 % :
+
+a) Les allocations de chômage et les avantages mentionnés au 2° de l'article
+L. 131-2 ;
+
+b) Les indemnités journalières et allocations versées par les organismes de
+sécurité sociale ou, pour leur compte, par les employeurs, à l'occasion de la
+maladie, de la maternité ou de la paternité et de l'accueil et de l'adoption
+de l'enfant et du congé supplémentaire de naissance, des accidents du travail
+et des maladies professionnelles ;
+
+c) Les allocations mentionnées aux articles L. 168-1 et L. 168-8 ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés au 1° et au premier alinéa du
+4° du II de l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs ou égaux à 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Par dérogation au I, sont assujettis à la contribution sociale au taux de
+9,2 % :
+
+1° Les revenus mentionnés au a du I de l'article L. 136-6 ;
+
+2° Les plus-values mentionnées au 2° du I de l'article L. 136-7 ;
+
+3° Les intérêts et primes mentionnés au 1° du II du même article L. 136-7, les
+intérêts mentionnés au 2° du même II et les primes mentionnées au 2° bis dudit
+II ;
+
+4° Les produits mentionnés au 3° du même II ;
+
+5° Les produits, rentes viagères et rentes d'épargne mentionnés au 4° du même
+II.
+
+IV bis.-Abrogé
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+### Version à compter du 2026-06-27 | LEGIARTI000054336623
+
+I.-Le taux des contributions sociales est fixé :
+
+1° A 9,2 % pour la contribution sociale mentionnée à l'article L. 136-1 ;
+
+2° A 10,6 % pour les contributions sociales mentionnées aux articles L. 136-6
+et L. 136-7 ;
+
+3° A 7,2 % pour la contribution sociale mentionnée au I de l'article L.
+136-7-1.
+
+II.-Par dérogation au I :
+
+1° Sont assujettis à la contribution au taux de 6,2 % :
+
+a) Les allocations de chômage et les avantages mentionnés au 2° de l'article
+L. 131-2 ;
+
+b) Les indemnités journalières et allocations versées par les organismes de
+sécurité sociale ou, pour leur compte, par les employeurs, à l'occasion de la
+maladie, de la maternité ou de la paternité et de l'accueil et de l'adoption
+de l'enfant et du congé supplémentaire de naissance, des accidents du travail
+et des maladies professionnelles ;
+
+c) Les allocations mentionnées aux articles L. 168-1 et L. 168-8 ;
+
+2° Sont assujetties à la contribution au taux de 8,3 % les pensions de
+retraite, et les pensions d'invalidité.
+
+III.-Par dérogation aux I, II et III bis, sont assujettis à la contribution
+sociale au taux de 3,8 % les revenus mentionnés au 1° et au premier alinéa du
+4° du II de l'article L. 136-1-2 des personnes :
+
+1° D'une part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière année excèdent 11 128 € pour la
+première part de quotient familial, majorés de 2 971 € pour chaque demi-part
+supplémentaire. Pour la Martinique, la Guadeloupe et La Réunion, les montants
+des revenus sont fixés à 13 167 € pour la première part, majorés de 3 268 €
+pour la première demi-part et 2 971 € pour chaque demi-part supplémentaire à
+compter de la deuxième. Pour la Guyane et Mayotte, ces montants sont fixés,
+respectivement, à 13 768 €, 3 417 € et 2 971 € ;
+
+2° D'autre part, dont les revenus définis au IV de l'article 1417 du code
+général des impôts perçus l'avant-dernière ou l'antépénultième année sont
+inférieurs ou égaux à 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 €.
+
+III bis.-Par dérogation aux I et II, sont assujettis à la contribution sociale
+au taux de 6,6 % les revenus mentionnés au 1° du II de l'article L. 136-1-2
+perçus par les personnes dont les revenus de l'avant-dernière année, définis
+au IV de l'article 1417 du code général des impôts :
+
+1° D'une part, excèdent 14 548 € pour la première part de quotient familial,
+majorés de 3 884 € pour chaque demi-part supplémentaire. Pour la Martinique,
+la Guadeloupe et La Réunion, les montants des revenus sont fixés à 15 915 €
+pour la première part, majorés de 4 271 € pour la première demi-part et 3 884
+€ pour chaque demi-part supplémentaire à compter de la deuxième. Pour la
+Guyane et Mayotte, ces montants sont fixés, respectivement, à 16 672 €, 4 467
+€ et 3 884 € ;
+
+2° D'autre part, sont inférieurs à 22 580 € pour la première part de quotient
+familial, majorés de 6 028 € pour chaque demi-part supplémentaire.
+
+III ter.-Les seuils mentionnés aux III et III bis sont revalorisés au 1er
+janvier de chaque année, conformément à l'évolution en moyenne annuelle des
+prix à la consommation, hors tabac, constatée pour l'avant-dernière année et
+arrondis à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1.
+
+IV.-Par dérogation au I, sont assujettis à la contribution sociale au taux de
+9,2 % :
+
+1° Les revenus mentionnés au a du I de l'article L. 136-6 ;
+
+2° Les plus-values mentionnées au 2° du I de l'article L. 136-7 ;
+
+3° Les intérêts et primes mentionnés au 1° du II du même article L. 136-7, les
+intérêts mentionnés au 2° du même II et les primes mentionnées au 2° bis dudit
+II ;
+
+4° Les produits mentionnés au 3° du même II ;
+
+5° Les produits, rentes viagères et rentes d'épargne mentionnés au 4° du même
+II.
+
+IV bis. - Par dérogation au I, sont assujetties à la contribution sociale au
+taux de 25 % les sommes mentionnées au a du II de l'article L. 136-6 qui sont
+soumises à l'impôt sur le revenu en application de l'article 1649 quater-0 B
+bis du code général des impôts.
+
+V.-Abrogé
+
+VI.-1. L'Agence centrale des organismes de sécurité sociale est chargée de
+centraliser et de répartir le produit de la contribution mentionnée au présent
+chapitre, dans les conditions prévues au présent article et à l'article L.
+131-8.
+
+2. Il en est de même pour les produits recouvrés simultanément aux
+contributions mentionnées aux articles L. 136-6 et L. 136-7 et pour les
+produits mentionnés aux I et III de l'article 18 de l'ordonnance n° 96-50 du
+24 janvier 1996 précitée.
+
+3. Pour l'application du présent VI, le montant global des contributions et
+prélèvements sociaux mentionnés à l'article L. 138-21 qui est reversé par
+l'Etat à l'agence est réparti entre les affectataires de ces contributions et
+prélèvements au prorata des taux des contributions et prélèvements qui leur
+sont affectés à la date de leur fait générateur.
+
+```catala
+champ d'application TauxContribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette aucun
+  définition taux égal à 0,0
+
+  # I, 1° et, jusqu'à la rédaction du 1er juillet 2025, I, 2° : 9,2 %. IV des
+  # rédactions de 2025 et 2026 : 9,2 % par dérogation.
+  étiquette taux_commun
+  exception aucun
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 0,092
+
+  # I, 2° des rédactions du 31 décembre 2025 et du 27 juin 2026 : 10,6 %, à
+  # compter du 1er janvier 2026 pour les produits de placement (loi
+  # n° 2025-1403, article 12, II, 2°).
+  exception taux_commun
+  définition taux sous condition
+    (texte sous forme Securitesocialel1368_2025_12_31
+     ou texte sous forme Securitesocialel1368_2026_06_27)
+    et nature sous forme ProduitPlacement
+    et date_appréciation >= |2026-01-01|
+  conséquence égal à 0,106
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestActivité2026:
+  résultat r contenu TauxContribution
+
+champ d'application TestActivité2026:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: RevenuActivité
+  }
+  assertion r.taux = 0,092
+
+#[test]
+déclaration champ d'application TestDividendes2025:
+  résultat r contenu TauxContribution
+
+champ d'application TestDividendes2025:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2025-12-30|
+    -- nature: ProduitPlacement
+  }
+  assertion r.taux = 0,092
+
+#[test]
+déclaration champ d'application TestDividendes31Décembre2025:
+  résultat r contenu TauxContribution
+
+champ d'application TestDividendes31Décembre2025:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2025-12-31|
+    -- nature: ProduitPlacement
+  }
+  assertion r.taux = 0,092
+
+#[test]
+déclaration champ d'application TestDividendes2026:
+  résultat r contenu TauxContribution
+
+champ d'application TestDividendes2026:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2026-01-01|
+    -- nature: ProduitPlacement
+  }
+  assertion r.taux = 0,106
+
+#[test]
+déclaration champ d'application TestDividendesDécembre2026:
+  résultat r contenu TauxContribution
+
+champ d'application TestDividendesDécembre2026:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2026-12-12|
+    -- nature: ProduitPlacement
+  }
+  assertion r.taux = 0,106
+
+#[test]
+déclaration champ d'application TestProduitDuIV:
+  résultat r contenu TauxContribution
+
+champ d'application TestProduitDuIV:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2026-06-30|
+    -- nature: ProduitPlacementDuIV
+  }
+  assertion r.taux = 0,092
+
+#[test]
+déclaration champ d'application Test2019:
+  résultat r contenu TauxContribution
+
+champ d'application Test2019:
+  définition r égal à résultat de TauxContribution avec {
+    -- date_appréciation: |2019-06-30|
+    -- nature: ProduitPlacement
+  }
+  assertion r.taux = 0,092
+```

@@ -1,0 +1,147 @@
+> Module Cibs_l232_18
+
+> Usage de Cibs_l232_16
+
+## Code des impositions sur les biens et services, article L232-18
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPÉEN OU INTERNATIONAL ; Section 3 : Petits vendeurs à distance ; Sous-section 2 : Taxation au lieu de départ_
+
+**What this article computes.** Le champ LieuOpération dit si une vente à distance
+intra-européenne de biens ou une prestation de services numériques à un
+particulier d'un autre État membre (article L232-15) est située dans l'État
+membre où le vendeur exerce son activité : c'est le cas lorsqu'il est un petit
+vendeur à distance (article L232-16, module Cibs_l232_16). Sinon l'opération
+est située au lieu de destination des biens (article L211-142) ou de résidence
+du particulier (article L211-146). Succède, à compter du 1er janvier 2027, au
+I de l'article 258 A et au 1 du II de l'article 259 D du code général des
+impôts.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23218_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LieuOpération:
+  entrée date_appréciation contenu date
+  # 1° : tous les lieux d'exercice des activités économiques (article
+  # L211-27) sont sur le territoire d'un seul État membre.
+  entrée établi_dans_un_seul_état_membre contenu booléen
+  # 2° : somme des contrevaleurs des opérations de l'article L232-15 (ventes
+  # à distance intra-européennes de biens et services numériques à des
+  # particuliers d'autres États membres).
+  entrée contrevaleurs_année_précédente contenu argent
+  entrée contrevaleurs_année_en_cours contenu argent
+  # 3° : renonciation (article L232-17).
+  entrée renonciation contenu booléen
+  interne texte contenu Texte
+  interne qualification contenu Cibs_l232_16.PetitVendeurÀDistance
+  résultat petit_vendeur contenu booléen
+  résultat située_dans_l_état_du_vendeur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23218_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524616
+
+Par dérogation aux articles L. 211-142 et L. 211-145, l'opération mentionnée à
+l'article L. 232-15 effectuée par un petit vendeur à distance est située sur
+le territoire de l'Etat membre de l'Union européenne où ce dernier exerce son
+activité.
+
+```catala
+champ d'application LieuOpération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition qualification égal à
+    résultat de Cibs_l232_16.PetitVendeurÀDistance avec {
+      -- date_appréciation: date_appréciation
+      -- établi_dans_un_seul_état_membre: établi_dans_un_seul_état_membre
+      -- contrevaleurs_année_précédente: contrevaleurs_année_précédente
+      -- contrevaleurs_année_en_cours: contrevaleurs_année_en_cours
+      -- renonciation: renonciation
+    }
+
+  définition petit_vendeur égal à qualification.petit_vendeur
+
+  # L'opération du petit vendeur à distance est située dans l'État membre où
+  # il exerce son activité.
+  définition située_dans_l_état_du_vendeur égal à
+    (texte sous forme Cibsl23218_2027_01_01) et petit_vendeur
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPetitVendeur:
+  résultat r contenu LieuOpération
+
+champ d'application TestPetitVendeur:
+  # Vendeur français sous le plafond : taxé en France.
+  définition r égal à résultat de LieuOpération avec {
+    -- date_appréciation: |2027-01-01|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 3 000 €
+    -- contrevaleurs_année_en_cours: 9 000 €
+    -- renonciation: faux
+  }
+  assertion r.petit_vendeur
+  assertion r.située_dans_l_état_du_vendeur
+
+#[test]
+déclaration champ d'application TestAuDessus:
+  résultat r contenu LieuOpération
+
+champ d'application TestAuDessus:
+  # Au-dessus du plafond : taxé dans l'État membre de destination.
+  définition r égal à résultat de LieuOpération avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 3 000 €
+    -- contrevaleurs_année_en_cours: 10 000,01 €
+    -- renonciation: faux
+  }
+  assertion non r.située_dans_l_état_du_vendeur
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu LieuOpération
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Contrevaleurs de 2^33 centimes.
+  définition r égal à résultat de LieuOpération avec {
+    -- date_appréciation: |2027-06-30|
+    -- établi_dans_un_seul_état_membre: vrai
+    -- contrevaleurs_année_précédente: 0 €
+    -- contrevaleurs_année_en_cours: 85 899 345,92 €
+    -- renonciation: faux
+  }
+  assertion non r.située_dans_l_état_du_vendeur
+```
