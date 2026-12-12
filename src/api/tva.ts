@@ -15,6 +15,8 @@ import * as Rate278 from '../generated/Cgi_278.js'
 import * as Rate279 from '../generated/Cgi_279.js'
 import * as Rate2780bis from '../generated/Cgi_278_0_bis.js'
 import * as RateDom from '../generated/Cgi_296.js'
+import * as FilingDay from '../generated/Cibs_a161_29.js'
+import * as FilingDayImport from '../generated/Cibs_a161_30.js'
 import * as RateCibs from '../generated/Cibs_l213_151.js'
 import * as PartDom from '../generated/Cgi_296_bis.js'
 import * as PartCorse from '../generated/Cgi_297.js'
@@ -406,4 +408,39 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
   }
   return { applicable: true, asOf: input.asOf, version: t278.tag, sources,
     normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(particularBp ? { particularBp } : {}) }
+}
+
+// Day of the monthly or quarterly return (CIBS art. A161-29 and A161-30)
+
+export type VatFilingPlace = 'paris_inner_ring' | 'other' | 'non_residents'
+export type VatFilingLegalForm = 'sole_trader' | 'company' | 'sa' | 'other'
+
+/** Paris, Hauts-de-Seine, Seine-Saint-Denis and Val-de-Marne. */
+export const vatFilingPlaceOfPostalCode = (postalCode: string): VatFilingPlace => (/^(75|92|93|94)\d{3}$/.test(postalCode.trim()) ? 'paris_inner_ring' : 'other')
+
+/**
+ * The day of the month following the period, from the 15th to the 24th, by
+ * which the CA3 is due: by place of filing, legal form, SIREN (companies) or
+ * first letter of the name (sole traders); the 24th when VAT became due on
+ * an import in the period (A161-30). Weekends and holidays are not applied.
+ */
+export function vatFilingDay(input: { asOf: string; place: VatFilingPlace; legalForm: VatFilingLegalForm; siren?: string; surname?: string; importVat?: boolean }): Dated<{ day: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = FilingDay.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const paris = input.place === 'paris_inner_ring'
+  const needsSiren = paris && (input.legalForm === 'company' || input.legalForm === 'sa')
+  if (needsSiren && !/^\d{9}$/.test(input.siren ?? '')) throw new TypeError('siren (9 digits) is required for a company filing in Paris, Hauts-de-Seine, Seine-Saint-Denis or Val-de-Marne')
+  const needsName = input.place !== 'non_residents' && input.legalForm === 'sole_trader'
+  const initial = (input.surname ?? '').trim().normalize('NFD').charAt(0).toUpperCase()
+  if (needsName && !/^[A-Z]$/.test(initial)) throw new TypeError('surname is required for a sole trader')
+  const L = FilingDay.LieuDepot
+  const F = FilingDay.FormeJuridique
+  const lieu = { paris_inner_ring: L.ParisPetiteCouronne, other: L.AutresDepartements, non_residents: L.NonResidents }[input.place]
+  const forme = { sole_trader: F.EntrepriseIndividuelle, company: F.SocieteAutreQueSA, sa: F.SocieteAnonyme, other: F.Autre }[input.legalForm]
+  const base = FilingDay.jourLimite({ dateAppreciationIn: asOf, lieuIn: lieu(null), formeIn: forme(null), nomDeAAHIn: needsName && initial <= 'H', sirenDeuxPremiersChiffresIn: BigInt(needsSiren ? Number(input.siren!.slice(0, 2)) : 0) })
+  const r = FilingDayImport.jour({ dateAppreciationIn: asOf, jourA161_29In: base.jourLimite, tvaImportationOuSortieDeSuspensionIn: input.importVat ?? false })
+  const sources = [art('CIBS, art. A161-29', texte.tag === 'Cibsa16129_2025_01_01' ? 'LEGIARTI000049803720' : 'LEGIARTI000051359495')]
+  if (input.importVat) sources.push(art('CIBS, art. A161-30', 'LEGIARTI000049803722'))
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources, day: Number(r.jourLimite) }
 }

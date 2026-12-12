@@ -1,0 +1,98 @@
+> Module Cibs_a161_30
+
+## Code des impositions sur les biens et services, article A161-30
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
+
+**What this article computes.** The 24th as the day of the échéance déclarative when, in the period, VAT became due on an import or on petroleum products leaving suspension (scope Jour). Versions held: one section per version
+below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsa16130_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Jour:
+  entrée date_appréciation contenu date
+  # Le jour donné par l'article A. 161-29.
+  entrée jour_a161_29 contenu entier
+  # TVA devenue exigible à l'importation (2°) ou, pour les produits
+  # pétroliers, à leur sortie de suspension ou leur importation (1°).
+  entrée tva_importation_ou_sortie_de_suspension contenu booléen
+  interne texte contenu Texte
+  résultat jour_limite contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsa16130_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803722
+
+Par dérogation à l'article A. 161-29, le jour compris entre le 15 et le 24 du
+mois mentionné à l'article A. 161-28 est le 24 lorsque, au cours de la période
+déclarative de la taxe sur la valeur ajoutée s'achevant concomitamment à celle
+de l'imposition, la taxe sur la valeur ajoutée est devenue exigible :
+
+1° Pour les produits pétroliers, lors de la sortie de suspension de ces
+produits mentionnée au 3° du 1 bis de l'article 298 du code général des impôts
+ou de leur importation ;
+
+2° Dans les autres cas, lors de l'importation.
+
+
+```catala
+champ d'application Jour:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition jour_limite égal à jour_a161_29
+  exception définition jour_limite sous condition
+    tva_importation_ou_sortie_de_suspension et
+    non (texte sous forme AucunTexte)
+  conséquence égal à 24
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestImportation:
+  résultat oui contenu Jour
+  résultat non_ contenu Jour
+
+champ d'application TestImportation:
+  définition oui égal à résultat de Jour avec {
+    -- date_appréciation: |2026-12-12| -- jour_a161_29: 19
+    -- tva_importation_ou_sortie_de_suspension: vrai }
+  définition non_ égal à résultat de Jour avec {
+    -- date_appréciation: |2026-12-12| -- jour_a161_29: 19
+    -- tva_importation_ou_sortie_de_suspension: faux }
+  assertion oui.jour_limite = 24
+  assertion non_.jour_limite = 19
+```

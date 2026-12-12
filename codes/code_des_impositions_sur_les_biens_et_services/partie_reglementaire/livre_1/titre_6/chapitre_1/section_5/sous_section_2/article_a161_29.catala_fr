@@ -1,0 +1,372 @@
+> Module Cibs_a161_29
+
+## Code des impositions sur les biens et services, article A161-29
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 2 : Echéances déclaratives_
+
+**What this article computes.** The day, from the 15th to the 24th, of the échéance déclarative of the monthly or quarterly regime (scope JourLimite), from the place of filing, the legal form and the SIREN or the name. Versions held: one section per version
+below. Before 2025-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsa16129_2025_01_01
+  -- Cibsa16129_2025_03_22
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération LieuDépôt:
+  # Départements de Paris, des Hauts-de-Seine, de la Seine-Saint-Denis et
+  # du Val-de-Marne.
+  -- ParisPetiteCouronne
+  -- AutresDépartements
+  # Direction des impôts des non-résidents (service des impôts des
+  # entreprises étrangères dans la version du 2025-01-01).
+  -- NonRésidents
+
+déclaration énumération FormeJuridique:
+  -- EntrepriseIndividuelle
+  -- SociétéAutreQueSA
+  -- SociétéAnonyme
+  -- Autre
+
+déclaration champ d'application JourLimite:
+  entrée date_appréciation contenu date
+  entrée lieu contenu LieuDépôt
+  entrée forme contenu FormeJuridique
+  # Entreprise individuelle : première lettre du nom patronymique de
+  # l'exploitant de A à H.
+  entrée nom_de_a_à_h contenu booléen
+  # Les deux premiers chiffres du numéro SIREN (00 à 99).
+  entrée siren_deux_premiers_chiffres contenu entier
+  interne texte contenu Texte
+  résultat jour_limite contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsa16129_2025_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-03-22|
+  conséquence égal à Cibsa16129_2025_03_22
+```
+
+### Version du 2025-01-01 au 2025-03-22 | LEGIARTI000049803720
+
+Le jour compris entre le 15 et le 24 du mois mentionné à l'article A. 161-28
+est déterminé en fonction du lieu du dépôt des déclarations du redevable, de
+sa forme juridique et, le cas échéant, d'autres éléments afférents à son
+identification dans les conditions suivantes :
+
+LIEU DE DÉPÔT
+
+DES DÉCLARATIONS
+
+FORME JURIDIQUE
+
+DU REDEVABLE
+
+ÉLÉMENTS D'IDENTIFICATION DU REDEVABLE
+
+JOUR LIMITE DE DÉCLARATION
+
+Départements de Paris, des Hauts-de-Seine, de la Seine-Saint-Denis et du
+Val-de-Marne
+
+Entreprise individuelle
+
+Première lettre du nom patronymique de l'exploitant de A à H
+
+15
+
+Première lettre du nom patronymique de l'exploitant de I à Z
+
+17
+
+Société autre qu'une société anonyme
+
+2 premiers chiffres du numéro SIREN de 00 à 68
+
+19
+
+2 premiers chiffres du numéro SIREN de 69 à 78
+
+20
+
+2 premiers chiffres du numéro SIREN de 79 à 99
+
+21
+
+Société anonyme
+
+2 premiers chiffres du numéro SIREN de 00 à 74
+
+23
+
+2 premiers chiffres du numéro SIREN de 75 à 99
+
+24
+
+Autre
+
+Aucun
+
+24
+
+Autres départements ou collectivités
+
+Entreprise individuelle
+
+Première lettre du nom patronymique de l'exploitant de A à H
+
+16
+
+Première lettre du nom patronymique de l'exploitant de I à Z
+
+19
+
+Société autre qu'une société anonyme
+
+Aucun
+
+21
+
+Société anonyme
+
+Aucun
+
+24
+
+Autre
+
+Aucun
+
+24
+
+Service des impôts des entreprises étrangères
+
+Toute
+
+Aucun
+
+19
+
+Le lieu du dépôt des déclarations s'entend du ressort du service de gestion
+dont relève le redevable. Pour le redevable relevant de la direction des
+grandes entreprises en application de l'article 344-0 A de l'annexe III au
+code général des impôts, le jour de l'échéance déclarative est celui qui
+serait déterminé en l'absence de cet article.
+
+Le numéro SIREN s'entend du numéro unique d'identification attribué en
+application du dernier alinéa de l'article R. 123-220 du code de commerce.
+
+### Version à compter du 2025-03-22 | LEGIARTI000051359495
+
+Le jour compris entre le 15 et le 24 du mois mentionné à l'article A. 161-28
+est déterminé en fonction du lieu du dépôt des déclarations du redevable, de
+sa forme juridique et, le cas échéant, d'autres éléments afférents à son
+identification dans les conditions suivantes :
+
+LIEU DE DÉPÔT
+
+DES DÉCLARATIONS
+
+FORME JURIDIQUE
+
+DU REDEVABLE
+
+ÉLÉMENTS D'IDENTIFICATION DU REDEVABLE
+
+JOUR LIMITE DE DÉCLARATION
+
+Départements de Paris, des Hauts-de-Seine, de la Seine-Saint-Denis et du
+Val-de-Marne
+
+Entreprise individuelle
+
+Première lettre du nom patronymique de l'exploitant de A à H
+
+15
+
+Première lettre du nom patronymique de l'exploitant de I à Z
+
+17
+
+Société autre qu'une société anonyme
+
+2 premiers chiffres du numéro SIREN de 00 à 68
+
+19
+
+2 premiers chiffres du numéro SIREN de 69 à 78
+
+20
+
+2 premiers chiffres du numéro SIREN de 79 à 99
+
+21
+
+Société anonyme
+
+2 premiers chiffres du numéro SIREN de 00 à 74
+
+23
+
+2 premiers chiffres du numéro SIREN de 75 à 99
+
+24
+
+Autre
+
+Aucun
+
+24
+
+Autres départements ou collectivités
+
+Entreprise individuelle
+
+Première lettre du nom patronymique de l'exploitant de A à H
+
+16
+
+Première lettre du nom patronymique de l'exploitant de I à Z
+
+19
+
+Société autre qu'une société anonyme
+
+Aucun
+
+21
+
+Société anonyme
+
+Aucun
+
+24
+
+Autre
+
+Aucun
+
+24
+
+Direction des impôts des non-résidents
+
+Toute
+
+Aucun
+
+19
+
+Le lieu du dépôt des déclarations s'entend du ressort du service de gestion
+dont relève le redevable. Pour le redevable relevant de la direction des
+grandes entreprises en application de l'article 344-0 A de l'annexe III au
+code général des impôts, le jour de l'échéance déclarative est celui qui
+serait déterminé en l'absence de cet article.
+
+Le numéro SIREN s'entend du numéro unique d'identification attribué en
+application du dernier alinéa de l'article R. 123-220 du code de commerce.
+
+
+```catala
+# Les deux versions donnent les mêmes jours ; seule change la désignation
+# du service des non-résidents.
+champ d'application JourLimite:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition jour_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon lieu sous forme
+    -- ParisPetiteCouronne:
+      (selon forme sous forme
+       -- EntrepriseIndividuelle: si nom_de_a_à_h alors 15 sinon 17
+       -- SociétéAutreQueSA:
+         si siren_deux_premiers_chiffres <= 68 alors 19
+         sinon (si siren_deux_premiers_chiffres <= 78 alors 20 sinon 21)
+       -- SociétéAnonyme: si siren_deux_premiers_chiffres <= 74 alors 23 sinon 24
+       -- Autre: 24)
+    -- AutresDépartements:
+      (selon forme sous forme
+       -- EntrepriseIndividuelle: si nom_de_a_à_h alors 16 sinon 19
+       -- SociétéAutreQueSA: 21
+       -- SociétéAnonyme: 24
+       -- Autre: 24)
+    -- NonRésidents: 19
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParisSociété:
+  résultat a contenu JourLimite
+  résultat b contenu JourLimite
+  résultat c contenu JourLimite
+
+champ d'application TestParisSociété:
+  définition a égal à résultat de JourLimite avec {
+    -- date_appréciation: |2026-12-12| -- lieu: ParisPetiteCouronne
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 68 }
+  définition b égal à résultat de JourLimite avec {
+    -- date_appréciation: |2026-12-12| -- lieu: ParisPetiteCouronne
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 69 }
+  définition c égal à résultat de JourLimite avec {
+    -- date_appréciation: |2026-12-12| -- lieu: ParisPetiteCouronne
+    -- forme: SociétéAutreQueSA -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 79 }
+  assertion a.jour_limite = 19
+  assertion b.jour_limite = 20
+  assertion c.jour_limite = 21
+
+#[test]
+déclaration champ d'application TestAutres:
+  résultat ei contenu JourLimite
+  résultat sa contenu JourLimite
+  résultat nr contenu JourLimite
+
+champ d'application TestAutres:
+  définition ei égal à résultat de JourLimite avec {
+    -- date_appréciation: |2025-01-01| -- lieu: AutresDépartements
+    -- forme: EntrepriseIndividuelle -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 0 }
+  définition sa égal à résultat de JourLimite avec {
+    -- date_appréciation: |2027-06-15| -- lieu: ParisPetiteCouronne
+    -- forme: SociétéAnonyme -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 75 }
+  définition nr égal à résultat de JourLimite avec {
+    -- date_appréciation: |2027-06-15| -- lieu: NonRésidents
+    -- forme: SociétéAnonyme -- nom_de_a_à_h: faux
+    -- siren_deux_premiers_chiffres: 0 }
+  assertion ei.jour_limite = 19
+  assertion sa.jour_limite = 24
+  assertion nr.jour_limite = 19
+```

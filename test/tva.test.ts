@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deductibleVat, deductionCoefficient, fuelVatDeduction, proratedFranchiseCeiling, vatRates, type Applicable, type Dated } from '../src/index.js'
+import { deductibleVat, deductionCoefficient, fuelVatDeduction, proratedFranchiseCeiling, vatRates, vatFilingDay, vatFilingPlaceOfPostalCode, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -95,5 +95,37 @@ describe('vatRates, taux particuliers', () => {
   it('gives those overseas, CGI 296 bis then CIBS', () => {
     expect(applied(vatRates({ asOf: '2026-12-31', territory: 'overseas' })).particularBp).toEqual([175, 105])
     expect(applied(vatRates({ asOf: '2027-01-01', territory: 'overseas' })).particularBp).toEqual([175, 105])
+  })
+})
+
+describe('vatFilingDay', () => {
+  const on = (i: Omit<Parameters<typeof vatFilingDay>[0], 'asOf'>) => applied(vatFilingDay({ asOf: '2026-12-12', ...i })).day
+  it('follows the SIREN of a company in Paris', () => {
+    expect(on({ place: 'paris_inner_ring', legalForm: 'company', siren: '681234567' })).toBe(19)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'company', siren: '001234567' })).toBe(19)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'company', siren: '781234567' })).toBe(20)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'company', siren: '901234567' })).toBe(21)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'sa', siren: '741234567' })).toBe(23)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'sa', siren: '751234567' })).toBe(24)
+  })
+  it('gives the 21st to a company elsewhere, the 24th to an SA', () => {
+    expect(on({ place: 'other', legalForm: 'company' })).toBe(21)
+    expect(on({ place: 'other', legalForm: 'sa' })).toBe(24)
+  })
+  it('follows the name of a sole trader', () => {
+    expect(on({ place: 'paris_inner_ring', legalForm: 'sole_trader', surname: 'Hébert' })).toBe(15)
+    expect(on({ place: 'paris_inner_ring', legalForm: 'sole_trader', surname: 'Imbert' })).toBe(17)
+    expect(on({ place: 'other', legalForm: 'sole_trader', surname: 'Élie' })).toBe(16)
+    expect(on({ place: 'other', legalForm: 'sole_trader', surname: 'Zola' })).toBe(19)
+  })
+  it('is the 24th with import VAT, the 19th for non-residents', () => {
+    expect(on({ place: 'other', legalForm: 'company', importVat: true })).toBe(24)
+    expect(on({ place: 'non_residents', legalForm: 'sa' })).toBe(19)
+  })
+  it('needs the SIREN in Paris and has no rule before 2025', () => {
+    expect(() => on({ place: 'paris_inner_ring', legalForm: 'company' })).toThrow(TypeError)
+    expect(vatFilingDay({ asOf: '2024-12-31', place: 'other', legalForm: 'company' }).applicable).toBe(false)
+    expect(vatFilingPlaceOfPostalCode('92100')).toBe('paris_inner_ring')
+    expect(vatFilingPlaceOfPostalCode('69001')).toBe('other')
   })
 })

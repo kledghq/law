@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 173028 | 34 | 0.02 % |
+| Codes | 173028 | 36 | 0.021 % |
 | ANC regulations | 3223 | 6 | 0.19 % |
-| **All** | **176251** | **40** | **0.023 %** |
+| **All** | **176251** | **42** | **0.024 %** |
 
 ## Codes
 
@@ -58,7 +58,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code des communes](codes/code_des_communes/README.md) | 178 | 0 | 0 % |
 | [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 | 0 % |
 | [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 | 0 % |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 10 | 0.35 % |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 12 | 0.42 % |
 | [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 | 0 % |
 | [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 | 0 % |
 | [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 | 0 % |
@@ -216,6 +216,8 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, annexe II, [article 205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.catala_fr): module Cgian2_205
 - Code général des impôts, annexe II, [article 206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr): module Cgian2_206
 - Code général des impôts, annexe III, [article 359](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_359.catala_fr): module Cgian3_359
+- Code des impositions sur les biens et services, [article A161-29](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_29.catala_fr): module Cibs_a161_29
+- Code des impositions sur les biens et services, [article A161-30](codes/code_des_impositions_sur_les_biens_et_services/partie_reglementaire/livre_1/titre_6/chapitre_1/section_5/sous_section_2/article_a161_30.catala_fr): module Cibs_a161_30
 - Code des impositions sur les biens et services, [article L213-151](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_1/article_l213_151.catala_fr): module Cibs_l213_151
 - Code des impositions sur les biens et services, [article L213-167](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_2/paragraphe_3/article_l213_167.catala_fr): module Cibs_l213_167
 - Code des impositions sur les biens et services, [article L213-190](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr): module Cibs_l213_190
