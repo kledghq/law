@@ -9,9 +9,11 @@ Catala modules in openfisca/, one module per OpenFisca folder.
                          LEGI (~/legal-data/legi/legi.sqlite or LEGI_DB), and
                          write openfisca/AUDIT.md
 
-The parameters come from a checkout of openfisca-france (OPENFISCA_DIR,
-default ~/legal-data/openfisca/repo; only openfisca_france/parameters is
-read), at the commit written in openfisca/README.md. Each parameter becomes a
+The parameters come from openfisca-france, the submodule
+vendor/openfisca-france (scripts/openfisca-checkout.sh checks out only
+openfisca_france/parameters, which is all this reads; OPENFISCA_DIR for
+another checkout), at the commit this repository pins, also written in
+openfisca/README.md. Each parameter becomes a
 scope named after it, with its values by date in a table and in Catala:
 
 - a value (a rate, an amount): scope with input date_appréciation and
@@ -44,7 +46,7 @@ from law import ascii_slug  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "openfisca")
-REPO = os.environ.get("OPENFISCA_DIR", os.path.expanduser("~/legal-data/openfisca/repo"))
+REPO = os.environ.get("OPENFISCA_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "openfisca-france"))
 PARAMS = os.path.join(REPO, "openfisca_france", "parameters")
 # OpenFisca changes amounts from francs to euros on 2002-03-31 (it cites
 # regulation (EC) 974/98, article 14): earlier amounts are in francs.
@@ -303,7 +305,7 @@ def module(name, title, folder, data_of, commit):
 def sources():
     """(folders [(folder, module, title)], {path: data}, commit)."""
     if not os.path.isdir(PARAMS):
-        sys.exit(f"{PARAMS} missing: a checkout of openfisca-france (OPENFISCA_DIR)")
+        sys.exit(f"{PARAMS} missing: run scripts/openfisca-checkout.sh (the openfisca-france submodule)")
     commit = subprocess.run(["git", "-C", REPO, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip() or "unknown"
     folders = []
     for pattern, mod, title in GROUPS:

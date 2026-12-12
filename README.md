@@ -78,9 +78,13 @@ is written there as a known difference with its source (OpenFisca still has
 7 630 000 € as the turnover ceiling of the reduced corporate tax rate, CGI
 219 says 10 million euros since 2023).
 
-`python3 -I scripts/openfisca.py sync` writes `openfisca/` from a checkout
-of openfisca-france (`OPENFISCA_DIR`, default
-`~/legal-data/openfisca/repo`); `openfisca.py check` fails when it differs.
+`python3 -I scripts/openfisca.py sync` writes `openfisca/` from
+openfisca-france, the git submodule `vendor/openfisca-france`, pinned to the
+commit the modules were written from; `openfisca.py check` fails when they
+differ. `scripts/openfisca-checkout.sh` checks it out with only
+`openfisca_france/parameters` (what the script reads) instead of the whole
+repository. To move to a newer OpenFisca: update the submodule, run `sync`,
+read the diff and `audit`.
 Values start on 2002-03-31: before that date OpenFisca keeps amounts in
 francs.
 
