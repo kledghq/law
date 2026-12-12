@@ -2,6 +2,8 @@
 
 Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
+- [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md): 0 article
+- [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
 - [Code civil](code_civil/README.md): 2900 articles
 - [Code de commerce](code_de_commerce/README.md): 7267 articles, 4 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
@@ -77,4 +79,18 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code pénitentiaire](code_penitentiaire/README.md): 1877 articles
 - [Code rural (ancien)](code_rural_ancien/README.md): 69 articles
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
+- [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
+- [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles
+- [Décret n° 2020-1545 du 9 décembre 2020 relatif à l'organisation et aux missions des directions régionales de l'économie, de l'emploi, du travail et des solidarités, des directions départementales de l'emploi, du travail et des solidarités et des directions départementales de l'emploi, du travail, des solidarités et de la protection des populations](textes_non_codifies/decrets/decret_2020_1545/README.md): 31 articles
+- [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/decrets/decret_2022_1299/README.md): 4 articles
+- [Décret n° 2024-152 du 28 février 2024 relatif à l'ajustement des critères de taille pour les sociétés et groupes de sociétés](textes_non_codifies/decrets/decret_2024_152/README.md): 5 articles
+- [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](textes_non_codifies/decrets/decret_2024_688/README.md): 7 articles
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles
+- [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
+- [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
+- [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles
+- [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](textes_non_codifies/lois/loi_2025_1403/README.md): 116 articles
+- [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles
+- [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
+- [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
+- [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles

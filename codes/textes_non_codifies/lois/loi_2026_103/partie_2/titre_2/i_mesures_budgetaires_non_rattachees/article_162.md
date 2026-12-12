@@ -1,0 +1,9 @@
+## LOI n° 2026-103 du 19 février 2026 de finances pour 2026, article 162
+
+_SECONDE PARTIE MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPÉCIALES ; Titre II : DISPOSITIONS PERMANENTES ; I. - MESURES BUDGÉTAIRES NON RATTACHÉES_
+
+### Version à compter du 2999-01-01 | LEGIARTI000053511242
+
+A modifié les dispositions suivantes :- Loi n°2005-1720 du 30 décembre 2005
+
+Art. 119

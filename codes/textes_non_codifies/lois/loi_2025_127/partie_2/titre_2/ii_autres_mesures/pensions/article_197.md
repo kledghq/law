@@ -1,0 +1,11 @@
+## LOI n° 2025-127 du 14 février 2025 de finances pour 2025, article 197
+
+_SECONDE PARTIE MOYENS DES POLITIQUES PUBLIQUES ET DISPOSITIONS SPÉCIALES ; Titre II : DISPOSITIONS PERMANENTES I. - MESURES BUDGÉTAIRES NON RATTACHÉES ; II. - AUTRES MESURES ; Pensions_
+
+### Version à compter du 2025-02-16 | LEGIARTI000051173289
+
+A modifié les dispositions suivantes :
+
+- Loi n°2002-1094 du 29 août 2002
+
+Art. 4

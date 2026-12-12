@@ -7,14 +7,16 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 171008 | 24 | 0.014 % |
+| Codes | 173018 | 24 | 0.014 % |
 | ANC regulations | 2313 | 6 | 0.26 % |
-| **All** | **173321** | **30** | **0.017 %** |
+| **All** | **175331** | **30** | **0.017 %** |
 
 ## Codes
 
 | Code | Articles | In Catala | Share |
 |---|---:|---:|---:|
+| [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](codes/textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md) | 0 | 0 | 0 % |
+| [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](codes/textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md) | 3 | 0 | 0 % |
 | [Code civil](codes/code_civil/README.md) | 2900 | 0 | 0 % |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 4 | 0.055 % |
 | [Code de déontologie des architectes](codes/code_de_deontologie_des_architectes/README.md) | 48 | 0 | 0 % |
@@ -90,7 +92,21 @@ comptables, its articles; then those written in Catala. Written by
 | [Code pénitentiaire](codes/code_penitentiaire/README.md) | 1877 | 0 | 0 % |
 | [Code rural (ancien)](codes/code_rural_ancien/README.md) | 69 | 0 | 0 % |
 | [Code rural et de la pêche maritime](codes/code_rural_et_de_la_peche_maritime/README.md) | 9862 | 0 | 0 % |
+| [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](codes/textes_non_codifies/decrets/decret_2007_566/README.md) | 4 | 0 | 0 % |
+| [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](codes/textes_non_codifies/decrets/decret_78_704/README.md) | 62 | 0 | 0 % |
+| [Décret n° 2020-1545 du 9 décembre 2020 relatif à l'organisation et aux missions des directions régionales de l'économie, de l'emploi, du travail et des solidarités, des directions départementales de l'emploi, du travail et des solidarités et des directions départementales de l'emploi, du travail, des solidarités et de la protection des populations](codes/textes_non_codifies/decrets/decret_2020_1545/README.md) | 31 | 0 | 0 % |
+| [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](codes/textes_non_codifies/decrets/decret_2022_1299/README.md) | 4 | 0 | 0 % |
+| [Décret n° 2024-152 du 28 février 2024 relatif à l'ajustement des critères de taille pour les sociétés et groupes de sociétés](codes/textes_non_codifies/decrets/decret_2024_152/README.md) | 5 | 0 | 0 % |
+| [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](codes/textes_non_codifies/decrets/decret_2024_688/README.md) | 7 | 0 | 0 % |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 0 | 0 % |
+| [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](codes/textes_non_codifies/lois/loi_90_1258/README.md) | 10 | 0 | 0 % |
+| [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](codes/textes_non_codifies/lois/loi_2005_882/README.md) | 100 | 0 | 0 % |
+| [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](codes/textes_non_codifies/lois/loi_2025_127/README.md) | 199 | 0 | 0 % |
+| [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](codes/textes_non_codifies/lois/loi_2025_1403/README.md) | 116 | 0 | 0 % |
+| [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](codes/textes_non_codifies/lois/loi_2026_103/README.md) | 209 | 0 | 0 % |
+| [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](codes/textes_non_codifies/lois/loi_2026_403/README.md) | 84 | 0 | 0 % |
+| [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](codes/textes_non_codifies/lois/loi_2026_534/README.md) | 115 | 0 | 0 % |
+| [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](codes/textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md) | 1061 | 0 | 0 % |
 
 ## ANC regulations
 

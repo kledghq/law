@@ -1,0 +1,11 @@
+# Sous-section 1 : Opérations et assujettis concernés
+
+[Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](../../../../../../README.md) › [Annexe](../../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../../README.md) › [Titre II : RÉGIMES PARTICULIERS TRANSVERSAUX](../../../README.md) › [Chapitre II : PETITS ACTEURS DU COMMERCE INTRA-EUROPEEN OU INTERNATIONAL](../../README.md) › [Section 3 : Petits vendeurs à distance](../README.md)
+
+3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L222-15](article_l222_15.md)
+- [Article L222-16](article_l222_16.md)
+- [Article L222-17](article_l222_17.md)

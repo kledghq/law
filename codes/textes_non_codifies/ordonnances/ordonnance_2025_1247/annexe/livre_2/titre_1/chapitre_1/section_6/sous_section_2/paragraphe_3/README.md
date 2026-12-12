@@ -1,0 +1,13 @@
+# Paragraphe 3 : Régime de stocks sous contrat de dépôt
+
+[Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](../../../../../../../README.md) › [Annexe](../../../../../../README.md) › [Livre II : TAXE SUR LA VALEUR AJOUTÉE](../../../../../README.md) › [Titre Ier : RÉGIME GÉNÉRAL](../../../../README.md) › [Chapitre Ier : CHAMP D'APPLICATION](../../../README.md) › [Section 6 : Dispositifs particuliers](../../README.md) › [Sous-section 2 : Simplifications de la taxation de certains échanges intra-européens](../README.md)
+
+5 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+
+## Articles
+
+- [Article L211-144](article_l211_144.md)
+- [Article L211-145](article_l211_145.md)
+- [Article L211-146](article_l211_146.md)
+- [Article L211-147](article_l211_147.md)
+- [Article L211-148](article_l211_148.md)
