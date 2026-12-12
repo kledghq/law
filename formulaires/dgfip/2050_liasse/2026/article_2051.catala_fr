@@ -1,0 +1,316 @@
+> Module F2050_2026_2051
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2051-SD : Bilan, passif avant répartition
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 2; 2032-not-sd_5323.pdf, pages 6 à 7._
+
+**Bilan, passif avant répartition, tableau n° 2051-SD (millésime 2026).**
+Le champ BilanPassif fait les totaux imprimés : « Total (I) » (DL, capitaux
+propres), « Total (II) » (DO, autres fonds propres), « Total (III) » (DR,
+provisions pour risques et charges), « Total (IV) » (EC, dettes) et « Total
+général (I à V) » (EE). `équilibré` dit si ce total général est égal au total
+général net de l'actif du tableau n° 2050-SD.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
+cases « dont » (EK, B1, EJ, EI) et les renvois (1B à 1E, EF, EG, EH) ne
+s'ajoutent à rien ; le classement d'un compte dans une rubrique est laissé au
+déclarant.
+
+```catala-metadata
+déclaration champ d'application BilanPassif:
+  # Cases DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ et DK.
+  entrée capitaux_propres contenu liste de argent
+  # Cases DM et DN.
+  entrée autres_fonds_propres contenu liste de argent
+  # Cases DP et DQ.
+  entrée provisions contenu liste de argent
+  # Cases DS, DT, DU, DV, D1, DW, DX, DY, DZ, EA et EB.
+  entrée dettes contenu liste de argent
+  # Case ED : écart de conversion passif et différences d'évaluation, total (V).
+  entrée ligne_ed contenu argent
+  # Total général net de l'actif (tableau n° 2050-SD, colonne 3).
+  entrée total_net_actif contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_dl contenu argent
+  résultat ligne_do contenu argent
+  résultat ligne_dr contenu argent
+  résultat ligne_ec contenu argent
+  résultat ligne_ee contenu argent
+  résultat équilibré contenu booléen
+```
+
+```catala
+champ d'application BilanPassif:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_dl égal à
+    combine tout x parmi capitaux_propres dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_do égal à
+    combine tout x parmi autres_fonds_propres dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_dr égal à
+    combine tout x parmi provisions dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_ec égal à
+    combine tout x parmi dettes dans total initialement 0 € avec total + arrondi_de de x
+
+  # « TOTAL GENERAL (I à V) | EE »
+  définition ligne_ee égal à
+    ligne_dl + ligne_do + ligne_dr + ligne_ec + arrondi_de de ligne_ed
+  définition équilibré égal à ligne_ee = arrondi_de de total_net_actif
+```
+
+### Formulaire
+
+ | BILAN – PASSIF avant répartition | DGFiP N° 2051-SD 2026
+
+Formulaire obligatoire (article 53 A du Code
+
+général des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+Exercice N
+
+Capital social ou individuel (1) * (Dont versé : …………………………………) | DA
+
+Primes d'émission, de fusion, d'apport… | DB
+
+Écarts de réévaluation (2) * | ( | dont écart d'équivalence | EK | ) | DC
+
+Réserve légale (3) | DD
+
+PROPRES | Réserves statutaires ou contractuelles | DE
+
+Réserves réglementées (3) * | ( dont réserve spéciale des provisions pour fluctuation des cours B1 | ) | DF
+
+CAPITAUX | Autres réserves | dont réserve relative à l'achat d'œuvres originales d'artistes vivants * | EJ | ) | DG
+
+Report à nouveau | DH
+
+RÉSULTAT DE L'EXERCICE (bénéfice ou perte) | DI
+
+Subventions d'investissement | DJ
+
+Provisions réglementées * | DK
+
+TOTAL (I) | DL
+
+propres | Produit des émissions de titres participatifs | DM
+
+Autres
+
+Avances conditionnées | DN
+
+fonds
+
+TOTAL (II) | DO
+
+risques | Provisions pour risques | DP
+
+Provisions | charges
+
+Provisions pour charges | DQ
+
+pour
+
+et | TOTAL (III) | DR
+
+Emprunts obligatoires convertibles | DS
+
+Autres emprunts obligatoires | DT
+
+Emprunts et dettes auprès des établissements de crédit (5) | DU
+
+Emprunts et dettes financières divers | ( | dont emprunts participatifs | EI | ) | DV
+
+(4)
+
+DETTES | Instruments financiers à terme | D1
+
+Avances et acomptes reçus sur commandes en cours | DW
+
+Dettes fournisseurs et comptes rattachés | DX
+
+Dettes fiscales et sociales | DY
+
+Dettes sur immobilisations et comptes rattachés | DZ
+
+Autres dettes | EA
+
+Compte
+
+de régul. | Produits constatés d'avance (4) | EB
+
+TOTAL (IV) | EC
+
+Écart de conversion passif * et différences d'évaluation | TOTAL (V) | ED
+
+TOTAL GENERAL (I à V) | EE
+
+(1) Écart de réévaluation incorporé au capital | 1B
+
+- Réserve spéciale de réévaluation (1959) | 1C
+
+(2) | dont | - Écart de réévaluation libre | 1D
+
+RENVOIS
+
+- Réserve de réévaluation (1976) | 1E
+
+(3) Dont réserve spéciale des plus-values à long terme * | EF
+
+(4) Dettes et produits constatés d'avance à moins d'un an | EG
+
+(5) Dont concours bancaires courants, et soldes créditeurs de banques et CCP | EH
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2032-NOT-SD
+
+### Notice
+
+**BILAN PASSIF AVANT RÉPARTITION**
+
+**N° 2051**
+
+**DA**
+
+**DC**
+
+**EK**
+
+**DF**
+
+**DK**
+
+**Capital social ou individuel**
+
+Dans les entreprises individuelles le "compte de l'exploitant" tient lieu de
+compte "capital".
+
+**Écarts de réévaluation**
+
+Cette rubrique inclut la réserve de réévaluation, dont le montant est indiqué
+ligne (1E) par les entreprises ayant procédé à la réévaluation de leurs
+immobilisations non amortissables en application de l'art. 238 bis I du CGI.
+Le détail du calcul de la réserve spéciale doit être joint en annexe sur
+papier libre.
+
+**Écart d'équivalence**
+
+Il s'agit de l'écart positif constaté du fait de l'évaluation de
+participations selon la méthode de la mise en équivalence (comptes
+consolidés), égal à la différence entre cette évaluation et le prix
+d'acquisition des titres.
+
+**Réserves réglementées**
+
+Cette rubrique inclut:
+
+| r | la réserve spéciale des profits de construction. Il y a lieu de joindre au tableau n° 2051-SD un état établi sur papier libre faisant ressortir le détail des |
+|---|---|
+|  | sommes figurant à cette réserve, individualisées chronologiquement en fonction de l'exercice de réalisation des profits correspondants; |
+| r | la réserve spéciale des provisions pour fluctuation des cours. Cette réserve comprend, sur option de l'entreprise, les provisions pour fluctuation des |
+
+cours dans la limite de 9 146 941 €. Cette réserve est par ailleurs à la
+rubrique B1.
+
+**Provisions réglementées**
+
+Notamment, les provisions pour hausse des prix, les provisions spéciales des
+entreprises de presse, les provisions pour investissement constituées en
+application de la réglementation concernant la participation des salariés aux
+résultats de l'entreprise.
+
+Relèvent également de cette rubrique:
+
+| r | la réserve spéciale constituée au titre de la déduction des dépenses d'acquisition d'œuvres originales d'artistes vivants (article 238 bis AB du CGI). |
+|---|---|
+|  | Cette réserve est par ailleurs individualisée à la rubrique EJ ; |
+|  | r la provision pour amortissement dérogatoire dont les mouvements sont analysés au cadre B du tableau n° 2055-SD ; |
+| r | la provision spéciale de réévaluation des immobilisations amortissables (art. 238 bis J du CGI) dont le montant total figure colonne 6 ligne 10 du |
+
+formulaire n° 2054 bis-SD ;
+
+**DETTES**
+
+**ED**
+
+**EF**
+
+**EJ**
+
+r la provision pour prêts d'installation consentis aux anciens salariés pour
+les prêts consentis avant le 1er janvier 2019 (art. 39 quinquies H du CGI).
+
+Les provisions réglementées doivent être ventilées sur le tableau n° 2056-SD.
+
+Rappel : les provisions pour risques afférents aux opérations de crédit à
+moyen et long terme calculées forfaitairement (article 39-1-5°, 15ème alinéa
+du CGI ) ne sont plus déductibles.
+
+Sont rattachées aux dettes, en fonction de leur nature, les effets à payer et
+les comptes de régularisation "factures non parvenues".
+
+**Écarts de conversion passif et différences d'évaluation**
+
+Les gains latents qui résultent des variations de valeur des créances et
+dettes libellées en monnaies étrangères sont portés sur cette ligne
+(contrepartie de l'augmentation de valeur des créances, ou de la diminution de
+valeur des dettes).
+
+**Réserve spéciale des plus-values à long terme**
+
+Cette rubrique concerne en principe exclusivement les entreprises dont le
+montant des sommes inscrites dans la réserve spéciale était supérieur à 200
+millions d'€ et qui n'ont pas opté pour le virement optionnel en réserve
+ordinaire avant le 31 décembre 2006.
+
+Le montant net des plus-values à long terme réalisées au cours de l'exercice
+ne doit pas figurer sous cette rubrique, mais dans le résultat comptable de
+l'exercice.
+
+Pour la détermination des mouvements affectant la réserve, voir le formulaire
+n° 2059-D-SD.
+
+Cette rubrique correspond exclusivement à la réserve spéciale constituée au
+titre de la déduction des dépenses d'acquisition d'œuvres originales
+d'artistes vivants (art. 238 bis AB du CGI).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPassif:
+  résultat r contenu BilanPassif
+
+champ d'application TestPassif:
+  définition r égal à résultat de BilanPassif avec {
+    -- capitaux_propres: [20 000 000 €; 0 €; 0 €; 2 000 000 €; 0 €; 0 €; 0 €; 0 €; 1 020 499 €]
+    -- autres_fonds_propres: []
+    -- provisions: [100 000 €; 0 €]
+    -- dettes: [0 €; 0 €; 1 500 000 €; 0 €; 0 €; 0 €; 300 000 €; 100 000 €]
+    -- ligne_ed: 0 €
+    -- total_net_actif: 25 020 499 €
+  }
+  assertion r.ligne_dl = 23 020 499 €
+  assertion r.ligne_dr = 100 000 €
+  assertion r.ligne_ec = 1 900 000 €
+  assertion r.ligne_ee = 25 020 499 €
+  assertion r.équilibré
+
+#[test]
+déclaration champ d'application TestPassifDéséquilibré:
+  résultat r contenu BilanPassif
+
+champ d'application TestPassifDéséquilibré:
+  définition r égal à résultat de BilanPassif avec {
+    -- capitaux_propres: [1 000 €]
+    -- autres_fonds_propres: []
+    -- provisions: []
+    -- dettes: []
+    -- ligne_ed: 0 €
+    -- total_net_actif: 1 001 €
+  }
+  assertion non r.équilibré
+```

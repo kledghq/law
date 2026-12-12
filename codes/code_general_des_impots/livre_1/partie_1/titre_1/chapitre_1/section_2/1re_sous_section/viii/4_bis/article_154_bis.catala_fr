@@ -1,0 +1,480 @@
+> Module Cgi_154_bis
+
+## Code général des impôts, article 154 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 bis : Déduction de certaines cotisations sociales_
+
+**What this article computes.** Les plafonds de déduction des cotisations facultatives des non-salariés (II),
+identiques dans les rédactions tenues. Le champ PlafondsCotisations donne,
+pour un bénéfice imposable et un plafond annuel de la sécurité sociale
+(article L. 241-3 du code de la sécurité sociale) :
+
+- pour l'assurance vieillesse (1°), le plus élevé de 10 % du bénéfice retenu
+  dans la limite de huit plafonds, augmenté de 15 % de la fraction du bénéfice
+  comprise entre une fois et huit fois le plafond, ou de 10 % du plafond ;
+  cette limite est réduite des sommes versées par l'entreprise aux plans
+  d'épargne retraite et exonérées (18° de l'article 81) ;
+- pour la prévoyance (2°), 7 % du plafond plus 3,75 % du bénéfice, sans
+  excéder 3 % de huit fois le plafond ;
+- pour la perte d'emploi subie (3°), le plus élevé de 1,875 % du bénéfice
+  retenu dans la limite de huit plafonds, ou de 2,5 % du plafond.
+
+DéductionCotisations applique un plafond à des cotisations versées.
+
+Lecture retenue : un bénéfice négatif compte pour zéro ; le texte ne dit pas
+comment arrondir, chaque produit est arrondi au centime ; la limite du 1°
+réduite ne descend pas sous zéro. Le plafond annuel de la sécurité sociale
+est une entrée (fixé chaque année par arrêté). Laissé à l'appréciation : le
+bénéfice à retenir (revenus exonérés ajoutés, plus-values à long terme
+écartées, dernier alinéa du II), la nature des contrats (I), la part des
+cotisations obligatoires de retraite complémentaire qui excède la cotisation
+minimale. Rédactions tenues depuis celle en vigueur le 1er janvier 2019.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi154bis_2018_12_31
+  -- Cgi154bis_2019_10_01
+  -- Cgi154bis_2023_03_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondsCotisations:
+  entrée date_appréciation contenu date
+  entrée bénéfice_imposable contenu argent
+  # Montant annuel du plafond de l'article L. 241-3 du code de la sécurité
+  # sociale.
+  entrée plafond_sécurité_sociale contenu argent
+  # Sommes versées par l'entreprise aux plans d'épargne retraite, exonérées
+  # en application du 18° de l'article 81.
+  entrée versements_entreprise_exonérés contenu argent
+  interne texte contenu Texte
+  interne bénéfice contenu argent
+  interne bénéfice_plafonné contenu argent
+  résultat plafond_retraite contenu argent
+  résultat plafond_prévoyance contenu argent
+  résultat plafond_perte_d_emploi contenu argent
+
+déclaration champ d'application DéductionCotisations:
+  entrée cotisations contenu argent
+  entrée plafond contenu argent
+  résultat déductible contenu argent
+  résultat non_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi154bis_2018_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Cgi154bis_2019_10_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-03-11|
+  conséquence égal à Cgi154bis_2023_03_11
+```
+
+### Version du 2018-12-31 au 2019-10-01 | LEGIARTI000037991259
+
+I. – Pour la détermination des bénéfices industriels et commerciaux et des
+bénéfices des professions non commerciales, sont admises en déduction du
+bénéfice imposable les cotisations à des régimes obligatoires, de base ou
+complémentaires, d'allocations familiales, d'assurance vieillesse, y compris
+les cotisations versées en exercice des facultés de rachat prévues aux
+articles L. 351-14-1, L. 643-2, L. 652-7 et L. 663-3 du code de la sécurité
+sociale, invalidité, décès, maladie et maternité.
+
+Il en est également de même des primes versées au titre des contrats
+d'assurance groupe, y compris ceux gérés par une institution mentionnée à
+l'article L. 370-1 du code des assurances pour les contrats mentionnés à
+l'article L. 143-1 dudit code, prévus à l'article L. 144-1 du code des
+assurances par les personnes mentionnées au 1° de ce même article et des
+cotisations aux régimes facultatifs mis en place dans les conditions fixées
+par les articles L. 644-1 et L. 654-1 du code de la sécurité sociale par les
+organismes visés aux articles L. 644-1 et L. 652-1 du code de la sécurité
+sociale pour les mêmes risques et gérés dans les mêmes conditions, dans une
+section spécifique au sein de l'organisme, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du même code.
+
+II. – Les cotisations versées aux régimes obligatoires complémentaires
+d'assurance vieillesse mentionnés au premier alinéa du I, pour la part de ces
+cotisations excédant la cotisation minimale obligatoire, et les cotisations ou
+primes mentionnées au deuxième alinéa du I sont déductibles :
+
+1° Pour l'assurance vieillesse, dans une limite égale au plus élevé des deux
+montants suivants :
+
+a) 10 % de la fraction du bénéfice imposable retenu dans la limite de huit
+fois le montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale, auxquels s'ajoutent 15 % supplémentaires sur la fraction de
+ce bénéfice comprise entre une fois et huit fois le montant annuel précité ;
+
+b) Ou 10 % du montant annuel du plafond mentionné à l'article L. 241-3 du code
+de la sécurité sociale.
+
+Cette limite est réduite, le cas échéant, des sommes versées par l'entreprise
+au plan d'épargne pour la retraite collectif défini aux articles L. 3334-1 à
+L. 3334-16 du code du travail et exonérées en application du a du 18° de
+l'article 81 ;
+
+2° Pour la prévoyance, dans la limite d'un montant égal à la somme de 7 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 3,75 % du bénéfice imposable, sans que le total ainsi
+obtenu puisse excéder 3 % de huit fois le montant annuel du plafond précité ;
+
+3° Pour la perte d'emploi subie, dans une limite égale au plus élevé des deux
+montants suivants :
+
+a) 1,875 % du bénéfice imposable retenu dans la limite de huit fois le montant
+annuel du plafond mentionné à l'article L. 241-3 du code de la sécurité
+sociale ;
+
+b) Ou 2,5 % du montant annuel du plafond mentionné à l'article L. 241-3 du
+code de la sécurité sociale.
+
+Les revenus exonérés en application des articles 44 sexies à 44 nonies, 44
+terdecies à 44 septdecies ou au 9 de l'article 93 sont retenus pour
+l'appréciation du montant du bénéfice imposable mentionné aux 1°, 2° et 3°. Il
+n'est pas tenu compte des plus-values et moins-values professionnelles à long
+terme.
+
+III. – (Périmé).
+
+### Version du 2019-10-01 au 2023-03-11 | LEGIARTI000038836681
+
+I. – Pour la détermination des bénéfices industriels et commerciaux et des
+bénéfices des professions non commerciales, sont admises en déduction du
+bénéfice imposable les cotisations à des régimes obligatoires, de base ou
+complémentaires, d'allocations familiales, d'assurance vieillesse, y compris
+les cotisations versées en exercice des facultés de rachat prévues aux
+articles L. 351-14-1, L. 643-2, L. 652-7 et L. 663-3 du code de la sécurité
+sociale, invalidité, décès, maladie et maternité.
+
+Il en est également de même des primes versées au titre des contrats
+d'assurance groupe, y compris ceux gérés par une institution mentionnée à
+l'article L. 370-1 du code des assurances pour les contrats mentionnés à
+l'article L. 143-1 dudit code, prévus à l'article L. 144-1 du code des
+assurances par les personnes mentionnées au 1° de ce même article et des
+cotisations aux régimes facultatifs mis en place dans les conditions fixées
+par les articles L. 644-1 et L. 654-1 du code de la sécurité sociale par les
+organismes visés aux articles L. 644-1 et L. 652-1 du code de la sécurité
+sociale pour les mêmes risques et gérés dans les mêmes conditions, dans une
+section spécifique au sein de l'organisme, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du même code.
+
+Sauf application de l'option prévue au deuxième alinéa de l'article L. 224-20
+du code monétaire et financier, il en est également de même des versements
+mentionnés au 1° de l'article L. 224-2 du même code effectués dans un plan
+d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du
+même code par les titulaires des bénéfices mentionnés au premier alinéa du I,
+à l'exception de la part de ces versements correspondant à la garantie
+complémentaire prévue au 6° de l'article L. 142-3 du code des assurances.
+
+II. – Les cotisations versées aux régimes obligatoires complémentaires
+d'assurance vieillesse mentionnés au premier alinéa du I, pour la part de ces
+cotisations excédant la cotisation minimale obligatoire, et les cotisations ou
+primes mentionnées aux deuxième et troisième alinéas du I sont déductibles :
+
+1° Pour l'assurance vieillesse et pour les garanties complémentaires prévues
+aux 1°, 2° et 3° de l'article L. 142-3 du code des assurances dans le cadre
+d'un plan d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L.
+224-28 du code monétaire et financier, dans une limite égale au plus élevé des
+deux montants suivants :
+
+a) 10 % de la fraction du bénéfice imposable retenu dans la limite de huit
+fois le montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale, auxquels s'ajoutent 15 % supplémentaires sur la fraction de
+ce bénéfice comprise entre une fois et huit fois le montant annuel précité ;
+
+b) Ou 10 % du montant annuel du plafond mentionné à l'article L. 241-3 du code
+de la sécurité sociale.
+
+Cette limite est réduite, le cas échéant, des sommes versées par l'entreprise
+aux plans d'épargne retraite qui sont exonérées en application des a et a bis
+du 18° de l'article 81 ;
+
+2° Pour la prévoyance et pour la garantie complémentaire prévue au 4° de
+l'article L. 142-3 du code des assurances dans le cadre d'un plan d'épargne
+retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du code
+monétaire et financier, dans la limite d'un montant égal à la somme de 7 % du
+montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale et de 3,75 % du bénéfice imposable, sans que le total ainsi
+obtenu puisse excéder 3 % de huit fois le montant annuel du plafond précité ;
+
+3° Pour la perte d'emploi subie et pour la garantie complémentaire prévue au
+5° de l'article L. 142-3 du code des assurances dans le cadre d'un plan
+d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du
+code monétaire et financier, dans une limite égale au plus élevé des deux
+montants suivants :
+
+a) 1,875 % du bénéfice imposable retenu dans la limite de huit fois le montant
+annuel du plafond mentionné à l'article L. 241-3 du code de la sécurité
+sociale ;
+
+b) Ou 2,5 % du montant annuel du plafond mentionné à l'article L. 241-3 du
+code de la sécurité sociale.
+
+Les revenus exonérés en application des articles 44 sexies à 44 nonies, 44
+terdecies à 44 septdecies ou au 9 de l'article 93 sont retenus pour
+l'appréciation du montant du bénéfice imposable mentionné aux 1°, 2° et 3°. Il
+n'est pas tenu compte des plus-values et moins-values professionnelles à long
+terme.
+
+III. – (Périmé).
+
+### Version à compter du 2023-03-11 | LEGIARTI000047288764
+
+I. – Pour la détermination des bénéfices industriels et commerciaux et des
+bénéfices des professions non commerciales, sont admises en déduction du
+bénéfice imposable les cotisations à des régimes obligatoires, de base ou
+complémentaires, d'allocations familiales, d'assurance vieillesse, y compris
+les cotisations versées en exercice des facultés de rachat prévues aux
+articles L. 351-14-1, L. 643-2, L. 652-7 et L. 663-3 du code de la sécurité
+sociale, invalidité, décès, maladie et maternité.
+
+Il en est également de même des primes versées au titre des contrats
+d'assurance groupe, y compris ceux gérés par une institution mentionnée à
+l'article L. 370-1 du code des assurances pour les contrats mentionnés à
+l'article L. 143-1 dudit code, prévus à l'article L. 144-1 du code des
+assurances par les personnes mentionnées au 1° de ce même article et des
+cotisations aux régimes facultatifs mis en place dans les conditions fixées
+par les articles L. 644-1 et L. 654-1 du code de la sécurité sociale par les
+organismes visés aux articles L. 644-1 et L. 652-1 du code de la sécurité
+sociale pour les mêmes risques et gérés dans les mêmes conditions, dans une
+section spécifique au sein de l'organisme, à condition, lorsque ces
+cotisations ou primes financent des garanties portant sur le remboursement ou
+l'indemnisation de frais occasionnés par une maladie, une maternité ou un
+accident, que ces garanties respectent les conditions mentionnées à l'article
+L. 871-1 du même code.
+
+Sauf application de l'option prévue au deuxième alinéa de l'article L. 224-20
+du code monétaire et financier, il en est également de même des versements
+mentionnés au 1° de l'article L. 224-2 du même code effectués dans un plan
+d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du
+même code ou dans un sous-compte français du produit paneuropéen
+d'épargne-retraite individuelle mentionné à l'article L. 225-1 dudit code par
+les titulaires des bénéfices mentionnés au premier alinéa du I, à l'exception
+de la part de ces versements correspondant à la garantie complémentaire prévue
+au 6° de l'article L. 142-3 du code des assurances.
+
+II. – Les cotisations versées aux régimes obligatoires complémentaires
+d'assurance vieillesse mentionnés au premier alinéa du I, pour la part de ces
+cotisations excédant la cotisation minimale obligatoire, et les cotisations ou
+primes mentionnées aux deuxième et troisième alinéas du I sont déductibles :
+
+1° Pour l'assurance vieillesse et pour les garanties complémentaires prévues
+aux 1°, 2° et 3° de l'article L. 142-3 du code des assurances dans le cadre
+d'un plan d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L.
+224-28 du code monétaire et financier ou d'un sous-compte français du produit
+paneuropéen d'épargne-retraite individuelle mentionné à l'article L. 225-1 du
+même code, dans une limite égale au plus élevé des deux montants suivants :
+
+a) 10 % de la fraction du bénéfice imposable retenu dans la limite de huit
+fois le montant annuel du plafond mentionné à l'article L. 241-3 du code de la
+sécurité sociale, auxquels s'ajoutent 15 % supplémentaires sur la fraction de
+ce bénéfice comprise entre une fois et huit fois le montant annuel précité ;
+
+b) Ou 10 % du montant annuel du plafond mentionné à l'article L. 241-3 du code
+de la sécurité sociale.
+
+Cette limite est réduite, le cas échéant, des sommes versées par l'entreprise
+aux plans d'épargne retraite qui sont exonérées en application des a et a bis
+du 18° de l'article 81 ;
+
+2° Pour la prévoyance et pour la garantie complémentaire prévue au 4° de
+l'article L. 142-3 du code des assurances dans le cadre d'un plan d'épargne
+retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du code
+monétaire et financier ou d'un sous-compte français du produit paneuropéen
+d'épargne-retraite individuelle mentionné à l'article L. 225-1 du même code,
+dans la limite d'un montant égal à la somme de 7 % du montant annuel du
+plafond mentionné à l'article L. 241-3 du code de la sécurité sociale et de
+3,75 % du bénéfice imposable, sans que le total ainsi obtenu puisse excéder 3
+% de huit fois le montant annuel du plafond précité ;
+
+3° Pour la perte d'emploi subie et pour la garantie complémentaire prévue au
+5° de l'article L. 142-3 du code des assurances dans le cadre d'un plan
+d'épargne retraite mentionné à l'article L. 224-13 ou à l'article L. 224-28 du
+code monétaire et financier ou d'un sous-compte français du produit
+paneuropéen d'épargne-retraite individuelle mentionné à l'article L. 225-1 du
+même code, dans une limite égale au plus élevé des deux montants suivants :
+
+a) 1,875 % du bénéfice imposable retenu dans la limite de huit fois le montant
+annuel du plafond mentionné à l'article L. 241-3 du code de la sécurité
+sociale ;
+
+b) Ou 2,5 % du montant annuel du plafond mentionné à l'article L. 241-3 du
+code de la sécurité sociale.
+
+Les revenus exonérés en application des articles 44 sexies à 44 nonies, 44
+terdecies à 44 septdecies ou au 9 de l'article 93 sont retenus pour
+l'appréciation du montant du bénéfice imposable mentionné aux 1°, 2° et 3°. Il
+n'est pas tenu compte des plus-values et moins-values professionnelles à long
+terme.
+
+III. – (Périmé).
+
+```catala
+champ d'application PlafondsCotisations:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition bénéfice égal à
+    si bénéfice_imposable > 0 € alors bénéfice_imposable sinon 0 €
+  définition bénéfice_plafonné égal à
+    si bénéfice < plafond_sécurité_sociale * 8,0 alors bénéfice
+    sinon plafond_sécurité_sociale * 8,0
+
+  # II, 1°, a et b, puis alinéa de réduction.
+  définition plafond_retraite égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon
+      (soit fraction_haute égal à
+         si bénéfice_plafonné > plafond_sécurité_sociale
+         alors bénéfice_plafonné - plafond_sécurité_sociale
+         sinon 0 €
+       dans
+       soit limite_a égal à bénéfice_plafonné * 10 % + fraction_haute * 15 % dans
+       soit limite_b égal à plafond_sécurité_sociale * 10 % dans
+       soit limite égal à si limite_a > limite_b alors limite_a sinon limite_b dans
+       si limite > versements_entreprise_exonérés
+       alors limite - versements_entreprise_exonérés
+       sinon 0 €)
+
+  # II, 2°.
+  définition plafond_prévoyance égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon
+      (soit limite égal à
+         plafond_sécurité_sociale * 7 % + bénéfice * 3,75 % dans
+       soit butoir égal à (plafond_sécurité_sociale * 8,0) * 3 % dans
+       si limite > butoir alors butoir sinon limite)
+
+  # II, 3°, a et b.
+  définition plafond_perte_d_emploi égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon
+      (soit limite_a égal à bénéfice_plafonné * 1,875 % dans
+       soit limite_b égal à plafond_sécurité_sociale * 2,5 % dans
+       si limite_a > limite_b alors limite_a sinon limite_b)
+
+champ d'application DéductionCotisations:
+  définition déductible égal à
+    si cotisations <= 0 € alors 0 €
+    sinon si cotisations > plafond alors plafond
+    sinon cotisations
+  définition non_déductible égal à
+    si cotisations > déductible alors cotisations - déductible sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafonds:
+  résultat courant contenu PlafondsCotisations
+  résultat petit_bénéfice contenu PlafondsCotisations
+  résultat déficit contenu PlafondsCotisations
+  résultat très_haut contenu PlafondsCotisations
+  résultat avec_versements contenu PlafondsCotisations
+
+champ d'application TestPlafonds:
+  # Plafond annuel de 48 060 €, bénéfice de 100 000 € :
+  # 1° 10 000 + 15 % de 51 940 = 17 791 € ; 2° 3 364,20 + 3 750 = 7 114,20 € ;
+  # 3° le plus élevé de 1 875 € et 1 201,50 €.
+  définition courant égal à résultat de PlafondsCotisations avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 100 000 €
+    -- plafond_sécurité_sociale: 48 060 €
+    -- versements_entreprise_exonérés: 0 €
+  }
+  # Bénéfice de 20 000 € : les planchers de 10 % et 2,5 % du plafond jouent.
+  définition petit_bénéfice égal à résultat de PlafondsCotisations avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 20 000 €
+    -- plafond_sécurité_sociale: 48 060 €
+    -- versements_entreprise_exonérés: 0 €
+  }
+  définition déficit égal à résultat de PlafondsCotisations avec {
+    -- date_appréciation: |2019-01-01|
+    -- bénéfice_imposable: 0 € - 15 000 €
+    -- plafond_sécurité_sociale: 40 524 €
+    -- versements_entreprise_exonérés: 0 €
+  }
+  # Bénéfice au-delà de 2^31 centimes : tout est borné par huit plafonds
+  # (384 480 €).
+  définition très_haut égal à résultat de PlafondsCotisations avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 25 000 000 €
+    -- plafond_sécurité_sociale: 48 060 €
+    -- versements_entreprise_exonérés: 0 €
+  }
+  définition avec_versements égal à résultat de PlafondsCotisations avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéfice_imposable: 100 000 €
+    -- plafond_sécurité_sociale: 48 060 €
+    -- versements_entreprise_exonérés: 20 000 €
+  }
+  assertion courant.plafond_retraite = 17 791 €
+  assertion courant.plafond_prévoyance = 7 114,20 €
+  assertion courant.plafond_perte_d_emploi = 1 875 €
+  assertion petit_bénéfice.plafond_retraite = 4 806 €
+  assertion petit_bénéfice.plafond_prévoyance = 4 114,20 €
+  assertion petit_bénéfice.plafond_perte_d_emploi = 1 201,50 €
+  assertion déficit.plafond_retraite = 4 052,40 €
+  assertion déficit.plafond_prévoyance = 2 836,68 €
+  assertion déficit.plafond_perte_d_emploi = 1 013,10 €
+  assertion très_haut.plafond_retraite = 88 911 €
+  assertion très_haut.plafond_prévoyance = 11 534,40 €
+  assertion très_haut.plafond_perte_d_emploi = 7 209 €
+  assertion avec_versements.plafond_retraite = 0 €
+
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat sous_le_plafond contenu DéductionCotisations
+  résultat au_dessus contenu DéductionCotisations
+
+champ d'application TestDéduction:
+  définition sous_le_plafond égal à résultat de DéductionCotisations avec {
+    -- cotisations: 5 000 €
+    -- plafond: 17 791 €
+  }
+  définition au_dessus égal à résultat de DéductionCotisations avec {
+    -- cotisations: 20 000 €
+    -- plafond: 17 791 €
+  }
+  assertion sous_le_plafond.déductible = 5 000 €
+  assertion sous_le_plafond.non_déductible = 0 €
+  assertion au_dessus.déductible = 17 791 €
+  assertion au_dessus.non_déductible = 2 209 €
+```

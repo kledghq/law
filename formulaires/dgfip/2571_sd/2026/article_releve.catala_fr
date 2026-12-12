@@ -1,0 +1,913 @@
+> Module Acompte2571_2026_releve
+
+## Formulaire n° 2571-SD 2026, relevé : Relevé d’acompte
+
+_Cerfa n° 12403*24, notice n° 51016#24, impots.gouv.fr, retrieved 2026-12-12: 2571-sd_5288.pdf, pages 1 à 2; 2571-sd_5289.pdf, pages 1 à 3._
+
+**Relevé d'acompte d'impôt sur les sociétés et de contributions assimilées, formulaire n° 2571-SD (millésime 2026).**
+Le champ RelevéDAcompte suit l'aide au calcul de la page 2 du relevé et les
+taux de sa notice, chaque base et chaque montant étant arrondi à l'euro le
+plus proche :
+
+- A01, acompte au taux normal : bénéfice × 6,25 % ; A02, au taux réduit :
+  bénéfice × 3,75 % ; A03, résultat net de concession de brevets × 2,5 % ;
+  A04 leur total ; A06 = A04 ± A05 (régularisation du premier acompte) ;
+- A17, total des imputations (lignes A07 à A16), reporté ligne 01 ; A18,
+  montant d'IS à payer (A06 − A17), reporté ligne 03 ;
+- B01, contribution sur les revenus locatifs : 2,5 % des recettes ; aucun
+  acompte quand ce montant n'excède pas 100 € (ligne 07) ;
+- B03, contribution sociale : 0,825 % de l'impôt de référence ; B05 = B03 ±
+  B04 (ligne 08) ;
+- B08 et B11, versements anticipés des contributions exceptionnelles : 98 %
+  du montant estimé (lignes 35 et 36), la contribution sur les entreprises
+  de transport maritime étant de 12 % de son assiette ;
+- C01, total d'IS et de contributions (ligne 10) ; C03 = C01 + C02 (ligne 12).
+
+Sont laissés au déclarant : les bénéfices de référence rapportés à douze
+mois, la dispense d'acompte (IS de référence n'excédant pas 3 000 €, société
+nouvelle : CGI, art. 1668), le plafonnement des acomptes à la cotisation
+estimée, le dernier acompte des grandes entreprises (95 % ou 98 % de l'impôt
+estimé), l'impôt de référence de la contribution sociale après abattement
+de 763 000 € et sa dispense (contribution n'excédant pas 3 000 €).
+
+```catala-metadata
+déclaration champ d'application RelevéDAcompte:
+  # Bénéfice de référence taxé au taux normal, au taux réduit, résultat net
+  # de concession de licences de brevets.
+  entrée bénéfice_taux_normal contenu argent
+  entrée bénéfice_taux_réduit contenu argent
+  entrée résultat_brevets contenu argent
+  # A05 : régularisation du premier acompte, en plus (positive) ou en moins.
+  entrée régularisation_premier_acompte contenu argent
+  # A07 à A16 : crédits à déduire et excédent du précédent exercice.
+  entrée imputations contenu liste de argent
+  # B01 : recettes soumises à la contribution sur les revenus locatifs.
+  entrée recettes_revenus_locatifs contenu argent
+  # B03 : impôt de référence de la contribution sociale, après abattement.
+  entrée impôt_de_référence_contribution_sociale contenu argent
+  # B04 : régularisation du premier acompte de contribution sociale.
+  entrée régularisation_contribution_sociale contenu argent
+  # B07 : contribution exceptionnelle sur les bénéfices estimée.
+  entrée contribution_exceptionnelle_estimée contenu argent
+  # B10 : assiette de la contribution sur les entreprises de transport maritime.
+  entrée assiette_transport_maritime contenu argent
+  # C02 : plus-value de l'article 208 C (SIIC).
+  entrée plus_value_siic contenu argent
+  interne positif contenu argent dépend de montant contenu argent
+  résultat a01 contenu argent
+  résultat a02 contenu argent
+  résultat a03 contenu argent
+  résultat a04 contenu argent
+  résultat a06 contenu argent
+  résultat a17 contenu argent
+  résultat a18 contenu argent
+  résultat b01 contenu argent
+  résultat b02 contenu argent
+  résultat b03 contenu argent
+  résultat b05 contenu argent
+  résultat b08 contenu argent
+  résultat b10 contenu argent
+  résultat b11 contenu argent
+  résultat c01 contenu argent
+  résultat c03 contenu argent
+```
+
+### Formulaire
+
+￼ | 2571-SD
+
+￼
+
+IMPOT SUR LES SOCIETES
+
+ET CONTRIBUTIONS ASSIMILEES | N° 12403*24
+
+Art. 358 Annexe III au CGI
+
+ACOMPTE | 2026
+
+DENOMINATION
+
+Adresse
+
+SIRET | Exercice social du | au :
+
+Versements d'IS et des contributions assimilées
+
+Minorations
+
+Imputations | Montants à payer | (Art. 1668 du
+
+CGI)
+
+Impôt sur les Sociétés…………………….. | 01 | 03 | 04
+
+Dont crédit d'impôt pour la compétitivité et l'emploi | 20
+
+Dont report en arrière de déficit | 21
+
+Dont crédit d'impôt pour investissement en Corse | 22
+
+Dont crédit d'impôt recherche | 23
+
+Dont réduction d'impôt mécénat | 24
+
+Dont réduction d'impôt collectivités outre-mer | 26
+
+et Nouvelle-Calédonie
+
+Dont crédit d'impôt recherche collaborative | 27
+
+Dont créance d'impôt logement locatif intermédiaire | 28
+
+Dont réduction d'impôt prêt à taux zéro mobilité | 29
+
+Dont excédent du précédent exercice | 25
+
+Contribution sur les Revenus Locatifs | 07
+
+Contribution Sociale | 08 | 09
+
+Contribution exceptionnelle sur les bénéfices des grandes entreprises | 35
+
+Contribution exceptionnelle sur les entreprises de transport maritime | 36
+
+Montant d'impôt sur les sociétés et contributions assimilées à payer : | 10
+
+Plus-value article 208C du CGI (SIIC) | 13
+
+Montant total à payer : | 12
+
+Paiement, date et signature du redevable
+
+Date : | Téléphone
+
+Le télépaiement est obligatoire quelque soit le chiffre d'affaires de votre
+
+Chèque | Télépaiement | entreprise. Une pénalité de 0,2% sera appliquée
+
+(article 1738 du CGI)
+
+Virement
+
+Paiement du relevé d'acompte par « Imputation | »
+
+Contribution visée | Date de l'échéance | Montant à Imputer
+
+Cadre reservé à l'administration
+
+Somme | Date | N° d'opération : | Date de réception :
+
+Les dispositions de l'article 39 et 40 de la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, modifiée par la loi n° 2004-801 du 6 août 2004, garantissant les droits des personnes physiques à l'égard des
+
+traitements des données à caractère personnel
+
+AIDE AU CALCUL D'ACOMPTE – IS ET CONTRIBUTIONS ASSIMILEES
+
+Cette page constitue une aide au calcul du paiement de l'IS et des contributions assimilées. Les montants inscrits dans les cases 01 à 27 sont à reporter au recto de l'imprimé à retourner au service.
+
+BASE | TAUX | MONTANT
+
+Détermination des acomptes bruts
+
+A01 Acompte d’impôt sur les sociétés (au taux normal à 25 %)
+
+A02 Acompte d’impôt sur les sociétés (au taux réduit à 15 %)
+
+A03 Acompte sur résultat net de concession des licences d’exploitation et inventions brevetables
+
+A04 Total (lignes A01 à A03)
+
+A05 Régularisation du 1er acompte
+
+A06 Montant d’acompte d’IS dû (ligne (A04 +/- A05)
+
+MONTANT
+
+A07 Crédit d’impôt pour la compétitivité et l'emploi | 20
+
+A08 Report en arrière de déficit | 21
+
+A09 Crédit d’impôt pour investissement en Corse | 22
+
+A10 Crédit d’impôt recherche | 23
+
+A11 Réduction d’impôt mécénat | 24
+
+A12 Réduction d’impôt collectivités outre-mer et Nouvelle Calédonie au titre des investissements productifs et dans le secteur du logement | 26
+
+A13 Crédit d’impôt recherche collaborative | 27
+
+A14 Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire | 28
+
+A15 Réduction d’impôt prêt à taux zéro mobilité | 29
+
+A16 Imputation de l’excédent du précédent exercice (ne concerne que le 1er acompte de l'exercice en cours) | 25
+
+A17 Total des imputations sur IS (Lignes A07 à A16) à reporter ligne 01 du 2571 | 01
+
+MONTANT
+
+A18 Montant d'IS à payer (Ligne A06 – ligne A17) éventuellement plafonné à reporter ligne 03 du 2571 | 03
+
+Si vous estimez que le montant des acomptes déjà versés (le présent acompte compris) est égal ou supérieur au montant de la cotisation totale dont vous serez redevable pour l’exercice concerné (article 1668 du CGI), La case « 04 » doit être cochée
+
+Calcul du montant d'acompte des contributions assimilées
+
+BASE | TAUX | MONTANT
+
+B01 Taxe brute
+
+B02 Montant de contribution sur les revenus locatifs à payer à reporter ligne 07 du 2571 | 07
+
+BASE | TAUX | MONTANT
+
+B03 Taxe brute
+
+B04 Régularisation du 1er acompte
+
+B05 Montant de Contribution sociale à payer (Ligne B03 +/- B4) éventuellement plafonnée à reporter ligne 08 du 2571 | 08
+
+Si vous estimez que le montant des acomptes déjà versés (le présent acompte compris) est égal ou supérieur au montant de la cotisation totale dont vous serez redevable pour l’exercice concerné (article 1668 du CGI), La case « 09 » doit être cochée
+
+BASE | TAUX | MONTANT
+
+B06 Chiffre d’affaires
+
+Montant de la contribution exceptionnelle sur les bénéfices des grandes entreprises estimé au titre de
+
+B07 l’exercice ou de la période d’imposition
+
+Montant du versement anticipé de la contribution exceptionnelle sur les bénéfices des grandes entreprises (Montant ligne B07 x 98 %) à reporter
+
+B08 | 35
+
+Ligne 35 du 2571
+
+BASE | TAUX | MONTANT
+
+B09 Chiffre d’affaires
+
+Montant de la contribution exceptionnelle sur les entreprises de transport maritime estimé au titre de
+
+B10 | 12,00 %
+
+l’exercice ou de la période d’imposition
+
+B11 Montant du versement anticipé de la contribution exceptionnelle sur les entreprises de transport maritime (Montant ligne B10 x 98 %) à reporter ligne | 36
+
+36 du 2571
+
+Calcul du montant total de versement
+
+MONTANT
+
+C01 Montant total d'IS et contributions assimilées à reporter sur la ligne 10 du 2571 | 10
+
+C02 Plus-value article 208C (SIIC) à reporter sur la ligne 13 du 2571 | 13
+
+C03 Montant total à payer (cases 10 + 13) à reporter sur la ligne 12 du 2571 | 12
+
+### Notice
+
+**2571-NOT-SD**
+
+**IMPOT SUR LES SOCIETES**
+
+ET CONTRIBUTIONS ASSIMILEES
+
+**NOTICE – RELEVE D'ACOMPTE**
+
+**IMPORTANT**
+
+I
+
+**MODALITE DE PAIEMENT**
+
+Dates de paiement des acomptes :
+
+Les paiements des acomptes s’effectuent au plus tard aux dates suivantes :
+
+**Date de clôture de l’exercice précédent**
+
+**2ème acompte**
+
+**3ème acompte**
+
+**4ème acompte**
+
+| Du 20 février au 19 mai N | 15 juin N-1 | 15 septembre N-1 | 15 décembre N-1 | 15 mars N |
+|---|---|---|---|---|
+| Du 20 mai au 19 août N | 15 septembre N-1 | 15 décembre N-1 | 15 mars N | 15 juin N |
+| Du 20 août au 19 novembre N | 15 décembre N-1 | 15 mars N | 15 juin N | 15 septembre N |
+| Du 20 novembre N au 19 février N + 1 | 15 mars N | 15 juin N | 15 septembre N | 15 décembre N |
+
+II
+
+**DÉTERMINATION DU MONTANT À PAYER**
+
+**Calcul du montant d'acompte d'Impôt sur les sociétés**
+
+**N° 51016 # 24**
+
+**2026**
+
+**Nouveautés législatives :**
+
+L’article 48 de la loi n° 2025-127 du 14 février de finances pour 2025 a
+instauré une contribution exceptionnelle sur le bénéfice des grandes
+entreprises.
+
+Cette contribution concerne les grandes entreprises réalisant en France un
+chiffre d’affaires égal ou supérieur à un milliard d’euros au titre de
+l’exercice au titre duquel la contribution est due ou au titre de l’exercice
+précédent. Un acompte de la contribution est à verser avec le dernier acompte
+de l’exercice. Cette contribution exceptionnelle temporaire n’est due qu’au
+titre du premier exercice clos à compter du 31 décembre 2025.
+
+Elle est assise sur la moyenne de l’impôt sur les sociétés dû au titre de
+l’exercice au cours duquel la contribution est due et au titre de l’exercice
+précédent calculé sur l’ensemble des résultats imposables aux taux prévus à
+l’article 219 du code général des impôts.
+
+L’article 50 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025 a
+instauré une contribution exceptionnelle sur le résultat d’exploitation des
+grandes entreprises de transport maritime.
+
+Cette taxe constitue un dispositif complémentaire à la contribution
+exceptionnelle sur les bénéfices des grandes entreprises. Elle concerne les
+entreprises qui déterminent leur résultat imposable à l’impôt sur les sociétés
+dans les conditions prévues à l’article 209-0 B du code général des impôts
+(régime de la taxation au tonnage) et dont le chiffre d’affaires est supérieur
+à 1 milliard d’euros. Elle s’applique au titre du premier exercice clos à
+compter du 31 décembre 2025.
+
+L’assiette de la contribution est égale à la moyenne du résultat
+d’exploitation réalisé au cours de l’exercice au titre duquel la contribution
+est due et de celui réalisé au cours de l’exercice précédent. Son taux est
+fixé à 12 %.
+
+Ces deux nouvelles contributions donnent lieu à un versement anticipé à la
+date prévue pour le paiement du dernier acompte de l’impôt sur les sociétés de
+l’exercice ou de la période d’imposition. Le montant du versement anticipé est
+fixé à 98 % du montant de la contribution exceptionnelle estimé au titre de
+l’exercice ou de la période d’imposition.
+
+Ce document vous apporte des indications sur la façon de servir l’imprimé et
+répond à vos questions sur la manière de payer vos acomptes d’impôt sur les
+sociétés et des contributions assimilées.
+
+Cette notice ne se substitue pas à la documentation officielle de
+l’Administration.
+
+Le relevé d’acompte 2571 doit être utilisé par les personnes morales de droit
+public et de droit privé redevables de l’IS et/ou des contributions assimilées
+à l’IS.
+
+Les filiales appartenant à un groupe intégré fiscalement qui ne paient pas
+l’impôt sur les sociétés à leur nom, doivent utiliser le relevé d’acompte 2571
+et remplir uniquement les rubriques concernant la contribution annuelle sur
+les revenus locatifs (CRL) dont elles restent personnellement redevables.
+
+Ne cumulez, en aucun cas, plusieurs acomptes correspondant à des échéances
+différentes sur un même imprimé.
+
+**Les arrondis fiscaux**
+
+La base imposable et le montant de l’impôt sont arrondis à l’euro le plus
+proche. Les bases et cotisations strictement inférieures à 0,50 euro sont
+négligées et celles supérieures ou égales à 0,50 euro sont comptées pour 1.
+
+**Les moyens de paiement**
+
+Vous devez obligatoirement télérégler l’impôt sur les sociétés et les
+contributions assimilées à l’impôt sur les sociétés, quel que soit votre
+chiffre d’affaire. Le non-respect de l’obligation de téléréglement est
+sanctionné par l’application d’une pénalité de 0,2 % (article 1738 du CGI).
+Pour vos démarches vous pouvez consulter le site www.impots.gouv.fr.
+
+Date limite de paiement
+
+Les acomptes doivent être payés au plus tard le 15 des mois de mars, juin,
+septembre et décembre.
+
+Les paiements tardifs seront sanctionnés dans les conditions prévues à
+l’article 1731 du CGI (majoration de 5 %) et de l'article 1727 du CGI
+(intérêts de retard de 0,2 % par mois) .
+
+**1er acompte**
+
+Base de calcul pour les exercices d’une durée inférieure ou supérieure à un an
+
+En cas d’exercice d’une durée inférieure ou supérieure à un an, les acomptes
+sont calculés sur la base des bénéfices rapportés à une période de douze mois.
+
+Précisions : le 1er acompte étant calculé sur la base des bénéfices de
+l’exercice N-2, il peut être nécessaire de procéder à sa régularisation sur
+les acomptes suivants.
+
+Les modalités de calcul du dernier acompte d’impôt sur les sociétés sont
+modifiées pour les entreprises ayant réalisé un chiffre d’affaires au moins
+égal à 250 millions d’euros au cours du dernier exercice clos.
+
+Le montant d’acompte d’IS dû est calculé à partir des résultats du dernier
+exercice clos (ou de l’avant dernier exercice dans le cas du calcul du premier
+acompte de l’exercice en cours).
+
+* Les sociétés pour lesquelles le montant d’IS n’excède pas 3 000 euros, sont
+dispensées du versement d’acomptes. * Les sociétés nouvelles : les sociétés
+nouvellement créées ou nouvellement soumises à l’impôt sur les sociétés sont
+dispensées de versement d’acomptes au cours de leur premier exercice
+d’activité ou de leur première période d’imposition.
+
+Le montant total des acomptes est égal à la somme des éléments suivants : ￼ ￼
+
+**Détermination des acomptes bruts**
+
+**Crédits à déduire**
+
+**Calcul du montant d'acompte des contributions assimilées**
+
+**Contribution sur les revenus locatifs**
+
+**Contribution sociale**
+
+Le montant d’acompte d’IS dû est calculé à partir des résultats du dernier
+exercice clos (ou de l’avant dernier exercice dans le cas du calcul du premier
+acompte de l’exercice en cours).
+
+* Les sociétés pour lesquelles le montant d’IS n’excède pas 3 000 euros, sont
+dispensées du versement d’acomptes. * Les sociétés nouvelles : les sociétés
+nouvellement créées ou nouvellement soumises à l’impôt sur les sociétés sont
+dispensées de versement d’acomptes au cours de leur premier exercice
+d’activité ou de leur première période d’imposition.
+
+Le montant total des acomptes est égal à la somme des éléments suivants :
+
+**LIGNE A01**
+
+Acompte d'IS au taux normal est égal à [ bénéfice taxé au taux normal (25 %)]
+x [taux de l’acompte (6,25 %) ] pour les redevables dont le chiffre d'affaires
+est supérieur à 10 millions d'euros et pour la tranche de bénéfice supérieure
+à 42 500 euros pour les redevables dont le chiffre d’affaires est inférieur ou
+égal à 10 millions d’euros.
+
+Toutefois, le montant du dernier acompte versé au titre d’un exercice ne peut
+être inférieur :
+
+a) pour les entreprises ayant réalisé un chiffre d’affaires compris entre 250
+millions d’euros et 1 milliard d’euros au cours du dernier exercice clos ou de
+la période d’imposition, ramené s’il y a lieu à douze mois, à la différence
+entre 95 % du montant de l’impôt sur les sociétés estimé au titre de cet
+exercice selon les mêmes modalités que celles définies au premier alinéa de
+l'article 1668 du code général des impôts et le montant des acomptes déjà
+versés au titre du même exercice
+
+b) pour les entreprises ayant réalisé un chiffre d’affaires supérieur à 1
+milliard d’euros au cours du dernier exercice clos ou de la période
+d’imposition, ramené s’il y a lieu à douze mois, à la différence entre 98 % du
+montant de l’impôt sur les sociétés estimé au titre de cet exercice selon les
+mêmes modalités que celles définies au premier alinéa de l'article 1668 du
+code général des impôts et le montant des acomptes déjà versés au titre du
+même exercice.
+
+**LIGNE A02**
+
+Acompte d'IS au taux réduit est égal à [ bénéfice imposé au taux réduit (15 %
+du résultat soumis à ce taux)] x [taux de l’acompte (3,75 %) ]. Pour les
+entreprises dont le chiffre d'affaires est inférieur ou égal à 10 millions
+d'euros ans la limite des premiers 42 500 euros de bénéfice.
+
+**LIGNE A03**
+
+[ résultat net de la concession de licences d’exploitation de brevets et
+inventions brevetables ] x [ taux de l’acompte ]. Le taux de l’acompte est de
+2,5 %.
+
+Il convient de calculer le dernier acompte correspondant au résultat net de la
+concession de licences de brevet selon les mêmes modalités que celles prévues
+pour le bénéfice taxé au taux normal s’agissant des grandes entreprises (CA au
+moins égal à 250 millions d’euros).
+
+**LIGNE A07**
+
+Le crédit d'impôt pour la compétitivité et l'emploi est imputable sur l’impôt
+des trois années suivant celle au titre de laquelle il est déterminé.
+
+**LIGNE A08**
+
+La créance née du report en arrière de déficit est déductible de l’impôt sur
+les sociétés dû au titre des exercices clos au cours des cinq années suivant
+celle de la clôture de l’exercice au titre duquel l’option a été exercée.
+
+**LIGNE A09**
+
+Le crédit d’impôt pour investissement en Corse est imputable sur l’impôt des
+neuf années suivant celle au titre de laquelle il est déterminé.
+
+**LIGNE A10**
+
+Le crédit d’impôt recherche est imputable sur l’impôt des trois années suivant
+celle au titre de laquelle il est déterminé.
+
+**LIGNE A11**
+
+Réduction d'impôt mécénat. Le solde non imputé de la réduction d'impôt mécénat
+peut être utilisé pour le paiement de l'impôt sur les sociétés dû au titre des
+cinq exercices suivant celui au titre duquel elle est constatée.
+
+**LIGNE A12**
+
+Réduction d’impôt collectivités outre-mer et Nouvelle-Calédonie au titre des
+investissements productifs et dans le secteur du logement. Le solde non imputé
+de la réduction d'impôt peut être utilisé pour le paiement de l'impôt sur les
+sociétés dû au titre des cinq exercices suivant celui au titre duquel elle est
+constatée.
+
+**LIGNE A13**
+
+Le crédit d’impôt en faveur de la recherche collaborative est imputable sur
+l’impôt des trois années suivant celle au titre de laquelle il est déterminé.
+
+**LIGNE A14**
+
+La créance d’impôt sur les sociétés en faveur du logement locatif
+intermédiaire est imputable sur l’impôt des trois années suivant celle au
+titre de laquelle elle est déterminée.
+
+**LIGNE A15**
+
+Réduction d’impôt prêt à taux zéro mobilité. Le solde non imputé de la
+réduction d’impôt peut être imputé sur l’impôt dû des quatre années suivantes.
+
+**LIGNE A16**
+
+Portez le montant de l’excédent du précédent exercice, imputé sur le 1er
+acompte de l’exercice en cours. Ce montant doit correspondre au montant porté
+à la ligne 13 du relevé de solde d’IS et de contributions assimilées du
+précédent exercice.
+
+**LIGNE B01**
+
+Le montant de la contribution est égal à 2,5 % des recettes imposées à la
+contribution perçue au cours de l’exercice précédent.
+
+Si le montant calculé à la ligne B01 n’excède pas 100 €, vous êtes dispensé du
+paiement de cet acompte. La contribution sur les revenus locatifs donne lieu
+au paiement d’un acompte unique avec le dernier acompte d’IS de l’exercice ou
+de la période d’imposition.
+
+Si vous estimez que le montant d’acompte brut calculé sera supérieur à la
+cotisation due pour l’exercice en cours, vous pouvez limiter le montant de cet
+acompte à la cotisation dont vous pensez être redevable pour l’exercice en
+cours (article 234 nonies du CGI).
+
+**LIGNE B03**
+
+L’acompte est égal à 0,825 % de l’impôt de référence (impôt sur les sociétés
+calculé sur les résultats de l’exercice ou de la période précédente, diminué
+d’un abattement annuel qui ne peut excéder 763 000 €).
+
+Si le montant de la contribution sociale n’excède pas 3 000 €, vous êtes
+dispensé du paiement de cet acompte.
+
+**LIGNE B04**
+
+Le montant du premier acompte est calculé en fonction des bénéfices de l’avant
+dernier exercice clos. Il est ensuite régularisé à l’échéance des acomptes
+suivants. Indiquez sur la ligne B04 le montant de cette régularisation selon
+que le montant provisoirement calculé du premier acompte est inférieur ou
+supérieur au montant définitif de l’acompte.
+
+**Contribution exceptionnelle sur les bénéfices des grandes entreprises**
+
+**Contribution exceptionnelle sur les entreprises de transport maritime**
+
+**Plus value article 208C réalisée par les sociétés d'investissements immobiliers cotées (SIIC)**
+
+**LIGNE B06**
+
+Indiquer le montant du chiffre d’affaires réalisé au cours de l’exercice ou de
+la période d’imposition, ramené le cas échéant à douze mois (ligne B07)
+
+Sont redevables de la contribution exceptionnelle les redevables de l’impôt
+sur les sociétés prévu à l’article 205 du code général des impôts qui
+réalisent un chiffre d’affaires supérieur ou égal à 1 milliard d’euros au
+titre de l’exercice au titre duquel la contribution est due ou au titre de
+l’exercice précédent.
+
+Seul le chiffre d’affaires réalisé en France par la personne morale est pris
+en compte pour la détermination du seuil la rendant redevable de la
+contribution exceptionnelle.
+
+Pour les entreprises membres d’un groupe au sens des articles 223 A ou 223 A
+bis du code général des impôts, la contribution exceptionnelle est due par la
+société mère et le chiffre d’affaires à retenir correspond à la somme des
+chiffres d’affaires de chacune des sociétés membres de ce groupe.
+
+Le chiffre d’affaires est celui retenu pour la détermination du taux
+d’imposition.
+
+**LIGNE B07**
+
+Base :
+
+Indiquer le montant de la base taxable estimé au titre de l’exercice ou de la
+période d’imposition.
+
+L’assiette de la contribution exceptionnelle est égale à la moyenne de l’impôt
+sur les sociétés dû au titre de l’exercice au cours duquel la contribution est
+due et au titre de l’exercice précédent, calculé sur l’ensemble des résultats
+imposables aux taux prévus à l’article 219 du code général des impôts,
+déterminé avant imputation des réductions et crédits d’impôt et des créances
+fiscales de toute nature.
+
+Pour les redevables placés sous le régime prévu aux articles 223 A ou 223 A
+bis du même code, la contribution exceptionnelle est assise sur la moyenne de
+l’impôt sur les sociétés dû au titre de l’exercice au cours duquel la
+contribution est due et au titre de l’exercice précédent afférent au résultat
+d’ensemble et à la plus value nette d’ensemble du groupe définis ‑ aux
+articles 223 B, 223 B bis et 223 D dudit code, déterminé avant imputation des
+réductions et crédits d’impôt et des créances fiscales de toute nature.
+
+Le montant de l’acompte de contribution exceptionnelle à porter en ligne 35
+est égal à 98 % du montant calculé en ligne B07.
+
+Taux :
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+inférieur à 3 milliards d’euros, le taux de la contribution exceptionnelle est
+fixé à 20,6 % (T1).
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+supérieur ou égal à 1 milliard d’euros et inférieur à 1,1 milliard d’euros, le
+taux de 20,6 % est multiplié par le rapport entre, au numérateur, la
+différence entre le plus élevé des deux chiffres d’affaires du redevable et 1
+milliard d’euros et, au dénominateur, 100 millions d’euros.
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due ou au titre de l’exercice précédent est
+supérieur ou égal à 3 milliards d’euros, le taux de la contribution
+exceptionnelle est fixé à 41,2 % (T2).
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+supérieur ou égal à 3 milliards d’euros et inférieur à 3,1 milliards d’euros,
+le taux applicable (T) est déterminé à partir du plus élevé des deux chiffres
+d’affaires exprimé en milliards d’euros (CA) et des taux (T1) et (T2), au
+moyen de la formule suivante :
+
+T = T1 + (T2 – T1) x (CA – 3 milliards d’euros) / 100 millions d’euros.
+
+Le taux est exprimé avec deux décimales après la virgule. Le deuxième chiffre
+après la virgule est augmenté d’une unité si le chiffre suivant est supérieur
+ou égal à 5.
+
+Montant :
+
+Indiquer le montant de la contribution exceptionnelle sur les bénéfices des
+grandes entreprises estimé au titre de l’exercice ou de la période
+d’imposition.
+
+Ce montant est égal au produit du taux déterminé en fonction du montant du
+chiffre d’affaires réalisé par l’entreprise par le montant de la base taxable
+estimé au titre de l’exercice ou de la période d’imposition.
+
+**LIGNE B08**
+
+Indiquer le montant du versement anticipé de la contribution exceptionnelle
+sur les bénéfices des grandes entreprises et le reporter en ligne 35.
+
+Ce montant est égal à 98 % du montant calculé en ligne B07 de la contribution
+exceptionnelle estimé au titre de l’exercice ou de la période d’imposition.
+
+La date limite de paiement du versement anticipé intervient à la date prévue
+pour le paiement du dernier acompte de l’impôt sur les sociétés de l’exercice
+ou de la période d’imposition.
+
+Dispositif s’appliquant aux entreprises ayant opté pour le régime de la
+taxation au tonnage prévu à l’article 209 0 B du code général des impôts et
+dont le chiffre d’affaires est ‑ supérieur à 1 milliard d’euros.
+
+**LIGNE B09**
+
+Indiquer le montant du chiffre d’affaires réalisé au cours de l’exercice ou de
+la période d’imposition, ramené le cas échéant à douze mois.
+
+Pour les entreprises membres d’un groupe au sens des articles 223 A ou 223 A
+bis du code général des impôts, la contribution exceptionnelle est due par
+chaque entreprise qui remplit individuellement la condition de chiffre
+d’affaires de 1 milliard d’euros.
+
+Pour l’appréciation de la condition de chiffre d’affaires, il n’est pas tenu
+compte des opérations de fusion, de scission ou d’apport partiel d’actif, ni
+des transferts d’actifs, à titre onéreux ou à titre gratuit, effectués par les
+redevables qui déterminent leur résultat imposable à l’impôt sur les sociétés
+dans les conditions prévues à l’article 209 0 B du code ‑ général des impôts,
+lorsque ces opérations ou transferts interviennent au cours du premier
+exercice clos à compter du 31 décembre 2025.
+
+**LIGNE B10**
+
+Base :
+
+Indiquer le montant de la base taxable estimé au titre de l’exercice ou de la
+période d’imposition.
+
+L’assiette de la contribution exceptionnelle est égale à la moyenne du
+résultat d’exploitation estimé au cours de l’exercice au titre duquel la
+contribution est due et de celui réalisé au cours de l’exercice précédent,
+retracé dans le compte de résultat mentionné au II de l’article 38 de l’annexe
+III au code général des impôts, pour la part correspondant aux opérations en
+raison desquelles l’option prévue à l’article 209-0 B du même code a été
+exercée.
+
+Pour la détermination de l’assiette de la contribution exceptionnelle, il
+n’est pas tenu compte des opérations de fusion, de scission ou d’apport
+partiel d’actif, ni des transferts d’actifs, à titre onéreux ou à titre
+gratuit, effectués par les redevables qui déterminent leur résultat imposable
+à l’impôt sur les sociétés dans les conditions prévues au même article 209 0 B
+du ‑ code général des impôts, lorsque ces opérations ou transferts
+interviennent au cours du premier exercice clos à compter du 31 décembre 2025.
+
+Taux :
+
+Le taux de la contribution exceptionnelle sur les entreprises de transport
+maritime est fixé à 12 %.
+
+Montant :
+
+Indiquer le montant de la contribution exceptionnelle sur les entreprises de
+transport maritime estimé au titre de l’exercice ou de la période
+d’imposition.
+
+Ce montant est égal au produit du taux de 12 % par le montant de la base
+taxable estimé au titre de l’exercice ou de la période d’imposition.
+
+**LIGNE B11**
+
+Indiquer le montant du versement anticipé de la contribution exceptionnelle
+sur les entreprises de transport maritime et le reporter en ligne 36.
+
+Ce montant est égal à 98 % du montant montant calculé en ligne B10 de la
+contribution exceptionnelle estimé au titre de l’exercice ou de la période
+d’imposition..
+
+La date limite de paiement du versement anticipé intervient à la date prévue
+pour le paiement du dernier acompte de l’impôt sur les sociétés de l’exercice
+ou de la période d’imposition.
+
+**LIGNE C02 :**
+
+L'IS dû au titre des plus-values (IV de l'article 219 du CGI) réalisées par
+les SIIC et taxables au taux de 19%, est versé à hauteur de 25 % le 15
+décembre de l'année d'option, le solde étant versé par fraction égale au plus
+tard le 15 décembre des trois années suivant le premier paiement.
+
+Les dispositions des articles 39 et 40 de la loi n° 78-17 du 6 janvier 1978
+relative à l’informatique, aux fichiers et aux libertés modifiée par la loi n°
+2004-801 du 6 août 2004 garantissent les droits des personnes physiques à
+l’égard des traitements des données à caractère personnel.
+
+```catala
+champ d'application RelevéDAcompte:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # Notice, ligne A01 : « [ bénéfice taxé au taux normal (25 %)] x [taux de
+  # l'acompte (6,25 %) ] » ; ligne A02 : « [taux de l'acompte (3,75 %) ] » ;
+  # ligne A03 : « Le taux de l'acompte est de 2,5 %. »
+  définition a01 égal à arrondi de ((arrondi de bénéfice_taux_normal) * 6,25 %)
+  définition a02 égal à arrondi de ((arrondi de bénéfice_taux_réduit) * 3,75 %)
+  définition a03 égal à arrondi de ((arrondi de résultat_brevets) * 2,5 %)
+  # « Total (lignes A01 à A03) »
+  définition a04 égal à a01 + a02 + a03
+  # « Montant d'acompte d'IS dû (ligne (A04 +/- A05) »
+  définition a06 égal à positif de (a04 + (arrondi de régularisation_premier_acompte))
+
+  # « Total des imputations sur IS (Lignes A07 à A16) à reporter ligne 01 du 2571 »
+  définition a17 égal à
+    combine tout x parmi imputations dans total initialement 0 €
+    avec total + (arrondi de x)
+  # « Montant d'IS à payer (Ligne A06 – ligne A17) éventuellement plafonné à
+  # reporter ligne 03 du 2571 »
+  définition a18 égal à positif de (a06 - a17)
+
+  # Notice, ligne B01 : « Le montant de la contribution est égal à 2,5 % des
+  # recettes [...]. Si le montant calculé à la ligne B01 n'excède pas 100 €,
+  # vous êtes dispensé du paiement de cet acompte. »
+  définition b01 égal à arrondi de ((arrondi de recettes_revenus_locatifs) * 2,5 %)
+  définition b02 égal à si b01 <= 100 € alors 0 € sinon b01
+
+  # Notice, ligne B03 : « L'acompte est égal à 0,825 % de l'impôt de référence »
+  définition b03 égal à
+    arrondi de ((arrondi de impôt_de_référence_contribution_sociale) * 0,825 %)
+  # « Montant de Contribution sociale à payer (Ligne B03 +/- B4) »
+  définition b05 égal à positif de (b03 + (arrondi de régularisation_contribution_sociale))
+
+  # « Montant du versement anticipé de la contribution exceptionnelle sur
+  # les bénéfices des grandes entreprises (Montant ligne B07 x 98 %) »
+  définition b08 égal à arrondi de ((arrondi de contribution_exceptionnelle_estimée) * 98 %)
+
+  # B10 : « 12,00 % » ; « Montant du versement anticipé de la contribution
+  # exceptionnelle sur les entreprises de transport maritime (Montant ligne
+  # B10 x 98 %) »
+  définition b10 égal à arrondi de ((arrondi de assiette_transport_maritime) * 12 %)
+  définition b11 égal à arrondi de (b10 * 98 %)
+
+  # « Montant total d'IS et contributions assimilées à reporter sur la ligne
+  # 10 du 2571 »
+  définition c01 égal à a18 + b02 + b05 + b08 + b11
+  # « Montant total à payer (cases 10 + 13) à reporter sur la ligne 12 du 2571 »
+  définition c03 égal à c01 + (arrondi de plus_value_siic)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptePme:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestAcomptePme:
+  # 42 500 € au taux réduit et 157 506 € au taux normal ; 500 € de mécénat.
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 157 506 €
+    -- bénéfice_taux_réduit: 42 500 €
+    -- résultat_brevets: 0 €
+    -- régularisation_premier_acompte: 0 €
+    -- imputations: [500 €]
+    -- recettes_revenus_locatifs: 4 000 €
+    -- impôt_de_référence_contribution_sociale: 0 €
+    -- régularisation_contribution_sociale: 0 €
+    -- contribution_exceptionnelle_estimée: 0 €
+    -- assiette_transport_maritime: 0 €
+    -- plus_value_siic: 0 €
+  }
+  # 157 506 € x 6,25 % = 9 844,125 € ; 42 500 € x 3,75 % = 1 593,75 €.
+  assertion r.a01 = 9 844 €
+  assertion r.a02 = 1 594 €
+  assertion r.a04 = 11 438 €
+  assertion r.a17 = 500 €
+  assertion r.a18 = 10 938 €
+  # 100 € de contribution sur les revenus locatifs : pas d'acompte.
+  assertion r.b01 = 100 €
+  assertion r.b02 = 0 €
+  assertion r.c03 = 10 938 €
+
+#[test]
+déclaration champ d'application TestRégularisationEtImputations:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestRégularisationEtImputations:
+  # Le premier acompte a trop payé de 3 000 € ; les imputations dépassent
+  # l'acompte : rien à payer au titre de l'IS.
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 100 000 €
+    -- bénéfice_taux_réduit: 0 €
+    -- résultat_brevets: 40 000 €
+    -- régularisation_premier_acompte: -3 000 €
+    -- imputations: [4 000 €; 1 000 €]
+    -- recettes_revenus_locatifs: 4 040 €
+    -- impôt_de_référence_contribution_sociale: 0 €
+    -- régularisation_contribution_sociale: 0 €
+    -- contribution_exceptionnelle_estimée: 0 €
+    -- assiette_transport_maritime: 0 €
+    -- plus_value_siic: 250,50 €
+  }
+  assertion r.a01 = 6 250 €
+  assertion r.a03 = 1 000 €
+  assertion r.a06 = 4 250 €
+  assertion r.a18 = 0 €
+  assertion r.b02 = 101 €
+  assertion r.c01 = 101 €
+  assertion r.c03 = 352 €
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestGrandeEntreprise:
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 400 000 000 €
+    -- bénéfice_taux_réduit: 0 €
+    -- résultat_brevets: 0 €
+    -- régularisation_premier_acompte: 0 €
+    -- imputations: []
+    -- recettes_revenus_locatifs: 0 €
+    -- impôt_de_référence_contribution_sociale: 99 237 000 €
+    -- régularisation_contribution_sociale: 100 €
+    -- contribution_exceptionnelle_estimée: 20 600 000 €
+    -- assiette_transport_maritime: 10 000 000 €
+    -- plus_value_siic: 0 €
+  }
+  assertion r.a01 = 25 000 000 €
+  # 99 237 000 € x 0,825 % = 818 705,25 €.
+  assertion r.b03 = 818 705 €
+  assertion r.b05 = 818 805 €
+  assertion r.b08 = 20 188 000 €
+  assertion r.b10 = 1 200 000 €
+  assertion r.b11 = 1 176 000 €
+  assertion r.c01 = 47 182 805 €
+```

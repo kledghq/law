@@ -1,0 +1,211 @@
+> Module Cgi_62
+
+## Code général des impôts, article 62
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; III : Rémunérations allouées aux gérants et associés de certaines sociétés_
+
+**What this article computes.** Les rémunérations de dirigeants imposées comme des salaires. Le champ
+RémunérationArticle62 dit si une rémunération relève de l'article : elle est
+admise en déduction des bénéfices soumis à l'impôt sur les sociétés (article
+211) et allouée à un gérant majoritaire de SARL n'ayant pas opté pour le
+régime des sociétés de personnes, à un gérant de société en commandite par
+actions, ou à un associé d'une société de personnes ayant opté pour l'impôt
+sur les sociétés. Il donne aussi le montant auquel s'appliquent les règles des
+traitements et salaires : la rémunération diminuée des cotisations et primes
+de l'article 154 bis (dernier alinéa).
+
+Laissé à l'appréciation : le caractère majoritaire de la gérance (parts du
+gérant, de son conjoint, de ses enfants mineurs et du collège de gérance,
+article 211), la déductibilité de la rémunération, la part déductible des
+cotisations (plafonds de l'article 154 bis) ; les règles des traitements et
+salaires elles-mêmes sont à l'article 83. Rédaction en vigueur depuis le 6
+août 2008.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi62_2008_08_06
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Bénéficiaire:
+  # Deuxième alinéa.
+  -- GérantMajoritaireSarl
+  # Troisième alinéa.
+  -- GérantCommanditeParActions
+  # Quatrième alinéa : associé en nom d'une société de personnes, membre d'une
+  # société en participation, associé des 4° et 5° de l'article 8.
+  -- AssociéSociétéDePersonnes
+  -- AutreBénéficiaire
+
+déclaration champ d'application RémunérationArticle62:
+  entrée date_appréciation contenu date
+  entrée bénéficiaire contenu Bénéficiaire
+  # SARL ayant opté pour le régime fiscal des sociétés de personnes (SARL de
+  # famille, articles 239 bis AA et 239 bis AB).
+  entrée sarl_au_régime_des_sociétés_de_personnes contenu booléen
+  # Société de personnes ou exploitation ayant opté pour le régime des
+  # sociétés de capitaux.
+  entrée société_de_personnes_à_l_impôt_sur_les_sociétés contenu booléen
+  # Rémunération admise en déduction des bénéfices soumis à l'impôt sur les
+  # sociétés (article 211).
+  entrée admise_en_déduction contenu booléen
+  entrée rémunération contenu argent
+  # Cotisations et primes déductibles de l'article 154 bis.
+  entrée cotisations_déductibles contenu argent
+  interne texte contenu Texte
+  résultat relève_de_l_article contenu booléen
+  résultat montant_avant_règles_des_salaires contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Cgi62_2008_08_06
+```
+
+### Version à compter du 2008-08-06 | LEGIARTI000019288260
+
+Les traitements, remboursements forfaitaires de frais et toutes autres
+rémunérations sont soumis à l'impôt sur le revenu au nom de leurs
+bénéficiaires s'ils sont admis en déduction des bénéfices soumis à l'impôt sur
+les sociétés par application de l'article 211, même si les résultats de
+l'exercice social sont déficitaires, lorsqu'ils sont alloués :
+
+Aux gérants majoritaires des sociétés à responsabilité limitée n'ayant pas
+opté pour le régime fiscal des sociétés de personnes dans les conditions
+prévues à l'article 3-IV du décret n° 55-594 du 20 mai 1955 modifié ou dans
+celles prévues à l'article 239 bis AA ou à l'article 239 bis AB ;
+
+Aux gérants des sociétés en commandite par actions ;
+
+Aux associés en nom des sociétés de personnes, aux membres des sociétés en
+participation et aux associés mentionnés aux 4° et 5° de l'article 8 lorsque
+ces sociétés ou exploitations ont opté pour le régime fiscal des sociétés de
+capitaux.
+
+Le montant imposable des rémunérations visées au premier alinéa est déterminé,
+après déduction des cotisations et primes mentionnées à l'article 154 bis,
+selon les règles prévues en matière de traitements et salaires.
+
+```catala
+champ d'application RémunérationArticle62:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier à quatrième alinéas.
+  définition relève_de_l_article égal à
+    non (texte sous forme AucunTexte)
+    et admise_en_déduction
+    et (selon bénéficiaire sous forme
+        -- GérantMajoritaireSarl: non sarl_au_régime_des_sociétés_de_personnes
+        -- GérantCommanditeParActions: vrai
+        -- AssociéSociétéDePersonnes:
+          société_de_personnes_à_l_impôt_sur_les_sociétés
+        -- AutreBénéficiaire: faux)
+
+  # Dernier alinéa : après déduction des cotisations et primes de l'article
+  # 154 bis.
+  définition montant_avant_règles_des_salaires égal à
+    si relève_de_l_article alors rémunération - cotisations_déductibles
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestGérants:
+  résultat majoritaire contenu RémunérationArticle62
+  résultat sarl_de_famille contenu RémunérationArticle62
+  résultat commandite contenu RémunérationArticle62
+  résultat associé_sans_option contenu RémunérationArticle62
+  résultat président_sas contenu RémunérationArticle62
+  résultat non_déductible contenu RémunérationArticle62
+
+champ d'application TestGérants:
+  définition majoritaire égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaire: GérantMajoritaireSarl
+    -- sarl_au_régime_des_sociétés_de_personnes: faux
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: vrai
+    -- rémunération: 60 000 €
+    -- cotisations_déductibles: 18 500,50 €
+  }
+  définition sarl_de_famille égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaire: GérantMajoritaireSarl
+    -- sarl_au_régime_des_sociétés_de_personnes: vrai
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: vrai
+    -- rémunération: 60 000 €
+    -- cotisations_déductibles: 0 €
+  }
+  # Montant au-delà de 2^31 centimes.
+  définition commandite égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2019-01-01|
+    -- bénéficiaire: GérantCommanditeParActions
+    -- sarl_au_régime_des_sociétés_de_personnes: faux
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: vrai
+    -- rémunération: 30 000 000 €
+    -- cotisations_déductibles: 1 000 000 €
+  }
+  définition associé_sans_option égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaire: AssociéSociétéDePersonnes
+    -- sarl_au_régime_des_sociétés_de_personnes: faux
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: vrai
+    -- rémunération: 40 000 €
+    -- cotisations_déductibles: 0 €
+  }
+  définition président_sas égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaire: AutreBénéficiaire
+    -- sarl_au_régime_des_sociétés_de_personnes: faux
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: vrai
+    -- rémunération: 40 000 €
+    -- cotisations_déductibles: 0 €
+  }
+  définition non_déductible égal à résultat de RémunérationArticle62 avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaire: GérantMajoritaireSarl
+    -- sarl_au_régime_des_sociétés_de_personnes: faux
+    -- société_de_personnes_à_l_impôt_sur_les_sociétés: faux
+    -- admise_en_déduction: faux
+    -- rémunération: 40 000 €
+    -- cotisations_déductibles: 0 €
+  }
+  assertion majoritaire.relève_de_l_article
+  assertion majoritaire.montant_avant_règles_des_salaires = 41 499,50 €
+  assertion non sarl_de_famille.relève_de_l_article
+  assertion commandite.montant_avant_règles_des_salaires = 29 000 000 €
+  assertion non associé_sans_option.relève_de_l_article
+  assertion non président_sas.relève_de_l_article
+  assertion non non_déductible.relève_de_l_article
+```

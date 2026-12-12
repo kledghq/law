@@ -1,0 +1,150 @@
+> Module Cgi_240
+
+## Code général des impôts, article 240
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XVIII : Déclaration des commissions, courtages, ristournes, honoraires, des droits d'auteur, des rémunérations d'associés et des parts de bénéfices_
+
+**What this article computes.** La date de la déclaration des commissions, courtages, ristournes, vacations,
+honoraires, gratifications et autres rémunérations versés à des tiers (DAS2).
+Le champ DéclarationHonoraires donne, pour une année civile de versement, la
+date limite de droit commun, le 31 janvier de l'année civile suivante (1,
+quatrième alinéa), et rappelle la dérogation : la déclaration peut être
+souscrite en même temps que la déclaration de résultats, dont la date est une
+entrée.
+
+L'article ne fixe aucun seuil de montant par bénéficiaire : la dispense des
+sommes ne dépassant pas un montant par an et par bénéficiaire (1 200 € puis
+2 400 €) vient de la doctrine administrative (BOI-BIC-DECLA-30-70-20), que ce
+module ne porte pas. Laissé à l'appréciation : la nature des sommes à
+déclarer, le recours à la déclaration sociale nominative (1, troisième
+alinéa) et les cas de l'article 89 (cession, cessation, décès). L'amende pour
+défaut de déclaration est à l'article 1736, I, 1. Rédaction en vigueur depuis
+le 1er février 2016.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi240_2016_02_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéclarationHonoraires:
+  entrée date_appréciation contenu date
+  # Année civile au cours de laquelle les sommes ont été versées.
+  entrée millésime contenu entier
+  # Date limite de la déclaration de résultats avec laquelle la déclaration
+  # peut être souscrite.
+  entrée date_limite_déclaration_de_résultats contenu date
+  interne texte contenu Texte
+  # L'obligation du 1 existe à la date d'appréciation.
+  résultat déclaration_exigée contenu booléen
+  résultat date_limite_de_droit_commun contenu date
+  résultat date_limite_par_dérogation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-02-01|
+  conséquence égal à Cgi240_2016_02_01
+```
+
+### Version à compter du 2016-02-01 | LEGIARTI000030751913
+
+1. Les personnes physiques qui, à l'occasion de l'exercice de leur profession
+versent à des tiers des commissions, courtages, ristournes commerciales ou
+autres, vacations, honoraires occasionnels ou non, gratifications et autres
+rémunérations, doivent déclarer ces sommes.
+
+Ces sommes sont cotisées, au nom du bénéficiaire, d'après la nature d'activité
+au titre de laquelle ce dernier les a perçues.
+
+La déclaration peut être souscrite selon les modalités prévues au premier
+alinéa de l'article 87 A, quel que soit le statut du tiers bénéficiaire,
+durant le mois de janvier de l'année civile qui suit celle au cours de
+laquelle ces sommes ont été versées.
+
+A défaut, la déclaration est souscrite auprès de l'organisme ou de
+l'administration désigné par décret, au plus tard le 31 janvier de l'année
+civile suivant celle au cours de laquelle ces sommes ont été versées ou, par
+dérogation, en même temps que la déclaration de résultats.
+
+Elle est également souscrite dans les cas prévus à l'article 89.
+
+1. bis La déclaration prévue au 1 doit faire ressortir distinctement pour
+chacun des bénéficiaires le montant des indemnités ou des remboursements pour
+frais qui lui ont été alloués ainsi que, le cas échéant, la valeur réelle des
+avantages en nature qui lui ont été consentis.
+
+2. Les dispositions des 1 et 1 bis sont applicables à toutes les personnes
+morales ou organismes, quel que soit leur objet ou leur activité, y compris
+les administrations de l'Etat, des départements et des communes et tous les
+organismes placés sous le contrôle de l'autorité administrative.
+
+3. (Transféré sous le 1 du I de l'article 1736).
+
+```catala
+champ d'application DéclarationHonoraires:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1, premier alinéa : « doivent déclarer ces sommes ».
+  définition déclaration_exigée égal à non (texte sous forme AucunTexte)
+
+  # 1, quatrième alinéa : « au plus tard le 31 janvier de l'année civile
+  # suivant celle au cours de laquelle ces sommes ont été versées ».
+  définition date_limite_de_droit_commun égal à
+    Date.depuis_année_mois_jour de (millésime + 1), 1, 31
+
+  # 1, quatrième alinéa : « ou, par dérogation, en même temps que la
+  # déclaration de résultats ».
+  définition date_limite_par_dérogation égal à
+    date_limite_déclaration_de_résultats
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-01-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDates:
+  résultat versements_2025 contenu DéclarationHonoraires
+  résultat versements_2026 contenu DéclarationHonoraires
+
+champ d'application TestDates:
+  définition versements_2025 égal à résultat de DéclarationHonoraires avec {
+    -- date_appréciation: |2026-01-31|
+    -- millésime: 2025
+    -- date_limite_déclaration_de_résultats: |2026-05-05|
+  }
+  définition versements_2026 égal à résultat de DéclarationHonoraires avec {
+    -- date_appréciation: |2026-12-31|
+    -- millésime: 2026
+    -- date_limite_déclaration_de_résultats: |2027-05-04|
+  }
+  assertion versements_2025.déclaration_exigée
+  assertion versements_2025.date_limite_de_droit_commun = |2026-01-31|
+  assertion versements_2025.date_limite_par_dérogation = |2026-05-05|
+  assertion versements_2026.date_limite_de_droit_commun = |2027-01-31|
+  assertion versements_2026.date_limite_par_dérogation = |2027-05-04|
+```

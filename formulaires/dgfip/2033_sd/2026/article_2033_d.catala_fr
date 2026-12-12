@@ -1,0 +1,650 @@
+> Module F2033_2026_2033_d
+
+> Usage de F2033_2026_arrondis
+
+## Formulaire n° 2033-SD 2026, tableau n° 2033-D-SD : Relevé des provisions, amortissements dérogatoires, déficits reportables, divers
+
+_Cerfa n° 15948*08, notice n° 50448#28, impots.gouv.fr, retrieved 2026-12-12: 2033-sd_5394.pdf, page 4; 2033-sd_5395.pdf, pages 14 à 16._
+
+**Relevé des provisions, amortissements dérogatoires, déficits reportables,
+tableau n° 2033-D-SD (millésime 2026).**
+
+- Champ Provisions (cadre I-A) : les totaux 680 (début d'exercice), 682
+  (dotations), 684 (reprises) et 686 (fin d'exercice) des sept lignes de
+  provisions (la ligne 601 à 607, « dont majorations exceptionnelles de
+  30 % », ne s'ajoute pas).
+- Champ AmortissementsDérogatoires (cadre I-B) : les totaux 770 (dotations)
+  et 775 (reprises).
+- Champ ProvisionsNonDéductibles (cadre I-C) : le « total à reporter ligne
+  322 du tableau n° 2033-B-SD » (780).
+- Champ DéficitsReportables (cadre II) : les déficits reportables (984 : 982
+  + 982 bis − 983) et le total des déficits restant à reporter (870 : 984 +
+  860). `imputation_excessive` signale des déficits imputés supérieurs à ceux
+  qui restaient à reporter.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
+caractère déductible d'une provision, les déficits transférés de plein droit
+(982 bis) et le cadre III (divers) sont laissés au déclarant. Le revenu brut
+social du cadre IV (690 à 693) n'est pas calculé : le tableau n'en imprime
+pas l'opération.
+
+```catala-metadata
+déclaration champ d'application Provisions:
+  # Colonnes du tableau, une valeur par ligne : 600, 610, 620, 630, 640, 650 et 660 (colonne du début).
+  entrée début contenu liste de argent
+  entrée augmentations contenu liste de argent
+  entrée diminutions contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat total_début contenu argent
+  résultat total_augmentations contenu argent
+  résultat total_diminutions contenu argent
+  résultat total_fin contenu argent
+
+déclaration champ d'application AmortissementsDérogatoires:
+  # Cases 681, 700, 710, 720, 730, 740, 750 et 760.
+  entrée dotations contenu liste de argent
+  # Cases 683, 705, 715, 725, 735, 745, 755 et 765.
+  entrée reprises contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_770 contenu argent
+  résultat ligne_775 contenu argent
+
+déclaration champ d'application ProvisionsNonDéductibles:
+  # Lignes 1 à 7 du cadre C (la première : indemnités pour congés à payer).
+  entrée dotations contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_780 contenu argent
+
+déclaration champ d'application DéficitsReportables:
+  entrée ligne_982 contenu argent
+  entrée ligne_982_bis contenu argent
+  entrée ligne_983 contenu argent
+  entrée ligne_860 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat imputation_excessive contenu booléen
+  résultat ligne_984 contenu argent
+  résultat ligne_870 contenu argent
+```
+
+```catala
+champ d'application Provisions:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition total_début égal à
+    combine tout x parmi début dans total initialement 0 € avec total + arrondi_de de x
+  définition total_augmentations égal à
+    combine tout x parmi augmentations dans total initialement 0 € avec total + arrondi_de de x
+  définition total_diminutions égal à
+    combine tout x parmi diminutions dans total initialement 0 € avec total + arrondi_de de x
+  définition total_fin égal à total_début + total_augmentations - total_diminutions
+
+champ d'application AmortissementsDérogatoires:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_770 égal à
+    combine tout x parmi dotations dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_775 égal à
+    combine tout x parmi reprises dans total initialement 0 € avec total + arrondi_de de x
+
+champ d'application ProvisionsNonDéductibles:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « TOTAL à reporter ligne 322 du tableau n° 2033-B-SD | 780 »
+  définition ligne_780 égal à
+    combine tout x parmi dotations dans total initialement 0 € avec total + arrondi_de de x
+
+champ d'application DéficitsReportables:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Déficits reportables | 984 » : 982 + 982 bis − 983 (le tableau n°
+  # 2058-B-SD imprime l'opération pour les mêmes lignes : « différence K4 +
+  # K4bis – K5 »).
+  définition ligne_984 égal à
+    arrondi_de de ligne_982 + arrondi_de de ligne_982_bis - arrondi_de de ligne_983
+  définition imputation_excessive égal à ligne_984 < 0 €
+
+  # « Total des déficits restant à reporter | 870 »
+  définition ligne_870 égal à ligne_984 + arrondi_de de ligne_860
+```
+
+### Formulaire
+
+ | RELEVÉ DES PROVISIONS – AMORTISSEMENTS DÉROGATOIRES – DÉFICITS | REPORTABLES –DGFiP N° 2033-D-SD 2026
+
+Formulaire obligatoire (article 302 septies A bis du Code général des | Désignation de l'entreprise | Néant *
+
+impôts)
+
+I RELEVÉ DES PROVISIONS – AMORTISSEMENTS DÉROGATOIRES
+
+A NATURE DES PROVISIONS | Montant au début de | Augmentations : | Diminutions : reprises | Montant à la fin de
+
+l'exercice | dotations de l'exercice | de l'exercice | l'exercice
+
+Amortissements dérogatoires | 600 | 602 | 604 | 606
+
+Provisions | Dont majorations exceptionnelles
+
+601 | 603 | 605 | 607
+
+réglementées | de 30 %
+
+Autres provisions réglementées * | 610 | 612 | 614 | 616
+
+Provisions pour risques et charges | 620 | 622 | 624 | 626
+
+Sur immobilisations | 630 | 632 | 634 | 636
+
+Sur stocks et en cours | 640 | 642 | 644 | 646
+
+Provisions | pour
+
+dépréciation
+
+Sur comptes clients | 650 | 652 | 654 | 656
+
+Autres provisions pour dépréciation 660 | 662 | 664 | 666
+
+TOTAL | 680 | 682 | 684 | 686
+
+B MOUVEMENTS | AFFECTANT | LA PROVISION | POUR
+
+AMORTISSEMENTS DEROGATOIRES | C VENTILATION DES DOTATIONS AUX PROVISIONS ET CHARGES À
+
+PAYER NON DÉDUCTIBLES POUR L'ASSIETTE DE L'IMPÔT (Si le cadre
+
+Dotations | Reprises | C est insuffisant, joindre un état du même modèle)
+
+Fonds commercial | 681 | 683
+
+Autres Immobilisations | Indemnités pour congés à payer, charges sociales et
+
+700 | 705 | 1
+
+Incorporelles | fiscales correspondantes
+
+Terrains | 710 | 715 | 2
+
+Constructions | 720 | 725 | 3
+
+Installations | techniques, | 730 | 735 | 4
+
+matériel et outillage
+
+Inst. générales, agencements et | 740 | 745 | 5
+
+aménagements divers
+
+Matériel de transport | 750 | 755 | 6
+
+Autres immobilisations
+
+760 | 765 | 7
+
+corporelles
+
+TOTAL | 770 | 775 | TOTAL à reporter ligne 322 du tableau n° 2033-B-SD | 780
+
+II DÉFICITS REPORTABLES
+
+Déficits restant à reporter au titre de l'exercice précédent
+
+982
+
+(1)
+
+Déficits transférés de
+
+Nombre d’opérations
+
+plein | droit (article | 982 bis | 982 ter
+
+sur l’exercice (2)
+
+209-II-2 du CGI)
+
+Déficits imputés | 983
+
+Déficits reportables | 984
+
+Déficits de l’exercice | 860
+
+Total des déficits restant à reporter | 870
+
+III DIVERS
+
+dont montant déductible des cotisations
+
+facultatives versées en application du I
+
+de l'article 154 bis du CGI dont | 325
+
+Primes et cotisations complémentaires facultatives | cotisations facultatives Madelin (I de | 381
+
+l’art. 154 bis du CGI)
+
+dont | cotisations | facultatives | aux
+
+327
+
+nouveaux plans d'épargne retraite
+
+Montant de la TVA collectée | 374
+
+Montant de la TVA déductible sur biens et services (sauf immobilisations) | 378
+
+Montant des prélèvements personnels de l'exploitant | 399
+
+Aides perçues ayant donné droit à la réduction d'impôt prévue au 4 de l'article 238 bis du CGI pour l'entreprise donatrice | 398
+
+Montant de l'investissement reçu qui a donné lieu à amortissement exceptionnel chez l'entreprise investisseur dans le cadre de l'article 217
+
+397
+
+octies du CGI
+
+IV TRAVAILLEURS INDÉPENDANTS
+
+Sommes à réintégrer pour la détermination du revenu brut social | 690
+
+Sommes à déduire pour la détermination du revenu brut social | 691
+
+Revenu brut social (si le montant est négatif) | 692
+
+Revenu brut social (si le montant est positif) | 693
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2033-NOT-SD
+
+(2) Indiquer, sur un feuillet séparé, l’identification, opération par opération, du nom de la société (et son n° siren) dont proviennent les déficits et le montant du transfert.
+
+### Notice
+
+**N° 2033-D-SD RELEVÉ DES PROVISIONS - AMORTISSEMENTS DÉROGATOIRES - DÉFICITS**
+
+**REPORTABLES – DIVERS**
+
+Cadre I C
+
+399
+
+• Désormais, les provisions pour investissements constituées par des
+entreprises autres que des sociétés coopératives ouvrières de production
+(SCOP) ne sont plus admises en déduction des résultats imposables ;
+
+• Il est rappelé que les provisions pour licenciements pour motifs économiques
+cessent d’être déductibles des résultats.
+
+• La ligne 1 « Indemnités de congés à payer, charges sociales et fiscales
+correspondantes » ne doit être servie que par les entreprises placées sous le
+régime optionnel prévu à l'article 39.1.1° bis 2 ème alinéa du CGI ) ;
+
+• Les provisions pour pertes afférentes à des opérations en cours à la clôture
+de l’exercice ne sont déductibles qu’à concurrence de la perte égale à
+l'excédent du coût de revient des travaux exécutés sur le prix de vente de ces
+travaux éventuellement révisé (art.39-1-5°,1 er al. du CGI ) ;
+
+• Les provisions pour pertes futures sur stocks ne sont pas déductibles (art.
+39-1-5°, 1 er al. du CGI ).
+
+La ligne "Montant des prélèvements personnels de l'exploitant" correspond aux
+prélèvements de marchandises ou financiers évalués à leur coût réel ou, pour
+les sociétés de capitaux, au prix normal de facturation, effectués par
+l'exploitant ou le dirigeant pour les besoins de ses salariés ou ses besoins
+personnels.
+
+DÉFICITS REPORTABLES
+
+982
+
+982 bis
+
+982 ter
+
+983•
+
+984•
+
+Ce cadre est normalement servi par les seules entreprises relevant de l’impôt
+sur les sociétés.
+
+• Montant porté sur la ligne 870 du tableau n° 2033-D-SD déposé au titre de
+l’exercice précédent.
+
+• Montant des déficits transférés de plein droit conformément aux dispositions
+de l’article 209,II-2-a du CGI.
+
+• Indiquer le nombre d’opérations impactées par les nouvelles modalités de
+transfert de plein droit.
+
+860•
+
+870•
+
+Montant porté ligne 360 du tableau n° 2033-B-SD.
+
+Indiquer la fraction des déficits qui n’a pas pu être imputée et qui demeure
+reportable sans limite de durée sur les bénéfices des exercices suivants
+réalisés par les entreprises relevant de l'impôt sur les sociétés (art. 209 I
+et 220 quinquies du CGI ).
+
+Déficit réalisé au titre de l’exercice, mentionné ligne 372 du tableau n°
+2033-B-SD.
+
+Somme des cases 984 et 860.
+
+Pour les entreprises qui relèvent de l’impôt sur le revenu, le report des
+déficits ne s’effectue pas sur les BIC des années suivantes mais au niveau de
+la déclaration d'impôt sur le revenu n° 2042-SD, soit sur le montant du revenu
+global dont dispose le foyer fiscal, soit sur les revenus tirés d'activités de
+même nature au titre de l'année ou des 6 années suivantes.
+
+Ces entreprises n'ont donc pas en principe à servir le cadre II du tableau
+2033-D-SD et doivent mentionner le montant de déficit imputé sur le bénéfice
+catégoriel sur la ligne 350 « déductions diverses » du tableau 2033-B-SD (à
+détailler sur un feuillet séparé).
+
+Exception : les entreprises relevant de l’impôt sur le revenu qui n’ont pas
+encore pu apurer la totalité de leur stock d’amortissements réputés différés
+(ARD) existant au 1er janvier 2004 (date de suppression du régime des ARD)
+doivent toutefois servir ce cadre pour suivre l'imputation de ce stock.
+
+En effet, ce stock d'ARD existant au 1er janvier 2004 est reportable
+indéfiniment sur les seuls bénéfices des exercices ultérieurs jusqu'à
+épuisement: le suivi de ce stock d'ARD est effectué en remplissant les lignes
+982, 983, 984 et
+
+870. Une fois ce stock d'ARD définitivement apuré (870 = 0), les entreprises
+concernées n'ont plus à servir le cadre II du tableau 2033-D-SD.
+
+IMMOBILISATIONS RÉEVALUÉES
+
+(art. 238 bis I et J du CGI)
+
+Les entreprises ayant pratiqué la réévaluation légale de leurs immobilisations
+sont tenues de produire à l’appui de la déclaration n° 2031-SD ou 2065-SD, le
+tableau des écarts de réévaluation n° 2054-bis-SD.
+
+2033-C-SD RÉEVALUATION LÉGALE
+
+Cadre I -
+
+Col.5
+
+Valeur d’origine des immobilisations en fin d’exercice
+
+Les valeurs d’origine portées dans cette colonne concourent à la fixation des
+bases de la cotisation foncière des entreprises (CFE). Le montant à retenir
+est celui servant au calcul des amortissements, ou pour les immobilisations
+réévaluées en application de l'article 238 bis J du CGI, celui qui a servi au
+calcul des amortissements avant cette réévaluation.
+
+| Cadre II | AMORTISSEMENTS |
+|---|---|
+|  | Les amortissements pratiqués sur les immobilisations réévaluées sont calculés à partir de la valeur nette |
+|  | réévaluée. |
+| Cadre III | PLUS-VALUES - MOINS-VALUES |
+
+2033-B-SD •
+
+**Valeur d'actif (col.2) ;**
+
+En ce qui concerne la « réévaluation légale 1976 » (article 238 bis I du CGI
+), les plus ou moins-values de cession sont calculées à partir de la valeur
+d'origine s'il s'agit d'un bien non amortissable ;
+
+S’il s’agit d’un bien amortissable, les plus ou moins-values de cession sont
+calculées sur la valeur réévaluée à la date du 31 décembre 1976 (article 238
+bis J du CGI ) ;
+
+À cet égard, mentionner colonne 1 la valeur nette réévaluée . •
+
+**Amortissements (col.3)**
+
+Pour les immobilisations réévaluées, il s’agit uniquement des amortissements
+postérieurs à la réévaluation . •
+
+**Profits résultant de la réintégration de la provision spéciale de réévaluation**
+
+Porter sur la ligne 290 du tableau n° 2033-C-SD la fraction de la provision
+spéciale de réévaluation qui doit être réintégrée au titre de l'exercice, y
+compris la fraction résiduelle correspondant aux éléments cédés au cours de
+l'exercice. •
+
+**Autres profits**
+
+RÉGIME DES PLUS-VALUES : en cas de cession de biens amortissables réévalués,
+indiquer pour chaque élément, dans un document annexe, la valeur d'origine
+ainsi que la fraction résiduelle de la provision spéciale portée à la col.4 du
+formulaire n° 2054-bis-SD..
+
+2033-D-SD
+
+DIVERS
+
+325
+
+**Indiquer le montant déductible des cotisations facultatives versées en application du I de l'article 154 bis**
+
+**du CGI**
+
+399
+
+**Montant des prélèvements personnels de marchandises**
+
+Il s’agit de prélèvements en nature (marchandises ou services) évalués à leur
+coût réel ou, pour les sociétés de capitaux, au prix normal de facturation,
+effectués par l'exploitant ou le dirigeant pour les besoins de ses salariés ou
+ses besoins personnels.
+
+| 2033-D-SD | TRAVAILLEURS INDÉPENDANTS |
+|---|---|
+| 690 | Cette rubrique est spécifique à la détermination du revenu brut social (cf. § nouveauté « Réforme de l’assiette |
+
+des cotisations des indépendants »).
+
+Il convient de reporter dans cette rubrique la somme des éléments suivants :
+
+• Montants exonérés au titre de dispositifs d’incitation fiscale, non
+déductibles pour la détermination du revenu brut social (décret 2025-708 du 25
+juillet 2025) :
+
+• la majoration d’amortissement relevant de l’article 39 quinquies FA du code
+général des impôts (CGI), renseignée dans la rubrique 350 « Divers à déduire »
+;
+
+• les amortissements exceptionnels relevant des articles 39 AB, 39 quinquies
+C, 39 quinquies E, 39 quinquies F, 39 quinquies FB et 39 quinquies FC du CGI,
+déclarés dans les rubriques « Dotations aux amortissements » et/ou « dotations
+aux amortissements exceptionnels » dans le compte de résultat ;
+
+• les provisions relevant des articles 39 bis A, 39 bis B, 39 quinquies G, 39
+quinquies GA, 39 quinquies GB, 39 quinquies GC, 39 quinquies GF, 39 quinquies
+I, 39 octies A, 39 octies C, et 39 octies D du CGI, déclarées dans la rubrique
+610 « autres provisions réglementées » du tableau 2033-D Provisions des
+entreprises non individualisées ;
+
+• les déductions exceptionnelles opérées en application des articles 39 decies
+C bis du CGI ;
+
+691
+
+692/
+
+693
+
+• les amortissements donnant droit à réduction d’impôt en application de
+l'article 39 G du CGI ;
+
+• l’exonération du résultat de la dotation sur réserve en application de
+l'article 39 quinquies GE du CGI ;
+
+• la franchise d’impôt d’une plus-value à court terme en application de
+l'article 39 octodecies du CGI.
+
+Des revenus extournés dans la liasse professionnelle mais à réintégrer pour la
+détermination du revenu brut social :
+
+• les plus-values à court terme exonérées (articles 151 septies et 238
+quindecies du CGI) déduites fiscalement
+
+| dans la rubrique 350 « divers à déduire | » | ; Si vous relevez de la MSA, vous n'avez pas à réintégrer ces plus- |
+|---|---|---|
+| values à court terme exonérées. |  |  |
+|  |  | • les revenus nets de cession, concession et sous concession de brevets taxables à 10 %, déduits fiscalement |
+| dans la rubrique 350 « divers à déduire | » | ; |
+
+• la participation et l'intéressement de l’entrepreneur individuel dès lors
+que ces montants ont été déduits en tant que charges au sein du compte de
+résultat ; Pour les gérants de société et leurs associés travailleurs
+indépendants, la participation et l’intéressement sont à déclarer
+individuellement dans le volet social de la déclaration fiscale personnelle
+n°2042.
+
+• le bénéfice, y compris les plus-values à court terme, lié à une activité «
+non professionnelle » fiscalement, qui a été déduit dans la rubrique 350 «
+divers à déduire », lorsque l’activité ayant généré ce bénéfice et / ou ces
+plus-values relève du régime des indépendants ou des PAM-C.
+
+Le total de ces montants déclaré en 690 doit être réintégré pour déterminer le
+revenu brut social de la rubrique 692 ou 693.
+
+Cette rubrique est spécifique à la détermination du revenu brut social (cf. §
+nouveauté « Réforme de l’assiette des cotisations des indépendants »).
+
+Il convient de reporter dans cette rubrique la somme des éléments suivants :
+
+- les indemnités journalières versées par les organismes de sécurité sociale
+(maladie, maternité, paternité et accueil de l’enfant et l’allocation
+journalière proche aidant) ainsi que celles versées dans le cadre d’un contrat
+«
+
+Madelin » du chef d’entreprise et de ses associés lorsqu’elles ont été inclues
+dans les produits du résultat comptable de la liasse. Ces éléments seront à
+déclarer individuellement par le chef d’entreprise et ses associés pour les
+soumettre à cotisations sociales dans le volet social de la déclaration
+fiscale personnelle n°2042.
+
+- le déficit et le cas échéant les charges, liés à une activité « non
+professionnelle » fiscalement, qui ont été réintégrés dans la rubrique 330 «
+divers à réintégrer », lorsque l'activité ayant généré ce déficit ou ces
+charges relève du régime des indépendants ou des PAM-C.
+
+Le total de ces montants déclaré en 691 doit être déduit pour déterminer le
+revenu brut social de la rubrique 692 ou 693.
+
+Pour déterminer le revenu brut social au niveau de l’entreprise, il convient
+d’effectuer le cumul des montants des rubriques suivantes, selon la formule
+indiquée ci-dessous : + 312 (bénéfice comptable) ou - 314 (déficit comptable)
++ 380 (cotisations personnelles de l’exploitant) + 348 (amortissement
+exceptionnel de l’article 39 quinquies D du CGI) + 316 (rémunérations et
+avantages personnels non déductibles) + 318 (amortissements excédentaires) +
+322 (provisions non déductibles) + 324 (impôts et taxes non déductibles) + 330
+(divers à réintégrer) + 251 (fraction des loyers de crédit-bail)
+
+- 350 (divers à déduire) + 655 + 643 + 645 + 647 + 648 + 641 + 990 + 649
+(déductions exceptionnelles) + 690 ("sommes à réintégrer pour déterminer le
+revenu brut social")
+
+- 691 ("sommes à déduire pour déterminer le revenu brut social")
+
+Pour les gérants de société et leurs associés (HORS ENTREPRISES INDIVIDUELLES
+ET EURL), il est nécessaire également de déduire les montants suivants,
+afférents à l'ensemble des associés, pour la détermination du revenu brut
+social :
+
+- Rémunération et avantages personnels non déductibles déclarés dans la
+rubrique 316,
+
+- Intérêts excédentaires des comptes-courants d'associés déclarés dans la
+rubrique 247.
+
+Si le montant total est positif, veuillez le reporter dans la rubrique 693. Si
+le montant total est négatif, veuillez le reporter dans la rubrique 692.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestProvisions:
+  résultat r contenu Provisions
+
+champ d'application TestProvisions:
+  définition r égal à résultat de Provisions avec {
+    -- début: [0 €; 0 €; 5 000 €; 0 €; 0 €; 2 000,40 €; 0 €]
+    -- augmentations: [0 €; 0 €; 1 000 €; 0 €; 0 €; 500,50 €; 0 €]
+    -- diminutions: [0 €; 0 €; 5 000 €; 0 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.total_début = 7 000 €
+  assertion r.total_augmentations = 1 501 €
+  assertion r.total_diminutions = 5 000 €
+  assertion r.total_fin = 3 501 €
+
+#[test]
+déclaration champ d'application TestDérogatoires:
+  résultat r contenu AmortissementsDérogatoires
+
+champ d'application TestDérogatoires:
+  définition r égal à résultat de AmortissementsDérogatoires avec {
+    -- dotations: [0 €; 0 €; 0 €; 0 €; 1 200 €; 0 €; 300 €; 0 €]
+    -- reprises: [0 €; 0 €; 0 €; 0 €; 400 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.ligne_770 = 1 500 €
+  assertion r.ligne_775 = 400 €
+
+#[test]
+déclaration champ d'application TestNonDéductibles:
+  résultat r contenu ProvisionsNonDéductibles
+
+champ d'application TestNonDéductibles:
+  définition r égal à résultat de ProvisionsNonDéductibles avec {
+    -- dotations: [0 €; 1 000,50 €; 22 000 000 €]
+  }
+  assertion r.ligne_780 = 22 001 001 €
+
+#[test]
+déclaration champ d'application TestDéficits:
+  résultat r contenu DéficitsReportables
+
+champ d'application TestDéficits:
+  # 40 000 000 € à reporter, 16 000 000 € imputés, pas de déficit nouveau.
+  définition r égal à résultat de DéficitsReportables avec {
+    -- ligne_982: 40 000 000 €
+    -- ligne_982_bis: 0 €
+    -- ligne_983: 16 000 000 €
+    -- ligne_860: 0 €
+  }
+  assertion r.ligne_984 = 24 000 000 €
+  assertion r.ligne_870 = 24 000 000 €
+  assertion non r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestDéficitNouveauEtTransfert:
+  résultat r contenu DéficitsReportables
+
+champ d'application TestDéficitNouveauEtTransfert:
+  définition r égal à résultat de DéficitsReportables avec {
+    -- ligne_982: 10 000 €
+    -- ligne_982_bis: 2 500 €
+    -- ligne_983: 0 €
+    -- ligne_860: 20 000 €
+  }
+  assertion r.ligne_984 = 12 500 €
+  assertion r.ligne_870 = 32 500 €
+
+#[test]
+déclaration champ d'application TestImputationExcessive:
+  résultat r contenu DéficitsReportables
+
+champ d'application TestImputationExcessive:
+  définition r égal à résultat de DéficitsReportables avec {
+    -- ligne_982: 1 000 €
+    -- ligne_982_bis: 0 €
+    -- ligne_983: 1 500 €
+    -- ligne_860: 0 €
+  }
+  assertion r.imputation_excessive
+```

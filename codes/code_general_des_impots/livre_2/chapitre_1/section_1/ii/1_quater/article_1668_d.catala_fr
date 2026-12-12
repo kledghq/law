@@ -1,0 +1,170 @@
+> Module Cgi_1668_d
+
+## Code général des impôts, article 1668 D
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 1 quater : Contribution sociale sur l'impôt sur les sociétés. Droits et pénalités_
+
+**Versements anticipés de la contribution sociale (I).** Le champ
+VersementsAnticipés donne le montant des versements anticipés de la
+contribution sociale de l'article 235 ter ZC : 3,3 % de l'impôt sur les
+sociétés de l'exercice précédent, calculé aux taux du I de l'article 219 et
+diminué de l'abattement de l'article 235 ter ZC (I, troisième alinéa). Il
+dit aussi si l'entreprise peut se dispenser de nouveaux versements : ceux
+déjà payés atteignent la contribution qu'elle prévoit de devoir (I,
+quatrième alinéa).
+
+Lectures retenues. Le texte fixe le total des quatre versements, payés aux
+dates des acomptes d'impôt sur les sociétés, sans dire la part de chacun : le
+champ rend le total. L'abattement (763 000 € par période de douze mois, voir
+Cgi_235_ter_zc) est une entrée. Le texte ne dit pas comment arrondir : le
+produit est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1668d_2010_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application VersementsAnticipés:
+  entrée date_appréciation contenu date
+  # Impôt sur les sociétés de l'exercice ou de la période d'imposition qui
+  # précède, aux taux du I de l'article 219.
+  entrée impôt_sociétés_précédent contenu argent
+  # Abattement du premier alinéa du I de l'article 235 ter ZC.
+  entrée abattement contenu argent
+  entrée versements_déjà_payés contenu argent
+  # Contribution dont l'entreprise prévoit d'être finalement redevable.
+  entrée contribution_prévue contenu argent
+  interne texte contenu Texte
+  résultat base contenu argent
+  résultat montant_des_versements contenu argent
+  résultat nombre_de_versements contenu entier
+  résultat dispense_de_nouveaux_versements contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-05-01|
+  conséquence égal à Cgi1668d_2010_05_01
+```
+
+### Version à compter du 2010-05-01 | LEGIARTI000022178453
+
+I. – La contribution sociale mentionnée à l'article 235 ter ZC est recouvrée
+comme l'impôt sur les sociétés et sous les mêmes garanties et sanctions.
+
+Elle est payée spontanément au comptable public compétent, au plus tard à la
+date prévue au 2 de l'article 1668 pour le versement du solde de liquidation
+de l'impôt sur les sociétés.
+
+Elle donne lieu au préalable à quatre versements anticipés aux dates prévues
+pour le paiement des acomptes d'impôt sur les sociétés de l'exercice ou de la
+période d'imposition. Le montant des versements anticipés est fixé à 3,3 % du
+montant de l'impôt sur les sociétés calculé sur les résultats imposables aux
+taux mentionnés au I de l'article 219 de l'exercice ou de la période
+d'imposition qui précède et diminué d'un montant qui ne peut excéder celui de
+l'abattement défini au premier alinéa du I de l'article 235 ter ZC.
+
+Lorsque le montant des versements anticipés déjà payés au titre d'un exercice
+ou d'une période d'imposition en application du deuxième alinéa est égal ou
+supérieur à la contribution dont l'entreprise prévoit qu'elle sera finalement
+redevable au titre de ce même exercice ou de cette même période, l'entreprise
+peut se dispenser du paiement de nouveaux versements.
+
+II. – Les modalités d'application du présent article sont fixées par décret.
+
+```catala
+champ d'application VersementsAnticipés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, troisième alinéa.
+  définition base égal à
+    si impôt_sociétés_précédent > abattement
+    alors impôt_sociétés_précédent - abattement
+    sinon 0 €
+  définition montant_des_versements égal à
+    si texte sous forme AucunTexte alors 0 € sinon base * 3,3 %
+  définition nombre_de_versements égal à 4
+
+  # I, quatrième alinéa : « égal ou supérieur à la contribution ».
+  définition dispense_de_nouveaux_versements égal à
+    versements_déjà_payés >= contribution_prévue
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSousAbattement:
+  résultat r contenu VersementsAnticipés
+
+champ d'application TestSousAbattement:
+  # Impôt de 763 000 € : rien à verser.
+  définition r égal à résultat de VersementsAnticipés avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt_sociétés_précédent: 763 000 €
+    -- abattement: 763 000 €
+    -- versements_déjà_payés: 0 €
+    -- contribution_prévue: 0 €
+  }
+  assertion r.montant_des_versements = 0 €
+  assertion r.dispense_de_nouveaux_versements
+
+#[test]
+déclaration champ d'application TestVersements:
+  résultat r contenu VersementsAnticipés
+
+champ d'application TestVersements:
+  # Impôt de 1 763 000 € : 3,3 % de 1 000 000 € = 33 000 €.
+  définition r égal à résultat de VersementsAnticipés avec {
+    -- date_appréciation: |2019-01-01|
+    -- impôt_sociétés_précédent: 1 763 000 €
+    -- abattement: 763 000 €
+    -- versements_déjà_payés: 16 500 €
+    -- contribution_prévue: 30 000 €
+  }
+  assertion r.montant_des_versements = 33 000 €
+  assertion r.nombre_de_versements = 4
+  assertion non r.dispense_de_nouveaux_versements
+
+#[test]
+déclaration champ d'application TestDispense:
+  résultat r contenu VersementsAnticipés
+
+champ d'application TestDispense:
+  # 16 500 € déjà payés pour une contribution prévue de 16 500 € ; impôt de
+  # 2^33 centimes : 3,3 % de 85 136 345,92 € = 2 809 499,42 €.
+  définition r égal à résultat de VersementsAnticipés avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt_sociétés_précédent: 85 899 345,92 €
+    -- abattement: 763 000 €
+    -- versements_déjà_payés: 16 500 €
+    -- contribution_prévue: 16 500 €
+  }
+  assertion r.montant_des_versements = 2 809 499,42 €
+  assertion r.dispense_de_nouveaux_versements
+```

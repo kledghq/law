@@ -1,0 +1,265 @@
+> Module Cgi_1679_quinquies
+
+## Code général des impôts, article 1679 quinquies
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 10 : Taxe professionnelle_
+
+**Acompte et solde de la CFE.** Le champ AcompteCfe dit si un acompte est dû
+(pas d'acompte quand la CFE et les taxes additionnelles mises en
+recouvrement l'année précédente sont inférieures à 3 000 €), donne son
+montant (50 % de ce total, arrondi à l'euro le plus proche, la fraction de
+0,50 comptant pour 1) et les dates que l'article écrit : l'acompte est
+exigible le 31 mai, le solde à partir du 1er décembre.
+
+Depuis 2019, l'article dit aussi que l'impôt restant dû devient exigible en
+totalité quand l'acompte n'a pas été versé « le 15 du mois suivant celui au
+cours duquel il est devenu exigible » : le champ rend ce 15 juin comme
+dernier jour de paiement de l'acompte. La rédaction de 2011 renvoyait pour
+cela aux 2 et 3 de l'article 1664, non tenus ici : pour elle,
+date_limite_connue est faux et la date rendue est aussi le 15 juin, sans que
+ce module l'établisse.
+
+La date d'appréciation est un jour de l'année de l'acompte.
+
+Reste à l'appréciation : la date limite de paiement du solde (article 1663
+et avis d'imposition, le 15 décembre en pratique), le report d'une échéance
+tombant un jour non ouvré, la réduction de l'acompte par le redevable (base
+réduite d'au moins 25 %, cessation) et celle du solde à hauteur du
+dégrèvement attendu du plafonnement.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1679quinquies_2011_01_01
+  -- Cgi1679quinquies_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application AcompteCfe:
+  # Un jour de l'année de l'acompte.
+  entrée date_appréciation contenu date
+  # CFE et taxes additionnelles mises en recouvrement au titre de l'année
+  # précédente, avant le 1er avril de l'année courante.
+  entrée cotisation_année_précédente contenu argent
+  interne texte contenu Texte
+  résultat année contenu entier
+  résultat seuil contenu argent
+  résultat acompte_dû contenu booléen
+  résultat acompte contenu argent
+  résultat date_exigibilité_acompte contenu date
+  résultat date_limite_acompte contenu date
+  résultat date_limite_connue contenu booléen
+  résultat date_exigibilité_solde contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1679quinquies_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1679quinquies_2019_01_01
+```
+
+### Version du 2011-01-01 au 2019-01-01 | LEGIARTI000023380791
+
+La cotisation foncière des entreprises et les taxes additionnelles sont
+recouvrées par voie de rôles suivant les modalités et sous les garanties et
+sanctions prévues en matière de contributions directes.
+
+Elles donnent lieu au versement d'un acompte, égal à 50 % du montant des taxes
+mises en recouvrement au titre de l'année précédente, avant le 1er avril de
+l'année courante. L'acompte n'est pas dû si ce montant est inférieur à 3 000
+€.
+
+L'acompte est exigible le 31 mai et il est fait application des dispositions
+du 2 et du 3 de l'article 1664 pour son recouvrement et celui du solde de la
+taxe. Cet acompte est arrondi à l'euro le plus proche ; la fraction d'euro
+égale à 0,50 est comptée pour 1.
+
+Le redevable qui estime que sa base d'imposition sera réduite d'au moins 25 %
+ou qui prévoit la cessation de son activité en cours d'année, au sens du I de
+l'article 1478, peut réduire le montant de son acompte en remettant au
+comptable public, chargé du recouvrement de la cotisation foncière des
+entreprises du lieu d'imposition, quinze jours avant la date d'exigibilité de
+l'acompte, une déclaration datée et signée.
+
+Le versement du solde ne sera exigible qu'à partir du 1er décembre.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant du solde
+de cotisation foncière des entreprises du montant du dégrèvement attendu du
+plafonnement de la contribution économique territoriale due au titre de la
+même année, en remettant au comptable public chargé du recouvrement de la
+cotisation foncière des entreprises une déclaration datée et signée.
+
+### Version à compter du 2019-01-01 | LEGIARTI000033812199
+
+La cotisation foncière des entreprises et les taxes additionnelles sont
+recouvrées par voie de rôles suivant les modalités et sous les garanties et
+sanctions prévues en matière de contributions directes.
+
+Elles donnent lieu au versement d'un acompte, égal à 50 % du montant des taxes
+mises en recouvrement au titre de l'année précédente, avant le 1er avril de
+l'année courante. L'acompte n'est pas dû si ce montant est inférieur à 3 000
+€.
+
+L'acompte est exigible le 31 mai. Cet acompte est arrondi à l'euro le plus
+proche ; la fraction d'euro égale à 0,50 est comptée pour 1.
+
+Le redevable qui estime que sa base d'imposition sera réduite d'au moins 25 %
+ou qui prévoit la cessation de son activité en cours d'année, au sens du I de
+l'article 1478, peut réduire le montant de son acompte en remettant au
+comptable public, chargé du recouvrement de la cotisation foncière des
+entreprises du lieu d'imposition, quinze jours avant la date d'exigibilité de
+l'acompte, une déclaration datée et signée.
+
+A défaut de paiement volontaire, le recouvrement des acomptes exigibles est
+assuré et poursuivi dans les conditions fixées pour les impôts directs par le
+titre IV du livre des procédures fiscales et assorti des garanties et sûretés
+prévues par le présent code.
+
+Le versement du solde est exigible à partir du 1er décembre. Le solde de
+l'impôt est recouvré par voie de rôles dans les conditions fixées par
+l'article 1663.
+
+Toutefois, par dérogation aux règles du même article 1663, l'impôt restant dû
+est exigible en totalité dès la mise en recouvrement des rôles si tout ou
+partie d'un acompte n'a pas été versé le 15 du mois suivant celui au cours
+duquel il est devenu exigible.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant du solde
+de cotisation foncière des entreprises du montant du dégrèvement attendu du
+plafonnement de la contribution économique territoriale due au titre de la
+même année, en remettant au comptable public chargé du recouvrement de la
+cotisation foncière des entreprises une déclaration datée et signée.
+
+### Règles calculées
+
+```catala
+champ d'application AcompteCfe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  # Deuxième alinéa : « L'acompte n'est pas dû si ce montant est inférieur
+  # à 3 000 €. »
+  définition seuil égal à 3 000 €
+  définition acompte_dû égal à
+    non (texte sous forme AucunTexte)
+    et cotisation_année_précédente >= seuil
+
+  # Deuxième et troisième alinéas : 50 %, « arrondi à l'euro le plus
+  # proche ; la fraction d'euro égale à 0,50 est comptée pour 1 ».
+  # La moitié est calculée en euros avant l'arrondi, sans arrondi
+  # intermédiaire au centime (1 500,495 € donne 1 500 €).
+  définition acompte égal à
+    si acompte_dû
+    alors 1 € * (arrondi de ((cotisation_année_précédente / 1 €) * 0,5))
+    sinon 0 €
+
+  # Troisième alinéa : « L'acompte est exigible le 31 mai. »
+  définition date_exigibilité_acompte sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année, 5, 31
+
+  # Septième alinéa (depuis 2019) : « le 15 du mois suivant celui au cours
+  # duquel il est devenu exigible ».
+  définition date_limite_acompte sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année, 6, 15
+  définition date_limite_connue égal à
+    texte sous forme Cgi1679quinquies_2019_01_01
+
+  # « Le versement du solde est exigible à partir du 1er décembre. »
+  définition date_exigibilité_solde sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année, 12, 1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcompte:
+  résultat sous_le_seuil contenu AcompteCfe
+  résultat au_seuil contenu AcompteCfe
+  résultat demi contenu AcompteCfe
+  résultat sous_demi contenu AcompteCfe
+  résultat sans_double_arrondi contenu AcompteCfe
+  résultat grand contenu AcompteCfe
+  résultat en_2018 contenu AcompteCfe
+
+champ d'application TestAcompte:
+  définition sous_le_seuil égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 2 999,99 €
+  }
+  assertion non sous_le_seuil.acompte_dû
+  assertion sous_le_seuil.acompte = 0 €
+  définition au_seuil égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 000 €
+  }
+  assertion au_seuil.acompte_dû
+  assertion au_seuil.acompte = 1 500 €
+  assertion au_seuil.date_exigibilité_acompte = |2026-05-31|
+  assertion au_seuil.date_limite_acompte = |2026-06-15|
+  assertion au_seuil.date_limite_connue
+  assertion au_seuil.date_exigibilité_solde = |2026-12-01|
+  # 3 001 € : 1 500,50 €, compté pour 1 501 €.
+  définition demi égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 001 €
+  }
+  assertion demi.acompte = 1 501 €
+  # 3 000,98 € : 1 500,49 €, arrondi à 1 500 €.
+  définition sous_demi égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 000,98 €
+  }
+  assertion sous_demi.acompte = 1 500 €
+  # 3 000,99 € : 1 500,495 €, arrondi à 1 500 €.
+  définition sans_double_arrondi égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 3 000,99 €
+  }
+  assertion sans_double_arrondi.acompte = 1 500 €
+  # Au-delà de 2^31 centimes : la moitié de 85 899 345,92 €.
+  définition grand égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 85 899 345,92 €
+  }
+  assertion grand.acompte = 42 949 673 €
+  # Rédaction de 2011.
+  définition en_2018 égal à résultat de AcompteCfe avec {
+    -- date_appréciation: |2018-12-31|
+    -- cotisation_année_précédente: 4 000 €
+  }
+  assertion en_2018.acompte = 2 000 €
+  assertion non en_2018.date_limite_connue
+```

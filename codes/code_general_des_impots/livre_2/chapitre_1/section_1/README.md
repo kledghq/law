@@ -2,12 +2,12 @@
 
 [Code général des impôts](../../../README.md) › [Livre II : Recouvrement de l'impôt](../../README.md) › [Chapitre premier : Paiement de l'impôt](../README.md)
 
-52 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+52 articles, 7 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [I : Rôles et avis d'imposition](i/README.md): 4 articles, 1 in Catala
-- [II : Exigibilité de l'impôt](ii/README.md): 30 articles, 3 in Catala
+- [II : Exigibilité de l'impôt](ii/README.md): 30 articles, 6 in Catala
 - [III : Paiement de l'impôt](iii/README.md): 9 articles
 - [IV : Obligations des tiers](iv/README.md): 6 articles
 - [V : Solidarité entre époux et partenaires liés par un pacte civil de solidarité](v/README.md): 1 article

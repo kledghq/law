@@ -1,0 +1,101 @@
+> Module Cgi_1692
+
+## Code général des impôts, article 1692
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section II : Taxes sur le chiffre d'affaires et taxes assimilées ; I : Régime général_
+
+**What this article computes.** Le paiement de la TVA avec la déclaration. Le champ PaiementDesTaxes donne la
+date à laquelle les taxes exigibles doivent être acquittées : le jour du dépôt
+de la déclaration des opérations (« au moment même où ils déposent la
+déclaration »). L'article est abrogé le 1er janvier 2027 ; la règle est alors
+à l'article L171-2 du code des impositions sur les biens et services. Les
+régimes d'acomptes et les délais de paiement ne sont pas dans cet article.
+Rédaction en vigueur depuis le 11 mars 2010.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1692_2010_03_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PaiementDesTaxes:
+  entrée date_appréciation contenu date
+  entrée date_dépôt_déclaration contenu date
+  interne texte contenu Texte
+  résultat paiement_au_dépôt contenu booléen
+  résultat date_paiement contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-03-11|
+  conséquence égal à Cgi1692_2010_03_11
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-03-11 au 2027-01-01 | LEGIARTI000021957554
+
+Les redevables sont tenus d'acquitter le montant des taxes exigibles au moment
+même où ils déposent la déclaration de leurs opérations.
+
+```catala
+champ d'application PaiementDesTaxes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa unique.
+  définition paiement_au_dépôt égal à non (texte sous forme AucunTexte)
+  définition date_paiement égal à date_dépôt_déclaration
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-03-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiement:
+  résultat en_2026 contenu PaiementDesTaxes
+  résultat dernier_jour contenu PaiementDesTaxes
+  résultat en_2027 contenu TexteApplicable
+
+champ d'application TestPaiement:
+  définition en_2026 égal à résultat de PaiementDesTaxes avec {
+    -- date_appréciation: |2026-03-24|
+    -- date_dépôt_déclaration: |2026-03-24|
+  }
+  définition dernier_jour égal à résultat de PaiementDesTaxes avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_dépôt_déclaration: |2026-12-24|
+  }
+  définition en_2027 égal à
+    résultat de TexteApplicable avec { -- date_appréciation: |2027-01-01| }
+  assertion en_2026.paiement_au_dépôt
+  assertion en_2026.date_paiement = |2026-03-24|
+  assertion dernier_jour.paiement_au_dépôt
+  assertion en_2027.texte sous forme AucunTexte
+```

@@ -1,0 +1,208 @@
+> Module Cgi_39_a
+
+## Code général des impôts, article 39 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 2 : Détermination des bénéfices imposables_
+
+**Coefficient et taux de l'amortissement dégressif (1).** Le champ
+AmortissementDégressif donne, pour une durée normale d'utilisation en années,
+le coefficient du 1 (1,25 pour trois ou quatre ans, 1,75 pour cinq ou six
+ans, 2,25 au-delà de six ans) et le taux dégressif, produit du taux linéaire
+(un divisé par la durée) par ce coefficient. En dessous de trois ans, le
+texte ne donne aucun coefficient : le champ le dit (coefficient_prévu faux)
+et rend le taux linéaire.
+
+Lecture retenue : pour une durée qui n'est pas un nombre entier d'années
+(quatre ans et demi, six ans deux tiers), le coefficient est celui de la
+tranche que la durée a atteinte (1,25 jusqu'à moins de cinq ans, 1,75 de cinq
+à six ans compris, 2,25 au-delà). Restent à l'appréciation : la nature du
+bien (biens d'équipement des entreprises industrielles, et les biens du 2),
+la durée d'usage, et la majoration des taux en cas d'utilisation continue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi39a_2018_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AmortissementDégressif:
+  entrée date_appréciation contenu date
+  # Durée normale d'utilisation, en années.
+  entrée durée_normale contenu décimal
+  interne texte contenu Texte
+  # Faux quand la durée est inférieure à trois ans : le 1 ne fixe pas de
+  # coefficient.
+  résultat coefficient_prévu contenu booléen
+  résultat coefficient contenu décimal
+  résultat taux_linéaire contenu décimal
+  résultat taux_dégressif contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-31|
+  conséquence égal à Cgi39a_2018_12_31
+```
+
+### Version à compter du 2018-12-31 | LEGIARTI000037987291
+
+1. L'amortissement des biens d'équipement, autres que les immeubles
+d'habitation, les chantiers et les locaux servant à l'exercice de la
+profession, acquis ou fabriqués à compter du 1er janvier 1960 par les
+entreprises industrielles, peut être calculé suivant un système
+d'amortissement dégressif, compte tenu de la durée d'amortissement en usage
+dans chaque nature d'industrie. Un décret en Conseil d'Etat fixe les modalités
+de l'amortissement dégressif.
+
+Les taux d'amortissement dégressif sont obtenus en multipliant les taux
+d'amortissement linéaire par un coefficient fixé à :
+
+a. 1,25 lorsque la durée normale d'utilisation est de trois ou quatre ans ;
+
+b. 1,75 lorsque cette durée normale est de cinq ou six ans ;
+
+c. 2,25 lorsque cette durée normale est supérieure à six ans.
+
+L'amortissement dégressif s'applique annuellement, dans la limite des
+plafonds, à la valeur résiduelle du bien à amortir.
+
+Ces modalités d'amortissement correspondent à une utilisation quotidienne
+traditionnelle quant à la durée ; dans le cas d'utilisation continue des
+matériels considérés, les taux d'amortissement sont majorés.
+
+2. Les dispositions du 1 sont applicables dans les mêmes conditions :
+
+1° Aux investissements hôteliers, meubles et immeubles ;
+
+2° Aux bâtiments industriels dont la durée normale d'utilisation n'excède pas
+quinze années et dont la construction est achevée postérieurement à la date de
+la publication de la loi n° 62-873 du 31 juillet 1962 ;
+
+3° Aux satellites de communication ;
+
+4° Aux immeubles destinés à titre exclusif à accueillir des expositions et des
+congrès et aux équipements affectés à ces mêmes immeubles.
+
+3. (périmé).
+
+4. (Transféré).
+
+```catala
+champ d'application AmortissementDégressif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition coefficient_prévu égal à
+    non (texte sous forme AucunTexte) et durée_normale >= 3,0
+
+  # 1, deuxième alinéa, a à c.
+  définition coefficient égal à
+    si non coefficient_prévu alors 1,0
+    sinon si durée_normale > 6,0 alors 2,25
+    sinon si durée_normale >= 5,0 alors 1,75
+    sinon 1,25
+
+  définition taux_linéaire égal à 1,0 / durée_normale
+  # 1, deuxième alinéa : taux linéaire multiplié par le coefficient.
+  définition taux_dégressif égal à taux_linéaire * coefficient
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTroisAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestTroisAns:
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2026-12-31|
+    -- durée_normale: 3,0
+  }
+  assertion r.coefficient = 1,25
+
+#[test]
+déclaration champ d'application TestQuatreAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestQuatreAns:
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2026-12-31|
+    -- durée_normale: 4,0
+  }
+  assertion r.coefficient = 1,25
+  assertion r.taux_dégressif = 0,3125
+
+#[test]
+déclaration champ d'application TestCinqAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestCinqAns:
+  # Cinq ans : 20 % x 1,75 = 35 %.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2019-01-01|
+    -- durée_normale: 5,0
+  }
+  assertion r.coefficient = 1,75
+  assertion r.taux_dégressif = 0,35
+
+#[test]
+déclaration champ d'application TestSixAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestSixAns:
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2026-12-31|
+    -- durée_normale: 6,0
+  }
+  assertion r.coefficient = 1,75
+
+#[test]
+déclaration champ d'application TestDixAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestDixAns:
+  # Dix ans : 10 % x 2,25 = 22,5 %.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2026-12-31|
+    -- durée_normale: 10,0
+  }
+  assertion r.coefficient = 2,25
+  assertion r.taux_dégressif = 0,225
+
+#[test]
+déclaration champ d'application TestDeuxAns:
+  résultat r contenu AmortissementDégressif
+
+champ d'application TestDeuxAns:
+  # Moins de trois ans : pas de coefficient, taux linéaire.
+  définition r égal à résultat de AmortissementDégressif avec {
+    -- date_appréciation: |2026-12-31|
+    -- durée_normale: 2,0
+  }
+  assertion non r.coefficient_prévu
+  assertion r.taux_dégressif = 0,5
+```

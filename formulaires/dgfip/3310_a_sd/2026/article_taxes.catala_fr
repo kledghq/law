@@ -1,0 +1,1343 @@
+> Module A3310_2026_taxes
+
+## Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées
+
+_Cerfa n° 10960*36, notice n° 50449#29, impots.gouv.fr, retrieved 2026-12-12: 3310-a-sd_5392.pdf, pages 1 à 6; 3310-ca3-sd_5426.pdf, pages 13 à 18._
+
+**Taxes assimilées, annexe n° 3310-A-SD à la déclaration n° 3310-CA3-SD (millésime 2026).**
+L'annexe liquide une quarantaine de taxes, chacune sur sa ligne ; son seul
+total est celui des lignes 47 à 133, reporté ligne 29 de la CA3.
+
+- Le champ TaxesAssimilées arrondit le montant de chaque ligne à l'euro le
+  plus proche et en fait le total à reporter ligne 29 de la CA3.
+- Le champ TaxePublicitéImprimés calcule la ligne 47 : 1 % de la base
+  imposable (CIBS, art. L454-29).
+- Le champ TaxeProduitsPhytopharmaceutiques calcule la ligne 90A comme le
+  formulaire l'écrit : a × 0,9 % + b × 0,1 %.
+
+Les autres taxes (leur base, leur taux ou leur barème, leurs acomptes)
+restent des montants que le déclarant reporte.
+
+```catala-metadata
+déclaration champ d'application TaxesAssimilées:
+  # Montant de la taxe de chaque ligne servie, lignes 47 à 133, avant arrondi.
+  entrée taxes contenu liste de argent
+  résultat total_lignes_47_à_133 contenu argent
+
+déclaration champ d'application TaxePublicitéImprimés:
+  entrée base_imposable contenu argent
+  résultat ligne_47 contenu argent
+
+déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
+  # Base imposable au taux de 0,9 % (a) et au taux de 0,1 % (b).
+  entrée base_a contenu argent
+  entrée base_b contenu argent
+  résultat ligne_90a contenu argent
+```
+
+### Formulaire
+
+￼ | ￼
+
+MODALITÉS DE DÉCLARATION ET DE PAIEMENT (voir notice 3310-NOT)
+
+PAIEMENT, DATE, SIGNATURE | RÉSERVÉ À L’ADMINISTRATION
+
+Somme : | Date : | Pénalités
+
+Cadre à ne servir que si cet imprimé est souscrit sans déclaration CA3
+
+N° PEC : | Taux 5 % | 9005
+
+Date : | |__||__||__||__||__||__|
+
+Taux % | 9007
+
+Téléphone : | N° d’opération :
+
+Signature : | |__||__||__||__||__||__| | Taux % | 9006
+
+Paiement par virement bancaire : | Date de réception
+
+Paiement par imputation * : | Si vous payez par virement(s),
+
+précisez-en le nombre :
+
+* (joindre l’imprimé n°3516 disponible sur www.impots.gouv.fr ou auprès de votre
+
+service des impôts)
+
+CADRE RÉSERVÉ À LA CORRESPONDANCE
+
+Les dispositions des articles 49, 50, 53 et le cas échéant, 51, 55 et 56 de la loi n° 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés,
+
+modifiée par la loi n° 2004-801 du 6 août 2004, garantissent les droits des personnes physiques à l’égard des traitements des données à caractère personnel.
+
+Si vous réalisez des opérations intracommunautaires, pensez à l’état récapitulatif des clients (livraisons de biens) ou à la déclaration européenne des services
+
+(prestations de services) à souscrire auprès de la Direction Générale des Douanes et des Droits indirects (cf. notice de la déclaration CA3)
+
+A | DÉCOMPTE DES TAXES ASSIMILÉES | Net à payer
+
+47 Taxe sur la publicité diffusée au moyen de documents imprimés (CIBS, art.
+
+L454-29), au taux de 1 % | Base imposable | 4213 …………………………
+
+48 Taxe sur la cession de droits d’exploitation audiovisuelle des manifestations
+
+sportives (CIBS, art. L455-28) | Base imposable | 4215 …………………………
+
+49 Taxe sur les excédents de provision des entreprises d’assurances de dommages (CGI, art. 235 ter X) | 4238 …………………………
+
+50 Taxe sur le chiffre d’affaires des exploitants agricoles
+
+(CGI, art. 302 bis MB) (cumul de la partie variable et de la partie forfaitaire) | 4220 …………………………
+
+51 Taxe sur les réductions de capital consécutives au rachat par certaines sociétés de
+
+leurs propres actions (CGI, art. 235 ter XB) | Base imposable | 4334 …………………………
+
+55 Taxe sur la distance parcourue sur le réseau autoroutier concédé (CIBS, art. L421-175) | Nombre de
+
+kilomètres | 4207 …………………………
+
+Taxe sur l’exploitation des infrastructures de transport de longue distance (CIBS, art. L425-1 et suivants)
+
+Déclaration de | Solde restant dû
+
+Excédent d’acompte
+
+la taxe due au | (si b-c > 0)
+
+Base imposable Montant de la taxe due | Acomptes payés | (si b-c < 0)
+
+titre de 2025 | (à reporter
+
+(a x 4,6 %) | en 2025 | (à reporter colonne b1
+
+56 (à effectuer | colonne d1 de la
+
+de la ligne 56A)
+
+sur la | ligne 56A)
+
+déclaration de
+
+mars 2026) | a | b | c | d | e
+
+Reliquat d’excédent
+
+Excédent d’acompte | Solde restant dû au titre de
+
+Montant de | d’acompte 2025 à imputer sur
+
+1er acompte | 2025 (colonne d de la | la taxe 2025
+
+l’acompte | le prochain acompte | Montant de l’acompte
+
+2026 | ligne 56) | (colonne e de la ligne 56) | restant dû
+
+(si a1 – b1 < 0)
+
+(a1 - b1 + d1) si > 0
+
+4328
+
+a1 | b1 | c1 | d1 | ou
+
+56A | (a2 – b2 si > 0)
+
+Excédent d’acompte 2025 non | Reliquat d’excédent d’acompte
+
+Montant de l’acompte | encore imputé sur un précédent | 2025 à imputer sur le prochain
+
+2ème et 3ème
+
+acompte 2026 | acompte (si a2 – b2 < 0)
+
+acompte 2026
+
+a2 | b2 | c2
+
+Solde 2026 | Base imposable | Montant de la taxe due | (a x 4,6 %) | Acomptes payés en 2026 | Excédent d’acompte
+
+(pour les | (si b-c < 0)
+
+56B cessations
+
+d’activité en | a | b | c | d | 4329 Solde restant dû (si b-c > 0)
+
+2026)
+
+Taxe sur les vidéogrammes (CIBS, art. L452-28)
+
+58A– | au taux de 1,8025 % | 4330 …………………………
+
+Base imposable
+
+58B– | au taux de 15 % | 4331 …………………………
+
+Taxe sur les locations de phonogrammes musicaux et de vidéomusiques (CGI, art. 1609 sexdecies C)
+
+58C– | à titre onéreux | 4332 …………………………
+
+Base imposable
+
+58D– | à titre gratuit | 4333 …………………………
+
+Taxe sur les services d’accès à des contenus audiovisuels à la demande (CIBS, art. L453-25)
+
+Base imposable
+
+Sur les abonnements | Sur les paiements à l’acte | Total a + b
+
+59 – | au taux de 5,15 % | a | b | 4229 …………………………
+
+60 – | au taux de 15 % | a | b | 4228 …………………………
+
+Taxe sur la publicité diffusée au moyen de services d’accès à des contenus audiovisuels à la demande (CIBS,
+
+art. L454-16)
+
+Base imposable
+
+Sur les abonnements | Sur les paiements à l’acte | Total a + b
+
+60A– | au taux de 5,15 % | a | b | 4298 …………………………
+
+60B - au taux de 15 % | a | b | 4299 …………………………
+
+61 Taxe due par les employeurs de main-d’œuvre étrangère (CESEDA, art. L436-10) | 4314 …………………………
+
+64 Taxe sur les actes des huissiers de justice
+
+(CGI, art 302 bis Y) (14,89 € par acte accompli à compter du 1er janvier 2017) | Nombre d’actes | 4206 …………………………
+
+2
+
+A | DÉCOMPTE DES TAXES ASSIMILÉES | Net à payer
+
+Taxe sur les services de communications électroniques (CIBS, art. L453-1 et suivants)
+
+Déclaration de la taxe due au titre de 2025 (à effectuer sur la déclaration de mars 2026)
+
+Somme des contreparties des | Dotations aux amortissements | Base imposable
+
+services taxables, au sens de l’art. | déductibles | (fraction de (a-b) > 5 M€)
+
+L453-9 du CIBS
+
+a | b | c
+
+Montant de la taxe due | (c x 1,3 %) | Acomptes payés en 2025 | Excédent d’acompte | Solde restant dû
+
+(si d - e < 0) | (si d - e > 0)
+
+d | e | f | g
+
+Acompte 2026
+
+Excédent d’acompte 2025
+
+Reliquat d’excédent
+
+(report de la case f ci-dessus | Solde restant dû au titre de la | Montant de l’acompte
+
+d’acompte 2025 à imputer | restant dû
+
+65 Montant de l’acompte | ou de l’excédent d’acompte | taxe 2025 (report de la case g | 4226
+
+sur le prochain acompte | (a – b + d) si > 0
+
+2025 non encore imputé sur | ci-dessus)
+
+2026 (si a – b < 0)
+
+un précédent acompte 2026)
+
+a | b | c | d
+
+Déclaration de la taxe due au titre de 2026 (en cas de cessation d’activité en 2026)
+
+Somme des contreparties des
+
+Dotations aux amortissements | Base imposable
+
+services taxables, au sens de l’art.
+
+déductibles | (fraction de (a-b) > 5 M€)
+
+L453-9 du CIBS | Solde restant dû
+
+65A | 4026 | (si d – e > 0)
+
+a | b | c
+
+Montant de la taxe due | (c x 1,3 %) | Acomptes payés en 2026 | Excédent d’acompte à rembourser
+
+(si d – e < 0)
+
+d | e | f
+
+67 Taxe sur le transport maritime de passagers dans certains territoires côtiers – | Nombre de
+
+4325 …………………………
+
+Embarquement ou débarquement en Corse (CIBS, art. L423-57 et suivants) | passagers
+
+Taxe pour le développement de la formation professionnelle dans les métiers de la
+
+68 réparation de l’automobile, du cycle et du motocycle (CGI, art 1609 sexvicies), au | Base imposable | 4217 …………………………
+
+taux de 0,75 %
+
+69 Taxe sur les ordres annulés dans le cadre d’opérations à haute fréquence (CGI, art. 235 ter ZD bis) | 4239 …………………………
+
+70 Taxe spéciale due en cas de non-respect de l’engagement de conserver pendant 5 ans les parts de FCPR ou FCPI
+
+(article 209-0 A du CGI) | 4326 …………………………
+
+76 Contribution due par les gestionnaires des réseaux publics d’électricité (CGCT, art. L 2224-31 I bis) | 4236 …………………………
+
+80 Imposition forfaitaire sur les pylônes (CGI, art. 1519 A) | 4243 …………………………
+
+Taxe sur les éoliennes maritimes sur le domaine public maritime (DPM) (CGI, art. 1519 B)
+
+Nom du Parc éolien en DPM | Montant dû
+
+81 | Total de la taxe sur les éoliennes maritimes en DPM 4244 …………………………
+
+83 Taxe pour le financement du fonds de soutien aux collectivités territoriales ayant
+
+contracté des produits structurés (CGI, art. 235 ter ZE bis), au taux de 0,0505 % | Base imposable | 4252 …………………………
+
+84A Redevance sanitaire d’abattage (CGI, art. 302 bis N à 302 bis R) | 4253 …………………………
+
+84B Redevance sanitaire de découpage (CGI, art. 302 bis S à 302 bis W) | 4254 …………………………
+
+85 Redevance sanitaire pour le contrôle de certaines substances et de leurs résidus (CGI, art. 302 bis WC) | 4247 …………………………
+
+86 Redevance sanitaire de première mise sur le marché des produits de la pêche ou de l’aquaculture
+
+(CGI, art. 302 bis WA) | 4248 …………………………
+
+87 Redevance sanitaire de transformation des produits de la pêche ou de l’aquaculture
+
+(CGI, art. 302 bis WB) | Nombre de tonnes | 4249 …………………………
+
+88 Redevance pour agrément des établissements du secteur de l’alimentation animale
+
+(CGI, art. 302 bis WD à WG) (125 € par établissement) | Nombre d'éts | 4250 …………………………
+
+Redevance phytosanitaire à la circulation intracommunautaire et à l’exportation
+
+(Code rural et de la pêche maritime, art. L 251-17-1)
+
+89 – | à la circulation intracommunautaire (PPE) | 4273 …………………………
+
+90 – | à l’exportation | 4274 …………………………
+
+3
+
+A | DÉCOMPTE DES TAXES ASSIMILÉES | Net à payer
+
+Taxe sur les produits phytopharmaceutiques (Code rural et de la pêche maritime, art. L 253-8-2)
+
+– | au taux de 0,9 % | Base | a
+
+– | au taux de 0,1 % | imposable | b
+
+90A | Total de la taxe sur les produits phytopharmaceutiques due (a*0,9%+b*0,1%) 4321 …………………………
+
+Taxe forfaitaire sur les ventes de métaux précieux, de bijoux, d’objets d’art, de collection et d’antiquité
+
+(CGI, art. 150 VI à VM)
+
+91 – | sur les ventes de métaux précieux, au taux de 11 % | 4268 …………………………
+
+Base imposable
+
+92 – | sur les ventes de bijoux, objets d’art, de collection ou d’antiquité, au taux de 6 % | 4270 …………………………
+
+Contribution pour le remboursement de la dette sociale (CRDS) (CGI, art. 1600-0 I) au taux de 0,5 %
+
+93 – | sur les ventes de métaux précieux | 4269 …………………………
+
+Base imposable
+
+94 – | sur les ventes de bijoux, objets d’art, de collection ou d’antiquité | 4271 …………………………
+
+95 Contribution forfaitaire pour alimentation du fonds commun des accidents du travail agricole (CGI, art. 1622) | 4272 …………………………
+
+Prélèvements sur les paris hippiques
+
+96 – | au profit de l’État (CGI, art. 302 bis ZG), au taux de 20,2 % | 4256 …………………………
+
+– | au profit des organismes de sécurité sociale
+
+97 (CSS, art. L137-20), au taux de 6,9 % | 4259 …………………………
+
+Base imposable
+
+– | engagés | depuis | l’étranger | sur | des | courses | françaises
+
+98 et regroupés en France (CGI, art. 302 bis ZO), au taux de 12 % | 4255 …………………………
+
+98A Prélèvement sur les paris hippiques portant sur des épreuves passées (CGI, art. 302
+
+bis ZG, II), au taux de 20,2 % | Base imposable | 4336 …………………………
+
+Redevance due par les opérateurs agréés de paris hippiques en ligne
+
+99 – | Enjeux relatifs aux courses de trot (CGI, art. 1609 tertricies) (cf. notice pour les taux applicables) | 4266 …………………………
+
+100 – | Enjeux relatifs aux courses de galop (CGI, art. 1609 tertricies) (cf. notice pour les taux applicables) | 4267 …………………………
+
+Prélèvements sur les paris sportifs en ligne
+
+101
+
+A– | au profit de l’État (CGI, art. 302 bis ZH), au taux de 33,7 % | 4309 …………………………
+
+102 – | au profit des organismes de sécurité sociale (CSS, art. L137-21)
+
+(cf. notice pour les taux applicables) | Base imposable | 4310 …………………………
+
+A
+
+103 – | au profit de l’agence nationale du sport (ANS) (CGI, art. 1609 tricies), au taux
+
+de 10,6 % | 4311 …………………………
+
+A
+
+Prélèvements sur les paris sportifs commercialisés en réseau physique de distribution
+
+101
+
+B– | au profit de l’État (CGI, art. 302 bis ZH), au taux de 27,9 % | 4306 …………………………
+
+102 – | au profit des organismes de sécurité sociale (CSS, art. L137-21)
+
+(cf. notice pour les taux applicables) | Base imposable | 4307 …………………………
+
+B
+
+103 – | au profit de l’agence nationale du sport (ANS) (CGI, art. 1609 tricies), au taux
+
+de 6,6 % | 4308 …………………………
+
+B
+
+Prélèvements sur les jeux de cercle en ligne
+
+104 – | au profit de l’État (CGI, art. 302 bis ZI), au taux de 1,8 % | 4258 …………………………
+
+– | au profit des organismes de sécurité sociale (CSS, art. L137-22) | Base imposable
+
+105 (cf. notice pour les taux applicables) | 4261 …………………………
+
+Prélèvement au profit de l’agence nationale du sport (ANS) sur les jeux
+
+107
+
+commercialisés par la Française des jeux (CGI, art. 1609 novovicies), au taux de | Base imposable | 4312 …………………………
+
+A
+
+5,1 %
+
+107 Prélèvement progressif dû par les clubs de jeux (II de l'article 34 de la loi n° 2017-
+
+1775 du 28 décembre 2017 de finances rectificative pour 2017) | Base imposable | 4290 …………………………
+
+B
+
+107 Sommes constatées par les clubs de jeux au titre des "orphelins" (arrêté du 23 février 2021 relatif aux modalités de
+
+déclaration et d’encaissement des sommes qualifiées d’orphelins versées par les clubs de jeux) | 4304 …………………………
+
+C
+
+107 Contribution sur les publicités et actions promotionnelles due par les opérateurs de
+
+jeux et paris (CSS, art. L137-27), au taux de 15 % | Base imposable | 4337 …………………………
+
+D
+
+4
+
+A | DÉCOMPTE DES TAXES ASSIMILÉES | Net à payer
+
+Taxe annuelle sur les véhicules lourds de transport de marchandises (CIBS, 2° de l’art. L421-94)
+
+Nombre de véhicules | dont nombre de
+
+véhicules rail-route | Montant de la taxe
+
+PTAC inférieur à
+
+27 t | 1a
+
+1-Véhicules à
+
+moteur isolés | PTAC supérieur
+
+ou égal à 27 t | 1b
+
+2-Ensembles | PTRA inférieur à
+
+39 t | 2a
+
+articulés
+
+constitués d’un
+
+tracteur et d’une | PTRA supérieur
+
+ou plusieurs | ou égal à 39 t | 2b
+
+semi-remorques
+
+3-Remorques de la catégorie O4 | 3
+
+116 | Total de la taxe annuelle sur les véhicules lourds de transport de marchandises due (1a + 1b + 2a + 2b + 3) 4303 …………………………
+
+117 Taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme (CIBS, a du 1° de l’art. L421-94). Une
+
+fiche d’aide au calcul (formulaire n°2857-FC-SD) et sa notice sont disponibles sur impots.gouv.fr | 4323 …………………………
+
+Nombre de véhicules relevant du nouveau dispositif d’immatriculation (depuis le 1er mars 2020)
+
+Nombre | de | véhicules | ne | relevant | pas | du | nouveau | dispositif | d’immatriculation:
+
+(réception européenne, dont la première mise en circulation est intervenue à compter du 1er | juin 2004 et non
+
+utilisés par le redevable avant le 1er janvier 2006)
+
+Nombre d’autres véhicules soumis à la taxe
+
+Nombre de véhicules exonérés dont la source d’énergie est l’électricité, l’hydrogène ou une combinaison
+
+des deux
+
+Nombre des autres véhicules exonérés
+
+118 Taxe annuelle sur les émissions de polluants atmosphériques des véhicules de tourisme (CIBS, b du 1° de l’art. L421-
+
+94). Une fiche d’aide au calcul (formulaire n°2858-FC-SD) et sa notice sont disponibles sur impots.gouv.fr | 4313 …………………………
+
+Nombre de véhicules exonérés
+
+Taxe annuelle incitative relative à l’acquisition de véhicules légers à faibles émissions pour les flottes comprenant au
+
+119 moins 100 véhicules (CIBS, 1°bis de l’art. L421-94). Une fiche d’aide au calcul (formulaire n°2854-FC-SD) et sa notice | 4335 …………………………
+
+n°2854-FC-NOT-SD sont disponibles sur impots.gouv.fr
+
+Nombre de véhicules taxables (b du 1° de l'article L. 421-132-4)
+
+Nombre de véhicules légers taxables à faibles émissions (2° de l'article L. 421-132-4)
+
+Nombre de véhicules taxables ayant intégré la flotte au cours de l'année civile
+
+Nombre de véhicules loués à l’entreprise ou autrement mis à sa disposition pour une durée d'au
+
+moins une année
+
+Durée cumulée d'affectation à des fins économiques, au cours de l'année civile, des véhicules
+
+taxables loués ou autrement mis à disposition pour une durée inférieure à une année
+
+Taxe sur l’exploration d’hydrocarbures calculée selon le barème fixé à l’article 1590 | Code INSEE de la
+
+collectivité | Montant
+
+du CGI et perçue au profit des collectivités territoriales
+
+– | Droits pour le département ou la collectivité territoriale :
+
+– | Droits pour le département ou la collectivité territoriale :
+
+– | Droits pour le département ou la collectivité territoriale :
+
+– | Droits pour le département ou la collectivité territoriale :
+
+– | Droits pour le département ou la collectivité territoriale :
+
+– | Droits pour le département ou la collectivité territoriale :
+
+121 | Montant total de la taxe sur l’exploration d’hydrocarbures 4291 …………………………
+
+124 Contribution sur les boissons non alcooliques contenant des sucres ajoutés (CGI,
+
+art.1613 ter) | Nombre d’hectolitres | 4294 …………………………
+
+125 Contribution sur les boissons non alcooliques (CGI, art. 1613 quater II 1°) | Nombre d’hectolitres | 4296 …………………………
+
+126 Contribution sur les boissons non alcooliques contenant des édulcorants de
+
+4295 ………………………… | ‍ | synthèse (CGI, art. 1613 quater II 2°), | Nombre d’hectolitres
+
+5
+
+A | DÉCOMPTE DES TAXES ASSIMILÉES | Net à payer
+
+Contribution sur les eaux minérales naturelles (CGI, art. 1582)
+
+Code INSEE de la
+
+Nombre d’hectolitres | Montant
+
+commune
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+– | Droits pour la commune :
+
+128 | Montant total de la contribution sur les eaux minérales 4293 …………………………
+
+129 Taxe sur la mise en relation par voie électronique en vue de fournir certaines
+
+prestations de transport (CIBS, art. L453-35) | Base imposable | 4322 …………………………
+
+‍130 Taxe relative aux frais de gestion des petits colis en provenance de pays tiers | 4340 …………………………
+
+Taxe sur certains services numériques (TSN) (CIBS, art. L453-45 et L453-82)
+
+Montant dû au | Montant dû au | Montant dû au | Excédent
+
+Montant dû au | d’acompte
+
+– | Paiement | du | titre des | titre des | titre des | Acomptes
+
+titre des places | si (a+b+c+d-e) <0
+
+services de | services | services de | payés en 2025 | Solde restant dû
+
+solde de la taxe | de marché
+
+131 | mise en | relatifs aux | transmission | (e) | (à reporter | 4301 | si (a+b+c+d-e) > 0
+
+due au titre de | (a) | colonne b de la
+
+2025 | relation (b) | placements (c) | de données (d)
+
+ligne 133)
+
+Services de | Services | Services de
+
+Chiffre d’affaires mondial relatif aux | Places de
+
+mise en | relatifs au | transmission | Total
+
+services numériques taxables | marché
+
+relation | placement | de données
+
+réalisés en 2025
+
+Tableau à compléter uniquement par la société désignée comme « tête de groupe – TSN » (voir notice)
+
+Montant total annuel de la taxe due par chaque société membre du groupe
+
+N° Siren ou à défaut autre identifiant | Dénomination | Montant de la
+
+taxe due
+
+Excédent
+
+restant à
+
+Excédent d’acompte 2025
+
+imputer sur
+
+Paiement de l’acompte prévu à | Montant de l’acompte dû | (report de l’excédent calculé
+
+l’acompte | Solde restant dû
+
+l’article D453-38 du CIBS, dû au titre | (a) | en ligne 131) | 4300 | si (a-b) > 0
+
+suivant ou le
+
+de la TSN 2026 | (b)
+
+solde
+
+133
+
+(si a-b < 0)
+
+TOTAL DES LIGNES 47 à 133 (à reporter ligne 29 de la CA3)
+
+6
+
+### Notice
+
+**VI. ANNEXE N° 3310 A À LA DÉCLARATION N°3310-CA3**
+
+**IMPORTANT :**
+
+- Si votre entreprise est redevable de la TVA, cette annexe doit être déposée
+en même temps que la déclaration n° 3310-CA3.
+
+- Si votre entreprise n’est pas redevable de la TVA (non-assujettie à la TVA
+en France, membre d’un assujetti unique ou bénéficiaire du régime de la
+franchise en base), l’annexe n° 3310 A peut-être déposée isolément.
+
+**CADRE A : DÉCOMPTE DES TAXES ASSIMILÉES**
+
+Ce cadre doit être rempli par les entreprises redevables de taxes fiscales et
+assimilées. Pour certaines taxes, il est également demandé d’indiquer leur
+montant en base.
+
+**✔ Ligne 47 : Taxe sur la publicité diffusée au moyen de documents imprimés (CIBS L454-29 à L454-38)**
+
+Cette taxe s’applique aux entreprises qui réalisent et distribuent des
+messages publicitaires imprimés sur des documents destinés à promouvoir leur
+société. Sont soumis à cette taxe les imprimés publicitaires et les journaux
+gratuits.
+
+Le montant de la taxe est proportionnel aux dépenses engagées par l’entreprise
+en cours de l’année civile, après déduction des dépenses exonérées et le taux
+de la taxe est de 1 %. Les différentes exonérations ainsi que les modalités
+afférentes à cette taxe sont définies aux articles du CIBS sus-mentionnés.
+
+**✔ Ligne 51 : Taxe sur les réductions de capital par annulation de titres résultant d’un rachat par les sociétés de leurs**
+
+**propres titres (CGI, art. 235 ter XB)**
+
+L’article 95 de la loi n°2025-127 du 14 février 2025 de finances pour 2025 a
+instauré, une taxe sur les réductions de capital par annulation de titres
+résultant d’un rachat par les sociétés de leurs propres titres.
+
+Cette taxe annuelle est applicable aux entreprises dont le siège est en
+France, ayant réalisé, au cours du dernier exercice clos, un chiffre
+d’affaires hors taxes (tel qu’il résulte des comptes consolidés ou combinés,
+le cas échéant) supérieur à 1 milliard d’euros.
+
+La taxe est assise sur la somme constituée d’une part, par le montant de la
+réduction de capital et d’autre part, une fraction des sommes qui revêtent sur
+le plan comptable le caractère de primes liées au capital. Cette fraction est
+calculée en retenant les sommes qui revêtent sur le plan comptable le
+caractère de primes liées au capital dans la proportion existante entre le
+montant de la réduction de capital et le montant du capital avant cette
+réduction. Le montant de ces primes s’entend avant la réalisation de la
+réduction de capital. Le taux de la taxe est fixé à l’article 235 ter XB du
+CGI.
+
+Cette taxe est applicable de manière rétroactive à l’ensemble des opérations
+de réduction de capital réalisées à compter du 1er mars 2024.
+
+**✔ Lignes 56A et 56B : Taxe sur l’exploitation des infrastructures de transport de longue distance – Acompte et solde**
+
+**(CIBS, art. L425-1 et suivants)**
+
+L’article 100 de la loi de finances pour 2024 a instauré, à compter du 1er
+janvier 2024, une taxe sur l’exploitation des infrastructures de transport de
+longue distance (c’est-à-dire les transports non urbains), lorsque cette
+exploitation remplit une double condition de dépassement de seuil : des
+revenus d’exploitation supérieurs à 120 M€ et un niveau moyen de rentabilité
+(calculé sur 3 années médianes parmi les 7 derniers exercices) qui excède 10
+%.
+
+Elle est assise sur la fraction des revenus excédant 120 M€ et son taux est
+fixé à 4,6 %.
+
+Le fait générateur de la taxe est constitué par l’achèvement de l’année
+civile. Toutefois, en cas de cessation d’activité de l’exploitant, il est
+constitué par cette cessation.
+
+La taxe est payée par acomptes. Trois acomptes doivent être acquittés lors du
+dépôt de l’annexe à la déclaration de TVA au titre des mois de mars, juin et
+septembre de l’année civile du fait générateur.
+
+Ces acomptes sont calculés sur les données d’exploitation de l’année N-1. Le
+montant de chaque acompte doit ainsi être égal au tiers du produit des
+facteurs suivants :
+
+- les revenus de l’exploitation encaissés au cours de l’année civile précédant
+celle au titre de laquelle la taxe est devenue exigible, pour la fraction qui
+excède le seuil de 120 millions d’euros ;
+
+- le taux de 4,6%.
+
+La taxe relative à l’année N est ensuite liquidée définitivement lors de la
+déclaration déposée au titre du mois de mars de l’année N+1, sauf en cas de
+cessation d'activité du redevable (dans ce cas, la taxe est liquidée dans les
+30 jours de la cessation d’activité).
+
+**✔ Lignes 58A et 58B : Taxe sur les vidéogrammes (CIBS, art. L452-28)**
+
+La taxe sur les vidéogrammes, qui remplace la composante « vente et location
+de vidéogrammes » de la taxe sur la diffusion en vidéo physique et en ligne de
+contenus audiovisuels à titre onéreux à compter du 1er janvier 2024, est
+calculée à un taux désormais fixé à 1,8025 %* qui intègre l’abattement de 65 %
+qui, jusqu’à présent, était appliqué à la base imposable. En conséquence, à
+compter du 1er janvier 2024, il ne faut plus appliquer d’abattement à la base
+imposable.
+
+Ce taux est porté à 15 % pour les contreparties des vidéogrammes sur lesquels
+sont enregistrés des contenus à caractère pornographique ou d'incitation à la
+violence.
+
+**✔ Lignes 58C et 58D : Taxe sur les locations de phonogrammes et de vidéomusiques (CGI, art. 1609 sexdecies C)**
+
+Sont soumis à la taxe les services permettant l’accès, en France, à des
+enregistrements phonographiques ou vidéomusicaux, à titre onéreux ou à titre
+gratuit par un procédé de communication électronique.
+
+La taxe est calculée en appliquant un taux de 1,2 % sur le montant des sommes
+perçues en contrepartie de ces services, soit les revenus publicitaires et les
+revenus générés par les abonnements acquittés par les utilisateurs, et
+dépassant le seuil de 20 millions d'euros. Ce seuil s'apprécie par an et par
+catégorie de service.
+
+Sont redevables de la taxe les personnes, qu’elles soient établies en France
+ou hors de France, qui encaissent ces prix, sommes ou revenus.
+
+Le fait générateur intervient à l'achèvement de l'année civile au cours de
+laquelle ces contreparties ont été encaissées. La taxe est exigible à partir
+des encaissements qui dépassent le seuil de 20 millions d'euros pour chaque
+type de service.
+
+✔
+
+**Lignes 59 et 60 : Taxe sur les services d’accès à des contenus audiovisuels à la demande (CIBS, art.L 453-25 à**
+
+**L.453-34)**
+
+La taxe sur les services d’accès à des contenus audiovisuels à la demande,
+remplace la composante « vidéo en ligne de contenus audiovisuels » de la taxe
+sur la diffusion en vidéo physique et en ligne de contenus audiovisuels à
+titre onéreux à compter du 1er janvier 2024. Le fait générateur de la taxe est
+constitué par les encaissements des services soumis à la taxe à l'achèvement
+de l'année civile. Le taux normal applicable est de 5,15 % de la base
+imposable qui comprend les abonnements et les paiements à l’acte.
+
+Ce taux est porté à 15 % pour les contreparties des vidéogrammes sur lesquels
+sont enregistrés des contenus à caractère pornographique ou d'incitation à la
+violence.
+
+**✔ Lignes 60A et 60B : Taxe sur la publicité diffusée au moyen de services d’accès à des contenus audiovisuels à la**
+
+**demande (CIBS, art. L.454-16 à L.454-28)**
+
+Est soumis à la taxe le service de diffusion de messages publicitaires et de
+parrainage sur un service d'accès à des contenus audiovisuels qui répondent
+aux conditions prévues à l'article L. 454-18. Le fait générateur de la taxe
+est constitué par l'achèvement de l'année civile au cours de laquelle une
+personne a encaissé des contreparties au titre des services soumis à la taxe.
+Le montant de la taxe ne s’applique qu’à la fraction excédant 100 000 euros de
+la somme des contreparties des services de diffusion de messages publicitaires
+et de parrainage taxables encaissées au cours de l'année civile. Le taux
+normal applicable est de 5,15 % de la base imposable qui comprend les
+abonnements et les paiements à l’acte. Ce taux est porté à 15 % pour les
+contreparties des vidéogrammes sur lesquels sont enregistrés des contenus à
+caractère pornographique ou d'incitation à la violence.
+
+**✔ Ligne 61 : Taxe due par les employeurs de main d’œuvre étrangère (CESEDA, art. L436-10)**
+
+La taxe due par les employeurs de main d’œuvre étrangère est transférée à la
+DGFiP depuis le 01/01/2023. Elle est déclarée et payée annuellement à terme
+échu.
+
+Une fiche d’aide au calcul de la taxe (formulaire n° 2859-FC-SD) est
+disponible en ligne sur impots.gouv.fr.
+
+**✔ Lignes 65 et 65A : Taxe sur les communications électroniques (CIBS art. L 453-1 et suivants)**
+
+Sont assujettis à la taxe les opérateurs de communications électroniques qui
+fournissent un service en France, qu’ils soient établis en France, dans un
+autre État membre de l’Union Européenne, ou en dehors de l’Union Européenne,
+et qui ont fait une déclaration préalable auprès de l’ARCEP. Les sommes qui
+doivent être comprises dans la base d’imposition sont :
+
+- celles relatives aux services fixes (téléphonie fixe et Internet), y compris
+les services de télécommunications fournis sous forme de cartes prépayées ;
+
+- celles relatives aux services mobiles (voix et messagerie, Internet, SMS,
+MMS, courriel), y compris les services de télécommunications fournis sous
+forme de cartes prépayées ;
+
+- celles relatives aux services de capacité (liaisons louées et transport de
+données).L'article 302 bis KH du CGI prévoit que la taxe est calculée
+annuellement :
+
+La taxe est calculée annuellement :
+
+- sur l’intégralité des encaissements intervenus au cours de l’année civile au
+cours de laquelle la taxe est due, déduction faite du montant des dotations
+aux amortissements comptabilisés au titre de l’exercice clos au titre de
+l’année au titre de laquelle la taxe est due ;
+
+- en appliquant le taux de 1,3 % à la part des encaissements annuels taxables,
+hors TVA, qui excède cinq millions d'euros.
+
+Les redevables de la taxe l’acquittent par acomptes mensuels ou trimestriels,
+selon la périodicité du dépôt de leur déclaration de TVA.
+
+Pour plus de précisions sur cette taxe vous pouvez consulter le BOI-TCA-OCE.
+
+**✔ Ligne 81 : Taxe sur les éoliennes maritimes situées sur le domaine public maritime (DPM) (CGI art. 1519 B à 1519 C)**
+
+La taxe sur les éoliennes maritimes situées en DPM est perçue à compter de
+l’année suivant la mise en service du parc éolien. La date de mise en service
+s'entend de celle du premier raccordement au réseau électrique.
+
+La taxe est due pour l'année entière à raison des installations imposables au
+1er janvier.
+
+La taxe est déclarée et acquittée par l'exploitant du parc éolien :
+
+- lors du dépôt de la déclaration de TVA du mois de mars ou du premier
+trimestre de l'année au titre de laquelle la taxe est due pour les redevables
+de la TVA ;
+
+- au plus tard le 25 avril de l'année au cours de laquelle la taxe est due
+pour les personnes non redevables de la TVA.
+
+Le tarif 2025 de la taxe est fixé à 20 248 € par mégawatt installé.
+
+**✔ Ligne 90A : Taxe sur les produits phytopharmaceutiques (code rural de la pêche maritime, art. L253-8-2)**
+
+La taxe sur les produits phytopharmaceutiques est due par les entreprises
+titulaires d’une autorisation de mise sur le marché (AMM) ou d’un permis de
+commerce parallèle de ces produits valides au 1er janvier de l’année
+d’imposition. Une aide au calcul de la taxe est disponible en ligne sur
+impots.gouv.fr et sera actualisée au mois d’avril des nouvelles AMM. Cette
+aide vous permettra de déterminer les éléments à reporter sur le formulaire
+3310 A mais n’a pas vocation à être déposée avec la déclaration.
+
+**✔ Lignes 96, 97 et 98 : Prélèvements sur les paris hippiques (CGI, art. 302 bis ZG, art. 302 bis ZO et CSS, art. L137-20)**
+
+Il est institué, pour le pari mutuel organisé et exploité par les sociétés de
+courses dans les conditions fixées par l'article 5 de la loi du 2 juin 1891
+ayant pour objet de réglementer l'autorisation et le fonctionnement des
+courses de chevaux et pour les paris hippiques en ligne mentionnés à l'article
+11 de la loi n° 2010-476 du 12 mai 2010 relative à l'ouverture à la
+concurrence et à la régulation du secteur des jeux d'argent et de hasard en
+ligne, à l'exception des paris hippiques organisés en la forme mutuelle sur
+des épreuves hippiques passées, un prélèvement sur le produit brut des jeux.Le
+taux du prélèvement est fixé à :
+
+- 20,2 % du produit brut des jeux au titre des paris hippiques régis par le
+règlement du Pari Mutuel applicable dans le réseau urbain et sur les
+hippodromes et du produit brut des jeux au titre des paris hippiques en ligne
+;
+
+- 6,9 % du produit brut des jeux au titre des paris hippiques régis par le
+règlement du Pari Mutuel applicable dans le réseau urbain et sur les
+hippodromes et du produit brut des jeux au titre des paris hippiques en ligne
+;
+
+- 12 % pour les paris engagés depuis l'étranger et regroupés en France.
+
+**✔ Ligne 98A : Prélèvement sur les paris hippiques portant sur des épreuves passées (CGI, art. 302 bis ZG, II)**
+
+Il est institué un prélèvement sur le produit brut des jeux pour le pari
+mutuel organisé sur des épreuves hippiques passées et exploitées par les
+sociétés de courses dans les conditions fixées à l'article 5 de la loi du 2
+juin 1891 et pour les paris hippiques en ligne mentionnés à l'article 11 de la
+loi n° 2010-476 du 12 mai 2010, organisés en la forme mutuelle sur des
+épreuves hippiques passées.Le taux du prélèvement est fixé à 20,2 % (article
+302 bis ZK du CGI) et s’applique sur le produit brut des jeux pour les paris
+sur des épreuves hippiques passées.
+
+**✔ Lignes 99 et 100 : Redevance due par les opérateurs agréés de paris hippiques en ligne (CGI, art. 1609 tertricies)**
+
+À compter du 1er janvier 2026, le taux de la redevance est fixé à 26,8 %
+(Article 331W de l’annexe III du CGI modifié par le décret n°2025-1309 du 24
+décembre 2025).
+
+**✔ Lignes 102A et 102B : Prélèvements sur les paris sportifs (code de la sécurité sociale art. L137-21)**
+
+Jusqu’au 30 juin 2025, le taux du prélèvement est fixé à :
+
+- 6,6 % du produit brut des jeux pour les paris sportifs commercialisés en
+réseau physique de distribution ;
+
+- 10,6 % pour les paris sportifs en ligne.
+
+À compter du 1er juillet 2025, le taux du prélèvement est fixé à :
+
+- 7,6 % du produit brut des jeux pour les paris sportifs commercialisés en
+réseau physique de distribution ;
+
+- 15 % pour les paris sportifs en ligne.
+
+**✔ Ligne 105 : Prélèvements sur les jeux de cercle en ligne (code de la sécurité sociale art. L137-22)**
+
+Il est institué, pour les jeux de cercle en ligne organisés et exploités dans
+les conditions fixées à l'article 14 de la loi n° 2010-476 du 12 mai 2010, un
+prélèvement sur le produit brut des jeux, constitué par la différence entre
+les sommes engagées par les joueurs et les sommes versées ou à reverser aux
+gagnants. Les sommes engagées par les joueurs à compter du 1er juillet 2025
+sont définies comme des sommes misées, y compris celles apportées par
+l'opérateur à titre gracieux, à compter de la date de réalisation du ou des
+événements sur lesquels repose le jeu.
+
+Jusqu’au 30 juin 2025, le taux du prélèvement est fixé à 0,2 % sur les sommes
+engagées par les joueurs.
+
+À compter du 1er juillet 2025, le taux du prélèvement est fixé à 10 % sur le
+produit brut des jeux.
+
+**✔ Ligne 107D : Contribution sur les publicités et actions promotionnelles due par les opérateurs de jeux et paris (code**
+
+**de la sécurité sociale, art. L137-27)**
+
+L’article 32 de la loi n° 2025-199 du 28 février 2025 de financement de la
+sécurité sociale pour 2025 a instauré, au profit de la Caisse nationale de
+l’assurance maladie, une contribution à la charge des opérateurs se livrant à
+l’exploitation des activités mentionnées à l’article L. 320-6 du code de la
+sécurité intérieure.
+
+La contribution est due annuellement et est assise sur les charges
+comptabilisées au cours du ou des exercices clos à compter du 1er juillet
+2025, au titre :
+
+- des frais de publication et des achats d'espaces publicitaires, quelle que
+soit la nature du support retenu, ainsi que des frais engagés auprès de
+personnes morales ou physiques assurant la promotion de l'opérateur ;
+
+- des prestations externalisées de même nature que celles mentionnées
+ci-dessus, à hauteur du montant hors taxes facturé.
+
+Pour les établissements titulaires d’une autorisation mentionnée à l’article
+L. 321-1 du code de la sécurité intérieure, seules les dépenses de publicité
+afférentes à l’activité de jeux d’argent et de hasard sont incluses dans
+l’assiette de la contribution.
+
+Le taux de la contribution est fixé à 15 %.
+
+**✔ Ligne 116 : Taxe annuelle sur les véhicules lourds de transport de marchandises (CIBS, art. L421-94)**
+
+La taxe annuelle sur les véhicules lourds de transport de marchandises (ex-
+taxe à l’essieu) concerne les véhicules dont le poids total en charge est au
+moins égal à douze tonnes, utilisés en France métropolitaine par une
+entreprise, pour les besoins de la réalisation d’activités économiques. Cette
+taxe est déclarée et payée annuellement à terme échu. Une fiche d’aide au
+calcul de la taxe (formulaire N° 2856-FC-SD) ainsi qu’une notice spécifique
+(formulaire N° 2856-NOT-SD) sont disponibles en ligne sur impots.gouv.fr.
+
+**✔ Lignes 117 et 118 : Taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme et taxe**
+
+**annuelle sur les émissions de polluants atmosphériques des véhicules de tourisme (CIBS, art. L421-94)**
+
+Des fiches d’aide au calcul de ces taxes sont disponibles sur le site
+impots.gouv.fr (formulaires n° 2857-FC-SD et 2858-FC-SD).
+
+**✔ Ligne 119 : Taxe annuelle incitative relative à l’acquisition de véhicules légers à faibles émissions pour les flottes**
+
+**comprenant au moins 100 véhicules (CIBS, 1°bis de l’art. L421-94).**
+
+Une fiche d’aide au calcul et sa notice sont disponibles sur le site
+impots.gouv.fr (formulaires n° 285 4-FC-SD et 285 4-FC-NOT-SD ).
+
+L'article A421-46-1 du code des impositions sur les biens et services indique
+:
+
+Pour l'application du dernier alinéa de l'article D. 161-3 , la déclaration de
+la taxe annuelle incitative relative à l'acquisition de véhicules légers à
+faibles émissions, doit fait apparaître, outre le montant dû :
+
+1° Le nombre de véhicules taxables (b du 1° art L. 421-132-4 CIBS) ;
+
+2° Le nombre de véhicule légers taxables à faibles émissions (2°art L.
+421-132-4 CIBS) ;
+
+3° Le nombre de véhicules taxables qui ont intégré sa flotte au cours de
+l'année civile (a du 1° art L. 421-132-6 CIBS) ;
+
+4° Le nombre de véhicules loués à l’entreprise ou autrement mis à sa
+disposition pour une durée d'au moins une année (a du 1° art L.
+
+421-132-6 CIBS) ;
+
+5° La durée cumulée d'affectation à des fins économiques, au cours de l'année
+civile, des véhicules taxables qui lui sont loués ou autrement mis à
+disposition pour une durée inférieure à une année ( b art L. 421-132-6 CIBS).
+
+**✔ Ligne 121 : Taxe sur l’exploration d’hydrocarbures (CGI, Art 1590)**
+
+Le barème de la taxe sur l’exploration d’hydrocarbures, due à raison des
+permis exclusifs existant au 1er janvier, est fixé à l'article 1590 du CGI
+selon la période de validité des permis exclusifs de recherches et selon des
+tarifs au kilomètre carré.
+
+Par mesure de simplification, les droits sont déclarés par département ou
+collectivité territoriale, en tenant compte, le cas échéant, des différents
+permis et de la ventilation de leurs surfaces lorsque leurs périmètres
+s’étendent sur le territoire de plusieurs collectivités.
+
+**✔ Ligne 124 : Contribution sur les boissons non alcooliques – composante relative aux boissons contenant des sucres**
+
+**ajoutés (CGI, art.1613 ter)**
+
+La contribution sur les boissons contenant des sucres ajoutés s’applique aux
+boissons et jus de fruits ou de légumes contenant des sucres ajoutés, dont le
+conditionnement répond à certaines conditions, et qui présentent un titre
+alcoométrique volumique inférieur ou égal à 1,2 % (ce seuil étant ramené à 0,5
+% pour les bières de malt et mélanges de bières de malt et d’autres boissons
+non alcooliques).
+
+Vous êtes redevable de cette contribution si vous réalisez la première
+livraison ou la première utilisation en France des produits mentionnés
+précédemment, à titre gratuit ou onéreux. Aucune taxe n’est due à
+l’importation ou lors de l’acquisition intracommunautaire. Les échanges avec
+les collectivités relevant de l’article 73 de la Constitution ne sont pas
+traités différemment des échanges entre régions ou départements de métropole.
+
+Vous devez reporter le montant total de la contribution sur la déclaration
+souscrite mensuellement ou trimestriellement.
+
+Par ailleurs, vous devez tenir une comptabilité détaillée des produits soumis
+à cette contribution et fournir cette comptabilité dès la première demande aux
+agents chargés de son contrôle.
+
+Pour plus de précisions sur cette contribution vous pouvez consulter le
+BOI-TCA-BNA-10. Les obligations déclaratives sont détaillées au BOI-TCA-BNA-40
+et les tarifs de la contribution au BOI-BAREME-000038 .
+
+**✔ Ligne 125 : Contribution sur les boissons non alcooliques – composante relative à certains produits liquides (CGI,**
+
+**art. 1613 quater II 1°)**
+
+La contribution relative à certains produits liquides s’applique aux eaux, y
+compris les eaux de laboratoire, et aux boissons, autres que les sirops et les
+jus de fruits ou de légumes dont le conditionnement répond à certaines
+conditions et qui présentent un titre alcoométrique volumique inférieur ou
+égal à 1,2 % (ce seuil étant ramené à 0,5 % pour les bières de malt et les
+mélanges de bières de malt et de boissons non alcooliques).
+
+Vous êtes redevable de cette contribution si vous réalisez la première
+livraison ou la première utilisation en France des produits mentionnés
+précédemment, à titre gratuit ou onéreux.
+
+Le taux de la taxe est fixé à l’article 1613 quarter II 1°.
+
+Pour plus de précisions sur cette contribution vous pouvez consulter le
+BOI-TCA-BNA-20. Les obligations déclaratives sont détaillées au
+BOI-TCA-BNA-40.
+
+**✔ Ligne 126 : Contribution sur les boissons non alcooliques – composante relative aux boissons contenant des**
+
+**édulcorants de synthèse (CGI, art. 1613 quater II 2°)**
+
+La contribution sur les boissons contenant des édulcorants de synthèse
+s’applique aux boissons et jus de fruits ou de légumes contenant des
+édulcorants de synthèse dont le conditionnement répond à certaines conditions
+et qui présentent un titre alcoométrique volumique inférieur ou égal à 1,2 %
+(ce seuil étant ramené à 0,5 % pour les bières de malt et les mélanges de
+bières de malt et de boissons non alcooliques).
+
+Vous êtes redevable de cette contribution si vous réalisez la première
+livraison ou la première utilisation en France des produits mentionnés
+précédemment, à titre gratuit ou onéreux.
+
+Pour plus de précisions sur cette contribution vous pouvez consulter le
+BOI-TCA-BNA-20. Les obligations déclaratives sont détaillées au BOI-TCA-BNA-40
+et les tarifs de la contribution au BOI-BAREME-000038.
+
+**✔ Ligne 128 : Contribution sur les eaux minérales naturelles (CGI, art. 1582)**
+
+Les communes sur le territoire desquelles sont situées des sources d’eaux
+minérales peuvent instituer, à leur profit, une contribution sur ces eaux.
+Cette contribution est due par l’exploitant de la source à raison des
+livraisons des eaux minérales de source qu’il réalise, à titre gratuit ou
+onéreux. Elle est exigible lors de cette livraison et est assise sur le volume
+des eaux minérales de source.
+
+La commune fixe, par délibération, le tarif ou les tarifs marginaux, dans la
+limite de 0,58 € par hectolitre. Ce plafond peut être porté à 0,70 € par
+hectolitre pour certaines communes.
+
+Pour plus de précisions sur cette contribution vous pouvez consulter le
+BOI-TCA-BNA-30. Les obligations déclaratives sont détaillées au
+BOI-TCA-BNA-40.
+
+L’ensemble des contributions sur les boissons sont le cas échéant cumulables.
+
+**✔ Ligne 129 : Taxe sur la mise en relation par voie électronique en vue de fournir certaines prestations de transport**
+
+**(CIBS art. L453-35 à L- 453- 44)**
+
+La taxe sur la mise en relation par voie électronique en vue de fournir
+certaines prestations de transport a été instaurée par l’article 116 de la loi
+n° 2021-1900 du 30 décembre 2021 de finances pour 2022.
+
+Est soumis à la taxe le service de mise en relation par voie électronique
+entre différentes personnes en vue de réaliser des opérations économiques qui
+répond aux conditions cumulatives suivantes :
+
+• ces opérations économiques comprennent un transport de personnes ou de
+marchandises répondant à certains critères et sont réalisées par un
+travailleur indépendant ;
+
+• l'exploitant du service de mise en relation détermine les caractéristiques
+et le prix de l’opération ou du transport.
+
+La taxe est due par toute personne qui exploite un service de mise en relation
+par voie électronique en vue de fournir les prestations de transport. Le
+montant de la taxe est calculé en appliquant à la base d’imposition un taux
+fixé par un arrêté conjoint des ministres chargés du budget, des transports et
+du travail et ne peut excéder 0,5 %. Le taux actuellement en vigueur est fixé
+à 0,46 %.
+
+**✔ Ligne 130 : Taxe relative au frais de gestion des petits colis en provenance de pays tiers (article 82 de la loi de finances**
+
+pour 2026)
+
+Sont assujetties à cette taxe les importations d’articles de marchandise en
+provenance de pays tiers à l’UE qui remplissent cumulativement l'ensemble des
+conditions suivantes :
+
+- l'importation est effectuée sur la partie française du territoire douanier
+européen (métropole, territoires des collectivités régies par l’article 73 de
+la Constitution, Saint-Martin et Monaco) ;
+
+- les marchandises sont expédiées dans des envois de faible valeur dont le
+montant n'excède pas 150 € ;
+
+- l'importation est déclarée à la Douane via la procédure simplifiée dite «
+
+H7 ».
+
+Cette taxe ne s’applique pas aux échanges entre la métropole et les
+collectivités régies par l’article 73 de la Constitution. De même sont exclues
+de son champ d’application les importations en provenance des territoires
+nationaux des États membres qui ne relèvent pas du territoire douanier de
+l’Union tel que défini par le 1 de l’article 4 du règlement (UE) n° 952/2013
+du Parlement européen et du Conseil du 9 octobre 2013 établissant le code des
+douanes de l’Union (CDU).
+
+La taxe est exigible lors de la survenance du fait générateur, c’est-à-dire au
+moment de l’importation. La base imposable est constituée uniquement de la
+valeur hors taxe des produits sans tenir compte du montant des assurances ni
+des frais de transports lorsque leur montant est individualisé. Si ces
+montants ne sont pas individualisés alors ils sont compris dans la base
+imposable.
+
+Le montant de la taxe est fixé à 2 euros par article de marchandise soit par
+ligne de référence douanière (nomenclature harmonisée à 6 chiffres) au regard
+du Référentiel Intégré Tarifaire Automatisé - RITA - disponible ici et non pas
+par quantité de produit importé. Lors de la déclaration effectuée via la
+procédure simplifiée dite «
+
+H7 », le montant de la taxe due est pré-liquidé (calculé) par la Douane, il
+doit être reporté en ligne 130.
+
+Exemple de calcul : une importation de deux chemises (19 € hors taxe l'unité)
+et trois pantalons (28 € hors taxe l’unité). Le montant total de l'envoi
+s'élève donc à 122 € (2 x 19 + 3 x 28) donc éligible à la taxe.
+
+Au regard de la nomenclature disponible dans la base RITA, les codes sont :
+
+- 620462 : Pantalons, salopettes à bretelles, culottes et shorts de coton
+
+- 620520 : Chemises et chemisettes, pour hommes ou garçonnets de coton
+
+Prix unitaire 28 € Prix unitaire 19 € Le montant de la taxe petits colis
+s'élève donc à : 2 ×
+
+2 € soit 4 €.
+
+Quantité : 3
+
+Quantité : 2
+
+Lorsqu’il n’est pas lui-même redevable, le déclarant doit transmettre au
+redevable, ou lui rendre accessible par voie électronique, le montant de la
+taxe exigible et les informations nécessaires pour la constater.
+
+La taxe entre en vigueur à compter du 1er mars 2026 et sera abrogée lors de
+l’entrée en vigueur de la version européenne de cette taxe ou, au plus tard,
+le 31 décembre 2026.
+
+**✔ Lignes 131 et 133 : Taxe sur certains services numériques (TSN) (CIBS, art. L453-45 et L453-82)**
+
+L’article 1 de loi n° 2019-759 du 24 juillet 2019 a instauré en France une
+taxe sur certains services fournis par les grandes entreprises du secteur
+numérique (intermédiation numérique et services de publicité ciblée), sous
+réserve de l’atteinte de seuils appréciés au niveau mondial (750 M€) et
+national (25 M€).
+
+La taxe est calculée en appliquant un taux de 3 % sur le montant des sommes
+perçues en contrepartie de ces services numériques, dans la mesure où ces
+sommes sont rattachables à la France.
+
+Si votre société fait partie d’un groupe d’entreprises liées entre elles,
+directement ou indirectement, au sens du II de l’article L. 233-16 du code de
+commerce, un régime optionnel permet de désigner une unique entreprise, en
+tant que « redevable de référence », pour accomplir les formalités
+déclaratives et de paiement de l’ensemble des redevables du groupe.
+
+Si l’entreprise soumise à l’accomplissement des modalités déclaratives et de
+paiement n’est pas établie dans un État membre de l’Union européenne, en
+Islande ou en Norvège, vous devez faire accréditer un représentant fiscal
+auprès du service des impôts compétent. Ce représentant, établi en France,
+s’engage à remplir les formalités, et à acquitter la taxe à votre place.
+
+Pour plus d’informations, vous pouvez vous reporter au Bulletin officiel des
+finances publiques relatif à la taxe sur certains services fournis par les
+grandes entreprises du secteur numérique qui est en ligne sur le site
+impots.gouv.fr (BOI-TCA-TSN).
+
+```catala
+champ d'application TaxesAssimilées:
+  # « TOTAL DES LIGNES 47 à 133 (à reporter ligne 29 de la CA3) »
+  définition total_lignes_47_à_133 égal à
+    combine tout x parmi taxes dans total initialement 0 € avec total + (arrondi de x)
+
+champ d'application TaxePublicitéImprimés:
+  # « 47 Taxe sur la publicité diffusée au moyen de documents imprimés (CIBS,
+  # art. L454-29), au taux de 1 % »
+  définition ligne_47 égal à arrondi de ((arrondi de base_imposable) * 1 %)
+
+champ d'application TaxeProduitsPhytopharmaceutiques:
+  # « 90A Total de la taxe sur les produits phytopharmaceutiques due
+  # (a*0,9%+b*0,1%) »
+  définition ligne_90a égal à
+    arrondi de ((arrondi de base_a) * 0,009 + (arrondi de base_b) * 0,001)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTotal:
+  résultat r contenu TaxesAssimilées
+
+champ d'application TestTotal:
+  définition r égal à résultat de TaxesAssimilées avec {
+    -- taxes: [120,50 €; 30,49 €; 25 000 000 €]
+  }
+  assertion r.total_lignes_47_à_133 = 25 000 151 €
+
+#[test]
+déclaration champ d'application TestLignes:
+  résultat pub contenu TaxePublicitéImprimés
+  résultat phyto contenu TaxeProduitsPhytopharmaceutiques
+
+champ d'application TestLignes:
+  définition pub égal à résultat de TaxePublicitéImprimés avec { -- base_imposable: 3 000 000 050 € }
+  assertion pub.ligne_47 = 30 000 001 €
+  définition phyto égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 100 000 €
+    -- base_b: 50 500 €
+  }
+  # 900 € + 50,50 € = 950,50 €, arrondi à 951 €.
+  assertion phyto.ligne_90a = 951 €
+```

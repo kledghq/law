@@ -1,0 +1,399 @@
+> Module Cgi_1478
+
+## Code général des impôts, article 1478
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section V : Taxe professionnelle ; V : Etablissement de la taxe ; Annualité de la taxe_
+
+**CFE de l'année de création et de l'année suivante (I et II).** Le champ
+SituationAnnée dit, pour un établissement créé une année donnée, si la CFE
+est due au titre d'une année d'imposition et sur quelle part de la base :
+elle n'est pas due pour l'année de la création (II, premier alinéa), la base
+est réduite de moitié pour la première année d'imposition (II, troisième
+alinéa), elle est entière ensuite. Il donne aussi l'année dont le
+31 décembre sert à calculer la base des deux années suivant la création
+(II, deuxième alinéa).
+
+La date d'appréciation est le 1er janvier de l'année d'imposition. Les trois
+rédactions tenues ici donnent la même règle ; celle du 16 février 2025 au
+21 février 2026 ajoute au I le cas du démantèlement d'un site.
+
+Lecture retenue : la CFE est due par le redevable qui exerce l'activité le
+1er janvier (I) ; un établissement créé le 1er janvier est traité comme créé
+cette année-là.
+
+Reste à l'appréciation : la cessation en cours d'année et le dégrèvement
+« pour les mois restant à courir » (I, deuxième alinéa), les établissements
+produisant de l'énergie électrique (III), le changement d'exploitant (IV),
+les activités saisonnières (V) et les organismes devenant imposables (VI,
+où la réduction de moitié peut ne pas s'appliquer).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1478_2012_01_01
+  -- Cgi1478_2025_02_16
+  -- Cgi1478_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération Situation:
+  # Année antérieure à la création.
+  -- AvantCréation
+  # II, premier alinéa : pas de CFE l'année de la création.
+  -- AnnéeDeCréation
+  # II, troisième alinéa : base réduite de moitié.
+  -- PremièreAnnéeImposition
+  -- AnnéeNormale
+
+déclaration champ d'application SituationAnnée:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  entrée année_création contenu entier
+  interne texte contenu Texte
+  résultat année_imposition contenu entier
+  résultat situation contenu Situation
+  résultat cotisation_due contenu booléen
+  # Part de la base retenue : 0, 0,5 ou 1.
+  résultat part_de_la_base contenu décimal
+  # La base est calculée d'après les biens dont le redevable a disposé au
+  # 31 décembre de la première année d'activité (II, deuxième alinéa).
+  résultat base_au_31_décembre_de_la_création contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à Cgi1478_2012_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1478_2025_02_16
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1478_2026_02_21
+```
+
+### Version du 2012-01-01 au 2025-02-16 | LEGIARTI000025092116
+
+I. – La cotisation foncière des entreprises est due pour l'année entière par
+le redevable qui exerce l'activité le 1er janvier.
+
+Toutefois le contribuable qui cesse toute activité dans un établissement n'est
+pas redevable de la cotisation foncière des entreprises pour les mois restant
+à courir, sauf en cas de cession de l'activité exercée dans l'établissement ou
+en cas de transfert d'activité.
+
+Lorsqu'au titre d'une année une cotisation foncière des entreprises a été
+émise au nom d'une personne autre que le redevable légal de l'impôt,
+l'imposition de ce dernier, au titre de la même année, est établie au profit
+de l'Etat dans la limite du dégrèvement accordé au contribuable imposé à tort.
+
+II. – En cas de création d'un établissement autre que ceux mentionnés au III,
+la cotisation foncière des entreprises n'est pas due pour l'année de la
+création.
+
+Pour les deux années suivant celle de la création, la base d'imposition est
+calculée d'après les biens passibles de taxe foncière dont le redevable a
+disposé au 31 décembre de la première année d'activité.
+
+En cas de création d'établissement, la base du nouvel exploitant est réduite
+de moitié pour la première année d'imposition.
+
+III. – Pour les établissements produisant de l'énergie électrique la
+cotisation foncière des entreprises est due à compter du raccordement au
+réseau. Ces établissements sont imposés, au titre de l'année du raccordement
+au réseau, d'après la valeur locative de cette année, corrigée en fonction de
+la période d'activité. Pour les deux années suivant celle du raccordement,
+leurs bases d'imposition sont calculées dans les conditions définies au
+deuxième alinéa du II.
+
+IV. – En cas de changement d'exploitant, la base d'imposition est calculée
+pour les deux années suivant celle du changement, dans les conditions définies
+au deuxième alinéa du II.
+
+Si le changement d'exploitant prend effet le 1er janvier, le nouvel exploitant
+est imposé pour l'année du changement sur les bases relatives à l'activité de
+son prédécesseur.
+
+IV bis. – Abrogé.
+
+V. – La valeur locative est corrigée en fonction de la période d'activité pour
+les exploitants d'hôtels de tourisme saisonniers classés dans les conditions
+fixées par le ministre chargé du tourisme, les restaurants, les cafés, les
+discothèques, les établissements de spectacles ou de jeux ainsi que les
+établissements thermaux, exerçant une activité à caractère saisonnier, telle
+que définie par décret.
+
+Sur décision de l'organe délibérant de la commune et de l'établissement public
+de coopération intercommunale, les dispositions du premier alinéa s'appliquent
+également aux parcs d'attractions et de loisirs exerçant une activité
+saisonnière.
+
+VI. – Les organismes mentionnés au II de l'article 1447 deviennent imposables
+dans les conditions prévues au II, à compter de l'année au cours de laquelle
+l'une des trois conditions prévues au premier alinéa du 1 bis de l'article 206
+n'est plus remplie. Lorsque l'organisme se livrait à une activité lucrative
+l'année précédant celle au cours de laquelle il devient imposable, la
+réduction de base prévue au troisième alinéa du II n'est pas applicable.
+
+Sous réserve des dispositions du deuxième alinéa du I, l'organisme reste
+redevable de la cotisation foncière des entreprises au titre de l'année au
+cours de laquelle il remplit les conditions prévues au premier alinéa du 1 bis
+de l'article 206, lorsqu'il ne les remplissait pas l'année précédente.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051202382
+
+I. – La cotisation foncière des entreprises est due pour l'année entière par
+le redevable qui exerce l'activité le 1er janvier.
+
+Toutefois le contribuable qui cesse toute activité dans un établissement n'est
+pas redevable de la cotisation foncière des entreprises pour les mois restant
+à courir, sauf en cas de cession de l'activité exercée dans l'établissement ou
+en cas de transfert d'activité ou lorsque le démantèlement et la dépollution
+du site sur lequel l'activité était exercée sont rendus obligatoires au titre
+de l'article R. 512-75-1 du code de l'environnement.
+
+Dans ce dernier cas, le contribuable demeure redevable de la cotisation
+foncière des entreprises jusqu'à la réhabilitation ou la remise en état du
+site, définie au VI du même article R. 512-75-1. Le présent alinéa exclut de
+son champ d'application les sociétés visées par une procédure collective au
+sens du livre VI du code de commerce.
+
+Lorsqu'au titre d'une année une cotisation foncière des entreprises a été
+émise au nom d'une personne autre que le redevable légal de l'impôt,
+l'imposition de ce dernier, au titre de la même année, est établie au profit
+de l'Etat dans la limite du dégrèvement accordé au contribuable imposé à tort.
+
+II. – En cas de création d'un établissement autre que ceux mentionnés au III,
+la cotisation foncière des entreprises n'est pas due pour l'année de la
+création.
+
+Pour les deux années suivant celle de la création, la base d'imposition est
+calculée d'après les biens passibles de taxe foncière dont le redevable a
+disposé au 31 décembre de la première année d'activité.
+
+En cas de création d'établissement, la base du nouvel exploitant est réduite
+de moitié pour la première année d'imposition.
+
+III. – Pour les établissements produisant de l'énergie électrique la
+cotisation foncière des entreprises est due à compter du raccordement au
+réseau. Ces établissements sont imposés, au titre de l'année du raccordement
+au réseau, d'après la valeur locative de cette année, corrigée en fonction de
+la période d'activité. Pour les deux années suivant celle du raccordement,
+leurs bases d'imposition sont calculées dans les conditions définies au
+deuxième alinéa du II.
+
+IV. – En cas de changement d'exploitant, la base d'imposition est calculée
+pour les deux années suivant celle du changement, dans les conditions définies
+au deuxième alinéa du II.
+
+Si le changement d'exploitant prend effet le 1er janvier, le nouvel exploitant
+est imposé pour l'année du changement sur les bases relatives à l'activité de
+son prédécesseur.
+
+IV bis. – Abrogé.
+
+V. – La valeur locative est corrigée en fonction de la période d'activité pour
+les exploitants d'hôtels de tourisme saisonniers classés dans les conditions
+fixées par le ministre chargé du tourisme, les restaurants, les cafés, les
+discothèques, les établissements de spectacles ou de jeux ainsi que les
+établissements thermaux, exerçant une activité à caractère saisonnier, telle
+que définie par décret.
+
+Sur décision de l'organe délibérant de la commune et de l'établissement public
+de coopération intercommunale, les dispositions du premier alinéa s'appliquent
+également aux parcs d'attractions et de loisirs exerçant une activité
+saisonnière.
+
+VI. – Les organismes mentionnés au II de l'article 1447 deviennent imposables
+dans les conditions prévues au II, à compter de l'année au cours de laquelle
+l'une des trois conditions prévues au premier alinéa du 1 bis de l'article 206
+n'est plus remplie. Lorsque l'organisme se livrait à une activité lucrative
+l'année précédant celle au cours de laquelle il devient imposable, la
+réduction de base prévue au troisième alinéa du II n'est pas applicable.
+
+Sous réserve des dispositions du deuxième alinéa du I, l'organisme reste
+redevable de la cotisation foncière des entreprises au titre de l'année au
+cours de laquelle il remplit les conditions prévues au premier alinéa du 1 bis
+de l'article 206, lorsqu'il ne les remplissait pas l'année précédente.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053544711
+
+I. – La cotisation foncière des entreprises est due pour l'année entière par
+le redevable qui exerce l'activité le 1er janvier.
+
+Toutefois le contribuable qui cesse toute activité dans un établissement n'est
+pas redevable de la cotisation foncière des entreprises pour les mois restant
+à courir, sauf en cas de cession de l'activité exercée dans l'établissement ou
+en cas de transfert d'activité.
+
+Lorsqu'au titre d'une année une cotisation foncière des entreprises a été
+émise au nom d'une personne autre que le redevable légal de l'impôt,
+l'imposition de ce dernier, au titre de la même année, est établie au profit
+de l'Etat dans la limite du dégrèvement accordé au contribuable imposé à tort.
+
+II. – En cas de création d'un établissement autre que ceux mentionnés au III,
+la cotisation foncière des entreprises n'est pas due pour l'année de la
+création.
+
+Pour les deux années suivant celle de la création, la base d'imposition est
+calculée d'après les biens passibles de taxe foncière dont le redevable a
+disposé au 31 décembre de la première année d'activité.
+
+En cas de création d'établissement, la base du nouvel exploitant est réduite
+de moitié pour la première année d'imposition.
+
+III. – Pour les établissements produisant de l'énergie électrique la
+cotisation foncière des entreprises est due à compter du raccordement au
+réseau. Ces établissements sont imposés, au titre de l'année du raccordement
+au réseau, d'après la valeur locative de cette année, corrigée en fonction de
+la période d'activité. Pour les deux années suivant celle du raccordement,
+leurs bases d'imposition sont calculées dans les conditions définies au
+deuxième alinéa du II.
+
+IV. – En cas de changement d'exploitant, la base d'imposition est calculée
+pour les deux années suivant celle du changement, dans les conditions définies
+au deuxième alinéa du II.
+
+Si le changement d'exploitant prend effet le 1er janvier, le nouvel exploitant
+est imposé pour l'année du changement sur les bases relatives à l'activité de
+son prédécesseur.
+
+IV bis. – Abrogé.
+
+V. – La valeur locative est corrigée en fonction de la période d'activité pour
+les exploitants d'hôtels de tourisme saisonniers classés dans les conditions
+fixées par le ministre chargé du tourisme, les restaurants, les cafés, les
+discothèques, les établissements de spectacles ou de jeux ainsi que les
+établissements thermaux, exerçant une activité à caractère saisonnier, telle
+que définie par décret.
+
+Sur décision de l'organe délibérant de la commune et de l'établissement public
+de coopération intercommunale, les dispositions du premier alinéa s'appliquent
+également aux parcs d'attractions et de loisirs exerçant une activité
+saisonnière.
+
+VI. – Les organismes mentionnés au II de l'article 1447 deviennent imposables
+dans les conditions prévues au II, à compter de l'année au cours de laquelle
+l'une des trois conditions prévues au premier alinéa du 1 bis de l'article 206
+n'est plus remplie. Lorsque l'organisme se livrait à une activité lucrative
+l'année précédant celle au cours de laquelle il devient imposable, la
+réduction de base prévue au troisième alinéa du II n'est pas applicable.
+
+Sous réserve des dispositions du deuxième alinéa du I, l'organisme reste
+redevable de la cotisation foncière des entreprises au titre de l'année au
+cours de laquelle il remplit les conditions prévues au premier alinéa du 1 bis
+de l'article 206, lorsqu'il ne les remplissait pas l'année précédente.
+
+### Règles calculées
+
+```catala
+champ d'application SituationAnnée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année_imposition égal à Date.accès_année de date_appréciation
+
+  définition situation sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si année_imposition < année_création alors AvantCréation
+    # II, premier alinéa : « la cotisation foncière des entreprises n'est
+    # pas due pour l'année de la création ».
+    sinon si année_imposition = année_création alors AnnéeDeCréation
+    # II, troisième alinéa : « la base du nouvel exploitant est réduite de
+    # moitié pour la première année d'imposition ».
+    sinon si année_imposition = année_création + 1
+    alors PremièreAnnéeImposition
+    sinon AnnéeNormale
+
+  définition cotisation_due égal à
+    selon situation sous forme
+    -- AvantCréation: faux
+    -- AnnéeDeCréation: faux
+    -- PremièreAnnéeImposition: vrai
+    -- AnnéeNormale: vrai
+
+  définition part_de_la_base égal à
+    selon situation sous forme
+    -- AvantCréation: 0,0
+    -- AnnéeDeCréation: 0,0
+    -- PremièreAnnéeImposition: 0,5
+    -- AnnéeNormale: 1,0
+
+  # II, deuxième alinéa : « Pour les deux années suivant celle de la
+  # création ».
+  définition base_au_31_décembre_de_la_création égal à
+    année_imposition = année_création + 1
+    ou année_imposition = année_création + 2
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSituations:
+  résultat avant contenu SituationAnnée
+  résultat création contenu SituationAnnée
+  résultat première contenu SituationAnnée
+  résultat deuxième contenu SituationAnnée
+  résultat troisième contenu SituationAnnée
+  résultat en_2019 contenu SituationAnnée
+  résultat en_2025 contenu SituationAnnée
+
+champ d'application TestSituations:
+  définition avant égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2025-01-01| -- année_création: 2026 }
+  assertion non avant.cotisation_due
+  définition création égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2026-01-01| -- année_création: 2026 }
+  assertion création.situation sous forme AnnéeDeCréation
+  assertion non création.cotisation_due
+  assertion création.part_de_la_base = 0,0
+  définition première égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2027-01-01| -- année_création: 2026 }
+  assertion première.situation sous forme PremièreAnnéeImposition
+  assertion première.cotisation_due
+  assertion première.part_de_la_base = 0,5
+  assertion première.base_au_31_décembre_de_la_création
+  définition deuxième égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2028-01-01| -- année_création: 2026 }
+  assertion deuxième.situation sous forme AnnéeNormale
+  assertion deuxième.part_de_la_base = 1,0
+  assertion deuxième.base_au_31_décembre_de_la_création
+  définition troisième égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2029-01-01| -- année_création: 2026 }
+  assertion non troisième.base_au_31_décembre_de_la_création
+  # Rédaction de 2012.
+  définition en_2019 égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2019-01-01| -- année_création: 2018 }
+  assertion en_2019.part_de_la_base = 0,5
+  # Rédaction du 16 février 2025.
+  définition en_2025 égal à résultat de SituationAnnée avec
+    { -- date_appréciation: |2025-06-30| -- année_création: 2025 }
+  assertion non en_2025.cotisation_due
+```

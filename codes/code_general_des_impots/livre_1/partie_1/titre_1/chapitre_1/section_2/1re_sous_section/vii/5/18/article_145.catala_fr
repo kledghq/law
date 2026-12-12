@@ -1,0 +1,791 @@
+> Module Cgi_145
+
+## Code général des impôts, article 145
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VII : Revenus des capitaux mobiliers ; 5 : Exonérations et régimes spéciaux ; 18° : Sociétés mères_
+
+**Conditions chiffrées du régime des sociétés mères (1, a à c).** Le champ
+RégimeSociétésMères dit si une participation ouvre droit au régime à la date
+de mise en paiement des produits : titres nominatifs ou déposés (a), détenus
+en pleine propriété ou en nue-propriété et représentant au moins 5 % du
+capital de la société émettrice, ou au moins 2,5 % du capital et 5 % des
+droits de vote quand la société participante est contrôlée par des
+organismes sans but lucratif (b). Il donne le délai de conservation (deux
+ans, ou cinq ans dans le second cas) et le jour où il est accompli (c).
+
+Lectures retenues. Le régime s'applique dès la première année : le délai de
+conservation est un engagement, dont le non-respect se régularise ; le champ
+ne l'exige donc pas pour l'éligibilité et rend seulement sa date. Le délai se
+compte de date à date depuis l'acquisition ou la souscription. Restent à
+l'appréciation : l'assujettissement de la société à l'impôt sur les sociétés
+au taux normal, les titres exclus (prêtés, mis en pension), les fusions et
+apports (c, alinéas suivants), les produits exclus du 6, la participation
+de 22 800 000 € du 9.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi145_2019_01_01
+  -- Cgi145_2019_07_21
+  -- Cgi145_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RégimeSociétésMères:
+  # Date de mise en paiement des produits de la participation.
+  entrée date_appréciation contenu date
+  # Part du capital et des droits de vote de la société émettrice.
+  entrée part_du_capital contenu décimal
+  entrée part_des_droits_de_vote contenu décimal
+  # Société participante contrôlée par un ou plusieurs organismes à but non
+  # lucratif mentionnés au 1 bis de l'article 206.
+  entrée contrôlée_par_organismes_sans_but_lucratif contenu booléen
+  entrée titres_nominatifs_ou_déposés contenu booléen
+  entrée pleine_ou_nue_propriété contenu booléen
+  entrée date_acquisition contenu date
+  interne texte contenu Texte
+  résultat seuil_de_droit_commun contenu booléen
+  résultat seuil_dérogatoire contenu booléen
+  résultat éligible contenu booléen
+  résultat délai_de_conservation_en_années contenu entier
+  résultat fin_du_délai_de_conservation contenu date
+  résultat délai_accompli contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi145_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Cgi145_2019_07_21
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi145_2025_02_16
+```
+
+### Version du 2019-01-01 au 2019-07-21 | LEGIARTI000037990394
+
+1. Le régime fiscal des sociétés mères, tel qu'il est défini à l'article 216,
+est applicable aux sociétés et autres organismes soumis à l'impôt sur les
+sociétés au taux normal qui détiennent des participations satisfaisant aux
+conditions ci-après :
+
+a. Les titres de participation doivent revêtir la forme nominative ou être
+déposés ou inscrits dans un compte tenu par l'un des intermédiaires suivants :
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation d'instruments financiers mentionnés aux 2° à 7° de
+l'article L. 542-1 du code monétaire et financier ;
+
+– les établissements de crédit habilités à exercer dans l'Union européenne
+l'activité de conservation et administration de valeurs mobilières mentionnée
+au 12 de l'annexe I de la directive 2013/36/UE du Parlement européen et du
+Conseil du 26 juin 2013 concernant l'accès à l'activité des établissements de
+crédit et la surveillance prudentielle des établissements de crédit et des
+entreprises d'investissement, modifiant la directive 2002/87/CE et abrogeant
+les directives 2006/48/CE et 2006/49/CE, ainsi que les entreprises
+d'investissement habilitées à exercer dans l'Union européenne l'activité de
+conservation et administration d'instruments financiers pour le compte de
+clients mentionnée au 1 de la section B de l'annexe I de la directive
+2014/65/UE du Parlement européen et du Conseil du 15 mai 2014 concernant les
+marchés d'instruments financiers et modifiant la directive 2002/92/CE et la
+directive 2011/61/ UE ;
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation qui, d'une part, sont situés dans un autre Etat ou
+territoire ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales dont
+les stipulations et la mise en œuvre permettent à l'administration d'obtenir
+des autorités de cet Etat ou territoire les informations nécessaires à la
+vérification des conditions d'application du présent article et de l'article
+216 du présent code relatives à la nature et à la durée de conservation des
+titres ainsi qu'aux droits détenus et qui, d'autre part, sont soumis à des
+obligations professionnelles équivalentes à celles prévues en application du
+1° du VI de l'article L. 621-7 du code monétaire et financier pour les teneurs
+de compte-conservateurs autres que les personnes morales émettrices ;
+
+b. Les titres de participation doivent être détenus en pleine propriété ou en
+nue-propriété et doivent représenter au moins 5 % du capital de la société
+émettrice ou, à défaut d'atteindre ce seuil, au moins 2,5 % du capital et 5 %
+des droits de vote de la société émettrice à la condition, dans ce dernier
+cas, que la société participante soit contrôlée par un ou plusieurs organismes
+à but non lucratif mentionnés au 1 bis de l'article 206 ; ce pourcentage
+s'apprécie à la date de mise en paiement des produits de la participation.
+
+Si, à la date mentionnée au premier alinéa, la participation dans le capital
+de la société émettrice est réduite à moins de 5 % du fait de l'exercice
+d'options de souscription d'actions dans les conditions prévues à l'article L.
+225-183 du code de commerce, le régime des sociétés mères lui reste applicable
+si ce pourcentage est à nouveau atteint à la suite de la première augmentation
+de capital suivant cette date et au plus tard dans un délai de trois ans ;
+
+c. Les titres de participation doivent avoir été conservés pendant un délai de
+deux ans lorsque les titres représentent au moins 5 % du capital de la société
+émettrice ou pendant un délai de cinq ans lorsque les titres représentent 2,5
+% du capital et 5 % des droits de vote de la société émettrice. En cas de
+non-respect du délai de conservation, la société participante est tenue de
+verser au Trésor une somme égale au montant de l'impôt dont elle a été
+exonérée indûment, majoré de l'intérêt de retard. Ce versement est exigible
+dans les trois mois suivant la cession.
+
+Lorsque les titres de participation sont apportés sous le bénéfice du régime
+prévu par l'article 210 A, le délai de conservation est décompté à partir de
+la date de souscription ou d'acquisition par la société apporteuse jusqu'à la
+date de cession par la société bénéficiaire de l'apport.
+
+Les titres échangés dans le cadre d'opérations dont le profit ou la perte ne
+sont pas compris dans le résultat de l'exercice de leur réalisation en
+application des 7 à 7 ter de l'article 38 et 2 de l'article 115 sont réputés
+détenus jusqu'à la cession des titres reçus en échange.
+
+Le délai mentionné au premier alinéa du présent c n'est pas interrompu en cas
+de fusion entre la personne morale participante et la société émettrice si
+l'opération est placée sous le régime prévu à l'article 210 A.
+
+Les titres prêtés, mis en pension ou remis en garantie dans les conditions
+prévues aux articles 38 bis à 38 bis-0 A bis ne peuvent être pris en compte
+par les parties au contrat en cause pour l'application du régime défini au
+présent article. De même, les titres mentionnés à l'article 38 bis A ne sont
+pas pris en compte pour l'application de ce régime.
+
+Les titres que le constituant a transférés dans un patrimoine fiduciaire dans
+les conditions prévues à l'article 238 quater B sont pris en compte pour
+l'appréciation du seuil de détention du capital mentionné au b du présent 1 et
+sont soumis au régime prévu au présent article à condition, lorsque des droits
+de vote sont attachés aux titres transférés, que le constituant conserve
+l'exercice de ces droits ou que le fiduciaire exerce ces droits dans le sens
+déterminé par le constituant, sous réserve des éventuelles limitations
+convenues par les parties au contrat établissant la fiducie pour protéger les
+intérêts financiers du ou des créanciers bénéficiaires de la fiducie. Le délai
+de conservation mentionné au premier alinéa du c n'est pas interrompu par le
+transfert des titres dans le patrimoine fiduciaire.
+
+2. à 4. (Abrogés pour la détermination des résultats des exercices ouverts à
+compter du 1er janvier 1993).
+
+4. bis et 5. (Abrogés).
+
+6. Le régime fiscal des sociétés mères n'est pas applicable :
+
+a) Aux produits des actions de sociétés d'investissement ;
+
+b) Aux produits des titres d'une société, dans la proportion où les bénéfices
+ainsi distribués sont déductibles du résultat imposable de cette société ;
+
+c) (Abrogé) ;
+
+d) Aux produits des titres d'une société établie dans un Etat ou territoire
+non coopératif, au sens de l'article 238-0 A autre que ceux mentionnés au 2°
+du 2 bis du même article 238-0 A, sauf si la société mère apporte la preuve
+que les opérations de la société établie hors de France dans laquelle est
+prise la participation correspondent à des opérations réelles qui n'ont ni
+pour objet ni pour effet de permettre, dans un but de fraude fiscale, la
+localisation de bénéfices dans un Etat ou territoire non coopératif ;
+
+e) Aux produits des parts de sociétés immobilières inscrites en stock à
+l'actif de sociétés qui exercent une activité de marchand de biens, au sens du
+1° du I de l'article 35 ;
+
+f) Aux dividendes distribués aux actionnaires des sociétés immobilières pour
+le commerce et l'industrie et prélevés sur les bénéfices exonérés mentionnés à
+l'avant-dernier alinéa du 3° quater de l'article 208 ;
+
+g) Aux dividendes distribués aux actionnaires des sociétés agréées pour le
+financement des télécommunications mentionnées à l'article 1er de la loi de
+finances rectificative pour 1969 (n° 69-1160 du 24 décembre 1969) et des
+sociétés qui redistribuent les dividendes d'une société immobilière pour le
+commerce et l'industrie en application du dernier alinéa du 3° quinquies de
+l'article 208 ;
+
+h) Aux produits et plus-values nets distribués par les sociétés de
+capital-risque exonérés en application du 3° septies du même article 208 ;
+
+i) Aux bénéfices distribués aux actionnaires :
+
+– des sociétés d'investissements immobiliers cotées et de leurs filiales
+mentionnées à l'article 208 C et prélevés sur les bénéfices exonérés en
+application du premier alinéa du II du même article et non réintégrés en
+application du IV dudit article ;
+
+– des sociétés étrangères ayant une activité identique à celles mentionnées au
+même article 208 C et qui sont exonérées, dans l'Etat où elles ont leur siège
+de direction effective, de l'impôt sur les sociétés de cet Etat ;
+
+j) Aux revenus et profits distribués aux actionnaires de sociétés de placement
+à prépondérance immobilière à capital variable mentionnées au 3° nonies de
+l'article 208 et à ceux de leurs filiales ayant opté pour le régime prévu au
+II de l'article 208 C ;
+
+k) (Abrogé)
+
+7. (Abrogé) ;
+
+8. (Transféré sous le paragraphe 6 d ci-dessus) ;
+
+9. Une participation détenue en application des articles L. 512-47, L. 512-55
+et L. 512-106 du code monétaire et financier ou de l'article 3 de la loi n°
+2006-1615 du 18 décembre 2006 ratifiant l'ordonnance n° 2006-1048 du 25 août
+2006 relative aux sociétés anonymes coopératives d'intérêt collectif pour
+l'accession à la propriété qui remplit les conditions ouvrant droit au régime
+fiscal des sociétés mères autres que celle relative au taux de participation
+au capital de la société émettrice peut ouvrir droit à ce régime lorsque son
+prix de revient, apprécié collectivement ou individuellement pour les entités
+visées ci-dessus, est au moins égal à 22 800 000 €.
+
+### Version du 2019-07-21 au 2025-02-16 | LEGIARTI000041467867
+
+1. Le régime fiscal des sociétés mères, tel qu'il est défini à l'article 216,
+est applicable aux sociétés et autres organismes soumis à l'impôt sur les
+sociétés au taux normal qui détiennent des participations satisfaisant aux
+conditions ci-après :
+
+a. Les titres de participation doivent revêtir la forme nominative ou être
+déposés ou inscrits dans un compte tenu par l'un des intermédiaires suivants :
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation d'instruments financiers mentionnés aux 2° à 7° de
+l'article L. 542-1 du code monétaire et financier ;
+
+– les établissements de crédit habilités à exercer dans l'Union européenne
+l'activité de conservation et administration de valeurs mobilières mentionnée
+au 12 de l'annexe I de la directive 2013/36/UE du Parlement européen et du
+Conseil du 26 juin 2013 concernant l'accès à l'activité des établissements de
+crédit et la surveillance prudentielle des établissements de crédit et des
+entreprises d'investissement, modifiant la directive 2002/87/CE et abrogeant
+les directives 2006/48/CE et 2006/49/CE, ainsi que les entreprises
+d'investissement habilitées à exercer dans l'Union européenne l'activité de
+conservation et administration d'instruments financiers pour le compte de
+clients mentionnée au 1 de la section B de l'annexe I de la directive
+2014/65/UE du Parlement européen et du Conseil du 15 mai 2014 concernant les
+marchés d'instruments financiers et modifiant la directive 2002/92/CE et la
+directive 2011/61/ UE ;
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation qui, d'une part, sont situés dans un autre Etat ou
+territoire ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales dont
+les stipulations et la mise en œuvre permettent à l'administration d'obtenir
+des autorités de cet Etat ou territoire les informations nécessaires à la
+vérification des conditions d'application du présent article et de l'article
+216 du présent code relatives à la nature et à la durée de conservation des
+titres ainsi qu'aux droits détenus et qui, d'autre part, sont soumis à des
+obligations professionnelles équivalentes à celles prévues en application du
+1° du VI de l'article L. 621-7 du code monétaire et financier pour les teneurs
+de compte-conservateurs autres que les personnes morales émettrices ;
+
+b. Les titres de participation doivent être détenus en pleine propriété ou en
+nue-propriété et doivent représenter au moins 5 % du capital de la société
+émettrice ou, à défaut d'atteindre ce seuil, au moins 2,5 % du capital et 5 %
+des droits de vote de la société émettrice à la condition, dans ce dernier
+cas, que la société participante soit contrôlée par un ou plusieurs organismes
+à but non lucratif mentionnés au 1 bis de l'article 206 ; ce pourcentage
+s'apprécie à la date de mise en paiement des produits de la participation.
+
+Si, à la date mentionnée au premier alinéa, la participation dans le capital
+de la société émettrice est réduite à moins de 5 % du fait de l'exercice
+d'options de souscription d'actions dans les conditions prévues à l'article L.
+225-183 du code de commerce, le régime des sociétés mères lui reste applicable
+si ce pourcentage est à nouveau atteint à la suite de la première augmentation
+de capital suivant cette date et au plus tard dans un délai de trois ans ;
+
+c. Les titres de participation doivent avoir été conservés pendant un délai de
+deux ans lorsque les titres représentent au moins 5 % du capital de la société
+émettrice ou pendant un délai de cinq ans lorsque les titres représentent 2,5
+% du capital et 5 % des droits de vote de la société émettrice. En cas de
+non-respect du délai de conservation, la société participante est tenue de
+verser au Trésor une somme égale au montant de l'impôt dont elle a été
+exonérée indûment, majoré de l'intérêt de retard. Ce versement est exigible
+dans les trois mois suivant la cession.
+
+Lorsque les titres de participation sont apportés sous le bénéfice du régime
+prévu par l'article 210 A, le délai de conservation est décompté à partir de
+la date de souscription ou d'acquisition par la société apporteuse jusqu'à la
+date de cession par la société bénéficiaire de l'apport.
+
+Les titres échangés dans le cadre d'opérations dont le profit ou la perte ne
+sont pas compris dans le résultat de l'exercice de leur réalisation en
+application des 7 à 7 ter de l'article 38 et 2 de l'article 115 sont réputés
+détenus jusqu'à la cession des titres reçus en échange.
+
+Le délai mentionné au premier alinéa du présent c n'est pas interrompu en cas
+de fusion entre la personne morale participante et la société émettrice si
+l'opération est placée sous le régime prévu à l'article 210 A.
+
+Les titres prêtés, mis en pension ou remis en garantie dans les conditions
+prévues aux articles 38 bis à 38 bis-0 A bis ne peuvent être pris en compte
+par les parties au contrat en cause pour l'application du régime défini au
+présent article. De même, les titres mentionnés à l'article 38 bis A ne sont
+pas pris en compte pour l'application de ce régime.
+
+Les titres que le constituant a transférés dans un patrimoine fiduciaire dans
+les conditions prévues à l'article 238 quater B sont pris en compte pour
+l'appréciation du seuil de détention du capital mentionné au b du présent 1 et
+sont soumis au régime prévu au présent article à condition, lorsque des droits
+de vote sont attachés aux titres transférés, que le constituant conserve
+l'exercice de ces droits ou que le fiduciaire exerce ces droits dans le sens
+déterminé par le constituant, sous réserve des éventuelles limitations
+convenues par les parties au contrat établissant la fiducie pour protéger les
+intérêts financiers du ou des créanciers bénéficiaires de la fiducie. Le délai
+de conservation mentionné au premier alinéa du c n'est pas interrompu par le
+transfert des titres dans le patrimoine fiduciaire.
+
+Pour l'application du premier alinéa du présent c, en cas de fusion ou de
+scission sans échange de titres au sens du 3° du II de l'article L. 236-3 du
+code de commerce placée sous le régime prévu à l'article 210 A du présent
+code, les titres de la société absorbée ou scindée sont réputés détenus par la
+société participante depuis la date de leur souscription ou acquisition
+jusqu'à la date de la cession des titres de la société absorbante ou
+bénéficiaire.
+
+Toutefois, lorsque la cession de titres de la société absorbante ou
+bénéficiaire intervient moins de deux ans après l'opération de fusion ou de
+scission, elle est réputée porter sur les titres de la société absorbée ou
+scindée à concurrence du nombre de titres cédés auquel est appliqué le rapport
+entre la valeur vénale de ces titres et la somme de cette même valeur et de la
+valeur vénale des titres de la société absorbante ou bénéficiaire au jour de
+la fusion ou de la scission, dans la limite du nombre de titres détenus à
+cette date, et elle est réputée porter sur les titres de la société absorbante
+ou bénéficiaire de l'apport à hauteur du reliquat des titres cédés.
+
+Lorsque, en application du huitième alinéa du présent c, les conditions de
+durée et de seuil de détention ne sont pas remplies, à la date de la cession,
+pour les titres de la société absorbée ou scindée ou ceux de la société
+absorbante ou bénéficiaire, le régime fiscal des sociétés mères n'est pas
+applicable aux titres ne respectant pas ces conditions.
+
+Ces dispositions s'appliquent également en cas de cession dans les cinq ans de
+la fusion ou de la scission par la société mère de titres de la société
+absorbante ou bénéficiaire lorsque l'application du régime fiscal des sociétés
+mères est subordonnée au respect d'un seuil minimal de participation de 2,5 %
+du capital et de 5 % des droits de vote tel que défini au premier alinéa du
+présent c.
+
+2. à 4. (Abrogés pour la détermination des résultats des exercices ouverts à
+compter du 1er janvier 1993).
+
+4. bis et 5. (Abrogés).
+
+6. Le régime fiscal des sociétés mères n'est pas applicable :
+
+a) Aux produits des actions de sociétés d'investissement ;
+
+b) Aux produits des titres d'une société, dans la proportion où les bénéfices
+ainsi distribués sont déductibles du résultat imposable de cette société ;
+
+c) (Abrogé) ;
+
+d) Aux produits des titres d'une société établie dans un Etat ou territoire
+non coopératif, au sens de l'article 238-0 A autre que ceux mentionnés au 2°
+du 2 bis du même article 238-0 A, sauf si la société mère apporte la preuve
+que les opérations de la société établie hors de France dans laquelle est
+prise la participation correspondent à des opérations réelles qui n'ont ni
+pour objet ni pour effet de permettre, dans un but de fraude fiscale, la
+localisation de bénéfices dans un Etat ou territoire non coopératif ;
+
+e) Aux produits des parts de sociétés immobilières inscrites en stock à
+l'actif de sociétés qui exercent une activité de marchand de biens, au sens du
+1° du I de l'article 35 ;
+
+f) Aux dividendes distribués aux actionnaires des sociétés immobilières pour
+le commerce et l'industrie et prélevés sur les bénéfices exonérés mentionnés à
+l'avant-dernier alinéa du 3° quater de l'article 208 ;
+
+g) Aux dividendes distribués aux actionnaires des sociétés agréées pour le
+financement des télécommunications mentionnées à l'article 1er de la loi de
+finances rectificative pour 1969 (n° 69-1160 du 24 décembre 1969) et des
+sociétés qui redistribuent les dividendes d'une société immobilière pour le
+commerce et l'industrie en application du dernier alinéa du 3° quinquies de
+l'article 208 ;
+
+h) Aux produits et plus-values nets distribués par les sociétés de
+capital-risque exonérés en application du 3° septies du même article 208 ;
+
+i) Aux bénéfices distribués aux actionnaires :
+
+– des sociétés d'investissements immobiliers cotées et de leurs filiales
+mentionnées à l'article 208 C et prélevés sur les bénéfices exonérés en
+application du premier alinéa du II du même article et non réintégrés en
+application du IV dudit article ;
+
+– des sociétés étrangères ayant une activité identique à celles mentionnées au
+même article 208 C et qui sont exonérées, dans l'Etat où elles ont leur siège
+de direction effective, de l'impôt sur les sociétés de cet Etat ;
+
+j) Aux revenus et profits distribués aux actionnaires de sociétés de placement
+à prépondérance immobilière à capital variable mentionnées au 3° nonies de
+l'article 208 et à ceux de leurs filiales ayant opté pour le régime prévu au
+II de l'article 208 C ;
+
+k) (Abrogé)
+
+7. (Abrogé) ;
+
+8. (Transféré sous le paragraphe 6 d ci-dessus) ;
+
+9. Une participation détenue en application des articles L. 512-47, L. 512-55
+et L. 512-106 du code monétaire et financier ou de l'article 3 de la loi n°
+2006-1615 du 18 décembre 2006 ratifiant l'ordonnance n° 2006-1048 du 25 août
+2006 relative aux sociétés anonymes coopératives d'intérêt collectif pour
+l'accession à la propriété qui remplit les conditions ouvrant droit au régime
+fiscal des sociétés mères autres que celle relative au taux de participation
+au capital de la société émettrice peut ouvrir droit à ce régime lorsque son
+prix de revient, apprécié collectivement ou individuellement pour les entités
+visées ci-dessus, est au moins égal à 22 800 000 €.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051203497
+
+1. Le régime fiscal des sociétés mères, tel qu'il est défini à l'article 216,
+est applicable aux sociétés et autres organismes soumis à l'impôt sur les
+sociétés au taux normal qui détiennent des participations satisfaisant aux
+conditions ci-après :
+
+a. Les titres de participation doivent revêtir la forme nominative ou être
+déposés ou inscrits dans un compte tenu par l'un des intermédiaires suivants :
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation d'instruments financiers mentionnés aux 2° à 7° de
+l'article L. 542-1 du code monétaire et financier ;
+
+– les établissements de crédit habilités à exercer dans l'Union européenne
+l'activité de conservation et administration de valeurs mobilières mentionnée
+au 12 de l'annexe I de la directive 2013/36/UE du Parlement européen et du
+Conseil du 26 juin 2013 concernant l'accès à l'activité des établissements de
+crédit et la surveillance prudentielle des établissements de crédit et des
+entreprises d'investissement, modifiant la directive 2002/87/CE et abrogeant
+les directives 2006/48/CE et 2006/49/CE, ainsi que les entreprises
+d'investissement habilitées à exercer dans l'Union européenne l'activité de
+conservation et administration d'instruments financiers pour le compte de
+clients mentionnée au 1 de la section B de l'annexe I de la directive
+2014/65/UE du Parlement européen et du Conseil du 15 mai 2014 concernant les
+marchés d'instruments financiers et modifiant la directive 2002/92/CE et la
+directive 2011/61/ UE ;
+
+– les intermédiaires habilités à exercer les activités de tenue de
+compte-conservation qui, d'une part, sont situés dans un autre Etat ou
+territoire ayant conclu avec la France une convention d'assistance
+administrative en vue de lutter contre la fraude et l'évasion fiscales dont
+les stipulations et la mise en œuvre permettent à l'administration d'obtenir
+des autorités de cet Etat ou territoire les informations nécessaires à la
+vérification des conditions d'application du présent article et de l'article
+216 du présent code relatives à la nature et à la durée de conservation des
+titres ainsi qu'aux droits détenus et qui, d'autre part, sont soumis à des
+obligations professionnelles équivalentes à celles prévues en application du
+1° du VI de l'article L. 621-7 du code monétaire et financier pour les teneurs
+de compte-conservateurs autres que les personnes morales émettrices ;
+
+b. Les titres de participation doivent être détenus en pleine propriété ou en
+nue-propriété et doivent représenter au moins 5 % du capital de la société
+émettrice ou, à défaut d'atteindre ce seuil, au moins 2,5 % du capital et 5 %
+des droits de vote de la société émettrice à la condition, dans ce dernier
+cas, que la société participante soit contrôlée par un ou plusieurs organismes
+à but non lucratif mentionnés au 1 bis de l'article 206 ; ce pourcentage
+s'apprécie à la date de mise en paiement des produits de la participation.
+
+Si, à la date mentionnée au premier alinéa, la participation dans le capital
+de la société émettrice est réduite à moins de 5 % du fait de l'exercice
+d'options de souscription d'actions dans les conditions prévues à l'article L.
+225-183 du code de commerce, le régime des sociétés mères lui reste applicable
+si ce pourcentage est à nouveau atteint à la suite de la première augmentation
+de capital suivant cette date et au plus tard dans un délai de trois ans ;
+
+c. Les titres de participation doivent avoir été conservés pendant un délai de
+deux ans lorsque les titres représentent au moins 5 % du capital de la société
+émettrice ou pendant un délai de cinq ans lorsque les titres représentent 2,5
+% du capital et 5 % des droits de vote de la société émettrice. En cas de
+non-respect du délai de conservation, la société participante est tenue de
+verser au Trésor une somme égale au montant de l'impôt dont elle a été
+exonérée indûment, majoré de l'intérêt de retard. Ce versement est exigible
+dans les trois mois suivant la cession.
+
+Lorsque les titres de participation sont apportés sous le bénéfice du régime
+prévu par l'article 210 A, le délai de conservation est décompté à partir de
+la date de souscription ou d'acquisition par la société apporteuse jusqu'à la
+date de cession par la société bénéficiaire de l'apport.
+
+Les titres échangés dans le cadre d'opérations dont le profit ou la perte ne
+sont pas compris dans le résultat de l'exercice de leur réalisation en
+application des 7 à 7 ter de l'article 38 et 2 de l'article 115 sont réputés
+détenus jusqu'à la cession des titres reçus en échange.
+
+Le délai mentionné au premier alinéa du présent c n'est pas interrompu en cas
+de fusion entre la personne morale participante et la société émettrice si
+l'opération est placée sous le régime prévu à l'article 210 A.
+
+Les titres prêtés, mis en pension ou remis en garantie dans les conditions
+prévues aux articles 38 bis à 38 bis-0 A bis ne peuvent être pris en compte
+par les parties au contrat en cause pour l'application du régime défini au
+présent article. De même, les titres mentionnés à l'article 38 bis A ne sont
+pas pris en compte pour l'application de ce régime.
+
+Les titres que le constituant a transférés dans un patrimoine fiduciaire dans
+les conditions prévues à l'article 238 quater B sont pris en compte pour
+l'appréciation du seuil de détention du capital mentionné au b du présent 1 et
+sont soumis au régime prévu au présent article à condition, lorsque des droits
+de vote sont attachés aux titres transférés, que le constituant conserve
+l'exercice de ces droits ou que le fiduciaire exerce ces droits dans le sens
+déterminé par le constituant, sous réserve des éventuelles limitations
+convenues par les parties au contrat établissant la fiducie pour protéger les
+intérêts financiers du ou des créanciers bénéficiaires de la fiducie. Le délai
+de conservation mentionné au premier alinéa du c n'est pas interrompu par le
+transfert des titres dans le patrimoine fiduciaire.
+
+Pour l'application du premier alinéa du présent c, en cas de fusion ou de
+scission sans échange de titres au sens des 3° ou 4° du II de l'article L.
+236-3 du code de commerce placée sous le régime prévu à l'article 210 A du
+présent code, les titres de la société absorbée ou scindée sont réputés
+détenus par la société participante depuis la date de leur souscription ou
+acquisition jusqu'à la date de la cession des titres de la société absorbante
+ou bénéficiaire.
+
+Toutefois, lorsque la cession de titres de la société absorbante ou
+bénéficiaire intervient moins de deux ans après l'opération de fusion ou de
+scission, elle est réputée porter sur les titres de la société absorbée ou
+scindée à concurrence du nombre de titres cédés auquel est appliqué le rapport
+entre la valeur vénale de ces titres et la somme de cette même valeur et de la
+valeur vénale des titres de la société absorbante ou bénéficiaire au jour de
+la fusion ou de la scission, dans la limite du nombre de titres détenus à
+cette date, et elle est réputée porter sur les titres de la société absorbante
+ou bénéficiaire de l'apport à hauteur du reliquat des titres cédés.
+
+Lorsque, en application du huitième alinéa du présent c, les conditions de
+durée et de seuil de détention ne sont pas remplies, à la date de la cession,
+pour les titres de la société absorbée ou scindée ou ceux de la société
+absorbante ou bénéficiaire, le régime fiscal des sociétés mères n'est pas
+applicable aux titres ne respectant pas ces conditions.
+
+Ces dispositions s'appliquent également en cas de cession dans les cinq ans de
+la fusion ou de la scission par la société mère de titres de la société
+absorbante ou bénéficiaire lorsque l'application du régime fiscal des sociétés
+mères est subordonnée au respect d'un seuil minimal de participation de 2,5 %
+du capital et de 5 % des droits de vote tel que défini au premier alinéa du
+présent c.
+
+2. à 4. (Abrogés pour la détermination des résultats des exercices ouverts à
+compter du 1er janvier 1993).
+
+4. bis et 5. (Abrogés).
+
+6. Le régime fiscal des sociétés mères n'est pas applicable :
+
+a) Aux produits des actions de sociétés d'investissement ;
+
+b) Aux produits des titres d'une société, dans la proportion où les bénéfices
+ainsi distribués sont déductibles du résultat imposable de cette société ;
+
+c) (Abrogé) ;
+
+d) Aux produits des titres d'une société établie dans un Etat ou territoire
+non coopératif, au sens de l'article 238-0 A autre que ceux mentionnés au 2°
+du 2 bis du même article 238-0 A, sauf si la société mère apporte la preuve
+que les opérations de la société établie hors de France dans laquelle est
+prise la participation correspondent à des opérations réelles qui n'ont ni
+pour objet ni pour effet de permettre, dans un but de fraude fiscale, la
+localisation de bénéfices dans un Etat ou territoire non coopératif ;
+
+e) Aux produits des parts de sociétés immobilières inscrites en stock à
+l'actif de sociétés qui exercent une activité de marchand de biens, au sens du
+1° du I de l'article 35 ;
+
+f) Aux dividendes distribués aux actionnaires des sociétés immobilières pour
+le commerce et l'industrie et prélevés sur les bénéfices exonérés mentionnés à
+l'avant-dernier alinéa du 3° quater de l'article 208 ;
+
+g) Aux dividendes distribués aux actionnaires des sociétés agréées pour le
+financement des télécommunications mentionnées à l'article 1er de la loi de
+finances rectificative pour 1969 (n° 69-1160 du 24 décembre 1969) et des
+sociétés qui redistribuent les dividendes d'une société immobilière pour le
+commerce et l'industrie en application du dernier alinéa du 3° quinquies de
+l'article 208 ;
+
+h) Aux produits et plus-values nets distribués par les sociétés de
+capital-risque exonérés en application du 3° septies du même article 208 ;
+
+i) Aux bénéfices distribués aux actionnaires :
+
+– des sociétés d'investissements immobiliers cotées et de leurs filiales
+mentionnées à l'article 208 C et prélevés sur les bénéfices exonérés en
+application du premier alinéa du II du même article et non réintégrés en
+application du IV dudit article ;
+
+– des sociétés étrangères ayant une activité identique à celles mentionnées au
+même article 208 C et qui sont exonérées, dans l'Etat où elles ont leur siège
+de direction effective, de l'impôt sur les sociétés de cet Etat ;
+
+j) Aux revenus et profits distribués aux actionnaires de sociétés de placement
+à prépondérance immobilière à capital variable mentionnées au 3° nonies de
+l'article 208 et à ceux de leurs filiales ayant opté pour le régime prévu au
+II de l'article 208 C ;
+
+k) (Abrogé)
+
+7. (Abrogé) ;
+
+8. (Transféré sous le paragraphe 6 d ci-dessus) ;
+
+9. Une participation détenue en application des articles L. 512-47, L. 512-55
+et L. 512-106 du code monétaire et financier ou de l'article 3 de la loi n°
+2006-1615 du 18 décembre 2006 ratifiant l'ordonnance n° 2006-1048 du 25 août
+2006 relative aux sociétés anonymes coopératives d'intérêt collectif pour
+l'accession à la propriété qui remplit les conditions ouvrant droit au régime
+fiscal des sociétés mères autres que celle relative au taux de participation
+au capital de la société émettrice peut ouvrir droit à ce régime lorsque son
+prix de revient, apprécié collectivement ou individuellement pour les entités
+visées ci-dessus, est au moins égal à 22 800 000 €.
+
+```catala
+champ d'application RégimeSociétésMères:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1, b : au moins 5 % du capital.
+  définition seuil_de_droit_commun égal à part_du_capital >= 5 %
+  # 1, b : à défaut, au moins 2,5 % du capital et 5 % des droits de vote, si
+  # la société participante est contrôlée par des organismes sans but
+  # lucratif.
+  définition seuil_dérogatoire égal à
+    non seuil_de_droit_commun
+    et part_du_capital >= 2,5 %
+    et part_des_droits_de_vote >= 5 %
+    et contrôlée_par_organismes_sans_but_lucratif
+
+  # 1, a et b.
+  définition éligible égal à
+    non (texte sous forme AucunTexte)
+    et titres_nominatifs_ou_déposés
+    et pleine_ou_nue_propriété
+    et (seuil_de_droit_commun ou seuil_dérogatoire)
+
+  # 1, c, premier alinéa : deux ans, ou cinq ans.
+  définition délai_de_conservation_en_années égal à
+    si seuil_dérogatoire alors 5 sinon 2
+  définition fin_du_délai_de_conservation égal à
+    si seuil_dérogatoire
+    alors Date.ajout_arrondi_inférieur de date_acquisition, 5 an
+    sinon Date.ajout_arrondi_inférieur de date_acquisition, 2 an
+  définition délai_accompli égal à
+    date_appréciation >= fin_du_délai_de_conservation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCinqPourCent:
+  résultat r contenu RégimeSociétésMères
+
+champ d'application TestCinqPourCent:
+  # 5 % exactement : éligible, délai de deux ans.
+  définition r égal à résultat de RégimeSociétésMères avec {
+    -- date_appréciation: |2026-06-30|
+    -- part_du_capital: 5 %
+    -- part_des_droits_de_vote: 5 %
+    -- contrôlée_par_organismes_sans_but_lucratif: faux
+    -- titres_nominatifs_ou_déposés: vrai
+    -- pleine_ou_nue_propriété: vrai
+    -- date_acquisition: |2025-03-31|
+  }
+  assertion r.éligible
+  assertion r.délai_de_conservation_en_années = 2
+  assertion r.fin_du_délai_de_conservation = |2027-03-31|
+  assertion non r.délai_accompli
+
+#[test]
+déclaration champ d'application TestSousLeSeuil:
+  résultat r contenu RégimeSociétésMères
+
+champ d'application TestSousLeSeuil:
+  # 4,99 % : pas éligible ; version de 2019.
+  définition r égal à résultat de RégimeSociétésMères avec {
+    -- date_appréciation: |2019-06-30|
+    -- part_du_capital: 4,99 %
+    -- part_des_droits_de_vote: 10 %
+    -- contrôlée_par_organismes_sans_but_lucratif: faux
+    -- titres_nominatifs_ou_déposés: vrai
+    -- pleine_ou_nue_propriété: vrai
+    -- date_acquisition: |2015-01-01|
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestSeuilDérogatoire:
+  résultat r contenu RégimeSociétésMères
+
+champ d'application TestSeuilDérogatoire:
+  # 2,5 % du capital et 5 % des droits de vote, société contrôlée par un
+  # organisme sans but lucratif : éligible, délai de cinq ans.
+  définition r égal à résultat de RégimeSociétésMères avec {
+    -- date_appréciation: |2026-06-30|
+    -- part_du_capital: 2,5 %
+    -- part_des_droits_de_vote: 5 %
+    -- contrôlée_par_organismes_sans_but_lucratif: vrai
+    -- titres_nominatifs_ou_déposés: vrai
+    -- pleine_ou_nue_propriété: vrai
+    -- date_acquisition: |2021-06-30|
+  }
+  assertion r.seuil_dérogatoire
+  assertion r.éligible
+  assertion r.délai_de_conservation_en_années = 5
+  assertion r.fin_du_délai_de_conservation = |2026-06-30|
+  assertion r.délai_accompli
+
+#[test]
+déclaration champ d'application TestSeuilDérogatoireSansContrôle:
+  résultat r contenu RégimeSociétésMères
+
+champ d'application TestSeuilDérogatoireSansContrôle:
+  définition r égal à résultat de RégimeSociétésMères avec {
+    -- date_appréciation: |2026-06-30|
+    -- part_du_capital: 3 %
+    -- part_des_droits_de_vote: 6 %
+    -- contrôlée_par_organismes_sans_but_lucratif: faux
+    -- titres_nominatifs_ou_déposés: vrai
+    -- pleine_ou_nue_propriété: vrai
+    -- date_acquisition: |2021-06-30|
+  }
+  assertion non r.éligible
+
+#[test]
+déclaration champ d'application TestUsufruit:
+  résultat r contenu RégimeSociétésMères
+
+champ d'application TestUsufruit:
+  # Titres détenus en usufruit : pas éligible.
+  définition r égal à résultat de RégimeSociétésMères avec {
+    -- date_appréciation: |2026-06-30|
+    -- part_du_capital: 60 %
+    -- part_des_droits_de_vote: 60 %
+    -- contrôlée_par_organismes_sans_but_lucratif: faux
+    -- titres_nominatifs_ou_déposés: vrai
+    -- pleine_ou_nue_propriété: faux
+    -- date_acquisition: |2020-02-29|
+  }
+  assertion non r.éligible
+  assertion r.fin_du_délai_de_conservation = |2022-02-28|
+```

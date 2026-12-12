@@ -21,6 +21,29 @@ contribution calculée au taux entier ; le texte ne dit pas laquelle ajuster).
 Un taux que le I ne nomme pas donne zéro point déductible. Comparé à
 OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : 6,8 et 2,4 points égaux.
 
+Lecture retenue pour les champs ajoutés ci-dessous :
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 quater : Déductibilité partielle de la contribution sociale généralisée_
+
+**What this article computes.** La part de CSG admise en déduction du revenu imposable. Le champ CsgDéductibleParRevenu
+donne le nombre de points déductibles et le montant déductible pour une
+assiette de CSG : 6,8 points pour les revenus d'activité (I) et pour les
+revenus du patrimoine et de placement imposés au barème (II, déductibles du
+revenu de l'année du paiement) ; pour les revenus de remplacement du II de
+l'article L. 136-8 du code de la sécurité sociale, 3,8 points lorsque la CSG
+est prélevée à 3,8 % ou 6,2 %, 4,2 points à 6,6 % et 5,9 points à 8,3 %. Ces
+points sont les mêmes dans les quatre rédactions tenues.
+
+Lecture retenue : le montant déductible est l'assiette multipliée par les
+points, arrondie au centime (le texte ne dit rien de l'arrondi). Laissé à
+l'appréciation : la nature du revenu et le taux de CSG prélevé, la
+déduction à proportion du revenu soumis à l'impôt pour les gains et avantages
+bénéficiant d'un abattement (II, deuxième à quatrième alinéas), les revenus
+du patrimoine imposés au prélèvement forfaitaire (aucune déduction), et, à
+compter du 27 juin 2026, les sommes de l'article 1649 quater-0 B bis
+(dernier alinéa du II, non déductibles). Rédactions tenues depuis celle en
+vigueur le 1er janvier 2019.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -49,6 +72,28 @@ déclaration champ d'application CsgDéductible:
   résultat points_non_déductibles contenu décimal
   résultat contribution_déductible contenu argent
   résultat contribution_non_déductible contenu argent
+
+déclaration énumération RevenuSoumisÀCsg:
+  # I : revenus d'activité (et de remplacement au taux de droit commun).
+  -- Activité
+  # II : revenus du patrimoine et de placement imposés au barème de l'article
+  # 197.
+  -- PatrimoineAuBarème
+  # I : revenus de remplacement du II de l'article L. 136-8 du code de la
+  # sécurité sociale, selon le taux prélevé.
+  -- RemplacementAuTauxDe3_8
+  -- RemplacementAuTauxDe6_2
+  -- RemplacementAuTauxDe6_6
+  -- RemplacementAuTauxDe8_3
+
+déclaration champ d'application CsgDéductibleParRevenu:
+  entrée date_appréciation contenu date
+  entrée revenu contenu RevenuSoumisÀCsg
+  # Assiette de la CSG.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  résultat points_déductibles contenu décimal
+  résultat montant_déductible contenu argent
 ```
 
 ### Texte applicable
@@ -351,4 +396,103 @@ champ d'application TestPoints:
   assertion r2019.contribution_déductible = 133,62 €
   assertion grand.contribution_déductible = 2 040 000 €
   assertion grand.contribution_non_déductible = 720 000 €
+```
+
+```catala
+champ d'application CsgDéductibleParRevenu:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, première phrase, et II, premier alinéa.
+  définition points_déductibles égal à
+    si texte sous forme AucunTexte alors 0,0
+    sinon
+      (selon revenu sous forme
+       -- Activité: 6,8 %
+       -- PatrimoineAuBarème: 6,8 %
+       -- RemplacementAuTauxDe3_8: 3,8 %
+       -- RemplacementAuTauxDe6_2: 3,8 %
+       -- RemplacementAuTauxDe6_6: 4,2 %
+       -- RemplacementAuTauxDe8_3: 5,9 %)
+
+  définition montant_déductible égal à
+    si assiette > 0 € alors assiette * points_déductibles sinon 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantBis:
+  résultat texte contenu Texte
+
+champ d'application TestAvantBis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPointsParRevenu:
+  résultat dividendes contenu CsgDéductibleParRevenu
+  résultat activité contenu CsgDéductibleParRevenu
+  résultat pension_3_8 contenu CsgDéductibleParRevenu
+  résultat pension_6_2 contenu CsgDéductibleParRevenu
+  résultat pension_6_6 contenu CsgDéductibleParRevenu
+  résultat pension_8_3 contenu CsgDéductibleParRevenu
+  résultat en_2019 contenu CsgDéductibleParRevenu
+  résultat en_2027 contenu CsgDéductibleParRevenu
+
+champ d'application TestPointsParRevenu:
+  # Dividendes de 10 000 € imposés au barème : 680 €.
+  définition dividendes égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2026-06-26|
+    -- revenu: PatrimoineAuBarème
+    -- assiette: 10 000 €
+  }
+  # Assiette au-delà de 2^31 centimes.
+  définition activité égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2026-06-27|
+    -- revenu: Activité
+    -- assiette: 30 000 000 €
+  }
+  définition pension_3_8 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2023-03-10|
+    -- revenu: RemplacementAuTauxDe3_8
+    -- assiette: 12 345,67 €
+  }
+  définition pension_6_2 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2023-03-11|
+    -- revenu: RemplacementAuTauxDe6_2
+    -- assiette: 10 000 €
+  }
+  définition pension_6_6 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2019-09-30|
+    -- revenu: RemplacementAuTauxDe6_6
+    -- assiette: 10 000 €
+  }
+  définition pension_8_3 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2019-10-01|
+    -- revenu: RemplacementAuTauxDe8_3
+    -- assiette: 10 000 €
+  }
+  définition en_2019 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2019-01-01|
+    -- revenu: PatrimoineAuBarème
+    -- assiette: 1 000 €
+  }
+  définition en_2027 égal à résultat de CsgDéductibleParRevenu avec {
+    -- date_appréciation: |2027-12-31|
+    -- revenu: PatrimoineAuBarème
+    -- assiette: 1 000 €
+  }
+  assertion dividendes.montant_déductible = 680 €
+  assertion activité.montant_déductible = 2 040 000 €
+  assertion pension_3_8.montant_déductible = 469,14 €
+  assertion pension_6_2.montant_déductible = 380 €
+  assertion pension_6_6.montant_déductible = 420 €
+  assertion pension_8_3.montant_déductible = 590 €
+  assertion en_2019.montant_déductible = 68 €
+  assertion en_2027.montant_déductible = 68 €
 ```

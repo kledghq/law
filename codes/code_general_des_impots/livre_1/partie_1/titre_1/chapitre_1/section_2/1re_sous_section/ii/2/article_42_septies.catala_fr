@@ -1,0 +1,464 @@
+> Module Cgi_42_septies
+
+## Code général des impôts, article 42 septies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 2 : Détermination des bénéfices imposables_
+
+**Subvention d'équipement rapportée au bénéfice d'un exercice (1).** Le champ
+SubventionRapportée donne la part de la subvention à comprendre dans le
+résultat imposable de l'exercice, quand l'entreprise a opté pour l'étalement :
+
+- immobilisation amortissable : la subvention multipliée par le rapport entre
+  la dotation aux amortissements de l'exercice et le prix de revient
+  (deuxième alinéa) ;
+- immobilisation non amortissable avec clause d'inaliénabilité : par
+  fractions égales sur les années d'inaliénabilité (troisième alinéa) ;
+- immobilisation non amortissable sans clause : par fractions égales sur les
+  dix années qui suivent celle de l'attribution (troisième alinéa) ;
+- cession de l'immobilisation : tout ce qui n'a pas encore été rapporté
+  (cinquième alinéa, première phrase).
+
+Lectures retenues. Les années d'inaliénabilité se comptent à partir de
+l'année d'attribution ; chaque fraction est arrondie au centime, la dernière
+année prend le reste ; la part d'un exercice ne dépasse jamais ce qui reste à
+rapporter. Hors de ce champ : la subvention reversée au crédit-preneur
+(quatrième alinéa), les apports et fusions (cinquième alinéa, suite), et le
+choix de l'option.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi42septies_2006_01_06
+  -- Cgi42septies_2022_01_01
+  -- Cgi42septies_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Immobilisation:
+  -- Amortissable
+  # Nombre d'années d'inaliénabilité prévu au contrat.
+  -- NonAmortissableInaliénable contenu entier
+  -- NonAmortissableSansClause
+
+déclaration champ d'application SubventionRapportée:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée subvention contenu argent
+  entrée immobilisation contenu Immobilisation
+  # Bien amortissable : prix de revient et dotation aux amortissements
+  # pratiquée à la clôture de l'exercice.
+  entrée prix_de_revient contenu argent
+  entrée dotation_exercice contenu argent
+  # Année de l'attribution et année de l'exercice (biens non amortissables).
+  entrée millésime_attribution contenu entier
+  entrée millésime_exercice contenu entier
+  entrée cédée_pendant_exercice contenu booléen
+  # Part de la subvention déjà rapportée aux exercices précédents.
+  entrée déjà_rapporté contenu argent
+  interne texte contenu Texte
+  interne reste contenu argent
+  interne nombre_de_fractions contenu entier
+  interne rang contenu entier
+  résultat part_exercice contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2006-01-06|
+  conséquence égal à Cgi42septies_2006_01_06
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi42septies_2022_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi42septies_2023_01_01
+```
+
+### Version du 2006-01-06 au 2022-01-01 | LEGIARTI000006302391
+
+1 Les subventions d'équipement accordées à une entreprise par l'Union
+européenne, l'Etat, les collectivités publiques ou tout autre organisme public
+à raison de la création ou de l'acquisition d'immobilisations déterminées ne
+sont pas comprises, sur option de l'entreprise, dans les résultats de
+l'exercice en cours à la date de leur attribution ; dans ce cas, elles sont
+imposables dans les conditions définies au présent article.
+
+Lorsqu'elles ont été utilisées à la création ou à l'acquisition d'une
+immobilisation amortissable, ces subventions sont rapportées aux bénéfices
+imposables en même temps et au même rythme que celui auquel l'immobilisation
+en cause est amortie. Ce rythme est déterminé, pour chaque exercice, par le
+rapport existant entre la dotation annuelle aux amortissements pratiquée à la
+clôture de l'exercice concerné sur le prix de revient de cette immobilisation
+et ce même prix de revient.
+
+Les subventions affectées à la création ou à l'acquisition d'une
+immobilisation non amortissable sont rapportées par fractions égales au
+bénéfice imposable des années pendant lesquelles cette immobilisation est
+inaliénable aux termes du contrat accordant la subvention ou, à défaut de
+clause d'inaliénabilité, au bénéfice des dix années suivant celle de
+l'attribution de la subvention ;
+
+Lorsque la subvention est attribuée au crédit-preneur directement ou
+lorsqu'elle l'est par l'intermédiaire d'une entreprise de crédit-bail et que
+la décision accordant cette subvention prévoit son reversement immédiat au
+crédit-preneur, cette dernière est répartie, par parts égales, sur les
+exercices clos au cours de la période couverte par le contrat de crédit-bail.
+
+En cas de cession des immobilisations visées aux deuxième et troisième
+alinéas, la fraction de la subvention non encore rapportée aux bases de
+l'impôt est comprise dans le bénéfice imposable de l'exercice au cours duquel
+cette cession est intervenue. Toutefois, pour les opérations mentionnées au I
+de l'article 151 octies ou placées sous le régime prévu à l'article 210 A, sur
+option exercée dans l'acte d'apport ou le traité de fusion, cette fraction est
+rapportée aux résultats de la société bénéficiaire de l'apport, par parts
+égales, sur la période mentionnée au troisième alinéa restant à courir à la
+date de cette opération pour les biens non amortissables, et sur la durée
+d'amortissement pour les biens amortissables. En cas de cession ultérieure des
+biens en cause, la fraction de la subvention non encore rapportée au résultat
+imposable de la société bénéficiaire de l'apport sera comprise dans son
+bénéfice imposable de l'exercice de cession. Ces dispositions s'appliquent en
+cas de cession ou de résiliation d'un contrat de crédit-bail ; la période
+mentionnée à la deuxième phrase s'entend alors de celle restant à courir à la
+date de l'opération concernée jusqu'à l'échéance de ce contrat.
+
+2 Les dispositions du 1 sont applicables aux subventions d'équipement versées
+à leurs adhérents par les groupements professionnels agréés prévus par le
+décret n° 55-877 du 30 juin 1955.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044988654
+
+1 Les subventions d'équipement accordées à une entreprise par l'Union
+européenne, l'Etat, les collectivités publiques ou tout autre organisme public
+à raison de la création ou de l'acquisition d'immobilisations déterminées ne
+sont pas comprises, sur option de l'entreprise, dans les résultats de
+l'exercice en cours à la date de leur attribution ; dans ce cas, elles sont
+imposables dans les conditions définies au présent article.
+
+Lorsqu'elles ont été utilisées à la création ou à l'acquisition d'une
+immobilisation amortissable, ces subventions sont rapportées aux bénéfices
+imposables en même temps et au même rythme que celui auquel l'immobilisation
+en cause est amortie. Ce rythme est déterminé, pour chaque exercice, par le
+rapport existant entre la dotation annuelle aux amortissements pratiquée à la
+clôture de l'exercice concerné sur le prix de revient de cette immobilisation
+et ce même prix de revient.
+
+Les subventions affectées à la création ou à l'acquisition d'une
+immobilisation non amortissable sont rapportées par fractions égales au
+bénéfice imposable des années pendant lesquelles cette immobilisation est
+inaliénable aux termes du contrat accordant la subvention ou, à défaut de
+clause d'inaliénabilité, au bénéfice des dix années suivant celle de
+l'attribution de la subvention ;
+
+Lorsque la subvention est attribuée au crédit-preneur directement ou
+lorsqu'elle l'est par l'intermédiaire d'une entreprise de crédit-bail et que
+la décision accordant cette subvention prévoit son reversement immédiat au
+crédit-preneur, cette dernière est répartie, par parts égales, sur les
+exercices clos au cours de la période couverte par le contrat de crédit-bail.
+
+En cas de cession des immobilisations visées aux deuxième et troisième
+alinéas, la fraction de la subvention non encore rapportée aux bases de
+l'impôt est comprise dans le bénéfice imposable de l'exercice au cours duquel
+cette cession est intervenue. Toutefois, pour les opérations mentionnées au I
+des articles 151 octies et 151 octies A ou placées sous le régime prévu à
+l'article 210 A, sur option exercée dans l'acte d'apport ou le traité de
+fusion, cette fraction est rapportée aux résultats de la société bénéficiaire
+de l'apport, par parts égales, sur la période mentionnée au troisième alinéa
+restant à courir à la date de cette opération pour les biens non
+amortissables, et sur la durée d'amortissement pour les biens amortissables.
+En cas de cession ultérieure des biens en cause, la fraction de la subvention
+non encore rapportée au résultat imposable de la société bénéficiaire de
+l'apport sera comprise dans son bénéfice imposable de l'exercice de cession.
+Ces dispositions s'appliquent en cas de cession ou de résiliation d'un contrat
+de crédit-bail ; la période mentionnée à la deuxième phrase s'entend alors de
+celle restant à courir à la date de l'opération concernée jusqu'à l'échéance
+de ce contrat.
+
+2 Les dispositions du 1 sont applicables aux subventions d'équipement versées
+à leurs adhérents par les groupements professionnels agréés prévus par le
+décret n° 55-877 du 30 juin 1955.
+
+### Version à compter du 2023-01-01 | LEGIARTI000046868472
+
+1. Les subventions d'équipement accordées à une entreprise par l'Union
+européenne ou les organismes créés par ses institutions, l'Etat, les
+collectivités publiques ou tout organisme public à raison de la création ou de
+l'acquisition d'immobilisations déterminées ne sont pas comprises, sur option
+de l'entreprise, dans les résultats de l'exercice en cours à la date de leur
+attribution ; dans ce cas, elles sont imposables dans les conditions définies
+au présent article.
+
+Lorsqu'elles ont été utilisées à la création ou à l'acquisition d'une
+immobilisation amortissable, ces subventions sont rapportées aux bénéfices
+imposables en même temps et au même rythme que celui auquel l'immobilisation
+en cause est amortie. Ce rythme est déterminé, pour chaque exercice, par le
+rapport existant entre la dotation annuelle aux amortissements pratiquée à la
+clôture de l'exercice concerné sur le prix de revient de cette immobilisation
+et ce même prix de revient.
+
+Les subventions affectées à la création ou à l'acquisition d'une
+immobilisation non amortissable sont rapportées par fractions égales au
+bénéfice imposable des années pendant lesquelles cette immobilisation est
+inaliénable aux termes du contrat accordant la subvention ou, à défaut de
+clause d'inaliénabilité, au bénéfice des dix années suivant celle de
+l'attribution de la subvention ;
+
+Lorsque la subvention est attribuée au crédit-preneur directement ou
+lorsqu'elle l'est par l'intermédiaire d'une entreprise de crédit-bail et que
+la décision accordant cette subvention prévoit son reversement immédiat au
+crédit-preneur, cette dernière est répartie, par parts égales, sur les
+exercices clos au cours de la période couverte par le contrat de crédit-bail.
+
+En cas de cession des immobilisations visées aux deuxième et troisième
+alinéas, la fraction de la subvention non encore rapportée aux bases de
+l'impôt est comprise dans le bénéfice imposable de l'exercice au cours duquel
+cette cession est intervenue. Toutefois, pour les opérations mentionnées au I
+des articles 151 octies et 151 octies A ou placées sous le régime prévu à
+l'article 210 A, sur option exercée dans l'acte d'apport ou le traité de
+fusion, cette fraction est rapportée aux résultats de la société bénéficiaire
+de l'apport, par parts égales, sur la période mentionnée au troisième alinéa
+restant à courir à la date de cette opération pour les biens non
+amortissables, et sur la durée d'amortissement pour les biens amortissables.
+En cas de cession ultérieure des biens en cause, la fraction de la subvention
+non encore rapportée au résultat imposable de la société bénéficiaire de
+l'apport sera comprise dans son bénéfice imposable de l'exercice de cession.
+Ces dispositions s'appliquent en cas de cession ou de résiliation d'un contrat
+de crédit-bail ; la période mentionnée à la deuxième phrase s'entend alors de
+celle restant à courir à la date de l'opération concernée jusqu'à l'échéance
+de ce contrat.
+
+2. Les dispositions du 1 sont applicables aux subventions d'équipement versées
+à leurs adhérents par les groupements professionnels agréés prévus par le
+décret n° 55-877 du 30 juin 1955.
+
+3. Le 1 est également applicable aux sommes perçues en raison d'opérations
+permettant la réalisation d'économies d'énergie ouvrant droit à l'attribution
+de certificats d'économie d'énergie prévus à l'article L. 221-7 du code de
+l'énergie, lorsqu'elles sont affectées à la création ou à l'acquisition des
+immobilisations mentionnées au 1 du présent article.
+
+```catala
+champ d'application SubventionRapportée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition reste égal à
+    si subvention > déjà_rapporté alors subvention - déjà_rapporté sinon 0 €
+
+  # 1, troisième alinéa : années d'inaliénabilité, ou dix années.
+  définition nombre_de_fractions égal à
+    selon immobilisation sous forme
+    -- Amortissable: 0
+    -- NonAmortissableInaliénable contenu durée: durée
+    -- NonAmortissableSansClause: 10
+  # Rang de l'exercice parmi les années de l'étalement : la première est
+  # l'année d'attribution (clause d'inaliénabilité) ou la suivante (« les dix
+  # années suivant celle de l'attribution »).
+  définition rang égal à
+    selon immobilisation sous forme
+    -- Amortissable: 0
+    -- NonAmortissableInaliénable contenu durée:
+      millésime_exercice - millésime_attribution + 1
+    -- NonAmortissableSansClause: millésime_exercice - millésime_attribution
+
+  définition part_exercice égal à
+    si texte sous forme AucunTexte alors 0 €
+    # 1, cinquième alinéa, première phrase.
+    sinon si cédée_pendant_exercice alors reste
+    sinon
+      soit part égal à
+        selon immobilisation sous forme
+        # 1, deuxième alinéa.
+        -- Amortissable:
+          si prix_de_revient > 0 €
+          alors subvention * (dotation_exercice / prix_de_revient)
+          sinon 0 €
+        -- n'importe quel:
+          si rang < 1 ou rang > nombre_de_fractions alors 0 €
+          sinon si rang = nombre_de_fractions alors reste
+          sinon subvention * (1,0 / décimal de nombre_de_fractions)
+      dans
+      si part > reste alors reste sinon part
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-01-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAmortissable:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestAmortissable:
+  # Subvention de 30 000 € pour un bien de 100 000 € amorti 20 000 € dans
+  # l'exercice : 30 000 x 20 % = 6 000 €.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2026-12-31|
+    -- subvention: 30 000 €
+    -- immobilisation: Amortissable
+    -- prix_de_revient: 100 000 €
+    -- dotation_exercice: 20 000 €
+    -- millésime_attribution: 2025
+    -- millésime_exercice: 2026
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 6 000 €
+  }
+  assertion r.part_exercice = 6 000 €
+
+#[test]
+déclaration champ d'application TestAmortissableProrata:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestAmortissableProrata:
+  # Dotation de 3 333,33 € sur 20 000 € : 10 000 x 16,66665 % = 1 666,67 €
+  # (arrondi au centime) ; version de 2006.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2019-12-31|
+    -- subvention: 10 000 €
+    -- immobilisation: Amortissable
+    -- prix_de_revient: 20 000 €
+    -- dotation_exercice: 3 333,33 €
+    -- millésime_attribution: 2019
+    -- millésime_exercice: 2019
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 0 €
+  }
+  assertion r.part_exercice = 1 666,67 €
+
+#[test]
+déclaration champ d'application TestSansClauseAnnéeAttribution:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestSansClauseAnnéeAttribution:
+  # Terrain sans clause : rien l'année de l'attribution.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2025-12-31|
+    -- subvention: 50 000 €
+    -- immobilisation: NonAmortissableSansClause
+    -- prix_de_revient: 0 €
+    -- dotation_exercice: 0 €
+    -- millésime_attribution: 2025
+    -- millésime_exercice: 2025
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 0 €
+  }
+  assertion r.part_exercice = 0 €
+
+#[test]
+déclaration champ d'application TestSansClausePremièreAnnée:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestSansClausePremièreAnnée:
+  # Un dixième l'année suivante.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2026-12-31|
+    -- subvention: 50 000 €
+    -- immobilisation: NonAmortissableSansClause
+    -- prix_de_revient: 0 €
+    -- dotation_exercice: 0 €
+    -- millésime_attribution: 2025
+    -- millésime_exercice: 2026
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 0 €
+  }
+  assertion r.part_exercice = 5 000 €
+
+#[test]
+déclaration champ d'application TestSansClauseDixièmeAnnée:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestSansClauseDixièmeAnnée:
+  # 100 000,01 € : neuf fractions de 10 000 €, la dixième prend le reste.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2035-12-31|
+    -- subvention: 100 000,01 €
+    -- immobilisation: NonAmortissableSansClause
+    -- prix_de_revient: 0 €
+    -- dotation_exercice: 0 €
+    -- millésime_attribution: 2025
+    -- millésime_exercice: 2035
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 90 000 €
+  }
+  assertion r.part_exercice = 10 000,01 €
+
+#[test]
+déclaration champ d'application TestSansClauseAprès:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestSansClauseAprès:
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2036-12-31|
+    -- subvention: 50 000 €
+    -- immobilisation: NonAmortissableSansClause
+    -- prix_de_revient: 0 €
+    -- dotation_exercice: 0 €
+    -- millésime_attribution: 2025
+    -- millésime_exercice: 2036
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 50 000 €
+  }
+  assertion r.part_exercice = 0 €
+
+#[test]
+déclaration champ d'application TestInaliénable:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestInaliénable:
+  # Inaliénable cinq ans : un cinquième dès l'année de l'attribution.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2023-06-30|
+    -- subvention: 40 000 €
+    -- immobilisation: NonAmortissableInaliénable contenu 5
+    -- prix_de_revient: 0 €
+    -- dotation_exercice: 0 €
+    -- millésime_attribution: 2023
+    -- millésime_exercice: 2023
+    -- cédée_pendant_exercice: faux
+    -- déjà_rapporté: 0 €
+  }
+  assertion r.part_exercice = 8 000 €
+
+#[test]
+déclaration champ d'application TestCession:
+  résultat r contenu SubventionRapportée
+
+champ d'application TestCession:
+  # Cession : tout le reste, ici au-delà de 2^31 centimes.
+  définition r égal à résultat de SubventionRapportée avec {
+    -- date_appréciation: |2026-12-31|
+    -- subvention: 85 899 345,92 €
+    -- immobilisation: Amortissable
+    -- prix_de_revient: 200 000 000 €
+    -- dotation_exercice: 20 000 000 €
+    -- millésime_attribution: 2024
+    -- millésime_exercice: 2026
+    -- cédée_pendant_exercice: vrai
+    -- déjà_rapporté: 17 179 869,18 €
+  }
+  assertion r.part_exercice = 68 719 476,74 €
+```

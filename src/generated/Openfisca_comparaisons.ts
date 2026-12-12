@@ -41,11 +41,11 @@ import * as openfiscaPsReductionsCotisationsSociales from "./Openfisca_ps_reduct
 import * as securiteSocialeD241_7 from "./Securite_sociale_d241_7.js"
 import * as securiteSocialeL241_13 from "./Securite_sociale_l241_13.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 47, 12, 47, 22, ["Code général des impôts, article 154 quinquies"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 48, 12, 48, 30, ["Code général des impôts, article 154 quinquies"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 49, 12, 49, 34, ["Code général des impôts, article 154 quinquies"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 50, 12, 50, 35, ["Code général des impôts, article 154 quinquies"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 51, 12, 51, 39, ["Code général des impôts, article 154 quinquies"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 70, 12, 70, 22, ["Code général des impôts, article 154 quinquies"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 71, 12, 71, 30, ["Code général des impôts, article 154 quinquies"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 72, 12, 72, 34, ["Code général des impôts, article 154 quinquies"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 73, 12, 73, 35, ["Code général des impôts, article 154 quinquies"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/viii/4_quater/article_154_quinquies.catala_fr", 74, 12, 74, 39, ["Code général des impôts, article 154 quinquies"])
 const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 58, 12, 58, 28, ["Code général des impôts, article 219"])
 const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 59, 12, 59, 39, ["Code général des impôts, article 219"])
 const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr", 60, 12, 60, 34, ["Code général des impôts, article 219"])

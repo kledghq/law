@@ -1,0 +1,421 @@
+> Module F2033_2026_2033_a
+
+> Usage de F2033_2026_arrondis
+
+## Formulaire n° 2033-SD 2026, tableau n° 2033-A-SD : Bilan simplifié
+
+_Cerfa n° 15948*08, notice n° 50448#28, impots.gouv.fr, retrieved 2026-12-12: 2033-sd_5394.pdf, page 1; 2033-sd_5395.pdf, pages 6 à 7._
+
+**Bilan simplifié, tableau n° 2033-A-SD (millésime 2026).** Le champ
+BilanSimplifié fait les totaux que le tableau imprime, à partir des montants
+de chaque rubrique, avant arrondi :
+
+- chaque montant est arrondi à l'euro le plus proche (module
+  F2033_2026_arrondis), et les totaux additionnent les montants arrondis ;
+- actif : « Total I » (044 brut, 048 amortissements et provisions), « Total
+  II » (096, 098), « Total général (I + II) » (110, 112) ; la colonne 3, net,
+  est la colonne 1 moins la colonne 2 (elle n'a pas de case) ;
+- passif : « Total I » (142, capitaux propres), « Total III » (176, dettes),
+  « Total général (I + II + III) » (180) ;
+- `équilibré` : le total général net de l'actif est égal au total général du
+  passif.
+
+Le classement d'un compte dans une rubrique (notice : fonds commercial,
+créances, dettes...) est laissé au déclarant : les rubriques sont des
+entrées.
+
+```catala-metadata
+déclaration champ d'application BilanSimplifié:
+  # Colonne 1, brut : cases 010, 014, 028 et 040.
+  entrée actif_immobilisé_brut contenu liste de argent
+  # Colonne 2, amortissements et provisions : cases 012, 016, 030 et 042.
+  entrée actif_immobilisé_amortissements contenu liste de argent
+  # Colonne 1, brut : cases 050, 060, 064, 068, 072, 080, 084 et 092.
+  entrée actif_circulant_brut contenu liste de argent
+  # Colonne 2 : cases 052, 062, 066, 070, 074, 082, 086 et 094.
+  entrée actif_circulant_amortissements contenu liste de argent
+  # Cases 120, 124, 126, 130, 132, 134, 136, 137 et 140.
+  entrée capitaux_propres contenu liste de argent
+  # Case 154 : provisions pour risques et charges, total II.
+  entrée ligne_154 contenu argent
+  # Cases 156, 164, 166, 172, 173, 175 et 174.
+  entrée dettes contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_044 contenu argent
+  résultat ligne_048 contenu argent
+  résultat net_total_i contenu argent
+  résultat ligne_096 contenu argent
+  résultat ligne_098 contenu argent
+  résultat net_total_ii contenu argent
+  résultat ligne_110 contenu argent
+  résultat ligne_112 contenu argent
+  résultat net_total_général contenu argent
+  résultat ligne_142 contenu argent
+  résultat ligne_176 contenu argent
+  résultat ligne_180 contenu argent
+  résultat équilibré contenu booléen
+```
+
+```catala
+champ d'application BilanSimplifié:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Total I (5) | 044 | 048 »
+  définition ligne_044 égal à
+    combine tout x parmi actif_immobilisé_brut dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_048 égal à
+    combine tout x parmi actif_immobilisé_amortissements dans total initialement 0 € avec total + arrondi_de de x
+  définition net_total_i égal à ligne_044 - ligne_048
+
+  # « Total II 096 | 098 »
+  définition ligne_096 égal à
+    combine tout x parmi actif_circulant_brut dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_098 égal à
+    combine tout x parmi actif_circulant_amortissements dans total initialement 0 € avec total + arrondi_de de x
+  définition net_total_ii égal à ligne_096 - ligne_098
+
+  # « Total général (I + II) 110 | 112 »
+  définition ligne_110 égal à ligne_044 + ligne_096
+  définition ligne_112 égal à ligne_048 + ligne_098
+  définition net_total_général égal à ligne_110 - ligne_112
+
+  # « Total I 142 », « Total III 176 », « Total général ( I + II + III ) 180 »
+  définition ligne_142 égal à
+    combine tout x parmi capitaux_propres dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_176 égal à
+    combine tout x parmi dettes dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_180 égal à ligne_142 + arrondi_de de ligne_154 + ligne_176
+
+  définition équilibré égal à net_total_général = ligne_180
+```
+
+### Formulaire
+
+
+
+BILAN SIMPLIFIÉ | DGFiP N° 2033-A-SD 2026
+
+cerfa
+
+N° 15948 * 08
+
+Formulaire obligatoire (article 302
+
+septies A du Code général des impôts)
+
+Désignation de l'entreprise | Néant *
+
+Adresse de l'entreprise
+
+SIRET
+
+Durée de l'exercice en nombre de mois * | Durée de l'exercice précédent *
+
+Exercice N clos le
+
+  
+
+Brut | Amortissements – Provisions | Net
+
+ACTIF
+
+1 | 2 | 3
+
+IMMOBILISÉ | { Fonds commercial * | 010 | 012
+
+Immobilisations
+
+incorporelles
+
+Autres * | 014 | 016
+
+Immobilisations corporelles * | 028 | 030
+
+ACTIF | Immobilisations financières * (1) | 040 | 042
+
+Total I (5) | 044 | 048
+
+STOCKS | Matières premières, approvisionnements, en cours de production * | 050 | 052
+
+Marchandises * | 060 | 062
+
+CIRCULANT
+
+Avances et acomptes versés sur commandes | 064 | 066
+
+Créances (2) | { Clients et comptes rattachés * | 068 | 070
+
+Autres * (3) | 072 | 074
+
+ACTIF
+
+Charges constatées d'avance * | 092 | 094
+
+Valeurs mobilières de placement | 080 | 082
+
+Disponibilités | 084 | 086
+
+Total II 096 | 098
+
+Total général (I + II) 110 | 112
+
+Exercice N | NET
+
+PASSIF
+
+1
+
+Capital social ou individuel * | 120
+
+Écarts de réévaluation | 124
+
+Réserve légale | 126
+
+PROPRES
+
+Réserves réglementées * | 130
+
+Autres réserves | ( | dont réserve relative à l'achat d'œuvres originales d'artistes vivants) * | 131 | ) 132
+
+CAPITAUX
+
+Report à nouveau | 134
+
+Résultat de l'exercice | 136
+
+Subventions d’investissement | 137
+
+Provisions réglementées | 140
+
+Total I 142
+
+Provisions pour risques et charges | Total II | 154
+
+Emprunts et dettes assimilées | 156
+
+Avances et acomptes reçus sur commandes en cours | 164
+
+(4)
+
+DETTES | Fournisseurs et comptes rattachés * | 166
+
+Dettes fiscales et sociales (dont montant de la TVA indiqué dans la case 169) | 169 | ) 172
+
+Comptes courants d’associés | 173
+
+Autres dettes | 175
+
+Produits constatés d'avance | 174
+
+Total III 176
+
+Total général ( I + II + III ) 180
+
+(1) Dont immobilisations financières à moins d'un an | 193 | (4) Dont dettes à plus d'un an | 195
+
+RENVOIS
+
+Coût de revient des immobilisations acquises
+
+(2) Dont créances à plus d'un an | 197 | 182
+
+ou créées au cours de l'exercice *
+
+(5)
+
+Prix de vente hors TVA des immobilisations
+
+(3) Dont compte courant d'associés débiteurs | 199 | 184
+
+cédées au cours de l'exercice *
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2033-NOT-SD
+
+### Notice
+
+**N° 2033-A-SD - BILAN SIMPLIFIÉ**
+
+**Numéro SIRET**
+
+Le numéro SIRET à mentionner est celui du siège de la direction de
+l'entreprise ou, à défaut, du principal établissement pour les entreprises
+relevant de l'impôt sur le revenu, du principal établissement pour les
+entreprises passibles de l'impôt sur les sociétés.
+
+Il est indispensable que, pour chacune des rubriques utilisées, les colonnes 1
+et 3 soient remplies, même lorsqu'en absence d'amortissement ou de provision
+pour dépréciation, la colonne 2 demeure inutilisée.
+
+010
+
+**Fonds commercial**
+
+Il comprend notamment le droit au bail.
+
+014
+
+**Autres immobilisations incorporelles**
+
+On porte sous cette rubrique, le cas échéant:
+
+• les avances et acomptes sur immobilisations incorporelles;
+
+• les frais de développement;
+
+• les concessions, brevets et droits similaires.
+
+028
+
+**Immobilisations corporelles**
+
+Elles comprennent les terrains, constructions, installations diverses,
+matériel de transport, matériel de bureau, mobilier, emballages récupérables,
+etc.
+
+040
+
+**Immobilisations financières**
+
+Il s'agit notamment des titres de participation détenus par l'entreprise (SA,
+SARL, SNC, GIE, …) et des prêts qu'elle a pu consentir.
+
+050
+
+**Matières premières, approvisionnements, en-cours de production**
+
+Cette rubrique concerne uniquement les biens et services destinés à entrer
+dans le cycle de fabrication; ils sont comptabilisés hors TVA.
+
+060
+
+**Marchandises**
+
+Il s'agit du montant hors TVA des biens acquis par l'entreprise pour être
+revendus en l'État.
+
+068
+
+**Clients et comptes rattachés**
+
+Il convient de rattacher à la rubrique « clients » les effets à recevoir,
+clients douteux ou litigieux, factures à établir…
+
+072
+
+**Autres créances**
+
+Notamment: personnel, organismes sociaux, État, associés, débiteurs divers.
+
+092
+
+**Charges constatées d'avance**
+
+Sont mentionnées sous cette rubrique les charges comptabilisées qui ne
+correspondent pas à des consommations de l'exercice.
+
+120
+
+**Capital social ou individuel**
+
+Dans les entreprises individuelles, le "compte de l'exploitant" tient lieu de
+compte "capital".
+
+130
+
+**Réserves réglementées**
+
+Cette rubrique comprend, notamment, les réserves suivantes:
+
+Réserve spéciale des profits de construction
+
+Ces sommes sont inscrites dans la case « réserve spéciale des plus-values à
+long terme ». Il y a lieu de joindre au tableau n°2033-A-SD un état établi sur
+papier libre faisant ressortir le détail des sommes figurant à cette réserve,
+individualisées chronologiquement en fonction de l'exercice de réalisation des
+profits correspondants.
+
+Réserve spéciale des provisions pour fluctuations des cours
+
+Cette réserve comprend, sur option de l'entreprise, les provisions pour
+fluctuation des cours figurant au bilan d'ouverture du premier exercice clos à
+compter du 31 décembre 1997, dans la limite de 9.146.941 €.
+
+131
+
+Cette rubrique correspond exclusivement à la réserve constituée au titre de la
+déduction des dépenses d’acquisition d’œuvres originales d’artistes vivants
+(article 238 bis AB du CGI ).
+
+166
+
+**Fournisseurs et comptes rattachés**
+
+Comptes rattachés : effets à payer, factures non parvenues (de marchandises
+livrées, services consommés…).
+
+182
+
+**Coût de revient des immobilisations acquises ou créées au cours de l’exercice**
+
+Il s’agit du coût d’acquisition des immobilisations acquises au cours de
+l’exercice et du montant de la production immobilisée (compte 72).
+
+184
+
+**Prix de vente hors TVA des immobilisations cédées au cours de l’exercice**
+
+Il convient de porter ici le montant total de la colonne 4 du cadre III du
+tableau n° 2033-C-SD (rubrique 584).
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBilanÉquilibré:
+  résultat r contenu BilanSimplifié
+
+champ d'application TestBilanÉquilibré:
+  # Immobilisations 50 000,40 € amorties de 20 000,60 € ; créances et
+  # disponibilités 31 000 € dépréciées de 1 000 €.
+  définition r égal à résultat de BilanSimplifié avec {
+    -- actif_immobilisé_brut: [0 €; 0 €; 50 000,40 €; 0 €]
+    -- actif_immobilisé_amortissements: [0 €; 0 €; 20 000,60 €; 0 €]
+    -- actif_circulant_brut: [0 €; 0 €; 0 €; 21 000 €; 0 €; 0 €; 10 000 €; 0 €]
+    -- actif_circulant_amortissements: [0 €; 0 €; 0 €; 1 000 €; 0 €; 0 €; 0 €; 0 €]
+    -- capitaux_propres: [10 000 €; 0 €; 1 000 €; 0 €; 4 000 €; 0 €; 14 999 €; 0 €; 0 €]
+    -- ligne_154: 2 000 €
+    -- dettes: [20 000 €; 0 €; 5 000 €; 3 000 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.ligne_044 = 50 000 €
+  assertion r.ligne_048 = 20 001 €
+  assertion r.net_total_i = 29 999 €
+  assertion r.ligne_096 = 31 000 €
+  assertion r.ligne_098 = 1 000 €
+  assertion r.ligne_110 = 81 000 €
+  assertion r.ligne_112 = 21 001 €
+  assertion r.net_total_général = 59 999 €
+  assertion r.ligne_142 = 29 999 €
+  assertion r.ligne_176 = 28 000 €
+  assertion r.ligne_180 = 59 999 €
+  assertion r.équilibré
+
+#[test]
+déclaration champ d'application TestBilanDéséquilibréGrandsMontants:
+  résultat r contenu BilanSimplifié
+
+champ d'application TestBilanDéséquilibréGrandsMontants:
+  # Au-delà de 21 474 836,47 € ; le passif dépasse l'actif net d'un euro.
+  définition r égal à résultat de BilanSimplifié avec {
+    -- actif_immobilisé_brut: [30 000 000 €; 0 €; 0 €; 0 €]
+    -- actif_immobilisé_amortissements: [0 €; 0 €; 0 €; 0 €]
+    -- actif_circulant_brut: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €]
+    -- actif_circulant_amortissements: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €]
+    -- capitaux_propres: [30 000 001 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €]
+    -- ligne_154: 0 €
+    -- dettes: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.ligne_110 = 30 000 000 €
+  assertion r.ligne_180 = 30 000 001 €
+  assertion non r.équilibré
+```

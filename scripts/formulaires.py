@@ -59,6 +59,391 @@ SOURCES = [
              "notice": ("CADRE B : DÉCOMPTE DE LA TVA À PAYER", "VI. ANNEXE N° 3310 A À LA DÉCLARATION N°3310-CA3")},
         ],
     },
+    {
+        # Impôt sur les sociétés: the declaration, its annexe and its notice are one PDF.
+        "dir": "dgfip/2065_sd/2026",
+        "module": "F2065_2026",
+        "name": "2065-SD",
+        "title": "Impôt sur les sociétés, déclaration de résultat et annexe n° 2065 bis-SD",
+        "year": 2026,
+        "cerfa": "11084*28",
+        "retrieved": "2026-12-12",
+        "notice_no": "2065-SD, pages 3 à 5 du formulaire",
+        "form": "2065-sd_5381",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2026/2065-sd_5381.pdf",
+        "notice": "2065-sd_5381",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2065-sd/2026/2065-sd_5381.pdf",
+        "parts": [
+            {"num": "2065", "label": "formulaire n° 2065-SD", "title": "Impôt sur les sociétés",
+             "form_pages": (1, 1), "notice_pages": (3, 5)},
+            {"num": "2065_bis", "label": "annexe n° 2065 bis-SD", "title": "Annexe au formulaire n° 2065-SD",
+             "form_pages": (2, 2)},
+        ],
+    },
+    {
+        "dir": "dgfip/2033_sd/2026",
+        "module": "F2033_2026",
+        "name": "2033-SD",
+        "title": "Liasse BIC/IS, régime simplifié d'imposition (tableaux n° 2033-A-SD à 2033-G-SD)",
+        "year": 2026,
+        "cerfa": "15948*08",
+        "retrieved": "2026-12-12",
+        "notice_no": "50448#28",
+        "form": "2033-sd_5394",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5394.pdf",
+        "notice": "2033-sd_5395",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2033-sd/2026/2033-sd_5395.pdf",
+        "parts": [
+            {"num": "arrondis", "label": "arrondis", "title": "Les arrondis fiscaux",
+             "notice": ("Les arrondis fiscaux", "Case à cocher \"néant\"")},
+            {"num": "2033_a", "label": "tableau n° 2033-A-SD", "title": "Bilan simplifié",
+             "form_pages": (1, 1),
+             "notice": ("N° 2033-A-SD - BILAN SIMPLIFIÉ", "N° 2033-B-SD - COMPTE DE RÉSULTAT SIMPLIFIÉ (en liste)")},
+            {"num": "2033_b", "label": "tableau n° 2033-B-SD", "title": "Compte de résultat simplifié de l'exercice (en liste)",
+             "form_pages": (2, 2),
+             "notice": ("N° 2033-B-SD - COMPTE DE RÉSULTAT SIMPLIFIÉ (en liste)", "N° 2033-C-SD IMMOBILISATIONS - AMORTISSEMENTS - PLUS- VALUES - MOINS-VALUES")},
+            {"num": "2033_c", "label": "tableau n° 2033-C-SD", "title": "Immobilisations, amortissements, plus-values, moins-values",
+             "form_pages": (3, 3),
+             "notice": ("N° 2033-C-SD IMMOBILISATIONS - AMORTISSEMENTS - PLUS- VALUES - MOINS-VALUES", "N° 2033-D-SD RELEVÉ DES PROVISIONS - AMORTISSEMENTS DÉROGATOIRES - DÉFICITS")},
+            {"num": "2033_d", "label": "tableau n° 2033-D-SD", "title": "Relevé des provisions, amortissements dérogatoires, déficits reportables, divers",
+             "form_pages": (4, 4),
+             "notice": ("N° 2033-D-SD RELEVÉ DES PROVISIONS - AMORTISSEMENTS DÉROGATOIRES - DÉFICITS", "N° 2033-E-SD DETERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTEE")},
+            {"num": "2033_e", "label": "tableau n° 2033-E-SD", "title": "Détermination des effectifs et de la valeur ajoutée",
+             "form_pages": (5, 5),
+             "notice": ("N° 2033-E-SD DETERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTEE", "N° 2033-F-SD - COMPOSITION DU CAPITAL SOCIAL")},
+            {"num": "2033_f", "label": "tableau n° 2033-F-SD", "title": "Composition du capital social",
+             "form_pages": (6, 6),
+             "notice": ("N° 2033-F-SD - COMPOSITION DU CAPITAL SOCIAL", "N° 2033-G-SD - FILIALES ET PARTICIPATIONS")},
+            {"num": "2033_g", "label": "tableau n° 2033-G-SD", "title": "Filiales et participations",
+             "form_pages": (7, 7),
+             "notice": ("N° 2033-G-SD - FILIALES ET PARTICIPATIONS", "N° 2069-RCI-SD - RÉDUCTIONS ET CRÉDITS D'IMPÔT DE L'EXERCICE")},
+        ],
+    },
+    {
+        "dir": "dgfip/2050_liasse/2026",
+        "module": "F2050_2026",
+        "name": "2050-LIASSE",
+        "title": "Liasse BIC/IS, régime réel normal (tableaux n° 2050-SD à 2059-G-SD)",
+        "year": 2026,
+        "cerfa": "15949*08",
+        "retrieved": "2026-12-12",
+        "notice_no": "50446#28",
+        "form": "2050-liasse_5320",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2050-liasse/2026/2050-liasse_5320.pdf",
+        "notice": "2032-not-sd_5323",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2032-not-sd/2026/2032-not-sd_5323.pdf",
+        "parts": [
+            {"num": "arrondis", "label": "arrondis", "title": "Les arrondis fiscaux",
+             "notice": ("Les arrondis fiscaux", "Case à cocher \"néant\"")},
+            {"num": "2050", "label": "tableau n° 2050-SD", "title": "Bilan, actif",
+             "form_pages": (1, 1),
+             "notice": ("BILAN - ACTIF", "BILAN PASSIF AVANT RÉPARTITION")},
+            {"num": "2051", "label": "tableau n° 2051-SD", "title": "Bilan, passif avant répartition",
+             "form_pages": (2, 2),
+             "notice": ("BILAN PASSIF AVANT RÉPARTITION", "COMPTE DE RÉSULTAT DE L'EXERCICE (en liste)")},
+            {"num": "2052", "label": "tableau n° 2052-SD", "title": "Compte de résultat de l'exercice (en liste)",
+             "form_pages": (3, 3),
+             "notice": ("COMPTE DE RÉSULTAT DE L'EXERCICE (en liste)", "COMPTE DE RÉSULTAT DE L'EXERCICE (suite)")},
+            {"num": "2053", "label": "tableau n° 2053-SD", "title": "Compte de résultat de l'exercice (suite)",
+             "form_pages": (4, 4),
+             "notice": ("COMPTE DE RÉSULTAT DE L'EXERCICE (suite)", "N° 2054")},
+            {"num": "2054", "label": "tableau n° 2054-SD", "title": "Immobilisations",
+             "form_pages": (5, 5),
+             "notice": ("N° 2054", "N° 2055")},
+            {"num": "2054_bis", "label": "tableau n° 2054 bis-SD", "title": "Tableau des écarts de réévaluation sur immobilisations amortissables",
+             "form_pages": (6, 6)},
+            {"num": "2055", "label": "tableau n° 2055-SD", "title": "Amortissements",
+             "form_pages": (7, 7),
+             "notice": ("N° 2055", "PROVISIONS INSCRITES AU BILAN")},
+            {"num": "2056", "label": "tableau n° 2056-SD", "title": "Provisions inscrites au bilan",
+             "form_pages": (8, 8),
+             "notice": ("PROVISIONS INSCRITES AU BILAN", "ÉTAT DES ÉCHÉANCES DES CRÉANCES ET DES DETTES")},
+            {"num": "2057", "label": "tableau n° 2057-SD", "title": "État des échéances des créances et des dettes à la clôture de l'exercice",
+             "form_pages": (9, 9),
+             "notice": ("ÉTAT DES ÉCHÉANCES DES CRÉANCES ET DES DETTES", "DÉTERMINATION DU RÉSULTAT FISCAL")},
+            {"num": "2058_a", "label": "tableau n° 2058-A-SD", "title": "Détermination du résultat fiscal",
+             "form_pages": (10, 10),
+             "notice": ("DÉTERMINATION DU RÉSULTAT FISCAL", "DÉFICITS, INDEMNITES POUR CONGÉS À PAYER ET PROVISIONS NON DÉDUCTIBLES")},
+            {"num": "2058_b", "label": "tableau n° 2058-B-SD", "title": "Déficits, indemnités pour congés à payer et provisions non déductibles",
+             "form_pages": (11, 11),
+             "notice": ("DÉFICITS, INDEMNITES POUR CONGÉS À PAYER ET PROVISIONS NON DÉDUCTIBLES", "N° 2058-C")},
+            {"num": "2058_c", "label": "tableau n° 2058-C-SD", "title": "Tableau d'affectation du résultat et renseignements divers",
+             "form_pages": (12, 12),
+             "notice": ("N° 2058-C", "DÉTERMINATION DES PLUS ET MOINS-VALUES")},
+            {"num": "2059_a", "label": "tableau n° 2059-A-SD", "title": "Détermination des plus et moins-values",
+             "form_pages": (13, 13),
+             "notice": ("DÉTERMINATION DES PLUS ET MOINS-VALUES", "AFFECTATION DES PLUS-VALUES A COURT TERME ET DES PLUS-VALUES DE FUSION OU D'APPORT")},
+            {"num": "2059_b", "label": "tableau n° 2059-B-SD", "title": "Suivi des plus-values à court terme et des plus-values de fusion ou d'apport",
+             "form_pages": (14, 14),
+             "notice": ("AFFECTATION DES PLUS-VALUES A COURT TERME ET DES PLUS-VALUES DE FUSION OU D'APPORT", "SUIVI DES MOINS-VALUES À LONG TERME")},
+            {"num": "2059_c", "label": "tableau n° 2059-C-SD", "title": "Suivi des moins-values à long terme",
+             "form_pages": (15, 15),
+             "notice": ("SUIVI DES MOINS-VALUES À LONG TERME", "RÉSERVE SPÉCIALE DES PLUS-VALUES À LONG TERME - RÉSERVE SPÉCIALE DES PROVISIONS POUR FLUCTUATION DES COURS N° 2059-D")},
+            {"num": "2059_d", "label": "tableau n° 2059-D-SD", "title": "Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours",
+             "form_pages": (16, 16),
+             "notice": ("RÉSERVE SPÉCIALE DES PLUS-VALUES À LONG TERME - RÉSERVE SPÉCIALE DES PROVISIONS POUR FLUCTUATION DES COURS N° 2059-D", "DÉTERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTÉE")},
+            {"num": "2059_e", "label": "tableau n° 2059-E-SD", "title": "Détermination des effectifs et de la valeur ajoutée",
+             "form_pages": (17, 17),
+             "notice": ("DÉTERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTÉE", "COMPOSITION DU CAPITAL SOCIAL")},
+            {"num": "2059_f", "label": "tableau n° 2059-F-SD", "title": "Composition du capital social",
+             "form_pages": (18, 18),
+             "notice": ("COMPOSITION DU CAPITAL SOCIAL", "FILIALES ET PARTICIPATIONS")},
+            {"num": "2059_g", "label": "tableau n° 2059-G-SD", "title": "Filiales et participations",
+             "form_pages": (19, 19),
+             "notice": ("FILIALES ET PARTICIPATIONS", "RÉDUCTIONS ET CRÉDITS D'IMPÔT DE L'EXERCICE")},
+        ],
+    },
+    {
+        "dir": "dgfip/3310_a_sd/2026",
+        "module": "A3310_2026",
+        "name": "3310-A-SD",
+        "title": "Taxes assimilées, annexe à la déclaration n° 3310-CA3-SD",
+        "year": 2026,
+        "cerfa": "10960*36",
+        "retrieved": "2026-12-12",
+        "notice_no": "50449#29",
+        "form": "3310-a-sd_5392",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-a-sd/2026/3310-a-sd_5392.pdf",
+        "notice": "3310-ca3-sd_5426",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf",
+        "parts": [
+            # The annex has no notice of its own: section VI of the notice of the CA3.
+            {"num": "taxes", "label": "taxes assimilées", "title": "Décompte des taxes assimilées",
+             "form": ("MODALITÉS DE DÉCLARATION ET DE PAIEMENT (voir notice 3310-NOT)", None),
+             "notice": ("VI. ANNEXE N° 3310 A À LA DÉCLARATION N°3310-CA3", "DROIT À L’ERREUR")},
+        ],
+    },
+    {
+        "dir": "dgfip/3517_s_sd/2026",
+        "module": "Ca12_2026",
+        "name": "3517-S-SD",
+        "title": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié (CA12 / CA12E)",
+        "year": 2026,
+        "cerfa": "11417*27",
+        "retrieved": "2026-12-12",
+        "notice_no": "51306#18",
+        "form": "3517-s-sd_5291",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5291.pdf",
+        "notice": "3517-s-sd_5424",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3517-s-sd/2026/3517-s-sd_5424.pdf",
+        "parts": [
+            {"num": "arrondis", "label": "arrondis", "title": "Les arrondis fiscaux",
+             "notice": ("LES ARRONDIS FISCAUX :", "II. CADRE RÉSERVÉ À LA CORRESPONDANCE")},
+            {"num": "cadre_i", "label": "cadre I", "title": "TVA brute",
+             "form": ("I – TVA BRUTE", "II – TVA DÉDUCTIBLE"),
+             "notice": ("CADRE I : TVA BRUTE", "CADRE II : TVA DÉDUCTIBLE")},
+            {"num": "cadre_ii", "label": "cadre II", "title": "TVA déductible",
+             "form": ("II – TVA DÉDUCTIBLE", "III – TVA NETTE"),
+             "notice": ("CADRE II : TVA DÉDUCTIBLE", "CADRE III : TVA NETTE")},
+            {"num": "cadre_iii", "label": "cadre III", "title": "TVA nette",
+             "form": ("III – TVA NETTE", "IV – DÉCOMPTE DES TAXES ASSIMILÉES"),
+             "notice": ("CADRE III : TVA NETTE", "CADRE IV : DÉCOMPTE DES TAXES ASSIMILÉES")},
+            {"num": "cadre_iv", "label": "cadre IV", "title": "Décompte des taxes assimilées",
+             "form": ("IV – DÉCOMPTE DES TAXES ASSIMILÉES", "V – CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES"),
+             "notice": ("CADRE IV : DÉCOMPTE DES TAXES ASSIMILÉES", "CADRE V : CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES")},
+            {"num": "cadre_v", "label": "cadre V", "title": "Consommateurs d'énergie : régularisation d'accise sur les énergies",
+             "form": ("V – CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES", "VI – RÉCAPITULATION"),
+             "notice": ("CADRE V : CONSOMMATEURS D’ÉNERGIE : RÉGULARISATION D’ACCISE SUR LES ÉNERGIES", "CADRE VI : RÉCAPITULATION")},
+            {"num": "cadre_vi", "label": "cadre VI", "title": "Récapitulation",
+             "form": ("VI – RÉCAPITULATION", "VII – DEMANDE DE REMBOURSEMENT"),
+             "notice": ("CADRE VI : RÉCAPITULATION", "CADRE VII : DEMANDE DE REMBOURSEMENT")},
+            {"num": "cadre_vii", "label": "cadre VII", "title": "Demande de remboursement",
+             "form": ("VII – DEMANDE DE REMBOURSEMENT", "CADRE RÉSERVÉ À L’ADMINISTRATION"),
+             "notice": ("CADRE VII : DEMANDE DE REMBOURSEMENT", "DROIT À L’ERREUR")},
+        ],
+    },
+    {
+        "dir": "dgfip/3514_sd/2015",
+        "module": "Avis3514_2015",
+        "name": "3514-SD",
+        "title": "Taxe sur la valeur ajoutée et taxes assimilées, régime simplifié, avis d'acompte",
+        "year": 2015,
+        "cerfa": "11744*10",
+        "retrieved": "2026-12-12",
+        "form": "3514-sd_741",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3514-sd/2015/3514-sd_741.pdf",
+        "parts": [
+            # The avis prints its own notice (page 2).
+            {"num": "avis", "label": "avis d'acompte", "title": "Déclaration d'avis d'acompte de TVA",
+             "form": ("Vous n’avez pas d’acompte de TVA à payer pendant l’exercice en cours lorsque le montant de la TVA due pour l’exercice précédent,", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/3519_sd/2017",
+        "module": "Demande3519_2017",
+        "name": "3519-SD",
+        "title": "Taxe sur la valeur ajoutée et taxes assimilées, demande de remboursement de crédits de taxes",
+        "year": 2017,
+        "cerfa": "11255*16",
+        "retrieved": "2026-12-12",
+        "form": "3519-sd_1854",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/3519-sd/2017/3519-sd_1854.pdf",
+        "parts": [
+            # The form prints its own explanations (page 2).
+            {"num": "demande", "label": "demande", "title": "Demande de remboursement",
+             "form": ("II. DEMANDE DE REMBOURSEMENT", "CADRE RÉSERVÉ Á L'ADMINISTRATION")},
+        ],
+    },
+    {
+        "dir": "dgfip/2572_sd/2026",
+        "module": "Solde2572_2026",
+        "name": "2572-SD",
+        "title": "Impôt sur les sociétés et contributions assimilées, relevé de solde",
+        "year": 2026,
+        "cerfa": "12404*23",
+        "retrieved": "2026-12-12",
+        "notice_no": "51017#23",
+        "form": "2572-sd_5285",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5285.pdf",
+        "notice": "2572-sd_5286",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2572-sd/2026/2572-sd_5286.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "releve", "label": "relevé", "title": "Relevé de solde",
+             "form": ("2572-SD", None),
+             "notice": ("2572-NOT-SD", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/2571_sd/2026",
+        "module": "Acompte2571_2026",
+        "name": "2571-SD",
+        "title": "Impôt sur les sociétés et contributions assimilées, relevé d'acompte",
+        "year": 2026,
+        "cerfa": "12403*24",
+        "retrieved": "2026-12-12",
+        "notice_no": "51016#24",
+        "form": "2571-sd_5288",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2571-sd/2026/2571-sd_5288.pdf",
+        "notice": "2571-sd_5289",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2571-sd/2026/2571-sd_5289.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "releve", "label": "relevé", "title": "Relevé d’acompte",
+             "form": ("2571-SD", None),
+             "notice": ("2571-NOT-SD", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/1330_cvae_sd/2026",
+        "module": "Cvae1330_2026",
+        "name": "1330-CVAE-SD",
+        "title": "Cotisation sur la valeur ajoutée des entreprises, déclaration de la valeur ajoutée et des effectifs salariés",
+        "year": 2026,
+        "cerfa": "14030*14",
+        "retrieved": "2026-12-12",
+        "notice_no": "51409#14",
+        "form": "1330-cvae-sd_5407",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5407.pdf",
+        "notice": "1330-cvae-sd_5410",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1330-cvae-sd/2026/1330-cvae-sd_5410.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Valeur ajoutée et effectifs salariés",
+             "form": ("1330-CVAE-SD", None),
+             "notice": ("1330-CVAE-NOT-SD", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/1329_ac_sd/2026",
+        "module": "Cvae1329ac_2026",
+        "name": "1329-AC-SD",
+        "title": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+        "year": 2026,
+        "cerfa": "14044*17",
+        "retrieved": "2026-12-12",
+        "notice_no": "51533#16",
+        "form": "1329-ac-sd_5491",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5491.pdf",
+        "notice": "1329-ac-sd_5492",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2026/1329-ac-sd_5492.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "releve", "label": "relevé", "title": "Relevé d’acompte",
+             "form": ("DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES", None),
+             "notice": ("DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/1329_def/2025",
+        "module": "Cvae1329def_2025",
+        "name": "1329-DEF",
+        "title": "Cotisation sur la valeur ajoutée des entreprises, déclaration de liquidation et de régularisation",
+        "year": 2025,
+        "cerfa": "14357*16",
+        "retrieved": "2026-12-12",
+        "notice_no": "51516#16",
+        "form": "1329-def_5225",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5225.pdf",
+        "notice": "1329-def_5417",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-def/2026/1329-def_5417.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Liquidation et régularisation",
+             "form": ("N° 1329-DEF", None),
+             "notice": ("DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/1447_c_sd/2026",
+        "module": "Cfe1447c_2026",
+        "name": "1447-C-SD",
+        "title": "Cotisation foncière des entreprises, déclaration initiale",
+        "year": 2026,
+        "cerfa": "14187*17",
+        "retrieved": "2026-12-12",
+        "notice_no": "51447#16",
+        "form": "1447-c-sd_5568",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5568.pdf",
+        "notice": "1447-c-sd_5570",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-c-sd/2026/1447-c-sd_5570.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Déclaration initiale",
+             "form": ("N° 14187*17", None),
+             "notice": ("N° 1447-C-NOT-SD", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/1447_m_sd/2026",
+        "module": "Cfe1447m_2026",
+        "name": "1447-M-SD",
+        "title": "Cotisation foncière des entreprises 2027, déclaration modificative",
+        "year": 2026,
+        "cerfa": "14031*16",
+        "retrieved": "2026-12-12",
+        "notice_no": "51410#16",
+        "form": "1447-m-sd_5427",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5427.pdf",
+        "notice": "1447-m-sd_5439",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1447-m-sd/2026/1447-m-sd_5439.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Déclaration modificative",
+             "form": ("N° 14031*16", None),
+             "notice": ("N° 1447-M-NOT-SD", None)},
+        ],
+    },
+    {
+        "dir": "dgfip/2502_sd/2026",
+        "module": "Ts2502_2026",
+        "name": "2502-SD",
+        "title": "Taxe sur les salaires, déclaration annuelle de liquidation et de régularisation",
+        "year": 2026,
+        "cerfa": "11824*26",
+        "retrieved": "2026-12-12",
+        "notice_no": "50937#25",
+        "form": "2502-sd_5581",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5581.pdf",
+        "notice": "2502-sd_5582",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/2502-sd/2026/2502-sd_5582.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "declaration", "label": "déclaration", "title": "Liquidation et régularisation",
+             "form": ("Adresse du service des impôts dont dépend", None),
+             "notice": ("N° 2502-NOT-SD", None)},
+        ],
+    },
 ]
 
 FILL = re.compile(r"^[….·\s]*$")
@@ -92,6 +477,11 @@ def between(lines, start, end, what):
     if j <= i:
         sys.exit(f"{what}: {end!r} comes before {start!r}")
     return lines[i:j]
+
+
+def on_pages(lines, span):
+    """The lines of the pages span[0] to span[1]: a table that fills its page, a notice printed after its form."""
+    return [ln for ln in lines if span[0] <= ln.page <= span[1]]
 
 
 def form_rows(lines):
@@ -146,24 +536,27 @@ def plan():
            "part (cadre). Written by `python3 -I scripts/formulaires.py sync`: do not edit.", ""]
     for src in SOURCES:
         form = read_lines(src["form"])
-        notice = read_lines(src["notice"])
-        right = normes.right_margin(notice)
+        # A form without a separate notice (it prints its own) has no "notice" entry.
+        notice = read_lines(src["notice"]) if "notice" in src else []
+        right = normes.right_margin(notice) if notice else 0
         d = os.path.join(FORMS, src["dir"])
         listing = [f"# Formulaire n° {src['name']}, millésime {src['year']}", "", src["title"] + ".", "",
                    f"- [Formulaire (cerfa n° {src['cerfa']})]({src['form_url']})",
-                   f"- [Notice (n° {src['notice_no']})]({src['notice_url']})", ""]
+                   ] + ([f"- [Notice (n° {src['notice_no']})]({src['notice_url']})"] if "notice" in src else []) + [""]
         for part in src["parts"]:
             sections, where = [], []
-            if "form" in part:
-                fl = between(form, *part["form"], f"{src['form']} {part['num']}")
+            if "form" in part or "form_pages" in part:
+                fl = on_pages(form, part["form_pages"]) if "form_pages" in part else between(form, *part["form"], f"{src['form']} {part['num']}")
                 sections.append(("Formulaire", form_rows(fl)))
                 where.append(f"{src['form']}.pdf, {pages(fl)}")
-            nl = between(notice, *part["notice"], f"{src['notice']} {part['num']}")
-            sections.append(("Notice", notice_text(nl, right)))
-            where.append(f"{src['notice']}.pdf, {pages(nl)}")
+            # A table the notice does not comment has its form only.
+            if "notice" in part or "notice_pages" in part:
+                nl = on_pages(notice, part["notice_pages"]) if "notice_pages" in part else between(notice, *part["notice"], f"{src['notice']} {part['num']}")
+                sections.append(("Notice", notice_text(nl, right)))
+                where.append(f"{src['notice']}.pdf, {pages(nl)}")
             base = os.path.join(d, f"article_{part['num']}")
             head = [f"## Formulaire n° {src['name']} {src['year']}, {part['label']} : {part['title']}", "",
-                    f"_Cerfa n° {src['cerfa']}, notice n° {src['notice_no']}, impots.gouv.fr, retrieved {src['retrieved']}: {'; '.join(where)}._", ""]
+                    f"_Cerfa n° {src['cerfa']}{', notice n° ' + src['notice_no'] if 'notice' in src else ''}, impots.gouv.fr, retrieved {src['retrieved']}: {'; '.join(where)}._", ""]
             body = "\n\n".join(f"### {name}\n\n{text}" for name, text in sections)
             if os.path.exists(base + ".catala_fr"):
                 # The source line (form, notice, date) and the text of each section.

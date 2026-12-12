@@ -1,0 +1,448 @@
+> Module F2050_2026_2052
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2052-SD : Compte de résultat de l'exercice (en liste)
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 3; 2032-not-sd_5323.pdf, pages 7 à 9._
+
+**Compte de résultat de l'exercice (en liste), tableau n° 2052-SD
+(millésime 2026).** Le champ CompteDeRésultat fait les totaux imprimés :
+
+- colonne « Total » des ventes (FC, FF, FI) et « Chiffres d'affaires nets »
+  (FJ France, FK exportations et livraisons intracommunautaires, FL total) ;
+- « Total des produits d'exploitation (I) » (FR : FL, FM, FN, FO, FP, F1,
+  FQ), « Total des charges d'exploitation (II) » (GF : FS à GE), « 1 –
+  Résultat d'exploitation (I – II) » (GG) ;
+- « Total des produits financiers (V) » (GP), « Total des charges
+  financières (VI) » (GU), « 2 – Résultat financier (V – VI) » (GV) ;
+- « 3 – Résultat courant avant impôts (I – II + III – IV + V – VI) » (GW).
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
+classement d'un compte dans une rubrique est laissé au déclarant.
+
+```catala-metadata
+déclaration champ d'application CompteDeRésultat:
+  # Colonne « France » : cases FA, FD et FG.
+  entrée ventes_france contenu liste de argent
+  # Colonne « Exportations et livraisons intracommunautaires » : cases FB, FE et FH.
+  entrée ventes_export contenu liste de argent
+  # Cases FM, FN, FO, FP, F1 et FQ.
+  entrée autres_produits_d_exploitation contenu liste de argent
+  # Cases FS, FT, FU, FV, FW, FX, FY, FZ, GA, GB, GC, GD, G1 et GE.
+  entrée charges_d_exploitation contenu liste de argent
+  # Opérations en commun : cases GH (III) et GI (IV).
+  entrée ligne_gh contenu argent
+  entrée ligne_gi contenu argent
+  # Cases GJ, GK, GL, GM, GN, GO et G2.
+  entrée produits_financiers contenu liste de argent
+  # Cases GQ, GR, GS, G3 et GT.
+  entrée charges_financières contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne autres_produits_arrondis contenu argent
+  résultat totaux_des_ventes contenu liste de argent
+  résultat ligne_fj contenu argent
+  résultat ligne_fk contenu argent
+  résultat ligne_fl contenu argent
+  résultat ligne_fr contenu argent
+  résultat ligne_gf contenu argent
+  résultat ligne_gg contenu argent
+  résultat ligne_gp contenu argent
+  résultat ligne_gu contenu argent
+  résultat ligne_gv contenu argent
+  résultat ligne_gw contenu argent
+```
+
+```catala
+champ d'application CompteDeRésultat:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # Colonne « TOTAL » : FC, FF et FI.
+  définition totaux_des_ventes égal à
+    transforme chaque (f, e) parmi (ventes_france, ventes_export)
+    en arrondi_de de f + arrondi_de de e
+
+  # « Chiffres d'affaires nets * | FJ | FK | FL »
+  définition ligne_fj égal à
+    combine tout x parmi ventes_france dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_fk égal à
+    combine tout x parmi ventes_export dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_fl égal à ligne_fj + ligne_fk
+
+  # « TOTAL DES PRODUITS D'EXPLOITATION (2) | (I) | FR »
+  définition autres_produits_arrondis égal à
+    combine tout x parmi autres_produits_d_exploitation dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_fr égal à ligne_fl + autres_produits_arrondis
+
+  # « TOTAL DES CHARGES D'EXPLOITATION (4) | (II) | GF »
+  définition ligne_gf égal à
+    combine tout x parmi charges_d_exploitation dans total initialement 0 € avec total + arrondi_de de x
+
+  # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | GG »
+  définition ligne_gg égal à ligne_fr - ligne_gf
+
+  # « TOTAL DES PRODUITS FINANCIERS | (V) | GP », « TOTAL DES CHARGES
+  # FINANCIÈRES | (VI) | GU », « 2 – RÉSULTAT FINANCIER (V – VI) | GV »
+  définition ligne_gp égal à
+    combine tout x parmi produits_financiers dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_gu égal à
+    combine tout x parmi charges_financières dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_gv égal à ligne_gp - ligne_gu
+
+  # « 3 – RÉSULTAT COURANT AVANT IMPÔTS (I – II + III – IV + V – VI) | GW »
+  définition ligne_gw égal à
+    ligne_fr - ligne_gf + arrondi_de de ligne_gh - arrondi_de de ligne_gi
+    + ligne_gp - ligne_gu
+```
+
+### Formulaire
+
+ | COMPTE DE RÉSULTAT DE L'EXERCICE (en liste) | DGFiP N° 2052-SD 2026
+
+Formulaire obligatoire (article 53 A du Code général
+
+des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+Exercice N
+
+Exportations | et | livraisons
+
+France | TOTAL
+
+intracommunautaires
+
+Ventes de marchandises * | FA | FB | FC
+
+Production vendue | {Biens * | FD | FE | FF
+
+Services * | FG | FH | FI
+
+D'EXPLOITATION
+
+Chiffres d'affaires nets * | FJ | FK | FL
+
+Production stockée * | FM
+
+Production immobilisée * | FN
+
+PRODUITS | Subventions d'exploitation | FO
+
+Reprises sur amortissements et provisions * (9) | FP
+
+Produits des cessions d’immobilisations incorporelles et corporelles | F1
+
+Autres produits (1) (11) | FQ
+
+TOTAL DES PRODUITS D'EXPLOITATION (2) | (I) | FR
+
+Achats de marchandises (y compris droits de douane) * | FS
+
+Variation de stocks (marchandises) * | FT
+
+Achats de matières premières et autres approvisionnements (y compris droits de douane) * | FU
+
+Variation de stocks (matières premières et approvisionnements) * | FV
+
+Autres achats et charges externes (3) (6bis) * | FW
+
+Impôts, taxes et versements assimilés * | FX
+
+D'EXPLOITATION | Salaires et traitements * | FY
+
+Cotisations sociales (10) | FZ
+
+D'EXPLOITATION | Sur immobilisations | {GA | - dotations aux amortissements * (14)
+
+DOTATIONS
+
+CHARGES | - dotations aux dépréciations | GB
+
+Sur actif circulant : dotations aux dépréciations* | GC
+
+Pour risques et charges : dotations aux provisions | GD
+
+Valeurs comptables des immobilisations incorporelles et corporelles cédées | G1
+
+Autres charges (12) | GE
+
+TOTAL DES CHARGES D'EXPLOITATION (4) | (II) | GF
+
+1 – RÉSULTAT D'EXPLOITATION (I – II) | GG
+
+Opération | commun | Bénéfice attribué ou perte transférée * | (III) | GH
+
+en
+
+s | Perte supportée ou bénéfice transféré * | (IV) | GI
+
+Produits financiers de participations (5) | GJ
+
+Produits des autres valeurs mobilières et créances de l'actif immobilisé (5) | GK
+
+FINANCIERS
+
+Autres intérêts et produits assimilés (5) | GL
+
+Reprises sur dépréciations | GM
+
+Différences positives de change | GN
+
+PRODUITS
+
+Produits nets sur cessions de valeurs mobilières de placement et d’instruments de trésorerie | GO
+
+Produits des cessions d’immobilisations financières | G2
+
+TOTAL DES PRODUITS FINANCIERS | (V) | GP
+
+FINANCIÈRES | Dotations financières aux amortissements et provisions * | GQ
+
+Intérêts et charges assimilées (6) | GR
+
+Différences négatives de change | GS
+
+Valeurs comptables des immobilisations financières cédées | G3
+
+CHARGES
+
+Charges nettes sur cessions de valeurs mobilières de placement | GT
+
+TOTAL DES CHARGES FINANCIÈRES | (VI) | GU
+
+2 – RÉSULTAT FINANCIER (V – VI) | GV
+
+3 – RÉSULTAT COURANT AVANT IMPÔTS (I – II + III – IV + V – VI) | GW
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2032-NOT-SD
+
+### Notice
+
+**COMPTE DE RÉSULTAT DE L'EXERCICE (en liste)**
+
+**N° 2052**
+
+Les produits hors taxe et les charges hors taxe déductibles sont présentés
+après déduction des rabais, remises et ristournes accordés aux clients ou
+obtenus des
+
+**FC**
+
+fournisseurs.
+
+Les produits et charges sur exercices antérieurs sont enregistrés suivant leur
+nature dans les comptes concourant à la détermination des résultats
+d'exploitation, financier ou exceptionnel. En outre, selon leur caractère, ils
+peuvent être comptabilisés dans le résultat courant ou dans le résultat
+exceptionnel.
+
+**Ventes de marchandises**
+
+Cette rubrique ne concerne que les produits provenant de reventes en l'état.
+
+**Production vendue de biens**
+
+Il s'agit des ventes de biens produits ou transformés par l'entreprise, la
+fourniture de logements, les travaux effectués par les entreprises qui
+fournissent à la fois la main-d'œuvre, les matériaux ou matières premières
+entrant à titre principal dans les ouvrages exécutés, les produits résiduels
+accessoires.
+
+**FF**
+
+**FI**
+
+**FL**
+
+**FM**
+
+**FN**
+
+**FP**
+
+**FS**
+
+**FT**
+
+**FU**
+
+**FV**
+
+**FW**
+
+**FX**
+
+**Production vendue de services**
+
+Il s'agit du montant des travaux, études et prestations de services exécutés,
+comprenant le cas échéant les produits des activités annexes (services
+exploités dans l'intérêt du personnel, commissions et courtages, locations
+diverses, mises à disposition de personnel facturées, ports et frais
+accessoires facturés, boni sur reprises d'emballages consignés...).
+
+**Chiffre d'affaires net**
+
+Il est égal au montant HT des affaires réalisées par l'entreprise avec les
+tiers dans l'exercice de son activité professionnelle.
+
+**Production stockée**
+
+La variation globale qui affecte, entre le début et la fin de l'exercice, le
+niveau des stocks de biens produits par l'entreprise (produits intermédiaires,
+produits finis et produits résiduels) et celui des encours de production de
+biens et de services est portée sur cette ligne, y compris en cas de variation
+négative ("déstockage").
+
+**Production immobilisée**
+
+Il s'agit du coût de production des travaux faits par l'entreprise pour
+elle-même.
+
+**Reprises sur amortissements et provisions**
+
+Notamment les réductions de provisions antérieurement constituées par des
+dotations d'exploitation (lignes GB à GD) et les frais d'émission des emprunts
+répartis conformément aux dispositions de l'article 39.1.1° quater du CGI (cf.
+tableau n° 2050-SD, ligne CW).
+
+**Achats de marchandises**
+
+Seul le montant des achats destinés à la revente en l'état est porté sur cette
+ligne. Les entreprises ont la faculté d'y inclure le montant des frais
+accessoires d'achat payé à des tiers (transports, commissions, assurances…)
+lorsque ces charges peuvent être affectées de façon certaine aux achats
+correspondants.
+
+**Variation de stock (marchandises)**
+
+Cette ligne mentionne le montant de la variation du stock de marchandises
+destinées à la revente en l'état: r la diminution du niveau du stock vient en
+augmentation des charges d'exploitation; r l'augmentation du niveau du stock
+vient en diminution des charges d'exploitation (montant indiqué entre
+parenthèses).
+
+**Achats de matières premières et autres approvisionnements**
+
+Il s'agit: r des objets et substances destinés à entrer dans la composition
+des produits traités ou fabriqués; r des autres approvisionnements pouvant
+être stockés (matières et fournitures consommables, emballages).
+
+Variation de stock (matières premières et approvisionnements)
+
+Cette ligne mentionne la variation du stock de matières premières et
+approvisionnements selon les mêmes modalités que celles qui sont indiquées
+pour la variation du stock de marchandises (ligne FT).
+
+**Autres achats et charges externes**
+
+Notamment: r achats non stockés de matières et fournitures, d'études et
+prestations de services…; r sous-traitance, redevances de crédit-bail,
+locations, entretien et réparations, primes d'assurances, études et
+recherches; r personnel extérieur à l'entreprise, rémunération
+d'intermédiaires et honoraires, publicité, déplacements, frais postaux,
+services bancaires.
+
+**Impôts, taxes et versements assimilés**
+
+Tous les impôts, taxes et versements assimilés, déductibles ou non, figurent
+sous cette rubrique, à l'exception:
+
+**FY**
+
+**GA**
+
+**GC**
+
+r de la TVA et des taxes assimilées; r de l'impôt sur les sociétés, des
+contributions additionnelles mentionnés ligne HK du tableau n° 2053-SD; r des
+impôts de caractère exceptionnel (rappels d'impôt, pénalités, amendes fiscales
+et pénales) mentionnées ligne HE du tableau n° 2053-SD.
+
+**Salaires et traitements**
+
+Doivent être mentionnés toutes les rémunérations allouées au personnel (à
+l'exception des jetons de présence qui sont à porter ligne GE) ainsi que les
+congés payés, des indemnités de préavis et de licenciement, des suppléments
+familiaux versés au personnel.
+
+Lorsqu'elle est comptabilisée en charge, la rémunération du travail de
+l'exploitant ou des associés de sociétés soumises à l'impôt sur les revenu,
+est réintégrée ligne WB du tableau n° 2058A-SD. Il en est de même de la
+fraction non déductible du salaire de son conjoint, réintégrée ligne WC du
+tableau n°
+
+2058 A-SD.
+
+**Dotations aux amortissements sur immobilisations**
+
+Les dotations aux amortissements sont pratiquées, le cas échéant, sur les
+valeurs réévaluées des immobilisations. L'amortissement exceptionnel et
+définitif ainsi que la part d'amortissement dérogatoire, doivent être
+mentionnés ligne HG du tableau n° 2053-SD.
+
+La loi de finances pour 2022 prévoit la possibilité de déduire les
+amortissements constatés dans la comptabilité des entreprises au titre des
+fonds commerciaux lorsqu’ils sont acquis à compter du 1er janvier 2022 et
+jusqu’au 31 décembre 2025. A cet effet, une ligne permettant le suivi de la
+déductibilité de ces amortissements a été insérée au sein des dotations
+d’exploitation de l’exercice (intitulée de la manière suivante : « dont
+amortissement du fonds en application de l’article 39, 1-2°, al. 3 »).
+
+**Dotations aux provisions sur actif circulant : dotations et dépréciations**
+
+Sont portées sous cette rubrique les provisions pour dépréciation des créances
+clients, des stocks…
+
+Les provisions pour charges exceptionnelles sont mentionnés ligne HG du
+tableau n° 2053-SD.
+
+**GH-GI**
+
+**GQ**
+
+**Opérations faites en commun**
+
+Résultat des opérations réalisées dans le cadre de sociétés en participation
+soit: r ligne GH: quote-part de perte transférée (comptabilité du gérant) et
+quote-part de bénéfice attribuée (comptabilité des associés non gérants) r
+ligne GI: quote-part de bénéfice transférée (comptabilité du gérant) et
+quote-part de perte supportée (comptabilité des associés non gérants).
+
+**Dotations financières aux amortissements et provisions**
+
+Notamment, les dotations aux provisions pour dépréciation des titres.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCompteDeRésultat:
+  résultat r contenu CompteDeRésultat
+
+champ d'application TestCompteDeRésultat:
+  # 25 000 000,40 € de ventes en France (au-delà de 21 474 836,47 €) et
+  # 1 000 000,50 € à l'export ; 500 000 € de services.
+  définition r égal à résultat de CompteDeRésultat avec {
+    -- ventes_france: [25 000 000,40 €; 0 €; 500 000 €]
+    -- ventes_export: [1 000 000,50 €; 0 €; 0 €]
+    -- autres_produits_d_exploitation: [0 €; 0 €; 10 000 €; 0 €; 7 500 €; 0 €]
+    -- charges_d_exploitation: [15 000 000 €; 0 €; 0 €; 0 €; 2 000 000 €; 100 000 €; 3 000 000 €; 1 200 000 €; 400 000 €; 0 €; 0 €; 0 €; 6 000 €; 0 €]
+    -- ligne_gh: 0 €
+    -- ligne_gi: 0 €
+    -- produits_financiers: [0 €; 0 €; 1 000 €]
+    -- charges_financières: [0 €; 60 000 €]
+  }
+  assertion r.totaux_des_ventes = [26 000 001 €; 0 €; 500 000 €]
+  assertion r.ligne_fj = 25 500 000 €
+  assertion r.ligne_fk = 1 000 001 €
+  assertion r.ligne_fl = 26 500 001 €
+  assertion r.ligne_fr = 26 517 501 €
+  assertion r.ligne_gf = 21 706 000 €
+  assertion r.ligne_gg = 4 811 501 €
+  assertion r.ligne_gp = 1 000 €
+  assertion r.ligne_gu = 60 000 €
+  assertion r.ligne_gv = -59 000 €
+  assertion r.ligne_gw = 4 752 501 €
+```

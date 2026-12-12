@@ -1,0 +1,262 @@
+> Module Ca12_2026_cadre_vi
+
+## Formulaire n° 3517-S-SD 2026, cadre VI : Récapitulation
+
+_Cerfa n° 11417*27, notice n° 51306#18, impots.gouv.fr, retrieved 2026-12-12: 3517-s-sd_5291.pdf, page 6; 3517-s-sd_5424.pdf, pages 9 à 10._
+
+**Récapitulation, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2026).**
+Le champ Récapitulation fait les reports et les opérations du cadre VI, à
+partir des lignes des cadres I à III (en euros entiers) et des montants que
+le déclarant reporte :
+
+- ligne 49, solde excédentaire (report de la ligne 35) ; ligne 50,
+  remboursement demandé au cadre VII, jamais plus que la ligne 49 ; ligne 52,
+  crédit imputé sur les prochains acomptes, dans la limite de ce qui reste ;
+  ligne 51, crédit à reporter ligne 24 de la prochaine déclaration : ce qui
+  n'est ni remboursé ni imputé (cadre VII, « Crédit reportable (c – d) ») ;
+- ligne X5 (report de X4), le crédit d'accise sur les énergies imputé sur la
+  TVA « dans la limite du solde de TVA due, mentionné en ligne 33 » ; le
+  reste (ligne Y5, report de Y4) est à rembourser ;
+- ligne 54, TVA nette due (33 − X5), qui « ne peut pas être négatif » ;
+  ligne 56, total à payer (54 + 55 + Z5) ;
+- ligne 57, base de calcul des acomptes de l'exercice suivant :
+  16 − (11 + 12 + 22), ramenée à zéro quand elle serait négative ; les
+  acomptes de juillet et de décembre sont « respectivement égaux à 55 % et
+  40 % du résultat de cette opération », arrondis à l'euro le plus proche.
+
+Les taxes assimilées (lignes 36 à 94) et l'accise par produit (cadre V) sont
+des entrées. La dispense d'acompte (base inférieure à 1 000 €) est écrite
+sur l'avis d'acompte n° 3514.
+
+```catala-metadata
+déclaration champ d'application Récapitulation:
+  # Lignes des cadres I à III, en euros entiers.
+  entrée ligne_11 contenu argent
+  entrée ligne_12 contenu argent
+  entrée ligne_16 contenu argent
+  entrée ligne_22 contenu argent
+  entrée ligne_33 contenu argent
+  entrée ligne_35 contenu argent
+  # Remboursement de crédit de TVA demandé au cadre VII.
+  entrée remboursement_demandé contenu argent
+  # Crédit que le déclarant impute sur les prochains acomptes.
+  entrée crédit_à_imputer_sur_acomptes contenu argent
+  # Ligne X4 : total des crédits d'accise sur les énergies constatés.
+  entrée crédit_accise_constaté contenu argent
+  # Ligne Z4 : total de l'accise sur les énergies due.
+  entrée accise_due contenu argent
+  # Total des lignes 36 à 94 (cadre IV).
+  entrée taxes_assimilées contenu argent
+  résultat ligne_49 contenu argent
+  résultat ligne_50 contenu argent
+  résultat ligne_51 contenu argent
+  résultat ligne_52 contenu argent
+  résultat ligne_x5 contenu argent
+  résultat ligne_y5 contenu argent
+  résultat ligne_54 contenu argent
+  résultat ligne_55 contenu argent
+  résultat ligne_z5 contenu argent
+  résultat ligne_56 contenu argent
+  résultat ligne_57 contenu argent
+  résultat acompte_de_juillet contenu argent
+  résultat acompte_de_décembre contenu argent
+```
+
+### Formulaire
+
+VI – RÉCAPITULATION
+
+Crédit d’accise sur les énergies des
+
+49 Solde excédentaire (report de la ligne 35)………………… | X5 consommateurs imputé sur la TVA (report de la | 8103…………………
+
+ligne X4)
+
+50 Remboursement de crédit de TVA demandé
+
+au cadre VII | 8002………………… | 54 TVA nette due (ligne 33 – ligne X5) | 8901…………………
+
+Crédit à reporter (cette somme est à reporter
+
+51 ligne 24 de la prochaine déclaration CA 12 / | 8003………………… | 55 Taxes assimilées (total lignes 36 à 94)…………………
+
+CA 12 E)
+
+52 Crédit imputé sur les prochains acomptes | 8004………………… | Z5 Total de l’accise sur les énergies dû par les
+
+consommateurs (report de la ligne Z4) | 8123…………………
+
+Remboursement de reliquat d’accise sur les
+
+ATTENTION ! UNE SITUATION DE TVA CRÉDITRICE (LIGNE 49 SERVIE)
+
+Y5 énergies demandé par les consommateurs | 8113………………… | NE DISPENSE PAS DU PAIEMENT DES TAXES ASSIMILÉES DÉCLARÉES LIGNE 55 ET DE
+
+(report de la ligne Y4) | L’ACCISE SUR LES ÉNERGIES DÉCLARÉE LIGNE Z5.
+
+Acomptes (cochez les cases correspondant aux acomptes déduits I. 30). Précisez l’année.
+
+58 Juillet |__|__|__|__| | Décembre |__|__|__|__| | 56 TOTAL À PAYER (lignes 54 + 55 + Z5)
+
+(N’oubliez pas d’effectuer le règlement correspondant) 9992…………………
+
+BASE DE CALCUL DES ACOMPTES DUS AU TITRE DE L’EXERCICE SUIVANT
+
+57 TVA [ligne 16 – (lignes 11 + 12 + 22)]…………………
+
+### Notice
+
+**CADRE VI : RÉCAPITULATION**
+
+| ✔ | Ligne 54 : |
+|---|---|
+|  | Indiquez le montant de TVA nette due après imputation d’un éventuel crédit d’accise sur les énergies (ligne 33 – ligne X5). Attention, ce montant ne |
+|  | peut pas être négatif. L’imputation du crédit d’accise sur les énergies s’effectue dans la limite du solde de TVA due, mentionné en ligne 33. |
+| ✔ | Ligne 56 : |
+
+Le total à payer tient compte, le cas échéant, des régularisations d’accise
+sur les énergies et des taxes assimilées dues. ✔
+
+Ligne 57 :
+
+Les acomptes de TVA dus au cours du prochain exercice sont calculés à partir
+de la TVA nette exigible (ligne 16 – ligne 22) sous déduction de la TVA due
+sur les cessions d’immobilisations (ligne 11) et sur les livraisons à soi-même
+(ligne 12). Les acomptes dus aux mois de juillet et décembre sont
+respectivement égaux à 55 % et 40 % du résultat de cette opération.
+
+Si vous ne demandez pas le remboursement du crédit éventuellement dégagé ligne
+49, vous pouvez l’imputer sur votre prochain acompte en reportant le montant
+sur la ligne 02 de l’avis d’acompte n° 3514.
+
+```catala
+champ d'application Récapitulation:
+  # « Solde excédentaire (report de la ligne 35) »
+  définition ligne_49 égal à ligne_35
+
+  # « Remboursement de crédit de TVA demandé au cadre VII »
+  définition ligne_50 égal à
+    si (arrondi de remboursement_demandé) > ligne_49 alors ligne_49
+    sinon (si remboursement_demandé < 0 € alors 0 € sinon arrondi de remboursement_demandé)
+
+  # « Crédit imputé sur les prochains acomptes »
+  définition ligne_52 égal à
+    si (arrondi de crédit_à_imputer_sur_acomptes) > ligne_49 - ligne_50
+    alors ligne_49 - ligne_50
+    sinon (si crédit_à_imputer_sur_acomptes < 0 € alors 0 €
+           sinon arrondi de crédit_à_imputer_sur_acomptes)
+
+  # « Crédit à reporter (cette somme est à reporter ligne 24 de la prochaine
+  # déclaration CA 12 / CA 12 E) »
+  définition ligne_51 égal à ligne_49 - ligne_50 - ligne_52
+
+  # X5, report de X4 : « L'imputation du crédit d'accise sur les énergies
+  # s'effectue dans la limite du solde de TVA due, mentionné en ligne 33. »
+  définition ligne_x5 égal à
+    si (arrondi de crédit_accise_constaté) > ligne_33 alors ligne_33
+    sinon (arrondi de crédit_accise_constaté)
+  définition ligne_y5 égal à (arrondi de crédit_accise_constaté) - ligne_x5
+
+  # « TVA nette due (ligne 33 – ligne X5) »
+  définition ligne_54 égal à ligne_33 - ligne_x5
+  définition ligne_55 égal à (arrondi de taxes_assimilées)
+  définition ligne_z5 égal à (arrondi de accise_due)
+
+  # « TOTAL À PAYER (lignes 54 + 55 + Z5) »
+  définition ligne_56 égal à ligne_54 + ligne_55 + ligne_z5
+
+  # « TVA [ligne 16 – (lignes 11 + 12 + 22)] »
+  définition ligne_57 égal à
+    si ligne_16 > ligne_11 + ligne_12 + ligne_22
+    alors ligne_16 - (ligne_11 + ligne_12 + ligne_22)
+    sinon 0 €
+
+  # « Les acomptes dus aux mois de juillet et décembre sont respectivement
+  # égaux à 55 % et 40 % du résultat de cette opération. »
+  définition acompte_de_juillet égal à arrondi de (ligne_57 * 55 %)
+  définition acompte_de_décembre égal à arrondi de (ligne_57 * 40 %)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSoldeDûEtAcomptes:
+  résultat r contenu Récapitulation
+
+champ d'application TestSoldeDûEtAcomptes:
+  définition r égal à résultat de Récapitulation avec {
+    -- ligne_11: 1 000 €
+    -- ligne_12: 0 €
+    -- ligne_16: 30 021 001 €
+    -- ligne_22: 6 011 €
+    -- ligne_33: 30 005 787 €
+    -- ligne_35: 0 €
+    -- remboursement_demandé: 0 €
+    -- crédit_à_imputer_sur_acomptes: 0 €
+    -- crédit_accise_constaté: 450 €
+    -- accise_due: 80 €
+    -- taxes_assimilées: 120,50 €
+  }
+  assertion r.ligne_x5 = 450 €
+  assertion r.ligne_y5 = 0 €
+  assertion r.ligne_54 = 30 005 337 €
+  assertion r.ligne_56 = 30 005 538 €
+  assertion r.ligne_57 = 30 013 990 €
+  # 55 % : 16 507 694,50 € ; 40 % : 12 005 596 €.
+  assertion r.acompte_de_juillet = 16 507 695 €
+  assertion r.acompte_de_décembre = 12 005 596 €
+
+#[test]
+déclaration champ d'application TestSoldeExcédentaire:
+  résultat r contenu Récapitulation
+
+champ d'application TestSoldeExcédentaire:
+  # 3 500 € d'excédent : 2 000 € remboursés, 1 000 € imputés, 500 € reportés ;
+  # le crédit d'accise ne s'impute pas faute de TVA due.
+  définition r égal à résultat de Récapitulation avec {
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- ligne_16: 4 000 €
+    -- ligne_22: 5 000 €
+    -- ligne_33: 0 €
+    -- ligne_35: 3 500 €
+    -- remboursement_demandé: 2 000 €
+    -- crédit_à_imputer_sur_acomptes: 1 000 €
+    -- crédit_accise_constaté: 300 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 40 €
+  }
+  assertion r.ligne_49 = 3 500 €
+  assertion r.ligne_50 = 2 000 €
+  assertion r.ligne_52 = 1 000 €
+  assertion r.ligne_51 = 500 €
+  assertion r.ligne_x5 = 0 €
+  assertion r.ligne_y5 = 300 €
+  assertion r.ligne_54 = 0 €
+  # Une situation créditrice ne dispense pas des taxes assimilées.
+  assertion r.ligne_56 = 40 €
+  assertion r.ligne_57 = 0 €
+
+#[test]
+déclaration champ d'application TestRemboursementPlafonné:
+  résultat r contenu Récapitulation
+
+champ d'application TestRemboursementPlafonné:
+  définition r égal à résultat de Récapitulation avec {
+    -- ligne_11: 0 €
+    -- ligne_12: 0 €
+    -- ligne_16: 0 €
+    -- ligne_22: 0 €
+    -- ligne_33: 0 €
+    -- ligne_35: 800 €
+    -- remboursement_demandé: 5 000 €
+    -- crédit_à_imputer_sur_acomptes: 100 €
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion r.ligne_50 = 800 €
+  assertion r.ligne_52 = 0 €
+  assertion r.ligne_51 = 0 €
+```

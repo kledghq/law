@@ -1,0 +1,370 @@
+> Module Cibs_l421_122
+
+## Code des impositions sur les biens et services, article L421-122
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 1 : Barèmes_
+
+**Tarif annuel de la taxe sur les émissions de CO2, barème en puissance
+administrative.** Le champ TarifPuissance donne le tarif annuel d'un
+véhicule de tourisme qui ne relève ni du barème WLTP ni du barème NEDC, en
+fonction de sa puissance administrative en chevaux administratifs. Jusqu'en
+2023 l'article donne un tarif par tranche de puissance (de 750 € à 4 500 €).
+Depuis 2024 il donne un tarif marginal par cheval pour chaque fraction de la
+puissance (jusqu'à 3, de 4 à 6, de 7 à 10, de 11 à 15, à partir de 16) ; le
+tarif est la somme des produits de chaque fraction par son tarif marginal
+(article L. 421-119-1).
+
+La date d'appréciation est un jour de l'année civile de la taxe (le
+1er janvier).
+
+Reste à l'appréciation : savoir si le véhicule relève de ce barème, les
+exonérations, l'abattement de 2 chevaux de l'article L. 421-125
+(superéthanol E85, module Cibs_l421_125) et le montant dû en proportion des
+jours d'affectation (L. 421-107, module Cibs_l421_107).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421122_2022_01_01
+  -- Cibsl421122_2023_12_31
+  -- Cibsl421122_2025_01_01
+  -- Cibsl421122_2026_01_01
+  -- Cibsl421122_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifPuissance:
+  # Un jour de l'année civile de la taxe.
+  entrée date_appréciation contenu date
+  # Puissance administrative, en chevaux administratifs.
+  entrée puissance contenu entier
+  interne texte contenu Texte
+  interne tarifs_marginaux contenu liste de argent
+  interne tarif_marginal contenu argent dépend de rang contenu entier
+  # Nombre de chevaux compris entre deux bornes.
+  interne fraction contenu entier dépend de
+    bas contenu entier,
+    haut contenu entier
+  résultat barème_marginal contenu booléen
+  résultat tarif contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421122_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cibsl421122_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsl421122_2025_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cibsl421122_2026_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl421122_2027_01_01
+```
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000044602979
+
+Pour les véhicules autres que ceux mentionnés aux articles L. 421-120 et L.
+421-121, le tarif annuel, en fonction de la puissance administrative exprimée
+en chevaux administratifs, est le suivant :
+
+PUISSANCE ADMINISTRATIVE
+
+(CV)
+
+TARIF ANNUEL
+
+(€)
+
+Inférieure à 4
+
+750
+
+De 4 à 6
+
+1 400
+
+De 7 à 10
+
+3 000
+
+De 11 à 15
+
+3 600
+
+Supérieure à 15
+
+4 500
+
+### Version du 2023-12-31 au 2025-01-01 | LEGIARTI000048844579
+
+Le barème en puissance administrative associant un tarif marginal à chaque
+fraction de la puissance administrative, exprimée en chevaux administratifs,
+est le suivant :
+
+BARÈME EN PUISSANCE ADMINISTRATIVE
+
+Fraction de la puissance administrative (en CV)
+
+Tarif marginal (en €)
+
+Jusqu'à 3
+
+1 500
+
+De 4 à 6
+
+2 250
+
+De 7 à 10
+
+3 750
+
+De 11 à 15
+
+4 750
+
+A partir de 16
+
+6 000
+
+### Version du 2025-01-01 au 2026-01-01 | LEGIARTI000048886433
+
+Le barème en puissance administrative associant un tarif marginal à chaque
+fraction de la puissance administrative, exprimée en chevaux administratifs,
+est le suivant :
+
+BARÈME EN PUISSANCE ADMINISTRATIVE
+
+Fraction de la puissance administrative (en CV)
+
+Tarif marginal (en €)
+
+Jusqu'à 3
+
+1 750
+
+De 4 à 6
+
+2 500
+
+De 7 à 10
+
+4 250
+
+De 11 à 15
+
+5 000
+
+A partir de 16
+
+6 250
+
+### Version du 2026-01-01 au 2027-01-01 | LEGIARTI000048886543
+
+Le barème en puissance administrative associant un tarif marginal à chaque
+fraction de la puissance administrative, exprimée en chevaux administratifs,
+est le suivant :
+
+BARÈME EN PUISSANCE ADMINISTRATIVE
+
+Fraction de la puissance administrative (en CV)
+
+Tarif marginal (en €)
+
+Jusqu'à 3
+
+2 000
+
+De 4 à 6
+
+3 000
+
+De 7 à 10
+
+4 500
+
+De 11 à 15
+
+5 250
+
+A partir de 16
+
+6 500
+
+### Version à compter du 2027-01-01 | LEGIARTI000048886626
+
+Le barème en puissance administrative associant un tarif marginal à chaque
+fraction de la puissance administrative, exprimée en chevaux administratifs,
+est le suivant :
+
+BARÈME EN PUISSANCE ADMINISTRATIVE
+
+Fraction de la puissance administrative (en CV)
+
+Tarif marginal (en €)
+
+Jusqu'à 3
+
+2 250
+
+De 4 à 6
+
+3 250
+
+De 7 à 10
+
+4 750
+
+De 11 à 15
+
+5 500
+
+A partir de 16
+
+6 750
+
+### Règles calculées
+
+```catala
+champ d'application TarifPuissance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition barème_marginal égal à
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Cibsl421122_2022_01_01)
+
+  # Rédaction 2023-12-31 : 1 500 €, 2 250 €, 3 750 €, 4 750 €, 6 000 € par cheval.
+  définition tarifs_marginaux sous condition texte sous forme Cibsl421122_2023_12_31
+  conséquence égal à [1 500 €; 2 250 €; 3 750 €; 4 750 €; 6 000 €]
+  # Rédaction 2025-01-01 : 1 750 €, 2 500 €, 4 250 €, 5 000 €, 6 250 € par cheval.
+  définition tarifs_marginaux sous condition texte sous forme Cibsl421122_2025_01_01
+  conséquence égal à [1 750 €; 2 500 €; 4 250 €; 5 000 €; 6 250 €]
+  # Rédaction 2026-01-01 : 2 000 €, 3 000 €, 4 500 €, 5 250 €, 6 500 € par cheval.
+  définition tarifs_marginaux sous condition texte sous forme Cibsl421122_2026_01_01
+  conséquence égal à [2 000 €; 3 000 €; 4 500 €; 5 250 €; 6 500 €]
+  # Rédaction 2027-01-01 : 2 250 €, 3 250 €, 4 750 €, 5 500 €, 6 750 € par cheval.
+  définition tarifs_marginaux sous condition texte sous forme Cibsl421122_2027_01_01
+  conséquence égal à [2 250 €; 3 250 €; 4 750 €; 5 500 €; 6 750 €]
+
+  définition tarif_marginal de rang égal à
+    selon (Liste.nième_élément de tarifs_marginaux, rang) sous forme
+    -- Présent contenu montant: montant
+    -- Absent: impossible
+  définition fraction de bas, haut égal à
+    soit atteint égal à si puissance < haut alors puissance sinon haut dans
+    si atteint > bas alors atteint - bas sinon 0
+
+  # Article L. 421-119-1 : somme des produits de chaque fraction par le
+  # tarif marginal associé.
+  définition tarif sous condition barème_marginal
+  conséquence égal à
+    (tarif_marginal de 1) * décimal de (fraction de 0, 3)
+    + (tarif_marginal de 2) * décimal de (fraction de 3, 6)
+    + (tarif_marginal de 3) * décimal de (fraction de 6, 10)
+    + (tarif_marginal de 4) * décimal de (fraction de 10, 15)
+    + (tarif_marginal de 5)
+      * décimal de (si puissance > 15 alors puissance - 15 sinon 0)
+
+  # Rédaction de 2022, tableau : tarif annuel par tranche de puissance.
+  définition tarif sous condition texte sous forme Cibsl421122_2022_01_01
+  conséquence égal à
+    si puissance < 4 alors 750 €
+    sinon si puissance <= 6 alors 1 400 €
+    sinon si puissance <= 10 alors 3 000 €
+    sinon si puissance <= 15 alors 3 600 €
+    sinon 4 500 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPuissance:
+  résultat a2022 contenu TarifPuissance
+  résultat b2022 contenu TarifPuissance
+  résultat c2022 contenu TarifPuissance
+  résultat a2024 contenu TarifPuissance
+  résultat b2024 contenu TarifPuissance
+  résultat c2024 contenu TarifPuissance
+  résultat a2025 contenu TarifPuissance
+  résultat a2026 contenu TarifPuissance
+  résultat a2027 contenu TarifPuissance
+  résultat grand contenu TarifPuissance
+
+champ d'application TestPuissance:
+  définition a2022 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2022-01-01| -- puissance: 3 }
+  assertion a2022.tarif = 750 €
+  définition b2022 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2023-06-30| -- puissance: 5 }
+  assertion b2022.tarif = 1 400 €
+  définition c2022 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2023-06-30| -- puissance: 16 }
+  assertion c2022.tarif = 4 500 €
+  # 2024, 5 CV : 3 × 1 500 + 2 × 2 250.
+  définition a2024 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2024-01-01| -- puissance: 5 }
+  assertion a2024.tarif = 9 000 €
+  # 2024, 10 CV : 4 500 + 6 750 + 4 × 3 750.
+  définition b2024 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2024-01-01| -- puissance: 10 }
+  assertion b2024.tarif = 26 250 €
+  # 2024, 16 CV : 26 250 + 5 × 4 750 + 6 000.
+  définition c2024 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2024-01-01| -- puissance: 16 }
+  assertion c2024.tarif = 56 000 €
+  # 2025, 4 CV : 3 × 1 750 + 2 500.
+  définition a2025 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2025-01-01| -- puissance: 4 }
+  assertion a2025.tarif = 7 750 €
+  # 2026, 7 CV : 3 × 2 000 + 3 × 3 000 + 4 500.
+  définition a2026 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2026-12-12| -- puissance: 7 }
+  assertion a2026.tarif = 19 500 €
+  # 2027, 3 CV : 3 × 2 250.
+  définition a2027 égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2027-01-01| -- puissance: 3 }
+  assertion a2027.tarif = 6 750 €
+  # Au-delà de 2^31 centimes (valeur sans réalité) : 2026, 4 000 CV :
+  # 6 000 + 9 000 + 18 000 + 26 250 + 3 985 × 6 500.
+  définition grand égal à résultat de TarifPuissance avec
+    { -- date_appréciation: |2026-01-01| -- puissance: 4000 }
+  assertion grand.tarif = 25 961 750 €
+```

@@ -1,0 +1,1534 @@
+> Module Solde2572_2026_releve
+
+## Formulaire n° 2572-SD 2026, relevé : Relevé de solde
+
+_Cerfa n° 12404*23, notice n° 51017#23, impots.gouv.fr, retrieved 2026-12-12: 2572-sd_5285.pdf, pages 1 à 2; 2572-sd_5286.pdf, pages 1 à 6._
+
+**Relevé de solde d'impôt sur les sociétés et de contributions assimilées, formulaire n° 2572-SD (millésime 2026).**
+Le champ RelevéDeSolde fait les opérations que le relevé imprime à côté de
+ses lignes, chaque base et chaque montant étant arrondi à l'euro le plus
+proche :
+
+- I, IS brut : I-A01 (base × 25 %), I-A02 (base × 15 %), I-A05 total ;
+- II, créances : sous-totaux II-A05, II-B22 et II-C24, imputés tour à tour
+  « dans la limite de l'impôt dû » (II-A06, II-B23, II-C25) ; la ligne II-B23
+  est imprimée « II-A09 – II-B22 » : il n'existe pas de ligne II-A09, le
+  calcul part de II-A06 ; II-D02, IS à payer (case 01) ou excédent (case 06)
+  après les versements de la ligne II-D01 ;
+- III, contribution sociale : 3,30 % de la base, moins les crédits d'impôt
+  étrangers, puis solde (case 03) ou excédent (case 08) ;
+- IV, contribution sur les revenus locatifs : 2,5 % du chiffre d'affaires
+  soumis, puis solde (case 04) ou excédent (case 09) ;
+- V, contribution exceptionnelle sur les bénéfices des grandes entreprises :
+  assiette × taux, moins les crédits d'impôt étrangers, puis solde (case A0)
+  ou excédent (case A3) ;
+- VI, contribution exceptionnelle sur les entreprises de transport maritime :
+  assiette × 12 %, puis solde (case A2) ou excédent (case A4) ;
+- récapitulatif : totaux 05 et 10, montant à payer (case 11) ou excédent
+  (case 12), remboursement demandé (case 14 = 12 − 13 − imputation sur
+  échéance future).
+
+Ce que le relevé laisse au déclarant est une entrée : les bases de l'impôt
+(article 219 du CGI), chaque créance (pour son montant net du
+préfinancement, et sans le report en arrière de la ligne II-B12 dans le
+sous-total II-B22), la base de la contribution sociale (l'impôt diminué de
+l'abattement de 763 000 €), l'assiette et le taux de la contribution
+exceptionnelle (20,6 %, 41,2 % ou le taux lissé de la notice).
+
+```catala-metadata
+déclaration champ d'application RelevéDeSolde:
+  # I-A01 et I-A02 : bénéfice imposé au taux normal et au taux réduit.
+  entrée base_taux_normal contenu argent
+  entrée base_taux_réduit contenu argent
+  # I-A03 et I-A04 : impôt sur les plus-values nettes, autre impôt à taux particulier.
+  entrée impôt_plus_values contenu argent
+  entrée impôt_taux_particulier contenu argent
+  # II-A01 à II-A04.
+  entrée créances_non_reportables contenu liste de argent
+  # II-B01 à II-B20, sauf II-B12, nettes du préfinancement.
+  entrée créances_reportables contenu liste de argent
+  # II-C01 à II-C22, nettes du préfinancement.
+  entrée créances_restituables contenu liste de argent
+  # II-D01 : versements effectués moins remboursements déjà obtenus.
+  entrée versements_is contenu argent
+  # III : base de la contribution sociale, crédits d'impôt étrangers, versements.
+  entrée base_contribution_sociale contenu argent
+  entrée crédits_étrangers_contribution_sociale contenu argent
+  entrée versements_contribution_sociale contenu argent
+  # IV : chiffre d'affaires soumis à la contribution sur les revenus locatifs, versements.
+  entrée recettes_revenus_locatifs contenu argent
+  entrée versements_revenus_locatifs contenu argent
+  # V : assiette, taux, crédits d'impôt étrangers, versement anticipé.
+  entrée assiette_ces contenu argent
+  entrée taux_ces contenu décimal
+  entrée crédits_étrangers_ces contenu argent
+  entrée versement_anticipé_ces contenu argent
+  # VI : assiette, versement anticipé.
+  entrée assiette_ctm contenu argent
+  entrée versement_anticipé_ctm contenu argent
+  # Case 13 demandée, et imputation sur échéance future.
+  entrée excédent_à_imputer_sur_premier_acompte contenu argent
+  entrée imputation_sur_échéance_future contenu argent
+  interne positif contenu argent dépend de montant contenu argent
+  résultat i_a01 contenu argent
+  résultat i_a02 contenu argent
+  résultat i_a05 contenu argent
+  résultat ii_a05 contenu argent
+  résultat ii_a06 contenu argent
+  résultat ii_b22 contenu argent
+  résultat ii_b23 contenu argent
+  résultat ii_c24 contenu argent
+  résultat ii_c25 contenu argent
+  résultat ii_d01 contenu argent
+  résultat iii_a01 contenu argent
+  résultat iii_a03 contenu argent
+  résultat iv_a02 contenu argent
+  résultat v_a04 contenu argent
+  résultat v_a06 contenu argent
+  résultat vi_a04 contenu argent
+  résultat case_01 contenu argent
+  résultat case_06 contenu argent
+  résultat case_03 contenu argent
+  résultat case_08 contenu argent
+  résultat case_04 contenu argent
+  résultat case_09 contenu argent
+  résultat case_a0 contenu argent
+  résultat case_a3 contenu argent
+  résultat case_a2 contenu argent
+  résultat case_a4 contenu argent
+  résultat case_05 contenu argent
+  résultat case_10 contenu argent
+  résultat case_11 contenu argent
+  résultat case_12 contenu argent
+  résultat case_13 contenu argent
+  résultat case_14 contenu argent
+```
+
+### Formulaire
+
+￼ | 2572-SD
+
+IMPOT SUR LES SOCIETES | ￼
+
+ET CONTRIBUTIONS ASSIMILEES | N° 12404 * 23
+
+RELEVE DE SOLDE 2026 | Art. 360 de l'annexe III au CGI
+
+Dénomination
+
+Adresse
+
+Le formulaire 2572 est dédié a la liquidation de l’impôt sur les sociétés et des contributions assimilées : paiement du solde ou constatation d'un excédent d’impôt. Les
+
+demandes de remboursement de crédits d’impôt doivent figurer obligatoirement sur le formulaire 2573.
+
+- Prise en compte du crédit d’impôt pour l’achat de carburants d’aviation durable pour les exercices ouverts à compter du 1er janvier 2025.
+
+- Prise en compte de la contribution exceptionnelle sur les bénéfices des grandes entreprises (CES) pour les exercices clos à compter du 31 décembre
+
+2025.
+
+- Prise en compte de la contribution exceptionnelle sur les entreprises de transport maritime (CTM) pour les exercices clos à compter du 31 décembre
+
+NOUVEAUTES | 2025.
+
+- Extinction du crédit d’impôt formation des dirigeants d’entreprise (FOR) et du crédit d’impôt rénovation énergétique des bâtiments à usage tertiaire (REB)
+
+pour les dépenses engagées après le 31 décembre 2024.
+
+- Le crédit d’impôt audiovisuel (AUD) a été supprimé à tort du relevé, sa réintégration n'ayant pu être corrigée en raison des contraintes de
+
+développements informatiques, le cas échéant, son montant pourra être porté en ligne " nouvelles créances" (II-C22 case 49). Il est précisé que la ligne du
+
+crédit d’impôt audiovisuel est conservée sur la déclaration 2069-RCI.
+
+SIREN | Exercice social du | au :
+
+I - IS Brut | Base | Taux | Montant
+
+I-A Impôt sur les Sociétés dû au titre de l’exercice
+
+I-A01 | Impôt sur les sociétés (au taux normal à 25 %) | 25%
+
+I-A02 | Impôt sur les sociétés (au taux réduit) | 15%
+
+I-A03 | Impôt sur les plus-values nettes
+
+I-A04 | Autre impôt à taux particulier
+
+I-A05 | Total IS Brut | 15
+
+II - Créances | Montant
+
+II-A – Créances non reportables et non restituables
+
+IMPORTANT : Les montants des créances du II-A doivent être portés pour le montant total.
+
+II-A01 | Crédits d’impôts sur valeurs mobilières imputable sur l'IS | 16
+
+II-A02 | Crédits d’impôt étrangers, autres que sur valeurs mobilières imputables sur l'IS | 17
+
+II-A03 | VEL - Réduction d'impôt pour mise à disposition d'une flotte de vélos | 18
+
+II-A04 | Nouvelles créances non répertoriées ci-dessus | 44
+
+II-A05 | Sous total (total des lignes II-A01 à II-A04)
+
+II-A06 | IS dû après imputation des créances non reportables et non restituables dans la limite de l'impôt dû (I-A05 – II-A05)
+
+II-B – Créances reportables (au titre de l'exercice pour le montant total et solde des créances reportables des exercices antérieurs)
+
+IMPORTANT : Les montants des créances de N du II-B doivent être portés pour le montant total. Celui des années antérieures ne doit comporter que le solde restant à imputer.
+
+Créances reportables et non restituables
+
+II-B01 | MEC - Réduction d’impôt au titre du mécénat au titre de N | ( dont UE ou EEE | 40 | ) | 35
+
+II-B02 | MEC - solde de créance des exercices antérieurs (Exercices N-5 à N-1)
+
+II-B03 | COM - Réduction d’impôt collectivités outre-mer et en Nouvelle-Calédonie au titre de N | 92
+
+II-B04 | COM – solde de créance des exercices antérieurs (Exercices N-5 à N-1)
+
+II-B05 | TZM - Réduction d’impôt prêt à taux zéro mobilité au titre de N | 97
+
+II-B06 | TZM – solde de créance des exercices antérieurs (Exercices N-4 à N-1)
+
+Créances reportables et restituables
+
+II-B07 | CIC - Crédit d'impôt compétitivité emploi – Année N | (montant du préfinancement | 65 | ) | 64
+
+II-B08 | CIC – Uniquement exercices > 12 mois - Année N-1 | (montant du préfinancement | )
+
+II-B09 | CIC - solde de créance des exercices antérieurs (Exercices N-3 à N-1)
+
+II-B10 | COR - Crédit d'impôt pour investissement en CORSE au titre de N | 33
+
+II-B11 | COR - solde de créance des exercices antérieurs (Exercices N-9 à N-1)
+
+II-B12 | RAD - Report en arrière de déficits au titre de N | 34
+
+II-B13 | RAD - solde de créance des exercices antérieurs (Exercices N-5 à N-1)
+
+II-B14 | CIR - Crédit impôt recherche au titre de N | 31
+
+II-B15 | CIR - solde de créance des exercices antérieurs (Exercices N-3 à N-1)
+
+II-B16 | CRC - Crédit impôt recherche collaborative au titre de N | 95
+
+II-B17 | CRC - solde de créance des exercices antérieurs (Exercices N-3 à N-1)
+
+II-B18 | 2LI - Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire au titre de N | 96
+
+II-B19 | 2LI - solde de créance des exercices antérieurs (Exercices N-3 à N-1)
+
+II-B20 | Nouvelles créances non répertoriées de N | 50
+
+II-B21 | Type de créance portée dans la ligne II-B20
+
+II-B22 | Sous total (total II-B01 à II-B20 sauf la ligne II-B12 et moins les données préfinancement dans la limite de la créance définitive)
+
+II-B23 | IS dû après imputation des créances reportables dans la limite de l'impôt dû (II-A09 – II-B22)
+
+II-C – Créances non reportables et restituables au titre de l'exercice
+
+IMPORTANT : Les montants des créances du II-C doivent être portés pour le montant total.
+
+II-C01 | FOR - Crédit d’impôt formation des dirigeants d’entreprise | 22
+
+II-C02 | RAC - Crédit pour le rachat d’une entreprise par ses salariés | 23
+
+II-C03 | FAM - Crédit d’impôt famille | 24
+
+II-C04 | CIN - Crédit d'impôt pour dépenses de production d'œuvres cinématographiques | 25
+
+II-C05 | BIO - Crédit d'impôt en faveur de l'agriculture biologique | 45
+
+II-C06 | PHO - Crédit d'impôt pour dépenses de production d'œuvres phonographiques | 48
+
+II-C07 | ART - Crédit d'impôt en faveur des métiers d'art | 56
+
+II-C08 | CJV - Crédit d'impôt en faveur des créateurs de jeux vidéo | 58
+
+II-C09 | CPE - Crédit d'impôt sur les avances remboursables pour travaux d’amélioration de la performance énergétique | 60
+
+II-C10 | CCI - Crédit d'impôt cinéma international | 61
+
+II-C11 | PTR - Crédit d'impôt prêt à taux zéro PTZ | 62
+
+II-C12 | CIO - Crédit d'impôt outre mer Productif | (montant du préfinancement | * | 67 | ) | 63
+
+II-C13 | COL - Crédit d'impôt outre mer Logement | (montant du préfinancement | 68 | ) | 66
+
+II-C14 | CSV - Crédit d'impôt spectacle vivant | 70
+
+II-C15 | REB - Crédit d'impôt rénovation énergétique des bâtiments à usage tertiaire | 87
+
+II-C16 | RTD - Crédit d'impôt en faveur des représentations théâtrales d’œuvres dramatiques et du cirque | 89
+
+II-C17 | HVE - Crédit d'impôt entreprises agricoles certification exploitation haute valeur environnementale | 91
+
+II-C18 | EOM – Crédit d’impôt en faveur des éditeurs d’œuvres musicales | 93
+
+II-C19 | 3IV – Crédit d’impôt en faveur des investissements dans l’industrie verte | 98
+
+II-C20 | PAM – Crédit d’impôt prêt avance mutation à taux zéro | A1
+
+II-C21 | CAD – Crédit d’impôt pour l’achat de carburants d’aviation durables | A5
+
+II-C22 | Nouvelles créances non répertoriées ci-dessus | 49
+
+II-C23 | Type de créance portée dans la ligne II-C22
+
+II-C24 | Sous total (total des lignes II-C01 à II-C22 moins les données préfinancement dans la limite de la créance définitive)
+
+II-C25 | IS dû après imputation des créances non reportables et restituables dans la limite de l'impôt dû (II-B23–II-C24)
+
+II-D – Acompte de l'exercice
+
+II-D01 | Versements effectués (acomptes et/ou soldes) moins remboursements déjà obtenus | 69
+
+II-D02 | L'IS à payer (ligne II-C25 - ligne II-D01) est reporté en case 01 / L'excédent d'IS ( ligne II-D01 - ligne II-C25) est reporté en case 06
+
+II-E – Données utiles au calcul des acomptes de l’exercice suivant
+
+II-E01 | Montant d’impôt exclu du calcul des acomptes IS | 38
+
+III - Montant de la contribution sociale sur l'IS (CSB – art. 235 ter ZC) | Base | taux | Montant
+
+III-A01 | Montant de la CSB sur l’IS | 3,30% | 36
+
+III-A02 | Crédits d’impôt étrangers, autres que sur valeurs mobilières | 19
+
+III-A03 | Montant de la Contribution Sociale sur l’IS due au titre de l’exercice (Ligne III-A01 – III-A02)
+
+III-A04 | Versements effectués (acomptes et/ou soldes) moins remboursements déjà obtenus
+
+III-A05 | Le solde de CSB à payer (Ligne III-A03 – Ligne III-A04) est reporté en Ligne 03 – L'excédent de CSB (Ligne III-A04 – Ligne III-A03) est reporté en Ligne 08
+
+IV - Montant de la contribution annuelle sur les revenus locatifs (CRL) | Montant
+
+IV-A01 | Montant du chiffre d'affaires soumis à la contribution annuelle sur les Revenus Locatifs
+
+IV-A02 | Montant de la contribution annuelle sur les Revenus Locatifs (Ligne IV-A01 x 2,5 %) | 37
+
+IV-A03 | Versements effectués (acomptes et/ou soldes) moins remboursements déjà obtenus
+
+IV-A04 | Le solde de CRL à payer (Ligne IV-A02 – Ligne IV-A03) est reporté en Ligne 04 – L'excédent de CRL (Ligne IV-A03 – Ligne IV-A02) est reporté en Ligne 09
+
+V - Montant de la contribution exceptionnelle sur les bénéfices des grandes entreprises (CES)
+
+V-A01 | Chiffre d’affaires
+
+V-A02 | Assiette de la CES (voir notice)
+
+V-A03 | Taux appliqué (cf. notice)
+
+V-A04 | Montant dû de la contribution exceptionnelle (Ligne V-A02 x Ligne V-A03) | A6
+
+V-A05 | Crédits d’impôt étrangers, autres que sur valeurs mobilières | A7
+
+V-A06 | Montant de la contribution exceptionnelle au titre de l’exercice (Ligne V-A04 – V-A05)
+
+V-A07 | Versement anticipé de contribution exceptionnelle (avance)
+
+V-A08 | Le solde de CES à payer (Ligne V-A06 – Ligne V-A07) est reporté en Ligne A0 – L'excédent de CES (Ligne V-A07 – Ligne V-A06) est reporté en Ligne A3
+
+VI - Montant de la contribution exceptionnelle sur les entreprises de transport maritime (CTM)
+
+VI-A01 | Chiffre d’affaires
+
+VI-A02 | Assiette de la CTM (voir notice)
+
+VI-A03 | Taux appliqué | 12,00 %
+
+VI-A04 | Montant de la contribution exceptionnelle (Ligne VI-A02 x Ligne VI-A03)
+
+VI-A05 | Versement anticipé de contribution exceptionnelle (avance)
+
+VI-A06 | Le solde de CTM à payer (Ligne VI-A04 – Ligne VI-A05) est reporté en Ligne A2 – L'excédent de CTM (Ligne VI-A05 – Ligne VI-A04) est reporté en Ligne A4
+
+RECAPITULATIF DES ELEMENTS DECLARES D'IS ET DES CONTRIBUTIONS ASSIMILEES
+
+Montant restant à payer | Excédents constatés
+
+Impôt sur les Sociétés | 01 | 06
+
+Contribution Sociale | 03 | 08
+
+Contribution sur les Revenus Locatifs | 04 | 09
+
+Contribution exceptionnelle sur les bénéfices des grandes entreprises | A0 | A3
+
+Contribution exceptionnelle sur les entreprises de transport maritime | A2 | A4
+
+Totaux | 05 | 10
+
+Montant à payer (case 05 - case 10) | 11
+
+ou montant total de l'excédent (case 10 – case 05) | 12
+
+Utilisation des excédents d'IS et des contributions assimilées
+
+Montant de l'excédent imputé sur le premier acompte de l'exercice suivant | 13
+
+Demande d'imputation sur échéance future IEF (Impôts ou taxe réglé par cette modalité)
+
+Contribution visée | Date limite de paiement | Montant à Imputer
+
+(Vous pouvez choisir une imputation sur les taxes et impôts suivants : TVA, TS, TVS, PEEC)
+
+Remboursement d'excédent de versement demandé (case 12 - case 13 – Montant à imputer IEF) | 14
+
+Votre service des impôts vous informera des suites données (rejet ou admission) à votre demande d’imputation. Si elle est acceptée, votre échéance de paiement sera créditée de la somme que vous avez indiquée.
+
+PAIEMENT, DATE ET SIGNATURE DU REDEVABLE
+
+Date : | Téléphone
+
+Le télépaiement est obligatoire quel que soit le chiffre d'affaires de votre
+
+Chèque | Télépaiement | entreprise. Une pénalité de 0,2% sera appliquée
+
+(article 1738 du CGI)
+
+Virement$
+
+Paiement du relevé de solde par « Imputation ». Si vous souhaitez utiliser un trop versé d'une autre taxe pour acquitter le montant d' IS et des
+
+contributions assimilées complétez les cases ci-dessous (TVA, TS, TVS).
+
+Contribution visée | Date limite de paiement | Montant à Imputer
+
+$
+
+CADRE RESERVE A L'ADMINISTRATION
+
+Somme : | Date : | N° d'opération : | Date de réception :
+
+Les dispositions de l'article 39 et 40 de la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, modifiée par la loi n° 2004-801 du 6 août 2004, garantissant les droits des personnes physiques à l'égard des
+
+traitements des données à caractère personnel
+
+### Notice
+
+**2572-NOT-SD**
+
+**IMPOT SUR LES SOCIETES**
+
+ET CONTRIBUTIONS ASSIMILEES
+
+**NOTICE – RELEVE DE SOLDE**
+
+IMPORTANT
+
+**I – IS BRUT**
+
+Montant de l’IS brut calculé après application au bénéfice imposable du taux
+réduit de 15%.
+
+Indiquez le montant de l’IS brut calculé sur les plus values nettes de
+l’exercice.
+
+Le montant total de l’IS brut est calculé à partir des éléments déclarés
+précédemment
+
+**II CREANCES**
+
+**N° 51017 # 23**
+
+**2026**
+
+Personnes concernées par le dépôt du relevé de solde IS 2572
+
+Le relevé de solde permet de procéder à la liquidation de l'IS selon plusieurs
+étapes :
+
+- calcul de l'impôt sur les sociétés ;
+
+- imputation des différents crédits d'impôt disponibles ;
+
+- imputation des acomptes déjà versés par l'entreprise ;
+
+- détermination du solde à payer ou de l'excédent de versement à rembourser ;
+
+- demande de remboursement de l'excédent.
+
+Il permet également de procéder à la liquidation de la contribution sociale
+sur l'IS, de la contribution annuelle sur les revenus locatifs.
+
+Le relevé de solde doit être obligatoirement télédéclaré.
+
+Il est utilisé par les personnes morales de droit public et de droit privé
+redevables de l’impôt sur les sociétés et/ou des contributions assimilées à
+l’impôt sur les sociétés, notamment la contribution sur les revenus locatifs.
+
+Pour les créances reportables et restituables venant à expiration et celles
+dont le remboursement est demandé à titre anticipé, les
+
+**demandes de remboursement doivent être formulées à l’aide du formulaire 2573.**
+
+Dans tous les cas, le montant du remboursement demandé doit correspondre au
+solde disponible après la liquidation de l’impôt sur les sociétés de
+l’exercice au titre duquel la restitution des créances est demandée.
+
+Les filiales appartenant à un groupe intégré fiscalement qui ne paient pas
+l’impôt sur les sociétés à leur nom doivent utiliser le relevé de solde 2572
+uniquement pour les rubriques concernant la contribution annuelle sur les
+revenus locatifs (CRL) dont elles restent personnellement redevables.
+
+Obligations de paiement
+
+La date limite de paiement du solde de l’impôt sur les sociétés et des
+contributions assimilées intervient en principe le 15 du 4ème mois qui suit la
+clôture de l’exercice.
+
+Les paiements tardifs seront sanctionnés dans les conditions prévues à
+l’article 1731 du CGI (majoration de 5 %) et à l'article 1727 du CGI (intérêts
+de retard de 0,2 % par mois).
+
+| I-A01 Base | Indiquez la base taxable au taux de 25 % |
+|---|---|
+| I-A01 Montant | Montant de l’IS brut calculé après application au bénéfice imposable du taux normal de 25%. |
+
+I-A02 Base
+
+Indiquez la base taxable au taux de 15 % (dispositions réservées aux
+contribuables ayant réalisé un chiffre d’affaires n’excédant pas 10
+
+millions d’euros au cours de la période d’imposition, dans la limite de 42 500
+euros de bénéfice imposable par période de douze mois)
+
+I-A02 Montant
+
+I-A03 Montant
+
+| I-A04 Base | Indiquez la base d’impôt bénéficiant d’un taux particulier (p.ex. taux à 19 %). |
+|---|---|
+| I-A04 Montant | Indiquez le montant d’impôt bénéficiant d’un taux particulier (p.ex. taux à 19 %). |
+
+I-A05
+
+IMPORTANT :
+
+- le montant des créances de l'exercice doit être indiqué pour leur montant
+total ;
+
+- le montant des créances des années précédentes doit être indiqué pour leur
+montant restant à imputer.
+
+Exemple :
+
+- CIR 2024 de 1000 € imputé à hauteur de 500 € sur le relevé de solde 2024 ;
+
+- CIR 2025 de 3500 € ;
+
+Sur le relevé de solde de 2025 doivent figurer les montants suivants :
+
+- CIR - Crédit d'impôt recherche au titre de N : 3500 € ;
+
+- CIR - solde de créance des exercices antérieurs (Exercices N-3 à N-1) : 500
+€. ￼ ￼
+
+**II-A Créances non reportables et non restituables**
+
+II-A01
+
+II-A02
+
+Indiquez le montant des crédits d’impôt étrangers autres que sur valeurs
+mobilières, imputables sur l’impôt sur les sociétés de l’exercice.
+
+II-A03
+
+| II-A04 | Indiquez le montant des créances non reportables et non restituables non répertoriées |
+|---|---|
+| II-A05 |  |
+| II-A06 | Indiquez le montant de l'IS dû moins les créances non reportables et non restituables |
+
+**II-B Créances reportables**
+
+II-B01
+
+II-B02
+
+II-B03
+
+II-B04
+
+II-B05
+
+II-B06
+
+Indiquez le montant des crédits d’impôt attachés à des revenus de valeurs
+mobilières étrangères, imputable sur l’impôt sur les sociétés de l’exercice.
+
+Indiquez le montant de la réduction d’impôt pour mise à disposition d'une
+flotte de vélos.
+
+Indiquez le total des créances non reportables et non restituables
+
+Indiquez le montant total de la réduction d’impôt au titre du mécénat (MEC)
+constaté sur l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate une réduction d’impôt de l’exercice de
+
+1.000 €. C'est ce montant qui doit être reporté indépendamment du sort de
+cette créance (imputation ou report sur l'exercice suivant).
+
+Indiquez le montant de la réduction d’impôt au titre du mécénat (MEC) pour les
+dons consentis à des organismes situés dans un pays de l’Union Européenne.
+
+Indiquez le montant de la réduction d’impôt au titre du mécénat (MEC) restant
+à imputer après liquidation des exercices antérieurs.
+
+Nota : La réduction d'impôt mécénat peut être imputée sur l'exercice en cours
+et les 5 exercices suivants.
+
+Indiquez le montant total de la réduction d’impôt au titre des investissements
+dans les collectivités outre-mer (COM) et en Nouvelle-Calédonie constaté sur
+l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate une réduction d’impôt de l’exercice de 1.000 €. C'est ce
+montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+Indiquez le montant de la réduction d’impôt au titre des investissements dans
+les collectivités outre-mer (COM) et en Nouvelle-Calédonie restant à imputer
+après liquidation des exercices antérieurs.
+
+Nota : La réduction d'impôt COM et Nouvelle-Calédonie peut être imputée sur
+l'exercice en cours et les 5 exercices suivants.
+
+Indiquez le montant total de la réduction d’impôt prêt à taux zéro mobilité
+(TZM) sur l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate une réduction d’impôt de l’exercice de 1.000 €. C'est ce
+montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+Indiquez le montant de la réduction d’impôt prêt à taux zéro mobilité (TZM)
+restant à imputer après liquidation des exercices antérieurs.
+
+Nota : La réduction d'impôt TZM peut être imputée sur l'exercice en cours et
+sur l’impôt dû des 4 années suivantes.
+
+II-B07
+
+Indiquez le montant total du crédit d'impôt compétitivité emploi (CIC)
+constaté sur l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate un crédit d’impôt de l’exercice de 1.000 €.
+
+C'est ce montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+Indiquez la partie du crédit d'impôt compétitivité emploi qui a été préfinancé
+auprès des établissements de crédit pour les dons consentis à
+
+des organismes situés dans un pays de l’Union Européenne.
+
+Remarque : le CICE est supprimé pour les exercices ouverts à compter du 1er
+janvier 2019 sauf pour les exploitations situées à Mayotte.
+
+II-B08
+
+Le crédit d'impôt compétitivité emploi (CICE) est calculé par année civile. Si
+votre exercice fiscal est de plus de 12 mois et que votre clôture
+
+intervient le 31 décembre alors vous devez déclarer deux millésimes de
+créances : N et N- 1.
+
+Exemple : date de création de l'entreprise le 1er juin 2024 (N-1) et clôture
+du premier exercice le 31 décembre 2025 (N). Vous devez porter :
+
+- II-B03 : case 64 : montant de la créance définitive du CICE 2025 (N) et case
+65 : montant de la créance préfinancée du CICE 2025 (N) ;
+
+- II-B04 : montant de la créance définitive du CICE 2024 (N-1) et montant de
+la créance préfinancée du CICE 2024 (N-1).
+
+Indiquez la partie du crédit d'impôt compétitivité emploi qui a été préfinancé
+auprès des établissements de crédit pour les dons consentis à des organismes
+situés dans un pays de l’Union Européenne.
+
+II-B09
+
+Indiquez le montant crédit d'impôt compétitivité emploi (CIC) disponible
+restant à imputer après liquidation des exercices antérieurs.
+
+Nota : Le crédit d'impôt compétitivité emploi peut être imputée sur l'exercice
+en cours et les 3 exercices suivants.
+
+II-B10
+
+Indiquez le montant total du crédit d'impôt pour investissement en Corse (COR)
+constaté sur l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate un crédit d’impôt de l’exercice de 1.000 €.
+
+C'est ce montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+II-B11
+
+Indiquez le montant du crédit d'impôt pour investissement en Corse (COR)
+disponible restant à imputer après liquidation des exercices
+
+antérieurs.
+
+Nota : Le crédit d'impôt pour investissement en Corse (COR) peut être imputé
+sur l'exercice en cours et les 9 exercices suivants.
+
+II-B12
+
+Indiquez le montant total du report en arrière de déficit (RAD) constaté sur
+l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2024 au 31 décembre 2024,
+l'entreprise constate un crédit d’impôt de l’exercice de 1.000 €.
+
+C'est ce montant qui doit être reporté indépendamment du sort de cette créance
+(report sur l'exercice suivant).
+
+II-B13
+
+Indiquez le montant du report en arrière de déficit (RAD) disponible restant à
+imputer après liquidation des exercices antérieurs.
+
+Nota : Le report en arrière de déficit (RAD) peut être imputé sur les 5
+exercices suivants.
+
+II-B14
+
+Indiquez le montant total du crédit d'impôt recherche (CIR) constaté sur
+l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate un crédit d’impôt de l’exercice de 1.000 €.
+
+C'est ce montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+II-B15
+
+Indiquez le montant du crédit d'impôt recherche (CIR) disponible restant à
+imputer après liquidation des exercices antérieurs.
+
+Nota : Le crédit d'impôt recherche peut être imputé sur l'exercice en cours et
+les 3 exercices suivants.
+
+II-B16
+
+Indiquez le montant total du crédit d'impôt recherche collaborative (CRC)
+constaté sur l'exercice concerné par le 2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate un crédit d’impôt de l’exercice de 1.000 €.
+
+C'est ce montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+II-B17
+
+Indiquez le montant du crédit d'impôt recherche collaborative (CRC) disponible
+restant à imputer après liquidation des exercices antérieurs.
+
+Nota : Le crédit d'impôt recherche collaborative peut être imputé sur
+l'exercice en cours et les 3 exercices suivants.
+
+II-B18
+
+II-B19
+
+Indiquez le montant des autres créances reportables, autres que celles déjà
+mentionnées
+
+Indiquez en toute lettre le nom de la créance visée à la ligne précédente
+
+Indiquez le montant de l'IS dû moins les créances reportables
+
+**II-C Créances non reportables et restituables au titre de l'exercice**
+
+| II-C01 | Indiquez le montant du crédit d’impôt formation des dirigeants d’entreprises. (FOR) |
+|---|---|
+| II-C02 | Indiquez le montant du crédit d’impôt pour le rachat d’une entreprise par ses salariés. (RAC) |
+| II-C03 | Indiquez le montant du crédit d’impôt famille. (FAM) |
+| II-C04 | Indiquez le montant du crédit d’impôt pour dépenses de production d’œuvres cinématographiques. (CIN) |
+| II-C05 | Indiquez le montant du crédit d’impôt biologique. (BIO) |
+| II-C06 | Indiquez le montant du crédit d’impôt pour production d’œuvres phonographiques. (PHO) |
+| II-C07 | Indiquez le montant du crédit d’impôt en faveur des métiers d’art. (ART) |
+| II-C08 | Indiquez le montant du crédit d’impôt en faveur des créateurs de jeux vidéo. (CJV) |
+| II-C09 |  |
+| II-C10 | Indiquez le montant du crédit d’impôt cinéma international. (CCI) |
+| II-C11 |  |
+| II-C12 | Indiquez le montant du crédit d'impôt outre mer productif (CIO) |
+| II-C13 | Indiquez le montant du crédit d'impôt outre mer logement (COL) |
+| II-C14 | Indiquez le montant du crédit d'impôt sur les spectacles vivants (CSV) |
+| II-C15 | Indiquez le montant du crédit d'impôt rénovation énergétique des bâtiments tertiaires (REB) |
+
+II-C16
+
+II-C17
+
+II-C18
+
+| II-C19 | Indiquez le montant du crédit en faveur des investissements dans l’industrie verte (3IV) |
+|---|---|
+| II-C20 |  |
+| II-C21 |  |
+| II-C22 | Indiquez les autres créances non reportables et restituables, autres que celles déjà mentionnées |
+| II-C23 | Indiquez en toute lettre le nom de la créance visée à la ligne précédente |
+| II-C24 |  |
+| II-C25 | Indiquez le montant de l'IS dû moins les créances non reportables et restituables |
+
+Indiquez le montant total de la créance d'impôt sur les sociétés en faveur du
+logement locatif intermédiaire (2LI) constaté sur l'exercice concerné par le
+2572.
+
+Exemple : pour un exercice fiscal du 1er janvier 2025 au 31 décembre 2025,
+l'entreprise constate une créance d’impôt de l’exercice de 1.000 €. C'est ce
+montant qui doit être reporté indépendamment du sort de cette créance
+(imputation ou report sur l'exercice suivant).
+
+Indiquez le montant de la créance d'impôt sur les sociétés en faveur du
+logement locatif intermédiaire (2LI) disponible restant à imputer après
+liquidation des exercices antérieurs.
+
+Nota : La créance d'impôt sur les sociétés en faveur du logement locatif
+intermédiaire peut être imputé sur l'exercice en cours et les 3 exercices
+suivants.
+
+II-B20
+
+II-B21
+
+II-B22
+
+Indiquez le total des créances reportables
+
+Exercice bénéficiaire : MEC N + MEC (N-5 à N-1) + COM N + COM (N-5 à N-1) +
+TZM N + TZM (N-4 à N-1) + CIC N + CIC (N-3 à N-1) + COR + COR (N-10 à N-1) +
+RAD (N-5 à N-1) + CIR N + CIR (N-3 à N-1) + CRC N + CRC (N-3 à N-1) + 2LI N +
+2LI (N-3 à N-1) II-B23
+
+Indiquez le montant du crédit d’impôt en faveur des avances remboursables pour
+les travaux d’amélioration de la performance énergétique.
+
+(CPE)
+
+Indiquez le montant du crédit d’impôt prêt à taux zéro – PTZ (PTR).
+
+Indiquez le montant du crédit d'impôt en faveur des représentations théâtrales
+d’œuvres dramatiques ou du cirque (RTD) Indiquez le montant du crédit d'impôt
+pour les entreprises agricoles disposant d’une certification d’exploitation à
+haute valeur environnementale (HVE)
+
+Indiquez le montant du crédit d'impôt en faveur des éditeurs d’œuvres
+musicales (EOM)
+
+Indiquez le montant du crédit prêt avance mutation à taux zéro (PAM)
+
+Indiquez le montant du crédit d’impôt pour l’achat de carburants d’aviation
+durables (CAD)
+
+Indiquez le total des créances non reportables et restituables
+
+FOR + RAC + CIN + APR + BIO + PHO + ART + CJV + CPE + CCI + PTR + CIO
+(déduction faite du préfinancement dans la limite de la créance définitive) +
+COL (déduction faite du préfinancement dans la limite de la créance
+définitive) + CSV + REB + RTD + HEV + EOM + 3IV + PAM + CAD + Autre
+
+II-D01
+
+II-E01
+
+**Montant de la contribution sur les bénéfices (CSB)**
+
+| III-A03 | Montant de la contribution sociale nette des crédits d'impôt étrangers |
+|---|---|
+| III-A04 | Montant des acomptes versés de contribution sociale |
+
+**Traitements des acomptes d'IS : Acomptes de l'exercice et données utiles aux acomptes de l'exercice suivant**
+
+Versements effectués (acomptes et /ou soldes) moins remboursements déjà
+obtenus.
+
+Exemple : cas général
+
+- 2571 mars : 1.000 € ;
+
+- 2571 juin : 1.000 € ;
+
+- 2571 septembre : 1.000 € ;
+
+- 2571 décembre : 1.000 € ;
+
+La case II-D01 doit être égale à 4.000 €.
+
+Exemple : cas d'un 2572 complémentaire après 2572 initial excédentaire
+
+- 2571 mars : 1.000 €
+
+- 2571 juin : 1.000 €
+
+- 2571 septembre : 1.000 €
+
+- 2571 décembre : 1.000 €
+
+- 2572 mai 2020 : IS dû de 2000 € et donc un excédent de 2.000 € ;
+
+- 2572 initial, la case II-D01 doit être égale à 4.000 € ;
+
+- remboursement de 2000 €.
+
+Si un 2572 complémentaire est déposé, la case II-D01 doit être égale à 2.000 €
+(4000 € – 2000 €).
+
+Exemple : cas d'un 2572 complémentaire après 2572 initial débiteur
+
+- 2571 mars : 1.000 €
+
+- 2571 juin : 1.000 €
+
+- 2571 septembre : 1.000 €
+
+- 2571 décembre : 1.000 €
+
+- 2572 mai 2020 : débiteur pour 2.000 € soit un IS dû de 6000 €.
+
+- le 2572 initial, la case II-D01 doit être égale à 4.000 €.
+
+Si un 2572 complémentaire est déposé, la case II-D01 doit être égale à 6.000
+€.
+
+Indiquez le montant d’impôt exclu du calcul des acomptes d’impôt sur les
+sociétés qui correspond à la plus-value nette provenant de la cession des
+éléments d’actif.
+
+III-A01
+
+Indiquez le montant de Contribution sociale sur l’IS due au titre de
+l’exercice, avant toute déduction.
+
+Ligne I-B01: montant brut de la Contribution Sociale sur l’impôt sur les
+sociétés. Ce montant est nécessaire pour le calcul de l’impôt net dû au titre
+de l’exercice.
+
+Cette contribution sociale, juridiquement distincte de l'impôt sur les
+sociétés, est égale à 3,3 % de cet impôt. Si vous êtes soumis à l'impôt sur
+les sociétés (IS), vous êtes susceptible de payer cette contribution. Mais
+cette contribution sociale n'est pas due par les redevables ayant réalisé un
+chiffre d'affaires hors taxes de moins de 7 630 000 € au cours de leur
+exercice, ou de la période d'imposition, et qui remplissent des conditions
+particulières de détention de leur capital.
+
+Elle est égale à 3,3 % du montant de l'IS calculé sur les résultats imposables
+au taux normal ou aux taux réduits applicables aux plus-values à long terme.
+Ce montant d'IS est par ailleurs diminué d'un abattement de 763 000 € par
+période de douze mois. Lorsqu'un exercice ou une période d'imposition est
+inférieur ou supérieur à douze mois, cet abattement est ajusté en proportion.
+
+**Bien évaluer la limite des 7 630 000 €**
+
+Le chiffre d'affaires à prendre en compte s'entend du chiffre d'affaires hors
+taxe que vous avez réalisé au cours de l'exercice ou période d'imposition,
+ramené à douze mois le cas échéant.
+
+Pour une société mère d'un groupe mentionné à l'article 223 A du code général
+des impôts, le chiffre d'affaires de référence correspond à la somme des
+chiffres d'affaires hors taxes de chacune des sociétés membres de ce groupe.
+La contribution est due par la société mère. Elle est assise sur l'impôt sur
+les sociétés afférent au résultat d'ensemble et à la plus-value nette
+d'ensemble définis aux articles 223 B, 223 B bis et 223 D du code général des
+impôts.
+
+**Les conditions de détention du capital**
+
+Même lorsque leur chiffre d'affaires est inférieur à 7 630 000 €,
+l'exonération de contribution sociale n'est accordée qu'aux sociétés dont le
+capital est entièrement libéré et détenu de manière continue pour 75 % au
+moins : •soit par des personnes physiques, •soit par une société dont le
+capital est également détenu, pour 75 % au moins, par des personnes physiques.
+
+Pour la détermination de ce pourcentage, les participations des sociétés de
+capital-risque, des fonds communs de placement à risques, des fonds
+professionnels spécialisés relevant de l'article L. 214-37 du code monétaire
+et financier dans sa rédaction antérieure à l'ordonnance
+
+n° 2013-676 du 25 juillet 2013 modifiant le cadre juridique de la gestion
+d'actifs, des fonds professionnels de capital investissement, des sociétés de
+libre partenariat, des sociétés de développement régional et des sociétés
+financières d'innovation ne sont pas prises en compte à la condition qu'il
+n'existe pas de lien de dépendance au sens du 12 de l'article 39 du code
+général des impôts entre la société en cause et ces dernières sociétés ou ces
+fonds.
+
+Les conditions ne trouvent pas à s'appliquer pour les redevables qui ne
+peuvent pas avoir de capital social et sont par conséquent tenus au respect de
+la seule condition tenant au montant du chiffre d'affaires (exemple :
+associations, fondations, sociétés d'assurances mutuelles...).
+
+III-A02
+
+Indiquez le montant des crédits d’impôts étrangers, autres que sur valeurs
+mobilières, imputable sur la Contribution sociale due au titre de l’exercice.
+
+**Montant de la contribution sur les revenus locatifs (CRL)**
+
+IV-A01
+
+Indiquez le montant de la contribution sur les revenus locatifs due
+
+Montant des acomptes versés de contribution sur les revenus locatifs sous
+déduction des remboursements obtenus
+
+**Montant de la contribution exceptionnelle sur les bénéfices des grandes entreprises (CES)**
+
+V-A01
+
+V-A02
+
+V-A03
+
+V-A04
+
+V-A05
+
+| V-A06 | Montant de la contribution exceptionnelle nette des crédits d'impôt étrangers |
+|---|---|
+| V-A07 | Montant du versement anticipé de contribution exceptionnelle (avance) |
+
+**Montant de la contribution exceptionnelle sur les entreprises de transport maritime (CTM)**
+
+VI-A01
+
+VI-A02
+
+| VI-A03 | Le taux de la contribution exceptionnelle sur les entreprises de transport maritime est fixé à 12,00 %. |
+|---|---|
+| VI-A04 |  |
+| VI-A05 | Montant du versement anticipé de contribution exceptionnelle (avance) |
+
+Case 01
+
+Case 06
+
+Case 03
+
+Case 08
+
+Case 04
+
+Case 09
+
+Case A0
+
+Case A3
+
+Case A2
+
+Case A4
+
+Case 05
+
+Case 10
+
+Indiquez le montant du chiffre d’affaires soumis à la contribution sur les
+revenus locatifs
+
+IV-A02
+
+IV-A03
+
+Indiquer le montant du chiffre d’affaires réalisé au cours de l’exercice ou de
+la période d’imposition, ramené le cas échéant à douze mois.
+
+Sont redevables de la contribution exceptionnelle les redevables de l’impôt
+sur les sociétés prévu à l’article 205 du code général des impôts qui
+réalisent un chiffre d’affaires supérieur ou égal à 1 milliard d’euros au
+titre de l’exercice au titre duquel la contribution est due ou au titre de
+l’exercice précédent.
+
+Seul le chiffre d’affaires réalisé en France par la personne morale est pris
+en compte pour la détermination du seuil la rendant redevable de la
+contribution exceptionnelle.
+
+Pour les entreprises membres d’un groupe au sens des articles 223 A ou 223 A
+bis du code général des impôts, la contribution exceptionnelle est due par la
+société mère et le chiffre d’affaires à retenir correspond à la somme des
+chiffres d’affaires de chacune des sociétés membres de ce groupe.
+
+Le chiffre d’affaires est celui retenu pour la détermination du taux
+d’imposition à la présente contribution exceptionnelle.
+
+Indiquer le montant de la base taxable au titre de l’exercice ou de la période
+d’imposition.
+
+L’assiette de la contribution exceptionnelle est égale à la moyenne de l’impôt
+sur les sociétés dû au titre de l’exercice au cours duquel la contribution est
+due et au titre de l’exercice précédent, calculé sur l’ensemble des résultats
+imposables aux taux prévus à l’article 219 du code général des impôts,
+déterminé avant imputation des réductions et crédits d’impôt et des créances
+fiscales de toute nature.
+
+Pour les redevables placés sous le régime prévu aux articles 223 A ou 223 A
+bis du même code, la contribution exceptionnelle est assise sur la moyenne de
+l’impôt sur les sociétés dû au titre de l’exercice au cours duquel la
+contribution est due et au titre de l’exercice précédent afférent au résultat
+d’ensemble et à la plus value nette d’ensemble du groupe définis aux articles
+223 B, 223 B bis et 223 D dudit code, ‑ déterminé avant imputation des
+réductions et crédits d’impôt et des créances fiscales de toute nature.
+
+Indiquez le taux de la taxe exceptionnelle appliqué.
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+inférieur à 3 milliards d’euros, le taux de la contribution exceptionnelle est
+fixé à 20,6 % (T1).
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+supérieur ou égal à 1 milliard d’euros et inférieur à 1,1 milliard d’euros, le
+taux de 20,6 % est multiplié par le rapport entre, au numérateur, la
+différence entre le plus élevé des deux chiffres d’affaires du redevable et 1
+milliard d’euros et, au dénominateur, 100 millions d’euros.
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due ou au titre de l’exercice précédent est
+supérieur ou égal à 3 milliards d’euros, le taux de la contribution
+exceptionnelle est fixé à 41,2 % (T2).
+
+Pour les redevables dont le chiffre d’affaires au titre de l’exercice au cours
+duquel la contribution est due et au titre de l’exercice précédent est
+supérieur ou égal à 3 milliards d’euros et inférieur à 3,1 milliards d’euros,
+le taux applicable (T) est déterminé à partir du plus élevé des deux chiffres
+d’affaires exprimé en milliards d’euros (CA) et des taux (T1) et (T2), au
+moyen de la formule suivante :
+
+T = T1 + (T2 – T1) x (CA – 3 milliards d’euros) / 100 millions d’euros.
+
+Le taux est exprimé avec deux décimales après la virgule. Le deuxième chiffre
+après la virgule est augmenté d’une unité si le chiffre suivant est supérieur
+ou égal à 5.
+
+Indiquer le montant de la contribution exceptionnelle sur les bénéfices des
+grandes entreprises estimé au titre de l’exercice ou de la période
+d’imposition.
+
+Ce montant est égal au produit du taux déterminé en fonction du montant du
+chiffre d’affaires réalisé par l’entreprise par le montant de la base taxable
+estimé au titre de l’exercice ou de la période d’imposition.
+
+Indiquez le montant des crédits d’impôts étrangers, autres que sur valeurs
+mobilières, imputable sur la contribution exceptionnelle due au titre de
+l’exercice.
+
+Indiquer le montant du chiffre d’affaires réalisé au cours de l’exercice ou de
+la période d’imposition, ramené le cas échéant à douze mois.
+
+Pour les entreprises membres d’un groupe au sens des articles 223 A ou 223 A
+bis du code général des impôts, la contribution exceptionnelle est due par
+chaque entreprise qui remplit individuellement la condition de chiffre
+d’affaires de 1 milliard d’euros.
+
+Pour l’appréciation de la condition de chiffre d’affaires, il n’est pas tenu
+compte des opérations de fusion, de scission ou d’apport partiel d’actif, ni
+des transferts d’actifs, à titre onéreux ou à titre gratuit, effectués par les
+redevables qui déterminent leur résultat imposable à l’impôt sur les sociétés
+dans les conditions prévues à l’article 209 0 B du code général des impôts,
+lorsque ces opérations ou transferts ‑ interviennent au cours du premier
+exercice clos à compter du 31 décembre 2025.
+
+Indiquer le montant de la base taxable estimé au titre de l’exercice ou de la
+période d’imposition.
+
+L’assiette de la contribution exceptionnelle est égale à la moyenne du
+résultat d’exploitation estimé au cours de l’exercice au titre duquel la
+contribution est due et de celui réalisé au cours de l’exercice précédent,
+retracé dans le compte de résultat mentionné au II de l’article 38 de l’annexe
+III au code général des impôts, pour la part correspondant aux opérations en
+raison desquelles l’option prévue à l’article 209-0 B du même code a été
+exercée.
+
+Pour la détermination de l’assiette de la contribution exceptionnelle, il
+n’est pas tenu compte des opérations de fusion, de scission ou d’apport
+partiel d’actif, ni des transferts d’actifs, à titre onéreux ou à titre
+gratuit, effectués par les redevables qui déterminent leur résultat imposable
+à l’impôt sur les sociétés dans les conditions prévues au même article 209 0 B
+du code général des impôts, lorsque ces ‑ opérations ou transferts
+interviennent au cours du premier exercice clos à compter du 31 décembre 2025.
+
+Indiquer le montant de la contribution exceptionnelle sur les entreprises de
+transport maritime estimé au titre de l’exercice ou de la période
+d’imposition.
+
+Ce montant est égal au produit du taux de 12 % par le montant de la base
+taxable estimé au titre de l’exercice ou de la période d’imposition.
+
+**RECAPITULATIF DES ELEMENTS DECLARES D'IS ET DES CONTRIBUTIONS ASSIMILEES**
+
+Montant restant à payer : indiquez le montant de l’IS restant à payer,
+déduction faite des acomptes déjà acquittés et des créances imputables sur
+l’IS.
+
+Excédents constatés : indiquez le montant d’excédent IS constaté.
+
+Montant restant à payer : indiquez, après déduction des acomptes
+correspondants déjà versés, le montant restant à payer de la Contribution
+sociale sur l’IS (art.235 ter ZC du CGI). Cette contribution est due par les
+entreprises dont le chiffre d’affaires est supérieur ou égal à 7 630 000 €.
+Elle est égale à 3,3% du montant de l’IS brut après l’application d’un
+abattement de 763 000 €.
+
+Excédents constatés : indiquez le montant d’excédent de Contribution sociale
+sur l’IS constaté.
+
+Montant restant à payer : indiquez le montant restant à payer de la
+Contribution sur les Revenus Locatifs. Elle est égale à 2,5 % des recettes
+imposées à la contribution perçue au cours de l’exercice précédent déduction
+faite des acomptes correspondants déjà versés.
+
+Excédents constatés : indiquez le montant d’excédent de la Contribution sur
+les Revenus locatifs constaté.
+
+Montant restant à payer : indiquez le montant de la contribution
+exceptionnelle sur les bénéfices des entreprises (CES) restant à payer,
+déduction faite des acomptes déjà acquittés.
+
+Excédents constatés : indiquez le montant d’excédent de contribution
+exceptionnelle sur les bénéfices des entreprises (CES) constaté.
+
+Montant restant à payer : indiquez le montant de la contribution
+exceptionnelle sur les entreprises de transport maritime (CTM) restant à
+payer, déduction faite des acomptes déjà acquittés.
+
+Excédents constatés : indiquez le montant d’excédent de contribution
+exceptionnelle sur les entreprises de transport maritime (CTM) constaté.
+
+Montant restant à payer : le montant global d’IS et/ou de contributions
+assimilées à payer est calculé à partir des éléments déclarés aux lignes 01,
+03, 04, A0 et A2.
+
+Excédents constatés : le montant global d’excédent constaté d’IS et/ou de
+contributions assimilées est calculé à partir des éléments déclarés aux lignes
+06, 08, 09, A3 et A4.
+
+Case 11
+
+Case 12
+
+Date de l'échéance concernée par la contribution visée
+
+Montant de l'imputation de l'excédent d'IS et de contributions assimilées sur
+la contribution visée.
+
+Transparence fiscale
+
+Le montant total à payer d’IS et/ou de contributions assimilées est calculé à
+partir des éléments valorisés lignes 5 et 10 (Total restant à payer – Total
+des excédents constatés). Cette ligne est exclusive de la ligne 12.
+
+Le montant total des excédents d’IS et/ou de contributions assimilées est
+calculé à partir des éléments valorisés lignes 5 et 10 (Total des excédents
+constatés - Total restant à payer). Cette ligne est exclusive de la ligne 11.
+
+**Imputation sur échéance**
+
+**future – Contribution visée**
+
+L’excédent de versement d’IS et de contributions assimilées peut servir de
+moyen de paiement pour une des taxes suivantes :
+
+- TVA ;
+
+- Taxe sur les salaires (TS) ;
+
+- Taxe sur les véhicules de société (TVS) ;
+
+- Participation des employeurs à l'effort de construction (PEEC).
+
+L'utilisation de ce bloc suffit et ne nécessite pas le dépôt de l'imprimé
+3516-SD.
+
+Imputation sur échéance future – Date limite de paiement
+
+Imputation sur échéance future – Montant à imputer
+
+Certaines données du formulaire n° 2572 sont destinées à l'information de la
+Commission européenne dans le cadre de la transparence fiscale sur les aides
+d'État. Il s'agit des données suivantes :
+
+- Cadre II – B05, case 64, crédit d’impôt compétitivité emploi (CIC),
+
+- Cadre II – B08, case 33, crédit d'impôt pour investissement en Corse (COR),
+
+- Cadre II – B14, case 95, crédit d'impôt recherche collaborative (CRC),
+
+- Cadre II – B16, case 96, créance d’impôt en faveur du logement locatif
+intermédiaire (2LI),
+
+- Cadre II – C02, case 23, crédit pour le rachat d'une entreprise par ses
+salariés (RAC),
+
+- Cadre II – C04, case 25, crédit d'impôt pour dépenses de production d'œuvre
+cinématographique (CIN),
+
+- Cadre II – C06, case 48, crédit d'impôt pour dépense de production d'œuvre
+phonographique (PHO),
+
+- Cadre II – C09, case 58, crédit d’impôt en faveur des créateurs de jeux
+vidéo (CJV),
+
+- Cadre II – C11, case 61, crédit d'impôt cinéma international (CCI),
+
+- Cadre II – C13, case 63, crédit d’impôt outre mer productif (CIO),
+
+- Cadre II – C14, case 66, crédit d’impôt outre mer logement (COL),
+
+- Cadre II – C15, case 70, crédit d'impôt sur les spectacles vivants (CSV),
+
+- Cadre II – C17, case 89, crédit d’impôt en faveur des représentations
+théâtrales d’œuvres dramatiques ou de cirque (RTD),
+
+- Cadre II – C20, case 93, crédit d’impôt en faveur des éditeurs d’œuvres
+musicales (EOM),
+
+- Cadre II – C21, case 98, crédit d’impôt en faveur des investissements dans
+l’industrie verte (3IV),
+
+- Cadre II – C23, case A5, crédit d’impôt pour l’achat de carburants
+d’aviation durables (CAD).
+
+```catala
+champ d'application RelevéDeSolde:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « Impôt sur les sociétés (au taux normal à 25 %) », « (au taux réduit) 15% »
+  définition i_a01 égal à arrondi de ((arrondi de base_taux_normal) * 25 %)
+  définition i_a02 égal à arrondi de ((arrondi de base_taux_réduit) * 15 %)
+  # « Total IS Brut »
+  définition i_a05 égal à
+    i_a01 + i_a02 + (arrondi de impôt_plus_values) + (arrondi de impôt_taux_particulier)
+
+  # « Sous total (total des lignes II-A01 à II-A04) »
+  définition ii_a05 égal à
+    combine tout x parmi créances_non_reportables dans total initialement 0 €
+    avec total + (arrondi de x)
+  # « IS dû après imputation des créances non reportables et non
+  # restituables dans la limite de l'impôt dû (I-A05 – II-A05) »
+  définition ii_a06 égal à positif de (i_a05 - ii_a05)
+
+  # « Sous total (total II-B01 à II-B20 sauf la ligne II-B12 et moins les
+  # données préfinancement dans la limite de la créance définitive) »
+  définition ii_b22 égal à
+    combine tout x parmi créances_reportables dans total initialement 0 €
+    avec total + (arrondi de x)
+  # « IS dû après imputation des créances reportables dans la limite de
+  # l'impôt dû (II-A09 – II-B22) »
+  définition ii_b23 égal à positif de (ii_a06 - ii_b22)
+
+  # « Sous total (total des lignes II-C01 à II-C22 moins les données
+  # préfinancement dans la limite de la créance définitive) »
+  définition ii_c24 égal à
+    combine tout x parmi créances_restituables dans total initialement 0 €
+    avec total + (arrondi de x)
+  # « IS dû après imputation des créances non reportables et restituables
+  # dans la limite de l'impôt dû (II-B23–II-C24) »
+  définition ii_c25 égal à positif de (ii_b23 - ii_c24)
+
+  # « L'IS à payer (ligne II-C25 - ligne II-D01) est reporté en case 01 /
+  # L'excédent d'IS ( ligne II-D01 - ligne II-C25) est reporté en case 06 »
+  définition ii_d01 égal à (arrondi de versements_is)
+  définition case_01 égal à positif de (ii_c25 - ii_d01)
+  définition case_06 égal à positif de (ii_d01 - ii_c25)
+
+  # « Montant de la CSB sur l'IS 3,30% » ; « Montant de la Contribution
+  # Sociale sur l'IS due au titre de l'exercice (Ligne III-A01 – III-A02) »
+  définition iii_a01 égal à arrondi de ((arrondi de base_contribution_sociale) * 3,3 %)
+  définition iii_a03 égal à
+    positif de (iii_a01 - (arrondi de crédits_étrangers_contribution_sociale))
+  # « Le solde de CSB à payer (Ligne III-A03 – Ligne III-A04) est reporté en
+  # Ligne 03 – L'excédent de CSB (Ligne III-A04 – Ligne III-A03) est reporté
+  # en Ligne 08 »
+  définition case_03 égal à
+    positif de (iii_a03 - (arrondi de versements_contribution_sociale))
+  définition case_08 égal à
+    positif de ((arrondi de versements_contribution_sociale) - iii_a03)
+
+  # « Montant de la contribution annuelle sur les Revenus Locatifs (Ligne
+  # IV-A01 x 2,5 %) »
+  définition iv_a02 égal à arrondi de ((arrondi de recettes_revenus_locatifs) * 2,5 %)
+  définition case_04 égal à positif de (iv_a02 - (arrondi de versements_revenus_locatifs))
+  définition case_09 égal à positif de ((arrondi de versements_revenus_locatifs) - iv_a02)
+
+  # « Montant dû de la contribution exceptionnelle (Ligne V-A02 x Ligne
+  # V-A03) » ; « Montant de la contribution exceptionnelle au titre de
+  # l'exercice (Ligne V-A04 – V-A05) »
+  définition v_a04 égal à arrondi de ((arrondi de assiette_ces) * taux_ces)
+  définition v_a06 égal à positif de (v_a04 - (arrondi de crédits_étrangers_ces))
+  définition case_a0 égal à positif de (v_a06 - (arrondi de versement_anticipé_ces))
+  définition case_a3 égal à positif de ((arrondi de versement_anticipé_ces) - v_a06)
+
+  # « Taux appliqué 12,00 % » ; « Montant de la contribution exceptionnelle
+  # (Ligne VI-A02 x Ligne VI-A03) »
+  définition vi_a04 égal à arrondi de ((arrondi de assiette_ctm) * 12 %)
+  définition case_a2 égal à positif de (vi_a04 - (arrondi de versement_anticipé_ctm))
+  définition case_a4 égal à positif de ((arrondi de versement_anticipé_ctm) - vi_a04)
+
+  # « Totaux 05 10 »
+  définition case_05 égal à case_01 + case_03 + case_04 + case_a0 + case_a2
+  définition case_10 égal à case_06 + case_08 + case_09 + case_a3 + case_a4
+  # « Montant à payer (case 05 - case 10) ou montant total de l'excédent
+  # (case 10 – case 05) »
+  définition case_11 égal à positif de (case_05 - case_10)
+  définition case_12 égal à positif de (case_10 - case_05)
+
+  # « Montant de l'excédent imputé sur le premier acompte de l'exercice
+  # suivant »
+  définition case_13 égal à
+    si (arrondi de excédent_à_imputer_sur_premier_acompte) > case_12 alors case_12
+    sinon positif de (arrondi de excédent_à_imputer_sur_premier_acompte)
+  # « Remboursement d'excédent de versement demandé (case 12 - case 13 –
+  # Montant à imputer IEF) »
+  définition case_14 égal à
+    positif de (case_12 - case_13 - (arrondi de imputation_sur_échéance_future))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSoldeÀPayer:
+  résultat r contenu RelevéDeSolde
+
+champ d'application TestSoldeÀPayer:
+  # PME : 42 500 € à 15 %, 157 500,40 € à 25 %, 2 000 € de mécénat, 30 000 €
+  # d'acomptes.
+  définition r égal à résultat de RelevéDeSolde avec {
+    -- base_taux_normal: 157 500,40 €
+    -- base_taux_réduit: 42 500 €
+    -- impôt_plus_values: 0 €
+    -- impôt_taux_particulier: 0 €
+    -- créances_non_reportables: []
+    -- créances_reportables: [2 000 €]
+    -- créances_restituables: []
+    -- versements_is: 30 000 €
+    -- base_contribution_sociale: 0 €
+    -- crédits_étrangers_contribution_sociale: 0 €
+    -- versements_contribution_sociale: 0 €
+    -- recettes_revenus_locatifs: 0 €
+    -- versements_revenus_locatifs: 0 €
+    -- assiette_ces: 0 €
+    -- taux_ces: 0,0
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 0 €
+    -- assiette_ctm: 0 €
+    -- versement_anticipé_ctm: 0 €
+    -- excédent_à_imputer_sur_premier_acompte: 0 €
+    -- imputation_sur_échéance_future: 0 €
+  }
+  assertion r.i_a01 = 39 375 €
+  assertion r.i_a02 = 6 375 €
+  assertion r.i_a05 = 45 750 €
+  assertion r.ii_b23 = 43 750 €
+  assertion r.ii_c25 = 43 750 €
+  assertion r.case_01 = 13 750 €
+  assertion r.case_06 = 0 €
+  assertion r.case_11 = 13 750 €
+  assertion r.case_12 = 0 €
+
+#[test]
+déclaration champ d'application TestExcédentEtCréances:
+  résultat r contenu RelevéDeSolde
+
+champ d'application TestExcédentEtCréances:
+  # Les créances dépassent l'impôt : chacune s'impute dans la limite de
+  # l'impôt dû ; les acomptes versés deviennent un excédent.
+  définition r égal à résultat de RelevéDeSolde avec {
+    -- base_taux_normal: 100 000 €
+    -- base_taux_réduit: 0 €
+    -- impôt_plus_values: 0 €
+    -- impôt_taux_particulier: 0 €
+    -- créances_non_reportables: [5 000 €]
+    -- créances_reportables: [15 000 €; 1 000,50 €]
+    -- créances_restituables: [9 000 €]
+    -- versements_is: 12 000 €
+    -- base_contribution_sociale: 0 €
+    -- crédits_étrangers_contribution_sociale: 0 €
+    -- versements_contribution_sociale: 0 €
+    -- recettes_revenus_locatifs: 40 000 €
+    -- versements_revenus_locatifs: 0 €
+    -- assiette_ces: 0 €
+    -- taux_ces: 0,0
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 0 €
+    -- assiette_ctm: 0 €
+    -- versement_anticipé_ctm: 0 €
+    -- excédent_à_imputer_sur_premier_acompte: 4 000 €
+    -- imputation_sur_échéance_future: 1 000 €
+  }
+  assertion r.i_a05 = 25 000 €
+  assertion r.ii_a06 = 20 000 €
+  assertion r.ii_b22 = 16 001 €
+  assertion r.ii_b23 = 3 999 €
+  assertion r.ii_c25 = 0 €
+  assertion r.case_01 = 0 €
+  assertion r.case_06 = 12 000 €
+  assertion r.iv_a02 = 1 000 €
+  assertion r.case_04 = 1 000 €
+  assertion r.case_05 = 1 000 €
+  assertion r.case_10 = 12 000 €
+  assertion r.case_11 = 0 €
+  assertion r.case_12 = 11 000 €
+  assertion r.case_13 = 4 000 €
+  assertion r.case_14 = 6 000 €
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu RelevéDeSolde
+
+champ d'application TestGrandeEntreprise:
+  # 400 M€ de bénéfice : IS de 100 M€, contribution sociale de 3,3 % de
+  # 99 237 000 €, contribution exceptionnelle de 20,6 % de 100 M€, CTM de 12 %.
+  définition r égal à résultat de RelevéDeSolde avec {
+    -- base_taux_normal: 400 000 000 €
+    -- base_taux_réduit: 0 €
+    -- impôt_plus_values: 0 €
+    -- impôt_taux_particulier: 0 €
+    -- créances_non_reportables: []
+    -- créances_reportables: []
+    -- créances_restituables: []
+    -- versements_is: 98 000 000 €
+    -- base_contribution_sociale: 99 237 000 €
+    -- crédits_étrangers_contribution_sociale: 4 821 €
+    -- versements_contribution_sociale: 3 300 000 €
+    -- recettes_revenus_locatifs: 0 €
+    -- versements_revenus_locatifs: 0 €
+    -- assiette_ces: 100 000 000 €
+    -- taux_ces: 0,206
+    -- crédits_étrangers_ces: 0 €
+    -- versement_anticipé_ces: 20 188 000 €
+    -- assiette_ctm: 10 000 000 €
+    -- versement_anticipé_ctm: 1 176 000 €
+    -- excédent_à_imputer_sur_premier_acompte: 0 €
+    -- imputation_sur_échéance_future: 0 €
+  }
+  assertion r.i_a05 = 100 000 000 €
+  assertion r.case_01 = 2 000 000 €
+  assertion r.iii_a01 = 3 274 821 €
+  assertion r.iii_a03 = 3 270 000 €
+  assertion r.case_08 = 30 000 €
+  assertion r.v_a04 = 20 600 000 €
+  assertion r.case_a0 = 412 000 €
+  assertion r.vi_a04 = 1 200 000 €
+  assertion r.case_a2 = 24 000 €
+  assertion r.case_05 = 2 436 000 €
+  assertion r.case_10 = 30 000 €
+  assertion r.case_11 = 2 406 000 €
+```

@@ -1,0 +1,299 @@
+> Module Avis3514_2015_avis
+
+## Formulaire n° 3514-SD 2015, avis d'acompte : Déclaration d'avis d'acompte de TVA
+
+_Cerfa n° 11744*10, impots.gouv.fr, retrieved 2026-12-12: 3514-sd_741.pdf, pages 1 à 2._
+
+**Avis d'acompte de TVA du régime simplifié, formulaire n° 3514-SD (millésime 2015, le dernier publié).**
+Le champ AvisDAcompte fait les opérations que l'avis imprime, chaque montant
+étant arrondi à l'euro le plus proche :
+
+- dispense de paiement quand la TVA due pour l'exercice précédent, avant
+  déduction de la TVA relative aux immobilisations (ligne 57 de la CA12 /
+  CA12E), est inférieure à 1 000 € ;
+- ligne 03, TVA à payer à la place de l'acompte (ligne 01 − ligne 02),
+  portée à zéro quand le crédit excède l'acompte : le reliquat s'impute sur
+  le prochain acompte ;
+- ligne 07, crédit de TVA dégagé au titre du semestre (ligne 06 − ligne 05) ;
+- ligne 08, remboursement de la TVA sur investissements : le montant « doit
+  être supérieur à 760 euros », et l'acompte à payer est alors égal à zéro ;
+- majoration de 5 % de l'acompte en cas de retard, de défaut de paiement ou
+  de minoration indue (CGI, art. 1731, 1).
+
+Le montant de l'acompte attendu ou modulé (ligne 01) et la demande de
+suspension (ligne 04) sont laissés au déclarant.
+
+```catala-metadata
+déclaration champ d'application AvisDAcompte:
+  # Ligne 57 de la dernière CA12 / CA12E.
+  entrée tva_de_l_exercice_précédent contenu argent
+  # Ligne 01 : acompte attendu ou modulé.
+  entrée acompte_attendu_ou_modulé contenu argent
+  # Ligne 02 : crédit ou excédent de TVA de la précédente CA12 / CA12E à déduire.
+  entrée crédit_à_déduire contenu argent
+  # Lignes 05 et 06 : TVA collectée et TVA déductible du semestre.
+  entrée tva_collectée_du_semestre contenu argent
+  entrée tva_déductible_du_semestre contenu argent
+  # Ligne 08 : remboursement de la TVA sur investissements demandé.
+  entrée remboursement_demandé contenu argent
+  résultat dispense_de_paiement contenu booléen
+  résultat ligne_01 contenu argent
+  résultat ligne_02 contenu argent
+  résultat ligne_03 contenu argent
+  résultat reliquat_de_crédit contenu argent
+  résultat ligne_07 contenu argent
+  résultat ligne_08 contenu argent
+  résultat remboursement_recevable contenu booléen
+
+déclaration champ d'application MajorationDeRetard:
+  entrée acompte contenu argent
+  résultat majoration contenu argent
+```
+
+### Formulaire
+
+Vous n’avez pas d’acompte de TVA à payer pendant l’exercice en cours lorsque le montant de la TVA due pour l’exercice précédent,
+
+avant déduction de la TVA relative aux immobilisations ( ligne 57 de la déclaration CA12 / CA12E ), est inférieur à 1 000 €. Dans ce cas,
+
+renvoyez l’avis complété de la mention « Dispense de paiement ».
+
+CADRE RÉSERVÉ À LA CORRESPONDANCE
+
+PAIEMENT, DATE, SIGNATURE | RÉSERVÉ À L’ADMINISTRATION
+
+Date :
+
+Date : .................................................... | Signature :
+
+Date de réception
+
+Téléphone : ......................................... | N° PEC
+
+Case à cocher
+
+N° d’opération
+
+Paiement par virement bancaire :
+
+Paiement par imputation | * | : | • Si vous payez par chèque : utilisez un chèque barré ;
+
+* | ( joindre l’imprimé n° 3516 disponible sur www.impots.gouv.fr | l’établir impérativement à l’ordre du TRÉSOR PUBLIC.
+
+ou auprès de votre service des impôts ).
+
+N° 3514-SD | EXEMPLAIRE À RENVOYER
+
+Les dispositions des articles 39 et 40 de la loi n° 78-17 du 6 janvier 1978 relative à l’informatique, aux fichiers et aux libertés, modifiée par la loi n° 2004-801 du 6 août 2004,
+
+garantissent les droits des personnes physiques à l’égard des traitements des données à caractère personnel.
+
+DÉCLARATION D’AVIS D’ACOMPTE DE TVA
+
+1 – JE SOUHAITE M’ACQUITTER DU MONTANT DE L’ACOMPTE ATTENDU, LE MODULER OU LE SUSPENDRE ET IMPUTER LE CAS ÉCHÉANT
+
+UN ÉVENTUEL CRÉDIT DE TVA
+
+01 Indiquer le montant de l’acompte attendu ou modulé.........................................................
+
+02 Montant du crédit ou de l’excédent de TVA, figurant sur la précédente déclaration CA12 / CA12E, et à déduire
+
+éventuellement du montant de l’acompte attendu ou modulé .................................................
+
+03 Montant total de la TVA à payer à la place de l’acompte de TVA (ligne 01 – ligne 02) ............................
+
+04 Je demande la suspension de l’acompte restant à courir ..................................................... | ￼ | (case à cocher)
+
+2 – JE SOUHAITE BÉNÉFICIER D’UN REMBOURSEMENT DE CRÉDIT DE TVA SUR INVESTISSEMENTS
+
+05 Montant de la TVA collectée au titre du semestre.............................................................
+
+06 Montant de la TVA déductible au titre du semestre ...........................................................
+
+07 Crédit de TVA dégagé au titre du semestre (ligne 06 – ligne 05) ..............................................
+
+Remboursement de la TVA sur investissements. (indiquez le montant du remboursement qui est sollicité dans
+
+08 les conditions habituelles sur le formulaire n° 3519). Ce montant doit être supérieur à 760 euros.
+
+Mon acompte attendu au titre du semestre est égal à 0 ...................................................
+
+NOTICE
+
+A. J’estime que la taxe qui sera finalement due sur ma prochaine déclaration annuelle de TVA CA12 sera
+
+supérieure d’au moins 10 % à celle qui a servi de base aux acomptes (montant calculé en ligne 57 de ma dernière
+
+déclaration annuelle de régularisation CA12). Je module donc à la hausse le montant de l’acompte attendu que je
+
+porte sur la : ............................................................................................... | ligne 01
+
+B. Je souhaite imputer le crédit de TVA dégagé sur ma précédente déclaration sur le montant de l’acompte attendu :
+
+1. j’indique le montant de l’acompte attendu (ou modulé selon les modalités décrites au point C) sur la : ..... | ligne 01
+
+2. puis j’indique le montant du crédit de TVA disponible sur la : ............................................. | ligne 02
+
+3. enfin, je m’acquitte de la différence entre le montant de l’acompte attendu et le crédit de TVA disponible.
+
+Ce montant est reporté sur la : ........................................................................... | ligne 03
+
+(Si le crédit imputable excède le montant de l’acompte, le montant sera porté à « 0 », j’impute le reliquat sur le
+
+prochain acompte)
+
+C. Je souhaite moduler à la baisse l’acompte attendu car la taxe due à raison des opérations réalisées au cours
+
+de ce semestre, après imputation de la taxe déductible au titre des immobilisations, est inférieure d’au moins
+
+10 % au montant de l’acompte qui m’est réclamé. J’indique le montant de l’acompte modulé sur la : ............ | ligne 01
+
+(Le montant de l’acompte de TVA à payer est reporté sur la ligne 03)
+
+D. Je souhaite suspendre un acompte de TVA :
+
+– compte tenu de l’acompte déjà versé, j’estime que j’ai acquitté la TVA due au titre de l’exercice en cours en
+
+totalité, je souhaite donc suspendre l’acompte restant à courir. J’indique « 0 » sur la : ...................... | ligne 01
+
+(Le montant de l’acompte de TVA à payer est porté à « 0 » sur la ligne 03)
+
+– je me serai acquitté de la totalité de la TVA due au titre de l’exercice en cours après avoir diminué le présent
+
+acompte. J’indique le montant minoré sur la : ............................................................. | ligne 01
+
+Puis je coche la case « demande de suspension de l’acompte restant à courir | » | :........................... | ligne 04
+
+(Le montant de l’acompte de TVA à payer est reporté sur la ligne 03)
+
+E. Je suis en situation créditrice (montant de la TVA déductible sur immobilisations supérieur à la différence entre
+
+la TVA collectée et la TVA déductible sur les achats de biens et services autres qu’immobilisations) :
+
+1. j’indique le montant de la TVA collectée et de la TVA déductible au titre du semestre concerné sur les : .... | lignes 05 et 06
+
+2. j’indique le montant du remboursement de la TVA sur immobilisations demandé sur la : ................... | ligne 08
+
+(En cas de remboursement de TVA sur immobilisations, mon acompte à payer est égal à 0)
+
+```catala
+champ d'application AvisDAcompte:
+  # « Vous n'avez pas d'acompte de TVA à payer pendant l'exercice en cours
+  # lorsque le montant de la TVA due pour l'exercice précédent, avant
+  # déduction de la TVA relative aux immobilisations ( ligne 57 de la
+  # déclaration CA12 / CA12E ), est inférieur à 1 000 €. »
+  définition dispense_de_paiement égal à tva_de_l_exercice_précédent < 1 000 €
+
+  définition ligne_01 égal à
+    si dispense_de_paiement alors 0 € sinon (arrondi de acompte_attendu_ou_modulé)
+  définition ligne_02 égal à (arrondi de crédit_à_déduire)
+
+  # Ligne 08 : « Ce montant doit être supérieur à 760 euros. »
+  définition ligne_08 égal à (arrondi de remboursement_demandé)
+  définition remboursement_recevable égal à ligne_08 > 760 € et ligne_08 <= ligne_07
+
+  # « Montant total de la TVA à payer à la place de l'acompte de TVA (ligne
+  # 01 – ligne 02) » ; « Si le crédit imputable excède le montant de
+  # l'acompte, le montant sera porté à « 0 », j'impute le reliquat sur le
+  # prochain acompte » ; « En cas de remboursement de TVA sur
+  # immobilisations, mon acompte à payer est égal à 0 ».
+  définition ligne_03 égal à
+    si remboursement_recevable alors 0 €
+    sinon (si ligne_01 > ligne_02 alors ligne_01 - ligne_02 sinon 0 €)
+  définition reliquat_de_crédit égal à
+    si ligne_02 > ligne_01 alors ligne_02 - ligne_01 sinon 0 €
+
+  # « Crédit de TVA dégagé au titre du semestre (ligne 06 – ligne 05) »
+  définition ligne_07 égal à
+    si (arrondi de tva_déductible_du_semestre) > (arrondi de tva_collectée_du_semestre)
+    alors (arrondi de tva_déductible_du_semestre) - (arrondi de tva_collectée_du_semestre)
+    sinon 0 €
+
+champ d'application MajorationDeRetard:
+  # « Tout retard, défaut de paiement ou minoration indue entraîne
+  # l'application d'une majoration de 5 % du montant de l'acompte (art.
+  # 1731.1 du CGI). »
+  définition majoration égal à arrondi de (acompte * 5 %)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAcompteEtCrédit:
+  résultat r contenu AvisDAcompte
+
+champ d'application TestAcompteEtCrédit:
+  définition r égal à résultat de AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 54 570 900 €
+    -- acompte_attendu_ou_modulé: 30 013 995 €
+    -- crédit_à_déduire: 13 995,40 €
+    -- tva_collectée_du_semestre: 0 €
+    -- tva_déductible_du_semestre: 0 €
+    -- remboursement_demandé: 0 €
+  }
+  assertion non r.dispense_de_paiement
+  assertion r.ligne_03 = 30 000 000 €
+  assertion r.reliquat_de_crédit = 0 €
+
+#[test]
+déclaration champ d'application TestDispenseEtReliquat:
+  résultat dispensé contenu AvisDAcompte
+  résultat au_seuil contenu AvisDAcompte
+
+champ d'application TestDispenseEtReliquat:
+  définition dispensé égal à résultat de AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 999 €
+    -- acompte_attendu_ou_modulé: 549 €
+    -- crédit_à_déduire: 0 €
+    -- tva_collectée_du_semestre: 0 €
+    -- tva_déductible_du_semestre: 0 €
+    -- remboursement_demandé: 0 €
+  }
+  assertion dispensé.dispense_de_paiement
+  assertion dispensé.ligne_03 = 0 €
+  # 1 000 € : l'acompte est dû ; le crédit de 800 € excède l'acompte de 550 €.
+  définition au_seuil égal à résultat de AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 1 000 €
+    -- acompte_attendu_ou_modulé: 550 €
+    -- crédit_à_déduire: 800 €
+    -- tva_collectée_du_semestre: 0 €
+    -- tva_déductible_du_semestre: 0 €
+    -- remboursement_demandé: 0 €
+  }
+  assertion non au_seuil.dispense_de_paiement
+  assertion au_seuil.ligne_03 = 0 €
+  assertion au_seuil.reliquat_de_crédit = 250 €
+
+#[test]
+déclaration champ d'application TestRemboursementSurInvestissements:
+  résultat r contenu AvisDAcompte
+  résultat trop_peu contenu AvisDAcompte
+  résultat m contenu MajorationDeRetard
+
+champ d'application TestRemboursementSurInvestissements:
+  définition r égal à résultat de AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 20 000 €
+    -- acompte_attendu_ou_modulé: 11 000 €
+    -- crédit_à_déduire: 0 €
+    -- tva_collectée_du_semestre: 9 000 €
+    -- tva_déductible_du_semestre: 10 500 €
+    -- remboursement_demandé: 1 500 €
+  }
+  assertion r.ligne_07 = 1 500 €
+  assertion r.remboursement_recevable
+  assertion r.ligne_03 = 0 €
+  # 760 € exactement : le montant doit être supérieur à 760 €.
+  définition trop_peu égal à résultat de AvisDAcompte avec {
+    -- tva_de_l_exercice_précédent: 20 000 €
+    -- acompte_attendu_ou_modulé: 11 000 €
+    -- crédit_à_déduire: 0 €
+    -- tva_collectée_du_semestre: 9 000 €
+    -- tva_déductible_du_semestre: 9 760 €
+    -- remboursement_demandé: 760 €
+  }
+  assertion non trop_peu.remboursement_recevable
+  assertion trop_peu.ligne_03 = 11 000 €
+  définition m égal à résultat de MajorationDeRetard avec { -- acompte: 11 010 € }
+  assertion m.majoration = 551 €
+```

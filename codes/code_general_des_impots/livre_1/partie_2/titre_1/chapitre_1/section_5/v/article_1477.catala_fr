@@ -1,0 +1,212 @@
+> Module Cgi_1477
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1477
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre premier : Impositions communales ; Chapitre premier : Impôts directs et taxes assimilées ; Section V : Taxe professionnelle ; V : Etablissement de la taxe_
+
+**Dates limites des déclarations de CFE (I et II).** Le champ
+DéclarationsCfe donne, pour une année civile, le jour où la déclaration des
+éléments de la CFE (formulaire 1447-M) doit être déposée cette année-là : le
+deuxième jour ouvré suivant le 1er mai (I). Elle sert à l'imposition de
+l'année suivante, ou régularise une création ou un changement de l'année
+précédente. Il donne aussi le dernier jour pour la déclaration provisoire
+d'une création d'établissement ou d'un changement d'exploitant ou d'activité
+intervenu cette année-là (formulaire 1447-C) : « avant le 1er janvier de
+l'année suivant », soit le 31 décembre (II, a).
+
+La date d'appréciation est un jour de l'année civile du dépôt.
+
+Lectures retenues. Un jour ouvré est un jour du lundi au vendredi qui n'est
+pas un jour férié légal (C. trav. L3133-1, module Travail_l3133_1). La
+rédaction de 2012 ajoute « jusqu'à une date fixée par décret », qui peut
+être antérieure : seule la date « au plus tard » est rendue.
+
+Reste à l'appréciation : savoir si un élément de la base a changé (pas de
+déclaration sinon), la déclaration de l'ancien exploitant (II, b) et le lieu
+de dépôt (IV).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1477_2012_01_01
+  -- Cgi1477_2015_06_20
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application DéclarationsCfe:
+  # Un jour de l'année civile du dépôt.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  résultat année_dépôt contenu entier
+  # I : déclaration annuelle, déposée l'année précédant celle de l'imposition.
+  résultat date_limite_déclaration contenu date
+  # II, a : déclaration provisoire d'une création ou d'un changement de l'année.
+  résultat date_limite_déclaration_provisoire contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-01-01|
+  conséquence égal à Cgi1477_2012_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-06-20|
+  conséquence égal à Cgi1477_2015_06_20
+```
+
+### Version du 2012-01-01 au 2015-06-20 | LEGIARTI000025092016
+
+I. - Les contribuables doivent déclarer les éléments servant à l'établissement
+de la cotisation foncière des entreprises l'année précédant celle de
+l'imposition jusqu'à une date fixée par décret et au plus tard le deuxième
+jour ouvré suivant le 1er mai ou, en cas de création d'établissement ou de
+changement d'exploitant ou d'activité en cours d'année, l'année suivant celle
+de la création ou du changement jusqu'à une date fixée par décret et au plus
+tard le deuxième jour ouvré suivant le 1er mai.
+
+II. - a) En cas de création d'établissement ou de changement d'exploitant ou
+d'activité en cours d'année, une déclaration provisoire doit être fournie
+avant le 1er janvier de l'année suivant celle de la création ou du changement.
+
+b) En cas de changement d'exploitant, l'ancien exploitant est tenu d'en faire
+la déclaration au service des impôts avant le 1er janvier de l'année suivant
+celle du changement lorsque le changement intervient en cours d'année, ou
+avant le 1er janvier de l'année du changement lorsque celui-ci prend effet au
+1er janvier ; lorsque le changement ne porte que sur une partie de
+l'établissement, il est tenu de souscrire dans les mêmes délais une
+déclaration rectificative de ses bases de cotisation foncière des entreprises.
+
+III. - (Abrogé).
+
+IV. - Les contribuables qui n'emploient aucun salarié en France et qui n'y
+disposent d'aucun établissement mais qui y exercent une activité de location
+d'immeubles ou de vente d'immeubles doivent déposer leurs déclarations au lieu
+de situation de l'immeuble dont la valeur locative foncière est la plus élevée
+au 1er janvier de l'année d'imposition.
+
+### Version à compter du 2015-06-20 | LEGIARTI000030752139
+
+I. – Les contribuables doivent déclarer les éléments servant à l'établissement
+de la cotisation foncière des entreprises l'année précédant celle de
+l'imposition au plus tard le deuxième jour ouvré suivant le 1er mai ou, en cas
+de création d'établissement ou de changement d'exploitant ou d'activité en
+cours d'année, l'année suivant celle de la création ou du changement au plus
+tard le deuxième jour ouvré suivant le 1er mai.
+
+II. – a) En cas de création d'établissement ou de changement d'exploitant ou
+d'activité en cours d'année, une déclaration provisoire doit être fournie
+avant le 1er janvier de l'année suivant celle de la création ou du changement.
+
+b) En cas de changement d'exploitant, l'ancien exploitant est tenu d'en faire
+la déclaration au service des impôts avant le 1er janvier de l'année suivant
+celle du changement lorsque le changement intervient en cours d'année, ou
+avant le 1er janvier de l'année du changement lorsque celui-ci prend effet au
+1er janvier ; lorsque le changement ne porte que sur une partie de
+l'établissement, il est tenu de souscrire dans les mêmes délais une
+déclaration rectificative de ses bases de cotisation foncière des entreprises.
+
+III. – (Abrogé).
+
+IV. – Les contribuables qui n'emploient aucun salarié en France et qui n'y
+disposent d'aucun établissement mais qui y exercent une activité de location
+d'immeubles ou de vente d'immeubles doivent déposer leurs déclarations au lieu
+de situation de l'immeuble dont la valeur locative foncière est la plus élevée
+au 1er janvier de l'année d'imposition.
+
+### Règles calculées
+
+```catala
+champ d'application DéclarationsCfe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année_dépôt égal à Date.accès_année de date_appréciation
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # I : « au plus tard le deuxième jour ouvré suivant le 1er mai ».
+  définition date_limite_déclaration sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à
+      Date.depuis_année_mois_jour de année_dépôt, 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+
+  # II, a : « avant le 1er janvier de l'année suivant celle de la création
+  # ou du changement ».
+  définition date_limite_déclaration_provisoire sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année_dépôt, 12, 31
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDates:
+  résultat d2019 contenu DéclarationsCfe
+  résultat d2025 contenu DéclarationsCfe
+  résultat d2026 contenu DéclarationsCfe
+  résultat d2027 contenu DéclarationsCfe
+
+champ d'application TestDates:
+  # 1er mai 2019 un mercredi : jeudi 2, vendredi 3.
+  définition d2019 égal à résultat de DéclarationsCfe avec
+    { -- date_appréciation: |2019-01-01| }
+  assertion d2019.date_limite_déclaration = |2019-05-03|
+  assertion d2019.date_limite_déclaration_provisoire = |2019-12-31|
+  # 1er mai 2025 un jeudi : vendredi 2, lundi 5.
+  définition d2025 égal à résultat de DéclarationsCfe avec
+    { -- date_appréciation: |2025-03-15| }
+  assertion d2025.date_limite_déclaration = |2025-05-05|
+  # 1er mai 2026 un vendredi : lundi 4, mardi 5.
+  définition d2026 égal à résultat de DéclarationsCfe avec
+    { -- date_appréciation: |2026-12-12| }
+  assertion d2026.année_dépôt = 2026
+  assertion d2026.date_limite_déclaration = |2026-05-05|
+  assertion d2026.date_limite_déclaration_provisoire = |2026-12-31|
+  # 1er mai 2027 un samedi : lundi 3, mardi 4.
+  définition d2027 égal à résultat de DéclarationsCfe avec
+    { -- date_appréciation: |2027-01-01| }
+  assertion d2027.date_limite_déclaration = |2027-05-04|
+```

@@ -1,0 +1,313 @@
+> Module Cgi_8
+
+## Code général des impôts, article 8
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Dispositions générales ; I : Personnes imposables_
+
+**Sociétés dont les associés sont personnellement soumis à l'impôt sur le
+revenu.** Le champ ImpositionDesAssociés dit, pour une forme de société, si
+ses associés sont personnellement imposés sur leur part de bénéfices : sociétés
+en nom collectif et commandités des sociétés en commandite simple qui n'ont
+pas opté pour le régime des sociétés de capitaux (premier alinéa), et, sous
+les mêmes conditions, sociétés civiles sans activité commerciale (1°),
+sociétés en participation dont les membres indéfiniment responsables sont
+connus de l'administration (2°), sociétés à responsabilité limitée qui ont
+opté pour le régime des sociétés de personnes (3°) ou dont l'associé unique
+est une personne physique (4°), exploitations agricoles à responsabilité
+limitée (5°), sociétés anonymes, par actions simplifiées et à responsabilité
+limitée qui ont opté selon l'article 239 bis AB (6°), sociétés
+interprofessionnelles de soins ambulatoires (7°). Il dit aussi quand une
+partie seulement des associés est visée (commandités, membres indéfiniment
+responsables).
+
+Restent à l'appréciation, et sont des entrées : l'option pour le régime des
+sociétés de capitaux, la validité de l'option pour le régime des sociétés de
+personnes (articles 239 bis AA et 239 bis AB), l'activité des articles 34 et
+35 d'une société civile et les exceptions de l'article 239 ter. Hors de ce
+champ : l'article 6 et le démembrement des parts (premier alinéa, deuxième et
+troisième phrases).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi8_2012_05_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Forme:
+  -- SociétéEnNomCollectif
+  -- SociétéEnCommanditeSimple
+  -- SociétéCivile
+  -- SociétéEnParticipation
+  -- SociétéÀResponsabilitéLimitée
+  -- ExploitationAgricoleÀResponsabilitéLimitée
+  -- SociétéAnonyme
+  -- SociétéParActionsSimplifiée
+  -- SociétéInterprofessionnelleDeSoinsAmbulatoires
+  -- AutreForme
+
+déclaration champ d'application ImpositionDesAssociés:
+  entrée date_appréciation contenu date
+  entrée forme contenu Forme
+  # La société a opté pour le régime fiscal des sociétés de capitaux (impôt
+  # sur les sociétés).
+  entrée option_sociétés_de_capitaux contenu booléen
+  # Option valide pour le régime des sociétés de personnes (3° et 6°).
+  entrée option_sociétés_de_personnes contenu booléen
+  entrée associé_unique_personne_physique contenu booléen
+  # Société civile qui se livre à une exploitation ou à des opérations des
+  # articles 34 et 35, hors exceptions de l'article 239 ter (1°).
+  entrée activité_des_articles_34_et_35 contenu booléen
+  # Société en participation : membres indéfiniment responsables dont les
+  # noms et adresses ont été indiqués à l'administration (2°).
+  entrée membres_indéfiniment_responsables_connus contenu booléen
+  interne texte contenu Texte
+  interne visée contenu booléen
+  résultat associés_soumis_à_l_impôt_sur_le_revenu contenu booléen
+  # Vrai quand seuls les commandités, ou les seuls membres indéfiniment
+  # responsables et connus, sont visés.
+  résultat une_partie_des_associés_seulement contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-05-07|
+  conséquence égal à Cgi8_2012_05_07
+```
+
+### Version à compter du 2012-05-07 | LEGIARTI000025842591
+
+Sous réserve des dispositions de l'article 6, les associés des sociétés en nom
+collectif et les commandités des sociétés en commandite simple sont, lorsque
+ces sociétés n'ont pas opté pour le régime fiscal des sociétés de capitaux,
+personnellement soumis à l'impôt sur le revenu pour la part de bénéfices
+sociaux correspondant à leurs droits dans la société. En cas de démembrement
+de la propriété de tout ou partie des parts sociales, l'usufruitier est soumis
+à l'impôt sur le revenu pour la quote-part correspondant aux droits dans les
+bénéfices que lui confère sa qualité d'usufruitier. Le nu-propriétaire n'est
+pas soumis à l'impôt sur le revenu à raison du résultat imposé au nom de
+l'usufruitier.
+
+Il en est de même, sous les mêmes conditions :
+
+1° Des membres des sociétés civiles qui ne revêtent pas, en droit ou en fait,
+l'une des formes de sociétés visées au 1 de l'article 206 et qui, sous réserve
+des exceptions prévues à l'article 239 ter, ne se livrent pas à une
+exploitation ou à des opérations visées aux articles 34 et 35 ;
+
+2° Des membres des sociétés en participation-y compris les syndicats
+financiers-qui sont indéfiniment responsables et dont les noms et adresses ont
+été indiqués à l'administration ;
+
+3° Des membres des sociétés à responsabilité limitée qui ont opté pour le
+régime fiscal des sociétés de personnes dans les conditions prévues au IV de
+l'article 3 du décret n° 55-594 du 20 mai 1955 modifié ou dans celles prévues
+par l'article 239 bis AA ;
+
+4° De l'associé unique d'une société à responsabilité limitée lorsque cet
+associé est une personne physique ;
+
+5° De l'associé unique ou des associés d'une exploitation agricole à
+responsabilité limitée ;
+
+6° Des membres des sociétés anonymes, des sociétés par actions simplifiées et
+des sociétés à responsabilité limitée qui ont opté pour le régime fiscal des
+sociétés de personnes dans les conditions prévues par l'article 239 bis AB ;
+
+7° Nonobstant les dispositions du 1°, des membres des sociétés
+interprofessionnelles de soins ambulatoires mentionnées à l'article L. 4041-1
+du code de la santé publique.
+
+```catala
+champ d'application ImpositionDesAssociés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition visée égal à
+    selon forme sous forme
+    # Premier alinéa.
+    -- SociétéEnNomCollectif: vrai
+    -- SociétéEnCommanditeSimple: vrai
+    # 1°.
+    -- SociétéCivile: non activité_des_articles_34_et_35
+    # 2°.
+    -- SociétéEnParticipation: membres_indéfiniment_responsables_connus
+    # 3°, 4° et 6°.
+    -- SociétéÀResponsabilitéLimitée:
+      associé_unique_personne_physique ou option_sociétés_de_personnes
+    # 5°.
+    -- ExploitationAgricoleÀResponsabilitéLimitée: vrai
+    # 6°.
+    -- SociétéAnonyme: option_sociétés_de_personnes
+    -- SociétéParActionsSimplifiée: option_sociétés_de_personnes
+    # 7°.
+    -- SociétéInterprofessionnelleDeSoinsAmbulatoires: vrai
+    -- AutreForme: faux
+
+  # Premier alinéa : « lorsque ces sociétés n'ont pas opté pour le régime
+  # fiscal des sociétés de capitaux » ; « sous les mêmes conditions ».
+  définition associés_soumis_à_l_impôt_sur_le_revenu égal à
+    non (texte sous forme AucunTexte)
+    et visée et non option_sociétés_de_capitaux
+
+  définition une_partie_des_associés_seulement égal à
+    associés_soumis_à_l_impôt_sur_le_revenu
+    et (selon forme sous forme
+        -- SociétéEnCommanditeSimple: vrai
+        -- SociétéEnParticipation: vrai
+        -- n'importe quel: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-05-06| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormes:
+  résultat snc contenu ImpositionDesAssociés
+  résultat snc_option contenu ImpositionDesAssociés
+  résultat scs contenu ImpositionDesAssociés
+  résultat sci contenu ImpositionDesAssociés
+  résultat sci_commerciale contenu ImpositionDesAssociés
+  résultat eurl contenu ImpositionDesAssociés
+  résultat sarl contenu ImpositionDesAssociés
+  résultat sarl_de_famille contenu ImpositionDesAssociés
+  résultat sas contenu ImpositionDesAssociés
+  résultat earl contenu ImpositionDesAssociés
+  résultat participation contenu ImpositionDesAssociés
+
+champ d'application TestFormes:
+  définition snc égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéEnNomCollectif
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion snc.associés_soumis_à_l_impôt_sur_le_revenu
+  assertion non snc.une_partie_des_associés_seulement
+  définition snc_option égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéEnNomCollectif
+    -- option_sociétés_de_capitaux: vrai
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion non snc_option.associés_soumis_à_l_impôt_sur_le_revenu
+  définition scs égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2019-01-01|
+    -- forme: SociétéEnCommanditeSimple
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion scs.associés_soumis_à_l_impôt_sur_le_revenu
+  assertion scs.une_partie_des_associés_seulement
+  définition sci égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéCivile
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion sci.associés_soumis_à_l_impôt_sur_le_revenu
+  définition sci_commerciale égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéCivile
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: vrai
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion non sci_commerciale.associés_soumis_à_l_impôt_sur_le_revenu
+  définition eurl égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéÀResponsabilitéLimitée
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: vrai
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion eurl.associés_soumis_à_l_impôt_sur_le_revenu
+  définition sarl égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéÀResponsabilitéLimitée
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion non sarl.associés_soumis_à_l_impôt_sur_le_revenu
+  définition sarl_de_famille égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéÀResponsabilitéLimitée
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: vrai
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion sarl_de_famille.associés_soumis_à_l_impôt_sur_le_revenu
+  définition sas égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéParActionsSimplifiée
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: vrai
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion non sas.associés_soumis_à_l_impôt_sur_le_revenu
+  définition earl égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: ExploitationAgricoleÀResponsabilitéLimitée
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion earl.associés_soumis_à_l_impôt_sur_le_revenu
+  définition participation égal à résultat de ImpositionDesAssociés avec {
+    -- date_appréciation: |2026-12-31|
+    -- forme: SociétéEnParticipation
+    -- option_sociétés_de_capitaux: faux
+    -- option_sociétés_de_personnes: faux
+    -- associé_unique_personne_physique: faux
+    -- activité_des_articles_34_et_35: faux
+    -- membres_indéfiniment_responsables_connus: faux
+  }
+  assertion non participation.associés_soumis_à_l_impôt_sur_le_revenu
+```

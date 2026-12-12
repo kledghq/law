@@ -1,0 +1,432 @@
+> Module F2050_2026_2058_c
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2058-C-SD : Tableau d'affectation du résultat et renseignements divers
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 12; 2032-not-sd_5323.pdf, pages 15 à 16._
+
+**Tableau d'affectation du résultat et renseignements divers, tableau n°
+2058-C-SD (millésime 2026).**
+
+- Champ AffectationDuRésultat : « Total I » (ØF, origines : ØC, ØD, ØE),
+  « Total II » (ZH, affectations : ZB, ZD, ZE, ZF, ZG) et `totaux_égaux`
+  (« le total I doit être égal au total II »).
+- Champ DétailDesPostes : le « total du poste correspondant à la ligne FW du
+  tableau n° 2052-SD » (ZJ : YT, XQ, YU, SS, YV, ST) et le « total du poste
+  correspondant à la ligne FX du tableau n° 2052-SD » (YX : YW, 9Z).
+
+Les cases Ø du tableau sont des zéros barrés (ØC se lit 0C). Chaque montant
+est arrondi à l'euro le plus proche avant les totaux. Les cases « dont » (J7,
+J8, ES, ZS) ne s'ajoutent à rien. Le rattachement d'une écriture à une
+origine ou à une affectation, les engagements, la TVA et le régime de groupe
+sont laissés au déclarant.
+
+```catala-metadata
+déclaration champ d'application AffectationDuRésultat:
+  # Origines : cases ØC, ØD et ØE.
+  entrée origines contenu liste de argent
+  # Affectations : cases ZB, ZD, ZE, ZF et ZG.
+  entrée affectations contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_0f contenu argent
+  résultat ligne_zh contenu argent
+  résultat totaux_égaux contenu booléen
+
+déclaration champ d'application DétailDesPostes:
+  # Autres achats et charges externes : cases YT, XQ, YU, SS, YV et ST.
+  entrée autres_achats_et_charges_externes contenu liste de argent
+  # Impôts et taxes : cases YW et 9Z.
+  entrée impôts_et_taxes contenu liste de argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_zj contenu argent
+  résultat ligne_yx contenu argent
+```
+
+```catala
+champ d'application AffectationDuRésultat:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « TOTAL I | ØF | (N.B : le total I doit être égal au total II) TOTAL II | ZH »
+  définition ligne_0f égal à
+    combine tout x parmi origines dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_zh égal à
+    combine tout x parmi affectations dans total initialement 0 € avec total + arrondi_de de x
+  définition totaux_égaux égal à ligne_0f = ligne_zh
+
+champ d'application DétailDesPostes:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Total du poste correspondant à la ligne FW du tableau n° 2052-SD | ZJ »
+  définition ligne_zj égal à
+    combine tout x parmi autres_achats_et_charges_externes dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Total du poste correspondant à la ligne FX du tableau n° 2052-SD | YX »
+  définition ligne_yx égal à
+    combine tout x parmi impôts_et_taxes dans total initialement 0 € avec total + arrondi_de de x
+```
+
+### Formulaire
+
+TABLEAU D'AFFECTATION DU RÉSULTAT ET
+
+RENSEIGNEMENTS DIVERS | DGFiP N° 2058-C-SD 2026
+
+Formulaire obligatoire (article 53 A | du
+
+Code général des impôts)
+
+Désignation de l'entreprise | Néant *
+
+Affectations | - Réserves légales | ZB
+
+Report à nouveau figurant au bilan de l'exercice antérieur à
+
+ØC | aux
+
+celui pour lequel la déclaration est établie
+
+réserves | - Autres réserves | ZD
+
+AFFECTATIONS
+
+ORIGINES | Résultat de l'exercice précédant celui pour lequel la
+
+ØD | Dividendes | ZE
+
+déclaration est établie
+
+Autres répartitions | ZF
+
+Prélèvements sur les réserves | ØE
+
+Report à nouveau | ZG
+
+TOTAL I | ØF | (N.B : le total I doit être égal au total II) TOTAL II | ZH
+
+RENSEIGNEMENTS DIVERS | Exercice N :
+
+ENGAGEMENTS | - Engagements de crédit-bail mobilier | ( | Précisez le prix de revient | J7 des biens pris en crédit-bail | ) YQ
+
+- Engagements de crédit-bail immobilier | YR
+
+- Effets portés à l 'escompte et non échus | YS
+
+EXTERNES | - Sous-traitance | YT
+
+dont montant des loyers des
+
+- Locations, charges locatives et de copropriété | ( | biens pris en location pour | J8 | ) XQ
+
+une durée > 6 mois
+
+CHARGES
+
+- Personnel extérieur à l'entreprise | YU
+
+- Rémunérations d'intermédiaires et honoraires (hors rétrocessions) | SS
+
+POSTES | ET
+
+ACHATS | - Rétrocessions d'honoraires, commissions et courtage | YV
+
+dont cotisations versées aux
+
+DES - Autres comptes | ( | organisations syndicales et | ES | ) ST
+
+AUTRES | professionnelles
+
+DÉTAIL
+
+Total du poste correspondant à la ligne FW du tableau n° 2052-SD | ZJ
+
+- CFE et CVAE | YW
+
+TAXES
+
+dont | taxe | intérieure | de
+
+ET - Autres impôts, taxes et versements assimilés | ( | consommation | sur | les | ZS | ) 9Z
+
+produits énergétiques
+
+IMPÔTS
+
+Total du poste correspondant à la ligne FX du tableau n° 2052-SD | YX
+
+- Montant de la TVA collectée | YY
+
+TVA
+
+- Montant de la TVA déductible comptabilisée au cours de l'exercice au titre des biens et services ne constituant pas des
+
+YZ
+
+immobilisations
+
+- Montant brut des salaires (cf. la dernière déclaration sociale nominative DSN au titre 2025)* | ØB
+
+- Montant de la plus-value constatée en franchise d'impôt lors de la première option pour le régime simplifié d'imposition * | ØS
+
+- Taux d'intérêt le plus élevé servi aux associés à raison des sommes mises à la disposition de la société * | ZK | %
+
+DIVERS
+
+- Filiale et participations (Liste au tableau 2059-G-SD prévue à l'art. 38 II de l'annexe III au CGI) - Si oui, indiquer 1, sinon 0 | ZR
+
+- Aides perçues ayant donné droit à la réduction d'impôt prévue au 4 de l'article 238 bis du CGI pour l'entreprise donatrice | RG
+
+- Montant de l'investissement reçu qui a donné lieu à amortissement exceptionnel chez l'entreprise investisseur dans le cadre de
+
+RH
+
+l'article 217 octies du CGI
+
+Société : résultat comme si elle
+
+GROUPE* | n'avait jamais été membre du groupe JA | Plus-values à 15 % | JK | Plus-values à 0 % | JL
+
+Plus-values à 19 % | JM | Imputations | JC
+
+DE Groupe : résultat d'ensemble | JD | Plus-values à 15 % | JN | Plus-values à 0 % | JO
+
+RÉGIME
+
+Plus-values à 19 % | JP | Imputations | JF
+
+Si vous relevez du régime de groupe : indiquer 1 si
+
+JH n° SIRET de la société mère du groupe | JJ
+
+société mère ou 2 si société filiale
+
+Sommes à réintégrer pour la détermination du revenu brut social | JQ
+
+TRAVAILLEURS | INDÉPENDANTS
+
+Sommes à déduire pour la détermination du revenu brut social | JR
+
+Revenu brut social (si le montant est négatif) | JS
+
+Revenu brut social (si le montant est positif) | JT
+
+### Notice
+
+**N° 2058-C**
+
+**J7**
+
+**J8**
+
+**YW**
+
+**0B**
+
+Il s'agit d'indiquer dans cette case le prix de revient d'origine des biens
+mentionnés dans le contrat de crédit-bail.
+
+Préciser dans cette case le montant des loyers pris en location pour une durée
+supérieure à six mois.
+
+Indiquer le montant de la contribution économique territoriale acquittée par
+l'entreprise.
+
+Il s'agit de la cotisation d'impôt mise en recouvrement au titre de l'année
+civile précédant celle du dépôt de la déclaration de résultats; les
+dégrèvements sollicités ou obtenus ne sont pas à déduire.
+
+Montant brut des salaires abstraction faite des sommes comprises dans les DSN
+de 2026 et versées aux apprentis sous contrat et aux handicapés.
+
+**0S**
+
+**JA à JF**
+
+**JH et JJ**
+
+**ZK**
+
+**JQ**
+
+Cette rubrique ne concerne que les entreprises qui ont opté pour le régime
+simplifié d'imposition à compter du 1er janvier 1984 et qui se sont placés
+sous le régime d'exonération des plus-values.
+
+Pour le régime de groupe, se reporter à la notice n° 2058-NOT-SD.
+
+Si vous relevez du régime de groupe,en case JH, indiquer 1 pour société mère,
+2 pour société filiale. En ligne JJ, mentionner le numéro SIRET de la société
+mère du groupe.
+
+**Taux d'intérêt le plus élevé servi aux associés à raison des sommes mises à la disposition de la société**
+
+Cette ligne doit être servie que la société soit soumise à l'impôt sur le
+revenu ou à l'impôt sur les sociétés. Les sommes mises à disposition de la
+société s'entendent non seulement des comptes courants mais encore des prêts,
+avances, créances non réclamées, etc...
+
+Le taux d'intérêt comprend, le cas échéant, le taux d'indexation et le taux de
+rémunération proprement dit.
+
+Cette rubrique est spécifique à la détermination du revenu brut social (cf. §
+nouveauté).
+
+Il convient de reporter dans cette rubrique la somme des éléments suivants :
+
+**Montants exonérés au titre de dispositifs d’incitation fiscale, non déductibles pour la détermination du revenu brut social (décret 2025-708 du 25**
+
+juillet 025) :
+
+- les amortissements exceptionnels relevant des articles 39 AB, 39 quinquies
+C, 39 quinquies E, 39 quinquies F, 39 quinquies FB et 39 quinquies FC du code
+général des impôts (CGI), indiqués dans les rubriques « Dotations aux
+amortissements » et/ou « Dotations aux amortissements exceptionnels » dans le
+comptes de résultat ;
+
+- les provisions relevant des articles 39 bis A, 39 bis B, 39 quinquies G, 39
+quinquies GA, 39 quinquies GB, 39 quinquies GC, 39 quinquies GF, 39 quinquies
+I, 39 octies A, 39 octies C, et 39 octies D du CGI, renseignées dans la
+rubrique DK « Provisions règlementées » dans le bilan actif-passif avant
+répartition ;
+
+- les déductions exceptionnelles opérées en application de l'article 39 decies
+C bis du CGI ;
+
+- les amortissements donnant droit à réduction d’impôt en application de
+l'article 39 G du CGI ;
+
+- l’exonération du résultat de la dotation sur réserve : en application de
+l'article 39 quinquies GE du CGI ;
+
+- la franchise d’impôt d’une plus-value à court terme : en application de
+l'article 39 octodecies du CGI.
+
+**Des revenus extournés dans la liasse professionnelle à réintégrer pour la détermination du revenu brut social :**
+
+- les plus-values à court terme exonérées (article 151 septies et 238
+quindecies du CGI), déduites fiscalement dans la rubrique XG « déductions
+diverses ».
+
+Si vous relevez de la MSA, vous n'avez pas à réintégrer ces plus-values à
+court terme exonérées.
+
+- les revenus nets de cession, concession et sous concession de brevets
+taxables à 10%, déduits fiscalement dans la rubrique XG « déductions diverses
+» ;
+
+- la participation et l'intéressement de l’entrepreneur individuel dès lors
+que ces montants ont été déduits en tant que charges au sein du compte de
+résultat.
+
+Pour les gérants de société et leurs associés travailleurs indépendants, la
+participation et l’intéressement sont à déclarer personnellement dans le volet
+social de la déclaration fiscale personnelle n°2042.
+
+- le bénéfice, y compris les plus-values à court terme, lié à une activité
+"non professionnelle" fiscalement, qui a été déduit dans la rubrique XG
+"déductions diverses", lorsque l'activité ayant généré ce bénéfice et / ou ces
+plus-values relève du régime des indépendants ou des PAM-C.
+
+**Le total de ces montants déclaré en JQ doit être réintégré pour déterminer le revenu brut social de la rubrique JS ou JT.**
+
+**JR**
+
+Cette rubrique est spécifique à la détermination du revenu brut social (cf. §
+nouveauté).
+
+Il convient de reporter dans cette rubrique la somme des éléments suivants :
+
+**JS et JT**
+
+- les indemnités journalières versées par les organismes de sécurité sociale
+(maladie, maternité, paternité et accueil de l'enfant et l’allocation
+journalière proche aidant) ainsi que celles versées dans le cadre d'un contrat
+« Madelin » du chef d’entreprise et de ses associés lorsqu’elles ont été
+inclues dans les produits du résultat comptable de la liasse. Ces éléments
+seront à déclarer individuellement par le chef d’entreprise et ses associés
+travailleurs indépendants pour les soumettre à cotisations sociales dans le
+volet social de la déclaration fiscale personnelle n°2042.
+
+- le déficit et le cas échéant les charges, liés à une activité "non
+professionnelle" fiscalement, qui ont été réintégrés dans la rubrique WQ
+"réintégrations diverses", lorsque l'activité ayant généré ce déficit ou ces
+charges relève du régime des indépendants ou des PAM-C).
+
+**Le total de ces montants déclaré en JR doit être déduit pour déterminer le revenu brut social de la rubrique JS ou JT.**
+
+Pour déterminer le revenu brut social au niveau de l’entreprise, il convient
+d'effectuer le cumul des montants des rubriques suivantes, selon la formule
+indiquée : + WR (bénéfice comptable et réintégrations « Total I » ) ou - XH
+(Perte comptable et déductions « Total II » ) + RD (amortissement exceptionnel
+de l'article 39 quinquies D du CGI) + A2 ("cotisations personnelles de
+l'exploitant")
+
+- SW (exonération liée à un régime zoné à ne pas réintégrer) + ZY (exonération
+relatives aux investissements Outre mer) + XD (majoration d'amortissement de
+l'article 39 quinquies FA du CGI) + XF (total des mesures d’incitations
+fiscales) + X9 + YH + YA + YB + YC + YD + YI + YL (déductions exceptionnelles)
++ JQ ("sommes à réintégrer pour déterminer le revenu brut social)
+
+- JR ("sommes à déduire pour la détermination du revenu brut social")
+
+**Pour les gérants de société et leurs associés (HORS ENTREPRISES INDIVIDUELLES ET EURL), il est nécessaire également de déduire les montants**
+
+suivants, afférents à l'ensemble des associés, pour la détermination du revenu
+brut social :
+
+- Rémunération du travail de l'exploitant ou des associés déclarée dans la
+rubrique WB
+
+- Avantages personnels non déductibles déclarés dans la rubrique WD
+
+- Intérêts excédentaires des comptes courants d'associés (art.39-1-3ème et 212
+du CGI) déclarés dans la rubrique SU
+
+**Si le montant total est positif, veuillez le reporter dans la rubrique JT. Si le montant total est négatif, veuillez le reporter dans la rubrique JS.**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAffectation:
+  résultat r contenu AffectationDuRésultat
+
+champ d'application TestAffectation:
+  # 2 000 € de report à nouveau, 30 000 000 € de résultat (au-delà de
+  # 21 474 836,47 €) : 1 500 000 € en réserve légale, 20 000 000 € de
+  # dividendes, le reste en report à nouveau.
+  définition r égal à résultat de AffectationDuRésultat avec {
+    -- origines: [2 000 €; 30 000 000 €; 0 €]
+    -- affectations: [1 500 000 €; 0 €; 20 000 000 €; 0 €; 8 502 000 €]
+  }
+  assertion r.ligne_0f = 30 002 000 €
+  assertion r.ligne_zh = 30 002 000 €
+  assertion r.totaux_égaux
+
+#[test]
+déclaration champ d'application TestAffectationIncomplète:
+  résultat r contenu AffectationDuRésultat
+
+champ d'application TestAffectationIncomplète:
+  # Une perte de 5 000 € laissée sans affectation.
+  définition r égal à résultat de AffectationDuRésultat avec {
+    -- origines: [0 €; -5 000 €; 0 €]
+    -- affectations: [0 €; 0 €; 0 €; 0 €; 0 €]
+  }
+  assertion r.ligne_0f = -5 000 €
+  assertion non r.totaux_égaux
+
+#[test]
+déclaration champ d'application TestDétail:
+  résultat r contenu DétailDesPostes
+
+champ d'application TestDétail:
+  définition r égal à résultat de DétailDesPostes avec {
+    -- autres_achats_et_charges_externes: [1 000 €; 12 000,50 €; 0 €; 3 000 €; 0 €; 8 000,49 €]
+    -- impôts_et_taxes: [700 €; 1 300 €]
+  }
+  assertion r.ligne_zj = 24 001 €
+  assertion r.ligne_yx = 2 000 €
+```

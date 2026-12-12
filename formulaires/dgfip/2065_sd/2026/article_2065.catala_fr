@@ -1,0 +1,772 @@
+> Module F2065_2026_2065
+
+## Formulaire n° 2065-SD 2026, formulaire n° 2065-SD : Impôt sur les sociétés
+
+_Cerfa n° 11084*28, notice n° 2065-SD, pages 3 à 5 du formulaire, impots.gouv.fr, retrieved 2026-12-12: 2065-sd_5381.pdf, page 1; 2065-sd_5381.pdf, pages 3 à 5._
+
+**Impôt sur les sociétés, formulaire n° 2065-SD (millésime 2026).** Le
+formulaire lui-même ne fait aucun total ; sa notice donne deux calculs :
+
+- Champ ContributionExceptionnelleGrandesEntreprises (cadre F) : le taux de
+  la contribution exceptionnelle sur les bénéfices des grandes entreprises
+  selon le chiffre d'affaires (le plus élevé de ceux de l'exercice et de
+  l'exercice précédent) : 20,6 % multiplié par (CA − 1 Md€) / 100 M€ entre 1
+  et 1,1 Md€ ; 20,6 % de 1,1 Md€ à moins de 3 Mds€ ; 20,6 % + 20,6 % × (CA −
+  3 Mds€) / 100 M€ de 3 à moins de 3,1 Mds€ ; 41,2 % au-delà ; sa base, « la
+  moyenne de l'impôt sur les sociétés dû au titre de l'exercice d'imposition
+  et de l'exercice précédent » ; et son montant, arrondi à l'euro le plus
+  proche. La notice dit « supérieur à 3,1 Mds€ » pour le taux de 41,2 % et
+  laisse 3,1 Mds€ exactement sans taux : ce champ y applique 41,2 %, limite
+  de la formule de la tranche précédente.
+- Champ ContributionTransportMaritime (cadre I) : 12 % de la moyenne des
+  résultats d'exploitation de l'exercice et de l'exercice précédent, pour un
+  chiffre d'affaires « égal ou supérieur à 1 milliards d'euros ».
+
+L'impôt sur les sociétés des deux exercices, le chiffre d'affaires (ramené à
+douze mois, pour un groupe la somme de ceux des membres) et l'exercice
+concerné (« premier exercice clos à compter du 31 décembre 2025 ») sont
+laissés au déclarant, comme la ventilation du résultat du cadre C entre les
+taux.
+
+```catala-metadata
+déclaration champ d'application ContributionExceptionnelleGrandesEntreprises:
+  entrée chiffre_d_affaires_exercice contenu argent
+  entrée chiffre_d_affaires_exercice_précédent contenu argent
+  # Impôt sur les sociétés dû, avant réductions et crédits d'impôt.
+  entrée impôt_exercice contenu argent
+  entrée impôt_exercice_précédent contenu argent
+  interne chiffre_d_affaires contenu argent
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat base contenu argent
+  résultat contribution contenu argent
+
+déclaration champ d'application ContributionTransportMaritime:
+  entrée chiffre_d_affaires contenu argent
+  # Résultats d'exploitation des opérations sous taxation au tonnage.
+  entrée résultat_exploitation_exercice contenu argent
+  entrée résultat_exploitation_exercice_précédent contenu argent
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat base contenu argent
+  résultat contribution contenu argent
+```
+
+```catala
+champ d'application ContributionExceptionnelleGrandesEntreprises:
+  # « le plus élevé des chiffres d'affaires réalisés entre l'exercice
+  # d'imposition et l'exercice précèdent »
+  définition chiffre_d_affaires égal à
+    si chiffre_d_affaires_exercice >= chiffre_d_affaires_exercice_précédent
+    alors chiffre_d_affaires_exercice sinon chiffre_d_affaires_exercice_précédent
+
+  # « Elle concerne les entreprises qui réalisent un chiffre d'affaires
+  # supérieur à 1 Md€ »
+  définition redevable égal à chiffre_d_affaires > 1 000 000 000 €
+
+  définition taux égal à
+    si chiffre_d_affaires <= 1 000 000 000 € alors 0 %
+    sinon (si chiffre_d_affaires < 1 100 000 000 €
+      # « le taux de 20,6 % est multiplié par le rapport entre [...] la
+      # diffèrence entre le plus élevé des chiffres d'affaires [...] et 1 Md€
+      # [et] 100 M€ »
+      alors 20,6 % * ((chiffre_d_affaires - 1 000 000 000 €) / 100 000 000 €)
+      sinon (si chiffre_d_affaires < 3 000 000 000 € alors 20,6 %
+        sinon (si chiffre_d_affaires < 3 100 000 000 €
+          # « T = T1 + (T2-T1) x (CA-3 Mds€)/100 M€ »
+          alors 20,6 % + (41,2 % - 20,6 %)
+                * ((chiffre_d_affaires - 3 000 000 000 €) / 100 000 000 €)
+          sinon 41,2 %)))
+
+  # « égale à la moyenne de l'impôt sur les sociétés dû au titre de
+  # l'exercice d'imposition et de l'exercice précédent »
+  définition base égal à
+    arrondi de ((impôt_exercice + impôt_exercice_précédent) * 50 %)
+  définition contribution égal à
+    si redevable alors arrondi de (base * taux) sinon 0 €
+
+champ d'application ContributionTransportMaritime:
+  # « qui réalisent un chiffre d'affaires égal ou supérieur à 1 milliards
+  # d'euros »
+  définition redevable égal à chiffre_d_affaires >= 1 000 000 000 €
+  # « Le taux de la contribution est de 12 %. »
+  définition taux égal à 12 %
+  # « égale à la moyenne des résultats d'exploitation réalisés au titre de
+  # l'exercice d'imposition et de l'exercice précédent »
+  définition base égal à
+    arrondi de ((résultat_exploitation_exercice
+                 + résultat_exploitation_exercice_précédent) * 50 %)
+  définition contribution égal à
+    si redevable et base > 0 € alors arrondi de (base * taux) sinon 0 €
+```
+
+### Formulaire
+
+N° 2065-SD
+
+2026
+
+cerfa
+
+Formulaire à déposer | N° 11084*28
+
+en double exemplaire | Formulaire obligatoire
+
+(art 223 du Code général des impôts)
+
+IMPOT SUR LES SOCIETES
+
+Timbre à date du service
+
+Exercice ouvert le | et clos le | Régime simplifié d'imposition
+
+Déclaration souscrite pour le résultat d'ensemble du groupe | Régime réel normal
+
+Si PME innovantes, cocher la case ci-contre
+
+Si option pour le régime optionnel de taxation au tonnage, art. 209-0 B (entreprises de transport maritime), cocher la case
+
+A IDENTIFICATION DE L'ENTREPRISE
+
+Désignation de la société : | Adresse du siège social :
+
+SIRET | Mél :
+
+Adresse du principal établissement : | Ancienne adresse en cas de changement :
+
+RÉGIME FISCAL DES GROUPES
+
+Les entreprises placées sous le régime des groupes de sociétés doivent déposer cette déclaration en deux exemplaires (art 223 A à U du CGI)
+
+Date d'entrée dans le groupe de la société déclarante
+
+Pour les sociétés filiales, désignation, adresse du lieu d'imposition et n° d'identification de la société mère:
+
+SIRET
+
+B ACTIVITÉ
+
+Activités exercées | Si vous avez changé d'activité, cochez la case
+
+C RÉCAPITULATION DES ÉLÉMENTS D'IMPOSITION (cf. notice de la déclaration n°2065-SD)
+
+1. Résultat fiscal | Bénéfice imposable au taux normal | Déficit
+
+Bénéfice imposable à 15 % | Résultat net de cession, de concession ou de sous-concession des brevets et droits de
+
+propriété industrielle assimilés imposable au taux de 10 %
+
+2. Plus-values
+
+PV à long terme imposables à 15 % | PV à long terme imposables à 19 % | PV exonérées (art. 238
+
+quindecies)
+
+Autres PV imposables à 19 % | PV à long terme imposables à 0 %
+
+3. Abattements sur le bénéfice et exonérations
+
+Entreprise nouvelle, art. 44 sexies | Jeunes entreprises innovantes, art. 44 sexies-0 A
+
+Autres dispositifs
+
+Zone de restructuration de la
+
+France ruralités revitalisation FRR, 44
+
+quindecies A | Zone franche d'activité nouvelle génération, art. 44 quaterdecies | défense,
+
+Art. 44 terdecies
+
+Bassins urbains à dynamiser (BUD), art. 44 | Zone de revitalisation rurale art.
+
+Zone franche urbaine – Territoire entrepreneur, art. 44 octies A
+
+sexdecies | 44 quindecies
+
+Bassins d’emploi à redynamiser | Zone de développement prioritaire,
+
+(art.44 duodecies) | Art. 44 septdecies
+
+Société d'investissement immobilier | Bénéfice ou déficit exonéré (indiquer | Plus-values exonérées relevant du
+
+cotée | + ou - selon le cas) | taux de 15 %
+
+4. Option pour le crédit d'impôt outre-mer : | dans le secteur productif, art. 244 quater W du CGI (cocher la case)
+
+F CONTRIBUTION EXCEPTIONNELLE SUR LES BENEFICES DES GRANDES ENTREPRISES (CES) (cf. notice de la déclaration n° 2065)
+
+Base d’imposition : | Chiffre d’affaires : | Taux d’imposition :
+
+I CONTRIBUTION EXCEPTIONNELLE SUR LES GRANDES ENTREPRISES DE TRANSPORT MARTIME (CTM) (cf. notice de la déclaration n° 2065)
+
+Base d’imposition : | Taux d’imposition :
+
+D IMPUTATIONS (cf. notice de la déclaration n° 2065-SD)
+
+1. Au titre des revenus mobiliers de source française ou étrangère, ayant donné lieu à la délivrance d'un certificat de crédits d'impôts
+
+2. Au titre des revenus auxquels est attaché, en vertu d'une convention fiscale conclue avec un État étranger, un territoire ou une collectivité territoriale d'Outre-mer,
+
+un crédit d'impôt représentatif de l'impôt de cet état, territoire ou collectivité.
+
+E CONTRIBUTION ANNUELLE SUR LES REVENUS LOCATIFS (cf. notice de la déclaration n° 2065-SD)
+
+Recettes nettes soumises à la contribution de 2,5 %
+
+F COMPTABILITÉ INFORMATISÉE
+
+L'entreprise dispose-t-elle d'une comptabilité informatisée ? | OUI NON | Si oui, indication du logiciel utilisé
+
+Vous devez obligatoirement souscrire le formulaire n° 2065-SD par voie dématérialisée. Le non respect de cette obligation est sanctionné par l'application de la majoration de
+
+0,2 % prévue par l'article 1738 du CGI. Vous trouverez toutes les informations utiles pour télédéclarer sur le site www.impots.gouv.fr
+
+S'agissant des notices des liasses fiscales, elles sont accessibles uniquement sur le site www.impots.gouv.fr.
+
+Nom et adresse du professionnel de l'expertise comptable: | Nom et adresse du conseil:
+
+Tél: | Tél:
+
+Identité du déclarant:
+
+Examen de conformité fiscale | Date : | Lieu :
+
+(ECF) | Prestataire :
+
+Qualité et nom du signataire:
+
+Signature :
+
+### Notice
+
+**IMPOT SUR LES SOCIETES**
+
+**NOTICE DU FORMULAIRE N° 2065-SD**
+
+**2026**
+
+**NOUVEAUTÉS**
+
+** Contribution exceptionnelle sur les bénéfices des grandes entreprises (CES)**
+
+L’article 48 de la loi de finances pour 2025 instaure une contribution
+exceptionnelle temporaire sur les bénéfices des grandes sociétés pour les
+entreprises qui réalisent un chiffre d’affaires supérieur à 1 Md€. Elle
+s’applique au titre du premier exercice clos à compter du 31 décembre 2025.
+
+** Contribution exceptionnelle pour les grandes entreprises de transport maritime (CTM)**
+
+L’article 50 de la loi de finances instaure une contribution exceptionnelle
+temporaire sur le résultat d’exploitation des grandes entreprises de transport
+maritime qui ont opté pour le dispositif de la taxation au tonnage (article
+209-0 B du CGI) et qui réalisent un chiffre d’affaires égal ou supérieur à 1
+Md€. Elle s’applique au titre du premier exercice clos à compter du 31
+décembre 2025.
+
+** Renforcement des obligations déclaratives pour les opérations de réévaluation**
+
+L’ article 15 de la loi de finances pour 2025 complète l’obligation
+déclarative, pour les entreprises qui ont opté pour le dispositif prévu à
+l’article 238 bis JB du CGI, de neutralisation des conséquences fiscales de la
+première opération de réévaluation (au titre d’un exercice clos entre le 31
+décembre 2020 et le 31 décembre 2022). Les nouvelles dispositions s’appliquent
+aux exercices clos à compter du 31 décembre 2025.
+
+L’article 15 étend l’obligation déclarative à l’écart de réévaluation non
+encore réintégré au bénéfice de la clôture de l’exercice. Le non-respect de
+cette obligation déclarative est passible d’une amende égale à 5% du montant
+de l’écart de réévaluation non encore réintégré et non déclaré sur l’état de
+suivi (art. 1763, I-j du CGI).
+
+Les entreprises doivent joindre, à leur déclaration de résultat, un état
+comportant les renseignements nécessaires au calcul des amortissements,
+provisions et plus-values/moins-values relatives aux immobilisations
+réévaluées. L’état est fourni sur papier libre, conformément au modèle de
+l’administration (BOI-FORM-000090).
+
+**L’article 15 étend l’obligation déclarative à l’écart de réévaluation non encore réintégré au bénéfice de la clôture de l’exercice.**
+
+ Limitation du report en avant des déficits
+
+Pour rappel, le déficit des sociétés soumises à l’IS est déductible du
+résultat de l’exercice suivant dans la limite d’un montant de 1 M€, majoré de
+50 % de la fraction du bénéfice excédant ce seuil. Les déficits non imputés
+sont reportables sans limitation de durée et dans les mêmes conditions sur les
+exercices suivants ( al 3 du I de l’article 209 du CGI).
+
+L’ article 97 de la loi de finances pour 2025 limite temporairement le report
+en avant des déficits pour les entreprises dont le déficit constaté au titre
+de trois exercices consécutifs clos en 2023, 2024 et 2025 excède 2,5 Mds€.
+Dans cette situation, la part excédant les 2,5 Mds€ du déficit constaté au
+titre du premier exercice clos à compter du 31 décembre 2025 n’est pas
+considéré comme une charge déductible des exercices suivants. Dans le cadre
+d’une intégration fiscale, ce seuil s’apprécie au niveau de chaque société
+membre du groupe.  Suramortissement applicables aux poids lourds et véhicules
+utilitaires légers peu polluants
+
+Les entreprises qui peuvent bénéficier de ce dispositif pourront déduire de
+leur résultat imposable les coûts supplémentaires, hors frais financiers, liés
+à l’acquisition d’un véhicule neuf, affecte à leur activité et utilisant de
+l’électricité ou de l’hydrogène. Cette déduction s’applique aux véhicules
+acquis à compter du 1er janvier 2025 au 31 décembre 2030 (article 77 de la loi
+de finances pour 2025).
+
+L’article 77 de la loi de finances pour 2025 prévoit que les entreprises
+soumises à l’impôt sur les sociétés peuvent pratiquer une déduction de leur
+résultat imposable désormais assise sur les coûts supplémentaires, hors frais
+financiers, liés à l’acquisition des véhicules neufs, affectés à leur activité
+et utilisant exclusivement l’énergie électrique et l’hydrogène (cf
+BOI-BIC-BASE-100-20). Les coûts supplémentaires sont déterminés par différence
+entre la valeur d’origine de ces véhicules et la valeur d’origine des
+véhicules de la même catégorie qui utilisent une énergie autre que
+l’électricité et l’hydrogène. Cette déduction exceptionnelle s’applique aux
+véhicules acquis, pris ou crédit-bail ou en location avec option d’achat du
+1er janvier 2025 au 31 décembre 2030.  Suramortissement en faveur du
+verdissement des équipements des navires
+
+L’article 51 de la loi de finances pour 2025proroge de trois ans, à compter du
+1er janvier 2025, la déduction exceptionnelle prévue à l’article 39 decies C
+du CGI relative aux investissements réalisés par les entreprises qui
+acquièrent des équipements permettant aux navires et bateaux de transport de
+marchandises ou de passagers d’utiliser des énergies propres (cf
+BOI-BIC-BASE-100-40).  Evolution de l’encadrement européen des aides d’État
+
+L’article 77 de la loi de finances pour 2025 actualise les références au
+règlement de minimis, désormais encadré par le règlement UE/2023/2831 du 13
+décembre 2023, applicable du 1er janvier 2024 au 31 décembre 2030. Ce
+règlement porte à 300 000 € le plafond d’aides qu’une entreprise peut
+percevoir sur une période glissante de 3 ans en dispense de notification.
+
+**RAPPELS**
+
+** Création du nouveau dispositif France ruralités revitalisation**
+
+L’article 73 de la loi de finances pour 2024 instaure à compter du 1er juillet
+2024 un nouveau dispositif de zonage dénommé France Ruralités Revitalisation
+(FRR). Le dispositif comprend un niveau socle (FRR) et un niveau renforcé (FRR
+« + ») visant des communes nécessitant un soutien particulier. Ce dernier
+niveau du dispositif est entré en vigueur au 1er janvier 2025. Le dispositif
+des zones FRR permet aux entreprises commerciales, industrielles, artisanales
+(au sens de l’article 34 du CGI) ou professionnelles non commerciales (au sens
+de l’article 92, I du CGI) de bénéficier d’une exonération d’impôt sur les
+bénéfices (sur le revenu ou sur les sociétés) et d’impôts locaux sur
+délibération des collectivités (cotisation foncière des entreprises et taxe
+foncière sur les propriétés bâties) pendant 8 ans :
+
+- exonération totale d'impôts pendant une période de cinq ans à compter de
+leur création ou reprise d'activité ou d'entreprise ;
+
+- puis un abattement dégressif de 75 % la sixième année, 50 % la septième
+année et 25 % la huitième année.
+
+** Evolution du statut de Jeune Entreprise Innovante (JEI)**
+
+L’article 69 de la loi de finances pour 2024 modifie le régime fiscal des
+Jeunes Entreprises Innovantes (JEI). Il supprime, pour les JEI créées à
+compter du 1er janvier 2024, l’exonération d’impôt sur les bénéfices qui était
+jusqu’alors associée à ce statut. Toutefois, les entreprises créées avant le
+1er janvier 2024 pourront continuer à bénéficier de l’exonération totale de
+l’IS sur le premier exercice bénéficiaire faisant suite à l’obtention du
+statut et de 50 % d’exonérations sur le deuxième exercice bénéficiaire. Les
+exonérations de cotisations patronales et d’impôts locaux sont quant à elles
+maintenues.
+
+** Entreprises soumises à la déclaration pays par pays (CbC/DAC4) - nouveau formulaire 2065 INT**
+
+Les entreprises françaises soumises au dépôt d’une déclaration pays par pays
+n°2258-SD, ou faisant partie d’un groupe multinational dont une entité est
+soumise au dépôt de la déclaration pays par pays, doivent désormais remplir le
+cadre I du nouveau formulaire n°2065-INT-SD (obligation prévue à l’article 46
+quater-0 YE du CGI), à déposer en annexe du formulaire n°2065-SD. Ce nouveau
+formulaire n°2065-INT-SD comprend également la notification d’appartenance à
+un groupe situé dans le champ de l’imposition minimale mondiale des groupes.
+
+**OBSERVATIONS**
+
+Le formulaire n° 2065-SD et son annexe 2065 bis-SD sont servis par toutes les
+sociétés et personnes morales passibles de l'impôt sur les sociétés, quel que
+soit le régime d'imposition (réel normal ou réel simplifié).
+
+Une liasse (tableaux nos 2050 à 2059 G pour le réel normal ou 2033 A à G pour
+le réel simplifié) sera jointe au formulaire.
+
+Le recours à l'un ou à l'autre de ces régimes est matérialisé par une mention
+portée au niveau de l'en tête du formulaire.
+
+Elle est accompagnée des documents annexes visés dans la présente notice ou
+dans la notice n° 2032-NOT-SD ou 2033-NOT-SD.
+
+**Elle est obligatoirement souscrite par voie électronique (CGI art. 1649 quater B quater).**
+
+**RÉCAPITULATION DES ÉLÉMENTS D'IMPOSITION - Cadre C**
+
+**Cadre Résultat fiscal**
+
+Le résultat fiscal doit être ventilé en fonction des différents taux
+applicables à l'entreprise (BOI-IS-LIQ).
+
+Le bénéfice du taux réduit d’impôt sur les sociétés de 15 % pour les petites
+et moyennes entreprises, prévu au b du I de l’article 219 du CGI, est
+notamment conditionné à une limite de chiffre d’affaires. Pour la société mère
+d’un groupe fiscal, le chiffre d’affaires est apprécié en faisant la somme des
+chiffres d’affaires de chacune des sociétés membres de ce groupe.
+
+Le résultat net de cession, de concession ou de sous-concession des brevets et
+droits de propriété industrielle assimilés est distingué en cas d'option pour
+le régime prévu à l'article 238 du CGI (BOI-BIC-BASE-110 et
+BOI-IS-GPE-20-20-120).
+
+**Cadre Plus-values**
+
+** Plus-value à long terme imposables au taux de 15 % :**
+
+La case plus-values à long terme imposables à 15 % contient le montant
+imposable des plus-values à long terme, après les éventuelles imputations des
+moins-values à long terme ou des déficits.
+
+** Plus-values à long terme imposables au taux de 19 % :**
+
+Il s'agit notamment du montant net des plus et moins-values à long terme
+afférentes à des titres de sociétés à prépondérance immobilière cotées (
+
+art. 219 I a du CGI).
+
+** Autres plus-values imposables au taux de 19 % :**
+
+Il s'agit notamment : * des plus-values réalisées en cas de cession de locaux
+professionnels ou de terrains à bâtir,situés dans certaines zones
+géographiques, sous condition de transformation en logements ou de
+construction de logements, lorsque ces cessions sont réalisées au profit d’une
+personne morale, indépendamment de son statut juridique et fiscal. L’amende
+prévue à l’article 1764 du CGI sanctionnant le non-respect de l’engagement de
+construction de logements par le cessionnaire est égale au montant de
+l’économie d’impôt réalisée par le cédant en application de l’article 210 F du
+CGI. Cette modalité de calcul de l’amende s’applique à compter du 1er Janvier
+2021. * des plus-values latentes imposées lors de la transformation d'une
+société soumise à l'impôt sur les sociétés en société de placement à
+prépondérance immobilière à capital variable (art. 219 IV alinéa 2 et 208-3°
+nonies du CGI). * des plus-values latentes imposées lors de l'option d'une
+société soumise à l'impôt sur les sociétés pour le régime des sociétés
+d’investissements immobiliers cotées (article 208 C du CGI).
+
+** Plus-values à long terme imposables au taux de 0% :**
+
+Il s'agit des plus-values à long terme réalisées sur les titres de
+participation (art. 219 I a quinquies du CGI). 
+
+**Plus-values exonérées art. 238 quindecies du CGI :**
+
+Il s'agit du montant des plus-values exonérées à l'occasion de la cession
+d'une branche complète d'activité dans les conditions prévues à l’article 238
+quindecies du CGI.
+
+**Cadre Abattements et exonérations**
+
+
+
+**Option pour le crédit d'impôt outre-mer prévu à l'article 244 quater W du CGI**
+
+Les entreprises qui entendent bénéficier du crédit d'impôt outre-mer dans le
+secteur productif doivent formaliser leur option sur la déclaration de
+résultat N° 2065-SD (cf. BOI-BIC-RICI-10-160-10).
+
+** Bénéfice ou déficit exonéré**
+
+Les entreprises doivent mentionner le montant des exonérations et abattements
+pratiqués dans le cadre des entreprises nouvelles ou implantées en zones
+d'entreprises ou zones franches. Le total de ces sommes est égal aux sommes
+mentionnées au tableau n° 2058-A-SD, ligne XF et ventilées obligatoirement
+dans les cases K9, L2, L5, HT, K3, OV, 1F, XC, PP, PA et PB et PC ou au
+tableau n° 2033-B-SD, ligne 342.
+
+Pour bénéficier des exonérations ou abattements, les entreprises doivent
+joindre à leur formulaire les états mentionnés sur la notice n° 2032-NOT-SD
+(réel) ou n° 2033-NOT-SD (RSI). Les éléments rappelés dans la rubrique C3 ne
+doivent pas être retranchés des résultats figurant dans les rubriques C1 et
+C2, ces opérations ayant déjà été effectuées dans les tableaux nos 2058-A-SD
+ou 2033-B-SD.
+
+**CONTRIBUTION EXCEPTIONNELLE SUR LES GRANDES ENTREPRISES - Cadre F**
+
+La contribution est assise sur l’IS calculé sur l’ensemble des résultats
+imposables aux taux prévus à l’article 219 du CGI (cf. article 48 de la loi de
+finances pour 2025 ; BOI-IS-AUT-60). Elle concerne les entreprises qui
+réalisent un chiffre d’affaires supérieur à 1 Md€ et s’applique au titre du
+premier exercice clos à compter du 31 decembre 2025.
+
+La base d’imposition de la contribution exceptionnelle est égale à la moyenne
+de l’impôt sur les sociétés dû au titre de l’exercice d’imposition et de
+l’exercice précédent calculé sur l’ensemble des résultats imposables avant
+imputation des réductions et crédits d’impôt.
+
+Le chiffre d’affaires à retenir, pour l’appréciation du seuil, s’entend du
+montant hors taxes de l’ensemble des produits qui se rapporte à l’exploitation
+normale et courante de l’activité de l’entreprise.
+
+Le taux de la contribution est déterminé en fonction du chiffre d’affaires et
+contient un dispositif de lissage, déterminé selon les conditions prévues au B
+de l’article 48 de la loi de finances pour 2025 :
+
+• pour les redevables dont le chiffre d’affaires est supérieur a 1 Md€ et
+inférieur à 1,1 Md€, le taux de 20,6 % est multiplié par le rapport entre :
+
+◦ au numerateur, la diffèrence entre le plus élevé des chiffres d’affaires
+réalisés entre l’exercice d’imposition et l’exercice précèdent), et 1 Md€ ;
+
+◦ au dénominateur, 100 M€ ;
+
+• pour les entreprises dont le chiffre d’affaires est supérieur ou égal à 1,1
+Md€ et inférieur à 3 Mds€, le taux de la contribution est de 20,6 %;
+
+• pour les redevables dont le chiffre d'affaires est supérieur ou égal à 3
+Mds€ et inférieur à 3,1 Mds€, le taux applicable (T) est déterminé à partir du
+plus élevé des deux chiffres d'affaires exprimé en milliards d’euros (CA), du
+taux de 20,6 % (T1) et du taux de 41,2 % (T2), au moyen de la formule suivante
+: T = T1 + (T2-T1) x (CA-3 Mds€)/100 M€.
+
+La contribution exceptionnelle sur les bénéfices des grandes entreprises
+correspond à 41,2 % de l’impôt sur les sociétés au titre de l’exercice pour
+les redevables dont le chiffre d’affaires est supérieur à 3,1 Mds€.
+
+**CONTRIBUTION SUR LES GRANDES ENTREPRISES DE TRANSPORT MARITIME- Cadre I**
+
+Cette contribution concerne les grandes entreprises de transport maritime qui
+ont opté pour le dispositif de la taxation au tonnage (article 209-0 B du CGI)
+et qui réalisent un chiffre d’affaires égal ou supérieur à 1 milliards d’euros
+au titre du premier exercice clos à compter du 31 décembre 2025, ramené le cas
+échéant à 12 mois ;
+
+La base d’imposition de la contribution exceptionnelle est égale à la moyenne
+des résultats d’exploitation réalisés au titre de l’exercice d’imposition et
+de l’exercice précédent pour la part correspondant aux opérations en raison
+desquelles l'option pour la taxation au tonnage prévue à l' article 209-0 B du
+CGI a été exercée.
+
+Le taux de la contribution est de 12 %. Comme la contribution exceptionnelle
+sur les bénéfices des grands entreprises, elle ne peut être acquittée à l’aide
+de réduction d’impôt ou de crédit d’impôt. Cette contribution n’est pas
+déductible du résultat fiscal.
+
+**IMPUTATIONS - Cadre D**
+
+Vous pouvez vous reporter utilement à la notice du formulaire n° 2572-SD en
+vigueur au moment de l'utilisation de ce formulaire, disponible sur le site
+www.impots.gouv.fr.
+
+Pour bénéficier d'imputations au titre de revenus mobiliers de source
+française ou étrangère, joindre au relevé de solde d'impôt sur les sociétés
+les certificats établis par le comptable public attestant du montant de
+l'impôt déjà versé ou afférents aux primes de remboursement.
+
+Pour bénéficier d'imputations au titre de revenus auxquels sont attachés, en
+vertu d'une convention fiscale conclue avec un État étranger, un crédit
+d'impôt représentatif de l'impôt de cet état, joindre au relevé de solde
+d'impôt sur les sociétés les formulaires n° 2066-SD et mentionner le total
+figurant au cadre VII de ces formulaires.
+
+**CONTRIBUTION ANNUELLE SUR LES REVENUS LOCATIFS (art. 234 nonies à 234 quindecies du CGI) - Cadre E**
+
+Elle s'applique aux revenus retirés de la location des locaux situés dans les
+immeubles achevés depuis quinze ans au moins, au 1er janvier de l'année
+d'imposition.
+
+Il convient de se reporter à la notice 2032-NOT-SD (réel normal) ou
+2033-NOT-SD (réel simplifié d'imposition) pour de plus amples renseignements.
+
+Le montant figurant au cadre E du présent formulaire devra être reporté sur le
+relevé d'acompte n° 2571-SD et sur le relevé de solde n° 2572-SD. Cette
+contribution est autoliquidée suivant les règles de l'impôt sur les sociétés.
+
+**RÉPARTITION DES PRODUITS DES ACTIONS ET PARTS SOCIALES, AINSI QUE DES REVENUS ASSIMILÉS - Cadre G**
+
+(1) Il s'agit notamment: * des intérêts, dividendes, revenus et autres
+produits des actions et parts sociales dont le paiement donne lieu à
+l'établissement d'un relevé de coupons;
+
+* des produits des parts sociales dans les sociétés à responsabilité limitée
+et des dividendes payés aux commanditaires dans les sociétés en commandite
+simple.
+
+Les sociétés en nom collectif, les sociétés en commandite simple, les sociétés
+créées de fait et les sociétés en participation qui ont opté pour leur
+assujettissement à l'impôt par prélèvement sur les bénéfices des exercices
+clos avant que l'option ou la transformation ait pris effet (ou sur des
+réserves constituées au moyen de ces bénéfices) et qui ont supporté l'impôt
+sur le revenu, au nom des associés, commandités ou participants.
+
+(2) Il convient de porter dans ce cadre le montant des sommes versées ou
+avantages alloués au titre de ces distributions au cours de l'exercice.
+
+(3) Ces distributions comprennent essentiellement: * les rémunérations
+allouées aux administrateurs et non déductibles pour le calcul du bénéfice; *
+les distributions ne résultant pas de décisions régulières des organes
+compétents de la société, notamment: intérêts excédentaires des comptes
+courants d'associés, dons et subventions non admis dans les charges, dépenses
+de caractère somptuaire, rémunérations excessives ou non déclarées, exclues
+des charges déductibles.
+
+**Le détail de ces distributions est à préciser par nature sur les lignes e à h.**
+
+(4) Il s'agit des revenus distribués par des sociétés passibles de l'impôt sur
+les sociétés ou soumises sur option à cet impôt et résultant de décisions
+régulières des organes compétents (2° du 3 de l'article 158 du CGI).
+
+(5) La société fournit par ailleurs les formulaires individuels visés aux
+articles 242 ter du CGI et 49 H de l'annexe III au même code.
+
+**RÉMUNÉRATIONS NETTES VERSÉES AUX MEMBRES DE CERTAINES SOCIÉTÉS - Cadre H**
+
+Ce cadre concerne les sociétés à responsabilité limitée (SARL) n'ayant pas
+opté pour le régime fiscal des sociétés de personnes, les sociétés à
+responsabilité limitée à associé unique (EURL) passibles de l'impôt sur les
+sociétés de droit ou sur option, les sociétés en commandite par actions (SCA)
+et les sociétés de personnes, sociétés en nom collectif (SNC), sociétés en
+commandite simple (SCS), sociétés créées de fait et sociétés en participation
+(SEP) ayant opté pour le régime fiscal des sociétés de capitaux. S'il est
+insuffisant, joindre à la présente déclaration un état du même modèle.
+
+**CADRE NE CONCERNANT QUE LES ENTREPRISES PLACÉES SOUS LE RÉGIME SIMPLIFIÉ D'IMPOSITION - Cadre J**
+
+
+
+**RÉMUNÉRATIONS**
+
+(a) Le montant à mentionner dans cette case correspond au montant brut des
+salaires, abstraction faite des sommes comprises dans les DSN et versées aux
+apprentis sous contrat et aux handicapés, figurant sur les DSN montant total
+des bases brutes fiscales. Ils doivent être majorés, le cas échéant, des
+indemnités exonérées de la taxe sur les salaires, telles notamment les sommes
+portées au titre de la contribution de l'employeur à l'acquisition des
+chèques-vacances par les salariés.
+
+(b) Rétrocessions d'honoraires, de commissions et de courtages
+
+** MOINS-VALUES A LONG TERME (MVLT)**
+
+Il s'agit des moins-values taxées au taux de 0 %,15% et 19 %.
+
+Pour obtenir plus d'explications, consulter la notice n° 2033-NOT-SD, Tableau
+n° 2033-C-SD, Cadre III.
+
+**NOUVELLE OBLIGATION DÉCLARATIVE DES ORGANISMES BÉNÉFICIAIRES DE DONS – CADRE K**
+
+L’article 19 de la loi 2021-1109 du 24 août 2021 confortant le respect des
+principes de la République instaure une obligation pour les organismes
+bénéficiaires de dons. Les organismes qui perçoivent des dons et délivrent des
+reçus fiscaux à leurs donateurs doivent déclarer annuellement le montant
+cumulé des dons et versements ainsi que le nombre de reçus, attestations ou
+tous autres documents délivrés au titre de l’exercice (article 222 bis du
+CGI). Cette nouvelle obligation est applicable aux documents délivrés aux dons
+et versements reçus à compter du 1er janvier 2021 ou au titre des exercices
+ouverts à compter du 1er janvier 2021.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSousLeSeuil:
+  résultat r contenu ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestSousLeSeuil:
+  # 1 Md€ exactement : pas « supérieur à 1 Md€ ».
+  définition r égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 1 000 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 900 000 000 €
+    -- impôt_exercice: 10 000 000 €
+    -- impôt_exercice_précédent: 10 000 000 €
+  }
+  assertion non r.redevable
+  assertion r.taux = 0 %
+  assertion r.contribution = 0 €
+
+#[test]
+déclaration champ d'application TestLissageBas:
+  résultat r contenu ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestLissageBas:
+  # 1,05 Md€ (l'exercice précédent est le plus élevé) : 20,6 % × 50 % = 10,3 %.
+  définition r égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 990 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 1 050 000 000 €
+    -- impôt_exercice: 30 000 000 €
+    -- impôt_exercice_précédent: 50 000 000 €
+  }
+  assertion r.redevable
+  assertion r.taux = 10,3 %
+  assertion r.base = 40 000 000 €
+  assertion r.contribution = 4 120 000 €
+
+#[test]
+déclaration champ d'application TestTauxPlein:
+  résultat r contenu ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestTauxPlein:
+  # 1,1 Md€ exactement : 20,6 %.
+  définition r égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 1 100 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 0 €
+    -- impôt_exercice: 100 000 001 €
+    -- impôt_exercice_précédent: 0 €
+  }
+  assertion r.taux = 20,6 %
+  assertion r.base = 50 000 001 €
+  assertion r.contribution = 10 300 000 €
+
+#[test]
+déclaration champ d'application TestLissageHaut:
+  résultat r contenu ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestLissageHaut:
+  # 3,05 Mds€ : 20,6 % + 20,6 % × 50 % = 30,9 %.
+  définition r égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 3 050 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 3 000 000 000 €
+    -- impôt_exercice: 200 000 000 €
+    -- impôt_exercice_précédent: 200 000 000 €
+  }
+  assertion r.taux = 30,9 %
+  assertion r.contribution = 61 800 000 €
+
+#[test]
+déclaration champ d'application TestTauxDouble:
+  résultat r contenu ContributionExceptionnelleGrandesEntreprises
+
+champ d'application TestTauxDouble:
+  # 3,1 Mds€ : 41,2 %.
+  définition r égal à résultat de ContributionExceptionnelleGrandesEntreprises avec {
+    -- chiffre_d_affaires_exercice: 3 100 000 000 €
+    -- chiffre_d_affaires_exercice_précédent: 3 000 000 000 €
+    -- impôt_exercice: 200 000 000 €
+    -- impôt_exercice_précédent: 200 000 000 €
+  }
+  assertion r.taux = 41,2 %
+  assertion r.contribution = 82 400 000 €
+
+#[test]
+déclaration champ d'application TestTransportMaritime:
+  résultat r contenu ContributionTransportMaritime
+
+champ d'application TestTransportMaritime:
+  définition r égal à résultat de ContributionTransportMaritime avec {
+    -- chiffre_d_affaires: 1 000 000 000 €
+    -- résultat_exploitation_exercice: 300 000 000 €
+    -- résultat_exploitation_exercice_précédent: 100 000 000 €
+  }
+  assertion r.redevable
+  assertion r.base = 200 000 000 €
+  assertion r.contribution = 24 000 000 €
+
+#[test]
+déclaration champ d'application TestTransportMaritimeSousLeSeuil:
+  résultat r contenu ContributionTransportMaritime
+
+champ d'application TestTransportMaritimeSousLeSeuil:
+  définition r égal à résultat de ContributionTransportMaritime avec {
+    -- chiffre_d_affaires: 999 999 999,99 €
+    -- résultat_exploitation_exercice: 300 000 000 €
+    -- résultat_exploitation_exercice_précédent: 100 000 000 €
+  }
+  assertion non r.redevable
+  assertion r.contribution = 0 €
+```

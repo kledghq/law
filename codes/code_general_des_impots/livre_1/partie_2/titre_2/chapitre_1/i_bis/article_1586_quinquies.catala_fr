@@ -1,0 +1,221 @@
+> Module Cgi_1586_quinquies
+
+## Code général des impôts, article 1586 quinquies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre premier : Impôts directs et taxes assimilées ; I bis : Cotisation sur la valeur ajoutée des entreprises_
+
+**Chiffre d'affaires corrigé pour une année pleine (II).** Le champ
+ChiffreAffairesAnnéePleine corrige le chiffre d'affaires de la période de
+référence pour qu'il corresponde à une année pleine, comme le II le demande
+pour le seuil de l'article 1586 ter et le taux de l'article 1586 quater
+quand la période n'est pas de douze mois (2, 3 et 4 du I).
+
+Lecture retenue : le texte ne dit pas comment corriger ; le chiffre
+d'affaires est multiplié par douze et divisé par le nombre de mois de la
+période, arrondi au centime le plus proche. Une période de douze mois (1 du
+I) n'est pas corrigée. La valeur ajoutée, elle, n'est pas corrigée par cet
+article.
+
+Reste à l'appréciation : le choix de la période elle-même (année civile,
+exercice de douze mois clos dans l'année, exercice plus long ou plus court,
+absence de clôture, plusieurs clôtures, fraction déjà retenue une année
+précédente : 1 à 5 du I) et le décompte en mois d'une période qui ne
+commence pas un premier du mois.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1586quinquies_2010_05_01
+  -- Cgi1586quinquies_2010_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application ChiffreAffairesAnnéePleine:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de la période retenue (I).
+  entrée chiffre_affaires contenu argent
+  # Durée de cette période, en mois.
+  entrée durée_mois contenu entier
+  interne texte contenu Texte
+  résultat corrigé contenu booléen
+  résultat chiffre_affaires_année_pleine contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-05-01|
+  conséquence égal à Cgi1586quinquies_2010_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2010-12-31|
+  conséquence égal à Cgi1586quinquies_2010_12_31
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-05-01 au 2021-12-31 | LEGIARTI000022202122
+
+I. - 1. Sous réserve des 2, 3 et 4, la cotisation sur la valeur ajoutée des
+entreprises est déterminée en fonction du chiffre d'affaires réalisé et de la
+valeur ajoutée produite au cours de l'année au titre de laquelle l'imposition
+est établie ou au cours du dernier exercice de douze mois clos au cours de
+cette même année lorsque cet exercice ne coïncide pas avec l'année civile.
+
+2. Si l'exercice clos au cours de l'année au titre de laquelle l'imposition
+est établie est d'une durée de plus ou de moins de douze mois, la cotisation
+sur la valeur ajoutée des entreprises est établie à partir du chiffre
+d'affaires réalisé et de la valeur ajoutée produite au cours de cet exercice.
+
+3. Si aucun exercice n'est clôturé au cours de l'année au titre de laquelle
+l'imposition est établie, la cotisation sur la valeur ajoutée des entreprises
+est établie à partir du chiffre d'affaires réalisé et de la valeur ajoutée
+produite entre le premier jour suivant la fin de la période retenue pour le
+calcul de la cotisation sur la valeur ajoutée des entreprises de l'année
+précédente et le 31 décembre de l'année d'imposition. En cas de création
+d'entreprise au cours de l'année d'imposition, la période retenue correspond à
+la période comprise entre la date de création et le 31 décembre de l'année
+d'imposition.
+
+4. Lorsque plusieurs exercices sont clôturés au cours d'une même année, la
+cotisation sur la valeur ajoutée des entreprises est établie à partir du
+chiffre d'affaires réalisé et de la valeur ajoutée produite au cours des
+exercices clos, quelles que soient leurs durées respectives. Néanmoins, il
+n'est pas tenu compte, le cas échéant, de la fraction d'exercice clos qui se
+rapporte à une période retenue pour l'établissement de l'impôt dû au titre
+d'une ou plusieurs années précédant celle de l'imposition.
+
+II. - Le montant du chiffre d'affaires déterminé conformément aux 2, 3 et 4 du
+I est, pour l'application du premier alinéa du I de l'article 1586 ter et pour
+l'application de l'article 1586 quater, corrigé pour correspondre à une année
+pleine.
+
+### Version du 2010-12-31 au 2030-01-01 | LEGIARTI000023380915
+
+I. – 1. Sous réserve des 2, 3 et 4, la cotisation sur la valeur ajoutée des
+entreprises est déterminée en fonction du chiffre d'affaires réalisé et de la
+valeur ajoutée produite au cours de l'année au titre de laquelle l'imposition
+est établie ou au cours du dernier exercice de douze mois clos au cours de
+cette même année lorsque cet exercice ne coïncide pas avec l'année civile.
+
+2. Si l'exercice clos au cours de l'année au titre de laquelle l'imposition
+est établie est d'une durée de plus ou de moins de douze mois, la cotisation
+sur la valeur ajoutée des entreprises est établie à partir du chiffre
+d'affaires réalisé et de la valeur ajoutée produite au cours de cet exercice.
+
+3. Si aucun exercice n'est clôturé au cours de l'année au titre de laquelle
+l'imposition est établie, la cotisation sur la valeur ajoutée des entreprises
+est établie à partir du chiffre d'affaires réalisé et de la valeur ajoutée
+produite entre le premier jour suivant la fin de la période retenue pour le
+calcul de la cotisation sur la valeur ajoutée des entreprises de l'année
+précédente et le 31 décembre de l'année d'imposition. En cas de création
+d'entreprise au cours de l'année d'imposition, la période retenue correspond à
+la période comprise entre la date de création et le 31 décembre de l'année
+d'imposition.
+
+4. Lorsque plusieurs exercices sont clôturés au cours d'une même année, la
+cotisation sur la valeur ajoutée des entreprises est établie à partir du
+chiffre d'affaires réalisé et de la valeur ajoutée produite au cours des
+exercices clos, quelles que soient leurs durées respectives.
+
+5. Dans les situations mentionnées aux 1 à 4, il n'est pas tenu compte de la
+fraction d'exercice clos qui se rapporte à une période retenue pour
+l'établissement de l'impôt dû au titre d'une ou de plusieurs années précédant
+celle de l'imposition.
+
+II. – Le montant du chiffre d'affaires déterminé conformément aux 2, 3 et 4 du
+I est, pour l'application du premier alinéa du I de l'article 1586 ter et pour
+l'application de l'article 1586 quater, corrigé pour correspondre à une année
+pleine.
+
+### Règles calculées
+
+```catala
+champ d'application ChiffreAffairesAnnéePleine:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II : seules les périodes des 2, 3 et 4 du I sont corrigées.
+  définition corrigé égal à
+    non (texte sous forme AucunTexte) et durée_mois != 12 et durée_mois > 0
+  définition chiffre_affaires_année_pleine égal à
+    si corrigé
+    alors chiffre_affaires * (12,0 / décimal de durée_mois)
+    sinon chiffre_affaires
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnéePleine:
+  résultat douze contenu ChiffreAffairesAnnéePleine
+  résultat dix_huit contenu ChiffreAffairesAnnéePleine
+  résultat sept contenu ChiffreAffairesAnnéePleine
+  résultat grand contenu ChiffreAffairesAnnéePleine
+  résultat après_2030 contenu ChiffreAffairesAnnéePleine
+
+champ d'application TestAnnéePleine:
+  définition douze égal à résultat de ChiffreAffairesAnnéePleine avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 600 000 €
+    -- durée_mois: 12
+  }
+  assertion non douze.corrigé
+  assertion douze.chiffre_affaires_année_pleine = 600 000 €
+  # Exercice de dix-huit mois : 900 000 € × 12 / 18.
+  définition dix_huit égal à résultat de ChiffreAffairesAnnéePleine avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 900 000 €
+    -- durée_mois: 18
+  }
+  assertion dix_huit.chiffre_affaires_année_pleine = 600 000 €
+  # Sept mois : 100 000 € × 12 / 7 = 171 428,571…
+  définition sept égal à résultat de ChiffreAffairesAnnéePleine avec {
+    -- date_appréciation: |2019-01-01|
+    -- chiffre_affaires: 100 000 €
+    -- durée_mois: 7
+  }
+  assertion sept.corrigé
+  assertion sept.chiffre_affaires_année_pleine = 171 428,57 €
+  # Au-delà de 2^31 centimes : 2^33 centimes sur six mois.
+  définition grand égal à résultat de ChiffreAffairesAnnéePleine avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 85 899 345,92 €
+    -- durée_mois: 6
+  }
+  assertion grand.chiffre_affaires_année_pleine = 171 798 691,84 €
+  # Abrogé au 1er janvier 2030 : aucune correction.
+  définition après_2030 égal à résultat de ChiffreAffairesAnnéePleine avec {
+    -- date_appréciation: |2030-01-01|
+    -- chiffre_affaires: 100 000 €
+    -- durée_mois: 6
+  }
+  assertion non après_2030.corrigé
+```

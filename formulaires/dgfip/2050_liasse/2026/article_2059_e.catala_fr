@@ -1,0 +1,842 @@
+> Module F2050_2026_2059_e
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2059-E-SD : Détermination des effectifs et de la valeur ajoutée
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 17; 2032-not-sd_5323.pdf, pages 18 à 21._
+
+**Détermination des effectifs et de la valeur ajoutée, tableau n°
+2059-E-SD (millésime 2026).** Le champ ValeurAjoutée fait les totaux
+imprimés : « Total 1 » (OX, chiffre d'affaires de référence CVAE), « Total
+2 » (OM, autres produits), « Total 3 » (OJ, charges) et la valeur ajoutée
+produite (OG : « total 1 + total 2 – total 3 »). Il donne aussi :
+
+- `report_cadre_c` : le montant à reporter au cadre C des formulaires n°
+  1329-AC et 1329-DEF, la valeur ajoutée assujettie de la case SA, ou 0 si
+  elle est négative ;
+- `dépôt_1330_cvae` : le chiffre d'affaires est supérieur à 152 500 €, seuil
+  de l'obligation de dépôt du formulaire n° 1330-CVAE-SD (notice).
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
+rattachement d'un produit ou d'une charge à une ligne, la valeur ajoutée
+assujettie (SA, après exonérations) et les effectifs sont laissés au
+déclarant.
+
+```catala-metadata
+déclaration champ d'application ValeurAjoutée:
+  # Cases OA, OK et OL.
+  entrée chiffre_d_affaires contenu liste de argent
+  # Cases OH, OE, OF, OD et XT.
+  entrée autres_produits contenu liste de argent
+  # Cases ON, OQ, OR, OS, OZ, OW, OU, O9 et OY.
+  entrée charges contenu liste de argent
+  # Case SA : valeur ajoutée assujettie à la CVAE.
+  entrée ligne_sa contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_ox contenu argent
+  résultat ligne_om contenu argent
+  résultat ligne_oj contenu argent
+  résultat ligne_og contenu argent
+  résultat report_cadre_c contenu argent
+  résultat dépôt_1330_cvae contenu booléen
+```
+
+```catala
+champ d'application ValeurAjoutée:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition ligne_ox égal à
+    combine tout x parmi chiffre_d_affaires dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_om égal à
+    combine tout x parmi autres_produits dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_oj égal à
+    combine tout x parmi charges dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Calcul de la valeur ajoutée | (total 1 + total 2 – total 3) | OG »
+  définition ligne_og égal à ligne_ox + ligne_om - ligne_oj
+
+  # « Si la VA calculée est négative, il convient de reporter un montant
+  # égal à 0 au cadre C des formulaires nos 1329-AC et 1329-DEF »
+  définition report_cadre_c égal à
+    si arrondi_de de ligne_sa < 0 € alors 0 € sinon arrondi_de de ligne_sa
+
+  # Notice : « Les entreprises dont le chiffre d'affaires est supérieur à
+  # 152 500 € (article 1586 ter du CGI) sont assujetties à la CVAE et soumises
+  # à l'obligation de dépôt »
+  définition dépôt_1330_cvae égal à ligne_ox > 152 500 €
+```
+
+### Formulaire
+
+DÉTERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTÉE | DGFiP N° 2059-E-SD 2026
+
+Formulaire obligatoire (article 53 A du Code général
+
+des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+Exercice ouvert le | / | / | et clos le | / | / | Données en nombre de mois
+
+DÉCLARATION DES EFFECTIFS
+
+Effectif moyen du personnel * : | YP
+
+- Dont apprentis | YF
+
+- Dont handicapés | YG
+
+Effectif affectés à l'activité artisanale | RL
+
+CALCUL DE LA VALEUR AJOUTÉE
+
+I – Chiffre d'affaires de référence CVAE
+
+Ventes de produits fabriqués, prestations de services et marchandises | OA
+
+Redevances pour concessions, brevets, licences et assimilées | OK
+
+Plus-values de cession d'immobilisations corporelles ou incorporelles si rattachées à une activité normale et courante | OL
+
+TOTAL 1 | OX
+
+II – Autres produits à retenir pour le calcul de la valeur ajoutée
+
+Autres produits de gestion courante (hors quotes-parts de résultat sur opérations faites en commun) y compris les plus-values de cession
+
+OH
+
+d'immobilisations corporelles ou incorporelles non rattachées à une activité normale et courante
+
+Production immobilisée à hauteur des seules charges déductibles ayant concouru à sa formation | OE
+
+Subventions d'exploitation reçues et certains abandons de créances à caractère commercial | OF
+
+Variation positive des stocks | OD
+
+Rentrées sur créances amorties lorsqu'elles se rapportent au résultat d'exploitation | XT
+
+TOTAL 2 | OM
+
+III – Charges à retenir pour le calcul de la valeur ajoutée (1)
+
+Achats | ON
+
+Variation négative des stocks | OQ
+
+Services extérieurs, à l'exception des loyers et redevances | OR
+
+Loyers et redevances, à l'exception de ceux afférents à des immobilisations corporelles mises à disposition dans le cadre d'une convention de
+
+OS
+
+location-gérance ou de crédit-bail ou encore d'une convention de location de plus de 6 mois.
+
+Taxes déductibles de la valeur ajoutée | OZ
+
+Autres charges de gestion courante (hors quotes-parts de résultat sur opérations faites en commun) | OW
+
+Charges déductibles de la valeur ajoutée afférente à la production immobilisée déclarée | OU
+
+Fraction déductible de la valeur ajoutée des dotations aux amortissements afférentes à des immobilisations corporelles mises à disposition dans le cadre d'une | O9
+
+convention de location-gérance ou de crédit-bail ou encore d'une convention de location de plus de 6 mois
+
+Moins-values de cession d'immobilisations corporelles ou incorporelles rattachées ou non à une activité normale et courante | OY
+
+TOTAL 3 | OJ
+
+IV – Valeur ajoutée produite
+
+Calcul de la valeur ajoutée | (total 1 + total 2 – total 3) | OG
+
+V – Cotisation sur la valeur ajoutée des entreprises
+
+Valeur ajoutée assujettie à la CVAE (à reporter sur le formulaire no 1330-CVAE-SD pour les multi-établissements et sur les formulaires nos 1329-AC
+
+SA
+
+et 1329-DEF). Si la VA calculée est négative, il convient de reporter un montant égal à 0 au cadre C des formulaires nos 1329-AC et 1329-DEF.
+
+Cadre réservé au mono-établissement au sens de la CVAE
+
+Les entreprises effectuant uniquement des opérations à caractère agricole n’entrant pas dans le champ de la CVAE ne doivent pas compléter ce cadre.
+
+Si vous êtes assujettis à la CVAE et mono-établissement au sens de la CVAE (cf. notice du formulaire n° 1330-CVAE-SD), veuillez compléter le cadre ci-dessous et la case SA,
+
+vous serez alors dispensés du dépôt du formulaire n° 1330-CVAE-SD
+
+Mono-établissement au sens de la CVAE, cocher la case ci-contre | EV
+
+Chiffre d'affaires de référence CVAE (report de la ligne OX, le cas échéant
+
+GX | Effectifs au sens de la CVAE * | EY
+
+ajusté à 12 mois)
+
+Chiffre d'affaires du groupe économique (entreprises répondant aux conditions de détention fixées à l'article 223 A du CGI) | HX
+
+Période de référence | GY / | / | GZ / | /
+
+Date de cessation | HR / | /
+
+(1) ATTENTION : il ne doit pas être tenu compte dans les lignes ON à OW des charges déductibles de la valeur ajoutée, afférente à la production immobilisée déclarée ligne OE,
+
+portées en ligne OU.
+
+* Des explications concernant ces cases sont données dans la notice n° 1330-CVAE-SD au § Répartition des salariés et dans la notice n° 2032-NOT-SD au § Déclaration des
+
+effectifs
+
+### Notice
+
+**DÉTERMINATION DES EFFECTIFS ET DE LA VALEUR AJOUTÉE**
+
+**N° 2059-E**
+
+**YP**
+
+**YF**
+
+**YG**
+
+**RL**
+
+Les informations du formulaire n° 2059-E-SD doivent être fournies lorsque le
+chiffre d'affaires réalisé par l'entreprise au cours de l'exercice clos,
+quelle que soit sa durée et, le cas échéant, ramené à douze mois, est
+supérieur à 152 500 € hors taxes.
+
+Pour les entreprises de crédit, les entreprises de gestion d'instruments
+financiers, les entreprises d'assurance, de capitalisation et de réassurance
+de toute nature, ce tableau sera adapté pour tenir compte des modalités
+particulières de détermination du chiffre d'affaires et de la valeur ajoutée
+ressortant des plans comptables professionnels (extraits de ces rubriques à
+joindre).
+
+Pour plus d'informations sur la détermination du chiffre d'affaires et le
+calcul de la valeur ajoutée, consulter le BOFiP-Impôts, BOI-CVAE-BASE-20.
+
+**La valeur ajoutée des entreprises relevant du régime de droit commun est déterminée à partir du chiffre d'affaires comptable majoré d'autres produits et**
+
+**diminué de certaines charges spécifiques.**
+
+**Période de référence**
+
+La période de référence correspond à l'exercice comptable de 12 mois clos au
+cours de l'année d'imposition. Dans le cas où la durée de l'exercice comptable
+serait inférieure ou supérieure à 12 mois, le chiffre d'affaires est corrigé
+pour correspondre à une année pleine.
+
+Si plusieurs exercices sont clôturés au cours de l'année d'imposition ou si, à
+l'inverse, aucun exercice n'est clôturé au cours de cette même année, la
+période de référence est déterminée selon les modalités définies à l’article
+1586 quinquies du CGI, le chiffre d'affaires demeurant corrigé pour
+correspondre à une année pleine.
+
+**DÉCLARATION DES EFFECTIFS**
+
+**Effectif moyen du personnel**
+
+Il s'agit de l'ensemble des personnes, titulaires d'un contrat de travail,
+rémunérées directement par l'entreprise.
+
+L'effectif moyen est égal à la moyenne arithmétique des effectifs à la fin de
+chacun des trimestres de l'exercice comptable.
+
+**Dont apprentis**
+
+Il s'agit du nombre de personnes liées à l'entreprise par un contrat
+d'apprentissage établi dans les conditions prévues aux articles L. 6222-1 à L.
+6225-8 du code du travail.
+
+**Dont handicapés**
+
+Il s'agit du nombre de personnes handicapées reconnues comme telles par la
+commission des droits et de l’autonomie des personnes handicapées (CDAPH).
+
+**Effectif affecté à l'activité artisanale**
+
+Cette donnée est utile à l'application d'une exonération ou d'une réduction de
+la base de la CFE.
+
+1/ Une exonération de CFE sera appliquée, en vertu des dispositions de
+l'article 1452 du CGI, pour les ouvriers qui travaillent soit à façon pour les
+particuliers, soit pour leur compte, lorsqu'ils n'utilisent que le concours
+d'un ou plusieurs apprentis âgés de vingt ans au plus au début de
+l'apprentissage, et pour la veuve qui continue, avec l'aide d'un seul ouvrier
+et d'un ou plusieurs apprentis satisfaisant aux mêmes conditions, la
+profession précédemment exercée par son mari.
+
+Nota 1 : ces personnes peuvent, sans perdre le bénéfice de l'exonération,
+bénéficier du concours de leur conjoint, du partenaire auquel elles sont liées
+par un pacte civil de solidarité, et de leurs enfants ;
+
+Nota 2 : l'embauche d'un ou plusieurs handicapés n'a aucune incidence sur
+l'exonération.
+
+Si ces conditions sont remplies, indiquer « 0 » dans le champ « Effectif
+affecté à l'activité artisanale » .
+
+2/ Une réduction de la base de CFE sera accordée, en application des
+dispositions du 2° du I de l'art. 1468 du CGI, aux chefs d'entreprise
+immatriculés au registre national des entreprises en tant qu’entreprise du
+secteur des métiers et de l’artisanat s'ils remplissent les conditions
+suivantes:
+
+ emploi au plus de trois salariés hors apprentis sous contrat et handicapés;
+ réalisation à titre principal de travaux de fabrication, de transformation,
+de réparation ou de prestations de services;  la rémunération du travail doit
+représenter plus de 50% du chiffre d'affaires global (tous droits et taxes
+compris).
+
+Si ces conditions sont remplies, il convient de porter dans cette nouvelle
+case le nombre de salariés affecté à l'activité artisanale.
+
+**CALCUL DE LA VALEUR AJOUTÉE**
+
+**I – Chiffre d'affaires de référence CVAE**
+
+Le chiffre d'affaires des entreprises relevant du régime de droit commun
+(autres que les titulaires de bénéfices non commerciaux n'exerçant pas
+l'option mentionnée à l'article 93 A du CGI et les titulaires de revenus
+fonciers) est égal à la somme des produits suivants :
+
+**Ventes de produits fabriqués, prestations de services et marchandises**
+
+Les ventes de produits fabriqués, prestations de services et marchandises
+s'entendent de l'ensemble des produits à comptabiliser aux comptes 701 à 709
+du plan comptable général (PCG). Sont donc pris en compte en diminution du
+chiffre d'affaires les rabais, remises et ristournes accordés par l'entreprise
+à ses clients (compte 709 du PCG).
+
+**Redevances pour concessions, brevets, licences, marques, procédés, logiciels, droits et valeurs similaires**
+
+Les redevances pour concessions, brevets, licences, marques, procédés,
+logiciels, droits et valeurs similaires s'entendent de l'ensemble des produits
+à comptabiliser au compte 751 du PCG.
+
+Les plus-values de cession d'immobilisations corporelles et incorporelles qui
+se rapportent à une activité normale et courante, c'est-à-dire qui entrent
+dans le cycle de production de l'entreprise, ne donnent pas lieu à
+comptabilisation dans des comptes spécifiques. Elles sont, en principe,
+constituées, pour chaque
+
+**Plus-values de cession d'immobilisations corporelles et incorporelles, si rattachées à une activité normale et courante**
+
+cession d'immobilisation remplissant la condition précitée, par la différence
+positive entre le montant du compte 757 (Produits des cessions d'éléments
+d'actifs) et celui du compte 657 (Valeurs comptables des éléments d'actifs
+cédés) du PCG, à l'instar des autres plus-values réalisées sur cession
+d'immobilisations. Sont prises en compte dans le chiffre d'affaires les
+cessions d'immobilisations présentant un caractère normal et courant,
+c'est-à-dire qui entrent dans le cycle de production de l'entreprise. Le
+règlement n° 2022-06 du 4 novembre 2022 modifiant le règlement ANC N° 2014-03
+du 5 juin 2014 relatif au plan comptable général de l’Autorité des normes
+comptables (ANC) relatif à la modernisation des états financiers a procédé au
+reclassement des subdivisions des comptes 675 et 775 contribuant au résultat
+exceptionnel dans les comptes 657 et 757 contribuant à la formation du
+résultat d’exploitation lorsque l’opération est courante.
+
+Ne sont pas visées les cessions d'immobilisations réalisées par une entreprise
+parce qu'elle n'en a plus l'usage et n'entrant pas dans son cycle de
+production (exemples: cession d'une machine-outil devenue obsolète par une
+entreprise industrielle, cession du matériel informatique utilisé pour
+l'exercice de sa profession par une entreprise réalisant une activité
+d'achat-revente de biens).
+
+**OA**
+
+**OK**
+
+**OL**
+
+**OT**
+
+**OH**
+
+**OE**
+
+**OF**
+
+Le caractère normal et courant d'une cession résulte de l'appréciation de
+chaque situation de fait. Les critères tenant à l'importance des plus-values
+en valeur (rapport entre les plus-values de cession et le montant total des
+produits) ne sauraient être déterminants.
+
+**Refacturations de frais inscrites au compte de transfert de charges**
+
+Le règlement n° 2022-06 du 4 novembre 2022 de l’ANC a supprimé la technique
+des transferts de charges et les comptes afférents. Les comptes de transfert
+de charges ont ainsi été retirés du PCG. Ces frais sont désormais
+comptabilisés dans les comptes correspondant à la nature des frais engagés.
+
+Pour plus de précisions il convient de se reporter au BOI-CVAE-BASE-20-10 § 50
+et 55.
+
+**Entreprises membres d'un groupe économique**
+
+L'article 15 de la loi n° 2017-1837 du 30 décembre 2017 de finances pour 2018
+modifie les règles de consolidation du chiffre d'affaires mentionnées à l’
+article 1586 quater du CGI et prévoit qu'à compter du 1er janvier 2018,
+lorsqu'une entreprise assujettie à la CVAE remplit les conditions pour être
+membre d'un groupe économique, le chiffre d'affaires à prendre en compte pour
+la détermination du taux effectif de CVAE s'entend de la somme de son chiffre
+d'affaire et des chiffres d'affaires des entreprises, assujetties ou non, qui
+remplissent les mêmes conditions pour être membres du même groupe.
+
+La notion de groupe économique désigne l'ensemble des entreprises qui
+répondent aux conditions de détention fixées au I de l'article 223 A du CGI
+pour être membres d'un même groupe. Ainsi, même si elles n'ont pas opté pour
+l'intégration fiscale, ces entreprises doivent appliquer la consolidation de
+leurs chiffres d'affaires, sauf si la somme de ces chiffres d'affaires est
+inférieure à 7 630 000 €.
+
+En cas d'opération de restructuration (apport, cession d'activité, scission
+d'entreprise, transmission universelle du patrimoine), et sous certaines
+conditions, le chiffre d'affaires utile au calcul du taux de CVAE des
+entreprises parties à l'opération est égal à la somme des chiffres d'affaires
+de ces entreprises (cf.
+
+III de l'article 1586 quater du CGI).
+
+**II – Autres produits à retenir pour le calcul de la valeur ajoutée**
+
+**Autres produits de gestion courante, hors quotes-parts de résultat sur opérations faites en commun**
+
+Les autres produits de gestion courante à prendre en compte dans la valeur
+ajoutée s'entendent de l'ensemble des produits à comptabiliser dans les
+comptes 752 à 758 du PCG, à l'exception du compte 755 (quotes-parts de
+résultat sur opérations faites en commun). Sont compris dans ces produits au
+compte 757 les plus-values de cession d’immobilisations incorporelles et
+corporelles qui ne se rapportent pas à une activité normale et courante et qui
+ne sont pas afférentes à un évènement majeur et inhabituel au sens du
+règlement n° 2022-06 du 4 novembre 2022. De même, le compte 758 « Indemnités
+et autres produits » comprend notamment les produits suivants qui sont à
+retenir dans le calcul de la valeur ajoutée : Dédits et pénalités perçus sur
+achats et ventes ; Libéralités reçues ; Dégrèvements d’impôts autres qu’impôts
+sur les bénéfices ; Indemnités d’assurance. Pour plus de précisions il
+convient de se reporter au BOI-CVAE-BASE-20-20 § 30 à 38.
+
+Le compte 751 (redevances pour concessions) n'a pas à être pris en compte dès
+lors qu'il a déjà été comptabilisé dans le calcul du chiffre d'affaires à la
+ligne OK.
+
+**Production immobilisée à hauteur des seules charges déductibles ayant concouru à sa formation**
+
+La production immobilisée est comptabilisée dans les comptes 721
+(Immobilisations incorporelles) et 722 (Immobilisations corporelles) du PCG.
+
+Pour la généralité des redevables, à l'exception des entreprises de production
+audiovisuelle ou cinématographique et de distribution cinématographique, la
+production immobilisée n'est incluse dans le calcul de la valeur ajoutée qu'à
+hauteur des charges qui, ayant servi à déterminer le montant de la production
+immobilisée, peuvent être déduites de la valeur ajoutée.
+
+Pour les entreprises de production audiovisuelle ou cinématographique et de
+distribution cinématographique, se reporter au BOI-CVAE-BASE-20 (paragraphes
+160 et 170).
+
+**Subventions d'exploitation reçues**
+
+Les aides perçues au titre du fonds de solidarité sont exonérées d'impôt sur
+les sociétés, d'impôt sur le revenu et de toutes contributions et cotisations
+sociales d'origine légale ou conventionnelle. Les aides du fonds de
+solidarité, qui ont la nature de subventions d'exploitation, doivent néanmoins
+être incluses dans la valeur ajoutée. Ainsi, le montant des aides accordées
+dans le cadre du fonds de solidarité COVID doit être porté dans la case OF du
+tableau 2059-E.
+
+Les subventions d'exploitation à prendre en compte dans la valeur ajoutée
+s'entendent de celles qui doivent être comptabilisées au compte 741 du PCG.
+
+Toutefois, sont également prises en compte dans la valeur ajoutée les
+subventions qui seraient comptabilisées dans un autre compte (par exemple, le
+compte 742 Subventions d'équilibre) dès lors qu'elles permettent à
+l'entreprise de compenser l'insuffisance de certains produits d'exploitation
+ou de faire face à certaines charges d'exploitation.
+
+Les abandons de créances à caractère commercial perçus sont à comptabiliser en
+produit d’exploitation ou en produit financier selon la nature de l’opération.
+S’ils sont comptabilisés en produit d’exploitation, ils sont à retenir dans le
+calcul de la valeur ajoutée. En revanche, les abandons de créances à caractère
+autre que commercial dont bénéficie l’entreprise au cours d’un exercice clos
+ne sont pas à retenir dans la valeur ajoutée.
+
+**Variation positive des stocks**
+
+La variation positive des stocks à retenir dans la valeur ajoutée s'entend du
+solde créditeur, à l'issue de la période de référence, des comptes 603 et 713
+(Variations des stocks) du PCG.
+
+**Transferts de charges déductibles de la valeur ajoutée**
+
+Le règlement n° 2022-06 du 4 novembre 2022 de l’ANC a supprimé la technique
+des transferts de charges et les comptes afférents. Les comptes de transfert
+de charges ont ainsi été retirés du PCG. Ces frais sont désormais
+comptabilisés dans les comptes correspondant à la nature des frais engagés.
+
+Pour plus de précisions, il convient de se reporter au BOI-CVAE-BASE-20-20 §
+100.
+
+**Rentrées sur créances amorties lorsqu'elles se rapportent au résultat d'exploitation.**
+
+Lorsqu'elles se rapportent au résultat d'exploitation, les rentrées sur
+créances amorties sont ajoutées à la valeur ajoutée.
+
+**III - Charges à retenir pour le calcul de la valeur ajoutée**
+
+**Achats**
+
+Les achats s'entendent de l'ensemble des charges à comptabiliser dans les
+comptes 601 à 609 du PCG, à l'exception du compte 603 (Variation des stocks).
+
+Ces éléments s'apprécient pour leur montant net de rabais, remises et
+ristournes obtenus, d'où la prise en compte du compte 609 du PCG.
+
+**Variation négative des stocks**
+
+La variation négative des stocks à retenir dans la valeur ajoutée s'entend du
+solde débiteur, à l'issue de la période de référence, des comptes 603 et 713
+(Variation des stocks) du PCG.
+
+**Services extérieurs, à l'exception de certains loyers et des redevances**
+
+r
+
+Les services extérieurs s'entendent de l'ensemble des charges à comptabiliser
+dans les comptes 611 et 613 à 629 du PCG. Sont par conséquent déductibles les
+frais enregistrés aux comptes:
+
+**611**
+
+Sous-traitance générale;
+
+**613**
+
+Locations;
+
+**614**
+
+Charges locatives et de copropriété;
+
+**615**
+
+Entretiens et réparations;
+
+**616**
+
+Primes d'assurances;
+
+**OD**
+
+**OI**
+
+**XT**
+
+**ON**
+
+**OQ**
+
+**OR**
+
+**OS**
+
+r
+
+**617**
+
+Études et recherches;
+
+**618**
+
+Divers (documentation générale, etc.);
+
+**621**
+
+Personnel extérieur à l'entreprise;
+
+**622**
+
+Rémunérations d'intermédiaires et honoraires;
+
+**623**
+
+Publicité, publications, relations publiques;
+
+**624**
+
+Transports de biens et transports collectifs du personnel;
+
+**625**
+
+Déplacements, missions et réceptions;
+
+**626**
+
+Frais postaux et frais de télécommunication;
+
+**627**
+
+Frais bancaires et assimilés;
+
+**628**
+
+Divers (frais de recrutement de personnel).
+
+Ces éléments s'apprécient pour leur montant net de rabais, remises et
+ristournes obtenus (comptes 619 et 629).
+
+**Loyers et redevances, à l'exception de ceux afférents à des immobilisations corporelles mises à disposition dans le cadre d'une**
+
+**convention de location-gérance ou de crédit-bail ou encore d'une convention de location de plus de 6 mois.**
+
+Les loyers et redevances, qui doivent être comptabilisés dans les comptes 612
+et 613 du PCG, afférents aux biens corporels pris en location ou en
+sous-location pour une durée de plus de six mois ou en crédit-bail, ne sont
+pas admis en déduction de la valeur ajoutée. Il en va de même des redevances
+afférentes à ces biens lorsqu'elles résultent d'une convention de
+location-gérance. L’exclusion du droit à déduction des loyers et redevances de
+la valeur ajoutée de l’assujetti à la CVAE s’applique lorsque les conditions
+cumulatives suivantes sont remplies :
+
+- la convention conclue par l'assujetti doit porter au moins en partie sur la
+mise à disposition de biens corporels ;
+
+- elle doit avoir une durée de plus de six mois.
+
+La qualification juridique de la convention est sans incidence sur cette
+analyse. Il peut s’agir notamment d’une convention de crédit-bail, de
+location, de sous-location, de location-gérance, de concession ou de
+délégation de service public. Par conséquent, lorsqu’elle remplissent ces
+conditions, les redevances afférentes à des délégations de service public qui
+ont pour contrepartie la mise à disposition de biens corporels ne sont pas
+déductibles de l’assiette de la CVAE.
+
+Lorsque les biens pris en location par l'assujetti à la CVAE sont donnés en
+sous-location pour une durée de plus de six mois, les loyers dus sont admis en
+déduction de sa valeur ajoutée à concurrence du produit de cette
+sous-location, quelle que soit la situation de sous-locataire au regard de la
+CFE ou de la CVAE.
+
+Aucune déduction n'est admise au profit de l'assujetti qui prend les biens en
+crédit-bail ou en location-gérance et les donne en sous-location.
+
+**OZ**
+
+**OW**
+
+**O9**
+
+**Taxes déductibles de la valeur ajoutée:**
+
+Les impôts, taxes et versements assimilés, autres que les impôts sur les
+bénéfices et autres impôts assimilés, sont comptabilisés dans les comptes 631
+à 638 du PCG. Ces charges ne sont, en principe, pas déductibles de la valeur
+ajoutée. Par exception, sont admises en déduction de la valeur ajoutée:
+
+r les taxes sur le chiffre d'affaires et assimilées: ces dernières désignent
+la taxe sur la valeur ajoutée et les taxes qui, en application des normes
+comptables, grèvent le prix des biens et services vendus par l’entreprise. Il
+s’agit des taxes qui s’ajoutent comptablement au prix de vente, c’est-à-dire
+que leur montant est comptabilisé dans le chiffre d’affaires de l’entreprise
+en sus du prix de vente net de chaque bien et service (cf.
+
+BOI-CVAE-BASE-20-20) ; r les contributions indirectes.
+
+**Autres charges de gestion courante hors quotes-parts de résultat sur opérations faites en commun**
+
+r Les autres charges de gestion courante sont comptabilisées dans les comptes
+651 à 658 du PCG. r
+
+Elles sont admises en déduction de la valeur ajoutée, à l'exception des
+quotes-parts de résultat sur opérations faites en commun à comptabiliser au
+compte 655 du PCG.
+
+**Fraction déductible de la valeur ajoutée des dotations aux amortissements afférents à des immobilisations corporelles mises à disposition dans**
+
+**le cadre d'une convention de location-gérance ou de crédit-bail ou encore d'une convention de location de plus de 6 mois.**
+
+r En principe, les dotations aux amortissements pour dépréciation ne sont pas
+admises en déduction de la valeur ajoutée.
+
+| r | Par exception, la déduction de ces charges est autorisée uniquement lorsque les biens corporels auxquels elles se rapportent sont donnés en |
+|---|---|
+|  | location ou en sous-location pour une durée de plus de six mois, sont donnés en crédit-bail ou font l'objet d'un contrat de location-gérance, et ce |
+|  | quelle que soit la situation du locataire, du sous-locataire, du crédit-preneur ou du locataire-gérant au regard de la CFE. |
+| r | Le droit à déduction des dotations aux amortissements pour dépréciation ne s'applique qu'en proportion de la seule période de location, de sous- |
+|  | location, de crédit-bail ou de location-gérance. Ainsi, un prorata de déduction doit être retenu lorsque la période de location ne couvre pas l'intégralité |
+|  | de la période de référence. |
+| r | En pratique, cette ligne est à compléter par les entreprises qui donnent des biens corporels en crédit-bail ou en location pour une durée de plus de six |
+
+mois ou qui donnent ces mêmes biens en location-gérance. Les dotations aux
+amortissements pour dépréciation s'entendent de celles qui doivent être
+comptabilisées au compte 681 du PCG. Elles ne tiennent pas compte des
+dotations aux amortissements de nature fiscale (exemple : amortissement
+dégressif), lesquelles ne constatent pas une dépréciation des immobilisations
+corporelles et doivent être comptabilisés dans des comptes de dotations aux
+amortissements dérogatoires.
+
+**Moins-values de cession d'immobilisations corporelles et incorporelles**
+
+Les moins-values de cession d'immobilisations corporelles et incorporelles
+qu’elles se rapportent ou non à une activité normale et courante sont
+déductibles pour le calcul de la valeur ajoutée, sauf si elles sont
+directement liées à un événement majeur et inhabituel. Elles sont, en
+principe, constituées, pour chaque cession d'immobilisation remplissant la
+condition précitée, par la différence positive entre le montant du compte 657
+et celui du compte 757 du PCG.
+
+**IV – Valeur ajoutée produite**
+
+Le montant de la valeur ajoutée correspond à la somme du chiffre d'affaires de
+référence et des autres produits retenus pour le calcul. A cette somme, il
+convient de soustraire les charges retenues dans le calcul.
+
+**V – Cotisation sur la valeur ajoutée des entreprises**
+
+**Valeur ajoutée assujettie à la CVAE**
+
+Ce montant correspond au montant de la valeur ajoutée calculée en ligne OG
+diminué des exonérations de plein droit, permanentes ou temporaires,
+applicables à la CFE (articles 1449 à 1463 B du CGI, à l'exception du 3° de
+l'article 1459 du CGI), ces exonérations s'appliquant également à la CVAE
+(article 1586 ter II du CGI). En revanche, il ne doit pas être tenu compte ici
+des exonérations facultatives.
+
+Le montant mentionné à la ligne SA doit être reporté sur le formulaire n°
+1330-CVAE-SD pour les multi-établissements ainsi que sur les formulaires nos
+1329-AC et 1329-DEF.
+
+**OY**
+
+w
+
+**OG**
+
+**SA**
+
+Si la valeur ajoutée calculée est négative, il convient de reporter un montant
+égal à 0 au cadre C du formulaire n°1329-DEF et du relevé d'acompte n°1329-AC.
+
+**Entreprises soumises au dépôt du formulaire n° 1330-CVAE-SD**
+
+**Les entreprises dont le chiffre d'affaires est supérieur à 152 500 € (article 1586 ter du CGI) sont assujetties à la CVAE et soumises à l'obligation de dépôt de la**
+
+**déclaration n° 1330-CVAE-SD.**
+
+Toutes les entreprises assujetties à la CVAE doivent souscrire le formulaire
+n°1330-CVAE-SD par voie électronique.
+
+Ce dernier doit être souscrit au plus tard le deuxième jour ouvré suivant le
+1er mai de l'année qui suit celle de l'imposition.
+
+Un délai supplémentaire de 15 jours est accordé pour les formulaires
+télédéclarés.
+
+Le formulaire n° 1330-CVAE-SD et sa notice sont disponibles sur le site
+www.impots.gouv.fr
+
+**Cas particulier des entreprises soumises au régime micro-BIC et assujetties à la CVAE :**
+
+À la suite du relèvement des seuils d'application du régime micro-entreprise,
+des entreprises soumises au régime micro-BIC qui relèvent de la première
+catégorie (entreprises dont le commerce principal est la vente de biens et
+marchandises ou la fourniture de logement et dont le chiffre d'affaires est
+compris entre 152 500 € et le seuil maximal du régime micro-BIC, soit 188 700
+€) se trouvent également assujetties à la CVAE. Dans ce cas, elles n'ont pas
+de cotisation à verser, car elles sont situées sous le seuil de 500 000 € de
+chiffre d'affaires. Toutefois, elles sont tenues de déclarer leur valeur
+ajoutée.
+
+Ces entreprises n'étant pas soumises au dépôt d'une déclaration de résultats,
+elles ne peuvent pas bénéficier de la procédure déclarative simplifiée des
+entreprises mono-établissement et doivent donc déposer la déclaration n°
+1330-CVAE-SD accessible en ligne. Il est admis, à titre dérogatoire, le dépôt
+d'une déclaration n° 1330-CVAE-SD sous format papier auprès du service des
+impôts des entreprises (SIE) dont elles relèvent.
+
+Pour plus de précisions sur le sujet, voir le BOI-CVAE-BASE-20
+
+**Certaines entreprises sont dispensées du dépôt du formulaire n° 1330-CVAE-SD lorsqu'elles remplissent toutes les conditions suivantes :**
+
+| w | avoir dûment rempli le cadre intitulé « Cadre réservé au mono établissement au sens de la CVAE » de la déclaration de résultats (tableau n° 2059-E-SD) et coché |
+|---|---|
+|  | notamment la case « EV » ; |
+| w | ne disposer que d'un seul établissement au sens de la CFE; |
+| w | ne pas employer des salariés exerçant leur activité plus de trois mois sur un lieu hors de l'entreprise; |
+| w | ne pas être une société civile de moyens (SCM) |
+| w | ne pas exercer plusieurs activités nécessitant des déclarations de résultat de natures différentes; |
+| w | ne pas clôturer plusieurs exercices au cours de la période de référence CVAE; |
+| w | ne pas avoir fusionné au cours de la période de référence CVAE; |
+| w | ne pas être une entreprise qui, n'employant aucun salarié en France et n'exploitant aucun établissement en France, y exerce cependant une activité de location |
+|  | d'immeubles ou de vente d'immeubles ; |
+| w | ne pas disposer d'un exercice de plus de 12 mois en dehors de l'exercice de création ; |
+| w | ne pas être soumises au régime des micro entreprises. |
+
+GX Report de la ligne OX
+
+**EY**
+
+La détermination des effectifs au sens de la CVAE est précisée dans le
+BOI-CVAE-LIEU.
+
+Indication du chiffre d'affaires du groupe économique pour les entreprises qui
+répondent aux conditions de détention fixées au I de l'article 223 A du CGI
+(même si elles ne sont pas effectivement membres d'une intégration fiscale).
+
+**HX**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestValeurAjoutée:
+  résultat r contenu ValeurAjoutée
+
+champ d'application TestValeurAjoutée:
+  définition r égal à résultat de ValeurAjoutée avec {
+    -- chiffre_d_affaires: [150 000,50 €; 0 €; 0 €]
+    -- autres_produits: [0 €; 0 €; 2 000 €; 0 €; 0 €]
+    -- charges: [60 000 €; 0 €; 20 000,49 €; 6 000 €; 0 €; 0 €; 0 €; 0 €; 0 €]
+    -- ligne_sa: 66 001 €
+  }
+  assertion r.ligne_ox = 150 001 €
+  assertion r.ligne_om = 2 000 €
+  assertion r.ligne_oj = 86 000 €
+  assertion r.ligne_og = 66 001 €
+  assertion r.report_cadre_c = 66 001 €
+  assertion non r.dépôt_1330_cvae
+
+#[test]
+déclaration champ d'application TestSeuilDépôt:
+  résultat r contenu ValeurAjoutée
+
+champ d'application TestSeuilDépôt:
+  # 152 500 € exactement : pas « supérieur à 152.500 € ».
+  définition r égal à résultat de ValeurAjoutée avec {
+    -- chiffre_d_affaires: [152 500 €; 0 €; 0 €]
+    -- autres_produits: []
+    -- charges: []
+    -- ligne_sa: 152 500 €
+  }
+  assertion non r.dépôt_1330_cvae
+
+#[test]
+déclaration champ d'application TestValeurAjoutéeNégativeGrandsMontants:
+  résultat r contenu ValeurAjoutée
+
+champ d'application TestValeurAjoutéeNégativeGrandsMontants:
+  # Au-delà de 21 474 836,47 € ; valeur ajoutée négative : 0 au cadre C.
+  définition r égal à résultat de ValeurAjoutée avec {
+    -- chiffre_d_affaires: [25 000 000 €; 0 €; 0 €]
+    -- autres_produits: []
+    -- charges: [30 000 000 €]
+    -- ligne_sa: -5 000 000 €
+  }
+  assertion r.ligne_og = -5 000 000 €
+  assertion r.report_cadre_c = 0 €
+  assertion r.dépôt_1330_cvae
+```

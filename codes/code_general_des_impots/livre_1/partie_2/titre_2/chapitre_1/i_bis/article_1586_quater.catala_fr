@@ -1,0 +1,1461 @@
+> Module Cgi_1586_quater
+
+## Code général des impôts, article 1586 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre premier : Impôts directs et taxes assimilées ; I bis : Cotisation sur la valeur ajoutée des entreprises_
+
+**Taux de la CVAE et dégrèvement (I et II).** Le champ TauxCvae donne le taux
+appliqué à la valeur ajoutée en fonction du chiffre d'affaires (I, a à e),
+exprimé en pourcentage et arrondi au centième le plus proche, et le montant
+du dégrèvement du II (chiffre d'affaires inférieur à 2 000 000 €). Le champ
+CotisationCvae applique ce taux à la valeur ajoutée et retranche le
+dégrèvement, sans descendre sous zéro.
+
+La date d'appréciation est le 1er janvier de l'année d'imposition : chaque
+rédaction vaut pour la CVAE due au titre des années civiles qu'elle couvre
+(0,28 % au plus en 2024, 0,19 % en 2025, 0,28 % en 2026 et 2027, 0,19 % en
+2028, 0,09 % en 2029). L'article 1586 ter, qui soumet les entreprises à la
+CVAE, est abrogé au 1er janvier 2030 : le taux de la dernière rédaction
+(LEGIARTI000051249022, sans date de fin dans LEGI) ne s'applique alors plus,
+ce que ce module ne dit pas.
+
+Lectures retenues. Jusqu'en 2022 le I est écrit comme un dégrèvement (la
+différence entre la cotisation à 1,5 % ou 0,75 % et l'application du taux) :
+le résultat est le même, la valeur ajoutée multipliée par le taux. Le taux
+du e (au-delà de 50 000 000 €) n'est pas arrondi. Aux bornes (500 000 €,
+3 000 000 €, 10 000 000 €, 50 000 000 €) les formules voisines donnent le
+même taux. Reste à l'appréciation : le chiffre d'affaires à retenir (corrigé
+pour une année pleine, article 1586 quinquies ; somme des chiffres
+d'affaires du groupe au I bis ; opérations du III), la contribution
+complémentaire de 2025 (loi n° 2025-127, art. 62, non codifiée), la
+cotisation minimum puis la franchise de 63 € (article 1586 septies) et
+l'arrondi à l'euro de l'article 1724.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1586quater_2011_01_01
+  -- Cgi1586quater_2015_01_01
+  -- Cgi1586quater_2018_01_01
+  -- Cgi1586quater_2019_01_01
+  -- Cgi1586quater_2020_12_31
+  -- Cgi1586quater_2023_01_01
+  -- Cgi1586quater_2024_01_01
+  -- Cgi1586quater_2025_01_01
+  -- Cgi1586quater_2026_01_01
+  -- Cgi1586quater_2028_01_01
+  -- Cgi1586quater_2029_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TauxCvae:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires du 1 du II de l'article 1586 ter, pour une année pleine.
+  entrée chiffre_affaires contenu argent
+  interne texte contenu Texte
+  # Taux en points de pourcentage : 0,5 vaut 0,5 %.
+  interne taux_b contenu décimal
+  interne taux_c contenu décimal
+  interne base_d contenu décimal
+  interne taux_d contenu décimal
+  interne taux_e contenu décimal
+  interne dégrèvement_petite_entreprise contenu argent
+  # En pourcentage : 0,08 vaut 0,08 %.
+  résultat taux contenu décimal
+  résultat dégrèvement contenu argent
+
+déclaration champ d'application CotisationCvae:
+  entrée date_appréciation contenu date
+  entrée chiffre_affaires contenu argent
+  # Valeur ajoutée du 1 du II de l'article 1586 ter, après le plafond du 7
+  # du I de l'article 1586 sexies.
+  entrée valeur_ajoutée contenu argent
+  interne barème contenu TauxCvae
+  résultat taux contenu décimal
+  résultat cotisation_avant_dégrèvement contenu argent
+  résultat dégrèvement contenu argent
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1586quater_2011_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi1586quater_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1586quater_2018_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1586quater_2019_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1586quater_2020_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1586quater_2023_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi1586quater_2024_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi1586quater_2025_01_01
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi1586quater_2026_01_01
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2028-01-01|
+  conséquence égal à Cgi1586quater_2028_01_01
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2029-01-01|
+  conséquence égal à Cgi1586quater_2029_01_01
+```
+
+### Version du 2011-01-01 au 2015-01-01 | LEGIARTI000023380918
+
+I. – Les entreprises bénéficient d'un dégrèvement de cotisation sur la valeur
+ajoutée des entreprises. Il est égal à la différence entre le montant de cette
+cotisation et l'application à la valeur ajoutée mentionnée au 1 du II de
+l'article 1586 ter d'un taux calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,5 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,5 % + 0,9 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+1,4 % + 0,1 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 1,5 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une société est membre d'un groupe mentionné à l'article 223
+A, le chiffre d'affaires à retenir pour l'application du I s'entend de la
+somme des chiffres d'affaires de chacune des sociétés membres du groupe.
+
+Le présent I bis n'est pas applicable aux sociétés membres d'un groupe dont la
+société mère au sens de l'article 223 A bénéficie des dispositions du b du I
+de l'article 219.
+
+II. – Le montant du dégrèvement est majoré de 1 000 € pour les entreprises
+dont le chiffre d'affaires est inférieur à 2 000 000 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2015-01-01 au 2018-01-01 | LEGIARTI000029355602
+
+I. – Les entreprises bénéficient d'un dégrèvement de cotisation sur la valeur
+ajoutée des entreprises. Il est égal à la différence entre le montant de cette
+cotisation et l'application à la valeur ajoutée mentionnée au 1 du II de
+l'article 1586 ter d'un taux calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,5 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,5 % + 0,9 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+1,4 % + 0,1 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 1,5 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une société est membre d'un groupe mentionné à l'article 223 A
+ou à l'article 223 A bis, le chiffre d'affaires à retenir pour l'application
+du I s'entend de la somme des chiffres d'affaires de chacune des sociétés
+membres du groupe.
+
+Le présent I bis n'est pas applicable aux sociétés membres d'un groupe dont la
+société mère au sens de l'article 223 A ou de l'article 223 A bis bénéficie
+des dispositions du b du I de l'article 219.
+
+II. – Le montant du dégrèvement est majoré de 1 000 € pour les entreprises
+dont le chiffre d'affaires est inférieur à 2 000 000 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036426633
+
+I. – Les entreprises bénéficient d'un dégrèvement de cotisation sur la valeur
+ajoutée des entreprises. Il est égal à la différence entre le montant de cette
+cotisation et l'application à la valeur ajoutée mentionnée au 1 du II de
+l'article 1586 ter d'un taux calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,5 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,5 % + 0,9 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+1,4 % + 0,1 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 1,5 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis.-Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Le montant du dégrèvement est majoré de 1 000 € pour les entreprises
+dont le chiffre d'affaires est inférieur à 2 000 000 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2019-01-01 au 2020-12-31 | LEGIARTI000033805504
+
+I. – Les entreprises bénéficient d'un dégrèvement de cotisation sur la valeur
+ajoutée des entreprises. Il est égal à la différence entre le montant de cette
+cotisation et l'application à la valeur ajoutée mentionnée au 1 du II de
+l'article 1586 ter d'un taux calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,5 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,5 % + 0,9 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+1,4 % + 0,1 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 1,5 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Le montant du dégrèvement est majoré de 1 000 € pour les entreprises
+dont le chiffre d'affaires est inférieur à 2 000 000 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2020-12-31 au 2023-01-01 | LEGIARTI000042908009
+
+I. – Les entreprises bénéficient d'un dégrèvement de cotisation sur la valeur
+ajoutée des entreprises. Il est égal à la différence entre le montant de cette
+cotisation et l'application à la valeur ajoutée mentionnée au 1 du II de
+l'article 1586 ter d'un taux calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,25 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,25 % + 0,45 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,7 % + 0,05 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,75 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Le montant du dégrèvement est majoré de 500 € pour les entreprises dont
+le chiffre d'affaires est inférieur à 2 000 000 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046875482
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,125 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,125 % + 0,225 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,35 % + 0,025 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 € ;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,375 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 250 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2024-01-01 au 2025-01-01 | LEGIARTI000048847002
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,094 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,094 % + 0,169 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,263 % + 0,019 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 €
+;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,28 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 188 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2025-01-01 au 2026-01-01 | LEGIARTI000048860922
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,063 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,063 % + 0,113 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,175 % + 0,013 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 €
+;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,19 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 125 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2026-01-01 au 2028-01-01 | LEGIARTI000048860944
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,094 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,094 % + 0,169 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,263 % + 0,019 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 €
+;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,28 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 188 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version du 2028-01-01 au 2029-01-01 | LEGIARTI000051242682
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,063 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,063 % + 0,113 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,175 % + 0,013 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 €
+;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,19 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 125 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Version à compter du 2029-01-01 | LEGIARTI000051249022
+
+I. – Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l'article
+1586 ter est calculé de la manière suivante :
+
+a) Pour les entreprises dont le chiffre d'affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+b) Pour les entreprises dont le chiffre d'affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à :
+
+0,031 % × (montant du chiffre d'affaires-500 000 €)/2 500 000 € ;
+
+c) Pour les entreprises dont le chiffre d'affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à :
+
+0,031 % + 0,056 % × (montant du chiffre d'affaires-3 000 000 €)/7 000 000 € ;
+
+d) Pour les entreprises dont le chiffre d'affaires est compris entre 10 000
+000 € et 50 000 000 €, le taux est égal à :
+
+0,087 % + 0,006 % × (montant du chiffre d'affaires-10 000 000 €)/40 000 000 €
+;
+
+e) Pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, à 0,09 %.
+
+Les taux mentionnés aux b, c et d sont exprimés en pourcentages et arrondis au
+centième le plus proche.
+
+Pour l'application du présent article, le chiffre d'affaires s'entend de celui
+mentionné au 1 du II de l'article 1586 ter.
+
+I bis. – Lorsqu'une entreprise, quels que soient son régime d'imposition des
+bénéfices, le lieu d'établissement, la composition du capital et le régime
+d'imposition des bénéfices des entreprises qui la détiennent, remplit les
+conditions de détention fixées au I de l'article 223 A pour être membre d'un
+groupe, le chiffre d'affaires à retenir pour l'application du I du présent
+article s'entend de la somme de son chiffre d'affaires et des chiffres
+d'affaires des entreprises qui remplissent les mêmes conditions pour être
+membres du même groupe.
+
+Le premier alinéa du présent I bis s'applique, y compris lorsque les
+entreprises mentionnées à ce même premier alinéa ne sont pas membres d'un
+groupe mentionné aux articles 223 A ou 223 A bis.
+
+Ledit premier alinéa n'est pas applicable lorsque la somme des chiffres
+d'affaires mentionnée au même premier alinéa est inférieure à 7 630 000 €.
+
+II. – Les entreprises dont le chiffre d'affaires est inférieur à 2 000 000 €
+bénéficient d'un dégrèvement de 63 €.
+
+III. – En cas d'apport, de cession d'activité ou de scission d'entreprise
+réalisés à compter du 22 octobre 2009 ou de transmission universelle du
+patrimoine mentionnée à l'article 1844-5 du code civil réalisée à compter du
+1er janvier 2010, le chiffre d'affaires à retenir pour l'application du I du
+présent article est égal à la somme des chiffres d'affaires des entreprises
+parties à l'opération lorsque l'entité à laquelle l'activité est transmise est
+détenue, directement ou indirectement, à plus de 50 % soit par l'entreprise
+cédante ou apporteuse ou les associés de l'entreprise scindée réunis, soit par
+une entreprise qui détient, directement ou indirectement, à plus de 50 %
+l'entreprise cédante ou apporteuse ou les entreprises issues de la scission
+réunies, soit par une entreprise détenue, directement ou indirectement, à plus
+de 50 % par l'entreprise cédante ou apporteuse ou par les associés de
+l'entreprise scindée réunis, tant que les conditions suivantes sont
+simultanément remplies :
+
+– la somme des cotisations dues minorées des dégrèvements prévus au présent
+article, d'une part, par l'entreprise cédante, apporteuse ou scindée et,
+d'autre part, par le nouvel exploitant est inférieure, sans application du
+premier alinéa, d'au moins 10 % aux impositions au titre de la cotisation sur
+la valeur ajoutée des entreprises qui auraient été dues par ces mêmes
+entreprises en l'absence de réalisation de l'opération, minorées des
+dégrèvements prévus au présent article ;
+
+– l'activité continue d'être exercée par ces dernières ou par une ou plusieurs
+de leurs filiales ;
+
+– les entreprises en cause ont des activités similaires ou complémentaires.
+
+Les conditions d'exercice de la détention de capital prévues au premier alinéa
+doivent être remplies à un moment quelconque au cours des six mois qui
+précèdent la date de réalisation de l'opération mentionnée au premier alinéa.
+
+Le présent III ne s'applique plus à compter de la huitième année suivant
+l'opération d'apport, de cession d'activité, de scission d'entreprise ou de
+transmission universelle du patrimoine mentionnée à l'article 1844-5 du code
+civil en cause.
+
+### Règles calculées
+
+```catala
+champ d'application TauxCvae:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, b à e, rédactions de 2011 à 2019 : 0,5 %, 0,9 %, 1,4 %, 0,1 %, 1,5 % ;
+  # II : 1 000 €.
+  définition taux_b sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 0,5
+  définition taux_c sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 0,9
+  définition base_d sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 1,4
+  définition taux_d sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 0,1
+  définition taux_e sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 1,5
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2011_01_01
+    ou texte sous forme Cgi1586quater_2015_01_01
+    ou texte sous forme Cgi1586quater_2018_01_01
+    ou texte sous forme Cgi1586quater_2019_01_01
+  conséquence égal à 1 000 €
+
+  # Rédaction du 31 décembre 2020 (années 2021 et 2022) : 0,25 %, 0,45 %,
+  # 0,7 %, 0,05 %, 0,75 % ; II : 500 €.
+  définition taux_b sous condition texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 0,25
+  définition taux_c sous condition texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 0,45
+  définition base_d sous condition texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 0,7
+  définition taux_d sous condition texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 0,05
+  définition taux_e sous condition texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 0,75
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2020_12_31
+  conséquence égal à 500 €
+
+  # Année 2023 : 0,125 %, 0,225 %, 0,35 %, 0,025 %, 0,375 % ; II : 250 €.
+  définition taux_b sous condition texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 0,125
+  définition taux_c sous condition texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 0,225
+  définition base_d sous condition texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 0,35
+  définition taux_d sous condition texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 0,025
+  définition taux_e sous condition texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 0,375
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2023_01_01
+  conséquence égal à 250 €
+
+  # Années 2024, 2026 et 2027 : 0,094 %, 0,169 %, 0,263 %, 0,019 %, 0,28 % ;
+  # II : 188 €.
+  définition taux_b sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 0,094
+  définition taux_c sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 0,169
+  définition base_d sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 0,263
+  définition taux_d sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 0,019
+  définition taux_e sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 0,28
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2024_01_01
+    ou texte sous forme Cgi1586quater_2026_01_01
+  conséquence égal à 188 €
+
+  # Années 2025 et 2028 : 0,063 %, 0,113 %, 0,175 %, 0,013 %, 0,19 % ;
+  # II : 125 €.
+  définition taux_b sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 0,063
+  définition taux_c sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 0,113
+  définition base_d sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 0,175
+  définition taux_d sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 0,013
+  définition taux_e sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 0,19
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2025_01_01
+    ou texte sous forme Cgi1586quater_2028_01_01
+  conséquence égal à 125 €
+
+  # À compter de 2029 : 0,031 %, 0,056 %, 0,087 %, 0,006 %, 0,09 % ;
+  # II : 63 €.
+  définition taux_b sous condition texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 0,031
+  définition taux_c sous condition texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 0,056
+  définition base_d sous condition texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 0,087
+  définition taux_d sous condition texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 0,006
+  définition taux_e sous condition texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 0,09
+  définition dégrèvement_petite_entreprise sous condition
+    texte sous forme Cgi1586quater_2029_01_01
+  conséquence égal à 63 €
+
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    # I, a : inférieur à 500 000 €, taux nul.
+    si chiffre_affaires < 500 000 € alors 0,0
+    # I, b : entre 500 000 € et 3 000 000 €, arrondi au centième.
+    sinon si chiffre_affaires <= 3 000 000 € alors
+      Décimal.arrondi_à_la_décimale de
+        (taux_b * ((chiffre_affaires - 500 000 €) / 2 500 000 €)), 2
+    # I, c : entre 3 000 000 € et 10 000 000 €.
+    sinon si chiffre_affaires <= 10 000 000 € alors
+      Décimal.arrondi_à_la_décimale de
+        (taux_b + taux_c * ((chiffre_affaires - 3 000 000 €) / 7 000 000 €)),
+        2
+    # I, d : entre 10 000 000 € et 50 000 000 €.
+    sinon si chiffre_affaires <= 50 000 000 € alors
+      Décimal.arrondi_à_la_décimale de
+        (base_d
+         + taux_d * ((chiffre_affaires - 10 000 000 €) / 40 000 000 €)),
+        2
+    # I, e : supérieur à 50 000 000 €.
+    sinon taux_e
+
+  # II : chiffre d'affaires inférieur à 2 000 000 €.
+  définition dégrèvement sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si chiffre_affaires < 2 000 000 € alors dégrèvement_petite_entreprise
+    sinon 0 €
+
+champ d'application CotisationCvae:
+  définition barème égal à résultat de TauxCvae avec {
+    -- date_appréciation: date_appréciation
+    -- chiffre_affaires: chiffre_affaires
+  }
+  définition taux égal à barème.taux
+  # Une valeur ajoutée négative ne donne pas de cotisation.
+  définition cotisation_avant_dégrèvement égal à
+    si valeur_ajoutée <= 0 € alors 0 € sinon valeur_ajoutée * (taux / 100,0)
+  # II : le dégrèvement ne dépasse pas la cotisation.
+  définition dégrèvement égal à
+    si barème.dégrèvement > cotisation_avant_dégrèvement
+    alors cotisation_avant_dégrèvement sinon barème.dégrèvement
+  définition cotisation égal à cotisation_avant_dégrèvement - dégrèvement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTauxParAnnée:
+  résultat t2019 contenu TauxCvae
+  résultat t2021 contenu TauxCvae
+  résultat t2023 contenu TauxCvae
+  résultat t2024 contenu TauxCvae
+  résultat t2025 contenu TauxCvae
+  résultat t2026 contenu TauxCvae
+  résultat t2027 contenu TauxCvae
+  résultat t2028 contenu TauxCvae
+  résultat t2029 contenu TauxCvae
+
+champ d'application TestTauxParAnnée:
+  # 2 700 000 € : la fraction (2 700 000 - 500 000) / 2 500 000 vaut 0,88.
+  définition t2019 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2019-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2019.taux = 0,44
+  assertion t2019.dégrèvement = 0 €
+  définition t2021 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2021-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2021.taux = 0,22
+  définition t2023 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2023-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2023.taux = 0,11
+  définition t2024 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2024-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2024.taux = 0,08
+  # 0,063 × 0,88 = 0,05544, arrondi à 0,06.
+  définition t2025 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2025-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2025.taux = 0,06
+  # 0,094 × 0,88 = 0,08272, arrondi à 0,08.
+  définition t2026 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2026.taux = 0,08
+  définition t2027 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2027-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2027.taux = 0,08
+  définition t2028 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2028-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2028.taux = 0,06
+  # 0,031 × 0,88 = 0,02728, arrondi à 0,03.
+  définition t2029 égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2029-01-01| -- chiffre_affaires: 2 700 000 € }
+  assertion t2029.taux = 0,03
+
+#[test]
+déclaration champ d'application TestTranches2026:
+  résultat a contenu TauxCvae
+  résultat b contenu TauxCvae
+  résultat c contenu TauxCvae
+  résultat d contenu TauxCvae
+  résultat e contenu TauxCvae
+  résultat f contenu TauxCvae
+  résultat g contenu TauxCvae
+  résultat h contenu TauxCvae
+
+champ d'application TestTranches2026:
+  définition a égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 499 999,99 € }
+  assertion a.taux = 0,0
+  assertion a.dégrèvement = 188 €
+  définition b égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 500 000 € }
+  assertion b.taux = 0,0
+  # 0,094 × 1 500 000 / 2 500 000 = 0,0564.
+  définition c égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 2 000 000 € }
+  assertion c.taux = 0,06
+  assertion c.dégrèvement = 0 €
+  définition d égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 3 000 000 € }
+  assertion d.taux = 0,09
+  # 0,094 + 0,169 × 0,5 = 0,1785.
+  définition e égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 6 500 000 € }
+  assertion e.taux = 0,18
+  # 0,263 + 0,019 × 0,5 = 0,2725.
+  définition f égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 30 000 000 € }
+  assertion f.taux = 0,27
+  # 0,263 + 0,019 = 0,282, arrondi à 0,28.
+  définition g égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 50 000 000 € }
+  assertion g.taux = 0,28
+  définition h égal à résultat de TauxCvae avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 50 000 000,01 € }
+  assertion h.taux = 0,28
+
+#[test]
+déclaration champ d'application TestCotisation:
+  résultat petite contenu CotisationCvae
+  résultat absorbée contenu CotisationCvae
+  résultat grande contenu CotisationCvae
+  résultat négative contenu CotisationCvae
+  résultat ancienne contenu CotisationCvae
+
+champ d'application TestCotisation:
+  # 2026, 1 500 000 € : 0,094 × 0,4 = 0,0376, arrondi à 0,04 % ;
+  # 800 000 € × 0,04 % = 320 €, moins 188 €.
+  définition petite égal à résultat de CotisationCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 1 500 000 €
+    -- valeur_ajoutée: 800 000 €
+  }
+  assertion petite.taux = 0,04
+  assertion petite.cotisation_avant_dégrèvement = 320 €
+  assertion petite.dégrèvement = 188 €
+  assertion petite.cotisation = 132 €
+  # 800 000 € : 0,094 × 0,12 = 0,01128, arrondi à 0,01 %.
+  définition absorbée égal à résultat de CotisationCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 800 000 €
+    -- valeur_ajoutée: 400 000 €
+  }
+  assertion absorbée.taux = 0,01
+  assertion absorbée.cotisation_avant_dégrèvement = 40 €
+  assertion absorbée.dégrèvement = 40 €
+  assertion absorbée.cotisation = 0 €
+  # Au-delà de 2^31 centimes : 100 000 000 € × 0,28 %.
+  définition grande égal à résultat de CotisationCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 120 000 000 €
+    -- valeur_ajoutée: 100 000 000 €
+  }
+  assertion grande.cotisation = 280 000 €
+  définition négative égal à résultat de CotisationCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- chiffre_affaires: 5 000 000 €
+    -- valeur_ajoutée: 0 € - 10 000 €
+  }
+  assertion négative.cotisation = 0 €
+  # 2019, 1 500 000 € : 0,5 × 0,4 = 0,2 % ; 1 600 € moins 1 000 €.
+  définition ancienne égal à résultat de CotisationCvae avec {
+    -- date_appréciation: |2019-01-01|
+    -- chiffre_affaires: 1 500 000 €
+    -- valeur_ajoutée: 800 000 €
+  }
+  assertion ancienne.cotisation = 600 €
+```

@@ -1,0 +1,554 @@
+/**
+ * Tax regimes of small businesses (micro, régime simplifié), the personal-tax
+ * rules Kledg uses (pay of majority managers, deductible CSG, contribution
+ * on high incomes, capital gains of small businesses, optional
+ * contributions) and declaration duties (fees return, paper filing,
+ * payment with the VAT return).
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import * as Micro from '../generated/Cgi_50_0.js'
+import * as Pay from '../generated/Cgi_62.js'
+import * as Gain from '../generated/Cgi_151_septies.js'
+import * as Madelin from '../generated/Cgi_154_bis.js'
+import * as Csg from '../generated/Cgi_154_quinquies.js'
+import * as Cehr from '../generated/Cgi_223_sexies.js'
+import * as Fees from '../generated/Cgi_240.js'
+import * as Recall from '../generated/Cgi_243_bis.js'
+import * as Simplified from '../generated/Cgi_302_septies_a_bis.js'
+import * as VatPay from '../generated/Cgi_1692.js'
+import * as VatPayCibs from '../generated/Cibs_l171_2.js'
+import * as Fine from '../generated/Cgi_1736.js'
+import * as Paper from '../generated/Cgi_1738.js'
+
+type Versions<T extends { tag: string }> = Record<Exclude<T['tag'], 'AucunTexte'>, string>
+
+/** A Catala decimal as a number (a rate such as 0.71). */
+const ratio = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+/** A Catala decimal as basis points (71 % is 7 100), exact for the rates of these articles. */
+const basisPoints = (d: R.Decimal): number => Number((d.num * 10_000n) / d.den)
+
+function whole(n: number, name: string): R.Integer {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+  return BigInt(n)
+}
+
+// Micro-BIC regime (CGI art. 50-0)
+
+const MICRO_IDS: Versions<Micro.Texte> = {
+  Cgi500_2018_01_01: 'LEGIARTI000036426875',
+  Cgi500_2020_07_25: 'LEGIARTI000042159220',
+  Cgi500_2022_01_01: 'LEGIARTI000044978433',
+  Cgi500_2023_06_03: 'LEGIARTI000047622490',
+  Cgi500_2023_12_31: 'LEGIARTI000048844097',
+  Cgi500_2024_11_21: 'LEGIARTI000050623641',
+  Cgi500_2025_02_16: 'LEGIARTI000051219252',
+  Cgi500_2026_07_01: 'LEGIARTI000054373853',
+}
+
+function microVersion(asOf: string, part: string): { version: string; sources: LawSource[] } | null {
+  const { texte } = Micro.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return null
+  return { version: texte.tag, sources: [art(`CGI, art. 50-0, ${part}`, MICRO_IDS[texte.tag])] }
+}
+
+/** Turnover excluding tax of a calendar year, by category of CGI art. 50-0, 1, already adjusted to a full year. */
+export interface MicroTurnover {
+  /** 1°: sales of goods, food and drink, accommodation. */
+  salesCents: number
+  /** 1° bis (from the version of 2023-12-31): furnished tourist lettings the version puts there; counted with `otherCents` before. */
+  touristLettingsCents?: number
+  /** 2°: other businesses. */
+  otherCents: number
+}
+
+function turnover(t: MicroTurnover, name: string): Micro.ChiffresAffaires {
+  return {
+    ventes: money(t.salesCents, `${name}.salesCents`),
+    meublesDeTourisme: money(t.touristLettingsCents ?? 0, `${name}.touristLettingsCents`),
+    autres: money(t.otherCents, `${name}.otherCents`),
+  }
+}
+
+export interface MicroCeilings {
+  salesCeilingCents: number
+  otherCeilingCents: number
+  /** Null before the version of 2023-12-31, which created the 1° bis. */
+  touristLettingsCeilingCents: number | null
+  salesAllowanceBp: number
+  otherAllowanceBp: number
+  touristLettingsAllowanceBp: number | null
+  minimumAllowanceCents: number
+}
+
+/**
+ * Micro-BIC ceilings and allowances. The triennial ceilings apply from 1 January of 2020, 2023 and 2026 but LEGI
+ * carries them from the codification decree (25 July 2020, 3 June 2023, 1 July 2026): pass 31 December of the year.
+ */
+export function microCeilings(input: { asOf: string }): Dated<MicroCeilings> {
+  const v = microVersion(input.asOf, '1')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Micro.plafondsMicro({ dateAppreciationIn: day(input.asOf) })
+  const tourist = r.categorieMeublesDeTourisme
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    ...v,
+    salesCeilingCents: cents(r.plafondVentes),
+    otherCeilingCents: cents(r.plafondAutres),
+    touristLettingsCeilingCents: tourist ? cents(r.plafondMeublesDeTourisme) : null,
+    salesAllowanceBp: basisPoints(r.tauxAbattementVentes),
+    otherAllowanceBp: basisPoints(r.tauxAbattementAutres),
+    touristLettingsAllowanceBp: tourist ? basisPoints(r.tauxAbattementMeublesDeTourisme) : null,
+    minimumAllowanceCents: cents(r.abattementMinimal),
+  }
+}
+
+export interface MicroRegime {
+  previousYearWithinLimits: boolean
+  yearBeforeWithinLimits: boolean
+  /** The ceilings are met the previous calendar year or the year before it. */
+  applies: boolean
+}
+
+/** Whether the turnover allows the micro-BIC regime: whole turnover within the 1° ceiling, 1° bis and 2° turnovers within theirs, the previous year or the one before. Pass 31 December of the year as `asOf`. */
+export function microRegime(input: { asOf: string; previousYear: MicroTurnover; yearBefore: MicroTurnover }): Dated<MicroRegime> {
+  const v = microVersion(input.asOf, '1')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Micro.regimeMicro({ dateAppreciationIn: day(input.asOf), anneePrecedenteIn: turnover(input.previousYear, 'previousYear'), penultiemeAnneeIn: turnover(input.yearBefore, 'yearBefore') })
+  return { applicable: true, asOf: input.asOf, ...v, previousYearWithinLimits: r.limitesRespecteesAnneePrecedente, yearBeforeWithinLimits: r.limitesRespecteesPenultiemeAnnee, applies: r.regimeApplicable }
+}
+
+export interface MicroProfit {
+  salesAllowanceCents: number
+  touristLettingsAllowanceCents: number
+  otherAllowanceCents: number
+  taxableProfitCents: number
+}
+
+/** Taxable profit under the micro-BIC regime: turnover less 71 %, 50 % or 30 %, each allowance of 305 € at least and no more than its turnover. */
+export function microProfit(input: { asOf: string; turnover: MicroTurnover }): Dated<MicroProfit> {
+  const v = microVersion(input.asOf, '1')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Micro.beneficeMicro({ dateAppreciationIn: day(input.asOf), chiffreAffairesIn: turnover(input.turnover, 'turnover') })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    ...v,
+    salesAllowanceCents: cents(r.abattementVentes),
+    touristLettingsAllowanceCents: cents(r.abattementMeublesDeTourisme),
+    otherAllowanceCents: cents(r.abattementAutres),
+    taxableProfitCents: cents(r.resultatImposable),
+  }
+}
+
+export interface MicroExclusionInput {
+  asOf: string
+  /** Company whose results are taxed under the régime des sociétés de personnes of CGI art. 8. */
+  partnership: boolean
+  /** SARL whose sole associé is a natural person who manages it (EURL). */
+  singleMemberSarlRunByItsOwner: boolean
+  /** Legal person subject to impôt sur les sociétés. */
+  subjectToCorporateTax: boolean
+}
+
+/** Whether a business is excluded from the micro regime by its form (CGI art. 50-0, 2, c and d). */
+export function microExclusion(input: MicroExclusionInput): Dated<{ excluded: boolean }> {
+  const v = microVersion(input.asOf, '2, c et d')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Micro.exclusionMicro({ dateAppreciationIn: day(input.asOf), societeDePersonnesIn: input.partnership, sarlAssocieUniqueDirigeantIn: input.singleMemberSarlRunByItsOwner, passibleImpotSurLesSocietesIn: input.subjectToCorporateTax })
+  return { applicable: true, asOf: input.asOf, ...v, excluded: r.exclue }
+}
+
+// Pay of majority managers taxed as salaries (CGI art. 62)
+
+export type ManagerKind = 'sarl_majority_manager' | 'sca_manager' | 'partnership_partner' | 'other'
+
+export interface ManagerPayInput {
+  asOf: string
+  kind: ManagerKind
+  /** SARL that opted for the régime des sociétés de personnes (CGI art. 239 bis AA, 239 bis AB). */
+  sarlTaxedAsPartnership?: boolean
+  /** Partnership that opted for impôt sur les sociétés. */
+  partnershipUnderCorporateTax?: boolean
+  /** Pay deductible from the profit subject to IS (CGI art. 211). */
+  deductible: boolean
+  payCents: number
+  /** Contributions and premiums deductible under CGI art. 154 bis. */
+  deductibleContributionsCents: number
+}
+
+/** Whether a pay falls under CGI art. 62, and the amount the salary rules then apply to: the pay less the contributions of art. 154 bis. */
+export function managerPay(input: ManagerPayInput): Dated<{ underArticle62: boolean; amountBeforeSalaryRulesCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Pay.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const B = Pay.Beneficiaire
+  const kind = { sarl_majority_manager: B.GerantMajoritaireSarl, sca_manager: B.GerantCommanditeParActions, partnership_partner: B.AssocieSocieteDePersonnes, other: B.AutreBeneficiaire }[input.kind]
+  const r = Pay.remunerationArticle62({
+    dateAppreciationIn: asOf,
+    beneficiaireIn: kind(null),
+    sarlAuRegimeDesSocietesDePersonnesIn: input.sarlTaxedAsPartnership ?? false,
+    societeDePersonnesALImpotSurLesSocietesIn: input.partnershipUnderCorporateTax ?? false,
+    admiseEnDeductionIn: input.deductible,
+    remunerationIn: money(input.payCents, 'payCents'),
+    cotisationsDeductiblesIn: money(input.deductibleContributionsCents, 'deductibleContributionsCents'),
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 62', 'LEGIARTI000019288260')], underArticle62: r.releveDeLArticle, amountBeforeSalaryRulesCents: cents(r.montantAvantReglesDesSalaires) }
+}
+
+// Capital gains of small businesses (CGI art. 151 septies, II)
+
+const GAIN_IDS: Versions<Gain.Texte> = {
+  Cgi151septies2018_02_09: 'LEGIARTI000036591469',
+  Cgi151septies2023_12_31: 'LEGIARTI000048833550',
+  Cgi151septies2025_02_16: 'LEGIARTI000051216302',
+}
+
+export type GainActivity = 'sales_or_accommodation' | 'other' | 'farming' | 'farming_transfer_to_young_farmer'
+
+export interface SmallBusinessGainInput {
+  /** Day of the disposal. */
+  asOf: string
+  activity: GainActivity
+  /** Average yearly receipts excluding tax of CGI art. 151 septies, IV. */
+  yearlyReceiptsCents: number
+  /** Net gain of the disposal (a negative number for a loss). */
+  netGainCents: number
+  activityHeldFiveYears: boolean
+  /** Expropriation or insurance payout: the five years are not required (V). */
+  expropriationOrInsurance?: boolean
+}
+
+export interface SmallBusinessGain {
+  fullExemptionCeilingCents: number
+  noExemptionFloorCents: number
+  /** 1 up to the first threshold, 0 from the second, in proportion between them. */
+  exemptRate: number
+  exemptCents: number
+  taxableCents: number
+}
+
+/** Exemption of the professional capital gain of a business with one category of activity: full up to the receipts threshold, partial up to the second one. */
+export function smallBusinessGainExemption(input: SmallBusinessGainInput): Dated<SmallBusinessGain> {
+  const asOf = day(input.asOf)
+  const { texte } = Gain.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const A = Gain.Activite
+  const activity = { sales_or_accommodation: A.VenteOuLogement, other: A.AutreActivite, farming: A.Agricole, farming_transfer_to_young_farmer: A.AgricoleTransmiseAJeuneAgriculteur }[input.activity]
+  const r = Gain.exonerationPlusValue({
+    dateAppreciationIn: asOf,
+    activiteIn: activity(null),
+    recettesAnnuellesIn: money(input.yearlyReceiptsCents, 'yearlyReceiptsCents'),
+    plusValueNetteIn: money(input.netGainCents, 'netGainCents'),
+    activiteExerceeCinqAnsIn: input.activityHeldFiveYears,
+    expropriationOuIndemniteDAssuranceIn: input.expropriationOrInsurance ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 151 septies, II', GAIN_IDS[texte.tag])],
+    fullExemptionCeilingCents: cents(r.seuilExonerationTotale),
+    noExemptionFloorCents: cents(r.seuilExonerationNulle),
+    exemptRate: ratio(r.tauxExoneration),
+    exemptCents: cents(r.montantExonere),
+    taxableCents: cents(r.montantImposable),
+  }
+}
+
+// Optional contributions of the self-employed (CGI art. 154 bis, II)
+
+const MADELIN_IDS: Versions<Madelin.Texte> = {
+  Cgi154bis2018_12_31: 'LEGIARTI000037991259',
+  Cgi154bis2019_10_01: 'LEGIARTI000038836681',
+  Cgi154bis2023_03_11: 'LEGIARTI000047288764',
+}
+
+export interface OptionalContributionCapsInput {
+  asOf: string
+  /** Taxable profit (a negative number counts as zero). */
+  taxableProfitCents: number
+  /** Yearly plafond de la sécurité sociale (CSS art. L241-3). */
+  socialSecurityCeilingCents: number
+  /** Sums the company paid into retirement savings plans, exempt under CGI art. 81, 18°. */
+  exemptCompanyPaymentsCents?: number
+}
+
+export interface OptionalContributionCaps {
+  retirementCapCents: number
+  providentCapCents: number
+  jobLossCapCents: number
+}
+
+/** Deduction caps of optional retirement, provident and job-loss contributions (« Madelin », PER). */
+export function optionalContributionCaps(input: OptionalContributionCapsInput): Dated<OptionalContributionCaps> {
+  const asOf = day(input.asOf)
+  const { texte } = Madelin.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Madelin.plafondsCotisations({
+    dateAppreciationIn: asOf,
+    beneficeImposableIn: money(input.taxableProfitCents, 'taxableProfitCents'),
+    plafondSecuriteSocialeIn: money(input.socialSecurityCeilingCents, 'socialSecurityCeilingCents'),
+    versementsEntrepriseExoneresIn: money(input.exemptCompanyPaymentsCents ?? 0, 'exemptCompanyPaymentsCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 154 bis, II', MADELIN_IDS[texte.tag])],
+    retirementCapCents: cents(r.plafondRetraite),
+    providentCapCents: cents(r.plafondPrevoyance),
+    jobLossCapCents: cents(r.plafondPerteDEmploi),
+  }
+}
+
+// Deductible CSG (CGI art. 154 quinquies)
+
+const CSG_IDS: Versions<Csg.Texte> = {
+  Cgi154quinquies2018_12_27: 'LEGIARTI000037995064',
+  Cgi154quinquies2019_10_01: 'LEGIARTI000038836652',
+  Cgi154quinquies2023_03_11: 'LEGIARTI000047288608',
+  Cgi154quinquies2026_06_27: 'LEGIARTI000054336634',
+}
+
+/** Income the CSG was levied on; for replacement income of CSS art. L136-8, II, the rate levied. */
+export type DeductibleCsgIncome = 'activity' | 'capital_on_scale' | 'replacement_3_8' | 'replacement_6_2' | 'replacement_6_6' | 'replacement_8_3'
+
+/** CSG deductible from taxable income: 6,8 points (activity income; capital income taxed on the scale), 3,8, 4,2 or 5,9 points for replacement income at a reduced rate. */
+export function deductibleCsg(input: { asOf: string; income: DeductibleCsgIncome; baseCents: number }): Dated<{ deductibleBp: number; deductibleCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Csg.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const I = Csg.RevenuSoumisACsg
+  const income = {
+    activity: I.Activite,
+    capital_on_scale: I.PatrimoineAuBareme,
+    replacement_3_8: I.RemplacementAuTauxDe3_8,
+    replacement_6_2: I.RemplacementAuTauxDe6_2,
+    replacement_6_6: I.RemplacementAuTauxDe6_6,
+    replacement_8_3: I.RemplacementAuTauxDe8_3,
+  }[input.income]
+  const r = Csg.csgDeductibleParRevenu({ dateAppreciationIn: asOf, revenuIn: income(null), assietteIn: money(input.baseCents, 'baseCents') })
+  const part = input.income === 'capital_on_scale' ? 'II' : 'I'
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art(`CGI, art. 154 quinquies, ${part}`, CSG_IDS[texte.tag])], deductibleBp: basisPoints(r.pointsDeductibles), deductibleCents: cents(r.montantDeductible) }
+}
+
+// Contribution exceptionnelle sur les hauts revenus (CGI art. 223 sexies)
+
+export interface HighIncomeContributionInput {
+  asOf: string
+  /** Revenu fiscal de référence of the household for the year. */
+  referenceIncomeCents: number
+  jointTaxation: boolean
+  /** Revenus fiscaux de référence of the two previous years, for the smoothing of II; without them no smoothing. */
+  previousYearIncomeCents?: number
+  yearBeforeIncomeCents?: number
+  /** Liable to income tax the two previous years for more than half of the income (II, 1, third paragraph). */
+  liableBothPreviousYears?: boolean
+}
+
+export interface HighIncomeContribution {
+  smoothingApplies: boolean
+  withoutSmoothingCents: number
+  /** To the cent; the rounding to the euro of CGI art. 1657 is left to the caller. */
+  contributionCents: number
+}
+
+/** Contribution on high incomes: 3 % from 250 000 € to 500 000 € and 4 % above (doubled thresholds for joint taxation), with the smoothing of an exceptional income. */
+export function highIncomeContribution(input: HighIncomeContributionInput): Dated<HighIncomeContribution> {
+  const asOf = day(input.asOf)
+  const { texte } = Cehr.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const history = input.previousYearIncomeCents !== undefined && input.yearBeforeIncomeCents !== undefined
+  const r = Cehr.contributionHautsRevenus({
+    dateAppreciationIn: asOf,
+    revenuFiscalDeReferenceIn: money(input.referenceIncomeCents, 'referenceIncomeCents'),
+    impositionCommuneIn: input.jointTaxation,
+    revenuAnneePrecedenteIn: money(input.previousYearIncomeCents ?? 0, 'previousYearIncomeCents'),
+    revenuPenultiemeAnneeIn: money(input.yearBeforeIncomeCents ?? 0, 'yearBeforeIncomeCents'),
+    passibleDeuxAnneesPrecedentesIn: history && (input.liableBothPreviousYears ?? false),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 sexies', 'LEGIARTI000036427364')],
+    smoothingApplies: r.lissageApplicable,
+    withoutSmoothingCents: cents(r.contributionSansLissage),
+    contributionCents: cents(r.contribution),
+  }
+}
+
+// Fees return, DAS2 (CGI art. 240, 1736 and 1738)
+
+/** Filing day of the return of fees, commissions and the like paid in `paymentYear`: 31 January of the next year, or with the results return (its due day is an input). The article sets no amount threshold per beneficiary. */
+export function feesReturnDue(input: { asOf: string; paymentYear: number; resultsReturnDue: string }): Dated<{ due: string; dueWithResultsReturn: string }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fees.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fees.declarationHonoraires({ dateAppreciationIn: asOf, millesimeIn: count(input.paymentYear, 'paymentYear'), dateLimiteDeclarationDeResultatsIn: day(input.resultsReturnDue) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 240, 1', 'LEGIARTI000030751913')], due: iso(r.dateLimiteDeDroitCommun), dueWithResultsReturn: iso(r.dateLimiteParDerogation) }
+}
+
+const FINE_IDS: Versions<Fine.Texte> = {
+  Cgi1736_2019_01_01: 'LEGIARTI000037526138',
+  Cgi1736_2019_06_08: 'LEGIARTI000038686385',
+  Cgi1736_2020_01_01: 'LEGIARTI000037988257',
+  Cgi1736_2023_01_01: 'LEGIARTI000046860794',
+  Cgi1736_2023_06_03: 'LEGIARTI000047623321',
+  Cgi1736_2024_01_01: 'LEGIARTI000046925376',
+  Cgi1736_2024_06_02: 'LEGIARTI000049641122',
+  Cgi1736_2025_02_16: 'LEGIARTI000051215709',
+  Cgi1736_2026_06_27: 'LEGIARTI000054335329',
+  Cgi1736_2026_07_01: 'LEGIARTI000054373979',
+  Cgi1736_2030_01_01: 'LEGIARTI000047006062',
+}
+
+export interface UndeclaredSumsFineInput {
+  asOf: string
+  undeclaredCents: number
+  /** First breach of the current calendar year and the three before. */
+  firstBreach: boolean
+  /** Omission made good, unprompted or at the first request, before the end of the year the return was due. */
+  madeGoodWithinYear: boolean
+  /** Regularisation of the second paragraph of I, 1 accepted. */
+  regularisationAccepted?: boolean
+}
+
+/** Fine for sums not declared under CGI art. 240 (and 242 ter, 242 ter B): 50 %, waived for a first breach made good within the year. */
+export function undeclaredSumsFine(input: UndeclaredSumsFineInput): Dated<{ rateBp: number; waived: boolean; fineCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fine.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fine.amendeSommesNonDeclarees({
+    dateAppreciationIn: asOf,
+    sommesNonDeclareesIn: money(input.undeclaredCents, 'undeclaredCents'),
+    premiereInfractionIn: input.firstBreach,
+    omissionRepareeDansLAnneeIn: input.madeGoodWithinYear,
+    regularisationAdmiseIn: input.regularisationAccepted ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1736, I, 1', FINE_IDS[texte.tag])], rateBp: basisPoints(r.taux), waived: r.amendeEcartee, fineCents: cents(r.amende) }
+}
+
+const PAPER = 'LEGIARTI000037312444'
+
+/** Fine for a return of sums paid to third parties (DAS2) not filed electronically: 15 € per beneficiary. */
+export function thirdPartyReturnPaperFine(input: { asOf: string; beneficiaries: number }): Dated<{ perBeneficiaryCents: number; fineCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Paper.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Paper.amendeDeclarationDeTiers({ dateAppreciationIn: asOf, beneficiairesIn: whole(input.beneficiaries, 'beneficiaries') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1738, 2', PAPER)], perBeneficiaryCents: cents(r.amendeParBeneficiaire), fineCents: cents(r.amende) }
+}
+
+/** Surcharge for a return filed or a tax paid otherwise than by the required electronic means: 0,2 % of the duties, 60 € at least; without duties, 15 € per document, between 60 € and 150 €. */
+export function electronicFilingSurcharge(input: { asOf: string; dutiesCents: number; documents: number }): Dated<{ surchargeCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Paper.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Paper.majorationTeleprocedure({ dateAppreciationIn: asOf, droitsIn: money(input.dutiesCents, 'dutiesCents'), documentsIn: whole(input.documents, 'documents') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1738, 1', PAPER)], surchargeCents: cents(r.montant) }
+}
+
+// Dividends recalled in the allocation resolution (CGI art. 243 bis)
+
+/** What the report and the allocation resolution recall: the dividends of the three previous exercices, split between income eligible to the 40 % allowance and the rest. */
+export function priorDividendsRecall(input: { asOf: string; distributedCents: number; eligibleCents: number }): Dated<{ exercices: number; allowanceBp: number; notEligibleCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Recall.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Recall.rappelDividendes({ dateAppreciationIn: asOf, dividendesDistribuesIn: money(input.distributedCents, 'distributedCents'), revenusEligiblesIn: money(input.eligibleCents, 'eligibleCents') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 243 bis', 'LEGIARTI000006304154')], exercices: Number(r.exercicesARappeler), allowanceBp: basisPoints(r.tauxAbattement), notEligibleCents: cents(r.revenusNonEligibles) }
+}
+
+// Régime simplifié d'imposition (CGI art. 302 septies A bis)
+
+const SIMPLIFIED_IDS: Versions<Simplified.Texte> = {
+  Cgi302septiesabis2017_05_05: 'LEGIARTI000034596849',
+  Cgi302septiesabis2020_07_25: 'LEGIARTI000042159545',
+  Cgi302septiesabis2022_01_01: 'LEGIARTI000044873358',
+  Cgi302septiesabis2023_06_03: 'LEGIARTI000047623096',
+  Cgi302septiesabis2024_09_01: 'LEGIARTI000051216776',
+  Cgi302septiesabis2026_07_01: 'LEGIARTI000054374027',
+  Cgi302septiesabis2027_01_01: 'LEGIARTI000051221167',
+}
+
+function simplifiedVersion(asOf: string, part: string): { version: string; sources: LawSource[] } | null {
+  const { texte } = Simplified.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return null
+  return { version: texte.tag, sources: [art(`CGI, art. 302 septies A bis, ${part}`, SIMPLIFIED_IDS[texte.tag])] }
+}
+
+/** Turnover ceilings of the régime simplifié when the article sets them itself (from 2027-01-01: 840 000 € and 254 000 €); null before, when they come from CGI art. 302 septies A then CIBS art. L162-4. */
+export function simplifiedRegimeCeilings(input: { asOf: string }): Dated<{ salesCeilingCents: number | null; otherCeilingCents: number | null }> {
+  const v = simplifiedVersion(input.asOf, 'III')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Simplified.seuilsRegimeSimplifie({ dateAppreciationIn: day(input.asOf) })
+  const set = r.seuilsFixesParLArticle
+  return { applicable: true, asOf: input.asOf, ...v, salesCeilingCents: set ? cents(r.seuilVentes) : null, otherCeilingCents: set ? cents(r.seuilAutres) : null }
+}
+
+export interface SimplifiedRegimeInput {
+  asOf: string
+  /** Ceiling of III, b for the main activity (simplifiedRegimeCeilings from 2027, CIBS art. L162-4 before). */
+  ceilingCents: number
+  previousYearTurnoverCents: number
+  yearBeforeTurnoverCents: number
+  activityChanged?: boolean
+}
+
+/** Whether the régime simplifié is open: turnover of the previous year within the ceiling, or first year after the year the ceiling was passed (unless the activity changed). */
+export function simplifiedRegime(input: SimplifiedRegimeInput): Dated<{ withinCeiling: boolean; keptAfterExcess: boolean; open: boolean }> {
+  const v = simplifiedVersion(input.asOf, 'III, b et IV')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Simplified.regimeSimplifie({
+    dateAppreciationIn: day(input.asOf),
+    seuilIn: money(input.ceilingCents, 'ceilingCents'),
+    chiffreAffairesAnneePrecedenteIn: money(input.previousYearTurnoverCents, 'previousYearTurnoverCents'),
+    chiffreAffairesPenultiemeAnneeIn: money(input.yearBeforeTurnoverCents, 'yearBeforeTurnoverCents'),
+    changementDActiviteIn: input.activityChanged ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, ...v, withinCeiling: r.seuilRespecte, keptAfterExcess: r.maintienApresDepassement, open: r.regimeOuvert }
+}
+
+export interface BalanceSheetWaiverInput {
+  /** 31 December of the year (the triennial thresholds reach LEGI with the codification decree). */
+  asOf: string
+  activity: 'sales_or_accommodation' | 'other'
+  /** Sole trader or company of CGI art. 239 quater A, under income tax and the régime simplifié. */
+  soleTraderUnderIncomeTax: boolean
+  previousYearTurnoverCents: number
+}
+
+/** No balance sheet required from a small sole trader under the régime simplifié (VI). */
+export function balanceSheetWaiver(input: BalanceSheetWaiverInput): Dated<{ thresholdCents: number; waived: boolean }> {
+  const v = simplifiedVersion(input.asOf, 'VI')
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const A = Simplified.Activite
+  const r = Simplified.dispenseDeBilan({
+    dateAppreciationIn: day(input.asOf),
+    activiteIn: (input.activity === 'other' ? A.AutreActivite : A.VenteOuLogement)(null),
+    exploitantALImpotSurLeRevenuIn: input.soleTraderUnderIncomeTax,
+    chiffreAffairesAnneePrecedenteIn: money(input.previousYearTurnoverCents, 'previousYearTurnoverCents'),
+  })
+  return { applicable: true, asOf: input.asOf, ...v, thresholdCents: cents(r.seuil), waived: r.dispense }
+}
+
+// VAT paid with the return (CGI art. 1692; CIBS art. L171-2 from 2027)
+
+/** Day the VAT of a return is to be paid: the day the return is filed. `payOnFiling` is false for a customs declaration (CIBS, from 2027). */
+export function vatPaymentDay(input: { asOf: string; filedOn: string; customsDeclaration?: boolean }): Dated<{ payOnFiling: boolean; payOn: string }> {
+  const asOf = day(input.asOf)
+  const filed = day(input.filedOn)
+  const cibs = VatPayCibs.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (cibs.tag !== 'AucunTexte') {
+    const r = VatPayCibs.paiementDesImpositions({ dateAppreciationIn: asOf, dateDepotDeclarationIn: filed, declarationEnDouaneIn: input.customsDeclaration ?? false })
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L171-2', 'LEGIARTI000053150402')], payOnFiling: r.paiementAuDepot, payOn: iso(r.datePaiement) }
+  }
+  const { texte } = VatPay.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = VatPay.paiementDesTaxes({ dateAppreciationIn: asOf, dateDepotDeclarationIn: filed })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1692', 'LEGIARTI000021957554')], payOnFiling: r.paiementAuDepot, payOn: iso(r.datePaiement) }
+}

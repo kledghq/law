@@ -1,0 +1,523 @@
+> Module Cgi_1586_ter
+
+## Code général des impôts, article 1586 ter
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre II : Impositions départementales ; Chapitre premier : Impôts directs et taxes assimilées ; I bis : Cotisation sur la valeur ajoutée des entreprises_
+
+**Entreprises soumises à la CVAE (I).** Le champ Assujettissement dit si une
+entreprise est soumise à la cotisation sur la valeur ajoutée des entreprises,
+donc tenue de déclarer sa valeur ajoutée (article 1586 octies) : chiffre
+d'affaires supérieur à 152 500 €. Il donne aussi le taux du 2 du II tant que
+l'article le fixe lui-même (1,5 % jusqu'en 2020, 0,75 % en 2021 et 2022) ;
+depuis 2023 le taux est celui de l'article 1586 quater (module
+Cgi_1586_quater), où la cotisation n'est en pratique due qu'au-delà de
+500 000 €.
+
+La date d'appréciation est le 1er janvier de l'année d'imposition. L'article
+est abrogé au 1er janvier 2030 : TexteApplicable donne alors AucunTexte et
+personne n'est plus soumis à la CVAE.
+
+Reste à l'appréciation : l'exercice d'une activité dans les conditions des
+articles 1447 et 1447 bis, le chiffre d'affaires à retenir (période de
+l'article 1586 quinquies, corrigé pour une année pleine), les exonérations
+du 1 du II et le cas des entreprises de navigation.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1586ter_2014_01_01
+  -- Cgi1586ter_2015_01_01
+  -- Cgi1586ter_2017_01_01
+  -- Cgi1586ter_2019_01_01
+  -- Cgi1586ter_2020_12_31
+  -- Cgi1586ter_2023_01_01
+  -- Cgi1586ter_2024_01_01
+  -- Cgi1586ter_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application Assujettissement:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Chiffre d'affaires de la période de l'article 1586 quinquies, corrigé
+  # pour une année pleine (II du même article).
+  entrée chiffre_affaires contenu argent
+  interne texte contenu Texte
+  résultat seuil contenu argent
+  résultat soumise contenu booléen
+  # Le 2 du II fixe lui-même le taux (rédactions antérieures à 2023).
+  résultat taux_fixé_par_l_article contenu booléen
+  # En pourcentage : 1,5 vaut 1,5 % ; 0,0 quand l'article renvoie à 1586 quater.
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi1586ter_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi1586ter_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi1586ter_2017_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1586ter_2019_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1586ter_2020_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1586ter_2023_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi1586ter_2024_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi1586ter_2027_01_01
+
+  exception version_8
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2015-01-01 | LEGIARTI000028429161
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463, à
+l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux égal à 1,5 %.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2015-01-01 au 2017-01-01 | LEGIARTI000030023368
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 A,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux égal à 1,5 %.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2017-01-01 au 2019-01-01 | LEGIARTI000033809254
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463, à
+l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux égal à 1,5 %.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2019-01-01 au 2020-12-31 | LEGIARTI000036363846
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 B,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux égal à 1,5 %.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2020-12-31 au 2023-01-01 | LEGIARTI000042907997
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 B,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux égal à 0,75 %.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046875592
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 B,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies. Cette valeur
+ajoutée fait, le cas échéant, l'objet de l'abattement prévu au IV de l'article
+1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux prévu à l'article 1586 quater.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2024-01-01 au 2027-01-01 | LEGIARTI000048847020
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 B,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies, dans sa
+rédaction antérieure à la loi n° 2023-1322 du 29 décembre 2023 de finances
+pour 2024. Cette valeur ajoutée fait, le cas échéant, l'objet de l'abattement
+prévu au IV de l'article 1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux prévu à l'article 1586 quater.
+
+3. La cotisation sur la valeur ajoutée des entreprises est recouvrée et
+contrôlée selon les mêmes procédures et sous les mêmes sanctions, garanties,
+sûretés et privilèges que la taxe sur la valeur ajoutée. Les réclamations sont
+présentées, instruites et jugées selon les règles applicables à la cotisation
+foncière des entreprises.
+
+### Version du 2027-01-01 au 2030-01-01 | LEGIARTI000053188762
+
+I. – Les personnes physiques ou morales ainsi que les sociétés non dotées de
+la personnalité morale et les fiduciaires pour leur activité exercée en vertu
+d'un contrat de fiducie qui exercent une activité dans les conditions fixées
+aux articles 1447 et 1447 bis et dont le chiffre d'affaires est supérieur à
+152 500 € sont soumises à la cotisation sur la valeur ajoutée des entreprises.
+
+II. – 1. La cotisation sur la valeur ajoutée des entreprises est égale à une
+fraction de la valeur ajoutée produite par l'entreprise, telle que définie à
+l'article 1586 sexies.
+
+Pour la détermination de la cotisation sur la valeur ajoutée des entreprises,
+on retient la valeur ajoutée produite et le chiffre d'affaires réalisé au
+cours de la période mentionnée à l'article 1586 quinquies, à l'exception,
+d'une part, de la valeur ajoutée afférente aux activités exonérées de
+cotisation foncière des entreprises en application des articles 1449 à 1463 B,
+à l'exception du 3° de l'article 1459, et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de cotisation sur la valeur ajoutée des
+entreprises en application des I à III de l'article 1586 nonies, dans sa
+rédaction antérieure à la loi n° 2023-1322 du 29 décembre 2023 de finances
+pour 2024. Cette valeur ajoutée fait, le cas échéant, l'objet de l'abattement
+prévu au IV de l'article 1586 nonies.
+
+Pour les entreprises de navigation maritime ou aérienne qui exercent des
+activités conjointement en France et à l'étranger, il n'est pas tenu compte de
+la valeur ajoutée provenant des opérations directement liées à l'exploitation
+de navires ou d'aéronefs ne correspondant pas à l'activité exercée en France.
+
+Un décret en Conseil d'Etat précise les modalités d'application du troisième
+alinéa.
+
+2. La fraction de la valeur ajoutée mentionnée au 1 est obtenue en multipliant
+cette valeur ajoutée par un taux prévu à l'article 1586 quater.
+
+3. L'article L. 180-1 du code des impositions sur les biens et services est
+applicable à la cotisation sur la valeur ajoutée, sauf en ce qui concerne les
+réclamations. Les réclamations sont présentées, instruites et jugées selon les
+règles applicables à la cotisation foncière des entreprises.
+
+### Règles calculées
+
+```catala
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, toutes rédactions : chiffre d'affaires supérieur à 152 500 €.
+  définition seuil égal à 152 500 €
+  définition soumise égal à
+    non (texte sous forme AucunTexte) et chiffre_affaires > seuil
+
+  # II, 2 : « un taux prévu à l'article 1586 quater » depuis 2023.
+  définition taux_fixé_par_l_article égal à faux
+  définition taux égal à 0,0
+
+  # II, 2 : « un taux égal à 1,5 % ».
+  exception
+  définition taux_fixé_par_l_article sous condition
+    texte sous forme Cgi1586ter_2014_01_01
+    ou texte sous forme Cgi1586ter_2015_01_01
+    ou texte sous forme Cgi1586ter_2017_01_01
+    ou texte sous forme Cgi1586ter_2019_01_01
+    ou texte sous forme Cgi1586ter_2020_12_31
+  conséquence égal à vrai
+  exception
+  définition taux sous condition
+    texte sous forme Cgi1586ter_2014_01_01
+    ou texte sous forme Cgi1586ter_2015_01_01
+    ou texte sous forme Cgi1586ter_2017_01_01
+    ou texte sous forme Cgi1586ter_2019_01_01
+  conséquence égal à 1,5
+  # II, 2 : « un taux égal à 0,75 % ».
+  exception
+  définition taux sous condition texte sous forme Cgi1586ter_2020_12_31
+  conséquence égal à 0,75
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuil:
+  résultat au_seuil contenu Assujettissement
+  résultat au_dessus contenu Assujettissement
+  résultat grande contenu Assujettissement
+  résultat en_2020 contenu Assujettissement
+  résultat en_2021 contenu Assujettissement
+  résultat en_2027 contenu Assujettissement
+  résultat en_2029 contenu Assujettissement
+  résultat en_2030 contenu Assujettissement
+
+champ d'application TestSeuil:
+  définition au_seuil égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 152 500 € }
+  assertion non au_seuil.soumise
+  définition au_dessus égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 152 500,01 € }
+  assertion au_dessus.soumise
+  assertion non au_dessus.taux_fixé_par_l_article
+  # Au-delà de 2^31 centimes.
+  définition grande égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2026-01-01| -- chiffre_affaires: 85 899 345,92 € }
+  assertion grande.soumise
+  définition en_2020 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2020-01-01| -- chiffre_affaires: 200 000 € }
+  assertion en_2020.soumise et en_2020.taux = 1,5
+  définition en_2021 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2021-01-01| -- chiffre_affaires: 200 000 € }
+  assertion en_2021.taux_fixé_par_l_article et en_2021.taux = 0,75
+  définition en_2027 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2027-01-01| -- chiffre_affaires: 200 000 € }
+  assertion en_2027.soumise
+  définition en_2029 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2029-12-31| -- chiffre_affaires: 200 000 € }
+  assertion en_2029.soumise
+  # Abrogé au 1er janvier 2030.
+  définition en_2030 égal à résultat de Assujettissement avec
+    { -- date_appréciation: |2030-01-01| -- chiffre_affaires: 200 000 € }
+  assertion non en_2030.soumise
+```

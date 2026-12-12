@@ -1,0 +1,313 @@
+> Module Cgi_223_sexies
+
+## Code général des impôts, article 223 sexies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section 0I : Contribution exceptionnelle sur les hauts revenus._
+
+**What this article computes.** La contribution exceptionnelle sur les hauts revenus. Le champ
+ContributionHautsRevenus applique le barème du 1 du I au revenu fiscal de
+référence du foyer : 3 % de la fraction supérieure à 250 000 € et inférieure
+ou égale à 500 000 €, puis 4 % au-delà, pour un contribuable célibataire,
+veuf, séparé ou divorcé ; 3 % de 500 000 € à 1 000 000 €, puis 4 % au-delà,
+pour les contribuables soumis à imposition commune. Il applique aussi le
+lissage du 1 du II : lorsque le revenu de l'année atteint une fois et demie
+la moyenne des revenus des deux années précédentes, que chacun de ces deux
+revenus n'a pas excédé 250 000 € (500 000 € en imposition commune) et que le
+contribuable a été passible de l'impôt sur le revenu ces deux années pour
+plus de la moitié de ses revenus, le barème est appliqué à la moyenne
+augmentée de la moitié de l'excédent, et la cotisation est multipliée par
+deux.
+
+Lecture retenue : la contribution est donnée au centime ; l'arrondi à l'euro
+des cotisations d'impôts directs (article 1657) est laissé à l'appelant.
+Laissé à l'appréciation : le calcul du revenu fiscal de référence (1° du IV de
+l'article 1417, plus-values en report écartées), les changements de situation
+de famille (2 du II, sur réclamation). Rédaction en vigueur depuis le 1er
+janvier 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi223sexies_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionHautsRevenus:
+  entrée date_appréciation contenu date
+  entrée revenu_fiscal_de_référence contenu argent
+  entrée imposition_commune contenu booléen
+  # II : revenus fiscaux de référence des deux années précédentes.
+  entrée revenu_année_précédente contenu argent
+  entrée revenu_pénultième_année contenu argent
+  # II, 1, troisième alinéa : passible de l'impôt sur le revenu les deux
+  # années précédentes pour plus de la moitié de ses revenus.
+  entrée passible_deux_années_précédentes contenu booléen
+  interne texte contenu Texte
+  interne premier_seuil contenu argent
+  interne second_seuil contenu argent
+  interne barème contenu argent dépend de revenu contenu argent
+  résultat moyenne_deux_années contenu argent
+  résultat lissage_applicable contenu booléen
+  résultat contribution_sans_lissage contenu argent
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi223sexies_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000036427364
+
+I. – 1. Il est institué à la charge des contribuables passibles de l'impôt sur
+le revenu une contribution sur le revenu fiscal de référence du foyer fiscal,
+tel que défini au 1° du IV de l'article 1417, sans qu'il soit tenu compte des
+plus-values mentionnées au I de l'article 150-0 B ter, retenues pour leur
+montant avant application de l'abattement mentionné aux 1 ter ou 1 quater de
+l'article 150-0 D, pour lesquelles le report d'imposition expire et sans qu'il
+soit fait application des règles de quotient définies à l'article 163-0 A. La
+contribution est calculée en appliquant un taux de :
+
+– 3 % à la fraction de revenu fiscal de référence supérieure à 250 000 € et
+inférieure ou égale à 500 000 € pour les contribuables célibataires, veufs,
+séparés ou divorcés et à la fraction de revenu fiscal de référence supérieure
+à 500 000 € et inférieure ou égale à 1 000 000 € pour les contribuables soumis
+à imposition commune ;
+
+– 4 % à la fraction de revenu fiscal de référence supérieure à 500 000 € pour
+les contribuables célibataires, veufs, séparés ou divorcés et à la fraction de
+revenu fiscal de référence supérieure à 1 000 000 € pour les contribuables
+soumis à imposition commune.
+
+2. La contribution est déclarée, contrôlée et recouvrée selon les mêmes règles
+et sous les mêmes garanties et sanctions qu'en matière d'impôt sur le revenu.
+
+II. – 1. Toutefois si, au titre de l'année d'imposition à la contribution
+mentionnée au 1 du I, le revenu fiscal de référence du contribuable est
+supérieur ou égal à une fois et demie la moyenne des revenus fiscaux de
+référence des deux années précédentes, la fraction du revenu fiscal de l'année
+d'imposition supérieure à cette moyenne est divisée par deux, puis le montant
+ainsi obtenu est ajouté à cette même moyenne. La cotisation supplémentaire
+ainsi obtenue est alors multipliée par deux.
+
+Le premier alinéa est applicable aux contribuables dont le revenu fiscal de
+référence au titre de chacune des deux années précédant celle de l'imposition
+n'a pas excédé 250 000 € pour les contribuables célibataires, veufs, séparés
+ou divorcés et 500 000 € pour les contribuables soumis à imposition commune.
+
+Cette disposition est applicable aux contribuables qui ont été passibles de
+l'impôt sur le revenu au titre des deux années précédant celle de l'imposition
+pour plus de la moitié de leurs revenus de source française ou étrangère de
+même nature que ceux entrant dans la composition du revenu fiscal de
+référence.
+
+2. En cas de modification de la situation de famille du contribuable au cours
+de l'année d'imposition ou des deux années précédentes, les revenus fiscaux de
+référence mentionnés au 1 sont ceux :
+
+a) Du couple et des foyers fiscaux auxquels les conjoints ou les partenaires
+ont appartenu au cours des années mentionnées au présent 2 en cas d'union.
+
+Toutefois, en cas d'option au titre de l'année d'établissement de la
+contribution pour l'imposition séparée définie au second alinéa du 5 de
+l'article 6, le b du présent 2 s'applique ;
+
+b) Du contribuable et des foyers fiscaux auxquels le contribuable passible de
+la contribution a appartenu au cours des années mentionnées au présent 2 en
+cas de divorce, séparation ou décès.
+
+Le bénéfice du présent 2 est subordonné au dépôt d'une réclamation comprenant
+les informations nécessaires au calcul de la moyenne calculée selon les
+modalités ainsi précisées.
+
+Les réclamations sont adressées au service des impôts dans le délai prévu aux
+articles R. 196-1 et R. 196-3 du livre des procédures fiscales. Elles sont
+présentées, instruites et jugées selon les règles de procédure applicables en
+matière d'impôt sur le revenu.
+
+3. Pour le calcul de la moyenne mentionnée au présent II, le revenu fiscal de
+référence déterminé au titre des années 2009 et 2010 s'entend de celui défini
+au 1° du IV de l'article 1417. Il s'entend de celui défini au 1 du I du
+présent article pour les revenus fiscaux de référence déterminés à compter de
+2011.
+
+```catala
+champ d'application ContributionHautsRevenus:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1, deuxième et troisième alinéas.
+  définition premier_seuil égal à
+    si imposition_commune alors 500 000 € sinon 250 000 €
+  définition second_seuil égal à
+    si imposition_commune alors 1 000 000 € sinon 500 000 €
+  définition barème de revenu égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si revenu <= premier_seuil alors 0 €
+    sinon si revenu <= second_seuil alors (revenu - premier_seuil) * 3 %
+    sinon
+      (second_seuil - premier_seuil) * 3 % + (revenu - second_seuil) * 4 %
+
+  définition contribution_sans_lissage égal à
+    barème de revenu_fiscal_de_référence
+
+  # II, 1.
+  définition moyenne_deux_années égal à
+    (revenu_année_précédente + revenu_pénultième_année) * 50 %
+  définition lissage_applicable égal à
+    non (texte sous forme AucunTexte)
+    et passible_deux_années_précédentes
+    et revenu_année_précédente <= premier_seuil
+    et revenu_pénultième_année <= premier_seuil
+    et revenu_fiscal_de_référence >= moyenne_deux_années * 1,5
+
+  définition contribution égal à
+    si lissage_applicable alors
+      (barème de
+         (moyenne_deux_années
+          + (revenu_fiscal_de_référence - moyenne_deux_années) * 50 %))
+      * 2,0
+    sinon contribution_sans_lissage
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBarème:
+  résultat seul_au_seuil contenu ContributionHautsRevenus
+  résultat seul_400 contenu ContributionHautsRevenus
+  résultat seul_600 contenu ContributionHautsRevenus
+  résultat couple_600 contenu ContributionHautsRevenus
+  résultat couple_très_haut contenu ContributionHautsRevenus
+
+champ d'application TestBarème:
+  définition seul_au_seuil égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2019-01-01|
+    -- revenu_fiscal_de_référence: 250 000 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 250 000 €
+    -- revenu_pénultième_année: 250 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  # 3 % de 150 000 €.
+  définition seul_400 égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 400 000 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 400 000 €
+    -- revenu_pénultième_année: 400 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  # 3 % de 250 000 € et 4 % de 100 000 €.
+  définition seul_600 égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 600 000 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 600 000 €
+    -- revenu_pénultième_année: 600 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  # 3 % de 100 000 €.
+  définition couple_600 égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 600 000 €
+    -- imposition_commune: vrai
+    -- revenu_année_précédente: 600 000 €
+    -- revenu_pénultième_année: 600 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  # Revenu au-delà de 2^31 centimes : 15 000 € et 4 % de 29 000 000 €.
+  définition couple_très_haut égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 30 000 000 €
+    -- imposition_commune: vrai
+    -- revenu_année_précédente: 30 000 000 €
+    -- revenu_pénultième_année: 30 000 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  assertion seul_au_seuil.contribution = 0 €
+  assertion seul_400.contribution = 4 500 €
+  assertion seul_600.contribution = 11 500 €
+  assertion couple_600.contribution = 3 000 €
+  assertion couple_très_haut.contribution = 1 175 000 €
+  assertion non couple_très_haut.lissage_applicable
+
+#[test]
+déclaration champ d'application TestLissage:
+  résultat lissé contenu ContributionHautsRevenus
+  résultat sous_une_fois_et_demie contenu ContributionHautsRevenus
+  résultat année_précédente_trop_haute contenu ContributionHautsRevenus
+  résultat non_passible contenu ContributionHautsRevenus
+
+champ d'application TestLissage:
+  # Revenu de 700 000 €, moyenne de 200 000 € : barème sur 450 000 €
+  # (6 000 €), multiplié par deux, contre 15 500 € sans lissage.
+  définition lissé égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 700 000 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 250 000 €
+    -- revenu_pénultième_année: 150 000 €
+    -- passible_deux_années_précédentes: vrai
+  }
+  # 299 999 € < 1,5 x 200 000 €.
+  définition sous_une_fois_et_demie égal à
+    résultat de ContributionHautsRevenus avec {
+      -- date_appréciation: |2026-12-31|
+      -- revenu_fiscal_de_référence: 299 999 €
+      -- imposition_commune: faux
+      -- revenu_année_précédente: 250 000 €
+      -- revenu_pénultième_année: 150 000 €
+      -- passible_deux_années_précédentes: vrai
+    }
+  définition année_précédente_trop_haute égal à
+    résultat de ContributionHautsRevenus avec {
+      -- date_appréciation: |2026-12-31|
+      -- revenu_fiscal_de_référence: 700 000 €
+      -- imposition_commune: faux
+      -- revenu_année_précédente: 250 000,01 €
+      -- revenu_pénultième_année: 100 000 €
+      -- passible_deux_années_précédentes: vrai
+    }
+  définition non_passible égal à résultat de ContributionHautsRevenus avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenu_fiscal_de_référence: 700 000 €
+    -- imposition_commune: faux
+    -- revenu_année_précédente: 250 000 €
+    -- revenu_pénultième_année: 150 000 €
+    -- passible_deux_années_précédentes: faux
+  }
+  assertion lissé.moyenne_deux_années = 200 000 €
+  assertion lissé.lissage_applicable
+  assertion lissé.contribution_sans_lissage = 15 500 €
+  assertion lissé.contribution = 12 000 €
+  assertion non sous_une_fois_et_demie.lissage_applicable
+  assertion sous_une_fois_et_demie.contribution = 1 499,97 €
+  assertion non année_précédente_trop_haute.lissage_applicable
+  assertion année_précédente_trop_haute.contribution = 15 500 €
+  assertion non non_passible.lissage_applicable
+```

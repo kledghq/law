@@ -1,0 +1,1117 @@
+> Module F2033_2026_2033_b
+
+> Usage de F2033_2026_arrondis
+
+## Formulaire n° 2033-SD 2026, tableau n° 2033-B-SD : Compte de résultat simplifié de l'exercice (en liste)
+
+_Cerfa n° 15948*08, notice n° 50448#28, impots.gouv.fr, retrieved 2026-12-12: 2033-sd_5394.pdf, page 2; 2033-sd_5395.pdf, pages 7 à 13._
+
+**Compte de résultat simplifié, tableau n° 2033-B-SD (millésime 2026).**
+
+Le champ RésultatComptable (cadre A) fait les totaux imprimés : « Total des
+produits d'exploitation hors TVA (I) » (232), « Total des charges
+d'exploitation (II) » (264), « 1 – Résultat d'exploitation (I – II) » (270) et
+« 2 – Bénéfices ou pertes : Produits (I + III + IV) – Charges (II + V + VI +
+VII) » (310).
+
+Le champ RésultatFiscal (cadre B) part du résultat comptable (312 bénéfice,
+314 déficit), ajoute les réintégrations (colonne 1 : 316, 318, 322, 324, 330,
+251, 998, 999) et retranche les déductions (colonne 2 : 997, 342, 350) pour
+donner le résultat fiscal avant imputation des déficits antérieurs (352 ou
+354), puis :
+
+- ligne 356, déficit de l'exercice reporté en arrière : le montant demandé,
+  dans la limite du déficit de la ligne 354 et du « montant le plus faible
+  entre le bénéfice dudit exercice précédent et un montant de 1.000.000 € »
+  (notice) ;
+- ligne 360, déficits antérieurs imputés : dans la limite « d'un montant de
+  1.000.000 €, majoré le cas échéant de 50% du bénéfice excédant ce même
+  montant » (notice), du bénéfice et des déficits reportables ; ce plafond
+  s'arrondit à l'euro le plus proche comme les autres montants ;
+- lignes 370 (bénéfice) ou 372 (déficit) après imputation.
+
+Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
+cases « dont » (243, 380, 255, 259, 260, 347, 348, 247, 248, 249, 987 à 993,
+344 à 346, 655 à 649) ne s'ajoutent à rien. La qualification d'une charge
+(non déductible, somptuaire...), le bénéfice de l'exercice précédent ouvrant
+droit au report en arrière et l'option elle-même sont laissés au déclarant.
+Les lignes 356 et 360 ne concernent que les entreprises à l'impôt sur les
+sociétés.
+
+```catala-metadata
+déclaration champ d'application RésultatComptable:
+  # Cases 210, 214, 218, 222, 224, 226 et 230.
+  entrée produits_d_exploitation contenu liste de argent
+  # Cases 234, 236, 238, 240, 242, 244, 250, 252, 254, 256 et 262.
+  entrée charges_d_exploitation contenu liste de argent
+  # Produits financiers (III), produits exceptionnels (IV).
+  entrée ligne_280 contenu argent
+  entrée ligne_290 contenu argent
+  # Charges financières (V), charges exceptionnelles (VI), impôt sur les bénéfices (VII).
+  entrée ligne_294 contenu argent
+  entrée ligne_300 contenu argent
+  entrée ligne_306 contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_232 contenu argent
+  résultat ligne_264 contenu argent
+  résultat ligne_270 contenu argent
+  résultat ligne_310 contenu argent
+
+déclaration champ d'application RésultatFiscal:
+  # Case 310 : bénéfice (positif) ou perte (négatif) comptable.
+  entrée ligne_310 contenu argent
+  # Cases 316, 318, 322, 324, 330, 251, 998 et 999.
+  entrée réintégrations contenu liste de argent
+  # Cases 997, 342 et 350.
+  entrée déductions contenu liste de argent
+  # Déficit que l'entreprise demande à reporter en arrière (0 € sans option).
+  entrée report_en_arrière_demandé contenu argent
+  # Bénéfice de l'exercice précédent sur lequel le report en arrière s'impute.
+  entrée bénéfice_exercice_précédent contenu argent
+  # Déficits antérieurs reportables (tableau n° 2033-D-SD, cases 982 et 982 bis).
+  entrée déficits_antérieurs contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  interne total_réintégrations contenu argent
+  interne total_déductions contenu argent
+  interne résultat_avant_déficits contenu argent
+  résultat ligne_312 contenu argent
+  résultat ligne_314 contenu argent
+  résultat ligne_352 contenu argent
+  résultat ligne_354 contenu argent
+  résultat plafond_report_en_arrière contenu argent
+  résultat ligne_356 contenu argent
+  résultat plafond_imputation contenu argent
+  résultat ligne_360 contenu argent
+  résultat ligne_370 contenu argent
+  résultat ligne_372 contenu argent
+```
+
+```catala
+champ d'application RésultatComptable:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Total des produits d'exploitation hors TVA (I) | 232 »
+  définition ligne_232 égal à
+    combine tout x parmi produits_d_exploitation dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Total des charges d'exploitation (II) 264 »
+  définition ligne_264 égal à
+    combine tout x parmi charges_d_exploitation dans total initialement 0 € avec total + arrondi_de de x
+
+  # « 1 – RÉSULTAT D'EXPLOITATION (I – II) | 270 »
+  définition ligne_270 égal à ligne_232 - ligne_264
+
+  # « 2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V +
+  # VI + VII) | 310 »
+  définition ligne_310 égal à
+    (ligne_232 + arrondi_de de ligne_280 + arrondi_de de ligne_290)
+    - (ligne_264 + arrondi_de de ligne_294 + arrondi_de de ligne_300
+       + arrondi_de de ligne_306)
+
+champ d'application RésultatFiscal:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « Reporter le bénéfice comptable col. 1, le déficit comptable col. 2 |
+  # 312 | 314 »
+  définition ligne_312 égal à
+    si arrondi_de de ligne_310 > 0 € alors arrondi_de de ligne_310 sinon 0 €
+  définition ligne_314 égal à
+    si arrondi_de de ligne_310 < 0 € alors 0 € - arrondi_de de ligne_310 sinon 0 €
+
+  définition total_réintégrations égal à
+    combine tout x parmi réintégrations dans total initialement 0 € avec total + arrondi_de de x
+  définition total_déductions égal à
+    combine tout x parmi déductions dans total initialement 0 € avec total + arrondi_de de x
+
+  # « RÉSULTAT FISCAL AVANT IMPUTATION DES DÉFICITS ANTÉRIEURS | Bénéfice
+  # col.1 / Déficit col.2 | 352 | 354 »
+  définition résultat_avant_déficits égal à
+    ligne_312 + total_réintégrations - ligne_314 - total_déductions
+  définition ligne_352 égal à
+    si résultat_avant_déficits > 0 € alors résultat_avant_déficits sinon 0 €
+  définition ligne_354 égal à
+    si résultat_avant_déficits < 0 € alors 0 € - résultat_avant_déficits sinon 0 €
+
+  # Notice, ligne 356 : « dans la limite du montant le plus faible entre le
+  # bénéfice dudit exercice précédent et un montant de 1.000.000 € ».
+  définition plafond_report_en_arrière égal à
+    si arrondi_de de bénéfice_exercice_précédent <= 0 € alors 0 €
+    sinon (si arrondi_de de bénéfice_exercice_précédent < 1 000 000 €
+           alors arrondi_de de bénéfice_exercice_précédent sinon 1 000 000 €)
+  définition ligne_356 égal à
+    si arrondi_de de report_en_arrière_demandé <= 0 € alors 0 €
+    sinon (
+      soit demandé égal à
+        si arrondi_de de report_en_arrière_demandé < ligne_354
+        alors arrondi_de de report_en_arrière_demandé sinon ligne_354
+      dans
+      si demandé < plafond_report_en_arrière alors demandé
+      sinon plafond_report_en_arrière)
+
+  # Notice, ligne 360 : « dans la limite d'un montant de 1.000.000 €, majoré
+  # le cas échéant de 50% du bénéfice excédant ce même montant ».
+  définition plafond_imputation égal à
+    si ligne_352 <= 1 000 000 € alors ligne_352
+    sinon 1 000 000 € + (ligne_352 - 1 000 000 €) * 50 %
+  définition ligne_360 égal à
+    si arrondi_de de déficits_antérieurs <= 0 € alors 0 €
+    sinon (si arrondi_de de déficits_antérieurs < arrondi_de de plafond_imputation
+           alors arrondi_de de déficits_antérieurs
+           sinon arrondi_de de plafond_imputation)
+
+  # « RÉSULTAT FISCAL APRÈS IMPUTATION DES DÉFICITS | Bénéfice col.1 /
+  # Déficit col.2 | 370 | 372 »
+  définition ligne_370 égal à ligne_352 - ligne_360
+  définition ligne_372 égal à ligne_354 - ligne_356
+```
+
+### Formulaire
+
+ | COMPTE DE RÉSULTAT SIMPLIFIÉ DE L'EXERCICE (en liste) | DGFiP N° 2033-B-SD 2026
+
+Formulaire obligatoire (article 302 septies A bis du | Désignation de l'entreprise | Néant  *
+
+Code général des impôts) | Exercice N clos le
+
+A – RÉSULTAT COMPTABLE | Formulaire déposé au titre de l'IR | 018 |   
+
+Ventes de marchandises * | {209 215 | 210
+
+D'EXPLOITATION
+
+Production vendue | { | Biens | dont | export | et | livraisons | 214
+
+intracommunautaires
+
+Services * | 217 | 218
+
+Production stockée * | ( Variation du stock en produits intermédiaires, produits finis et en cours de production ) | 222
+
+Production immobilisée * | 224
+
+PRODUITS
+
+Subventions d'exploitations reçues | 226
+
+Autres produits | 230
+
+Total des produits d'exploitation hors TVA (I) | 232
+
+Achats de marchandises * (y compris droits de douane) | 234
+
+Variation de stocks (marchandises) * | 236
+
+Achats de matières premières et autres approvisionnements * (y compris droits de douane) | 238
+
+D'EXPLOITATION | Variation de stock (matières premières et approvisionnements) * | 240
+
+Autres charges externes * : | (dont crédit-bail : - mobilier : ………………. - immobilier : ……………….. ) | 242
+
+Impôts, taxes et versements assimilés | (dont CFE et CVAE * | 243 | ) 244
+
+Rémunérations du personnel * | 250
+
+Cotisations sociales | ( dont cotisation personnelle de l’exploitant | 380 | ) 252
+
+CHARGES
+
+Dotations aux amortissements * | ( dont amortissement du fonds de commerce par application de l’article | 255 | ) 254
+
+39, 1-2°, al.3 du CGI
+
+Dotations aux dépréciations | 256
+
+Autres charges { | dont provisions fiscales pour implantations commerciales à l'étranger * | 259 | }262
+
+dont cotisations versées aux organisations syndicales et professionnelles | 260
+
+Total des charges d'exploitation (II) 264
+
+1 – RÉSULTAT D'EXPLOITATION (I – II) | 270
+
+Produits financiers (III) | 280 | Charges financières (V) 294
+
+Produits exceptionnels (IV) | 290
+
+dont amortissements des souscriptions dans des PME innovantes (art.
+
+347 | }300
+
+Charges exceptionnelles | (VI) { | 217 octies)
+
+dont amortissements exceptionnels de 25 % des constructions
+
+348
+
+nouvelles (art. 39 quinquies D)
+
+Impôt sur les bénéfices * (VII) | 306
+
+2 – BÉNÉFICES OU PERTES : Produits (I + III + IV) – Charges (II + V + VI + VII) | 310
+
+B – RÉSULTAT FISCAL | Reporter le bénéfice comptable col. 1, le déficit comptable col. 2 | 312 | 314
+
+Rémunérations et avantages personnels non déductibles * | 316
+
+Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements non déductibles | 318
+
+Provisions non déductibles * | 322
+
+RÉINTÉGRATIONS
+
+Impôts et taxes non déductibles * (cf. page 7 de la notice n° 2033-NOT-SD) | 324
+
+Divers* dont intérêts excédentaires | Ecarts de valeurs liquidatives
+
+247 | 248 | 330
+
+des cptes-cts d'associés | sur OPC*
+
+Fraction des loyers à réintégrer dans le cadre d'un crédit- | ( | Part de loyers dispensée de | 249 réintégration (art. 239 sexies D) | ) 251
+
+bail immobilier et de levée d'option
+
+Charges afférentes à l'activité relevant du régime optionnel de taxation au tonnage des entreprises de
+
+998
+
+transport maritime
+
+Résultat fiscal afférent à l'activité relevant du régime optionnel de taxation au tonnage des entreprises de
+
+999
+
+transport maritime
+
+Produits afférents à l'activité relevant du régime optionnel de taxation au tonnage des entreprises de transport maritime | 997
+
+ZFU – TE (44 octies A) | 987 | 342
+
+Entreprises nouvelles (44 sexies) | 986
+
+JEI (44 sexies A) | 989
+
+ZRD (44 terdecies) | 127 | ZRR (44 quindecies) | 138
+
+Bassions d’emploi à | France Ruralités Revitalisation
+
+991 | 181
+
+redynamiser (44 duodecies) | (FRR) (art.44 quindecies A)
+
+ZFANG (44 quaterdecies) | Investissements et souscriptions
+
+345 | 344
+
+DÉDUCTIONS | outre-mer
+
+BUD (44 sexdecies) | 992 | Zone de développement prioritaire | 993
+
+(44 septdecies)
+
+Créance due au titre du report en arrière du déficit | 346 | 350
+
+Déduction exceptionnelle (art. 39 decies) | 655
+
+Déduction exceptionnelle (art. 39 decies A) | 643
+
+divers | Déduction exceptionnelle (art. 39 decies B) | 645
+
+Déduction exceptionnelle (art. 39 decies C) | 647
+
+Dont
+
+Déduction exceptionnelle (art. 39 decies D) | 648
+
+Déduction exceptionnelle simulateur de conduite (art. 39 decies E) | 641
+
+Déductions exceptionnelles (art. 39 decies F) | 990
+
+Déduction exceptionnelle (art. 39 decies G) | 649
+
+RÉSULTAT FISCAL AVANT IMPUTATION DES DÉFICITS ANTÉRIEURS | Bénéfice col.1 / Déficit col.2 | 352 | 354
+
+Déficits | Déficit de l'exercice reporté en arrière * | 356
+
+Déficits antérieurs reportables *……………………………………..……… | dont imputés sur le résultat : | 360
+
+RÉSULTAT FISCAL APRÈS IMPUTATION DES DÉFICITS | Bénéfice col.1 / Déficit col.2 | 370 | 372
+
+* Des explications concernant ces rubriques figurent dans la notice n° 2033-NOT-SD
+
+### Notice
+
+**N° 2033-B-SD - COMPTE DE RÉSULTAT SIMPLIFIÉ (en liste)**
+
+A - RÉSULTAT COMPTABLE
+
+Les produits hors taxes et les charges hors taxes déductible sont présentés,
+après déduction des rabais, remises et ristournes accordés aux clients ou
+obtenus des fournisseurs.
+
+Les produits et charges sur exercices antérieurs sont enregistrés suivant leur
+nature dans les comptes concourant à la détermination des résultats
+d'exploitation, financier ou exceptionnel.
+
+210
+
+**Ventes de marchandises**
+
+Cette rubrique ne concerne que les produits provenant de reventes en l’état.
+
+Le montant des ventes de biens produits ou transformés par l’entreprise doit
+figurer ligne 214.
+
+Lorsque des ventes de carburants sont incluses dans le montant global des
+ventes figurant à cette ligne, il est recommandé d'en indiquer le montant dans
+une note annexe. En effet, seule la moitié de ce montant est retenue pour
+l'appréciation des seuils d'application des régimes d'imposition.
+
+218
+
+**Production vendue de services**
+
+Il s’agit du montant des travaux, études et prestations de services exécutés,
+comprenant le cas échéant les produits des activités annexes (services
+exploités dans l'intérêt du personnel, commissions et courtages, locations
+diverses, mises à disposition de personnel facturées, ports et frais
+accessoires facturés, boni sur remises d'emballages consignés).
+
+222
+
+**Production stockée**
+
+La variation globale qui affecte, entre le début et la fin de l’exercice, le
+niveau des stocks de biens produits par l'entreprise (produits intermédiaires,
+produits finis et produits résiduels) et celui des en-cours de production de
+biens et de services, est portée sur cette ligne y compris en cas de variation
+négative ("déstockage").
+
+224
+
+**Production immobilisée**
+
+Il s’agit du coût de production des travaux faits par l’entreprise pour
+elle-même.
+
+234
+
+**Achat de marchandises**
+
+Seul le montant des achats destinés à la revente en l’état est porté sur cette
+ligne.
+
+Les entreprises ont la faculté d’y inclure le montant des frais accessoires
+d’achat payé à des tiers (transports, commissions, assurances…) lorsque ces
+charges peuvent être affectées de façon certaine aux achats correspondants.
+
+236
+
+**Variation de stock (marchandises)**
+
+Cette ligne mentionne le montant de la variation du stock de marchandises
+destinées à la revente en l’état :
+
+• la diminution du niveau du stock vient en augmentation des charges
+d’exploitation;
+
+• l’augmentation du niveau du stock vient en diminution des charges
+d’exploitation (montant indiqué entre parenthèses).
+
+238
+
+**Achats de matières premières et autres approvisionnements. Il s’agit :**
+
+• des objets et substances destinés à entrer dans la composition des produits
+traités ou fabriqués;
+
+• des autres approvisionnements pouvant être stockés (matières et fournitures
+consommables, emballages).
+
+240
+
+**Variation de stock (matières premières et approvisionnements)**
+
+Cette ligne mentionne la variation, éventuellement négative, du stock de
+matières premières et approvisionnements, selon les mêmes modalités que celles
+qui sont indiquées pour la variation du stock de marchandises (ligne 236).
+
+242
+
+**Autres charges externes**
+
+• Sous-traitance, locations, entretien et réparation, primes d’assurance,
+études et recherches ;
+
+• Personnel extérieur à l’entreprise, rémunérations d’intermédiaires et
+honoraires, publicité, déplacements, frais postaux, services bancaires ;
+
+• Crédit-bail.
+
+En matière de crédit-bail sur fonds de commerce, établissements artisanaux ou
+sur l’un de leurs éléments incorporels non amortissables, la quote-part des
+loyers retenue pour la fixation du prix de vente convenu pour la promesse
+unilatérale de vente n'est pas déductible du bénéfice imposable du locataire.
+Cette quote-part doit figurer à l'actif au poste avances et acomptes sur
+immobilisations incorporelles inclus dans la ligne 014.
+
+243
+
+Indiquer le montant de la contribution économique territoriale acquittée par
+l’entreprise.
+
+Il s’agit de la cotisation d’impôt mise en recouvrement au titre de l’année
+civile précédant celle du dépôt de la déclaration de résultats; les
+dégrèvements sollicités ou obtenus ne sont pas à déduire.
+
+250
+
+**Rémunérations du personnel**
+
+380
+
+**Cotisations personnelles de l’exploitant**
+
+Il convient de reporter dans cette rubrique le montant des cotisations
+sociales personnelles, obligatoires et facultatives, de l’exploitant
+mentionnées à l'article 154 bis du code général des impôts, incluant la CSG
+déductible.
+
+Les cotisations facultatives sont celles aux contrats de groupe définis à
+l'article L.144-1 du code des assurances (contrat Madelin), ainsi que les
+versements effectués dans le cadre d’un plan d’épargne retraite mentionné à
+l’article L. 224-13 (plan d’épargne retraite d’entreprise collectif) ou à
+l’article L. 224-28 du code monétaire et financier (plan d’épargne retraite
+individuel).
+
+254
+
+**Dotation aux amortissements**
+
+Les dotations aux amortissements ne comprennent pas la part d’amortissement
+dérogatoire; celle-ci constitue une dotation aux provisions exceptionnelles
+portée ligne 300 du même tableau.
+
+La loi de finances pour 2022 prévoit la possibilité de déduire les
+amortissements constatés dans la comptabilité des entreprises au titre des
+fonds commerciaux lorsqu’ils sont acquis à compter du 1er janvier 2022 et
+jusqu’au 31 décembre 2025. A cet effet, une ligne permettant le suivi de la
+déductibilité de ces amortissements a été insérée au sein des dotations aux
+amortissements de l’exercice (intitulée de la manière suivante : « dont
+amortissement du fonds en application de l’article 39, 1 – 2°, al. 3 »).
+
+347
+
+**Amortissement des souscriptions dans des PME innovantes (art. 217 octies du CGI )**
+
+Il s'agit des amortissements des sociétés soumises à l'IS qui ont souscrit
+directement au capital de PME innovantes ou, indirectement, par la
+souscription de parts ou actions de certains fonds ou sociétés conformément
+aux dispositions de l'article 21 7 octies du CGI (amortissement de cinq ans).
+
+Le nouveau dispositif ne s'applique qu'aux sommes versées à compter du 3
+septembre 2016 et pendant les dix années suivantes.
+
+**Amortissement exceptionnel de 25 % des constructions nouvelles ( art. 39 quinquies D du CGI )**
+
+Les entreprises qui réalisent des constructions nouvelles selon les conditions
+visées à l'article 39 quinquies D du 348
+
+CGI peuvent pratiquer un amortissement exceptionnel égal à 25% de leur prix de
+revient.
+
+Le dispositif ne concerne que les entreprises qui ont réalisé des
+constructions nouvelles avant le 1er janvier 2016.
+
+306
+
+**Impôt sur les bénéfices**
+
+Cette ligne ne concerne que les personnes morales soumises à l’impôt sur les
+sociétés.
+
+B - RÉSULTAT FISCAL
+
+**316 Rémunérations et avantages personnels non déductibles**
+
+Avantages personnels non déductibles dont notamment les dépenses personnelles
+des associés-dirigeants comptabilisées en charges.
+
+**322 Provisions non déductibles**
+
+Le détail des provisions non déductibles sera indiqué sur le tableau n°
+2033-D-SD - cadre IC.
+
+**324 Impôts et taxes non déductibles**
+
+Notamment: taxe sur les véhicules de tourisme soumise à l’impôt sur les
+sociétés, impôt sur les sociétés, une fraction de la contribution sociale
+généralisée, contributions additionnelles dues par les personnes morales
+passibles de l'impôt sur les sociétés.
+
+**330 Divers à réintégrer**
+
+Notamment :
+
+• les plus-values imposables à la suite d’un échange de biens immobiliers en
+vue de la réalisation d’ouvrages d’intérêt collectif: plus-values affectées à
+des biens non amortissables et placées en report lors de l'échange, lorsque le
+report cesse et que ces plus-values deviennent imposables ;
+
+• plus-values affectées à des biens amortissables et dont l'imposition est
+échelonnée, pour le montant imposable au titre de l'exercice (article 238
+octies C du CGI) ;
+
+• la plus-value exonérée lors de la cession d’un bateau de navigation
+intérieure affecté au transport de marchandises, si l'engagement de
+réinvestissement n'a pas été respecté et que la plus-value devient ainsi
+imposable (article 238 sexdecies du CGI ) ;
+
+• les aides de toute nature, autres que celles à caractère commercial,
+consenties à une autre entreprise, à l’exception de celles consenties en
+application d'un accord constaté ou homologué dans les conditions prévues à
+l'article L.611-8 du code de commerce ou aux entreprises pour lesquelles une
+procédure de sauvegarde, de redressement judiciaire ou de liquidation
+judiciaire est ouverte (art. 39-13 du CGI) ;
+
+• la moins-value à court terme résultant de l’annulation des titres de
+participation de la société absorbée par la société absorbante à la suite
+d'une opération de fusion placée sous le régime de faveur des fusions, à
+hauteur du montant des produits de ces titres qui a ouvert droit à
+l'application du régime des sociétés mères (art. 210 A 1 du CGI) ;
+
+• la fraction de la moins-value de cession de titres correspondant, dans le
+cadre d'une cession de titres reçus en contrepartie d'un apport à une filiale
+en difficulté dans les deux ans de leur émission, à la différence entre la
+valeur d'inscription de ces titres à l'actif et la valeur réelle à la date de
+leur émission (2 bis de l'article 39 quaterdecies du CGI ) ;
+
+• les moins-values de cession et les provisions pour dépréciation des titres
+détenus par des sociétés dont l’actif est constitué principalement de titres
+exclus du régime du long terme (sociétés de gestion de titres, etc.) à hauteur
+du montant des produits de ces titres qui a ouvert droit à l'application du
+régime des sociétés mères
+
+(art. 219 I a ter du CGI ) ;
+
+• le déficit ou, le cas échéant, les charges - y compris les amortissements et
+les moins-values à court terme - relatives à des activités industrielles ou
+commerciales exercées à titre non professionnel par les contribuables relevant
+de l'impôt sur le revenu et soumis aux dispositions de l’article 156-I-1° bis
+du CGI ;
+
+• les charges ayant trait à l’exercice de la chasse ou de la pêche, à la
+disposition de résidences (sauf résidences servant d'adresse ou de siège
+social de l'entreprise et résidences intégrées à un établissement de
+production et servant à l'accueil de la clientèle – cf. BOI-BIC-CHG-30-20 n°
+30,40 et 50) ou de bateaux de plaisance, à la part du loyer relatif à des
+opérations de crédit-bail ou de location de plus de trois mois supportée par
+le locataire et correspondant à l'amortissement pratiqué par le bailleur pour
+la fraction du prix d'acquisition des voitures particulières excédant la
+limite prévue à l'article 39-4 du CGI. Le plafond de déductibilité est fixé à
+30 000 € pour les véhicules émettant moins de 20 grammes de dioxyde de carbone
+(CO2) par kilomètre, 20 300 € pour ceux dont le taux d'émission de CO2 est
+supérieur ou égal à 20 grammes et inférieur à 60 grammes par kilomètre, 18 300
+€ pour ceux dont le taux d'émission de CO2 est supérieur à 130 grammes par
+kilomètre pour les véhicules acquis ou loués à compter du 1er janvier 2021.
+
+Pour les véhicules relevant du nouveau dispositif d’immatriculation qui
+s’entendent de ceux dont la première immatriculation intervient à compter du
+1er mars 2020 et qui sont acquis ou loués au titre d’exercices clos à compter
+de cette même date, la limite prévue à l’article 39-4 du CGI est de 30 000 €
+pour les véhicules émettant moins de 20 grammes de CO2 par kilomètre, 20 300 €
+pour ceux dont le taux d’émission de CO2 est supérieur ou égale à 20 grammes
+et inférieures à 50 grammes par kilomètre, 18300 € pour ceux dont le taux
+d’émission de CO2 est supérieur ou égal à 50 grammes et inférieur ou égal à
+165 grammes et 9 900 € pour les véhicules émettant plus de 165 grammes de CO2.
+Le seuil de 165 grammes de CO2 par kilomètre est ramené à 160 grammes pour les
+véhicules acquis à compter du 1er janvier 2021.
+
+• la quote-part de 12% du montant brut des plus-values relevant du taux à 0% ;
+
+• la fraction des intérêts alloués aux comptes courants d’associés (art.
+39-1-3° du CGI) ou rémunérant les sommes mises à disposition par des sociétés
+liées (art. 212 du même code) exclue des charges déductibles et le montant des
+charges financières nettes correspondant au total des cases (c-1) - (f) – (m)
+– (o) – (p) – (q) du formulaire n° 2464-SD et à la somme des cases (g) + (h)
+pour les entreprises en situation de sous-capitalisation. Pour les entreprises
+autonomes, le montant qu’il convient de réintégrer en application des
+dispositions du VI bis de l’article 212 bis du CGI correspond au montant
+indiqué en cas (c-2) du formulaire 2464-SD ;
+
+• la fraction imposable des plus-values à court terme réalisées au cours
+d’exercices antérieurs (joindre un état détaillant, par exercice, le suivi de
+l'étalement des plus-values) ;
+
+• le montant des intérêts qui a servi de base au crédit d’impôt relatif au
+rachat d’une entreprise par ses salariés ;
+
+• les prélèvements opérés sur la réserve spéciale des provisions pour
+fluctuation des cours ;
+
+• les moins-values nettes à long terme ;
+
+• le déficit fiscal et les moins-values à long terme subis dans le secteur
+d’activité exonéré d’une zone d’entreprise (art 44 sexies et suivants du CGI)
+;
+
+• les régularisations résultant de certaines opérations sur le marché à terme
+d’instruments financiers (MATIF) : en cas de positions symétriques, cette
+ligne comprend la fraction de la perte sur une position qui n'excède pas les
+gains non encore imposés sur les positions prises en sens inverse. En cas
+d'opérations de couverture au sens de l'article 38 - 6.3° du CGI , le profit
+réalisé au titre de l'exercice précédent doit être mentionné sur cette ligne.
+Enfin, tous les profits qui auront été différés sur le plan comptable
+(opérations de couverture) devront également être mentionnés sur cette ligne ;
+
+• pour les reprises d’entreprises en difficulté, la fraction du profit réalisé
+au titre du premier exercice d’activité et qui doit être rattaché à l'exercice
+;
+
+• l’indemnité de congé payé non déductible en application de l’article 236 bis
+du CGI ;
+
+• la fraction du profit réalisé en cas d’indemnisation par la compagnie
+d’assurance du préjudice économique résultant du décès lorsque l'entreprise a
+souscrit un contrat d'assurance "homme-clé" (art. 38 quater du CGI ) ;
+
+• la fraction des subventions affectées au financement des dépenses de
+recherche immobilisées dont l’imposition est étalée en application de
+l'article 236-I bis du CGI (cf. ci-après ligne 350). Indiquer la nature des
+réintégrations effectuées en regard du montant ou sur papier libre ;
+
+• la fraction non déductible des cotisations sociales (art. 154 bis du CGI ) ;
+
+• la fraction non déductible des redevances de concession de licences
+d'exploitation des droits de la propriété intellectuelle versées à une
+entreprise liée, établie dans un État qui n'est ni membre de l'Union
+européenne ni partie à l'accord sur l'Espace économique européen et
+bénéficiant au titre de ces mêmes redevances d'un régime fiscal considéré
+comme dommageable par l'Organisation de coopération et de développement
+économique (OCDE), et qui n'est pas, au titre de l'exercice en cours, soumise
+à raison de ces mêmes redevances à un impôt sur le revenu ou sur les bénéfices
+dont le taux effectif est au moins égal à 25 % (article 39-12 ter du CGI) ;
+
+• dons faits aux organismes d’intérêt général (art. 238 bis du CGI ) ;
+
+• le montant de la quote-part de frais et charges de 5% du montant brut des
+dividendes déduits en application du régime des sociétés mères (art. 145 et
+216 du CGI) ;
+
+• les versements effectués en faveur de l’achat des trésors nationaux, dans le
+cadre du dispositif prévu à l’article 238 bis - 0 A du CGI ;
+
+• montant forfaitaire relatif au régime de la taxation au tonnage ;
+
+• le 1/5e de la créance constituée par les crédits d’impôt prêt à 0%.
+
+**251 Fraction des loyers à réintégrer dans le cadre d'un crédit-bail immobilier et de levée d'option**
+
+En cas de levée d'option d'achat d'un contrat de crédit-bail immobilier, le
+locataire acquéreur de l'immeuble doit procéder, le cas échéant,à la
+réintégration d'une fraction des loyers versés en cours de contrat (art. 239
+sexies du CG I ).
+
+**249 Part des loyers dispensée de réintégration (art. 239 sexies D )**
+
+Sous certaines conditions tenant au lieu de situation de l'immeuble et de
+durée de contrat, les crédit-preneurs qui répondent aux conditions des a et b
+de l'article 39 quin quies D du CGI sont dispensés de toute réintégration au
+moment de la levée d'option.
+
+Indiquer ici la fraction éventuellement dispensée de réintégration.
+
+Remarque : ce dispositif est clos pour les opérations conclues après le 31
+décembre 2015.
+
+**998 Charges afférentes à la taxation au tonnage**
+
+Les sociétés ayant opté pour le régime de la taxation au tonnage sont tenues
+de réintégrer les charges affectées aux activités éligibles pour la
+détermination du bénéfice imposable de la société.
+
+**999 Résultat fiscal afférent à la taxation au tonnage**
+
+Les sociétés ayant opté pour le régime de la taxation au tonnage sont tenues
+de réintégrer le résultat fiscal afférent aux activités éligibles pour la
+détermination du bénéfice imposable de la société.
+
+**248 Écarts de valeurs liquidatives sur OPC**
+
+En matière d’impôt sur les sociétés, l’écart entre la valeur liquidative à
+l’ouverture et à la clôture de l’exercice constaté lors de l'évaluation des
+parts ou actions d'OPC dont la liste est mentionnée au premier alinéa du 1° de
+l’article 209-0 A du CGI (SICAV, FCP...) est compris dans le résultat
+imposable de l'exercice concerné du porteur de parts personne morale soumis à
+cet impôt. S'il s'agit d'un écart net négatif, son montant sera inscrit sur la
+ligne 248 entre parenthèses.
+
+**997 Produits afférents à la taxation au tonnage**
+
+Les sociétés ayant opté pour le régime de la taxation au tonnage sont tenues
+de déduire les produits affectés aux activités éligibles pour la détermination
+du bénéfice imposable de la société.
+
+**342 Exonération d'impôt sur les bénéfices et abattements (entreprises nouvelles, JEI, zone franche urbaine –**
+
+**territoire entrepreneur (ZFU-TE), bassin d'emplois à redynamiser (BER), zone de restructuration de la**
+
+**défense (ZRD), zone de revitalisation rurale (ZRR), France ruralités revitalisation (FRR), bassin urbain à**
+
+**dynamiser (BUD), zone de développement prioritaire (ZDP).**
+
+Porter dans cette case le montant du bénéfice exonéré, ou l'abattement sur les
+bénéfices, application de :
+
+• l'article 44 sexies du CGI pour les entreprises nouvelles créées dans les
+zones d’aide à fiscalité régionale (ZAFR);
+
+• l'article 44 sexies A du CGI pour les JEI ;
+
+• l'article 44 octies A CGI pour les entreprises implantées en ZFU-TE ;
+
+• l'article 44 duodecies du CGI pour les activités créées dans un BER ;
+
+• l'article 44 terdecies du CGI pour les activités créées dans une ZRD ;
+
+• l'article 44 quindecies du CGI pour les entreprises implantées dans une ZRR
+;
+
+• l’article 44 quindecies A du CGI pour les entreprises créées ou reprises
+dans une zone FRR ;
+
+• l 'article 44 quaterdecies du CGI pour les zones franches d'activité
+nouvelle génération (ZFANG);
+
+• l’article 217 duodecies du CGI pour les investissements outre-mer ;
+
+• l'article 217 undecies du CGI pour les investissements outre-mer ;
+
+• l 'article 44 sexdecies du CGI pour les entreprises créées dans un BUD ;
+
+• l'article 44 septdecies du CGI pour les entreprises créées dans une ZPD.
+
+Pour bénéficier de l’exonération, les entreprises concernées devront produire
+certains renseignements sur un document annexé à la déclaration des résultats
+et conforme au modèle établi par l'administration.
+
+344 Porter sur cette ligne le montant des investissements productifs, des
+investissements réalisés dans les secteurs du
+
+logement intermédiaire, du logement social et du logement financé à l’aide de
+prêts sociaux de location-accession, et des souscriptions réalisés outre-mer
+au cours de l’exercice par les entreprises soumises à l’impôt sur les sociétés
+dans le cadre d’exploitations appartenant à un secteur d’activité éligible en
+application de l'article 217 undecies du CGI ou 217 duodecies du CGI .
+
+La déduction fiscale prévue à l’article 217 duodecies du CGI s’applique aux
+investissements réalisés dans les collectivités d’outre-mer (COM) et en
+Nouvelle-Calédonie jusqu’au 31 décembre 2021 (6 mai 2022 s’agissant de
+Saint-Martin), sous réserve de mesures transitoires. Corrélativement à la
+suppression de cette déduction fiscale, une réduction d’impôt sur les
+sociétés, prévue à l’article 244 quater Y du CGI, s’applique aux
+investissements réalisés en Nouvelle-Calédonie et dans les COM hors
+Saint-Martin, à compter du 1er janvier 2022 et à Saint-Martin à compter du 7
+mai 2022.
+
+345 Porter dans cette case le montant amené en déduction au titre de l’article
+44 quaterdecies du CGI.
+
+**350 Divers à déduire**
+
+Notamment
+
+• les plus-values placées en report d’imposition ou qui font l’objet d’une
+imposition échelonnée à la suite d’un échange de biens immobiliers en vue de
+la réalisation d'ouvrages d'intérêt collectif, pour l'exercice au cours duquel
+intervient l'échange (article 238 octies C du CGI ) ;
+
+• la plus-value de cession de bateaux de navigation intérieure affectés au
+transport de marchandises, dans la limite de 100.000 euros par cession
+(article 238 sexdecies du CGI ) ;
+
+• le bénéfice ou, le cas échéant, les recettes - y compris les plus-values à
+court terme - provenant d’activités industrielles ou commerciales, exercées à
+titre non professionnel par les contribuables relevant de l'impôt sur le
+revenu et soumis aux dispositions de l'article 156-I-1° bis du CGI ;
+
+• la fraction des plus-values nettes à court terme réalisées au cours de
+l’exercice et dont l’imposition est reportée ;
+
+• le montant de la créance dégagé par le report en arrière des déficits
+(article 220 quinquies du CGI ) ;
+
+• les plus-values nettes à long terme imposées à taux réduit: 12,8%
+(entreprises soumises à l’IR), 15% ou 0% ou 19% (entreprises soumises à l'IS)
+(voir cadre III Plus-values Moins-values de la présente notice) ;
+
+• pour les entreprises soumises à l’IS, les plus-values relevant du taux de
+19% (art. 210 F et 208 C du CGI) ;
+
+• les plus-values nettes exonérées en application des articles 151 septies ,
+151 septies A , 151 septies B ou 238 655
+
+643
+
+645
+
+647
+
+648
+
+641
+
+990
+
+649
+
+356 quindecies du CGI ;
+
+• le bénéfice et la plus-value à long terme relatifs au secteur d’activité
+exonéré d’une d’entreprise ;
+
+• le montant du crédit d’impôt dont bénéficie la société créée pour le rachat
+d’une autre société dans le cadre des dispositions de l'article 220 quater A
+du CGI ;
+
+• les régularisations résultant de certaines opérations sur le MATIF : en cas
+d’opérations de couverture au sens de l'article 38 - 6.3° du CGI , il y a lieu
+de mentionner le profit reporté sur l'exercice suivant. En cas d'opérations
+symétriques, il convient d'indiquer les pertes différées au titre des
+exercices précédents pour la fraction qui excède les gains non encore imposés
+sur les positions de sens inverse ;
+
+• la fraction des primes, non déduite antérieurement (cf.
+BOI-BIC-PDSTK-10-30-20-III-A), de l’assurance sur la vie souscrite par une
+entreprise sur la tête d'un dirigeant dans le cadre d'un contrat d'assurance «
+homme-clé », lorsque le profit correspondant est réintégré à la ligne 330
+(article 38 quater du CGI ) ;
+
+• la fraction des subventions allouées aux entreprises par l’Union européenne
+ou les organismes créés par ses institutions, l’État, les collectivités
+territoriales et les établissements publics spécialisés dans l'aide à la
+recherche scientifique ou technique et qui sont affectés au financement de
+dépenses de recherche immobilisées dans les conditions prévues à l'art. 236-I
+du CGI, dont l'imposition est étalée en application de l'art. 236-I bis du
+même code ;
+
+• l’allègement d’impôt sur le revenu ou d’impôt sur les sociétés en faveur des
+entreprises innovantes ;
+
+• le montant des dividendes ouvrant droit au régime des sociétés mères (art.
+145 et 216 du CGI ) ;
+
+• le montant du résultat imposable afférent à l’activité éligible au tonnage ;
+
+• les dons reçus et comptabilisés lorsqu’ils bénéficient des dispositions de
+l’article 237 quater du CGI (BOI- BIC-BASE-30 n° 80) ;
+
+• le montant du résultat net de cession, de concession ou de sous-concession
+de brevets et actifs incorporels assimilés imposé à 10 % en application de
+l'article 238 du CGI ;
+
+• les 4/5e de la créance constituée par le crédit d’impôt prêt à 0% déterminé
+au titre de l’exercice clos en 2008.
+
+Déduction exceptionnelle en faveur des investissements productifs prévue à
+l'article 39 decies du CGI pour les biens éligibles acquis ou fabriqués à
+compter du 15 avril 2015 et jusqu’au 14 avril 2017 ;
+
+Déduction exceptionnelle applicable aux poids lourds et aux véhicules
+utilitaires légers utilisant des énergies propres prévue à l'article 39 decies
+A du CGI .
+
+Déduction exceptionnelle applicable aux investissements dans la transformation
+numérique et la robotisation prévue à l'article 39 decies B du CGI pour les
+biens éligibles acquis à compter du 1er janvier 2019 et jusqu’au 31 décembre
+2020.
+
+Déduction exceptionnelle applicable aux navires et bateaux de transport de
+marchandises ou de passagers qui utilisent de l'hydrogène ou tout autre
+propulsion décarbonée prévue à l'article 39 decies C du CGI à compter des
+exercices ouverts au 1er janvier 2020.
+
+Déduction exceptionnelle en faveur des investissements dans des équipements de
+réfrigération et de traitement de l'air n'utilisant pas d'hydrofluorocarbures
+prévue à l'article 39 decies D du CG I pour les biens éligibles acquis à
+compter du 1er janvier 2019 et jusqu’au 31 décembre 2022.
+
+Déduction exceptionnelle applicable aux simulateurs d'apprentissage de la
+conduite dotés d'un poste de conduite à compter du 9 mai 2019 et jusqu'au 8
+mai 2021 prévue à article 39 decies E du CGI.
+
+Indiquer sur papier libre, la nature des déductions pratiquées.
+
+Pour les entreprises relevant des bénéfices industriels et commerciaux, les
+amortissements réputés différés reportables à compter du 1er janvier 2004 sont
+imputés sur les bénéfices ultérieurs en servant cette case.
+
+Déductions exceptionnelles en faveur des investissements dans des engins non
+routiers de substitution à ceux fonctionnant au gazole non routier (GNR)
+prévues à l’article 39 decies F du CGI pour les biens éligibles acquis à
+compter du 1er janvier 2020 et jusqu’au 31 décembre 2022, ou à compter du 1er
+janvier 2024 et jusqu’au 31 décembre 2026.
+
+Déduction exceptionnelle en faveur de certaines entreprises de commerce de
+détail de gazole non routier (GNR) prévue à l’article 39 decies G du CGI pour
+les biens éligibles acquis à compter du 1er janvier 2020 et jusqu’au 31
+décembre 2022.
+
+**Déficit de l'exercice reporté en arrière**
+
+En application des dispositions de l'article 220 quinquies du GCI le report en
+arrière d'un déficit n'est possible que sur le seul bénéfice de l'exercice
+précédent, et dans la limite du montant le plus faible entre le bénéfice dudit
+exercice précédent et un montant de 1.000.000 €..
+
+L'option pour le report en arrière du déficit subi au titre de l'exercice est
+exercé dans le délai de dépôt de la déclaration de résultats n° 2065-SD et
+formalisée en complétant la ligne 356 du tableau 2033-B-SD du montant du
+déficit reporté en arrière.
+
+Conformément aux dispositions de l'article 46 quater -0 W de l'annexe III au
+CGI , le calcul de la créance de report en arrière du déficit s'effectue sur
+la déclaration spéciale n° 2039-SD à joindre au relevé de solde de l'exercice
+(formulaire n° 2572-SD).
+
+**360 Déficits antérieurs reportables**
+
+Le montant porté à cette ligne correspond à la fraction des déficits imputés
+sur le bénéfice de l’exercice par les entreprises relevant de l'impôt sur les
+sociétés.
+
+En application du I de l'article 209 du CGI, les déficits subis par une
+société passible de l'impôt sur les sociétés ne peuvent être déduits du
+bénéfice d'un exercice ultérieur que dans la limite d'un montant de 1.000.000
+€, majoré le cas échéant de 50% du bénéfice excédant ce même montant.
+
+La fraction du déficit qui ne peut être imputée est reportable sur les
+exercices suivants et imputable sous les mêmes conditions et limites ; le
+montant de déficit porté en 360 correspond à celui déterminé après une
+éventuelle application des mesures de plafonnement d'imputation exposées
+supra.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRésultatComptable:
+  résultat r contenu RésultatComptable
+
+champ d'application TestRésultatComptable:
+  définition r égal à résultat de RésultatComptable avec {
+    -- produits_d_exploitation: [100 000,40 €; 0 €; 50 000,50 €; 0 €; 0 €; 0 €; 0 €]
+    -- charges_d_exploitation: [60 000 €; 0 €; 0 €; 0 €; 20 000,49 €; 1 000 €; 30 000 €; 12 000 €; 5 000 €; 0 €; 0 €]
+    -- ligne_280: 100 €
+    -- ligne_290: 0 €
+    -- ligne_294: 600 €
+    -- ligne_300: 0 €
+    -- ligne_306: 3 000 €
+  }
+  assertion r.ligne_232 = 150 001 €
+  assertion r.ligne_264 = 128 000 €
+  assertion r.ligne_270 = 22 001 €
+  assertion r.ligne_310 = 18 501 €
+
+#[test]
+déclaration champ d'application TestBénéficeEtDéficitsAntérieurs:
+  résultat r contenu RésultatFiscal
+
+champ d'application TestBénéficeEtDéficitsAntérieurs:
+  # 18 501 € de bénéfice comptable, 3 000 € d'impôt et 500 € d'amende
+  # réintégrés, 1 000 € déduits ; 5 000 € de déficits antérieurs.
+  définition r égal à résultat de RésultatFiscal avec {
+    -- ligne_310: 18 501 €
+    -- réintégrations: [0 €; 0 €; 0 €; 3 000 €; 500 €; 0 €; 0 €; 0 €]
+    -- déductions: [0 €; 0 €; 1 000 €]
+    -- report_en_arrière_demandé: 0 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- déficits_antérieurs: 5 000 €
+  }
+  assertion r.ligne_312 = 18 501 €
+  assertion r.ligne_314 = 0 €
+  assertion r.ligne_352 = 21 001 €
+  assertion r.ligne_354 = 0 €
+  assertion r.ligne_360 = 5 000 €
+  assertion r.ligne_370 = 16 001 €
+  assertion r.ligne_372 = 0 €
+
+#[test]
+déclaration champ d'application TestPlafondImputation:
+  résultat r contenu RésultatFiscal
+
+champ d'application TestPlafondImputation:
+  # Bénéfice de 31 000 000 € (au-delà de 21 474 836,47 €) et 40 000 000 € de
+  # déficits : 1 000 000 € + 50 % de 30 000 000 € = 16 000 000 €.
+  définition r égal à résultat de RésultatFiscal avec {
+    -- ligne_310: 31 000 000 €
+    -- réintégrations: []
+    -- déductions: []
+    -- report_en_arrière_demandé: 0 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- déficits_antérieurs: 40 000 000 €
+  }
+  assertion r.plafond_imputation = 16 000 000 €
+  assertion r.ligne_360 = 16 000 000 €
+  assertion r.ligne_370 = 15 000 000 €
+
+#[test]
+déclaration champ d'application TestPlafondAtteintUnMillion:
+  résultat r contenu RésultatFiscal
+
+champ d'application TestPlafondAtteintUnMillion:
+  # Bénéfice de 1 000 000 € exactement : tout le bénéfice peut être absorbé.
+  définition r égal à résultat de RésultatFiscal avec {
+    -- ligne_310: 1 000 000 €
+    -- réintégrations: []
+    -- déductions: []
+    -- report_en_arrière_demandé: 0 €
+    -- bénéfice_exercice_précédent: 0 €
+    -- déficits_antérieurs: 2 000 000 €
+  }
+  assertion r.plafond_imputation = 1 000 000 €
+  assertion r.ligne_360 = 1 000 000 €
+  assertion r.ligne_370 = 0 €
+
+#[test]
+déclaration champ d'application TestDéficitEtReportEnArrière:
+  résultat r contenu RésultatFiscal
+
+champ d'application TestDéficitEtReportEnArrière:
+  # Perte de 50 000 € ; 80 000 € demandés en arrière, bénéfice précédent de
+  # 30 000 € : la ligne 356 s'arrête à 30 000 €.
+  définition r égal à résultat de RésultatFiscal avec {
+    -- ligne_310: -50 000 €
+    -- réintégrations: []
+    -- déductions: []
+    -- report_en_arrière_demandé: 80 000 €
+    -- bénéfice_exercice_précédent: 30 000 €
+    -- déficits_antérieurs: 10 000 €
+  }
+  assertion r.ligne_314 = 50 000 €
+  assertion r.ligne_354 = 50 000 €
+  assertion r.plafond_report_en_arrière = 30 000 €
+  assertion r.ligne_356 = 30 000 €
+  assertion r.ligne_360 = 0 €
+  assertion r.ligne_370 = 0 €
+  assertion r.ligne_372 = 20 000 €
+
+#[test]
+déclaration champ d'application TestReportEnArrièreUnMillion:
+  résultat r contenu RésultatFiscal
+
+champ d'application TestReportEnArrièreUnMillion:
+  # Perte de 3 000 000 €, bénéfice précédent de 5 000 000 € : 1 000 000 €.
+  définition r égal à résultat de RésultatFiscal avec {
+    -- ligne_310: -3 000 000 €
+    -- réintégrations: []
+    -- déductions: []
+    -- report_en_arrière_demandé: 3 000 000 €
+    -- bénéfice_exercice_précédent: 5 000 000 €
+    -- déficits_antérieurs: 0 €
+  }
+  assertion r.ligne_356 = 1 000 000 €
+  assertion r.ligne_372 = 2 000 000 €
+```

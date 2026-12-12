@@ -1,0 +1,141 @@
+> Module Cgi_239_bis_aa
+
+## Code général des impôts, article 239 bis AA
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XI bis : Régime fiscal de certaines sociétés à responsabilité limitée - Option pour le régime des sociétés de personnes_
+
+**Option de la société à responsabilité limitée de famille.** Le champ
+OptionSociétéDeFamille dit si une société peut opter pour le régime fiscal
+des sociétés de personnes de l'article 8 : société à responsabilité limitée,
+exerçant une activité industrielle, commerciale, artisanale ou agricole,
+formée uniquement entre parents en ligne directe, frères et sœurs, conjoints
+et partenaires d'un pacte civil de solidarité, avec l'accord de tous les
+associés. L'option cesse dès qu'une autre personne devient associée : le
+champ, évalué à ce jour-là, la dit impossible.
+
+Chaque condition est une entrée que l'appelant apprécie (liens de parenté
+entre les associés, nature de l'activité, accord de tous).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi239bisaa_2005_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application OptionSociétéDeFamille:
+  entrée date_appréciation contenu date
+  entrée société_à_responsabilité_limitée contenu booléen
+  entrée activité_industrielle_commerciale_artisanale_ou_agricole
+    contenu booléen
+  # Tous les associés sont parents en ligne directe, frères et sœurs,
+  # conjoints ou partenaires liés par un pacte civil de solidarité.
+  entrée associés_tous_de_la_famille contenu booléen
+  entrée accord_de_tous_les_associés contenu booléen
+  interne texte contenu Texte
+  résultat option_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2005-01-01|
+  conséquence égal à Cgi239bisaa_2005_01_01
+```
+
+### Version à compter du 2005-01-01 | LEGIARTI000006309269
+
+Les sociétés à responsabilité limitée exerçant une activité industrielle,
+commerciale, artisanale ou agricole, et formées uniquement entre personnes
+parentes en ligne directe ou entre frères et soeurs, ainsi que les conjoints
+et les partenaires liés par un pacte civil de solidarité défini à l'article
+515-1 du code civil, peuvent opter pour le régime fiscal des sociétés de
+personnes mentionné à l'article 8. L'option ne peut être exercée qu'avec
+l'accord de tous les associés. Elle cesse de produire ses effets dès que des
+personnes autres que celles prévues dans le présent article deviennent
+associées.
+
+```catala
+champ d'application OptionSociétéDeFamille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition option_possible égal à
+    non (texte sous forme AucunTexte)
+    et société_à_responsabilité_limitée
+    et activité_industrielle_commerciale_artisanale_ou_agricole
+    et associés_tous_de_la_famille
+    et accord_de_tous_les_associés
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2004-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOption:
+  résultat possible contenu booléen
+  résultat associé_tiers contenu booléen
+  résultat libérale contenu booléen
+  résultat sans_accord contenu booléen
+
+champ d'application TestOption:
+  définition possible égal à
+    (résultat de OptionSociétéDeFamille avec {
+      -- date_appréciation: |2026-12-31|
+      -- société_à_responsabilité_limitée: vrai
+      -- activité_industrielle_commerciale_artisanale_ou_agricole: vrai
+      -- associés_tous_de_la_famille: vrai
+      -- accord_de_tous_les_associés: vrai
+    }).option_possible
+  assertion possible
+  # Un associé hors de la famille : l'option cesse.
+  définition associé_tiers égal à
+    (résultat de OptionSociétéDeFamille avec {
+      -- date_appréciation: |2026-12-31|
+      -- société_à_responsabilité_limitée: vrai
+      -- activité_industrielle_commerciale_artisanale_ou_agricole: vrai
+      -- associés_tous_de_la_famille: faux
+      -- accord_de_tous_les_associés: vrai
+    }).option_possible
+  assertion non associé_tiers
+  # Activité libérale : pas d'option.
+  définition libérale égal à
+    (résultat de OptionSociétéDeFamille avec {
+      -- date_appréciation: |2019-01-01|
+      -- société_à_responsabilité_limitée: vrai
+      -- activité_industrielle_commerciale_artisanale_ou_agricole: faux
+      -- associés_tous_de_la_famille: vrai
+      -- accord_de_tous_les_associés: vrai
+    }).option_possible
+  assertion non libérale
+  définition sans_accord égal à
+    (résultat de OptionSociétéDeFamille avec {
+      -- date_appréciation: |2026-12-31|
+      -- société_à_responsabilité_limitée: vrai
+      -- activité_industrielle_commerciale_artisanale_ou_agricole: vrai
+      -- associés_tous_de_la_famille: vrai
+      -- accord_de_tous_les_associés: faux
+    }).option_possible
+  assertion non sans_accord
+```

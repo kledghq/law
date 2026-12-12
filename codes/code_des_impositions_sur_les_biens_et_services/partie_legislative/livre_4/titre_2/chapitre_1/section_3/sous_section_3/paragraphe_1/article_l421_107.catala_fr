@@ -1,0 +1,163 @@
+> Module Cibs_l421_107
+
+## Code des impositions sur les biens et services, article L421-107
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 1 : Règle générale de calcul_
+
+**Montant d'une taxe annuelle sur un véhicule affecté à des fins
+économiques.** Le champ MontantTaxe donne, pour un véhicule, une entreprise
+et une année civile, le montant de chacune des taxes de l'article L. 421-94
+(émissions de CO2, émissions de polluants atmosphériques, anciennement
+ancienneté) : le tarif annuel multiplié par la durée de l'affectation en
+France à des fins économiques, en jours, divisée par le nombre de jours de
+l'année civile (365 ou 366).
+
+La date d'appréciation est un jour de l'année civile de la taxe.
+
+Lecture retenue : le montant est arrondi au centime le plus proche ;
+l'arrondi à l'euro de la liquidation n'est pas dans cet article.
+
+Reste à l'appréciation : la durée d'affectation elle-même (véhicule détenu,
+loué, ou appartenant à un salarié dont l'entreprise prend en charge les
+frais), le tarif annuel (L. 421-120 à L. 421-122 et L. 421-135, modules
+Cibs_l421_120, Cibs_l421_121, Cibs_l421_122 et Cibs_l421_135), la moyenne
+pondérée de l'article L. 421-108 quand plusieurs tarifs se succèdent dans
+l'année et la minoration de 15 000 € de l'article L. 421-111. Kledg ne calcule pas ces taxes : il réintègre seulement la
+charge du compte 63514.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421107_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application MontantTaxe:
+  # Un jour de l'année civile de la taxe.
+  entrée date_appréciation contenu date
+  # Durée de l'affectation du véhicule en France à des fins économiques
+  # pendant l'année, en jours.
+  entrée jours_affectation contenu entier
+  entrée tarif_annuel contenu argent
+  interne texte contenu Texte
+  résultat jours_année contenu entier
+  résultat proportion contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421107_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044603019
+
+Le montant de chacune des taxes est égal, pour chaque véhicule, chaque
+entreprise affectataire et chaque année civile, au produit des facteurs
+suivants :
+
+1° Le quotient entre, au numérateur, la durée de l'affectation du véhicule en
+France à des fins économiques, en jours, et, au dénominateur, le nombre de
+jours de l'année civile ;
+
+2° Le tarif annuel déterminé dans les conditions prévues respectivement pour
+chacune des taxes aux paragraphes 3,4 et 5 de la présente sous-section.
+
+### Règles calculées
+
+```catala
+champ d'application MontantTaxe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : « au dénominateur, le nombre de jours de l'année civile ».
+  définition jours_année égal à
+    soit millésime égal à Date.accès_année de date_appréciation dans
+    si Date.accès_jour de
+        (Date.dernier_jour_du_mois de (Date.depuis_année_mois_jour de millésime, 2, 1))
+       = 29
+    alors 366 sinon 365
+
+  # 1° : le quotient des jours d'affectation par les jours de l'année.
+  définition proportion sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si jours_affectation <= 0 alors 0,0
+    sinon si jours_affectation >= jours_année alors 1,0
+    sinon décimal de jours_affectation / décimal de jours_année
+
+  # Produit du quotient (1°) et du tarif annuel (2°).
+  définition montant égal à tarif_annuel * proportion
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontant:
+  résultat année_entière contenu MontantTaxe
+  résultat bissextile contenu MontantTaxe
+  résultat cent_jours contenu MontantTaxe
+  résultat aucun contenu MontantTaxe
+  résultat grand contenu MontantTaxe
+
+champ d'application TestMontant:
+  définition année_entière égal à résultat de MontantTaxe avec {
+    -- date_appréciation: |2026-01-01|
+    -- jours_affectation: 365
+    -- tarif_annuel: 213 €
+  }
+  assertion année_entière.jours_année = 365
+  assertion année_entière.montant = 213 €
+  # 2024, année bissextile : 183 jours sur 366.
+  définition bissextile égal à résultat de MontantTaxe avec {
+    -- date_appréciation: |2024-07-01|
+    -- jours_affectation: 183
+    -- tarif_annuel: 173 €
+  }
+  assertion bissextile.jours_année = 366
+  assertion bissextile.montant = 86,50 €
+  # 100 jours sur 365 de 4 258 € : 1 166,575… €.
+  définition cent_jours égal à résultat de MontantTaxe avec {
+    -- date_appréciation: |2026-01-01|
+    -- jours_affectation: 100
+    -- tarif_annuel: 4 258 €
+  }
+  assertion cent_jours.montant = 1 166,58 €
+  définition aucun égal à résultat de MontantTaxe avec {
+    -- date_appréciation: |2026-01-01|
+    -- jours_affectation: 0
+    -- tarif_annuel: 4 258 €
+  }
+  assertion aucun.montant = 0 €
+  # Au-delà de 2^31 centimes : 73 jours sur 365 de 2^33 centimes.
+  définition grand égal à résultat de MontantTaxe avec {
+    -- date_appréciation: |2026-01-01|
+    -- jours_affectation: 73
+    -- tarif_annuel: 85 899 345,92 €
+  }
+  assertion grand.montant = 17 179 869,18 €
+```

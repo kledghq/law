@@ -1,0 +1,1435 @@
+> Module Cgi_50_0
+
+## Code général des impôts, article 50-0
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; II : Bénéfices industriels et commerciaux ; 4 : Fixation du bénéfice imposable ; A : Exploitants individuels ; a : Régime des micro-entreprises_
+
+**What this article computes.** Le régime micro-BIC. PlafondsMicro donne les plafonds de chiffre d'affaires
+du 1 (1°, 1° bis à compter du 31 décembre 2023, 2°), les taux d'abattement et
+l'abattement minimal de 305 €. RégimeMicro dit si les plafonds sont respectés
+l'année civile précédente ou la pénultième année (1, premier et cinquième
+alinéas : chiffre d'affaires global dans la limite du 1°, et chiffres
+d'affaires des catégories 1° bis et 2° dans leurs limites). BénéficeMicro
+calcule le résultat imposable : chiffre d'affaires diminué des abattements.
+ExclusionMicro applique les c et d du 2 (sociétés de personnes, sauf la SARL
+dont l'associé unique est une personne physique qui la dirige ; personnes
+morales passibles de l'impôt sur les sociétés).
+
+Lecture retenue. Les plafonds actualisés tous les trois ans s'appliquent dès
+le 1er janvier de la première année du triennat (2020, 2023, 2026), mais LEGI
+ne les porte qu'à la date du décret de codification (25 juillet 2020, 3 juin
+2023, 1er juillet 2026) : pour une année civile, date_appréciation est le 31
+décembre de cette année. Les chiffres d'affaires sont donnés hors taxes et
+déjà ajustés au prorata du temps d'exploitation. Avant le 31 décembre 2023,
+la catégorie 1° bis n'existe pas : le chiffre d'affaires qui y est donné est
+compté dans le 2°. L'abattement minimal de 305 € joue par catégorie exercée
+et ne peut pas dépasser le chiffre d'affaires de la catégorie (le résultat
+n'est pas négatif) ; le texte ne dit pas comment arrondir, l'abattement est
+arrondi au centime.
+
+Laissé à l'appréciation : le rattachement d'une activité à une catégorie, les
+autres exclusions du 2 (a, e, g à j), l'abattement supplémentaire de 21 % des
+meublés de tourisme classés de la rédaction du 31 décembre 2023, l'option
+pour un régime réel (4) et les plus-values. Rédactions tenues depuis celle en
+vigueur le 1er janvier 2019.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi500_2018_01_01
+  -- Cgi500_2020_07_25
+  -- Cgi500_2022_01_01
+  -- Cgi500_2023_06_03
+  -- Cgi500_2023_12_31
+  -- Cgi500_2024_11_21
+  -- Cgi500_2025_02_16
+  -- Cgi500_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure ChiffresAffaires:
+  # 1° : ventes de marchandises, denrées à emporter ou à consommer sur place,
+  # fourniture de logement.
+  donnée ventes contenu argent
+  # 1° bis : meublés de tourisme que la rédaction applicable y range.
+  donnée meublés_de_tourisme contenu argent
+  # 2° : autres activités.
+  donnée autres contenu argent
+
+déclaration champ d'application PlafondsMicro:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat plafond_ventes contenu argent
+  résultat plafond_autres contenu argent
+  résultat catégorie_meublés_de_tourisme contenu booléen
+  résultat plafond_meublés_de_tourisme contenu argent
+  résultat taux_abattement_ventes contenu décimal
+  résultat taux_abattement_autres contenu décimal
+  résultat taux_abattement_meublés_de_tourisme contenu décimal
+  résultat abattement_minimal contenu argent
+
+déclaration champ d'application RégimeMicro:
+  entrée date_appréciation contenu date
+  entrée année_précédente contenu ChiffresAffaires
+  entrée pénultième_année contenu ChiffresAffaires
+  interne plafonds contenu PlafondsMicro
+  interne respecte contenu booléen dépend de ca contenu ChiffresAffaires
+  résultat limites_respectées_année_précédente contenu booléen
+  résultat limites_respectées_pénultième_année contenu booléen
+  résultat régime_applicable contenu booléen
+
+déclaration champ d'application BénéficeMicro:
+  entrée date_appréciation contenu date
+  entrée chiffre_affaires contenu ChiffresAffaires
+  interne plafonds contenu PlafondsMicro
+  interne abattement contenu argent
+    dépend de montant contenu argent, taux contenu décimal
+  résultat abattement_ventes contenu argent
+  résultat abattement_meublés_de_tourisme contenu argent
+  résultat abattement_autres contenu argent
+  résultat résultat_imposable contenu argent
+
+déclaration champ d'application ExclusionMicro:
+  entrée date_appréciation contenu date
+  # Société dont les résultats sont imposés selon le régime des sociétés de
+  # personnes de l'article 8.
+  entrée société_de_personnes contenu booléen
+  # SARL dont l'associé unique est une personne physique qui la dirige.
+  entrée sarl_associé_unique_dirigeant contenu booléen
+  entrée passible_impôt_sur_les_sociétés contenu booléen
+  interne texte contenu Texte
+  résultat exclue contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi500_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi500_2020_07_25
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi500_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi500_2023_06_03
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi500_2023_12_31
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2024-11-21|
+  conséquence égal à Cgi500_2024_11_21
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi500_2025_02_16
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi500_2026_07_01
+```
+
+### Version du 2018-01-01 au 2020-07-25 | LEGIARTI000036426875
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 170 000 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, autres que ceux mentionnés aux 2° et 3° du III de l'article 1407 ;
+
+2° 70 000 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache aux deux catégories définies
+aux 1° et 2°, le régime défini au présent article n'est applicable que si le
+chiffre d'affaires hors taxes global de l'entreprise respecte la limite
+mentionnée au 1° et si le chiffre d'affaires hors taxes afférent aux activités
+de la catégorie mentionnée au 2° respecte la limite mentionnée au même 2°.
+
+Le résultat imposable, avant prise en compte des plus ou moins-values
+provenant de la cession des biens affectés à l'exploitation, est égal au
+montant du chiffre d'affaires hors taxes diminué d'un abattement de 71 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+et d'un abattement de 50 % pour le chiffre d'affaires provenant d'activités de
+la catégorie mentionnée au 2°. Ces abattements ne peuvent être inférieurs à
+305 €.
+
+Les plus ou moins-values mentionnées au cinquième alinéa sont déterminées et
+imposées dans les conditions prévues aux articles 39 duodecies à 39
+quindecies, sous réserve des dispositions de l'article 151 septies. Pour
+l'application de la phrase précédente, les abattements mentionnés au cinquième
+alinéa sont réputés tenir compte des amortissements pratiqués selon le mode
+linéaire.
+
+Les seuils mentionnés aux 1° et 2° sont actualisés tous les trois ans dans la
+même proportion que l'évolution triennale de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1° et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au quatrième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+avant le 1er février de la première année au titre de laquelle le contribuable
+souhaite bénéficier de ce régime. Toutefois, les entreprises soumises de plein
+droit à un régime réel d'imposition l'année précédant celle au titre de
+laquelle elles sont placées dans le champ d'application du présent article
+exercent leur option l'année suivante, avant le 1er février. Cette dernière
+option est valable pour l'année précédant celle au cours de laquelle elle est
+exercée. En cas de création, l'option peut être exercée sur la déclaration
+visée au 1° du I de l'article 286.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises qui désirent
+renoncer à leur option pour un régime réel d'imposition doivent notifier leur
+choix à l'administration avant le 1er février de l'année suivant la période
+pour laquelle l'option a été exercée ou reconduite tacitement.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2020-07-25 au 2022-01-01 | LEGIARTI000042159220
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 176 200 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, autres que ceux mentionnés aux 2° et 3° du III de l'article 1407 ;
+
+2° 72 600 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache aux deux catégories définies
+aux 1° et 2°, le régime défini au présent article n'est applicable que si le
+chiffre d'affaires hors taxes global de l'entreprise respecte la limite
+mentionnée au 1° et si le chiffre d'affaires hors taxes afférent aux activités
+de la catégorie mentionnée au 2° respecte la limite mentionnée au même 2°.
+
+Le résultat imposable, avant prise en compte des plus ou moins-values
+provenant de la cession des biens affectés à l'exploitation, est égal au
+montant du chiffre d'affaires hors taxes diminué d'un abattement de 71 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+et d'un abattement de 50 % pour le chiffre d'affaires provenant d'activités de
+la catégorie mentionnée au 2°. Ces abattements ne peuvent être inférieurs à
+305 €.
+
+Les plus ou moins-values mentionnées au cinquième alinéa sont déterminées et
+imposées dans les conditions prévues aux articles 39 duodecies à 39
+quindecies, sous réserve des dispositions de l'article 151 septies. Pour
+l'application de la phrase précédente, les abattements mentionnés au cinquième
+alinéa sont réputés tenir compte des amortissements pratiqués selon le mode
+linéaire.
+
+Les seuils mentionnés aux 1° et 2° sont actualisés tous les trois ans dans la
+même proportion que l'évolution triennale de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1° et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au quatrième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+avant le 1er février de la première année au titre de laquelle le contribuable
+souhaite bénéficier de ce régime. Toutefois, les entreprises soumises de plein
+droit à un régime réel d'imposition l'année précédant celle au titre de
+laquelle elles sont placées dans le champ d'application du présent article
+exercent leur option l'année suivante, avant le 1er février. Cette dernière
+option est valable pour l'année précédant celle au cours de laquelle elle est
+exercée. En cas de création, l'option peut être exercée sur la déclaration
+visée au 1° du I de l'article 286.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises qui désirent
+renoncer à leur option pour un régime réel d'imposition doivent notifier leur
+choix à l'administration avant le 1er février de l'année suivant la période
+pour laquelle l'option a été exercée ou reconduite tacitement.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2022-01-01 au 2023-06-03 | LEGIARTI000044978433
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 176 200 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, autres que ceux mentionnés aux 2° et 3° du III de l'article 1407 ;
+
+2° 72 600 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache aux deux catégories définies
+aux 1° et 2°, le régime défini au présent article n'est applicable que si le
+chiffre d'affaires hors taxes global de l'entreprise respecte la limite
+mentionnée au 1° et si le chiffre d'affaires hors taxes afférent aux activités
+de la catégorie mentionnée au 2° respecte la limite mentionnée au même 2°.
+
+Le résultat imposable, avant prise en compte des plus ou moins-values
+provenant de la cession des biens affectés à l'exploitation, est égal au
+montant du chiffre d'affaires hors taxes diminué d'un abattement de 71 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+et d'un abattement de 50 % pour le chiffre d'affaires provenant d'activités de
+la catégorie mentionnée au 2°. Ces abattements ne peuvent être inférieurs à
+305 €.
+
+Les plus ou moins-values mentionnées au cinquième alinéa sont déterminées et
+imposées dans les conditions prévues aux articles 39 duodecies à 39
+quindecies, sous réserve des dispositions de l'article 151 septies. Pour
+l'application de la phrase précédente, les abattements mentionnés au cinquième
+alinéa sont réputés tenir compte des amortissements pratiqués selon le mode
+linéaire.
+
+Les seuils mentionnés aux 1° et 2° sont actualisés tous les trois ans dans la
+même proportion que l'évolution triennale de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1° et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au quatrième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2023-06-03 au 2023-12-31 | LEGIARTI000047622490
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 188 700 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, autres que ceux mentionnés aux 2° et 3° du III de l'article 1407 ;
+
+2° 77 700 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache aux deux catégories définies
+aux 1° et 2°, le régime défini au présent article n'est applicable que si le
+chiffre d'affaires hors taxes global de l'entreprise respecte la limite
+mentionnée au 1° et si le chiffre d'affaires hors taxes afférent aux activités
+de la catégorie mentionnée au 2° respecte la limite mentionnée au même 2°.
+
+Le résultat imposable, avant prise en compte des plus ou moins-values
+provenant de la cession des biens affectés à l'exploitation, est égal au
+montant du chiffre d'affaires hors taxes diminué d'un abattement de 71 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+et d'un abattement de 50 % pour le chiffre d'affaires provenant d'activités de
+la catégorie mentionnée au 2°. Ces abattements ne peuvent être inférieurs à
+305 €.
+
+Les plus ou moins-values mentionnées au cinquième alinéa sont déterminées et
+imposées dans les conditions prévues aux articles 39 duodecies à 39
+quindecies, sous réserve des dispositions de l'article 151 septies. Pour
+l'application de la phrase précédente, les abattements mentionnés au cinquième
+alinéa sont réputés tenir compte des amortissements pratiqués selon le mode
+linéaire.
+
+Les seuils mentionnés aux 1° et 2° sont actualisés tous les trois ans dans la
+même proportion que l'évolution triennale de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1° et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au quatrième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2023-12-31 au 2024-11-21 | LEGIARTI000048844097
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 188 700 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, autres que ceux mentionnés aux 2° et 3° du III de l'article 1407 ;
+
+1° bis 15 000 € s'il s'agit de la location directe ou indirecte de meublés de
+tourisme au sens de l'article L. 324-1-1 du code du tourisme ;
+
+2° 77 700 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache aux trois catégories définies
+aux 1°, 1° bis et 2°, le régime défini au présent article n'est applicable que
+si le chiffre d'affaires hors taxes global de l'entreprise respecte la limite
+mentionnée au 1° et si :
+
+a) Le chiffre d'affaires hors taxes afférent aux activités de la catégorie
+mentionnée au 1° bis respecte la limite mentionnée au même 1° bis ;
+
+b) Et le chiffre d'affaires hors taxes afférent aux activités de la catégorie
+mentionnée au 2° respecte la limite mentionnée au même 2°.
+
+Le résultat imposable, avant prise en compte des plus ou moins-values
+provenant de la cession des biens affectés à l'exploitation, est égal au
+montant du chiffre d'affaires hors taxes diminué d'un abattement, qui ne peut
+être inférieur à 305 €, de :
+
+-71 % pour le chiffre d'affaires provenant d'activités de la catégorie
+mentionnée au 1° ;
+
+-30 % pour le chiffre d'affaires provenant d'activités de la catégorie
+mentionnée au 1° bis ;
+
+-50 % pour le chiffre d'affaires provenant d'activités de la catégorie
+mentionnée au 2°.
+
+Les plus ou moins-values mentionnées au huitième alinéa du présent 1 sont
+déterminées et imposées dans les conditions prévues aux articles 39 duodecies
+à 39 quindecies du présent code, sous réserve de l'article 151 septies. Pour
+l'application du présent alinéa, les abattements mentionnés aux huitième à
+onzième alinéas du présent 1 sont réputés tenir compte des amortissements
+pratiqués selon le mode linéaire.
+
+Les entreprises qui relèvent du présent régime bénéficient d'un abattement
+supplémentaire de 21 % pour le chiffre d'affaires afférent à leur activité de
+location de locaux classés meublés de tourisme mentionnés au 2° du III de
+l'article 1407, lorsque ces derniers ne sont pas situés dans des zones
+géographiques se caractérisant par un déséquilibre important entre l'offre et
+la demande de logements, sous réserve que le chiffre d'affaires hors taxes,
+ajusté s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, afférent à l'ensemble des activités de location de locaux meublés
+mentionnées au présent 1 n'excède pas au cours de l'année civile précédente 15
+000 €. Le bénéfice de cet abattement supplémentaire est subordonné au respect
+du règlement (UE) n° 1407/2013 de la Commission du 18 décembre 2013 relatif à
+l'application des articles 107 et 108 du traité sur le fonctionnement de
+l'Union européenne aux aides de minimis.
+
+Les seuils mentionnés au présent 1 sont actualisés tous les trois ans dans la
+même proportion que l'évolution triennale de la première tranche du barème de
+l'impôt sur le revenu et arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1°, 1° bis et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au quatrième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2024-11-21 au 2025-02-16 | LEGIARTI000050623641
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 188 700 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés ;
+
+1° bis 15 000 € s'il s'agit d'entreprises dont l'activité principale est de
+louer directement ou indirectement des meublés de tourisme, au sens du I de
+l'article L. 324-1-1 du code du tourisme, autres que ceux mentionnés aux 2° et
+3° du III de l'article 1407 du présent code ;
+
+2° 77 700 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache à plusieurs catégories
+définies aux 1°, 1° bis et 2°, le régime défini au présent article n'est
+applicable que si le chiffre d'affaires hors taxes global de l'entreprise
+respecte la limite mentionnée au 1° et si le chiffre d'affaires hors taxes
+afférent aux activités mentionnées aux 1° bis et 2° est inférieur ou égal aux
+limites respectives mentionnées aux mêmes 1° bis et 2°.
+
+Le résultat imposable, avant prise en compte des plus-values ou des
+moins-values provenant de la cession des biens affectés à l'exploitation, est
+égal au montant du chiffre d'affaires hors taxes diminué d'un abattement de 71
+% pour le chiffre d'affaires provenant d'activités de la catégorie mentionnée
+au 1°, d'un abattement de 50 % pour le chiffre d'affaires provenant
+d'activités de la catégorie mentionnée au 2° et d'un abattement de 30 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+bis. Ces abattements ne peuvent être inférieurs à 305 €.
+
+Les plus-values ou les moins-values mentionnées au sixième alinéa sont
+déterminées et imposées dans les conditions prévues aux articles 39 duodecies
+à 39 quindecies, sous réserve de l'article 151 septies. Pour l'application de
+la première phrase du présent alinéa, les abattements mentionnés au sixième
+alinéa du présent 1 sont réputés tenir compte des amortissements pratiqués
+selon le mode linéaire.
+
+Les seuils mentionnés au présent 1, à l'exception du seuil prévu au 1° bis,
+sont actualisés tous les trois ans dans la même proportion que l'évolution
+triennale de la première tranche du barème de l'impôt sur le revenu et
+arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1°, 1° bis et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au cinquième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version du 2025-02-16 au 2026-07-01 | LEGIARTI000051219252
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 188 700 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés ;
+
+1° bis 15 000 € s'il s'agit d'entreprises dont l'activité principale est de
+louer directement ou indirectement des meublés de tourisme, au sens du I de
+l'article L. 324-1-1 du code du tourisme, autres que ceux mentionnés aux 1° et
+2° du I de l'article 1414 bis du présent code ;
+
+2° 77 700 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache à plusieurs catégories
+définies aux 1°, 1° bis et 2°, le régime défini au présent article n'est
+applicable que si le chiffre d'affaires hors taxes global de l'entreprise
+respecte la limite mentionnée au 1° et si le chiffre d'affaires hors taxes
+afférent aux activités mentionnées aux 1° bis et 2° est inférieur ou égal aux
+limites respectives mentionnées aux mêmes 1° bis et 2°.
+
+Le résultat imposable, avant prise en compte des plus-values ou des
+moins-values provenant de la cession des biens affectés à l'exploitation, est
+égal au montant du chiffre d'affaires hors taxes diminué d'un abattement de 71
+% pour le chiffre d'affaires provenant d'activités de la catégorie mentionnée
+au 1°, d'un abattement de 50 % pour le chiffre d'affaires provenant
+d'activités de la catégorie mentionnée au 2° et d'un abattement de 30 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+bis. Ces abattements ne peuvent être inférieurs à 305 €.
+
+Les plus-values ou les moins-values mentionnées au sixième alinéa sont
+déterminées et imposées dans les conditions prévues aux articles 39 duodecies
+à 39 quindecies, sous réserve de l'article 151 septies. Pour l'application de
+la première phrase du présent alinéa, les abattements mentionnés au sixième
+alinéa du présent 1 sont réputés tenir compte des amortissements pratiqués
+selon le mode linéaire.
+
+Les seuils mentionnés au présent 1, à l'exception du seuil prévu au 1° bis,
+sont actualisés tous les trois ans dans la même proportion que l'évolution
+triennale de la première tranche du barème de l'impôt sur le revenu et
+arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1°, 1° bis et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au cinquième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373853
+
+1. Sont soumises au régime défini au présent article pour l'imposition de
+leurs bénéfices les entreprises dont le chiffre d'affaires hors taxes, ajusté
+s'il y a lieu au prorata du temps d'exploitation au cours de l'année de
+référence, n'excède pas, l'année civile précédente ou la pénultième année :
+
+1° 203 100 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés ;
+
+1° bis 15 000 € s'il s'agit d'entreprises dont l'activité principale est de
+louer directement ou indirectement des meublés de tourisme, au sens du I de
+l'article L. 324-1-1 du code du tourisme, autres que ceux mentionnés aux 1° et
+2° du I de l'article 1414 bis du présent code ;
+
+2° 83 600 € s'il s'agit d'autres entreprises.
+
+Lorsque l'activité d'une entreprise se rattache à plusieurs catégories
+définies aux 1°, 1° bis et 2°, le régime défini au présent article n'est
+applicable que si le chiffre d'affaires hors taxes global de l'entreprise
+respecte la limite mentionnée au 1° et si le chiffre d'affaires hors taxes
+afférent aux activités mentionnées aux 1° bis et 2° est inférieur ou égal aux
+limites respectives mentionnées aux mêmes 1° bis et 2°.
+
+Le résultat imposable, avant prise en compte des plus-values ou des
+moins-values provenant de la cession des biens affectés à l'exploitation, est
+égal au montant du chiffre d'affaires hors taxes diminué d'un abattement de 71
+% pour le chiffre d'affaires provenant d'activités de la catégorie mentionnée
+au 1°, d'un abattement de 50 % pour le chiffre d'affaires provenant
+d'activités de la catégorie mentionnée au 2° et d'un abattement de 30 % pour
+le chiffre d'affaires provenant d'activités de la catégorie mentionnée au 1°
+bis. Ces abattements ne peuvent être inférieurs à 305 €.
+
+Les plus-values ou les moins-values mentionnées au sixième alinéa sont
+déterminées et imposées dans les conditions prévues aux articles 39 duodecies
+à 39 quindecies, sous réserve de l'article 151 septies. Pour l'application de
+la première phrase du présent alinéa, les abattements mentionnés au sixième
+alinéa du présent 1 sont réputés tenir compte des amortissements pratiqués
+selon le mode linéaire.
+
+Les seuils mentionnés au présent 1, à l'exception du seuil prévu au 1° bis,
+sont actualisés tous les trois ans dans la même proportion que l'évolution
+triennale de la première tranche du barème de l'impôt sur le revenu et
+arrondis à la centaine d'euros la plus proche.
+
+2. Sont exclus de ce régime :
+
+a. Les contribuables qui exploitent plusieurs entreprises dont le total des
+chiffres d'affaires excède les limites mentionnées aux 1°, 1° bis et 2° du 1,
+appréciées, s'il y a lieu, dans les conditions prévues au cinquième alinéa de
+ce même 1 ;
+
+b. (Abrogé) ;
+
+c. Les sociétés ou organismes dont les résultats sont imposés selon le régime
+des sociétés de personnes défini à l'article 8, à l'exception des sociétés à
+responsabilité limitée dont l'associé unique est une personne physique
+dirigeant cette société ;
+
+d. Les personnes morales passibles de l'impôt sur les sociétés ;
+
+e. Les opérations portant sur des immeubles, des fonds de commerce ou des
+actions ou parts de sociétés immobilières et dont les résultats doivent être
+compris dans les bases de l'impôt sur le revenu au titre des bénéfices
+industriels et commerciaux ;
+
+f. (Abrogé) ;
+
+g. Les opérations visées au 8° du I de l'article 35 ;
+
+h. Les contribuables dont tout ou partie des biens affectés à l'exploitation
+sont compris dans un patrimoine fiduciaire en application d'une opération de
+fiducie définie à l'article 2011 du code civil ;
+
+i) Les contribuables qui exercent une activité occulte au sens du deuxième
+alinéa de l'article L. 169 du livre des procédures fiscales.
+
+j) Les contribuables qui perçoivent des revenus d'un fonds de placement
+immobilier imposables dans les conditions définies au e du 1 du II de
+l'article 239 nonies.
+
+3. Les contribuables concernés portent directement le montant du chiffre
+d'affaires annuel et des plus ou moins-values réalisées ou subies au cours de
+cette même année sur la déclaration prévue à l'article 170.
+
+4. Les entreprises placées dans le champ d'application du présent article
+peuvent opter pour un régime réel d'imposition. Cette option doit être exercée
+dans les délais applicables au dépôt de la déclaration prévue à l'article 170
+souscrite au titre de l'année précédant celle au titre de laquelle cette même
+option s'applique. Toutefois, lorsque de telles entreprises étaient soumises
+de plein droit à un régime réel d'imposition au titre de la période précédant
+celle au titre de laquelle elles sont placées dans le champ d'application du
+présent article, elles exercent cette option dans les délais applicables au
+dépôt de la déclaration souscrite au titre de l'année au titre de laquelle
+l'option s'applique. En cas de création d'entreprise, l'option est exercée
+dans les délais applicables au dépôt de la déclaration souscrite au titre de
+l'année de la première période d'activité.
+
+L'option pour un régime réel d'imposition est valable un an et reconduite
+tacitement chaque année civile pour un an. Les entreprises peuvent renoncer à
+cette option dans les délais applicables au dépôt de la déclaration souscrite
+au titre des résultats de l'année précédant celle au titre de laquelle la
+renonciation s'applique.
+
+5. Les entreprises qui n'ont pas exercé l'option visée au 4 doivent tenir et
+présenter, sur demande de l'administration, un livre-journal servi au jour le
+jour et présentant le détail de leurs recettes professionnelles, appuyé des
+factures et de toutes autres pièces justificatives. Elles doivent également,
+lorsque leur commerce principal est de vendre des marchandises, objets,
+fournitures et denrées à emporter ou à consommer sur place, ou de fournir le
+logement, tenir et présenter, sur demande de l'administration, un registre
+récapitulé par année, présentant le détail de leurs achats.
+
+```catala
+champ d'application PlafondsMicro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1, 1° et 2° : plafonds de chaque triennat.
+  définition plafond_ventes égal à 0 €
+  définition plafond_autres égal à 0 €
+
+  exception
+  définition plafond_ventes sous condition texte sous forme Cgi500_2018_01_01
+  conséquence égal à 170 000 €
+  exception
+  définition plafond_autres sous condition texte sous forme Cgi500_2018_01_01
+  conséquence égal à 70 000 €
+
+  exception
+  définition plafond_ventes sous condition
+    (texte sous forme Cgi500_2020_07_25) ou (texte sous forme Cgi500_2022_01_01)
+  conséquence égal à 176 200 €
+  exception
+  définition plafond_autres sous condition
+    (texte sous forme Cgi500_2020_07_25) ou (texte sous forme Cgi500_2022_01_01)
+  conséquence égal à 72 600 €
+
+  exception
+  définition plafond_ventes sous condition
+    (texte sous forme Cgi500_2023_06_03) ou (texte sous forme Cgi500_2023_12_31)
+    ou (texte sous forme Cgi500_2024_11_21)
+    ou (texte sous forme Cgi500_2025_02_16)
+  conséquence égal à 188 700 €
+  exception
+  définition plafond_autres sous condition
+    (texte sous forme Cgi500_2023_06_03) ou (texte sous forme Cgi500_2023_12_31)
+    ou (texte sous forme Cgi500_2024_11_21)
+    ou (texte sous forme Cgi500_2025_02_16)
+  conséquence égal à 77 700 €
+
+  exception
+  définition plafond_ventes sous condition texte sous forme Cgi500_2026_07_01
+  conséquence égal à 203 100 €
+  exception
+  définition plafond_autres sous condition texte sous forme Cgi500_2026_07_01
+  conséquence égal à 83 600 €
+
+  # 1, 1° bis : à compter de la rédaction du 31 décembre 2023, non actualisé.
+  définition catégorie_meublés_de_tourisme égal à
+    (texte sous forme Cgi500_2023_12_31) ou (texte sous forme Cgi500_2024_11_21)
+    ou (texte sous forme Cgi500_2025_02_16)
+    ou (texte sous forme Cgi500_2026_07_01)
+  définition plafond_meublés_de_tourisme égal à
+    si catégorie_meublés_de_tourisme alors 15 000 € sinon 0 €
+
+  # 1, alinéa des abattements : 71 %, 50 % et, pour le 1° bis, 30 % ; minimum
+  # de 305 €.
+  définition taux_abattement_ventes égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 71 %
+  définition taux_abattement_autres égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 50 %
+  définition taux_abattement_meublés_de_tourisme égal à
+    si catégorie_meublés_de_tourisme alors 30 % sinon 0,0
+  définition abattement_minimal égal à
+    si texte sous forme AucunTexte alors 0 € sinon 305 €
+
+champ d'application RégimeMicro:
+  définition plafonds égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: date_appréciation }
+
+  # 1, premier alinéa et alinéa des activités mixtes : le chiffre d'affaires
+  # global respecte la limite du 1°, ceux des catégories 1° bis et 2°
+  # respectent les leurs. Sans catégorie 1° bis, son chiffre d'affaires est
+  # compté dans le 2°.
+  définition respecte de ca égal à
+    ca.ventes + ca.meublés_de_tourisme + ca.autres <= plafonds.plafond_ventes
+    et (si plafonds.catégorie_meublés_de_tourisme
+        alors ca.meublés_de_tourisme <= plafonds.plafond_meublés_de_tourisme
+              et ca.autres <= plafonds.plafond_autres
+        sinon ca.meublés_de_tourisme + ca.autres <= plafonds.plafond_autres)
+
+  définition limites_respectées_année_précédente égal à
+    respecte de année_précédente
+  définition limites_respectées_pénultième_année égal à
+    respecte de pénultième_année
+  # 1, premier alinéa : « l'année civile précédente ou la pénultième année ».
+  définition régime_applicable égal à
+    limites_respectées_année_précédente ou limites_respectées_pénultième_année
+
+champ d'application BénéficeMicro:
+  définition plafonds égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: date_appréciation }
+
+  # Abattement d'une catégorie exercée : le taux, 305 € au moins, sans
+  # dépasser le chiffre d'affaires.
+  définition abattement de montant, taux égal à
+    si montant <= 0 € alors 0 €
+    sinon
+      (soit calculé égal à
+         si montant * taux < plafonds.abattement_minimal
+         alors plafonds.abattement_minimal
+         sinon montant * taux
+       dans
+       si calculé > montant alors montant sinon calculé)
+
+  définition abattement_ventes égal à
+    abattement de chiffre_affaires.ventes, plafonds.taux_abattement_ventes
+  # Sans catégorie 1° bis, les meublés de tourisme donnés suivent le 2°.
+  définition abattement_meublés_de_tourisme égal à
+    abattement de
+      chiffre_affaires.meublés_de_tourisme,
+      (si plafonds.catégorie_meublés_de_tourisme
+       alors plafonds.taux_abattement_meublés_de_tourisme
+       sinon plafonds.taux_abattement_autres)
+  définition abattement_autres égal à
+    abattement de chiffre_affaires.autres, plafonds.taux_abattement_autres
+
+  définition résultat_imposable égal à
+    chiffre_affaires.ventes + chiffre_affaires.meublés_de_tourisme
+    + chiffre_affaires.autres - abattement_ventes
+    - abattement_meublés_de_tourisme - abattement_autres
+
+champ d'application ExclusionMicro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2, c et d, dans toutes les rédactions tenues.
+  définition exclue égal à
+    non (texte sous forme AucunTexte)
+    et (passible_impôt_sur_les_sociétés
+        ou (société_de_personnes et non sarl_associé_unique_dirigeant))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafondsParTriennat:
+  résultat p2019 contenu PlafondsMicro
+  résultat p2020 contenu PlafondsMicro
+  résultat p2022 contenu PlafondsMicro
+  résultat p2023 contenu PlafondsMicro
+  résultat p2025 contenu PlafondsMicro
+  résultat p2026 contenu PlafondsMicro
+
+champ d'application TestPlafondsParTriennat:
+  définition p2019 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2019-12-31| }
+  définition p2020 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2020-12-31| }
+  définition p2022 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2022-12-31| }
+  définition p2023 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2023-12-31| }
+  définition p2025 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2025-12-31| }
+  définition p2026 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2026-12-31| }
+  assertion p2019.plafond_ventes = 170 000 € et p2019.plafond_autres = 70 000 €
+  assertion p2020.plafond_ventes = 176 200 € et p2020.plafond_autres = 72 600 €
+  assertion p2022.plafond_ventes = 176 200 € et p2022.plafond_autres = 72 600 €
+  assertion non p2022.catégorie_meublés_de_tourisme
+  assertion p2023.plafond_ventes = 188 700 € et p2023.plafond_autres = 77 700 €
+  assertion p2023.plafond_meublés_de_tourisme = 15 000 €
+  assertion p2025.plafond_ventes = 188 700 € et p2025.plafond_autres = 77 700 €
+  assertion p2026.plafond_ventes = 203 100 € et p2026.plafond_autres = 83 600 €
+  assertion p2026.plafond_meublés_de_tourisme = 15 000 €
+  assertion p2026.taux_abattement_meublés_de_tourisme = 30 %
+
+#[test]
+déclaration champ d'application TestBornesDeVersions:
+  résultat veille_2020 contenu PlafondsMicro
+  résultat jour_2020 contenu PlafondsMicro
+  résultat veille_2023 contenu PlafondsMicro
+  résultat jour_2023 contenu PlafondsMicro
+  résultat veille_2026 contenu PlafondsMicro
+  résultat jour_2026 contenu PlafondsMicro
+
+champ d'application TestBornesDeVersions:
+  définition veille_2020 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2020-07-24| }
+  définition jour_2020 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2020-07-25| }
+  définition veille_2023 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2023-06-02| }
+  définition jour_2023 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2023-06-03| }
+  définition veille_2026 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2026-06-30| }
+  définition jour_2026 égal à
+    résultat de PlafondsMicro avec { -- date_appréciation: |2026-07-01| }
+  assertion veille_2020.plafond_ventes = 170 000 €
+  assertion jour_2020.plafond_ventes = 176 200 €
+  assertion veille_2023.plafond_autres = 72 600 €
+  assertion jour_2023.plafond_autres = 77 700 €
+  assertion veille_2026.plafond_ventes = 188 700 €
+  assertion jour_2026.plafond_ventes = 203 100 €
+
+#[test]
+déclaration champ d'application TestRégimeServices:
+  résultat au_plafond contenu RégimeMicro
+  résultat au_dessus contenu RégimeMicro
+  résultat deux_années contenu RégimeMicro
+
+champ d'application TestRégimeServices:
+  # 83 600 € l'année précédente : la limite du 2° est respectée.
+  définition au_plafond égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 0 € -- autres: 83 600 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 0 € -- autres: 90 000 € }
+  }
+  # Dépassement l'année précédente seulement : la pénultième suffit.
+  définition au_dessus égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 0 € -- autres: 83 600,01 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 0 € -- autres: 60 000 € }
+  }
+  # Dépassement deux années de suite, montant au-delà de 2^31 centimes.
+  définition deux_années égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 30 000 000 € -- meublés_de_tourisme: 0 € -- autres: 0 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 203 100,01 € -- meublés_de_tourisme: 0 € -- autres: 0 € }
+  }
+  assertion au_plafond.limites_respectées_année_précédente
+  assertion non au_plafond.limites_respectées_pénultième_année
+  assertion au_plafond.régime_applicable
+  assertion non au_dessus.limites_respectées_année_précédente
+  assertion au_dessus.régime_applicable
+  assertion non deux_années.régime_applicable
+
+#[test]
+déclaration champ d'application TestRégimeMixte:
+  résultat mixte contenu RégimeMicro
+  résultat mixte_services_trop_hauts contenu RégimeMicro
+  résultat meublés_2022 contenu RégimeMicro
+  résultat meublés_2025 contenu RégimeMicro
+
+champ d'application TestRégimeMixte:
+  # Ventes 120 000 € et services 60 000 € : 180 000 € <= 188 700 € et
+  # 60 000 € <= 77 700 €.
+  définition mixte égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 120 000 € -- meublés_de_tourisme: 0 € -- autres: 60 000 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 500 000 € -- meublés_de_tourisme: 0 € -- autres: 0 € }
+  }
+  définition mixte_services_trop_hauts égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 20 000 € -- meublés_de_tourisme: 0 € -- autres: 80 000 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 500 000 € -- meublés_de_tourisme: 0 € -- autres: 0 € }
+  }
+  # 20 000 € de meublés de tourisme : dans le 2° en 2022, au-dessus du
+  # 1° bis (15 000 €) en 2025.
+  définition meublés_2022 égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2022-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 20 000 € -- autres: 0 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 20 000 € -- autres: 0 € }
+  }
+  définition meublés_2025 égal à résultat de RégimeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- année_précédente:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 20 000 € -- autres: 0 € }
+    -- pénultième_année:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 20 000 € -- autres: 0 € }
+  }
+  assertion mixte.régime_applicable
+  assertion non mixte_services_trop_hauts.régime_applicable
+  assertion meublés_2022.régime_applicable
+  assertion non meublés_2025.régime_applicable
+
+#[test]
+déclaration champ d'application TestBénéfice:
+  résultat mixte contenu BénéficeMicro
+  résultat plancher contenu BénéficeMicro
+  résultat très_petit contenu BénéficeMicro
+  résultat meublés contenu BénéficeMicro
+
+champ d'application TestBénéfice:
+  # 100 000 € de ventes (71 %) et 40 000 € de services (50 %).
+  définition mixte égal à résultat de BénéficeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- chiffre_affaires:
+      ChiffresAffaires { -- ventes: 100 000 € -- meublés_de_tourisme: 0 € -- autres: 40 000 € }
+  }
+  # 400 € de services : 50 % = 200 €, porté à 305 €.
+  définition plancher égal à résultat de BénéficeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- chiffre_affaires:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 0 € -- autres: 400 € }
+  }
+  # 200 € de ventes : l'abattement ne dépasse pas le chiffre d'affaires.
+  définition très_petit égal à résultat de BénéficeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- chiffre_affaires:
+      ChiffresAffaires { -- ventes: 200 € -- meublés_de_tourisme: 0 € -- autres: 0 € }
+  }
+  # 10 000 € de meublés de tourisme du 1° bis : 30 %.
+  définition meublés égal à résultat de BénéficeMicro avec {
+    -- date_appréciation: |2025-12-31|
+    -- chiffre_affaires:
+      ChiffresAffaires { -- ventes: 0 € -- meublés_de_tourisme: 10 000 € -- autres: 0 € }
+  }
+  assertion mixte.abattement_ventes = 71 000 €
+  assertion mixte.abattement_autres = 20 000 €
+  assertion mixte.résultat_imposable = 49 000 €
+  assertion plancher.abattement_autres = 305 €
+  assertion plancher.résultat_imposable = 95 €
+  assertion très_petit.résultat_imposable = 0 €
+  assertion meublés.résultat_imposable = 7 000 €
+
+#[test]
+déclaration champ d'application TestExclusion:
+  résultat eurl contenu ExclusionMicro
+  résultat snc contenu ExclusionMicro
+  résultat sas contenu ExclusionMicro
+  résultat entreprise_individuelle contenu ExclusionMicro
+
+champ d'application TestExclusion:
+  définition eurl égal à résultat de ExclusionMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- société_de_personnes: vrai
+    -- sarl_associé_unique_dirigeant: vrai
+    -- passible_impôt_sur_les_sociétés: faux
+  }
+  définition snc égal à résultat de ExclusionMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- société_de_personnes: vrai
+    -- sarl_associé_unique_dirigeant: faux
+    -- passible_impôt_sur_les_sociétés: faux
+  }
+  définition sas égal à résultat de ExclusionMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- société_de_personnes: faux
+    -- sarl_associé_unique_dirigeant: faux
+    -- passible_impôt_sur_les_sociétés: vrai
+  }
+  définition entreprise_individuelle égal à résultat de ExclusionMicro avec {
+    -- date_appréciation: |2026-12-31|
+    -- société_de_personnes: faux
+    -- sarl_associé_unique_dirigeant: faux
+    -- passible_impôt_sur_les_sociétés: faux
+  }
+  assertion non eurl.exclue
+  assertion snc.exclue
+  assertion sas.exclue
+  assertion non entreprise_individuelle.exclue
+```

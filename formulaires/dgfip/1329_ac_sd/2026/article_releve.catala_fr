@@ -1,0 +1,1594 @@
+> Module Cvae1329ac_2026_releve
+
+## Formulaire n° 1329-AC-SD 2026, relevé : Relevé d’acompte
+
+_Cerfa n° 14044*17, notice n° 51533#16, impots.gouv.fr, retrieved 2026-12-12: 1329-ac-sd_5491.pdf, pages 1 à 3; 1329-ac-sd_5492.pdf, pages 1 à 10._
+
+**Relevé d'acompte de cotisation sur la valeur ajoutée des entreprises, formulaire n° 1329-AC-SD (millésime 2026).**
+Le champ RelevéDAcompte remplit les cadres B à P du relevé à partir du
+chiffre d'affaires, de la valeur ajoutée et des montants que le déclarant
+reporte, chaque montant étant arrondi à l'euro le plus proche :
+
+- B, le taux du barème de 2026, d'après le chiffre d'affaires du cadre A1,
+  ou du cadre A3 pour un groupe, « exprimé en pourcentage et arrondi au
+  centième le plus proche » ;
+- D, la valeur ajoutée plafonnée à 80 % du chiffre d'affaires (cadre A2 s'il
+  est servi, sinon A1) jusqu'à 7 600 000 €, 85 % au-delà ;
+- E, la CVAE brute : la plus petite de C et D, multipliée par B (C quand la
+  case D0 est cochée) ;
+- F, l'acompte avant réduction : 50 % de E, après le dégrèvement de 188 €
+  quand le chiffre d'affaires du cadre A1 est inférieur à 2 000 000 € ;
+- I = F − G − H ; L = I + J − K ; M, la taxe additionnelle (L × 9,23 %, sauf
+  case M0) ; P = L + M, reporté ligne 19 ;
+- la dispense de paiement quand l'acompte est inférieur ou égal à 750 €.
+
+Sont laissés au déclarant : la valeur ajoutée, les exonérations, la
+réduction supplémentaire, l'ajustement du premier acompte, et le point de
+savoir s'il est redevable d'acomptes (CVAE de l'année précédente supérieure
+à 1 500 €, CGI, art. 1679 septies).
+
+```catala-metadata
+déclaration champ d'application RelevéDAcompte:
+  # A1 : chiffre d'affaires de la période de référence.
+  entrée chiffre_d_affaires_a1 contenu argent
+  # A2 : chiffre d'affaires réel, si la période de référence diffère de 12 mois.
+  entrée période_différente_de_douze_mois contenu booléen
+  entrée chiffre_d_affaires_réel_a2 contenu argent
+  # A3 : chiffre d'affaires de référence du groupe.
+  entrée membre_d_un_groupe contenu booléen
+  entrée chiffre_d_affaires_groupe_a3 contenu argent
+  # C : valeur ajoutée produite ; D0 : entreprise à caractère financier.
+  entrée valeur_ajoutée contenu argent
+  entrée case_d0 contenu booléen
+  # G, H : exonérations, réduction supplémentaire.
+  entrée exonérations contenu argent
+  entrée réduction_supplémentaire contenu argent
+  # J, K : ajustement du premier acompte.
+  entrée augmentation contenu argent
+  entrée diminution contenu argent
+  # M0 : exonéré de la taxe additionnelle.
+  entrée case_m0 contenu booléen
+  interne positif contenu argent dépend de montant contenu argent
+  interne chiffre_d_affaires_du_barème contenu argent
+  interne chiffre_d_affaires_du_plafond contenu argent
+  # B, en pourcentage : 0,28 veut dire 0,28 %.
+  résultat cadre_b contenu décimal
+  résultat cadre_c contenu argent
+  résultat cadre_d contenu argent
+  résultat cadre_e contenu argent
+  résultat cadre_f contenu argent
+  résultat cadre_i contenu argent
+  résultat cadre_l contenu argent
+  résultat cadre_m contenu argent
+  résultat cadre_p contenu argent
+  résultat dispensé_de_paiement contenu booléen
+  résultat ligne_19 contenu argent
+```
+
+### Formulaire
+
+N° 1329-AC
+
+cerfa
+
+DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES
+
+N° 14044*17
+
+COTISATION SUR LA VALEUR AJOUTÉE DES ENTREPRISES
+
+RELEVÉ D'ACOMPTE
+
+2026
+
+Service compétent où doit être adressé le relevé :
+
+SIE
+
+Code service
+
+RIB | Nom et adresse de l'établissement :
+
+N° d'identification de
+
+l'établissement principal (SIRET)
+
+Adresse
+
+de l'établissement principal
+
+N° FRP - Clé
+
+Date limite
+
+de paiement
+
+MONTANT DU VERSEMENT
+
+PÉRIODE DE L'ACOMPTE | JUIN | SEPTEMBRE | Cochez la case correspondante
+
+19 MONTANT TOTAL À PAYER (*) | Z | Report de la ligne 18, page 3
+
+(*) Vous êtes dispensé du paiement de l'acompte si celui-ci est inférieur ou égal à 750 €.
+
+PAIEMENT, DATE, SIGNATURE | RÉSERVÉ À L'ADMINISTRATION
+
+Date : …………......………… | Signature : | Somme : | Date : | Cachet du service
+
+Téléphone : …...……….....… | N° d'opération :
+
+Adresse électronique : ……………………………….
+
+CADRE RÉSERVÉ À LA CORRESPONDANCE
+
+Les dispositions des articles 39 et 40 de la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, modifiées par la loi n° 2004-801 du
+
+6 août 2004, garantissent les droits des personnes physiques à l'égard des traitements des données à caractère personnel.
+
+DONNÉES DE CHIFFRE D'AFFAIRES
+
+MONTANT DU CHIFFRE D'AFFAIRES
+
+01 Montant du CA de la période de référence | A1
+
+Montant du CA réel si la période de référence
+
+02 | A2
+
+est différente de 12 mois
+
+03 Montant du CA de référence du groupe | A3
+
+Le montant porté à cette ligne doit être supérieur ou égal à 7 630 000 €.
+
+CALCUL DU POURCENTAGE DE LA VALEUR AJOUTÉE CORRESPONDANTE
+
+Le pourcentage à calculer et à porter dans le cadre B varie selon le montant du chiffre d'affaires, mentionné au cadre A1
+
+ou A3, conformément au barème suivant :
+
+Si le montant de votre CA est : | Alors, le taux à porter cadre B sera calculé comme suit :
+
+< 500 000 € | 0
+
+500 000 € ⩽ CA ⩽ 3 000 000 € | [ 0,094 x (CA – 500 000) ]
+
+2 500 000
+
+3 000 000 € < CA ⩽ 10 000 000 € | [ 0,169 x (CA – 3 000 000) ] + 0,094
+
+7 000 000
+
+10 000 000 € < CA ⩽ 50 000 000 € | [ 0,019 x (CA – 10 000 000) ] + 0,263
+
+40 000 000
+
+Supérieur à 50 000 000 € | 0,28
+
+04 (*) Taux exprimé en pourcentage et | B | % (*)
+
+arrondi au centième le plus proche
+
+DONNÉES DE VALEUR AJOUTÉE
+
+VALEUR AJOUTÉE PRODUITE
+
+05 | C
+
+Le montant à porter dans ce cadre figure sur les imprimés 2059-E (ligne SA), 2033-E (ligne 117), 2035-E (ligne
+
+JU) et 2072-E (ligne D12).
+
+LIMITATION DE LA VALEUR AJOUTÉE
+
+Pour certaines entreprises à caractère financier (Cf. notice), cochez la case ci-contre et ne
+
+D0
+
+remplissez pas la case D
+
+06 | D
+
+7 600 000 €, le montant à porter dans le cadre D correspond à 80% du chiffre d'affaires porté au cadre ⩽ | Si CA | A1 ou A2.
+
+Si CA > 7 600 000 €, le montant à porter dans le cadre D correspond à 85% du chiffre d'affaires porté au cadre A1 ou A2.
+
+MONTANT DE LA CVAE BRUTE
+
+Le montant de la cotisation sur la valeur ajoutée à porter dans le cadre E est obtenu par le calcul suivant :
+
+Si C ⩽ D, alors le montant de la cotisation sur la valeur ajoutée est égal à C multiplié par B
+
+Si C > D, alors le montant de la cotisation sur la valeur ajoutée est égal à D multiplié par B
+
+Si vous avez coché la case D0 ci-dessus, alors le montant de la cotisation sur la valeur ajoutée est égal à C multiplié par B.
+
+07 | E
+
+CALCUL DE LA COTISATION SUR LA VALEUR AJOUTÉE
+
+CALCUL DE L'ACOMPTE DÛ
+
+MONTANT DU CA (CADRE A1) | CADRE E | MONTANT À REPORTER CADRE F
+
+E 188 € ⩽ | 0 €
+
+CA < 2 000 000 €
+
+E > 188 € | (E – 188 €) x 50 %
+
+CA 2 000 000 €⩾ | TOUT MONTANT | E x 50 %
+
+08 Acompte avant réduction | F
+
+09 Exonérations | G
+
+10 Réduction supplémentaire | H
+
+11 Acompte dû (F - G - H ) | I
+
+AJUSTEMENT DU PREMIER ACOMPTE
+
+12 Augmentation | J
+
+13 Diminution | K
+
+14 Acompte à verser (I + J - K) | L
+
+TAXE ADDITIONNELLE
+
+Si vous êtes exonéré du paiement de la taxe additionnelle (Cf. notice), cochez la case ci-contre : | M0
+
+15 Taxe additionnelle (L x 9,23 %) | M
+
+CADRE RÉSERVÉ
+
+N0
+
+16 | N
+
+CADRE RÉSERVÉ
+
+17 | O
+
+RÉCAPITULATIF
+
+18 | P
+
+TOTAL À PAYER (L + M)
+
+### Notice
+
+DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES
+
+COTISATION SUR LA VALEUR AJOUTÉE DES ENTREPRISES
+
+2 0 2 6
+
+NOTICE
+
+POUR REMPLIR LE RELEVÉ D'ACOMPTE 1329-AC
+
+DE COTISATION SUR LA VALEUR AJOUTÉE DES ENTREPRISES (CVAE)
+
+Ce document vous apportera des indications sur la façon de remplir chaque
+ligne de l’imprimé.
+
+Cette notice ne se substitue pas à la documentation officielle de
+l’Administration.
+
+Pour obtenir une documentation plus détaillée, le Code général des Impôts ou
+les Bulletins officiels des finances publiques – Impôts sont disponibles sur :
+https://www.impots.gouv.fr
+
+* * * * * * * * * * * *
+
+Les personnes physiques ou morales, les sociétés non dotées de la personnalité
+morale et les fiduciaires pour leur activité exercée en vertu d’un contrat de
+fiducie qui exercent une activité imposable à la cotisation foncière des
+entreprises (CFE) et dont le chiffre d’affaires est supérieur à 152 500 € sont
+assujetties à la cotisation sur la valeur ajoutée des entreprises (CVAE)
+(article 1586 ter I du Code général des impôts (CGI)).
+
+Les titulaires de bénéfices non commerciaux et assimilés, quel que soit leur
+effectif salarié, sont également assujettis à la CVAE dans les mêmes
+conditions.
+
+Sont légalement assujetties à la CVAE, les entreprises dont le chiffre
+d’affaires est supérieur à 152 500 €.
+
+Cependant, les entreprises dont le montant annuel de CVAE n'excède pas 63 € ne
+sont pas redevables de la CVAE et n’ont pas à souscrire de relevé d'acompte.
+
+La cotisation sur la valeur ajoutée des entreprises (CVAE) est égale à une
+fraction de la valeur ajoutée produite par l’entreprise (cf. cadre C).
+
+Pour la détermination de la CVAE, on retient la valeur ajoutée produite et le
+chiffre d’affaires réalisé au cours d'une période de référence (cf. page 3), à
+l’exception, d'une part, de la valeur ajoutée afférente aux activités
+exonérées de plein droit de CFE et, d'autre part, de la valeur ajoutée
+afférente aux activités exonérées de CVAE en application des dispositions de
+l’article 1586 nonies du CGI (cf. cadre G).
+
+Cette cotisation fait, le cas échéant, l'objet d'une minoration (cf. cadre H).
+
+NOUVEAUTÉS 2026 :
+
+En application des dispositions de l’article 62 de la loi de finances pour
+2025, la suppression définitive de la CVAE est reportée de 2027 à 2030.
+
+Le taux maximal de CVAE fixé pour les impositions dues au titre de
+l’imposition 2026 est porté de 0,19 % à 0,28 %.
+
+Cette augmentation s’appliquera donc pour le calcul des acomptes 2026 des
+entreprises qui en sont redevables, c’est-à-dire celles qui ont versé plus de
+1 500 € de CVAE en 2025 (article 1679 septies du CGI).
+
+À noter : la contribution complémentaire temporaire au taux de 47,4 %, assise
+sur la CVAE due au titre de 2025, ne s’applique plus au titre de l’imposition
+2026.
+
+L’Autorité des normes comptables a adopté, le 4 novembre 2022, le règlement n°
+2022-06 sur la modernisation des états financiers modifiant le règlement ANC
+n° 2014-03 du 5 juin 2014 relatif au plan comptable général. Les changements
+apportés par ce nouveau règlement portent notamment sur une nouvelle
+définition du résultat exceptionnel et le reclassement de certaines opérations
+concourant au résultat exceptionnel dans le résultat d’exploitation. Or, en
+application du principe de connexion fiscalo-comptable, la valeur ajoutée
+servant d’assiette à la CVAE est calculée en référence aux normes comptables
+applicables aux comptes individuels. Il y a donc lieu, pour déterminer si une
+charge ou un produit se rattache à l’une de ces catégories, de se reporter aux
+normes comptables, dans leur rédaction en vigueur lors de l’année d’imposition
+concernée, dont l’application est obligatoire pour l’entreprise en cause. Ces
+dispositions s’appliquent obligatoirement aux exercices ouverts à compter du
+1er janvier 2025.
+
+* * * * * * * * * * * *
+
+La loi ESSOC du 10 août 2018 généralise le principe du droit à l’erreur pour
+les usagers de l’administration.
+
+Les contribuables de bonne foi peuvent corriger leurs erreurs sans pénalité.
+
+Pour en savoir plus, rendez-vous sur impots.gouv.fr puis rubrique "Droit à
+l'erreur". cerfa
+
+N° 51533 # 16 N° 1329-AC-NOT ￼
+
+￼
+
+PÉRIODICITÉ ET MODALITÉS DE PAIEMENT
+
+La CVAE est due par le redevable qui exerce une activité au 1er janvier de
+l'année d'imposition (art. 1586 octies du CGI).
+
+Toutefois, en cas d’apport, de cession d’activité, de scission d’entreprise ou
+de transmission universelle du patrimoine mentionnée à l’article 1844-5 du
+code civil, la CVAE est due également par le redevable qui n’exerce aucune
+activité imposable au 1er janvier de l’année et auquel l’activité est
+transmise lorsque l’opération intervient au cours de l’année d’imposition.
+
+Les entreprises redevables de CVAE doivent verser :
+
+- au plus tard le 15 juin de l'année d'imposition, un premier acompte égal à
+50 % de la CVAE due ;
+
+- au plus tard le 15 septembre de l'année d'imposition, un second acompte égal
+à 50 % de la CVAE due.
+
+Les acomptes sont dus par les entreprises dont le montant de la CVAE due au
+titre de l'année précédant celle de l'imposition est supérieur à 1 500 €.
+
+La CVAE retenue pour le paiement des premier et second acomptes est calculée
+d'après la valeur ajoutée et le chiffre d’affaires mentionnés dans la dernière
+déclaration de résultat exigée, en application de l'article 53 A du CGI, à la
+date du paiement des acomptes.
+
+Le second acompte doit être ajusté lorsque la déclaration de résultat a été
+déposée entre le paiement du premier acompte et le paiement du second acompte.
+Le second acompte est alors ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée à la date du paiement du second acompte (art. 1679 septies du CGI).
+
+L'année suivant celle de l'imposition, le redevable doit procéder à la
+liquidation définitive de la CVAE sur la déclaration n° 1329-DEF, à souscrire
+au plus tard le deuxième jour ouvré suivant le 1er mai. Cette dernière est
+accompagnée, le cas échéant, du versement du solde correspondant.
+
+En cas de transmission universelle du patrimoine mentionnée à l'article 1844-5
+du code civil, de cession ou de cessation d'entreprise ou de l'exercice d'une
+profession commerciale, d’ouverture d’une procédure de sauvegarde, de
+redressement ou de liquidation judiciaires, ou de décès du contribuable, la
+déclaration de liquidation et de régularisation n° 1329-DEF doit être
+souscrite dans un délai de 60 jours décompté soit dans les conditions prévues
+aux articles 201 ou 202 du CGI, soit au jour du jugement d’ouverture de la
+procédure collective.
+
+Par exception, en cas d'ouverture d'une procédure de sauvegarde, de
+redressement judiciaire ou de liquidation judiciaire lorsqu’il n'est pas mis
+fin à la poursuite de l'activité, à défaut de pouvoir procéder à la
+liquidation définitive de la cotisation sur la valeur ajoutée des entreprises
+due au titre de l'année du jugement d'ouverture de la procédure collective, la
+déclaration de liquidation et de régularisation n° 1329-DEF doit mentionner
+une estimation du montant de la cotisation sur la valeur ajoutée des
+entreprises due au titre de l'année au cours de laquelle la procédure
+collective a été ouverte, déterminée en fonction du chiffre d'affaires et de
+la valeur ajoutée mentionnés dans la dernière déclaration de résultat exigée.
+
+Cette obligation déclarative anticipée ne se substitue pas à l'obligation
+déclarative prévue à l'article 1679 septies (art.1586 octies du CGI).
+
+Pour les contribuables qui n'emploient aucun salarié en France et ne disposent
+d'aucun établissement en France, mais qui y exercent une activité de location
+d'immeubles ou de vente d'immeubles, la déclaration de liquidation et de
+régularisation n° 1329-DEF doit être déposée au lieu de dépôt de la
+déclaration de résultat (art. 1586 octies du CGI).
+
+ Le télérèglement de la CVAE est obligatoire pour toutes les entreprises
+redevables de la CVAE (art. 1681 septies du CGI).
+
+Les entreprises ont la faculté de souscrire le relevé n° 1329-AC et
+d'acquitter la CVAE soit par la procédure d’échange des données informatisées
+(EDI), soit par la procédure d’échange de formulaires informatisés (EFI).
+
+Le service de télépaiement EFI est accessible à partir du site
+www.impots.gouv.fr à la rubrique "Professionnels".
+
+Les sanctions applicables sont régies par les articles 1728 pour les défauts
+ou retards de production de la déclaration (majoration de 10 %), 1729 pour les
+insuffisances de déclaration (majoration de 40 % ou 80 %), 1731 et 1727 pour
+les retards de paiement (majoration de 5 % et intérêt de retard) et 1738 pour
+le non-respect de l’obligation de télépaiement (majoration de 0,2 %). La
+majoration de 5 % prévue à l'article 1731 du CGI s'applique également au
+contribuable qui a minoré ses acomptes dans les conditions prévues à l'article
+1679 septies du CGI lorsque, à la suite de la liquidation définitive, les
+versements effectués sont inexacts de plus du dixième.
+
+Les arrondis fiscaux
+
+Les bases imposables et le montant de l'impôt sont arrondis à l'euro le plus
+proche. Les bases et cotisations strictement inférieures à 0,50 € sont
+négligées et celles supérieures ou égales à 0,50 € sont comptées pour 1.
+
+* * * * * * * * * * * *
+
+Particularités
+
+ Les SCP, SCM, SEL et groupements réunissant des membres de professions
+libérales dotés ou non de la personnalité morale sont imposables en leur nom
+propre dans les conditions de droit commun. Les associés de ces structures
+sont imposables à la CVAE en leur nom propre dès lors qu'ils exercent une
+activité imposable distincte de celle de ces groupements.
+
+ Pour les organismes non dotés de la personnalité morale, l’imposition est
+libellée au nom du ou des gérants.
+
+ Pour les entreprises membres d’un groupe économique, la détermination du
+taux de la CVAE suit des règles particulières.
+
+En effet, le chiffre d’affaires retenu pour le calcul du taux de CVAE des
+sociétés membres d’un groupe économique s’entend de la somme des chiffres
+d’affaires de chacune des sociétés membres du groupe économique. La notion de
+groupe économique désigne l’ensemble des entreprises qui répondent aux
+conditions de détention fixées au I de l’article 223 A du CGI pour être
+membres d’un même groupe. Ainsi, même si elles n’ont pas opté pour
+l’intégration fiscale et même si elles ne sont pas soumises à l’impôt sur les
+sociétés, ces entreprises doivent appliquer la consolidation de leurs chiffres
+d’affaires, sauf si la somme de ces chiffres d’affaires est inférieure à 7 630
+000 €.
+
+Pour plus d’informations, se référer au BOI-CVAE-LIQ-10.
+
+Toutefois, la cotisation reste due par chaque société redevable.
+
+N.B. : Application du taux groupe aux groupes bancaires mutualistes
+
+Le dispositif de consolidation du chiffre d'affaires s'applique aux groupes
+bancaires mutualistes puisque les liens de détention entre l'organe central et
+les caisses locales membres du groupe fiscal constitué par le groupe bancaire
+mutualiste sont prévus au 5ème alinéa du I de l’article 223 A du CGI.
+
+* * * * * * * * * * * *
+
+2 PÉRIODE DE RÉFÉRENCE
+
+La période de référence à retenir pour la détermination du chiffre d’affaires
+et de la valeur ajoutée de l’entreprise est définie à l’article 1586 quinquies
+du CGI.
+
+Principe : exercice de douze mois
+
+La CVAE est déterminée en fonction du chiffre d'affaires réalisé et de la
+valeur ajoutée produite au cours de l'année au titre de laquelle l'imposition
+est établie ou au cours du dernier exercice de douze mois clos au cours de
+cette même année lorsque cet exercice ne coïncide pas avec l'année civile.
+
+Exceptions
+
+- Si l'exercice clos au cours de l'année au titre de laquelle l'imposition est
+établie est d'une durée de plus ou de moins de douze mois, la CVAE est établie
+à partir du chiffre d'affaires réalisé et de la valeur ajoutée produite au
+cours de cet exercice.
+
+- Si aucun exercice n'est clôturé au cours de l'année au titre de laquelle
+l'imposition est établie, la CVAE est établie à partir du chiffre d'affaires
+réalisé et de la valeur ajoutée produite entre le premier jour suivant la fin
+de la période retenue pour le calcul de la CVAE de l'année précédente et le 31
+décembre de l'année d'imposition.
+
+- Lorsque plusieurs exercices sont clôturés au cours d'une même année, la CVAE
+est établie à partir du chiffre d'affaires réalisé et de la valeur ajoutée
+produite au cours des exercices clos, quelles que soient leurs durées
+respectives.
+
+Néanmoins, dans tous les cas, il n'est pas tenu compte de la fraction
+d'exercice clos qui se rapporte à une période retenue pour l'établissement de
+l'impôt dû au titre d'une ou de plusieurs années précédant celle de
+l'imposition.
+
+Pour ces exceptions, le montant du chiffre d'affaires est corrigé pour
+correspondre à une année pleine. Tel n'est pas le cas de la valeur ajoutée.
+
+* * * * * * * * * * * *
+
+DONNÉES DE CHIFFRE D’AFFAIRES
+
+➢ CADRES A1 ET A2 – MONTANT DU CHIFFRE D’AFFAIRES
+
+Porter le montant de votre chiffre d'affaires de la période de référence cadre
+A1
+
+Il s’agit du chiffre d’affaires réel du dernier exercice connu, corrigé le cas
+échéant pour correspondre à une année pleine (art. 1586 quinquies II du CGI).
+
+Ce chiffre d’affaires sert à déterminer le taux d’imposition de l’entreprise,
+sauf lorsque celle-ci fait partie d’un groupe économique au sens de la CVAE
+(cadre A3 ; art. 1586 quater I bis du CGI).
+
+Porter le montant de votre chiffre d’affaires réel cadre A2 si la période de
+référence est différente de 12 mois
+
+Il s’agit du chiffre d’affaires réel du dernier exercice connu. Il sert au
+calcul du plafonnement éventuel de la valeur ajoutée (cadre D ; art. 1586
+sexies du CGI), sous réserve des ajustements à apporter en cas d’activités
+exonérées. Lorsque le dernier exercice coïncide avec une année civile ou
+correspond à une période de 12 mois, ce chiffre d’affaires est identique à
+celui renseigné dans le cadre A1 : il n’est alors pas nécessaire de remplir le
+cadre A2.
+
+Exemple : Exercice du 01/09/2024 au 31/12/2025 CA réalisé : 4 200 000 €
+
+Porter cadre A1 : 4 200 000 x 12/16 soit 3 150 000
+
+Porter cadre A2 : 4 200 000
+
+Le chiffre d'affaires est défini par l'article 1586 sexies du CGI en fonction
+du type d’entreprises. Il sert à déterminer le taux d’imposition de
+l’entreprise.
+
+Il comprend le chiffre d’affaires afférent à toutes les activités situées dans
+le champ d’application de la CFE, que ces activités bénéficient ou non d’une
+exonération permanente ou facultative de CVAE.
+
+GÉNÉRALITÉS DES ENTREPRISES
+
+* TITULAIRES DE BÉNÉFICES INDUSTRIELS ET COMMERCIAUX ET AUTRES ASSUJETTIS À
+L'IMPÔT SUR LES SOCIÉTÉS (art. 1586 sexies I-1 du CGI)
+
+Le chiffre d'affaires est égal à la somme :
+
+- des ventes de produits fabriqués, prestations de services et marchandises ;
+
+- des redevances pour concessions, brevets, licences, marques, procédés,
+logiciels, droits et valeurs similaires ;
+
+- des plus-values de cession d'immobilisations corporelles et incorporelles,
+lorsqu'elles se rapportent à une activité normale et courante ;
+
+- des refacturations de frais. Le règlement n° 2022-06 du 4 novembre 2022 de
+l’ANC a supprimé la technique des transferts de charges et les comptes
+afférents. Les comptes de transfert de charges ont ainsi été retirés du plan
+comptable général (PCG). Ces frais sont désormais comptabilisés dans les
+comptes correspondant à la nature des frais engagés.
+
+* TITULAIRES DE BÉNÉFICES NON COMMERCIAUX (art. 1586 sexies I-2 du CGI)
+
+Pour les titulaires de bénéfices non commerciaux n'ayant pas opté pour une
+comptabilité d'engagement (article 93 A du CGI), le chiffre d’affaires est
+égal à la somme :
+
+- du montant hors taxes des honoraires ou recettes encaissées en leur nom,
+diminué des rétrocessions ;
+
+- des gains divers.
+
+Pour les BNC ayant opté pour une comptabilité d'engagement, le chiffre
+d'affaires se définit selon les mêmes modalités que celles prévues pour les
+titulaires de bénéfices industriels et commerciaux.
+
+* TITULAIRES DE REVENUS FONCIERS (art. 1586 sexies I-3 du CGI)
+
+Pour les personnes dont les revenus imposables à l'impôt sur le revenu
+relèvent de la catégorie des revenus fonciers (article 14 du CGI), le chiffre
+d'affaires comprend les recettes brutes hors taxes au sens de l'article 29 du
+CGI.
+
+Pour les entreprises ayant opté pour une comptabilité d'engagement, le chiffre
+d'affaires se définit selon les mêmes modalités que celles prévues pour les
+titulaires de bénéfices industriels et commerciaux.
+
+* * * * * * * * * * * *
+
+3 CAS PARTICULIERS POUR CERTAINES ENTREPRISES
+
+* ÉTABLISSEMENTS DE CRÉDITS ET ENTREPRISES D’INVESTISSEMENT AGRÉÉS (art. 1586
+sexies III du CGI)
+
+Pour les établissements de crédit et les sociétés de financement et,
+lorsqu’elles sont agréées par l’Autorité de contrôle prudentiel et de
+résolution, les entreprises mentionnées à l'article L. 531-4 du code monétaire
+et financier, le chiffre d'affaires comprend l'ensemble des produits
+d'exploitation bancaires et des produits divers d'exploitation autres que les
+produits suivants :
+
+- 95 % des dividendes sur titres de participation et parts dans les
+entreprises liées ;
+
+- les plus-values de cession sur immobilisations figurant dans les produits
+divers d'exploitation autres que celles portant sur les autres titres détenus
+à long terme ;
+
+- les reprises de provisions spéciales et de provisions sur immobilisations ;
+
+- les quotes-parts de subventions d'investissement ;
+
+- les quotes-parts de résultat sur opérations faites en commun.
+
+* ENTREPRISES DE GESTION D’INSTRUMENTS FINANCIERS (art. 1586 sexies IV du CGI)
+
+Pour les entreprises ayant pour activité principale la gestion d'instruments
+financiers au sens de l'article L. 211-1 du code monétaire et financier, le
+chiffre d'affaires comprend :
+
+- le chiffre d'affaires tel qu'il est déterminé pour la généralité des
+entreprises (art. 1586 sexies I-1 du CGI) ;
+
+- les produits financiers, à l'exception des reprises sur provisions et de 95
+% des dividendes sur titres de participation ;
+
+- les plus-values sur cession de titres, à l'exception des plus-values de
+cession de titres de participation.
+
+* SOCIÉTÉS ET GROUPEMENTS CRÉÉS POUR UNE OPÉRATION UNIQUE D E FINANCEMENT
+D’IMMOBILISATIONS CORPORELLES (art. 1586 sexies V du CGI)
+
+Pour ces sociétés, le chiffre d'affaires comprend :
+
+- le chiffre d'affaires tel qu'il est déterminé pour la généralité des
+entreprises (art. 1586 sexies I-1 du CGI) ;
+
+- les produits financiers et les plus-values résultant de la cession au
+crédit-preneur des immobilisations financées dans le cadre de l'opération
+unique de financement.
+
+* ENTREPRISES D’ASSURANCE ET ASSIMILÉES (art. 1586 sexies VI du CGI)
+
+Pour les mutuelles et unions régies par le livre II du code de la mutualité,
+les mutuelles et unions de retraite professionnelle supplémentaire mentionnées
+à l'article L. 214-1 du même code, les institutions de prévoyance régies par
+le titre III du livre IX du code de la sécurité sociale, les institutions de
+retraite professionnelle supplémentaire mentionnées à l'article L. 942-1 du
+même code, les entreprises d'assurance et de réassurance régies par le code
+des assurances et les fonds de retraite professionnelle supplémentaire
+mentionnés à l'article L. 381-1 du même code, le chiffre d'affaires comprend :
+
+- les primes ou cotisations ;
+
+- les autres produits techniques ;
+
+- les commissions reçues des réassureurs ;
+
+- les produits non techniques, à l'exception de l'utilisation ou de reprises
+des provisions ;
+
+- les produits des placements, à l'exception des reprises de provisions pour
+dépréciation, des plus-values de cession et de 95 % des dividendes afférents
+aux placements dans des entreprises liées ou avec lien de participation, des
+plus-values de cession d'immeubles d'exploitation et des quotes-parts de
+résultat sur opérations faites en commun.
+
+* * * * * * * * * * * *
+
+MODALITÉS PARTICULIÈRES DE CALCUL DU CA EN CAS DE PLUS-VALUES DE CESSION
+RÉALISÉES L'ANNÉE DE CRÉATION DE L'ENTREPRISE (art. 1586 sexies VII du CGI)
+
+Lorsque les plus-values de cession d'immobilisations ou de titres de nature à
+être comprises dans le chiffre d'affaires en application des I et III à VI de
+l'article 1586 sexies du CGI sont réalisées l'année de création de
+l'entreprise, elles sont comprises dans le chiffre d'affaires retenu au titre
+de l'année suivante.
+
+* * * * * * * * * * * *
+
+➢ CADRE A3 – MONTANT DU CHIFFRE D’AFFAIRES DE RÉFÉRENCE DU GROUPE
+
+Porter le montant du chiffre d'affaires réalisé par l'ensemble du groupe
+
+Le chiffre d'affaires du groupe (« CA groupe »), qui sert à déterminer le taux
+d'imposition des entreprises membres d’un groupe économique au sens de la
+CVAE, est défini au I bis de l'article 1586 quater du CGI.
+
+Pour les entreprises assujetties à la CVAE (entreprises dont le chiffre
+d'affaires réalisé au cours de la période de référence est supérieur à 152 500
+€) et remplissant les conditions de détention du capital fixées au I de
+l'article 223 A du CGI pour être membre d'un groupe, le chiffre d'affaires à
+retenir pour la détermination du taux correspond à la somme des chiffres
+d'affaires des entreprises remplissant les mêmes conditions pour être membres
+du même groupe, qu'elles soient elles-mêmes assujetties ou non à la CVAE. La
+consolidation du chiffre d'affaires s'applique même lorsque le groupe n'a pas
+opté pour le régime de l'intégration fiscale.
+
+Toutefois, le CA groupe ne s'applique pas dès lors que la somme des chiffres
+d'affaires des entreprises membres de ce groupe (et remplissant les conditions
+de détention du capital définies supra) est inférieure à 7 630 000 €.
+
+Cette consolidation ne s'applique que pour déterminer le taux de la CVAE. Elle
+est sans incidence pour l'appréciation du seuil de 2 000 000 € conditionnant
+l'octroi du dégrèvement de 188 €.
+
+Pour plus de précisions sur le chiffre d'affaires du groupe, il convient de se
+référer au BOI-CVAE-LIQ-10.
+
+* * * * * * * * * * * *
+
+4 CALCUL DU POURCENTAGE DE LA VALEUR AJOUTÉE CORRESPONDANTE
+
+➢ CADRE B – TAUX
+
+Porter le taux calculé selon la formule correspondant à votre chiffre
+d'affaires
+
+Le taux de la cotisation est progressif en fonction du chiffre d’affaires et
+déclaré dans le cadre A1, ou le cadre A3 pour les entreprises membres d’un
+groupe économique au sens de la CVAE.
+
+Le taux appliqué à la valeur ajoutée mentionnée au 1 du II de l’article 1586
+ter du CGI est calculé de la manière suivante (art. 1586 quater I du CGI) :
+
+ pour les entreprises dont le chiffre d’affaires est inférieur à 500 000 €,
+le taux est nul ;
+
+ pour les entreprises dont le chiffre d’affaires est compris entre 500 000 €
+et 3 000 000 €, le taux est égal à : [ 0,094 % × (montant du chiffre
+d'affaires - 500 000 €) ] / 2 500 000 € ;
+
+Exemple : CA = 2 700 000 €
+
+Taux d'imposition = [ 0,094 % x (2 700 000 - 500 000) ] / 2 500 000 = 0,082 %
+et arrondi à 0,08 %
+
+ pour les entreprises dont le chiffre d’affaires est compris entre 3 000 000
+€ et 10 000 000 €, le taux est égal à : [ 0,169 % × (montant du chiffre
+d'affaires - 3 000 000 €) ] / 7 000 000 € + 0,094 % ;
+
+Exemple : CA = 6 200 000 €
+
+Taux d'imposition = [ 0,169 % x (6 200 000 - 3 000 000) ] / 7 000 000 + 0,094
+% = 0,171 % et arrondi à 0,17 %
+
+ pour les entreprises dont le chiffre d’affaires est compris entre 10 000 000
+€ et 50 000 000 €, le taux est égal à : [ 0,019 % × (montant du chiffre
+d'affaires - 10 000 000 €) ] / 40 000 000 € + 0,263 %
+
+Exemple : CA = 40 100 000 €
+
+Taux d'imposition = [ 0,019 % x (40 100 000 – 10 000 000) ] / 40 000 000 +
+0,263 % = 0,277 % et arrondi à 0,28 %
+
+ pour les entreprises dont le chiffre d'affaires est supérieur à 50 000 000
+€, le taux est égal à 0,28 %.
+
+Ces taux sont exprimés en pourcentage et arrondis au centième le plus proche.
+
+DONNÉES DE VALEUR AJOUTÉE
+
+➢ CADRE C – VALEUR AJOUTÉE PRODUITE
+
+Porter le montant de la valeur ajoutée
+
+Le montant de la valeur ajoutée, définie à l'article 1586 sexies du CGI,
+correspond au calcul effectué au titre de la période de référence sur les
+tableaux de la série E des imprimés des liasses fiscales (BIC, IS, BNC et RF).
+Ce montant figure sur une ligne spécifique "Valeur ajoutée assujettie à la
+CVAE - à reporter sur le 1329".
+
+Si la valeur ajoutée calculée est négative, il convient de reporter un montant
+égal à 0, au cadre C.
+
+Ce montant tient compte des exonérations de plein droit, permanentes ou
+temporaires, applicables à la cotisation foncière des entreprises (CFE), ces
+exonérations s’appliquant également à la CVAE (art. 1586 ter II du CGI). En
+revanche, il ne doit pas être tenu compte ici des exonérations facultatives
+(sur la notion d’exonération facultative, cf. BOI-CVAE-CHAMP 20-10).
+
+GÉNÉRALITÉS DES ENTREPRISES
+
+* TITULAIRES DE BÉNÉFICES INDUSTRIELS ET COMMERCIAUX ET AUTRES ASSUJETTIS À
+L'IMPÔT SUR LES SOCIÉTÉS (art. 1586 sexies I-4 du CGI)
+
+Le montant de la valeur ajoutée à porter au cadre C figure sur l'imprimé
+2059-E (ligne SA) ou 2033-E (ligne 117) pour la généralité des entreprises.
+
+La valeur ajoutée est égale à la différence entre :
+
+a) d'une part, le chiffre d'affaires défini au 1 du I de l'article 1586 sexies
+du CGI, majoré :
+
+- des autres produits de gestion courante à l'exception, d'une part, de ceux
+pris en compte dans le chiffre d'affaires et, d'autre part, des quotes-parts
+de résultat sur opérations faites en commun ;
+
+À noter : Le règlement n° 2022-06 du 4 novembre 2022 de l’ANC redéfinit la
+notion de résultat exceptionnel afin de limiter ce résultat aux produits et
+aux charges directement liés à un événement majeur et inhabituel. Les
+subdivisions des comptes 67 et 77 qui existaient avant ce nouveau règlement
+sont reclassées en comptes contribuant à la formation du résultat courant
+(résultat d’exploitation). S’agissant du compte 757 « Produits des cessions
+d’immobilisations incorporelles et corporelles », les plus-values de cession
+d’immobilisations incorporelles et corporelles qui se rapportent à une
+activité normale et courante sont déjà prises en compte dans le calcul du
+chiffre d’affaires et ne doivent pas être incluses dans la valeur ajoutée.
+
+Les plus-values de cession d’immobilisations incorporelles et corporelles qui
+doivent être prises en compte dans le calcul de la valeur ajoutée sont celles
+qui ne se rapportent pas à une activité normale et courante et qui ne sont pas
+afférentes à un évènement majeur et inhabituel au sens du règlement n° 2022-06
+du 4 novembre 2022.
+
+5
+
+- de la production immobilisée, à hauteur des seules charges qui ont concouru
+à sa formation et qui figurent parmi les charges déductibles de la valeur
+ajoutée ; il n'est pas tenu compte de la production immobilisée, hors part des
+coproducteurs, afférente à des œuvres audiovisuelles ou cinématographiques
+inscrites à l'actif du bilan d'une entreprise de production audiovisuelle ou
+cinématographique, ou d'une entreprise de distribution cinématographique pour
+le montant correspondant au versement du minimum garanti au profit d'un
+producteur, à condition que ces œuvres soient susceptibles de bénéficier de
+l'amortissement fiscal pratiqué sur une durée de douze mois ;
+
+- des subventions d'exploitation et certains abandons de créances à caractère
+commercial ;
+
+- de la variation positive des stocks ;
+
+- des transferts de charges déductibles de la valeur ajoutée, autres que ceux
+pris en compte dans le chiffre d'affaires ;
+
+À noter : Le règlement n° 2022-06 du 4 novembre 2022 de l’ANC a supprimé la
+technique des transferts de charges et les comptes afférents.
+
+Les comptes de transfert de charges ont ainsi été retirés du PCG. Ces frais
+sont désormais comptabilisés dans les comptes correspondant à la nature des
+frais engagés. Les opérations de compensation de coûts sont reclassées et
+comptabilisées dans des comptes de charges ou de produits selon leur nature ;
+
+- des rentrées sur créances amorties lorsqu’elles se rapportent au résultat
+d’exploitation.
+
+b) d'autre part :
+
+- les achats stockés de matières premières et autres approvisionnements, les
+achats d'études et prestations de services, les achats de matériel,
+équipements et travaux, les achats non stockés de matières et fournitures, les
+achats de marchandises et les frais accessoires d'achat ;
+
+- diminués des rabais, remises et ristournes obtenus sur achats ;
+
+- la variation négative des stocks ;
+
+- les services extérieurs diminués des rabais, remises et ristournes obtenus,
+à l'exception des loyers ou redevances afférents aux biens corporels pris en
+location ou en sous-location pour une durée de plus de six mois ou en
+crédit-bail ainsi que les redevances afférentes à ces biens lorsqu'elles
+résultent d'une convention de location-gérance ; toutefois, lorsque les biens
+pris en location par le redevable sont donnés en sous-location pour une durée
+de plus de six mois, les loyers sont retenus à concurrence du produit de cette
+sous-location ;
+
+- les taxes sur le chiffre d'affaires et assimilées, les contributions
+indirectes, la taxe intérieure de consommation sur les produits énergétiques ;
+
+- les autres charges de gestion courante, autres que les quotes-parts de
+résultat sur opérations faites en commun ;
+
+À noter : Le règlement n° 2022-06 du 4 novembre 2022 de l’ANC redéfinit la
+notion de résultat exceptionnel afin de limiter ce résultat aux produits et
+aux charges directement liés à un événement majeur et inhabituel. Les
+subdivisions des comptes 67 et 77 qui existaient avant ce nouveau règlement
+sont reclassées en comptes contribuant à la formation du résultat courant
+(résultat d’exploitation). Ainsi, les moins-values sont désormais constituées
+par la différence positive entre le montant du compte 657 et celui du compte
+757 du PCG. Les moins-values de cession d’immobilisations corporelles et
+incorporelles qu’elles se rapportent ou non à une activité normale et courante
+sont déductibles pour le calcul de la valeur ajoutée, sauf si elles sont
+directement liées à un événement majeur et inhabituel ;
+
+- les dotations aux amortissements pour dépréciation afférentes aux biens
+corporels donnés en location ou sous-location pour une durée de plus de six
+mois, donnés en crédit-bail ou faisant l'objet d'un contrat de
+location-gérance, en proportion de la seule période de location, de
+sous-location, de crédit-bail ou de location-gérance ;
+
+- les moins-values de cession d'éléments d'immobilisations corporelles et
+incorporelles, lorsqu’elles se rapportent à une activité normale et courante.
+
+Pour plus de précisions sur les conséquences du règlement ANC du 4 novembre
+2022, il convient de se référer au BOI-CVAE-BASE-20-20.
+
+* TITULAIRES DE BÉNÉFICES NON COMMERCIAUX (art. 1586 sexies I-5 du CGI)
+
+Le montant de la valeur ajoutée à porter au cadre C figure sur l'imprimé
+2035-E (ligne JU).
+
+Pour les titulaires de bénéfices non commerciaux n'ayant pas opté pour une
+comptabilité d'engagement (article 93 A du CGI), la valeur ajoutée est
+constituée par l'excédent du chiffre d'affaires défini au 2 du I de l'article
+1586 sexies du CGI, sur les dépenses de même nature que les charges admises en
+déduction de la valeur ajoutée en application du 4 du I du même article, à
+l'exception de la TVA déductible ou décaissée.
+
+Pour les entreprises ayant opté pour une comptabilité d'engagement, la valeur
+ajoutée se définit selon les mêmes modalités que celles prévues pour les
+titulaires de bénéfices industriels et commerciaux.
+
+* TITULAIRES DE REVENUS FONCIERS (art. 1586 sexies I-6 du CGI)
+
+Le montant de la valeur ajoutée à porter au cadre C figure sur l'imprimé
+2072-E (ligne D12).
+
+La valeur ajoutée est égale à l'excédent du chiffre d'affaires défini au 3 du
+I de l'article 1586 sexies du CGI, diminué des charges de la propriété
+(article 31 du CGI), à l'exception de certaines charges (c et d du 1 du I du
+même article 31).
+
+* * * * * * * * * * * *
+
+CAS PARTICULIERS POUR CERTAINES ENTREPRISES
+
+* ÉTABLISSEMENTS DE CRÉDITS ET ENTREPRISES D’INVESTISSEMENT AGRÉÉS (art. 1586
+sexies III-2 du CGI)
+
+La valeur ajoutée est égale à la différence entre :
+
+a) d'une part, le chiffre d'affaires tel que défini au 1 du III de l'article
+1586 sexies du CGI, majoré des reprises de provisions spéciales et des
+récupérations sur créances amorties lorsqu’elles se rapportent aux produits
+d’exploitation bancaire ;
+
+b) d'autre part :
+
+- les charges d'exploitation bancaires autres que les dotations aux provisions
+sur immobilisations données en crédit-bail ou en location simple ;
+
+- les services extérieurs, à l'exception des loyers ou redevances afférents
+aux biens corporels pris en location ou en sous-location pour une durée de
+plus de six mois ou en crédit-bail ainsi que les redevances afférentes à ces
+biens lorsqu’elles résultent d'une convention de location-gérance ; toutefois,
+lorsque les biens pris en location par le redevable sont donnés en
+sous-location pour une durée de plus de six mois, les loyers sont retenus à
+concurrence du produit de cette sous-location ;
+
+- les charges diverses d'exploitation, à l'exception des moins-values de
+cession sur immobilisations autres que celles portant sur les autres titres
+détenus à long terme et des quotes-parts de résultat sur opérations faites en
+commun ;
+
+- les pertes sur créances irrécouvrables lorsqu’elles se rapportent aux
+produits d’exploitation bancaire.
+
+* ENTREPRISES DE GESTION D’INSTRUMENTS FINANCIERS (art. 1586 sexies IV-2 du
+CGI)
+
+La valeur ajoutée est égale à la différence entre :
+
+a) d'une part, le chiffre d'affaires tel que défini au 1 du IV de l'article
+1586 sexies du CGI, majoré des rentrées sur créances amorties lorsqu’elles se
+rapportent au chiffre d’affaires
+
+6
+
+b) d'autre part :
+
+- les services extérieurs (4 du I de l'article 1586 sexies du CGI) ;
+
+- les charges financières, à l'exception des dotations aux amortissements et
+aux provisions ;
+
+- les moins-values de cession de titres autres que les titres de participation
+;
+
+- les pertes sur créances irrécouvrables lorsqu’elles se rapportent au chiffre
+d’affaires.
+
+* SOCIÉTÉS ET GROUPEMENTS CRÉÉS POUR UNE OPÉRATIO N UNIQUE DE FINANCEMENT
+D’IMMOBILISATIONS CORPORELLES (art. 1586 sexies V-2 du CGI)
+
+La valeur ajoutée est égale à la différence entre :
+
+a) d'une part, le chiffre d'affaires tel que défini au 1 du V de l'article
+1586 sexies du CGI, majoré des rentrées sur créances amorties lorsqu’elles se
+rapportent au chiffre d’affaires ;
+
+b) d'autre part :
+
+- les services extérieurs et les dotations aux amortissements (4 du I de
+l'article 1586 sexies du CGI) ;
+
+- les charges financières et les moins-values résultant de la cession au
+crédit-preneur des immobilisations financées dans le cadre de l'opération
+unique de financement ;
+
+- les pertes sur créances irrécouvrables lorsqu’elles se rapportent au chiffre
+d’affaires.
+
+* ENTREPRISES D’ASSURANCE ET ASSIMILÉES (art. 1586 sexies VI-2 du CGI)
+
+La valeur ajoutée est égale à la différence entre :
+
+a) d'une part, le chiffre d'affaires tel que défini au 1 du VI de l'article
+1586 sexies du CGI, majoré
+
+- des subventions d'exploitation ;
+
+- de la production immobilisée, à hauteur des seules charges qui ont concouru
+à sa formation et qui sont déductibles de la valeur ajoutée ;
+
+- des transferts ;
+
+b) d'autre part :
+
+- les prestations et frais payés ;
+
+- les achats ;
+
+- le montant des secours exceptionnels ;
+
+- les autres charges externes et de gestion courante ;
+
+- les variations des provisions pour sinistres ou prestations à payer et des
+autres provisions techniques ;
+
+- la participation aux résultats ;
+
+- les charges des placements à l'exception des moins-values de cession des
+placements dans des entreprises liées ou avec lien de participation et des
+moins-values de cessions d'immeubles d'exploitation.
+
+Ne sont toutefois pas déductibles de la valeur ajoutée :
+
+- les loyers ou redevances afférents aux biens corporels pris en location ou
+en sous-location pour une durée de plus de six mois ou en crédit-bail ainsi
+que les redevances afférentes à ces immobilisations lorsqu’elles résultent
+d'une convention de location-gérance ; toutefois, lorsque les biens pris en
+location par le redevable sont donnés en sous-location pour une durée de plus
+de six mois, les loyers sont retenus à concurrence du produit de cette
+sous-location ;
+
+- les charges de personnel ;
+
+- les impôts, taxes et versements assimilés, à l'exception des taxes sur le
+chiffre d'affaires et assimilées, des contributions indirectes, de la taxe
+intérieure de consommation sur les produits énergétiques ;
+
+- les quotes-parts de résultat sur opérations faites en commun ;
+
+- les charges financières afférentes aux immeubles d'exploitation ;
+
+- les dotations aux amortissements d'exploitation ;
+
+- les dotations aux provisions autres que les provisions techniques.
+
+* * * * * * * * * * * *
+
+MODALITÉS PARTICULIÈRES DE CALCUL DE LA VA EN CAS DE PLUS-VALUES DE CESSION
+RÉALISÉES L'ANNÉE DE CRÉATION DE L'ENTREPRISE (art. 1586 sexies VII du CGI)
+
+Lorsque les plus-values de cession d'immobilisations ou de titres de nature à
+être comprises dans la valeur ajoutée en application des I et III à VI de
+l'article 1586 sexies du CGI sont réalisées l'année de création de
+l'entreprise, elles sont comprises dans la valeur ajoutée retenue au titre de
+l'année suivante.
+
+* * * * * * * * * * * *
+
+➢ CADRE D – LIMITATION DE LA VALEUR AJOUTÉE
+
+Porter le montant de la limitation de la valeur ajoutée déterminée selon les
+conditions précisées ci-après :
+
+Pour la généralité des entreprises (c'est-à-dire les entreprises autres que
+celles relevant des quatre cas particuliers décrits ci-dessus, la valeur
+ajoutée imposable ne peut excéder un pourcentage du chiffre d'affaires fixé à
+(art. 1586 sexies I-7 du CGI) :
+
+ 80 % pour les contribuables dont le chiffre d'affaires est inférieur ou égal
+à 7 600 000 € ;
+
+ 85 % pour les contribuables dont le chiffre d'affaires est supérieur à 7 600
+000 €.
+
+**La période retenue pour le chiffre d'affaires servant à la limitation de la valeur ajoutée est la même que celle retenue pour la valeur ajoutée.**
+
+**En conséquence, si le cadre A2 est servi, c'est ce chiffre d’affaires (réel) qui est pris en compte pour le calcul de la limitation de la valeur ajoutée.**
+
+**À défaut, il s’agit du chiffre d’affaires déclaré au cadre A1.**
+
+7 N.B . : le chiffre d'affaires utilisé comme base de la limitation de la
+valeur ajoutée (mais non celui utilisé pour apprécier le seuil de 7 600 000 €)
+tient compte, le cas échéant, des mêmes exonérations de plein droit dont les
+entreprises ont tenu compte pour calculer leur valeur ajoutée mentionnée au
+cadre C.
+
+ Pour les quatre cas particuliers d'entreprises mentionnés supra, aucune
+limitation de la valeur ajoutée ne s'applique. Ces entreprises cochent la case
+D0 et ne reportent aucun montant dans le cadre D.
+
+➢ CADRE E – MONTANT DE LA CVAE BRUTE
+
+Le montant à reporter dans la case E, est obtenu par le calcul suivant :
+
+ si C < ou = D, alors le montant est égal à C multiplié par B ;
+
+ si C > D, alors le montant est égal à D multiplié par B ;
+
+ si vous avez coché la case D0, alors le montant de la CVAE est égal à C
+multiplié par B.
+
+CALCUL DE LA LA COTISATION SUR LA VALEUR AJOUTÉE
+
+CALCUL DE L'ACOMPTE DÛ
+
+➢ CADRE F – ACOMPTE AVANT RÉDUCTION
+
+Porter le montant de votre acompte avant réduction, déterminé selon les
+modalités suivantes :
+
+Les entreprises dont le chiffre d’affaires est inférieur à 2 000 000 €
+bénéficient d’un dégrèvement de 188 € (art. 1586 quater II du CGI).
+
+- Si votre chiffre d’affaires est inférieur à 2 000 000 € et si la CVAE
+calculée ligne E est inférieure ou égale à 188 €, alors le montant à reporter
+ligne F sera égal à zéro ;
+
+- Si votre chiffre d’affaires est inférieur à 2 000 000 € et si la CVAE
+calculée ligne E est supérieure à 188 €, alors le montant à reporter ligne F
+sera calculé comme suit : (ligne E – 188) x 50 %.
+
+Exemple : (850 – 188) x 50 % = 331 € ;
+
+- Si votre chiffre d’affaires est supérieur ou égal à 2 000 000 € et quel que
+soit le montant de la CVAE calculée ligne E, alors le montant à reporter ligne
+F sera calculé comme suit : ligne E x 50 %.
+
+➢ CADRE G – EXONÉRATIONS
+
+Porter le montant de vos exonérations de CVAE
+
+L'ensemble des exonérations facultatives prévues en matière de CFE est
+susceptible de s'appliquer à la CVAE (art. 1586 nonies du CGI).
+
+Toutefois, seules les entreprises qui bénéficiaient déjà d’une exonération de
+CVAE facultative, temporaire ou non, avant le 1er janvier 2024, voient
+celle-ci continuer à s’appliquer dans les mêmes conditions, le cas échéant
+pour la durée restant à courir.
+
+Ainsi, si une entreprise bénéficiait d’une exonération facultative, temporaire
+ou non, avant le 1er janvier 2024, celle-ci continue à s’appliquer dans les
+mêmes conditions, le cas échéant pour la durée restant à courir. En revanche,
+depuis le 1er janvier 2024 une entreprise ne peut plus demander à bénéficier,
+pour la première fois, d'une exonération ou d'un abattement facultatif de
+CVAE.
+
+Par ailleurs, les nouvelles délibérations prises par les communes ou les EPCI
+à compter du 1er janvier 2024 en matière de CFE ne produisent plus aucun effet
+en matière de CVAE.
+
+De même, à compter du 1er janvier 2024, les départements ne peuvent plus
+prendre de délibération en matière de CVAE pour exonérer les entreprises de
+cette cotisation.
+
+Portez, le cas échéant, le montant de ces exonérations (sur la notion
+d'exonération facultative, cf. BOI-CVAE-CHAMP-20-10).
+
+Pour tenir compte des exonérations et abattements de CVAE prévus à l'article
+1586 nonies du CGI dans la détermination de leurs acomptes, les entreprises
+ont deux possibilités :
+
+- elles peuvent réduire l'acompte en proportion de la fraction de CVAE
+exonérée en application de l'article 1586 nonies du CGI qu'elles déterminent
+sous leur responsabilité ;
+
+- elles peuvent limiter, sans risque de pénalité, le paiement des acomptes de
+CVAE dans la proportion entre (art. 1679 septies du CGI) :
+
+a) d'une part, le montant total correspondant aux exonérations et abattements
+de CFE au titre de l'année précédente (3° de l'article 1459, articles 1464 à
+1464M, articles 1465 à 1466 F et article 1478 bis du CGI), indiqué sur l’avis
+d’imposition 2025 à la CFE, ligne 22 ;
+
+b) d'autre part, ce même montant majoré du montant total des cotisations de
+CFE dû au titre de l'année précédente, indiqué sur le même avis, ligne 23
+(Total des cotisations 2025).
+
+Exemple : si en 2025 , le montant total des cotisations exonérées (ligne 22 de
+l’avis de CFE) est de 10 000 € et le montant total de la CFE (ligne 23 de
+l'avis de CFE) est de 30 000 €, l'acompte de CVAE peut être réduit de 25 % [10
+000 / (10 000 + 30 000)].
+
+➢ CADRE H – RÉDUCTION SUPPLÉMENTAIRE
+
+Porter le montant de votre réduction supplémentaire
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant de leurs
+acomptes de manière à ce que l'ensemble des acomptes versés ne soit pas
+supérieur au montant de la cotisation qu'ils estiment effectivement due au
+titre de l'année d'imposition (art. 1679 septies du CGI).
+
+8 ➢ CADRE I – ACOMPTE DÛ
+
+Porter le montant de votre acompte dû
+
+Ce montant est égal à la somme de la ligne F (Acompte avant réduction) auquel
+sont soustraits les montants des lignes G (Exonérations) et H (Réduction
+supplémentaire).
+
+* * * * * * * * * * * *
+
+AJUSTEMENT DU PREMIER ACOMPTE
+
+Le second acompte doit être ajusté lorsque la déclaration de résultat a été
+déposée entre le paiement du premier acompte et le paiement du second acompte.
+
+Le second acompte est alors ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée,en application de l'article 53 A du CGI, à la date du paiement du
+second acompte (art. 1679 septies du CGI).
+
+Dans cette hypothèse, l'entreprise doit procéder à l'ajustement du premier
+acompte (du 15 juin) lors de la souscription du second acompte (du 15
+septembre).
+
+Les lignes J (Augmentation) et K (Diminution) ne peuvent pas être servies
+simultanément.
+
+➢ CADRE J – AUGMENTATION
+
+Porter le montant du complément à régler au titre de l'ajustement du premier
+acompte
+
+Si le calcul du second acompte aboutit à un montant à payer supérieur à celui
+versé au titre du premier acompte, l'entreprise doit verser un complément au
+titre du premier acompte.
+
+Ainsi, lors du versement de l'acompte du 15 septembre, l'entreprise
+mentionnera ligne J, le montant complémentaire (sans la taxe additionnelle) à
+régler au titre du premier acompte du 15 juin.
+
+➢ CADRE K – DIMINUTION
+
+Porter le montant à déduire au titre de l'ajustement du premier acompte
+
+Si le calcul du second acompte aboutit à un montant à payer inférieur à celui
+versé au titre du premier acompte, l'entreprise peut déduire le montant du
+trop versé au titre de ce premier acompte.
+
+Ainsi, lors du versement de l'acompte du 15 septembre, l'entreprise
+mentionnera ligne K, le montant du trop versé (sans la taxe additionnelle) au
+titre du premier acompte du 15 juin.
+
+➢ CADRE L – ACOMPTE À VERSER
+
+Porter le montant de l'acompte
+
+Ce montant (strictement positif) est égal à la somme des lignes I (Acompte dû)
+et J (Augmentation) ou au résultat de la soustraction du montant de la ligne K
+(Diminution) de la ligne I (Acompte dû).
+
+* * * * * * * * * * * *
+
+TAXE ADDITIONNELLE
+
+➢ CADRE M0– EXONÉRATION DU PAIEMENT DE LA TAXE ADDITIONNELLE
+
+Une taxe additionnelle à la CVAE est encaissée, en sus du montant de CVAE, au
+profit du réseau des chambres de commerce et d'industrie de région (CCI
+France), en complément d'une taxe additionnelle à la CFE (art. 1600 du CGI).
+
+Elle s’applique au montant de CVAE dû.
+
+Au titre de l'année 2026, son taux est fixé à 9,23 %.
+
+Toutefois, sont notamment exonérés de taxe additionnelle :
+
+- les redevables exerçant exclusivement une activité non commerciale au sens
+du 1 de l'article 92 du CGI ;
+
+- les loueurs de chambres ou appartements meublés mentionnés au 3° de
+l’article 1459 du CGI ;
+
+- les chefs d'institution et maîtres de pension ;
+
+- les sociétés d'assurance mutuelles ;
+
+- les artisans inscrits au répertoire des métiers et non portés sur la liste
+électorale de la chambre de commerce et d'industrie de leur circonscription ;
+
+9
+
+- les caisses de crédit agricole mutuel, les caisses de crédit mutuel
+adhérentes à la Confédération nationale du crédit mutuel, l'organe central du
+crédit agricole ;
+
+- les caisses d'épargne et de prévoyance ;
+
+- les sociétés coopératives agricoles, unions de coopératives agricoles et les
+sociétés d’intérêt collectif agricole ;
+
+- les artisans pêcheurs et les sociétés de pêche artisanale, visés aux 1° et
+1° bis de l’article 1455 du CGI.
+
+Par ailleurs, les entreprises qui bénéficient d'une exonération totale de
+droit commun de CVAE ne sont pas redevables de la taxe additionnelle.
+
+En revanche, les exonérations facultatives de CVAE (exonérations sur
+délibération ou sauf délibération contraire) ne s’appliquent pas à la taxe
+additionnelle qui reste due.
+
+Si vous êtes exonéré de taxe additionnelle, cochez la case M0, ainsi aucun
+montant ne sera calculé au cadre M "Taxe additionnelle".
+
+➢ CADRE M – TAXE ADDITIONNELLE
+
+Porter le montant de votre taxe additionnelle à la CVAE
+
+Le montant de la taxe additionnelle est égal au montant de la ligne L "Acompte
+à verser" multiplié par le taux de 9,23 %.
+
+* * * * * * * * * * * *
+
+CADRE RÉSERVÉ
+
+➢ CADRES N0 ET N
+
+Ne saisir aucune donnée dans ces rubriques.
+
+CADRE RÉSERVÉ
+
+➢ CADRE O
+
+Aucun montant ne doit être mentionné.
+
+RÉCAPITULATIF
+
+➢ CADRE P – TOTAL À PAYER
+
+Porter le montant total à payer
+
+Ce montant est égal à la somme des lignes L "Acompte à verser" et M "Taxe
+additionnelle" .
+
+Ce montant est à reporter en page 1 (ligne Z).
+
+Ce montant doit être strictement positif : vous ne devez pas souscrire de
+relevé d'acompte si le "TOTAL À PAYER" est égal à 0.
+
+* * * * * * * * * * * *
+
+Prenez contact avec votre service des impôts des entreprises pour tout
+renseignement complémentaire.
+
+10
+
+```catala
+champ d'application RelevéDAcompte:
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  # « Le pourcentage [...] varie selon le montant du chiffre d'affaires,
+  # mentionné au cadre A1 ou A3 » ; A3 : « Le montant porté à cette ligne
+  # doit être supérieur ou égal à 7 630 000 €. »
+  définition chiffre_d_affaires_du_barème égal à
+    si membre_d_un_groupe et chiffre_d_affaires_groupe_a3 >= 7 630 000 €
+    alors (arrondi de chiffre_d_affaires_groupe_a3)
+    sinon (arrondi de chiffre_d_affaires_a1)
+
+  # Barème du cadre B : « Taux exprimé en pourcentage et arrondi au centième
+  # le plus proche ».
+  définition cadre_b égal à
+    arrondi de (
+      (si chiffre_d_affaires_du_barème < 500 000 € alors 0,0
+       sinon (si chiffre_d_affaires_du_barème <= 3 000 000 € alors
+         0,094 * ((chiffre_d_affaires_du_barème - 500 000 €) / 2 500 000 €)
+       sinon (si chiffre_d_affaires_du_barème <= 10 000 000 € alors
+         0,169 * ((chiffre_d_affaires_du_barème - 3 000 000 €) / 7 000 000 €) + 0,094
+       sinon (si chiffre_d_affaires_du_barème <= 50 000 000 € alors
+         0,019 * ((chiffre_d_affaires_du_barème - 10 000 000 €) / 40 000 000 €) + 0,263
+       sinon 0,28)))) * 100,0) / 100,0
+
+  définition cadre_c égal à (arrondi de valeur_ajoutée)
+
+  # « Si CA ⩽ 7 600 000 €, le montant à porter dans le cadre D correspond à
+  # 80% du chiffre d'affaires porté au cadre A1 ou A2. Si CA > 7 600 000 €,
+  # [...] 85% ».
+  définition chiffre_d_affaires_du_plafond égal à
+    si période_différente_de_douze_mois alors (arrondi de chiffre_d_affaires_réel_a2)
+    sinon (arrondi de chiffre_d_affaires_a1)
+  définition cadre_d égal à
+    si case_d0 alors 0 €
+    sinon (si chiffre_d_affaires_du_plafond <= 7 600 000 €
+           alors arrondi de (chiffre_d_affaires_du_plafond * 80 %)
+           sinon arrondi de (chiffre_d_affaires_du_plafond * 85 %))
+
+  # « Si C ⩽ D, [...] C multiplié par B ; Si C > D, [...] D multiplié par B ;
+  # Si vous avez coché la case D0 [...] C multiplié par B. »
+  définition cadre_e égal à
+    si case_d0 ou cadre_c <= cadre_d alors arrondi de (cadre_c * (cadre_b / 100,0))
+    sinon arrondi de (cadre_d * (cadre_b / 100,0))
+
+  # « CA < 2 000 000 € : E ⩽ 188 € : 0 € ; E > 188 € : (E – 188 €) x 50 % ;
+  # CA ⩾ 2 000 000 € : E x 50 % »
+  définition cadre_f égal à
+    si (arrondi de chiffre_d_affaires_a1) < 2 000 000 € alors
+      (si cadre_e <= 188 € alors 0 € sinon arrondi de ((cadre_e - 188 €) * 50 %))
+    sinon arrondi de (cadre_e * 50 %)
+
+  # « Acompte dû (F - G - H ) »
+  définition cadre_i égal à
+    positif de (cadre_f - (arrondi de exonérations) - (arrondi de réduction_supplémentaire))
+  # « Acompte à verser (I + J - K) »
+  définition cadre_l égal à
+    positif de (cadre_i + (arrondi de augmentation) - (arrondi de diminution))
+  # « Taxe additionnelle (L x 9,23 %) »
+  définition cadre_m égal à
+    si case_m0 alors 0 € sinon arrondi de (cadre_l * 9,23 %)
+  # « TOTAL À PAYER (L + M) »
+  définition cadre_p égal à cadre_l + cadre_m
+
+  # « Vous êtes dispensé du paiement de l'acompte si celui-ci est inférieur
+  # ou égal à 750 €. »
+  définition dispensé_de_paiement égal à cadre_p <= 750 €
+  # « MONTANT TOTAL À PAYER : Report de la ligne 18 »
+  définition ligne_19 égal à si dispensé_de_paiement alors 0 € sinon cadre_p
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestGrandeEntreprise:
+  # 20 Md€ de chiffre d'affaires : taux de 0,28 %, valeur ajoutée sous le
+  # plafond de 85 %.
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 20 000 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 16 000 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion r.cadre_b = 0,28
+  assertion r.cadre_d = 17 000 000 000 €
+  assertion r.cadre_e = 44 800 000 €
+  assertion r.cadre_f = 22 400 000 €
+  assertion r.cadre_m = 2 067 520 €
+  assertion r.cadre_p = 24 467 520 €
+  assertion r.ligne_19 = 24 467 520 €
+
+#[test]
+déclaration champ d'application TestDégrèvement:
+  résultat petit contenu RelevéDAcompte
+  résultat moyen contenu RelevéDAcompte
+  résultat deux_millions contenu RelevéDAcompte
+
+champ d'application TestDégrèvement:
+  # 1 000 000 € : 0,094 x 500 000 / 2 500 000 = 0,0188, arrondi à 0,02 % ;
+  # valeur ajoutée plafonnée à 800 000 € ; E = 160 €, pas plus de 188 €.
+  définition petit égal à résultat de RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 1 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 900 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion petit.cadre_b = 0,02
+  assertion petit.cadre_d = 800 000 €
+  assertion petit.cadre_e = 160 €
+  assertion petit.cadre_f = 0 €
+  assertion petit.dispensé_de_paiement
+  # 1 900 000 € : 0,05264, arrondi à 0,05 % ; E = 1 520 000 € x 0,05 % =
+  # 760 € ; F = (760 − 188) x 50 % = 286 €.
+  définition moyen égal à résultat de RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 1 900 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 1 700 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion moyen.cadre_b = 0,05
+  assertion moyen.cadre_e = 760 €
+  assertion moyen.cadre_f = 286 €
+  assertion moyen.cadre_m = 26 €
+  assertion moyen.cadre_p = 312 €
+  assertion moyen.ligne_19 = 0 €
+  # 2 000 000 € : plus de dégrèvement ; 0,0564, arrondi à 0,06 %.
+  définition deux_millions égal à résultat de RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 2 000 000 €
+    -- période_différente_de_douze_mois: faux
+    -- chiffre_d_affaires_réel_a2: 0 €
+    -- membre_d_un_groupe: faux
+    -- chiffre_d_affaires_groupe_a3: 0 €
+    -- valeur_ajoutée: 1 000 000 €
+    -- case_d0: faux
+    -- exonérations: 0 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 0 €
+    -- diminution: 0 €
+    -- case_m0: faux
+  }
+  assertion deux_millions.cadre_b = 0,06
+  assertion deux_millions.cadre_e = 600 €
+  assertion deux_millions.cadre_f = 300 €
+
+#[test]
+déclaration champ d'application TestGroupeEtAjustement:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestGroupeEtAjustement:
+  # Groupe de 8 000 000 € : 0,169 x 5/7 + 0,094 = 0,2147, arrondi à 0,21 % ;
+  # le dégrèvement suit le chiffre d'affaires du cadre A1.
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- chiffre_d_affaires_a1: 1 000 000 €
+    -- période_différente_de_douze_mois: vrai
+    -- chiffre_d_affaires_réel_a2: 750 000 €
+    -- membre_d_un_groupe: vrai
+    -- chiffre_d_affaires_groupe_a3: 8 000 000 €
+    -- valeur_ajoutée: 500 000 €
+    -- case_d0: faux
+    -- exonérations: 31 €
+    -- réduction_supplémentaire: 0 €
+    -- augmentation: 1 000 €
+    -- diminution: 0 €
+    -- case_m0: vrai
+  }
+  assertion r.cadre_b = 0,21
+  assertion r.cadre_d = 600 000 €
+  assertion r.cadre_e = 1 050 €
+  assertion r.cadre_f = 431 €
+  assertion r.cadre_i = 400 €
+  assertion r.cadre_l = 1 400 €
+  assertion r.cadre_m = 0 €
+  assertion r.ligne_19 = 1 400 €
+```

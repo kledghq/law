@@ -1,0 +1,205 @@
+> Module Ca12_2026_cadre_iii
+
+## Formulaire n° 3517-S-SD 2026, cadre III : TVA nette
+
+_Cerfa n° 11417*27, notice n° 51306#18, impots.gouv.fr, retrieved 2026-12-12: 3517-s-sd_5291.pdf, page 3; 3517-s-sd_5424.pdf, pages 5 à 6._
+
+**TVA nette, déclaration n° 3517-S-SD CA12 / CA12E (millésime 2026).**
+Le champ TvaNette fait les opérations que le cadre III imprime à côté de ses
+lignes, à partir des totaux des cadres I et II (lignes 19 et 26, en euros
+entiers) et des acomptes :
+
+- ligne 28, TVA due (19 − 26), ou ligne 29, crédit (26 − 19), l'une des deux
+  seulement ;
+- ligne 30, acomptes payés et / ou restant dus (total 1 + total 2) ;
+- ligne 33, solde dû, si 28 − (29 + 30) est positif ou nul ; sinon ligne 34,
+  excédent de versement (30 − 28), et la ligne 33 n'est pas remplie (notice,
+  ligne 33) ;
+- ligne 35, solde excédentaire (29 + 34), à reporter ligne 49.
+
+Les acomptes à porter colonne 2 (un acompte attendu de moins de 550 € en
+juillet ou de 400 € en décembre ne s'y porte pas, ni un acompte impayé) sont
+laissés au déclarant.
+
+```catala-metadata
+déclaration champ d'application TvaNette:
+  # Totaux des cadres I et II, en euros entiers.
+  entrée ligne_19 contenu argent
+  entrée ligne_26 contenu argent
+  # Colonne 1 : acomptes effectivement payés ; colonne 2 : restant à payer.
+  entrée acomptes_payés contenu argent
+  entrée acomptes_restant_à_payer contenu argent
+  résultat ligne_28 contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_30 contenu argent
+  résultat ligne_33 contenu argent
+  résultat ligne_34 contenu argent
+  résultat ligne_35 contenu argent
+```
+
+### Formulaire
+
+III – TVA NETTE
+
+RÉSULTAT DE LA LIQUIDATION | Taxe
+
+28 TVA due : ( Ligne 19 – ligne 26 ) ou | 8900
+
+29 CRÉDIT : ( Ligne 26 – ligne 19 ) | 0705
+
+IMPUTATIONS/RÉGULARISATIONS DES ACOMPTES
+
+Col. 1 : Montant | Col. 2 : Montant | 30 Acomptes payés et / ou restant dus
+
+(Tot. 1 + Tot. 2) | 0018
+
+effectivement payé | restant à payer
+
+Acompte 1
+
+Acompte 2
+
+Tot. 1 ......................... | Tot. 2 .........................
+
+RÉSULTAT NET
+
+33 SOLDE DÛ si ligne 28 – (lignes 29 + 30) ≥ 0 ou
+
+34 EXCÉDENT DE VERSEMENT : si ligne 30 – ligne 28 ≥ 0
+
+35 SOLDE EXCÉDENTAIRE : (lignes 29 + 34) | 0020
+
+### Notice
+
+**CADRE III : TVA NETTE**
+
+✔
+
+Ligne 30 :
+
+Le montant à porter sur cette ligne correspond à la somme des montants à
+porter aux colonnes 1 et 2 au titre des acomptes de votre exercice de TVA.
+
+– Col. 1 : montant des acomptes effectivement payés quelle que soit la date à
+laquelle est intervenu ce paiement.
+
+– Col. 2 : montant des acomptes restant à payer à la date du dépôt de la
+présente déclaration.
+
+Les deux acomptes déductibles sont ceux exigibles au cours de l’exercice
+concerné par la présente déclaration (reportez les acomptes déduits à la ligne
+58). Ce principe s’applique à toutes les entreprises, quelle que soit leur
+date de clôture d’exercice.
+
+Attention : si les acomptes attendus étaient inférieurs à :
+
+– 550 euros pour l’acompte de juillet,
+
+– 400 euros pour l’acompte de décembre, vous devez mentionner uniquement le
+montant payé, en colonne 1.
+
+En cas de non-paiement ou de paiement partiel, le montant non réglé ne doit
+pas être porté en colonne 2.
+
+| ✔ | Ligne 33 : |
+|---|---|
+|  | Si le solde dû est négatif, utilisez les lignes 34 et 35 (ne remplissez pas la ligne 33). |
+| ✔ | Ligne 35 : |
+
+Si cette ligne est servie, reportez le montant ligne 49.
+
+```catala
+champ d'application TvaNette:
+  # « TVA due : ( Ligne 19 – ligne 26 ) ou CRÉDIT : ( Ligne 26 – ligne 19 ) »
+  définition ligne_28 égal à si ligne_19 > ligne_26 alors ligne_19 - ligne_26 sinon 0 €
+  définition ligne_29 égal à si ligne_26 > ligne_19 alors ligne_26 - ligne_19 sinon 0 €
+
+  # « Acomptes payés et / ou restant dus (Tot. 1 + Tot. 2) »
+  définition ligne_30 égal à
+    (arrondi de acomptes_payés) + (arrondi de acomptes_restant_à_payer)
+
+  # « SOLDE DÛ si ligne 28 – (lignes 29 + 30) ≥ 0 »
+  définition ligne_33 égal à
+    si ligne_28 - (ligne_29 + ligne_30) >= 0 € alors ligne_28 - (ligne_29 + ligne_30)
+    sinon 0 €
+
+  # « EXCÉDENT DE VERSEMENT : si ligne 30 – ligne 28 ≥ 0 »
+  définition ligne_34 égal à
+    si ligne_30 - ligne_28 >= 0 € alors ligne_30 - ligne_28 sinon 0 €
+
+  # « SOLDE EXCÉDENTAIRE : (lignes 29 + 34) »
+  définition ligne_35 égal à ligne_29 + ligne_34
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSoldeDû:
+  résultat r contenu TvaNette
+
+champ d'application TestSoldeDû:
+  définition r égal à résultat de TvaNette avec {
+    -- ligne_19: 30 021 601 €
+    -- ligne_26: 6 313 €
+    -- acomptes_payés: 9 500,50 €
+    -- acomptes_restant_à_payer: 0 €
+  }
+  assertion r.ligne_28 = 30 015 288 €
+  assertion r.ligne_29 = 0 €
+  assertion r.ligne_30 = 9 501 €
+  assertion r.ligne_33 = 30 005 787 €
+  assertion r.ligne_34 = 0 €
+  assertion r.ligne_35 = 0 €
+
+#[test]
+déclaration champ d'application TestExcédentDeVersement:
+  résultat r contenu TvaNette
+
+champ d'application TestExcédentDeVersement:
+  # Les acomptes dépassent la TVA due : excédent, la ligne 33 reste à zéro.
+  définition r égal à résultat de TvaNette avec {
+    -- ligne_19: 10 000 €
+    -- ligne_26: 4 000 €
+    -- acomptes_payés: 9 500 €
+    -- acomptes_restant_à_payer: 0 €
+  }
+  assertion r.ligne_28 = 6 000 €
+  assertion r.ligne_33 = 0 €
+  assertion r.ligne_34 = 3 500 €
+  assertion r.ligne_35 = 3 500 €
+
+#[test]
+déclaration champ d'application TestCréditEtAcomptes:
+  résultat r contenu TvaNette
+
+champ d'application TestCréditEtAcomptes:
+  # Crédit de 2 000 € et 1 500 € d'acomptes : solde excédentaire de 3 500 €.
+  définition r égal à résultat de TvaNette avec {
+    -- ligne_19: 4 000 €
+    -- ligne_26: 6 000 €
+    -- acomptes_payés: 1 000 €
+    -- acomptes_restant_à_payer: 500 €
+  }
+  assertion r.ligne_28 = 0 €
+  assertion r.ligne_29 = 2 000 €
+  assertion r.ligne_33 = 0 €
+  assertion r.ligne_34 = 1 500 €
+  assertion r.ligne_35 = 3 500 €
+
+#[test]
+déclaration champ d'application TestNéant:
+  résultat r contenu TvaNette
+
+champ d'application TestNéant:
+  # TVA due égale aux acomptes : ni solde ni excédent.
+  définition r égal à résultat de TvaNette avec {
+    -- ligne_19: 5 000 €
+    -- ligne_26: 0 €
+    -- acomptes_payés: 5 000 €
+    -- acomptes_restant_à_payer: 0 €
+  }
+  assertion r.ligne_33 = 0 €
+  assertion r.ligne_34 = 0 €
+  assertion r.ligne_35 = 0 €
+```

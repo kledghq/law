@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [VII : Revenus des capitaux mobiliers](../README.md)
 
-19 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+19 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -21,5 +21,5 @@
 - [15° : Habitations à loyer modéré](15/README.md): 1 article
 - [16° : Sociétés immobilières d'investissement et sociétés immobilières de gestion](16/README.md): 1 article
 - [17° : Sociétés pour le développement de l'industrie, du commerce et de l'agriculture et leur adaptation à la Communauté européenne](17/README.md): 1 article
-- [18° : Sociétés mères](18/README.md): 1 article
+- [18° : Sociétés mères](18/README.md): 1 article, 1 in Catala
 - [19° : Zones à urbaniser](19/README.md): 2 articles

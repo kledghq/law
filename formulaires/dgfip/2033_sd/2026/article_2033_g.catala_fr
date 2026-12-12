@@ -1,0 +1,158 @@
+> Module F2033_2026_2033_g
+
+## Formulaire n° 2033-SD 2026, tableau n° 2033-G-SD : Filiales et participations
+
+_Cerfa n° 15948*08, notice n° 50448#28, impots.gouv.fr, retrieved 2026-12-12: 2033-sd_5394.pdf, page 7; 2033-sd_5395.pdf, page 22._
+
+**Filiales et participations, tableau n° 2033-G-SD (millésime 2026).** Le
+champ FilialesEtParticipations dit, pour chaque participation, si elle est à
+porter sur le tableau (« personnes ou groupements de personnes de droit ou de
+fait dont la société détient directement au moins 10 % du capital »), et
+donne le nombre de celles qui le sont (case 905). Le pourcentage de détention
+directe est une entrée ; l'identité des filiales est laissée au déclarant.
+
+```catala-metadata
+déclaration champ d'application FilialesEtParticipations:
+  # Pourcentage du capital détenu directement dans chaque société (10 % = 10 %).
+  entrée détentions contenu liste de décimal
+  résultat à_déclarer contenu liste de booléen
+  résultat ligne_905 contenu entier
+```
+
+```catala
+champ d'application FilialesEtParticipations:
+  # « dont la société détient directement au moins 10 % du capital »
+  définition à_déclarer égal à transforme chaque d parmi détentions en d >= 10 %
+  définition ligne_905 égal à
+    combine tout d parmi détentions dans n initialement 0
+    avec (si d >= 10 % alors n + 1 sinon n)
+```
+
+### Formulaire
+
+ | FILIALES ET PARTICIPATIONS | DGFiP N° 2033-G-SD 2026
+
+Formulaire obligatoire (article 38 de l'annexe III
+
+au CGI)
+
+N° de dépôt | (Liste des personnes ou groupements de personnes de droit ou de fait dont
+
+la société détient directement au moins 10 % du capital) | (1) | Néant *
+
+Exercice clos le | SIREN
+
+Dénomination de l'entreprise
+
+Adresse (voie)
+
+Code postal | Ville
+
+I – NOMBRE TOTAL DE FILIALES DÉTENUES PAR L'ENTREPRISE : | 905
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse : | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Dénomination
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse : | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Voie
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+Forme juridique | Voie
+
+N° SIREN (si société établie en France) | % de détention
+
+Adresse | N° | Voie
+
+Code postal | Commune | Pays
+
+(1) Lorsque le nombre de filiales excède le nombre de lignes du formulaire, veuillez utiliser un ou plusieurs tableaux supplémentaires. Dans ce cas, il convient de numéroter
+
+chaque tableau en haut et à gauche de la case prévue à cet effet et de porter le nombre total de tableaux souscrits en bas à droite de cette même case.
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2033-NOT-SD
+
+### Notice
+
+**N° 2033-G-SD - FILIALES ET PARTICIPATIONS**
+
+Ce tableau comporte l'identification des filiales et participations dont la
+société déclarante détient au moins 10% du capital. Il n'a pas à être servi
+par les entreprises individuelles (art. 38 de l'annexe III au CGI).
+
+En haut de ce nouveau tableau, il convient d'indiquer la date de clôture de
+l'exercice, la dénomination, l'adresse, le numéro SIRET de l'entreprise
+déclarante et le nombre total de filiales détenues par l'entreprise (case P5).
+
+Dans les cadres prévus à cet effet, il y a lieu d'indiquer, pour chaque
+filiale ou participation dont le taux de détention par l'entreprise déclarante
+est supérieur ou égal à 10% du capital, sa forme juridique, sa dénomination,
+son adresse, son numéro SIREN ainsi que le taux de détention.
+
+Lorsque le nombre de filiales et de participations excède le nombre de cases
+du tableau, il y a lieu d'utiliser un ou plusieurs tableaux supplémentaires et
+de les numéroter.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestFiliales:
+  résultat r contenu FilialesEtParticipations
+
+champ d'application TestFiliales:
+  # 100 %, 10 % exactement, 9,99 % : deux filiales à déclarer.
+  définition r égal à résultat de FilialesEtParticipations avec {
+    -- détentions: [100 %; 10 %; 9,99 %]
+  }
+  assertion r.à_déclarer = [vrai; vrai; faux]
+  assertion r.ligne_905 = 2
+```

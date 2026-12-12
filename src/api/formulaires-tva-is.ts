@@ -1,0 +1,1074 @@
+/**
+ * Tax forms of the DGFiP for VAT, corporate tax, CVAE, CFE and the payroll
+ * tax: the arithmetic printed on each form and in its notice, per millésime.
+ * Inputs in cents, as Kledg's books hold them; outputs in whole euros, as the
+ * forms take them (rates in percent, as printed).
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { cents, money, type LawSource } from './common.js'
+import type { ForMillesime } from './formulaires.js'
+import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
+import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
+import * as A3310 from '../generated/A3310_2026_taxes.js'
+import * as Ca12I from '../generated/Ca12_2026_cadre_i.js'
+import * as Ca12II from '../generated/Ca12_2026_cadre_ii.js'
+import * as Ca12III from '../generated/Ca12_2026_cadre_iii.js'
+import * as Ca12VI from '../generated/Ca12_2026_cadre_vi.js'
+import * as Ca12VII from '../generated/Ca12_2026_cadre_vii.js'
+import * as Avis3514 from '../generated/Avis3514_2015_avis.js'
+import * as Demande3519 from '../generated/Demande3519_2017_demande.js'
+import * as Solde2572 from '../generated/Solde2572_2026_releve.js'
+import * as Acompte2571 from '../generated/Acompte2571_2026_releve.js'
+import * as Cvae1330 from '../generated/Cvae1330_2026_declaration.js'
+import * as Cvae1329ac from '../generated/Cvae1329ac_2026_releve.js'
+import * as Cvae1329def from '../generated/Cvae1329def_2025_declaration.js'
+import * as Cfe1447c from '../generated/Cfe1447c_2026_declaration.js'
+import * as Cfe1447m from '../generated/Cfe1447m_2026_declaration.js'
+import * as Ts2502 from '../generated/Ts2502_2026_declaration.js'
+
+const PDF = 'https://www.impots.gouv.fr/sites/default/files/formulaires/'
+const src = (label: string, path: string): LawSource => ({ label, url: `${PDF}${path}` })
+
+const SOURCES = {
+  ca3: {
+    2026: [
+      src('Formulaire 3310-CA3-SD (cerfa n° 10963*31), cadre A', '3310-ca3-sd/2026/3310-ca3-sd_5377.pdf'),
+      src('Notice 3310-NOT-CA3-SD (n° 50449#29)', '3310-ca3-sd/2026/3310-ca3-sd_5426.pdf'),
+    ],
+  },
+  a3310: {
+    2026: [
+      src('Formulaire 3310-A-SD (cerfa n° 10960*36)', '3310-a-sd/2026/3310-a-sd_5392.pdf'),
+      src('Notice 3310-NOT-CA3-SD (n° 50449#29), VI', '3310-ca3-sd/2026/3310-ca3-sd_5426.pdf'),
+    ],
+  },
+  ca12: {
+    2026: [
+      src('Formulaire 3517-S-SD CA12 / CA12E (cerfa n° 11417*27)', '3517-s-sd/2026/3517-s-sd_5291.pdf'),
+      src('Notice 3517-S-NOT-SD (n° 51306#18)', '3517-s-sd/2026/3517-s-sd_5424.pdf'),
+    ],
+  },
+  avis3514: { 2015: [src('Formulaire 3514-SD (cerfa n° 11744*10)', '3514-sd/2015/3514-sd_741.pdf')] },
+  demande3519: { 2017: [src('Formulaire 3519-SD (cerfa n° 11255*16)', '3519-sd/2017/3519-sd_1854.pdf')] },
+  solde2572: {
+    2026: [
+      src('Formulaire 2572-SD (cerfa n° 12404*23)', '2572-sd/2026/2572-sd_5285.pdf'),
+      src('Notice 2572-NOT-SD (n° 51017#23)', '2572-sd/2026/2572-sd_5286.pdf'),
+    ],
+  },
+  acompte2571: {
+    2026: [
+      src('Formulaire 2571-SD (cerfa n° 12403*24)', '2571-sd/2026/2571-sd_5288.pdf'),
+      src('Notice 2571-NOT-SD (n° 51016#24)', '2571-sd/2026/2571-sd_5289.pdf'),
+    ],
+  },
+  cvae1330: {
+    2026: [
+      src('Formulaire 1330-CVAE-SD (cerfa n° 14030*14)', '1330-cvae-sd/2026/1330-cvae-sd_5407.pdf'),
+      src('Notice 1330-CVAE-NOT-SD (n° 51409#14)', '1330-cvae-sd/2026/1330-cvae-sd_5410.pdf'),
+    ],
+  },
+  cvae1329ac: {
+    2026: [
+      src('Formulaire 1329-AC-SD (cerfa n° 14044*17)', '1329-ac-sd/2026/1329-ac-sd_5491.pdf'),
+      src('Notice 1329-AC-NOT-SD (n° 51533#16)', '1329-ac-sd/2026/1329-ac-sd_5492.pdf'),
+    ],
+  },
+  cvae1329def: {
+    2025: [
+      src('Formulaire 1329-DEF (cerfa n° 14357*16), CVAE 2025', '1329-def/2026/1329-def_5225.pdf'),
+      src('Notice 1329-DEF-NOT (n° 51516#16)', '1329-def/2026/1329-def_5417.pdf'),
+    ],
+  },
+  cfe1447c: {
+    2026: [
+      src('Formulaire 1447-C-SD (cerfa n° 14187*17)', '1447-c-sd/2026/1447-c-sd_5568.pdf'),
+      src('Notice 1447-C-NOT-SD (n° 51447#16)', '1447-c-sd/2026/1447-c-sd_5570.pdf'),
+    ],
+  },
+  cfe1447m: {
+    2026: [
+      src('Formulaire 1447-M-SD (cerfa n° 14031*16)', '1447-m-sd/2026/1447-m-sd_5427.pdf'),
+      src('Notice 1447-M-NOT-SD (n° 51410#16)', '1447-m-sd/2026/1447-m-sd_5439.pdf'),
+    ],
+  },
+  ts2502: {
+    2026: [
+      src('Formulaire 2502-SD (cerfa n° 11824*26), année 2026', '2502-sd/2026/2502-sd_5581.pdf'),
+      src('Notice 2502-NOT-SD (n° 50937#25)', '2502-sd/2026/2502-sd_5582.pdf'),
+    ],
+  },
+} satisfies Record<string, Record<number, LawSource[]>>
+
+const sourcesOf = (form: keyof typeof SOURCES, millesime: number): LawSource[] | undefined =>
+  (SOURCES[form] as Record<number, LawSource[]>)[millesime]
+
+const euros = (m: R.Money) => cents(m) / 100
+const m0 = (c: number | undefined, name: string) => money(c ?? 0, name)
+const list = (cs: number[] | undefined, name: string) => (cs ?? []).map((c, i) => money(c, `${name}[${i}]`))
+/** The nearest euro, half away from zero (notice of the CA3, « Les arrondis fiscaux »). */
+const rounded = (c: number | undefined, name: string) => Arrondis.arrondiFiscal({ montantIn: m0(c, name) }).montantArrondi
+const whole = (n: number, name: string): R.Integer => {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+  return BigInt(n)
+}
+const decimal = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0) throw new RangeError(`${name} must be a number, zero or more, got ${x}`)
+  return R.Decimal.of(String(x))
+}
+/** A rate given in percent, to four decimals at most, as a share (20.6 gives 0,206). */
+const share = (percent: number, name: string): R.Decimal => {
+  const tenThousandths = Math.round(percent * 10_000)
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100 || Math.abs(tenThousandths - percent * 10_000) > 1e-6) {
+    throw new RangeError(`${name} must be a percentage from 0 to 100 with four decimals at most, got ${percent}`)
+  }
+  return new R.Decimal(BigInt(tenThousandths), 1_000_000n)
+}
+/** A rate in percent held to the hundredth (0.28 for 0,28 %). */
+const hundredths = (d: R.Decimal) => Number((d.num * 100n) / d.den) / 100
+
+// --- 3310-CA3-SD, cadre A -------------------------------------------------
+
+export interface Ca3CadreAInput {
+  millesime: number
+  /** Lines A1 to B4, in the order of the form, in cents before rounding. */
+  taxedCents?: number[]
+  /** Line B5: adjustments of taxed operations. */
+  lineB5Cents?: number
+  /** Lines E1 to F7 and F9, in the order of the form, in cents before rounding. */
+  untaxedCents?: number[]
+  /** Line F8: adjustments of untaxed operations. */
+  lineF8Cents?: number
+}
+
+export interface Ca3CadreA {
+  taxed: number[]
+  lineB5: number
+  untaxed: number[]
+  lineF8: number
+  /** Line B5 or F8 is negative: the notice says never to declare a negative amount there. */
+  negativeAdjustment: boolean
+}
+
+/** Cadre A of the CA3: every base rounded to the nearest euro; the form adds nothing there. */
+export function ca3CadreA(input: Ca3CadreAInput): ForMillesime<Ca3CadreA> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Ca3A.operationsRealisees({
+    operationsTaxeesIn: list(input.taxedCents, 'taxedCents'),
+    ligneB5In: m0(input.lineB5Cents, 'lineB5Cents'),
+    operationsNonTaxeesIn: list(input.untaxedCents, 'untaxedCents'),
+    ligneF8In: m0(input.lineF8Cents, 'lineF8Cents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    taxed: r.operationsTaxeesArrondies.map(euros),
+    lineB5: euros(r.ligneB5Arrondie),
+    untaxed: r.operationsNonTaxeesArrondies.map(euros),
+    lineF8: euros(r.ligneF8Arrondie),
+    negativeAdjustment: r.regularisationNegative,
+  }
+}
+
+export interface Ca3ReverseChargeFineInput {
+  millesime: number
+  /** Deductible VAT that was reverse-charged and not declared. */
+  undeclaredDeductibleCents: number
+  /** Self-supply (CGI art. 257): the fine follows the share of costs that bore no VAT. */
+  selfSupply?: boolean
+  untaxedCostsCents?: number
+  baseCents?: number
+}
+
+/** The fine the CA3 notice recalls under line B5: 5 % of the undeclared deductible VAT (CGI art. 1788 A, 4), in cents. */
+export function ca3ReverseChargeFine(input: Ca3ReverseChargeFineInput): ForMillesime<{ fineCents: number }> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Ca3A.amendeTaxeAutoliquideeNonDeclaree({
+    droitsADeductionNonDeclaresIn: money(input.undeclaredDeductibleCents, 'undeclaredDeductibleCents'),
+    livraisonASoiMemeIn: input.selfSupply ?? false,
+    coutsNonGrevesIn: m0(input.untaxedCostsCents, 'untaxedCostsCents'),
+    baseDImpositionIn: m0(input.baseCents, 'baseCents'),
+  })
+  return { available: true, millesime: input.millesime, sources, fineCents: cents(r.amende) }
+}
+
+// --- 3310-A-SD --------------------------------------------------------------
+
+export interface Annex3310AInput {
+  millesime: number
+  /** Tax of each line served, 47 to 133, in cents before rounding. */
+  taxesCents?: number[]
+  /** Line 47: base of the tax on printed advertising (1 %). */
+  printedAdvertisingBaseCents?: number
+  /** Line 90A: bases of the tax on plant protection products at 0,9 % (a) and 0,1 % (b). */
+  plantProtectionBaseACents?: number
+  plantProtectionBaseBCents?: number
+}
+
+export interface Annex3310A {
+  /** Total of lines 47 to 133, to carry to line 29 of the CA3. */
+  totalLines47To133: number
+  line47: number
+  line90A: number
+}
+
+/** Annex 3310-A-SD: its total (lines 47 to 133, to line 29 of the CA3) and the two lines whose rate it prints. */
+export function annex3310A(input: Annex3310AInput): ForMillesime<Annex3310A> {
+  const sources = sourcesOf('a3310', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    totalLines47To133: euros(A3310.taxesAssimilees({ taxesIn: list(input.taxesCents, 'taxesCents') }).totalLignes47A133),
+    line47: euros(A3310.taxePubliciteImprimes({ baseImposableIn: m0(input.printedAdvertisingBaseCents, 'printedAdvertisingBaseCents') }).ligne47),
+    line90A: euros(
+      A3310.taxeProduitsPhytopharmaceutiques({
+        baseAIn: m0(input.plantProtectionBaseACents, 'plantProtectionBaseACents'),
+        baseBIn: m0(input.plantProtectionBaseBCents, 'plantProtectionBaseBCents'),
+      }).ligne90a,
+    ),
+  }
+}
+
+// --- 3517-S-SD (CA12) -------------------------------------------------------
+
+export interface Ca12TotalsInput {
+  millesime: number
+  /** Tax due of each line 5A to 13 (lines 11 and 12 included), in cents before rounding. */
+  taxDueCents?: number[]
+  /** Lines 11 and 12 (sales of fixed assets, self-supplies of fixed assets), also counted in taxDueCents: taken off the base of the instalments. */
+  line11Cents?: number
+  line12Cents?: number
+  /** Line 17: provisional refunds obtained during the year. */
+  provisionalRefundsCents?: number
+  /** Line 18: VAT deducted earlier, to pay back. */
+  vatToRepayCents?: number
+  /** Line AD. */
+  amountsToAddCents?: number
+  /** Lines 20, 21, 23, 24, 25 and AE. */
+  invoiceDeductionsCents?: number
+  flatDeductionsCents?: number
+  fixedAssetsVatCents?: number
+  priorCreditCents?: number
+  extraDeductionsCents?: number
+  amountsToImputeCents?: number
+  /** Line 30: instalments paid (column 1) and still to pay (column 2). */
+  instalmentsPaidCents?: number
+  instalmentsRemainingCents?: number
+  /** Cadre VII, d: refund requested. */
+  refundRequestedCents?: number
+  /** Transfer of the business, death, or entry into a VAT group: a credit under 150 € is refundable. */
+  transferDeathOrGroupEntry?: boolean
+  /** Line 52: credit set against the next instalments. */
+  creditOnNextInstalmentsCents?: number
+  /** Line X4: energy excise credits found; line Z4: energy excise due. */
+  exciseCreditCents?: number
+  exciseDueCents?: number
+  /** Line 55: total of lines 36 to 94. */
+  assimilatedTaxesCents?: number
+}
+
+export interface Ca12Totals {
+  /** A line of cadre I is negative. */
+  negativeLine: boolean
+  line16: number
+  line17: number
+  line18: number
+  lineAD: number
+  line19: number
+  line20: number
+  line21: number
+  line22: number
+  line23: number
+  line24: number
+  line25: number
+  lineAE: number
+  line26: number
+  line28: number
+  line29: number
+  line30: number
+  line33: number
+  line34: number
+  line35: number
+  line49: number
+  line50: number
+  line51: number
+  line52: number
+  lineX5: number
+  lineY5: number
+  line54: number
+  line55: number
+  lineZ5: number
+  line56: number
+  /** Base of the instalments of the next year: 16 − (11 + 12 + 22). */
+  line57: number
+  /** 55 % and 40 % of line 57. */
+  julyInstalment: number
+  decemberInstalment: number
+  /** Cadre VII, a to e. */
+  boxA: number
+  boxB: number
+  boxC: number
+  boxD: number
+  boxE: number
+  /** Credit of line 29 under 150 €, not refundable. */
+  nonRefundableCredit: number
+}
+
+/**
+ * CA12 / CA12E (3517-S-SD): every amount rounded to the nearest euro, then the
+ * totals the form prints (16, 19, 22, 26, 28 or 29, 30, 33 or 34, 35, 49 to
+ * 57, cadre VII a to e) and the two instalments of the next year.
+ */
+export function ca12Totals(input: Ca12TotalsInput): ForMillesime<Ca12Totals> {
+  const sources = sourcesOf('ca12', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const i = Ca12I.tvaBrute({
+    taxesLignes5aA13In: list(input.taxDueCents, 'taxDueCents'),
+    remboursementsProvisionnelsIn: m0(input.provisionalRefundsCents, 'provisionalRefundsCents'),
+    tvaAReverserIn: m0(input.vatToRepayCents, 'vatToRepayCents'),
+    sommesAAjouterIn: m0(input.amountsToAddCents, 'amountsToAddCents'),
+  })
+  const ii = Ca12II.tvaDeductible({
+    deductionsSurFacturesIn: m0(input.invoiceDeductionsCents, 'invoiceDeductionsCents'),
+    deductionsForfaitairesIn: m0(input.flatDeductionsCents, 'flatDeductionsCents'),
+    tvaSurImmobilisationsIn: m0(input.fixedAssetsVatCents, 'fixedAssetsVatCents'),
+    creditAnterieurIn: m0(input.priorCreditCents, 'priorCreditCents'),
+    complementsDeDeductionsIn: m0(input.extraDeductionsCents, 'extraDeductionsCents'),
+    sommesAImputerIn: m0(input.amountsToImputeCents, 'amountsToImputeCents'),
+  })
+  const iii = Ca12III.tvaNette({
+    ligne19In: i.ligne19,
+    ligne26In: ii.ligne26,
+    acomptesPayesIn: m0(input.instalmentsPaidCents, 'instalmentsPaidCents'),
+    acomptesRestantAPayerIn: m0(input.instalmentsRemainingCents, 'instalmentsRemainingCents'),
+  })
+  const vii = Ca12VII.demandeDeRemboursement({
+    ligne29In: iii.ligne29,
+    ligne34In: iii.ligne34,
+    remboursementDemandeIn: m0(input.refundRequestedCents, 'refundRequestedCents'),
+    cessionDecesOuEntreeDansUnGroupeIn: input.transferDeathOrGroupEntry ?? false,
+  })
+  const vi = Ca12VI.recapitulation({
+    ligne11In: rounded(input.line11Cents, 'line11Cents'),
+    ligne12In: rounded(input.line12Cents, 'line12Cents'),
+    ligne16In: i.ligne16,
+    ligne22In: ii.ligne22,
+    ligne33In: iii.ligne33,
+    ligne35In: iii.ligne35,
+    remboursementDemandeIn: vii.caseD,
+    creditAImputerSurAcomptesIn: m0(input.creditOnNextInstalmentsCents, 'creditOnNextInstalmentsCents'),
+    creditAcciseConstateIn: m0(input.exciseCreditCents, 'exciseCreditCents'),
+    acciseDueIn: m0(input.exciseDueCents, 'exciseDueCents'),
+    taxesAssimileesIn: m0(input.assimilatedTaxesCents, 'assimilatedTaxesCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    negativeLine: i.montantNegatif,
+    line16: euros(i.ligne16),
+    line17: euros(i.ligne17),
+    line18: euros(i.ligne18),
+    lineAD: euros(i.ligneAd),
+    line19: euros(i.ligne19),
+    line20: euros(ii.ligne20),
+    line21: euros(ii.ligne21),
+    line22: euros(ii.ligne22),
+    line23: euros(ii.ligne23),
+    line24: euros(ii.ligne24),
+    line25: euros(ii.ligne25),
+    lineAE: euros(ii.ligneAe),
+    line26: euros(ii.ligne26),
+    line28: euros(iii.ligne28),
+    line29: euros(iii.ligne29),
+    line30: euros(iii.ligne30),
+    line33: euros(iii.ligne33),
+    line34: euros(iii.ligne34),
+    line35: euros(iii.ligne35),
+    line49: euros(vi.ligne49),
+    line50: euros(vi.ligne50),
+    line51: euros(vi.ligne51),
+    line52: euros(vi.ligne52),
+    lineX5: euros(vi.ligneX5),
+    lineY5: euros(vi.ligneY5),
+    line54: euros(vi.ligne54),
+    line55: euros(vi.ligne55),
+    lineZ5: euros(vi.ligneZ5),
+    line56: euros(vi.ligne56),
+    line57: euros(vi.ligne57),
+    julyInstalment: euros(vi.acompteDeJuillet),
+    decemberInstalment: euros(vi.acompteDeDecembre),
+    boxA: euros(vii.caseA),
+    boxB: euros(vii.caseB),
+    boxC: euros(vii.caseC),
+    boxD: euros(vii.caseD),
+    boxE: euros(vii.caseE),
+    nonRefundableCredit: euros(vii.creditNonRemboursable),
+  }
+}
+
+// --- 3514-SD ------------------------------------------------------------------
+
+export interface VatInstalment3514Input {
+  /** 2015: the latest form published. */
+  millesime: number
+  /** Line 57 of the last CA12. */
+  previousYearVatCents: number
+  /** Line 01: instalment expected, or modulated. */
+  instalmentCents: number
+  /** Line 02: credit or surplus of the last CA12 to deduct. */
+  creditToDeductCents?: number
+  /** Lines 05 and 06: VAT collected and deductible over the half-year. */
+  collectedVatCents?: number
+  deductibleVatCents?: number
+  /** Line 08: refund of VAT on investments requested. */
+  refundRequestedCents?: number
+}
+
+export interface VatInstalment3514 {
+  /** No instalment: line 57 of the last CA12 is under 1 000 €. */
+  exempt: boolean
+  line01: number
+  line02: number
+  line03: number
+  /** Credit above the instalment, to set against the next one. */
+  creditCarriedForward: number
+  line07: number
+  line08: number
+  /** Line 08 is above 760 € and within line 07. */
+  refundAdmissible: boolean
+  /** 5 % of line 03, due when it is paid late (CGI art. 1731, 1). */
+  latePenalty: number
+}
+
+/** Avis d'acompte 3514-SD of the simplified VAT regime: lines 03 and 07, the 1 000 € exemption, the 760 € refund threshold. */
+export function vatInstalment3514(input: VatInstalment3514Input): ForMillesime<VatInstalment3514> {
+  const sources = sourcesOf('avis3514', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Avis3514.avisDAcompte({
+    tvaDeLExercicePrecedentIn: money(input.previousYearVatCents, 'previousYearVatCents'),
+    acompteAttenduOuModuleIn: money(input.instalmentCents, 'instalmentCents'),
+    creditADeduireIn: m0(input.creditToDeductCents, 'creditToDeductCents'),
+    tvaCollecteeDuSemestreIn: m0(input.collectedVatCents, 'collectedVatCents'),
+    tvaDeductibleDuSemestreIn: m0(input.deductibleVatCents, 'deductibleVatCents'),
+    remboursementDemandeIn: m0(input.refundRequestedCents, 'refundRequestedCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    exempt: r.dispenseDePaiement,
+    line01: euros(r.ligne01),
+    line02: euros(r.ligne02),
+    line03: euros(r.ligne03),
+    creditCarriedForward: euros(r.reliquatDeCredit),
+    line07: euros(r.ligne07),
+    line08: euros(r.ligne08),
+    refundAdmissible: r.remboursementRecevable,
+    latePenalty: euros(Avis3514.majorationDeRetard({ acompteIn: r.ligne03 }).majoration),
+  }
+}
+
+// --- 3519-SD ------------------------------------------------------------------
+
+export interface VatRefund3519Input {
+  /** 2017: the latest form published. */
+  millesime: number
+  /** 'interim': first eleven months or three quarters; 'yearEnd': December or fourth quarter; 'simplified': fixed assets under the simplified regime. */
+  filing: 'interim' | 'yearEnd' | 'simplified'
+  refundRequestedCents: number
+  /** Line 25 of the CA3 (line 07 of the 3514 under the simplified regime). */
+  creditCents: number
+}
+
+export interface VatRefund3519 {
+  /** Box R, to carry to line 26 of the CA3. */
+  boxR: number
+  /** 760 € or 150 €. */
+  threshold: number
+  /** Box R reaches the threshold and stays within the credit. */
+  admissible: boolean
+  /** Above 5 300 €, the mandate of a representative must be an acte authentique. */
+  notarisedMandateRequired: boolean
+}
+
+const DEPOT = {
+  interim: R.inj('EnCoursDAnnee', R.UNIT, 0),
+  yearEnd: R.inj('FinDAnnee', R.UNIT, 1),
+  simplified: R.inj('RegimeSimplifie', R.UNIT, 2),
+} satisfies Record<VatRefund3519Input['filing'], Demande3519.Depot>
+
+/** Refund request 3519-SD: the thresholds printed on the form (760 €, 150 € at year end) and the cap at the credit. */
+export function vatRefund3519(input: VatRefund3519Input): ForMillesime<VatRefund3519> {
+  const sources = sourcesOf('demande3519', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const depot: Demande3519.Depot | undefined = DEPOT[input.filing]
+  if (!depot) throw new RangeError(`filing must be interim, yearEnd or simplified, got ${String(input.filing)}`)
+  const r = Demande3519.demandeDeRemboursement({
+    depotIn: depot,
+    remboursementDemandeIn: money(input.refundRequestedCents, 'refundRequestedCents'),
+    creditIn: money(input.creditCents, 'creditCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    boxR: euros(r.caseR),
+    threshold: euros(r.seuil),
+    admissible: r.recevable,
+    notarisedMandateRequired: r.acteAuthentiqueExige,
+  }
+}
+
+// --- 2572-SD ------------------------------------------------------------------
+
+export interface IsBalance2572Input {
+  millesime: number
+  /** Profit taxed at 25 % (I-A01) and at 15 % (I-A02). */
+  normalRateBaseCents?: number
+  reducedRateBaseCents?: number
+  /** I-A03 and I-A04: tax on net long-term gains, other tax at a special rate. */
+  capitalGainsTaxCents?: number
+  specialRateTaxCents?: number
+  /** II-A01 to II-A04. */
+  nonCarriedCreditsCents?: number[]
+  /** II-B01 to II-B20 without II-B12, net of pre-financing. */
+  carriedCreditsCents?: number[]
+  /** II-C01 to II-C22, net of pre-financing. */
+  refundableCreditsCents?: number[]
+  /** II-D01: instalments paid less refunds obtained. */
+  isPaidCents?: number
+  /** III: base of the social contribution (tax less the 763 000 € allowance), foreign tax credits, payments. */
+  socialContributionBaseCents?: number
+  socialContributionForeignCreditsCents?: number
+  socialContributionPaidCents?: number
+  /** IV: rents subject to the contribution on rental income, payments. */
+  rentalIncomeCents?: number
+  rentalContributionPaidCents?: number
+  /** V: base, rate in percent (20.6, 41.2 or the smoothed rate), foreign tax credits, advance payment. */
+  exceptionalBaseCents?: number
+  exceptionalRatePercent?: number
+  exceptionalForeignCreditsCents?: number
+  exceptionalPaidCents?: number
+  /** VI: base and advance payment of the contribution of shipping companies. */
+  shippingBaseCents?: number
+  shippingPaidCents?: number
+  /** Case 13 requested, and amount set against a future payment of another tax. */
+  surplusOnFirstInstalmentCents?: number
+  surplusOnOtherTaxCents?: number
+}
+
+export interface IsBalance2572 {
+  lineIA01: number
+  lineIA02: number
+  lineIA05: number
+  lineIIA05: number
+  lineIIA06: number
+  lineIIB22: number
+  lineIIB23: number
+  lineIIC24: number
+  lineIIC25: number
+  lineIID01: number
+  lineIIIA01: number
+  lineIIIA03: number
+  lineIVA02: number
+  lineVA04: number
+  lineVA06: number
+  lineVIA04: number
+  box01: number
+  box06: number
+  box03: number
+  box08: number
+  box04: number
+  box09: number
+  boxA0: number
+  boxA3: number
+  boxA2: number
+  boxA4: number
+  box05: number
+  box10: number
+  box11: number
+  box12: number
+  box13: number
+  box14: number
+}
+
+/** Relevé de solde 2572-SD: gross tax, credits set off in the order of the form, each contribution, and the summary (boxes 01 to 14). */
+export function isBalance2572(input: IsBalance2572Input): ForMillesime<IsBalance2572> {
+  const sources = sourcesOf('solde2572', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Solde2572.releveDeSolde({
+    baseTauxNormalIn: m0(input.normalRateBaseCents, 'normalRateBaseCents'),
+    baseTauxReduitIn: m0(input.reducedRateBaseCents, 'reducedRateBaseCents'),
+    impotPlusValuesIn: m0(input.capitalGainsTaxCents, 'capitalGainsTaxCents'),
+    impotTauxParticulierIn: m0(input.specialRateTaxCents, 'specialRateTaxCents'),
+    creancesNonReportablesIn: list(input.nonCarriedCreditsCents, 'nonCarriedCreditsCents'),
+    creancesReportablesIn: list(input.carriedCreditsCents, 'carriedCreditsCents'),
+    creancesRestituablesIn: list(input.refundableCreditsCents, 'refundableCreditsCents'),
+    versementsIsIn: m0(input.isPaidCents, 'isPaidCents'),
+    baseContributionSocialeIn: m0(input.socialContributionBaseCents, 'socialContributionBaseCents'),
+    creditsEtrangersContributionSocialeIn: m0(input.socialContributionForeignCreditsCents, 'socialContributionForeignCreditsCents'),
+    versementsContributionSocialeIn: m0(input.socialContributionPaidCents, 'socialContributionPaidCents'),
+    recettesRevenusLocatifsIn: m0(input.rentalIncomeCents, 'rentalIncomeCents'),
+    versementsRevenusLocatifsIn: m0(input.rentalContributionPaidCents, 'rentalContributionPaidCents'),
+    assietteCesIn: m0(input.exceptionalBaseCents, 'exceptionalBaseCents'),
+    tauxCesIn: share(input.exceptionalRatePercent ?? 0, 'exceptionalRatePercent'),
+    creditsEtrangersCesIn: m0(input.exceptionalForeignCreditsCents, 'exceptionalForeignCreditsCents'),
+    versementAnticipeCesIn: m0(input.exceptionalPaidCents, 'exceptionalPaidCents'),
+    assietteCtmIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
+    versementAnticipeCtmIn: m0(input.shippingPaidCents, 'shippingPaidCents'),
+    excedentAImputerSurPremierAcompteIn: m0(input.surplusOnFirstInstalmentCents, 'surplusOnFirstInstalmentCents'),
+    imputationSurEcheanceFutureIn: m0(input.surplusOnOtherTaxCents, 'surplusOnOtherTaxCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    lineIA01: euros(r.iA01),
+    lineIA02: euros(r.iA02),
+    lineIA05: euros(r.iA05),
+    lineIIA05: euros(r.iiA05),
+    lineIIA06: euros(r.iiA06),
+    lineIIB22: euros(r.iiB22),
+    lineIIB23: euros(r.iiB23),
+    lineIIC24: euros(r.iiC24),
+    lineIIC25: euros(r.iiC25),
+    lineIID01: euros(r.iiD01),
+    lineIIIA01: euros(r.iiiA01),
+    lineIIIA03: euros(r.iiiA03),
+    lineIVA02: euros(r.ivA02),
+    lineVA04: euros(r.vA04),
+    lineVA06: euros(r.vA06),
+    lineVIA04: euros(r.viA04),
+    box01: euros(r.case01),
+    box06: euros(r.case06),
+    box03: euros(r.case03),
+    box08: euros(r.case08),
+    box04: euros(r.case04),
+    box09: euros(r.case09),
+    boxA0: euros(r.caseA0),
+    boxA3: euros(r.caseA3),
+    boxA2: euros(r.caseA2),
+    boxA4: euros(r.caseA4),
+    box05: euros(r.case05),
+    box10: euros(r.case10),
+    box11: euros(r.case11),
+    box12: euros(r.case12),
+    box13: euros(r.case13),
+    box14: euros(r.case14),
+  }
+}
+
+// --- 2571-SD ------------------------------------------------------------------
+
+export interface IsInstalment2571Input {
+  millesime: number
+  /** Reference profit taxed at the normal rate, at the reduced rate, net income of patent licences. */
+  normalRateProfitCents?: number
+  reducedRateProfitCents?: number
+  patentIncomeCents?: number
+  /** A05: adjustment of the first instalment, positive to add, negative to take off. */
+  firstInstalmentAdjustmentCents?: number
+  /** A07 to A16: credits to deduct and surplus of the previous year. */
+  creditsCents?: number[]
+  /** B01: rents subject to the contribution on rental income. */
+  rentalIncomeCents?: number
+  /** B03: reference tax of the social contribution, after the allowance. */
+  socialContributionReferenceTaxCents?: number
+  /** B04: adjustment of the first instalment of the social contribution. */
+  socialContributionAdjustmentCents?: number
+  /** B07: exceptional contribution of large companies, as estimated. */
+  exceptionalContributionCents?: number
+  /** B10: base of the contribution of shipping companies. */
+  shippingBaseCents?: number
+  /** C02: capital gain of article 208 C. */
+  siicGainCents?: number
+}
+
+export interface IsInstalment2571 {
+  lineA01: number
+  lineA02: number
+  lineA03: number
+  lineA04: number
+  lineA06: number
+  lineA17: number
+  lineA18: number
+  lineB01: number
+  /** Line B01 as payable: zero when it does not exceed 100 €. */
+  rentalContributionPayable: number
+  lineB03: number
+  lineB05: number
+  lineB08: number
+  lineB10: number
+  lineB11: number
+  lineC01: number
+  lineC03: number
+}
+
+/** Relevé d'acompte 2571-SD: the calculation aid of page 2 (A01 to C03) with the rates of the notice. */
+export function isInstalment2571(input: IsInstalment2571Input): ForMillesime<IsInstalment2571> {
+  const sources = sourcesOf('acompte2571', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Acompte2571.releveDAcompte({
+    beneficeTauxNormalIn: m0(input.normalRateProfitCents, 'normalRateProfitCents'),
+    beneficeTauxReduitIn: m0(input.reducedRateProfitCents, 'reducedRateProfitCents'),
+    resultatBrevetsIn: m0(input.patentIncomeCents, 'patentIncomeCents'),
+    regularisationPremierAcompteIn: m0(input.firstInstalmentAdjustmentCents, 'firstInstalmentAdjustmentCents'),
+    imputationsIn: list(input.creditsCents, 'creditsCents'),
+    recettesRevenusLocatifsIn: m0(input.rentalIncomeCents, 'rentalIncomeCents'),
+    impotDeReferenceContributionSocialeIn: m0(input.socialContributionReferenceTaxCents, 'socialContributionReferenceTaxCents'),
+    regularisationContributionSocialeIn: m0(input.socialContributionAdjustmentCents, 'socialContributionAdjustmentCents'),
+    contributionExceptionnelleEstimeeIn: m0(input.exceptionalContributionCents, 'exceptionalContributionCents'),
+    assietteTransportMaritimeIn: m0(input.shippingBaseCents, 'shippingBaseCents'),
+    plusValueSiicIn: m0(input.siicGainCents, 'siicGainCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    lineA01: euros(r.a01),
+    lineA02: euros(r.a02),
+    lineA03: euros(r.a03),
+    lineA04: euros(r.a04),
+    lineA06: euros(r.a06),
+    lineA17: euros(r.a17),
+    lineA18: euros(r.a18),
+    lineB01: euros(r.b01),
+    rentalContributionPayable: euros(r.b02),
+    lineB03: euros(r.b03),
+    lineB05: euros(r.b05),
+    lineB08: euros(r.b08),
+    lineB10: euros(r.b10),
+    lineB11: euros(r.b11),
+    lineC01: euros(r.c01),
+    lineC03: euros(r.c03),
+  }
+}
+
+// --- CVAE: 1330-CVAE-SD, 1329-AC-SD, 1329-DEF -------------------------------
+
+export interface CvaeReference1330Input {
+  millesime: number
+  turnoverCents: number
+  /** Length of the reference period in months (12 by default). */
+  months?: number
+}
+
+export interface CvaeReference1330 {
+  /** Box A3: turnover brought to a full year, to carry to box A1 of the 1329-DEF. */
+  boxA3: number
+  /** Turnover above 152 500 €: the declaration is due. */
+  declarationRequired: boolean
+}
+
+/** 1330-CVAE-SD: the reference turnover brought to twelve months and the 152 500 € threshold. */
+export function cvaeReference1330(input: CvaeReference1330Input): ForMillesime<CvaeReference1330> {
+  const sources = sourcesOf('cvae1330', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Cvae1330.chiffreDAffairesDeReference({
+    chiffreDAffairesIn: money(input.turnoverCents, 'turnoverCents'),
+    dureeEnMoisIn: whole(input.months ?? 12, 'months'),
+  })
+  return { available: true, millesime: input.millesime, sources, boxA3: euros(r.caseA3), declarationRequired: r.declarationObligatoire }
+}
+
+interface CvaeBaseInput {
+  millesime: number
+  /** A1: turnover of the reference period. */
+  turnoverCents: number
+  /** A2: actual turnover, when the reference period is not twelve months. */
+  actualTurnoverCents?: number
+  /** A3: reference turnover of the group (taken from 7 630 000 €). */
+  groupTurnoverCents?: number
+  /** C: added value produced. */
+  addedValueCents: number
+  /** D0: financial company and the like, no cap on the added value. */
+  noAddedValueCap?: boolean
+  /** G and H: exemptions, additional reduction. */
+  exemptionsCents?: number
+  additionalReductionCents?: number
+  /** Exempt from the additional tax (M0 on the 1329-AC, J0 on the 1329-DEF). */
+  exemptFromAdditionalTax?: boolean
+}
+
+export interface CvaeInstalment1329AcInput extends CvaeBaseInput {
+  /** J and K: adjustment of the first instalment. */
+  increaseCents?: number
+  decreaseCents?: number
+}
+
+export interface CvaeInstalment1329Ac {
+  /** B, in percent, to the hundredth. */
+  boxB: number
+  boxC: number
+  boxD: number
+  boxE: number
+  boxF: number
+  boxI: number
+  boxL: number
+  boxM: number
+  boxP: number
+  /** The instalment does not exceed 750 €: no payment. */
+  exempt: boolean
+  line19: number
+}
+
+/** Relevé d'acompte 1329-AC-SD: rate of the 2026 scale, capped added value, instalment, additional tax (9,23 %), total. */
+export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMillesime<CvaeInstalment1329Ac> {
+  const sources = sourcesOf('cvae1329ac', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Cvae1329ac.releveDAcompte({
+    chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
+    periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
+    chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
+    membreDUnGroupeIn: input.groupTurnoverCents !== undefined,
+    chiffreDAffairesGroupeA3In: m0(input.groupTurnoverCents, 'groupTurnoverCents'),
+    valeurAjouteeIn: money(input.addedValueCents, 'addedValueCents'),
+    caseD0In: input.noAddedValueCap ?? false,
+    exonerationsIn: m0(input.exemptionsCents, 'exemptionsCents'),
+    reductionSupplementaireIn: m0(input.additionalReductionCents, 'additionalReductionCents'),
+    augmentationIn: m0(input.increaseCents, 'increaseCents'),
+    diminutionIn: m0(input.decreaseCents, 'decreaseCents'),
+    caseM0In: input.exemptFromAdditionalTax ?? false,
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    boxB: hundredths(r.cadreB),
+    boxC: euros(r.cadreC),
+    boxD: euros(r.cadreD),
+    boxE: euros(r.cadreE),
+    boxF: euros(r.cadreF),
+    boxI: euros(r.cadreI),
+    boxL: euros(r.cadreL),
+    boxM: euros(r.cadreM),
+    boxP: euros(r.cadreP),
+    exempt: r.dispenseDePaiement,
+    line19: euros(r.ligne19),
+  }
+}
+
+export interface CvaeLiquidation1329DefInput extends CvaeBaseInput {
+  /** I2, J2 and L2: instalments paid. */
+  cvaeInstalmentsCents?: number
+  additionalTaxInstalmentsCents?: number
+  complementaryContributionInstalmentCents?: number
+}
+
+export interface CvaeLiquidation1329Def {
+  /** B, in percent, to the hundredth. */
+  boxB: number
+  boxC: number
+  boxD: number
+  boxE: number
+  boxF: number
+  boxI1: number
+  boxI2: number
+  boxI3: number
+  boxI4: number
+  boxJ1: number
+  boxJ2: number
+  boxJ3: number
+  boxJ4: number
+  boxL1: number
+  boxL2: number
+  boxL3: number
+  boxL4: number
+  boxM: number
+  boxN: number
+  boxO: number
+  line27: number
+  line28: number
+}
+
+/** 1329-DEF (millésime: the year of the CVAE, 2025): 2025 scale, 125 € relief, 63 € franchise, additional tax (13,84 %), complementary contribution (47,4 %), balance. */
+export function cvaeLiquidation1329Def(input: CvaeLiquidation1329DefInput): ForMillesime<CvaeLiquidation1329Def> {
+  const sources = sourcesOf('cvae1329def', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Cvae1329def.liquidation({
+    chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
+    periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
+    chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
+    membreDUnGroupeIn: input.groupTurnoverCents !== undefined,
+    chiffreDAffairesGroupeA3In: m0(input.groupTurnoverCents, 'groupTurnoverCents'),
+    valeurAjouteeIn: money(input.addedValueCents, 'addedValueCents'),
+    caseD0In: input.noAddedValueCap ?? false,
+    exonerationsIn: m0(input.exemptionsCents, 'exemptionsCents'),
+    reductionSupplementaireIn: m0(input.additionalReductionCents, 'additionalReductionCents'),
+    acomptesCvaeIn: m0(input.cvaeInstalmentsCents, 'cvaeInstalmentsCents'),
+    acomptesTaxeAdditionnelleIn: m0(input.additionalTaxInstalmentsCents, 'additionalTaxInstalmentsCents'),
+    acompteContributionComplementaireIn: m0(input.complementaryContributionInstalmentCents, 'complementaryContributionInstalmentCents'),
+    caseJ0In: input.exemptFromAdditionalTax ?? false,
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    boxB: hundredths(r.cadreB),
+    boxC: euros(r.cadreC),
+    boxD: euros(r.cadreD),
+    boxE: euros(r.cadreE),
+    boxF: euros(r.cadreF),
+    boxI1: euros(r.cadreI1),
+    boxI2: euros(r.cadreI2),
+    boxI3: euros(r.cadreI3),
+    boxI4: euros(r.cadreI4),
+    boxJ1: euros(r.cadreJ1),
+    boxJ2: euros(r.cadreJ2),
+    boxJ3: euros(r.cadreJ3),
+    boxJ4: euros(r.cadreJ4),
+    boxL1: euros(r.cadreL1),
+    boxL2: euros(r.cadreL2),
+    boxL3: euros(r.cadreL3),
+    boxL4: euros(r.cadreL4),
+    boxM: euros(r.cadreM),
+    boxN: euros(r.cadreN),
+    boxO: euros(r.cadreO),
+    line27: euros(r.ligne27),
+    line28: euros(r.ligne28),
+  }
+}
+
+// --- CFE: 1447-C-SD, 1447-M-SD ----------------------------------------------
+
+export interface CfeDeclaration1447Input {
+  millesime: number
+  /** 'C': initial declaration 1447-C-SD; 'M': amending declaration 1447-M-SD. */
+  form: 'C' | 'M'
+  /** Turnover or receipts of the reference period, before tax. */
+  receiptsCents: number
+  /** Length of the reference period in months (12 by default). */
+  months?: number
+  /** Weeks open in the year, for a seasonal business. */
+  openWeeks?: number
+  /** Omissions or inaccuracies found in the declaration. */
+  omissions?: number
+}
+
+export interface CfeDeclaration1447 {
+  /** Receipts brought to twelve months. */
+  receiptsOverTwelveMonths: number
+  /** At most 5 000 €: no minimum contribution. */
+  exemptFromMinimumContribution: boolean
+  /** Bare rental: within the CFE from 100 000 € of receipts. */
+  bareRentalTaxable: boolean
+  /** Open twelve to forty-one weeks (CGI art. 1478, V); null when openWeeks is not given. */
+  seasonal: boolean | null
+  /** 15 € per omission, at least 60 €, at most 10 000 € (CGI art. 1729 B, 2). */
+  omissionsFine: number
+}
+
+/** 1447-C-SD and 1447-M-SD: the declarations compute no tax; receipts over twelve months, the 5 000 € and 100 000 € thresholds, the seasonal test and the fine they print. */
+export function cfeDeclaration1447(input: CfeDeclaration1447Input): ForMillesime<CfeDeclaration1447> {
+  if (input.form !== 'C' && input.form !== 'M') throw new RangeError(`form must be C or M, got ${String(input.form)}`)
+  const sources = sourcesOf(input.form === 'C' ? 'cfe1447c' : 'cfe1447m', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const mod = input.form === 'C' ? Cfe1447c : Cfe1447m
+  const r = mod.recettesDeReference({
+    recettesIn: money(input.receiptsCents, 'receiptsCents'),
+    dureeEnMoisIn: whole(input.months ?? 12, 'months'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    receiptsOverTwelveMonths: euros(r.recettesAjusteesADouzeMois),
+    exemptFromMinimumContribution: r.exonereDeCotisationMinimum,
+    bareRentalTaxable: r.locationNueSoumise,
+    seasonal: input.openWeeks === undefined ? null : mod.activiteSaisonniere({ semainesDOuvertureIn: whole(input.openWeeks, 'openWeeks') }).saisonniere,
+    omissionsFine: euros(mod.amendeOmissions({ omissionsOuInexactitudesIn: whole(input.omissions ?? 0, 'omissions') }).amende),
+  }
+}
+
+// --- 2502-SD ------------------------------------------------------------------
+
+export interface PayrollTax2502Input {
+  /** The year of the wages (2026). */
+  millesime: number
+  /** Lines 01 to 05: bases A, A1, A2 (mainland), B and C (overseas). */
+  baseACents?: number
+  baseA1Cents?: number
+  baseA2Cents?: number
+  baseBCents?: number
+  baseCCents?: number
+  /** Line 12, H, in percent (100 by default). */
+  taxablePercent?: number
+  /** Employer of article 1679 A of the CGI (associations and the like): allowance of line 16. */
+  article1679AEmployer?: boolean
+  /** Line 18: instalments paid or surplus carried over. */
+  instalmentsPaidCents?: number
+  /** Lines 26 and 27, when a first 2502 was filed for the period. */
+  balanceAlreadyPaidCents?: number
+  refundAlreadyRequestedCents?: number
+}
+
+export interface PayrollTax2502 {
+  lineD0: number
+  lineD1: number
+  lineD2: number
+  lineE: number
+  lineF: number
+  lineG: number
+  /** Line 13. */
+  lineI: number
+  /** Lines 14, 15 and 16: franchise, décote, allowance. */
+  lineJ: number
+  lineK: number
+  lineL: number
+  /** Line 17: net tax. */
+  lineM: number
+  /** Line 18. */
+  lineN: number
+  /** Line 20: balance to pay; line 21: surplus. */
+  lineP: number
+  lineQ: number
+  /** Payments of the next year, from line 17: under 4 000 €, 4 000 € to 10 000 €, above. */
+  nextYearPeriodicity: 'annual' | 'quarterly' | 'monthly'
+}
+
+const PERIODICITY = { Annuelle: 'annual', Trimestrielle: 'quarterly', Mensuelle: 'monthly' } as const
+
+/** 2502-SD: the tax of each base at the printed rates, franchise (1 200 €), décote (2 040 €), allowance (24 256 €), net tax, balance or surplus. */
+export function payrollTax2502(input: PayrollTax2502Input): ForMillesime<PayrollTax2502> {
+  const sources = sourcesOf('ts2502', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const r = Ts2502.liquidation({
+    baseAIn: m0(input.baseACents, 'baseACents'),
+    baseA1In: m0(input.baseA1Cents, 'baseA1Cents'),
+    baseA2In: m0(input.baseA2Cents, 'baseA2Cents'),
+    baseBIn: m0(input.baseBCents, 'baseBCents'),
+    baseCIn: m0(input.baseCCents, 'baseCCents'),
+    pourcentageDImpositionIn: decimal(input.taxablePercent ?? 100, 'taxablePercent'),
+    employeurArticle1679AIn: input.article1679AEmployer ?? false,
+    acomptesVersesIn: m0(input.instalmentsPaidCents, 'instalmentsPaidCents'),
+    soldeDejaVerseIn: m0(input.balanceAlreadyPaidCents, 'balanceAlreadyPaidCents'),
+    remboursementDejaDemandeIn: m0(input.refundAlreadyRequestedCents, 'refundAlreadyRequestedCents'),
+  })
+  return {
+    available: true,
+    millesime: input.millesime,
+    sources,
+    lineD0: euros(r.ligneD0),
+    lineD1: euros(r.ligneD1),
+    lineD2: euros(r.ligneD2),
+    lineE: euros(r.ligneE),
+    lineF: euros(r.ligneF),
+    lineG: euros(r.ligneG),
+    lineI: euros(r.ligneI),
+    lineJ: euros(r.ligneJ),
+    lineK: euros(r.ligneK),
+    lineL: euros(r.ligneL),
+    lineM: euros(r.ligneM),
+    lineN: euros(r.ligneN),
+    lineP: euros(r.ligneP),
+    lineQ: euros(r.ligneQ),
+    nextYearPeriodicity: PERIODICITY[r.periodiciteDeLAnneeSuivante.tag],
+  }
+}

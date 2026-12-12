@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../README.md) › [PARTIE LÉGISLATIVE](../README.md)
 
-94 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+94 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Titre IV : EXIGIBILITÉ](titre_4/README.md): 9 articles
 - [Titre V : PERSONNES SOUMISES AUX OBLIGATIONS FISCALES](titre_5/README.md): 19 articles
 - [Titre VI : CONSTATATION DE L'IMPÔT](titre_6/README.md): 16 articles, 3 in Catala
-- [Titre VII : PAIEMENT DE L'IMPÔT](titre_7/README.md): 12 articles
+- [Titre VII : PAIEMENT DE L'IMPÔT](titre_7/README.md): 12 articles, 1 in Catala
 - [Titre VIII : CONTRÔLE, RECOUVREMENT ET CONTENTIEUX](titre_8/README.md): 1 article
 
 ## Articles

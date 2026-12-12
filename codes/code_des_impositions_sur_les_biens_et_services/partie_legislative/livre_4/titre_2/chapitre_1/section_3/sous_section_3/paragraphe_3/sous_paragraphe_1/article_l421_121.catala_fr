@@ -1,0 +1,468 @@
+> Module Cibs_l421_121
+
+## Code des impositions sur les biens et services, article L421-121
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 1 : Barèmes_
+
+**Tarif annuel de la taxe sur les émissions de CO2, barème NEDC.** Le champ
+TarifNedc donne le tarif annuel d'un véhicule de tourisme qui ne relève pas
+du barème WLTP, a fait l'objet d'une réception européenne, a été immatriculé
+pour la première fois à compter du 1er juin 2004 et n'était pas affecté à
+des fins économiques par l'entreprise avant le 1er janvier 2006. Jusqu'en
+2023 le tarif est le produit des émissions par un tarif unitaire qui dépend
+de ces mêmes émissions (de 0 à 29 € par gramme). Depuis 2024 l'article donne
+un barème de tarifs marginaux par fraction d'émissions ; le tarif est la
+somme des produits de chaque fraction par son tarif marginal (article
+L. 421-119-1).
+
+La date d'appréciation est un jour de l'année civile de la taxe (le
+1er janvier).
+
+Lectures retenues. Les émissions sont un nombre décimal pour recevoir
+l'abattement de 40 % de l'article L. 421-125 (superéthanol E85). Le tarif
+est arrondi au centime le plus proche.
+
+Reste à l'appréciation : savoir si le véhicule relève de ce barème, les
+exonérations et le montant dû en proportion des jours d'affectation
+(L. 421-107, module Cibs_l421_107).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421121_2022_01_01
+  -- Cibsl421121_2023_12_31
+  -- Cibsl421121_2025_01_01
+  -- Cibsl421121_2026_01_01
+  -- Cibsl421121_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TarifNedc:
+  # Un jour de l'année civile de la taxe.
+  entrée date_appréciation contenu date
+  # Émissions de dioxyde de carbone, en grammes par kilomètre.
+  entrée émissions contenu décimal
+  # Rédaction de 2022 : tarif unitaire, en euros par gramme par kilomètre.
+  interne tarif_unitaire_2022 contenu décimal
+  interne texte contenu Texte
+  # Dernier gramme des huit premières fractions du barème.
+  interne bornes contenu liste de décimal
+  interne borne contenu décimal dépend de rang contenu entier
+  # Part des émissions comprise entre deux bornes.
+  interne fraction contenu décimal dépend de
+    bas contenu décimal,
+    haut contenu décimal
+  résultat barème_marginal contenu booléen
+  résultat tarif contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421121_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cibsl421121_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsl421121_2025_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cibsl421121_2026_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl421121_2027_01_01
+```
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000044602981
+
+Pour les véhicules autres que ceux mentionnés à l'article L. 421-120,
+lorsqu'ils ont fait l'objet d'une réception européenne, ont été immatriculés
+pour la première fois à compter du 1er juin 2004 et n'étaient pas affectés à
+des fins économiques sur le territoire de taxation par l'entreprise
+affectataire avant le 1er janvier 2006, le tarif annuel est égal au produit
+des émissions de dioxyde de carbone (CO2), exprimées en grammes par kilomètre,
+par le tarif unitaire suivant, exprimé en euros par gramme par kilomètre et
+fonction de ces mêmes émissions :
+
+ÉMISSIONS DE DIOXYDE DE CARBONE
+
+(g/ km)
+
+TARIF UNITAIRE ANNUEL
+
+(€/ g/ km)
+
+Inférieures à 21
+
+0
+
+De 21 à 60
+
+1
+
+De 61 à 100
+
+2
+
+De 101 à 120
+
+4,5
+
+De 121 à 140
+
+6,5
+
+De 141 à 160
+
+13
+
+De 161 à 200
+
+19,5
+
+De 201 à 250
+
+23,5
+
+Supérieures à 250
+
+29
+
+### Version du 2023-12-31 au 2025-01-01 | LEGIARTI000048844592
+
+Le barème NEDC associant un tarif marginal à chaque fraction des émissions de
+dioxyde de carbone (CO2), exprimées en grammes par kilomètre, est le suivant :
+
+BARÈME NEDC
+
+Fraction des émissions de CO2 (en g/ km)
+
+Tarif marginal (en €)
+
+Jusqu'à 12
+
+0
+
+De 13 à 45
+
+1
+
+De 46 à 52
+
+2
+
+De 53 à 79
+
+3
+
+De 80 à 95
+
+4
+
+De 96 à 112
+
+10
+
+De 113 à 128
+
+50
+
+De 129 à 145
+
+60
+
+A partir de 146
+
+65
+
+### Version du 2025-01-01 au 2026-01-01 | LEGIARTI000048886368
+
+Le barème NEDC associant un tarif marginal à chaque fraction des émissions de
+dioxyde de carbone (CO2), exprimées en grammes par kilomètre, est le suivant :
+
+BARÈME NEDC
+
+Fraction des émissions de CO2 (en g/ km)
+
+Tarif marginal (en €)
+
+Jusqu'à 7
+
+0
+
+De 8 à 41
+
+1
+
+De 42 à 48
+
+2
+
+De 49 à 74
+
+3
+
+De 75 à 91
+
+4
+
+De 92 à 107
+
+10
+
+De 108 à 124
+
+50
+
+De 125 à 140
+
+60
+
+A partir de 141
+
+65
+
+### Version du 2026-01-01 au 2027-01-01 | LEGIARTI000048886515
+
+Le barème NEDC associant un tarif marginal à chaque fraction des émissions de
+dioxyde de carbone (CO2), exprimées en grammes par kilomètre, est le suivant :
+
+BARÈME NEDC
+
+Fraction des émissions de CO2 (en g/ km)
+
+Tarif marginal (en €)
+
+Jusqu'à 3
+
+0
+
+De 4 à 37
+
+1
+
+De 38 à 44
+
+2
+
+De 45 à 70
+
+3
+
+De 71 à 87
+
+4
+
+De 88 à 103
+
+10
+
+De 104 à 120
+
+50
+
+De 121 à 136
+
+60
+
+A partir de 137
+
+65
+
+### Version à compter du 2027-01-01 | LEGIARTI000048886599
+
+Le barème NEDC associant un tarif marginal à chaque fraction des émissions de
+dioxyde de carbone (CO2), exprimées en grammes par kilomètre, est le suivant :
+
+BARÈME NEDC
+
+Fraction des émissions de CO2 (en g/ km)
+
+Tarif marginal (en €)
+
+Jusqu'à 33
+
+1
+
+De 34 à 40
+
+2
+
+De 41 à 66
+
+3
+
+De 67 à 83
+
+4
+
+De 84 à 99
+
+10
+
+De 100 à 116
+
+50
+
+De 117 à 132
+
+60
+
+A partir de 133
+
+65
+
+### Règles calculées
+
+```catala
+champ d'application TarifNedc:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition barème_marginal égal à
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Cibsl421121_2022_01_01)
+
+  # Rédaction 2023-12-31 : fractions finissant à 12, 45, 52, 79, 95, 112, 128, 145.
+  définition bornes sous condition texte sous forme Cibsl421121_2023_12_31
+  conséquence égal à [12,0; 45,0; 52,0; 79,0; 95,0; 112,0; 128,0; 145,0]
+  # Rédaction 2025-01-01 : fractions finissant à 7, 41, 48, 74, 91, 107, 124, 140.
+  définition bornes sous condition texte sous forme Cibsl421121_2025_01_01
+  conséquence égal à [7,0; 41,0; 48,0; 74,0; 91,0; 107,0; 124,0; 140,0]
+  # Rédaction 2026-01-01 : fractions finissant à 3, 37, 44, 70, 87, 103, 120, 136.
+  définition bornes sous condition texte sous forme Cibsl421121_2026_01_01
+  conséquence égal à [3,0; 37,0; 44,0; 70,0; 87,0; 103,0; 120,0; 136,0]
+  # Rédaction 2027-01-01 : fractions finissant à 0, 33, 40, 66, 83, 99, 116, 132.
+  définition bornes sous condition texte sous forme Cibsl421121_2027_01_01
+  conséquence égal à [0,0; 33,0; 40,0; 66,0; 83,0; 99,0; 116,0; 132,0]
+
+  définition borne de rang égal à
+    selon (Liste.nième_élément de bornes, rang) sous forme
+    -- Présent contenu b: b
+    -- Absent: impossible
+  définition fraction de bas, haut égal à
+    soit atteint égal à si émissions < haut alors émissions sinon haut dans
+    si atteint > bas alors atteint - bas sinon 0,0
+
+  # Article L. 421-119-1 : « Le tarif est égal à la somme des produits de
+  # chaque fraction par le tarif marginal associé. » Tarifs marginaux du
+  # tableau : 0, 1, 2, 3, 4, 10, 50, 60 et 65 € par gramme.
+  définition tarif sous condition barème_marginal
+  conséquence égal à
+    1 € * (
+      1,0 * (fraction de (borne de 1), (borne de 2))
+      + 2,0 * (fraction de (borne de 2), (borne de 3))
+      + 3,0 * (fraction de (borne de 3), (borne de 4))
+      + 4,0 * (fraction de (borne de 4), (borne de 5))
+      + 10,0 * (fraction de (borne de 5), (borne de 6))
+      + 50,0 * (fraction de (borne de 6), (borne de 7))
+      + 60,0 * (fraction de (borne de 7), (borne de 8))
+      + 65,0 * (si émissions > borne de 8 alors émissions - borne de 8 sinon 0,0))
+
+  # Rédaction de 2022, tableau : tarif unitaire selon les émissions.
+  définition tarif_unitaire_2022 égal à
+    si émissions < 21,0 alors 0,0
+    sinon si émissions <= 60,0 alors 1,0
+    sinon si émissions <= 100,0 alors 2,0
+    sinon si émissions <= 120,0 alors 4,5
+    sinon si émissions <= 140,0 alors 6,5
+    sinon si émissions <= 160,0 alors 13,0
+    sinon si émissions <= 200,0 alors 19,5
+    sinon si émissions <= 250,0 alors 23,5
+    sinon 29,0
+
+  # Rédaction de 2022 : « le produit des émissions [...] par le tarif
+  # unitaire ».
+  définition tarif sous condition texte sous forme Cibsl421121_2022_01_01
+  conséquence égal à 1 € * (émissions * tarif_unitaire_2022)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNedc:
+  résultat a2022 contenu TarifNedc
+  résultat b2022 contenu TarifNedc
+  résultat c2022 contenu TarifNedc
+  résultat d2022 contenu TarifNedc
+  résultat e2022 contenu TarifNedc
+  résultat a2024 contenu TarifNedc
+  résultat a2025 contenu TarifNedc
+  résultat a2026 contenu TarifNedc
+  résultat a2027 contenu TarifNedc
+  résultat grand contenu TarifNedc
+
+champ d'application TestNedc:
+  définition a2022 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2022-01-01| -- émissions: 20,0 }
+  assertion a2022.tarif = 0 €
+  # 100 g × 2 €.
+  définition b2022 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2022-01-01| -- émissions: 100,0 }
+  assertion b2022.tarif = 200 €
+  # 120 g × 4,5 €.
+  définition c2022 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2023-06-30| -- émissions: 120,0 }
+  assertion c2022.tarif = 540 €
+  # 121 g × 6,5 €.
+  définition d2022 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2023-06-30| -- émissions: 121,0 }
+  assertion d2022.tarif = 786,50 €
+  # 251 g × 29 €.
+  définition e2022 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2023-06-30| -- émissions: 251,0 }
+  assertion e2022.tarif = 7 279 €
+  # 2024, 100 g : 33 × 1 + 7 × 2 + 27 × 3 + 16 × 4 + 5 × 10.
+  définition a2024 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2024-01-01| -- émissions: 100,0 }
+  assertion a2024.tarif = 242 €
+  # 2025, 100 g : 34 × 1 + 7 × 2 + 26 × 3 + 17 × 4 + 9 × 10.
+  définition a2025 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2025-01-01| -- émissions: 100,0 }
+  assertion a2025.tarif = 284 €
+  # 2026, 100 g : 34 × 1 + 7 × 2 + 26 × 3 + 17 × 4 + 13 × 10.
+  définition a2026 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2026-12-12| -- émissions: 100,0 }
+  assertion a2026.tarif = 324 €
+  # 2027, 100 g : 33 + 7 × 2 + 26 × 3 + 17 × 4 + 16 × 10 + 1 × 50.
+  définition a2027 égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2027-01-01| -- émissions: 100,0 }
+  assertion a2027.tarif = 403 €
+  # Au-delà de 2^31 centimes (valeur sans réalité) : 2026, 400 000 g :
+  # 34 + 14 + 78 + 68 + 160 + 850 + 960 + (400 000 - 136) × 65.
+  définition grand égal à résultat de TarifNedc avec
+    { -- date_appréciation: |2026-01-01| -- émissions: 400000,0 }
+  assertion grand.tarif = 25 993 324 €
+```

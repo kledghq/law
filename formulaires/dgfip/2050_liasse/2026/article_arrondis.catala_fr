@@ -1,0 +1,73 @@
+> Module F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, arrondis : Les arrondis fiscaux
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2032-not-sd_5323.pdf, page 5._
+
+**Arrondis fiscaux de la liasse n° 2050 (tableaux n° 2050-SD à 2059-G-SD) (millésime 2026).** Le champ
+ArrondiFiscal arrondit un montant à l'euro le plus proche, la fraction de
+0,50 € comptant pour un euro ; un montant négatif s'arrondit comme sa valeur
+absolue (−2,50 € donne −3 €), ce que fait l'opérateur `arrondi de` de Catala
+sur l'argent. Les tableaux reprennent les montants « sans mention des
+centimes », totalisations comprises : chaque tableau en Catala arrondit ses
+lignes par ce champ, puis additionne les lignes arrondies.
+
+```catala-metadata
+déclaration champ d'application ArrondiFiscal:
+  entrée montant contenu argent
+  résultat montant_arrondi contenu argent
+```
+
+```catala
+champ d'application ArrondiFiscal:
+  définition montant_arrondi égal à arrondi de montant
+```
+
+### Notice
+
+**Les arrondis fiscaux**
+
+Les bases des impositions de toute nature sont arrondies à l'euro le plus
+proche. La fraction d'euro égale 0,50 est comptée pour 1. Cette règle
+d'arrondissement s'applique également au résultat de la liquidation desdites
+impositions. Il s'agit d'une règle unique pour tous les impôts, tant pour les
+bases que pour les cotisations. Les bases et les cotisations inférieures à
+0,50 seront donc négligées, et celles de 0,50 € et plus seront comptées pour 1
+€. w
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestMoinsDeCinquanteCentimes:
+  résultat r contenu ArrondiFiscal
+
+champ d'application TestMoinsDeCinquanteCentimes:
+  définition r égal à résultat de ArrondiFiscal avec { -- montant: 1 234,49 € }
+  assertion r.montant_arrondi = 1 234 €
+
+#[test]
+déclaration champ d'application TestCinquanteCentimes:
+  résultat r contenu ArrondiFiscal
+
+champ d'application TestCinquanteCentimes:
+  définition r égal à résultat de ArrondiFiscal avec { -- montant: 1 234,50 € }
+  assertion r.montant_arrondi = 1 235 €
+
+#[test]
+déclaration champ d'application TestNégatif:
+  résultat r contenu ArrondiFiscal
+
+champ d'application TestNégatif:
+  définition r égal à résultat de ArrondiFiscal avec { -- montant: -2,50 € }
+  assertion r.montant_arrondi = -3 €
+
+#[test]
+déclaration champ d'application TestGrandMontant:
+  résultat r contenu ArrondiFiscal
+
+champ d'application TestGrandMontant:
+  # Au-delà de 21 474 836,47 € (2^31 centimes).
+  définition r égal à résultat de ArrondiFiscal avec { -- montant: 3 000 000 000,50 € }
+  assertion r.montant_arrondi = 3 000 000 001 €
+```

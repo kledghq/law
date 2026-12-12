@@ -1,0 +1,299 @@
+> Module Demande3519_2017_demande
+
+## Formulaire n° 3519-SD 2017, demande : Demande de remboursement
+
+_Cerfa n° 11255*16, impots.gouv.fr, retrieved 2026-12-12: 3519-sd_1854.pdf, pages 1 à 2._
+
+**Demande de remboursement de crédits de taxes, formulaire n° 3519-SD (millésime 2017, le dernier publié).**
+Le champ DemandeDeRemboursement dit si le montant demandé (case R) est
+recevable, d'après les règles que le formulaire imprime :
+
+- le crédit à rembourser doit être au moins égal à 760 € pour un dépôt au
+  titre des onze premiers mois ou des trois premiers trimestres civils, à
+  150 € pour décembre ou le quatrième trimestre ; pour une entreprise au
+  régime simplifié, le remboursement provisionnel de la taxe sur
+  immobilisations doit être d'un montant au moins égal à 760 € ;
+- le montant demandé doit figurer ligne 26 de la CA3 : il ne peut excéder le
+  crédit de la ligne 25 ;
+- le mandat du représentant doit être un acte authentique pour toute somme
+  excédant 5 300 €.
+
+Le montant demandé est arrondi à l'euro le plus proche, comme la ligne 26 de
+la CA3. L'existence du crédit et les pièces à joindre restent au demandeur.
+
+```catala-metadata
+déclaration énumération Dépôt:
+  # Onze premiers mois ou trois premiers trimestres civils.
+  -- EnCoursDAnnée
+  # Mois de décembre ou quatrième trimestre civil.
+  -- FinDAnnée
+  # Régime simplifié : remboursement provisionnel sur immobilisations.
+  -- RégimeSimplifié
+
+déclaration champ d'application DemandeDeRemboursement:
+  entrée dépôt contenu Dépôt
+  entrée remboursement_demandé contenu argent
+  # Ligne 25 de la CA3 (pour le régime simplifié, ligne 07 de l'avis n° 3514).
+  entrée crédit contenu argent
+  résultat case_r contenu argent
+  résultat seuil contenu argent
+  résultat recevable contenu booléen
+  # Remboursement au nom du représentant : acte authentique exigé.
+  résultat acte_authentique_exigé contenu booléen
+```
+
+### Formulaire
+
+II. DEMANDE DE REMBOURSEMENT
+
+▀ | Montant du remboursement demandé........................................................................................................................................................................ | R
+
+Attention : pour que votre demande soit recevable, le montant dont le remboursement est demandé doit figurer obligatoirement sur la
+
+ligne 26 de la déclaration CA3. Le montant porté en ligne 26 ne peut plus faire l'objet d'une imputation (article 242-0 E de l'annexe II au
+
+Code général des impôts.
+
+OBSERVATION : Avant de remplir cet imprimé, il vous est conseillé de consulter les explications fournies page 2.
+
+Pour tout renseignement complémentaire, vous pouvez prendre contact avec le service des impôts
+
+dont vous dépendez.
+
+Le soussigné (nom, prénom, qualité) .................................................................................................................................................................................................................
+
+atteste que l'entreprise présentant cette demande est à jour dans le dépôt de ses déclarations de taxe sur la valeur ajoutée et taxes
+
+assimilées.
+
+Il sollicite le remboursement de la somme de (en chiffres) : .......................................................................................................................................................................................... m
+
+– | à créditer au compte désigné .......................................................................................................................................
+
+cocher selon le choix
+
+– | à imputer sur une échéance future (3)....................................................................................................................
+
+– | et réduit, à due concurrence du crédit à reporter sur la prochaine déclaration.
+
+2017 | A...................................................................................... le......................................................................
+
+Signature de la personne habilitée à engager l'entreprise
+
+Janvier | (représentant légal ou personne mandatée) :
+
+Demande déposée suite à :
+
+– | 1ère demande (création le ..............................................................................)
+
+(SDNC-DGFiP)
+
+(2) | cession, cessation, décès le ........................................................................
+
+autres
+
+–
+
+SD (1) Adresse à laquelle le courrier doit être expédié dans le cas où cette adresse est différente de celle du principal établissement.
+
+- | (2) Cocher la case correspondant à votre cas et préciser, le cas échéant, la date.
+
+3519
+
+(3) Joindre l’imprimé n° 3516 disponible sur le site www.impots.gouv.fr ou auprès de votre service des impôts. (Voir le cadre « Imputation du remboursement sur une échéance future » en page 2).
+
+N°
+
+Entreprises devant utiliser l'imprimé n° 3519
+
+Cet imprimé, à déposer en simple exemplaire, est destiné à être utilisé :
+
+► par les entreprises placées sous le régime du chiffre d'affaires réel (ou ayant choisi de déclarer selon les modalités de ce régime) ;
+
+► par les exploitants agricoles placés sous le régime de la déclaration mensuelle quelle que soit la procédure de remboursement
+
+qu'ils utilisent ;
+
+► par les entreprises placées sous le régime simplifié d'imposition, uniquement lorsqu'elles demandent un remboursement
+
+provisionnel du crédit constitué par la taxe déductible ayant grevé l’acquisition de biens constituant des immobilisations d’un montant au moins
+
+égal à 760 € (en fin d'exercice, la demande de remboursement du crédit tenant compte de la taxe déductible sur services et biens autres
+
+qu’immobilisations s'effectue directement sur la déclaration annuelle CA 12 ou en fin d'exercice sur la déclaration CA 12 E pour les entreprises
+
+qui régularisent la taxe sur la valeur ajoutée et des taxes assimilées dans le cadre de l'exercice).
+
+Attention : les entreprises membres d'un groupe de consolidation du paiement de la TVA et des taxes assimilées, tel que défini à l'article
+
+1693 ter du CGI, ne peuvent pas solliciter le remboursement de crédits de TVA nés pendant l'application du régime de groupe. Seul le
+
+redevable du groupe peut en solliciter le remboursement.
+
+RégLEMENTATION
+
+La TVA qui a grevé les éléments du prix des opérations réalisées par les entreprises redevables de la TVA est déductible non seulement
+
+lorsque les opérations sont effectivement soumises à la TVA mais également lorsqu'il s'agit d'exportations ou de livraisons intracommunautaires
+
+de produits passibles de cette taxe ou d'autres opérations relevant du commerce extérieur.
+
+La taxe déductible dont l'imputation n'a pu être opérée sur la taxe due peut faire l'objet d'un remboursement dans les conditions fixées
+
+par les articles 242-0-A à 242-0-K de l'annexe II au Code général des impôts.
+
+La procédure :
+
+• est ouverte à toutes les entreprises ;
+
+• s'applique à l'issue de chaque mois ou trimestre civil :
+
+– dépôt au titre des onze premiers mois ou des trois premiers trimestres civils : le crédit à rembourser doit être au moins égal à 760 € ;
+
+– | dépôt au titre du mois de décembre ou du quatrième trimestre civil : le crédit à rembourser doit être au moins égale à 150€.
+
+IMPUTATION DU REMBOURSEMENT SUR UNE ÉChÉANCE FUTURE
+
+Si vous disposez d'une créance sur le Trésor (crédit de TVA, excédent d'impôt sur les sociétés...) vous pouvez utiliser tout ou partie de
+
+cette créance pour payer un impôt professionnel encaissé par le réseau comptable de la Direction générale des finances publiques (DGFiP).
+
+Pour obtenir des informations sur ce service et le formulaire n° 3516 à souscrire, vous pouvez contacter votre service des impôts ou
+
+consulter le site www.impots.gouv.fr
+
+DÉLAIS – DOCUMENTS à JOINDRE à LA PRÉSENTE DEMANDE
+
+➽ | DÉLAIS : En principe dans le délai prévu pour le dépôt de la déclaration de TVA (CA3) faisant apparaître le crédit dont le remboursement
+
+est demandé ; au cours du mois suivant le semestre considéré pour les entreprises placées sous le régime simplifié d'imposition.
+
+➽ DOCUMENTS À TRANSMETTRE :
+
+• relevé d'identité bancaire, postal ou de caisse d'épargne [conforme au libellé exact de l'entreprise ou du représentant dûment qualifié
+
+(cf. infra)] s'il s'agit d'une première demande de remboursement ou en cas de changement de compte (1) ;
+
+• mandat si le signataire de la demande n'est pas le redevable, lors de la première demande ou en cas de changement de mandataire
+
+(le mandat doit être exprès et établi ou enregistré antérieurement à la date de souscription de la demande). Ce mandat doit être
+
+impérativement produit sous forme d'un acte authentique dans les cas de remboursement au nom du représentant qualifié de l'entreprise
+
+bénéficiaire pour toute somme excédant 5 300 €; en deçà, un acte sous seing privé est admis ;
+
+• relevé des factures d'achats comportant, sur trois colonnes, les noms et adresses des fournisseurs ou prestataires de services,
+
+les date et montant de chaque facture et le montant de la TVA mentionnée sur la facture, lorsqu'il s'agit de la première demande
+
+présentée par une entreprise nouvelle. Pour les entreprises placées sous le régime simplifié d’imposition sollicitant un remboursement
+
+provisionnel de la TVA ayant grevé leurs acquisitions d’immobilisations, l’original de ces factures est exigé.
+
+OBSERVATION : | Les documents listés ci-dessus doivent impérativement être joints à votre demande de remboursement.
+
+Pour votre information, dans le cadre de son pouvoir de contrôle, l’administration conserve la possibilité de remettre en
+
+cause l’existence du crédit dont le remboursement vous a été accordé.
+
+(1) En cas de décès, au nom du notaire avec un certificat d'hérédité et une lettre dans laquelle le notaire se porte fort vis-à-vis des héritiers.
+
+TÉLÉTRANSMISSION DES DEMANDES DE REMBOURSEMENT
+
+Depuis le 1er | octobre 2014, toutes les entreprises doivent obligatoirement télétransmettre leurs demandes de remboursement de crédit de TVA.
+
+Ce service de télédéclaration est offert à toutes les entreprises, y compris les entreprises étrangères gérées par la Direction des Résidents à l’Etranger
+
+et des Services généraux, qui sont soumises aux mêmes obligations en matière de téléprocédures que les entreprises établies en France.
+
+Pour plus d’informations, consultez le site www.impots.gouv.fr, rubrique « Professionnels ».
+
+Les dispositions des articles 39 et 40 de la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés, modifiée par la loi n° 2004-801 du 6 août 2004, garantissent les droits des
+
+personnes physiques à l'égard des traitements des données à caractères personnels.
+
+```catala
+champ d'application DemandeDeRemboursement:
+  définition case_r égal à (arrondi de remboursement_demandé)
+
+  # « dépôt au titre des onze premiers mois ou des trois premiers trimestres
+  # civils : le crédit à rembourser doit être au moins égal à 760 € ; dépôt
+  # au titre du mois de décembre ou du quatrième trimestre civil : le crédit
+  # à rembourser doit être au moins égale à 150€ » ; régime simplifié :
+  # « d'un montant au moins égal à 760 € ».
+  définition seuil égal à
+    selon dépôt sous forme
+    -- EnCoursDAnnée: 760 €
+    -- FinDAnnée: 150 €
+    -- RégimeSimplifié: 760 €
+
+  # « le montant dont le remboursement est demandé doit figurer
+  # obligatoirement sur la ligne 26 de la déclaration CA3 »
+  définition recevable égal à case_r >= seuil et case_r <= crédit
+
+  # « sous forme d'un acte authentique dans les cas de remboursement au nom
+  # du représentant qualifié de l'entreprise bénéficiaire pour toute somme
+  # excédant 5 300 € ; en deçà, un acte sous seing privé est admis »
+  définition acte_authentique_exigé égal à case_r > 5 300 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSeuils:
+  résultat sous contenu DemandeDeRemboursement
+  résultat au_seuil contenu DemandeDeRemboursement
+  résultat décembre contenu DemandeDeRemboursement
+  résultat simplifié contenu DemandeDeRemboursement
+
+champ d'application TestSeuils:
+  définition sous égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 759 €
+    -- crédit: 2 000 €
+  }
+  assertion non sous.recevable
+  définition au_seuil égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 759,50 €
+    -- crédit: 2 000 €
+  }
+  assertion au_seuil.case_r = 760 €
+  assertion au_seuil.recevable
+  assertion non au_seuil.acte_authentique_exigé
+  définition décembre égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: FinDAnnée
+    -- remboursement_demandé: 150 €
+    -- crédit: 150 €
+  }
+  assertion décembre.seuil = 150 €
+  assertion décembre.recevable
+  définition simplifié égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: RégimeSimplifié
+    -- remboursement_demandé: 500 €
+    -- crédit: 900 €
+  }
+  assertion non simplifié.recevable
+
+#[test]
+déclaration champ d'application TestPlafondEtMandat:
+  résultat trop contenu DemandeDeRemboursement
+  résultat gros contenu DemandeDeRemboursement
+
+champ d'application TestPlafondEtMandat:
+  # On ne demande pas plus que le crédit de la ligne 25.
+  définition trop égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 3 000 €
+    -- crédit: 2 000 €
+  }
+  assertion non trop.recevable
+  définition gros égal à résultat de DemandeDeRemboursement avec {
+    -- dépôt: EnCoursDAnnée
+    -- remboursement_demandé: 25 000 000 €
+    -- crédit: 30 000 000 €
+  }
+  assertion gros.recevable
+  assertion gros.acte_authentique_exigé
+```

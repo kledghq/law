@@ -2,13 +2,13 @@
 
 [Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [II : Bénéfices industriels et commerciaux](../README.md)
 
-78 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+78 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article 36](article_36.md)
 - [Article 37](article_37.md)
-- [Article 38](article_38.md)
+- [Article 38](article_38.catala_fr): in Catala, module Cgi_38
 - [Article 38 bis](article_38_bis.md)
 - [Article 38 bis A](article_38_bis_a.md)
 - [Article 38 bis B](article_38_bis_b.md)
@@ -22,8 +22,8 @@
 - [Article 38 septies](article_38_septies.md)
 - [Article 38 sexies](article_38_sexies.md)
 - [Article 38 ter](article_38_ter.md)
-- [Article 39](article_39.md)
-- [Article 39 A](article_39_a.md)
+- [Article 39](article_39.catala_fr): in Catala, module Cgi_39
+- [Article 39 A](article_39_a.catala_fr): in Catala, module Cgi_39_a
 - [Article 39 AA](article_39_aa.md)
 - [Article 39 AA quater](article_39_aa_quater.md)
 - [Article 39 AA quinquies](article_39_aa_quinquies.md)
@@ -46,7 +46,7 @@
 - [Article 39 decies E](article_39_decies_e.md)
 - [Article 39 decies F](article_39_decies_f.md)
 - [Article 39 decies G](article_39_decies_g.md)
-- [Article 39 duodecies](article_39_duodecies.md)
+- [Article 39 duodecies](article_39_duodecies.catala_fr): in Catala, module Cgi_39_duodecies
 - [Article 39 duodecies A](article_39_duodecies_a.md)
 - [Article 39 novodecies](article_39_novodecies.md)
 - [Article 39 octies A](article_39_octies_a.md)
@@ -80,7 +80,7 @@
 - [Article 40](article_40.md)
 - [Article 41](article_41.md)
 - [Article 42 octies](article_42_octies.md)
-- [Article 42 septies](article_42_septies.md)
+- [Article 42 septies](article_42_septies.catala_fr): in Catala, module Cgi_42_septies
 - [Article 43 bis](article_43_bis.md)
 - [Article 44 septdecies](article_44_septdecies.md)
 - [Article 44 sexdecies](article_44_sexdecies.md)

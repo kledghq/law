@@ -1,0 +1,272 @@
+> Module Cibs_l421_135
+
+## Code des impositions sur les biens et services, article L421-135
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 4 : Tarifs de la taxe annuelle sur l'ancienneté des véhicules de tourisme ; Sous-Paragraphe 1 : Barèmes_
+
+**Tarif annuel de la taxe sur les émissions de polluants atmosphériques.**
+Le champ TarifPolluants donne le tarif annuel d'un véhicule de tourisme
+selon sa catégorie d'émissions de polluants (article L. 421-134) : 0 € pour
+la catégorie E, 100 € pour la catégorie 1 et 500 € pour les véhicules les
+plus polluants à compter de 2024 ; 130 € et 650 € à compter du 1er mars
+2026 ; 160 € et 800 € à compter de 2027.
+
+La date d'appréciation est le jour considéré. En 2026 deux tarifs se
+succèdent (avant et à partir du 1er mars) : l'article L. 421-108 les
+remplace par leur moyenne pondérée par les jours, ce que ce module ne fait
+pas. La rédaction de 2022 et 2023 portait sur autre chose (les sources
+d'énergie assimilées au gazole, pour la taxe sur l'ancienneté de l'article
+L. 421-134 d'alors) : tarif_prévu est alors faux et le tarif rendu est nul.
+
+Reste à l'appréciation : la catégorie du véhicule (électricité ou hydrogène
+seuls ; moteur à allumage commandé respectant les normes Euro 5 ou Euro 6 ;
+les autres), les exonérations et le montant dû en proportion des jours
+d'affectation (L. 421-107, module Cibs_l421_107).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421135_2022_01_01
+  -- Cibsl421135_2023_12_31
+  -- Cibsl421135_2026_03_01
+  -- Cibsl421135_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration énumération CatégoriePolluants:
+  # L. 421-134, 1° : électricité, hydrogène ou les deux, exclusivement.
+  -- CatégorieE
+  # L. 421-134, 2° : allumage commandé, Euro 5 ou Euro 6.
+  -- Catégorie1
+  # L. 421-134, 3° : les autres véhicules.
+  -- PlusPolluants
+
+déclaration champ d'application TarifPolluants:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégoriePolluants
+  interne texte contenu Texte
+  résultat tarif_prévu contenu booléen
+  résultat tarif contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421135_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cibsl421135_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cibsl421135_2026_03_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl421135_2027_01_01
+```
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000044602939
+
+Pour l'application de l'article L. 421-134, la source d'énergie du véhicule
+est assimilée au gazole lorsque l'une des conditions suivantes est remplie :
+
+1° La source d'énergie est exclusivement le gazole ;
+
+2° Elle combine le gazole et un autre produit et le critère suivant est rempli
+:
+
+a) Pour les véhicules immatriculés en recourant à la méthode de détermination
+des émissions de dioxyde de carbone dite WLTP au sens de l'article L. 421-6,
+les émissions de dioxyde de carbone excèdent 120 grammes par kilomètre ;
+
+b) Pour les véhicules autres que ceux mentionnés au a, ayant fait l'objet
+d'une réception européenne, immatriculés pour la première fois à compter du
+1er juin 2004 et qui n'étaient pas utilisés par le redevable avant le 1er
+janvier 2006, les émissions de dioxyde de carbone excèdent 100 grammes par
+kilomètre ;
+
+c) Pour les véhicules autres que ceux mentionnés au a ou b, la puissance
+administrative excède 6 chevaux administratifs.
+
+### Version du 2023-12-31 au 2026-03-01 | LEGIARTI000048844528
+
+Le tarif annuel, en fonction de la catégorie d'émissions de polluants, est le
+suivant :
+
+(En euros.)
+
+Catégorie d'émissions de polluants
+
+Tarif annuel
+
+E
+
+0
+
+1
+
+100
+
+Véhicules les plus polluants
+
+500
+
+### Version du 2026-03-01 au 2027-01-01 | LEGIARTI000053545036
+
+Le tarif annuel, en fonction de la catégorie d'émissions de polluants, est le
+suivant :
+
+(En euros)
+
+Catégorie d'émissions de polluants
+
+Tarif annuel
+
+E
+
+0
+
+1
+
+130
+
+Véhicules les plus polluants
+
+650
+
+### Version à compter du 2027-01-01 | LEGIARTI000053571998
+
+Le tarif annuel, en fonction de la catégorie d'émissions de polluants, est le
+suivant :
+
+(En euros)
+
+Catégorie d'émissions de polluants
+
+Tarif annuel
+
+E
+
+0
+
+1
+
+160
+
+Véhicules les plus polluants
+
+800
+
+### Règles calculées
+
+```catala
+champ d'application TarifPolluants:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition tarif_prévu égal à
+    non (texte sous forme AucunTexte)
+    et non (texte sous forme Cibsl421135_2022_01_01)
+
+  définition tarif égal à 0 €
+
+  # Tableau du 31 décembre 2023 : E 0 €, 1 100 €, plus polluants 500 €.
+  exception
+  définition tarif sous condition texte sous forme Cibsl421135_2023_12_31
+  conséquence égal à
+    selon catégorie sous forme
+    -- CatégorieE: 0 €
+    -- Catégorie1: 100 €
+    -- PlusPolluants: 500 €
+
+  # Tableau du 1er mars 2026 : E 0 €, 1 130 €, plus polluants 650 €.
+  exception
+  définition tarif sous condition texte sous forme Cibsl421135_2026_03_01
+  conséquence égal à
+    selon catégorie sous forme
+    -- CatégorieE: 0 €
+    -- Catégorie1: 130 €
+    -- PlusPolluants: 650 €
+
+  # Tableau du 1er janvier 2027 : E 0 €, 1 160 €, plus polluants 800 €.
+  exception
+  définition tarif sous condition texte sous forme Cibsl421135_2027_01_01
+  conséquence égal à
+    selon catégorie sous forme
+    -- CatégorieE: 0 €
+    -- Catégorie1: 160 €
+    -- PlusPolluants: 800 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPolluants:
+  résultat en_2023 contenu TarifPolluants
+  résultat e2024 contenu TarifPolluants
+  résultat un2024 contenu TarifPolluants
+  résultat plus2025 contenu TarifPolluants
+  résultat février2026 contenu TarifPolluants
+  résultat mars2026 contenu TarifPolluants
+  résultat plus2026 contenu TarifPolluants
+  résultat un2027 contenu TarifPolluants
+  résultat plus2027 contenu TarifPolluants
+
+champ d'application TestPolluants:
+  définition en_2023 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2023-06-30| -- catégorie: PlusPolluants }
+  assertion non en_2023.tarif_prévu
+  définition e2024 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2024-01-01| -- catégorie: CatégorieE }
+  assertion e2024.tarif_prévu
+  assertion e2024.tarif = 0 €
+  définition un2024 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2024-01-01| -- catégorie: Catégorie1 }
+  assertion un2024.tarif = 100 €
+  définition plus2025 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2025-12-31| -- catégorie: PlusPolluants }
+  assertion plus2025.tarif = 500 €
+  définition février2026 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2026-02-28| -- catégorie: Catégorie1 }
+  assertion février2026.tarif = 100 €
+  définition mars2026 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2026-03-01| -- catégorie: Catégorie1 }
+  assertion mars2026.tarif = 130 €
+  définition plus2026 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2026-12-12| -- catégorie: PlusPolluants }
+  assertion plus2026.tarif = 650 €
+  définition un2027 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2027-01-01| -- catégorie: Catégorie1 }
+  assertion un2027.tarif = 160 €
+  définition plus2027 égal à résultat de TarifPolluants avec
+    { -- date_appréciation: |2027-01-01| -- catégorie: PlusPolluants }
+  assertion plus2027.tarif = 800 €
+```

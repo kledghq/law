@@ -1,0 +1,898 @@
+/** Résultat fiscal et impôt sur les sociétés : bénéfice imposable, charges plafonnées, régimes de groupe et de participation. */
+
+import * as R from '@kledg/catala-runtime'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
+import * as A8 from '../generated/Cgi_8.js'
+import * as A38 from '../generated/Cgi_38.js'
+import * as A39 from '../generated/Cgi_39.js'
+import * as A39A from '../generated/Cgi_39_a.js'
+import * as A39Duodecies from '../generated/Cgi_39_duodecies.js'
+import * as A42Septies from '../generated/Cgi_42_septies.js'
+import * as A145 from '../generated/Cgi_145.js'
+import * as A206 from '../generated/Cgi_206.js'
+import * as A216 from '../generated/Cgi_216.js'
+import * as A217Octies from '../generated/Cgi_217_octies.js'
+import * as A223A from '../generated/Cgi_223_a.js'
+import * as A235TerC from '../generated/Cgi_235_ter_c.js'
+import * as A238Bis from '../generated/Cgi_238_bis.js'
+import * as A239BisAA from '../generated/Cgi_239_bis_aa.js'
+import * as A244QuaterW from '../generated/Cgi_244_quater_w.js'
+import * as A1668D from '../generated/Cgi_1668_d.js'
+
+type Version<T extends { tag: string }> = Exclude<T['tag'], 'AucunTexte'>
+
+/** The LEGIARTI id of each version of one article, as the source of a result. */
+const versions =
+  <V extends string>(label: string, ids: Record<V, string>) =>
+  (version: V): LawSource[] => [art(label, `LEGIARTI${ids[version]}`)]
+
+function rule<V extends string, T>(asOf: string, tag: V | 'AucunTexte', sources: (version: V) => LawSource[], compute: () => T): Dated<T> {
+  if (tag === 'AucunTexte') return { applicable: false, asOf }
+  return { applicable: true, asOf, version: tag, sources: sources(tag as V), ...compute() }
+}
+
+const share = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0 || x > 1) throw new RangeError(`${name} must be between 0 and 1, got ${x}`)
+  return R.Decimal.of(String(x))
+}
+const whole = (n: number, name: string): R.Integer => {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+  return BigInt(n)
+}
+const positive = (cts: number, name: string): R.Money => {
+  if (cts < 0) throw new RangeError(`${name} must not be negative, got ${cts}`)
+  return money(cts, name)
+}
+const num = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+
+// Sociétés de personnes (CGI art. 8)
+
+export type PartnershipForm = 'SNC' | 'SCS' | 'civil' | 'participation' | 'SARL' | 'EARL' | 'SA' | 'SAS' | 'SISA' | 'other'
+
+export interface PartnersTaxationInput {
+  asOf: string
+  form: PartnershipForm
+  /** The company opted for the régime of sociétés de capitaux (impôt sur les sociétés). */
+  optedForCorporateTax: boolean
+  /** Valid option for the régime of sociétés de personnes (art. 239 bis AA or 239 bis AB). */
+  optedForPartnershipRegime?: boolean
+  soleNaturalPersonPartner?: boolean
+  /** Société civile carrying on an activity of articles 34 and 35, outside the exceptions of article 239 ter. */
+  commercialActivity?: boolean
+  /** Société en participation: partners with unlimited liability whose names and addresses the administration knows. */
+  unlimitedPartnersKnown?: boolean
+}
+
+export interface PartnersTaxation {
+  partnersTaxedPersonally: boolean
+  /** Only the commandités, or the known partners with unlimited liability. */
+  someOfThePartnersOnly: boolean
+}
+
+const A8_SOURCES = versions<Version<A8.Texte>>('CGI, art. 8', { Cgi8_2012_05_07: '000025842591' })
+const A8_FORMS: Record<PartnershipForm, () => A8.Forme> = {
+  SNC: () => A8.Forme.SocieteEnNomCollectif(null),
+  SCS: () => A8.Forme.SocieteEnCommanditeSimple(null),
+  civil: () => A8.Forme.SocieteCivile(null),
+  participation: () => A8.Forme.SocieteEnParticipation(null),
+  SARL: () => A8.Forme.SocieteAResponsabiliteLimitee(null),
+  EARL: () => A8.Forme.ExploitationAgricoleAResponsabiliteLimitee(null),
+  SA: () => A8.Forme.SocieteAnonyme(null),
+  SAS: () => A8.Forme.SocieteParActionsSimplifiee(null),
+  SISA: () => A8.Forme.SocieteInterprofessionnelleDeSoinsAmbulatoires(null),
+  other: () => A8.Forme.AutreForme(null),
+}
+
+/** Whether the partners of a company are personally liable to income tax on their share of the profit. */
+export function partnersTaxation(input: PartnersTaxationInput): Dated<PartnersTaxation> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A8.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A8_SOURCES, () => {
+    const r = A8.impositionDesAssocies({
+      dateAppreciationIn: asOf,
+      formeIn: A8_FORMS[input.form](),
+      optionSocietesDeCapitauxIn: input.optedForCorporateTax,
+      optionSocietesDePersonnesIn: input.optedForPartnershipRegime ?? false,
+      associeUniquePersonnePhysiqueIn: input.soleNaturalPersonPartner ?? false,
+      activiteDesArticles34Et35In: input.commercialActivity ?? false,
+      membresIndefinimentResponsablesConnusIn: input.unlimitedPartnersKnown ?? false,
+    })
+    return { partnersTaxedPersonally: r.associesSoumisALImpotSurLeRevenu, someOfThePartnersOnly: r.unePartieDesAssociesSeulement }
+  })
+}
+
+// Bénéfice net (CGI art. 38, 2)
+
+export interface NetProfitInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  closingAssetsCents: number
+  closingLiabilitiesCents: number
+  openingAssetsCents: number
+  openingLiabilitiesCents: number
+  contributionsCents?: number
+  withdrawalsCents?: number
+  /** Reserves incorporated into capital on a merger or split without exchange of shares (ignored by the version of 2019-01-01). */
+  mergerIncorporationsCents?: number
+}
+
+export interface NetProfit {
+  closingNetAssetsCents: number
+  openingNetAssetsCents: number
+  netProfitCents: number
+}
+
+const A38_SOURCES = versions<Version<A38.Texte>>('CGI, art. 38, 2', {
+  Cgi38_2019_01_01: '000037990566',
+  Cgi38_2019_12_30: '000041464437',
+  Cgi38_2020_12_31: '000042907895',
+  Cgi38_2022_01_01: '000044988321',
+  Cgi38_2025_02_16: '000051203585',
+})
+
+/** Net profit as the change in net assets between opening and closing, less contributions, plus withdrawals. */
+export function netProfit(input: NetProfitInput): Dated<NetProfit> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A38.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A38_SOURCES, () => {
+    const r = A38.beneficeNet({
+      dateAppreciationIn: asOf,
+      valeursActifClotureIn: money(input.closingAssetsCents, 'closingAssetsCents'),
+      passifTiersClotureIn: money(input.closingLiabilitiesCents, 'closingLiabilitiesCents'),
+      valeursActifOuvertureIn: money(input.openingAssetsCents, 'openingAssetsCents'),
+      passifTiersOuvertureIn: money(input.openingLiabilitiesCents, 'openingLiabilitiesCents'),
+      supplementsApportIn: money(input.contributionsCents ?? 0, 'contributionsCents'),
+      prelevementsIn: money(input.withdrawalsCents ?? 0, 'withdrawalsCents'),
+      incorporationsFusionSansEchangeIn: money(input.mergerIncorporationsCents ?? 0, 'mergerIncorporationsCents'),
+    })
+    return { closingNetAssetsCents: cents(r.actifNetCloture), openingNetAssetsCents: cents(r.actifNetOuverture), netProfitCents: cents(r.beneficeNet) }
+  })
+}
+
+// Charges plafonnées (CGI art. 39)
+
+const A39_IDS: Record<Version<A39.Texte>, string> = {
+  Cgi39_2019_01_01: '000037988125',
+  Cgi39_2019_06_08: '000038687934',
+  Cgi39_2019_10_23: '000039261739',
+  Cgi39_2019_11_29: '000039427637',
+  Cgi39_2020_03_01: '000041469178',
+  Cgi39_2020_04_26: '000041822784',
+  Cgi39_2021_01_01: '000042908669',
+  Cgi39_2021_06_06: '000043615601',
+  Cgi39_2021_07_21: '000043829057',
+  Cgi39_2022_01_01: '000044978650',
+  Cgi39_2022_08_18: '000046196234',
+  Cgi39_2023_01_01: '000046872552',
+  Cgi39_2023_12_31: '000048846058',
+  Cgi39_2024_06_02: '000049641975',
+  Cgi39_2025_02_16: '000051213250',
+  Cgi39_2026_02_21: '000053542680',
+  Cgi39_2027_01_01: '000053154402',
+}
+
+export interface VehicleDepreciationCapInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  acquiredOn: string
+  /** CO2 emissions in grams per kilometre. */
+  co2GramsPerKm: number
+  /** Emissions measured by the WLTP method (new registration scheme), which matters from the version of 2020-03-01. */
+  wltp: boolean
+  acquisitionPriceCents: number
+  /** Depreciation charged for the exercice. */
+  depreciationCents: number
+}
+
+export interface VehicleDepreciationCap {
+  /** Part of the acquisition price above which depreciation is not deductible. */
+  capCents: number
+  /** Fraction of the price above the cap, between 0 and 1. */
+  nonDeductibleFraction: number
+  nonDeductibleCents: number
+  deductibleCents: number
+}
+
+/** Cap on the depreciation of passenger cars by CO2 emissions and acquisition date (art. 39, 4, a). */
+export function vehicleDepreciationCap(input: VehicleDepreciationCapInput): Dated<VehicleDepreciationCap> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 4, a', A39_IDS), () => {
+    const r = A39.plafondAmortissementVehicule({
+      dateAppreciationIn: asOf,
+      dateAcquisitionIn: day(input.acquiredOn),
+      emissionsIn: whole(input.co2GramsPerKm, 'co2GramsPerKm'),
+      methodeWltpIn: input.wltp,
+      prixAcquisitionIn: positive(input.acquisitionPriceCents, 'acquisitionPriceCents'),
+      amortissementExerciceIn: positive(input.depreciationCents, 'depreciationCents'),
+    })
+    return {
+      capCents: cents(r.plafond),
+      nonDeductibleFraction: num(r.fractionNonDeductible),
+      nonDeductibleCents: cents(r.amortissementNonDeductible),
+      deductibleCents: cents(r.amortissementDeductible),
+    }
+  })
+}
+
+export interface GoodwillAmortisationInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  acquiredOn: string
+  /** Acquired from a related company or one under the same natural person's control (excluded from the version of 2022-08-18). */
+  acquiredFromRelatedCompany: boolean
+}
+
+export interface GoodwillAmortisation {
+  /** The version of the article holds the temporary rule. */
+  ruleExists: boolean
+  /** Last day of the acquisition window. */
+  windowEnd: string
+  deductible: boolean
+}
+
+/** Whether the amortisation of a purchased goodwill is deductible (art. 39, 1, 2°, third paragraph). */
+export function goodwillAmortisation(input: GoodwillAmortisationInput): Dated<GoodwillAmortisation> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 1, 2°', A39_IDS), () => {
+    const r = A39.amortissementFondsCommercial({
+      dateAppreciationIn: asOf,
+      dateAcquisitionIn: day(input.acquiredOn),
+      acquisAupresEntrepriseLieeIn: input.acquiredFromRelatedCompany,
+    })
+    return { ruleExists: r.reglePrevue, windowEnd: iso(r.finPeriodeAcquisition), deductible: r.deductible }
+  })
+}
+
+export interface PartnerInterestLimitInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Interest paid to the partners on the sums they leave with the company. */
+  interestPaidCents: number
+  /** Average sums left with the company over the period. */
+  sumsLentCents: number
+  /** Limit rate of the exercice (published average bank rate), between 0 and 1. */
+  limitRate: number
+  /** Part of the year the sums were lent, between 0 and 1. */
+  yearFraction: number
+  capitalFullyPaidUp: boolean
+}
+
+export interface PartnerInterestLimit {
+  interestAtLimitRateCents: number
+  deductibleCents: number
+  nonDeductibleCents: number
+}
+
+/** Deductible interest on partners' current accounts (art. 39, 1, 3°). */
+export function partnerInterestLimit(input: PartnerInterestLimitInput): Dated<PartnerInterestLimit> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 1, 3°', A39_IDS), () => {
+    const r = A39.interetsComptesAssocies({
+      dateAppreciationIn: asOf,
+      interetsServisIn: positive(input.interestPaidCents, 'interestPaidCents'),
+      sommesMisesADispositionIn: positive(input.sumsLentCents, 'sumsLentCents'),
+      tauxLimiteIn: share(input.limitRate, 'limitRate'),
+      fractionAnneeIn: share(input.yearFraction, 'yearFraction'),
+      capitalEntierementLibereIn: input.capitalFullyPaidUp,
+    })
+    return {
+      interestAtLimitRateCents: cents(r.interetsAuTauxLimite),
+      deductibleCents: cents(r.interetsDeductibles),
+      nonDeductibleCents: cents(r.interetsNonDeductibles),
+    }
+  })
+}
+
+/** Number of highest-paid persons whose pay goes on the statement of general expenses: 10 above 200 employees, else 5 (art. 39, 5). */
+export function highestPaidHeadcount(input: { asOf: string; employees: number }): Dated<{ persons: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 5', A39_IDS), () => ({
+    persons: Number(A39.personnesLesMieuxRemunerees({ dateAppreciationIn: asOf, effectifIn: whole(input.employees, 'employees') }).nombreDePersonnes),
+  }))
+}
+
+// Amortissement dégressif (CGI art. 39 A, 1)
+
+export interface DecliningBalance {
+  /** False when the text gives no coefficient for the duration (under three years). */
+  coefficientExists: boolean
+  coefficient: number
+  straightLineRate: number
+  decliningRate: number
+}
+
+const A39A_SOURCES = versions<Version<A39A.Texte>>('CGI, art. 39 A, 1', { Cgi39a2018_12_31: '000037987291' })
+
+/** Coefficient (1,25, 1,75 or 2,25) and rate of declining-balance depreciation for a normal duration of use in years. */
+export function decliningBalance(input: { asOf: string; usefulLifeYears: number }): Dated<DecliningBalance> {
+  const asOf = day(input.asOf)
+  if (!Number.isFinite(input.usefulLifeYears) || input.usefulLifeYears <= 0) throw new RangeError(`usefulLifeYears must be positive, got ${input.usefulLifeYears}`)
+  return rule(input.asOf, A39A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A39A_SOURCES, () => {
+    const r = A39A.amortissementDegressif({ dateAppreciationIn: asOf, dureeNormaleIn: R.Decimal.of(String(input.usefulLifeYears)) })
+    return { coefficientExists: r.coefficientPrevu, coefficient: num(r.coefficient), straightLineRate: num(r.tauxLineaire), decliningRate: num(r.tauxDegressif) }
+  })
+}
+
+// Plus-values et moins-values à court ou à long terme (CGI art. 39 duodecies)
+
+export interface DisposalGainRegimeInput {
+  /** Day of the disposal. */
+  asOf: string
+  acquiredOn: string
+  depreciable: boolean
+  /** Gain (positive) or loss (negative) on the disposal. */
+  resultCents: number
+  /** Depreciation deducted for tax on the asset. */
+  depreciationDeductedCents: number
+}
+
+export interface DisposalGainRegime {
+  /** Day on which the asset has been held two years. */
+  twoYearsOn: string
+  heldTwoYears: boolean
+  shortTermCents: number
+  longTermCents: number
+}
+
+const A39_DUODECIES_SOURCES = versions<Version<A39Duodecies.Texte>>('CGI, art. 39 duodecies', {
+  Cgi39duodecies2018_12_01: '000037526755',
+  Cgi39duodecies2019_05_24: '000038613360',
+  Cgi39duodecies2019_07_21: '000041467915',
+  Cgi39duodecies2022_01_01: '000044989060',
+  Cgi39duodecies2025_02_16: '000051203546',
+})
+
+/** Split of a gain or loss on a fixed asset between short term and long term. */
+export function disposalGainRegime(input: DisposalGainRegimeInput): Dated<DisposalGainRegime> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A39Duodecies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A39_DUODECIES_SOURCES, () => {
+    const r = A39Duodecies.regimePlusOuMoinsValue({
+      dateAppreciationIn: asOf,
+      dateAcquisitionIn: day(input.acquiredOn),
+      bienAmortissableIn: input.depreciable,
+      resultatDeCessionIn: money(input.resultCents, 'resultCents'),
+      amortissementsDeduitsIn: positive(input.depreciationDeductedCents, 'depreciationDeductedCents'),
+    })
+    return { twoYearsOn: iso(r.finDesDeuxAns), heldTwoYears: r.detenuDeuxAns, shortTermCents: cents(r.courtTerme), longTermCents: cents(r.longTerme) }
+  })
+}
+
+// Subventions d'équipement (CGI art. 42 septies)
+
+export type GrantedAsset =
+  | { kind: 'depreciable' }
+  /** Not depreciable, with a clause of inalienability of that many years. */
+  | { kind: 'nonDepreciableInalienable'; years: number }
+  | { kind: 'nonDepreciable' }
+
+export interface InvestmentGrantShareInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  grantCents: number
+  asset: GrantedAsset
+  costCents: number
+  /** Depreciation of the asset for the exercice. */
+  depreciationCents: number
+  grantYear: number
+  exerciceYear: number
+  disposedDuringExercice: boolean
+  /** Part of the grant already added back to the results. */
+  alreadyTaxedCents: number
+}
+
+const A42_SEPTIES_SOURCES = versions<Version<A42Septies.Texte>>('CGI, art. 42 septies, 1', {
+  Cgi42septies2006_01_06: '000006302391',
+  Cgi42septies2022_01_01: '000044988654',
+  Cgi42septies2023_01_01: '000046868472',
+})
+
+/** Part of an investment grant added back to the taxable result of the exercice. */
+export function investmentGrantShare(input: InvestmentGrantShareInput): Dated<{ shareCents: number }> {
+  const asOf = day(input.asOf)
+  const asset = input.asset
+  return rule(input.asOf, A42Septies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A42_SEPTIES_SOURCES, () => {
+    const r = A42Septies.subventionRapportee({
+      dateAppreciationIn: asOf,
+      subventionIn: positive(input.grantCents, 'grantCents'),
+      immobilisationIn:
+        asset.kind === 'depreciable'
+          ? A42Septies.Immobilisation.Amortissable(null)
+          : asset.kind === 'nonDepreciableInalienable'
+            ? A42Septies.Immobilisation.NonAmortissableInalienable(count(asset.years, 'asset.years'))
+            : A42Septies.Immobilisation.NonAmortissableSansClause(null),
+      prixDeRevientIn: positive(input.costCents, 'costCents'),
+      dotationExerciceIn: positive(input.depreciationCents, 'depreciationCents'),
+      millesimeAttributionIn: count(input.grantYear, 'grantYear'),
+      millesimeExerciceIn: count(input.exerciceYear, 'exerciceYear'),
+      cedeePendantExerciceIn: input.disposedDuringExercice,
+      dejaRapporteIn: positive(input.alreadyTaxedCents, 'alreadyTaxedCents'),
+    })
+    return { shareCents: cents(r.partExercice) }
+  })
+}
+
+// Régime des sociétés mères (CGI art. 145 et 216)
+
+export interface ParentSubsidiaryRegimeInput {
+  /** Day the income from the holding is paid. */
+  asOf: string
+  /** Share of the capital and of the voting rights of the issuing company, between 0 and 1. */
+  capitalShare: number
+  votingShare: number
+  /** The holding company is controlled by non-profit bodies of article 206, 1 bis. */
+  controlledByNonProfitBodies?: boolean
+  registeredOrDeposited: boolean
+  fullOrBareOwnership: boolean
+  acquiredOn: string
+}
+
+export interface ParentSubsidiaryRegime {
+  eligible: boolean
+  /** 5 % of the capital. */
+  ordinaryThresholdMet: boolean
+  /** 2,5 % of the capital and 5 % of the voting rights, holding company controlled by non-profit bodies. */
+  nonProfitThresholdMet: boolean
+  holdingYears: number
+  holdingPeriodEnd: string
+  holdingPeriodDone: boolean
+}
+
+const A145_SOURCES = versions<Version<A145.Texte>>('CGI, art. 145, 1', {
+  Cgi145_2019_01_01: '000037990394',
+  Cgi145_2019_07_21: '000041467867',
+  Cgi145_2025_02_16: '000051203497',
+})
+
+/** Whether a holding qualifies for the parent-subsidiary regime, and the end of the holding period. */
+export function parentSubsidiaryRegime(input: ParentSubsidiaryRegimeInput): Dated<ParentSubsidiaryRegime> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A145.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A145_SOURCES, () => {
+    const r = A145.regimeSocietesMeres({
+      dateAppreciationIn: asOf,
+      partDuCapitalIn: share(input.capitalShare, 'capitalShare'),
+      partDesDroitsDeVoteIn: share(input.votingShare, 'votingShare'),
+      controleeParOrganismesSansButLucratifIn: input.controlledByNonProfitBodies ?? false,
+      titresNominatifsOuDeposesIn: input.registeredOrDeposited,
+      pleineOuNueProprieteIn: input.fullOrBareOwnership,
+      dateAcquisitionIn: day(input.acquiredOn),
+    })
+    return {
+      eligible: r.eligible,
+      ordinaryThresholdMet: r.seuilDeDroitCommun,
+      nonProfitThresholdMet: r.seuilDerogatoire,
+      holdingYears: Number(r.delaiDeConservationEnAnnees),
+      holdingPeriodEnd: iso(r.finDuDelaiDeConservation),
+      holdingPeriodDone: r.delaiAccompli,
+    }
+  })
+}
+
+export interface DividendCostShareInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Income from the holdings under the regime, tax credits included. */
+  dividendsCents: number
+  sameTaxGroup?: boolean
+  /** Both companies members of the group for more than one exercice (required from the version of 2023-12-31). */
+  membersForMoreThanOneExercice?: boolean
+  /** Subsidiary in the EU or EEA meeting the conditions of art. 216, I, 2° (or 3°). */
+  eligibleEuropeanSubsidiary?: boolean
+}
+
+export interface DividendCostShare {
+  reducedRateApplies: boolean
+  /** 0.05 or 0.01. */
+  rate: number
+  costShareCents: number
+  deductedCents: number
+}
+
+const A216_SOURCES = versions<Version<A216.Texte>>('CGI, art. 216, I', {
+  Cgi216_2019_01_01: '000037987536',
+  Cgi216_2020_07_25: '000042159298',
+  Cgi216_2023_12_31: '000048831340',
+})
+
+/** Quote-part de frais et charges on dividends under the parent-subsidiary regime: 5 %, or 1 % within a tax group. */
+export function dividendCostShare(input: DividendCostShareInput): Dated<DividendCostShare> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A216.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A216_SOURCES, () => {
+    const r = A216.quotePartFraisEtCharges({
+      dateAppreciationIn: asOf,
+      produitsDesParticipationsIn: positive(input.dividendsCents, 'dividendsCents'),
+      societesDuMemeGroupeIn: input.sameTaxGroup ?? false,
+      membresDepuisPlusDUnExerciceIn: input.membersForMoreThanOneExercice ?? false,
+      filialeEuropeenneEligibleIn: input.eligibleEuropeanSubsidiary ?? false,
+    })
+    return { reducedRateApplies: r.tauxReduitApplicable, rate: num(r.taux), costShareCents: cents(r.quotePart), deductedCents: cents(r.produitsRetranches) }
+  })
+}
+
+// Sociétés passibles de l'impôt sur les sociétés (CGI art. 206, 1 à 4)
+
+export type CompanyForm = 'SA' | 'SCA' | 'SAS' | 'SARL' | 'cooperative' | 'SNC' | 'civil' | 'SCS' | 'participation' | 'EARL' | 'otherProfitMaking'
+
+export interface CorporateTaxLiabilityInput {
+  asOf: string
+  form: CompanyForm
+  /** Option for the impôt sur les sociétés under article 239. */
+  optedForCorporateTax?: boolean
+  /** Valid option for the régime of sociétés de personnes (art. 239 bis AA or 239 bis AB). */
+  optedForPartnershipRegime?: boolean
+  soleNaturalPersonPartner?: boolean
+  /** Société civile carrying on an activity of articles 34 and 35, outside the exceptions of article 239 ter. */
+  commercialActivity?: boolean
+}
+
+/** `limitedPartnersShare`: only the share of the limited partners, or of the partners without unlimited liability. */
+export type CorporateTaxLiability = 'byLaw' | 'byOption' | 'limitedPartnersShare' | 'none'
+
+const A206_SOURCES = versions<Version<A206.Texte>>('CGI, art. 206', {
+  Cgi206_2018_06_23: '000037099527',
+  Cgi206_2019_06_08: '000038687303',
+  Cgi206_2019_12_30: '000041467265',
+  Cgi206_2020_12_31: '000042909891',
+  Cgi206_2021_06_12: '000043662512',
+  Cgi206_2022_01_01: '000044988375',
+  Cgi206_2022_05_07: '000045765504',
+  Cgi206_2023_06_03: '000047622902',
+  Cgi206_2024_06_02: '000049641676',
+  Cgi206_2025_06_19: '000051765059',
+  Cgi206_2026_07_01: '000054373514',
+})
+const A206_FORMS: Record<CompanyForm, () => A206.Forme> = {
+  SA: () => A206.Forme.SocieteAnonyme(null),
+  SCA: () => A206.Forme.SocieteEnCommanditeParActions(null),
+  SAS: () => A206.Forme.SocieteParActionsSimplifiee(null),
+  SARL: () => A206.Forme.SocieteAResponsabiliteLimitee(null),
+  cooperative: () => A206.Forme.SocieteCooperative(null),
+  SNC: () => A206.Forme.SocieteEnNomCollectif(null),
+  civil: () => A206.Forme.SocieteCivile(null),
+  SCS: () => A206.Forme.SocieteEnCommanditeSimple(null),
+  participation: () => A206.Forme.SocieteEnParticipation(null),
+  EARL: () => A206.Forme.ExploitationAgricoleAResponsabiliteLimitee(null),
+  otherProfitMaking: () => A206.Forme.AutrePersonneMoraleLucrative(null),
+}
+const A206_LIABILITY: Record<A206.Assujettissement['tag'], CorporateTaxLiability> = {
+  DePleinDroit: 'byLaw',
+  SurOption: 'byOption',
+  PartDesCommanditaires: 'limitedPartnersShare',
+  NonPassible: 'none',
+}
+
+/** Whether a company is liable to the impôt sur les sociétés by law, by option, or not, from its legal form. */
+export function corporateTaxLiability(input: CorporateTaxLiabilityInput): Dated<{ liability: CorporateTaxLiability }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A206.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A206_SOURCES, () => {
+    const r = A206.assujettissementImpotSocietes({
+      dateAppreciationIn: asOf,
+      formeIn: A206_FORMS[input.form](),
+      optionImpotSurLesSocietesIn: input.optedForCorporateTax ?? false,
+      optionSocietesDePersonnesIn: input.optedForPartnershipRegime ?? false,
+      associeUniquePersonnePhysiqueIn: input.soleNaturalPersonPartner ?? false,
+      activiteDesArticles34Et35In: input.commercialActivity ?? false,
+    })
+    return { liability: A206_LIABILITY[r.assujettissement.tag] }
+  })
+}
+
+// Amortissement exceptionnel des titres de PME innovantes (CGI art. 217 octies)
+
+export interface InnovativeSmeAmortisationInput {
+  asOf: string
+  /** Sums paid for the subscription. */
+  paidCents: number
+  /** Value of the securities held that may be amortised (of the group for a member of a tax group). */
+  securitiesValueCents: number
+  /** Total assets of the company (of the group for a member of a tax group). */
+  totalAssetsCents: number
+  /** Highest share of the capital or voting rights of the SME held, directly or not, between 0 and 1. */
+  shareHeld: number
+}
+
+export interface InnovativeSmeAmortisation {
+  years: number
+  annuityCents: number
+  /** 1 % of the total assets. */
+  securitiesCapCents: number
+  capRespected: boolean
+  /** Not more than 20 % of the capital or voting rights. */
+  holdingRespected: boolean
+  allowed: boolean
+}
+
+const A217_OCTIES_SOURCES = versions<Version<A217Octies.Texte>>('CGI, art. 217 octies', { Cgi217octies2016_01_01: '000031817157' })
+
+/** Five-year exceptional amortisation of investments in innovative SMEs, and its two computed limits. */
+export function innovativeSmeAmortisation(input: InnovativeSmeAmortisationInput): Dated<InnovativeSmeAmortisation> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A217Octies.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A217_OCTIES_SOURCES, () => {
+    const r = A217Octies.amortissementExceptionnel({
+      dateAppreciationIn: asOf,
+      sommesVerseesIn: positive(input.paidCents, 'paidCents'),
+      valeurDesTitresIn: positive(input.securitiesValueCents, 'securitiesValueCents'),
+      totalDeLActifIn: positive(input.totalAssetsCents, 'totalAssetsCents'),
+      partDetenueIn: share(input.shareHeld, 'shareHeld'),
+    })
+    return {
+      years: Number(r.dureeEnAnnees),
+      annuityCents: cents(r.annuite),
+      securitiesCapCents: cents(r.plafondDesTitres),
+      capRespected: r.plafondRespecte,
+      holdingRespected: r.detentionRespectee,
+      allowed: r.amortissementAdmis,
+    }
+  })
+}
+
+// Groupe fiscal (CGI art. 223 A)
+
+export interface GroupHoldingInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Securities making up the capital of the company. */
+  capitalSecurities: number
+  /** Those held by the parent company, directly or through companies of the group. */
+  heldSecurities: number
+  /** Securities issued or granted to employees (art. 223 A, I, sixth paragraph), set aside up to 10 % of the capital. */
+  employeeSecurities?: number
+}
+
+export interface GroupHolding {
+  setAsideSecurities: number
+  holdingRate: number
+  /** 95 % at least. */
+  thresholdMet: boolean
+  optionExercices: number
+}
+
+const A223A_SOURCES = versions<Version<A223A.Texte>>('CGI, art. 223 A', {
+  Cgi223a2015_08_08: '000031011058',
+  Cgi223a2021_01_01: '000042340402',
+  Cgi223a2023_12_31: '000048834056',
+})
+
+/** Holding rate of a company by the parent of a tax group, employees' securities set aside, against the 95 % threshold. */
+export function groupHolding(input: GroupHoldingInput): Dated<GroupHolding> {
+  const asOf = day(input.asOf)
+  const capital = count(input.capitalSecurities, 'capitalSecurities')
+  const held = whole(input.heldSecurities, 'heldSecurities')
+  const employees = whole(input.employeeSecurities ?? 0, 'employeeSecurities')
+  if (held > capital) throw new RangeError('heldSecurities must not exceed capitalSecurities')
+  return rule(input.asOf, A223A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223A_SOURCES, () => {
+    const r = A223A.detentionGroupe({ dateAppreciationIn: asOf, titresDuCapitalIn: capital, titresDetenusIn: held, titresDesSalariesIn: employees })
+    return {
+      setAsideSecurities: num(r.titresEcartes),
+      holdingRate: num(r.tauxDeDetention),
+      thresholdMet: r.seuilAtteint,
+      optionExercices: Number(r.dureeOptionEnExercices),
+    }
+  })
+}
+
+// Taxe sur les actifs non professionnels (CGI art. 235 ter C)
+
+export interface NonProfessionalAssetsTaxInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Market value of all the assets held. */
+  assetsMarketValueCents: number
+  /** Highest share of voting or financial rights held by a natural person (art. 235 ter C, I, B, 1), between 0 and 1. */
+  naturalPersonShare: number
+  decisionPowerInFact?: boolean
+  passiveIncomeCents: number
+  /** Operating and financial income of the exercice, reversals excluded. */
+  operatingAndFinancialIncomeCents: number
+  /** Taxable base: market value of the assets of II, after debts and professional use. */
+  baseCents: number
+}
+
+export interface NonProfessionalAssetsTax {
+  /** Assets of 5 000 000 € or more. */
+  assetsConditionMet: boolean
+  holdingConditionMet: boolean
+  /** Passive income above 50 % of the income. */
+  passiveIncomeConditionMet: boolean
+  due: boolean
+  rate: number
+  taxCents: number
+}
+
+const A235_TER_C_SOURCES = versions<Version<A235TerC.Texte>>('CGI, art. 235 ter C', { Cgi235terc2026_02_21: '000053542687' })
+
+/** The three conditions of the tax on non-professional assets of holding companies, and the tax at 20 %. */
+export function nonProfessionalAssetsTax(input: NonProfessionalAssetsTaxInput): Dated<NonProfessionalAssetsTax> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A235TerC.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A235_TER_C_SOURCES, () => {
+    const r = A235TerC.taxeActifsNonProfessionnels({
+      dateAppreciationIn: asOf,
+      valeurVenaleDesActifsIn: positive(input.assetsMarketValueCents, 'assetsMarketValueCents'),
+      partDetenueParUnePersonnePhysiqueIn: share(input.naturalPersonShare, 'naturalPersonShare'),
+      pouvoirDeDecisionEnFaitIn: input.decisionPowerInFact ?? false,
+      revenusPassifsIn: positive(input.passiveIncomeCents, 'passiveIncomeCents'),
+      produitsExploitationEtFinanciersIn: positive(input.operatingAndFinancialIncomeCents, 'operatingAndFinancialIncomeCents'),
+      assietteIn: positive(input.baseCents, 'baseCents'),
+    })
+    return {
+      assetsConditionMet: r.conditionActifs,
+      holdingConditionMet: r.conditionDetention,
+      passiveIncomeConditionMet: r.conditionRevenusPassifs,
+      due: r.taxeDue,
+      rate: num(r.taux),
+      taxCents: cents(r.taxe),
+    }
+  })
+}
+
+// Mécénat (CGI art. 238 bis)
+
+export interface PatronageReductionInput {
+  /** Closing day of the exercice of the gifts. */
+  asOf: string
+  /** Gifts giving right to the reduction, other than those of the next line. */
+  giftsCents: number
+  /** Gifts to non-profit bodies helping people in difficulty (always at 60 %). */
+  giftsToAidBodiesCents?: number
+  turnoverCents: number
+}
+
+export interface PatronageReduction {
+  /** Ceiling of the gifts taken into account for the exercice. */
+  ceilingCents: number
+  retainedGiftsCents: number
+  /** Excess that carries over to the five following exercices. */
+  carriedForwardCents: number
+  reductionBeforeCeilingCents: number
+  reductionCents: number
+  /** Gifts above 10 000 €: declaration of art. 238 bis, 6 (repealed in the version of 2027-01-01). */
+  declarationRequired: boolean
+}
+
+const A238_BIS_SOURCES = versions<Version<A238Bis.Texte>>('CGI, art. 238 bis', {
+  Cgi238bis2018_12_31: '000037988777',
+  Cgi238bis2019_12_31: '000038032278',
+  Cgi238bis2020_12_31: '000041470858',
+  Cgi238bis2022_01_01: '000043984257',
+  Cgi238bis2023_01_01: '000046861121',
+  Cgi238bis2024_01_01: '000048806502',
+  Cgi238bis2025_02_16: '000051217200',
+  Cgi238bis2026_07_10: '000054402913',
+  Cgi238bis2027_01_01: '000054140350',
+})
+
+/** Tax reduction for corporate gifts: 60 % (40 % above 2 M€), within 20 000 € or 5 per mille of the turnover. */
+export function patronageReduction(input: PatronageReductionInput): Dated<PatronageReduction> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A238Bis.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A238_BIS_SOURCES, () => {
+    const r = A238Bis.reductionMecenat({
+      dateAppreciationIn: asOf,
+      versementsIn: positive(input.giftsCents, 'giftsCents'),
+      versementsAideAuxPersonnesIn: positive(input.giftsToAidBodiesCents ?? 0, 'giftsToAidBodiesCents'),
+      chiffreAffairesIn: positive(input.turnoverCents, 'turnoverCents'),
+    })
+    return {
+      ceilingCents: cents(r.plafond),
+      retainedGiftsCents: cents(r.versementsRetenus),
+      carriedForwardCents: cents(r.excedentReportable),
+      reductionBeforeCeilingCents: cents(r.reductionAvantPlafond),
+      reductionCents: cents(r.reduction),
+      declarationRequired: r.declarationRequise,
+    }
+  })
+}
+
+// SARL de famille (CGI art. 239 bis AA)
+
+export interface FamilyCompanyOptionInput {
+  asOf: string
+  isSarl: boolean
+  /** Industrial, commercial, craft or agricultural activity. */
+  eligibleActivity: boolean
+  /** All partners are direct-line relatives, siblings, spouses or civil partners. */
+  allPartnersFamily: boolean
+  allPartnersAgree: boolean
+}
+
+const A239_BIS_AA_SOURCES = versions<Version<A239BisAA.Texte>>('CGI, art. 239 bis AA', { Cgi239bisaa2005_01_01: '000006309269' })
+
+/** Whether a family SARL may opt for the régime of sociétés de personnes. */
+export function familyCompanyOption(input: FamilyCompanyOptionInput): Dated<{ optionPossible: boolean }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A239BisAA.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A239_BIS_AA_SOURCES, () => ({
+    optionPossible: A239BisAA.optionSocieteDeFamille({
+      dateAppreciationIn: asOf,
+      societeAResponsabiliteLimiteeIn: input.isSarl,
+      activiteIndustrielleCommercialeArtisanaleOuAgricoleIn: input.eligibleActivity,
+      associesTousDeLaFamilleIn: input.allPartnersFamily,
+      accordDeTousLesAssociesIn: input.allPartnersAgree,
+    }).optionPossible,
+  }))
+}
+
+// Crédit d'impôt pour les investissements productifs outre-mer (CGI art. 244 quater W, III)
+
+export interface OverseasInvestmentCreditInput {
+  /** Day the investment is put into service. */
+  asOf: string
+  /** Base of the credit (art. 244 quater W, II). */
+  baseCents: number
+  subjectToCorporateTax: boolean
+  inGuyaneOrMayotte?: boolean
+  /** Investment of the third paragraph of II, 1, which the 45,9 % rate does not cover. */
+  excludedFromIncrease?: boolean
+  /** Fishing vessel of 24 to 40 metres of art. 199 undecies B, I quinquies (25 % from the version of 2024-03-29). */
+  reducedRateFishingVessel?: boolean
+}
+
+const A244_QUATER_W_SOURCES = versions<Version<A244QuaterW.Texte>>('CGI, art. 244 quater W, III', {
+  Cgi244quaterw2018_12_31: '000037987328',
+  Cgi244quaterw2019_06_08: '000038687074',
+  Cgi244quaterw2019_12_30: '000041471666',
+  Cgi244quaterw2020_03_01: '000041525287',
+  Cgi244quaterw2020_07_25: '000042159651',
+  Cgi244quaterw2022_01_01: '000044988430',
+  Cgi244quaterw2022_12_31: '000045037950',
+  Cgi244quaterw2023_01_01: '000046859851',
+  Cgi244quaterw2024_01_01: '000048826265',
+  Cgi244quaterw2024_03_29: '000049333125',
+  Cgi244quaterw2025_02_16: '000051203023',
+  Cgi244quaterw2026_01_01: '000053544344',
+})
+
+/** Rate and amount of the tax credit for productive investments overseas: 35 % under corporate tax, 38,25 % or 45,9 % under income tax. */
+export function overseasInvestmentCredit(input: OverseasInvestmentCreditInput): Dated<{ rate: number; creditCents: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A244QuaterW.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A244_QUATER_W_SOURCES, () => {
+    const r = A244QuaterW.creditImpotOutreMer({
+      dateAppreciationIn: asOf,
+      assietteIn: positive(input.baseCents, 'baseCents'),
+      soumiseALImpotSurLesSocietesIn: input.subjectToCorporateTax,
+      realiseEnGuyaneOuAMayotteIn: input.inGuyaneOrMayotte ?? false,
+      excluDeLaMajorationIn: input.excludedFromIncrease ?? false,
+      navireDePecheATauxReduitIn: input.reducedRateFishingVessel ?? false,
+    })
+    return { rate: num(r.taux), creditCents: cents(r.credit) }
+  })
+}
+
+// Versements anticipés de la contribution sociale (CGI art. 1668 D)
+
+export interface SocialContributionInstalmentsInput {
+  asOf: string
+  /** Impôt sur les sociétés of the previous exercice, at the rates of art. 219, I. */
+  previousCorporateTaxCents: number
+  /** Allowance of art. 235 ter ZC, I (763 000 € per twelve months). */
+  allowanceCents: number
+  alreadyPaidCents?: number
+  /** Contribution the company expects to owe in the end. */
+  expectedContributionCents?: number
+}
+
+export interface SocialContributionInstalments {
+  baseCents: number
+  /** Total of the four instalments. */
+  totalCents: number
+  instalments: number
+  /** The instalments already paid reach the expected contribution. */
+  mayStopPaying: boolean
+}
+
+const A1668D_SOURCES = versions<Version<A1668D.Texte>>('CGI, art. 1668 D, I', { Cgi1668d2010_05_01: '000022178453' })
+
+/** Advance payments of the social contribution: 3,3 % of the previous corporate tax above the allowance. */
+export function socialContributionInstalments(input: SocialContributionInstalmentsInput): Dated<SocialContributionInstalments> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A1668D.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A1668D_SOURCES, () => {
+    const r = A1668D.versementsAnticipes({
+      dateAppreciationIn: asOf,
+      impotSocietesPrecedentIn: positive(input.previousCorporateTaxCents, 'previousCorporateTaxCents'),
+      abattementIn: positive(input.allowanceCents, 'allowanceCents'),
+      versementsDejaPayesIn: positive(input.alreadyPaidCents ?? 0, 'alreadyPaidCents'),
+      contributionPrevueIn: positive(input.expectedContributionCents ?? 0, 'expectedContributionCents'),
+    })
+    return {
+      baseCents: cents(r.base),
+      totalCents: cents(r.montantDesVersements),
+      instalments: Number(r.nombreDeVersements),
+      mayStopPaying: r.dispenseDeNouveauxVersements,
+    }
+  })
+}

@@ -1,0 +1,112 @@
+> Module Cibs_l171_2
+
+## Code des impositions sur les biens et services, article L171-2
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VII : PAIEMENT DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES_
+
+**What this article computes.** Le paiement des impositions constatées par déclaration. Le champ
+PaiementDesImpositions donne la date à laquelle les montants dus sont
+acquittés : le jour du dépôt de la déclaration (premier alinéa), sauf
+lorsque la déclaration est la déclaration en douane, où le paiement suit les
+règles des droits de douane. À compter du 1er janvier 2027, cet article
+reprend pour la TVA la règle de l'article 1692 du code général des impôts.
+
+Seule la rédaction du 1er janvier 2027 est tenue : les rédactions de 2022 à
+2026 ne s'appliquaient pas à la TVA. Laissé à l'appréciation : les échéances
+propres à l'importation fixées par arrêté (deuxième alinéa) et les
+impositions qui ne sont pas constatées par déclaration (troisième alinéa).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1712_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PaiementDesImpositions:
+  entrée date_appréciation contenu date
+  entrée date_dépôt_déclaration contenu date
+  entrée déclaration_en_douane contenu booléen
+  interne texte contenu Texte
+  résultat paiement_au_dépôt contenu booléen
+  résultat date_paiement contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl1712_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000053150402
+
+Les montants dus au titre des impositions constatées par déclaration sont
+acquittés par le déclarant lors du dépôt de cette dernière. Toutefois, lorsque
+cette déclaration est la déclaration en douane, l'acquittement intervient dans
+les conditions prévues par les dispositions régissant les droits de douane.
+
+En cas de déclaration lors de l'importation, un arrêté du ministre chargé du
+budget peut, par dérogation au premier alinéa, déterminer des échéances de
+paiement spécifiques, qui ne peuvent être fixées au-delà du dernier jour de
+l'année civile qui suit cette déclaration.
+
+Les montants dus au titre des impositions qui ne sont pas constatées par
+déclaration sont acquittés aux échéances déterminées par décret, au plus tard
+à la fin de l'année qui suit la constatation.
+
+```catala
+champ d'application PaiementDesImpositions:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, première et seconde phrases.
+  définition paiement_au_dépôt égal à
+    non (texte sous forme AucunTexte) et non déclaration_en_douane
+  définition date_paiement égal à date_dépôt_déclaration
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPaiement:
+  résultat en_2027 contenu PaiementDesImpositions
+  résultat en_douane contenu PaiementDesImpositions
+
+champ d'application TestPaiement:
+  définition en_2027 égal à résultat de PaiementDesImpositions avec {
+    -- date_appréciation: |2027-01-01|
+    -- date_dépôt_déclaration: |2027-01-19|
+    -- déclaration_en_douane: faux
+  }
+  définition en_douane égal à résultat de PaiementDesImpositions avec {
+    -- date_appréciation: |2027-02-24|
+    -- date_dépôt_déclaration: |2027-02-24|
+    -- déclaration_en_douane: vrai
+  }
+  assertion en_2027.paiement_au_dépôt
+  assertion en_2027.date_paiement = |2027-01-19|
+  assertion non en_douane.paiement_au_dépôt
+```

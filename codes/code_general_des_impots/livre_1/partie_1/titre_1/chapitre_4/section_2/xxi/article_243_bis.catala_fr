@@ -1,0 +1,125 @@
+> Module Cgi_243_bis
+
+## Code général des impôts, article 243 bis
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre IV : Dispositions communes aux impôts et taxes, revenus et bénéfices visés aux chapitres I à III ; Section II : Impôt sur le revenu et impôt sur les sociétés ; XXI : Mesures de publicité_
+
+**What this article computes.** Le rappel des dividendes dans les rapports et les propositions de résolution
+d'affectation du résultat. Le champ RappelDividendes donne le nombre
+d'exercices précédents à rappeler (trois), le taux de l'abattement de
+l'article 158, 3, 2° que cite l'article (40 %) et, pour un exercice, la
+ventilation à mentionner : dividendes mis en distribution, revenus distribués
+éligibles à l'abattement, revenus distribués non éligibles (la différence).
+
+Laissé à l'appréciation : l'éligibilité des revenus à l'abattement (qualité
+des bénéficiaires, nature de la distribution), la ventilation par catégorie
+d'actions ou de parts, et le second alinéa (information de l'établissement
+payeur pour les distributions qui ne résultent pas d'une décision
+d'assemblée). Rédaction en vigueur depuis le 1er janvier 2007.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi243bis_2007_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RappelDividendes:
+  entrée date_appréciation contenu date
+  # Dividendes mis en distribution au titre d'un exercice.
+  entrée dividendes_distribués contenu argent
+  # Part éligible à l'abattement de l'article 158, 3, 2°.
+  entrée revenus_éligibles contenu argent
+  interne texte contenu Texte
+  résultat exercices_à_rappeler contenu entier
+  résultat taux_abattement contenu décimal
+  résultat revenus_non_éligibles contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-01-01|
+  conséquence égal à Cgi243bis_2007_01_01
+```
+
+### Version à compter du 2007-01-01 | LEGIARTI000006304154
+
+Les rapports présentés et les propositions de résolution soumises aux
+assemblées générales d'associés ou d'actionnaires en vue de l'affectation des
+résultats de chaque exercice, doivent mentionner le montant des dividendes qui
+ont été mis en distribution au titre des trois exercices précédents, le
+montant des revenus distribués au titre de ces mêmes exercices éligibles à
+l'abattement de 40 % mentionné au 2° du 3 de l'article 158 ainsi que celui des
+revenus distribués non éligibles à cet abattement, ventilés par catégorie
+d'actions ou de parts.
+
+Pour les revenus distribués qui ne résultent pas de décisions des assemblées
+mentionnées à l'alinéa précédent, la société distributrice communique à
+l'établissement payeur lors de la mise en paiement de la distribution la
+fraction correspondante éligible à l'abattement de 40 % mentionné au 2° du 3
+de l'article 158 ainsi que celle non éligible à cet abattement, ventilées par
+catégorie d'actions ou de parts. Cette information est tenue à la disposition
+des actionnaires ou associés.
+
+```catala
+champ d'application RappelDividendes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa.
+  définition exercices_à_rappeler égal à
+    si texte sous forme AucunTexte alors 0 sinon 3
+  définition taux_abattement égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 40 %
+  définition revenus_non_éligibles égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon dividendes_distribués - revenus_éligibles
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRappel:
+  résultat tout_éligible contenu RappelDividendes
+  résultat partiel contenu RappelDividendes
+
+champ d'application TestRappel:
+  définition tout_éligible égal à résultat de RappelDividendes avec {
+    -- date_appréciation: |2026-06-30|
+    -- dividendes_distribués: 50 000 €
+    -- revenus_éligibles: 50 000 €
+  }
+  # Montant au-delà de 2^31 centimes.
+  définition partiel égal à résultat de RappelDividendes avec {
+    -- date_appréciation: |2019-01-01|
+    -- dividendes_distribués: 40 000 000 €
+    -- revenus_éligibles: 10 000 000,50 €
+  }
+  assertion tout_éligible.exercices_à_rappeler = 3
+  assertion tout_éligible.taux_abattement = 40 %
+  assertion tout_éligible.revenus_non_éligibles = 0 €
+  assertion partiel.revenus_non_éligibles = 29 999 999,50 €
+```

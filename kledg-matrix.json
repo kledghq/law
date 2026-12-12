@@ -244,8 +244,8 @@
   "status": "candidate"
  },
  "Code des impositions sur les biens et services|L421-94": {
-  "note": "Tax on company vehicles: rates",
-  "status": "candidate"
+  "note": "List of the taxes on vehicles; computes nothing (tariffs are in L421-120 and following)",
+  "status": "not-suited"
  },
  "Code du travail|L3133-1": {
   "note": "Public holidays (deadlines moved to the next working day)",
@@ -256,12 +256,12 @@
   "status": "not-suited"
  },
  "Code du travail|L6352-11": {
-  "note": "Training: annual report (BPF) deadline",
-  "status": "candidate"
+  "note": "Duty to file the training report; the deadline is in R6352-23",
+  "status": "not-suited"
  },
  "Code du travail|R6352-22": {
-  "note": "BPF due date",
-  "status": "candidate"
+  "note": "Content of the training report; the deadline is in R6352-23",
+  "status": "not-suited"
  },
  "Code du travail|R6352-23": {
   "note": "BPF contents",
@@ -488,8 +488,8 @@
   "status": "candidate"
  },
  "Code général des impôts|237 septies": {
-  "note": "Cited for a form line",
-  "status": "partial"
+  "note": "Transition to the component method, spread over five exercices ended in 2009",
+  "status": "not-suited"
  },
  "Code général des impôts|238": {
   "note": "Cited for a form box",
@@ -544,16 +544,16 @@
   "status": "partial"
  },
  "Code général des impôts|261 C": {
-  "note": "VAT exemptions of financial operations",
-  "status": "partial"
+  "note": "List of exempt banking, insurance and stamp operations, no threshold or date",
+  "status": "not-suited"
  },
  "Code général des impôts|261 D": {
   "note": "VAT exemptions of lettings",
   "status": "partial"
  },
  "Code général des impôts|262": {
-  "note": "VAT exemptions of exports and transport",
-  "status": "partial"
+  "note": "List of export and international exemptions; its figures are not Kledg inputs",
+  "status": "not-suited"
  },
  "Code général des impôts|269": {
   "note": "When VAT is due: delivery, payment or debits option",
@@ -628,8 +628,8 @@
   "status": "candidate"
  },
  "Code général des impôts|39 quinquies": {
-  "note": "Tax-deductible provisions: conditions",
-  "status": "partial"
+  "note": "Repealed cross-reference with no computation; Kledg means 39 quinquies H",
+  "status": "not-suited"
  },
  "Code général des impôts|42 septies": {
   "note": "Investment grants spread like the depreciation",
@@ -644,8 +644,8 @@
   "status": "not-suited"
  },
  "Code général des impôts|57": {
-  "note": "Transfer pricing: a judgment",
-  "status": "partial"
+  "note": "Transfer pricing: a judgment on arm's-length terms, no threshold or rate",
+  "status": "not-suited"
  },
  "Code général des impôts|62": {
   "note": "Majority manager's pay taxed as salary: who",
@@ -748,8 +748,8 @@
   "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|811-6": {
-  "note": "Small companies' annex: who may present it",
-  "status": "candidate"
+  "note": "Materiality and order of presentation of the annex: no rule with inputs and an output",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|811-7": {
   "note": "Micro companies: optional annex, statements after the balance sheet",
@@ -768,87 +768,87 @@
   "status": "candidate"
  },
  "PCG (règlement ANC n° 2014-03)|831-1": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|831-2": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|831-4": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-1": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-10": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-11": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-12": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-15": {
   "note": "Annex item: the figures come from the books, the text is written",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|832-19": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-2": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-21": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-3": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-5": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|832-9": {
   "note": "Annex item: the figures come from the books, the text is written",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|833-2": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|834-2": {
   "note": "Annex item: the figures come from the books, the text is written",
   "status": "partial"
  },
  "PCG (règlement ANC n° 2014-03)|835-1": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|835-2": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|836-1": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|836-3": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  },
  "PCG (règlement ANC n° 2014-03)|837-1": {
-  "note": "Annex item: the figures come from the books, the text is written",
-  "status": "partial"
+  "note": "List of information or table model of the annex; who must give it is in 811-7 to 811-9",
+  "status": "not-suited"
  }
 }

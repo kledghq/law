@@ -1,0 +1,488 @@
+/**
+ * Impôts locaux des entreprises (CFE, CVAE, plafonnement de la CET) et taxes
+ * annuelles sur les véhicules de tourisme affectés à des fins économiques.
+ *
+ * Yearly rules take the year of imposition: the version of the law is the
+ * one in force on 1 January of that year. Rules whose version changes within
+ * a year take a day (asOf).
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { art, cents, count, day, iso, money, type Dated } from './common.js'
+import * as BareRental from '../generated/Cgi_1447.js'
+import * as Base from '../generated/Cgi_1467.js'
+import * as CfeDecl from '../generated/Cgi_1477.js'
+import * as CfeYear from '../generated/Cgi_1478.js'
+import * as Liability from '../generated/Cgi_1586_ter.js'
+import * as Rate from '../generated/Cgi_1586_quater.js'
+import * as FullYear from '../generated/Cgi_1586_quinquies.js'
+import * as VaCap from '../generated/Cgi_1586_sexies.js'
+import * as VaDecl from '../generated/Cgi_1586_octies.js'
+import * as Cap from '../generated/Cgi_1647_b_sexies.js'
+import * as Minimum from '../generated/Cgi_1647_d.js'
+import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
+import * as CvaeInst from '../generated/Cgi_1679_septies.js'
+import * as VehAmount from '../generated/Cibs_l421_107.js'
+import * as Wltp from '../generated/Cibs_l421_120.js'
+import * as Nedc from '../generated/Cibs_l421_121.js'
+import * as Power from '../generated/Cibs_l421_122.js'
+import * as E85 from '../generated/Cibs_l421_125.js'
+import * as Pollutants from '../generated/Cibs_l421_135.js'
+
+const firstOfYear = (year: number): string => {
+  if (!Number.isSafeInteger(year) || year < 1 || year > 9999) throw new RangeError(`year must be a calendar year, got ${year}`)
+  return `${String(year).padStart(4, '0')}-01-01`
+}
+const number = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+const decimal = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0) throw new RangeError(`${name} must be a number at least 0, got ${x}`)
+  return R.Decimal.of(String(x))
+}
+const whole = (n: number, name: string): R.Integer => {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number at least 0, got ${n}`)
+  return BigInt(n)
+}
+/** The LEGIARTI id of the version a Texte constructor names. */
+const idOf = (ids: Readonly<Record<string, string>>, tag: string): string => {
+  const id = ids[tag]
+  if (id === undefined) throw new Error(`No LEGIARTI id for the version ${tag}`)
+  return id
+}
+
+// CVAE: who is subject to it (CGI art. 1586 ter)
+
+const IDS_1586_TER = {
+  Cgi1586ter2014_01_01: 'LEGIARTI000028429161',
+  Cgi1586ter2015_01_01: 'LEGIARTI000030023368',
+  Cgi1586ter2017_01_01: 'LEGIARTI000033809254',
+  Cgi1586ter2019_01_01: 'LEGIARTI000036363846',
+  Cgi1586ter2020_12_31: 'LEGIARTI000042907997',
+  Cgi1586ter2023_01_01: 'LEGIARTI000046875592',
+  Cgi1586ter2024_01_01: 'LEGIARTI000048847020',
+  Cgi1586ter2027_01_01: 'LEGIARTI000053188762',
+}
+
+/** Whether a turnover puts the company under the CVAE (above 152 500 €), and the rate of the value added the article sets (1,5 % until 2020, 0,75 % in 2021 and 2022, none since: 0). No rule from 2030, the CVAE is abolished. */
+export function cvaeLiability(input: { year: number; turnoverCents: number }): Dated<{ thresholdCents: number; liable: boolean; rateSetByArticle: boolean; ratePercent: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Liability.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Liability.assujettissement({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 ter', idOf(IDS_1586_TER, texte.tag))], thresholdCents: cents(r.seuil), liable: r.soumise, rateSetByArticle: r.tauxFixeParLArticle, ratePercent: number(r.taux) }
+}
+
+// CVAE: rate and amount (CGI art. 1586 quater)
+
+const IDS_1586_QUATER = {
+  Cgi1586quater2011_01_01: 'LEGIARTI000023380918',
+  Cgi1586quater2015_01_01: 'LEGIARTI000029355602',
+  Cgi1586quater2018_01_01: 'LEGIARTI000036426633',
+  Cgi1586quater2019_01_01: 'LEGIARTI000033805504',
+  Cgi1586quater2020_12_31: 'LEGIARTI000042908009',
+  Cgi1586quater2023_01_01: 'LEGIARTI000046875482',
+  Cgi1586quater2024_01_01: 'LEGIARTI000048847002',
+  Cgi1586quater2025_01_01: 'LEGIARTI000048860922',
+  Cgi1586quater2026_01_01: 'LEGIARTI000048860944',
+  Cgi1586quater2028_01_01: 'LEGIARTI000051242682',
+  Cgi1586quater2029_01_01: 'LEGIARTI000051249022',
+}
+const quaterSource = (tag: string) => [art('CGI, art. 1586 quater', idOf(IDS_1586_QUATER, tag))]
+
+/** The rate of CVAE of a turnover (already brought to a full year), in percent rounded to the hundredth, and the dégrèvement under 2 000 000 € of turnover. The last version has no end in LEGI: ask cvaeLiability whether the CVAE still exists. */
+export function cvaeRate(input: { year: number; turnoverCents: number }): Dated<{ ratePercent: number; reliefCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Rate.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Rate.tauxCvae({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), reliefCents: cents(r.degrevement) }
+}
+
+/** The CVAE of a value added: rate times value added, less the dégrèvement, never below 0. Neither the minimum nor the franchise of art. 1586 septies. */
+export function cvae(input: { year: number; turnoverCents: number; valueAddedCents: number }): Dated<{ ratePercent: number; beforeReliefCents: number; reliefCents: number; cvaeCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Rate.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Rate.cotisationCvae({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), valeurAjouteeIn: money(input.valueAddedCents, 'valueAddedCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), beforeReliefCents: cents(r.cotisationAvantDegrevement), reliefCents: cents(r.degrevement), cvaeCents: cents(r.cotisation) }
+}
+
+// CVAE: turnover of a period that is not twelve months (CGI art. 1586 quinquies)
+
+const IDS_1586_QUINQUIES = { Cgi1586quinquies2010_05_01: 'LEGIARTI000022202122', Cgi1586quinquies2010_12_31: 'LEGIARTI000023380915' }
+
+/** The turnover brought to a full year, x 12 / months, when the period of reference is not twelve months. */
+export function cvaeFullYearTurnover(input: { year: number; turnoverCents: number; months: number }): Dated<{ corrected: boolean; fullYearTurnoverCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = FullYear.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = FullYear.chiffreAffairesAnneePleine({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), dureeMoisIn: count(input.months, 'months') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 quinquies', idOf(IDS_1586_QUINQUIES, texte.tag))], corrected: r.corrige, fullYearTurnoverCents: cents(r.chiffreAffairesAnneePleine) }
+}
+
+// CVAE: cap of the value added (CGI art. 1586 sexies, I, 7)
+
+const IDS_1586_SEXIES = {
+  Cgi1586sexies2014_01_01: 'LEGIARTI000027653769',
+  Cgi1586sexies2017_04_08: 'LEGIARTI000034387946',
+  Cgi1586sexies2018_01_01: 'LEGIARTI000036426761',
+  Cgi1586sexies2020_12_31: 'LEGIARTI000042908014',
+  Cgi1586sexies2022_01_01: 'LEGIARTI000043048297',
+  Cgi1586sexies2029_01_01: 'LEGIARTI000054591243',
+}
+
+/** The value added kept: at most 80 % of the turnover up to 7 600 000 €, 85 % above. A negative value added is returned unchanged. */
+export function cvaeValueAddedCap(input: { year: number; turnoverCents: number; valueAddedCents: number }): Dated<{ capPercent: number; capCents: number; capped: boolean; valueAddedCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = VaCap.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = VaCap.plafondValeurAjoutee({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), valeurAjouteeIn: money(input.valueAddedCents, 'valueAddedCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 sexies, I, 7', idOf(IDS_1586_SEXIES, texte.tag))], capPercent: Number(r.pourcentage.num * 100n) / Number(r.pourcentage.den), capCents: cents(r.plafond), capped: r.plafonnee, valueAddedCents: cents(r.valeurAjouteeRetenue) }
+}
+
+// CVAE: declaration (CGI art. 1586 octies)
+
+const IDS_1586_OCTIES = {
+  Cgi1586octies2014_01_01: 'LEGIARTI000028419463',
+  Cgi1586octies2014_07_01: 'LEGIARTI000028724350',
+  Cgi1586octies2017_01_01: 'LEGIARTI000033816165',
+  Cgi1586octies2018_01_01: 'LEGIARTI000036426607',
+  Cgi1586octies2021_01_01: 'LEGIARTI000042909509',
+}
+
+/** Day the declaration of value added and of employees (1330-CVAE) of a year is due: the second working day after 1 May of the next year. */
+export function cvaeDeclarationDue(input: { year: number }): Dated<{ dueOn: string }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = VaDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = VaDecl.declarationValeurAjoutee({ dateAppreciationIn: day(asOf) })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 1', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite) }
+}
+
+/** Day the declaration is due after a transfer, a cessation or the opening of insolvency proceedings on `asOf`: 60 days later. */
+export function cvaeEventDeclarationDue(input: { asOf: string }): Dated<{ dueOn: string }> {
+  const asOf = day(input.asOf)
+  const { texte } = VaDecl.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = VaDecl.delaiEvenement({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1586 octies, II, 2', idOf(IDS_1586_OCTIES, texte.tag))], dueOn: iso(r.dateLimite) }
+}
+
+// CVAE: instalments (CGI art. 1679 septies)
+
+const IDS_1679_SEPTIES = {
+  Cgi1679septies2014_01_01: 'LEGIARTI000028447935',
+  Cgi1679septies2017_01_01: 'LEGIARTI000033812726',
+  Cgi1679septies2019_01_01: 'LEGIARTI000037992829',
+  Cgi1679septies2021_01_01: 'LEGIARTI000042908204',
+}
+
+export interface CvaeInstalments {
+  /** 3 000 € until 2020, 1 500 € since 2021. */
+  thresholdCents: number
+  /** The CVAE of the year before exceeds the threshold. */
+  due: boolean
+  /** Each of the two instalments: 50 % of the CVAE of reference (0 when none is due). */
+  instalmentCents: number
+  firstDueOn: string
+  secondDueOn: string
+  /** Declaration of liquidation (1329-DEF): second working day after 1 May of the next year. */
+  settlementDueOn: string
+}
+
+/** The two instalments of CVAE of a year (15 June and 15 September): due when the CVAE of the year before exceeds the threshold, each 50 % of the CVAE computed on the last value added declared (`referenceCvaeCents`). */
+export function cvaeInstalments(input: { year: number; previousYearCvaeCents: number; referenceCvaeCents: number }): Dated<CvaeInstalments> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CvaeInst.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CvaeInst.acomptesCvae({ dateAppreciationIn: day(asOf), cotisationAnneePrecedenteIn: money(input.previousYearCvaeCents, 'previousYearCvaeCents'), cotisationDeReferenceIn: money(input.referenceCvaeCents, 'referenceCvaeCents') })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1679 septies', idOf(IDS_1679_SEPTIES, texte.tag))],
+    thresholdCents: cents(r.seuil),
+    due: r.acomptesDus,
+    instalmentCents: cents(r.montantAcompte),
+    firstDueOn: iso(r.datePremierAcompte),
+    secondDueOn: iso(r.dateSecondAcompte),
+    settlementDueOn: iso(r.dateLiquidation),
+  }
+}
+
+// Plafonnement of the CET by the value added (CGI art. 1647 B sexies)
+
+const IDS_1647_B_SEXIES = {
+  Cgi1647bsexies2011_07_31: 'LEGIARTI000024430111',
+  Cgi1647bsexies2014_03_27: 'LEGIARTI000028810594',
+  Cgi1647bsexies2015_01_01: 'LEGIARTI000029479878',
+  Cgi1647bsexies2018_01_01: 'LEGIARTI000033849303',
+  Cgi1647bsexies2018_06_23: 'LEGIARTI000037100481',
+  Cgi1647bsexies2020_12_31: 'LEGIARTI000042908174',
+  Cgi1647bsexies2023_01_01: 'LEGIARTI000046928442',
+  Cgi1647bsexies2024_01_01: 'LEGIARTI000048847070',
+  Cgi1647bsexies2025_01_01: 'LEGIARTI000048860242',
+  Cgi1647bsexies2026_01_01: 'LEGIARTI000048860555',
+  Cgi1647bsexies2028_01_01: 'LEGIARTI000051248428',
+  Cgi1647bsexies2029_01_01: 'LEGIARTI000051248495',
+  Cgi1647bsexies2030_01_01: 'LEGIARTI000048860644',
+}
+
+export interface CetCapInput {
+  year: number
+  valueAddedCents: number
+  /** CFE of the year, before the plafonnement. */
+  cfeCents: number
+  cvaeCents: number
+  /** Cotisation minimum of CFE (art. 1647 D), below which the dégrèvement cannot bring the contribution. */
+  minimumCfeCents: number
+}
+
+/** The dégrèvement of the plafonnement: the CFE and the CVAE above a rate of the value added (3 % until 2020, 2 % in 2021 and 2022, 1,625 % in 2023, 1,531 % in 2024, 2026 and 2027, 1,438 % in 2025 and 2028, 1,344 % in 2029, 1,25 % from 2030), taken on the CFE and not below the cotisation minimum. contributionCents is what the cap is compared with: CFE and CVAE, the CFE alone from 2030. */
+export function cetCap(input: CetCapInput): Dated<{ ratePercent: number; capCents: number; contributionCents: number; reliefCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Cap.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cap.plafonnement({
+    dateAppreciationIn: day(asOf),
+    valeurAjouteeIn: money(input.valueAddedCents, 'valueAddedCents'),
+    cotisationFonciereIn: money(input.cfeCents, 'cfeCents'),
+    cotisationValeurAjouteeIn: money(input.cvaeCents, 'cvaeCents'),
+    cotisationMinimumIn: money(input.minimumCfeCents, 'minimumCfeCents'),
+  })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1647 B sexies', idOf(IDS_1647_B_SEXIES, texte.tag))], ratePercent: number(r.taux), capCents: cents(r.plafond), contributionCents: cents(r.contributionPlafonnee), reliefCents: cents(r.degrevement) }
+}
+
+/** The value added of a company under a micro regime, for the plafonnement: 80 % of the receipts less the purchases. */
+export function cetCapMicroValueAdded(input: { year: number; receiptsCents: number; purchasesCents: number }): Dated<{ valueAddedCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Cap.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cap.valeurAjouteeMicro({ dateAppreciationIn: day(asOf), recettesIn: money(input.receiptsCents, 'receiptsCents'), achatsIn: money(input.purchasesCents, 'purchasesCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1647 B sexies, I', idOf(IDS_1647_B_SEXIES, texte.tag))], valueAddedCents: cents(r.valeurAjoutee) }
+}
+
+// CFE: who owes it when renting out bare premises (CGI art. 1447, I)
+
+const IDS_1447 = { Cgi1447_2011_01_01: 'LEGIARTI000023380872', Cgi1447_2026_02_21: 'LEGIARTI000053544997', Cgi1447_2030_01_01: 'LEGIARTI000046875608' }
+
+/** Whether renting out bare premises is an activity under the CFE: not for housing, and receipts brought to twelve months of 100 000 € at least. */
+export function cfeBareRental(input: { year: number; residential: boolean; receiptsCents: number; months: number }): Dated<{ thresholdCents: number; receiptsTwelveMonthsCents: number; due: boolean }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = BareRental.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = BareRental.locationImmeublesNus({ dateAppreciationIn: day(asOf), usageHabitationIn: input.residential, recettesIn: money(input.receiptsCents, 'receiptsCents'), dureeMoisIn: count(input.months, 'months') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1447, I', idOf(IDS_1447, texte.tag))], thresholdCents: cents(r.seuil), receiptsTwelveMonthsCents: cents(r.recettesSurDouzeMois), due: r.cotisationDue }
+}
+
+// CFE: base (CGI art. 1467)
+
+const IDS_1467 = { Cgi1467_2011_01_01: 'LEGIARTI000023380831', Cgi1467_2014_12_30: 'LEGIARTI000030060638', Cgi1467_2023_12_31: 'LEGIARTI000048835773' }
+
+/** The base of the CFE from the rental values: the industrial ones less 30 %, each rounded to the nearest euro. */
+export function cfeBase(input: { year: number; industrialRentalValueCents: number; otherRentalValueCents: number }): Dated<{ industrialRentalValueKeptCents: number; baseCents: number }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = Base.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Base.baseImposition({ dateAppreciationIn: day(asOf), valeurLocativeIndustrielleIn: money(input.industrialRentalValueCents, 'industrialRentalValueCents'), valeurLocativeAutreIn: money(input.otherRentalValueCents, 'otherRentalValueCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1467', idOf(IDS_1467, texte.tag))], industrialRentalValueKeptCents: cents(r.valeurLocativeIndustrielleRetenue), baseCents: cents(r.base) }
+}
+
+// CFE: declarations (CGI art. 1477)
+
+const IDS_1477 = { Cgi1477_2012_01_01: 'LEGIARTI000025092016', Cgi1477_2015_06_20: 'LEGIARTI000030752139' }
+
+/** Days the declarations of CFE filed in a year are due: the 1447-M of changes, second working day after 1 May; the 1447-C of a creation or a change of operator, 31 December. */
+export function cfeDeclarationsDue(input: { year: number }): Dated<{ changesDueOn: string; creationDueOn: string }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CfeDecl.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CfeDecl.declarationsCfe({ dateAppreciationIn: day(asOf) })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1477', idOf(IDS_1477, texte.tag))], changesDueOn: iso(r.dateLimiteDeclaration), creationDueOn: iso(r.dateLimiteDeclarationProvisoire) }
+}
+
+// CFE: year of creation and the next (CGI art. 1478, II)
+
+const IDS_1478 = { Cgi1478_2012_01_01: 'LEGIARTI000025092116', Cgi1478_2025_02_16: 'LEGIARTI000051202382', Cgi1478_2026_02_21: 'LEGIARTI000053544711' }
+
+export type CfeYearSituation = 'before-creation' | 'creation-year' | 'first-taxed-year' | 'normal-year'
+
+/** The CFE of a year for an establishment created in `creationYear`: none the year of creation, half the base the next year; the base is the one at 31 December of the creation year for the two years after it. */
+export function cfeYearSituation(input: { year: number; creationYear: number }): Dated<{ situation: CfeYearSituation; due: boolean; baseShare: number; baseAtEndOfCreationYear: boolean }> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CfeYear.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CfeYear.situationAnnee({ dateAppreciationIn: day(asOf), anneeCreationIn: count(input.creationYear, 'creationYear') })
+  const situation = ({ AvantCreation: 'before-creation', AnneeDeCreation: 'creation-year', PremiereAnneeImposition: 'first-taxed-year', AnneeNormale: 'normal-year' } as const)[r.situation.tag]
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1478, II', idOf(IDS_1478, texte.tag))], situation, due: r.cotisationDue, baseShare: number(r.partDeLaBase), baseAtEndOfCreationYear: r.baseAu31DecembreDeLaCreation }
+}
+
+// CFE: minimum base (CGI art. 1647 D)
+
+const IDS_1647_D = {
+  Cgi1647d2014_01_01: 'LEGIARTI000028429156',
+  Cgi1647d2014_05_30: 'LEGIARTI000029042507',
+  Cgi1647d2015_06_06: 'LEGIARTI000030702244',
+  Cgi1647d2016_06_13: 'LEGIARTI000032702199',
+  Cgi1647d2017_01_29: 'LEGIARTI000033975476',
+  Cgi1647d2017_05_05: 'LEGIARTI000034596347',
+  Cgi1647d2018_06_23: 'LEGIARTI000037100472',
+  Cgi1647d2019_01_01: 'LEGIARTI000036432138',
+  Cgi1647d2019_06_08: 'LEGIARTI000038686433',
+  Cgi1647d2020_07_25: 'LEGIARTI000042160236',
+  Cgi1647d2020_12_08: 'LEGIARTI000042656762',
+  Cgi1647d2021_06_12: 'LEGIARTI000043662856',
+  Cgi1647d2022_05_07: 'LEGIARTI000045764831',
+  Cgi1647d2023_06_03: 'LEGIARTI000047623353',
+  Cgi1647d2024_06_02: 'LEGIARTI000049641172',
+  Cgi1647d2025_02_16: 'LEGIARTI000051217350',
+  Cgi1647d2025_06_19: 'LEGIARTI000051764567',
+  Cgi1647d2026_01_01: 'LEGIARTI000052093335',
+  Cgi1647d2026_07_01: 'LEGIARTI000054373077',
+}
+
+export interface CfeMinimumBase {
+  turnoverTwelveMonthsCents: number
+  /** Band of the table, 1 (up to 10 000 €) to 6 (above 500 000 €). */
+  band: number
+  /** Limits between which the commune sets the minimum base of the band. */
+  floorCents: number
+  ceilingCents: number
+  /** The version in force exempts the turnovers of 5 000 € at most (since 2019). */
+  exemptionProvided: boolean
+  exempt: boolean
+}
+
+/** The band of the minimum base of CFE of a turnover (of the reference period, brought to twelve months) in the version of art. 1647 D in force on `asOf`, and the exemption of the cotisation minimum up to 5 000 €. The table is revalued each year in the course of the year: the caller picks the day. */
+export function cfeMinimumBase(input: { asOf: string; turnoverCents: number; months: number }): Dated<CfeMinimumBase> {
+  const asOf = day(input.asOf)
+  const { texte } = Minimum.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Minimum.baseMinimum({ dateAppreciationIn: asOf, chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), dureeMoisIn: count(input.months, 'months') })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1647 D, I', idOf(IDS_1647_D, texte.tag))],
+    turnoverTwelveMonthsCents: cents(r.chiffreAffairesSurDouzeMois),
+    band: Number(r.tranche),
+    floorCents: cents(r.baseMinimumPlancher),
+    ceilingCents: cents(r.baseMinimumPlafond),
+    exemptionProvided: r.exonerationPrevue,
+    exempt: r.exonere,
+  }
+}
+
+// CFE: instalment (CGI art. 1679 quinquies)
+
+const IDS_1679_QUINQUIES = { Cgi1679quinquies2011_01_01: 'LEGIARTI000023380791', Cgi1679quinquies2019_01_01: 'LEGIARTI000033812199' }
+
+export interface CfeInstalment {
+  thresholdCents: number
+  /** The CFE of the year before reaches 3 000 €. */
+  due: boolean
+  /** 50 % of the CFE of the year before, rounded to the euro (0 when none is due). */
+  instalmentCents: number
+  payableFrom: string
+  /** 15 June; null when the version does not give the day. */
+  dueOn: string | null
+  /** The balance is payable from 1 December. */
+  balancePayableFrom: string
+}
+
+/** The instalment of CFE of a year, from the CFE of the year before. */
+export function cfeInstalment(input: { year: number; previousYearCfeCents: number }): Dated<CfeInstalment> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CfeInst.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CfeInst.acompteCfe({ dateAppreciationIn: day(asOf), cotisationAnneePrecedenteIn: money(input.previousYearCfeCents, 'previousYearCfeCents') })
+  return {
+    applicable: true,
+    asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 1679 quinquies', idOf(IDS_1679_QUINQUIES, texte.tag))],
+    thresholdCents: cents(r.seuil),
+    due: r.acompteDu,
+    instalmentCents: cents(r.acompte),
+    payableFrom: iso(r.dateExigibiliteAcompte),
+    dueOn: r.dateLimiteConnue ? iso(r.dateLimiteAcompte) : null,
+    balancePayableFrom: iso(r.dateExigibiliteSolde),
+  }
+}
+
+// Yearly taxes on passenger vehicles used for business (CIBS art. L421-94 and following)
+
+const IDS_L421_120 = { Cibsl421120_2022_01_01: 'LEGIARTI000044602983', Cibsl421120_2023_12_31: 'LEGIARTI000048844602', Cibsl421120_2025_01_01: 'LEGIARTI000048886183', Cibsl421120_2026_01_01: 'LEGIARTI000048886472', Cibsl421120_2027_01_01: 'LEGIARTI000048886572' }
+const IDS_L421_121 = { Cibsl421121_2022_01_01: 'LEGIARTI000044602981', Cibsl421121_2023_12_31: 'LEGIARTI000048844592', Cibsl421121_2025_01_01: 'LEGIARTI000048886368', Cibsl421121_2026_01_01: 'LEGIARTI000048886515', Cibsl421121_2027_01_01: 'LEGIARTI000048886599' }
+const IDS_L421_122 = { Cibsl421122_2022_01_01: 'LEGIARTI000044602979', Cibsl421122_2023_12_31: 'LEGIARTI000048844579', Cibsl421122_2025_01_01: 'LEGIARTI000048886433', Cibsl421122_2026_01_01: 'LEGIARTI000048886543', Cibsl421122_2027_01_01: 'LEGIARTI000048886626' }
+const IDS_L421_125 = { Cibsl421125_2022_01_01: 'LEGIARTI000044602969', Cibsl421125_2025_01_01: 'LEGIARTI000048844564' }
+const IDS_L421_135 = { Cibsl421135_2022_01_01: 'LEGIARTI000044602939', Cibsl421135_2023_12_31: 'LEGIARTI000048844528', Cibsl421135_2026_03_01: 'LEGIARTI000053545036', Cibsl421135_2027_01_01: 'LEGIARTI000053571998' }
+const L421_119_1 = art('CIBS, art. L421-119-1', 'LEGIARTI000048802414')
+
+export interface Co2Tariff {
+  /** Marginal scale by fraction (since 2024), else the table of 2022. */
+  marginalScale: boolean
+  /** Tariff of a whole year. */
+  tariffCents: number
+}
+
+/** Yearly tariff of the tax on CO2 emissions of a vehicle under the WLTP scale, by its emissions in g/km. */
+export function vehicleCo2TariffWltp(input: { asOf: string; emissions: number }): Dated<Co2Tariff> {
+  const asOf = day(input.asOf)
+  const { texte } = Wltp.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Wltp.tarifWltp({ dateAppreciationIn: asOf, emissionsIn: decimal(input.emissions, 'emissions') })
+  const sources = [art('CIBS, art. L421-120', idOf(IDS_L421_120, texte.tag))]
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: r.baremeMarginal ? [...sources, L421_119_1] : sources, marginalScale: r.baremeMarginal, tariffCents: cents(r.tarif) }
+}
+
+/** Yearly tariff of the tax on CO2 emissions of a vehicle under the NEDC scale, by its emissions in g/km. */
+export function vehicleCo2TariffNedc(input: { asOf: string; emissions: number }): Dated<Co2Tariff> {
+  const asOf = day(input.asOf)
+  const { texte } = Nedc.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Nedc.tarifNedc({ dateAppreciationIn: asOf, emissionsIn: decimal(input.emissions, 'emissions') })
+  const sources = [art('CIBS, art. L421-121', idOf(IDS_L421_121, texte.tag))]
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: r.baremeMarginal ? [...sources, L421_119_1] : sources, marginalScale: r.baremeMarginal, tariffCents: cents(r.tarif) }
+}
+
+/** Yearly tariff of the tax on CO2 emissions of a vehicle under the scale in administrative power (CV). */
+export function vehicleCo2TariffPower(input: { asOf: string; horsepower: number }): Dated<Co2Tariff> {
+  const asOf = day(input.asOf)
+  const { texte } = Power.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Power.tarifPuissance({ dateAppreciationIn: asOf, puissanceIn: count(input.horsepower, 'horsepower') })
+  const sources = [art('CIBS, art. L421-122', idOf(IDS_L421_122, texte.tag))]
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: r.baremeMarginal ? [...sources, L421_119_1] : sources, marginalScale: r.baremeMarginal, tariffCents: cents(r.tarif) }
+}
+
+/** Emissions and administrative power to carry into the CO2 scales for a vehicle running on E85 (since 2025): emissions less 40 % unless above 250 g/km, power less 2 CV unless above 12 CV. Before 2025 the article held another rule (hybrid exemption, not written): values come back unchanged with allowanceProvided false. */
+export function vehicleE85Allowance(input: { asOf: string; e85: boolean; emissions: number; horsepower: number }): Dated<{ allowanceProvided: boolean; emissions: number; horsepower: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = E85.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = E85.abattementE85({ dateAppreciationIn: asOf, superethanolE85In: input.e85, emissionsIn: decimal(input.emissions, 'emissions'), puissanceIn: whole(input.horsepower, 'horsepower') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-125', idOf(IDS_L421_125, texte.tag))], allowanceProvided: r.abattementPrevu, emissions: number(r.emissionsRetenues), horsepower: Number(r.puissanceRetenue) }
+}
+
+/** Category of pollutant emissions (CIBS art. L421-134): electric or hydrogen only; spark ignition Euro 5 or 6; the others. */
+export type PollutantCategory = 'E' | '1' | 'most-polluting'
+
+/** Yearly tariff of the tax on pollutant emissions in force on `asOf` (since 2024). Two tariffs follow each other in 2026 (1 March): the weighted average of art. L421-108 is left to the caller. Before 2024 the article held another rule: tariffProvided false, tariff 0. */
+export function vehiclePollutantTariff(input: { asOf: string; category: PollutantCategory }): Dated<{ tariffProvided: boolean; tariffCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Pollutants.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const C = Pollutants.CategoriePolluants
+  const category = { E: C.CategorieE, '1': C.Categorie1, 'most-polluting': C.PlusPolluants }[input.category]
+  const r = Pollutants.tarifPolluants({ dateAppreciationIn: asOf, categorieIn: category(null) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-135', idOf(IDS_L421_135, texte.tag))], tariffProvided: r.tarifPrevu, tariffCents: cents(r.tarif) }
+}
+
+/** Amount of a yearly vehicle tax: the yearly tariff in proportion of the days the vehicle was used for business in the calendar year of `asOf` (365 or 366 days). */
+export function vehicleTaxAmount(input: { asOf: string; daysUsed: number; yearlyTariffCents: number }): Dated<{ daysInYear: number; amountCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = VehAmount.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = VehAmount.montantTaxe({ dateAppreciationIn: asOf, joursAffectationIn: whole(input.daysUsed, 'daysUsed'), tarifAnnuelIn: money(input.yearlyTariffCents, 'yearlyTariffCents') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-107', 'LEGIARTI000044603019')], daysInYear: Number(r.joursAnnee), amountCents: cents(r.montant) }
+}

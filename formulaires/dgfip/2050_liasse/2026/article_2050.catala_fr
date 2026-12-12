@@ -1,0 +1,365 @@
+> Module F2050_2026_2050
+
+> Usage de F2050_2026_arrondis
+
+## Formulaire n° 2050-LIASSE 2026, tableau n° 2050-SD : Bilan, actif
+
+_Cerfa n° 15949*08, notice n° 50446#28, impots.gouv.fr, retrieved 2026-12-12: 2050-liasse_5320.pdf, page 1; 2032-not-sd_5323.pdf, pages 5 à 6._
+
+**Bilan, actif, tableau n° 2050-SD (millésime 2026).** Le champ BilanActif
+fait les totaux que le tableau imprime, à partir des montants de chaque
+rubrique, avant arrondi :
+
+- « Total (II) », actif immobilisé : BJ (brut) et BK (amortissements,
+  provisions) ;
+- « Total (III) », actif circulant : CJ et CK ;
+- « Total général (I à VI) » : CO (AA, BJ, CJ, CW, CM et CN) et 1A (BK et
+  CK) ; le net, colonne 3, est la colonne 1 moins la colonne 2.
+
+Chaque montant est arrondi à l'euro le plus proche (module
+F2050_2026_arrondis) avant les totaux. Le classement d'un compte dans une
+rubrique et les renvois (CP, CR, clause de réserve de propriété) sont laissés
+au déclarant.
+
+```catala-metadata
+déclaration champ d'application BilanActif:
+  # Case AA : capital souscrit non appelé, total (I).
+  entrée ligne_aa contenu argent
+  # Colonne 1 : cases AB, CX, AF, AH, AJ, AL, AN, AP, AR, AT, AV, CS, CU, BB, BD, BF et BH.
+  entrée actif_immobilisé_brut contenu liste de argent
+  # Colonne 2 : cases AC, CQ, AG, AI, AK, AM, AO, AQ, AS, AU, AW, CT, CV, BC, BE, BG et BI.
+  entrée actif_immobilisé_amortissements contenu liste de argent
+  # Colonne 1 : cases BL, BN, BP, BR, BT, BV, BX, BZ, CB, CD, CF et CH.
+  entrée actif_circulant_brut contenu liste de argent
+  # Colonne 2 : cases BM, BO, BQ, BS, BU, BW, BY, CA, CC, CE, CG et CI.
+  entrée actif_circulant_amortissements contenu liste de argent
+  # Cases CW (IV), CM (V) et CN (VI).
+  entrée ligne_cw contenu argent
+  entrée ligne_cm contenu argent
+  entrée ligne_cn contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_bj contenu argent
+  résultat ligne_bk contenu argent
+  résultat ligne_cj contenu argent
+  résultat ligne_ck contenu argent
+  résultat ligne_co contenu argent
+  résultat ligne_1a contenu argent
+  résultat net_total_général contenu argent
+```
+
+```catala
+champ d'application BilanActif:
+  définition arrondi_de de montant égal à
+    (résultat de F2050_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  # « BJ TOTAL (II) | BK »
+  définition ligne_bj égal à
+    combine tout x parmi actif_immobilisé_brut dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_bk égal à
+    combine tout x parmi actif_immobilisé_amortissements dans total initialement 0 € avec total + arrondi_de de x
+
+  # « TOTAL (III) | CJ | CK »
+  définition ligne_cj égal à
+    combine tout x parmi actif_circulant_brut dans total initialement 0 € avec total + arrondi_de de x
+  définition ligne_ck égal à
+    combine tout x parmi actif_circulant_amortissements dans total initialement 0 € avec total + arrondi_de de x
+
+  # « TOTAL GÉNÉRAL (I à VI) | CO | 1A »
+  définition ligne_co égal à
+    arrondi_de de ligne_aa + ligne_bj + ligne_cj + arrondi_de de ligne_cw
+    + arrondi_de de ligne_cm + arrondi_de de ligne_cn
+  définition ligne_1a égal à ligne_bk + ligne_ck
+  définition net_total_général égal à ligne_co - ligne_1a
+```
+
+### Formulaire
+
+ | BILAN – ACTIF | DGFiP N° 2050-SD 2026
+
+cerfa
+
+N° 15949 * 08
+
+Formulaire obligatoire (article 53 A du
+
+Code général des impôts)
+
+Désignation de l'entreprise | Néant  *
+
+Adresse de l'entreprise
+
+SIRET
+
+Durée de l'exercice en nombre de mois* | Durée de l'exercice précédent *
+
+Exercice N clos le
+
+  
+
+Brut | Amortissements, provisions | Net
+
+1 | 2 | 3
+
+Capital souscrit non appelé | TOTAL (I) | AA
+
+Frais d'établissement * | AB | AC
+
+Frais de développement * | CX | CQ
+
+IMMOBILISATIONS | INCORPORELLES
+
+Concessions, brevets et droits similaires | AF | AG
+
+Fonds commercial | AH | AI
+
+Autres immobilisations incorporelles | AJ | AK
+
+Immobilisations incorporelles en cours, avances et acomptes | AL | AM
+
+*
+
+IMMOBILISÉ | Terrains | AN | AO
+
+IMMOBILISATIONS
+
+CORPORELLES
+
+Constructions | AP | AQ
+
+Installations techniques, matériel et outillage industriels | AR | AS
+
+ACTIF
+
+Autres immobilisations corporelles | AT | AU
+
+Immobilisations corporelles en cours, avances et acomptes | AV | AW
+
+(2) | Participations | CS | CT
+
+IMMOBILISATIONS
+
+FINANCIÈRES
+
+Titres immobilisés de l’activité de portefeuille | CU | CV
+
+Créances rattachées à des participations | BB | BC
+
+Autres titres immobilisés | BD | BE
+
+Prêts | BF | BG
+
+Autres immobilisations financières * | BH | BI
+
+BJ TOTAL (II) | BK
+
+Matières premières, approvisionnements | BL | BM
+
+En cours de production de biens | BN | BO
+
+*
+
+STOCKS
+
+En cours de production de services | BP | BQ
+
+Produits intermédiaires et finis | BR | BS
+
+CIRCULANT
+
+Marchandises | BT | BU
+
+Avances et acomptes versés sur commandes | BV | BW
+
+ACTIF | CRÉANCES | Clients et comptes rattachés (3) * | BX | BY
+
+Autres créances (3) | BZ | CA
+
+Capital souscrit et appelé, non versé | CB | CC
+
+DIVERS | Valeurs mobilières de placement (dont actions propres:……………… ) CD | CE
+
+Disponibilités | CF | CG
+
+Charges constatées d'avances (3) * | CH | CI
+
+REGULARISATION | TOTAL (III) | CJ | CK
+
+DE
+
+COMPTES
+
+Frais d'émission d'emprunt | (IV) | CW
+
+Primes de remboursement des emprunts | (V) | CM
+
+Écarts de conversion actif et différences d'évaluation * | (VI) | CN
+
+TOTAL GÉNÉRAL (I à VI) | CO | 1A
+
+(2) Part à moins d'1 an des
+
+immobilisations financières nettes | CP | (3) Part à plus d'1 an : | CR
+
+Clause de réserve de
+
+Immobilisations : | Stocks : | Créances :
+
+propriété * :
+
+* Des explications concernant cette rubrique figurent dans la notice n° 2032-NOT-SD
+
+### Notice
+
+**BILAN - ACTIF**
+
+**N° 2050**
+
+**AB**
+
+**CX**
+
+**CS**
+
+**BH**
+
+**BJ**
+
+**Numéro SIRET**
+
+Le numéro SIRET à mentionner est celui du siège de la direction de
+l'entreprise (entreprises relevant de l'impôt sur le revenu) ou du principal
+établissement (entreprises passibles de l'impôt sur les sociétés).
+
+Il est indispensable que, pour chacune des rubriques utilisées, les colonnes 1
+et 3 soient remplies, même lorsqu'en absence d'amortissement ou de provision
+pour dépréciation, la colonne 2 demeure inutilisée.
+
+**Frais d'établissement**
+
+Cette rubrique mentionne uniquement le montant des frais de constitution, de
+premier établissement, d'augmentation de capital et d'opérations diverses
+(fusions, scissions, transformations).
+
+**Frais de développement**
+
+Il convient de distinguer la phase de recherche et celle de développement. Les
+coûts engagés lors de la phase de recherche doivent être comptabilisés en
+charge. En revanche, les coûts engagés lors de la phase de développement
+peuvent être inscrits à l'actif du bilan à la condition qu'ils se rapportent à
+des projets nettement individualisés ayant de sérieuses chances de réussite
+technique et de rentabilité commerciale. Pour plus de précisions, se reporter
+à la référence BOI-BIC-CHG-20-30-30.
+
+**Participations**
+
+consolidés.
+
+**Autres immobilisations financières**
+
+Elles comprennent notamment les dépôts et cautionnements versés.
+
+Il s'agit des participations évaluées selon la méthode prévue à l'article
+L.232-5 du code du commerce pour les sociétés qui établissent des comptes
+
+**Actif immobilisé**
+
+Exception faite des frais d'établissement et de développement, les
+immobilisations demeurent inscrites au bilan tant qu'elles subsistent dans
+l'entreprise, y compris dans le cas où elles sont intégralement amorties.
+
+Les immobilisations doivent, le cas échéant, figurer au bilan pour leur valeur
+réévaluée (art. 238 bis I et J du CGI).
+
+**Stocks**
+
+Le montant des stocks est évalué "hors TVA" et abstraction faite des
+amortissements dérogatoires.
+
+Le montant des provisions pour dépréciation comprend, le cas échéant, la
+correction de valeur correspondant à la marge supplémentaire d'amortissement
+incorporée dans le coût des stocks du fait de la réévaluation légale.
+
+Les dépenses non engagées à la date de clôture de l'exercice en vue de leur
+commercialisation ultérieure ne peuvent ni être retenues pour l'évaluation des
+stocks, ni faire l'objet d'une provisions pour perte.
+
+**Clients et comptes rattachés**
+
+Les effets à recevoir et les factures à établir à la clôture de l'exercice
+sont rattachés aux créances correspondantes.
+
+**Charges constatées d'avance**
+
+Sont mentionnées sur cette ligne les charges ne correspondant pas à des
+consommations de l'exercice.
+
+**Frais d'émission d'emprunt**
+
+Cette rubrique concerne les seuls frais d'émission d'emprunt pour lesquels
+l'option d'une déduction étalée sur la durée de l'emprunt a été formulée en
+application de l'article 39-1 quater 1° du CGI (Cf. également tableau n°
+2052-SD, ligne FP). Cette rubrique ne vise plus les autres charges à répartir
+(frais d'acquisition d'immobilisations,...) qui doivent désormais soit être
+incorporés au coût de revient de l'immobilisation à laquelle ils se
+rattachent, soit être déduites immédiatement en charges.
+
+**Écart de conversion actif et différences d'évaluation**
+
+Les pertes latentes qui résultent des variations de valeur des créances et
+dettes libellées en monnaies étrangères sont portées sur cette ligne
+(contrepartie de l'augmentation de valeur des dettes, ou de la diminution de
+valeur des créances).
+
+**Clause de réserve de propriété**
+
+Il s'agit de la clause de réserve de propriété prévue par la loi n° 80-335 du
+12 mai 1980. La valeur des biens acquis dans ces conditions, qui est comprise
+dans les montants inscrits sur les lignes correspondantes des rubriques
+"immobilisations" ou "stocks", est en outre mentionnée dans les cases
+"immobilisations" ou "stocks" figurant au bas de l'imprimé. Chez le vendeur,
+le montant des créances résultant de la vente des mêmes biens est inscrit dans
+la case "créances".
+
+**BL à**
+
+**BT**
+
+**BX**
+
+**CH**
+
+**CW**
+
+**CN**
+
+**Renvoi**
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestActif:
+  résultat r contenu BilanActif
+
+champ d'application TestActif:
+  # 30 000 000,40 € de constructions (au-delà de 21 474 836,47 €) amorties
+  # de 5 000 000,60 € ; 21 000 € de créances dépréciées de 1 000 € ; 500 € de
+  # frais d'émission d'emprunt.
+  définition r égal à résultat de BilanActif avec {
+    -- ligne_aa: 0 €
+    -- actif_immobilisé_brut: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 30 000 000,40 €]
+    -- actif_immobilisé_amortissements: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 5 000 000,60 €]
+    -- actif_circulant_brut: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 21 000 €]
+    -- actif_circulant_amortissements: [0 €; 0 €; 0 €; 0 €; 0 €; 0 €; 1 000 €]
+    -- ligne_cw: 500 €
+    -- ligne_cm: 0 €
+    -- ligne_cn: 0 €
+  }
+  assertion r.ligne_bj = 30 000 000 €
+  assertion r.ligne_bk = 5 000 001 €
+  assertion r.ligne_cj = 21 000 €
+  assertion r.ligne_ck = 1 000 €
+  assertion r.ligne_co = 30 021 500 €
+  assertion r.ligne_1a = 5 001 001 €
+  assertion r.net_total_général = 25 020 499 €
+```

@@ -1,0 +1,201 @@
+> Module Cibs_l421_125
+
+## Code des impositions sur les biens et services, article L421-125
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 3 : Exonérations pour certaines sources d'énergie_
+
+**Abattement pour les véhicules au superéthanol E85 (depuis 2025).** Le
+champ AbattementE85 donne les émissions de dioxyde de carbone et la
+puissance administrative à porter dans les barèmes de la taxe annuelle sur
+les émissions de CO2 quand la source d'énergie du véhicule comprend le
+superéthanol E85 : les émissions sont diminuées de 40 %, sauf quand elles
+excèdent 250 grammes par kilomètre ; la puissance administrative est
+diminuée de 2 chevaux administratifs, sauf quand elle excède 12.
+
+La date d'appréciation est un jour de l'année civile de la taxe. La
+rédaction en vigueur de 2022 à 2024 portait sur autre chose, l'exonération
+de certains véhicules hybrides (combinaison de sources d'énergie, seuils
+d'émissions, ancienneté) : elle n'est pas écrite ici, abattement_prévu est
+alors faux et les valeurs sont rendues inchangées.
+
+Lectures retenues. Les émissions après abattement ne sont pas arrondies (le
+texte ne le dit pas) ; la puissance après abattement ne descend pas sous
+zéro.
+
+Reste à l'appréciation : savoir si la source d'énergie du véhicule comprend
+le superéthanol E85, et le choix du barème (émissions ou puissance).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421125_2022_01_01
+  -- Cibsl421125_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application AbattementE85:
+  # Un jour de l'année civile de la taxe.
+  entrée date_appréciation contenu date
+  # La source d'énergie du véhicule comprend le superéthanol E85.
+  entrée superéthanol_e85 contenu booléen
+  # Émissions de dioxyde de carbone, en grammes par kilomètre.
+  entrée émissions contenu décimal
+  # Puissance administrative, en chevaux administratifs.
+  entrée puissance contenu entier
+  interne texte contenu Texte
+  résultat abattement_prévu contenu booléen
+  résultat émissions_retenues contenu décimal
+  résultat puissance_retenue contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421125_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsl421125_2025_01_01
+```
+
+### Version du 2022-01-01 au 2025-01-01 | LEGIARTI000044602969
+
+Est exonéré tout véhicule qui répond aux conditions cumulatives suivantes :
+
+1° La source d'énergie combine :
+
+a) Soit, d'une part, l'électricité ou l'hydrogène et, d'autre part, le gaz
+naturel, le gaz de pétrole liquéfié, l'essence ou le superéthanol E85 ;
+
+b) Soit, d'une part, le gaz naturel ou le gaz de pétrole liquéfié et, d'autre
+part, l'essence ou le superéthanol E85 ;
+
+2° L'un des deux critères suivants est rempli :
+
+a) Les émissions de dioxyde de carbone n'excèdent pas, pour les véhicules
+mentionnés à l'article L. 421-120,60 grammes par kilomètre ou, pour les
+véhicules mentionnés à l'article L. 421-121,50 grammes par kilomètre et, pour
+les véhicules mentionnés à l'article L. 421-122, la puissance administrative
+n'excède pas 3 chevaux administratifs ;
+
+b) Les émissions de dioxyde de carbone ou la puissance administrative
+n'excèdent pas le double des seuils mentionnés au a et l'ancienneté du
+véhicule, déterminée à partir de sa date de première immatriculation, n'excède
+pas trois années.
+
+### Version à compter du 2025-01-01 | LEGIARTI000048844564
+
+Lorsque la source d'énergie du véhicule comprend le superéthanol E85, sont
+appliqués les abattements suivants :
+
+1° 40 % des émissions de dioxyde de carbone, sauf lorsque ces émissions
+excèdent 250 grammes par kilomètre ;
+
+2° 2 chevaux administratifs pour la puissance administrative, sauf lorsque
+cette dernière excède 12 chevaux administratifs.
+
+### Règles calculées
+
+```catala
+champ d'application AbattementE85:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition abattement_prévu égal à
+    texte sous forme Cibsl421125_2025_01_01
+
+  # 1° : « 40 % des émissions de dioxyde de carbone, sauf lorsque ces
+  # émissions excèdent 250 grammes par kilomètre ».
+  définition émissions_retenues égal à
+    si abattement_prévu et superéthanol_e85 et émissions <= 250,0
+    alors émissions * 0,6
+    sinon émissions
+
+  # 2° : « 2 chevaux administratifs pour la puissance administrative, sauf
+  # lorsque cette dernière excède 12 chevaux administratifs ».
+  définition puissance_retenue égal à
+    si abattement_prévu et superéthanol_e85 et puissance <= 12
+    alors (si puissance > 2 alors puissance - 2 sinon 0)
+    sinon puissance
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAbattement:
+  résultat e85 contenu AbattementE85
+  résultat au_seuil contenu AbattementE85
+  résultat au_dessus contenu AbattementE85
+  résultat essence contenu AbattementE85
+  résultat en_2024 contenu AbattementE85
+
+champ d'application TestAbattement:
+  # 133 g : 79,8 g ; 7 CV : 5 CV.
+  définition e85 égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2026-01-01|
+    -- superéthanol_e85: vrai
+    -- émissions: 133,0
+    -- puissance: 7
+  }
+  assertion e85.abattement_prévu
+  assertion e85.émissions_retenues = 79,8
+  assertion e85.puissance_retenue = 5
+  # 250 g et 12 CV : encore abattus.
+  définition au_seuil égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2025-01-01|
+    -- superéthanol_e85: vrai
+    -- émissions: 250,0
+    -- puissance: 12
+  }
+  assertion au_seuil.émissions_retenues = 150,0
+  assertion au_seuil.puissance_retenue = 10
+  définition au_dessus égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2025-01-01|
+    -- superéthanol_e85: vrai
+    -- émissions: 251,0
+    -- puissance: 13
+  }
+  assertion au_dessus.émissions_retenues = 251,0
+  assertion au_dessus.puissance_retenue = 13
+  définition essence égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2026-01-01|
+    -- superéthanol_e85: faux
+    -- émissions: 133,0
+    -- puissance: 7
+  }
+  assertion essence.émissions_retenues = 133,0
+  assertion essence.puissance_retenue = 7
+  # Rédaction de 2022 : pas d'abattement.
+  définition en_2024 égal à résultat de AbattementE85 avec {
+    -- date_appréciation: |2024-12-31|
+    -- superéthanol_e85: vrai
+    -- émissions: 133,0
+    -- puissance: 7
+  }
+  assertion non en_2024.abattement_prévu
+  assertion en_2024.émissions_retenues = 133,0
+```

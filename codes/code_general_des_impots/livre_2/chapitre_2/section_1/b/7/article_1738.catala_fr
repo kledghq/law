@@ -1,0 +1,207 @@
+> Module Cgi_1738
+
+## Code général des impôts, article 1738
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 7 : Non-respect des obligations de déclaration ou paiement par voie électronique_
+
+**What this article computes.** Les sanctions du non-respect des téléprocédures. MajorationTéléprocédure
+applique le 1 : majoration de 0,2 % des droits correspondant aux déclarations
+déposées, ou des sommes payées, selon un autre procédé que celui requis, sans
+être inférieure à 60 € ; en l'absence de droits, amende de 15 € par document,
+le total des amendes des documents à produire simultanément ne pouvant être
+inférieur à 60 € ni supérieur à 150 €. AmendeDéclarationDeTiers applique le
+2 : 15 € par bénéficiaire pour une déclaration de sommes versées à un tiers
+(DAS2) qui n'est pas souscrite par voie électronique.
+
+Lecture retenue : la majoration de 0,2 % est arrondie au centime. Laissé à
+l'appréciation : l'existence de l'obligation de téléprocédure, le 3
+(interdiction de payer par virement), le 4 (déclarations de l'article 1649
+quater B quinquies : 15 € par déclaration à compter de la deuxième année) et
+le 5 (minimum de 15 € pour l'article 1681 sexies, 2). Rédaction en vigueur
+depuis le 12 août 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1738_2018_08_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MajorationTéléprocédure:
+  entrée date_appréciation contenu date
+  # Droits des déclarations déposées, ou sommes versées, selon un autre
+  # procédé que celui requis.
+  entrée droits contenu argent
+  # Documents à produire simultanément, déposés selon un autre procédé.
+  entrée documents contenu entier
+  interne texte contenu Texte
+  résultat montant contenu argent
+
+déclaration champ d'application AmendeDéclarationDeTiers:
+  entrée date_appréciation contenu date
+  entrée bénéficiaires contenu entier
+  interne texte contenu Texte
+  résultat amende_par_bénéficiaire contenu argent
+  résultat amende contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-08-12|
+  conséquence égal à Cgi1738_2018_08_12
+```
+
+### Version à compter du 2018-08-12 | LEGIARTI000037312444
+
+1. Le non-respect de l'obligation de souscrire par voie électronique une
+déclaration et ses annexes ou de payer un impôt par virement, télérèglement ou
+prélèvement opéré à l'initiative du Trésor public entraîne l'application d'une
+majoration de 0,2 % du montant des droits correspondant aux déclarations
+déposées selon un autre procédé ou du montant des sommes dont le versement a
+été effectué selon un autre mode de paiement. Le montant de la majoration ne
+peut être inférieur à 60 €.
+
+En l'absence de droits, le dépôt d'une déclaration ou de ses annexes selon un
+autre procédé que celui requis entraîne l'application d'une amende de 15 € par
+document sans que le total des amendes applicables aux documents devant être
+produits simultanément puisse être inférieur à 60 € ni supérieur à 150 €.
+
+2. Le non-respect de l'obligation de souscrire selon un procédé électronique
+une déclaration de sommes versées à un tiers entraîne l'application d'une
+amende de 15 € par bénéficiaire de ces sommes.
+
+3. Le non-respect de l'interdiction de payer un impôt par virement entraîne
+l'application d'une majoration de 0,2 % du montant des sommes dont le
+versement a été effectué par ce mode de paiement. Le montant de la majoration
+ne peut être inférieur à 60 €. Cette majoration ne s'applique pas aux sommes
+déjà majorées en application du 1.
+
+4. Par dérogation au 1, le non-respect de l'article 1649 quater B quinquies
+entraîne l'application d'une amende forfaitaire de 15 € par déclaration ou
+annexe à compter de la deuxième année au cours de laquelle un manquement est
+constaté.
+
+5. Par dérogation au 1, le montant de la majoration prévue au même 1,
+lorsqu'elle sanctionne le non-respect du 2 de l'article 1681 sexies, ne peut
+être inférieur à 15 €. (1)
+
+Les contribuables personnes physiques qui résident dans des zones où aucun
+service mobile n'est disponible sont dispensés de l'obligation de
+télédéclaration de leurs revenus et de télépaiement de leurs impôts jusqu'au
+31 décembre 2024.
+
+```catala
+champ d'application MajorationTéléprocédure:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition montant égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon si droits > 0 € alors
+      # 1, premier alinéa : 0,2 % des droits, 60 € au moins.
+      (si droits * 0,2 % < 60 € alors 60 € sinon droits * 0,2 %)
+    sinon si documents <= 0 alors 0 €
+    sinon
+      # 1, second alinéa : 15 € par document, entre 60 € et 150 €.
+      (soit total égal à 15 € * décimal de documents dans
+       si total < 60 € alors 60 €
+       sinon si total > 150 € alors 150 €
+       sinon total)
+
+champ d'application AmendeDéclarationDeTiers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2.
+  définition amende_par_bénéficiaire égal à
+    si texte sous forme AucunTexte alors 0 € sinon 15 €
+  définition amende égal à
+    si bénéficiaires <= 0 alors 0 €
+    sinon amende_par_bénéficiaire * décimal de bénéficiaires
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajoration:
+  résultat petits_droits contenu MajorationTéléprocédure
+  résultat grands_droits contenu MajorationTéléprocédure
+  résultat un_document contenu MajorationTéléprocédure
+  résultat six_documents contenu MajorationTéléprocédure
+  résultat douze_documents contenu MajorationTéléprocédure
+
+champ d'application TestMajoration:
+  # 0,2 % de 10 000 € = 20 €, porté à 60 €.
+  définition petits_droits égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2019-01-01|
+    -- droits: 10 000 €
+    -- documents: 1
+  }
+  # Droits au-delà de 2^31 centimes : 0,2 % de 30 000 000 €.
+  définition grands_droits égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 30 000 000 €
+    -- documents: 1
+  }
+  définition un_document égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 0 €
+    -- documents: 1
+  }
+  définition six_documents égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 0 €
+    -- documents: 6
+  }
+  définition douze_documents égal à résultat de MajorationTéléprocédure avec {
+    -- date_appréciation: |2026-12-31|
+    -- droits: 0 €
+    -- documents: 12
+  }
+  assertion petits_droits.montant = 60 €
+  assertion grands_droits.montant = 60 000 €
+  assertion un_document.montant = 60 €
+  assertion six_documents.montant = 90 €
+  assertion douze_documents.montant = 150 €
+
+#[test]
+déclaration champ d'application TestDéclarationDeTiers:
+  résultat sept contenu AmendeDéclarationDeTiers
+  résultat aucun contenu AmendeDéclarationDeTiers
+
+champ d'application TestDéclarationDeTiers:
+  définition sept égal à résultat de AmendeDéclarationDeTiers avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaires: 7
+  }
+  définition aucun égal à résultat de AmendeDéclarationDeTiers avec {
+    -- date_appréciation: |2026-12-31|
+    -- bénéficiaires: 0
+  }
+  assertion sept.amende = 105 €
+  assertion aucun.amende = 0 €
+```

@@ -194,7 +194,10 @@ def text_of(path):
 
 
 def readme_title(folder):
-    with open(os.path.join(ROOT, folder, "README.md"), encoding="utf-8") as h:
+    path = os.path.join(ROOT, folder, "README.md")
+    if not os.path.exists(path):  # textes non codifiés: no README of its own
+        return os.path.basename(folder).replace("_", " ").capitalize()
+    with open(path, encoding="utf-8") as h:
         return h.readline().lstrip("# ").strip()
 
 
@@ -246,7 +249,7 @@ def matrix():
     for folder in sorted(totals, key=lambda f: (-totals[f][1], f)):
         n, c, d, k, q = totals[folder]
         if c or d or folder.startswith("normes/"):
-            lines.append(f"| [{readme_title(folder)}]({folder}/README.md) | {n} | {c} | {d} | {k} | {q} |")
+            lines.append(f"| [{readme_title(folder)}]({folder}{'/README.md' if os.path.exists(os.path.join(ROOT, folder, 'README.md')) else ''}) | {n} | {c} | {d} | {k} | {q} |")
     rest = sum(1 for f in totals if not totals[f][1] and not totals[f][2] and not f.startswith("normes/"))
     lines += ["", f"Every ANC regulation held here is listed; {rest} other codes hold articles Kledg", "does not cite ([COVERAGE.md](COVERAGE.md)).", ""]
 

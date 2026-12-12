@@ -1,0 +1,441 @@
+> Module Cgi_1679_septies
+
+> Usage de Travail_l3133_1
+
+## Code général des impôts, article 1679 septies
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 11 : Cotisation sur la valeur ajoutée des entreprises_
+
+**Acomptes et solde de la CVAE.** Le champ AcomptesCvae dit si les deux
+acomptes sont dus (CVAE de l'année précédente supérieure à 3 000 € jusqu'en
+2020, à 1 500 € depuis 2021), donne leur montant (50 % chacun de la
+cotisation calculée d'après la valeur ajoutée de la dernière déclaration de
+résultat), leurs dates (15 juin et 15 septembre de l'année d'imposition) et
+la date de la déclaration de liquidation et du solde (formulaire 1329-DEF) :
+le deuxième jour ouvré suivant le 1er mai de l'année suivante.
+
+La date d'appréciation est un jour de l'année d'imposition (le 1er janvier).
+L'article est abrogé au 1er janvier 2030 : pas d'acompte à compter de 2030,
+la liquidation de 2029 se fait en mai 2030.
+
+Lectures retenues. Un jour ouvré est un jour du lundi au vendredi qui n'est
+pas un jour férié légal (C. trav. L3133-1, module Travail_l3133_1). Chaque
+acompte est arrondi au centime le plus proche ; l'arrondi à l'euro de
+l'article 1724 et le report d'une échéance tombant un jour non ouvré ne sont
+pas dans cet article.
+
+Reste à l'appréciation : la cotisation qui sert de base aux acomptes
+(calculée par l'entreprise aux taux de l'année sur la dernière valeur
+ajoutée déclarée), l'ajustement du second acompte, la réduction des acomptes
+sous la responsabilité du redevable et leur limitation en cas d'exonération
+ou d'abattement.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1679septies_2014_01_01
+  -- Cgi1679septies_2017_01_01
+  -- Cgi1679septies_2019_01_01
+  -- Cgi1679septies_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application AcomptesCvae:
+  # Un jour de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # CVAE de l'année précédant celle de l'imposition.
+  entrée cotisation_année_précédente contenu argent
+  # Cotisation calculée d'après la valeur ajoutée de la dernière déclaration
+  # de résultat (quatrième alinéa).
+  entrée cotisation_de_référence contenu argent
+  interne texte contenu Texte
+  interne ouvré contenu booléen dépend de jour_examiné contenu date
+  résultat année_imposition contenu entier
+  résultat seuil contenu argent
+  résultat acomptes_dus contenu booléen
+  résultat montant_acompte contenu argent
+  résultat date_premier_acompte contenu date
+  résultat date_second_acompte contenu date
+  résultat date_liquidation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi1679septies_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi1679septies_2017_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1679septies_2019_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi1679septies_2021_01_01
+
+  exception version_4
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2017-01-01 | LEGIARTI000028447935
+
+Les entreprises dont la cotisation sur la valeur ajoutée des entreprises de
+l'année précédant celle de l'imposition est supérieure à 3 000 € doivent
+verser :
+
+-au plus tard le 15 juin de l'année d'imposition, un premier acompte égal à 50
+% de la cotisation sur la valeur ajoutée des entreprises ;
+
+-au plus tard le 15 septembre de l'année d'imposition, un second acompte égal
+à 50 % de la cotisation sur la valeur ajoutée des entreprises.
+
+La cotisation sur la valeur ajoutée des entreprises retenue pour le paiement
+des premier et second acomptes est calculée d'après la valeur ajoutée
+mentionnée dans la dernière déclaration de résultat exigée en application de
+l'article 53 A à la date du paiement des acomptes. Le cas échéant, le montant
+du second acompte est ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée en application de l'article 53 A à la date du paiement du second
+acompte.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant de leurs
+acomptes de manière à ce que leur montant ne soit pas supérieur à celui de la
+cotisation qu'ils estiment effectivement due au titre de l'année d'imposition.
+Pour déterminer cette réduction, ils tiennent compte de la réduction de leur
+valeur ajoutée imposable du fait des exonérations mentionnées au 1 du II de
+l'article 1586 ter et du dégrèvement prévu à l'article 1586 quater.
+
+Pour l'application des exonérations ou des abattements de cotisations sur la
+valeur ajoutée des entreprises prévus à l'article 1586 nonies, les entreprises
+sont autorisées à limiter le paiement des acomptes de leur cotisation sur la
+valeur ajoutée des entreprises dans la proportion entre :
+
+-d'une part, le montant total correspondant aux exonérations et abattements de
+cotisations foncières des entreprises au titre de l'année précédente, en
+application du 3° de l'article 1459, des articles 1464 à 1464 I, de l'article
+1464 L et des articles 1465 à 1466 F ;
+
+-et, d'autre part, le montant visé au septième alinéa majoré du montant total
+des cotisations foncières des entreprises dû au titre de l'année précédente.
+
+Un décret précise les conditions d'application des sixième à huitième alinéas.
+
+L'année suivant celle de l'imposition, le redevable doit procéder à la
+liquidation définitive de la cotisation sur la valeur ajoutée des entreprises
+sur une déclaration à souscrire au plus tard le deuxième jour ouvré suivant le
+1er mai. Cette dernière est accompagnée, le cas échéant, du versement du solde
+correspondant. Si la liquidation définitive fait apparaître que les acomptes
+versés sont supérieurs à la cotisation effectivement due, l'excédent,
+déduction faite des autres impôts directs dus par le redevable, est restitué
+dans les soixante jours suivant le deuxième jour ouvré suivant le 1er mai.
+
+### Version du 2017-01-01 au 2019-01-01 | LEGIARTI000033812726
+
+Les entreprises dont la cotisation sur la valeur ajoutée des entreprises de
+l'année précédant celle de l'imposition est supérieure à 3 000 € doivent
+verser :
+
+– au plus tard le 15 juin de l'année d'imposition, un premier acompte égal à
+50 % de la cotisation sur la valeur ajoutée des entreprises ;
+
+– au plus tard le 15 septembre de l'année d'imposition, un second acompte égal
+à 50 % de la cotisation sur la valeur ajoutée des entreprises.
+
+La cotisation sur la valeur ajoutée des entreprises retenue pour le paiement
+des premier et second acomptes est calculée d'après la valeur ajoutée
+mentionnée dans la dernière déclaration de résultat exigée en application de
+l'article 53 A à la date du paiement des acomptes. Le cas échéant, le montant
+du second acompte est ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée en application de l'article 53 A à la date du paiement du second
+acompte.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant de leurs
+acomptes de manière à ce que leur montant ne soit pas supérieur à celui de la
+cotisation qu'ils estiment effectivement due au titre de l'année d'imposition.
+Pour déterminer cette réduction, ils tiennent compte de la réduction de leur
+valeur ajoutée imposable du fait des exonérations mentionnées au 1 du II de
+l'article 1586 ter et du dégrèvement prévu à l'article 1586 quater.
+
+Pour l'application des exonérations ou des abattements de cotisations sur la
+valeur ajoutée des entreprises prévus à l'article 1586 nonies, les entreprises
+sont autorisées à limiter le paiement des acomptes de leur cotisation sur la
+valeur ajoutée des entreprises dans la proportion entre :
+
+– d'une part, le montant total correspondant aux exonérations et abattements
+de cotisations foncières des entreprises au titre de l'année précédente, en
+application du 3° de l'article 1459, des articles 1464 à 1464 I, de l'article
+1464 M et des articles 1465 à 1466 F ;
+
+– et, d'autre part, le montant visé au septième alinéa majoré du montant total
+des cotisations foncières des entreprises dû au titre de l'année précédente.
+
+Un décret précise les conditions d'application des sixième à huitième alinéas.
+
+L'année suivant celle de l'imposition, le redevable doit procéder à la
+liquidation définitive de la cotisation sur la valeur ajoutée des entreprises
+sur une déclaration à souscrire au plus tard le deuxième jour ouvré suivant le
+1er mai. Cette dernière est accompagnée, le cas échéant, du versement du solde
+correspondant. Si la liquidation définitive fait apparaître que les acomptes
+versés sont supérieurs à la cotisation effectivement due, l'excédent,
+déduction faite des autres impôts directs dus par le redevable, est restitué
+dans les soixante jours suivant le deuxième jour ouvré suivant le 1er mai.
+
+### Version du 2019-01-01 au 2021-01-01 | LEGIARTI000037992829
+
+Les entreprises dont la cotisation sur la valeur ajoutée des entreprises de
+l'année précédant celle de l'imposition est supérieure à 3 000 € doivent
+verser :
+
+– au plus tard le 15 juin de l'année d'imposition, un premier acompte égal à
+50 % de la cotisation sur la valeur ajoutée des entreprises ;
+
+– au plus tard le 15 septembre de l'année d'imposition, un second acompte égal
+à 50 % de la cotisation sur la valeur ajoutée des entreprises.
+
+La cotisation sur la valeur ajoutée des entreprises retenue pour le paiement
+des premier et second acomptes est calculée d'après la valeur ajoutée
+mentionnée dans la dernière déclaration de résultat exigée en application de
+l'article 53 A à la date du paiement des acomptes. Le cas échéant, le montant
+du second acompte est ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée en application de l'article 53 A à la date du paiement du second
+acompte.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant de leurs
+acomptes de manière à ce que leur montant ne soit pas supérieur à celui de la
+cotisation qu'ils estiment effectivement due au titre de l'année d'imposition.
+Pour déterminer cette réduction, ils tiennent compte de la réduction de leur
+valeur ajoutée imposable du fait des exonérations mentionnées au 1 du II de
+l'article 1586 ter et du dégrèvement prévu à l'article 1586 quater.
+
+Pour l'application des exonérations ou des abattements de cotisations sur la
+valeur ajoutée des entreprises prévus à l'article 1586 nonies, les entreprises
+sont autorisées à limiter le paiement des acomptes de leur cotisation sur la
+valeur ajoutée des entreprises dans la proportion entre :
+
+– d'une part, le montant total correspondant aux exonérations et abattements
+de cotisations foncières des entreprises au titre de l'année précédente, en
+application du 3° de l'article 1459, des articles 1464 à 1464 I bis, de
+l'article 1464 M et des articles 1465 à 1466 F ;
+
+– et, d'autre part, le montant visé au septième alinéa majoré du montant total
+des cotisations foncières des entreprises dû au titre de l'année précédente.
+
+Un décret précise les conditions d'application des sixième à huitième alinéas.
+
+L'année suivant celle de l'imposition, le redevable doit procéder à la
+liquidation définitive de la cotisation sur la valeur ajoutée des entreprises
+sur une déclaration à souscrire au plus tard le deuxième jour ouvré suivant le
+1er mai. Cette dernière est accompagnée, le cas échéant, du versement du solde
+correspondant. Si la liquidation définitive fait apparaître que les acomptes
+versés sont supérieurs à la cotisation effectivement due, l'excédent,
+déduction faite des autres impôts directs dus par le redevable, est restitué
+dans les soixante jours suivant le deuxième jour ouvré suivant le 1er mai.
+
+### Version du 2021-01-01 au 2030-01-01 | LEGIARTI000042908204
+
+Les entreprises dont la cotisation sur la valeur ajoutée des entreprises de
+l'année précédant celle de l'imposition est supérieure à 1 500 € doivent
+verser :
+
+– au plus tard le 15 juin de l'année d'imposition, un premier acompte égal à
+50 % de la cotisation sur la valeur ajoutée des entreprises ;
+
+– au plus tard le 15 septembre de l'année d'imposition, un second acompte égal
+à 50 % de la cotisation sur la valeur ajoutée des entreprises.
+
+La cotisation sur la valeur ajoutée des entreprises retenue pour le paiement
+des premier et second acomptes est calculée d'après la valeur ajoutée
+mentionnée dans la dernière déclaration de résultat exigée en application de
+l'article 53 A à la date du paiement des acomptes. Le cas échéant, le montant
+du second acompte est ajusté de manière à ce que le premier acompte
+corresponde à la valeur ajoutée mentionnée dans la déclaration de résultat
+exigée en application de l'article 53 A à la date du paiement du second
+acompte.
+
+Les redevables peuvent, sous leur responsabilité, réduire le montant de leurs
+acomptes de manière à ce que leur montant ne soit pas supérieur à celui de la
+cotisation qu'ils estiment effectivement due au titre de l'année d'imposition.
+Pour déterminer cette réduction, ils tiennent compte de la réduction de leur
+valeur ajoutée imposable du fait des exonérations mentionnées au 1 du II de
+l'article 1586 ter et du dégrèvement prévu à l'article 1586 quater.
+
+Pour l'application des exonérations ou des abattements de cotisations sur la
+valeur ajoutée des entreprises prévus à l'article 1586 nonies, les entreprises
+sont autorisées à limiter le paiement des acomptes de leur cotisation sur la
+valeur ajoutée des entreprises dans la proportion entre :
+
+– d'une part, le montant total correspondant aux exonérations et abattements
+de cotisations foncières des entreprises au titre de l'année précédente, en
+application du 3° de l'article 1459, des articles 1464 à 1464 I bis, de
+l'article 1464 M, des articles 1465 à 1466 F et de l'article 1478 bis ;
+
+– et, d'autre part, le montant visé au septième alinéa majoré du montant total
+des cotisations foncières des entreprises dû au titre de l'année précédente.
+
+Un décret précise les conditions d'application des sixième à huitième alinéas.
+
+L'année suivant celle de l'imposition, le redevable doit procéder à la
+liquidation définitive de la cotisation sur la valeur ajoutée des entreprises
+sur une déclaration à souscrire au plus tard le deuxième jour ouvré suivant le
+1er mai. Cette dernière est accompagnée, le cas échéant, du versement du solde
+correspondant. Si la liquidation définitive fait apparaître que les acomptes
+versés sont supérieurs à la cotisation effectivement due, l'excédent,
+déduction faite des autres impôts directs dus par le redevable, est restitué
+dans les soixante jours suivant le deuxième jour ouvré suivant le 1er mai.
+
+### Règles calculées
+
+```catala
+champ d'application AcomptesCvae:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année_imposition égal à Date.accès_année de date_appréciation
+
+  définition ouvré de jour_examiné égal à
+    soit fériés égal à
+      (résultat de Travail_l3133_1.JoursFériés avec
+        { -- date_appréciation: jour_examiné }).jours dans
+    (selon (Date.jour_de_la_semaine de jour_examiné) sous forme
+     -- Date.Jour_de_la_semaine.Samedi: faux
+     -- Date.Jour_de_la_semaine.Dimanche: faux
+     -- n'importe quel: vrai)
+    et non (existe férié parmi fériés tel que férié = jour_examiné)
+
+  # Premier alinéa, rédactions jusqu'en 2020 : « supérieure à 3 000 € ».
+  définition seuil sous condition
+    texte sous forme Cgi1679septies_2014_01_01
+    ou texte sous forme Cgi1679septies_2017_01_01
+    ou texte sous forme Cgi1679septies_2019_01_01
+  conséquence égal à 3 000 €
+  # Premier alinéa depuis 2021 : « supérieure à 1 500 € ».
+  définition seuil sous condition texte sous forme Cgi1679septies_2021_01_01
+  conséquence égal à 1 500 €
+
+  définition acomptes_dus sous condition non (texte sous forme AucunTexte)
+  conséquence égal à cotisation_année_précédente > seuil
+
+  # Deuxième et troisième alinéas : 50 % chacun.
+  définition montant_acompte sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si acomptes_dus alors cotisation_de_référence * 50 % sinon 0 €
+
+  # « au plus tard le 15 juin [...], le 15 septembre de l'année d'imposition »
+  définition date_premier_acompte sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année_imposition, 6, 15
+  définition date_second_acompte sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année_imposition, 9, 15
+
+  # Dernier alinéa : « au plus tard le deuxième jour ouvré suivant le
+  # 1er mai » de l'année suivant celle de l'imposition.
+  définition date_liquidation sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit premier_mai égal à
+      Date.depuis_année_mois_jour de (année_imposition + 1), 5, 1 dans
+    soit suivants égal à
+      transforme chaque n parmi [1; 2; 3; 4; 5; 6; 7; 8; 9; 10]
+      en premier_mai + (n * 1 jour) dans
+    soit ouvrés égal à liste de j parmi suivants tel que ouvré de j dans
+    selon (Liste.nième_élément de ouvrés, 2) sous forme
+    -- Présent contenu j: j
+    -- Absent: impossible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAcomptes:
+  résultat au_seuil contenu AcomptesCvae
+  résultat au_dessus contenu AcomptesCvae
+  résultat en_2020 contenu AcomptesCvae
+  résultat en_2021 contenu AcomptesCvae
+  résultat grand contenu AcomptesCvae
+  résultat en_2029 contenu AcomptesCvae
+
+champ d'application TestAcomptes:
+  définition au_seuil égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 1 500 €
+    -- cotisation_de_référence: 1 500 €
+  }
+  assertion non au_seuil.acomptes_dus
+  assertion au_seuil.montant_acompte = 0 €
+  définition au_dessus égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 1 500,01 €
+    -- cotisation_de_référence: 2 345,67 €
+  }
+  assertion au_dessus.acomptes_dus
+  # 1 172,835 €, arrondi au centime.
+  assertion au_dessus.montant_acompte = 1 172,84 €
+  assertion au_dessus.date_premier_acompte = |2026-06-15|
+  assertion au_dessus.date_second_acompte = |2026-09-15|
+  # 1er mai 2027 un samedi : lundi 3, mardi 4.
+  assertion au_dessus.date_liquidation = |2027-05-04|
+  # 2020 : seuil de 3 000 €.
+  définition en_2020 égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2020-01-01|
+    -- cotisation_année_précédente: 2 000 €
+    -- cotisation_de_référence: 2 000 €
+  }
+  assertion en_2020.seuil = 3 000 €
+  assertion non en_2020.acomptes_dus
+  définition en_2021 égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2021-01-01|
+    -- cotisation_année_précédente: 2 000 €
+    -- cotisation_de_référence: 2 000 €
+  }
+  assertion en_2021.acomptes_dus
+  assertion en_2021.montant_acompte = 1 000 €
+  # 1er mai 2022 un dimanche : lundi 2, mardi 3.
+  assertion en_2021.date_liquidation = |2022-05-03|
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2026-01-01|
+    -- cotisation_année_précédente: 85 899 345,92 €
+    -- cotisation_de_référence: 85 899 345,92 €
+  }
+  assertion grand.montant_acompte = 42 949 672,96 €
+  # Dernière année : liquidation le 3 mai 2030.
+  définition en_2029 égal à résultat de AcomptesCvae avec {
+    -- date_appréciation: |2029-01-01|
+    -- cotisation_année_précédente: 5 000 €
+    -- cotisation_de_référence: 5 000 €
+  }
+  assertion en_2029.date_liquidation = |2030-05-03|
+```

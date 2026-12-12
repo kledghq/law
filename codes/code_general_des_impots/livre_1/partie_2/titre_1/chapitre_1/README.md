@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes](../../README.md) › [Titre premier : Impositions communales](../README.md)
 
-226 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+226 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -12,7 +12,7 @@
 - [Section III : Taxe d'habitation](section_3/README.md): 10 articles
 - [Section IV : Dispositions communes aux taxes foncières et à la taxe d'habitation](section_4/README.md): 4 articles
 - [Section IV bis : Dispositions communes à la taxe d'habitation sur les résidences secondaires et autres locaux meublés non affectés à l'habitation principale et à la taxe annuelle sur les locaux vacants](section_4_bis/README.md): 1 article
-- [Section V : Taxe professionnelle](section_5/README.md): 52 articles
+- [Section V : Taxe professionnelle](section_5/README.md): 52 articles, 4 in Catala
 - [Section 0V : Contribution économique territoriale](section_0v/README.md): 1 article
 - [Section V bis : Dispositions communes à la taxe d'habitation, aux taxes foncières et à la taxe professionnelle.](section_5_bis/README.md): 1 article
 - [Section VI : Règles d'évaluation de la valeur locative des biens imposables](section_6/README.md): 41 articles

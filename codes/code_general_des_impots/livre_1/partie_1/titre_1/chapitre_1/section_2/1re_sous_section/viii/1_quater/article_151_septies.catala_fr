@@ -1,0 +1,698 @@
+> Module Cgi_151_septies
+
+## Code général des impôts, article 151 septies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 1 quater : Plus-values réalisées dans le cadre d'une activité agricole, artisanale, commerciale ou libérale_
+
+**What this article computes.** L'exonération des plus-values professionnelles des petites entreprises (II).
+Le champ ExonérationPlusValue donne, pour une entreprise qui n'exerce qu'une
+catégorie d'activité, les deux seuils de recettes de sa catégorie, le taux
+d'exonération (totale jusqu'au premier seuil, nulle à partir du second,
+dégressive entre les deux : rapport entre l'écart au second seuil et la
+différence des deux seuils), et le montant exonéré de la plus-value nette.
+L'activité doit avoir été exercée pendant au moins cinq ans, sauf
+expropriation ou indemnité d'assurance (V).
+
+Seuils par rédaction : 250 000 € et 350 000 € (ventes, logement ; activités
+agricoles jusqu'au 30 décembre 2023), 90 000 € et 126 000 € (autres
+activités), 350 000 € et 450 000 € (activités agricoles, à compter du 31
+décembre 2023), 450 000 € et 550 000 € (transmission agricole à un jeune
+agriculteur, d du 1°, à compter du 16 février 2025 ; avant, cette cession suit
+la catégorie agricole).
+
+Lecture retenue : date_appréciation est la date de la cession ; le taux n'est
+pas arrondi, le montant exonéré est arrondi au centime. Les recettes
+annuelles sont la moyenne du IV, donnée en entrée. Laissé à l'appréciation :
+le caractère professionnel de l'activité (I), la nature des biens (terrains à
+bâtir exclus), le calcul des recettes (IV), les entreprises qui exercent
+plusieurs catégories d'activité (deux derniers alinéas du II), les conditions
+du d du 1°. Rédactions tenues depuis celle en vigueur le 1er janvier 2019.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi151septies_2018_02_09
+  -- Cgi151septies_2023_12_31
+  -- Cgi151septies_2025_02_16
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Activité:
+  # a du 1° du II.
+  -- VenteOuLogement
+  # b du 1° du II.
+  -- AutreActivité
+  # c du 1° du II (a avant le 31 décembre 2023).
+  -- Agricole
+  # d du 1° du II.
+  -- AgricoleTransmiseÀJeuneAgriculteur
+
+déclaration champ d'application ExonérationPlusValue:
+  # Date de la cession.
+  entrée date_appréciation contenu date
+  entrée activité contenu Activité
+  # Moyenne des recettes hors taxes du IV.
+  entrée recettes_annuelles contenu argent
+  # Plus-value nette (VI), court terme et long terme.
+  entrée plus_value_nette contenu argent
+  entrée activité_exercée_cinq_ans contenu booléen
+  # V : expropriation ou indemnité d'assurance.
+  entrée expropriation_ou_indemnité_d_assurance contenu booléen
+  interne texte contenu Texte
+  résultat seuil_exonération_totale contenu argent
+  résultat seuil_exonération_nulle contenu argent
+  résultat condition_de_durée_remplie contenu booléen
+  résultat taux_exonération contenu décimal
+  résultat montant_exonéré contenu argent
+  résultat montant_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-02-09|
+  conséquence égal à Cgi151septies_2018_02_09
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi151septies_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi151septies_2025_02_16
+```
+
+### Version du 2018-02-09 au 2023-12-31 | LEGIARTI000036591469
+
+I. – Les dispositions du présent article s'appliquent aux activités
+commerciales, industrielles, artisanales, libérales ou agricoles, exercées à
+titre professionnel.
+
+II. – Les plus-values de cession soumises au régime des articles 39 duodecies
+à 39 quindecies, à l'exception de celles afférentes aux biens entrant dans le
+champ d'application du A de l'article 1594-0 G, et réalisées dans le cadre
+d'une des activités mentionnées au I sont, à condition que l'activité ait été
+exercée pendant au moins cinq ans, exonérées pour :
+
+1° La totalité de leur montant lorsque les recettes annuelles sont inférieures
+ou égales à :
+
+a) 250 000 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés, ou s'il s'agit d'entreprises exerçant une activité agricole ;
+
+b) 90 000 € s'il s'agit d'autres entreprises ou de titulaires de bénéfices non
+commerciaux ;
+
+2° Une partie de leur montant lorsque les recettes sont supérieures à 250 000
+€ et inférieures à 350 000 € pour les entreprises mentionnées au a du 1° et,
+lorsque les recettes sont supérieures à 90 000 € et inférieures à 126 000 €,
+pour les entreprises mentionnées au b du 1°. Pour l'application de ces
+dispositions, le montant exonéré de la plus-value est déterminé en lui
+appliquant :
+
+a) Pour les entreprises mentionnées au a du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 350 000 € et le montant des recettes et, au
+dénominateur, le montant de 100 000 € ;
+
+b) Pour les entreprises mentionnées au b du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 126 000 € et le montant des recettes et, au
+dénominateur, le montant de 36 000 €.
+
+Lorsque l'activité de l'entreprise se rattache aux deux catégories définies
+aux a et b du 1°, l'exonération totale n'est applicable que si le montant
+global des recettes est inférieur ou égal à 250 000 € et si le montant des
+recettes afférentes aux activités définies au b du 1° est inférieur ou égal à
+90 000 €.
+
+Lorsque ces conditions ne sont pas remplies, si le montant global des recettes
+est inférieur à 350 000 € et si le montant des recettes afférentes aux
+activités définies au b du 1° est inférieur à 126 000 €, le montant exonéré de
+la plus-value est déterminé en appliquant le moins élevé des deux taux qui
+aurait été déterminé dans les conditions fixées au 2° si l'entreprise avait
+réalisé le montant global de ses recettes dans les catégories visées au a du
+1° ou si l'entreprise n'avait réalisé que des activités visées au b du 1°.
+
+III. – Les plus-values réalisées à l'occasion de la cession de matériels
+agricoles ou forestiers par des entreprises de travaux agricoles ou forestiers
+sont exonérées dans les conditions applicables aux entreprises mentionnées au
+a du 1° du II. Un décret précise les modalités d'application du présent III.
+
+IV. – Le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, réalisées au titre des exercices clos, ramenés le cas
+échéant à douze mois, au cours des deux années civiles qui précèdent la date
+de clôture de l'exercice de réalisation des plus-values.
+
+Pour les entreprises dont les recettes correspondent à des sommes encaissées,
+le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, au cours des deux années civiles qui précèdent l'année
+de réalisation des plus-values.
+
+Lorsque le contribuable exerce plusieurs activités, il est tenu compte du
+montant total des recettes réalisées dans l'ensemble de ces activités.
+
+Il est également tenu compte des recettes réalisées par les sociétés
+mentionnées aux articles 8 et 8 ter et les groupements non soumis à l'impôt
+sur les sociétés dont il est associé ou membre, à proportion de ses droits
+dans les bénéfices de ces sociétés et groupements.
+
+Pour l'application des troisième et quatrième alinéas, la globalisation des
+recettes est effectuée par catégorie de revenus.
+
+Lorsque les plus-values sont réalisées par une société ou un groupement
+mentionnés au quatrième alinéa, le montant des recettes annuelles s'apprécie
+au niveau de la société ou du groupement.
+
+V. – Pour les plus-values réalisées à la suite d'une expropriation ou de la
+perception d'indemnités d'assurance, la condition d'exercice de l'activité
+pendant au moins cinq ans n'est pas requise.
+
+Les terrains expropriés qui ne remplissent pas les conditions mentionnées à
+l'article L. 322-3 du code de l'expropriation pour cause d'utilité publique ne
+sont pas considérés comme des biens entrant dans le champ d'application du I
+du A de l'article 1594-0 G du présent code.
+
+VI. – Les plus-values mentionnées aux II et III s'entendent des plus-values
+nettes déterminées après compensation avec les moins-values de même nature.
+
+VII. – Les articles 150 U à 150 VH sont applicables aux plus-values réalisées
+lors de la cession de locaux d'habitation meublés ou destinés à être loués
+meublés et faisant l'objet d'une location directe ou indirecte lorsque cette
+activité n'est pas exercée à titre professionnel.
+
+VIII. – Les dispositions du présent article ne s'appliquent pas aux transferts
+de biens ou de droits dans un patrimoine fiduciaire effectués dans le cadre
+d'une opération de fiducie définie à l'article 2011 du code civil.
+
+### Version du 2023-12-31 au 2025-02-16 | LEGIARTI000048833550
+
+I. – Les dispositions du présent article s'appliquent aux activités
+commerciales, industrielles, artisanales, libérales ou agricoles, exercées à
+titre professionnel.
+
+II. – Les plus-values de cession soumises au régime des articles 39 duodecies
+à 39 quindecies, à l'exception de celles afférentes aux biens entrant dans le
+champ d'application du A de l'article 1594-0 G, et réalisées dans le cadre
+d'une des activités mentionnées au I sont, à condition que l'activité ait été
+exercée pendant au moins cinq ans, exonérées pour :
+
+1° La totalité de leur montant lorsque les recettes annuelles sont inférieures
+ou égales à :
+
+a) 250 000 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés ;
+
+b) 90 000 € s'il s'agit d'autres entreprises non agricoles ou de titulaires de
+bénéfices non commerciaux ;
+
+c) 350 000 € s'il s'agit d'entreprises exerçant une activité agricole ;
+
+2° Une partie de leur montant lorsque les recettes sont supérieures à 250 000
+€ et inférieures à 350 000 € pour les entreprises mentionnées au a du 1° du
+présent II, lorsque les recettes sont supérieures à 90 000 € et inférieures à
+126 000 € pour les entreprises mentionnées au b du même 1° et lorsque les
+recettes sont supérieures à 350 000 € et inférieures à 450 000 € pour les
+entreprises mentionnées au c dudit 1°. Pour l'application de ces dispositions,
+le montant exonéré de la plus-value est déterminé en lui appliquant :
+
+a) Pour les entreprises mentionnées au a du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 350 000 € et le montant des recettes et, au
+dénominateur, le montant de 100 000 € ;
+
+b) Pour les entreprises mentionnées au b du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 126 000 € et le montant des recettes et, au
+dénominateur, le montant de 36 000 € ;
+
+c) Pour les entreprises mentionnées au c du même 1°, un taux égal au rapport
+entre, au numérateur, la différence entre 450 000 € et le montant des recettes
+et, au dénominateur, le montant de 100 000 €.
+
+Lorsque l'activité de l'entreprise se rattache à au moins deux des trois
+catégories définies aux a, b et c du même 1°, l'exonération totale n'est
+applicable que si le montant global des recettes est inférieur ou égal au plus
+élevé des montants mentionnés au même 1° au titre des activités exercées et si
+le montant des recettes afférentes à chacune de ces activités est inférieur ou
+égal au montant mentionné au même 1° afférent à chacune d'elles.
+
+Lorsque ces conditions ne sont pas remplies, si le montant global des recettes
+est inférieur au plus élevé des montants mentionnés au 2° au titre des
+activités exercées et si le montant des recettes afférentes à chacune de ces
+activités est inférieur au montant afférent à chacune d'elles mentionné au
+même 2°, le montant exonéré de la plus-value est déterminé en appliquant le
+moins élevé des taux entre celui qui aurait été déterminé dans les conditions
+fixées audit 2° si l'entreprise avait réalisé la totalité de ses recettes au
+titre de l'activité pour laquelle le montant mentionné au même 2° est le plus
+élevé et celui ou ceux déterminés dans les conditions fixées au même 2° si
+l'entreprise avait réalisé exclusivement chacune des autres activités
+exercées.
+
+III. – Les plus-values réalisées à l'occasion de la cession de matériels
+agricoles ou forestiers par des entreprises de travaux agricoles ou forestiers
+sont exonérées dans les conditions applicables aux entreprises mentionnées au
+c du 1° du II. Un décret précise les modalités d'application du présent III.
+
+IV. – Le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, réalisées au titre des exercices clos, ramenés le cas
+échéant à douze mois, au cours des deux années civiles qui précèdent la date
+de clôture de l'exercice de réalisation des plus-values.
+
+Pour les entreprises dont les recettes correspondent à des sommes encaissées,
+le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, au cours des deux années civiles qui précèdent l'année
+de réalisation des plus-values.
+
+Lorsque le contribuable exerce plusieurs activités, il est tenu compte du
+montant total des recettes réalisées dans l'ensemble de ces activités.
+
+Il est également tenu compte des recettes réalisées par les sociétés
+mentionnées aux articles 8 et 8 ter et les groupements non soumis à l'impôt
+sur les sociétés dont il est associé ou membre, à proportion de ses droits
+dans les bénéfices de ces sociétés et groupements.
+
+Pour l'application des troisième et quatrième alinéas, la globalisation des
+recettes est effectuée par catégorie de revenus.
+
+Lorsque les plus-values sont réalisées par une société ou un groupement
+mentionnés au quatrième alinéa, le montant des recettes annuelles s'apprécie
+au niveau de la société ou du groupement.
+
+V. – Pour les plus-values réalisées à la suite d'une expropriation ou de la
+perception d'indemnités d'assurance, la condition d'exercice de l'activité
+pendant au moins cinq ans n'est pas requise.
+
+Les terrains expropriés qui ne remplissent pas les conditions mentionnées à
+l'article L. 322-3 du code de l'expropriation pour cause d'utilité publique ne
+sont pas considérés comme des biens entrant dans le champ d'application du I
+du A de l'article 1594-0 G du présent code.
+
+VI. – Les plus-values mentionnées aux II et III s'entendent des plus-values
+nettes déterminées après compensation avec les moins-values de même nature.
+
+VII. – Les articles 150 U à 150 VH sont applicables aux plus-values réalisées
+lors de la cession de locaux d'habitation meublés ou destinés à être loués
+meublés et faisant l'objet d'une location directe ou indirecte lorsque cette
+activité n'est pas exercée à titre professionnel.
+
+VIII. – Les dispositions du présent article ne s'appliquent pas aux transferts
+de biens ou de droits dans un patrimoine fiduciaire effectués dans le cadre
+d'une opération de fiducie définie à l'article 2011 du code civil.
+
+### Version à compter du 2025-02-16 | LEGIARTI000051216302
+
+I. – Les dispositions du présent article s'appliquent aux activités
+commerciales, industrielles, artisanales, libérales ou agricoles, exercées à
+titre professionnel.
+
+II. – Les plus-values de cession soumises au régime des articles 39 duodecies
+à 39 quindecies, à l'exception de celles afférentes aux biens entrant dans le
+champ d'application du A de l'article 1594-0 G, et réalisées dans le cadre
+d'une des activités mentionnées au I sont, à condition que l'activité ait été
+exercée pendant au moins cinq ans, exonérées pour :
+
+1° La totalité de leur montant lorsque les recettes annuelles sont inférieures
+ou égales à :
+
+a) 250 000 € s'il s'agit d'entreprises dont le commerce principal est de
+vendre des marchandises, objets, fournitures et denrées à emporter ou à
+consommer sur place ou de fournir le logement, à l'exclusion de la location
+directe ou indirecte de locaux d'habitation meublés ou destinés à être loués
+meublés ;
+
+b) 90 000 € s'il s'agit d'autres entreprises non agricoles ou de titulaires de
+bénéfices non commerciaux ;
+
+c) 350 000 € s'il s'agit d'entreprises exerçant une activité agricole ;
+
+d) 450 000 € s'il s'agit d'entreprises exerçant une activité agricole lorsque
+la cession porte sur une entreprise individuelle, sur une branche complète
+d'activité ou sur l'intégralité des droits ou des parts détenus par un
+contribuable qui exerce son activité professionnelle dans le cadre d'une
+société dont les bénéfices sont, en application des articles 8 et 8 ter,
+soumis en son nom à l'impôt sur le revenu et qui sont considérés comme des
+éléments d'actif affectés à l'exercice de la profession, au sens du I de
+l'article 151 nonies, et que cette cession est réalisée au profit :
+
+- d'une ou de plusieurs personnes physiques justifiant de l'octroi des aides à
+l'installation des jeunes agriculteurs mentionnées au I de l'article 73 B au
+titre de cette même cession ;
+
+- ou d'une société ou d'un groupement dont chacun des associés ou membres
+justifie de l'octroi des aides mentionnées au deuxième alinéa du présent d au
+titre de cette même cession.
+
+Si le cédant n'est pas en mesure de justifier, au plus tard à la date limite
+du dépôt de la déclaration mentionnée à l'article 170 relative à l'année qui
+suit celle de la cession, de l'obtention, par l'ensemble des cessionnaires, de
+la qualité de jeune agriculteur au sens du I de l'article 73 B, le bénéfice du
+présent d est remis en cause au titre de cette même année ;
+
+2° Une partie de leur montant lorsque les recettes sont supérieures à 250 000
+€ et inférieures à 350 000 € pour les entreprises mentionnées au a du 1° du
+présent II, lorsque les recettes sont supérieures à 90 000 € et inférieures à
+126 000 € pour les entreprises mentionnées au b du même 1°, lorsque les
+recettes sont supérieures à 350 000 € et inférieures à 450 000 € pour les
+entreprises mentionnées au c dudit 1° et lorsque les recettes sont supérieures
+à 450 000 € et inférieures à 550 000 € pour les entreprises mentionnées au d
+du même 1° et que la cession est réalisée dans les conditions prévues au même
+d. Pour l'application de ces dispositions, le montant exonéré de la plus-value
+est déterminé en lui appliquant :
+
+a) Pour les entreprises mentionnées au a du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 350 000 € et le montant des recettes et, au
+dénominateur, le montant de 100 000 € ;
+
+b) Pour les entreprises mentionnées au b du 1°, un taux égal au rapport entre,
+au numérateur, la différence entre 126 000 € et le montant des recettes et, au
+dénominateur, le montant de 36 000 € ;
+
+c) Pour les entreprises mentionnées au c du même 1°, un taux égal au rapport
+entre, au numérateur, la différence entre 450 000 € et le montant des recettes
+et, au dénominateur, le montant de 100 000 € ;
+
+d) Pour les entreprises mentionnées au d dudit 1°, un taux égal au rapport
+entre, au numérateur, la différence entre 550 000 € et le montant des recettes
+et, au dénominateur, le montant de 100 000 €.
+
+Lorsque l'activité de l'entreprise se rattache à au moins deux des catégories
+définies aux a à d du même 1°, l'exonération totale n'est applicable que si le
+montant global des recettes est inférieur ou égal au plus élevé des montants
+mentionnés au même 1° au titre des activités exercées et si le montant des
+recettes afférentes à chacune de ces activités est inférieur ou égal au
+montant mentionné au même 1° afférent à chacune d'elles.
+
+Lorsque ces conditions ne sont pas remplies, si le montant global des recettes
+est inférieur au plus élevé des montants mentionnés au 2° au titre des
+activités exercées et si le montant des recettes afférentes à chacune de ces
+activités est inférieur au montant afférent à chacune d'elles mentionné au
+même 2°, le montant exonéré de la plus-value est déterminé en appliquant le
+moins élevé des taux entre celui qui aurait été déterminé dans les conditions
+fixées audit 2° si l'entreprise avait réalisé la totalité de ses recettes au
+titre de l'activité pour laquelle le montant mentionné au même 2° est le plus
+élevé et celui ou ceux déterminés dans les conditions fixées au même 2° si
+l'entreprise avait réalisé exclusivement chacune des autres activités
+exercées.
+
+III. – Les plus-values réalisées à l'occasion de la cession de matériels
+agricoles ou forestiers par des entreprises de travaux agricoles ou forestiers
+sont exonérées dans les conditions applicables aux entreprises mentionnées au
+c du 1° du II. Un décret précise les modalités d'application du présent III.
+
+IV. – Le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, réalisées au titre des exercices clos, ramenés le cas
+échéant à douze mois, au cours des deux années civiles qui précèdent la date
+de clôture de l'exercice de réalisation des plus-values.
+
+Pour les entreprises dont les recettes correspondent à des sommes encaissées,
+le montant des recettes annuelles s'entend de la moyenne des recettes,
+appréciées hors taxes, au cours des deux années civiles qui précèdent l'année
+de réalisation des plus-values.
+
+Lorsque le contribuable exerce plusieurs activités, il est tenu compte du
+montant total des recettes réalisées dans l'ensemble de ces activités.
+
+Il est également tenu compte des recettes réalisées par les sociétés
+mentionnées aux articles 8 et 8 ter et les groupements non soumis à l'impôt
+sur les sociétés dont il est associé ou membre, à proportion de ses droits
+dans les bénéfices de ces sociétés et groupements.
+
+Pour l'application des troisième et quatrième alinéas, la globalisation des
+recettes est effectuée par catégorie de revenus.
+
+Lorsque les plus-values sont réalisées par une société ou un groupement
+mentionnés au quatrième alinéa, le montant des recettes annuelles s'apprécie
+au niveau de la société ou du groupement.
+
+V. – Pour les plus-values réalisées à la suite d'une expropriation ou de la
+perception d'indemnités d'assurance, la condition d'exercice de l'activité
+pendant au moins cinq ans n'est pas requise.
+
+Les terrains expropriés qui ne remplissent pas les conditions mentionnées à
+l'article L. 322-3 du code de l'expropriation pour cause d'utilité publique ne
+sont pas considérés comme des biens entrant dans le champ d'application du I
+du A de l'article 1594-0 G du présent code.
+
+VI. – Les plus-values mentionnées aux II et III s'entendent des plus-values
+nettes déterminées après compensation avec les moins-values de même nature.
+
+VII. – Les articles 150 U à 150 VH sont applicables aux plus-values réalisées
+lors de la cession de locaux d'habitation meublés ou destinés à être loués
+meublés et faisant l'objet d'une location directe ou indirecte lorsque cette
+activité n'est pas exercée à titre professionnel.
+
+VIII. – Les dispositions du présent article ne s'appliquent pas aux transferts
+de biens ou de droits dans un patrimoine fiduciaire effectués dans le cadre
+d'une opération de fiducie définie à l'article 2011 du code civil.
+
+```catala
+champ d'application ExonérationPlusValue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition seuil_exonération_totale égal à 0 €
+  définition seuil_exonération_nulle égal à 0 €
+
+  # II, 1°, a et b, et 2° : les activités agricoles sont au a.
+  exception
+  définition seuil_exonération_totale sous condition
+    texte sous forme Cgi151septies_2018_02_09
+  conséquence égal à
+    selon activité sous forme
+    -- AutreActivité: 90 000 €
+    -- n'importe quel: 250 000 €
+  exception
+  définition seuil_exonération_nulle sous condition
+    texte sous forme Cgi151septies_2018_02_09
+  conséquence égal à
+    selon activité sous forme
+    -- AutreActivité: 126 000 €
+    -- n'importe quel: 350 000 €
+
+  # II, 1°, a à c, et 2° : les activités agricoles ont leur seuil (c).
+  exception
+  définition seuil_exonération_totale sous condition
+    texte sous forme Cgi151septies_2023_12_31
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 250 000 €
+    -- AutreActivité: 90 000 €
+    -- Agricole: 350 000 €
+    -- AgricoleTransmiseÀJeuneAgriculteur: 350 000 €
+  exception
+  définition seuil_exonération_nulle sous condition
+    texte sous forme Cgi151septies_2023_12_31
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 350 000 €
+    -- AutreActivité: 126 000 €
+    -- Agricole: 450 000 €
+    -- AgricoleTransmiseÀJeuneAgriculteur: 450 000 €
+
+  # II, 1°, a à d, et 2° : transmission à un jeune agriculteur (d).
+  exception
+  définition seuil_exonération_totale sous condition
+    texte sous forme Cgi151septies_2025_02_16
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 250 000 €
+    -- AutreActivité: 90 000 €
+    -- Agricole: 350 000 €
+    -- AgricoleTransmiseÀJeuneAgriculteur: 450 000 €
+  exception
+  définition seuil_exonération_nulle sous condition
+    texte sous forme Cgi151septies_2025_02_16
+  conséquence égal à
+    selon activité sous forme
+    -- VenteOuLogement: 350 000 €
+    -- AutreActivité: 126 000 €
+    -- Agricole: 450 000 €
+    -- AgricoleTransmiseÀJeuneAgriculteur: 550 000 €
+
+  # II, premier alinéa, et V.
+  définition condition_de_durée_remplie égal à
+    activité_exercée_cinq_ans ou expropriation_ou_indemnité_d_assurance
+
+  # II, 1° (totale jusqu'au seuil, inclus) et 2° (partielle entre les deux
+  # seuils, exclus).
+  définition taux_exonération égal à
+    si (texte sous forme AucunTexte) ou non condition_de_durée_remplie
+    alors 0,0
+    sinon si recettes_annuelles <= seuil_exonération_totale alors 1,0
+    sinon si recettes_annuelles >= seuil_exonération_nulle alors 0,0
+    sinon
+      (seuil_exonération_nulle - recettes_annuelles)
+      / (seuil_exonération_nulle - seuil_exonération_totale)
+
+  définition montant_exonéré égal à
+    si plus_value_nette > 0 € alors plus_value_nette * taux_exonération
+    sinon 0 €
+  définition montant_imposable égal à plus_value_nette - montant_exonéré
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-02-08| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestServices:
+  résultat totale contenu ExonérationPlusValue
+  résultat partielle contenu ExonérationPlusValue
+  résultat nulle contenu ExonérationPlusValue
+  résultat moins_de_cinq_ans contenu ExonérationPlusValue
+  résultat expropriation contenu ExonérationPlusValue
+
+champ d'application TestServices:
+  # Recettes au seuil de 90 000 € : exonération totale.
+  définition totale égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AutreActivité
+    -- recettes_annuelles: 90 000 €
+    -- plus_value_nette: 12 345,67 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  # Recettes de 108 000 € : (126 000 - 108 000) / 36 000 = 50 %.
+  définition partielle égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AutreActivité
+    -- recettes_annuelles: 108 000 €
+    -- plus_value_nette: 10 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  # Recettes de 126 000 € : plus d'exonération.
+  définition nulle égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AutreActivité
+    -- recettes_annuelles: 126 000 €
+    -- plus_value_nette: 10 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  définition moins_de_cinq_ans égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AutreActivité
+    -- recettes_annuelles: 50 000 €
+    -- plus_value_nette: 10 000 €
+    -- activité_exercée_cinq_ans: faux
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  définition expropriation égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: AutreActivité
+    -- recettes_annuelles: 50 000 €
+    -- plus_value_nette: 10 000 €
+    -- activité_exercée_cinq_ans: faux
+    -- expropriation_ou_indemnité_d_assurance: vrai
+  }
+  assertion totale.montant_exonéré = 12 345,67 €
+  assertion totale.montant_imposable = 0 €
+  assertion partielle.taux_exonération = 50 %
+  assertion partielle.montant_exonéré = 5 000 €
+  assertion nulle.montant_exonéré = 0 €
+  assertion nulle.montant_imposable = 10 000 €
+  assertion moins_de_cinq_ans.montant_exonéré = 0 €
+  assertion expropriation.montant_exonéré = 10 000 €
+
+#[test]
+déclaration champ d'application TestVentesEtVersions:
+  résultat ventes contenu ExonérationPlusValue
+  résultat agricole_2023 contenu ExonérationPlusValue
+  résultat agricole_2024 contenu ExonérationPlusValue
+  résultat jeune_agriculteur_2025_02_15 contenu ExonérationPlusValue
+  résultat jeune_agriculteur_2025_02_16 contenu ExonérationPlusValue
+  résultat moins_value contenu ExonérationPlusValue
+
+champ d'application TestVentesEtVersions:
+  # Ventes, recettes de 275 000 € : (350 000 - 275 000) / 100 000 = 75 %,
+  # plus-value au-delà de 2^31 centimes.
+  définition ventes égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2019-01-01|
+    -- activité: VenteOuLogement
+    -- recettes_annuelles: 275 000 €
+    -- plus_value_nette: 40 000 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  # Activité agricole, recettes de 300 000 € : 50 % le 30 décembre 2023 (a),
+  # exonération totale le 31 décembre 2023 (c).
+  définition agricole_2023 égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2023-12-30|
+    -- activité: Agricole
+    -- recettes_annuelles: 300 000 €
+    -- plus_value_nette: 20 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  définition agricole_2024 égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2023-12-31|
+    -- activité: Agricole
+    -- recettes_annuelles: 300 000 €
+    -- plus_value_nette: 20 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  # Transmission à un jeune agriculteur, recettes de 450 000 € : rien la
+  # veille du 16 février 2025, exonération totale ensuite.
+  définition jeune_agriculteur_2025_02_15 égal à
+    résultat de ExonérationPlusValue avec {
+      -- date_appréciation: |2025-02-15|
+      -- activité: AgricoleTransmiseÀJeuneAgriculteur
+      -- recettes_annuelles: 450 000 €
+      -- plus_value_nette: 20 000 €
+      -- activité_exercée_cinq_ans: vrai
+      -- expropriation_ou_indemnité_d_assurance: faux
+    }
+  définition jeune_agriculteur_2025_02_16 égal à
+    résultat de ExonérationPlusValue avec {
+      -- date_appréciation: |2025-02-16|
+      -- activité: AgricoleTransmiseÀJeuneAgriculteur
+      -- recettes_annuelles: 450 000 €
+      -- plus_value_nette: 20 000 €
+      -- activité_exercée_cinq_ans: vrai
+      -- expropriation_ou_indemnité_d_assurance: faux
+    }
+  définition moins_value égal à résultat de ExonérationPlusValue avec {
+    -- date_appréciation: |2026-06-30|
+    -- activité: VenteOuLogement
+    -- recettes_annuelles: 100 000 €
+    -- plus_value_nette: 0 € - 5 000 €
+    -- activité_exercée_cinq_ans: vrai
+    -- expropriation_ou_indemnité_d_assurance: faux
+  }
+  assertion ventes.taux_exonération = 75 %
+  assertion ventes.montant_exonéré = 30 000 000 €
+  assertion ventes.montant_imposable = 10 000 000 €
+  assertion agricole_2023.montant_exonéré = 10 000 €
+  assertion agricole_2024.montant_exonéré = 20 000 €
+  assertion jeune_agriculteur_2025_02_15.montant_exonéré = 0 €
+  assertion jeune_agriculteur_2025_02_16.montant_exonéré = 20 000 €
+  assertion moins_value.montant_exonéré = 0 €
+  assertion moins_value.montant_imposable = 0 € - 5 000 €
+```
