@@ -1,87 +1,112 @@
 # Coverage
 
-Articles in force on 2026-12-12 or later, and those written in Catala. Written by
-`python3 -I scripts/law.py sync`: do not edit. The articles Kledg cites, the ANC
-regulations and what can be written in Catala are in [MATRIX.md](MATRIX.md).
+How much of the law held here is written in Catala: for each code, the articles
+in force on 2026-12-12 or later, and for each regulation of the Autorité des normes
+comptables, its articles; then those written in Catala. Written by
+`python3 -I scripts/law.py sync`: do not edit. What Kledg uses is in [MATRIX.md](MATRIX.md).
 
-| Code | Articles | In Catala |
-|---|---:|---:|
-| [Code civil](codes/code_civil/README.md) | 2900 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 1 |
-| [Code de déontologie des architectes](codes/code_de_deontologie_des_architectes/README.md) | 48 | 0 |
-| [Code de justice administrative](codes/code_de_justice_administrative/README.md) | 1280 | 0 |
-| [Code de justice militaire (nouveau)](codes/code_de_justice_militaire_nouveau/README.md) | 735 | 0 |
-| [Code de l'action sociale et des familles](codes/code_de_l_action_sociale_et_des_familles/README.md) | 3717 | 0 |
-| [Code de l'artisanat](codes/code_de_l_artisanat/README.md) | 393 | 0 |
-| [Code de l'aviation civile](codes/code_de_l_aviation_civile/README.md) | 46 | 0 |
-| [Code de l'éducation](codes/code_de_l_education/README.md) | 5056 | 0 |
-| [Code de l'énergie](codes/code_de_l_energie/README.md) | 3224 | 0 |
-| [Code de l'entrée et du séjour des étrangers et du droit d'asile](codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md) | 2508 | 0 |
-| [Code de l'environnement](codes/code_de_l_environnement/README.md) | 7285 | 0 |
-| [Code de l'expropriation pour cause d'utilité publique](codes/code_de_l_expropriation_pour_cause_d_utilite_publique/README.md) | 372 | 0 |
-| [Code de l'organisation judiciaire](codes/code_de_l_organisation_judiciaire/README.md) | 1022 | 0 |
-| [Code de l'urbanisme](codes/code_de_l_urbanisme/README.md) | 2458 | 0 |
-| [Code de la commande publique](codes/code_de_la_commande_publique/README.md) | 1811 | 0 |
-| [Code de la consommation](codes/code_de_la_consommation/README.md) | 2092 | 0 |
-| [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 |
-| [Code de la défense](codes/code_de_la_defense/README.md) | 3431 | 0 |
-| [Code de la famille et de l'aide sociale](codes/code_de_la_famille_et_de_l_aide_sociale/README.md) | 12 | 0 |
-| [Code de la justice pénale des mineurs](codes/code_de_la_justice_penale_des_mineurs/README.md) | 566 | 0 |
-| [Code de la Légion d'honneur, de la Médaille militaire et de l'ordre national du Mérite](codes/code_de_la_legion_d_honneur_de_la_medaille_militaire_et_de_l_ordre_national_du_merite/README.md) | 230 | 0 |
-| [Code de la mutualité](codes/code_de_la_mutualite/README.md) | 533 | 0 |
-| [Code de la propriété intellectuelle](codes/code_de_la_propriete_intellectuelle/README.md) | 1901 | 0 |
-| [Code de la recherche](codes/code_de_la_recherche/README.md) | 1027 | 0 |
-| [Code de la route](codes/code_de_la_route/README.md) | 1174 | 0 |
-| [Code de la santé publique](codes/code_de_la_sante_publique/README.md) | 13697 | 0 |
-| [Code de la sécurité intérieure](codes/code_de_la_securite_interieure/README.md) | 2933 | 0 |
-| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 0 |
-| [Code de la voirie routière](codes/code_de_la_voirie_routiere/README.md) | 446 | 0 |
-| [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 |
-| [Code de procédure pénale](codes/code_de_procedure_penale/README.md) | 8817 | 0 |
-| [Code des assurances](codes/code_des_assurances/README.md) | 2402 | 0 |
-| [Code des communes](codes/code_des_communes/README.md) | 178 | 0 |
-| [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 |
-| [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 3 |
-| [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 |
-| [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 |
-| [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 |
-| [Code des pensions de retraite des marins français du commerce, de pêche ou de plaisance](codes/code_des_pensions_de_retraite_des_marins_francais_du_commerce_de_peche_ou_de_plaisance/README.md) | 32 | 0 |
-| [Code des pensions militaires d'invalidité et des victimes de guerre](codes/code_des_pensions_militaires_d_invalidite_et_des_victimes_de_guerre/README.md) | 1179 | 0 |
-| [Code des ports maritimes](codes/code_des_ports_maritimes/README.md) | 30 | 0 |
-| [Code des postes et des communications électroniques](codes/code_des_postes_et_des_communications_electroniques/README.md) | 736 | 0 |
-| [Code des procédures civiles d'exécution](codes/code_des_procedures_civiles_d_execution/README.md) | 768 | 0 |
-| [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 |
-| [Code des transports](codes/code_des_transports/README.md) | 9282 | 0 |
-| [Code disciplinaire et pénal de la marine marchande](codes/code_disciplinaire_et_penal_de_la_marine_marchande/README.md) | 7 | 0 |
-| [Code du cinéma et de l'image animée](codes/code_du_cinema_et_de_l_image_animee/README.md) | 2064 | 0 |
-| [Code du domaine de l'Etat](codes/code_du_domaine_de_l_etat/README.md) | 473 | 0 |
-| [Code du domaine de l'Etat et des collectivités publiques applicable à la collectivité territoriale de Mayotte](codes/code_du_domaine_de_l_etat_et_des_collectivites_publiques_applicable_a_la_collectivite_territoriale_de_mayotte/README.md) | 3 | 0 |
-| [Code du domaine public fluvial et de la navigation intérieure](codes/code_du_domaine_public_fluvial_et_de_la_navigation_interieure/README.md) | 1 | 0 |
-| [Code du patrimoine](codes/code_du_patrimoine/README.md) | 1647 | 0 |
-| [Code du service national](codes/code_du_service_national/README.md) | 624 | 0 |
-| [Code du sport](codes/code_du_sport/README.md) | 1915 | 0 |
-| [Code du tourisme](codes/code_du_tourisme/README.md) | 654 | 0 |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 0 |
-| [Code du travail maritime](codes/code_du_travail_maritime/README.md) | 4 | 0 |
-| [Code électoral](codes/code_electoral/README.md) | 1255 | 0 |
-| [Code forestier (nouveau)](codes/code_forestier_nouveau/README.md) | 1380 | 0 |
-| [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 |
-| [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 |
-| [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 4 |
-| [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 |
-| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 0 |
-| [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 0 |
-| [Code minier](codes/code_minier/README.md) | 167 | 0 |
-| [Code minier (nouveau)](codes/code_minier_nouveau/README.md) | 572 | 0 |
-| [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 |
-| [Code pénal](codes/code_penal/README.md) | 1302 | 0 |
-| [Code pénitentiaire](codes/code_penitentiaire/README.md) | 1877 | 0 |
-| [Code rural (ancien)](codes/code_rural_ancien/README.md) | 69 | 0 |
-| [Code rural et de la pêche maritime](codes/code_rural_et_de_la_peche_maritime/README.md) | 9862 | 0 |
-| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 0 |
+| | Articles | In Catala | Share |
+|---|---:|---:|---:|
+| Codes | 171008 | 8 | 0.0047 % |
+| ANC regulations | 2313 | 0 | 0 % |
+| **All** | **173321** | **8** | **0.0046 %** |
+
+## Codes
+
+| Code | Articles | In Catala | Share |
+|---|---:|---:|---:|
+| [Code civil](codes/code_civil/README.md) | 2900 | 0 | 0 % |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 1 | 0.014 % |
+| [Code de déontologie des architectes](codes/code_de_deontologie_des_architectes/README.md) | 48 | 0 | 0 % |
+| [Code de justice administrative](codes/code_de_justice_administrative/README.md) | 1280 | 0 | 0 % |
+| [Code de justice militaire (nouveau)](codes/code_de_justice_militaire_nouveau/README.md) | 735 | 0 | 0 % |
+| [Code de l'action sociale et des familles](codes/code_de_l_action_sociale_et_des_familles/README.md) | 3717 | 0 | 0 % |
+| [Code de l'artisanat](codes/code_de_l_artisanat/README.md) | 393 | 0 | 0 % |
+| [Code de l'aviation civile](codes/code_de_l_aviation_civile/README.md) | 46 | 0 | 0 % |
+| [Code de l'éducation](codes/code_de_l_education/README.md) | 5056 | 0 | 0 % |
+| [Code de l'énergie](codes/code_de_l_energie/README.md) | 3224 | 0 | 0 % |
+| [Code de l'entrée et du séjour des étrangers et du droit d'asile](codes/code_de_l_entree_et_du_sejour_des_etrangers_et_du_droit_d_asile/README.md) | 2508 | 0 | 0 % |
+| [Code de l'environnement](codes/code_de_l_environnement/README.md) | 7285 | 0 | 0 % |
+| [Code de l'expropriation pour cause d'utilité publique](codes/code_de_l_expropriation_pour_cause_d_utilite_publique/README.md) | 372 | 0 | 0 % |
+| [Code de l'organisation judiciaire](codes/code_de_l_organisation_judiciaire/README.md) | 1022 | 0 | 0 % |
+| [Code de l'urbanisme](codes/code_de_l_urbanisme/README.md) | 2458 | 0 | 0 % |
+| [Code de la commande publique](codes/code_de_la_commande_publique/README.md) | 1811 | 0 | 0 % |
+| [Code de la consommation](codes/code_de_la_consommation/README.md) | 2092 | 0 | 0 % |
+| [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 0 % |
+| [Code de la défense](codes/code_de_la_defense/README.md) | 3431 | 0 | 0 % |
+| [Code de la famille et de l'aide sociale](codes/code_de_la_famille_et_de_l_aide_sociale/README.md) | 12 | 0 | 0 % |
+| [Code de la justice pénale des mineurs](codes/code_de_la_justice_penale_des_mineurs/README.md) | 566 | 0 | 0 % |
+| [Code de la Légion d'honneur, de la Médaille militaire et de l'ordre national du Mérite](codes/code_de_la_legion_d_honneur_de_la_medaille_militaire_et_de_l_ordre_national_du_merite/README.md) | 230 | 0 | 0 % |
+| [Code de la mutualité](codes/code_de_la_mutualite/README.md) | 533 | 0 | 0 % |
+| [Code de la propriété intellectuelle](codes/code_de_la_propriete_intellectuelle/README.md) | 1901 | 0 | 0 % |
+| [Code de la recherche](codes/code_de_la_recherche/README.md) | 1027 | 0 | 0 % |
+| [Code de la route](codes/code_de_la_route/README.md) | 1174 | 0 | 0 % |
+| [Code de la santé publique](codes/code_de_la_sante_publique/README.md) | 13697 | 0 | 0 % |
+| [Code de la sécurité intérieure](codes/code_de_la_securite_interieure/README.md) | 2933 | 0 | 0 % |
+| [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 0 | 0 % |
+| [Code de la voirie routière](codes/code_de_la_voirie_routiere/README.md) | 446 | 0 | 0 % |
+| [Code de procédure civile](codes/code_de_procedure_civile/README.md) | 2099 | 0 | 0 % |
+| [Code de procédure pénale](codes/code_de_procedure_penale/README.md) | 8817 | 0 | 0 % |
+| [Code des assurances](codes/code_des_assurances/README.md) | 2402 | 0 | 0 % |
+| [Code des communes](codes/code_des_communes/README.md) | 178 | 0 | 0 % |
+| [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 | 0 % |
+| [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 | 0 % |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 3 | 0.10 % |
+| [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 | 0 % |
+| [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 | 0 % |
+| [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 | 0 % |
+| [Code des pensions de retraite des marins français du commerce, de pêche ou de plaisance](codes/code_des_pensions_de_retraite_des_marins_francais_du_commerce_de_peche_ou_de_plaisance/README.md) | 32 | 0 | 0 % |
+| [Code des pensions militaires d'invalidité et des victimes de guerre](codes/code_des_pensions_militaires_d_invalidite_et_des_victimes_de_guerre/README.md) | 1179 | 0 | 0 % |
+| [Code des ports maritimes](codes/code_des_ports_maritimes/README.md) | 30 | 0 | 0 % |
+| [Code des postes et des communications électroniques](codes/code_des_postes_et_des_communications_electroniques/README.md) | 736 | 0 | 0 % |
+| [Code des procédures civiles d'exécution](codes/code_des_procedures_civiles_d_execution/README.md) | 768 | 0 | 0 % |
+| [Code des relations entre le public et l'administration](codes/code_des_relations_entre_le_public_et_l_administration/README.md) | 476 | 0 | 0 % |
+| [Code des transports](codes/code_des_transports/README.md) | 9282 | 0 | 0 % |
+| [Code disciplinaire et pénal de la marine marchande](codes/code_disciplinaire_et_penal_de_la_marine_marchande/README.md) | 7 | 0 | 0 % |
+| [Code du cinéma et de l'image animée](codes/code_du_cinema_et_de_l_image_animee/README.md) | 2064 | 0 | 0 % |
+| [Code du domaine de l'Etat](codes/code_du_domaine_de_l_etat/README.md) | 473 | 0 | 0 % |
+| [Code du domaine de l'Etat et des collectivités publiques applicable à la collectivité territoriale de Mayotte](codes/code_du_domaine_de_l_etat_et_des_collectivites_publiques_applicable_a_la_collectivite_territoriale_de_mayotte/README.md) | 3 | 0 | 0 % |
+| [Code du domaine public fluvial et de la navigation intérieure](codes/code_du_domaine_public_fluvial_et_de_la_navigation_interieure/README.md) | 1 | 0 | 0 % |
+| [Code du patrimoine](codes/code_du_patrimoine/README.md) | 1647 | 0 | 0 % |
+| [Code du service national](codes/code_du_service_national/README.md) | 624 | 0 | 0 % |
+| [Code du sport](codes/code_du_sport/README.md) | 1915 | 0 | 0 % |
+| [Code du tourisme](codes/code_du_tourisme/README.md) | 654 | 0 | 0 % |
+| [Code du travail](codes/code_du_travail/README.md) | 11625 | 0 | 0 % |
+| [Code du travail maritime](codes/code_du_travail_maritime/README.md) | 4 | 0 | 0 % |
+| [Code électoral](codes/code_electoral/README.md) | 1255 | 0 | 0 % |
+| [Code forestier (nouveau)](codes/code_forestier_nouveau/README.md) | 1380 | 0 | 0 % |
+| [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
+| [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
+| [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 4 | 0.17 % |
+| [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
+| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 0 | 0 % |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 0 | 0 % |
+| [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 0 | 0 % |
+| [Code minier](codes/code_minier/README.md) | 167 | 0 | 0 % |
+| [Code minier (nouveau)](codes/code_minier_nouveau/README.md) | 572 | 0 | 0 % |
+| [Code monétaire et financier](codes/code_monetaire_et_financier/README.md) | 5333 | 0 | 0 % |
+| [Code pénal](codes/code_penal/README.md) | 1302 | 0 | 0 % |
+| [Code pénitentiaire](codes/code_penitentiaire/README.md) | 1877 | 0 | 0 % |
+| [Code rural (ancien)](codes/code_rural_ancien/README.md) | 69 | 0 | 0 % |
+| [Code rural et de la pêche maritime](codes/code_rural_et_de_la_peche_maritime/README.md) | 9862 | 0 | 0 % |
+| [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 0 | 0 % |
+
+## ANC regulations
+
+| Regulation | Articles | In Catala | Share |
+|---|---:|---:|---:|
+| [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 % |
+| [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 % |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 0 | 0 % |
+| [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 % |
+| [Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2015_11/README.md) | 317 | 0 | 0 % |
+| [Règlement ANC n° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés](normes/anc/reglement_2020_01/README.md) | 228 | 0 | 0 % |
+| [Règlement ANC n° 2026-01 du 9 janvier 2026 relatif aux crypto-actifs et assimilés, modifiant les règlements ANC n° 2014-03 et 2018-06](normes/anc/reglement_2026_01/README.md) | 9 | 0 | 0 % |
+| [Règlement ANC n° 2026-02 du 9 janvier 2026 modifiant le règlement ANC n° 2014-07 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2026_02/README.md) | 12 | 0 | 0 % |
+| [Règlement ANC n° 2026-03 du 6 mars 2026 modifiant divers règlements de l'ANC](normes/anc/reglement_2026_03/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2026-04 du 4 mai 2026 modifiant le règlement ANC n° 2014-03 relatif au plan comptable général](normes/anc/reglement_2026_04/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2026-05 du 19 novembre 2026 modifiant le règlement ANC n° 2015-11 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2026_05/README.md) | 4 | 0 | 0 % |
 
 ## Articles in Catala
 

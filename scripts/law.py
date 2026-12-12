@@ -455,13 +455,51 @@ def plan(db, today, codes):
 
     # codes/README.md and COVERAGE.md
     lines = ["# Codes", "", f"Articles in force on {today} or later. Written by `python3 -I scripts/law.py sync`: do not edit.", ""]
-    cov = ["# Coverage", "", f"Articles in force on {today} or later, and those written in Catala. Written by", "`python3 -I scripts/law.py sync`: do not edit. The articles Kledg cites, the ANC", "regulations and what can be written in Catala are in [MATRIX.md](MATRIX.md).", "", "| Code | Articles | In Catala |", "|---|---:|---:|"]
+    def pct(d, n):
+        if not d or not n:
+            return "0 %"
+        x = 100 * d / n
+        return f"{x:.2f} %" if x >= 0.1 else f"{x:.2g} %"
+
+    code_rows, total_n, total_d = [], 0, 0
     for code in codes:
         root = os.path.join(CODES, CODE_NAMES[code][0])
         n, d = stats[code]
+        total_n, total_d = total_n + n, total_d + d
         lines.append(f"- [{CODE_NAMES[code][1]}]({CODE_NAMES[code][0]}/README.md): {count(root)}")
-        cov.append(f"| [{CODE_NAMES[code][1]}](codes/{CODE_NAMES[code][0]}/README.md) | {n} | {d} |")
+        code_rows.append(f"| [{CODE_NAMES[code][1]}](codes/{CODE_NAMES[code][0]}/README.md) | {n} | {d} | {pct(d, n)} |")
     out[os.path.join(CODES, "README.md")] = "\n".join(lines) + "\n"
+    # ANC regulations (normes/anc, written by scripts/normes.py): one row per regulation or collection.
+    anc_rows, anc_n, anc_d = [], 0, 0
+    anc = os.path.join(ROOT, "normes", "anc")
+    for reg in sorted(os.listdir(anc)) if os.path.isdir(anc) else []:
+        folder = os.path.join(anc, reg)
+        if not os.path.isdir(folder):
+            continue
+        n = d = 0
+        for dp, _, fs in os.walk(folder):
+            for f in fs:
+                if f.startswith("article_") and f.endswith(".catala_fr"):
+                    n, d = n + 1, d + 1
+                elif f.startswith("article_") and f.endswith(".md") and not os.path.exists(os.path.join(dp, f[:-3] + ".catala_fr")):
+                    n += 1
+        with open(os.path.join(folder, "README.md"), encoding="utf-8") as h:
+            name = h.readline().lstrip("# ").strip()
+        anc_n, anc_d = anc_n + n, anc_d + d
+        anc_rows.append(f"| [{name}](normes/anc/{reg}/README.md) | {n} | {d} | {pct(d, n)} |")
+    cov = ["# Coverage", "",
+           "How much of the law held here is written in Catala: for each code, the articles",
+           f"in force on {today} or later, and for each regulation of the Autorité des normes",
+           "comptables, its articles; then those written in Catala. Written by",
+           "`python3 -I scripts/law.py sync`: do not edit. What Kledg uses is in [MATRIX.md](MATRIX.md).", "",
+           "| | Articles | In Catala | Share |", "|---|---:|---:|---:|",
+           f"| Codes | {total_n} | {total_d} | {pct(total_d, total_n)} |",
+           f"| ANC regulations | {anc_n} | {anc_d} | {pct(anc_d, anc_n)} |",
+           f"| **All** | **{total_n + anc_n}** | **{total_d + anc_d}** | **{pct(total_d + anc_d, total_n + anc_n)}** |",
+           "", "## Codes", "", "| Code | Articles | In Catala | Share |", "|---|---:|---:|---:|"]
+    cov += code_rows
+    cov += ["", "## ANC regulations", "", "| Regulation | Articles | In Catala | Share |", "|---|---:|---:|---:|"]
+    cov += anc_rows
     cov += ["", "## Articles in Catala", ""]
     for (code, num), f in sorted(impl.items(), key=lambda kv: (kv[0][0], natural(kv[0][1]))):
         cov.append(f"- {CODE_NAMES[code][1]}, [article {num}]({rel(f)}): module {rules.get(f, '?')}")
