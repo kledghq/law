@@ -33,6 +33,8 @@
  * - fuelVatDeduction: VAT deductible on fuel (CGI art. 298, 4; CIBS L221-38);
  * - proratedFranchiseCeiling: franchise ceilings of the first year (CGI art.
  *   293 D, III; CIBS L233-13);
+ * - socialSecurityCeiling: plafond de la sécurité sociale (PASS), yearly,
+ *   monthly and hourly;
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
@@ -54,3 +56,4 @@ export * from './api/commerce.js'
 export * from './api/comptabilite.js'
 export * from './api/formulaires.js'
 export * from './api/calendrier.js'
+export * from './api/securite-sociale.js'

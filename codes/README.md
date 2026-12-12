@@ -2,8 +2,13 @@
 
 Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
+- [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles
+- [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles
 - [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md): 0 article
+- [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles
+- [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
 - [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
+- [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles
 - [Code civil](code_civil/README.md): 2900 articles
 - [Code de commerce](code_de_commerce/README.md): 7267 articles, 4 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles

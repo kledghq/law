@@ -7,16 +7,21 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 173018 | 24 | 0.014 % |
+| Codes | 173028 | 24 | 0.014 % |
 | ANC regulations | 2313 | 6 | 0.26 % |
-| **All** | **175331** | **30** | **0.017 %** |
+| **All** | **175341** | **30** | **0.017 %** |
 
 ## Codes
 
 | Code | Articles | In Catala | Share |
 |---|---:|---:|---:|
+| [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](codes/textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md) | 2 | 0 | 0 % |
+| [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](codes/textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md) | 2 | 0 | 0 % |
 | [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](codes/textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md) | 0 | 0 | 0 % |
+| [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](codes/textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md) | 2 | 0 | 0 % |
+| [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](codes/textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md) | 2 | 0 | 0 % |
 | [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](codes/textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md) | 3 | 0 | 0 % |
+| [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](codes/textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md) | 2 | 0 | 0 % |
 | [Code civil](codes/code_civil/README.md) | 2900 | 0 | 0 % |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 4 | 0.055 % |
 | [Code de déontologie des architectes](codes/code_de_deontologie_des_architectes/README.md) | 48 | 0 | 0 % |
