@@ -1,0 +1,11 @@
+## Directive 2006/112/CE du Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur ajoutée, Article 369 unvicies
+
+_TITRE XII RÉGIMES PARTICULIERS > CHAPITRE 6 Régimes particuliers applicables aux assujettis qui fournissent des services à des personnes non assujetties ou qui effectuent des ventes à distance de biens, certaines livraisons intérieures de biens ou des transferts de biens propres > Section 4 Régime particulier applicable aux ventes à distance de biens importés de territoires tiers ou de pays tiers_
+
+### Version consolidée du 2025-04-14 au 2030-07-01 | CELEX 02006L0112-20250414
+
+_(supprimé)_
+
+### Version consolidée du 2030-07-01 | CELEX 02006L0112-20300701
+
+Lorsqu’il est nécessaire d’apporter des modifications à la déclaration de TVA d’une période imposable écoulée après la date fixée pour la transmission de celle-ci conformément à l’article 369 vicies, ces modifications sont incluses dans une déclaration de TVA d’une période imposable ultérieure, dans un délai de trois ans à compter de la date à laquelle la déclaration de TVA initiale devait être déposée conformément audit article. Cette déclaration de TVA ultérieure précise l’État membre de consommation concerné, la période imposable et le montant de TVA pour lequel des modifications sont nécessaires.
