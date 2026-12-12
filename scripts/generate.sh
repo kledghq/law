@@ -18,7 +18,7 @@ rm -rf "$out" "$rt"
 mkdir -p "$out" "$rt"
 
 in_catala '
-  opts="--plugin-dir=/src/_build/default/compiler/plugins --runtime ../runtime --import-ext="
+  opts="--runtime ../runtime --import-ext="
   # --autotest runs the interpreter, which needs the modules an article uses
   # compiled: clerk run compiles them.
   for f in $MODULES; do clerk run $f >/dev/null; done
@@ -42,8 +42,11 @@ for l in "$root"/modules/*.catala_fr; do
 done
 
 # Hand-written parts of the stdlib and the runtime, extensionless imports.
+# (stdlib/typescript/date_internal.ts is the module Date_internal.)
 for f in "$catala_repo"/stdlib/typescript/*.ts; do
-  sed "s#from '@kledg/catala-runtime'#from '../runtime'#" "$f" > "$out/$(basename "$f")"
+  b=$(basename "$f")
+  m=$(printf %s "$b" | cut -c1 | tr a-z A-Z)$(printf %s "$b" | cut -c2-)
+  sed "s#from '@catala-lang/catala-runtime'#from '../runtime'#" "$f" > "$out/$m"
 done
 for f in dates.ts runtime.ts index.ts; do
   sed "s#from './\([a-z]*\)\.js'#from './\1'#g" "$catala_repo/runtimes/typescript/src/$f" > "$rt/$f"

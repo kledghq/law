@@ -125,7 +125,7 @@ src/
   index.ts                               the API: typed functions, cents and yyyy-mm-dd
   api/                                   one file per area (tva, impot-societes, commerce)
   generated/                             one file per article module, and the Catala stdlib
-  runtime/                               @kledg/catala-runtime (copied)
+  runtime/                               @catala-lang/catala-runtime (copied)
 test/                                    interpreter results, API tests, manifest check
 scripts/
   law.py                                 sync, implement, where, check
