@@ -13,6 +13,7 @@
     "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr": "94031719be9c245c91703ffda50d14176925ac5fa02cd745a57fca6a7771b52b",
     "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr": "5bf5fd5759756ca84417d5cecbb67d21be8448ad79b67f38ec577be56cc2a42c",
     "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr": "3bf991dea5301800aede497b5d1f6b262597ac60230eca5a94cc97e2f51df628",
+    "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr": "63c3b2310144ed926cc8f7521119af0a62382348d9ccd867734468bf87cc5664",
     "codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.catala_fr": "f3e5d700d8b1d8fc2c85fe3620b9b23d1e017de76f3be0e4325a74373057abfc",
     "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr": "2902c856385a339fb90a7d308e4488ab994eada44d3c83013b0c5da47ee572d9",
     "codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr": "641c575eb7ccb5f23ae9707180ec2394e0a394055fb1aea80f8d2e141aef12a2",
@@ -26,6 +27,7 @@
     "normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_7.catala_fr": "a16ea2c15eccc982170a6a94b247f02e3d2001f88e2d278ddc450f6808b4c8c0",
     "normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_8.catala_fr": "05ee61246149bebe6b1d9d48ae8d70f5e7cabbcdcd27458f62d0207c7e8ceccf",
     "normes/anc/reglement_2014_03/livre_3/titre_8/chapitre_1/section_1/article_811_9.catala_fr": "1df8cceef582e6d1ed6c60256f30bd99aaf5349123d3896b17f85b0af604c077",
+    "codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr": "7b9457a8b9a79ba4be8b90cc429b39ad83f6d1b3569441c76165b595b00b443c",
     "openfisca/openfisca_comparaisons.catala_fr": "55597776e93ad1237dbcc6447d286b9e9a55d8337946fbca480c2c9b1e53a319",
     "openfisca/openfisca_ps_autres_taxes_participations_assises_salaires.catala_fr": "e6c1ef425b9c0adb83834d8c33963f9b6af8c300fed1c18ed1d6cc08312a5b9e",
     "openfisca/openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.catala_fr": "63644ac31154afd4e65f3dd450d88616e633ee1a4b505f443b91b9d7944dfbae",
@@ -51,6 +53,7 @@
     "src/generated/Cgi_209.ts": "19e2a1ca1390372c151e5e21057b72b1187ea279abf84ff0509a49a24aa73e6e",
     "src/generated/Cgi_219.ts": "45302ea17069b46c127f75d7c171c844f0b3d2e51dbfabb1bf0b0cf1194b028e",
     "src/generated/Cgi_220_quinquies.ts": "40bfe66b34f4f4a68f693a5185b0b4366fe8111e20a91b827960dd1d9e25eef6",
+    "src/generated/Cgi_223.ts": "59b2b00d35b764821ad42f3b60ad44e9469e11dec00663f30d7e554c190bf7b2",
     "src/generated/Cgi_235_ter_zc.ts": "82c4327eefbe475d9d2a1ad8a52fbb51d00dbec606f18b608eeded52fac1756d",
     "src/generated/Cgi_287.ts": "e8fd6aad0dc1f60be4e72ce42fb07836eca6191203e1ce243472d31b89c58280",
     "src/generated/Cgi_293_b.ts": "d3c0d2ffb37391614373e8a59b72512f0986b0f762271d052271614627fd898e",
@@ -91,6 +94,7 @@
     "src/generated/Pcg_811_9.ts": "1cbedc83dbfbd80752e88f4a9917a6c842d764aefb1dbbebbb3f9836e11534e9",
     "src/generated/Period_fr.ts": "24a62f95c22eac08c2b3c6ae17895211bced52c5cc9d3f163e23b478387ace30",
     "src/generated/Period_internal.ts": "41a85d055bad06876c7d6b6bb656306e4b8946778d9cff57770477bbab5832ff",
-    "src/generated/Stdlib_fr.ts": "98eb040cd528d3d588d804f7961a0861c819d6c8ad1fbe356893eeecf7b54464"
+    "src/generated/Stdlib_fr.ts": "98eb040cd528d3d588d804f7961a0861c819d6c8ad1fbe356893eeecf7b54464",
+    "src/generated/Travail_l3133_1.ts": "f3d4f64cbebfc97ff5d1577041bfd5b95fdc5a7dc1c2b8610f8a916d23d58899"
   }
 }

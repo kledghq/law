@@ -27,6 +27,8 @@
  * - carryBack: carry-back of a deficit (CGI art. 220 quinquies);
  * - corporateTaxInstalment, lastInstalmentMinimum, instalmentExemption:
  *   acomptes of the IS (CGI art. 1668, ann. III art. 359);
+ * - corporateTaxReturnDue: due date of the IS return (CGI art. 223, 1);
+ * - publicHolidays: public holidays of a year (C. trav. L3133-1);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
  * - companySize: micro, small, medium or large company (Code de commerce
@@ -46,3 +48,4 @@ export * from './api/impot-societes.js'
 export * from './api/commerce.js'
 export * from './api/comptabilite.js'
 export * from './api/formulaires.js'
+export * from './api/calendrier.js'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { carryBack, corporateTaxInstalment, instalmentExemption, lastInstalmentMinimum, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
+import { carryBack, corporateTaxInstalment, corporateTaxReturnDue, publicHolidays, instalmentExemption, lastInstalmentMinimum, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -88,5 +88,21 @@ describe('IS acomptes', () => {
     expect(applied(instalmentExemption({ asOf: '2026-03-15', nonProfit: true, lastTurnoverCents: eur(50_000) })).exempt).toBe(true)
     expect(applied(instalmentExemption({ asOf: '2026-03-15', firstExercice: true })).exempt).toBe(true)
     expect(applied(instalmentExemption({ asOf: '2026-03-15' })).exempt).toBe(false)
+  })
+})
+
+describe('corporateTaxReturnDue and publicHolidays', () => {
+  it('gives the second working day after 1 May for a calendar year', () => {
+    expect(applied(corporateTaxReturnDue('2025-12-31')).dueDate).toBe('2026-05-05')
+    expect(applied(corporateTaxReturnDue('2027-12-31')).dueDate).toBe('2028-05-03')
+  })
+  it('gives three months after the closing otherwise, month ends kept', () => {
+    expect(applied(corporateTaxReturnDue('2026-09-30')).dueDate).toBe('2026-12-31')
+    expect(applied(corporateTaxReturnDue('2026-02-15')).dueDate).toBe('2026-05-15')
+  })
+  it('lists the eleven holidays', () => {
+    const r = applied(publicHolidays(2026))
+    expect(r.easter).toBe('2026-04-05')
+    expect(r.holidays).toEqual(['2026-01-01', '2026-04-06', '2026-05-01', '2026-05-08', '2026-05-14', '2026-05-25', '2026-07-14', '2026-08-15', '2026-11-01', '2026-11-11', '2026-12-25'])
   })
 })

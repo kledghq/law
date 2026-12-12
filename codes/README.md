@@ -58,14 +58,14 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles
+- [Code du travail](code_du_travail/README.md): 11625 articles, 1 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 8 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 9 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 1 in Catala

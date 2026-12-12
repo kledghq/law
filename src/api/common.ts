@@ -40,6 +40,11 @@ export function day(asOf: string): R.CDate {
   throw new RangeError(`asOf must be a calendar day yyyy-mm-dd, got ${asOf}`)
 }
 
+/** A Catala date as yyyy-mm-dd. */
+export function iso(d: R.CDate): string {
+  return `${String(d.year).padStart(4, '0')}-${String(d.month).padStart(2, '0')}-${String(d.day).padStart(2, '0')}`
+}
+
 export function money(cents: number, name: string): R.Money {
   if (!Number.isSafeInteger(cents)) throw new RangeError(`${name} must be a whole number of cents, got ${cents}`)
   return BigInt(cents)

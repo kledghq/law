@@ -2,11 +2,11 @@
 
 [Code du travail](../../README.md) › [Partie législative](../README.md)
 
-694 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+694 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Livre Ier : Durée du travail, repos et congés](livre_1/README.md): 419 articles
+- [Livre Ier : Durée du travail, repos et congés](livre_1/README.md): 419 articles, 1 in Catala
 - [Livre II : Salaire et avantages divers](livre_2/README.md): 113 articles
 - [LIVRE III : INTÉRESSEMENT, PARTICIPATION ET ÉPARGNE SALARIALE](livre_3/README.md): 144 articles
 - [Livre IV : Dispositions relatives à l'outre-mer](livre_4/README.md): 18 articles

@@ -1,13 +1,14 @@
 /** Impôt sur les sociétés. */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
+import * as Decl from '../generated/Cgi_223.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -358,4 +359,21 @@ export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ ex
     acomptesCouvrentLImpotIn: input.paidCoverTax ?? false,
   })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668', 'LEGIARTI000033836779')], exempt: r.dispense }
+}
+
+// Return of the IS: due date (CGI art. 223, 1)
+
+/** Day the declaration of results of an exercice is due, before the online extension (CGI art. 223, 1): the second working day after 1 May for an exercice closed on 31 December, three months after the closing otherwise. */
+export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string }> {
+  const asOf = day(closing)
+  const { texte } = Decl.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: closing }
+  const r = Decl.delaiDeclaration({ dateAppreciationIn: asOf })
+  return {
+    applicable: true,
+    asOf: closing,
+    version: texte.tag,
+    sources: [art('CGI, art. 223, 1', 'LEGIARTI000034387974'), art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
+    dueDate: iso(r.dateLimite),
+  }
 }

@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 171008 | 16 | 0.0094 % |
+| Codes | 171008 | 18 | 0.011 % |
 | ANC regulations | 2313 | 6 | 0.26 % |
-| **All** | **173321** | **22** | **0.013 %** |
+| **All** | **173321** | **24** | **0.014 %** |
 
 ## Codes
 
@@ -71,14 +71,14 @@ comptables, its articles; then those written in Catala. Written by
 | [Code du service national](codes/code_du_service_national/README.md) | 624 | 0 | 0 % |
 | [Code du sport](codes/code_du_sport/README.md) | 1915 | 0 | 0 % |
 | [Code du tourisme](codes/code_du_tourisme/README.md) | 654 | 0 | 0 % |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 0 | 0 % |
+| [Code du travail](codes/code_du_travail/README.md) | 11625 | 1 | 0.0086 % |
 | [Code du travail maritime](codes/code_du_travail_maritime/README.md) | 4 | 0 | 0 % |
 | [Code électoral](codes/code_electoral/README.md) | 1255 | 0 | 0 % |
 | [Code forestier (nouveau)](codes/code_forestier_nouveau/README.md) | 1380 | 0 | 0 % |
 | [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
 | [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 8 | 0.33 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 9 | 0.37 % |
 | [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 0 | 0 % |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0.09 % |
@@ -117,6 +117,7 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, [article 209](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr): module Cgi_209
 - Code général des impôts, [article 219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr): module Cgi_219
 - Code général des impôts, [article 220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr): module Cgi_220_quinquies
+- Code général des impôts, [article 223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr): module Cgi_223
 - Code général des impôts, [article 235 ter ZC](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.catala_fr): module Cgi_235_ter_zc
 - Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): module Cgi_287
 - Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): module Cgi_293_b
@@ -126,3 +127,4 @@ comptables, its articles; then those written in Catala. Written by
 - Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): module Cibs_l233_3
 - Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): module Cibs_l233_9
 - Code des impositions sur les biens et services, [article L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_10.catala_fr): module Cibs_l233_10
+- Code du travail, [article L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr): module Travail_l3133_1

@@ -16,13 +16,13 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 8 | 50 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 9 | 49 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 0 | 7 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 7 | 0 | 6 | 1 |
-| [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 0 | 3 | 0 |
+| [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 1 | 2 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 0 | 1 | 1 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 0 | 1 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 0 | 1 | 1 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 19 |
-| Candidate | 102 |
+| In Catala | 21 |
+| Candidate | 100 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -120,7 +120,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CIBS | [L233-14](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_2/article_l233_14.md) | Candidate |  | `lib/vat-returns/franchise.ts` | Franchise ceilings: activities and sums counted |
 | CIBS | [L233-21](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_2/article_l233_21.md) | Candidate |  | `lib/companies/vat-regime-on.ts`, `lib/vat-deduction/coefficient.ts` | No VAT deduction under the franchise |
 | CIBS | [L421-94](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_4/titre_2/chapitre_1/section_3/sous_section_1/article_l421_94.md) | Candidate |  | `lib/corporate-tax/adjustments.ts` | Tax on company vehicles: rates |
-| Code du travail | [L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.md) | Candidate |  | `lib/deadlines/french-holidays.ts` | Public holidays (deadlines moved to the next working day) |
+| Code du travail | [L3133-1](codes/code_du_travail/partie_legislative/partie_3/livre_1/titre_3/chapitre_3/section_1/sous_section_1/article_l3133_1.catala_fr) | In Catala |  | `lib/deadlines/french-holidays.ts` | Public holidays (deadlines moved to the next working day) |
 | Code du travail | [L6351-6](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_1/section_2/article_l6351_6.md) | Not suited |  | `components/features/training-report/training-report-page.tsx`, `lib/training-report/sources.ts` | Training organisations: declaration of activity |
 | Code du travail | [L6352-11](codes/code_du_travail/partie_legislative/partie_6/livre_3/titre_5/chapitre_2/section_4/article_l6352_11.md) | Candidate |  | `lib/mcp/training-tools.ts`, `lib/training-report/sources.ts` | Training: annual report (BPF) deadline |
 | Code du travail | [R6352-22](codes/code_du_travail/partie_reglementaire/partie_6/livre_3/titre_5/chapitre_2/section_5/article_r6352_22.md) | Candidate |  | `lib/deadlines/rules.ts`, `lib/training-report/sources.ts` | BPF due date |
@@ -152,7 +152,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr) | In Catala |  | `components/features/remuneration/remuneration-page.tsx`, `lib/annexe/fixed-asset-report.ts`, `lib/corporate-tax/checks.ts` and 12 more | In Catala (rates); the long-term gains rates are not |
 | CGI | [220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/forms.ts` | Carry-back: 1 M€ cap, undistributed profit; the créance amount is not written |
 | CGI | [222 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_222_bis.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
-| CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.md) | Candidate |  | `lib/deadlines/rules.ts`, `lib/liasse/form-2065.ts` | IS return due date |
+| CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr) | In Catala |  | `lib/deadlines/rules.ts`, `lib/liasse/form-2065.ts` | IS return due date |
 | CGI | [223 A](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_8/1re_sous_section/article_223_a.md) | Partly computable |  | `lib/corporate-tax/checks.ts`, `lib/group/tax-integration.ts`, `lib/liasse/value-added.ts` and 1 more | Tax group: 95 % held, the rest conditions |
 | CGI | [223 quater](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223_quater.md) | Not suited |  | `lib/approval/documents/build.ts`, `lib/approval/sources.ts` | Approval of non-deductible expenses |
 | CGI | [223 sexies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_0i/article_223_sexies.md) | Candidate |  | `lib/remuneration/income-tax.ts` | Contribution on high incomes: thresholds and rates |
