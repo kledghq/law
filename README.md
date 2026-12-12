@@ -258,6 +258,10 @@ current section (`### Version du A au B`), add the new one with its text, a
 `Texte` constructor and its exception in `TexteApplicable`, write the code of
 the new version, add tests on both sides of the date.
 
+## Reference
+
+`pnpm reference` writes a static reference site to `docs/site` (not committed): one page per Catala module, with the law text and the rules interleaved, its scopes and their types, the versions held (linked to Légifrance), its tests, the TypeScript function it compiles to and the API functions that call it; and the TypeScript API by TypeDoc.
+
 ## Gaps found in Kledg
 
 [GAPS.md](GAPS.md) lists the differences between Kledg's code and the texts

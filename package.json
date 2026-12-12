@@ -39,13 +39,16 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
-    "prepack": "pnpm build"
+    "prepack": "pnpm build",
+    "reference": "node scripts/docs.mjs"
   },
   "dependencies": {
     "@kledg/catala-runtime": "0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
+    "marked": "^18.4.1",
+    "typedoc": "^0.28.20",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"
   }
