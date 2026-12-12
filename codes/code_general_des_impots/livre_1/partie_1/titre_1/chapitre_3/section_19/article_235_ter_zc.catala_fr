@@ -1,0 +1,264 @@
+> Module Cgi_235_ter_zc
+
+> Usage de Cgi_219
+
+> Usage de Cgi_1657
+
+## Code général des impôts, article 235 ter ZC
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section XIX : Contribution sociale sur l'impôt sur les sociétés_
+
+**Contribution sociale sur l'impôt sur les sociétés (I).** Le champ
+ContributionSociale donne la contribution de 3,3 % de l'impôt sur les
+sociétés calculé aux taux de l'article 219, I et IV, diminué d'un abattement
+de 763 000 € par période de douze mois, et l'exonération des redevables dont
+le chiffre d'affaires ramené à douze mois est inférieur à 7 630 000 € et dont
+le capital entièrement libéré est détenu pour 75 % au moins par des personnes
+physiques. Pour une société mère d'un groupe intégré (II), l'impôt et le
+chiffre d'affaires sont ceux du groupe. La contribution est arrondie à l'euro
+comme l'impôt sur les sociétés (V ; art. 1657, 1 bis).
+
+La date d'appréciation est la date de clôture de l'exercice.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi235terzc_2015_08_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionSociale:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Impôt sur les sociétés aux taux de l'article 219, I et IV.
+  entrée impôt_sur_les_sociétés contenu argent
+  # Chiffre d'affaires de l'exercice (somme du groupe pour une société mère).
+  entrée chiffre_affaires contenu argent
+  entrée durée_exercice contenu Cgi_219.DuréeExercice
+  entrée capital_entièrement_libéré contenu booléen
+  # Détenu de manière continue pour 75 % au moins par des personnes physiques.
+  entrée détention_personnes_physiques contenu booléen
+  interne texte contenu Texte
+  interne prorata contenu décimal
+  interne taux contenu décimal
+  résultat chiffre_affaires_douze_mois contenu argent
+  résultat exonérée contenu booléen
+  résultat abattement contenu argent
+  résultat base contenu argent
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-08-08|
+  conséquence égal à Cgi235terzc_2015_08_08
+```
+
+### Version à compter du 2015-08-08 | LEGIARTI000031011715
+
+I. – Les redevables de l'impôt sur les sociétés sont assujettis à une
+contribution sociale égale à une fraction de cet impôt calculé sur leurs
+résultats imposables aux taux mentionnés aux I et IV de l'article 219 et
+diminué d'un abattement qui ne peut excéder 763 000 euros par période de douze
+mois. Lorsqu'un exercice ou une période d'imposition est inférieur ou
+supérieur à douze mois, l'abattement est ajusté à due proportion.
+
+```catala
+champ d'application ContributionSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition prorata égal à
+    selon durée_exercice sous forme
+    -- Cgi_219.DuréeExercice.MoisEntiers contenu nb_mois: décimal de nb_mois / 12,0
+    -- Cgi_219.DuréeExercice.Jours contenu nb_jours: décimal de nb_jours / 365,0
+
+  définition abattement sous condition texte sous forme Cgi235terzc_2015_08_08
+  conséquence égal à 763 000 € * prorata
+
+  définition base égal à
+    si exonérée alors 0 €
+    sinon si impôt_sur_les_sociétés > abattement
+    alors impôt_sur_les_sociétés - abattement
+    sinon 0 €
+
+  # V : établie comme l'impôt sur les sociétés, arrondie à l'euro (art. 1657).
+  définition contribution égal à
+    (résultat de Cgi_1657.ArrondiCotisation avec {
+      -- date_appréciation: date_appréciation
+      -- montant: base * taux }).montant_arrondi
+```
+
+La fraction mentionnée au premier alinéa est égale à 3,3 % pour les exercices
+clos à compter du 1er janvier 2000.
+
+```catala
+champ d'application ContributionSociale:
+  définition taux sous condition texte sous forme Cgi235terzc_2015_08_08
+  conséquence égal à 3,3 %
+```
+
+Sont exonérés les redevables ayant réalisé un chiffre d'affaires de moins de 7
+630 000 euros. Le chiffre d'affaires à prendre en compte s'entend du chiffre
+d'affaires réalisé par le redevable au cours de l'exercice ou période
+d'imposition, ramené à douze mois le cas échéant et, pour la société mère d'un
+groupe mentionné à l'article 223 A ou à l'article 223 A bis, de la somme des
+chiffres d'affaires de chacune des sociétés membres de ce groupe. Le capital
+des sociétés, entièrement libéré, doit être détenu de manière continue, pour
+75 % au moins, par des personnes physiques ou par une société répondant aux
+mêmes conditions dont le capital est détenu, pour 75 % au moins, par des
+personnes physiques. Pour la détermination de ce pourcentage, les
+participations des sociétés de capital-risque, des fonds communs de placement
+à risques, des fonds professionnels spécialisés relevant de l'article L.
+214-37 du code monétaire et financier dans sa rédaction antérieure à
+l'ordonnance n° 2013-676 du 25 juillet 2013 modifiant le cadre juridique de la
+gestion d'actifs, des fonds professionnels de capital investissement, des
+sociétés de libre partenariat, des sociétés de développement régional et des
+sociétés financières d'innovation ne sont pas prises en compte à la condition
+qu'il n'existe pas de lien de dépendance au sens du 12 de l'article 39 entre
+la société en cause et ces dernières sociétés ou ces fonds.
+
+```catala
+champ d'application ContributionSociale:
+  définition chiffre_affaires_douze_mois égal à chiffre_affaires / prorata
+
+  définition exonérée égal à
+    chiffre_affaires_douze_mois < 7 630 000 €
+    et capital_entièrement_libéré
+    et détention_personnes_physiques
+```
+
+II. – Pour les entreprises placées sous le régime prévu à l'article 223 A ou à
+l'article 223 A bis, la contribution est due par la société mère. Elle est
+assise sur l'impôt sur les sociétés afférent au résultat d'ensemble et à la
+plus-value nette d'ensemble définis aux articles 223 B, 223 B bis et 223 D.
+
+III. (Périmé)
+
+III bis – Les sociétés ayant opté pour le régime prévu au II de l'article 208
+C ainsi que les sociétés de placement à prépondérance immobilière à capital
+variable mentionnées au 3° nonies de l'article 208 ne sont pas assujetties à
+la présente contribution sur les plus-values imposées en application du IV de
+l'article 219.
+
+IV. – Les crédits d'impôt de toute nature ainsi que la créance visée à
+l'article 220 quinquies ne sont pas imputables sur la contribution.
+
+V. – Elle est établie et contrôlée comme l'impôt sur les sociétés et sous les
+mêmes garanties et sanctions.
+
+VI. – Les modalités d'application du présent article sont fixées par décret.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-08-07| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSousAbattement:
+  résultat r contenu ContributionSociale
+
+champ d'application TestSousAbattement:
+  # IS inférieur à l'abattement : rien à payer.
+  définition r égal à résultat de ContributionSociale avec {
+    -- date_appréciation: |2025-12-31|
+    -- impôt_sur_les_sociétés: 500 000 €
+    -- chiffre_affaires: 20 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: faux
+    -- détention_personnes_physiques: faux
+  }
+  assertion r.base = 0 €
+  assertion r.contribution = 0 €
+
+#[test]
+déclaration champ d'application TestGrandeEntreprise:
+  résultat r contenu ContributionSociale
+
+champ d'application TestGrandeEntreprise:
+  # IS 2 M€ : 3,3 % de 1 237 000 €.
+  définition r égal à résultat de ContributionSociale avec {
+    -- date_appréciation: |2025-12-31|
+    -- impôt_sur_les_sociétés: 2 000 000 €
+    -- chiffre_affaires: 50 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: faux
+  }
+  assertion r.exonérée = faux
+  assertion r.base = 1 237 000 €
+  assertion r.contribution = 40 821 €
+
+#[test]
+déclaration champ d'application TestExonérée:
+  résultat r contenu ContributionSociale
+
+champ d'application TestExonérée:
+  # PME détenue par des personnes physiques.
+  définition r égal à résultat de ContributionSociale avec {
+    -- date_appréciation: |2025-12-31|
+    -- impôt_sur_les_sociétés: 2 000 000 €
+    -- chiffre_affaires: 7 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion r.exonérée = vrai
+  assertion r.contribution = 0 €
+
+#[test]
+déclaration champ d'application TestExerciceCourt:
+  résultat r contenu ContributionSociale
+
+champ d'application TestExerciceCourt:
+  # Six mois : abattement 381 500 €, chiffre d'affaires ramené à 8 M€.
+  définition r égal à résultat de ContributionSociale avec {
+    -- date_appréciation: |2025-06-30|
+    -- impôt_sur_les_sociétés: 1 000 000 €
+    -- chiffre_affaires: 4 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 6
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai
+  }
+  assertion r.chiffre_affaires_douze_mois = 8 000 000 €
+  assertion r.exonérée = faux
+  assertion r.abattement = 381 500 €
+  assertion r.contribution = 20 411 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu ContributionSociale
+
+champ d'application TestAuDelàDe2Puissance31:
+  # IS de 2^34 centimes.
+  définition r égal à résultat de ContributionSociale avec {
+    -- date_appréciation: |2025-12-31|
+    -- impôt_sur_les_sociétés: 171 798 691,84 €
+    -- chiffre_affaires: 1 000 000 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: faux
+    -- détention_personnes_physiques: faux
+  }
+  assertion r.base = 171 035 691,84 €
+  assertion r.contribution = 5 644 178 €
+```

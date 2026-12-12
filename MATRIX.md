@@ -16,7 +16,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 5 | 53 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 6 | 52 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 16 |
-| Candidate | 105 |
+| In Catala | 17 |
+| Candidate | 104 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -158,7 +158,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [223 sexies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_0i/article_223_sexies.md) | Candidate |  | `lib/remuneration/income-tax.ts` | Contribution on high incomes: thresholds and rates |
 | CGI | [231](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_2/article_231.md) | Candidate |  | `app/api/companies/[id]/payroll-tax/route.ts`, `components/features/payroll-tax/payroll-tax-page.tsx`, `lib/companies/nav-features.ts` and 7 more | Taxe sur les salaires: base, rates, exemptions |
 | CGI | [235 ter C](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_10/article_235_ter_c.md) | Candidate |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/checks.ts`, `lib/corporate-tax/forms.ts` and 3 more | Tax on non-professional assets: thresholds |
-| CGI | [235 ter ZC](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.md) | Candidate |  | `components/features/corporate-tax/corporate-tax-page.tsx`, `lib/corporate-tax/compute.ts`, `lib/corporate-tax/rules.ts` and 2 more | Social contribution on IS: 3,3 % above 763 000 € |
+| CGI | [235 ter ZC](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.catala_fr) | In Catala |  | `components/features/corporate-tax/corporate-tax-page.tsx`, `lib/corporate-tax/compute.ts`, `lib/corporate-tax/rules.ts` and 2 more | Social contribution on IS: 3,3 % above 763 000 € |
 | CGI | [237 septies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/i/article_237_septies.md) | Partly computable |  | `lib/liasse/form-2058b.ts` | Cited for a form line |
 | CGI | [238](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/i/article_238.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
 | CGI | [238 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_4/section_2/i/article_238_bis.md) | Candidate |  | `components/features/approval/approval-form.tsx`, `lib/approval/pack.ts`, `lib/approval/schemas.ts` and 2 more | Sponsorship reduction: 60 %, caps |

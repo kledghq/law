@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-34 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -19,7 +19,7 @@
 - [Section XIV : Taxe sur les excédents de provisions des entreprises d'assurances de dommages](section_14/README.md): 1 article
 - [Section XIV bis : Prélèvement spécial relatif aux écarts de conversion sur les prêts en monnaie étrangère](section_14_bis/README.md): 1 article
 - [Section XIV ter : Taxe sur les réductions de capital résultant de certaines opérations de rachat de leurs propres titres par certaines sociétés](section_14_ter/README.md): 1 article
-- [Section XIX : Contribution sociale sur l'impôt sur les sociétés](section_19/README.md): 1 article
+- [Section XIX : Contribution sociale sur l'impôt sur les sociétés](section_19/README.md): 1 article, 1 in Catala
 - [Section XX : Taxe sur les transactions sur devises](section_20/README.md): 1 article
 - [Section XX bis : Taxe sur les opérations à haute fréquence](section_20_bis/README.md): 1 article
 - [Section XXI : Taxe de risque systémique](section_21/README.md): 1 article

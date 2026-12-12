@@ -4,6 +4,7 @@ import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
 import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
+import * as Csb from '../generated/Cgi_235_ter_zc.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -41,12 +42,18 @@ const IS_SOURCES: Record<Exclude<Is.Texte['tag'], 'AucunTexte'>, LawSource[]> = 
   Cgi219_2026: [art('CGI, art. 219, I', 'LEGIARTI000053542939'), ROUNDING],
 }
 
+function lengthOf(length: ExerciceLength): Is.DureeExercice {
+  return 'months' in length
+    ? Is.DureeExercice.MoisEntiers(count(length.months, 'length.months'))
+    : Is.DureeExercice.Jours(count(length.days, 'length.days'))
+}
+
 /** IS at 15 % (up to 42 500 € per twelve months, eligible SMEs) and 25 %, each rounded to the euro. */
 export function corporateTax(input: CorporateTaxInput): Dated<CorporateTax> {
   const asOf = day(input.asOf)
   const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
-  const length = 'months' in input.length ? Is.DureeExercice.MoisEntiers(count(input.length.months, 'length.months')) : Is.DureeExercice.Jours(count(input.length.days, 'length.days'))
+  const length = lengthOf(input.length)
   const r = Is.impotSurLesSocietes({
     dateAppreciationIn: asOf,
     beneficeImposableIn: money(input.taxableProfitCents, 'taxableProfitCents'),
@@ -127,5 +134,59 @@ export function deficitCarryForward(input: DeficitCarryForwardInput): Dated<Defi
     taxableProfitCents: cents(r.beneficeImposable),
     createdCents: cents(r.deficitDeLExercice),
     closingDeficitsCents: cents(r.deficitsReportables),
+  }
+}
+
+// Contribution sociale sur l'IS (CGI art. 235 ter ZC)
+
+export interface SocialContributionInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** IS at the rates of art. 219, I and IV (of the group for a parent company). */
+  corporateTaxCents: number
+  /** Chiffre d'affaires of the exercice (sum of the group for a parent company). */
+  turnoverCents: number
+  length: ExerciceLength
+  capitalFullyPaidUp: boolean
+  heldByNaturalPersons75: boolean
+}
+
+export interface SocialContribution {
+  turnoverTwelveMonthsCents: number
+  exempt: boolean
+  /** 763 000 € per twelve months. */
+  allowanceCents: number
+  baseCents: number
+  /** 3,3 % of the base, rounded to the euro. */
+  contributionCents: number
+}
+
+const CSB_SOURCES: Record<Exclude<Csb.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi235terzc2015_08_08: [art('CGI, art. 235 ter ZC', 'LEGIARTI000031011715'), ROUNDING],
+}
+
+/** Contribution sociale of 3,3 % on the IS above 763 000 € per twelve months, unless exempt. */
+export function socialContribution(input: SocialContributionInput): Dated<SocialContribution> {
+  const asOf = day(input.asOf)
+  const { texte } = Csb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Csb.contributionSociale({
+    dateAppreciationIn: asOf,
+    impotSurLesSocietesIn: money(input.corporateTaxCents, 'corporateTaxCents'),
+    chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'),
+    dureeExerciceIn: lengthOf(input.length),
+    capitalEntierementLibereIn: input.capitalFullyPaidUp,
+    detentionPersonnesPhysiquesIn: input.heldByNaturalPersons75,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CSB_SOURCES[texte.tag],
+    turnoverTwelveMonthsCents: cents(r.chiffreAffairesDouzeMois),
+    exempt: r.exoneree,
+    allowanceCents: cents(r.abattement),
+    baseCents: cents(r.base),
+    contributionCents: cents(r.contribution),
   }
 }
