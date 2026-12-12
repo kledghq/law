@@ -119,7 +119,7 @@ const CSS = `
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fg:#e6e8eb;--mut:#9aa3ad;--bd:#2c3239;--bg:#14171a;--soft:#1b1f24;--acc:#7ea2ff;--kw:#d19bff;--ty:#5fd3bf;--lit:#f0a868;--cm:#8b949e}}
 :root[data-theme=dark]{--fg:#e6e8eb;--mut:#9aa3ad;--bd:#2c3239;--bg:#14171a;--soft:#1b1f24;--acc:#7ea2ff;--kw:#d19bff;--ty:#5fd3bf;--lit:#f0a868;--cm:#8b949e}
 :root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+*{box-sizing:border-box;min-width:0}code{overflow-wrap:anywhere}td code{word-break:break-word}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 header{border-bottom:1px solid var(--bd);padding:14px 28px;display:flex;gap:20px;align-items:baseline;position:sticky;top:0;background:var(--bg);z-index:2}
 header b{font-size:16px}header nav{display:flex;gap:16px}
