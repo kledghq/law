@@ -1,0 +1,145 @@
+> Module Travail_l3141_3
+
+## Code du travail, article L3141-3
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 2 : Durée du congé. ; Sous-section 1 : Ordre public._
+
+**What this article computes.** Le champ CongéAcquis calcule
+la durée du congé payé acquis sur une période de référence : deux jours et
+demi ouvrables par mois de travail effectif chez le même employeur (alinéa
+1), auxquels s'ajoutent les jours acquis au titre des arrêts pour accident
+ou maladie non professionnels, que l'article L3141-5-1 compte à part (deux
+jours par mois, vingt-quatre au plus) ; le total ne peut excéder trente
+jours ouvrables (alinéa 2). Les mois de travail effectif, périodes
+assimilées comprises (articles L3141-4 et L3141-5, 1° à 6° et 8°), sont une
+entrée.
+
+Lecture retenue : le champ ne porte pas le résultat à l'entier supérieur,
+règle de l'article L3141-7 qui vaut pour le total de la période. Les jours
+ouvrés d'un décompte conventionnel (25 par an) ne sont pas traités.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill31413_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CongéAcquis:
+  entrée date_appréciation contenu date
+  # Mois de travail effectif ou assimilé, hors arrêts du 7° de L3141-5.
+  entrée mois_travail_effectif contenu décimal
+  # Jours acquis au titre du 7° de L3141-5 (article L3141-5-1) ; 0 sinon.
+  entrée jours_maladie_non_professionnelle contenu décimal
+  interne texte contenu Texte
+  résultat jours_par_mois contenu décimal
+  résultat plafond contenu décimal
+  résultat jours_ouvrables contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill31413_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033020826
+
+Le salarié a droit à un congé de deux jours et demi ouvrables par mois de
+travail effectif chez le même employeur.
+
+La durée totale du congé exigible ne peut excéder trente jours ouvrables.
+
+```catala
+champ d'application CongéAcquis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : deux jours et demi ouvrables par mois de travail effectif.
+  définition jours_par_mois sous condition texte sous forme Travaill31413_2016_08_10
+  conséquence égal à 2,5
+  # Alinéa 2 : trente jours ouvrables au plus.
+  définition plafond sous condition texte sous forme Travaill31413_2016_08_10
+  conséquence égal à 30,0
+
+  définition jours_ouvrables égal à
+    Décimal.min de
+      (jours_par_mois * mois_travail_effectif
+       + jours_maladie_non_professionnelle),
+      plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnéeComplète:
+  résultat r contenu CongéAcquis
+
+champ d'application TestAnnéeComplète:
+  définition r égal à résultat de CongéAcquis avec {
+    -- date_appréciation: |2026-12-12|
+    -- mois_travail_effectif: 12,0
+    -- jours_maladie_non_professionnelle: 0,0
+  }
+  assertion r.jours_ouvrables = 30,0
+
+#[test]
+déclaration champ d'application TestSeptMois:
+  résultat r contenu CongéAcquis
+
+champ d'application TestSeptMois:
+  définition r égal à résultat de CongéAcquis avec {
+    -- date_appréciation: |2026-12-12|
+    -- mois_travail_effectif: 7,0
+    -- jours_maladie_non_professionnelle: 0,0
+  }
+  assertion r.jours_ouvrables = 17,5
+
+#[test]
+déclaration champ d'application TestAvecMaladie:
+  résultat r contenu CongéAcquis
+
+champ d'application TestAvecMaladie:
+  # 9 mois travaillés et 3 mois d'arrêt (6 jours) : 28,5 jours.
+  définition r égal à résultat de CongéAcquis avec {
+    -- date_appréciation: |2026-12-12|
+    -- mois_travail_effectif: 9,0
+    -- jours_maladie_non_professionnelle: 6,0
+  }
+  assertion r.jours_ouvrables = 28,5
+
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat r contenu CongéAcquis
+
+champ d'application TestPlafond:
+  définition r égal à résultat de CongéAcquis avec {
+    -- date_appréciation: |2026-12-12|
+    -- mois_travail_effectif: 12,0
+    -- jours_maladie_non_professionnelle: 4,0
+  }
+  assertion r.jours_ouvrables = 30,0
+```

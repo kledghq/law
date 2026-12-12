@@ -1,0 +1,129 @@
+> Module Securite_sociale_d242_6_2
+
+## Code de la sécurité sociale, article D242-6-2
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 2 : Dispositions propres à chaque branche ; Paragraphe 4 : Assurance accidents du travail et maladies professionnelles._
+
+**What this article computes.** ModeTarification
+donne le mode de tarification de la cotisation d'accidents du travail et de
+maladies professionnelles selon l'effectif global de l'entreprise (article
+R. 130-1) : collective en dessous de 20 salariés, mixte de 20 à 149,
+individuelle à partir de 150. Le taux lui-même est notifié à chaque
+établissement par la caisse (articles D. 242-6-1 et suivants) : c'est une
+entrée de la paie, il n'est pas calculé ici. Les seuils propres à
+l'Alsace-Moselle ne sont pas ici. Une seule rédaction
+depuis le 1er janvier 2018.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24262_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Tarification:
+  -- Collective
+  -- Mixte
+  -- Individuelle
+
+déclaration champ d'application ModeTarification:
+  entrée date_appréciation contenu date
+  # Effectif global de l'entreprise (article R. 130-1).
+  entrée effectif contenu entier
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat mode contenu Tarification
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed24262_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000034668407
+
+Le mode de tarification est déterminé en fonction de l'effectif global de
+l'entreprise, tel que défini à l'article R. 130-1, que celle-ci comporte un ou
+plusieurs établissements :
+
+1° La tarification collective est applicable aux entreprises dont l'effectif
+est inférieur à 20 salariés ;
+
+2° La tarification individuelle est applicable aux entreprises dont l'effectif
+est au moins égal à 150 salariés ;
+
+3° La tarification mixte est applicable aux entreprises dont l'effectif est au
+moins égal à 20 et inférieur à 150.
+
+### Règles
+
+```catala
+champ d'application ModeTarification:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 3° : au moins 20 et moins de 150 salariés.
+  étiquette mixte
+  définition mode égal à Mixte
+
+  # 1° : moins de 20 salariés.
+  exception mixte
+  définition mode sous condition effectif < 20
+  conséquence égal à Collective
+
+  # 2° : au moins 150 salariés.
+  exception mixte
+  définition mode sous condition effectif >= 150
+  conséquence égal à Individuelle
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuils:
+  résultat e19 contenu ModeTarification
+  résultat e20 contenu ModeTarification
+  résultat e149 contenu ModeTarification
+  résultat e150 contenu ModeTarification
+
+champ d'application TestSeuils:
+  définition e19 égal à résultat de ModeTarification avec
+    { -- date_appréciation: |2026-06-30| -- effectif: 19 }
+  définition e20 égal à résultat de ModeTarification avec
+    { -- date_appréciation: |2026-06-30| -- effectif: 20 }
+  définition e149 égal à résultat de ModeTarification avec
+    { -- date_appréciation: |2026-06-30| -- effectif: 149 }
+  définition e150 égal à résultat de ModeTarification avec
+    { -- date_appréciation: |2026-06-30| -- effectif: 150 }
+  assertion e19.applicable
+  assertion e19.mode sous forme Collective
+  assertion e20.mode sous forme Mixte
+  assertion e149.mode sous forme Mixte
+  assertion e150.mode sous forme Individuelle
+```

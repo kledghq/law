@@ -1,0 +1,132 @@
+> Module Cibs_l223_26
+
+## Code des impositions sur les biens et services, article L223-26
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 1 : Dispositions générales_
+
+**Écart de 10 % avec la première année, à compter de 2027.** Le champ
+ProportionRetenue dit si la taxe déductible d'une année de la période de
+déduction postérieure à la première est réputée identique à celle de la
+première année : l'écart entre les proportions de taxe déductible des deux
+années n'excède pas 10 %. Il donne la proportion à retenir pour le calcul de
+l'article L223-25 (module Cibs_l223_25) : celle de la première année dans ce
+cas, celle de l'année sinon. Lecture retenue : l'écart est la différence
+des deux proportions en valeur absolue, comparée à dix points (0,10), comme
+le dixième du 4 du II de l'article 207 de l'annexe II au code général des
+impôts (module Cgian2_207) auquel cet article succède ; le texte ne dit pas
+s'il s'agit de points ou d'un écart relatif. L'année de prise en compte
+d'une modification de l'utilisation ou d'une réaffectation (article L223-31)
+est une entrée : la règle ne s'y applique pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22326_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ProportionRetenue:
+  entrée date_appréciation contenu date
+  # Proportion de taxe déductible de la première année de la période.
+  entrée proportion_première_année contenu décimal
+  # Proportion de taxe déductible de l'année.
+  entrée proportion_année contenu décimal
+  # Année de prise en compte d'une modification ou d'une réaffectation
+  # (article L223-31).
+  entrée année_de_prise_en_compte contenu booléen
+  interne texte contenu Texte
+  interne écart contenu décimal
+  résultat réputée_identique contenu booléen
+  résultat proportion_retenue contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22326_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525107
+
+Le montant de taxe déductible au titre d'une année de la période de déduction
+postérieure à la première est réputé être identique à celui de cette première
+année lorsque l'écart dans la proportion de taxe déductible entre ces deux
+années n'excède pas 10 %.
+
+```catala
+champ d'application ProportionRetenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition écart égal à
+    si proportion_année >= proportion_première_année
+    alors proportion_année - proportion_première_année
+    sinon proportion_première_année - proportion_année
+
+  # « lorsque l'écart dans la proportion de taxe déductible entre ces deux
+  # années n'excède pas 10 % »
+  définition réputée_identique égal à
+    texte sous forme Cibsl22326_2027_01_01
+    et non année_de_prise_en_compte
+    et écart <= 10 %
+
+  définition proportion_retenue égal à
+    si réputée_identique alors proportion_première_année
+    sinon proportion_année
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestÉcart:
+  résultat dix contenu ProportionRetenue
+  résultat onze contenu ProportionRetenue
+  résultat baisse contenu ProportionRetenue
+  résultat prise_en_compte contenu ProportionRetenue
+  résultat avant contenu ProportionRetenue
+
+champ d'application TestÉcart:
+  # 0,60 puis 0,70 : écart de dix points, réputée identique.
+  définition dix égal à résultat de ProportionRetenue avec {
+    -- date_appréciation: |2028-12-31| -- proportion_première_année: 0,6
+    -- proportion_année: 0,7 -- année_de_prise_en_compte: faux }
+  définition onze égal à résultat de ProportionRetenue avec {
+    -- date_appréciation: |2028-12-31| -- proportion_première_année: 0,6
+    -- proportion_année: 0,71 -- année_de_prise_en_compte: faux }
+  définition baisse égal à résultat de ProportionRetenue avec {
+    -- date_appréciation: |2028-12-31| -- proportion_première_année: 0,6
+    -- proportion_année: 0,4 -- année_de_prise_en_compte: faux }
+  définition prise_en_compte égal à résultat de ProportionRetenue avec {
+    -- date_appréciation: |2028-12-31| -- proportion_première_année: 0,6
+    -- proportion_année: 0,65 -- année_de_prise_en_compte: vrai }
+  définition avant égal à résultat de ProportionRetenue avec {
+    -- date_appréciation: |2026-12-31| -- proportion_première_année: 0,6
+    -- proportion_année: 0,65 -- année_de_prise_en_compte: faux }
+  assertion dix.réputée_identique et dix.proportion_retenue = 0,6
+  assertion non onze.réputée_identique et onze.proportion_retenue = 0,71
+  assertion non baisse.réputée_identique et baisse.proportion_retenue = 0,4
+  assertion non prise_en_compte.réputée_identique
+  assertion prise_en_compte.proportion_retenue = 0,65
+  assertion non avant.réputée_identique
+```

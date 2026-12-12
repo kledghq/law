@@ -9,8 +9,8 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
 - [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles
-- [Code civil](code_civil/README.md): 2900 articles
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 4 in Catala
+- [Code civil](code_civil/README.md): 2900 articles, 2 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 31 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles
@@ -26,7 +26,7 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code de l'urbanisme](code_de_l_urbanisme/README.md): 2458 articles
 - [Code de la commande publique](code_de_la_commande_publique/README.md): 1811 articles
 - [Code de la consommation](code_de_la_consommation/README.md): 2092 articles
-- [Code de la construction et de l'habitation](code_de_la_construction_et_de_l_habitation/README.md): 4143 articles
+- [Code de la construction et de l'habitation](code_de_la_construction_et_de_l_habitation/README.md): 4143 articles, 1 in Catala
 - [Code de la défense](code_de_la_defense/README.md): 3431 articles
 - [Code de la famille et de l'aide sociale](code_de_la_famille_et_de_l_aide_sociale/README.md): 12 articles
 - [Code de la justice pénale des mineurs](code_de_la_justice_penale_des_mineurs/README.md): 566 articles
@@ -37,7 +37,7 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code de la route](code_de_la_route/README.md): 1174 articles
 - [Code de la santé publique](code_de_la_sante_publique/README.md): 13697 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
-- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 15 in Catala
+- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 41 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
@@ -45,7 +45,7 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code des communes](code_des_communes/README.md): 178 articles
 - [Code des communes de la Nouvelle-Calédonie](code_des_communes_de_la_nouvelle_caledonie/README.md): 819 articles
 - [Code des douanes](code_des_douanes/README.md): 1428 articles
-- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 39 in Catala
+- [Code des impositions sur les biens et services](code_des_impositions_sur_les_biens_et_services/README.md): 2859 articles, 45 in Catala
 - [Code des instruments monétaires et des médailles](code_des_instruments_monetaires_et_des_medailles/README.md): 6 articles
 - [Code des juridictions financières](code_des_juridictions_financieres/README.md): 1310 articles
 - [Code des pensions civiles et militaires de retraite](code_des_pensions_civiles_et_militaires_de_retraite/README.md): 264 articles
@@ -65,18 +65,18 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 2 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 41 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
-- [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 29 in Catala
+- [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 39 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
-- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 6 in Catala
+- [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 8 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 1 in Catala
-- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles
+- [Code général des impôts, annexe IV](code_general_des_impots_annexe_4/README.md): 479 articles, 1 in Catala
 - [Code minier](code_minier/README.md): 167 articles
 - [Code minier (nouveau)](code_minier_nouveau/README.md): 572 articles
 - [Code monétaire et financier](code_monetaire_et_financier/README.md): 5333 articles
@@ -90,7 +90,7 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/decrets/decret_2022_1299/README.md): 4 articles
 - [Décret n° 2024-152 du 28 février 2024 relatif à l'ajustement des critères de taille pour les sociétés et groupes de sociétés](textes_non_codifies/decrets/decret_2024_152/README.md): 5 articles
 - [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](textes_non_codifies/decrets/decret_2024_688/README.md): 7 articles
-- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles
+- [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 1 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
 - [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](textes_non_codifies/lois/loi_2023_1250/README.md): 117 articles
@@ -100,4 +100,4 @@ Articles in force on 2026-12-12 or later. Written by `python3 -I scripts/law.py 
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
 - [LOI n° 2026-534 du 25 juin 2026 relative à la lutte contre les fraudes sociales et fiscales](textes_non_codifies/lois/loi_2026_534/README.md): 115 articles
 - [Ordonnance n° 2025-1247 du 17 décembre 2025 portant recodification de la taxe sur la valeur ajoutée et diverses modifications du code des impositions sur les biens et services](textes_non_codifies/ordonnances/ordonnance_2025_1247/README.md): 1061 articles
-- [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles
+- [Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale](textes_non_codifies/ordonnances/ordonnance_96_50/README.md): 21 articles, 1 in Catala

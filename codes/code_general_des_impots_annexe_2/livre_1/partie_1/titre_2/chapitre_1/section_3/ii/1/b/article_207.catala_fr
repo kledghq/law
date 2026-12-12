@@ -1,0 +1,1239 @@
+> Module Cgian2_207
+
+## Code général des impôts, annexe II, article 207
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 1 : Modalités d'exercice ; B : Régularisations et reversements_
+
+**Régularisations de la TVA déduite sur les immobilisations (II, III, VI).**
+Le champ PériodeRégularisation donne la durée de la période de
+régularisation : cinq ans, vingt ans pour un immeuble, le nombre d'années
+jusqu'à l'échéance du bail (vingt au plus) pour un immeuble en crédit-bail
+(II, 1 et 3). Le champ RégularisationAnnuelle donne la régularisation d'une
+année : la fraction (un cinquième, un vingtième) du produit de la taxe
+initiale par la différence entre le coefficient de déduction de l'année et
+celui de référence, positive pour une déduction complémentaire, négative
+pour un reversement, nulle quand l'écart des produits des coefficients
+d'assujettissement et de taxation ne dépasse pas un dixième (II, 2 et 4), et
+son dernier jour : la veille du 25 avril de l'année suivante, du 25 mai pour
+le membre d'un assujetti unique depuis 2023. Le champ RégularisationGlobale
+donne la régularisation due lors d'une cession, d'un apport, d'un transfert
+entre secteurs ou d'un changement d'utilisation (III, 1 et 2) : la somme des
+régularisations des années restantes, et la taxe que le cédant peut porter
+sur l'attestation remise au bénéficiaire (III, 3). Le champ
+DateLimiteReversement donne le dernier jour du reversement du VI : la veille
+du 25 du mois qui suit l'événement.
+
+Lectures retenues. Les années restantes sont celles qui suivent l'année de
+l'événement jusqu'au terme de la période (BOI-TVA-DED-60-20-10 : immeuble
+livré en N, événement en N+12, sept années restantes, de N+13 à N+19). Les
+coefficients de déduction sont arrondis par excès à la deuxième décimale
+(article 206, V, 2) ; les produits comparés au dixième du II, 4 ne le sont
+pas. Les montants sont arrondis au centime le plus proche. Ne sont pas
+écrits : les immeubles d'avant 1996 (II, 5, 2°), le 6 du II, les biens en
+stock (IV), la tenue des coefficients de référence (V, 2). Les quatre
+rédactions tenues ont le même calcul, sauf le délai du 25 mai (2023).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2207_2010_09_13
+  -- Cgian2207_2015_08_06
+  -- Cgian2207_2016_01_01
+  -- Cgian2207_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération NatureBien:
+  # Bien immobilisé autre qu'un immeuble (II, 1).
+  -- BienMeuble
+  # Immeuble immobilisé (II, 3, premier alinéa).
+  -- Immeuble
+  # Immeuble donné en crédit-bail (II, 3, second alinéa) : nombre d'années
+  # qui courent jusqu'à l'échéance du bail, arrondi à l'entier supérieur.
+  -- ImmeubleCréditBail contenu entier
+
+déclaration énumération Événement:
+  # Cession, apport non soumis à la taxe sur le prix total, ou transfert
+  # entre secteurs d'activité (III, 1, 1°).
+  -- CessionNonSoumise
+  # Cession ou apport soumis à la taxe sur le prix total (III, 1, 2°).
+  -- CessionSoumise
+  # La réglementation modifie le coefficient d'admission (III, 1, 3°) :
+  # nouvelle valeur.
+  -- ModificationAdmission contenu décimal
+  # Début ou fin de l'utilisation à des opérations ouvrant droit à déduction
+  # (III, 1, 4°) : nouvelle valeur du coefficient de taxation.
+  -- ModificationTaxation contenu décimal
+  # Le bien cesse d'être utilisé à des opérations imposables (III, 1, 5°).
+  -- CessationOpérationsImposables
+
+déclaration champ d'application PériodeRégularisation:
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureBien
+  interne texte contenu Texte
+  # Nombre d'années de la période ; 0 sans texte.
+  résultat durée contenu entier
+
+déclaration champ d'application RégularisationAnnuelle:
+  # Dernier jour de l'année régularisée.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureBien
+  entrée taxe_initiale contenu argent
+  entrée assujettissement_année contenu décimal
+  entrée taxation_année contenu décimal
+  entrée admission_année contenu décimal
+  entrée assujettissement_référence contenu décimal
+  entrée taxation_référence contenu décimal
+  entrée admission_référence contenu décimal
+  # Membre d'un assujetti unique pour lequel l'option du 2° du 1 du V de
+  # l'article 206 est exercée.
+  entrée membre_assujetti_unique_avec_option contenu booléen
+  interne texte contenu Texte
+  interne durée contenu entier
+  interne par_excès contenu décimal dépend de x contenu décimal
+  interne écart contenu décimal
+  résultat coefficient_année contenu décimal
+  résultat coefficient_référence contenu décimal
+  # Vrai quand l'écart dépasse un dixième et que le coefficient
+  # d'assujettissement de référence n'est pas nul.
+  résultat régularisation_due contenu booléen
+  # Positive : déduction complémentaire ; négative : reversement.
+  résultat régularisation contenu argent
+  résultat date_limite contenu date
+
+déclaration champ d'application RégularisationGlobale:
+  # Jour de l'événement.
+  entrée date_appréciation contenu date
+  entrée nature contenu NatureBien
+  entrée taxe_initiale contenu argent
+  # Première année de la période de régularisation.
+  entrée année_début contenu entier
+  entrée événement contenu Événement
+  entrée assujettissement_référence contenu décimal
+  entrée taxation_référence contenu décimal
+  entrée admission_référence contenu décimal
+  # Cas du 4 du III : dispense de l'article 257 bis du code général des
+  # impôts, bien volé ou détruit avec justification.
+  entrée dispense contenu booléen
+  interne texte contenu Texte
+  interne durée contenu entier
+  interne par_excès contenu décimal dépend de x contenu décimal
+  interne coefficient_nouveau contenu décimal
+  résultat coefficient_référence contenu décimal
+  résultat années_restantes contenu entier
+  # Positive : déduction complémentaire ; négative : reversement.
+  résultat régularisation contenu argent
+  # Taxe de l'attestation remise au bénéficiaire (III, 3) ; 0 € hors du 1°
+  # du 1 du III.
+  résultat taxe_attestation contenu argent
+
+déclaration champ d'application DateLimiteReversement:
+  # Jour de l'événement qui motive le reversement.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-09-13|
+  conséquence égal à Cgian2207_2010_09_13
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-08-06|
+  conséquence égal à Cgian2207_2015_08_06
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgian2207_2016_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgian2207_2023_01_01
+```
+
+### Version du 2010-09-13 au 2015-08-06 | LEGIARTI000022816560
+
+I.-Sous réserve des dispositions qui suivent, la déduction opérée dans les
+conditions mentionnées aux articles 205 et 206 est définitivement acquise à
+l'entreprise.
+
+II.-1. Pour les biens immobilisés, une régularisation de la taxe initialement
+déduite est opérée chaque année pendant cinq ans, dont celle au cours de
+laquelle ils ont été acquis, importés, achevés, utilisés pour la première fois
+ou transférés entre secteurs d'activité constitués en application de l'article
+209.
+
+2. Chaque année, la régularisation est égale au cinquième du produit de la
+taxe initiale par la différence entre le coefficient de déduction de l'année
+et le coefficient de déduction de référence mentionné au 2 du V. Elle prend la
+forme d'une déduction complémentaire si cette différence est positive, d'un
+reversement dans le cas contraire.
+
+3. Par dérogation à la durée mentionnée au 1 et à la fraction mentionnée au 2,
+cette régularisation s'opère pour les immeubles immobilisés par vingtième
+pendant vingt années.
+
+Toutefois, pour les immeubles donnés en location dans les conditions prévues
+au 2 de l'article L. 313-7 du code monétaire et financier, cette durée est
+égale au nombre d'années qui courent jusqu'à l'échéance du contrat de bail,
+arrondi à l'entier supérieur, sans pouvoir excéder vingt années, et la
+régularisation s'opère par fractions égales à l'inverse de cette durée.
+
+4. La régularisation doit être effectuée avant le 25 avril de l'année
+suivante. Aucune régularisation n'est effectuée si la différence entre le
+produit des coefficients d'assujettissement et de taxation de l'année, d'une
+part, et le produit des coefficients d'assujettissement et de taxation de
+référence mentionnés au 2 du V, d'autre part, n'est pas supérieure, en valeur
+absolue, à un dixième.
+
+5. Les dispositions qui précèdent ne sont pas applicables :
+
+1° Aux biens immobilisés dont le coefficient d'assujettissement de référence
+est nul ;
+
+2° Aux immeubles livrés, acquis, apportés ou utilisés pour la première fois
+avant le 1er janvier 1996.
+
+6. Pour la détermination des coefficients de référence mentionnés au 2 et au
+4, il n'est pas tenu compte des dispositions du 1° et du 2° du 2 du V au titre
+de l'année où il est fait application de ces dispositions.
+
+III.-1. Une régularisation de la taxe initialement déduite et grevant un bien
+immobilisé est également opérée :
+
+1° Lorsqu'il est cédé ou apporté, sans que cette opération soit soumise à la
+taxe sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts, ou est transféré entre secteurs
+d'activité constitués en application de l'article 209 ;
+
+2° Lorsqu'il est cédé ou apporté, et que cette opération est soumise à la taxe
+sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts ;
+
+3° Lorsque la réglementation modifie la valeur de son coefficient d'admission
+en cours d'utilisation ;
+
+4° Lorsqu'il vient en cours d'utilisation à être utilisé à des opérations
+ouvrant droit à déduction ou, sous réserve du 5°, lorsqu'il cesse d'être
+utilisé à des opérations ouvrant droit à déduction ;
+
+5° Lorsqu'il cesse d'être utilisé à des opérations imposables.
+
+2. Cette régularisation est égale à la somme des régularisations qui auraient
+été effectuées jusqu'au terme de la période de régularisation en application
+des 1, 2, 3 et 5 du II, en considérant que pour chacune des années restantes
+de cette période :
+
+1° Dans les cas visés au 1° du 1, le coefficient de taxation est égal à zéro ;
+
+2° Dans les cas visés au 2° du 1, le coefficient de déduction est égal à
+l'unité ;
+
+3° Dans le cas visé au 3° du 1, le coefficient d'admission est égal à sa
+nouvelle valeur ;
+
+4° Dans les cas visés au 4° du 1, le coefficient de taxation est égal à sa
+nouvelle valeur ;
+
+5° Dans le cas visé au 5° du 1, le coefficient d'assujettissement est égal à
+zéro.
+
+3. Dans les cas visés au 1° du 1, sous réserve que le bien constitue également
+une immobilisation pour le bénéficiaire de la cession, de l'apport ou du
+transfert, celui-ci peut déduire une fraction du montant de taxe sur la valeur
+ajoutée ayant grevé initialement le bien, à proportion du rapport entre le
+nombre d'années restant à courir, pour le cédant ou l'apporteur, jusqu'au
+terme de la période de régularisation et le nombre d'années total de
+celle-ci.A cette fin, le cédant ou l'apporteur délivre au bénéficiaire une
+attestation mentionnant le montant de la taxe qu'il est en droit de déduire.
+Cette déduction est opérée dans les conditions prévues à l'article 206.
+
+4. Les dispositions des 1 à 3 ne sont pas applicables :
+
+1° Aux cessions ou apports dispensés de taxe sur la valeur ajoutée en
+application de l'article 257 bis du code général des impôts ;
+
+2° Aux biens immobilisés :
+
+a. Qui ont été volés ou détruits, dès lors qu'il est justifié du vol ou de la
+destruction ;
+
+b. Dont le coefficient d'assujettissement de référence est nul.
+
+IV.-1. (alinéa abrogé)
+
+2. Lorsqu'un bien en stock, ou un bien immobilisé non encore utilisé, vient à
+être utilisé à des opérations ouvrant droit à déduction, la taxe initiale peut
+être déduite à proportion du coefficient de déduction résultant de ce
+changement.
+
+3. Pour l'application du II et des 1° et 2° du 1 du III, un immeuble ou une
+fraction d'immeuble en stock est considéré comme immobilisé lorsque, au-delà
+de la date d'échéance mentionnée au II de l'article 270 du code général des
+impôts, il est utilisé pendant plus d'un an pour une opération relevant d'une
+activité économique mentionnée à l'article 256 A du code général des impôts.
+
+V.-1. La taxe initiale s'entend, selon le cas, de la taxe mentionnée au 1 du
+II de l'article 271 du code général des impôts ou de la fraction de taxe
+mentionnée sur les attestations prévues au 3 du III du présent article ou au 3
+du I de l'article 210.
+
+2. Les coefficients d'assujettissement, de taxation et d'admission de
+référence sont initialement égaux aux coefficients retenus pour le calcul de
+la déduction opérée en application de l'article 206 lors de l'acquisition, de
+l'importation ou de la livraison à soi-même du bien. Le cas échéant :
+
+1° Après chaque déduction opérée en application des dispositions du 3 du III
+du présent article lors d'un transfert entre secteurs d'activité mentionné au
+1° du 1 de ce même III, ils prennent la valeur des coefficients retenus pour
+la détermination du montant de cette déduction ;
+
+2° Après chaque régularisation opérée en application des dispositions des 3° à
+5° du 1 du III du présent article, ils prennent la valeur des coefficients
+mentionnés respectivement aux 3° à 5° du 2 de ce même III.
+
+Le coefficient de déduction de référence est égal au produit des coefficients
+d'assujettissement, de taxation et d'admission de référence résultant des
+dispositions qui précèdent.
+
+VI.-Le montant de la taxe dont la déduction a déjà été opérée doit être
+reversé dans les cas suivants :
+
+1° Lorsque les marchandises ont disparu ;
+
+2° Lorsque les biens ou services ayant fait l'objet d'une déduction de la taxe
+qui les avait grevés ont été utilisés pour une opération qui n'est pas
+effectivement soumise à l'impôt.
+
+Ce reversement doit être opéré avant le 25 du mois qui suit celui au cours
+duquel l'événement qui motive le reversement est intervenu. Toutefois, ces
+reversements ne sont pas exigés lorsque les biens ont été détruits avant toute
+utilisation ou cession, ou volés, et qu'il est justifié de cette destruction
+ou de ce vol.
+
+```catala
+champ d'application PériodeRégularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II, 1 : « chaque année pendant cinq ans » ; II, 3 : « par vingtième
+  # pendant vingt années » ; crédit-bail : « le nombre d'années qui courent
+  # jusqu'à l'échéance du contrat de bail, arrondi à l'entier supérieur, sans
+  # pouvoir excéder vingt années ».
+  définition durée égal à
+    selon texte sous forme
+    -- AucunTexte: 0
+    -- n'importe quel:
+      (selon nature sous forme
+       -- BienMeuble: 5
+       -- Immeuble: 20
+       -- ImmeubleCréditBail contenu n:
+         (si n > 20 alors 20 sinon si n < 1 alors 1 sinon n))
+
+champ d'application RégularisationAnnuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition durée égal à
+    (résultat de PériodeRégularisation avec
+      { -- date_appréciation: date_appréciation -- nature: nature }).durée
+
+  # Article 206, V, 2 : « arrondis par excès à la deuxième décimale ».
+  définition par_excès de x égal à
+    Décimal.arrondi_par_excès de (x * 100,0) / 100,0
+
+  définition coefficient_année égal à
+    par_excès de (assujettissement_année * taxation_année * admission_année)
+  # V, 2, dernier alinéa : produit des trois coefficients de référence.
+  définition coefficient_référence égal à
+    par_excès de
+      (assujettissement_référence * taxation_référence * admission_référence)
+
+  # II, 4 : différence entre les produits des coefficients
+  # d'assujettissement et de taxation, de l'année et de référence.
+  définition écart égal à
+    assujettissement_année * taxation_année
+    - assujettissement_référence * taxation_référence
+
+  # II, 4 : « Aucune régularisation n'est effectuée si la différence [...]
+  # n'est pas supérieure, en valeur absolue, à un dixième » ; II, 5, 1° :
+  # coefficient d'assujettissement de référence nul.
+  définition régularisation_due égal à
+    non (texte sous forme AucunTexte)
+    et (écart > 0,1 ou écart < -0,1)
+    et assujettissement_référence > 0,0
+
+  # II, 2 : « le cinquième du produit de la taxe initiale par la différence
+  # entre le coefficient de déduction de l'année et le coefficient de
+  # déduction de référence » ; II, 3 : le vingtième, ou l'inverse de la
+  # durée.
+  définition régularisation égal à
+    si régularisation_due
+    alors
+      taxe_initiale * ((coefficient_année - coefficient_référence)
+                       / décimal de durée)
+    sinon 0 €
+
+  # II, 4 : « avant le 25 avril de l'année suivante ».
+  définition date_limite égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation + 1), 4, 24
+
+champ d'application RégularisationGlobale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition durée égal à
+    (résultat de PériodeRégularisation avec
+      { -- date_appréciation: date_appréciation -- nature: nature }).durée
+
+  définition par_excès de x égal à
+    Décimal.arrondi_par_excès de (x * 100,0) / 100,0
+
+  définition coefficient_référence égal à
+    par_excès de
+      (assujettissement_référence * taxation_référence * admission_référence)
+
+  # III, 2 : « pour chacune des années restantes de cette période », les
+  # années qui suivent celle de l'événement (BOI-TVA-DED-60-20-10).
+  définition années_restantes égal à
+    soit reste égal à
+      année_début + durée - 1 - Date.accès_année de date_appréciation dans
+    si reste < 0 alors 0 sinon si reste > durée alors durée sinon reste
+
+  # III, 2, 1° à 5° : coefficient des années restantes.
+  définition coefficient_nouveau égal à
+    selon événement sous forme
+    # 1° : « le coefficient de taxation est égal à zéro »
+    -- CessionNonSoumise: 0,0
+    # 2° : « le coefficient de déduction est égal à l'unité »
+    -- CessionSoumise: 1,0
+    # 3° : « le coefficient d'admission est égal à sa nouvelle valeur »
+    -- ModificationAdmission contenu admission:
+      par_excès de (assujettissement_référence * taxation_référence * admission)
+    # 4° : « le coefficient de taxation est égal à sa nouvelle valeur »
+    -- ModificationTaxation contenu taxation:
+      par_excès de (assujettissement_référence * taxation * admission_référence)
+    # 5° : « le coefficient d'assujettissement est égal à zéro »
+    -- CessationOpérationsImposables: 0,0
+
+  # III, 2 : « la somme des régularisations qui auraient été effectuées
+  # jusqu'au terme de la période de régularisation en application des 1, 2,
+  # 3 et 5 du II » : le seuil du dixième (II, 4) ne joue pas. III, 4 :
+  # dispenses, et coefficient d'assujettissement de référence nul.
+  définition régularisation égal à
+    si texte sous forme AucunTexte ou dispense
+       ou assujettissement_référence <= 0,0 ou durée = 0
+    alors 0 €
+    sinon
+      taxe_initiale * ((coefficient_nouveau - coefficient_référence)
+                       * décimal de années_restantes / décimal de durée)
+
+  # III, 3 : « à proportion du rapport entre le nombre d'années restant à
+  # courir, pour le cédant ou l'apporteur, jusqu'au terme de la période de
+  # régularisation et le nombre d'années total de celle-ci ».
+  définition taxe_attestation égal à
+    si texte sous forme AucunTexte ou dispense
+       ou assujettissement_référence <= 0,0 ou durée = 0
+    alors 0 €
+    sinon
+      (selon événement sous forme
+       -- CessionNonSoumise:
+         taxe_initiale * (décimal de années_restantes / décimal de durée)
+       -- n'importe quel: 0 €)
+
+champ d'application DateLimiteReversement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # VI : « avant le 25 du mois qui suit celui au cours duquel l'événement
+  # qui motive le reversement est intervenu ».
+  définition date_limite égal à
+    soit a égal à Date.accès_année de date_appréciation dans
+    soit m égal à
+      Date.accès_mois de date_appréciation dans
+    si m = 12
+    alors Date.depuis_année_mois_jour de (a + 1), 1, 24
+    sinon Date.depuis_année_mois_jour de a, (m + 1), 24
+```
+
+### Version du 2015-08-06 au 2016-01-01 | LEGIARTI000030974903
+
+I.-Sous réserve des dispositions qui suivent, la déduction opérée dans les
+conditions mentionnées aux articles 205 et 206 est définitivement acquise à
+l'entreprise.
+
+II.-1. Pour les biens immobilisés, une régularisation de la taxe initialement
+déduite est opérée chaque année pendant cinq ans, dont celle au cours de
+laquelle ils ont été acquis, importés, achevés, utilisés pour la première fois
+ou transférés entre secteurs d'activité constitués en application de l'article
+209.
+
+2. Chaque année, la régularisation est égale au cinquième du produit de la
+taxe initiale par la différence entre le coefficient de déduction de l'année
+et le coefficient de déduction de référence mentionné au 2 du V. Elle prend la
+forme d'une déduction complémentaire si cette différence est positive, d'un
+reversement dans le cas contraire.
+
+3. Par dérogation à la durée mentionnée au 1 et à la fraction mentionnée au 2,
+cette régularisation s'opère pour les immeubles immobilisés par vingtième
+pendant vingt années.
+
+Toutefois, pour les immeubles donnés en location dans les conditions prévues
+au 2 de l'article L. 313-7 du code monétaire et financier, cette durée est
+égale au nombre d'années qui courent jusqu'à l'échéance du contrat de bail,
+arrondi à l'entier supérieur, sans pouvoir excéder vingt années, et la
+régularisation s'opère par fractions égales à l'inverse de cette durée.
+
+4. La régularisation doit être effectuée avant le 25 avril de l'année
+suivante. Aucune régularisation n'est effectuée si la différence entre le
+produit des coefficients d'assujettissement et de taxation de l'année, d'une
+part, et le produit des coefficients d'assujettissement et de taxation de
+référence mentionnés au 2 du V, d'autre part, n'est pas supérieure, en valeur
+absolue, à un dixième.
+
+5. Les dispositions qui précèdent ne sont pas applicables :
+
+1° Aux biens immobilisés dont le coefficient d'assujettissement de référence
+est nul ;
+
+2° Aux immeubles livrés, acquis, apportés ou utilisés pour la première fois
+avant le 1er janvier 1996.
+
+6. Pour la détermination des coefficients de référence mentionnés au 2 et au
+4, il n'est pas tenu compte des dispositions du 1° et du 2° du 2 du V au titre
+de l'année où il est fait application de ces dispositions.
+
+III.-1. Une régularisation de la taxe initialement déduite et grevant un bien
+immobilisé est également opérée :
+
+1° Lorsqu'il est cédé ou apporté, sans que cette opération soit soumise à la
+taxe sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts, ou est transféré entre secteurs
+d'activité constitués en application de l'article 209 ;
+
+2° Lorsqu'il est cédé ou apporté, et que cette opération est soumise à la taxe
+sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts ;
+
+3° Lorsque la réglementation modifie la valeur de son coefficient d'admission
+en cours d'utilisation ;
+
+4° Lorsqu'il vient en cours d'utilisation à être utilisé à des opérations
+ouvrant droit à déduction ou, sous réserve du 5°, lorsqu'il cesse d'être
+utilisé à des opérations ouvrant droit à déduction ;
+
+5° Lorsqu'il cesse d'être utilisé à des opérations imposables.
+
+2. Cette régularisation est égale à la somme des régularisations qui auraient
+été effectuées jusqu'au terme de la période de régularisation en application
+des 1, 2, 3 et 5 du II, en considérant que pour chacune des années restantes
+de cette période :
+
+1° Dans les cas visés au 1° du 1, le coefficient de taxation est égal à zéro ;
+
+2° Dans les cas visés au 2° du 1, le coefficient de déduction est égal à
+l'unité ;
+
+3° Dans le cas visé au 3° du 1, le coefficient d'admission est égal à sa
+nouvelle valeur ;
+
+4° Dans les cas visés au 4° du 1, le coefficient de taxation est égal à sa
+nouvelle valeur ;
+
+5° Dans le cas visé au 5° du 1, le coefficient d'assujettissement est égal à
+zéro.
+
+3. Dans les cas visés au 1° du 1, sous réserve que le bien constitue également
+une immobilisation pour le bénéficiaire de la cession, de l'apport ou du
+transfert, celui-ci peut déduire une fraction du montant de taxe sur la valeur
+ajoutée ayant grevé initialement le bien, à proportion du rapport entre le
+nombre d'années restant à courir, pour le cédant ou l'apporteur, jusqu'au
+terme de la période de régularisation et le nombre d'années total de
+celle-ci.A cette fin, le cédant ou l'apporteur délivre au bénéficiaire une
+attestation mentionnant le montant de la taxe qu'il est en droit de déduire.
+Cette déduction est opérée dans les conditions prévues à l'article 206.
+
+4. Les dispositions des 1 à 3 ne sont pas applicables :
+
+1° Aux cessions ou apports dispensés de taxe sur la valeur ajoutée en
+application de l'article 257 bis du code général des impôts ;
+
+2° Aux biens immobilisés :
+
+a. Qui ont été volés ou détruits, dès lors qu'il est justifié du vol ou de la
+destruction ;
+
+b. Dont le coefficient d'assujettissement de référence est nul.
+
+IV.-1. (alinéa abrogé)
+
+2. Lorsqu'un bien en stock, ou un bien immobilisé non encore utilisé, vient à
+être utilisé à des opérations ouvrant droit à déduction, la taxe initiale peut
+être déduite à proportion du coefficient de déduction résultant de ce
+changement.
+
+3. Pour l'application du II et des 1° et 2° du 1 du III, un immeuble ou une
+fraction d'immeuble en stock est considéré comme immobilisé lorsque, au 31
+décembre de la deuxième année qui suit celle au cours de laquelle est
+intervenu l'achèvement de l'immeuble, il est utilisé pendant plus d'un an pour
+une opération relevant d'une activité économique mentionnée à l'article 256 A
+du code général des impôts.
+
+V.-1. La taxe initiale s'entend, selon le cas, de la taxe mentionnée au 1 du
+II de l'article 271 du code général des impôts ou de la fraction de taxe
+mentionnée sur les attestations prévues au 3 du III du présent article ou au 3
+du I de l'article 210.
+
+2. Les coefficients d'assujettissement, de taxation et d'admission de
+référence sont initialement égaux aux coefficients retenus pour le calcul de
+la déduction opérée en application de l'article 206 lors de l'acquisition, de
+l'importation ou de la livraison à soi-même du bien. Le cas échéant :
+
+1° Après chaque déduction opérée en application des dispositions du 3 du III
+du présent article lors d'un transfert entre secteurs d'activité mentionné au
+1° du 1 de ce même III, ils prennent la valeur des coefficients retenus pour
+la détermination du montant de cette déduction ;
+
+2° Après chaque régularisation opérée en application des dispositions des 3° à
+5° du 1 du III du présent article, ils prennent la valeur des coefficients
+mentionnés respectivement aux 3° à 5° du 2 de ce même III.
+
+Le coefficient de déduction de référence est égal au produit des coefficients
+d'assujettissement, de taxation et d'admission de référence résultant des
+dispositions qui précèdent.
+
+VI.-Le montant de la taxe dont la déduction a déjà été opérée doit être
+reversé dans les cas suivants :
+
+1° Lorsque les marchandises ont disparu ;
+
+2° Lorsque les biens ou services ayant fait l'objet d'une déduction de la taxe
+qui les avait grevés ont été utilisés pour une opération qui n'est pas
+effectivement soumise à l'impôt.
+
+Ce reversement doit être opéré avant le 25 du mois qui suit celui au cours
+duquel l'événement qui motive le reversement est intervenu. Toutefois, ces
+reversements ne sont pas exigés lorsque les biens ont été détruits avant toute
+utilisation ou cession, ou volés, et qu'il est justifié de cette destruction
+ou de ce vol.
+
+### Version du 2016-01-01 au 2023-01-01 | LEGIARTI000031699880
+
+I. – Sous réserve des dispositions qui suivent, la déduction opérée dans les
+conditions mentionnées aux articles 205 et 206 est définitivement acquise à
+l'entreprise.
+
+II. – 1. Pour les biens immobilisés, une régularisation de la taxe
+initialement déduite est opérée chaque année pendant cinq ans, dont celle au
+cours de laquelle ils ont été acquis, importés, achevés, utilisés pour la
+première fois ou transférés entre secteurs d'activité constitués en
+application de l'article 209.
+
+2. Chaque année, la régularisation est égale au cinquième du produit de la
+taxe initiale par la différence entre le coefficient de déduction de l'année
+et le coefficient de déduction de référence mentionné au 2 du V. Elle prend la
+forme d'une déduction complémentaire si cette différence est positive, d'un
+reversement dans le cas contraire.
+
+3. Par dérogation à la durée mentionnée au 1 et à la fraction mentionnée au 2,
+cette régularisation s'opère pour les immeubles immobilisés par vingtième
+pendant vingt années.
+
+Toutefois, pour les immeubles donnés en location dans les conditions prévues
+au 2 de l'article L. 313-7 du code monétaire et financier, cette durée est
+égale au nombre d'années qui courent jusqu'à l'échéance du contrat de bail,
+arrondi à l'entier supérieur, sans pouvoir excéder vingt années, et la
+régularisation s'opère par fractions égales à l'inverse de cette durée.
+
+4. La régularisation doit être effectuée avant le 25 avril de l'année
+suivante. Aucune régularisation n'est effectuée si la différence entre le
+produit des coefficients d'assujettissement et de taxation de l'année, d'une
+part, et le produit des coefficients d'assujettissement et de taxation de
+référence mentionnés au 2 du V, d'autre part, n'est pas supérieure, en valeur
+absolue, à un dixième.
+
+5. Les dispositions qui précèdent ne sont pas applicables :
+
+1° Aux biens immobilisés dont le coefficient d'assujettissement de référence
+est nul ;
+
+2° Aux immeubles livrés, acquis, apportés ou utilisés pour la première fois
+avant le 1er janvier 1996.
+
+6. Pour la détermination des coefficients de référence mentionnés au 2 et au
+4, il n'est pas tenu compte des dispositions du 1° et du 2° du 2 du V au titre
+de l'année où il est fait application de ces dispositions.
+
+III. – 1. Une régularisation de la taxe initialement déduite et grevant un
+bien immobilisé est également opérée :
+
+1° Lorsqu'il est cédé ou apporté, sans que cette opération soit soumise à la
+taxe sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts, ou est transféré entre secteurs
+d'activité constitués en application de l'article 209 ;
+
+2° Lorsqu'il est cédé ou apporté, et que cette opération est soumise à la taxe
+sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts ;
+
+3° Lorsque la réglementation modifie la valeur de son coefficient d'admission
+en cours d'utilisation ;
+
+4° Lorsqu'il vient en cours d'utilisation à être utilisé à des opérations
+ouvrant droit à déduction ou, sous réserve du 5°, lorsqu'il cesse d'être
+utilisé à des opérations ouvrant droit à déduction ;
+
+5° Lorsqu'il cesse d'être utilisé à des opérations imposables.
+
+2. Cette régularisation est égale à la somme des régularisations qui auraient
+été effectuées jusqu'au terme de la période de régularisation en application
+des 1,2,3 et 5 du II, en considérant que pour chacune des années restantes de
+cette période :
+
+1° Dans les cas visés au 1° du 1, le coefficient de taxation est égal à zéro ;
+
+2° Dans les cas visés au 2° du 1, le coefficient de déduction est égal à
+l'unité ;
+
+3° Dans le cas visé au 3° du 1, le coefficient d'admission est égal à sa
+nouvelle valeur ;
+
+4° Dans les cas visés au 4° du 1, le coefficient de taxation est égal à sa
+nouvelle valeur ;
+
+5° Dans le cas visé au 5° du 1, le coefficient d'assujettissement est égal à
+zéro.
+
+3. Dans les cas visés au 1° du 1, sous réserve que le bien constitue également
+une immobilisation pour le bénéficiaire de la cession, de l'apport ou du
+transfert, celui-ci peut déduire une fraction du montant de taxe sur la valeur
+ajoutée ayant grevé initialement le bien, à proportion du rapport entre le
+nombre d'années restant à courir, pour le cédant ou l'apporteur, jusqu'au
+terme de la période de régularisation et le nombre d'années total de celle-ci.
+A cette fin, le cédant ou l'apporteur délivre au bénéficiaire une attestation
+mentionnant le montant de la taxe qu'il est en droit de déduire. Cette
+déduction est opérée dans les conditions prévues à l'article 206.
+
+4. Les dispositions des 1 à 3 ne sont pas applicables :
+
+1° Aux cessions ou apports dispensés de taxe sur la valeur ajoutée en
+application de l'article 257 bis du code général des impôts ;
+
+2° Aux biens immobilisés :
+
+a. Qui ont été volés ou détruits, dès lors qu'il est justifié du vol ou de la
+destruction ;
+
+b. Dont le coefficient d'assujettissement de référence est nul.
+
+IV. – 1. (alinéa abrogé)
+
+2. Lorsqu'un bien en stock, ou un bien immobilisé non encore utilisé, vient à
+être utilisé à des opérations ouvrant droit à déduction, la taxe initiale peut
+être déduite à proportion du coefficient de déduction résultant de ce
+changement.
+
+3. Pour l'application du II et des 1° et 2° du 1 du III, un immeuble ou une
+fraction d'immeuble en stock est considéré comme immobilisé lorsque, au 31
+décembre de la deuxième année qui suit celle au cours de laquelle est
+intervenu l'achèvement de l'immeuble, il est utilisé pendant plus d'un an pour
+une opération relevant d'une activité économique mentionnée à l'article 256 A
+du code général des impôts.
+
+V. – 1. La taxe initiale s'entend, selon le cas, de la taxe mentionnée au 1 du
+II de l'article 271 du code général des impôts ou de la fraction de taxe
+mentionnée sur les attestations prévues au 3 du III du présent article.
+
+2. Les coefficients d'assujettissement, de taxation et d'admission de
+référence sont initialement égaux aux coefficients retenus pour le calcul de
+la déduction opérée en application de l'article 206 lors de l'acquisition, de
+l'importation ou de la livraison à soi-même du bien. Le cas échéant :
+
+1° Après chaque déduction opérée en application des dispositions du 3 du III
+du présent article lors d'un transfert entre secteurs d'activité mentionné au
+1° du 1 de ce même III, ils prennent la valeur des coefficients retenus pour
+la détermination du montant de cette déduction ;
+
+2° Après chaque régularisation opérée en application des dispositions des 3° à
+5° du 1 du III du présent article, ils prennent la valeur des coefficients
+mentionnés respectivement aux 3° à 5° du 2 de ce même III.
+
+Le coefficient de déduction de référence est égal au produit des coefficients
+d'assujettissement, de taxation et d'admission de référence résultant des
+dispositions qui précèdent.
+
+VI. – Le montant de la taxe dont la déduction a déjà été opérée doit être
+reversé dans les cas suivants :
+
+1° Lorsque les marchandises ont disparu ;
+
+2° Lorsque les biens ou services ayant fait l'objet d'une déduction de la taxe
+qui les avait grevés ont été utilisés pour une opération qui n'est pas
+effectivement soumise à l'impôt.
+
+Ce reversement doit être opéré avant le 25 du mois qui suit celui au cours
+duquel l'événement qui motive le reversement est intervenu. Toutefois, ces
+reversements ne sont pas exigés lorsque les biens ont été détruits avant toute
+utilisation ou cession, ou volés, et qu'il est justifié de cette destruction
+ou de ce vol.
+
+### Version à compter du 2023-01-01 | LEGIARTI000046086720
+
+I. – Sous réserve des dispositions qui suivent, la déduction opérée dans les
+conditions mentionnées aux articles 205 et 206 est définitivement acquise à
+l'entreprise.
+
+II. – 1. Pour les biens immobilisés, une régularisation de la taxe
+initialement déduite est opérée chaque année pendant cinq ans, dont celle au
+cours de laquelle ils ont été acquis, importés, achevés, utilisés pour la
+première fois ou transférés entre secteurs d'activité constitués en
+application de l'article 209.
+
+2. Chaque année, la régularisation est égale au cinquième du produit de la
+taxe initiale par la différence entre le coefficient de déduction de l'année
+et le coefficient de déduction de référence mentionné au 2 du V. Elle prend la
+forme d'une déduction complémentaire si cette différence est positive, d'un
+reversement dans le cas contraire.
+
+3. Par dérogation à la durée mentionnée au 1 et à la fraction mentionnée au 2,
+cette régularisation s'opère pour les immeubles immobilisés par vingtième
+pendant vingt années.
+
+Toutefois, pour les immeubles donnés en location dans les conditions prévues
+au 2 de l'article L. 313-7 du code monétaire et financier, cette durée est
+égale au nombre d'années qui courent jusqu'à l'échéance du contrat de bail,
+arrondi à l'entier supérieur, sans pouvoir excéder vingt années, et la
+régularisation s'opère par fractions égales à l'inverse de cette durée.
+
+4. La régularisation doit être effectuée avant le 25 avril de l'année
+suivante. Aucune régularisation n'est effectuée si la différence entre le
+produit des coefficients d'assujettissement et de taxation de l'année, d'une
+part, et le produit des coefficients d'assujettissement et de taxation de
+référence mentionnés au 2 du V, d'autre part, n'est pas supérieure, en valeur
+absolue, à un dixième.
+
+Lorsque l'option prévue au 2° du 1 du V de l'article 206 est exercée pour un
+membre d'un assujetti unique constitué en application de l'article 256 C du
+code général des impôts, la régularisation est effectuée avant le 25 mai de
+l'année suivante.
+
+5. Les dispositions qui précèdent ne sont pas applicables :
+
+1° Aux biens immobilisés dont le coefficient d'assujettissement de référence
+est nul ;
+
+2° Aux immeubles livrés, acquis, apportés ou utilisés pour la première fois
+avant le 1er janvier 1996.
+
+6. Pour la détermination des coefficients de référence mentionnés au 2 et au
+4, il n'est pas tenu compte des dispositions du 1° et du 2° du 2 du V au titre
+de l'année où il est fait application de ces dispositions.
+
+III. – 1. Une régularisation de la taxe initialement déduite et grevant un
+bien immobilisé est également opérée :
+
+1° Lorsqu'il est cédé ou apporté, sans que cette opération soit soumise à la
+taxe sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts, ou est transféré entre secteurs
+d'activité constitués en application de l'article 209 ;
+
+2° Lorsqu'il est cédé ou apporté, et que cette opération est soumise à la taxe
+sur le prix total, sur la valeur totale ou dans les conditions fixées à
+l'article 268 du code général des impôts ;
+
+3° Lorsque la réglementation modifie la valeur de son coefficient d'admission
+en cours d'utilisation ;
+
+4° Lorsqu'il vient en cours d'utilisation à être utilisé à des opérations
+ouvrant droit à déduction ou, sous réserve du 5°, lorsqu'il cesse d'être
+utilisé à des opérations ouvrant droit à déduction ;
+
+5° Lorsqu'il cesse d'être utilisé à des opérations imposables.
+
+2. Cette régularisation est égale à la somme des régularisations qui auraient
+été effectuées jusqu'au terme de la période de régularisation en application
+des 1,2,3 et 5 du II, en considérant que pour chacune des années restantes de
+cette période :
+
+1° Dans les cas visés au 1° du 1, le coefficient de taxation est égal à zéro ;
+
+2° Dans les cas visés au 2° du 1, le coefficient de déduction est égal à
+l'unité ;
+
+3° Dans le cas visé au 3° du 1, le coefficient d'admission est égal à sa
+nouvelle valeur ;
+
+4° Dans les cas visés au 4° du 1, le coefficient de taxation est égal à sa
+nouvelle valeur ;
+
+5° Dans le cas visé au 5° du 1, le coefficient d'assujettissement est égal à
+zéro.
+
+3. Dans les cas visés au 1° du 1, sous réserve que le bien constitue également
+une immobilisation pour le bénéficiaire de la cession, de l'apport ou du
+transfert, celui-ci peut déduire une fraction du montant de taxe sur la valeur
+ajoutée ayant grevé initialement le bien, à proportion du rapport entre le
+nombre d'années restant à courir, pour le cédant ou l'apporteur, jusqu'au
+terme de la période de régularisation et le nombre d'années total de celle-ci.
+A cette fin, le cédant ou l'apporteur délivre au bénéficiaire une attestation
+mentionnant le montant de la taxe qu'il est en droit de déduire. Cette
+déduction est opérée dans les conditions prévues à l'article 206.
+
+4. Les dispositions des 1 à 3 ne sont pas applicables :
+
+1° Aux cessions ou apports dispensés de taxe sur la valeur ajoutée en
+application de l'article 257 bis du code général des impôts ;
+
+2° Aux biens immobilisés :
+
+a. Qui ont été volés ou détruits, dès lors qu'il est justifié du vol ou de la
+destruction ;
+
+b. Dont le coefficient d'assujettissement de référence est nul.
+
+IV. – 1. (alinéa abrogé)
+
+2. Lorsqu'un bien en stock, ou un bien immobilisé non encore utilisé, vient à
+être utilisé à des opérations ouvrant droit à déduction, la taxe initiale peut
+être déduite à proportion du coefficient de déduction résultant de ce
+changement.
+
+3. Pour l'application du II et des 1° et 2° du 1 du III, un immeuble ou une
+fraction d'immeuble en stock est considéré comme immobilisé lorsque, au 31
+décembre de la deuxième année qui suit celle au cours de laquelle est
+intervenu l'achèvement de l'immeuble, il est utilisé pendant plus d'un an pour
+une opération relevant d'une activité économique mentionnée à l'article 256 A
+du code général des impôts.
+
+V. – 1. La taxe initiale s'entend, selon le cas, de la taxe mentionnée au 1 du
+II de l'article 271 du code général des impôts ou de la fraction de taxe
+mentionnée sur les attestations prévues au 3 du III du présent article.
+
+2. Les coefficients d'assujettissement, de taxation et d'admission de
+référence sont initialement égaux aux coefficients retenus pour le calcul de
+la déduction opérée en application de l'article 206 lors de l'acquisition, de
+l'importation ou de la livraison à soi-même du bien. Le cas échéant :
+
+1° Après chaque déduction opérée en application des dispositions du 3 du III
+du présent article lors d'un transfert entre secteurs d'activité mentionné au
+1° du 1 de ce même III, ils prennent la valeur des coefficients retenus pour
+la détermination du montant de cette déduction ;
+
+2° Après chaque régularisation opérée en application des dispositions des 3° à
+5° du 1 du III du présent article, ils prennent la valeur des coefficients
+mentionnés respectivement aux 3° à 5° du 2 de ce même III.
+
+Le coefficient de déduction de référence est égal au produit des coefficients
+d'assujettissement, de taxation et d'admission de référence résultant des
+dispositions qui précèdent.
+
+VI. – Le montant de la taxe dont la déduction a déjà été opérée doit être
+reversé dans les cas suivants :
+
+1° Lorsque les marchandises ont disparu ;
+
+2° Lorsque les biens ou services ayant fait l'objet d'une déduction de la taxe
+qui les avait grevés ont été utilisés pour une opération qui n'est pas
+effectivement soumise à l'impôt.
+
+Ce reversement doit être opéré avant le 25 du mois qui suit celui au cours
+duquel l'événement qui motive le reversement est intervenu. Toutefois, ces
+reversements ne sont pas exigés lorsque les biens ont été détruits avant toute
+utilisation ou cession, ou volés, et qu'il est justifié de cette destruction
+ou de ce vol.
+
+```catala
+champ d'application RégularisationAnnuelle:
+  # II, 4, second alinéa : « Lorsque l'option prévue au 2° du 1 du V de
+  # l'article 206 est exercée pour un membre d'un assujetti unique [...], la
+  # régularisation est effectuée avant le 25 mai de l'année suivante. »
+  exception
+  définition date_limite sous condition
+    texte sous forme Cgian2207_2023_01_01
+    et membre_assujetti_unique_avec_option
+  conséquence égal à
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de date_appréciation + 1), 5, 24
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-09-12| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat a contenu Texte
+  résultat b contenu Texte
+  résultat c contenu Texte
+  résultat d contenu Texte
+  résultat e contenu Texte
+
+champ d'application TestVersions:
+  définition a égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2015-08-05| }).texte
+  définition b égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2015-08-06| }).texte
+  définition c égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2016-01-01| }).texte
+  définition d égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  définition e égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion a sous forme Cgian2207_2010_09_13
+  assertion b sous forme Cgian2207_2015_08_06
+  assertion c sous forme Cgian2207_2016_01_01
+  assertion d sous forme Cgian2207_2016_01_01
+  assertion e sous forme Cgian2207_2023_01_01
+
+#[test]
+déclaration champ d'application TestPériode:
+  résultat meuble contenu entier
+  résultat immeuble contenu entier
+  résultat bail_12 contenu entier
+  résultat bail_25 contenu entier
+  résultat avant contenu entier
+
+champ d'application TestPériode:
+  définition meuble égal à (résultat de PériodeRégularisation avec
+    { -- date_appréciation: |2026-12-31| -- nature: BienMeuble }).durée
+  définition immeuble égal à (résultat de PériodeRégularisation avec
+    { -- date_appréciation: |2026-12-31| -- nature: Immeuble }).durée
+  définition bail_12 égal à (résultat de PériodeRégularisation avec
+    { -- date_appréciation: |2026-12-31|
+      -- nature: ImmeubleCréditBail contenu 12 }).durée
+  définition bail_25 égal à (résultat de PériodeRégularisation avec
+    { -- date_appréciation: |2026-12-31|
+      -- nature: ImmeubleCréditBail contenu 25 }).durée
+  définition avant égal à (résultat de PériodeRégularisation avec
+    { -- date_appréciation: |2010-09-12| -- nature: BienMeuble }).durée
+  assertion meuble = 5
+  assertion immeuble = 20
+  assertion bail_12 = 12
+  assertion bail_25 = 20
+  assertion avant = 0
+
+#[test]
+déclaration champ d'application TestAnnuelle:
+  résultat complément contenu RégularisationAnnuelle
+  résultat reversement contenu RégularisationAnnuelle
+  résultat au_dixième contenu RégularisationAnnuelle
+  résultat au_delà contenu RégularisationAnnuelle
+  résultat immeuble contenu RégularisationAnnuelle
+  résultat hors_champ contenu RégularisationAnnuelle
+  résultat grand contenu RégularisationAnnuelle
+
+champ d'application TestAnnuelle:
+  # 10 000 € de taxe, référence 0,60, année 0,80 : 10 000 x 0,20 / 5.
+  définition complément égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2025-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 0,8
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,6
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: faux }
+  assertion complément.régularisation_due
+  assertion complément.régularisation = 400 €
+  assertion complément.date_limite = |2026-04-24|
+
+  # Référence 0,60, année 0,40 : reversement de 400 €.
+  définition reversement égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2014-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 0,4
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,6
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: vrai }
+  assertion reversement.régularisation = -400 €
+  # Avant 2023, pas de délai du 25 mai.
+  assertion reversement.date_limite = |2015-04-24|
+
+  # Écart d'un dixième exactement : pas de régularisation.
+  définition au_dixième égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2025-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 0,7
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,6
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: faux }
+  assertion non au_dixième.régularisation_due
+  assertion au_dixième.régularisation = 0 €
+
+  # Écart de 0,11 : 10 000 x 0,11 / 5 ; membre d'un assujetti unique en 2025.
+  définition au_delà égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2025-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 0,71
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,6
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: vrai }
+  assertion au_delà.régularisation = 220 €
+  assertion au_delà.date_limite = |2026-05-24|
+
+  # Immeuble : un vingtième. 200 000 € x (1 - 0,5) / 20.
+  définition immeuble égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2022-12-31| -- nature: Immeuble
+    -- taxe_initiale: 200 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 1,0
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,5
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: faux }
+  assertion immeuble.régularisation = 5 000 €
+
+  # Coefficient d'assujettissement de référence nul (II, 5, 1°).
+  définition hors_champ égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2025-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 €
+    -- assujettissement_année: 1,0 -- taxation_année: 1,0
+    -- admission_année: 1,0
+    -- assujettissement_référence: 0,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: faux }
+  assertion hors_champ.régularisation = 0 €
+
+  # 2^33 centimes, écart de 0,57 - 0,25 = 0,32, immeuble :
+  # 85 899 345,92 x 0,32 / 20.
+  définition grand égal à résultat de RégularisationAnnuelle avec {
+    -- date_appréciation: |2025-12-31| -- nature: Immeuble
+    -- taxe_initiale: 85 899 345,92 €
+    -- assujettissement_année: 1,0 -- taxation_année: 0,57
+    -- admission_année: 1,0
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,25
+    -- admission_référence: 1,0
+    -- membre_assujetti_unique_avec_option: faux }
+  assertion grand.régularisation = 1 374 389,53 €
+
+#[test]
+déclaration champ d'application TestGlobale:
+  résultat cession contenu RégularisationGlobale
+  résultat cession_taxée contenu RégularisationGlobale
+  résultat immeuble contenu RégularisationGlobale
+  résultat taxation contenu RégularisationGlobale
+  résultat dernière_année contenu RégularisationGlobale
+  résultat dispensée contenu RégularisationGlobale
+  résultat grand contenu RégularisationGlobale
+
+champ d'application TestGlobale:
+  # Bien meuble acquis en 2023, cédé sans taxe en 2025 : années restantes
+  # 2026 et 2027. 10 000 x (0 - 1) x 2 / 5.
+  définition cession égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2025-07-01| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 € -- année_début: 2023
+    -- événement: CessionNonSoumise
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion cession.années_restantes = 2
+  assertion cession.régularisation = -4 000 €
+  assertion cession.taxe_attestation = 4 000 €
+
+  # Même bien déduit à 0,40, cédé avec taxe : 10 000 x (1 - 0,4) x 2 / 5.
+  définition cession_taxée égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2025-07-01| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 € -- année_début: 2023
+    -- événement: CessionSoumise
+    -- assujettissement_référence: 1,0 -- taxation_référence: 0,4
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion cession_taxée.régularisation = 2 400 €
+  assertion cession_taxée.taxe_attestation = 0 €
+
+  # BOI-TVA-DED-60-20-10 : immeuble livré en N, cessation en N+12 : sept
+  # années restantes. 200 000 x (0 - 1) x 7 / 20.
+  définition immeuble égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2022-03-15| -- nature: Immeuble
+    -- taxe_initiale: 200 000 € -- année_début: 2010
+    -- événement: CessationOpérationsImposables
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion immeuble.années_restantes = 7
+  assertion immeuble.régularisation = -70 000 €
+
+  # Le coefficient de taxation passe de 1 à 0,25 en 2024, bien de 2023 :
+  # 10 000 x (0,25 - 1) x 3 / 5.
+  définition taxation égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2024-02-01| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 € -- année_début: 2023
+    -- événement: ModificationTaxation contenu 0,25
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion taxation.régularisation = -4 500 €
+
+  # Événement la dernière année de la période : rien.
+  définition dernière_année égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2027-12-31| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 € -- année_début: 2023
+    -- événement: CessionNonSoumise
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion dernière_année.années_restantes = 0
+  assertion dernière_année.régularisation = 0 €
+
+  # Transmission d'universalité (article 257 bis) : dispense.
+  définition dispensée égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2025-07-01| -- nature: BienMeuble
+    -- taxe_initiale: 10 000 € -- année_début: 2023
+    -- événement: CessionNonSoumise
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: vrai }
+  assertion dispensée.régularisation = 0 €
+  assertion dispensée.taxe_attestation = 0 €
+
+  # 2^33 centimes, immeuble de 2020 cédé sans taxe en 2026 : treize années
+  # restantes. 85 899 345,92 x 13 / 20.
+  définition grand égal à résultat de RégularisationGlobale avec {
+    -- date_appréciation: |2026-06-30| -- nature: Immeuble
+    -- taxe_initiale: 85 899 345,92 € -- année_début: 2020
+    -- événement: CessionNonSoumise
+    -- assujettissement_référence: 1,0 -- taxation_référence: 1,0
+    -- admission_référence: 1,0 -- dispense: faux }
+  assertion grand.années_restantes = 13
+  assertion grand.régularisation = -55 834 574,85 €
+  assertion grand.taxe_attestation = 55 834 574,85 €
+
+#[test]
+déclaration champ d'application TestReversement:
+  résultat mars contenu date
+  résultat décembre contenu date
+  résultat avant contenu booléen
+
+champ d'application TestReversement:
+  définition mars égal à (résultat de DateLimiteReversement avec
+    { -- date_appréciation: |2026-03-10| }).date_limite
+  définition décembre égal à (résultat de DateLimiteReversement avec
+    { -- date_appréciation: |2026-12-31| }).date_limite
+  définition avant égal à (résultat de DateLimiteReversement avec
+    { -- date_appréciation: |2010-09-12| }).applicable
+  assertion mars = |2026-04-24|
+  assertion décembre = |2027-01-24|
+  assertion non avant
+```

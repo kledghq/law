@@ -1,0 +1,171 @@
+> Module Cgi_1679
+
+## Code général des impôts, article 1679
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires_
+
+**What this article computes.** Franchise et décote de la taxe sur les
+salaires (second alinéa). Le champ Liquidation part du montant annuel de la
+taxe (après application du rapport d'assujettissement de l'article 231) : la
+taxe n'est pas due jusqu'à 1 200 € ; de plus de 1 200 € à 2 040 €, une décote
+des trois quarts de la différence entre 2 040 € et ce montant.
+
+Lecture retenue : le texte ne dit pas comment arrondir ; la décote est le
+produit exact arrondi au centime le plus proche. La déclaration n° 2502
+arrondit chaque ligne à l'euro (notice 2502-SD) : cet arrondi est laissé à
+l'appelant. L'abattement des associations (article 1679 A) vient après.
+Mêmes valeurs dans OpenFisca (taxsal.franchise, taxsal.decote_montant,
+taxsal.decote_taux).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1679_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Liquidation:
+  entrée date_appréciation contenu date
+  # Montant annuel de la taxe avant franchise et décote.
+  entrée montant_annuel contenu argent
+  résultat texte contenu Texte
+  résultat franchise contenu booléen
+  résultat décote contenu argent
+  résultat taxe_due contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi1679_2014_01_01
+```
+
+### Version à compter du 2014-01-01 | LEGIARTI000026950015
+
+Les sommes dues par les employeurs au titre de la taxe sur les salaires visée
+à l'article 231 doivent être remises au comptable public compétent dans les
+conditions et délais qui sont fixés par décret.
+
+La taxe n'est pas due lorsque son montant annuel n'excède pas 1 200 €. Lorsque
+ce montant est supérieur à 1 200 € sans excéder 2 040 €, l'impôt exigible fait
+l'objet d'une décote égale aux trois quarts de la différence entre 2 040 € et
+ce montant.
+
+```catala
+champ d'application Liquidation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition franchise égal à faux
+  définition décote égal à 0 €
+
+  # Second alinéa, première phrase : la taxe n'est pas due lorsque son
+  # montant annuel n'excède pas 1 200 €.
+  exception
+  définition franchise sous condition
+    texte sous forme Cgi1679_2014_01_01 et montant_annuel <= 1 200 €
+  conséquence égal à vrai
+
+  # Second alinéa, seconde phrase : au-dessus de 1 200 € sans excéder
+  # 2 040 €, décote des trois quarts de la différence entre 2 040 € et ce
+  # montant.
+  exception
+  définition décote sous condition
+    texte sous forme Cgi1679_2014_01_01
+    et montant_annuel > 1 200 € et montant_annuel <= 2 040 €
+  conséquence égal à (2 040 € - montant_annuel) * 0,75
+
+  définition taxe_due égal à
+    si franchise alors 0 € sinon montant_annuel - décote
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFranchise:
+  résultat r contenu Liquidation
+
+champ d'application TestFranchise:
+  # 1 200 € : la taxe n'est pas due.
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant_annuel: 1 200 €
+  }
+  assertion r.franchise
+  assertion r.taxe_due = 0 €
+
+#[test]
+déclaration champ d'application TestDécote:
+  résultat r contenu Liquidation
+
+champ d'application TestDécote:
+  # 1 500 € : décote de 3/4 x (2 040 - 1 500) = 405 €, taxe de 1 095 €.
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant_annuel: 1 500 €
+  }
+  assertion non r.franchise
+  assertion r.décote = 405 €
+  assertion r.taxe_due = 1 095 €
+
+#[test]
+déclaration champ d'application TestJusteAuDessusDeLaFranchise:
+  résultat r contenu Liquidation
+
+champ d'application TestJusteAuDessusDeLaFranchise:
+  # 1 200,01 € : décote de 3/4 x 839,99 = 629,9925, soit 629,99 €.
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2019-01-01|
+    -- montant_annuel: 1 200,01 €
+  }
+  assertion r.décote = 629,99 €
+  assertion r.taxe_due = 570,02 €
+
+#[test]
+déclaration champ d'application TestLimiteDécote:
+  résultat r contenu Liquidation
+
+champ d'application TestLimiteDécote:
+  # 2 040 € : décote nulle.
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant_annuel: 2 040 €
+  }
+  assertion r.décote = 0 €
+  assertion r.taxe_due = 2 040 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Liquidation
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 2^33 centimes : ni franchise ni décote.
+  définition r égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- montant_annuel: 85 899 345,92 €
+  }
+  assertion r.taxe_due = 85 899 345,92 €
+```

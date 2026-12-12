@@ -1,0 +1,261 @@
+> Module Cgi_81_quater
+
+## Code général des impôts, article 81 quater
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; V : Traitements, salaires, pensions et rentes viagères ; 1 : Définition des revenus imposables_
+
+**Exonération d'impôt sur le revenu des heures supplémentaires et
+complémentaires.** Le champ Exonération donne la part exonérée et la part
+imposable des rémunérations de l'année versées au titre des heures de
+l'article L. 241-17 du code de la sécurité sociale : exonérées dans une
+limite annuelle de 5 000 € pour 2019 ; de 5 000 €, portée à 7 500 € lorsque
+les heures réalisées entre le 16 mars 2020 et la fin de l'état d'urgence
+sanitaire font dépasser 5 000 €, les autres heures restant limitées à
+5 000 € (II, rédaction du 26 avril 2020), pour 2020 et 2021 ; de 7 500 €
+pour les heures réalisées à compter du 1er janvier 2022 (loi n° 2022-1157
+du 16 août 2022, article 4, II).
+
+La date d'appréciation est un jour de l'année où les heures sont réalisées.
+Les rémunérations sont des entrées, déjà retenues dans les conditions et
+limites de l'article L. 241-17 (module Securite_sociale_l241_17). Le texte
+ne dit pas si la limite s'apprécie sur le montant brut ou net de
+cotisations : le champ l'applique au montant qu'il reçoit. La condition de
+non-substitution (III) n'est pas écrite.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi81quater_2019_01_01
+  -- Cgi81quater_2020_04_26
+  -- Cgi81quater_2022_08_18
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année de réalisation des heures.
+  entrée date_appréciation contenu date
+  # Rémunérations de l'année au titre des heures ouvrant droit, hors celles
+  # de la ligne suivante.
+  entrée rémunérations contenu argent
+  # Rémunérations des heures réalisées entre le 16 mars 2020 et le dernier
+  # jour de l'état d'urgence sanitaire ; 0 € les autres années.
+  entrée rémunérations_état_d_urgence contenu argent
+  interne texte contenu Texte
+  résultat limite contenu argent
+  résultat montant_exonéré contenu argent
+  résultat montant_imposable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi81quater_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-04-26|
+  conséquence égal à Cgi81quater_2020_04_26
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-08-18|
+  conséquence égal à Cgi81quater_2022_08_18
+```
+
+### Version du 2019-01-01 au 2020-04-26 | LEGIARTI000037995061
+
+Sont exonérés de l'impôt sur le revenu les rémunérations, les majorations et
+les éléments de rémunérations mentionnés aux I et III de l'article L. 241-17
+du code de la sécurité sociale, dans les conditions et limites fixées au même
+article L. 241-17 et dans une limite annuelle égale à 5 000 €.
+
+Le bénéfice de l'exonération prévue au présent article est subordonné au
+respect de la condition prévue au V de l'article L. 241-17 du code de la
+sécurité sociale.
+
+### Version du 2020-04-26 au 2022-08-18 | LEGIARTI000041822851
+
+I.- Sont exonérés de l'impôt sur le revenu les rémunérations, les majorations
+et les éléments de rémunérations mentionnés aux I et III de l'article L.
+241-17 du code de la sécurité sociale, dans les conditions et limites fixées
+au même article L. 241-17 et dans une limite annuelle égale à 5 000 €.
+
+II.-La limite annuelle est égale à 7 500 euros lorsque les rémunérations,
+majorations et éléments de rémunérations prévus au I du présent article,
+versés à raison des heures supplémentaires et complémentaires réalisées entre
+le 16 mars 2020 et le dernier jour de l'état d'urgence sanitaire déclaré en
+application du chapitre Ier bis du titre III du livre Ier de la troisième
+partie du code de la santé publique, entraînent le dépassement de la limite
+annuelle prévue au I du présent article, sans que cette limite puisse être
+supérieure à 5 000 euros pour les rémunérations prévues au même I perçues au
+titre des heures travaillées hors de la période de l'état d'urgence sanitaire.
+
+III.- Le bénéfice de l'exonération prévue au présent article est subordonné au
+respect de la condition prévue au V de l'article L. 241-17 du code de la
+sécurité sociale.
+
+### Version à compter du 2022-08-18 | LEGIARTI000046195916
+
+I.- Sont exonérés de l'impôt sur le revenu les rémunérations, les majorations
+et les éléments de rémunérations mentionnés aux I et III de l'article L.
+241-17 du code de la sécurité sociale, dans les conditions et limites fixées
+au même article L. 241-17 et dans une limite annuelle égale à 7 500 €.
+
+II.-(Abrogé).
+
+III.- Le bénéfice de l'exonération prévue au présent article est subordonné au
+respect de la condition prévue au V de l'article L. 241-17 du code de la
+sécurité sociale.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition limite égal à 0 €
+
+  # Rédaction du 1er janvier 2019 : 5 000 €.
+  exception sans_texte
+  définition limite sous condition
+    non (texte sous forme AucunTexte) et date_appréciation < |2020-01-01|
+  conséquence égal à 5 000 €
+
+  # I et II, rédaction du 26 avril 2020 : 5 000 €, ou 7 500 € lorsque les
+  # heures de la période d'état d'urgence font dépasser 5 000 €.
+  exception sans_texte
+  définition limite sous condition
+    date_appréciation >= |2020-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à
+    si rémunérations_état_d_urgence > 0 €
+       et rémunérations + rémunérations_état_d_urgence > 5 000 €
+    alors 7 500 €
+    sinon 5 000 €
+
+  # I, rédaction du 18 août 2022, heures réalisées à compter du 1er janvier
+  # 2022 (loi n° 2022-1157, article 4, II) : 7 500 €.
+  exception sans_texte
+  définition limite sous condition
+    date_appréciation >= |2022-01-01|
+  conséquence égal à 7 500 €
+
+  étiquette une_limite
+  définition montant_exonéré égal à
+    Argent.min de (rémunérations + rémunérations_état_d_urgence), limite
+
+  # II (2020) : « sans que cette limite puisse être supérieure à 5 000
+  # euros pour les rémunérations [...] perçues au titre des heures
+  # travaillées hors de la période de l'état d'urgence sanitaire ».
+  exception une_limite
+  définition montant_exonéré sous condition
+    date_appréciation >= |2020-01-01| et date_appréciation < |2022-01-01|
+  conséquence égal à
+    Argent.min de
+      ((Argent.min de rémunérations, 5 000 €)
+       + rémunérations_état_d_urgence),
+      limite
+
+  définition montant_imposable égal à
+    rémunérations + rémunérations_état_d_urgence - montant_exonéré
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLimites:
+  résultat en_2019 contenu Exonération
+  résultat en_2020_sans_urgence contenu Exonération
+  résultat en_2020_urgence contenu Exonération
+  résultat en_2021_mixte contenu Exonération
+  résultat janvier_2022 contenu Exonération
+  résultat en_2026 contenu Exonération
+  résultat sous_la_limite contenu Exonération
+
+champ d'application TestLimites:
+  définition en_2019 égal à résultat de Exonération avec {
+    -- date_appréciation: |2019-12-31|
+    -- rémunérations: 6 000 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion en_2019.montant_exonéré = 5 000 €
+  assertion en_2019.montant_imposable = 1 000 €
+  définition en_2020_sans_urgence égal à résultat de Exonération avec {
+    -- date_appréciation: |2020-12-31|
+    -- rémunérations: 8 000 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion en_2020_sans_urgence.montant_exonéré = 5 000 €
+  # 3 000 € hors période et 6 000 € pendant : 7 500 €.
+  définition en_2020_urgence égal à résultat de Exonération avec {
+    -- date_appréciation: |2020-12-31|
+    -- rémunérations: 3 000 €
+    -- rémunérations_état_d_urgence: 6 000 €
+  }
+  assertion en_2020_urgence.limite = 7 500 €
+  assertion en_2020_urgence.montant_exonéré = 7 500 €
+  assertion en_2020_urgence.montant_imposable = 1 500 €
+  # 6 000 € hors période, retenus pour 5 000 €, et 1 000 € pendant.
+  définition en_2021_mixte égal à résultat de Exonération avec {
+    -- date_appréciation: |2021-05-31|
+    -- rémunérations: 6 000 €
+    -- rémunérations_état_d_urgence: 1 000 €
+  }
+  assertion en_2021_mixte.montant_exonéré = 6 000 €
+  assertion en_2021_mixte.montant_imposable = 1 000 €
+  # Heures de janvier 2022 : 7 500 €, avant même la loi du 16 août 2022.
+  définition janvier_2022 égal à résultat de Exonération avec {
+    -- date_appréciation: |2022-01-01|
+    -- rémunérations: 8 000 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion janvier_2022.montant_exonéré = 7 500 €
+  définition en_2026 égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunérations: 9 000 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion en_2026.limite = 7 500 €
+  assertion en_2026.montant_imposable = 1 500 €
+  définition sous_la_limite égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunérations: 2 250 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion sous_la_limite.montant_exonéré = 2 250 €
+  assertion sous_la_limite.montant_imposable = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Exonération
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de Exonération avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunérations: 85 899 345,92 €
+    -- rémunérations_état_d_urgence: 0 €
+  }
+  assertion r.montant_imposable = 85 891 845,92 €
+```

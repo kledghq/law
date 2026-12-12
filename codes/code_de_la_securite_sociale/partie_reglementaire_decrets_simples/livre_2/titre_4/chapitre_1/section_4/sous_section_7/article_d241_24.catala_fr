@@ -1,0 +1,136 @@
+> Module Securite_sociale_d241_24
+
+## Code de la sécurité sociale, article D241-24
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 7 : Heures supplémentaires et complémentaires._
+
+**Montant des déductions forfaitaires de cotisations patronales sur les
+heures supplémentaires.** Le champ MontantDéduction donne le montant par
+heure de la déduction de l'article L. 241-18 (entreprises de moins de vingt
+salariés) : 1,50 € ; et, depuis le 7 avril 2025, celui de la déduction de
+l'article L. 241-18-1 (au moins vingt salariés) : 0,50 € (II). Avant cette
+date, ce second montant était fixé par l'article 1er du décret n° 2022-1506
+du 1er décembre 2022 : le champ le donne Absent, le module
+Securite_sociale_l241_18_1 le reprend. Le plafond des aides de minimis (III)
+n'est pas écrit.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24124_2012_09_01
+  -- Securitesocialed24124_2025_04_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantDéduction:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # I : par heure supplémentaire, article L. 241-18.
+  résultat montant_l241_18 contenu argent
+  # II : par heure supplémentaire, article L. 241-18-1.
+  résultat montant_l241_18_1 contenu optionnel de argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-09-01|
+  conséquence égal à Securitesocialed24124_2012_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-04-07|
+  conséquence égal à Securitesocialed24124_2025_04_07
+```
+
+### Version du 2012-09-01 au 2025-04-07 | LEGIARTI000026407027
+
+Le montant de la déduction forfaitaire des cotisations patronales prévue au I
+de l'article L. 241-18 est fixé à 1,50 €.
+
+Pour bénéficier des dispositions de l'article L. 241-18, l'employeur doit
+s'assurer que le montant de la déduction forfaitaire des cotisations
+patronales et des autres aides entrant dans le champ du règlement
+communautaire mentionné au IV de l'article L. 241-18 n'excède pas, sur une
+période de trois exercices fiscaux dont l'exercice en cours, le plafond fixé
+par ledit règlement.
+
+### Version à compter du 2025-04-07 | LEGIARTI000051434562
+
+I.-Le montant de la déduction forfaitaire des cotisations patronales prévue au
+I de l'article L. 241-18 est fixé à 1,50 €.
+
+II.-Le montant de la déduction forfaitaire des cotisations patronales prévue
+au I de l'article L. 241-18-1 est fixé à 0,50 €.
+
+III.-Pour bénéficier des dispositions des articles L. 241-18 et L. 241-18-1,
+l'employeur doit s'assurer que le montant de la déduction forfaitaire des
+cotisations patronales et des autres aides entrant dans le champ du règlement
+communautaire mentionné aux IV des articles L. 241-18 et L. 241-18-1 n'excède
+pas, sur une période de trois exercices fiscaux dont l'exercice en cours, le
+plafond fixé par ledit règlement.
+
+```catala
+champ d'application MontantDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition montant_l241_18 égal à 0 €
+
+  # Premier alinéa (2012), I (2025) : 1,50 €.
+  exception sans_texte
+  définition montant_l241_18 sous condition
+    texte sous forme Securitesocialed24124_2012_09_01
+    ou texte sous forme Securitesocialed24124_2025_04_07
+  conséquence égal à 1,50 €
+
+  étiquette non_fixé
+  définition montant_l241_18_1 égal à Absent
+
+  # II (2025) : 0,50 €.
+  exception non_fixé
+  définition montant_l241_18_1 sous condition
+    texte sous forme Securitesocialed24124_2025_04_07
+  conséquence égal à Présent contenu 0,50 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontants:
+  résultat en_2024 contenu MontantDéduction
+  résultat en_2026 contenu MontantDéduction
+
+champ d'application TestMontants:
+  définition en_2024 égal à
+    résultat de MontantDéduction avec { -- date_appréciation: |2025-04-06| }
+  assertion en_2024.montant_l241_18 = 1,50 €
+  assertion en_2024.montant_l241_18_1 sous forme Absent
+  définition en_2026 égal à
+    résultat de MontantDéduction avec { -- date_appréciation: |2025-04-07| }
+  assertion en_2026.montant_l241_18 = 1,50 €
+  assertion en_2026.montant_l241_18_1 sous forme Présent
+```

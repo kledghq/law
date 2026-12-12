@@ -1,0 +1,116 @@
+> Module Securite_sociale_d241_21
+
+## Code de la sécurité sociale, article D241-21
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 7 : Heures supplémentaires et complémentaires._
+
+**Taux de la réduction de cotisations salariales sur les heures
+supplémentaires et complémentaires.** Le champ Taux donne le taux de la
+réduction de l'article L. 241-17 : la somme des taux des cotisations
+d'assurance vieillesse d'origine légale et conventionnelle rendue
+obligatoire par la loi effectivement à la charge du salarié, dans la limite
+de 11,31 %. La somme des taux est une entrée (vieillesse plafonnée et
+déplafonnée, retraite complémentaire, contribution d'équilibre général du
+salarié).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24121_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  entrée date_appréciation contenu date
+  # Somme des taux des cotisations d'assurance vieillesse à la charge du
+  # salarié.
+  entrée somme_taux_vieillesse contenu décimal
+  interne texte contenu Texte
+  résultat taux_maximal contenu décimal
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialed24121_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000038056813
+
+Le taux de la réduction de cotisations salariales prévue à l'article L. 241-17
+est égal à la somme des taux de chacune des cotisations d'assurance vieillesse
+d'origine légale et conventionnelle rendue obligatoire par la loi
+effectivement à la charge du salarié, dans la limite de 11,31 %.
+
+```catala
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition taux_maximal égal à 0,0
+
+  # « dans la limite de 11,31 % »
+  exception sans_texte
+  définition taux_maximal sous condition
+    texte sous forme Securitesocialed24121_2019_01_01
+  conséquence égal à 0,1131
+
+  définition taux égal à
+    si somme_taux_vieillesse <= 0,0 alors 0,0
+    sinon
+      (si somme_taux_vieillesse >= taux_maximal alors taux_maximal
+       sinon somme_taux_vieillesse)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat non_cadre contenu Taux
+  résultat au_dessus contenu Taux
+  résultat en_dessous contenu Taux
+
+champ d'application TestTaux:
+  # 6,90 % + 0,40 % + 3,15 % + 0,86 % = 11,31 %.
+  définition non_cadre égal à résultat de Taux avec {
+    -- date_appréciation: |2026-12-12|
+    -- somme_taux_vieillesse: 0,069 + 0,004 + 0,0315 + 0,0086
+  }
+  assertion non_cadre.taux = 0,1131
+  # Un taux de retraite complémentaire supérieur : limite de 11,31 %.
+  définition au_dessus égal à résultat de Taux avec {
+    -- date_appréciation: |2019-01-01|
+    -- somme_taux_vieillesse: 0,125
+  }
+  assertion au_dessus.taux = 0,1131
+  définition en_dessous égal à résultat de Taux avec {
+    -- date_appréciation: |2026-12-12|
+    -- somme_taux_vieillesse: 0,10
+  }
+  assertion en_dessous.taux = 0,10
+```

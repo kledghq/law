@@ -3,6 +3,21 @@
 > Usage de Openfisca_taxation_societes
 > Usage de Openfisca_ps_pss
 > Usage de Openfisca_ps_cotisations_securite_sociale_regime_general
+> Usage de Securite_sociale_d242_19
+> Usage de Securite_sociale_d242_4
+> Usage de Securite_sociale_d242_3
+> Usage de Securite_sociale_d241_3_1
+> Usage de Securite_sociale_l137_40
+> Usage de Securite_sociale_l136_2
+> Usage de Securite_sociale_l136_8
+> Usage de Securite_sociale_l137_16
+> Usage de Cgi_154_quinquies
+> Usage de Ordonnance_96_50_19
+> Usage de Construction_et_de_l_habitation_l813_5
+> Usage de General_des_collectivites_territoriales_l2333_64
+> Usage de Openfisca_ps_contributions_sociales
+> Usage de Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire
+> Usage de Openfisca_ps_autres_taxes_participations_assises_salaires
 
 ## Comparaisons avec OpenFisca
 
@@ -134,4 +149,510 @@ champ d'application TestVieillessePlafonnée2026:
         -- plafond_sécurité_sociale: pss }).montant
   assertion pss = 4 005 €
   assertion montant = 276,35 €
+```
+
+### Paie : cotisations du régime général
+
+Chaque règle écrite depuis un article qui fixe un taux ou une valeur est
+comparée au paramètre d'OpenFisca à la même date : plafond de la sécurité
+sociale (article D. 242-19 du code de la sécurité sociale), vieillesse
+(D. 242-4), maladie (D. 242-3), allocations familiales (D. 241-3-1),
+contribution solidarité autonomie (L. 137-40), contribution sociale
+généralisée (L. 136-2, L. 136-8 ; code général des impôts, article 154
+quinquies), CRDS (ordonnance n° 96-50, article 19), forfait social
+(L. 137-16), FNAL (code de la construction et de l'habitation, article
+L. 813-5), versement mobilité (code général des collectivités territoriales,
+article L. 2333-64).
+
+```catala
+déclaration champ d'application ComparaisonPlafond:
+  entrée date_appréciation contenu date
+  résultat r contenu Securite_sociale_d242_19.ValeursPlafond
+  résultat annuel_openfisca contenu argent
+  résultat horaire_openfisca contenu argent
+
+champ d'application ComparaisonPlafond:
+  définition r égal à résultat de Securite_sociale_d242_19.ValeursPlafond avec {
+    -- date_appréciation: date_appréciation
+    -- valeur_mensuelle:
+      (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeMensuel avec
+        { -- date_appréciation: date_appréciation }).valeur
+    -- heures_annuelles: 1607
+  }
+  définition annuel_openfisca égal à
+    (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeAnnuel avec
+      { -- date_appréciation: date_appréciation }).valeur
+  définition horaire_openfisca égal à
+    (résultat de Openfisca_ps_pss.PlafondSecuriteSocialeHoraire avec
+      { -- date_appréciation: date_appréciation }).valeur
+  assertion r.valeur_annuelle = annuel_openfisca
+
+déclaration champ d'application ComparaisonVieillesse:
+  entrée date_appréciation contenu date
+  résultat r contenu Securite_sociale_d242_4.CotisationsVieillesse
+  résultat égal_à_openfisca contenu booléen
+
+champ d'application ComparaisonVieillesse:
+  # 2 000 € sous un plafond de 4 000 € : les barèmes d'OpenFisca rendent le
+  # taux appliqué à toute l'assiette.
+  définition r égal à
+    résultat de Securite_sociale_d242_4.CotisationsVieillesse avec {
+      -- date_appréciation: date_appréciation
+      -- assiette_plafonnée: 2 000 €
+      -- assiette_totale: 2 000 €
+    }
+  définition égal_à_openfisca égal à
+    r.cotisation_plafonnée_employeur =
+      (résultat de
+        Openfisca_ps_cotisations_securite_sociale_regime_general.CnavEmployeurVieillessePlafonnee
+        avec {
+          -- date_appréciation: date_appréciation
+          -- assiette: 2 000 €
+          -- plafond_sécurité_sociale: 4 000 €
+        }).montant
+    et r.cotisation_plafonnée_salarié =
+      (résultat de
+        Openfisca_ps_cotisations_securite_sociale_regime_general.CnavSalarieVieillessePlafonnee
+        avec {
+          -- date_appréciation: date_appréciation
+          -- assiette: 2 000 €
+          -- plafond_sécurité_sociale: 4 000 €
+        }).montant
+    et r.cotisation_déplafonnée_employeur =
+      (résultat de
+        Openfisca_ps_cotisations_securite_sociale_regime_general.CnavEmployeurVieillesseDeplafonnee
+        avec {
+          -- date_appréciation: date_appréciation
+          -- assiette: 2 000 €
+          -- plafond_sécurité_sociale: 4 000 €
+        }).montant
+    et r.cotisation_déplafonnée_salarié =
+      (résultat de
+        Openfisca_ps_cotisations_securite_sociale_regime_general.CnavSalarieVieillesseDeplafonnee
+        avec {
+          -- date_appréciation: date_appréciation
+          -- assiette: 2 000 €
+          -- plafond_sécurité_sociale: 4 000 €
+        }).montant
+```
+
+Différence connue : pour 2026, OpenFisca garde une valeur horaire du plafond
+de 29 € (paramètre prelevements_sociaux.pss.plafond_securite_sociale_horaire),
+alors que l'article D. 242-19 (LEGIARTI000033516173) donne
+4 005 € x 12 / 1 607 = 29,91 €, arrondi à 30 €. Le test ci-dessous l'écrit :
+quand OpenFisca sera corrigé, il échouera, et cette différence sera à
+retirer.
+
+```catala
+#[test]
+déclaration champ d'application TestPaiePlafond:
+  résultat c2019 contenu ComparaisonPlafond
+  résultat c2020 contenu ComparaisonPlafond
+  résultat c2023 contenu ComparaisonPlafond
+  résultat c2024 contenu ComparaisonPlafond
+  résultat c2025 contenu ComparaisonPlafond
+  résultat c2026 contenu ComparaisonPlafond
+
+champ d'application TestPaiePlafond:
+  définition c2019 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2019-06-30| }
+  définition c2020 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2020-06-30| }
+  définition c2023 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2023-06-30| }
+  définition c2024 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2024-06-30| }
+  définition c2025 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2025-06-30| }
+  définition c2026 égal à résultat de ComparaisonPlafond avec
+    { -- date_appréciation: |2026-06-30| }
+  assertion c2019.r.valeur_horaire = c2019.horaire_openfisca
+  assertion c2020.r.valeur_horaire = c2020.horaire_openfisca
+  assertion c2023.r.valeur_horaire = c2023.horaire_openfisca
+  assertion c2024.r.valeur_horaire = c2024.horaire_openfisca
+  assertion c2025.r.valeur_horaire = c2025.horaire_openfisca
+  assertion c2026.r.valeur_horaire = 30 €
+  assertion c2026.horaire_openfisca = 29 €
+
+#[test]
+déclaration champ d'application TestPaieVieillesse:
+  résultat c2019 contenu ComparaisonVieillesse
+  résultat c2024 contenu ComparaisonVieillesse
+  résultat c2026 contenu ComparaisonVieillesse
+
+champ d'application TestPaieVieillesse:
+  définition c2019 égal à résultat de ComparaisonVieillesse avec
+    { -- date_appréciation: |2019-06-30| }
+  définition c2024 égal à résultat de ComparaisonVieillesse avec
+    { -- date_appréciation: |2024-06-30| }
+  définition c2026 égal à résultat de ComparaisonVieillesse avec
+    { -- date_appréciation: |2026-06-30| }
+  assertion c2019.égal_à_openfisca
+  assertion c2024.égal_à_openfisca
+  assertion c2026.égal_à_openfisca
+
+#[test]
+déclaration champ d'application TestPaieTaux2026:
+  résultat maladie contenu Securite_sociale_d242_3.CotisationMaladie
+  résultat famille contenu
+    Securite_sociale_d241_3_1.CotisationAllocationsFamiliales
+  résultat autonomie contenu
+    Securite_sociale_l137_40.ContributionSolidaritéAutonomie
+  résultat assiette_csg contenu Securite_sociale_l136_2.AssietteCsg
+  résultat csg contenu Securite_sociale_l136_8.ContributionSocialeGénéralisée
+  résultat déductible contenu Cgi_154_quinquies.CsgDéductible
+  résultat crds contenu
+    Ordonnance_96_50_19.ContributionRemboursementDetteSociale
+  résultat fnal_49 contenu
+    Construction_et_de_l_habitation_l813_5.ContributionFnal
+  résultat fnal_50 contenu
+    Construction_et_de_l_habitation_l813_5.ContributionFnal
+
+champ d'application TestPaieTaux2026:
+  définition maladie égal à
+    résultat de Securite_sociale_d242_3.CotisationMaladie avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 2 000 €
+      -- salarié_article_l131_9: faux
+      -- réduction_taux_employeur: 0,0
+    }
+  définition famille égal à
+    résultat de Securite_sociale_d241_3_1.CotisationAllocationsFamiliales avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 2 000 €
+      -- réduction_taux: 0,0
+    }
+  définition autonomie égal à
+    résultat de Securite_sociale_l137_40.ContributionSolidaritéAutonomie avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 2 000 €
+    }
+  # 20 000 € bruts sous un plafond de 4 005 € : réduction de 1,75 % sur
+  # quatre plafonds.
+  définition assiette_csg égal à
+    résultat de Securite_sociale_l136_2.AssietteCsg avec {
+      -- date_appréciation: |2026-06-30|
+      -- revenus_avec_réduction: 20 000 €
+      -- revenus_sans_réduction: 0 €
+      -- plafond: 4 005 €
+    }
+  définition csg égal à
+    résultat de Securite_sociale_l136_8.ContributionSocialeGénéralisée avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie: Securite_sociale_l136_8.CatégorieRevenu.RevenusActivité
+      -- assiette: 2 000 €
+    }
+  définition déductible égal à
+    résultat de Cgi_154_quinquies.CsgDéductible avec {
+      -- date_appréciation: |2026-06-30|
+      -- revenu_de_remplacement: faux
+      -- taux_contribution: 9,2%
+      -- assiette: 2 000 €
+    }
+  définition crds égal à
+    résultat de Ordonnance_96_50_19.ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 2 000 €
+    }
+  définition fnal_49 égal à
+    résultat de Construction_et_de_l_habitation_l813_5.ContributionFnal avec {
+      -- date_appréciation: |2026-06-30|
+      -- effectif: 49
+      -- employeur_agricole: faux
+      -- assiette_plafonnée: 4 000 €
+      -- assiette_totale: 5 000 €
+    }
+  définition fnal_50 égal à
+    résultat de Construction_et_de_l_habitation_l813_5.ContributionFnal avec {
+      -- date_appréciation: |2026-06-30|
+      -- effectif: 50
+      -- employeur_agricole: faux
+      -- assiette_plafonnée: 4 000 €
+      -- assiette_totale: 5 000 €
+    }
+  assertion maladie.taux_employeur =
+    (résultat de
+      Openfisca_ps_cotisations_securite_sociale_regime_general.MmidTxNormal
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  assertion famille.cotisation =
+    (résultat de
+      Openfisca_ps_cotisations_securite_sociale_regime_general.FamilleEmployeurFamille
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- assiette: 2 000 €
+        -- plafond_sécurité_sociale: 4 005 €
+      }).montant
+  assertion autonomie.contribution =
+    (résultat de
+      Openfisca_ps_cotisations_securite_sociale_regime_general.CsaEmployeurCsa
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- assiette: 2 000 €
+        -- plafond_sécurité_sociale: 4 005 €
+      }).montant
+  assertion assiette_csg.réduction =
+    (résultat de Openfisca_ps_contributions_sociales.CsgActiviteAbattement avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 20 000 €
+      -- plafond_sécurité_sociale: 4 005 €
+    }).montant
+  assertion csg.taux =
+    (résultat de Openfisca_ps_contributions_sociales.CsgActiviteTauxGlobal avec
+      { -- date_appréciation: |2026-06-30| }).valeur
+  assertion déductible.points_déductibles =
+    (résultat de Openfisca_ps_contributions_sociales.CsgActiviteDeductible avec
+      { -- date_appréciation: |2026-06-30| }).valeur
+  assertion déductible.points_non_déductibles =
+    (résultat de Openfisca_ps_contributions_sociales.CsgActiviteImposable avec
+      { -- date_appréciation: |2026-06-30| }).valeur
+  assertion crds.taux =
+    (résultat de Openfisca_ps_contributions_sociales.Crds avec
+      { -- date_appréciation: |2026-06-30| }).valeur
+  assertion fnal_49.contribution =
+    (résultat de
+      Openfisca_ps_autres_taxes_participations_assises_salaires.FnalContributionMoinsDe50Salaries
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- assiette: 5 000 €
+        -- plafond_sécurité_sociale: 4 000 €
+      }).montant
+  assertion fnal_50.contribution =
+    (résultat de
+      Openfisca_ps_autres_taxes_participations_assises_salaires.FnalContributionPlusDe50Salaries
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- assiette: 5 000 €
+        -- plafond_sécurité_sociale: 4 000 €
+      }).montant
+
+#[test]
+déclaration champ d'application TestPaieForfaitSocialEtMobilité:
+  résultat droit_commun contenu décimal
+  résultat prévoyance contenu décimal
+  résultat retraite contenu décimal
+  résultat abondement contenu décimal
+  résultat seuil_mobilité contenu décimal
+  résultat e10 contenu booléen
+  résultat e11 contenu booléen
+
+champ d'application TestPaieForfaitSocialEtMobilité:
+  définition droit_commun égal à
+    (résultat de Securite_sociale_l137_16.ForfaitSocial avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie: Securite_sociale_l137_16.CatégorieForfait.DroitCommun
+      -- assiette: 1 000 €
+    }).taux
+  définition prévoyance égal à
+    (résultat de Securite_sociale_l137_16.ForfaitSocial avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie:
+        Securite_sociale_l137_16.CatégorieForfait.PrévoyanceComplémentaire
+      -- assiette: 1 000 €
+    }).taux
+  définition retraite égal à
+    (résultat de Securite_sociale_l137_16.ForfaitSocial avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie:
+        Securite_sociale_l137_16.CatégorieForfait.ÉpargneRetraiteTitresPme
+      -- assiette: 1 000 €
+    }).taux
+  définition abondement égal à
+    (résultat de Securite_sociale_l137_16.ForfaitSocial avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie:
+        Securite_sociale_l137_16.CatégorieForfait.AbondementTitresEntreprise
+      -- assiette: 1 000 €
+    }).taux
+  définition seuil_mobilité égal à
+    (résultat de
+      Openfisca_ps_autres_taxes_participations_assises_salaires.VersementTransportSeuilEffectif
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  définition e10 égal à
+    (résultat de
+      General_des_collectivites_territoriales_l2333_64.AssujettissementVersementMobilité
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- effectif: 10
+        -- organisme_social_reconnu_utilité_publique: faux
+        -- association_intermédiaire: faux
+        -- rang_année_franchissement: 0
+      }).assujetti
+  définition e11 égal à
+    (résultat de
+      General_des_collectivites_territoriales_l2333_64.AssujettissementVersementMobilité
+      avec {
+        -- date_appréciation: |2026-06-30|
+        -- effectif: 11
+        -- organisme_social_reconnu_utilité_publique: faux
+        -- association_intermédiaire: faux
+        -- rang_année_franchissement: 0
+      }).assujetti
+  assertion droit_commun =
+    (résultat de
+      Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.ForfaitSocialTauxPlein
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  assertion prévoyance =
+    (résultat de
+      Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.ForfaitSocialTauxReduit1
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  assertion retraite =
+    (résultat de
+      Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.ForfaitSocialTauxReduit2
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  assertion abondement =
+    (résultat de
+      Openfisca_ps_contributions_assises_specifiquement_accessoires_salaire.ForfaitSocialTauxReduit3
+      avec { -- date_appréciation: |2026-06-30| }).valeur
+  assertion seuil_mobilité = 11,0
+  assertion non e10
+  assertion e11
+```
+
+> Usage de Openfisca_ps_reductions_cotisations_sociales
+> Usage de Securite_sociale_d241_7
+> Usage de Securite_sociale_l241_13
+
+### Réduction générale des cotisations patronales : code de la sécurité sociale, articles L241-13 et D241-7
+
+La valeur maximale du coefficient (T, puis Tmin + Tdelta en 2026) selon le
+taux de la contribution au FNAL, le plafond en nombre de salaires minimums
+(1,6 puis 3) et la puissance P de la formule de 2026 sont ceux d'OpenFisca
+(allegement_general.ensemble_des_entreprises).
+
+Différence connue : pour les périodes d'emploi du 1er janvier au
+30 septembre 2019, OpenFisca donne 0,3214 et 0,3254 (valeurs de l'article
+D241-7 dans sa rédaction du 1er janvier 2019), alors que l'article 4 du
+décret n° 2018-1356 du 28 décembre 2018 fixe T à 0,2809 et 0,2849 pour les
+périodes de 2019 et ne le majore de 0,0405 que du 1er octobre au
+31 décembre 2019. Le test TestRéductionGénérale2019 l'écrit : quand
+OpenFisca sera corrigé, il échouera, et cette différence sera à retirer.
+
+```catala
+déclaration champ d'application ComparaisonRéductionGénérale:
+  entrée date_appréciation contenu date
+  résultat premier contenu décimal
+  résultat second contenu décimal
+  résultat premier_openfisca contenu décimal
+  résultat second_openfisca contenu décimal
+  résultat multiple contenu décimal
+  résultat plafond_openfisca contenu décimal
+
+champ d'application ComparaisonRéductionGénérale:
+  définition premier égal à
+    (résultat de Securite_sociale_d241_7.ValeurMaximale avec {
+      -- date_appréciation: date_appréciation
+      -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+      -- somme_taux_effectifs: Absent
+    }).valeur_maximale
+  définition second égal à
+    (résultat de Securite_sociale_d241_7.ValeurMaximale avec {
+      -- date_appréciation: date_appréciation
+      -- fnal: Securite_sociale_d241_7.TauxFnal.FnalSecond
+      -- somme_taux_effectifs: Absent
+    }).valeur_maximale
+  # Moins de 20 salariés en 2019, moins de 50 de 2020 à 2025, Tmin + Tdelta
+  # des petites entreprises en 2026.
+  définition premier_openfisca égal à
+    si date_appréciation < |2020-01-01| alors
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe20Salaries
+        avec { -- date_appréciation: date_appréciation }).valeur
+    sinon si date_appréciation < |2026-01-01| alors
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesEntreprisesDeMoinsDe50Salaries
+        avec { -- date_appréciation: date_appréciation }).valeur
+    sinon
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesTMin
+        avec { -- date_appréciation: date_appréciation }).valeur
+      + (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesTDeltaPetitesEntreprises
+          avec { -- date_appréciation: date_appréciation }).valeur
+  définition second_openfisca égal à
+    si date_appréciation < |2020-01-01| alors
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesEntreprisesDe20SalariesEtPlus
+        avec { -- date_appréciation: date_appréciation }).valeur
+    sinon si date_appréciation < |2026-01-01| alors
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesEntreprisesDe50SalariesEtPlus
+        avec { -- date_appréciation: date_appréciation }).valeur
+    sinon
+      (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesTMin
+        avec { -- date_appréciation: date_appréciation }).valeur
+      + (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesTDeltaGrandesEntreprises
+          avec { -- date_appréciation: date_appréciation }).valeur
+  définition multiple égal à
+    (résultat de Securite_sociale_l241_13.Réduction avec {
+      -- date_appréciation: date_appréciation
+      -- rémunération: 0 €
+      -- salaire_minimum: 0 €
+      -- coefficient: 0,0
+    }).multiple
+  définition plafond_openfisca égal à
+    (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesPlafond
+      avec { -- date_appréciation: date_appréciation }).valeur
+
+#[test]
+déclaration champ d'application TestRéductionGénérale:
+  résultat c2019 contenu ComparaisonRéductionGénérale
+  résultat c2020 contenu ComparaisonRéductionGénérale
+  résultat c2021 contenu ComparaisonRéductionGénérale
+  résultat c2022 contenu ComparaisonRéductionGénérale
+  résultat c2023 contenu ComparaisonRéductionGénérale
+  résultat c2024 contenu ComparaisonRéductionGénérale
+  résultat c2025_avril contenu ComparaisonRéductionGénérale
+  résultat c2025_mai contenu ComparaisonRéductionGénérale
+  résultat c2026 contenu ComparaisonRéductionGénérale
+  résultat puissance contenu décimal
+
+champ d'application TestRéductionGénérale:
+  définition c2019 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2019-10-01| }
+  assertion c2019.premier = c2019.premier_openfisca
+  assertion c2019.second = c2019.second_openfisca
+  assertion c2019.multiple = c2019.plafond_openfisca
+  définition c2020 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2020-12-31| }
+  assertion c2020.premier = c2020.premier_openfisca
+  assertion c2020.second = c2020.second_openfisca
+  définition c2021 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2021-01-01| }
+  assertion c2021.premier = c2021.premier_openfisca
+  assertion c2021.second = c2021.second_openfisca
+  définition c2022 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2022-06-30| }
+  assertion c2022.premier = c2022.premier_openfisca
+  assertion c2022.second = c2022.second_openfisca
+  définition c2023 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2023-12-31| }
+  assertion c2023.premier = c2023.premier_openfisca
+  assertion c2023.second = c2023.second_openfisca
+  définition c2024 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2024-01-01| }
+  assertion c2024.premier = c2024.premier_openfisca
+  assertion c2024.second = c2024.second_openfisca
+  définition c2025_avril égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2025-04-30| }
+  assertion c2025_avril.premier = c2025_avril.premier_openfisca
+  assertion c2025_avril.second = c2025_avril.second_openfisca
+  définition c2025_mai égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2025-05-01| }
+  assertion c2025_mai.premier = c2025_mai.premier_openfisca
+  assertion c2025_mai.second = c2025_mai.second_openfisca
+  assertion c2025_mai.multiple = c2025_mai.plafond_openfisca
+  définition c2026 égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2026-12-12| }
+  assertion c2026.premier = c2026.premier_openfisca
+  assertion c2026.second = c2026.second_openfisca
+  assertion c2026.multiple = c2026.plafond_openfisca
+  # P = 1,75 (article D241-7, II).
+  définition puissance égal à
+    (résultat de Openfisca_ps_reductions_cotisations_sociales.AllegementGeneralEnsembleDesEntreprisesPuissance
+      avec { -- date_appréciation: |2026-12-12| }).valeur
+  assertion puissance = 1,75
+
+#[test]
+déclaration champ d'application TestRéductionGénérale2019:
+  résultat c contenu ComparaisonRéductionGénérale
+
+champ d'application TestRéductionGénérale2019:
+  définition c égal à résultat de ComparaisonRéductionGénérale avec
+    { -- date_appréciation: |2019-09-30| }
+  assertion c.premier = 0,2809 et c.premier_openfisca = 0,3214
+  assertion c.second = 0,2849 et c.second_openfisca = 0,3254
 ```

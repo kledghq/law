@@ -1,0 +1,265 @@
+> Module Ccom_l233_16
+
+## Code de commerce, article L233-16
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 3 : Des comptes consolidés_
+
+**Contrôle exclusif ou conjoint et comptes consolidés.** Le champ Contrôle dit
+si une société contrôle une autre entreprise de manière exclusive (II) et si
+ce contrôle, ou un contrôle conjoint (III), l'oblige en principe à établir
+des comptes consolidés et un rapport sur la gestion du groupe (I). Une seule
+rédaction tenue, en vigueur depuis le 1er janvier 2016
+(LEGIARTI000030927205), vérifiée le 12 décembre 2026 dans la base LEGI de la
+DILA.
+
+Ce qui se calcule : la majorité des droits de vote (II, 1°) et la présomption
+du II, 2° (plus de 40 % des droits de vote pendant deux exercices successifs,
+aucun autre associé n'en détenant une fraction supérieure). Laissé à
+l'appréciation, en entrées : la désignation effective de la majorité des
+organes pendant deux exercices (II, 2°), l'influence dominante par contrat ou
+clauses statutaires (II, 3°), le contrôle conjoint (III), et la part
+indirecte des droits de vote. Les exemptions de consolidation (article
+L. 233-17) ne sont pas dans cet article : le résultat
+comptes_consolidés_en_principe ne les applique pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23316_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contrôle:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Fraction des droits de vote détenue, directement ou indirectement, de 0
+  # à 1 ; pour la présomption du II, 2°, la plus faible des deux exercices
+  # successifs.
+  entrée fraction_des_droits_de_vote contenu décimal
+  # Plus forte fraction des droits de vote détenue, directement ou
+  # indirectement, par un autre associé ou actionnaire pendant la période.
+  entrée fraction_du_premier_autre_associé contenu décimal
+  # La fraction ci-dessus a été détenue pendant deux exercices successifs.
+  entrée détenue_deux_exercices_successifs contenu booléen
+  # Désignation, pendant deux exercices successifs, de la majorité des
+  # membres des organes d'administration, de direction ou de surveillance.
+  entrée majorité_des_organes_désignée contenu booléen
+  # Droit d'exercer une influence dominante en vertu d'un contrat ou de
+  # clauses statutaires (II, 3°).
+  entrée influence_dominante contenu booléen
+  # Contrôle partagé d'une entreprise exploitée en commun (III).
+  entrée contrôle_conjoint contenu booléen
+  interne texte contenu Texte
+  résultat majorité_des_droits_de_vote contenu booléen
+  résultat désignation_présumée contenu booléen
+  résultat contrôle_exclusif contenu booléen
+  résultat comptes_consolidés_en_principe contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml23316_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927205
+
+I.-Les sociétés commerciales établissent et publient chaque année à la
+diligence du conseil d'administration, du directoire, du ou des gérants, selon
+le cas, des comptes consolidés ainsi qu'un rapport sur la gestion du groupe,
+dès lors qu'elles contrôlent de manière exclusive ou conjointe une ou
+plusieurs autres entreprises , dans les conditions ci-après définies.
+
+II.-Le contrôle exclusif par une société résulte :
+
+1° Soit de la détention directe ou indirecte de la majorité des droits de vote
+dans une autre entreprise ;
+
+2° Soit de la désignation, pendant deux exercices successifs, de la majorité
+des membres des organes d'administration, de direction ou de surveillance
+d'une autre entreprise. La société consolidante est présumée avoir effectué
+cette désignation lorsqu'elle a disposé au cours de cette période, directement
+ou indirectement, d'une fraction supérieure à 40 % des droits de vote, et
+qu'aucun autre associé ou actionnaire ne détenait, directement ou
+indirectement, une fraction supérieure à la sienne ;
+
+3° Soit du droit d'exercer une influence dominante sur une entreprise en vertu
+d'un contrat ou de clauses statutaires, lorsque le droit applicable le permet.
+
+III.-Le contrôle conjoint est le partage du contrôle d'une entreprise
+exploitée en commun par un nombre limité d'associés ou d'actionnaires, de
+sorte que les décisions résultent de leur accord.
+
+### Calcul
+
+```catala
+champ d'application Contrôle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II, 1° : « détention directe ou indirecte de la majorité des droits de
+  # vote ».
+  définition majorité_des_droits_de_vote sous condition
+    texte sous forme Ccoml23316_2016_01_01
+  conséquence égal à fraction_des_droits_de_vote > 50 %
+
+  # II, 2° : présomption de désignation quand la société « a disposé au
+  # cours de cette période, directement ou indirectement, d'une fraction
+  # supérieure à 40 % des droits de vote, et qu'aucun autre associé ou
+  # actionnaire ne détenait, directement ou indirectement, une fraction
+  # supérieure à la sienne ».
+  définition désignation_présumée sous condition
+    texte sous forme Ccoml23316_2016_01_01
+  conséquence égal à
+    détenue_deux_exercices_successifs et
+    fraction_des_droits_de_vote > 40 % et
+    fraction_du_premier_autre_associé <= fraction_des_droits_de_vote
+
+  # II : 1°, 2° ou 3°.
+  définition contrôle_exclusif sous condition
+    texte sous forme Ccoml23316_2016_01_01
+  conséquence égal à
+    majorité_des_droits_de_vote ou majorité_des_organes_désignée ou
+    désignation_présumée ou influence_dominante
+
+  # I : comptes consolidés et rapport sur la gestion du groupe « dès lors
+  # qu'elles contrôlent de manière exclusive ou conjointe une ou plusieurs
+  # autres entreprises ».
+  définition comptes_consolidés_en_principe sous condition
+    texte sous forme Ccoml23316_2016_01_01
+  conséquence égal à contrôle_exclusif ou contrôle_conjoint
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMajorité:
+  résultat r contenu Contrôle
+
+champ d'application TestMajorité:
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2025-12-31|
+    -- fraction_des_droits_de_vote: 51 %
+    -- fraction_du_premier_autre_associé: 49 %
+    -- détenue_deux_exercices_successifs: faux
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: faux
+  }
+  assertion r.majorité_des_droits_de_vote
+  assertion r.contrôle_exclusif
+  assertion r.comptes_consolidés_en_principe
+
+#[test]
+déclaration champ d'application TestMoitiéExacte:
+  résultat r contenu Contrôle
+
+champ d'application TestMoitiéExacte:
+  # 50 % chacun, première année : ni majorité ni présomption.
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2025-12-31|
+    -- fraction_des_droits_de_vote: 50 %
+    -- fraction_du_premier_autre_associé: 50 %
+    -- détenue_deux_exercices_successifs: faux
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: faux
+  }
+  assertion non r.majorité_des_droits_de_vote
+  assertion non r.contrôle_exclusif
+  assertion non r.comptes_consolidés_en_principe
+
+#[test]
+déclaration champ d'application TestPrésomption:
+  résultat r contenu Contrôle
+
+champ d'application TestPrésomption:
+  # 45 % pendant deux exercices, le deuxième associé à 30 % : présomption.
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2019-12-31|
+    -- fraction_des_droits_de_vote: 45 %
+    -- fraction_du_premier_autre_associé: 30 %
+    -- détenue_deux_exercices_successifs: vrai
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: faux
+  }
+  assertion non r.majorité_des_droits_de_vote
+  assertion r.désignation_présumée
+  assertion r.contrôle_exclusif
+
+#[test]
+déclaration champ d'application TestQuarantePourCentExact:
+  résultat r contenu Contrôle
+
+champ d'application TestQuarantePourCentExact:
+  # 40 % exactement : pas « supérieure à 40 % ».
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_des_droits_de_vote: 40 %
+    -- fraction_du_premier_autre_associé: 10 %
+    -- détenue_deux_exercices_successifs: vrai
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: faux
+  }
+  assertion non r.désignation_présumée
+  assertion non r.contrôle_exclusif
+
+#[test]
+déclaration champ d'application TestAutreAssociéPlusFort:
+  résultat r contenu Contrôle
+
+champ d'application TestAutreAssociéPlusFort:
+  # 45 % mais un autre associé à 46 % : pas de présomption.
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_des_droits_de_vote: 45 %
+    -- fraction_du_premier_autre_associé: 46 %
+    -- détenue_deux_exercices_successifs: vrai
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: faux
+  }
+  assertion non r.désignation_présumée
+
+#[test]
+déclaration champ d'application TestContrôleConjoint:
+  résultat r contenu Contrôle
+
+champ d'application TestContrôleConjoint:
+  définition r égal à résultat de Contrôle avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_des_droits_de_vote: 50 %
+    -- fraction_du_premier_autre_associé: 50 %
+    -- détenue_deux_exercices_successifs: vrai
+    -- majorité_des_organes_désignée: faux
+    -- influence_dominante: faux
+    -- contrôle_conjoint: vrai
+  }
+  assertion r.désignation_présumée
+  assertion r.comptes_consolidés_en_principe
+```

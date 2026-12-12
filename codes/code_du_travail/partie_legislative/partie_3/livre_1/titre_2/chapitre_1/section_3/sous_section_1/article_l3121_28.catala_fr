@@ -1,0 +1,137 @@
+> Module Travail_l3121_28
+
+> Usage de Travail_l3121_27
+
+## Code du travail, article L3121-28
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 1 : Temps de pause._
+
+**What this article computes.** Le champ
+HeuresSupplémentairesSemaine compte les heures supplémentaires d'une semaine :
+les heures de travail effectif accomplies au-delà de la durée légale
+hebdomadaire (35 heures, article L3121-27) ou de la durée considérée comme
+équivalente, quand le salarié relève d'un régime d'équivalence (article
+L3121-13). Le décompte se fait par semaine (article L3121-29) ; le décompte
+sur une période plus longue est à l'article L3121-41. Les heures de travail
+effectif sont une entrée : le champ ne dit pas quelles absences comptent.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312128_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application HeuresSupplémentairesSemaine:
+  entrée date_appréciation contenu date
+  # Heures de travail effectif accomplies dans la semaine.
+  entrée heures_accomplies contenu décimal
+  # Régime d'équivalence (L3121-13) et sa durée hebdomadaire.
+  entrée régime_équivalence contenu booléen
+  entrée durée_équivalente contenu décimal
+  interne texte contenu Texte
+  résultat seuil contenu décimal
+  résultat heures_supplémentaires contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312128_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033020373
+
+Toute heure accomplie au delà de la durée légale hebdomadaire ou de la durée
+considérée comme équivalente est une heure supplémentaire qui ouvre droit à
+une majoration salariale ou, le cas échéant, à un repos compensateur
+équivalent.
+
+```catala
+champ d'application HeuresSupplémentairesSemaine:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Durée légale hebdomadaire (L3121-27).
+  définition seuil sous condition texte sous forme Travaill312128_2016_08_10
+  conséquence égal à
+    (résultat de Travail_l3121_27.DuréeLégale avec
+      { -- date_appréciation: date_appréciation }).heures_par_semaine
+
+  # « ou de la durée considérée comme équivalente ».
+  exception
+  définition seuil sous condition
+    texte sous forme Travaill312128_2016_08_10 et régime_équivalence
+  conséquence égal à durée_équivalente
+
+  définition heures_supplémentaires égal à
+    Décimal.positif de (heures_accomplies - seuil)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSemaine39:
+  résultat r contenu HeuresSupplémentairesSemaine
+
+champ d'application TestSemaine39:
+  définition r égal à résultat de HeuresSupplémentairesSemaine avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_accomplies: 39,0
+    -- régime_équivalence: faux
+    -- durée_équivalente: 0,0
+  }
+  assertion r.seuil = 35,0
+  assertion r.heures_supplémentaires = 4,0
+
+#[test]
+déclaration champ d'application TestSemaine35:
+  résultat r contenu HeuresSupplémentairesSemaine
+
+champ d'application TestSemaine35:
+  # À 35 heures et en dessous : aucune heure supplémentaire.
+  définition r égal à résultat de HeuresSupplémentairesSemaine avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_accomplies: 35,0
+    -- régime_équivalence: faux
+    -- durée_équivalente: 0,0
+  }
+  assertion r.heures_supplémentaires = 0,0
+
+#[test]
+déclaration champ d'application TestÉquivalence:
+  résultat r contenu HeuresSupplémentairesSemaine
+
+champ d'application TestÉquivalence:
+  # Équivalence de 39 heures : 41,5 heures accomplies, 2,5 supplémentaires.
+  définition r égal à résultat de HeuresSupplémentairesSemaine avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_accomplies: 41,5
+    -- régime_équivalence: vrai
+    -- durée_équivalente: 39,0
+  }
+  assertion r.heures_supplémentaires = 2,5
+```

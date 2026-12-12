@@ -1,0 +1,127 @@
+> Module Securite_sociale_l133_10
+
+## Code de la sécurité sociale, article L133-10
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 3 bis : Modernisation et simplification du recouvrement des cotisations de sécurité sociale ; Section 6 : Règles d'arrondis_
+
+**What this article computes.** ArrondiDéclaration
+arrondit à l'euro le plus proche, la fraction d'euro égale à 0,50 étant
+comptée pour 1, le montant d'une cotisation ou contribution sociale ou de son
+assiette déclaré à un organisme de sécurité sociale. L'article vise les
+montants déclarés : il ne dit rien des lignes du bulletin de paie, que les
+articles de taux laissent au centime. Une seule rédaction depuis le
+1er janvier 2015.
+
+Lecture retenue pour un montant négatif (régularisation) : le texte ne le
+prévoit pas ; la fraction de 0,50 est comptée pour 1 en valeur absolue
+(-10,50 € devient -11 €).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13310_2015_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ArrondiDéclaration:
+  entrée date_appréciation contenu date
+  entrée montant contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat montant_arrondi contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Securitesocialel13310_2015_01_01
+```
+
+### Version à compter du 2015-01-01 | LEGIARTI000029956107
+
+Le montant des cotisations et contributions sociales et de leurs assiettes
+déclarées aux organismes de sécurité sociale en application du présent code,
+du code de l'action sociale et des familles ou du code rural et de la pêche
+maritime est arrondi à l'euro le plus proche. La fraction d'euro égale à 0,50
+est comptée pour 1.
+
+### Règles
+
+```catala
+champ d'application ArrondiDéclaration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition montant_arrondi égal à montant
+
+  exception sans_texte
+  définition montant_arrondi sous condition texte sous forme Securitesocialel13310_2015_01_01
+  conséquence égal à arrondi de montant
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestArrondi:
+  résultat dessous contenu argent
+  résultat moitié contenu argent
+  résultat dessus contenu argent
+  résultat négatif contenu argent
+  résultat grand contenu argent
+  résultat avant contenu ArrondiDéclaration
+
+champ d'application TestArrondi:
+  définition dessous égal à
+    (résultat de ArrondiDéclaration avec
+      { -- date_appréciation: |2026-06-30| -- montant: 342,49 € }).montant_arrondi
+  définition moitié égal à
+    (résultat de ArrondiDéclaration avec
+      { -- date_appréciation: |2026-06-30| -- montant: 342,50 € }).montant_arrondi
+  définition dessus égal à
+    (résultat de ArrondiDéclaration avec
+      { -- date_appréciation: |2026-06-30| -- montant: 342,51 € }).montant_arrondi
+  définition négatif égal à
+    (résultat de ArrondiDéclaration avec
+      { -- date_appréciation: |2026-06-30| -- montant: -10,50 € }).montant_arrondi
+  # Plus de 2^31 centimes.
+  définition grand égal à
+    (résultat de ArrondiDéclaration avec {
+      -- date_appréciation: |2026-06-30|
+      -- montant: 30 000 000,50 €
+    }).montant_arrondi
+  définition avant égal à résultat de ArrondiDéclaration avec
+    { -- date_appréciation: |2014-12-31| -- montant: 342,50 € }
+  assertion dessous = 342 €
+  assertion moitié = 343 €
+  assertion dessus = 343 €
+  assertion négatif = -11 €
+  assertion grand = 30 000 001 €
+  assertion non avant.applicable
+  assertion avant.montant_arrondi = 342,50 €
+```

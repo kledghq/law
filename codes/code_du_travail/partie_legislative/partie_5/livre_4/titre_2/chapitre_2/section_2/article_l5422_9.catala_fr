@@ -1,0 +1,174 @@
+> Module Travail_l5422_9
+
+## Code du travail, article L5422-9
+
+_Partie législative ; Cinquième partie : L'emploi ; Livre IV : Le demandeur d'emploi ; Titre II : Indemnisation des travailleurs involontairement privés d'emploi ; Chapitre II : Régime d'assurance ; Section 2 : Financement de l'allocation d'assurance._
+
+**What this article computes.** Assiette des contributions d'assurance
+chômage : les rémunérations brutes dans la limite d'un plafond (avant-dernier
+alinéa). Le champ Assiette plafonne la rémunération brute. L'article ne fixe
+ni le plafond ni les taux : ils sont dans le règlement d'assurance chômage
+(annexe A du décret n° 2019-797 du 26 juillet 2019, puis convention du 15
+novembre 2024 agréée par arrêté du 19 décembre 2024), que ce dépôt ne tient
+pas : quatre fois le plafond de la sécurité sociale, taux de 4,05 % puis de
+4 % au 1er mai 2025 selon OpenFisca
+(Openfisca_ps_cotisations_regime_assurance_chomage). Le plafond est donc une
+entrée. La cotisation à l'AGS a la même assiette (article L. 3253-18).
+
+L'assiette forfaitaire du dernier alinéa et les contributions des salariés
+(2° à 4°) ne sont pas écrites.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill54229_2019_01_01
+  -- Travaill54229_2019_08_23
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Assiette:
+  entrée date_appréciation contenu date
+  entrée rémunération_brute contenu argent
+  # Plafond de la période de paie, fixé hors du code.
+  entrée plafond contenu argent
+  résultat texte contenu Texte
+  résultat assiette contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill54229_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-08-23|
+  conséquence égal à Travaill54229_2019_08_23
+```
+
+### Version du 2019-01-01 au 2019-08-23 | LEGIARTI000037388368
+
+L'allocation d'assurance et l'allocation des travailleurs indépendants prévue
+à la section 4 du chapitre IV du présent titre sont financées par :
+
+1° Des contributions des employeurs ;
+
+2° Le cas échéant, des contributions des salariés relevant des professions de
+la production cinématographique, de l'audiovisuel ou du spectacle mentionnées
+à la section 3 du même chapitre IV ;
+
+3° Le cas échéant, des contributions de salariés expatriés dont l'employeur ne
+relève pas du champ d'application de l'article L. 5422-13 ;
+
+4° Le cas échéant, des contributions des salariés relevant de l'extension du
+champ d'application des accords mentionnés à l'article L. 5422-20 hors du
+territoire national ;
+
+5° Les impositions de toute nature qui sont affectées en tout ou partie à
+l'organisme mentionné au premier alinéa de l'article L. 5427-1, notamment pour
+le financement de l'allocation des travailleurs indépendants.
+
+Les contributions mentionnées aux 1° à 3° sont assises sur les rémunérations
+brutes dans la limite d'un plafond.
+
+Toutefois, l'assiette des contributions peut être forfaitaire pour les
+catégories de salariés pour lesquelles les cotisations à un régime de base de
+sécurité sociale sont ou peuvent être calculées sur une assiette forfaitaire.
+
+### Version à compter du 2019-08-23 | LEGIARTI000038951969
+
+L'allocation d'assurance et l'allocation des travailleurs indépendants prévue
+à la section 4 du chapitre IV du présent titre sont financées par :
+
+1° Des contributions des employeurs ;
+
+2° Le cas échéant, des contributions des salariés relevant des professions de
+la production cinématographique, de l'audiovisuel ou du spectacle mentionnées
+à la section 3 du même chapitre IV ;
+
+3° Le cas échéant, des contributions de salariés expatriés qui adhèrent
+individuellement au régime d'assurance et dont l'employeur ne relève pas du
+champ d'application de l'article L. 5422-13 ;
+
+4° Le cas échéant, des contributions des salariés, à l'exception des salariés
+expatriés, relevant de l'extension du champ d'application des accords
+mentionnés à l'article L. 5422-20 hors du territoire national ;
+
+5° Les impositions de toute nature qui sont affectées en tout ou partie à
+l'organisme mentionné au premier alinéa de l'article L. 5427-1, notamment pour
+le financement de l'allocation des travailleurs indépendants.
+
+Les contributions mentionnées aux 1° à 3° sont assises sur les rémunérations
+brutes dans la limite d'un plafond.
+
+Toutefois, l'assiette des contributions peut être forfaitaire pour les
+catégories de salariés pour lesquelles les cotisations à un régime de base de
+sécurité sociale sont ou peuvent être calculées sur une assiette forfaitaire.
+
+```catala
+champ d'application Assiette:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Avant-dernier alinéa (les deux rédactions) : rémunérations brutes dans la
+  # limite d'un plafond.
+  définition assiette égal à
+    si texte sous forme AucunTexte ou rémunération_brute <= 0 € alors 0 €
+    sinon si rémunération_brute > plafond alors plafond
+    sinon rémunération_brute
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssiette:
+  résultat sous_plafond contenu Assiette
+  résultat au_dessus contenu Assiette
+  résultat grand contenu Assiette
+
+champ d'application TestAssiette:
+  # Plafond mensuel de 2026 : 4 x 4 005 € = 16 020 €.
+  définition sous_plafond égal à résultat de Assiette avec {
+    -- date_appréciation: |2026-03-31|
+    -- rémunération_brute: 3 000 €
+    -- plafond: 16 020 €
+  }
+  définition au_dessus égal à résultat de Assiette avec {
+    -- date_appréciation: |2019-03-31|
+    -- rémunération_brute: 20 000 €
+    -- plafond: 13 508 €
+  }
+  # 2^33 centimes de rémunération et de plafond.
+  définition grand égal à résultat de Assiette avec {
+    -- date_appréciation: |2026-03-31|
+    -- rémunération_brute: 85 899 345,92 €
+    -- plafond: 85 899 345,92 €
+  }
+  assertion sous_plafond.assiette = 3 000 €
+  assertion au_dessus.assiette = 13 508 €
+  assertion au_dessus.texte sous forme Travaill54229_2019_01_01
+  assertion grand.assiette = 85 899 345,92 €
+```

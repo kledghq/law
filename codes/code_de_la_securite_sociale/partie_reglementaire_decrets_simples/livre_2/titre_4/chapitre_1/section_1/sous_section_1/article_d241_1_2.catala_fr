@@ -1,0 +1,198 @@
+> Module Securite_sociale_d241_1_2
+
+## Code de la sécurité sociale, article D241-1-2
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 1 : Assurances sociales ; Sous-section 1 : Assurances maladie, maternité, invalidité et décès._
+
+**What this article computes.** MontantPlafond
+donne le montant de revenus d'activité jusqu'auquel le taux de la cotisation
+d'assurance maladie est réduit (article L. 241-2-1) : du 31 décembre 2023 au
+6 avril 2025, le plus élevé de 2,5 fois le SMIC applicable au 31 décembre
+2023 et de 2 fois le SMIC de la période ; du 7 avril 2025 au 31 décembre
+2025, 2,25 fois le SMIC applicable au 1er janvier 2025. Article abrogé le
+1er janvier 2026.
+
+Les trois montants de SMIC sont des entrées, calculés par l'appelant selon
+les II à IV de l'article D. 241-7 (durée du travail, absences, temps
+partiel) avec le taux horaire du jour dit. Avant le 31 décembre 2023 aucun
+décret ne fixe ce montant : le résultat fixé est faux et le plafond est celui
+de la loi.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24112_2023_12_31
+  -- Securitesocialed24112_2025_04_07
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MontantPlafond:
+  entrée date_appréciation contenu date
+  # SMIC de la période, calculé selon les II à IV de l'article D. 241-7.
+  entrée smic_période contenu argent
+  # Le même calcul avec le SMIC applicable au 31 décembre 2023.
+  entrée smic_31_décembre_2023 contenu argent
+  # Le même calcul avec le SMIC applicable au 1er janvier 2025.
+  entrée smic_1er_janvier_2025 contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article fixe le montant à la date d'appréciation.
+  résultat fixé contenu booléen
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Securitesocialed24112_2023_12_31
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-04-07|
+  conséquence égal à Securitesocialed24112_2025_04_07
+
+  # Article abrogé le 1er janvier 2026.
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2023-12-31 au 2025-04-07 | LEGIARTI000048807182
+
+Le montant prévu à l'article L. 241-2-1 est égal au montant le plus élevé
+parmi les deux montants suivants :
+
+-2,5 fois le montant, calculé selon les modalités définies aux II à IV de
+l'article D. 241-7, du salaire minimum de croissance applicable au 31 décembre
+2023 ;
+
+-deux fois le montant, calculé selon les modalités définies aux II à IV de
+l'article D. 241-7, du salaire minimum de croissance applicable pour les
+périodes d'activité ouvrant droit à l'exonération.
+
+### Version du 2025-04-07 au 2026-01-01 | LEGIARTI000051434587
+
+Le montant prévu à l'article L. 241-2-1 est égal à 2,25 fois le montant,
+calculé selon les modalités définies aux II à IV de l'article D. 241-7, du
+salaire minimum de croissance applicable au 1er janvier 2025.
+
+### Règles
+
+```catala
+champ d'application MontantPlafond:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition fixé égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition montant égal à 0 €
+
+  # Rédaction du 31 décembre 2023 : le plus élevé des deux montants.
+  exception sans_texte
+  définition montant sous condition texte sous forme Securitesocialed24112_2023_12_31
+  conséquence égal à
+    si smic_31_décembre_2023 * 2,5 >= smic_période * 2,0
+    alors smic_31_décembre_2023 * 2,5
+    sinon smic_période * 2,0
+
+  # Rédaction du 7 avril 2025.
+  exception sans_texte
+  définition montant sous condition texte sous forme Securitesocialed24112_2025_04_07
+  conséquence égal à smic_1er_janvier_2025 * 2,25
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2023-12-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontants:
+  résultat avant contenu MontantPlafond
+  résultat r2024 contenu MontantPlafond
+  résultat début_2025 contenu MontantPlafond
+  résultat avril_2025 contenu MontantPlafond
+  résultat r2026 contenu MontantPlafond
+
+champ d'application TestMontants:
+  # SMIC annuel de 35 heures : 11,65 € x 1 820 h = 21 203 € au 31 décembre
+  # 2023 ; 11,88 € x 1 820 h = 21 621,60 € au 1er janvier 2025.
+  définition avant égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2023-12-30|
+    -- smic_période: 21 203 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  définition r2024 égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2024-12-31|
+    -- smic_période: 21 203 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  définition début_2025 égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2025-04-06|
+    -- smic_période: 21 621,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  définition avril_2025 égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2025-04-07|
+    -- smic_période: 21 621,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  définition r2026 égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2026-01-01|
+    -- smic_période: 21 621,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  assertion non avant.fixé
+  assertion r2024.montant = 53 007,50 €
+  assertion début_2025.montant = 53 007,50 €
+  assertion avril_2025.montant = 48 648,60 €
+  assertion non r2026.fixé
+
+#[test]
+déclaration champ d'application TestDeuxSmic:
+  résultat r contenu MontantPlafond
+  résultat grand contenu MontantPlafond
+
+champ d'application TestDeuxSmic:
+  # Deux fois le SMIC de la période l'emporte quand il dépasse 2,5 fois
+  # celui du 31 décembre 2023.
+  définition r égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2024-12-31|
+    -- smic_période: 30 000 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de MontantPlafond avec {
+    -- date_appréciation: |2025-06-30|
+    -- smic_période: 30 000 000 €
+    -- smic_31_décembre_2023: 30 000 000 €
+    -- smic_1er_janvier_2025: 30 000 000 €
+  }
+  assertion r.montant = 60 000 €
+  assertion grand.montant = 67 500 000 €
+```

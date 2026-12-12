@@ -1,0 +1,273 @@
+> Module Travail_d6222_26
+
+## Code du travail, article D6222-26
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre II : Contrat d'apprentissage ; Chapitre II : Contrat de travail et conditions de travail ; Section 2 : Conditions de travail de l'apprenti ; Sous-section 2 : Salaire_
+
+**What this article computes.** Le champ SalaireApprenti
+donne le salaire minimum de l'apprenti en pourcentage du SMIC, selon son âge
+et l'année d'exécution du contrat : 27, 39 et 55 % de seize à dix-sept ans ;
+43, 51 et 67 % de dix-huit à vingt ans ; 53, 61 et 78 % de vingt et un à
+vingt-cinq ans ; 100 % à vingt-six ans et plus. À partir de vingt et un ans,
+le pourcentage s'applique au salaire minimum conventionnel de l'emploi
+occupé quand il est supérieur au SMIC. L'apprenti de moins de seize ans est
+payé comme celui de seize à dix-sept ans (article D6222-27).
+
+Lecture retenue : l'âge donné est celui qui compte pour la paie, c'est-à-dire
+après application de l'article D6222-31 (le nouveau taux vaut à compter du
+premier jour du mois suivant l'anniversaire). Le texte ne connaît que trois
+années d'exécution : le champ ne donne rien pour une quatrième. Les
+majorations de quinze points (D6222-30), la licence professionnelle
+(D6222-32), la prolongation (D6222-28) et les contrats successifs (D6222-29)
+ne sont pas traités. Le SMIC et le minimum conventionnel sont des entrées,
+sur la même période (heure ou mois) ; le salaire minimum est arrondi au
+centime le plus proche, le texte ne disant rien de l'arrondi.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild622226_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireApprenti:
+  entrée date_appréciation contenu date
+  # Âge retenu pour la paie (D6222-31), en années révolues.
+  entrée âge contenu entier
+  # Année d'exécution du contrat : 1, 2 ou 3.
+  entrée année_exécution contenu entier
+  entrée smic contenu argent
+  # Salaire minimum conventionnel de l'emploi occupé ; 0 € s'il n'y en a pas.
+  entrée salaire_minimum_conventionnel contenu argent
+  interne texte contenu Texte
+  résultat pourcentage contenu décimal
+  résultat base contenu argent
+  résultat salaire_minimum contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaild622226_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000038033238
+
+Le salaire minimum perçu par l'apprenti prévu à l'article L. 6222-29 pendant
+le contrat ou la période d'apprentissage est fixé :
+
+1° Pour les jeunes âgés de seize à dix-sept ans :
+
+a) A 27 % du salaire minimum de croissance pendant la première année
+d'exécution du contrat ;
+
+b) A 39 % du salaire minimum de croissance pendant la deuxième année
+d'exécution du contrat ;
+
+c) A 55 % du salaire minimum de croissance pendant la troisième année
+d'exécution du contrat ;
+
+2° Pour les jeunes âgés de dix-huit à vingt ans :
+
+a) A 43 % du salaire minimum de croissance pendant la première année
+d'exécution du contrat ;
+
+b) A 51 % du salaire minimum de croissance pendant la deuxième année
+d'exécution du contrat ;
+
+c) A 67 % du salaire minimum de croissance pendant la troisième année
+d'exécution du contrat ;
+
+3° Pour les jeunes âgés de vingt-et-un an à vingt-cinq ans :
+
+a) A 53 % du salaire minimum de croissance ou, s'il est supérieur, du salaire
+minimum conventionnel correspondant à l'emploi occupé pendant la première
+année d'exécution du contrat ;
+
+b) A 61 % du salaire minimum de croissance ou, s'il est supérieur, du salaire
+minimum conventionnel correspondant à l'emploi occupé pendant la deuxième
+année d'exécution du contrat ;
+
+c) A 78 % du salaire minimum de croissance ou, s'il est supérieur, du salaire
+minimum conventionnel correspondant à l'emploi occupé pendant la troisième
+année d'exécution du contrat ;
+
+4° Pour les jeunes âgés de 26 ans et plus, à 100 % du salaire minimum de
+croissance ou, s'il est supérieur, du salaire minimum conventionnel
+correspondant à l'emploi occupé pendant la durée d'exécution du contrat
+d'apprentissage.
+
+```catala
+champ d'application SalaireApprenti:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : seize à dix-sept ans (et moins de seize ans, D6222-27).
+  définition pourcentage sous condition
+    texte sous forme Travaild622226_2019_01_01 et âge < 18
+    et année_exécution >= 1 et année_exécution <= 3
+  conséquence égal à
+    si année_exécution = 1 alors 0,27
+    sinon (si année_exécution = 2 alors 0,39 sinon 0,55)
+
+  # 2° : dix-huit à vingt ans.
+  définition pourcentage sous condition
+    texte sous forme Travaild622226_2019_01_01 et âge >= 18 et âge <= 20
+    et année_exécution >= 1 et année_exécution <= 3
+  conséquence égal à
+    si année_exécution = 1 alors 0,43
+    sinon (si année_exécution = 2 alors 0,51 sinon 0,67)
+
+  # 3° : vingt et un à vingt-cinq ans.
+  définition pourcentage sous condition
+    texte sous forme Travaild622226_2019_01_01 et âge >= 21 et âge <= 25
+    et année_exécution >= 1 et année_exécution <= 3
+  conséquence égal à
+    si année_exécution = 1 alors 0,53
+    sinon (si année_exécution = 2 alors 0,61 sinon 0,78)
+
+  # 4° : vingt-six ans et plus, « pendant la durée d'exécution du contrat ».
+  définition pourcentage sous condition
+    texte sous forme Travaild622226_2019_01_01 et âge >= 26 et année_exécution >= 1
+  conséquence égal à 1,0
+
+  définition base égal à smic
+
+  # 3° et 4° : « ou, s'il est supérieur, du salaire minimum conventionnel
+  # correspondant à l'emploi occupé ».
+  exception
+  définition base sous condition âge >= 21
+  conséquence égal à Argent.max de smic, salaire_minimum_conventionnel
+
+  définition salaire_minimum égal à base * pourcentage
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeizeAnsPremièreAnnée:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestSeizeAnsPremièreAnnée:
+  # 27 % de 1 823,03 € : 492,2181, arrondi à 492,22 €.
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 16
+    -- année_exécution: 1
+    -- smic: 1 823,03 €
+    -- salaire_minimum_conventionnel: 2 000 €
+  }
+  assertion r.pourcentage = 0,27
+  assertion r.base = 1 823,03 €
+  assertion r.salaire_minimum = 492,22 €
+
+#[test]
+déclaration champ d'application TestQuinzeAns:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestQuinzeAns:
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 15
+    -- année_exécution: 3
+    -- smic: 1 000 €
+    -- salaire_minimum_conventionnel: 0 €
+  }
+  assertion r.salaire_minimum = 550 €
+
+#[test]
+déclaration champ d'application TestDixHuitAns:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestDixHuitAns:
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2019-01-01|
+    -- âge: 18
+    -- année_exécution: 2
+    -- smic: 1 000 €
+    -- salaire_minimum_conventionnel: 3 000 €
+  }
+  assertion r.salaire_minimum = 510 €
+
+#[test]
+déclaration champ d'application TestVingtAnsTroisièmeAnnée:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestVingtAnsTroisièmeAnnée:
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 20
+    -- année_exécution: 3
+    -- smic: 1 000 €
+    -- salaire_minimum_conventionnel: 0 €
+  }
+  assertion r.salaire_minimum = 670 €
+
+#[test]
+déclaration champ d'application TestVingtEtUnAnsConventionnel:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestVingtEtUnAnsConventionnel:
+  # 53 % du minimum conventionnel, supérieur au SMIC.
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 21
+    -- année_exécution: 1
+    -- smic: 1 823,03 €
+    -- salaire_minimum_conventionnel: 2 000 €
+  }
+  assertion r.base = 2 000 €
+  assertion r.salaire_minimum = 1 060 €
+
+#[test]
+déclaration champ d'application TestVingtCinqAns:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestVingtCinqAns:
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 25
+    -- année_exécution: 3
+    -- smic: 1 000 €
+    -- salaire_minimum_conventionnel: 0 €
+  }
+  assertion r.salaire_minimum = 780 €
+
+#[test]
+déclaration champ d'application TestVingtSixAns:
+  résultat r contenu SalaireApprenti
+
+champ d'application TestVingtSixAns:
+  définition r égal à résultat de SalaireApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 26
+    -- année_exécution: 1
+    -- smic: 21 474 836,48 €
+    -- salaire_minimum_conventionnel: 0 €
+  }
+  assertion r.pourcentage = 1,0
+  assertion r.salaire_minimum = 21 474 836,48 €
+```

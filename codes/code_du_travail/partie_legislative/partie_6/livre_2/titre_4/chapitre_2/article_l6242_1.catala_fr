@@ -1,0 +1,487 @@
+> Module Travail_l6242_1
+
+## Code du travail, article L6242-1
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre II : Organismes collecteurs de la taxe d'apprentissage._
+
+**What this article computes.** Contribution supplémentaire à l'apprentissage
+(CSA), à compter du 1er janvier 2022 (avant, article 1609 quinvicies du code
+général des impôts, non écrit ici ; du 23 août 2019 au 31 décembre 2021
+l'article était abrogé). Le champ Contribution donne, pour une entreprise
+d'au moins 250 salariés redevable de la taxe d'apprentissage :
+
+- le quotient de l'effectif des alternants (contrats de professionnalisation
+  ou d'apprentissage, embauchés en CDI l'année qui suit, conventions
+  industrielles de formation par la recherche : II) par l'effectif total ;
+- si la contribution est due : quotient inférieur à 5 % (I), sauf
+  l'entreprise dont les alternants font au moins 3 % de l'effectif et ont
+  progressé d'au moins 10 % sur un an (II, dernier alinéa) ;
+- le taux (IV) : 0,4 % sous 1 % (0,6 % au-delà de 2 000 salariés), 0,2 % de
+  1 % à moins de 2 %, 0,1 % de 2 % à moins de 3 %, 0,05 % de 3 % à moins de
+  5 % ; réduit à 52 % de son montant pour les établissements du Bas-Rhin, du
+  Haut-Rhin et de la Moselle (VI) ; mêmes taux dans OpenFisca
+  (apprentissage.csa) ;
+- le montant, au centime, et les montants de la déclaration, arrondis à
+  l'euro le plus proche (VII, article L. 133-10 du code de la sécurité
+  sociale).
+
+Les seuils de 250 et de 2 000 salariés sont des entrées : l'effectif est
+celui de l'année au titre de laquelle la contribution est due, et un
+franchissement n'est pris en compte qu'après cinq années (V ;
+Securite_sociale_l130_1). L'assiette est celle de la taxe d'apprentissage
+(III ; Travail_l6241_1_1), sans les salariés en contrat de mission des
+entreprises de travail temporaire (V). Lecture retenue : la contribution
+déclarée est calculée sur l'assiette arrondie.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill62421_2014_08_10
+  -- Travaill62421_2022_01_01
+  -- Travaill62421_2023_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  # Seuil de 250 salariés pris en compte (I et V).
+  entrée au_moins_250_salariés contenu booléen
+  # Effectif salarié annuel excédant 2 000 salariés (IV, 1° et V).
+  entrée plus_de_2000_salariés contenu booléen
+  # Effectif salarié annuel total de l'année.
+  entrée effectif contenu décimal
+  # Effectif annuel des catégories du II, l'année et l'année précédente.
+  entrée effectif_alternants contenu décimal
+  entrée effectif_alternants_année_précédente contenu décimal
+  # Assiette de la taxe d'apprentissage de l'établissement.
+  entrée assiette contenu argent
+  entrée alsace_moselle contenu booléen
+  résultat texte contenu Texte
+  résultat règle_dans_ce_texte contenu booléen
+  résultat quotient contenu décimal
+  résultat exonération_progression contenu booléen
+  résultat redevable contenu booléen
+  résultat taux contenu décimal
+  résultat montant contenu argent
+  résultat assiette_déclarée contenu argent
+  résultat montant_déclaré contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-08-10|
+  conséquence égal à Travaill62421_2014_08_10
+
+  # Aucune version en vigueur à compter du 2019-08-23 et jusqu'au 2022-01-01.
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-08-23|
+  conséquence égal à AucunTexte
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill62421_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Travaill62421_2023_12_31
+```
+
+### Version du 2014-08-10 au 2019-08-23 | LEGIARTI000029355070
+
+I.-Les organismes mentionnés à l'article L. 6332-1 peuvent être habilités par
+l'Etat à collecter, sur le territoire national et dans leur champ de
+compétence professionnelle ou interprofessionnelle, les versements des
+entreprises donnant lieu à exonération de la taxe d'apprentissage et à les
+reverser aux établissements autorisés à les recevoir.
+
+Ils répartissent les fonds collectés non affectés par les entreprises en
+application de l'article L. 6241-2 et selon des modalités fixées par décret.
+
+II.-Les organismes mentionnés au I, le cas échéant conjointement avec les
+organisations couvrant une branche ou un secteur d'activité, peuvent conclure
+avec l'autorité administrative une convention-cadre de coopération définissant
+les conditions de leur participation à l'amélioration et à la promotion des
+formations technologiques et professionnelles initiales, notamment
+l'apprentissage. Les fonds de la taxe d'apprentissage non affectés par les
+entreprises, à l'exclusion de la fraction mentionnée au II de l'article L.
+6241-2, concourent au financement de ces conventions, dans des conditions
+fixées par décret.
+
+### Version du 2022-01-01 au 2023-12-31 | LEGIARTI000043701803
+
+I.-Une contribution supplémentaire à l'apprentissage est due annuellement par
+les entreprises d'au moins deux cent cinquante salariés qui sont redevables de
+la taxe d'apprentissage en application de l'article L. 6241-1 et dont le
+quotient de l'effectif annuel salarié pour l'ensemble des catégories
+mentionnées au II par l'effectif total de l'entreprise est inférieur à un
+seuil de 5 % au cours de l'année de référence.
+
+II.-Sont pris en compte au numérateur du quotient prévu au I :
+
+1° Les salariés sous contrat de professionnalisation ou d'apprentissage et,
+pendant l'année suivant la date de fin du contrat de professionnalisation ou
+d'apprentissage, les salariés embauchés en contrat à durée indéterminée par
+l'entreprise à l'issue de ce contrat ;
+
+2° Les personnes bénéficiant d'une convention industrielle de formation par la
+recherche.
+
+Toutefois, l'entreprise dont l'effectif salarié annuel relevant des catégories
+définies aux 1° et 2° du présent II est supérieur ou égal à 3 % de l'effectif
+salarié annuel et a progressé d'au moins 10 % par rapport à l'année précédente
+est exonérée de la contribution supplémentaire à l'apprentissage due au titre
+des rémunérations versées l'année au cours de laquelle cette progression
+intervient.
+
+III.-Cette contribution est assise sur les rémunérations retenues pour
+l'assiette de la taxe d'apprentissage en application de l'article L. 6241-1-1.
+
+IV.-Les taux de la contribution sont déterminés comme suit :
+
+1° 0,4 % lorsque le quotient mentionné au I est inférieur à 1 %. Ce taux est
+porté à 0,6 % lorsque l'effectif salarié annuel excède deux mille salariés ;
+
+2° 0,2 % lorsque le quotient mentionné au I est au moins égal à 1 % et
+inférieur à 2 % ;
+
+3° 0,1 % lorsque le quotient mentionné au I est au moins égal à 2 % et
+inférieur à 3 % ;
+
+4° 0,05 % lorsque le quotient mentionné au I est au moins égal à 3 % et
+inférieur à 5 %.
+
+V.-Pour l'application du présent article, l'effectif salarié est apprécié
+selon les modalités prévues au I de l'article L. 130-1 du code de la sécurité
+sociale.
+
+Toutefois, par dérogation au même I, la période à retenir pour apprécier le
+nombre de salariés est l'année au titre de laquelle la contribution est due.
+En cas de franchissement du seuil de deux cent cinquante salariés ou du seuil
+de deux mille salariés, les dispositions du II du même article L. 130-1 sont
+applicables.
+
+Pour les entreprises de travail temporaire mentionnées à l'article L. 1251-2
+du présent code, le seuil mentionné au premier alinéa du I est apprécié sans
+tenir compte des salariés titulaires d'un contrat de travail, dit “ contrat de
+mission ”, mentionné au 2° de l'article L. 1251-1. La contribution n'est pas
+due sur les rémunérations versées à ces salariés.
+
+VI.-Par dérogation, pour les établissements mentionnés au deuxième alinéa du
+II de l'article 6241-1-1, les taux prévus au IV du présent article sont
+réduits à 52 % de leur montant.
+
+VII.-Pour le calcul de cette contribution, le montant de la contribution et
+l'assiette déclarée sont arrondis conformément aux dispositions de l'article
+L. 133-10 du code de la sécurité sociale.
+
+VIII.-Cette contribution est recouvrée dans les conditions prévues au I de
+l'article L. 6131-3 du présent code. Elle fait l'objet d'un versement unique
+complémentaire aux cotisations et contributions de sécurité sociale versées au
+titre de la période d'activité du mois de mars de l'année suivant celle au
+titre de laquelle elle est due.
+
+### Version à compter du 2023-12-31 | LEGIARTI000048839886
+
+I.-Une contribution supplémentaire à l'apprentissage est due annuellement par
+les entreprises d'au moins deux cent cinquante salariés qui sont redevables de
+la taxe d'apprentissage en application de l'article L. 6241-1 et dont le
+quotient de l'effectif annuel salarié pour l'ensemble des catégories
+mentionnées au II par l'effectif total de l'entreprise est inférieur à un
+seuil de 5 % au cours de l'année de référence.
+
+II.-Sont pris en compte au numérateur du quotient prévu au I :
+
+1° Les salariés sous contrat de professionnalisation ou d'apprentissage et,
+pendant l'année suivant la date de fin du contrat de professionnalisation ou
+d'apprentissage, les salariés embauchés en contrat à durée indéterminée par
+l'entreprise à l'issue de ce contrat ;
+
+2° Les personnes bénéficiant d'une convention industrielle de formation par la
+recherche.
+
+Toutefois, l'entreprise dont l'effectif salarié annuel relevant des catégories
+définies aux 1° et 2° du présent II est supérieur ou égal à 3 % de l'effectif
+salarié annuel et a progressé d'au moins 10 % par rapport à l'année précédente
+est exonérée de la contribution supplémentaire à l'apprentissage due au titre
+des rémunérations versées l'année au cours de laquelle cette progression
+intervient.
+
+III.-Cette contribution est assise sur les rémunérations retenues pour
+l'assiette de la taxe d'apprentissage en application de l'article L. 6241-1-1.
+
+IV.-Les taux de la contribution sont déterminés comme suit :
+
+1° 0,4 % lorsque le quotient mentionné au I est inférieur à 1 %. Ce taux est
+porté à 0,6 % lorsque l'effectif salarié annuel excède deux mille salariés ;
+
+2° 0,2 % lorsque le quotient mentionné au I est au moins égal à 1 % et
+inférieur à 2 % ;
+
+3° 0,1 % lorsque le quotient mentionné au I est au moins égal à 2 % et
+inférieur à 3 % ;
+
+4° 0,05 % lorsque le quotient mentionné au I est au moins égal à 3 % et
+inférieur à 5 %.
+
+V.-Pour l'application du présent article, l'effectif salarié est apprécié
+selon les modalités prévues au I de l'article L. 130-1 du code de la sécurité
+sociale.
+
+Toutefois, par dérogation au même I, la période à retenir pour apprécier le
+nombre de salariés est l'année au titre de laquelle la contribution est due.
+En cas de franchissement du seuil de deux cent cinquante salariés ou du seuil
+de deux mille salariés, les dispositions du II du même article L. 130-1 sont
+applicables.
+
+Pour les entreprises de travail temporaire mentionnées à l'article L. 1251-2
+du présent code, le seuil mentionné au premier alinéa du I est apprécié sans
+tenir compte des salariés titulaires d'un contrat de travail, dit “ contrat de
+mission ”, mentionné au 2° de l'article L. 1251-1. La contribution n'est pas
+due sur les rémunérations versées à ces salariés.
+
+Les salariés en contrat de professionnalisation ou d'apprentissage mis à
+disposition par un groupement d'employeurs pour l'insertion et la
+qualification mentionné au troisième alinéa de l'article L. 1253-1 sont pris
+en compte par l'entreprise utilisatrice pour le calcul du seuil mentionné au I
+du présent article.
+
+VI.-Par dérogation, pour les établissements mentionnés au deuxième alinéa du
+II de l'article 6241-1-1, les taux prévus au IV du présent article sont
+réduits à 52 % de leur montant.
+
+VII.-Pour le calcul de cette contribution, le montant de la contribution et
+l'assiette déclarée sont arrondis conformément aux dispositions de l'article
+L. 133-10 du code de la sécurité sociale.
+
+VIII.-Cette contribution est recouvrée dans les conditions prévues au I de
+l'article L. 6131-3 du présent code. Elle fait l'objet d'un versement unique
+complémentaire aux cotisations et contributions de sécurité sociale versées au
+titre de la période d'activité du mois de mars de l'année suivant celle au
+titre de laquelle elle est due.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Rédactions de 2022 et de 2023 (celle de 2023 ajoute au II les alternants
+  # mis à disposition par un groupement d'employeurs, comptés par
+  # l'entreprise utilisatrice).
+  définition règle_dans_ce_texte égal à
+    texte sous forme Travaill62421_2022_01_01
+    ou texte sous forme Travaill62421_2023_12_31
+
+  # I : quotient de l'effectif des catégories du II par l'effectif total.
+  définition quotient égal à
+    si effectif <= 0,0 alors 0,0 sinon effectif_alternants / effectif
+
+  # II, dernier alinéa : au moins 3 % de l'effectif et progression d'au
+  # moins 10 % par rapport à l'année précédente.
+  définition exonération_progression égal à
+    règle_dans_ce_texte
+    et quotient >= 0,03
+    et effectif_alternants >= effectif_alternants_année_précédente * 1,1
+
+  # I : entreprises d'au moins 250 salariés dont le quotient est inférieur à
+  # 5 %.
+  définition redevable égal à
+    règle_dans_ce_texte et au_moins_250_salariés
+    et quotient < 0,05 et non exonération_progression
+
+  # IV ; VI : taux réduits à 52 % de leur montant pour les établissements du
+  # Bas-Rhin, du Haut-Rhin et de la Moselle.
+  définition taux égal à
+    (si non redevable alors 0,0
+     sinon si quotient < 0,01 alors
+       (si plus_de_2000_salariés alors 0,006 sinon 0,004)
+     sinon si quotient < 0,02 alors 0,002
+     sinon si quotient < 0,03 alors 0,001
+     sinon 0,0005)
+    * (si alsace_moselle alors 0,52 sinon 1,0)
+
+  # III.
+  définition montant égal à (Argent.positif de assiette) * taux
+
+  # VII : arrondi à l'euro le plus proche.
+  définition assiette_déclarée égal à arrondi de (Argent.positif de assiette)
+  définition montant_déclaré égal à arrondi de (assiette_déclarée * taux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat sous_1 contenu Contribution
+  résultat sous_1_plus_de_2000 contenu Contribution
+  résultat entre_1_et_2 contenu Contribution
+  résultat entre_2_et_3 contenu Contribution
+  résultat entre_3_et_5 contenu Contribution
+  résultat à_5 contenu Contribution
+  résultat moins_de_250 contenu Contribution
+
+champ d'application TestTaux:
+  définition sous_1 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 9,99
+    -- effectif_alternants_année_précédente: 9,99
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition sous_1_plus_de_2000 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: vrai
+    -- effectif: 3000,0
+    -- effectif_alternants: 10,0
+    -- effectif_alternants_année_précédente: 10,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition entre_1_et_2 égal à résultat de Contribution avec {
+    -- date_appréciation: |2022-01-01|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 10,0
+    -- effectif_alternants_année_précédente: 10,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition entre_2_et_3 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 20,0
+    -- effectif_alternants_année_précédente: 20,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition entre_3_et_5 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 49,99
+    -- effectif_alternants_année_précédente: 49,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition à_5 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 50,0
+    -- effectif_alternants_année_précédente: 50,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  définition moins_de_250 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: faux
+    -- plus_de_2000_salariés: faux
+    -- effectif: 200,0
+    -- effectif_alternants: 0,0
+    -- effectif_alternants_année_précédente: 0,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  assertion sous_1.montant = 4 000 €
+  assertion sous_1_plus_de_2000.montant = 6 000 €
+  assertion entre_1_et_2.montant = 2 000 €
+  assertion entre_2_et_3.montant = 1 000 €
+  assertion entre_3_et_5.montant = 500 €
+  assertion non à_5.redevable et à_5.montant = 0 €
+  assertion non moins_de_250.redevable
+
+#[test]
+déclaration champ d'application TestProgressionEtAlsaceMoselle:
+  résultat progression contenu Contribution
+  résultat moselle contenu Contribution
+  résultat abrogé contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestProgressionEtAlsaceMoselle:
+  # 3,3 % d'alternants, en hausse de 10 % : exonérée.
+  définition progression égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 33,0
+    -- effectif_alternants_année_précédente: 30,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  # 0,4 % x 52 % = 0,208 %.
+  définition moselle égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 0,0
+    -- effectif_alternants_année_précédente: 0,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: vrai
+  }
+  # Article abrogé du 23 août 2019 au 31 décembre 2021.
+  définition abrogé égal à résultat de Contribution avec {
+    -- date_appréciation: |2020-06-30|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: faux
+    -- effectif: 1000,0
+    -- effectif_alternants: 0,0
+    -- effectif_alternants_année_précédente: 0,0
+    -- assiette: 1 000 000 €
+    -- alsace_moselle: faux
+  }
+  # 2^33 centimes à 0,6 % : 515 396,08 € ; déclaré : 85 899 346 € et
+  # 515 396 €.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-12-31|
+    -- au_moins_250_salariés: vrai
+    -- plus_de_2000_salariés: vrai
+    -- effectif: 5000,0
+    -- effectif_alternants: 0,0
+    -- effectif_alternants_année_précédente: 0,0
+    -- assiette: 85 899 345,92 €
+    -- alsace_moselle: faux
+  }
+  assertion progression.exonération_progression et non progression.redevable
+  assertion moselle.taux = 0,00208
+  assertion moselle.montant = 2 080 €
+  assertion abrogé.texte sous forme AucunTexte et non abrogé.redevable
+  assertion grand.montant = 515 396,08 €
+  assertion grand.assiette_déclarée = 85 899 346 €
+  assertion grand.montant_déclaré = 515 396 €
+```

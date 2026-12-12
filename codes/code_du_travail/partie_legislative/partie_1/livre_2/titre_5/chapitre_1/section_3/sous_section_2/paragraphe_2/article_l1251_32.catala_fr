@@ -1,0 +1,111 @@
+> Module Travail_l1251_32
+
+## Code du travail, article L1251-32
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; TITRE V : CONTRAT DE TRAVAIL TEMPORAIRE ET AUTRES CONTRATS DE MISE À DISPOSITION ; Chapitre Ier : Contrat de travail conclu avec une entreprise de travail temporaire ; Section 3 : Contrat de mission ; Sous-section 2 : Rupture anticipée, échéance du terme et renouvellement du contrat ; Paragraphe 2 : Echéance du terme du contrat._
+
+**What this article computes.** Le champ
+IndemnitéFinDeMission calcule l'indemnité de fin de mission du salarié
+temporaire : 10 % de la rémunération totale brute due au salarié (alinéa
+2). Elle s'ajoute à cette rémunération et est versée par l'entreprise de
+travail temporaire à l'issue de chaque mission, avec le dernier salaire
+(alinéa 3). Le champ ne dit pas si elle est due : les cas où elle ne l'est
+pas sont à l'article L1251-33.
+
+Lecture retenue : le texte ne dit pas comment arrondir ; l'indemnité est
+arrondie au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill125132_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application IndemnitéFinDeMission:
+  entrée date_appréciation contenu date
+  # Rémunération totale brute due au titre de la mission.
+  entrée rémunération_totale_brute contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat indemnité contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill125132_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000006901285
+
+Lorsque, à l'issue d'une mission, le salarié ne bénéficie pas immédiatement
+d'un contrat de travail à durée indéterminée avec l'entreprise utilisatrice,
+il a droit, à titre de complément de salaire, à une indemnité de fin de
+mission destinée à compenser la précarité de sa situation.
+
+Cette indemnité est égale à 10 % de la rémunération totale brute due au
+salarié.
+
+L'indemnité s'ajoute à la rémunération totale brute due au salarié. Elle est
+versée par l'entreprise de travail temporaire à l'issue de chaque mission
+effectivement accomplie, en même temps que le dernier salaire dû au titre de
+celle-ci, et figure sur le bulletin de salaire correspondant.
+
+```catala
+champ d'application IndemnitéFinDeMission:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Alinéa 2 : 10 % de la rémunération totale brute due au salarié.
+  définition taux sous condition texte sous forme Travaill125132_2008_05_01
+  conséquence égal à 0,10
+  définition indemnité égal à rémunération_totale_brute * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFinDeMission:
+  résultat r contenu IndemnitéFinDeMission
+
+champ d'application TestFinDeMission:
+  définition r égal à résultat de IndemnitéFinDeMission avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_totale_brute: 1 823,03 €
+  }
+  assertion r.indemnité = 182,30 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu IndemnitéFinDeMission
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de IndemnitéFinDeMission avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_totale_brute: 214 748 364,80 €
+  }
+  assertion r.indemnité = 21 474 836,48 €
+```

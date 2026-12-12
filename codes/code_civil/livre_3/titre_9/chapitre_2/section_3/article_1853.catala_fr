@@ -1,0 +1,163 @@
+> Module Civil_1853
+
+## Code civil, article 1853
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre IX : De la société ; Chapitre II : De la société civile ; Section 3 : Décisions collectives._
+
+**Forme des décisions des associés d'une société civile.** Le champ
+ConsultationÉcrite dit si une décision peut résulter d'une consultation
+écrite : seulement quand les statuts le prévoient ; l'assemblée est toujours
+permise. À compter du 14 septembre 2024, le texte précise que la consultation
+peut se faire par voie électronique, selon les délais et modalités des
+statuts (voie_électronique_prévue_par_le_texte). L'article ne fixe aucune
+majorité : elle est aux statuts, à défaut à l'article 1852.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Civil1853_1978_07_01
+  -- Civil1853_2024_09_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ConsultationÉcrite:
+  # Date de la décision.
+  entrée date_appréciation contenu date
+  entrée statuts_la_prévoient contenu booléen
+  interne texte contenu Texte
+  résultat permise contenu booléen
+  résultat voie_électronique_prévue_par_le_texte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1978-07-01|
+  conséquence égal à Civil1853_1978_07_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-09-14|
+  conséquence égal à Civil1853_2024_09_14
+```
+
+### Version du 1978-07-01 au 2024-09-14 | LEGIARTI000006444293
+
+Les décisions sont prises par les associés réunis en assemblée. Les statuts
+peuvent aussi prévoir qu'elles résulteront d'une consultation écrite.
+
+### Version à compter du 2024-09-14 | LEGIARTI000049720558
+
+Les décisions sont prises par les associés réunis en assemblée. Les statuts
+peuvent aussi prévoir qu'elles résulteront d'une consultation écrite, y
+compris par voie électronique, selon les délais et les modalités qu'ils
+définissent.
+
+```catala
+champ d'application ConsultationÉcrite:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Les statuts peuvent aussi prévoir qu'elles résulteront d'une
+  # consultation écrite »
+  définition permise sous condition non (texte sous forme AucunTexte)
+  conséquence égal à statuts_la_prévoient
+
+  définition voie_électronique_prévue_par_le_texte sous condition
+    texte sous forme Civil1853_1978_07_01
+  conséquence égal à faux
+
+  # « y compris par voie électronique » (rédaction de 2024)
+  définition voie_électronique_prévue_par_le_texte sous condition
+    texte sous forme Civil1853_2024_09_14
+  conséquence égal à statuts_la_prévoient
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1978-06-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Civil1853_1978_07_01
+
+#[test]
+déclaration champ d'application TestTexte2024Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2024Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-09-13| }).texte
+  assertion texte sous forme Civil1853_1978_07_01
+
+#[test]
+déclaration champ d'application TestTexte2024:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2024:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-09-14| }).texte
+  assertion texte sous forme Civil1853_2024_09_14
+
+#[test]
+déclaration champ d'application TestStatutsMuets:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestStatutsMuets:
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_la_prévoient: faux
+  }
+  assertion non r.permise
+  assertion non r.voie_électronique_prévue_par_le_texte
+
+#[test]
+déclaration champ d'application TestStatuts2023:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestStatuts2023:
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2023-06-30|
+    -- statuts_la_prévoient: vrai
+  }
+  assertion r.permise
+  assertion non r.voie_électronique_prévue_par_le_texte
+
+#[test]
+déclaration champ d'application TestStatuts2026:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestStatuts2026:
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_la_prévoient: vrai
+  }
+  assertion r.permise
+  assertion r.voie_électronique_prévue_par_le_texte
+```

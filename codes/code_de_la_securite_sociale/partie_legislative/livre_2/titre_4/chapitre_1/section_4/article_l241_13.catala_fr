@@ -1,0 +1,1664 @@
+> Module Securite_sociale_l241_13
+
+## Code de la sécurité sociale, article L241-13
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes._
+
+**Réduction générale des cotisations patronales : plafond de rémunération et
+montant.** Le champ Réduction dit si une rémunération ouvre droit à la
+réduction et en donne le montant : le produit de la rémunération de la
+période par le coefficient (III), pour une rémunération inférieure au
+salaire minimum de croissance majoré de 60 % jusqu'en 2025 (I), au montant
+fixé par décret à compter de 2026 (II, dernier alinéa : trois fois le salaire
+minimum, article D. 241-7, I). Le champ BornesPlafond donne les bornes
+entre lesquelles le décret fixe ce montant depuis 2025.
+
+Le coefficient est une entrée : il vient de l'article D. 241-7 (module
+Securite_sociale_d241_7), ou D. 241-10 pour les salariés du IV. La
+rémunération est celle de l'article L. 242-1, majorée de la prime de partage
+de la valeur pour les périodes courant à compter du 1er janvier 2025 (loi
+n° 2025-199, article 18, IV). Lecture retenue : le texte ne dit pas comment
+arrondir, le produit est arrondi au centime le plus proche. Ne sont pas
+écrits : le champ des employeurs et des salariés (II), le salaire minimum de
+branche (III bis), les règles de cumul (VI), Mayotte (VIII).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel24113_2019_01_01
+  -- Securitesocialel24113_2019_08_23
+  -- Securitesocialel24113_2019_09_01
+  -- Securitesocialel24113_2021_01_01
+  -- Securitesocialel24113_2025_02_28
+  -- Securitesocialel24113_2025_12_31
+  -- Securitesocialel24113_2026_01_01
+  -- Securitesocialel24113_2028_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Réduction:
+  # Un jour de la période d'emploi.
+  entrée date_appréciation contenu date
+  # Rémunération de l'année (ou du mois, article D. 241-8).
+  entrée rémunération contenu argent
+  # Salaire minimum de la même période (article D. 241-7, II ; IV en 2026).
+  entrée salaire_minimum contenu argent
+  entrée coefficient contenu décimal
+  interne texte contenu Texte
+  # Nombre de salaires minimums sous lequel la rémunération ouvre droit.
+  résultat multiple contenu décimal
+  résultat plafond contenu argent
+  résultat éligible contenu booléen
+  résultat montant contenu argent
+
+déclaration champ d'application BornesPlafond:
+  entrée date_appréciation contenu date
+  # Salaire minimum de croissance applicable au 1er janvier 2024, et en
+  # vigueur, pour la même durée.
+  entrée salaire_minimum_2024 contenu argent
+  entrée salaire_minimum_en_vigueur contenu argent
+  interne texte contenu Texte
+  résultat majoration contenu décimal
+  résultat borne_basse contenu argent
+  résultat borne_haute contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel24113_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-08-23|
+  conséquence égal à Securitesocialel24113_2019_08_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-09-01|
+  conséquence égal à Securitesocialel24113_2019_09_01
+
+  # La rédaction LEGIARTI000042674257 (du 2021-01-01 au 2020-12-31) n'est jamais entrée en
+  # vigueur : elle n'a pas d'étiquette propre.
+  étiquette version_5
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Securitesocialel24113_2021_01_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-02-28|
+  conséquence égal à Securitesocialel24113_2025_02_28
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Securitesocialel24113_2025_12_31
+
+  # La rédaction LEGIARTI000051286005 (du 2026-01-01 au 2025-12-31) n'est jamais entrée en
+  # vigueur : elle n'a pas d'étiquette propre.
+  étiquette version_9
+  exception version_7
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Securitesocialel24113_2026_01_01
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2028-01-01|
+  conséquence égal à Securitesocialel24113_2028_01_01
+```
+
+### Version du 2019-01-01 au 2019-08-23 | LEGIARTI000037947519
+
+I.-Les cotisations à la charge de l'employeur dues au titre des assurances
+sociales et des allocations familiales, les cotisations dues au titre des
+accidents du travail et des maladies professionnelles, les contributions
+mentionnées à l'article L. 834-1, les cotisations à la charge de l'employeur
+dues au titre des régimes de retraite complémentaire légalement obligatoires
+mentionnés à l'article L. 921-4, la contribution mentionnée au 1° de l'article
+L. 14-10-4 du code de l'action sociale et des familles et les contributions à
+la charge de l'employeur dues au titre de l'assurance chômage prévues à
+l'article L. 5422-9 du code du travail qui sont assises sur les rémunérations
+ou gains inférieurs au salaire minimum de croissance majoré de 60 % font
+l'objet d'une réduction dégressive.
+
+II.-Cette réduction est appliquée aux revenus d'activité tels qu'ils sont pris
+en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés aux salariés au titre desquels l'employeur est
+soumis à l'obligation édictée par l'article L. 5422-13 du code du travail et
+aux salariés mentionnés au 3° de l'article L. 5424-1 du même code, à
+l'exception des revenus d'activité versés par les particuliers employeurs.
+Elle s'applique également aux gains et rémunérations des apprentis pour
+lesquels l'employeur n'est pas éligible à l'exonération prévue à l'article L.
+6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité tels qu'ils sont
+pris en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés par les employeurs relevant des dispositions du
+titre Ier du livre VII du présent code, à l'exception des employeurs relevant
+des régimes spéciaux de sécurité sociale des marins, des mines et des clercs
+et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année tels qu'ils
+sont pris en compte pour la détermination de l'assiette des cotisations
+définie à l'article L. 242-1 et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III et le salaire minimum de croissance calculé
+pour un an sur la base de la durée légale du travail augmentée, le cas
+échéant, du nombre d'heures complémentaires ou supplémentaires, sans prise en
+compte des majorations auxquelles elles donnent lieu. Pour les salariés qui ne
+sont pas employés à temps plein ou qui ne sont pas employés sur toute l'année,
+le salaire minimum de croissance pris en compte est celui qui correspond à la
+durée de travail prévue au contrat au titre de la période pendant laquelle ils
+sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret dans la limite de la
+somme des taux des cotisations et des contributions mentionnées au I du
+présent article, sous réserve de la dernière phrase du troisième alinéa de
+l'article L. 241-5. La valeur du coefficient décroît en fonction du rapport
+mentionné au deuxième alinéa du présent III et devient nulle lorsque ce
+rapport est égal à 1,6.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1. Toutefois, elle ne tient compte des déductions
+au titre de frais professionnels calculées forfaitairement en pourcentage de
+cette rémunération que dans des limites et conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues à l'article L. 241-18.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 en fonction de
+la part que représente le taux de ces cotisations et contributions, tel que
+retenu pour l'établissement de la réduction, dans la valeur maximale fixée par
+le décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2019-08-23 au 2019-09-01 | LEGIARTI000038952255
+
+I.-Les cotisations à la charge de l'employeur dues au titre des assurances
+sociales et des allocations familiales, les cotisations dues au titre des
+accidents du travail et des maladies professionnelles, les contributions
+mentionnées à l'article L. 834-1, les cotisations à la charge de l'employeur
+dues au titre des régimes de retraite complémentaire légalement obligatoires
+mentionnés à l'article L. 921-4, la contribution mentionnée au 1° de l'article
+L. 14-10-4 du code de l'action sociale et des familles et les contributions à
+la charge de l'employeur dues au titre de l'assurance chômage prévues au 1° de
+l'article L. 5422-9 du code du travail qui sont assises sur les rémunérations
+ou gains inférieurs au salaire minimum de croissance majoré de 60 % font
+l'objet d'une réduction dégressive.
+
+II.-Cette réduction est appliquée aux revenus d'activité tels qu'ils sont pris
+en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés aux salariés au titre desquels l'employeur est
+soumis à l'obligation édictée par l'article L. 5422-13 du code du travail et
+aux salariés mentionnés au 3° de l'article L. 5424-1 du même code, à
+l'exception des revenus d'activité versés par les particuliers employeurs.
+Elle s'applique également aux gains et rémunérations des apprentis pour
+lesquels l'employeur n'est pas éligible à l'exonération prévue à l'article L.
+6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité tels qu'ils sont
+pris en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés par les employeurs relevant des dispositions du
+titre Ier du livre VII du présent code, à l'exception des employeurs relevant
+des régimes spéciaux de sécurité sociale des marins, des mines et des clercs
+et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année tels qu'ils
+sont pris en compte pour la détermination de l'assiette des cotisations
+définie à l'article L. 242-1 et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III et le salaire minimum de croissance calculé
+pour un an sur la base de la durée légale du travail augmentée, le cas
+échéant, du nombre d'heures complémentaires ou supplémentaires, sans prise en
+compte des majorations auxquelles elles donnent lieu. Pour les salariés qui ne
+sont pas employés à temps plein ou qui ne sont pas employés sur toute l'année,
+le salaire minimum de croissance pris en compte est celui qui correspond à la
+durée de travail prévue au contrat au titre de la période pendant laquelle ils
+sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret dans la limite de la
+somme des taux des cotisations et des contributions mentionnées au I du
+présent article, sous réserve de la dernière phrase du troisième alinéa de
+l'article L. 241-5. La valeur du coefficient décroît en fonction du rapport
+mentionné au deuxième alinéa du présent III et devient nulle lorsque ce
+rapport est égal à 1,6.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1. Toutefois, elle ne tient compte des déductions
+au titre de frais professionnels calculées forfaitairement en pourcentage de
+cette rémunération que dans des limites et conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues à l'article L. 241-18.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 en fonction de
+la part que représente le taux de ces cotisations et contributions, tel que
+retenu pour l'établissement de la réduction, dans la valeur maximale fixée par
+le décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2019-09-01 au 2021-01-01 | LEGIARTI000038834546
+
+I.-Les cotisations à la charge de l'employeur dues au titre des assurances
+sociales et des allocations familiales, les cotisations dues au titre des
+accidents du travail et des maladies professionnelles, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code, la contribution mentionnée au 1° de
+l'article L. 14-10-4 du code de l'action sociale et des familles et les
+contributions à la charge de l'employeur dues au titre de l'assurance chômage
+prévues au 1° de l'article L. 5422-9 du code du travail qui sont assises sur
+les rémunérations ou gains inférieurs au salaire minimum de croissance majoré
+de 60 % font l'objet d'une réduction dégressive.
+
+II.-Cette réduction est appliquée aux revenus d'activité tels qu'ils sont pris
+en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés aux salariés au titre desquels l'employeur est
+soumis à l'obligation édictée par l'article L. 5422-13 du code du travail et
+aux salariés mentionnés au 3° de l'article L. 5424-1 du même code, à
+l'exception des revenus d'activité versés par les particuliers employeurs.
+Elle s'applique également aux gains et rémunérations des apprentis pour
+lesquels l'employeur n'est pas éligible à l'exonération prévue à l'article L.
+6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité tels qu'ils sont
+pris en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés par les employeurs relevant des dispositions du
+titre Ier du livre VII du présent code, à l'exception des employeurs relevant
+des régimes spéciaux de sécurité sociale des marins, des mines et des clercs
+et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année tels qu'ils
+sont pris en compte pour la détermination de l'assiette des cotisations
+définie à l'article L. 242-1 et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III et le salaire minimum de croissance calculé
+pour un an sur la base de la durée légale du travail augmentée, le cas
+échéant, du nombre d'heures complémentaires ou supplémentaires, sans prise en
+compte des majorations auxquelles elles donnent lieu. Pour les salariés qui ne
+sont pas employés à temps plein ou qui ne sont pas employés sur toute l'année,
+le salaire minimum de croissance pris en compte est celui qui correspond à la
+durée de travail prévue au contrat au titre de la période pendant laquelle ils
+sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret dans la limite de la
+somme des taux des cotisations et des contributions mentionnées au I du
+présent article, sous réserve de la dernière phrase du troisième alinéa de
+l'article L. 241-5. La valeur du coefficient décroît en fonction du rapport
+mentionné au deuxième alinéa du présent III et devient nulle lorsque ce
+rapport est égal à 1,6.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1. Toutefois, elle ne tient compte des déductions
+au titre de frais professionnels calculées forfaitairement en pourcentage de
+cette rémunération que dans des limites et conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues à l'article L. 241-18.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 en fonction de
+la part que représente le taux de ces cotisations et contributions, tel que
+retenu pour l'établissement de la réduction, dans la valeur maximale fixée par
+le décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2021-01-01 au 2020-12-31 | LEGIARTI000042674257
+
+I.-Les cotisations à la charge de l'employeur dues au titre des assurances
+sociales et des allocations familiales, les cotisations dues au titre des
+accidents du travail et des maladies professionnelles, à hauteur du taux fixé
+par l'arrêté mentionné à la seconde phrase du deuxième alinéa de l'article L.
+241-5, les contributions mentionnées à l'article L. 813-4 du code de la
+construction et de l'habitation, les cotisations à la charge de l'employeur
+dues au titre des régimes de retraite complémentaire légalement obligatoires
+mentionnés à l'article L. 921-4 du présent code, la contribution mentionnée au
+1° de l'article L. 14-10-4 du code de l'action sociale et des familles et les
+contributions à la charge de l'employeur dues au titre de l'assurance chômage
+prévues au 1° de l'article L. 5422-9 du code du travail, à hauteur d'un taux
+ne tenant pas compte de l'application des dispositions prévues aux deuxième à
+dernier alinéas de l'article L. 5422-12 du même code qui sont assises sur les
+rémunérations ou gains inférieurs au salaire minimum de croissance majoré de
+60 % font l'objet d'une réduction dégressive.
+
+II.-Cette réduction est appliquée aux revenus d'activité tels qu'ils sont pris
+en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés aux salariés au titre desquels l'employeur est
+soumis à l'obligation édictée par l'article L. 5422-13 du code du travail et
+aux salariés mentionnés au 3° de l'article L. 5424-1 du même code, à
+l'exception des revenus d'activité versés par les particuliers employeurs.
+Elle s'applique également aux gains et rémunérations des apprentis pour
+lesquels l'employeur n'est pas éligible à l'exonération prévue à l'article L.
+6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité tels qu'ils sont
+pris en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés par les employeurs relevant des dispositions du
+titre Ier du livre VII du présent code, à l'exception des employeurs relevant
+des régimes spéciaux de sécurité sociale des marins, des mines et des clercs
+et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année tels qu'ils
+sont pris en compte pour la détermination de l'assiette des cotisations
+définie à l'article L. 242-1 et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III et le salaire minimum de croissance calculé
+pour un an sur la base de la durée légale du travail augmentée, le cas
+échéant, du nombre d'heures complémentaires ou supplémentaires, sans prise en
+compte des majorations auxquelles elles donnent lieu. Pour les salariés qui ne
+sont pas employés à temps plein ou qui ne sont pas employés sur toute l'année,
+le salaire minimum de croissance pris en compte est celui qui correspond à la
+durée de travail prévue au contrat au titre de la période pendant laquelle ils
+sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, à hauteur des taux des
+cotisations et contributions incluses dans le périmètre de la réduction, tels
+qu'ils sont définis au I du présent article. La valeur du coefficient décroît
+en fonction du rapport mentionné au deuxième alinéa du présent III et devient
+nulle lorsque ce rapport est égal à 1,6.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1. Toutefois, elle ne tient compte des déductions
+au titre de frais professionnels calculées forfaitairement en pourcentage de
+cette rémunération que dans des limites et conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues à l'article L. 241-18.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 en fonction de
+la part que représente le taux de ces cotisations et contributions, tel que
+retenu pour l'établissement de la réduction, dans la valeur maximale fixée par
+le décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2021-01-01 au 2025-02-28 | LEGIARTI000042912368
+
+I.-Les cotisations à la charge de l'employeur dues au titre des assurances
+sociales et des allocations familiales, les cotisations dues au titre des
+accidents du travail et des maladies professionnelles, à hauteur du taux fixé
+par l'arrêté mentionné à la seconde phrase du deuxième alinéa de l'article L.
+241-5, les contributions mentionnées à l'article L. 813-4 du code de la
+construction et de l'habitation, les cotisations à la charge de l'employeur
+dues au titre des régimes de retraite complémentaire légalement obligatoires
+mentionnés à l'article L. 921-4 du présent code ou créés par la loi, la
+contribution mentionnée au 1° de l'article L. 14-10-4 du code de l'action
+sociale et des familles et les contributions à la charge de l'employeur dues
+au titre de l'assurance chômage prévues au 1° de l'article L. 5422-9 du code
+du travail, à hauteur d'un taux ne tenant pas compte de l'application des
+dispositions prévues aux deuxième à dernier alinéas de l'article L. 5422-12 du
+même code qui sont assises sur les rémunérations ou gains inférieurs au
+salaire minimum de croissance majoré de 60 % font l'objet d'une réduction
+dégressive.
+
+II.-Cette réduction est appliquée aux revenus d'activité tels qu'ils sont pris
+en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés aux salariés au titre desquels l'employeur est
+soumis à l'obligation édictée par l'article L. 5422-13 du code du travail et
+aux salariés mentionnés au 3° de l'article L. 5424-1 du même code, à
+l'exception des revenus d'activité versés par les particuliers employeurs.
+Elle s'applique également aux gains et rémunérations des apprentis pour
+lesquels l'employeur n'est pas éligible à l'exonération prévue à l'article L.
+6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité tels qu'ils sont
+pris en compte pour la détermination de l'assiette des cotisations définie à
+l'article L. 242-1 versés par les employeurs relevant des dispositions du
+titre Ier du livre VII du présent code, à l'exception des employeurs relevant
+des régimes spéciaux de sécurité sociale des marins, des mines et des clercs
+et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année tels qu'ils
+sont pris en compte pour la détermination de l'assiette des cotisations
+définie à l'article L. 242-1 et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III et le salaire minimum de croissance calculé
+pour un an sur la base de la durée légale du travail augmentée, le cas
+échéant, du nombre d'heures complémentaires ou supplémentaires, sans prise en
+compte des majorations auxquelles elles donnent lieu. Pour les salariés qui ne
+sont pas employés à temps plein ou qui ne sont pas employés sur toute l'année,
+le salaire minimum de croissance pris en compte est celui qui correspond à la
+durée de travail prévue au contrat au titre de la période pendant laquelle ils
+sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, à hauteur des taux des
+cotisations et contributions incluses dans le périmètre de la réduction, tels
+qu'ils sont définis au I du présent article. La valeur du coefficient décroît
+en fonction du rapport mentionné au deuxième alinéa du présent III et devient
+nulle lorsque ce rapport est égal à 1,6.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1. Toutefois, elle ne tient compte des déductions
+au titre de frais professionnels calculées forfaitairement en pourcentage de
+cette rémunération que dans des limites et conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues à l'article L. 241-18.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2025-02-28 au 2025-12-31 | LEGIARTI000051285243
+
+I.-Font l'objet d'une réduction dégressive les cotisations à la charge de
+l'employeur dues au titre des assurances sociales et des allocations
+familiales, les cotisations dues au titre des accidents du travail et des
+maladies professionnelles, à hauteur du taux fixé par l'arrêté mentionné à la
+seconde phrase du deuxième alinéa de l'article L. 241-5, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code ou créés par la loi, la contribution prévue
+à l'article L. 137-40 du présent code et les contributions à la charge de
+l'employeur dues au titre de l'assurance chômage prévues au 1° de l'article L.
+5422-9 du code du travail, à hauteur d'un taux ne tenant pas compte de
+l'application des deuxième à dernier alinéas de l'article L. 5422-12 du même
+code.
+
+Cette réduction s'applique aux revenus d'activité pris en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+présent code, majorés le cas échéant du montant de la prime de partage de la
+valeur prévue à l'article 1er de la loi n° 2022-1158 du 16 août 2022 portant
+mesures d'urgence pour la protection du pouvoir d'achat, qui sont inférieurs à
+un montant fixé par décret. Ce montant est compris entre le salaire minimum de
+croissance applicable au 1er janvier 2024 majoré de 60 % et le salaire minimum
+de croissance en vigueur majoré de 60 %.
+
+II.-Cette réduction est appliquée aux revenus d'activité mentionnés au second
+alinéa du I du présent article versés aux salariés au titre desquels
+l'employeur est soumis à l'obligation édictée par l'article L. 5422-13 du code
+du travail et aux salariés mentionnés au 3° de l'article L. 5424-1 du même
+code, à l'exception des revenus d'activité versés par les particuliers
+employeurs. Elle s'applique également aux gains et rémunérations des apprentis
+pour lesquels l'employeur n'est pas éligible à l'exonération prévue à
+l'article L. 6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité mentionnés au
+second alinéa du I du présent article versés par les employeurs relevant des
+dispositions du titre Ier du livre VII du présent code, à l'exception des
+employeurs relevant des régimes spéciaux de sécurité sociale des marins, des
+mines et des clercs et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année mentionnés au
+I et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III, majorés le cas échéant du montant de la
+prime de partage de la valeur mentionné au I, et le salaire minimum de
+croissance calculé pour un an sur la base de la durée légale du travail
+augmentée, le cas échéant, du nombre d'heures complémentaires ou
+supplémentaires, sans prise en compte des majorations auxquelles elles donnent
+lieu. Pour les salariés qui ne sont pas employés à temps plein ou qui ne sont
+pas employés sur toute l'année, le salaire minimum de croissance pris en
+compte est celui qui correspond à la durée de travail prévue au contrat au
+titre de la période pendant laquelle ils sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, à hauteur des taux des
+cotisations et contributions incluses dans le périmètre de la réduction, tels
+qu'ils sont définis au I du présent article. La valeur du coefficient décroît
+en fonction du rapport mentionné au deuxième alinéa du présent III et devient
+nulle lorsque la rémunération mentionnée au quatrième alinéa du présent III
+atteint le montant fixé par décret prévu au I.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1, majorée le cas échéant du montant de la prime de
+partage de la valeur mentionnée au I du présent article. Toutefois, elle ne
+tient compte des déductions au titre de frais professionnels calculées
+forfaitairement en pourcentage de cette rémunération que dans des limites et
+conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues aux articles L. 241-18 et L. 241-18-1.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2025-12-31 au 2026-01-01 | LEGIARTI000053284930
+
+I.-Font l'objet d'une réduction dégressive les cotisations à la charge de
+l'employeur dues au titre des assurances sociales et des allocations
+familiales, les cotisations dues au titre des accidents du travail et des
+maladies professionnelles, à hauteur du taux fixé par l'arrêté mentionné à la
+seconde phrase du deuxième alinéa de l'article L. 241-5, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code ou créés par la loi, la contribution prévue
+à l'article L. 137-40 du présent code et les contributions à la charge de
+l'employeur dues au titre de l'assurance chômage prévues au 1° de l'article L.
+5422-9 du code du travail, à hauteur d'un taux ne tenant pas compte de
+l'application des deuxième à dernier alinéas de l'article L. 5422-12 du même
+code.
+
+Cette réduction s'applique aux revenus d'activité pris en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+présent code, majorés le cas échéant du montant de la prime de partage de la
+valeur prévue à l'article 1er de la loi n° 2022-1158 du 16 août 2022 portant
+mesures d'urgence pour la protection du pouvoir d'achat, qui sont inférieurs à
+un montant fixé par décret. Ce montant est compris entre le salaire minimum de
+croissance applicable au 1er janvier 2024 majoré de 60 % et le salaire minimum
+de croissance en vigueur majoré de 60 %.
+
+II.-Cette réduction est appliquée aux revenus d'activité mentionnés au second
+alinéa du I du présent article versés aux salariés au titre desquels
+l'employeur est soumis à l'obligation édictée par l'article L. 5422-13 du code
+du travail et aux salariés mentionnés au 3° de l'article L. 5424-1 du même
+code, à l'exception des revenus d'activité versés par les particuliers
+employeurs. Elle s'applique également aux gains et rémunérations des apprentis
+pour lesquels l'employeur n'est pas éligible à l'exonération prévue à
+l'article L. 6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité mentionnés au
+second alinéa du I du présent article versés par les employeurs relevant des
+dispositions du titre Ier du livre VII du présent code, à l'exception des
+employeurs relevant des régimes spéciaux de sécurité sociale des marins, des
+mines et des clercs et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année mentionnés au
+I et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III, majorés le cas échéant du montant de la
+prime de partage de la valeur mentionné au I, et le salaire minimum de
+croissance calculé pour un an sur la base de la durée légale du travail
+augmentée, le cas échéant, du nombre d'heures complémentaires ou
+supplémentaires, sans prise en compte des majorations auxquelles elles donnent
+lieu. Pour les salariés qui ne sont pas employés à temps plein ou qui ne sont
+pas employés sur toute l'année, le salaire minimum de croissance pris en
+compte est celui qui correspond à la durée de travail prévue au contrat au
+titre de la période pendant laquelle ils sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, à hauteur des taux des
+cotisations et contributions incluses dans le périmètre de la réduction, tels
+qu'ils sont définis au I du présent article. La valeur du coefficient décroît
+en fonction du rapport mentionné au deuxième alinéa du présent III et devient
+nulle lorsque la rémunération mentionnée au quatrième alinéa du présent III
+atteint le montant fixé par décret prévu au I.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1, majorée le cas échéant du montant de la prime de
+partage de la valeur mentionnée au I du présent article. Toutefois, elle ne
+tient compte des déductions au titre de frais professionnels calculées
+forfaitairement en pourcentage de cette rémunération que dans des limites et
+conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+III bis.-Par dérogation au III du présent article, le coefficient mentionné au
+même III est calculé en fonction du salaire minimum national professionnel des
+salariés sans qualification applicable à l'entreprise, au sens du 4° du II de
+l'article L. 2261-22 du code du travail, dans la limite du montant du salaire
+minimum de croissance applicable.
+
+Cette dérogation s'applique aux entreprises qui relèvent d'une branche pour
+laquelle le salaire minimum national professionnel des salariés sans
+qualification, au sens du même 4°, est inférieur au salaire minimum de
+croissance en vigueur durant toute l'année civile précédant celle du mois
+civil au titre duquel le montant de la réduction est calculé et pour
+lesquelles aucun accord d'entreprise ni aucune décision unilatérale de
+l'employeur n'a prévu, au cours de ladite année civile, des salaires
+supérieurs au salaire minimum de croissance applicable.
+
+Le présent III bis n'est pas applicable aux entreprises pour lesquelles le
+montant de la réduction est inférieur en cas de non-application de cette
+dérogation.
+
+Les conditions d'application du présent III bis, notamment dans le cas des
+entreprises relevant de plusieurs branches ou de plusieurs conventions
+collectives, sont déterminées par décret.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues aux articles L. 241-18 et L. 241-18-1.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2026-01-01 au 2025-12-31 | LEGIARTI000051286005
+
+I.-Font l'objet d'une réduction dégressive les cotisations à la charge de
+l'employeur dues au titre des assurances sociales et des allocations
+familiales, les cotisations dues au titre des accidents du travail et des
+maladies professionnelles, à hauteur du taux fixé par l'arrêté mentionné à la
+seconde phrase du deuxième alinéa de l'article L. 241-5, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code ou créés par la loi, la contribution prévue
+à l'article L. 137-40 du présent code et les contributions à la charge de
+l'employeur dues au titre de l'assurance chômage prévues au 1° de l'article L.
+5422-9 du code du travail, à hauteur d'un taux ne tenant pas compte de
+l'application des deuxième à dernier alinéas de l'article L. 5422-12 du même
+code.
+
+Cette réduction s'applique aux revenus d'activité pris en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+présent code, majorés le cas échéant du montant de la prime de partage de la
+valeur prévue à l'article 1er de la loi n° 2022-1158 du 16 août 2022 portant
+mesures d'urgence pour la protection du pouvoir d'achat, qui sont inférieurs à
+un montant fixé par décret. Ce montant est compris entre le salaire minimum de
+croissance applicable au 1er janvier 2024 majoré de 200 % et le salaire
+minimum de croissance en vigueur majoré de 200 %.
+
+II.-Cette réduction est appliquée aux revenus d'activité mentionnés au second
+alinéa du I du présent article versés aux salariés au titre desquels
+l'employeur est soumis à l'obligation édictée par l'article L. 5422-13 du code
+du travail et aux salariés mentionnés au 3° de l'article L. 5424-1 du même
+code, à l'exception des revenus d'activité versés par les particuliers
+employeurs. Elle s'applique également aux gains et rémunérations des apprentis
+pour lesquels l'employeur n'est pas éligible à l'exonération prévue à
+l'article L. 6227-8-1 dudit code.
+
+Cette réduction n'est pas applicable aux revenus d'activité mentionnés au
+second alinéa du I du présent article versés par les employeurs relevant des
+dispositions du titre Ier du livre VII du présent code, à l'exception des
+employeurs relevant des régimes spéciaux de sécurité sociale des marins, des
+mines et des clercs et employés de notaires.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année mentionnés au
+I et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III, majorés le cas échéant du montant de la
+prime de partage de la valeur mentionné au I, et le salaire minimum de
+croissance calculé pour un an sur la base de la durée légale du travail
+augmentée, le cas échéant, du nombre d'heures complémentaires ou
+supplémentaires, sans prise en compte des majorations auxquelles elles donnent
+lieu. Pour les salariés qui ne sont pas employés à temps plein ou qui ne sont
+pas employés sur toute l'année, le salaire minimum de croissance pris en
+compte est celui qui correspond à la durée de travail prévue au contrat au
+titre de la période pendant laquelle ils sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, dans la limite de la
+somme des taux des cotisations et contributions incluses dans le périmètre de
+la réduction, tels qu'ils sont définis au I du présent article. La valeur du
+coefficient décroît en fonction du rapport mentionné au deuxième alinéa du
+présent III et devient nulle lorsque la rémunération mentionnée au quatrième
+alinéa du présent III atteint le montant fixé par décret prévu au I.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1, majorée le cas échéant du montant de la prime de
+partage de la valeur mentionnée au I du présent article. Toutefois, elle ne
+tient compte des déductions au titre de frais professionnels calculées
+forfaitairement en pourcentage de cette rémunération que dans des limites et
+conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues aux articles L. 241-18 et L. 241-18-1.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-(Abrogé)
+
+### Version du 2026-01-01 au 2028-01-01 | LEGIARTI000053280526
+
+I.-Font l'objet d'une réduction dégressive les cotisations à la charge de
+l'employeur dues au titre des assurances sociales et des allocations
+familiales, les cotisations dues au titre des accidents du travail et des
+maladies professionnelles, à hauteur du taux fixé par l'arrêté mentionné à la
+seconde phrase du deuxième alinéa de l'article L. 241-5, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code ou créés par la loi, la contribution prévue
+à l'article L. 137-40 du présent code et les contributions à la charge de
+l'employeur dues au titre de l'assurance chômage prévues au 1° de l'article L.
+5422-9 du code du travail, à hauteur d'un taux ne tenant pas compte de
+l'application des deuxième à dernier alinéas de l'article L. 5422-12 du même
+code.
+
+II.-Cette réduction s'applique aux cotisations et contributions mentionnées au
+I du présent article dues sur les revenus d'activité pris en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+présent code, majorés le cas échéant du montant de la prime de partage de la
+valeur prévue à l'article 1 er de la loi n° 2022-1158 du 16 août 2022 portant
+mesures d'urgence pour la protection du pouvoir d'achat, versés :
+
+1° Aux salariés pour lesquels l'employeur est soumis à l'obligation prévue à
+l'article L. 5422-13 du code du travail, à l'exception des revenus versés par
+les particuliers employeurs ;
+
+2° Aux salariés des entreprises mentionnées aux 3°, 6° et 7° de l'article L.
+5424-1 du même code qui ne sont pas affiliés à un régime spécial mentionné à
+la section 1 du chapitre I er du titre I er du livre VII du présent code, y
+compris les employeurs qui ne sont pas soumis à l'obligation mentionnée au 1°
+du présent II ;
+
+3° Aux salariés affiliés aux régimes spéciaux de sécurité sociale des marins,
+des mines et des clercs et employés de notaires ;
+
+4° Aux apprentis pour lesquels l'employeur n'est pas éligible à l'exonération
+prévue à l'article L. 6227-8-1 du code du travail.
+
+La réduction s'applique aux revenus d'activités mentionnés au premier alinéa
+du présent II qui sont inférieurs à un montant fixé par décret. Ce montant est
+compris entre le salaire minimum de croissance applicable au 1 er janvier 2024
+majoré de 200 % et le salaire minimum de croissance en vigueur majoré de 200
+%.
+
+III.-Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année mentionnés au
+I et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III, majorés le cas échéant du montant de la
+prime de partage de la valeur mentionné au I, et le salaire minimum de
+croissance calculé pour un an sur la base de la durée légale du travail
+augmentée, le cas échéant, du nombre d'heures complémentaires ou
+supplémentaires, sans prise en compte des majorations auxquelles elles donnent
+lieu. Pour les salariés qui ne sont pas employés à temps plein ou qui ne sont
+pas employés sur toute l'année, le salaire minimum de croissance pris en
+compte est celui qui correspond à la durée de travail prévue au contrat au
+titre de la période pendant laquelle ils sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, dans la limite de la
+somme des taux des cotisations et contributions incluses dans le périmètre de
+la réduction, tels qu'ils sont définis au I du présent article. La valeur du
+coefficient décroît en fonction du rapport mentionné au deuxième alinéa du
+présent III et devient nulle lorsque la rémunération mentionnée au quatrième
+alinéa du présent III atteint le montant fixé par décret prévu au I.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1, majorée le cas échéant du montant de la prime de
+partage de la valeur mentionnée au I du présent article. Toutefois, elle ne
+tient compte des déductions au titre de frais professionnels calculées
+forfaitairement en pourcentage de cette rémunération que dans des limites et
+conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+III bis.-Par dérogation au III du présent article, le coefficient mentionné au
+même III est calculé en fonction du salaire minimum national professionnel des
+salariés sans qualification applicable à l'entreprise, au sens du 4° du II de
+l'article L. 2261-22 du code du travail, dans la limite du montant du salaire
+minimum de croissance applicable.
+
+Cette dérogation s'applique aux entreprises qui relèvent d'une branche pour
+laquelle le salaire minimum national professionnel des salariés sans
+qualification, au sens du même 4°, est inférieur au salaire minimum de
+croissance en vigueur durant toute l'année civile précédant celle du mois
+civil au titre duquel le montant de la réduction est calculé et pour
+lesquelles aucun accord d'entreprise ni aucune décision unilatérale de
+l'employeur n'a prévu, au cours de ladite année civile, des salaires
+supérieurs au salaire minimum de croissance applicable.
+
+Le présent III bis n'est pas applicable aux entreprises pour lesquelles le
+montant de la réduction est inférieur en cas de non-application de cette
+dérogation.
+
+Les conditions d'application du présent III bis, notamment dans le cas des
+entreprises relevant de plusieurs branches ou de plusieurs conventions
+collectives, sont déterminées par décret.
+
+IV.-Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V.-Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI.-Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues aux articles L. 241-18 et L. 241-18-1.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII.-Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+VIII.-Le présent article est applicable à Mayotte sous réserve des adaptations
+suivantes :
+
+1° Les cotisations et contributions mentionnées au I s'entendent comme celles,
+le cas échéant, applicables à Mayotte et sont prises en considération pour
+leur taux également applicable ;
+
+2° Pour la réduction applicable au titre de l'année 2026, le montant mentionné
+au dernier alinéa du II ne peut être inférieur au salaire minimum de
+croissance en vigueur majoré de 60 %. Pour les réductions applicables au titre
+de chacune des années 2027 à 2035, ce montant est réévalué au 1er janvier de
+chaque année. A compter du 1er janvier 2036, il est égal au montant mentionné
+au I ;
+
+3° Les références au salaire minimum de croissance s'entendent comme des
+références au salaire minimum de croissance applicable à Mayotte.
+
+### Version à compter du 2028-01-01 | LEGIARTI000054466849
+
+I. - Font l'objet d'une réduction dégressive les cotisations à la charge de
+l'employeur dues au titre des assurances sociales et des allocations
+familiales, les cotisations dues au titre des accidents du travail et des
+maladies professionnelles, à hauteur du taux fixé par l'arrêté mentionné à la
+seconde phrase du deuxième alinéa de l'article L. 241-5, les contributions
+mentionnées à l'article L. 813-4 du code de la construction et de
+l'habitation, les cotisations à la charge de l'employeur dues au titre des
+régimes de retraite complémentaire légalement obligatoires mentionnés à
+l'article L. 921-4 du présent code ou créés par la loi, la contribution prévue
+à l'article L. 137-40 du présent code et les contributions à la charge de
+l'employeur dues au titre de l'assurance chômage prévues au 1° de l'article L.
+5422-9 du code du travail, à hauteur d'un taux ne tenant pas compte de
+l'application des deuxième à dernier alinéas de l'article L. 5422-12 du même
+code.
+
+II. - Cette réduction s'applique aux cotisations et contributions mentionnées
+au I du présent article dues sur les revenus d'activité pris en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+présent code, majorés le cas échéant du montant de la prime de partage de la
+valeur prévue à l'article 1 er de la loi n° 2022-1158 du 16 août 2022 portant
+mesures d'urgence pour la protection du pouvoir d'achat, versés :
+
+1° Aux salariés pour lesquels l'employeur est soumis à l'obligation prévue à
+l'article L. 5422-13 du code du travail, à l'exception des revenus versés par
+les particuliers employeurs ;
+
+2° Aux salariés des entreprises mentionnées aux 3°, 6° et 7° de l'article L.
+5424-1 du même code qui ne sont pas affiliés à un régime spécial mentionné à
+la section 1 du chapitre I er du titre I er du livre VII du présent code, y
+compris les employeurs qui ne sont pas soumis à l'obligation mentionnée au 1°
+du présent II ;
+
+3° Aux salariés affiliés aux régimes spéciaux de sécurité sociale des marins,
+des mines et des clercs et employés de notaires ;
+
+4° Aux apprentis pour lesquels l'employeur n'est pas éligible à l'exonération
+prévue à l'article L. 6227-8-1 du code du travail.
+
+La réduction s'applique aux revenus d'activités mentionnés au premier alinéa
+du présent II qui sont inférieurs à un montant fixé par décret. Ce montant est
+compris entre le salaire minimum de croissance applicable au 1 er janvier 2024
+majoré de 200 % et le salaire minimum de croissance en vigueur majoré de 200
+%.
+
+III. - Le montant de la réduction est calculé chaque année civile, pour chaque
+salarié et pour chaque contrat de travail, selon des modalités fixées par
+décret. Il est égal au produit des revenus d'activité de l'année mentionnés au
+I et d'un coefficient.
+
+Ce coefficient est déterminé par application d'une formule fixée par décret.
+Il est fonction du rapport entre les revenus d'activité de l'année tels qu'ils
+sont pris en comptepour la détermination de l'assiette des cotisations définie
+au quatrième alinéa du présent III, majorés le cas échéant du montant de la
+prime de partage de la valeur mentionné au I, et le salaire minimum de
+croissance calculé pour un an sur la base de la durée légale du travail
+augmentée, le cas échéant, du nombre d'heures complémentaires ou
+supplémentaires, sans prise en compte des majorations auxquelles elles donnent
+lieu. Pour les salariés qui ne sont pas employés à temps plein ou qui ne sont
+pas employés sur toute l'année, le salaire minimum de croissance pris en
+compte est celui qui correspond à la durée de travail prévue au contrat au
+titre de la période pendant laquelle ils sont présents dans l'entreprise.
+
+La valeur maximale du coefficient est fixée par décret, dans la limite de la
+somme des taux des cotisations et contributions incluses dans le périmètre de
+la réduction, tels qu'ils sont définis au I du présent article. La valeur du
+coefficient décroît en fonction du rapport mentionné au deuxième alinéa du
+présent III et devient nulle lorsque la rémunération mentionnée au quatrième
+alinéa du présent III atteint le montant fixé par décret prévu au I.
+
+La rémunération prise en compte pour la détermination du coefficient est celle
+définie à l'article L. 242-1, majorée le cas échéant du montant de la prime de
+partage de la valeur mentionnée au I du présent article. Toutefois, elle ne
+tient compte des déductions au titre de frais professionnels calculées
+forfaitairement en pourcentage de cette rémunération que dans des limites et
+conditions fixées par arrêté.
+
+Un décret précise les modalités de calcul de la réduction dans le cas des
+salariés dont le contrat de travail est suspendu avec maintien de tout ou
+partie de la rémunération.
+
+III bis. - Par dérogation au III du présent article, le coefficient mentionné
+au même III est calculé en fonction du salaire minimum national professionnel
+des salariés sans qualification applicable à l'entreprise, au sens du 4° du II
+de l'article L. 2261-22 du code du travail, dans la limite du montant du
+salaire minimum de croissance applicable.
+
+Cette dérogation s'applique aux entreprises qui relèvent d'une branche pour
+laquelle le salaire minimum national professionnel des salariés sans
+qualification, au sens du même 4°, est inférieur au salaire minimum de
+croissance en vigueur durant toute l'année civile précédant celle du mois
+civil au titre duquel le montant de la réduction est calculé et pour
+lesquelles aucun accord d'entreprise ni aucune décision unilatérale de
+l'employeur n'a prévu, au cours de ladite année civile, des salaires
+supérieurs au salaire minimum de croissance applicable.
+
+Le présent III bis n'est pas applicable aux entreprises pour lesquelles le
+montant de la réduction est inférieur en cas de non-application de cette
+dérogation.
+
+Les conditions d'application du présent III bis, notamment dans le cas des
+entreprises relevant de plusieurs branches ou de plusieurs conventions
+collectives, sont déterminées par décret.
+
+IV. - Le rapport ou le coefficient mentionné au deuxième alinéa du III est
+corrigé, dans des conditions fixées par décret, d'un facteur déterminé en
+fonction des stipulations légales ou conventionnelles applicables :
+
+1° Aux salariés soumis à un régime d'heures d'équivalences payées à un taux
+majoré en application d'une convention ou d'un accord collectif étendu en
+vigueur au 1er janvier 2010 ;
+
+2° Aux salariés auxquels l'employeur est tenu de verser une indemnité
+compensatrice de congé payé en application de l'article L. 1251-19 du code du
+travail ;
+
+3° Aux salariés des professions dans lesquelles le paiement des congés et des
+charges sur les indemnités de congés est mutualisé entre les employeurs
+affiliés aux caisses de congés mentionnées à l'article L. 3141-32 du même
+code. La réduction prévue au présent article n'est pas applicable aux
+cotisations dues par ces caisses au titre de ces indemnités.
+
+V. - Les modalités selon lesquelles les cotisations dues au titre des
+rémunérations versées au cours d'un mois civil tiennent compte de cette
+réduction ainsi que les modalités de régularisation du différentiel éventuel
+entre la somme des montants de la réduction appliquée au cours de l'année et
+le montant calculé pour l'année sont précisées par décret.
+
+VI. - Le bénéfice des dispositions du présent article est cumulable avec les
+déductions forfaitaires prévues aux articles L. 241-18 et L. 241-18-1.
+
+Le bénéfice des dispositions du présent article ne peut être cumulé, à
+l'exception du cas prévus à l'alinéa précédent, avec celui d'une autre
+exonération totale ou partielle de cotisations patronales ou l'application de
+taux spécifiques, d'assiettes ou de montants forfaitaires de cotisations.
+
+VII. - Le montant de la réduction est imputé, lors de leur paiement, sur les
+cotisations et contributions mentionnées au I déclarées, d'une part, aux
+organismes de recouvrement mentionnés aux articles L. 213-1 et L. 752-4 et,
+d'autre part, aux institutions mentionnées à l'article L. 922-4 du présent
+code et à l'article L. 6527-2 du code des transports en fonction de la part
+que représente le taux de ces cotisations et contributions, tel que retenu
+pour l'établissement de la réduction, dans la valeur maximale fixée par le
+décret mentionné au troisième alinéa du III du présent article.
+
+Pour les salariés expatriés mentionnés au a de l'article L. 5427-1 du code du
+travail et les salariés mentionnés au e du même article L. 5427-1, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'institution mentionnée à l'article L. 5312-1 du même code.
+
+Pour les salariés mentionnés à l'article L. 133-9 du présent code, le montant
+de la réduction s'impute en outre, selon les mêmes règles, sur les cotisations
+recouvrées par l'organisme de recouvrement habilité par l'Etat en application
+du même article L. 133-9.
+
+### Plafond et montant
+
+```catala
+champ d'application Réduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition multiple égal à 0,0
+
+  # I, rédactions de 2019 à 2025 : « inférieurs au salaire minimum de
+  # croissance majoré de 60 % » ; à compter du 28 février 2025, montant fixé
+  # par décret, que la formule de l'article D. 241-7 place à 1,6 salaire
+  # minimum.
+  exception sans_texte
+  définition multiple sous condition
+    texte sous forme Securitesocialel24113_2019_01_01
+    ou texte sous forme Securitesocialel24113_2019_08_23
+    ou texte sous forme Securitesocialel24113_2019_09_01
+    ou texte sous forme Securitesocialel24113_2021_01_01
+    ou texte sous forme Securitesocialel24113_2025_02_28
+    ou texte sous forme Securitesocialel24113_2025_12_31
+  conséquence égal à 1,6
+
+  # II, dernier alinéa (2026) : montant fixé par décret, trois fois le
+  # salaire minimum (article D. 241-7, I).
+  exception sans_texte
+  définition multiple sous condition
+    texte sous forme Securitesocialel24113_2026_01_01
+    ou texte sous forme Securitesocialel24113_2028_01_01
+  conséquence égal à 3,0
+
+  définition plafond égal à salaire_minimum * multiple
+  définition éligible égal à
+    rémunération > 0 € et rémunération < plafond
+  # III : « produit des revenus d'activité de l'année [...] et d'un
+  # coefficient ».
+  définition montant égal à
+    si éligible alors rémunération * coefficient sinon 0 €
+```
+
+### Bornes du montant fixé par décret
+
+```catala
+champ d'application BornesPlafond:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_borne
+  définition majoration égal à 0,0
+
+  # I, second alinéa (rédactions du 28 février et du 31 décembre 2025) :
+  # majoré de 60 %.
+  exception sans_borne
+  définition majoration sous condition
+    texte sous forme Securitesocialel24113_2025_02_28
+    ou texte sous forme Securitesocialel24113_2025_12_31
+  conséquence égal à 0,6
+
+  # II, dernier alinéa (2026) : majoré de 200 %.
+  exception sans_borne
+  définition majoration sous condition
+    texte sous forme Securitesocialel24113_2026_01_01
+    ou texte sous forme Securitesocialel24113_2028_01_01
+  conséquence égal à 2,0
+
+  définition borne_basse égal à
+    si majoration = 0,0 alors 0 €
+    sinon salaire_minimum_2024 * (1,0 + majoration)
+  définition borne_haute égal à
+    si majoration = 0,0 alors 0 €
+    sinon salaire_minimum_en_vigueur * (1,0 + majoration)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRéduction2024:
+  résultat au_smic contenu Réduction
+  résultat à_1_6 contenu Réduction
+
+champ d'application TestRéduction2024:
+  # 21 203 € de SMIC annuel en 2024, coefficient 0,3194.
+  définition au_smic égal à résultat de Réduction avec {
+    -- date_appréciation: |2024-12-31|
+    -- rémunération: 21 203 €
+    -- salaire_minimum: 21 203 €
+    -- coefficient: 0,3194
+  }
+  assertion au_smic.plafond = 33 924,80 €
+  assertion au_smic.éligible
+  assertion au_smic.montant = 6 772,24 €
+  # À 1,6 SMIC : plus de réduction, quel que soit le coefficient.
+  définition à_1_6 égal à résultat de Réduction avec {
+    -- date_appréciation: |2024-12-31|
+    -- rémunération: 33 924,80 €
+    -- salaire_minimum: 21 203 €
+    -- coefficient: 0,3194
+  }
+  assertion non à_1_6.éligible
+  assertion à_1_6.montant = 0 €
+
+#[test]
+déclaration champ d'application TestRéduction2026:
+  résultat à_1_5 contenu Réduction
+  résultat à_2 contenu Réduction
+  résultat à_3 contenu Réduction
+  résultat veille contenu Réduction
+  résultat en_2028 contenu Réduction
+
+champ d'application TestRéduction2026:
+  # 21 876,40 € de salaire minimum annuel au 1er janvier 2026.
+  définition à_1_5 égal à résultat de Réduction avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 32 814,60 €
+    -- salaire_minimum: 21 876,40 €
+    -- coefficient: 0,1324
+  }
+  assertion à_1_5.plafond = 65 629,20 €
+  assertion à_1_5.montant = 4 344,65 €
+  définition à_2 égal à résultat de Réduction avec {
+    -- date_appréciation: |2026-01-01|
+    -- rémunération: 43 752,80 €
+    -- salaire_minimum: 21 876,40 €
+    -- coefficient: 0,0534
+  }
+  assertion à_2.montant = 2 336,40 €
+  définition à_3 égal à résultat de Réduction avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 65 629,20 €
+    -- salaire_minimum: 21 876,40 €
+    -- coefficient: 0,02
+  }
+  assertion non à_3.éligible
+  # Le 31 décembre 2025 : encore 1,6 salaire minimum.
+  définition veille égal à résultat de Réduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- rémunération: 43 752,80 €
+    -- salaire_minimum: 21 621,60 €
+    -- coefficient: 0,0534
+  }
+  assertion veille.multiple = 1,6
+  assertion non veille.éligible
+  définition en_2028 égal à résultat de Réduction avec {
+    -- date_appréciation: |2028-01-01|
+    -- rémunération: 43 752,80 €
+    -- salaire_minimum: 21 876,40 €
+    -- coefficient: 0,0534
+  }
+  assertion en_2028.multiple = 3,0
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Réduction
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de Réduction avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 30 000 000 €
+    -- salaire_minimum: 25 000 000 €
+    -- coefficient: 0,2485
+  }
+  assertion r.plafond = 75 000 000 €
+  assertion r.montant = 7 455 000 €
+
+#[test]
+déclaration champ d'application TestBornes:
+  résultat en_2024 contenu BornesPlafond
+  résultat en_2025 contenu BornesPlafond
+  résultat en_2026 contenu BornesPlafond
+
+champ d'application TestBornes:
+  # Avant la loi du 28 février 2025 : pas de montant fixé par décret.
+  définition en_2024 égal à résultat de BornesPlafond avec {
+    -- date_appréciation: |2024-12-31|
+    -- salaire_minimum_2024: 21 203 €
+    -- salaire_minimum_en_vigueur: 21 203 €
+  }
+  assertion en_2024.borne_haute = 0 €
+  définition en_2025 égal à résultat de BornesPlafond avec {
+    -- date_appréciation: |2025-02-28|
+    -- salaire_minimum_2024: 21 203 €
+    -- salaire_minimum_en_vigueur: 21 621,60 €
+  }
+  assertion en_2025.borne_basse = 33 924,80 €
+  assertion en_2025.borne_haute = 34 594,56 €
+  définition en_2026 égal à résultat de BornesPlafond avec {
+    -- date_appréciation: |2026-12-12|
+    -- salaire_minimum_2024: 21 203 €
+    -- salaire_minimum_en_vigueur: 21 876,40 €
+  }
+  assertion en_2026.borne_basse = 63 609 €
+  assertion en_2026.borne_haute = 65 629,20 €
+```

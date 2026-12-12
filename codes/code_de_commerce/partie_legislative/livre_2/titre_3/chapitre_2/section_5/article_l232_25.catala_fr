@@ -1,0 +1,335 @@
+> Module Ccom_l232_25
+
+> Usage de Ccom_l123_16
+
+## Code de commerce, article L232-25
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 5 : De la publicité des comptes_
+
+**Confidentialité des comptes déposés.** Le champ Confidentialité dit quelles
+options de confidentialité une société peut demander lors du dépôt de ses
+comptes : comptes annuels non rendus publics pour une micro-entreprise
+(alinéa 1), compte de résultat non rendu public pour une petite entreprise
+(alinéa 2), présentation simplifiée du bilan et de l'annexe pour une moyenne
+entreprise (alinéa 3). Deux rédactions tenues, vérifiées le 12 décembre 2026
+dans la base LEGI de la DILA : celle du 8 août 2015 (LEGIARTI000031013036),
+sans l'option des moyennes entreprises, et celle du 24 mai 2019
+(LEGIARTI000038611013), qui l'ajoute.
+
+Lectures retenues : la date d'appréciation est le jour du dépôt. La catégorie
+est une entrée, exclusive (micro, petite, moyenne, grande), calculée par
+ailleurs avec les seuils de l'article D. 123-200 (Ccom_l123_16 et
+Ccom_d123_200, seuils relevés pour les exercices ouverts à compter du
+1er janvier 2024). Les définitions des articles L. 123-16 et L. 123-16-1
+s'emboîtent (ne pas dépasser deux des trois seuils) : une micro-entreprise
+répond aussi à la définition des petites et des moyennes entreprises, une
+petite à celle des moyennes ; le champ leur ouvre donc aussi les options des
+alinéas 2 et 3. Laissé à l'appréciation : l'appartenance à l'une des
+catégories de l'article L. 123-16-2, l'activité de gestion de titres et
+l'appartenance à un groupe au sens de l'article L. 233-16 (entrées) ; l'accès
+des autorités et de la Banque de France à l'intégralité des comptes.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23225_2015_08_08
+  -- Ccoml23225_2019_05_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Confidentialité:
+  # Jour du dépôt des comptes au greffe.
+  entrée date_appréciation contenu date
+  # Catégorie de la société, exclusive (Ccom_l123_16.CatégorieEntreprise).
+  entrée catégorie contenu Ccom_l123_16.Catégorie
+  # Société mentionnée à l'article L. 123-16-2.
+  entrée société_l123_16_2 contenu booléen
+  # Activité consistant à gérer des titres de participations et de valeurs
+  # mobilières (alinéa 1).
+  entrée gestion_de_titres contenu booléen
+  # Société appartenant à un groupe, au sens de l'article L. 233-16
+  # (alinéas 2 et 3).
+  entrée appartient_à_un_groupe contenu booléen
+  interne texte contenu Texte
+  résultat comptes_annuels_non_publics contenu booléen
+  résultat compte_de_résultat_non_public contenu booléen
+  résultat présentation_simplifiée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-08-08|
+  conséquence égal à Ccoml23225_2015_08_08
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-05-24|
+  conséquence égal à Ccoml23225_2019_05_24
+```
+
+### Version du 2015-08-08 au 2019-05-24 | LEGIARTI000031013036
+
+Lors du dépôt prévu au I des articles L. 232-21 à L. 232-23 , les sociétés
+répondant à la définition des micro-entreprises au sens de l'article L.
+123-16-1 , à l'exception des sociétés mentionnées à l'article L. 123-16-2 et
+de celles dont l'activité consiste à gérer des titres de participations et de
+valeurs mobilières, peuvent déclarer que les comptes annuels qu'elles déposent
+ne seront pas rendus publics.
+
+Lors de ce même dépôt, les sociétés répondant à la définition des petites
+entreprises, au sens de l'article L. 123-16 , à l'exception des sociétés
+mentionnées à l'article L. 123-16-2, peuvent demander que le compte de
+résultat ne soit pas rendu public. Les sociétés appartenant à un groupe, au
+sens de l'article L. 233-16, ne peuvent faire usage de cette faculté.
+
+Les autorités judiciaires, les autorités administratives au sens de l'article
+1er de la loi n° 2000-321 du 12 avril 2000 relative aux droits des citoyens
+dans leurs relations avec les administrations ainsi que la Banque de France et
+les personnes morales, relevant de catégories définies par arrêté des
+ministres chargés de l'économie et des finances, qui financent ou
+investissent, directement ou indirectement, dans les entreprises ou
+fournissent des prestations au bénéfice de ces personnes morales ont toutefois
+accès à l'intégralité des comptes.
+
+Un décret en Conseil d'Etat fixe les modalités d'application du présent
+article.
+
+### Version à compter du 2019-05-24 | LEGIARTI000038611013
+
+Lors du dépôt prévu au I des articles L. 232-21 à L. 232-23, les sociétés
+répondant à la définition des micro-entreprises au sens de l'article L.
+123-16-1, à l'exception des sociétés mentionnées à l'article L. 123-16-2 et de
+celles dont l'activité consiste à gérer des titres de participations et de
+valeurs mobilières, peuvent déclarer que les comptes annuels qu'elles déposent
+ne seront pas rendus publics.
+
+Lors de ce même dépôt, les sociétés répondant à la définition des petites
+entreprises, au sens de l'article L. 123-16, à l'exception des sociétés
+mentionnées à l'article L. 123-16-2, peuvent demander que le compte de
+résultat ne soit pas rendu public. Les sociétés appartenant à un groupe, au
+sens de l'article L. 233-16, ne peuvent faire usage de cette faculté.
+
+Lors de ce même dépôt, les sociétés répondant à la définition des moyennes
+entreprises, au sens de l'article L. 123-16, à l'exception des sociétés
+mentionnées à l'article L. 123-16-2, peuvent demander que ne soit rendue
+publique qu'une présentation simplifiée de leur bilan et de leur annexe dans
+des conditions fixées par un règlement de l'Autorité des normes comptables.
+Dans ce cas, la présentation simplifiée n'a pas à être accompagnée du rapport
+des commissaires aux comptes. Les sociétés appartenant à un groupe, au sens de
+l'article L. 233-16, ne peuvent faire usage de cette faculté.
+
+Lorsqu'il est fait usage de la faculté prévue au troisième alinéa du présent
+article, la publication de la présentation simplifiée est accompagnée d'une
+mention précisant le caractère abrégé de cette publication, le registre auprès
+duquel les comptes annuels ont été déposés, si un avis sans réserve, un avis
+avec réserves ou un avis défavorable a été émis par les commissaires aux
+comptes, ou si ces derniers se sont trouvés dans l'incapacité d'émettre un
+avis, et si le rapport des commissaires aux comptes fait référence à quelque
+question que ce soit sur laquelle ils ont attiré spécialement l'attention sans
+pour autant émettre une réserve dans l'avis.
+
+Les autorités judiciaires, les autorités administratives au sens de l'article
+1er de la loi n° 2000-321 du 12 avril 2000 relative aux droits des citoyens
+dans leurs relations avec les administrations ainsi que la Banque de France et
+les personnes morales, relevant de catégories définies par arrêté des
+ministres chargés de l'économie et des finances, qui financent ou
+investissent, directement ou indirectement, dans les entreprises ou
+fournissent des prestations au bénéfice de ces personnes morales ont toutefois
+accès à l'intégralité des comptes.
+
+Un décret en Conseil d'Etat fixe les modalités d'application du présent
+article.
+
+### Calcul
+
+```catala
+champ d'application Confidentialité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : micro-entreprises, sauf celles de l'article L. 123-16-2 et
+  # celles dont l'activité consiste à gérer des titres.
+  définition comptes_annuels_non_publics sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    catégorie sous forme Micro et non société_l123_16_2 et
+    non gestion_de_titres
+
+  # Alinéa 2 : petites entreprises au sens de l'article L. 123-16 (seuils
+  # que les micro-entreprises ne dépassent pas non plus), sauf celles de
+  # l'article L. 123-16-2 et celles appartenant à un groupe.
+  définition compte_de_résultat_non_public sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    (catégorie sous forme Micro ou catégorie sous forme Petite) et
+    non société_l123_16_2 et non appartient_à_un_groupe
+
+  # Alinéa 3, rédaction de 2019 : moyennes entreprises au sens de l'article
+  # L. 123-16, mêmes exclusions.
+  étiquette simplifiée_2015
+  définition présentation_simplifiée sous condition
+    texte sous forme Ccoml23225_2015_08_08
+  conséquence égal à faux
+
+  étiquette simplifiée_2019
+  définition présentation_simplifiée sous condition
+    texte sous forme Ccoml23225_2019_05_24
+  conséquence égal à
+    non (catégorie sous forme Grande) et
+    non société_l123_16_2 et non appartient_à_un_groupe
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-08-07| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMicro:
+  résultat r contenu Confidentialité
+
+champ d'application TestMicro:
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion r.comptes_annuels_non_publics
+  assertion r.compte_de_résultat_non_public
+  assertion r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestMicroHolding:
+  résultat r contenu Confidentialité
+
+champ d'application TestMicroHolding:
+  # Micro-entreprise qui gère des titres, sans contrôler personne : pas de
+  # confidentialité des comptes annuels, mais celle du compte de résultat.
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: vrai
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.comptes_annuels_non_publics
+  assertion r.compte_de_résultat_non_public
+
+#[test]
+déclaration champ d'application TestPetiteDansUnGroupe:
+  résultat r contenu Confidentialité
+
+champ d'application TestPetiteDansUnGroupe:
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Petite
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: vrai
+  }
+  assertion non r.comptes_annuels_non_publics
+  assertion non r.compte_de_résultat_non_public
+  assertion non r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestPetite:
+  résultat r contenu Confidentialité
+
+champ d'application TestPetite:
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Petite
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.comptes_annuels_non_publics
+  assertion r.compte_de_résultat_non_public
+  assertion r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestMoyenneAvantPacte:
+  résultat r contenu Confidentialité
+
+champ d'application TestMoyenneAvantPacte:
+  # Rédaction de 2015, dernier jour : pas d'option pour les moyennes.
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2019-05-23|
+    -- catégorie: Ccom_l123_16.Catégorie.Moyenne
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.compte_de_résultat_non_public
+  assertion non r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestMoyenneAprèsPacte:
+  résultat r contenu Confidentialité
+
+champ d'application TestMoyenneAprèsPacte:
+  # Rédaction de 2019, premier jour.
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2019-05-24|
+    -- catégorie: Ccom_l123_16.Catégorie.Moyenne
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.comptes_annuels_non_publics
+  assertion non r.compte_de_résultat_non_public
+  assertion r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestGrandeEtExclue:
+  résultat r contenu Confidentialité
+
+champ d'application TestGrandeEtExclue:
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Grande
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.présentation_simplifiée
+
+#[test]
+déclaration champ d'application TestÉtablissementDeCrédit:
+  résultat r contenu Confidentialité
+
+champ d'application TestÉtablissementDeCrédit:
+  # Société de l'article L. 123-16-2 : aucune option.
+  définition r égal à résultat de Confidentialité avec {
+    -- date_appréciation: |2026-07-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: vrai
+    -- gestion_de_titres: faux
+    -- appartient_à_un_groupe: faux
+  }
+  assertion non r.comptes_annuels_non_publics
+  assertion non r.compte_de_résultat_non_public
+  assertion non r.présentation_simplifiée
+```

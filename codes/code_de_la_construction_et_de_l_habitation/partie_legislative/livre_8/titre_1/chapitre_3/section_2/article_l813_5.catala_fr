@@ -1,0 +1,232 @@
+> Module Construction_et_de_l_habitation_l813_5
+
+## Code de la construction et de l'habitation, article L813-5
+
+_Partie législative ; Livre VIII : AIDES PERSONNELLES AU LOGEMENT ; Titre Ier : Fonds national d'aide au logement ; Chapitre III : Dispositions financieres ; Section 2 : Dispositions propres au financement de l'allocation de logement sociale_
+
+**What this article computes.** ContributionFnal
+donne la contribution de l'employeur au Fonds national d'aide au logement
+(article L. 813-4) : 0,1 % de la part des revenus d'activité dans la limite
+du plafond de la sécurité sociale pour les employeurs de moins de cinquante
+salariés (moins de vingt jusqu'au 31 décembre 2019) et pour les employeurs
+agricoles et coopératives nommés au 1° ; 0,5 % de la totalité des revenus
+d'activité pour les autres (2°). L'assiette est celle des cotisations
+patronales d'assurance maladie.
+
+L'effectif est une entrée : il se compte, franchissement de seuil compris,
+selon l'article L. 130-1 du code de la sécurité sociale. L'assiette plafonnée
+est une entrée (article R. 242-2 du même code). Le texte ne fixe pas
+d'arrondi : la contribution est au centime le plus proche. De janvier à août
+2019 la contribution était à l'article L. 834-1 du code de la sécurité
+sociale, qui n'est pas écrit ici. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : mêmes taux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Constructionetdelhabitationl8135_2019_09_01
+  -- Constructionetdelhabitationl8135_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionFnal:
+  entrée date_appréciation contenu date
+  # Effectif de l'employeur (article L. 130-1 du code de la sécurité sociale).
+  entrée effectif contenu entier
+  # Employeur occupé aux activités des 1° à 4° de l'article L. 722-1 du code
+  # rural et de la pêche maritime, ou coopérative de l'article L. 521-1.
+  entrée employeur_agricole contenu booléen
+  # Part des revenus d'activité dans la limite du plafond.
+  entrée assiette_plafonnée contenu argent
+  # Totalité des revenus d'activité.
+  entrée assiette_totale contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Effectif à partir duquel le 2° s'applique.
+  résultat seuil_effectif contenu entier
+  # Le 1° s'applique : 0,1 % dans la limite du plafond.
+  résultat plafonnée contenu booléen
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-09-01|
+  conséquence égal à Constructionetdelhabitationl8135_2019_09_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Constructionetdelhabitationl8135_2020_01_01
+```
+
+### Version du 2019-09-01 au 2020-01-01 | LEGIARTI000038815002
+
+Cette contribution est calculée, selon les cas :
+
+1° Par application d'un taux de 0,1 % sur la part des revenus d'activité tels
+qu'ils sont pris en compte pour la détermination de l'assiette des cotisations
+patronales d'assurance maladie affectées au financement des régimes de base de
+l'assurance maladie et perçus par les assurés dans la limite du plafond
+mentionné au premier alinéa de l'article L. 241-3 du code de la sécurité
+sociale, pour les employeurs occupant moins de vingt salariés et pour les
+employeurs occupés aux activités mentionnées aux 1° à 4° de l'article L. 722-1
+du code rural et de la pêche maritime et les coopératives mentionnées à
+l'article L. 521-1 du même code ;
+
+2° Pour les autres employeurs, par application d'un taux de 0,5 % sur les
+revenus d'activité tels qu'ils sont pris en compte pour la détermination de
+l'assiette des cotisations patronales d'assurance maladie affectées au
+financement des régimes de base de l'assurance maladie.
+
+### Version à compter du 2020-01-01 | LEGIARTI000038839912
+
+Cette contribution est calculée selon les cas :
+
+1° Par application d'un taux de 0,1 % sur la part des revenus d'activité tels
+qu'ils sont pris en compte pour la détermination de l'assiette des cotisations
+patronales d'assurance maladie affectées au financement des régimes de base de
+l'assurance maladie et perçus par les assurés dans la limite du plafond
+mentionné au premier alinéa de l'article L. 241-3 du code de la sécurité
+sociale, pour les employeurs occupant moins de cinquante salariés et pour les
+employeurs occupés aux activités mentionnées aux 1° à 4° de l'article L. 722-1
+du code rural et de la pêche maritime et les coopératives mentionnées à
+l'article L. 521-1 du même code ;
+
+2° Pour les autres employeurs, par application d'un taux de 0,5 % sur les
+revenus d'activité tels qu'ils sont pris en compte pour la détermination de
+l'assiette des cotisations patronales d'assurance maladie affectées au
+financement des régimes de base de l'assurance maladie.
+
+### Règles
+
+```catala
+champ d'application ContributionFnal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition seuil_effectif égal à 0
+
+  # 1°, rédaction de 2019 : moins de vingt salariés.
+  exception sans_texte
+  définition seuil_effectif sous condition texte sous forme Constructionetdelhabitationl8135_2019_09_01
+  conséquence égal à 20
+
+  # 1°, rédaction de 2020 : moins de cinquante salariés.
+  exception sans_texte
+  définition seuil_effectif sous condition texte sous forme Constructionetdelhabitationl8135_2020_01_01
+  conséquence égal à 50
+
+  définition plafonnée égal à
+    applicable et (effectif < seuil_effectif ou employeur_agricole)
+
+  # 1° : 0,1 % ; 2° : 0,5 %.
+  définition taux égal à
+    si non applicable alors 0,0
+    sinon (si plafonnée alors 0,1% sinon 0,5%)
+  définition assiette égal à
+    si plafonnée alors assiette_plafonnée sinon assiette_totale
+  définition contribution égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuils:
+  résultat avant contenu ContributionFnal
+  résultat e19_2019 contenu ContributionFnal
+  résultat e20_2019 contenu ContributionFnal
+  résultat e49 contenu ContributionFnal
+  résultat e50 contenu ContributionFnal
+  résultat agricole contenu ContributionFnal
+  résultat grand contenu ContributionFnal
+
+champ d'application TestSeuils:
+  définition avant égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2019-08-31|
+    -- effectif: 10
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 3 377 €
+    -- assiette_totale: 5 000 €
+  }
+  définition e19_2019 égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2019-12-31|
+    -- effectif: 19
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 3 377 €
+    -- assiette_totale: 5 000 €
+  }
+  définition e20_2019 égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2019-12-31|
+    -- effectif: 20
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 3 377 €
+    -- assiette_totale: 5 000 €
+  }
+  définition e49 égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2026-06-30|
+    -- effectif: 49
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 5 000 €
+  }
+  définition e50 égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2026-06-30|
+    -- effectif: 50
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 5 000 €
+  }
+  définition agricole égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2026-06-30|
+    -- effectif: 300
+    -- employeur_agricole: vrai
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 5 000 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ContributionFnal avec {
+    -- date_appréciation: |2026-06-30|
+    -- effectif: 50
+    -- employeur_agricole: faux
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 30 000 000 €
+  }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion e19_2019.contribution = 3,38 €
+  assertion e20_2019.contribution = 25 €
+  assertion e49.plafonnée
+  assertion e49.contribution = 4,01 €
+  assertion non e50.plafonnée
+  assertion e50.contribution = 25 €
+  assertion agricole.contribution = 4,01 €
+  assertion grand.contribution = 150 000 €
+```

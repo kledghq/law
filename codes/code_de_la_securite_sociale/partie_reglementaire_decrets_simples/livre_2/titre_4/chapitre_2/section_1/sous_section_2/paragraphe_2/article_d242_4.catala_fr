@@ -1,0 +1,380 @@
+> Module Securite_sociale_d242_4
+
+## Code de la sécurité sociale, article D242-4
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 2 : Dispositions propres à chaque branche ; Paragraphe 2 : Assurance vieillesse._
+
+**What this article computes.** CotisationsVieillesse
+donne les taux de la cotisation d'assurance vieillesse et veuvage du régime
+général, à la charge de l'employeur et du salarié, sur la part de la
+rémunération dans la limite du plafond de l'article L. 241-3 et sur la
+totalité de la rémunération, et les quatre cotisations sur les assiettes
+données. Taux tenus : tableau de 2015 (2015, 2016, à compter de 2017 :
+8,55 % et 6,90 % plafonnés, 1,90 % et 0,40 % sur la totalité), de 2024
+(2,02 % employeur sur la totalité) et de 2026 (2,11 %). La rédaction entrée
+en vigueur le 31 décembre 2023 ne donne de taux qu'« à compter du 1er janvier
+2024 » : le 31 décembre 2023, les taux de 2017 restent ceux du calcul.
+
+L'assiette plafonnée est une entrée (article R. 242-2). Le texte ne fixe pas
+d'arrondi : chaque cotisation est au centime le plus proche ; l'arrondi à
+l'euro des montants déclarés est à l'article L. 133-10. Comparé à OpenFisca
+(openfisca/openfisca_comparaisons.catala_fr) : mêmes taux en 2019, 2024 et 2026.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed2424_2015_01_01
+  -- Securitesocialed2424_2023_12_31
+  -- Securitesocialed2424_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationsVieillesse:
+  entrée date_appréciation contenu date
+  # Part de la rémunération dans la limite du plafond (article R. 242-2).
+  entrée assiette_plafonnée contenu argent
+  # Totalité de la rémunération (assiette de l'article L. 242-1).
+  entrée assiette_totale contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux_plafonné_employeur contenu décimal
+  résultat taux_plafonné_salarié contenu décimal
+  résultat taux_déplafonné_employeur contenu décimal
+  résultat taux_déplafonné_salarié contenu décimal
+  résultat cotisation_plafonnée_employeur contenu argent
+  résultat cotisation_plafonnée_salarié contenu argent
+  résultat cotisation_déplafonnée_employeur contenu argent
+  résultat cotisation_déplafonnée_salarié contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Securitesocialed2424_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Securitesocialed2424_2023_12_31
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Securitesocialed2424_2026_01_01
+```
+
+### Version du 2015-01-01 au 2023-12-31 | LEGIARTI000029924557
+
+Le taux de la cotisation des assurances vieillesse et veuvage est fixé comme
+indiqué dans le tableau suivant :
+
+RÉMUNÉRATIONS VERSÉES
+
+SUR LA PART
+
+de la rémunération dans la limite du plafond
+
+prévu au premier alinéa de l'article L. 241-3
+
+SUR LA TOTALITÉ
+
+de la rémunération
+
+Employeur
+
+Salarié
+
+Employeur
+
+Salarié
+
+Du 1er janvier au 31 décembre 2015
+
+8,50 %
+
+6,85 %
+
+1,80 %
+
+0,30 %
+
+Du 1er janvier au 31 décembre 2016
+
+8,55 %
+
+6,90 %
+
+1,85 %
+
+0,35 %
+
+A compter du 1er janvier 2017
+
+8,55 %
+
+6,90 %
+
+1,90 %
+
+0,40 %
+
+### Version du 2023-12-31 au 2026-01-01 | LEGIARTI000048852488
+
+Le taux de la cotisation des assurances vieillesse et veuvage est fixé comme
+indiqué dans le tableau suivant :
+
+RÉMUNÉRATIONS VERSÉES
+
+SUR LA PART
+
+de la rémunération dans la limite du plafond prévu
+
+au premier alinéa de l'article L. 241-3
+
+SUR LA TOTALITÉ
+
+de la rémunération
+
+Employeur
+
+Salarié
+
+Employeur
+
+Salarié
+
+A compter du 1er janvier 2024
+
+8,55 %
+
+6,90 %
+
+2,02 %
+
+0,40 %
+
+### Version à compter du 2026-01-01 | LEGIARTI000053302465
+
+Le taux de la cotisation des assurances vieillesse et veuvage est fixé comme
+indiqué dans le tableau suivant :
+
+Rémunérations versées
+
+SUR LA PART
+
+de la rémunération dans la limite du plafond
+
+prévu au premier alinéa de l'article L. 241-3
+
+SUR LA TOTALITÉ
+
+de la rémunération
+
+Employeur
+
+Salarié
+
+Employeur
+
+Salarié
+
+A compter du 1er janvier 2026
+
+8,55 %
+
+6,9 %
+
+2,11 %
+
+0,40 %
+
+### Règles
+
+```catala
+champ d'application CotisationsVieillesse:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux_plafonné_employeur égal à 0,0
+  étiquette sans_texte
+  définition taux_plafonné_salarié égal à 0,0
+  étiquette sans_texte
+  définition taux_déplafonné_employeur égal à 0,0
+  étiquette sans_texte
+  définition taux_déplafonné_salarié égal à 0,0
+
+  # Tableau de 2015 : trois lignes (2015, 2016, à compter de 2017).
+  exception sans_texte
+  définition taux_plafonné_employeur sous condition texte sous forme Securitesocialed2424_2015_01_01
+  conséquence égal à
+    si date_appréciation < |2016-01-01| alors 8,50% sinon 8,55%
+  exception sans_texte
+  définition taux_plafonné_salarié sous condition texte sous forme Securitesocialed2424_2015_01_01
+  conséquence égal à
+    si date_appréciation < |2016-01-01| alors 6,85% sinon 6,90%
+  exception sans_texte
+  définition taux_déplafonné_employeur sous condition texte sous forme Securitesocialed2424_2015_01_01
+  conséquence égal à
+    si date_appréciation < |2016-01-01| alors 1,80%
+    sinon (si date_appréciation < |2017-01-01| alors 1,85% sinon 1,90%)
+  exception sans_texte
+  définition taux_déplafonné_salarié sous condition texte sous forme Securitesocialed2424_2015_01_01
+  conséquence égal à
+    si date_appréciation < |2016-01-01| alors 0,30%
+    sinon (si date_appréciation < |2017-01-01| alors 0,35% sinon 0,40%)
+
+  # Tableau de 2024 : « à compter du 1er janvier 2024 ».
+  exception sans_texte
+  définition taux_plafonné_employeur sous condition texte sous forme Securitesocialed2424_2023_12_31
+  conséquence égal à 8,55%
+  exception sans_texte
+  définition taux_plafonné_salarié sous condition texte sous forme Securitesocialed2424_2023_12_31
+  conséquence égal à 6,90%
+  exception sans_texte
+  définition taux_déplafonné_employeur sous condition texte sous forme Securitesocialed2424_2023_12_31
+  conséquence égal à
+    si date_appréciation < |2024-01-01| alors 1,90% sinon 2,02%
+  exception sans_texte
+  définition taux_déplafonné_salarié sous condition texte sous forme Securitesocialed2424_2023_12_31
+  conséquence égal à 0,40%
+
+  # Tableau de 2026.
+  exception sans_texte
+  définition taux_plafonné_employeur sous condition texte sous forme Securitesocialed2424_2026_01_01
+  conséquence égal à 8,55%
+  exception sans_texte
+  définition taux_plafonné_salarié sous condition texte sous forme Securitesocialed2424_2026_01_01
+  conséquence égal à 6,9%
+  exception sans_texte
+  définition taux_déplafonné_employeur sous condition texte sous forme Securitesocialed2424_2026_01_01
+  conséquence égal à 2,11%
+  exception sans_texte
+  définition taux_déplafonné_salarié sous condition texte sous forme Securitesocialed2424_2026_01_01
+  conséquence égal à 0,40%
+
+  définition cotisation_plafonnée_employeur égal à
+    assiette_plafonnée * taux_plafonné_employeur
+  définition cotisation_plafonnée_salarié égal à
+    assiette_plafonnée * taux_plafonné_salarié
+  définition cotisation_déplafonnée_employeur égal à
+    assiette_totale * taux_déplafonné_employeur
+  définition cotisation_déplafonnée_salarié égal à
+    assiette_totale * taux_déplafonné_salarié
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat avant contenu CotisationsVieillesse
+  résultat r2015 contenu CotisationsVieillesse
+  résultat r2016 contenu CotisationsVieillesse
+  résultat r2019 contenu CotisationsVieillesse
+  résultat fin_2023 contenu CotisationsVieillesse
+  résultat r2024 contenu CotisationsVieillesse
+  résultat fin_2025 contenu CotisationsVieillesse
+  résultat r2026 contenu CotisationsVieillesse
+
+champ d'application TestTaux:
+  définition avant égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2014-12-31|
+    -- assiette_plafonnée: 3 000 €
+    -- assiette_totale: 3 000 €
+  }
+  définition r2015 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2015-12-31|
+    -- assiette_plafonnée: 3 000 €
+    -- assiette_totale: 3 000 €
+  }
+  définition r2016 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2016-12-31|
+    -- assiette_plafonnée: 3 000 €
+    -- assiette_totale: 3 000 €
+  }
+  définition r2019 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2019-01-01|
+    -- assiette_plafonnée: 3 377 €
+    -- assiette_totale: 5 000 €
+  }
+  définition fin_2023 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2023-12-31|
+    -- assiette_plafonnée: 3 666 €
+    -- assiette_totale: 5 000 €
+  }
+  définition r2024 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2024-01-01|
+    -- assiette_plafonnée: 3 864 €
+    -- assiette_totale: 5 000 €
+  }
+  définition fin_2025 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2025-12-31|
+    -- assiette_plafonnée: 3 925 €
+    -- assiette_totale: 5 000 €
+  }
+  # Janvier 2026 : 5 000 € bruts, plafond de 4 005 €.
+  définition r2026 égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2026-01-01|
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 5 000 €
+  }
+  assertion non avant.applicable
+  assertion avant.cotisation_plafonnée_employeur = 0 €
+  assertion r2015.taux_plafonné_employeur = 8,50%
+  assertion r2015.taux_déplafonné_salarié = 0,30%
+  assertion r2016.taux_plafonné_salarié = 6,90%
+  assertion r2016.taux_déplafonné_employeur = 1,85%
+  assertion r2019.taux_déplafonné_employeur = 1,90%
+  assertion r2019.cotisation_plafonnée_employeur = 288,73 €
+  assertion r2019.cotisation_plafonnée_salarié = 233,01 €
+  assertion r2019.cotisation_déplafonnée_employeur = 95 €
+  assertion r2019.cotisation_déplafonnée_salarié = 20 €
+  assertion fin_2023.taux_déplafonné_employeur = 1,90%
+  assertion r2024.taux_déplafonné_employeur = 2,02%
+  assertion r2024.cotisation_déplafonnée_employeur = 101 €
+  assertion fin_2025.taux_déplafonné_employeur = 2,02%
+  assertion r2026.taux_déplafonné_employeur = 2,11%
+  assertion r2026.cotisation_plafonnée_employeur = 342,43 €
+  assertion r2026.cotisation_plafonnée_salarié = 276,35 €
+  assertion r2026.cotisation_déplafonnée_employeur = 105,50 €
+  assertion r2026.cotisation_déplafonnée_salarié = 20 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CotisationsVieillesse
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 30 000 000 € sur la totalité (plus de 2^31 centimes).
+  définition r égal à résultat de CotisationsVieillesse avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette_plafonnée: 4 005 €
+    -- assiette_totale: 30 000 000 €
+  }
+  assertion r.cotisation_déplafonnée_employeur = 633 000 €
+  assertion r.cotisation_déplafonnée_salarié = 120 000 €
+```

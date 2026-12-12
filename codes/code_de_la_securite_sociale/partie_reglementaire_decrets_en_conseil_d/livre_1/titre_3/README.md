@@ -2,11 +2,11 @@
 
 [Code de la sécurité sociale](../../../README.md) › [Partie réglementaire - Décrets en Conseil d'Etat](../../README.md) › [Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base](../README.md)
 
-177 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+177 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre préliminaire : Exonération des cotisations d'assurance maladie, de la contribution sociale généralisée et de la contribution au remboursement de la dette sociale](chapitre_preliminaire/README.md): 2 articles
+- [Chapitre préliminaire : Exonération des cotisations d'assurance maladie, de la contribution sociale généralisée et de la contribution au remboursement de la dette sociale](chapitre_preliminaire/README.md): 2 articles, 1 in Catala
 - [Chapitre 1 : Assiette et régime fiscal des cotisations](chapitre_1/README.md): 7 articles
 - [Chapitre 3 : Recouvrement des cotisations, versement et recouvrement des prestations](chapitre_3/README.md): 23 articles
 - [Chapitre 3 bis : Modernisation et simplification du recouvrement des cotisations](chapitre_3_bis/README.md): 27 articles

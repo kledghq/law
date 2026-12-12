@@ -25,6 +25,27 @@ général des impôts) s'ajoutent et ne sont pas dans cet article.
 Lecture retenue : la date d'appréciation est le jour du fait générateur (le
 versement de la rémunération ou du dividende).
 
+Lecture retenue pour les champs ajoutés ci-dessous :
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 5 : Dispositions communes_
+
+**What this article computes.** ContributionSocialeGénéralisée
+donne le taux de la contribution sociale généralisée d'un revenu versé avec
+la paie et la contribution sur l'assiette donnée : 9,2 % sur les revenus
+d'activité (I, 1°), 6,2 % sur les allocations de chômage, dont l'indemnité
+d'activité partielle, et sur les indemnités journalières de sécurité sociale
+(II, 1°), 8,3 % sur les pensions de retraite et d'invalidité (II, 2°). Ces
+trois taux sont les mêmes dans les six rédactions tenues depuis le
+1er janvier 2019.
+
+Ne sont pas écrits : les taux de 3,8 % et de 6,6 % et l'exonération des
+revenus de remplacement selon le revenu fiscal de référence (III et III bis,
+seuils revalorisés chaque année), l'écrêtement de l'article L. 136-1-2 qui
+empêche de ramener une allocation sous le SMIC brut, les taux des revenus du
+patrimoine et des placements (I, 2° et 3°, IV). Le texte ne fixe pas
+d'arrondi : la contribution est au centime le plus proche. Comparé à
+OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux global d'activité égal.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -52,6 +73,27 @@ déclaration champ d'application TauxContribution:
   entrée nature contenu NatureRevenu
   interne texte contenu Texte
   résultat taux contenu décimal
+
+déclaration énumération CatégorieRevenu:
+  # I, 1° : revenus d'activité.
+  -- RevenusActivité
+  # II, 1° : allocations de chômage, dont l'activité partielle.
+  -- AllocationsChômage
+  # II, 1° : indemnités journalières de sécurité sociale.
+  -- IndemnitésJournalières
+  # II, 2° : pensions de retraite et d'invalidité, au taux le plus élevé.
+  -- PensionsRetraiteInvalidité
+
+déclaration champ d'application ContributionSocialeGénéralisée:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégorieRevenu
+  # Assiette de la contribution (article L. 136-2 pour l'activité).
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
 ```
 
 ### Texte applicable
@@ -899,4 +941,114 @@ champ d'application Test2019:
     -- nature: ProduitPlacement
   }
   assertion r.taux = 0,092
+```
+
+```catala
+champ d'application ContributionSocialeGénéralisée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  exception sans_texte
+  définition taux sous condition applicable
+  conséquence égal à
+    selon catégorie sous forme
+    -- RevenusActivité: 9,2%
+    -- AllocationsChômage: 6,2%
+    -- IndemnitésJournalières: 6,2%
+    -- PensionsRetraiteInvalidité: 8,3%
+
+  définition contribution égal à assiette * taux
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantBis:
+  résultat texte contenu Texte
+
+champ d'application TestAvantBis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat avant contenu ContributionSocialeGénéralisée
+  résultat activité_2019 contenu ContributionSocialeGénéralisée
+  résultat activité_2020 contenu ContributionSocialeGénéralisée
+  résultat activité_2026 contenu ContributionSocialeGénéralisée
+  résultat chômage contenu ContributionSocialeGénéralisée
+  résultat journalières contenu ContributionSocialeGénéralisée
+  résultat pension contenu ContributionSocialeGénéralisée
+  résultat grand contenu ContributionSocialeGénéralisée
+  résultat texte_2020 contenu Texte
+
+champ d'application TestTaux:
+  définition avant égal à résultat de ContributionSocialeGénéralisée avec {
+    -- date_appréciation: |2018-12-31|
+    -- catégorie: RevenusActivité
+    -- assiette: 2 947,50 €
+  }
+  définition activité_2019 égal à
+    résultat de ContributionSocialeGénéralisée avec {
+      -- date_appréciation: |2019-01-01|
+      -- catégorie: RevenusActivité
+      -- assiette: 1 965 €
+    }
+  # Entre le 1er janvier et le 15 décembre 2020 : rédaction du 28 décembre
+  # 2019.
+  définition activité_2020 égal à
+    résultat de ContributionSocialeGénéralisée avec {
+      -- date_appréciation: |2020-06-30|
+      -- catégorie: RevenusActivité
+      -- assiette: 1 965 €
+    }
+  définition activité_2026 égal à
+    résultat de ContributionSocialeGénéralisée avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie: RevenusActivité
+      -- assiette: 2 947,50 €
+    }
+  définition chômage égal à résultat de ContributionSocialeGénéralisée avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: AllocationsChômage
+    -- assiette: 1 000 €
+  }
+  définition journalières égal à
+    résultat de ContributionSocialeGénéralisée avec {
+      -- date_appréciation: |2026-06-30|
+      -- catégorie: IndemnitésJournalières
+      -- assiette: 1 000 €
+    }
+  définition pension égal à résultat de ContributionSocialeGénéralisée avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: PensionsRetraiteInvalidité
+    -- assiette: 1 000 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ContributionSocialeGénéralisée avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: RevenusActivité
+    -- assiette: 30 000 000 €
+  }
+  définition texte_2020 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-06-30| }).texte
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion activité_2019.contribution = 180,78 €
+  assertion texte_2020 sous forme Securitesocialel1368_2019_12_28
+  assertion activité_2020.contribution = 180,78 €
+  assertion activité_2026.contribution = 271,17 €
+  assertion chômage.contribution = 62 €
+  assertion journalières.contribution = 62 €
+  assertion pension.contribution = 83 €
+  assertion grand.contribution = 2 760 000 €
 ```

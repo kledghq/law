@@ -1,0 +1,565 @@
+> Module Travail_r3252_2
+
+> Usage de Travail_r3252_3
+
+## Code du travail, article R3252-2
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre V : Protection du salaire ; Chapitre II : Saisies et cessions ; Section 1 : Dispositions communes_
+
+**What this article computes.** Le champ QuotitéSaisissable
+calcule la part saisissable ou cessible d'une rémunération selon le barème
+annuel par tranches : le vingtième, le dixième, le cinquième, le quart, le
+tiers, les deux tiers puis la totalité (1° à 7°), chaque seuil étant
+augmenté du montant de l'article R3252-3 par personne à charge. Les seuils
+de chaque année depuis 2019 sont tenus. La rémunération est celle de
+l'article L3252-3 : nette des cotisations et contributions sociales
+obligatoires et du prélèvement à la source, avantages en nature compris,
+sans les sommes insaisissables ; c'est une entrée.
+
+Lecture retenue : le barème est annuel et la paie mensuelle ; pour une
+période de n mois les seuils, majoration comprise, sont pris pour n/12 et
+arrondis au centime le plus proche (373,33 € par mois pour 4 480 € par an),
+ce qui donne le barème mensuel publié chaque année. La part de chaque
+tranche est arrondie au centime le plus proche, puis les parts sont
+additionnées. La fraction absolument insaisissable (montant forfaitaire du
+revenu de solidarité active, article L3252-3 alinéa 2 et article R3252-5)
+n'est pas déduite ici : voir Travail_r3252_5. Les créances d'aliments
+(article L3252-5) ne suivent pas ce barème.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr32522_2019_01_01
+  -- Travailr32522_2020_01_01
+  -- Travailr32522_2022_01_01
+  -- Travailr32522_2023_01_01
+  -- Travailr32522_2024_01_01
+  -- Travailr32522_2025_01_01
+  -- Travailr32522_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application QuotitéSaisissable:
+  entrée date_appréciation contenu date
+  # Rémunération nette de la période (L3252-3).
+  entrée rémunération contenu argent
+  # Mois de la période : 12 pour l'année, 1 pour un mois de paie.
+  entrée mois_de_la_période contenu entier
+  entrée personnes_à_charge contenu entier
+  interne texte contenu Texte
+  interne annuel_1 contenu argent
+  interne annuel_2 contenu argent
+  interne annuel_3 contenu argent
+  interne annuel_4 contenu argent
+  interne annuel_5 contenu argent
+  interne annuel_6 contenu argent
+  interne majoration contenu argent
+  interne prorata contenu décimal
+  résultat seuil_1 contenu argent
+  résultat seuil_2 contenu argent
+  résultat seuil_3 contenu argent
+  résultat seuil_4 contenu argent
+  résultat seuil_5 contenu argent
+  résultat seuil_6 contenu argent
+  résultat part_saisissable contenu argent
+  résultat part_insaisissable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travailr32522_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travailr32522_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travailr32522_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Travailr32522_2023_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Travailr32522_2024_01_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Travailr32522_2025_01_01
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Travailr32522_2026_01_01
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037821358
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 3 830 € ;
+
+2° Le dixième, sur la tranche supérieure à 3 830 € et inférieure ou égale à 7
+480 € ;
+
+3° Le cinquième, sur la tranche supérieure à 7 480 € et inférieure ou égale à
+11 150 € ;
+
+4° Le quart, sur la tranche supérieure à 11 150 € et inférieure ou égale à 14
+800 € ;
+
+5° Le tiers, sur la tranche supérieure à 14 800 € et inférieure ou égale à 18
+450 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 18 450 € et inférieure ou égale
+à 22 170 € ;
+
+7° La totalité, sur la tranche supérieure à 22 170 €.
+
+### Version du 2020-01-01 au 2022-01-01 | LEGIARTI000039806110
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 3 870 € ;
+
+2° Le dixième, sur la tranche supérieure à 3 870 € et inférieure ou égale à 7
+550 € ;
+
+3° Le cinquième, sur la tranche supérieure à 7 550 € et inférieure ou égale à
+11 250 € ;
+
+4° Le quart, sur la tranche supérieure à 11 250 € et inférieure ou égale à 14
+930 € ;
+
+5° Le tiers, sur la tranche supérieure à 14 930 € et inférieure ou égale à 18
+610 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 18 610 € et inférieure ou égale
+à 22 360 € ;
+
+7° La totalité, sur la tranche supérieure à 22 360 €.
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044466485
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 3 940 € ;
+
+2° Le dixième, sur la tranche supérieure à 3 940 € et inférieure ou égale à 7
+690 € ;
+
+3° Le cinquième, sur la tranche supérieure à 7 690 € et inférieure ou égale à
+11 460 € ;
+
+4° Le quart, sur la tranche supérieure à 11 460 € et inférieure ou égale à 15
+200 € ;
+
+5° Le tiers, sur la tranche supérieure à 15 200 € et inférieure ou égale à 18
+950 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 18 950 € et inférieure ou égale
+à 22 770 € ;
+
+7° La totalité, sur la tranche supérieure à 22 770 €.
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046816318
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 4 170 € € ;
+
+2° Le dixième, sur la tranche supérieure à 4 170 € et inférieure ou égale à 8
+140 € ;
+
+3° Le cinquième, sur la tranche supérieure à 8 140 € et inférieure ou égale à
+12 130 € ;
+
+4° Le quart, sur la tranche supérieure à 12 130 € et inférieure ou égale à 16
+080 € ;
+
+5° Le tiers, sur la tranche supérieure à 16 080 € et inférieure ou égale à 20
+050 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 20 050 € et inférieure ou égale
+à 24 090 € ;
+
+7° La totalité, sur la tranche supérieure à 24 090 € .
+
+### Version du 2024-01-01 au 2025-01-01 | LEGIARTI000048653279
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 4 370 € ;
+
+2° Le dixième, sur la tranche supérieure à 4 370 € et inférieure ou égale à 8
+520 € ;
+
+3° Le cinquième, sur la tranche supérieure à 8 520 € et inférieure ou égale à
+12 690 € ;
+
+4° Le quart, sur la tranche supérieure à 12 690 € et inférieure ou égale à 16
+820 € ;
+
+5° Le tiers, sur la tranche supérieure à 16 820 € et inférieure ou égale à 20
+970 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 20 970 € et inférieure ou égale
+à 25 200 € ;
+
+7° La totalité, sur la tranche supérieure à 25 200 € .
+
+### Version du 2025-01-01 au 2026-01-01 | LEGIARTI000050923216
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 4 440 € ;
+
+2° Le dixième, sur la tranche supérieure à 4 440 € et inférieure ou égale à 8
+660 € ;
+
+3° Le cinquième, sur la tranche supérieure à 8 660 € et inférieure ou égale à
+12 890 € ;
+
+4° Le quart, sur la tranche supérieure à 12 890 € et inférieure ou égale à 17
+090 € ;
+
+5° Le tiers, sur la tranche supérieure à 17 090 € et inférieure ou égale à 21
+300 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 21 300 € et inférieure ou égale
+à 25 600 € ;
+
+7° La totalité, sur la tranche supérieure à 25 600 € .
+
+### Version à compter du 2026-01-01 | LEGIARTI000053193584
+
+La proportion dans laquelle les sommes dues à titre de rémunération sont
+saisissables ou cessibles, en application de l'article L. 3252-2, est fixée
+comme suit :
+
+1° Le vingtième, sur la tranche inférieure ou égale à 4 480 € ;
+
+2° Le dixième, sur la tranche supérieure à 4 480 € et inférieure ou égale à 8
+730 € ;
+
+3° Le cinquième, sur la tranche supérieure à 8 730 € et inférieure ou égale à
+13 000 € ;
+
+4° Le quart, sur la tranche supérieure à 13 000 € et inférieure ou égale à 17
+230 € ;
+
+5° Le tiers, sur la tranche supérieure à 17 230 € et inférieure ou égale à 21
+470 € ;
+
+6° Les deux tiers, sur la tranche supérieure à 21 470 € et inférieure ou égale
+à 25 810 € ;
+
+7° La totalité, sur la tranche supérieure à 25 810 €.
+
+```catala
+champ d'application QuotitéSaisissable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Seuils annuels de chaque rédaction (1° à 6°).
+  définition annuel_1 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 3 830 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 7 480 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 11 150 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 14 800 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 18 450 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2019_01_01
+  conséquence égal à 22 170 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 3 870 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 7 550 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 11 250 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 14 930 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 18 610 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2020_01_01
+  conséquence égal à 22 360 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 3 940 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 7 690 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 11 460 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 15 200 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 18 950 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2022_01_01
+  conséquence égal à 22 770 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 4 170 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 8 140 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 12 130 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 16 080 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 20 050 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2023_01_01
+  conséquence égal à 24 090 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 4 370 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 8 520 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 12 690 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 16 820 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 20 970 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2024_01_01
+  conséquence égal à 25 200 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 4 440 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 8 660 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 12 890 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 17 090 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 21 300 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2025_01_01
+  conséquence égal à 25 600 €
+
+  définition annuel_1 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 4 480 €
+  définition annuel_2 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 8 730 €
+  définition annuel_3 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 13 000 €
+  définition annuel_4 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 17 230 €
+  définition annuel_5 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 21 470 €
+  définition annuel_6 sous condition texte sous forme Travailr32522_2026_01_01
+  conséquence égal à 25 810 €
+
+  # R3252-3 : chaque seuil augmenté par personne à charge.
+  définition majoration égal à
+    (résultat de Travail_r3252_3.MajorationPersonneÀCharge avec
+      { -- date_appréciation: date_appréciation }).montant_annuel
+    * (décimal de personnes_à_charge)
+  définition prorata égal à (décimal de mois_de_la_période) / 12,0
+
+  définition seuil_1 égal à (annuel_1 + majoration) * prorata
+  définition seuil_2 égal à (annuel_2 + majoration) * prorata
+  définition seuil_3 égal à (annuel_3 + majoration) * prorata
+  définition seuil_4 égal à (annuel_4 + majoration) * prorata
+  définition seuil_5 égal à (annuel_5 + majoration) * prorata
+  définition seuil_6 égal à (annuel_6 + majoration) * prorata
+
+  # 1° à 7° : le vingtième, le dixième, le cinquième, le quart, le tiers,
+  # les deux tiers, la totalité.
+  définition part_saisissable égal à
+    (Argent.min de rémunération, seuil_1) * 0,05
+    + ((Argent.min de rémunération, seuil_2)
+       - (Argent.min de rémunération, seuil_1)) * 0,10
+    + ((Argent.min de rémunération, seuil_3)
+       - (Argent.min de rémunération, seuil_2)) * 0,20
+    + ((Argent.min de rémunération, seuil_4)
+       - (Argent.min de rémunération, seuil_3)) * 0,25
+    + ((Argent.min de rémunération, seuil_5)
+       - (Argent.min de rémunération, seuil_4)) / 3,0
+    + ((Argent.min de rémunération, seuil_6)
+       - (Argent.min de rémunération, seuil_5)) * (2,0 / 3,0)
+    + (rémunération - (Argent.min de rémunération, seuil_6))
+  définition part_insaisissable égal à rémunération - part_saisissable
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnuel2026:
+  résultat r contenu QuotitéSaisissable
+
+champ d'application TestAnnuel2026:
+  # 30 000 € en 2026 : 224 + 425 + 854 + 1 057,50 + 1 413,33 + 2 893,33
+  # + 4 190.
+  définition r égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 30 000 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  assertion r.seuil_1 = 4 480 €
+  assertion r.seuil_6 = 25 810 €
+  assertion r.part_saisissable = 11 057,16 €
+  assertion r.part_insaisissable = 18 942,84 €
+
+#[test]
+déclaration champ d'application TestMensuel2026:
+  résultat r contenu QuotitéSaisissable
+
+champ d'application TestMensuel2026:
+  # 2 000 € par mois en 2026 : 18,67 + 35,42 + 71,17 + 88,13 + 117,78
+  # + 140,55.
+  définition r égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 2 000 €
+    -- mois_de_la_période: 1
+    -- personnes_à_charge: 0
+  }
+  assertion r.seuil_1 = 373,33 €
+  assertion r.seuil_2 = 727,50 €
+  assertion r.seuil_3 = 1 083,33 €
+  assertion r.seuil_4 = 1 435,83 €
+  assertion r.seuil_5 = 1 789,17 €
+  assertion r.seuil_6 = 2 150,83 €
+  assertion r.part_saisissable = 471,72 €
+
+#[test]
+déclaration champ d'application TestPersonnesÀCharge:
+  résultat r contenu QuotitéSaisissable
+
+champ d'application TestPersonnesÀCharge:
+  # Deux personnes à charge en 2026 : seuils mensuels relevés de 290 €.
+  définition r égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 600 €
+    -- mois_de_la_période: 1
+    -- personnes_à_charge: 2
+  }
+  assertion r.seuil_1 = 663,33 €
+  assertion r.part_saisissable = 30 €
+
+#[test]
+déclaration champ d'application TestPremièreTranche2019:
+  résultat r contenu QuotitéSaisissable
+
+champ d'application TestPremièreTranche2019:
+  définition r égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2019-12-31|
+    -- rémunération: 3 830 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  assertion r.part_saisissable = 191,50 €
+
+#[test]
+déclaration champ d'application TestSeuilsParAnnée:
+  résultat a2020 contenu QuotitéSaisissable
+  résultat a2022 contenu QuotitéSaisissable
+  résultat a2023 contenu QuotitéSaisissable
+  résultat a2024 contenu QuotitéSaisissable
+  résultat a2025 contenu QuotitéSaisissable
+
+champ d'application TestSeuilsParAnnée:
+  définition a2020 égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2021-12-31|
+    -- rémunération: 0 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 1
+  }
+  définition a2022 égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2022-12-31|
+    -- rémunération: 0 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  définition a2023 égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2023-01-01|
+    -- rémunération: 0 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  définition a2024 égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2024-12-31|
+    -- rémunération: 0 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  définition a2025 égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2025-12-31|
+    -- rémunération: 0 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  assertion a2020.seuil_1 = 5 360 €
+  assertion a2020.seuil_6 = 23 850 €
+  assertion a2022.seuil_1 = 3 940 €
+  assertion a2022.seuil_6 = 22 770 €
+  assertion a2023.seuil_1 = 4 170 €
+  assertion a2023.seuil_6 = 24 090 €
+  assertion a2024.seuil_1 = 4 370 €
+  assertion a2024.seuil_6 = 25 200 €
+  assertion a2025.seuil_1 = 4 440 €
+  assertion a2025.seuil_6 = 25 600 €
+  assertion a2025.part_saisissable = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu QuotitéSaisissable
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 30 000 000 € en 2026 : 6 867,16 € sur les six premières tranches, puis
+  # la totalité au-delà de 25 810 €.
+  définition r égal à résultat de QuotitéSaisissable avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 30 000 000 €
+    -- mois_de_la_période: 12
+    -- personnes_à_charge: 0
+  }
+  assertion r.part_saisissable = 29 981 057,16 €
+```

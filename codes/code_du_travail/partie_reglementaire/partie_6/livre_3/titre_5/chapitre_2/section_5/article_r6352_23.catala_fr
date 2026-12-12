@@ -1,0 +1,137 @@
+> Module Travail_r6352_23
+
+## Code du travail, article R6352-23
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre V : Organismes de formation ; Chapitre II : Fonctionnement ; Section 5 : Bilan pédagogique et financier_
+
+**What this article computes.** Le champ ÉchéanceBilan donne
+la date avant laquelle le prestataire de formation déclaré adresse son bilan
+pédagogique et financier (article L6352-11) : « avant le 30 avril de chaque
+année », dans les trois rédactions tenues. Le champ rend le 30 avril de
+l'année du dépôt et le dernier jour utile, le 29 avril.
+
+Lecture retenue : « avant le 30 avril » exclut le 30 ; le texte ne reporte
+pas l'échéance quand le 29 est un jour non ouvré. Le ministère prolonge
+chaque année la campagne par simple annonce, sans texte : ces prolongations
+ne sont pas du droit et ne figurent pas ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr635223_2008_05_01
+  -- Travailr635223_2019_11_09
+  -- Travailr635223_2021_07_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉchéanceBilan:
+  entrée date_appréciation contenu date
+  # Année du dépôt, celle qui suit l'exercice dont le bilan rend compte.
+  entrée année_dépôt contenu entier
+  interne texte contenu Texte
+  résultat avant_le contenu date
+  résultat dernier_jour contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travailr635223_2008_05_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-11-09|
+  conséquence égal à Travailr635223_2019_11_09
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-07-08|
+  conséquence égal à Travailr635223_2021_07_08
+```
+
+### Version du 2008-05-01 au 2019-11-09 | LEGIARTI000018522306
+
+Le prestataire de formation déclaré ou l'établissement autonome adresse au
+préfet de région son bilan pédagogique et financier avant le 30 avril de
+chaque année.
+
+### Version du 2019-11-09 au 2021-07-08 | LEGIARTI000039355604
+
+Le prestataire de formation déclaré adresse au préfet de région son bilan
+pédagogique et financier avant le 30 avril de chaque année.
+
+### Version à compter du 2021-07-08 | LEGIARTI000043766609
+
+Le prestataire de formation déclaré adresse au préfet de région et, lorsque ce
+bilan est adressé selon les modalités définies au second alinéa, au ministère
+chargé de la formation professionnelle, son bilan pédagogique et financier
+avant le 30 avril de chaque année.
+
+Ce bilan peut être adressé par voie dématérialisée au moyen du téléservice
+prévu à l'article R. 6351-13.
+
+```catala
+champ d'application ÉchéanceBilan:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « avant le 30 avril de chaque année ».
+  définition avant_le sous condition non (texte sous forme AucunTexte)
+  conséquence égal à Date.depuis_année_mois_jour de année_dépôt, 4, 30
+  définition dernier_jour égal à avant_le - 1 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBilan2026:
+  résultat r contenu ÉchéanceBilan
+
+champ d'application TestBilan2026:
+  définition r égal à résultat de ÉchéanceBilan avec {
+    -- date_appréciation: |2026-04-01|
+    -- année_dépôt: 2026
+  }
+  assertion r.avant_le = |2026-04-30|
+  assertion r.dernier_jour = |2026-04-29|
+
+#[test]
+déclaration champ d'application TestBilan2019Et2021:
+  résultat a2019 contenu ÉchéanceBilan
+  résultat a2021 contenu ÉchéanceBilan
+
+champ d'application TestBilan2019Et2021:
+  définition a2019 égal à résultat de ÉchéanceBilan avec {
+    -- date_appréciation: |2019-04-01|
+    -- année_dépôt: 2019
+  }
+  définition a2021 égal à résultat de ÉchéanceBilan avec {
+    -- date_appréciation: |2021-04-01|
+    -- année_dépôt: 2021
+  }
+  assertion a2019.dernier_jour = |2019-04-29|
+  assertion a2021.dernier_jour = |2021-04-29|
+```

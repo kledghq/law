@@ -1,0 +1,454 @@
+/**
+ * Company decisions and the approval of the annual accounts: deadlines,
+ * quorum and majority of SNC, SARL, EURL, SA, SAS and sociétés civiles
+ * (Code de commerce, livre II; Code civil, art. 1852 and 1853).
+ *
+ * Votes and parts are whole numbers (one part or share, one vote unless the
+ * caller counts otherwise). Rules of the statuts are inputs, never guessed.
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { art, day, iso, type Dated, type LawSource } from './common.js'
+import * as Snc from '../generated/Ccom_l221_7.js'
+import * as Sarl from '../generated/Ccom_l223_26.js'
+import * as SarlMeetings from '../generated/Ccom_l223_27.js'
+import * as SarlMajority from '../generated/Ccom_l223_29.js'
+import * as SarlStatutes from '../generated/Ccom_l223_30.js'
+import * as Eurl from '../generated/Ccom_l223_31.js'
+import * as SaVote from '../generated/Ccom_l225_98.js'
+import * as Sa from '../generated/Ccom_l225_100.js'
+import * as Sas from '../generated/Ccom_l227_9.js'
+import * as Written from '../generated/Ccom_r223_22.js'
+import * as CivilUnanimity from '../generated/Civil_1852.js'
+import * as CivilForm from '../generated/Civil_1853.js'
+
+function whole(n: number, name: string): R.Integer {
+  if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+  return BigInt(n)
+}
+
+// Version of each article -> its LEGIARTI id
+
+const SNC_SOURCES: Record<Exclude<Snc.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml2217_2017_07_22: [art('Code de commerce, art. L221-7, al. 1 (version 2017-2020)', 'LEGIARTI000035255464')],
+  Ccoml2217_2021_01_01: [art('Code de commerce, art. L221-7, al. 1 (version 2021-2024)', 'LEGIARTI000042339445')],
+  Ccoml2217_2025_01_01: [art('Code de commerce, art. L221-7, al. 1', 'LEGIARTI000048535087')],
+}
+const SARL_SOURCES: Record<Exclude<Sarl.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22326_2017_07_14: [art('Code de commerce, art. L223-26, al. 1 (version 2017-2024)', 'LEGIARTI000035181800')],
+  Ccoml22326_2025_01_01: [art('Code de commerce, art. L223-26, al. 1', 'LEGIARTI000048535091')],
+}
+const EURL_SOURCES: Record<Exclude<Eurl.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22331_2008_08_06: [art('Code de commerce, art. L223-31, al. 2', 'LEGIARTI000019291719')],
+}
+const SA_SOURCES: Record<Exclude<Sa.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml225100_2017_07_14: [art('Code de commerce, art. L225-100, I (version 2017-2019)', 'LEGIARTI000035181737')],
+  Ccoml225100_2019_09_01: [art('Code de commerce, art. L225-100, I (version de septembre 2019)', 'LEGIARTI000038610470')],
+  Ccoml225100_2019_11_29: [art('Code de commerce, art. L225-100, I (version 2019-2020)', 'LEGIARTI000039427445')],
+  Ccoml225100_2021_01_01: [art('Code de commerce, art. L225-100, I (version 2021-2024)', 'LEGIARTI000042339790')],
+  Ccoml225100_2025_01_01: [art('Code de commerce, art. L225-100, I', 'LEGIARTI000048535138')],
+}
+const SAS_SOURCES: Record<Exclude<Sas.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml2279_2009_01_01: [art('Code de commerce, art. L227-9, al. 3 (version 2009-2025)', 'LEGIARTI000019291762')],
+  Ccoml2279_2025_10_01: [art('Code de commerce, art. L227-9, al. 3', 'LEGIARTI000051322706')],
+}
+const SARL_MEETINGS_SOURCES: Record<Exclude<SarlMeetings.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22327_2017_05_06: [art('Code de commerce, art. L223-27 (version 2017-2019)', 'LEGIARTI000034584094')],
+  Ccoml22327_2019_07_21: [art('Code de commerce, art. L223-27 (version 2019-2024)', 'LEGIARTI000038799336')],
+  Ccoml22327_2024_09_14: [art('Code de commerce, art. L223-27', 'LEGIARTI000049720548')],
+}
+const SARL_MAJORITY_SOURCES: Record<Exclude<SarlMajority.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22329_2000_09_21: [art('Code de commerce, art. L223-29 (version 2000-2019)', 'LEGIARTI000006223239')],
+  Ccoml22329_2019_07_21: [art('Code de commerce, art. L223-29', 'LEGIARTI000038799356')],
+}
+const SARL_STATUTES_SOURCES: Record<Exclude<SarlStatutes.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22330_2014_12_22: [art('Code de commerce, art. L223-30 (version 2014-2019)', 'LEGIARTI000029946665')],
+  Ccoml22330_2019_07_21: [art('Code de commerce, art. L223-30', 'LEGIARTI000038799345')],
+}
+const SA_VOTE_SOURCES: Record<Exclude<SaVote.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22598_2009_04_01: [art('Code de commerce, art. L225-98 (version 2009-2019)', 'LEGIARTI000020148456')],
+  Ccoml22598_2019_07_21: [art('Code de commerce, art. L225-98 (version 2019-2020)', 'LEGIARTI000038799445')],
+  Ccoml22598_2021_01_01: [art('Code de commerce, art. L225-98', 'LEGIARTI000042339455')],
+}
+const WRITTEN_SOURCES: Record<Exclude<Written.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccomr22322_2007_03_27: [art('Code de commerce, art. R223-22, al. 2', 'LEGIARTI000006260426')],
+}
+const CIVIL_UNANIMITY_SOURCES: Record<Exclude<CivilUnanimity.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Civil1852_1978_07_01: [art('Code civil, art. 1852', 'LEGIARTI000006444292')],
+}
+const CIVIL_FORM_SOURCES: Record<Exclude<CivilForm.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Civil1853_1978_07_01: [art('Code civil, art. 1853 (version 1978-2024)', 'LEGIARTI000006444293')],
+  Civil1853_2024_09_14: [art('Code civil, art. 1853', 'LEGIARTI000049720558')],
+}
+
+// Approval of the accounts within six months of the closing
+// (C. com. L221-7 SNC, L223-26 SARL, L223-31 EURL, L225-100 SA, L227-9 SAS)
+
+/** Forms whose approval deadline one of these articles sets. SCS: L222-2 applies L221-7. SAS with one associé: SASU. */
+export type ApprovalDeadlineForm = 'SNC' | 'SARL' | 'EURL' | 'SA' | 'SAS' | 'SASU'
+
+export interface ApprovalDeadline {
+  /**
+   * Last day to approve the accounts (yyyy-mm-dd): six months after the
+   * closing. null for an SAS with several associés: L227-9 sets no deadline,
+   * the statuts do.
+   */
+  deadline: string | null
+  /** The deadline can be extended by a court decision (SARL, SA), which this rule does not know. */
+  extendableByCourt: boolean
+}
+
+/**
+ * Last day to approve the accounts of the exercice closed on `closing`, the
+ * day the law is read on. Month-end closings give a month end (30 June:
+ * 31 December; 31 August: 28 or 29 February).
+ */
+export function accountsApprovalDeadline(input: { form: ApprovalDeadlineForm; closing: string }): Dated<ApprovalDeadline> {
+  const asOf = day(input.closing)
+  const none = { applicable: false as const, asOf: input.closing }
+  const found = <V extends string>(version: V, sources: Record<V, LawSource[]>, deadline: R.CDate | null, extendableByCourt: boolean): Dated<ApprovalDeadline> => ({
+    applicable: true,
+    asOf: input.closing,
+    version,
+    sources: sources[version],
+    deadline: deadline ? iso(deadline) : null,
+    extendableByCourt,
+  })
+  switch (input.form) {
+    case 'SNC': {
+      const { texte } = Snc.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      return found(texte.tag, SNC_SOURCES, Snc.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, false)
+    }
+    case 'SARL': {
+      const { texte } = Sarl.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      return found(texte.tag, SARL_SOURCES, Sarl.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, true)
+    }
+    case 'EURL': {
+      const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      return found(texte.tag, EURL_SOURCES, Eurl.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, false)
+    }
+    case 'SA': {
+      const { texte } = Sa.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      return found(texte.tag, SA_SOURCES, Sa.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, true)
+    }
+    case 'SAS':
+    case 'SASU': {
+      const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+      if (texte.tag === 'AucunTexte') return none
+      const r = Sas.delaiApprobation({ dateAppreciationIn: asOf, associeUniqueIn: input.form === 'SASU' })
+      return found(texte.tag, SAS_SOURCES, r.delaiLegal ? r.dateLimite : null, false)
+    }
+  }
+}
+
+// Filing worth approval (C. com. L223-31 al. 2, L227-9 al. 3)
+
+export type FilingWorthApprovalInput =
+  | {
+      form: 'EURL'
+      /** Closing day of the exercice, the day the law is read on. */
+      closing: string
+      /** Day the signed inventory and accounts were filed with the RCS. */
+      filedOn: string
+      /** The associé unique is the only gérant. */
+      soleAssociateIsOnlyManager: boolean
+    }
+  | {
+      form: 'SASU'
+      closing: string
+      filedOn: string
+      /** The associé unique is a natural person. */
+      soleAssociateIsNaturalPerson: boolean
+      /** The associé unique is personally the président. */
+      soleAssociateIsPresident: boolean
+    }
+
+/**
+ * Whether filing the signed inventory and annual accounts with the RCS is
+ * worth approval of the accounts by the associé unique: filed within the six
+ * months, by an associé unique who is the only gérant (EURL) or a natural
+ * person who is the président (SASU).
+ */
+export function filingWorthApproval(input: FilingWorthApprovalInput): Dated<{ worthApproval: boolean; deadline: string }> {
+  const asOf = day(input.closing)
+  const filed = day(input.filedOn)
+  if (input.form === 'EURL') {
+    const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+    const r = Eurl.depotVautApprobation({ dateAppreciationIn: asOf, associeUniqueSeulGerantIn: input.soleAssociateIsOnlyManager, dateDepotIn: filed })
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources: EURL_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
+  }
+  const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+  const r = Sas.depotVautApprobation({
+    dateAppreciationIn: asOf,
+    associeUniqueIn: true,
+    associePersonnePhysiqueIn: input.soleAssociateIsNaturalPerson,
+    associePresidentIn: input.soleAssociateIsPresident,
+    dateDepotIn: filed,
+  })
+  return { applicable: true, asOf: input.closing, version: texte.tag, sources: SAS_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
+}
+
+// SARL: written consultation, remote participation, requests of the associés (C. com. L223-27)
+
+/**
+ * Whether a decision of a SARL may be taken by written consultation on
+ * `asOf`: only when the statuts say so and, until 13 September 2024, never
+ * for the annual approval of the accounts.
+ */
+export function sarlWrittenConsultationAllowed(input: { asOf: string; statutesAllowIt: boolean; accountsApproval: boolean }): Dated<{ allowed: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlMeetings.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SarlMeetings.consultationEcrite({ dateAppreciationIn: asOf, statutsLeStipulentIn: input.statutesAllowIt, approbationDesComptesIn: input.accountsApproval })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_MEETINGS_SOURCES[texte.tag], allowed: r.permise }
+}
+
+/**
+ * Whether the associés of a SARL taking part remotely count for the quorum
+ * and the majority: when the statuts provide it, and never when the assembly
+ * decides on the annual or consolidated accounts (L232-1, L233-16).
+ */
+export function sarlRemoteParticipantsCounted(input: { asOf: string; statutesProvideIt: boolean; decidesOnAccounts: boolean }): Dated<{ counted: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlMeetings.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SarlMeetings.participationADistance({ dateAppreciationIn: asOf, statutsLePrevoientIn: input.statutesProvideIt, deliberationSurLesComptesIn: input.decidesOnAccounts })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_MEETINGS_SOURCES[texte.tag], counted: r.comptee }
+}
+
+export interface SarlAssociatesRequestInput {
+  asOf: string
+  /** Parts held together by the associés who ask. */
+  requestingParts: number
+  totalParts: number
+  /** How many associés ask. */
+  requestingAssociates: number
+  totalAssociates: number
+}
+
+/**
+ * What associés of a SARL may ask for: an assembly (half of the parts, or a
+ * tenth of the parts held by a tenth of the associés at least), items on the
+ * agenda (a twentieth of the parts).
+ */
+export function sarlAssociatesRequest(input: SarlAssociatesRequestInput): Dated<{ mayRequestMeeting: boolean; mayAddAgendaItems: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlMeetings.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SarlMeetings.demandeAssocies({
+    dateAppreciationIn: asOf,
+    partsDesDemandeursIn: whole(input.requestingParts, 'requestingParts'),
+    partsTotalesIn: whole(input.totalParts, 'totalParts'),
+    demandeursIn: whole(input.requestingAssociates, 'requestingAssociates'),
+    associesIn: whole(input.totalAssociates, 'totalAssociates'),
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_MEETINGS_SOURCES[texte.tag], mayRequestMeeting: r.peutDemanderAssemblee, mayAddAgendaItems: r.peutInscrireDesPoints }
+}
+
+// SARL: ordinary decisions (C. com. L223-29)
+
+export interface SarlOrdinaryVoteInput {
+  /** Day of the decision. */
+  asOf: string
+  totalParts: number
+  votesFor: number
+  votesAgainst: number
+  /** Second convocation or consultation, after the majority of the parts was not reached. */
+  secondConsultation?: boolean
+  /** The statuts set aside the second consultation rule ("sauf stipulation contraire"); default false. */
+  statutesExcludeSecondConsultation?: boolean
+}
+
+/**
+ * Whether an ordinary decision of a SARL is adopted: more than half of the
+ * parts; on a second consultation, more votes for than against, unless the
+ * statuts set that rule aside.
+ */
+export function sarlOrdinaryVote(input: SarlOrdinaryVoteInput): Dated<{ adopted: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlMajority.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SarlMajority.majoriteOrdinaire({
+    dateAppreciationIn: asOf,
+    partsTotalesIn: whole(input.totalParts, 'totalParts'),
+    voixPourIn: whole(input.votesFor, 'votesFor'),
+    voixContreIn: whole(input.votesAgainst, 'votesAgainst'),
+    secondeConsultationIn: input.secondConsultation ?? false,
+    statutsEcartentLaSecondeConsultationIn: input.statutesExcludeSecondConsultation ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_MAJORITY_SOURCES[texte.tag], adopted: r.adoptee }
+}
+
+// SARL: amendments of the statuts (C. com. L223-30)
+
+export type SarlStatutesDecision = 'nationality' | 'registeredOffice' | 'reservesIncorporation' | 'other'
+
+export interface SarlStatutesAmendmentInput {
+  /** Day of the decision. */
+  asOf: string
+  /** 'other': any other amendment, among them the early dissolution of L223-42. */
+  decision: SarlStatutesDecision
+  /** Day the company was formed: after 3 August 2005, the quorum and two-thirds rule applies. */
+  formedOn: string
+  /** A company formed earlier opted unanimously for the 2005 rule (al. 4); default false. */
+  optedFor2005Rule?: boolean
+  totalParts: number
+  /** Parts of the associés present or represented. */
+  presentParts: number
+  votesFor: number
+  secondCall?: boolean
+}
+
+export interface SarlStatutesAmendment {
+  /** The quorum and two-thirds rule of al. 3 applies (false: three quarters of all the parts, al. 2). */
+  rule2005: boolean
+  quorumMet: boolean
+  adopted: boolean
+}
+
+/**
+ * Quorum and majority of a decision amending the statuts of a SARL. The
+ * higher quorum or majority the statuts of a company under the 2005 rule may
+ * set is not known here.
+ */
+export function sarlStatutesAmendment(input: SarlStatutesAmendmentInput): Dated<SarlStatutesAmendment> {
+  const asOf = day(input.asOf)
+  const { texte } = SarlStatutes.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const decision = {
+    nationality: SarlStatutes.Decision.ChangementDeNationalite,
+    registeredOffice: SarlStatutes.Decision.DeplacementDuSiege,
+    reservesIncorporation: SarlStatutes.Decision.IncorporationDeReserves,
+    other: SarlStatutes.Decision.AutreModification,
+  }[input.decision](R.UNIT)
+  const r = SarlStatutes.modificationStatuts({
+    dateAppreciationIn: asOf,
+    decisionIn: decision,
+    dateConstitutionIn: day(input.formedOn),
+    optionPourLeRegimeDe2005In: input.optedFor2005Rule ?? false,
+    partsTotalesIn: whole(input.totalParts, 'totalParts'),
+    partsPresentesIn: whole(input.presentParts, 'presentParts'),
+    voixPourIn: whole(input.votesFor, 'votesFor'),
+    deuxiemeConvocationIn: input.secondCall ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SARL_STATUTES_SOURCES[texte.tag], rule2005: r.regimeDe2005, quorumMet: r.quorumAtteint, adopted: r.adoptee }
+}
+
+// SA: ordinary general meeting (C. com. L225-98)
+
+export interface SaOrdinaryMeetingVoteInput {
+  /** Day of the meeting. */
+  asOf: string
+  /** Shares with voting rights of the company. */
+  votingShares: number
+  /** Voting shares of the shareholders present or represented. */
+  presentShares: number
+  /** Votes of the shareholders present or represented; default presentShares (one share, one vote). */
+  presentVotes?: number
+  votesFor: number
+  votesAgainst: number
+  secondCall?: boolean
+}
+
+/**
+ * Quorum and majority of the ordinary general meeting of an SA: a fifth of
+ * the voting shares on first call; majority of the votes cast from
+ * 21 July 2019, of the votes present or represented before (an abstention
+ * then counts against). A higher quorum of the statuts is not known here.
+ */
+export function saOrdinaryMeetingVote(input: SaOrdinaryMeetingVoteInput): Dated<{ quorumMet: boolean; adopted: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = SaVote.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SaVote.assembleeOrdinaire({
+    dateAppreciationIn: asOf,
+    actionsAvecDroitDeVoteIn: whole(input.votingShares, 'votingShares'),
+    actionsPresentesIn: whole(input.presentShares, 'presentShares'),
+    voixPresentesIn: whole(input.presentVotes ?? input.presentShares, 'presentVotes'),
+    voixPourIn: whole(input.votesFor, 'votesFor'),
+    voixContreIn: whole(input.votesAgainst, 'votesAgainst'),
+    deuxiemeConvocationIn: input.secondCall ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SA_VOTE_SOURCES[texte.tag], quorumMet: r.quorumAtteint, adopted: r.adoptee }
+}
+
+// SARL: written consultation, fifteen days to vote (C. com. R223-22)
+
+/**
+ * From the day the associés received the draft resolutions: the earliest day
+ * the answer deadline may be (fifteen days later).
+ */
+export function writtenConsultationEarliestDeadline(receivedOn: string): Dated<{ earliestDeadline: string }> {
+  const asOf = day(receivedOn)
+  const { texte } = Written.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: receivedOn }
+  const r = Written.delaiDeVote({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: receivedOn, version: texte.tag, sources: WRITTEN_SOURCES[texte.tag], earliestDeadline: iso(r.dateLimiteAuPlusTot) }
+}
+
+/**
+ * From the answer deadline of a written consultation: the last day the
+ * associés must have received the draft resolutions (fifteen days earlier).
+ */
+export function writtenConsultationLatestReceipt(answerDeadline: string): Dated<{ latestReceipt: string }> {
+  const asOf = day(answerDeadline)
+  const { texte } = Written.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: answerDeadline }
+  const r = Written.receptionAuPlusTard({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: answerDeadline, version: texte.tag, sources: WRITTEN_SOURCES[texte.tag], latestReceipt: iso(r.receptionAuPlusTard) }
+}
+
+// Sociétés civiles (C. civ. 1852, 1853)
+
+export interface CivilCompanyDecisionInput {
+  /** Day of the decision. */
+  asOf: string
+  /** The statuts say how decisions beyond the gérants' powers are taken. */
+  statutesSetRule: boolean
+  totalAssociates: number
+  associatesFor: number
+}
+
+/**
+ * A decision of a société civile beyond the powers of the gérants: unanimity
+ * of the associés (counted by head) when the statuts are silent. When the
+ * statuts set a rule, `adopted` is null: that rule decides.
+ */
+export function civilCompanyDecision(input: CivilCompanyDecisionInput): Dated<{ unanimityRequired: boolean; adopted: boolean | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = CivilUnanimity.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = CivilUnanimity.decisionCollective({
+    dateAppreciationIn: asOf,
+    statutsFixentUneRegleIn: input.statutesSetRule,
+    associesIn: whole(input.totalAssociates, 'totalAssociates'),
+    associesPourIn: whole(input.associatesFor, 'associatesFor'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CIVIL_UNANIMITY_SOURCES[texte.tag],
+    unanimityRequired: r.unanimiteRequise,
+    adopted: r.unanimiteRequise ? r.unanimiteAtteinte : null,
+  }
+}
+
+/**
+ * Whether the associés of a société civile may decide by written
+ * consultation: only when the statuts provide it. `electronicInTheText`:
+ * the text itself names the electronic form (from 14 September 2024).
+ */
+export function civilCompanyWrittenConsultation(input: { asOf: string; statutesProvideIt: boolean }): Dated<{ allowed: boolean; electronicInTheText: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = CivilForm.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = CivilForm.consultationEcrite({ dateAppreciationIn: asOf, statutsLaPrevoientIn: input.statutesProvideIt })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CIVIL_FORM_SOURCES[texte.tag], allowed: r.permise, electronicInTheText: r.voieElectroniquePrevueParLeTexte }
+}

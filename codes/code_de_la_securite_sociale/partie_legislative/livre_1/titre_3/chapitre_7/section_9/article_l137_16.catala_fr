@@ -1,0 +1,354 @@
+> Module Securite_sociale_l137_16
+
+## Code de la sécurité sociale, article L137-16
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 9 : Forfait social_
+
+**What this article computes.** ForfaitSocial
+donne le taux du forfait social (article L. 137-15) selon la catégorie de la
+somme, et la contribution sur l'assiette donnée : 20 % (premier alinéa) ; 8 %
+pour les contributions patronales de prévoyance complémentaire et pour la
+réserve spéciale de participation des sociétés coopératives de production
+(deuxième alinéa ; depuis 2022 aussi la participation des employeurs publics
+du 4° bis du II de l'article L. 242-1, à classer en prévoyance) ; 10 % pour
+l'abondement de l'employeur à l'achat de titres de l'entreprise et, depuis le
+31 décembre 2020, pour ses versements unilatéraux au même objet ; 16 % pour
+les versements sur un plan d'épargne retraite dont la gestion pilotée
+comporte la part de titres de petites et moyennes entreprises exigée.
+
+Les conditions de chaque catégorie (règlement du plan, part de titres) sont
+jugées par l'appelant ; l'assujettissement est à l'article L. 137-15. Avant
+le 31 décembre 2020 le versement unilatéral n'a pas de taux propre : 20 %.
+Une dispense temporaire non codifiée de forfait social sur ces abondements
+(années 2021 et suivantes) n'a pas été cherchée dans LEGI et n'est pas
+écrite ici. Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
+proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : les quatre taux sont égaux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13716_2019_01_01
+  -- Securitesocialel13716_2019_10_01
+  -- Securitesocialel13716_2020_12_31
+  -- Securitesocialel13716_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération CatégorieForfait:
+  # Premier alinéa.
+  -- DroitCommun
+  # Deuxième alinéa : prévoyance complémentaire (et, depuis 2022,
+  # participation de l'employeur public du 4° bis du II de l'article
+  # L. 242-1).
+  -- PrévoyanceComplémentaire
+  # Deuxième alinéa : réserve spéciale de participation d'une société
+  # coopérative de production.
+  -- RéserveParticipationCoopérative
+  # Abondement de l'employeur (article L. 3332-11 du code du travail) pour
+  # l'acquisition de titres de l'entreprise.
+  -- AbondementTitresEntreprise
+  # Versement unilatéral de l'employeur (1° de l'article L. 3332-11).
+  -- VersementUnilatéralTitresEntreprise
+  # Versements sur un plan d'épargne retraite remplissant la condition de
+  # titres de petites et moyennes entreprises.
+  -- ÉpargneRetraiteTitresPme
+
+déclaration champ d'application ForfaitSocial:
+  entrée date_appréciation contenu date
+  entrée catégorie contenu CatégorieForfait
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel13716_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Securitesocialel13716_2019_10_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Securitesocialel13716_2020_12_31
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Securitesocialel13716_2022_01_01
+```
+
+### Version du 2019-01-01 au 2019-10-01 | LEGIARTI000037947832
+
+Le taux de la contribution mentionnée à l'article L. 137-15 est fixé à 20 %.
+
+Toutefois, ce taux est fixé à 8 % pour les contributions des employeurs
+destinées au financement des prestations complémentaires de prévoyance versées
+au bénéfice de leurs salariés, anciens salariés et de leurs ayants droit,
+ainsi que pour les sommes affectées à la réserve spéciale de participation
+conformément aux modalités définies à l'article L. 3323-3 du code du travail
+au sein des sociétés coopératives de production soumises à la loi n° 78-763 du
+19 juillet 1978 portant statut des sociétés coopératives de production sans
+préjudice de l'application des quatrième à dernier alinéas du présent article.
+
+Ce taux est fixé à 10 % pour les versements des entreprises prévus à l'article
+L. 3332-11 du code du travail lorsque l'entreprise abonde la contribution
+versée par le salarié ou la personne mentionnée à l'article L. 3332-2 du même
+code pour l'acquisition d'actions ou de certificats d'investissement émis par
+l'entreprise ou par une entreprise incluse dans le même périmètre de
+consolidation ou de combinaison des comptes au sens de l'article L. 3344-1
+dudit code.
+
+Le taux de la contribution mentionnée à l'article L. 137-15 du présent code
+est fixé à 16 % pour les versements des sommes issues de l'intéressement et de
+la participation ainsi que pour les contributions des entreprises mentionnées
+au premier alinéa de l'article L. 3334-6 du code du travail et versées sur un
+plan d'épargne pour la retraite collectif dont le règlement respecte les
+conditions suivantes :
+
+1° Les sommes recueillies sont affectées par défaut, dans les conditions
+prévues au second alinéa de l'article L. 3334-11 du même code ;
+
+2° L'allocation de l'épargne est affectée à l'acquisition de parts de fonds,
+dans des conditions fixées par décret, qui comportent au moins 7 % de titres
+susceptibles d'être employés dans un plan d'épargne en actions destiné au
+financement des petites et moyennes entreprises et des entreprises de taille
+intermédiaire, dans les conditions prévues à l'article L. 221-32-2 du code
+monétaire et financier.
+
+### Version du 2019-10-01 au 2020-12-31 | LEGIARTI000038611100
+
+Le taux de la contribution mentionnée à l'article L. 137-15 est fixé à 20 %.
+
+Toutefois, ce taux est fixé à 8 % pour les contributions des employeurs
+destinées au financement des prestations complémentaires de prévoyance versées
+au bénéfice de leurs salariés, anciens salariés et de leurs ayants droit,
+ainsi que pour les sommes affectées à la réserve spéciale de participation
+conformément aux modalités définies à l'article L. 3323-3 du code du travail
+au sein des sociétés coopératives de production soumises à la loi n° 78-763 du
+19 juillet 1978 portant statut des sociétés coopératives de production sans
+préjudice de l'application des quatrième à dernier alinéas du présent article.
+
+Ce taux est fixé à 10 % pour les versements des entreprises prévus à l'article
+L. 3332-11 du code du travail lorsque l'entreprise abonde la contribution
+versée par le salarié ou la personne mentionnée à l'article L. 3332-2 du même
+code pour l'acquisition d'actions ou de certificats d'investissement émis par
+l'entreprise ou par une entreprise incluse dans le même périmètre de
+consolidation ou de combinaison des comptes au sens de l'article L. 3344-1
+dudit code.
+
+Le taux de la contribution mentionnée à l'article L. 137-15 du présent code
+est fixé à 16 % pour les versements par l'employeur des sommes mentionnées aux
+2° et 3° de l'article L. 224-2 du code monétaire et financier, lorsque le plan
+d'épargne retraite d'entreprise prévoit que l'allocation de l'épargne
+mentionnée au dernier alinéa de l'article L. 224-3 du même code est affectée,
+selon des modalités fixées par décret, à l'acquisition de parts de fonds
+comportant au moins 10 % de titres susceptibles d'être employés dans un plan
+d'épargne en actions destiné au financement des petites et moyennes
+entreprises et des entreprises de taille intermédiaire, dans les conditions
+prévues à l'article L. 221-32-2 dudit code.
+
+### Version du 2020-12-31 au 2022-01-01 | LEGIARTI000042915221
+
+Le taux de la contribution mentionnée à l'article L. 137-15 est fixé à 20 %.
+
+Toutefois, ce taux est fixé à 8 % pour les contributions des employeurs
+destinées au financement des prestations complémentaires de prévoyance versées
+au bénéfice de leurs salariés, anciens salariés et de leurs ayants droit,
+ainsi que pour les sommes affectées à la réserve spéciale de participation
+conformément aux modalités définies à l'article L. 3323-3 du code du travail
+au sein des sociétés coopératives de production soumises à la loi n° 78-763 du
+19 juillet 1978 portant statut des sociétés coopératives de production sans
+préjudice de l'application du dernier alinéa du présent article.
+
+Ce taux est fixé à 10 % pour :
+
+1° Les versements des entreprises prévus à l'article L. 3332-11 du code du
+travail lorsque l'entreprise abonde la contribution versée par le salarié ou
+la personne mentionnée à l'article L. 3332-2 du même code pour l'acquisition
+d'actions ou de certificats d'investissement émis par l'entreprise ou par une
+entreprise incluse dans le même périmètre de consolidation ou de combinaison
+des comptes au sens de l'article L. 3344-1 dudit code ;
+
+2° Les versements des entreprises mentionnées au 1° de l'article L. 3332-11 du
+même code.
+
+Le taux de la contribution mentionnée à l'article L. 137-15 du présent code
+est fixé à 16 % pour les versements par l'employeur des sommes mentionnées aux
+2° et 3° de l'article L. 224-2 du code monétaire et financier, lorsque le plan
+d'épargne retraite d'entreprise prévoit que l'allocation de l'épargne
+mentionnée au dernier alinéa de l'article L. 224-3 du même code est affectée,
+selon des modalités fixées par décret, à l'acquisition de parts de fonds
+comportant au moins 10 % de titres susceptibles d'être employés dans un plan
+d'épargne en actions destiné au financement des petites et moyennes
+entreprises et des entreprises de taille intermédiaire, dans les conditions
+prévues à l'article L. 221-32-2 dudit code.
+
+### Version à compter du 2022-01-01 | LEGIARTI000044626637
+
+Le taux de la contribution mentionnée à l'article L. 137-15 est fixé à 20 %.
+
+Toutefois, ce taux est fixé à 8 % pour les contributions des employeurs
+destinées au financement des prestations complémentaires de prévoyance versées
+au bénéfice de leurs salariés, anciens salariés et de leurs ayants droit, pour
+les contributions des employeurs publics mentionnées au 4° bis du II de
+l'article L. 242-1 du présent code ainsi que pour les sommes affectées à la
+réserve spéciale de participation conformément aux modalités définies à
+l'article L. 3323-3 du code du travail au sein des sociétés coopératives de
+production soumises à la loi n° 78-763 du 19 juillet 1978 portant statut des
+sociétés coopératives de production sans préjudice de l'application du dernier
+alinéa du présent article.
+
+Ce taux est fixé à 10 % pour :
+
+1° Les versements des entreprises prévus à l'article L. 3332-11 du code du
+travail lorsque l'entreprise abonde la contribution versée par le salarié ou
+la personne mentionnée à l'article L. 3332-2 du même code pour l'acquisition
+d'actions ou de certificats d'investissement émis par l'entreprise ou par une
+entreprise incluse dans le même périmètre de consolidation ou de combinaison
+des comptes au sens de l'article L. 3344-1 dudit code ;
+
+2° Les versements des entreprises mentionnées au 1° de l'article L. 3332-11 du
+même code.
+
+Le taux de la contribution mentionnée à l'article L. 137-15 du présent code
+est fixé à 16 % pour les versements par l'employeur des sommes mentionnées aux
+2° et 3° de l'article L. 224-2 du code monétaire et financier, lorsque le plan
+d'épargne retraite d'entreprise prévoit que l'allocation de l'épargne
+mentionnée au dernier alinéa de l'article L. 224-3 du même code est affectée,
+selon des modalités fixées par décret, à l'acquisition de parts de fonds
+comportant au moins 10 % de titres susceptibles d'être employés dans un plan
+d'épargne en actions destiné au financement des petites et moyennes
+entreprises et des entreprises de taille intermédiaire, dans les conditions
+prévues à l'article L. 221-32-2 dudit code.
+
+### Règles
+
+```catala
+champ d'application ForfaitSocial:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  exception sans_texte
+  définition taux sous condition applicable
+  conséquence égal à
+    selon catégorie sous forme
+    -- DroitCommun: 20%
+    -- PrévoyanceComplémentaire: 8%
+    -- RéserveParticipationCoopérative: 8%
+    -- AbondementTitresEntreprise: 10%
+    # 2° ajouté le 31 décembre 2020 ; avant, premier alinéa.
+    -- VersementUnilatéralTitresEntreprise:
+      (si texte sous forme Securitesocialel13716_2019_01_01 ou texte sous forme Securitesocialel13716_2019_10_01 alors 20%
+       sinon 10%)
+    -- ÉpargneRetraiteTitresPme: 16%
+
+  définition contribution égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat avant contenu ForfaitSocial
+  résultat droit_commun contenu ForfaitSocial
+  résultat prévoyance contenu ForfaitSocial
+  résultat coopérative contenu ForfaitSocial
+  résultat abondement contenu ForfaitSocial
+  résultat unilatéral_2020 contenu ForfaitSocial
+  résultat unilatéral_2021 contenu ForfaitSocial
+  résultat retraite contenu ForfaitSocial
+  résultat grand contenu ForfaitSocial
+
+champ d'application TestTaux:
+  définition avant égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2018-12-31|
+    -- catégorie: DroitCommun
+    -- assiette: 1 000 €
+  }
+  définition droit_commun égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: DroitCommun
+    -- assiette: 1 000 €
+  }
+  définition prévoyance égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: PrévoyanceComplémentaire
+    -- assiette: 50 €
+  }
+  définition coopérative égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2019-06-30|
+    -- catégorie: RéserveParticipationCoopérative
+    -- assiette: 1 000 €
+  }
+  définition abondement égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2019-06-30|
+    -- catégorie: AbondementTitresEntreprise
+    -- assiette: 1 000 €
+  }
+  définition unilatéral_2020 égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2020-12-30|
+    -- catégorie: VersementUnilatéralTitresEntreprise
+    -- assiette: 1 000 €
+  }
+  définition unilatéral_2021 égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2020-12-31|
+    -- catégorie: VersementUnilatéralTitresEntreprise
+    -- assiette: 1 000 €
+  }
+  définition retraite égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: ÉpargneRetraiteTitresPme
+    -- assiette: 1 000 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ForfaitSocial avec {
+    -- date_appréciation: |2026-06-30|
+    -- catégorie: DroitCommun
+    -- assiette: 30 000 000 €
+  }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion droit_commun.contribution = 200 €
+  assertion prévoyance.contribution = 4 €
+  assertion coopérative.contribution = 80 €
+  assertion abondement.contribution = 100 €
+  assertion unilatéral_2020.contribution = 200 €
+  assertion unilatéral_2021.contribution = 100 €
+  assertion retraite.contribution = 160 €
+  assertion grand.contribution = 6 000 000 €
+```

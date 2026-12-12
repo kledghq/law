@@ -1,0 +1,364 @@
+> Module Ccom_l227_9
+
+## Code de commerce, article L227-9
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Approbation des comptes d'une société par actions simplifiée (troisième
+alinéa).** Le champ DélaiApprobation donne, pour une société à associé
+unique, le dernier jour où celui-ci peut approuver les comptes : six mois
+après la clôture de l'exercice ; pour une société à plusieurs associés,
+l'article ne fixe pas de délai (délai_légal est faux, la date est celle des
+statuts). Le champ DépôtVautApprobation dit si le dépôt au registre du
+commerce et des sociétés de l'inventaire et des comptes annuels signés vaut
+approbation : l'associé unique est une personne physique qui assume
+personnellement la présidence, et le dépôt est fait dans le même délai.
+Restent à l'appréciation : les formes et conditions des décisions collectives,
+que les statuts déterminent (premier et deuxième alinéas), la signature des
+documents, la tenue du registre.
+
+Lecture retenue. « Dans les six mois de la clôture » : le même jour du
+sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
+le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
+février). La date d'appréciation est la date de clôture de l'exercice.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2279_2009_01_01
+  -- Ccoml2279_2025_10_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée associé_unique contenu booléen
+  interne texte contenu Texte
+  # Faux : l'article ne fixe pas de délai, les statuts le font.
+  résultat délai_légal contenu booléen
+  # Six mois après la clôture : le délai de l'associé unique.
+  résultat date_limite contenu date
+
+déclaration champ d'application DépôtVautApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée associé_unique contenu booléen
+  entrée associé_personne_physique contenu booléen
+  entrée associé_président contenu booléen
+  entrée date_dépôt contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+  résultat vaut_approbation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Ccoml2279_2009_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-10-01|
+  conséquence égal à Ccoml2279_2025_10_01
+```
+
+### Version du 2009-01-01 au 2025-10-01 | LEGIARTI000019291762
+
+Les statuts déterminent les décisions qui doivent être prises collectivement
+par les associés dans les formes et conditions qu'ils prévoient.
+
+Toutefois, les attributions dévolues aux assemblées générales extraordinaires
+et ordinaires des sociétés anonymes, en matière d'augmentation,
+d'amortissement ou de réduction de capital, de fusion, de scission, de
+dissolution, de transformation en une société d'une autre forme, de nomination
+de commissaires aux comptes, de comptes annuels et de bénéfices sont, dans les
+conditions prévues par les statuts, exercées collectivement par les associés.
+
+Dans les sociétés ne comprenant qu'un seul associé, le rapport de gestion, les
+comptes annuels et le cas échéant les comptes consolidés sont arrêtés par le
+président. L'associé unique approuve les comptes, après rapport du commissaire
+aux comptes s'il en existe un, dans le délai de six mois à compter de la
+clôture de l'exercice.L'associé unique ne peut déléguer ses pouvoirs. Ses
+décisions sont répertoriées dans un registre. Lorsque l'associé unique,
+personne physique, assume personnellement la présidence de la société, le
+dépôt, dans le même délai, au registre du commerce et des sociétés de
+l'inventaire et des comptes annuels dûment signés vaut approbation des comptes
+sans que l'associé unique ait à porter au registre prévu à la phrase
+précédente le récépissé délivré par le greffe du tribunal de commerce.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+### Version à compter du 2025-10-01 | LEGIARTI000051322706
+
+Les statuts déterminent les décisions qui doivent être prises collectivement
+par les associés dans les formes et conditions qu'ils prévoient.
+
+Toutefois, les attributions dévolues aux assemblées générales extraordinaires
+et ordinaires des sociétés anonymes, en matière d'augmentation,
+d'amortissement ou de réduction de capital, de fusion, de scission, de
+dissolution, de transformation en une société d'une autre forme, de nomination
+de commissaires aux comptes, de comptes annuels et de bénéfices sont, dans les
+conditions prévues par les statuts, exercées collectivement par les associés.
+
+Dans les sociétés ne comprenant qu'un seul associé, le rapport de gestion, les
+comptes annuels et le cas échéant les comptes consolidés sont arrêtés par le
+président. L'associé unique approuve les comptes, après rapport du commissaire
+aux comptes s'il en existe un, dans le délai de six mois à compter de la
+clôture de l'exercice.L'associé unique ne peut déléguer ses pouvoirs. Ses
+décisions sont répertoriées dans un registre. Lorsque l'associé unique,
+personne physique, assume personnellement la présidence de la société, le
+dépôt, dans le même délai, au registre du commerce et des sociétés de
+l'inventaire et des comptes annuels dûment signés vaut approbation des comptes
+sans que l'associé unique ait à porter au registre prévu à la phrase
+précédente le récépissé délivré par le greffe du tribunal de commerce.
+
+```catala
+champ d'application DélaiApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Troisième alinéa : « Dans les sociétés ne comprenant qu'un seul associé »
+  définition délai_légal sous condition non (texte sous forme AucunTexte)
+  conséquence égal à associé_unique
+
+  # « dans le délai de six mois à compter de la clôture »
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit six_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 6 mois dans
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors Date.dernier_jour_du_mois de six_mois
+    sinon six_mois
+
+champ d'application DépôtVautApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    (résultat de DélaiApprobation avec {
+      -- date_appréciation: date_appréciation
+      -- associé_unique: associé_unique
+    }).date_limite
+
+  # « Lorsque l'associé unique, personne physique, assume personnellement la
+  # présidence de la société, le dépôt, dans le même délai, [...] vaut
+  # approbation des comptes »
+  définition vaut_approbation sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    associé_unique et associé_personne_physique et associé_président
+    et date_dépôt > date_appréciation
+    et date_dépôt <= date_limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestClôtureDécembre:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureDécembre:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2026-06-30|
+
+#[test]
+déclaration champ d'application TestClôtureAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-31|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestClôtureAoûtBissextile:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoûtBissextile:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2023-08-31|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2024-02-29|
+
+#[test]
+déclaration champ d'application TestClôtureVingtNeufFévrier:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureVingtNeufFévrier:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2024-02-29|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2024-08-31|
+
+#[test]
+déclaration champ d'application TestClôtureJuin:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureJuin:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-06-30|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2025-12-31|
+
+#[test]
+déclaration champ d'application TestClôtureQuinzeMars:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureQuinzeMars:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-03-15|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2025-09-15|
+
+#[test]
+déclaration champ d'application TestClôtureTrenteAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureTrenteAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-30|
+    -- associé_unique: vrai
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml2279_2009_01_01
+
+#[test]
+déclaration champ d'application TestTexte2025Septembre:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2025Septembre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-09-30| }).texte
+  assertion texte sous forme Ccoml2279_2009_01_01
+
+#[test]
+déclaration champ d'application TestTexte2025Octobre:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2025Octobre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-10-01| }).texte
+  assertion texte sous forme Ccoml2279_2025_10_01
+
+#[test]
+déclaration champ d'application TestPlusieursAssociés:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestPlusieursAssociés:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: faux
+  }
+  assertion non r.délai_légal
+
+#[test]
+déclaration champ d'application TestAssociéUnique:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestAssociéUnique:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+  }
+  assertion r.délai_légal
+
+#[test]
+déclaration champ d'application TestDépôtDernierJour:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtDernierJour:
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+    -- associé_personne_physique: vrai
+    -- associé_président: vrai
+    -- date_dépôt: |2026-06-30|
+  }
+  assertion r.vaut_approbation
+
+#[test]
+déclaration champ d'application TestDépôtTardif:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtTardif:
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+    -- associé_personne_physique: vrai
+    -- associé_président: vrai
+    -- date_dépôt: |2026-07-01|
+  }
+  assertion non r.vaut_approbation
+
+#[test]
+déclaration champ d'application TestDépôtAssociéPersonneMorale:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtAssociéPersonneMorale:
+  # Associé unique personne morale, présidente : pas d'effet.
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+    -- associé_personne_physique: faux
+    -- associé_président: vrai
+    -- date_dépôt: |2026-03-15|
+  }
+  assertion non r.vaut_approbation
+
+#[test]
+déclaration champ d'application TestDépôtPrésidentTiers:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtPrésidentTiers:
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique: vrai
+    -- associé_personne_physique: vrai
+    -- associé_président: faux
+    -- date_dépôt: |2026-03-15|
+  }
+  assertion non r.vaut_approbation
+```

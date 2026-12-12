@@ -1,0 +1,252 @@
+> Module Ccom_l233_6
+
+## Code de commerce, article L233-6
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 2 : Des notifications et des informations_
+
+**Prises de participation à mentionner dans le rapport.** Le champ
+PriseDeParticipation dit si une prise de participation de l'exercice est
+mentionnée dans le rapport présenté aux associés (alinéa 1) : participation
+dans une société ayant son siège en France représentant plus du vingtième, du
+dixième, du cinquième, du tiers ou de la moitié de son capital, ou prise de
+contrôle d'une telle société. Une seule rédaction, en vigueur depuis le
+21 septembre 2000 (LEGIARTI000006229196), vérifiée le 12 décembre 2026 dans
+la base LEGI de la DILA.
+
+Lectures retenues : la date d'appréciation est la clôture de l'exercice ; les
+fractions du capital détenues à l'ouverture et à la clôture sont des entrées,
+entre 0 et 1 ; une participation « a été prise » quand la fraction détenue à
+la clôture dépasse un seuil qu'elle ne dépassait pas à l'ouverture ; le tiers
+est exact (trois fois la fraction contre 1). Laissé à l'appréciation : la
+prise de contrôle (entrée, article L. 233-3), le siège de la société, et le
+compte rendu de l'activité des filiales par branche d'activité (alinéa 2).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2336_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Seuil:
+  -- AucunSeuil
+  -- Vingtième
+  -- Dixième
+  -- Cinquième
+  -- Tiers
+  -- Moitié
+
+déclaration champ d'application PriseDeParticipation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Fraction du capital détenue à l'ouverture de l'exercice, de 0 à 1.
+  entrée fraction_à_l_ouverture contenu décimal
+  # Fraction du capital détenue à la clôture de l'exercice, de 0 à 1.
+  entrée fraction_à_la_clôture contenu décimal
+  # Société ayant son siège social sur le territoire de la République
+  # française.
+  entrée siège_en_france contenu booléen
+  # Contrôle de la société pris au cours de l'exercice.
+  entrée contrôle_pris contenu booléen
+  interne texte contenu Texte
+  interne dépasse contenu booléen dépend de fraction contenu décimal, seuil contenu Seuil
+  interne rang contenu entier dépend de fraction contenu décimal
+  # Le plus haut seuil dépassé à la clôture.
+  résultat seuil_dépassé contenu Seuil
+  # Un seuil a été franchi à la hausse pendant l'exercice.
+  résultat seuil_franchi contenu booléen
+  résultat mention_requise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml2336_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006229196
+
+Lorsqu'une société a pris, au cours d'un exercice, une participation dans une
+société ayant son siège social sur le territoire de la République française
+représentant plus du vingtième, du dixième, du cinquième, du tiers ou de la
+moitié du capital de cette société ou s'est assuré le contrôle d'une telle
+société, il en est fait mention dans le rapport présenté aux associés sur les
+opérations de l'exercice et, le cas échéant, dans le rapport des commissaires
+aux comptes.
+
+Le conseil d'administration, le directoire ou le gérant d'une société rend
+compte dans son rapport de l'activité et des résultats de l'ensemble de la
+société, des filiales de la société et des sociétés qu'elle contrôle par
+branche d'activité. Lorsque cette société établit et publie des comptes
+consolidés, le rapport ci-dessus mentionné peut être inclus dans le rapport
+sur la gestion du groupe mentionné à l'article L. 233-26.
+
+### Calcul
+
+```catala
+champ d'application PriseDeParticipation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « plus du vingtième, du dixième, du cinquième, du tiers ou de
+  # la moitié du capital ».
+  définition dépasse de fraction, seuil égal à
+    selon seuil sous forme
+    -- AucunSeuil: vrai
+    -- Vingtième: fraction > 5 %
+    -- Dixième: fraction > 10 %
+    -- Cinquième: fraction > 20 %
+    -- Tiers: fraction * 3,0 > 1,0
+    -- Moitié: fraction > 50 %
+
+  définition rang de fraction égal à
+    si dépasse de fraction, Moitié alors 5
+    sinon si dépasse de fraction, Tiers alors 4
+    sinon si dépasse de fraction, Cinquième alors 3
+    sinon si dépasse de fraction, Dixième alors 2
+    sinon si dépasse de fraction, Vingtième alors 1
+    sinon 0
+
+  définition seuil_dépassé sous condition texte sous forme Ccoml2336_2000_09_21
+  conséquence égal à
+    soit r égal à rang de fraction_à_la_clôture dans
+    si r = 5 alors Moitié
+    sinon si r = 4 alors Tiers
+    sinon si r = 3 alors Cinquième
+    sinon si r = 2 alors Dixième
+    sinon si r = 1 alors Vingtième
+    sinon AucunSeuil
+
+  définition seuil_franchi sous condition texte sous forme Ccoml2336_2000_09_21
+  conséquence égal à
+    (rang de fraction_à_la_clôture) > (rang de fraction_à_l_ouverture)
+
+  # Alinéa 1 : participation « dans une société ayant son siège social sur
+  # le territoire de la République française », ou contrôle « d'une telle
+  # société ».
+  définition mention_requise sous condition texte sous forme Ccoml2336_2000_09_21
+  conséquence égal à siège_en_france et (seuil_franchi ou contrôle_pris)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVingtièmeExact:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestVingtièmeExact:
+  # 5 % exactement : pas « plus du vingtième ».
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2025-12-31|
+    -- fraction_à_l_ouverture: 0 %
+    -- fraction_à_la_clôture: 5 %
+    -- siège_en_france: vrai
+    -- contrôle_pris: faux
+  }
+  assertion r.seuil_dépassé sous forme AucunSeuil
+  assertion non r.mention_requise
+
+#[test]
+déclaration champ d'application TestPlusDuVingtième:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestPlusDuVingtième:
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2025-12-31|
+    -- fraction_à_l_ouverture: 0 %
+    -- fraction_à_la_clôture: 6 %
+    -- siège_en_france: vrai
+    -- contrôle_pris: faux
+  }
+  assertion r.seuil_dépassé sous forme Vingtième
+  assertion r.mention_requise
+
+#[test]
+déclaration champ d'application TestTiers:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestTiers:
+  # De 25 % à 33,34 % : le tiers est franchi.
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2019-12-31|
+    -- fraction_à_l_ouverture: 25 %
+    -- fraction_à_la_clôture: 33,34 %
+    -- siège_en_france: vrai
+    -- contrôle_pris: faux
+  }
+  assertion r.seuil_dépassé sous forme Tiers
+  assertion r.mention_requise
+
+#[test]
+déclaration champ d'application TestSousLeTiers:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestSousLeTiers:
+  # De 25 % à 33,33 % : sous le tiers, aucun nouveau seuil.
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_à_l_ouverture: 25 %
+    -- fraction_à_la_clôture: 33,33 %
+    -- siège_en_france: vrai
+    -- contrôle_pris: faux
+  }
+  assertion r.seuil_dépassé sous forme Cinquième
+  assertion non r.seuil_franchi
+  assertion non r.mention_requise
+
+#[test]
+déclaration champ d'application TestMoitiéÀLÉtranger:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestMoitiéÀLÉtranger:
+  # Société dont le siège est à l'étranger : pas de mention au titre de cet
+  # article.
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_à_l_ouverture: 0 %
+    -- fraction_à_la_clôture: 60 %
+    -- siège_en_france: faux
+    -- contrôle_pris: vrai
+  }
+  assertion r.seuil_dépassé sous forme Moitié
+  assertion non r.mention_requise
+
+#[test]
+déclaration champ d'application TestContrôleSansSeuil:
+  résultat r contenu PriseDeParticipation
+
+champ d'application TestContrôleSansSeuil:
+  # Contrôle pris sans franchir de seuil de capital (pacte, droits de vote).
+  définition r égal à résultat de PriseDeParticipation avec {
+    -- date_appréciation: |2026-12-31|
+    -- fraction_à_l_ouverture: 40 %
+    -- fraction_à_la_clôture: 40 %
+    -- siège_en_france: vrai
+    -- contrôle_pris: vrai
+  }
+  assertion non r.seuil_franchi
+  assertion r.mention_requise
+```

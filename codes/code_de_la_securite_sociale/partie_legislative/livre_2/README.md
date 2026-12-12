@@ -2,14 +2,14 @@
 
 [Code de la sécurité sociale](../../README.md) › [Partie législative](../README.md)
 
-269 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+269 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Titre I : Organismes locaux et régionaux - Organismes à circonscription nationale](titre_1/README.md): 36 articles
 - [Titre II : Organismes nationaux](titre_2/README.md): 72 articles
 - [Titre III : Dispositions communes à toutes les caisses](titre_3/README.md): 16 articles
-- [Titre IV : Ressources](titre_4/README.md): 117 articles
+- [Titre IV : Ressources](titre_4/README.md): 117 articles, 5 in Catala
 - [Titre V : Régime financier](titre_5/README.md): 8 articles
 - [Titre 6 : Prévention, information et éducation sanitaires, action sanitaire et sociale](titre_6/README.md): 4 articles
 - [Titre VII : Dispositions diverses](titre_7/README.md): 4 articles

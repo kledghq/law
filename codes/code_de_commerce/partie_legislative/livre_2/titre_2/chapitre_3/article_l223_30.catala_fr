@@ -1,0 +1,438 @@
+> Module Ccom_l223_30
+
+## Code de commerce, article L223-30
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Majorités des modifications des statuts d'une SARL.** Le champ
+ModificationStatuts dit si le quorum est atteint et si la décision est
+adoptée. Changement de nationalité : unanimité (premier alinéa). Déplacement
+du siège social : plus de la moitié des parts (premier et troisième alinéas).
+Augmentation de capital par incorporation de bénéfices ou de réserves : au
+moins la moitié des parts (sixième alinéa). Autres modifications : pour une
+société constituée après la publication de la loi n° 2005-882 du 2 août 2005
+(Journal officiel du 3 août 2005), ou qui a opté à l'unanimité (quatrième
+alinéa), quorum du quart des parts sur première convocation, du cinquième sur
+deuxième, et majorité des deux tiers des parts des associés présents ou
+représentés (troisième alinéa) ; pour une société constituée avant et qui n'a
+pas opté, au moins les trois quarts des parts sociales, sans quorum (deuxième
+alinéa).
+
+Lectures retenues : « constituée après la publication » se lit date de
+constitution postérieure au 3 août 2005 ; une part donne une voix. Restent à
+l'appréciation : les quorums et la majorité plus élevés que les statuts d'une
+société du régime de 2005 peuvent prévoir, la prorogation de la deuxième
+assemblée de deux mois au plus, le déplacement du siège décidé par le gérant
+(huitième alinéa de l'article L223-18), l'interdiction d'augmenter
+l'engagement d'un associé sans son accord, la nullité.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22330_2014_12_22
+  -- Ccoml22330_2019_07_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Décision:
+  -- ChangementDeNationalité
+  -- DéplacementDuSiège
+  -- IncorporationDeRéserves
+  -- AutreModification
+
+déclaration champ d'application ModificationStatuts:
+  # Date de la décision.
+  entrée date_appréciation contenu date
+  entrée décision contenu Décision
+  entrée date_constitution contenu date
+  # La société, constituée avant, a opté à l'unanimité pour le troisième
+  # alinéa (quatrième alinéa).
+  entrée option_pour_le_régime_de_2005 contenu booléen
+  entrée parts_totales contenu entier
+  # Parts des associés présents ou représentés.
+  entrée parts_présentes contenu entier
+  entrée voix_pour contenu entier
+  entrée deuxième_convocation contenu booléen
+  interne texte contenu Texte
+  résultat régime_de_2005 contenu booléen
+  résultat quorum_atteint contenu booléen
+  résultat adoptée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-12-22|
+  conséquence égal à Ccoml22330_2014_12_22
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22330_2019_07_21
+```
+
+### Version du 2014-12-22 au 2019-07-21 | LEGIARTI000029946665
+
+Les associés ne peuvent, si ce n'est à l'unanimité, changer la nationalité de
+la société. Sous réserve du huitième alinéa de l'article L. 223-18, le
+déplacement du siège social est décidé par un ou plusieurs associés
+représentant plus de la moitié des parts sociales.
+
+Toutes autres modifications des statuts sont décidées par les associés
+représentant au moins les trois quarts des parts sociales. Toute clause
+exigeant une majorité plus élevée est réputée non écrite.
+
+Toutefois, pour les modifications statutaires des sociétés à responsabilité
+limitée constituées après la publication de la loi n° 2005-882 du 2 août 2005
+en faveur des petites et moyennes entreprises, l'assemblée ne délibère
+valablement que si les associés présents ou représentés possèdent au moins,
+sur première convocation, le quart des parts et, sur deuxième convocation, le
+cinquième de celles-ci. A défaut de ce quorum, la deuxième assemblée peut être
+prorogée à une date postérieure de deux mois au plus à celle à laquelle elle
+avait été convoquée. Dans l'un ou l'autre de ces deux cas, les modifications
+sont décidées à la majorité des deux tiers des parts détenues par les associés
+présents ou représentés, à l'exception du déplacement du siège social, décidé
+par un ou plusieurs associés représentant plus de la moitié des parts. Les
+statuts peuvent prévoir des quorums ou une majorité plus élevés, sans pouvoir,
+pour cette dernière, exiger l'unanimité des associés.
+
+Les sociétés constituées antérieurement à la publication de la loi n° 2005-882
+du 2 août 2005 précitée peuvent, sur décision prise à l'unanimité des
+associés, être régies par les dispositions du troisième alinéa.
+
+La majorité ne peut en aucun cas obliger un associé à augmenter son engagement
+social.
+
+Par dérogation aux dispositions des deuxième et troisième alinéas, la décision
+d'augmenter le capital par incorporation de bénéfices ou de réserves est prise
+par les associés représentant au moins la moitié des parts sociales.
+
+### Version à compter du 2019-07-21 | LEGIARTI000038799345
+
+Les associés ne peuvent, si ce n'est à l'unanimité, changer la nationalité de
+la société. Sous réserve du huitième alinéa de l'article L. 223-18, le
+déplacement du siège social est décidé par un ou plusieurs associés
+représentant plus de la moitié des parts sociales.
+
+Toutes autres modifications des statuts sont décidées par les associés
+représentant au moins les trois quarts des parts sociales. Toute clause
+exigeant une majorité plus élevée est réputée non écrite.
+
+Toutefois, pour les modifications statutaires des sociétés à responsabilité
+limitée constituées après la publication de la loi n° 2005-882 du 2 août 2005
+en faveur des petites et moyennes entreprises, l'assemblée ne délibère
+valablement que si les associés présents ou représentés possèdent au moins,
+sur première convocation, le quart des parts et, sur deuxième convocation, le
+cinquième de celles-ci. A défaut de ce quorum, la deuxième assemblée peut être
+prorogée à une date postérieure de deux mois au plus à celle à laquelle elle
+avait été convoquée. Dans l'un ou l'autre de ces deux cas, les modifications
+sont décidées à la majorité des deux tiers des parts détenues par les associés
+présents ou représentés, à l'exception du déplacement du siège social, décidé
+par un ou plusieurs associés représentant plus de la moitié des parts. Les
+statuts peuvent prévoir des quorums ou une majorité plus élevés, sans pouvoir,
+pour cette dernière, exiger l'unanimité des associés.
+
+Les sociétés constituées antérieurement à la publication de la loi n° 2005-882
+du 2 août 2005 précitée peuvent, sur décision prise à l'unanimité des
+associés, être régies par les dispositions du troisième alinéa.
+
+La majorité ne peut en aucun cas obliger un associé à augmenter son engagement
+social.
+
+Par dérogation aux dispositions des deuxième et troisième alinéas, la décision
+d'augmenter le capital par incorporation de bénéfices ou de réserves est prise
+par les associés représentant au moins la moitié des parts sociales.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+```catala
+champ d'application ModificationStatuts:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Troisième et quatrième alinéas : sociétés constituées après la publication
+  # de la loi du 2 août 2005 (JO du 3 août 2005), ou ayant opté.
+  définition régime_de_2005 égal à
+    date_constitution > |2005-08-03| ou option_pour_le_régime_de_2005
+
+  # Pas de quorum hors du troisième alinéa.
+  étiquette sans_quorum
+  définition quorum_atteint sous condition non (texte sous forme AucunTexte)
+  conséquence égal à vrai
+
+  # Troisième alinéa : le quart des parts sur première convocation, le
+  # cinquième sur deuxième.
+  exception sans_quorum
+  définition quorum_atteint sous condition
+    non (texte sous forme AucunTexte)
+    et régime_de_2005
+    et décision sous forme AutreModification
+  conséquence égal à
+    si deuxième_convocation
+    alors parts_présentes * 5 >= parts_totales
+    sinon parts_présentes * 4 >= parts_totales
+
+  définition adoptée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    parts_totales > 0 et quorum_atteint et
+    (selon décision sous forme
+     # Premier alinéa : unanimité.
+     -- ChangementDeNationalité: voix_pour = parts_totales
+     # Premier et troisième alinéas : plus de la moitié des parts.
+     -- DéplacementDuSiège: voix_pour * 2 > parts_totales
+     # Sixième alinéa : au moins la moitié des parts.
+     -- IncorporationDeRéserves: voix_pour * 2 >= parts_totales
+     # Troisième alinéa : deux tiers des parts présentes ou représentées ;
+     # deuxième alinéa : trois quarts des parts sociales.
+     -- AutreModification:
+       (si régime_de_2005
+        alors voix_pour * 3 >= parts_présentes * 2
+        sinon voix_pour * 4 >= parts_totales * 3))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-21| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22330_2014_12_22
+
+#[test]
+déclaration champ d'application TestTexte2019Juillet:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019Juillet:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-07-21| }).texte
+  assertion texte sous forme Ccoml22330_2019_07_21
+
+#[test]
+déclaration champ d'application TestRégime2005DeuxTiers:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestRégime2005DeuxTiers:
+  # 300 parts présentes sur 1 000 (quorum du quart), 200 pour : deux tiers.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |2010-01-01|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 300
+    -- voix_pour: 200
+    -- deuxième_convocation: faux
+  }
+  assertion r.régime_de_2005
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestRégime2005SousDeuxTiers:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestRégime2005SousDeuxTiers:
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2019-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |2010-01-01|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 300
+    -- voix_pour: 199
+    -- deuxième_convocation: faux
+  }
+  assertion r.quorum_atteint
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestQuorumQuartManqué:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestQuorumQuartManqué:
+  # 249 parts présentes sur 1 000 : sous le quart, même à l'unanimité.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |2005-08-04|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 249
+    -- voix_pour: 249
+    -- deuxième_convocation: faux
+  }
+  assertion non r.quorum_atteint
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestQuorumCinquième:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestQuorumCinquième:
+  # Deuxième convocation : 200 parts présentes sur 1 000 suffisent.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |2005-08-04|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 200
+    -- voix_pour: 134
+    -- deuxième_convocation: vrai
+  }
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestAncienRégimeTroisQuarts:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestAncienRégimeTroisQuarts:
+  # Société constituée le 3 août 2005, sans option : trois quarts des parts.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |2005-08-03|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 750
+    -- voix_pour: 750
+    -- deuxième_convocation: faux
+  }
+  assertion non r.régime_de_2005
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestAncienRégimeSousTroisQuarts:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestAncienRégimeSousTroisQuarts:
+  # 749 parts sur 1 000 : rejetée, alors que les deux tiers des présents sont
+  # atteints.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |1998-05-12|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 800
+    -- voix_pour: 749
+    -- deuxième_convocation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAncienRégimeOption:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestAncienRégimeOption:
+  # La même société après option unanime : deux tiers des présents.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: AutreModification
+    -- date_constitution: |1998-05-12|
+    -- option_pour_le_régime_de_2005: vrai
+    -- parts_totales: 1000
+    -- parts_présentes: 800
+    -- voix_pour: 749
+    -- deuxième_convocation: faux
+  }
+  assertion r.régime_de_2005
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestNationalité:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestNationalité:
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: ChangementDeNationalité
+    -- date_constitution: |2010-01-01|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 1000
+    -- voix_pour: 999
+    -- deuxième_convocation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestSiège:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestSiège:
+  # Déplacement du siège : 501 parts sur 1 000.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: DéplacementDuSiège
+    -- date_constitution: |2010-01-01|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 501
+    -- voix_pour: 501
+    -- deuxième_convocation: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestSiègeMoitié:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestSiègeMoitié:
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: DéplacementDuSiège
+    -- date_constitution: |1998-05-12|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 500
+    -- voix_pour: 500
+    -- deuxième_convocation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestIncorporation:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestIncorporation:
+  # Incorporation de réserves : la moitié des parts suffit, sans quorum.
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2026-06-30|
+    -- décision: IncorporationDeRéserves
+    -- date_constitution: |2010-01-01|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 1000
+    -- parts_présentes: 500
+    -- voix_pour: 500
+    -- deuxième_convocation: faux
+  }
+  assertion r.adoptée
+```

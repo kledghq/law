@@ -1,0 +1,166 @@
+> Module Travail_l6243_2
+
+> Usage de Travail_d6243_5
+
+## Code du travail, article L6243-2
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre III : Aides à l'apprentissage ; Section 2 : Exonération de charges salariales._
+
+**Exonération de cotisations salariales de l'apprenti.** Le champ
+ExonérationApprenti partage la rémunération d'un mois entre la part
+inférieure ou égale au plafond, exonérée de la totalité des cotisations
+salariales d'origine légale et conventionnelle, et la part au-dessus, qui y
+est soumise. Le plafond vient de l'article D. 6243-5 (module
+Travail_d6243_5) : 79 % du salaire minimum de croissance, 50 % pour les
+contrats conclus à compter du 1er mars 2025, ce que la loi borne depuis
+cette date (« ne peut excéder 50 % »). La CSG et la CRDS de l'apprenti ne
+relèvent pas de cet article.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill62432_2019_01_01
+  -- Travaill62432_2025_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExonérationApprenti:
+  # Un jour du mois considéré.
+  entrée date_appréciation contenu date
+  entrée date_de_conclusion_du_contrat contenu date
+  entrée rémunération contenu argent
+  # Salaire minimum de croissance en vigueur au titre du mois.
+  entrée salaire_minimum_du_mois contenu argent
+  interne texte contenu Texte
+  résultat plafond contenu argent
+  résultat part_exonérée contenu argent
+  résultat part_soumise contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill62432_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Travaill62432_2025_03_01
+```
+
+### Version du 2019-01-01 au 2025-03-01 | LEGIARTI000037947681
+
+L'apprenti est exonéré de la totalité des cotisations salariales d'origine
+légale et conventionnelle pour la part de sa rémunération inférieure ou égale
+à un plafond fixé par décret.
+
+### Version à compter du 2025-03-01 | LEGIARTI000051284811
+
+L'apprenti est exonéré de la totalité des cotisations salariales d'origine
+légale et conventionnelle pour la part de sa rémunération inférieure ou égale
+à un plafond fixé par décret. Ce plafond ne peut excéder 50 % du salaire
+minimum de croissance.
+
+```catala
+champ d'application ExonérationApprenti:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition plafond égal à 0 €
+
+  # « un plafond fixé par décret » (les deux rédactions) ; depuis le
+  # 1er mars 2025, « ce plafond ne peut excéder 50 % du salaire minimum de
+  # croissance », ce que le décret respecte pour les contrats qu'il vise.
+  exception sans_texte
+  définition plafond sous condition
+    texte sous forme Travaill62432_2019_01_01
+    ou texte sous forme Travaill62432_2025_03_01
+  conséquence égal à
+    (résultat de Travail_d6243_5.Plafond avec {
+      -- date_appréciation: date_appréciation
+      -- date_de_conclusion_du_contrat: date_de_conclusion_du_contrat
+      -- salaire_minimum_du_mois: salaire_minimum_du_mois
+    }).plafond
+
+  # « pour la part de sa rémunération inférieure ou égale à un plafond »
+  définition part_exonérée égal à
+    si rémunération <= 0 € alors 0 €
+    sinon Argent.min de rémunération, plafond
+  définition part_soumise égal à
+    si rémunération <= 0 € alors 0 € sinon rémunération - part_exonérée
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestApprenti:
+  résultat sous_le_plafond contenu ExonérationApprenti
+  résultat ancien_contrat contenu ExonérationApprenti
+  résultat nouveau_contrat contenu ExonérationApprenti
+
+champ d'application TestApprenti:
+  # 53 % du SMIC, contrat de 2024 : tout est exonéré.
+  définition sous_le_plafond égal à résultat de ExonérationApprenti avec {
+    -- date_appréciation: |2025-06-30|
+    -- date_de_conclusion_du_contrat: |2024-09-01|
+    -- rémunération: 954,95 €
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion sous_le_plafond.part_exonérée = 954,95 €
+  assertion sous_le_plafond.part_soumise = 0 €
+  # 1 600 €, contrat de 2024 : plafond de 1 423,42 €.
+  définition ancien_contrat égal à résultat de ExonérationApprenti avec {
+    -- date_appréciation: |2025-06-30|
+    -- date_de_conclusion_du_contrat: |2024-09-01|
+    -- rémunération: 1 600 €
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion ancien_contrat.part_soumise = 176,58 €
+  # La même paie, contrat de septembre 2025 : plafond de 900,90 €.
+  définition nouveau_contrat égal à résultat de ExonérationApprenti avec {
+    -- date_appréciation: |2025-09-30|
+    -- date_de_conclusion_du_contrat: |2025-09-01|
+    -- rémunération: 954,95 €
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion nouveau_contrat.part_exonérée = 900,90 €
+  assertion nouveau_contrat.part_soumise = 54,05 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu ExonérationApprenti
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de ExonérationApprenti avec {
+    -- date_appréciation: |2026-12-12|
+    -- date_de_conclusion_du_contrat: |2025-09-01|
+    -- rémunération: 85 899 345,92 €
+    -- salaire_minimum_du_mois: 1 823,03 €
+  }
+  assertion r.part_exonérée = 911,52 €
+  assertion r.part_soumise = 85 898 434,40 €
+```

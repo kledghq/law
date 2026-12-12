@@ -2,13 +2,13 @@
 
 [Code de la sécurité sociale](../../../../../../../README.md) › [Partie réglementaire - Décrets simples](../../../../../../README.md) › [Livre II : Organisation du régime général - Action sanitaire et sociale des caisses](../../../../../README.md) › [Titre IV : Ressources](../../../../README.md) › [Chapitre 2 : Assiette, taux et calcul des cotisations](../../../README.md) › [Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés](../../README.md) › [Sous-section 2 : Dispositions propres à chaque branche](../README.md)
 
-24 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+24 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
 - [Article D242-6](article_d242_6.md)
 - [Article D242-6-1](article_d242_6_1.md)
-- [Article D242-6-2](article_d242_6_2.md)
+- [Article D242-6-2](article_d242_6_2.catala_fr): in Catala, module Securite_sociale_d242_6_2
 - [Article D242-6-3](article_d242_6_3.md)
 - [Article D242-6-4](article_d242_6_4.md)
 - [Article D242-6-5](article_d242_6_5.md)

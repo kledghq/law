@@ -1,0 +1,157 @@
+> Module Travail_l6331_6
+
+## Code du travail, article L6331-6
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 3 : Employeurs de dix salariés et plus_
+
+**What this article computes.** Contribution dédiée au financement du compte
+personnel de formation des titulaires d'un contrat à durée déterminée
+(« CPF-CDD ») : 1 % du revenu d'activité retenu pour le calcul des
+cotisations sociales de ces salariés. Le champ Contribution donne le
+montant. Même taux dans OpenFisca (formation.toute_entreprise.cdd).
+
+Les contrats qui n'y donnent pas lieu (emplois saisonniers du 3° de l'article
+L. 1242-2, contrats dont la liste est fixée par décret) sont écartés par
+l'appelant : l'entrée est le revenu d'activité des seuls contrats à durée
+déterminée soumis. Lecture retenue : l'article ne dit pas comment arrondir ;
+le montant est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill63316_2019_01_01
+  -- Travaill63316_2019_08_23
+  -- Travaill63316_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  # Revenu d'activité des titulaires d'un CDD soumis à la contribution.
+  entrée revenu_activité_cdd contenu argent
+  résultat texte contenu Texte
+  résultat taux contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill63316_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-08-23|
+  conséquence égal à Travaill63316_2019_08_23
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill63316_2022_01_01
+```
+
+### Version du 2019-01-01 au 2019-08-23 | LEGIARTI000037387015
+
+Les employeurs s'acquittent d'une contribution dédiée au financement du compte
+personnel de formation égale à 1 % du revenu d'activité retenu pour le calcul
+des cotisations sociales des titulaires d'un contrat à durée déterminée
+mentionnées à l'article L. 242-1 du code de la sécurité sociale et à l'article
+L. 741-10 du code rural et de la pêche maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+Les contrats déterminés par décret et ceux visant les salariés occupant un
+emploi à caractère saisonnier défini au 3° de l'article L. 1242-2 ne donnent
+pas lieu au versement de cette contribution.
+
+### Version du 2019-08-23 au 2022-01-01 | LEGIARTI000038952116
+
+Les employeurs s'acquittent d'une contribution dédiée au financement du compte
+personnel de formation égale à 1 % du revenu d'activité retenu pour le calcul
+des cotisations sociales des titulaires d'un contrat à durée déterminée
+mentionnées à l'article L. 242-1 du code de la sécurité sociale et à l'article
+L. 741-10 du code rural et de la pêche maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 et est versée à France compétences.
+
+Les contrats déterminés par décret et ceux visant les salariés occupant un
+emploi à caractère saisonnier défini au 3° de l'article L. 1242-2 ne donnent
+pas lieu au versement de cette contribution.
+
+### Version à compter du 2022-01-01 | LEGIARTI000043701735
+
+Les employeurs s'acquittent d'une contribution dédiée au financement du compte
+personnel de formation égale à 1 % du revenu d'activité retenu pour le calcul
+des cotisations sociales des titulaires d'un contrat à durée déterminée
+mentionnées à l'article L. 242-1 du code de la sécurité sociale et à l'article
+L. 741-10 du code rural et de la pêche maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au I de l'article
+L. 6131-3, selon la périodicité applicable en matière de cotisations et de
+contributions de sécurité sociale. Elle est versée à France compétences selon
+les modalités prévues au I de l'article L. 6131-4.
+
+Les contrats à durée déterminée ayant pour objet principal l'accès ou le
+maintien dans l'emploi des salariés par la formation professionnelle ou en
+alternance, dont la liste est fixée par décret et ceux visant les salariés
+occupant un emploi à caractère saisonnier défini au 3° de l'article L. 1242-2
+ne donnent pas lieu au versement de cette contribution.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, dans les trois rédactions.
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,01
+
+  définition montant égal à (Argent.positif de revenu_activité_cdd) * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat r contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  définition r égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-31|
+    -- revenu_activité_cdd: 2 345,67 €
+  }
+  # 2^33 centimes.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2019-03-31|
+    -- revenu_activité_cdd: 85 899 345,92 €
+  }
+  assertion r.montant = 23,46 €
+  assertion grand.montant = 858 993,46 €
+  assertion grand.texte sous forme Travaill63316_2019_01_01
+```

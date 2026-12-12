@@ -1,0 +1,245 @@
+> Module Ccom_l223_26
+
+## Code de commerce, article L223-26
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Délai d'approbation des comptes d'une SARL (premier alinéa).** Le champ
+DélaiApprobation donne le dernier jour où les associés réunis en assemblée
+peuvent approuver le rapport de gestion, l'inventaire et les comptes annuels :
+six mois après la clôture de l'exercice. Reste à l'appréciation : la
+prolongation du délai par décision de justice (elle déplace la date, que ce
+champ ne connaît pas). Le délai de communication des documents aux associés
+(deuxième alinéa) est fixé par décret (R223-18), pas par cet article.
+
+Lecture retenue. « Dans les six mois de la clôture » : le même jour du
+sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
+le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
+février). La date d'appréciation est la date de clôture de l'exercice.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22326_2017_07_14
+  -- Ccoml22326_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-07-14|
+  conséquence égal à Ccoml22326_2017_07_14
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml22326_2025_01_01
+```
+
+### Version du 2017-07-14 au 2025-01-01 | LEGIARTI000035181800
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice sous réserve de
+prolongation de ce délai par décision de justice. Si l'assemblée des associés
+n'a pas été réunie dans ce délai, le ministère public ou toute personne
+intéressée peut saisir le président du tribunal compétent statuant en référé
+afin d'enjoindre, le cas échéant sous astreinte, aux gérants de convoquer
+cette assemblée ou de désigner un mandataire pour y procéder.
+
+Les documents visés à l'alinéa précédent, le texte des résolutions proposées
+ainsi que le cas échéant, le rapport des commissaires aux comptes, les comptes
+consolidés et le rapport sur la gestion du groupe sont communiqués aux
+associés dans les conditions et délais déterminés par décret en Conseil
+d'Etat. Toute délibération, prise en violation des dispositions du présent
+alinéa et du décret pris pour son application, peut être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+Le I de l'article L. 225-100-1 s'applique au rapport de gestion. Le cas
+échéant, le II de l'article L. 225-100-1 s'applique au rapport consolidé de
+gestion.
+
+### Version à compter du 2025-01-01 | LEGIARTI000048535091
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants, sont soumis à l'approbation des associés réunis en assemblée, dans le
+délai de six mois à compter de la clôture de l'exercice sous réserve de
+prolongation de ce délai par décision de justice. Si l'assemblée des associés
+n'a pas été réunie dans ce délai, le ministère public ou toute personne
+intéressée peut saisir le président du tribunal compétent statuant en référé
+afin d'enjoindre, le cas échéant sous astreinte, aux gérants de convoquer
+cette assemblée ou de désigner un mandataire pour y procéder.
+
+Les documents visés à l'alinéa précédent, le texte des résolutions proposées
+ainsi que le cas échéant, le rapport des commissaires aux comptes, le rapport
+de certification des informations en matière de durabilité, les comptes
+consolidés et le rapport sur la gestion du groupe sont communiqués aux
+associés dans les conditions et délais déterminés par décret en Conseil
+d'Etat. Toute délibération, prise en violation des dispositions du présent
+alinéa et du décret pris pour son application, peut être annulée.
+
+A compter de la communication prévue à l'alinéa précédent, tout associé a la
+faculté de poser par écrit des questions auxquelles le gérant est tenu de
+répondre au cours de l'assemblée.
+
+L'associé peut, en outre, et à toute époque, obtenir communication, dans les
+conditions fixées par décret en Conseil d'Etat, des documents sociaux
+déterminés par ledit décret et concernant les trois derniers exercices.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application, est réputée non écrite.
+
+```catala
+champ d'application DélaiApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « dans le délai de six mois à compter de la clôture »
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit six_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 6 mois dans
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors Date.dernier_jour_du_mois de six_mois
+    sinon six_mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-13| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestClôtureDécembre:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureDécembre:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-12-31|
+  }
+  assertion r.date_limite = |2026-06-30|
+
+#[test]
+déclaration champ d'application TestClôtureAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-31|
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestClôtureAoûtBissextile:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoûtBissextile:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2023-08-31|
+  }
+  assertion r.date_limite = |2024-02-29|
+
+#[test]
+déclaration champ d'application TestClôtureVingtNeufFévrier:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureVingtNeufFévrier:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2024-02-29|
+  }
+  assertion r.date_limite = |2024-08-31|
+
+#[test]
+déclaration champ d'application TestClôtureJuin:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureJuin:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-06-30|
+  }
+  assertion r.date_limite = |2025-12-31|
+
+#[test]
+déclaration champ d'application TestClôtureQuinzeMars:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureQuinzeMars:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-03-15|
+  }
+  assertion r.date_limite = |2025-09-15|
+
+#[test]
+déclaration champ d'application TestClôtureTrenteAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureTrenteAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-30|
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22326_2017_07_14
+
+#[test]
+déclaration champ d'application TestTexte2024Fin:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2024Fin:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme Ccoml22326_2017_07_14
+
+#[test]
+déclaration champ d'application TestTexte2025:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2025:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-01-01| }).texte
+  assertion texte sous forme Ccoml22326_2025_01_01
+```

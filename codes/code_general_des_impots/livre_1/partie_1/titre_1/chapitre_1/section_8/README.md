@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre premier : Impôt sur le revenu](../README.md)
 
-14 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+14 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -13,7 +13,7 @@
 - [Article 204 E](article_204_e.md)
 - [Article 204 F](article_204_f.md)
 - [Article 204 G](article_204_g.md)
-- [Article 204 H](article_204_h.md)
+- [Article 204 H](article_204_h.catala_fr): in Catala, module Cgi_204_h
 - [Article 204 I](article_204_i.md)
 - [Article 204 J](article_204_j.md)
 - [Article 204 K](article_204_k.md)

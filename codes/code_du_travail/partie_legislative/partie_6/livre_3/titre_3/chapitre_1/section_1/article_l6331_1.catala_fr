@@ -1,0 +1,196 @@
+> Module Travail_l6331_1
+
+## Code du travail, article L6331-1
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 1 : Obligation de financement._
+
+**What this article computes.** Contribution à la formation professionnelle
+de l'employeur de moins de onze salariés : 0,55 % du revenu d'activité retenu
+pour le calcul des cotisations sociales (article L. 242-1 du code de la
+sécurité sociale), les rémunérations des apprentis étant exonérées. Le champ
+Contribution donne l'assiette et le montant. Même taux dans OpenFisca
+(contribution_unique_formation.contrib_formation_pro.moins_11_salaries).
+
+Jusqu'au 31 décembre 2021, les rémunérations exonérées de taxe sur les
+salaires par l'article 231 bis L du code général des impôts étaient aussi
+exonérées : entrée rémunérations_231_bis_l, sans effet ensuite. Le seuil de
+onze salariés se compte selon l'article L. 130-1 du code de la sécurité
+sociale (article L. 6331-1 A) : Securite_sociale_l130_1. Lecture retenue :
+l'article ne dit pas comment arrondir ; le montant est arrondi au centime le
+plus proche, l'arrondi de la déclaration est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill63311_2019_01_01
+  -- Travaill63311_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  # Revenu d'activité de la période, apprentis compris.
+  entrée revenu_activité contenu argent
+  entrée rémunérations_apprentis contenu argent
+  entrée rémunérations_231_bis_l contenu argent
+  résultat texte contenu Texte
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill63311_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill63311_2022_01_01
+
+  # La rédaction LEGIARTI000041472326 (du 2022-01-01 au 2021-06-25) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+  # La rédaction LEGIARTI000043701773 (du 2022-01-01 au 2021-12-31) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2019-01-01 au 2022-01-01 | LEGIARTI000037387044
+
+L'employeur de moins de onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 0,55 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations versées aux apprentis sont exonérées de cette
+contribution ; il en va de même des rémunérations exonérées de la taxe sur les
+salaires en application de l'article 231 bis L du code général des impôts.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+### Version du 2022-01-01 au 2021-06-25 | LEGIARTI000041472326
+
+L'employeur de moins de onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 0,55 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations versées aux apprentis sont exonérées de cette
+contribution.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+### Version du 2022-01-01 au 2021-12-31 | LEGIARTI000043701773
+
+L'employeur de moins de onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 0,55 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations versées aux apprentis sont exonérées de cette
+contribution.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code, selon la périodicité applicable en
+matière de cotisations et de contributions de sécurité sociale.
+
+### Version à compter du 2022-01-01 | LEGIARTI000044981927
+
+L'employeur de moins de onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 0,55 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations versées aux apprentis sont exonérées de cette
+contribution.
+
+Cette contribution est recouvrée dans les conditions prévues au I de l'article
+L. 6131-3 du présent code, selon la périodicité applicable en matière de
+cotisations et de contributions de sécurité sociale.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, première phrase.
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,0055
+
+  # Premier alinéa, seconde phrase : les rémunérations versées aux apprentis
+  # sont exonérées.
+  définition assiette égal à
+    Argent.positif de (revenu_activité - rémunérations_apprentis)
+
+  # Rédaction de 2019 : il en va de même des rémunérations exonérées de la
+  # taxe sur les salaires en application de l'article 231 bis L du CGI.
+  exception
+  définition assiette sous condition texte sous forme Travaill63311_2019_01_01
+  conséquence égal à
+    Argent.positif de
+      (revenu_activité - rémunérations_apprentis - rémunérations_231_bis_l)
+
+  définition montant égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat r2026 contenu Contribution
+  résultat r2021 contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  # 10 000 € dont 1 500 € d'apprentis : 8 500 x 0,55 % = 46,75 €.
+  définition r2026 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-31|
+    -- revenu_activité: 10 000 €
+    -- rémunérations_apprentis: 1 500 €
+    -- rémunérations_231_bis_l: 500 €
+  }
+  # En 2021, les 500 € de l'article 231 bis L sortent aussi : 8 000 x 0,55 %.
+  définition r2021 égal à résultat de Contribution avec {
+    -- date_appréciation: |2021-12-31|
+    -- revenu_activité: 10 000 €
+    -- rémunérations_apprentis: 1 500 €
+    -- rémunérations_231_bis_l: 500 €
+  }
+  # 2^33 centimes : 85 899 345,92 x 0,55 % = 472 446,40 €.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-31|
+    -- revenu_activité: 85 899 345,92 €
+    -- rémunérations_apprentis: 0 €
+    -- rémunérations_231_bis_l: 0 €
+  }
+  assertion r2026.assiette = 8 500 €
+  assertion r2026.montant = 46,75 €
+  assertion r2021.assiette = 8 000 €
+  assertion r2021.montant = 44 €
+  assertion grand.montant = 472 446,40 €
+```

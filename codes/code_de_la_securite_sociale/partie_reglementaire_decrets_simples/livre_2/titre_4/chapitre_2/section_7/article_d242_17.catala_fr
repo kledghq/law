@@ -1,0 +1,181 @@
+> Module Securite_sociale_d242_17
+
+## Code de la sécurité sociale, article D242-17
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 7 : Procédure de fixation du plafond des cotisations._
+
+**What this article computes.** ValeurJournalière
+donne la valeur journalière du plafond de la sécurité sociale : la valeur
+mensuelle multipliée par douze et divisée par le nombre de jours travaillés
+dans l'année du 3° du I de l'article L. 3121-64 du code du travail (218, donné
+en entrée), arrondie à l'euro le plus proche (article D. 242-18). Les règles
+de fixation annuelle de la valeur mensuelle (I à III) s'adressent au ministre
+et dépendent de l'évolution des salaires : elles ne sont pas écrites ici, la
+valeur mensuelle est une entrée (arrêté annuel). Les deux rédactions tenues
+ont la même valeur journalière (dernier alinéa, puis IV).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24217_2017_01_01
+  -- Securitesocialed24217_2021_07_30
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ValeurJournalière:
+  entrée date_appréciation contenu date
+  # Valeur mensuelle du plafond fixée par l'arrêté annuel.
+  entrée valeur_mensuelle contenu argent
+  # Nombre de jours travaillés dans l'année du 3° du I de l'article L. 3121-64
+  # du code du travail (218).
+  entrée jours_travaillés contenu entier
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat valeur_journalière contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Securitesocialed24217_2017_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-30|
+  conséquence égal à Securitesocialed24217_2021_07_30
+```
+
+### Version du 2017-01-01 au 2021-07-30 | LEGIARTI000033516182
+
+La valeur mensuelle du plafond est fixée, pour chaque année civile, à partir
+du plafond applicable au cours de l'année antérieure, ci-après dénommée année
+de référence. Elle tient compte de l'évolution moyenne estimée des salaires de
+cette année de référence prévue par le dernier rapport sur la situation et les
+perspectives économiques, sociales et financières de la nation annexé au
+projet de loi de finances.
+
+Le cas échéant, le plafond applicable au cours de l'année civile suivante
+tient compte de la nouvelle estimation de l'évolution moyenne des salaires de
+l'année de référence figurant dans le dernier rapport sur la situation et les
+perspectives économiques, sociales et financières de la nation annexé au
+projet de loi de finances.
+
+La valeur journalière du plafond est égale à la valeur mensuelle multipliée
+par 12 et divisée par le nombre de jours travaillés dans l'année fixé au 3° du
+I de l'article L. 3121-64du code du travail.
+
+### Version à compter du 2021-07-30 | LEGIARTI000043870904
+
+I.-La valeur mensuelle du plafond mentionné à l'article L. 241-3 est fixée,
+pour chaque année civile, à partir du plafond applicable au cours de l'année
+de référence, correspondant à l'année antérieure. Elle tient compte :
+
+1° De l'évolution moyenne estimée des salaires de cette année de référence
+prévue par le dernier rapport sur la situation et les perspectives
+économiques, sociales et financières de la nation annexé au projet de loi de
+finances de l'année ;
+
+2° Le cas échéant, de la correction de l'estimation de l'évolution moyenne des
+salaires de l'année précédant l'année de référence figurant dans le dernier
+rapport sur la situation et les perspectives économiques, sociales et
+financières de la nation annexé au projet de loi de finances de l'année.
+
+II.-Lorsque le résultat du calcul prévu au I est inférieur à la valeur du
+plafond en vigueur au cours de l'année de référence, cette dernière est
+reconduite pour l'année civile.
+
+III.-En cas de reconduction de la valeur du plafond selon les modalités
+prévues au II, la valeur du plafond pour l'année civile suivante est
+déterminée en tenant compte de l'évolution moyenne estimée des salaires de
+l'année précédente, des évolutions moyennes des salaires des années qui n'ont
+pas été prises en compte en application du II ainsi que, le cas échéant, de la
+correction de la dernière évolution moyenne des salaires ayant permis une
+revalorisation de la valeur du plafond.
+
+Lorsque la valeur du plafond de l'année civile suivante déterminée en
+application de l'alinéa précédent est inférieure à la valeur du plafond en
+vigueur au cours de l'année, cette dernière est reconduite pour l'année civile
+suivante.
+
+IV.-La valeur journalière du plafond est égale à la valeur mensuelle
+multipliée par douze et divisée par le nombre de jours travaillés dans l'année
+fixé au 3° du I de l'article L. 3121-64 du code du travail.
+
+### Règles
+
+```catala
+champ d'application ValeurJournalière:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Dernier alinéa (2017), IV (2021) ; arrondi de l'article D. 242-18.
+  définition valeur_journalière égal à
+    argent de
+      (arrondi de
+        (décimal de valeur_mensuelle * 12,0 / décimal de jours_travaillés))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat r2019 contenu ValeurJournalière
+  résultat r2025 contenu ValeurJournalière
+  résultat r2026 contenu ValeurJournalière
+  résultat grand contenu ValeurJournalière
+
+champ d'application TestValeurs:
+  # 2019 : 3 377 € par mois, soit 185,89 € : 186 €.
+  définition r2019 égal à résultat de ValeurJournalière avec {
+    -- date_appréciation: |2019-06-30|
+    -- valeur_mensuelle: 3 377 €
+    -- jours_travaillés: 218
+  }
+  # 2025 : 3 925 € par mois, 216 € par jour (arrêté du 19 décembre 2024).
+  définition r2025 égal à résultat de ValeurJournalière avec {
+    -- date_appréciation: |2025-06-30|
+    -- valeur_mensuelle: 3 925 €
+    -- jours_travaillés: 218
+  }
+  # 2026 : 4 005 € par mois, 220 € par jour (arrêté du 22 décembre 2025).
+  définition r2026 égal à résultat de ValeurJournalière avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- jours_travaillés: 218
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ValeurJournalière avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 30 000 000 €
+    -- jours_travaillés: 218
+  }
+  assertion r2019.valeur_journalière = 186 €
+  assertion r2025.valeur_journalière = 216 €
+  assertion r2026.valeur_journalière = 220 €
+  assertion grand.valeur_journalière = 1 651 376 €
+```

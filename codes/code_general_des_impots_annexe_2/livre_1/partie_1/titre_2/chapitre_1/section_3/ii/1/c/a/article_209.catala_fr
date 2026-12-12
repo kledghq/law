@@ -1,0 +1,329 @@
+> Module Cgian2_209
+
+## Code général des impôts, annexe II, article 209
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 1 : Modalités d'exercice ; C : Dispositions diverses ; a : Dispositions applicables aux entreprises qui sont assujetties à la taxe sur la valeur ajoutée pour l'ensemble de leurs activités._
+
+**Secteurs distincts : ventes aux membres et inscription des
+immobilisations (I, 4°, a ; II).** Le champ VentesAuxMembres partage les
+ventes qu'un organisme sans but lucratif consent à ses membres : la part
+dans la limite de 10 % de ses recettes totales, et la part au-delà, qui
+entre dans le secteur du a du 4° du I. Le champ InscriptionImmobilisation
+donne la valeur d'inscription d'un bien d'investissement ouvrant droit à
+déduction : son prix d'achat ou de revient diminué de la déduction à
+laquelle il donne droit, puis rectifié des régularisations de l'article 207
+(module Cgian2_207) : un reversement l'augmente, une déduction
+complémentaire la diminue. La liste des secteurs (I, 1° à 6°) et
+l'obligation de comptes distincts ne sont pas des calculs : elles ne sont
+pas écrites. Les trois rédactions tenues ont le même calcul.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2209_2011_06_12
+  -- Cgian2209_2015_08_06
+  -- Cgian2209_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application VentesAuxMembres:
+  entrée date_appréciation contenu date
+  entrée ventes_aux_membres contenu argent
+  entrée recettes_totales contenu argent
+  interne texte contenu Texte
+  # 10 % des recettes totales ; 0 € sans texte.
+  résultat limite contenu argent
+  résultat ventes_dans_la_limite contenu argent
+  résultat ventes_au_delà contenu argent
+
+déclaration champ d'application InscriptionImmobilisation:
+  entrée date_appréciation contenu date
+  # Prix d'achat ou de revient, taxe comprise.
+  entrée prix_taxe_comprise contenu argent
+  # Déduction à laquelle le bien donne droit (article 205).
+  entrée déduction contenu argent
+  # Régularisations de l'article 207 : positives pour une déduction
+  # complémentaire, négatives pour un reversement.
+  entrée régularisations contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat valeur_inscription contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-06-12|
+  conséquence égal à Cgian2209_2011_06_12
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-08-06|
+  conséquence égal à Cgian2209_2015_08_06
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgian2209_2023_01_01
+```
+
+### Version du 2011-06-12 au 2015-08-06 | LEGIARTI000024182263
+
+I.-Les opérations situées hors du champ d'application de la taxe sur la valeur
+ajoutée et les opérations imposables doivent être comptabilisées dans des
+comptes distincts pour l'application du droit à déduction.
+
+Il en va de même pour les secteurs d'activité qui ne sont pas soumis à des
+dispositions identiques au regard de la taxe sur la valeur ajoutée.
+
+Sont constitués en secteurs d'activité :
+
+1° Chaque immeuble ou ensemble d'immeubles ou fraction d'immeuble dont la
+livraison à soi-même est imposable en application du II de l'article 278
+sexies du code général des impôts ou dans lequel sont réalisés des travaux
+d'amélioration, de transformation ou d'aménagement de logement dont les
+livraisons à soi-même sont imposables en application du b du 1° du 3 du I de
+l'article 257 du même code ;
+
+2° Les immeubles, ensembles d'immeubles ou fractions d'immeubles dont la
+location est imposée en application du 2° de l'article 260 du code général des
+impôts ;
+
+3° Les services mentionnés à l'article 260 A du code général des impôts ;
+
+4° Pour les organismes agissant sans but lucratif désignés au a du 1° du 7 de
+l'article 261 du code général des impôts :
+
+a.L'ensemble de leurs opérations qui ne sont pas soumises à la taxe sur la
+valeur ajoutée et des ventes qu'ils consentent à leurs membres au-delà de 10 %
+de leurs recettes totales ;
+
+b. chacune des manifestations de bienfaisance ou de soutien qu'ils organisent
+et dont les recettes sont imposables à la taxe sur la valeur ajoutée ;
+
+5° Chaque opération de lotissement ou d'aménagement de zone réalisée par les
+collectivités territoriales ou leurs groupements.
+
+II.-Les biens d'investissement ouvrant droit à déduction sont inscrits dans la
+comptabilité de l'entreprise pour leur prix d'achat ou de revient diminué de
+la déduction à laquelle ils donnent droit, rectifié, le cas échéant,
+conformément aux dispositions de l'article 207.
+
+```catala
+champ d'application VentesAuxMembres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 4°, a : « des ventes qu'ils consentent à leurs membres au-delà de
+  # 10 % de leurs recettes totales »
+  définition limite égal à
+    selon texte sous forme
+    -- AucunTexte: 0 €
+    -- n'importe quel:
+      (si recettes_totales <= 0 € alors 0 € sinon recettes_totales * 10 %)
+
+  définition ventes_dans_la_limite égal à
+    si ventes_aux_membres <= 0 € alors 0 €
+    sinon si ventes_aux_membres > limite alors limite
+    sinon ventes_aux_membres
+
+  définition ventes_au_delà égal à
+    si ventes_aux_membres <= 0 € alors 0 €
+    sinon ventes_aux_membres - ventes_dans_la_limite
+
+champ d'application InscriptionImmobilisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # II : « pour leur prix d'achat ou de revient diminué de la déduction à
+  # laquelle ils donnent droit, rectifié, le cas échéant, conformément aux
+  # dispositions de l'article 207 ».
+  définition valeur_inscription égal à
+    prix_taxe_comprise - déduction - régularisations
+```
+
+### Version du 2015-08-06 au 2023-01-01 | LEGIARTI000030974888
+
+I. – Les opérations situées hors du champ d'application de la taxe sur la
+valeur ajoutée et les opérations imposables doivent être comptabilisées dans
+des comptes distincts pour l'application du droit à déduction.
+
+Il en va de même pour les secteurs d'activité qui ne sont pas soumis à des
+dispositions identiques au regard de la taxe sur la valeur ajoutée.
+
+Sont constitués en secteurs d'activité :
+
+1° Chaque immeuble ou ensemble d'immeubles ou fraction d'immeuble dont la
+livraison à soi-même est imposable en application du II de l'article 278
+sexies du code général des impôts ou dans lequel sont réalisés des travaux
+d'amélioration, de transformation ou d'aménagement de logement dont les
+livraisons à soi-même sont imposables en application du 1° du 3 du I de
+l'article 257 du même code ;
+
+2° Les immeubles, ensembles d'immeubles ou fractions d'immeubles dont la
+location est imposée en application du 2° de l'article 260 du code général des
+impôts ;
+
+3° Les services mentionnés à l'article 260 A du code général des impôts ;
+
+4° Pour les organismes agissant sans but lucratif désignés au a du 1° du 7 de
+l'article 261 du code général des impôts :
+
+a. L'ensemble de leurs opérations qui ne sont pas soumises à la taxe sur la
+valeur ajoutée et des ventes qu'ils consentent à leurs membres au-delà de 10 %
+de leurs recettes totales ;
+
+b. chacune des manifestations de bienfaisance ou de soutien qu'ils organisent
+et dont les recettes sont imposables à la taxe sur la valeur ajoutée ;
+
+5° Chaque opération de lotissement ou d'aménagement de zone réalisée par les
+collectivités territoriales ou leurs groupements.
+
+II. – Les biens d'investissement ouvrant droit à déduction sont inscrits dans
+la comptabilité de l'entreprise pour leur prix d'achat ou de revient diminué
+de la déduction à laquelle ils donnent droit, rectifié, le cas échéant,
+conformément aux dispositions de l'article 207.
+
+### Version à compter du 2023-01-01 | LEGIARTI000046086713
+
+I. – Les opérations situées hors du champ d'application de la taxe sur la
+valeur ajoutée et les opérations imposables doivent être comptabilisées dans
+des comptes distincts pour l'application du droit à déduction.
+
+Il en va de même pour les secteurs d'activité qui ne sont pas soumis à des
+dispositions identiques au regard de la taxe sur la valeur ajoutée.
+
+Sont constitués en secteurs d'activité :
+
+1° Chaque immeuble ou ensemble d'immeubles ou fraction d'immeuble dont la
+livraison à soi-même est imposable en application du II de l'article 278
+sexies du code général des impôts ou dans lequel sont réalisés des travaux
+d'amélioration, de transformation ou d'aménagement de logement dont les
+livraisons à soi-même sont imposables en application du 1° du 3 du I de
+l'article 257 du même code ;
+
+2° Les immeubles, ensembles d'immeubles ou fractions d'immeubles dont la
+location est imposée en application du 2° de l'article 260 du code général des
+impôts ;
+
+3° Les services mentionnés à l'article 260 A du code général des impôts ;
+
+4° Pour les organismes agissant sans but lucratif désignés au a du 1° du 7 de
+l'article 261 du code général des impôts :
+
+a. L'ensemble de leurs opérations qui ne sont pas soumises à la taxe sur la
+valeur ajoutée et des ventes qu'ils consentent à leurs membres au-delà de 10 %
+de leurs recettes totales ;
+
+b. chacune des manifestations de bienfaisance ou de soutien qu'ils organisent
+et dont les recettes sont imposables à la taxe sur la valeur ajoutée ;
+
+5° Chaque opération de lotissement ou d'aménagement de zone réalisée par les
+collectivités territoriales ou leurs groupements ;
+
+6° Chaque membre d'un assujetti unique mentionné à l'article 256 C du code
+général des impôts, sans préjudice des secteurs constitués par ce membre
+conformément au deuxième alinéa et aux 1° à 5° du présent I.
+
+II. – Les biens d'investissement ouvrant droit à déduction sont inscrits dans
+la comptabilité de l'entreprise pour leur prix d'achat ou de revient diminué
+de la déduction à laquelle ils donnent droit, rectifié, le cas échéant,
+conformément aux dispositions de l'article 207.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-06-11| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVersions:
+  résultat a contenu Texte
+  résultat b contenu Texte
+  résultat c contenu Texte
+
+champ d'application TestVersions:
+  définition a égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2015-08-05| }).texte
+  définition b égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2022-12-31| }).texte
+  définition c égal à (résultat de TexteApplicable avec
+    { -- date_appréciation: |2023-01-01| }).texte
+  assertion a sous forme Cgian2209_2011_06_12
+  assertion b sous forme Cgian2209_2015_08_06
+  assertion c sous forme Cgian2209_2023_01_01
+
+#[test]
+déclaration champ d'application TestVentes:
+  résultat dessous contenu VentesAuxMembres
+  résultat dessus contenu VentesAuxMembres
+  résultat avant contenu VentesAuxMembres
+  résultat grand contenu VentesAuxMembres
+
+champ d'application TestVentes:
+  définition dessous égal à résultat de VentesAuxMembres avec {
+    -- date_appréciation: |2026-12-31|
+    -- ventes_aux_membres: 5 000 € -- recettes_totales: 50 000 € }
+  définition dessus égal à résultat de VentesAuxMembres avec {
+    -- date_appréciation: |2014-12-31|
+    -- ventes_aux_membres: 8 000 € -- recettes_totales: 50 000 € }
+  définition avant égal à résultat de VentesAuxMembres avec {
+    -- date_appréciation: |2011-06-11|
+    -- ventes_aux_membres: 8 000 € -- recettes_totales: 50 000 € }
+  # 2^33 centimes de recettes.
+  définition grand égal à résultat de VentesAuxMembres avec {
+    -- date_appréciation: |2026-12-31|
+    -- ventes_aux_membres: 30 000 000 € -- recettes_totales: 85 899 345,92 € }
+  assertion dessous.limite = 5 000 € et dessous.ventes_au_delà = 0 €
+  assertion dessus.ventes_dans_la_limite = 5 000 €
+  assertion dessus.ventes_au_delà = 3 000 €
+  assertion avant.limite = 0 € et avant.ventes_au_delà = 8 000 €
+  assertion grand.limite = 8 589 934,59 €
+  assertion grand.ventes_au_delà = 21 410 065,41 €
+
+#[test]
+déclaration champ d'application TestInscription:
+  résultat entière contenu InscriptionImmobilisation
+  résultat partielle contenu InscriptionImmobilisation
+  résultat reversée contenu InscriptionImmobilisation
+  résultat grand contenu InscriptionImmobilisation
+
+champ d'application TestInscription:
+  # 12 000 € taxe comprise, 2 000 € de taxe entièrement déductible.
+  définition entière égal à résultat de InscriptionImmobilisation avec {
+    -- date_appréciation: |2026-12-31| -- prix_taxe_comprise: 12 000 €
+    -- déduction: 2 000 € -- régularisations: 0 € }
+  # Coefficient de déduction 0,45 : 900 € déductibles.
+  définition partielle égal à résultat de InscriptionImmobilisation avec {
+    -- date_appréciation: |2026-12-31| -- prix_taxe_comprise: 12 000 €
+    -- déduction: 900 € -- régularisations: 0 € }
+  # Reversement de 400 € (article 207) : le coût augmente.
+  définition reversée égal à résultat de InscriptionImmobilisation avec {
+    -- date_appréciation: |2026-12-31| -- prix_taxe_comprise: 12 000 €
+    -- déduction: 2 000 € -- régularisations: -400 € }
+  définition grand égal à résultat de InscriptionImmobilisation avec {
+    -- date_appréciation: |2026-12-31| -- prix_taxe_comprise: 103 079 215,10 €
+    -- déduction: 17 179 869,18 € -- régularisations: 0 € }
+  assertion entière.valeur_inscription = 10 000 €
+  assertion partielle.valeur_inscription = 11 100 €
+  assertion reversée.valeur_inscription = 10 400 €
+  assertion grand.valeur_inscription = 85 899 345,92 €
+```

@@ -1,0 +1,138 @@
+> Module Travail_l3242_1
+
+> Usage de Travail_l3121_27
+
+## Code du travail, article L3242-1
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre IV : Paiement du salaire ; Chapitre II : Mensualisation._
+
+**What this article computes.** Le champ Mensualisation
+calcule la rémunération mensuelle due pour un horaire équivalent à la durée
+légale hebdomadaire : la rémunération horaire multipliée par les 52/12 de
+cette durée (alinéa 2), soit 35 × 52 / 12 = 151,666… heures (151,67 sur les
+bulletins). Le SMIC mensuel s'obtient en donnant le SMIC horaire comme
+rémunération horaire : c'est aussi la rémunération mensuelle minimale de
+l'article L3232-3. La règle ne s'applique pas aux salariés à domicile,
+saisonniers, intermittents et temporaires (alinéa 4).
+
+Lecture retenue : le texte ne dit pas comment arrondir ; le produit est
+calculé sur 35 × 52 / 12 exact, puis arrondi au centime le plus proche, ce
+qui donne les montants mensuels du SMIC publiés (1 801,80 € pour 11,88 €,
+1 766,92 € pour 11,65 €) ; multiplier par 151,67 donnerait 1 801,84 € et
+1 766,96 €.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill32421_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Mensualisation:
+  entrée date_appréciation contenu date
+  entrée rémunération_horaire contenu argent
+  interne texte contenu Texte
+  résultat heures_mensuelles contenu décimal
+  résultat rémunération_mensuelle contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaill32421_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000006902858
+
+La rémunération des salariés est mensuelle et indépendante, pour un horaire de
+travail effectif déterminé, du nombre de jours travaillés dans le mois. Le
+paiement mensuel neutralise les conséquences de la répartition inégale des
+jours entre les douze mois de l'année.
+
+Pour un horaire équivalent à la durée légale hebdomadaire, la rémunération
+mensuelle due au salarié se calcule en multipliant la rémunération horaire par
+les 52/12 de la durée légale hebdomadaire.
+
+Le paiement de la rémunération est effectué une fois par mois. Un acompte
+correspondant, pour une quinzaine, à la moitié de la rémunération mensuelle,
+est versé au salarié qui en fait la demande.
+
+Ces dispositions ne s'appliquent pas aux salariés travaillant à domicile, aux
+salariés saisonniers, aux salariés intermittents et aux salariés temporaires.
+
+```catala
+champ d'application Mensualisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2 : « les 52/12 de la durée légale hebdomadaire ».
+  définition heures_mensuelles sous condition texte sous forme Travaill32421_2008_05_01
+  conséquence égal à
+    (résultat de Travail_l3121_27.DuréeLégale avec
+      { -- date_appréciation: date_appréciation }).heures_par_semaine
+    * 52,0 / 12,0
+  définition rémunération_mensuelle égal à
+    rémunération_horaire * heures_mensuelles
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSmic2025:
+  résultat r contenu Mensualisation
+
+champ d'application TestSmic2025:
+  # SMIC horaire de 11,88 € : 1 801,80 € par mois.
+  définition r égal à résultat de Mensualisation avec {
+    -- date_appréciation: |2025-06-30|
+    -- rémunération_horaire: 11,88 €
+  }
+  assertion r.rémunération_mensuelle = 1 801,80 €
+
+#[test]
+déclaration champ d'application TestSmic2024:
+  résultat r contenu Mensualisation
+
+champ d'application TestSmic2024:
+  # SMIC horaire de 11,65 € : 1 766,92 € par mois.
+  définition r égal à résultat de Mensualisation avec {
+    -- date_appréciation: |2024-06-30|
+    -- rémunération_horaire: 11,65 €
+  }
+  assertion r.rémunération_mensuelle = 1 766,92 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Mensualisation
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 300 000 € de l'heure : 45 500 000 € par mois.
+  définition r égal à résultat de Mensualisation avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_horaire: 300 000 €
+  }
+  assertion r.rémunération_mensuelle = 45 500 000 €
+```

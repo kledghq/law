@@ -1,0 +1,470 @@
+> Module Securite_sociale_d241_10
+
+> Usage de Securite_sociale_d241_7
+
+## Code de la sécurité sociale, article D241-10
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 4 : Allègement général des cotisations patronales._
+
+**Réduction générale : coefficient des salariés aux heures d'équivalence, du
+travail temporaire et des caisses de congés payés.** Le champ
+CoefficientCorrigé donne les valeurs a et b de la catégorie du salarié (II à
+IV) et le coefficient de la formule du I : celle de l'article D. 241-7, où
+le salaire minimum est multiplié par a, et le résultat par b. a vaut 45/35
+ou 40/35 pour les heures d'équivalence des transports routiers, ajustée à
+proportion quand la rémunération n'est pas établie sur la durée
+équivalente ; b vaut 1,1 pour l'indemnité compensatrice de congé payé du
+travail temporaire, 100/90 pour les professions à caisse de congés payés.
+
+Lecture retenue : le texte du I ne dit rien de l'arrondi ni de la valeur
+maximale ; le coefficient de l'article D. 241-7, borné à sa valeur maximale,
+est multiplié par b puis arrondi au dix-millième le plus proche, ce qui
+porte la valeur maximale à T × b (article D. 241-11 : la limite de la
+réduction est « majorée du facteur b »).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24110_2017_01_01
+  -- Securitesocialed24110_2026_01_01
+  -- Securitesocialed24110_2026_06_15
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Catégorie:
+  # II : heures d'équivalence, salariés du 1° de l'article D. 3312-45 du
+  # code des transports (a = 45/35, b = 1).
+  -- ÉquivalencePremier
+  # II : salariés du 2° du même article (a = 40/35, b = 1).
+  -- ÉquivalenceSecond
+  # III : indemnité compensatrice de congé payé de l'article L. 1251-19 du
+  # code du travail, travail temporaire (a = 1, b = 1,1).
+  -- IndemnitéCompensatriceDeCongé
+  # IV : professions à caisse de congés payés (a = 1, b = 100/90).
+  -- CaisseDeCongés
+  # IV, second alinéa : transports routiers et activités auxiliaires, avec
+  # la valeur a du II.
+  -- CaisseDeCongésÉquivalencePremier
+  -- CaisseDeCongésÉquivalenceSecond
+
+déclaration champ d'application CoefficientCorrigé:
+  # Un jour de la période d'emploi.
+  entrée date_appréciation contenu date
+  entrée fnal contenu Securite_sociale_d241_7.TauxFnal
+  entrée somme_taux_effectifs contenu optionnel de décimal
+  entrée catégorie contenu Catégorie
+  # II, dernier alinéa : rapport de la durée sur laquelle la rémunération
+  # est établie à la durée équivalente ; 1,0 si elle l'est sur celle-ci.
+  entrée proportion_durée_équivalente contenu décimal
+  entrée salaire_minimum contenu argent
+  entrée rémunération contenu argent
+  interne texte contenu Texte
+  interne calcul contenu Securite_sociale_d241_7.Coefficient
+  résultat facteur_a contenu décimal
+  résultat facteur_b contenu décimal
+  résultat valeur_maximale contenu décimal
+  résultat coefficient contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Securitesocialed24110_2017_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Securitesocialed24110_2026_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-06-15|
+  conséquence égal à Securitesocialed24110_2026_06_15
+```
+
+### Version du 2017-01-01 au 2026-01-01 | LEGIARTI000033606427
+
+I.-Pour les salariés mentionnés au IV de l'article L. 241-13, le coefficient
+mentionné au deuxième alinéa du III est calculé selon la formule suivante :
+
+Coefficient = (T/0,6) × (1,6 × a × SMIC calculé pour un an/ rémunération
+annuelle brute-1) × b.
+
+Le coefficient noté T et les montants du SMIC calculé pour un an et de la
+rémunération brute sont identiques à ceux mentionnés à l'article D. 241-7.
+
+Le septième alinéa du II de l'article D. 241-7 du même code est applicable si
+la valeur a à prendre en compte évolue en cours d'année.
+
+II.-Pour les salariés mentionnés au 1° du IV de l'article L. 241-13 qui sont
+soumis à un régime d'heures d'équivalences payées à un taux majoré en
+application d'une convention ou d'un accord collectif étendu en vigueur au 1er
+janvier 2010, les valeurs a et b sont respectivement fixées :
+
+-à 45/35 et à 1 pour ceux mentionnés au 1° de l'article D. 3312-45 du code des
+transports ;
+
+-à 40/35 et à 1 pour ceux mentionnés au 2° du même article du même code.
+
+Lorsque la rémunération versée, hors heures supplémentaires, n'est pas établie
+sur la base de la durée équivalente à la durée légale, la valeur a est ajustée
+dans la même proportion.
+
+III.-Pour les salariés mentionnés au 2° du IV de l'article L. 241-13 auxquels
+l'employeur est tenu de verser une indemnité compensatrice de congé payé en
+application de l'article L. 1251-19 du code du travail, les valeurs a et b
+sont respectivement fixées à 1 et à 1,1.
+
+IV.-Pour les salariés mentionnés au 3° du IV de l'article L. 241-13 qui
+relèvent des professions dans lesquelles le paiement des congés et des charges
+sur les indemnités de congés est mutualisé entre les employeurs affiliés aux
+caisses de congés, les valeurs a et b sont respectivement fixées à 1 et à
+100/90.
+
+Par dérogation à l'alinéa précédent, la valeur a est fixée à la valeur
+mentionnée au II du présent article pour les salariés entrant dans le champ
+d'application de la convention collective nationale des transports routiers et
+activités auxiliaires du transport.
+
+### Version du 2026-01-01 au 2026-06-15 | LEGIARTI000052196854
+
+I.-Pour les salariés mentionnés au IV de l'article L. 241-13, le coefficient
+mentionné au deuxième alinéa du III est calculé selon la formule suivante :
+
+Coefficient = (Tmin + (Tdelta × [(1/2) × (3 × a × SMIC calculé pour un an /
+rémunération annuelle brute - 1)]P)) × b
+
+Les valeurs notées Tmin, Tdelta et P, ainsi que les montants du SMIC calculé
+pour un an et de la rémunération brute sont identiques à ceux mentionnés à
+l'article D. 241-7.
+
+Le septième alinéa du IV de l'article D. 241-7 du même code est applicable si
+la valeur a à prendre en compte évolue en cours d'année.
+
+II.-Pour les salariés mentionnés au 1° du IV de l'article L. 241-13 qui sont
+soumis à un régime d'heures d'équivalences payées à un taux majoré en
+application d'une convention ou d'un accord collectif étendu en vigueur au 1er
+janvier 2010, les valeurs a et b sont respectivement fixées :
+
+-à 45/35 et à 1 pour ceux mentionnés au 1° de l'article D. 3312-45 du code des
+transports ;
+
+-à 40/35 et à 1 pour ceux mentionnés au 2° du même article du même code.
+
+Lorsque la rémunération versée, hors heures supplémentaires, n'est pas établie
+sur la base de la durée équivalente à la durée légale, la valeur a est ajustée
+dans la même proportion.
+
+III.-Pour les salariés mentionnés au 2° du IV de l'article L. 241-13 auxquels
+l'employeur est tenu de verser une indemnité compensatrice de congé payé en
+application de l'article L. 1251-19 du code du travail, les valeurs a et b
+sont respectivement fixées à 1 et à 1,1.
+
+IV.-Pour les salariés mentionnés au 3° du IV de l'article L. 241-13 qui
+relèvent des professions dans lesquelles le paiement des congés et des charges
+sur les indemnités de congés est mutualisé entre les employeurs affiliés aux
+caisses de congés, les valeurs a et b sont respectivement fixées à 1 et à
+100/90.
+
+Par dérogation à l'alinéa précédent, la valeur a est fixée à la valeur
+mentionnée au II du présent article pour les salariés entrant dans le champ
+d'application de la convention collective nationale des transports routiers et
+activités auxiliaires du transport.
+
+### Version à compter du 2026-06-15 | LEGIARTI000054252223
+
+I.-Pour les salariés mentionnés au IV de l'article L. 241-13, le coefficient
+mentionné au deuxième alinéa du III est calculé selon la formule suivante :
+
+Coefficient = (Tmin + (Tdelta × [(1/2) × (3 × a × salaire minimum calculé pour
+un an / rémunération annuelle brute - 1)]P)) × b
+
+Les valeurs notées Tmin, Tdelta et P, ainsi que les montants du salaire
+minimum calculé pour un an et de la rémunération brute sont identiques à ceux
+mentionnés à l'article D. 241-7.
+
+Le septième alinéa du IV de l'article D. 241-7 du même code est applicable si
+la valeur a à prendre en compte évolue en cours d'année.
+
+II.-Pour les salariés mentionnés au 1° du IV de l'article L. 241-13 qui sont
+soumis à un régime d'heures d'équivalences payées à un taux majoré en
+application d'une convention ou d'un accord collectif étendu en vigueur au 1er
+janvier 2010, les valeurs a et b sont respectivement fixées :
+
+-à 45/35 et à 1 pour ceux mentionnés au 1° de l'article D. 3312-45 du code des
+transports ;
+
+-à 40/35 et à 1 pour ceux mentionnés au 2° du même article du même code.
+
+Lorsque la rémunération versée, hors heures supplémentaires, n'est pas établie
+sur la base de la durée équivalente à la durée légale, la valeur a est ajustée
+dans la même proportion.
+
+III.-Pour les salariés mentionnés au 2° du IV de l'article L. 241-13 auxquels
+l'employeur est tenu de verser une indemnité compensatrice de congé payé en
+application de l'article L. 1251-19 du code du travail, les valeurs a et b
+sont respectivement fixées à 1 et à 1,1.
+
+IV.-Pour les salariés mentionnés au 3° du IV de l'article L. 241-13 qui
+relèvent des professions dans lesquelles le paiement des congés et des charges
+sur les indemnités de congés est mutualisé entre les employeurs affiliés aux
+caisses de congés, les valeurs a et b sont respectivement fixées à 1 et à
+100/90.
+
+Par dérogation à l'alinéa précédent, la valeur a est fixée à la valeur
+mentionnée au II du présent article pour les salariés entrant dans le champ
+d'application de la convention collective nationale des transports routiers et
+activités auxiliaires du transport.
+
+```catala
+champ d'application CoefficientCorrigé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition facteur_a égal à 1,0
+
+  # II et IV, second alinéa (les trois rédactions).
+  exception sans_texte
+  définition facteur_a sous condition
+    non (texte sous forme AucunTexte)
+    et (catégorie sous forme ÉquivalencePremier
+        ou catégorie sous forme CaisseDeCongésÉquivalencePremier)
+  conséquence égal à 45,0 / 35,0 * proportion_durée_équivalente
+
+  exception sans_texte
+  définition facteur_a sous condition
+    non (texte sous forme AucunTexte)
+    et (catégorie sous forme ÉquivalenceSecond
+        ou catégorie sous forme CaisseDeCongésÉquivalenceSecond)
+  conséquence égal à 40,0 / 35,0 * proportion_durée_équivalente
+
+  étiquette sans_majoration
+  définition facteur_b égal à 1,0
+
+  # III.
+  exception sans_majoration
+  définition facteur_b sous condition
+    non (texte sous forme AucunTexte)
+    et catégorie sous forme IndemnitéCompensatriceDeCongé
+  conséquence égal à 1,1
+
+  # IV.
+  exception sans_majoration
+  définition facteur_b sous condition
+    non (texte sous forme AucunTexte)
+    et (catégorie sous forme CaisseDeCongés
+        ou catégorie sous forme CaisseDeCongésÉquivalencePremier
+        ou catégorie sous forme CaisseDeCongésÉquivalenceSecond)
+  conséquence égal à 100,0 / 90,0
+
+  définition calcul égal à
+    résultat de Securite_sociale_d241_7.Coefficient avec {
+      -- date_appréciation: date_appréciation
+      -- fnal: fnal
+      -- somme_taux_effectifs: somme_taux_effectifs
+      -- facteur_a: facteur_a
+      -- salaire_minimum: salaire_minimum
+      -- rémunération: rémunération
+    }
+  définition valeur_maximale égal à calcul.valeur_maximale * facteur_b
+
+  étiquette sans_coefficient
+  définition coefficient égal à 0,0
+
+  # I : (T / 0,6) × (1,6 × a × SMIC / rémunération − 1) × b jusqu'en 2025 ;
+  # (Tmin + Tdelta × [(1/2) × (3 × a × salaire minimum / rémunération −
+  # 1)]^P) × b à compter de 2026.
+  exception sans_coefficient
+  définition coefficient sous condition
+    texte sous forme Securitesocialed24110_2017_01_01
+    ou texte sous forme Securitesocialed24110_2026_01_01
+    ou texte sous forme Securitesocialed24110_2026_06_15
+  conséquence égal à
+    Décimal.arrondi_à_la_décimale de
+      (calcul.coefficient_non_arrondi * facteur_b), 4
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTravailTemporaire:
+  résultat au_smic contenu CoefficientCorrigé
+  résultat à_1_3 contenu CoefficientCorrigé
+  résultat en_2026 contenu CoefficientCorrigé
+  résultat en_2026_au_smic contenu CoefficientCorrigé
+
+champ d'application TestTravailTemporaire:
+  # 2024 : T = 0,3194 ; au SMIC, 0,3194 × 1,1.
+  définition au_smic égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: IndemnitéCompensatriceDeCongé
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 21 203 €
+  }
+  assertion au_smic.coefficient = 0,3513
+  définition à_1_3 égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: IndemnitéCompensatriceDeCongé
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 27 563,90 €
+  }
+  assertion à_1_3.coefficient = 0,1351
+  # 2026, 1,5 salaire minimum.
+  définition en_2026 égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: IndemnitéCompensatriceDeCongé
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 876,40 €
+    -- rémunération: 32 814,60 €
+  }
+  assertion en_2026.coefficient = 0,1457
+  définition en_2026_au_smic égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2026-01-01|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: IndemnitéCompensatriceDeCongé
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 876,40 €
+    -- rémunération: 21 876,40 €
+  }
+  assertion en_2026_au_smic.coefficient = 0,4379
+
+#[test]
+déclaration champ d'application TestCaisseDeCongés:
+  résultat au_smic contenu CoefficientCorrigé
+  résultat en_2026 contenu CoefficientCorrigé
+  résultat transport contenu CoefficientCorrigé
+
+champ d'application TestCaisseDeCongés:
+  # 2024, au SMIC : 0,3194 × 100/90.
+  définition au_smic égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: CaisseDeCongés
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 21 203 €
+  }
+  assertion au_smic.coefficient = 0,3549
+  définition en_2026 égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2026-06-15|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: CaisseDeCongés
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 876,40 €
+    -- rémunération: 32 814,60 €
+  }
+  assertion en_2026.coefficient = 0,1471
+  # Transports routiers : a = 40/35 et b = 100/90.
+  définition transport égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: CaisseDeCongésÉquivalenceSecond
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 27 563,90 €
+  }
+  assertion transport.coefficient = 0,2405
+
+#[test]
+déclaration champ d'application TestÉquivalence:
+  résultat premier contenu CoefficientCorrigé
+  résultat second contenu CoefficientCorrigé
+  résultat ajusté contenu CoefficientCorrigé
+  résultat en_2026 contenu CoefficientCorrigé
+
+champ d'application TestÉquivalence:
+  # 2024, 1,3 SMIC.
+  définition premier égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: ÉquivalencePremier
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 27 563,90 €
+  }
+  assertion premier.coefficient = 0,31
+  définition second égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: ÉquivalenceSecond
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 27 563,90 €
+  }
+  assertion second.coefficient = 0,2164
+  # Rémunération établie sur 95 % de la durée équivalente.
+  définition ajusté égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2024-06-30|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: ÉquivalenceSecond
+    -- proportion_durée_équivalente: 0,95
+    -- salaire_minimum: 21 203 €
+    -- rémunération: 27 563,90 €
+  }
+  assertion ajusté.coefficient = 0,179
+  définition en_2026 égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: ÉquivalencePremier
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 21 876,40 €
+    -- rémunération: 32 814,60 €
+  }
+  assertion en_2026.coefficient = 0,2679
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CoefficientCorrigé
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de CoefficientCorrigé avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- catégorie: IndemnitéCompensatriceDeCongé
+    -- proportion_durée_équivalente: 1,0
+    -- salaire_minimum: 25 000 000 €
+    -- rémunération: 30 000 000 €
+  }
+  assertion r.coefficient = 0,2734
+```

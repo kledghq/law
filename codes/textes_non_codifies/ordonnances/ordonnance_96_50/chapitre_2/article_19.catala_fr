@@ -1,0 +1,134 @@
+> Module Ordonnance_96_50_19
+
+## Ordonnance n° 96-50 du 24 janvier 1996 relative au remboursement de la dette sociale, article 19
+
+_CHAPITRE II : Des contributions pour le remboursement de la dette sociale._
+
+**What this article computes.** ContributionRemboursementDetteSociale
+donne la contribution pour le remboursement de la dette sociale (CRDS) sur
+les revenus d'activité et de remplacement (article 14) : 0,5 % de l'assiette
+donnée, qui est celle de la contribution sociale généralisée (articles
+L. 136-1-1 à L. 136-4 du code de la sécurité sociale, auxquels renvoie
+l'article 14). Le taux de 0,5 % des articles 14 à 17 est le même dans les
+deux rédactions tenues ; les taux de l'article 18 (ventes de métaux précieux
+et d'objets d'art) ne sont pas écrits. La CRDS n'est pas déductible du revenu
+imposable : aucun texte n'en admet la déduction (l'article 154 quinquies du
+code général des impôts ne vise que la contribution de l'article L. 136-1).
+
+Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
+proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ordonnance965019_2010_05_13
+  -- Ordonnance965019_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionRemboursementDetteSociale:
+  entrée date_appréciation contenu date
+  # Assiette de la contribution, celle de la contribution sociale généralisée.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-05-13|
+  conséquence égal à Ordonnance965019_2010_05_13
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Ordonnance965019_2020_01_01
+```
+
+### Version du 2010-05-13 au 2020-01-01 | LEGIARTI000022209279
+
+Le taux des contributions instituées par les articles 14 à 17 est fixé à 0,5
+%. Le taux des contributions instituées aux I et III de l'article 18 est fixé
+à 3 %.
+
+### Version à compter du 2020-01-01 | LEGIARTI000041466982
+
+Le taux des contributions instituées par les articles 14 à 17 est fixé à 0,5
+%. Le taux de la contribution instituée au I de l'article 18 est fixé à 2,2 %.
+Le taux de la contribution instituée au III de l'article 18 est fixé à 3 %.
+
+### Règles
+
+Commun aux deux rédactions (première phrase).
+
+```catala
+champ d'application ContributionRemboursementDetteSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  exception sans_texte
+  définition taux sous condition applicable
+  conséquence égal à 0,5%
+
+  définition contribution égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-05-12| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat r2019 contenu ContributionRemboursementDetteSociale
+  résultat r2026 contenu ContributionRemboursementDetteSociale
+  résultat grand contenu ContributionRemboursementDetteSociale
+
+champ d'application TestContribution:
+  définition r2019 égal à
+    résultat de ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: |2019-06-30|
+      -- assiette: 1 965 €
+    }
+  définition r2026 égal à
+    résultat de ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 2 947,50 €
+    }
+  # Plus de 2^31 centimes.
+  définition grand égal à
+    résultat de ContributionRemboursementDetteSociale avec {
+      -- date_appréciation: |2026-06-30|
+      -- assiette: 30 000 000 €
+    }
+  assertion r2019.contribution = 9,83 €
+  assertion r2026.contribution = 14,74 €
+  assertion grand.contribution = 150 000 €
+```

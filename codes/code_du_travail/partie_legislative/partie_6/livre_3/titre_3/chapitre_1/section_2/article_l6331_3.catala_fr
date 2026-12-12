@@ -1,0 +1,213 @@
+> Module Travail_l6331_3
+
+## Code du travail, article L6331-3
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre III : Financement de la formation professionnelle continue ; Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue ; Section 2 : Employeurs de moins de dix salariés_
+
+**What this article computes.** Contribution à la formation professionnelle
+de l'employeur d'au moins onze salariés : 1 % du revenu d'activité retenu
+pour le calcul des cotisations sociales (article L. 242-1 du code de la
+sécurité sociale). Le champ Contribution donne l'assiette et le montant.
+Même taux dans OpenFisca
+(contribution_unique_formation.contrib_formation_pro.onze_et_plus_salaries).
+
+À la différence de l'article L. 6331-1, les rémunérations des apprentis ne
+sont pas exonérées. Jusqu'au 31 décembre 2021, les rémunérations exonérées
+de taxe sur les salaires par l'article 231 bis L du code général des impôts
+l'étaient : entrée rémunérations_231_bis_l, sans effet ensuite. Le seuil de
+onze salariés se compte selon l'article L. 130-1 du code de la sécurité
+sociale (article L. 6331-1 A), cinq années consécutives comprises :
+Securite_sociale_l130_1. Lecture retenue : l'article ne dit pas comment
+arrondir ; le montant est arrondi au centime le plus proche, l'arrondi de la
+déclaration est laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill63313_2019_01_01
+  -- Travaill63313_2020_01_01
+  -- Travaill63313_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Contribution:
+  entrée date_appréciation contenu date
+  entrée revenu_activité contenu argent
+  entrée rémunérations_231_bis_l contenu argent
+  résultat texte contenu Texte
+  résultat taux contenu décimal
+  résultat assiette contenu argent
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill63313_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaill63313_2020_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill63313_2022_01_01
+
+  # La rédaction LEGIARTI000041472317 (du 2022-01-01 au 2021-06-25) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+  # La rédaction LEGIARTI000043701759 (du 2022-01-01 au 2021-12-31) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037387032
+
+L'employeur de onze salariés et plus s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 1 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations exonérées de la taxe sur les salaires en
+application de l'article 231 bis L du code général des impôts sont exonérées
+de cette contribution.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+### Version du 2020-01-01 au 2022-01-01 | LEGIARTI000038610044
+
+L'employeur d'au moins onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 1 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime. Les rémunérations exonérées de la taxe sur les salaires en
+application de l'article 231 bis L du code général des impôts sont exonérées
+de cette contribution.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+### Version du 2022-01-01 au 2021-06-25 | LEGIARTI000041472317
+
+L'employeur d'au moins onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 1 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code.
+
+### Version du 2022-01-01 au 2021-12-31 | LEGIARTI000043701759
+
+L'employeur d'au moins onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 1 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au III de
+l'article L. 6131-1 du présent code, selon la périodicité applicable en
+matière de cotisations et de contributions de sécurité sociale.
+
+### Version à compter du 2022-01-01 | LEGIARTI000044981918
+
+L'employeur d'au moins onze salariés s'acquitte de la contribution à la
+formation professionnelle mentionnée au 2° de l'article L. 6131-2 du présent
+code par le versement de 1 % du montant du revenu d'activité retenu pour le
+calcul des cotisations sociales mentionnées à l'article L. 242-1 du code de la
+sécurité sociale et à l'article L. 741-10 du code rural et de la pêche
+maritime.
+
+Cette contribution est recouvrée dans les conditions prévues au I de l'article
+L. 6131-3 du présent code, selon la périodicité applicable en matière de
+cotisations et de contributions de sécurité sociale.
+
+```catala
+champ d'application Contribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, première phrase.
+  définition taux égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,01
+
+  définition assiette égal à Argent.positif de revenu_activité
+
+  # Rédactions de 2019 et de 2020 : les rémunérations exonérées de la taxe
+  # sur les salaires en application de l'article 231 bis L du CGI sont
+  # exonérées de cette contribution.
+  exception
+  définition assiette sous condition
+    texte sous forme Travaill63313_2019_01_01
+    ou texte sous forme Travaill63313_2020_01_01
+  conséquence égal à
+    Argent.positif de (revenu_activité - rémunérations_231_bis_l)
+
+  définition montant égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat r2026 contenu Contribution
+  résultat r2019 contenu Contribution
+  résultat r2020 contenu Contribution
+  résultat grand contenu Contribution
+
+champ d'application TestContribution:
+  définition r2026 égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-31|
+    -- revenu_activité: 123 456,78 €
+    -- rémunérations_231_bis_l: 456,78 €
+  }
+  définition r2019 égal à résultat de Contribution avec {
+    -- date_appréciation: |2019-12-31|
+    -- revenu_activité: 123 456,78 €
+    -- rémunérations_231_bis_l: 456,78 €
+  }
+  définition r2020 égal à résultat de Contribution avec {
+    -- date_appréciation: |2020-01-01|
+    -- revenu_activité: 123 456,78 €
+    -- rémunérations_231_bis_l: 456,78 €
+  }
+  # 2^33 centimes.
+  définition grand égal à résultat de Contribution avec {
+    -- date_appréciation: |2026-03-31|
+    -- revenu_activité: 85 899 345,92 €
+    -- rémunérations_231_bis_l: 0 €
+  }
+  assertion r2026.montant = 1 234,57 €
+  assertion r2019.montant = 1 230 €
+  assertion r2020.montant = 1 230 €
+  assertion r2020.texte sous forme Travaill63313_2020_01_01
+  assertion grand.montant = 858 993,46 €
+```

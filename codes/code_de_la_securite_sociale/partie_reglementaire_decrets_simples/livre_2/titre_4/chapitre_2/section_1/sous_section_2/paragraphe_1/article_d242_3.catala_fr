@@ -1,0 +1,156 @@
+> Module Securite_sociale_d242_3
+
+## Code de la sécurité sociale, article D242-3
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 2 : Dispositions propres à chaque branche ; Paragraphe 1 : Assurances maladie, maternité, invalidité et décès._
+
+**What this article computes.** CotisationMaladie
+donne le taux de la cotisation d'assurance maladie, maternité, invalidité et
+décès du régime général : 13 % à la charge de l'employeur sur la totalité des
+rémunérations (premier alinéa), et 5,50 % à la charge du salarié pour les
+seules personnes de l'article L. 131-9 (second alinéa), avec les cotisations
+sur l'assiette donnée. La réduction de 6 points du taux de l'employeur
+(article L. 241-2-1, abrogé le 1er janvier 2026) est une entrée, en points :
+elle vient de Securite_sociale_l241_2_1. Une seule rédaction depuis le 8 mars
+2018. La cotisation supplémentaire d'Alsace-Moselle n'est pas ici.
+
+Le texte ne fixe pas d'arrondi : chaque cotisation est au centime le plus
+proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux de 13 % égal.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed2423_2018_03_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationMaladie:
+  entrée date_appréciation contenu date
+  # Totalité des rémunérations ou gains (assiette de l'article L. 242-1).
+  entrée assiette contenu argent
+  # Personne mentionnée à l'article L. 131-9 (second alinéa).
+  entrée salarié_article_l131_9 contenu booléen
+  # Réduction du taux de l'employeur, en points (article L. 241-2-1) : 0,0
+  # ou 0,06.
+  entrée réduction_taux_employeur contenu décimal
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux_employeur contenu décimal
+  résultat taux_salarié contenu décimal
+  résultat cotisation_employeur contenu argent
+  résultat cotisation_salarié contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-03-08|
+  conséquence égal à Securitesocialed2423_2018_03_08
+```
+
+### Version à compter du 2018-03-08 | LEGIARTI000036679615
+
+Le taux de la cotisation des assurances sociales affectée aux risques maladie,
+maternité, invalidité et décès est fixé à 13 % à la charge de l'employeur, sur
+la totalité des rémunérations ou gains de l'intéressé.
+
+Toutefois, pour les personnes mentionnées à l'article L. 131-9, le taux de la
+cotisation à la charge du salarié ou assimilé est fixé à 5,50 %. Le taux de
+cotisation à la charge de l'employeur est le taux fixé au premier alinéa du
+présent article.
+
+### Règles
+
+```catala
+champ d'application CotisationMaladie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux_employeur égal à 0,0
+  étiquette sans_texte
+  définition taux_salarié égal à 0,0
+
+  # Premier alinéa : 13 %, moins la réduction de l'article L. 241-2-1.
+  exception sans_texte
+  définition taux_employeur sous condition texte sous forme Securitesocialed2423_2018_03_08
+  conséquence égal à 13% - réduction_taux_employeur
+
+  # Second alinéa.
+  exception sans_texte
+  définition taux_salarié sous condition
+    texte sous forme Securitesocialed2423_2018_03_08 et salarié_article_l131_9
+  conséquence égal à 5,50%
+
+  définition cotisation_employeur égal à assiette * taux_employeur
+  définition cotisation_salarié égal à assiette * taux_salarié
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-03-07| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMaladie:
+  résultat plein contenu CotisationMaladie
+  résultat réduit contenu CotisationMaladie
+  résultat non_résident contenu CotisationMaladie
+  résultat grand contenu CotisationMaladie
+
+champ d'application TestMaladie:
+  # 2026 : 3 000 € à 13 %.
+  définition plein égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 3 000 €
+    -- salarié_article_l131_9: faux
+    -- réduction_taux_employeur: 0,0
+  }
+  # 2024 : 2 000 € au taux réduit de 6 points, soit 7 %.
+  définition réduit égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2024-06-30|
+    -- assiette: 2 000 €
+    -- salarié_article_l131_9: faux
+    -- réduction_taux_employeur: 0,06
+  }
+  définition non_résident égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 3 000 €
+    -- salarié_article_l131_9: vrai
+    -- réduction_taux_employeur: 0,0
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CotisationMaladie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+    -- salarié_article_l131_9: faux
+    -- réduction_taux_employeur: 0,0
+  }
+  assertion plein.cotisation_employeur = 390 €
+  assertion plein.cotisation_salarié = 0 €
+  assertion réduit.taux_employeur = 7%
+  assertion réduit.cotisation_employeur = 140 €
+  assertion non_résident.cotisation_salarié = 165 €
+  assertion grand.cotisation_employeur = 3 900 000 €
+```

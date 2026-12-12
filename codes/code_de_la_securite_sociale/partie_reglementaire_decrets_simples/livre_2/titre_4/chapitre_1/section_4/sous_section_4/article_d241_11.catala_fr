@@ -1,0 +1,216 @@
+> Module Securite_sociale_d241_11
+
+## Code de la sécurité sociale, article D241-11
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 4 : Allègement général des cotisations patronales._
+
+**Limite de la réduction générale.** Le champ Plafonnement borne le montant
+de la réduction au montant des cotisations et contributions du I de
+l'article L. 241-13 dues pour l'emploi du salarié sur l'année, majoré du
+facteur b de l'article D. 241-10 et, depuis le 24 août 2023, dans la limite
+des cotisations et contributions patronales dues pour le salarié (I).
+Lorsque l'employeur applique un taux de contribution d'assurance chômage
+modulé inférieur à celui retenu pour le calcul de la réduction, seule cette
+dernière limite joue (II, depuis le 24 août 2023).
+
+Lecture retenue : « majoré du facteur b » est lu comme multiplié par b.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24111_2015_01_01
+  -- Securitesocialed24111_2023_08_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Plafonnement:
+  entrée date_appréciation contenu date
+  entrée réduction contenu argent
+  # Cotisations et contributions du I de l'article L. 241-13 dues pour
+  # l'emploi du salarié sur l'année.
+  entrée cotisations_dans_le_champ contenu argent
+  # Facteur b de l'article D. 241-10 ; 1,0 hors de cet article.
+  entrée facteur_b contenu décimal
+  # Cotisations et contributions patronales dues au titre du salarié.
+  entrée cotisations_patronales_dues contenu argent
+  # II : taux d'assurance chômage modulé (décret n° 2019-797, articles 50-1
+  # à 51) inférieur à celui retenu pour la réduction.
+  entrée taux_chômage_minoré contenu booléen
+  interne texte contenu Texte
+  résultat limite contenu argent
+  résultat réduction_retenue contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Securitesocialed24111_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-08-24|
+  conséquence égal à Securitesocialed24111_2023_08_24
+```
+
+### Version du 2015-01-01 au 2023-08-24 | LEGIARTI000030067265
+
+Le montant total des allégements obtenu par application de la réduction
+mentionnée à l'article L. 241-13 est dans tous les cas limité au montant des
+cotisations et des contributions mentionnées au I dudit article dues pour
+l'emploi du salarié au titre des gains et rémunérations versés au cours de
+l'année, majoré du facteur b de l'article D. 241-10.
+
+### Version à compter du 2023-08-24 | LEGIARTI000047987509
+
+I.-Le montant total des allègements obtenu par application de la réduction
+mentionnée à l'article L. 241-13 est, sauf le cas mentionné au II du présent
+article, limité au montant des cotisations et des contributions mentionnées au
+I de l'article L. 241-13 dues pour l'emploi du salarié au titre des gains et
+rémunérations versés au cours de l'année majoré, le cas échéant, du facteur b
+de l'article D. 241-10, dans la limite des cotisations et contributions
+patronales dues au titre du salarié.
+
+II.-Par dérogation au I, lorsque l'employeur applique, dans les conditions
+prévues aux articles 50-1 à 51 du décret n° 2019-797 du 26 juillet 2019
+relatif au régime d'assurance chômage, un taux de contribution à la charge des
+employeurs due au titre de l'assurance chômage inférieur à celui retenu pour
+le calcul de la réduction en application de l' article D. 241-7 du code de la
+sécurité sociale , le montant total des allègements peut être supérieur, dans
+la limite des cotisations et contributions patronales dues au titre du
+salarié, au montant des cotisations et contributions mentionnées au I.
+
+```catala
+champ d'application Plafonnement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition limite égal à 0 €
+
+  # Rédaction de 2015 : cotisations du champ, majorées du facteur b.
+  exception sans_texte
+  définition limite sous condition
+    texte sous forme Securitesocialed24111_2015_01_01
+  conséquence égal à cotisations_dans_le_champ * facteur_b
+
+  # I (2023) : la même limite, dans celle des cotisations patronales dues.
+  étiquette premier
+  exception sans_texte
+  définition limite sous condition
+    texte sous forme Securitesocialed24111_2023_08_24
+  conséquence égal à
+    Argent.min de
+      (cotisations_dans_le_champ * facteur_b), cotisations_patronales_dues
+
+  # II (2023).
+  exception premier
+  définition limite sous condition
+    texte sous forme Securitesocialed24111_2023_08_24 et taux_chômage_minoré
+  conséquence égal à cotisations_patronales_dues
+
+  définition réduction_retenue égal à
+    si texte sous forme AucunTexte alors réduction
+    sinon Argent.min de réduction, limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafonnement:
+  résultat sous_la_limite contenu Plafonnement
+  résultat bornée contenu Plafonnement
+  résultat caisse_de_congés contenu Plafonnement
+  résultat en_2020 contenu Plafonnement
+  résultat chômage_minoré contenu Plafonnement
+
+champ d'application TestPlafonnement:
+  définition sous_la_limite égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2026-12-12|
+    -- réduction: 8 708,99 €
+    -- cotisations_dans_le_champ: 8 708,99 €
+    -- facteur_b: 1,0
+    -- cotisations_patronales_dues: 9 500 €
+    -- taux_chômage_minoré: faux
+  }
+  assertion sous_la_limite.réduction_retenue = 8 708,99 €
+  # Un taux d'accidents du travail sous le taux retenu : cotisations du
+  # champ inférieures à la réduction calculée.
+  définition bornée égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2026-12-12|
+    -- réduction: 8 708,99 €
+    -- cotisations_dans_le_champ: 8 600 €
+    -- facteur_b: 1,0
+    -- cotisations_patronales_dues: 9 500 €
+    -- taux_chômage_minoré: faux
+  }
+  assertion bornée.réduction_retenue = 8 600 €
+  # b = 100/90 : 6 772,24 € × 100/90 = 7 524,71 €.
+  définition caisse_de_congés égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2024-12-31|
+    -- réduction: 7 524,94 €
+    -- cotisations_dans_le_champ: 6 772,24 €
+    -- facteur_b: 100,0 / 90,0
+    -- cotisations_patronales_dues: 7 400 €
+    -- taux_chômage_minoré: faux
+  }
+  assertion caisse_de_congés.limite = 7 400 €
+  assertion caisse_de_congés.réduction_retenue = 7 400 €
+  # Rédaction de 2015 : pas de limite aux cotisations patronales dues.
+  définition en_2020 égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2020-12-31|
+    -- réduction: 7 524,94 €
+    -- cotisations_dans_le_champ: 6 772,24 €
+    -- facteur_b: 100,0 / 90,0
+    -- cotisations_patronales_dues: 7 400 €
+    -- taux_chômage_minoré: faux
+  }
+  assertion en_2020.limite = 7 524,71 €
+  # II : seule la limite des cotisations patronales dues.
+  définition chômage_minoré égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2026-12-12|
+    -- réduction: 8 708,99 €
+    -- cotisations_dans_le_champ: 8 600 €
+    -- facteur_b: 1,0
+    -- cotisations_patronales_dues: 9 500 €
+    -- taux_chômage_minoré: vrai
+  }
+  assertion chômage_minoré.réduction_retenue = 8 708,99 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Plafonnement
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de Plafonnement avec {
+    -- date_appréciation: |2026-12-12|
+    -- réduction: 85 899 345,92 €
+    -- cotisations_dans_le_champ: 42 949 672,96 €
+    -- facteur_b: 1,0
+    -- cotisations_patronales_dues: 90 000 000 €
+    -- taux_chômage_minoré: faux
+  }
+  assertion r.réduction_retenue = 42 949 672,96 €
+```

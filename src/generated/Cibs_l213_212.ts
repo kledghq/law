@@ -18,25 +18,60 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 17, 12, 17, 17, ["Code des impositions sur les biens et services, article L213-212"])
-const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 24, 12, 24, 17, ["Code des impositions sur les biens et services, article L213-212"])
-const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 25, 12, 25, 21, ["Code des impositions sur les biens et services, article L213-212"])
-const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 33, 27, 33, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-212"])
-const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 38, 22, 38, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-212"])
-const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 96, 5, 97, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
-const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 98, 35, 98, 40, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
-const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 99, 22, 99, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
-const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 100, 39, 100, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
-const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 101, 22, 101, 29, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
-const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 109, 12, 109, 17, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 113, 5, 114, 52, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 115, 3, 115, 40, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 121, 12, 121, 13, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 124, 23, 124, 95, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 125, 3, 125, 25, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 125, 13, 125, 25, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 126, 3, 126, 34, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
-const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 126, 13, 126, 34, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P0 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 35, 12, 35, 17, ["Code des impositions sur les biens et services, article L213-212"])
+const $P1 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 42, 12, 42, 17, ["Code des impositions sur les biens et services, article L213-212"])
+const $P2 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 43, 12, 43, 21, ["Code des impositions sur les biens et services, article L213-212"])
+const $P3 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 77, 12, 77, 20, ["Code des impositions sur les biens et services, article L213-212"])
+const $P4 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 78, 12, 78, 24, ["Code des impositions sur les biens et services, article L213-212"])
+const $P5 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 80, 12, 80, 16, ["Code des impositions sur les biens et services, article L213-212"])
+const $P6 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 88, 27, 88, 37, ["Texte applicable", "Code des impositions sur les biens et services, article L213-212"])
+const $P7 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 93, 22, 93, 44, ["Texte applicable", "Code des impositions sur les biens et services, article L213-212"])
+const $P8 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 151, 5, 152, 57, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
+const $P9 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 153, 35, 153, 40, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
+const $P10 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 154, 22, 154, 24, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
+const $P11 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 155, 39, 155, 44, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
+const $P12 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 156, 22, 156, 29, ["Version à compter du 2027-01-01", "Code des impositions sur les biens et services, article L213-212"])
+const $P13 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 164, 12, 164, 17, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P14 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 168, 5, 169, 52, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P15 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 170, 3, 170, 40, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P16 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 176, 12, 176, 13, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P17 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 179, 23, 179, 95, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P18 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 180, 3, 180, 25, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P19 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 180, 13, 180, 25, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P20 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 181, 3, 181, 34, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P21 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 181, 13, 181, 34, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P22 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 187, 5, 188, 57, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P23 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 190, 5, 190, 10, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P24 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 190, 5, 190, 44, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P25 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 194, 5, 204, 43, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P26 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 208, 5, 216, 18, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P27 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 222, 12, 222, 17, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P28 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 223, 12, 223, 13, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P29 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 227, 5, 228, 52, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P30 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 229, 23, 231, 60, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P31 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 232, 3, 232, 40, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P32 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 233, 3, 233, 62, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P33 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 237, 12, 237, 23, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P34 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 238, 12, 238, 22, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P35 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 239, 12, 239, 22, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P36 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 240, 12, 240, 30, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P37 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 241, 12, 241, 24, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P38 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 242, 12, 242, 27, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P39 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 245, 33, 247, 60, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P40 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 248, 32, 250, 78, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P41 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 251, 32, 253, 60, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P42 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 254, 40, 256, 78, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P43 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 257, 34, 259, 60, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P44 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 260, 37, 262, 60, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P45 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 263, 3, 263, 59, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P46 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 264, 3, 264, 37, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P47 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 265, 3, 265, 62, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P48 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 266, 3, 266, 37, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P49 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 267, 3, 267, 35, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P50 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 268, 3, 268, 44, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P51 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 269, 3, 269, 53, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P52 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 270, 3, 270, 36, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
+const $P53 = R.pos("codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr", 271, 3, 271, 71, ["Tests", "Code des impositions sur les biens et services, article L213-212"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -44,6 +79,42 @@ export type Texte =
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
   Cibsl213212_2027_01_01: (v: R.Unit): Texte => R.inj("Cibsl213212_2027_01_01", v, 1),
+} as const
+
+export type Operation =
+  | R.Enum<"PublicationDePresse", R.Unit>
+  | R.Enum<"EchangeEntreEditeurs", R.Unit>
+  | R.Enum<"FournitureAgenceDePresse", R.Unit>
+  | R.Enum<"CompositionImpression", R.Unit>
+  | R.Enum<"DistributionAgentDeLaVente", R.Unit>;
+export const Operation = {
+  PublicationDePresse: (v: R.Unit): Operation => R.inj("PublicationDePresse", v, 0),
+  EchangeEntreEditeurs: (v: R.Unit): Operation => R.inj("EchangeEntreEditeurs", v, 1),
+  FournitureAgenceDePresse: (v: R.Unit): Operation => R.inj("FournitureAgenceDePresse", v, 2),
+  CompositionImpression: (v: R.Unit): Operation => R.inj("CompositionImpression", v, 3),
+  DistributionAgentDeLaVente: (v: R.Unit): Operation => R.inj("DistributionAgentDeLaVente", v, 4),
+} as const
+
+export type Territoire =
+  | R.Enum<"Metropole", R.Unit>
+  | R.Enum<"GuadeloupeMartiniqueReunion", R.Unit>;
+export const Territoire = {
+  Metropole: (v: R.Unit): Territoire => R.inj("Metropole", v, 0),
+  GuadeloupeMartiniqueReunion: (v: R.Unit): Territoire => R.inj("GuadeloupeMartiniqueReunion", v, 1),
+} as const
+
+export type Denomination =
+  | R.Enum<"TresReduit", R.Unit>
+  | R.Enum<"MinoreOutreMer", R.Unit>
+  | R.Enum<"Intermediaire", R.Unit>
+  | R.Enum<"Nul", R.Unit>
+  | R.Enum<"Aucun", R.Unit>;
+export const Denomination = {
+  TresReduit: (v: R.Unit): Denomination => R.inj("TresReduit", v, 0),
+  MinoreOutreMer: (v: R.Unit): Denomination => R.inj("MinoreOutreMer", v, 1),
+  Intermediaire: (v: R.Unit): Denomination => R.inj("Intermediaire", v, 2),
+  Nul: (v: R.Unit): Denomination => R.inj("Nul", v, 3),
+  Aucun: (v: R.Unit): Denomination => R.inj("Aucun", v, 4),
 } as const
 
 export interface TexteApplicable {
@@ -55,12 +126,32 @@ export interface TauxParticuliers {
   readonly outreMer: readonly (R.Decimal)[];
 }
 
+export interface TauxPresse {
+  readonly eligible: boolean;
+  readonly denomination: Denomination;
+  readonly taux: R.Decimal;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
 
 export interface Test2027 {
   readonly r: TauxParticuliers;
+}
+
+export interface TestAvantBis {
+  readonly texte: Texte;
+  readonly r: TauxPresse;
+}
+
+export interface TestTaux {
+  readonly publication: TauxPresse;
+  readonly martinique: TauxPresse;
+  readonly impression: TauxPresse;
+  readonly impressionReunion: TauxPresse;
+  readonly distribution: TauxPresse;
+  readonly horsConditions: TauxPresse;
 }
 
 export interface TexteApplicableIn {
@@ -71,13 +162,26 @@ export interface TauxParticuliersIn {
   readonly dateAppreciationIn: R.CDate;
 }
 
+export interface TauxPresseIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly operationIn: Operation;
+  readonly territoireIn: Territoire;
+  readonly conditionsRempliesIn: boolean;
+}
+
 export interface TestAvantIn {
 }
 
 export interface Test2027In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18];
+export interface TestAvantBisIn {
+}
+
+export interface TestTauxIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -88,12 +192,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cibsl213212_2027_01_01", R.UNIT, 1), loc[4]] as const);
+    texte1 = R.present([R.inj("Cibsl213212_2027_01_01", R.UNIT, 1), loc[7]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -126,9 +230,9 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
   dateAppreciation = tauxParticuliersIn.dateAppreciationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[5]] as const);
+  texte = R.present([result1.texte, loc[8]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -141,7 +245,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     corse1 = true;
   }
   if (corse1) {
-    corse__1 = R.present([[], loc[7]] as const);
+    corse__1 = R.present([[], loc[10]] as const);
   } else {
      corse__1 = R.absent;
   }
@@ -153,7 +257,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     corse = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[11]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -166,7 +270,7 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
     outreMer1 = true;
   }
   if (outreMer1) {
-    outreMer__1 = R.present([[R.Decimal.of("21/2000")], loc[9]] as const);
+    outreMer__1 = R.present([[R.Decimal.of("21/2000")], loc[12]] as const);
   } else {
      outreMer__1 = R.absent;
   }
@@ -180,6 +284,116 @@ export function tauxParticuliers(tauxParticuliersIn: TauxParticuliersIn): TauxPa
   return { corse: corse, outreMer: outreMer };
 }
 
+export function tauxPresse(tauxPresseIn: TauxPresseIn): TauxPresse {
+  let dateAppreciation!: R.CDate;
+  let operation!: Operation;
+  let territoire!: Territoire;
+  let conditionsRemplies!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let eligible!: boolean;
+  let eligible__1!: boolean;
+  let eligible1!: Texte;
+  let arg!: any;
+  let eligible__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let denomination!: Denomination;
+  let denomination__1!: Denomination;
+  let denomination__2!: R.Option<readonly [Denomination, R.SourcePosition]>;
+  let taux!: R.Decimal;
+  let taux__1!: R.Decimal;
+  let taux__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  dateAppreciation = tauxPresseIn.dateAppreciationIn;
+  operation = tauxPresseIn.operationIn;
+  territoire = tauxPresseIn.territoireIn;
+  conditionsRemplies = tauxPresseIn.conditionsRempliesIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[22]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    eligible1 = arg[0];
+  }
+  if (eligible1.tag === "AucunTexte") {
+    eligible__1 = false;
+  }
+  else if (eligible1.tag === "Cibsl213212_2027_01_01") {
+    eligible__1 = conditionsRemplies;
+  }
+  eligible__2 = R.present([eligible__1, loc[24]] as const);
+  if (eligible__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (eligible__2.tag === "Present") {
+    arg = eligible__2.value;
+    eligible = arg[0];
+  }
+  if ((!eligible)) {
+    denomination__1 = R.inj("Aucun", R.UNIT, 4);
+  } else {
+     if (operation.tag === "PublicationDePresse") {
+       if (territoire.tag === "Metropole") {
+         denomination__1 = R.inj("TresReduit", R.UNIT, 0);
+       }
+       else if (territoire.tag === "GuadeloupeMartiniqueReunion") {
+         denomination__1 = R.inj("MinoreOutreMer", R.UNIT, 1);
+       }
+     }
+     else if (operation.tag === "EchangeEntreEditeurs") {
+       denomination__1 = R.inj("Intermediaire", R.UNIT, 2);
+     }
+     else if (operation.tag === "FournitureAgenceDePresse") {
+       denomination__1 = R.inj("Intermediaire", R.UNIT, 2);
+     }
+     else if (operation.tag === "CompositionImpression") {
+       denomination__1 = R.inj("Intermediaire", R.UNIT, 2);
+     }
+     else if (operation.tag === "DistributionAgentDeLaVente") {
+       denomination__1 = R.inj("Nul", R.UNIT, 3);
+     }
+  }
+  denomination__2 = R.present([denomination__1, loc[25]] as const);
+  if (denomination__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (denomination__2.tag === "Present") {
+    arg = denomination__2.value;
+    denomination = arg[0];
+  }
+  if (denomination.tag === "TresReduit") {
+    taux__1 = R.Decimal.of("21/1000");
+  }
+  else if (denomination.tag === "MinoreOutreMer") {
+    taux__1 = R.Decimal.of("21/2000");
+  }
+  else if (denomination.tag === "Intermediaire") {
+    if (territoire.tag === "Metropole") {
+      taux__1 = R.Decimal.of("1/10");
+    }
+    else if (territoire.tag === "GuadeloupeMartiniqueReunion") {
+      taux__1 = R.Decimal.of("21/1000");
+    }
+  }
+  else if (denomination.tag === "Nul") {
+    taux__1 = R.Decimal.of("0");
+  }
+  else if (denomination.tag === "Aucun") {
+    taux__1 = R.Decimal.of("0");
+  }
+  taux__2 = R.present([taux__1, loc[26]] as const);
+  if (taux__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (taux__2.tag === "Present") {
+    arg = taux__2.value;
+    taux = arg[0];
+  }
+  return { eligible: eligible, denomination: denomination, taux: taux };
+}
+
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -189,9 +403,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[11]] as const);
+  texte__1 = R.present([result1.texte, loc[14]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[13]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -205,7 +419,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[15]);
   }
   return { texte: texte };
 }
@@ -218,23 +432,268 @@ export function test2027(test2027In: Test2027In): Test2027 {
   let arg!: readonly [TauxParticuliers, R.SourcePosition];
   result = tauxParticuliers({ dateAppreciationIn: R.date(2027, 1, 1) });
   result1 = { corse: result.corse, outreMer: result.outreMer };
-  r__1 = R.present([result1, loc[14]] as const);
+  r__1 = R.present([result1, loc[17]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[16]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[16], r.corse, []))) {
+  if ((!R.eq(loc[19], r.corse, []))) {
     r;
-    R.error("AssertionFailed", loc[15]);
+    R.error("AssertionFailed", loc[18]);
   }
-  if ((!R.eq(loc[18], r.outreMer, [R.Decimal.of("21/2000")]))) {
+  if ((!R.eq(loc[21], r.outreMer, [R.Decimal.of("21/2000")]))) {
     r;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[20]);
   }
   return { r: r };
+}
+
+export function testAvantBis(testAvantBisIn: TestAvantBisIn): TestAvantBis {
+  let texte!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: any;
+  let r!: TauxPresse;
+  let result__1!: TauxPresse;
+  let result1__1!: TauxPresse;
+  let r__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let testAvantBis__1!: boolean;
+  let testAvantBis__2!: boolean;
+  let testAvantBis2!: Denomination;
+  result = texteApplicable({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { texte: result.texte };
+  texte__1 = R.present([result1.texte, loc[29]] as const);
+  if (texte__1.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (texte__1.tag === "Present") {
+    arg = texte__1.value;
+    texte = arg[0];
+  }
+  result__1 = tauxPresse({ dateAppreciationIn: R.date(2026, 12, 31), operationIn: R.inj("PublicationDePresse", R.UNIT, 0), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: true });
+  result1__1 = { eligible: result__1.eligible, denomination: result__1.denomination, taux: result__1.taux };
+  r__1 = R.present([result1__1, loc[30]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[28]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    testAvantBis__1 = true;
+  }
+  else if (texte.tag === "Cibsl213212_2027_01_01") {
+    testAvantBis__1 = false;
+  }
+  if ((!testAvantBis__1)) {
+    texte;
+    R.error("AssertionFailed", loc[31]);
+  }
+  testAvantBis2 = r.denomination;
+  if (testAvantBis2.tag === "TresReduit") {
+    testAvantBis__2 = false;
+  }
+  else if (testAvantBis2.tag === "MinoreOutreMer") {
+    testAvantBis__2 = false;
+  }
+  else if (testAvantBis2.tag === "Intermediaire") {
+    testAvantBis__2 = false;
+  }
+  else if (testAvantBis2.tag === "Nul") {
+    testAvantBis__2 = false;
+  }
+  else if (testAvantBis2.tag === "Aucun") {
+    testAvantBis__2 = true;
+  }
+  if ((!((!r.eligible) && testAvantBis__2))) {
+    r;
+    R.error("AssertionFailed", loc[32]);
+  }
+  return { texte: texte, r: r };
+}
+
+export function testTaux(testTauxIn: TestTauxIn): TestTaux {
+  let publication!: TauxPresse;
+  let result!: TauxPresse;
+  let result1!: TauxPresse;
+  let publication__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let arg!: readonly [TauxPresse, R.SourcePosition];
+  let martinique!: TauxPresse;
+  let result__1!: TauxPresse;
+  let result1__1!: TauxPresse;
+  let martinique__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let impression!: TauxPresse;
+  let result__2!: TauxPresse;
+  let result1__2!: TauxPresse;
+  let impression__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let impressionReunion!: TauxPresse;
+  let result__3!: TauxPresse;
+  let result1__3!: TauxPresse;
+  let impressionReunion__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let distribution!: TauxPresse;
+  let result__4!: TauxPresse;
+  let result1__4!: TauxPresse;
+  let distribution__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let horsConditions!: TauxPresse;
+  let result__5!: TauxPresse;
+  let result1__5!: TauxPresse;
+  let horsConditions__1!: R.Option<readonly [TauxPresse, R.SourcePosition]>;
+  let testTaux__1!: boolean;
+  let testTaux1!: Denomination;
+  let testTaux__2!: boolean;
+  let testTaux2!: Denomination;
+  let testTaux__3!: boolean;
+  let testTaux3!: Denomination;
+  result = tauxPresse({ dateAppreciationIn: R.date(2027, 1, 1), operationIn: R.inj("PublicationDePresse", R.UNIT, 0), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: true });
+  result1 = { eligible: result.eligible, denomination: result.denomination, taux: result.taux };
+  publication__1 = R.present([result1, loc[39]] as const);
+  if (publication__1.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (publication__1.tag === "Present") {
+    arg = publication__1.value;
+    publication = arg[0];
+  }
+  result__1 = tauxPresse({ dateAppreciationIn: R.date(2027, 1, 1), operationIn: R.inj("PublicationDePresse", R.UNIT, 0), territoireIn: R.inj("GuadeloupeMartiniqueReunion", R.UNIT, 1), conditionsRempliesIn: true });
+  result1__1 = { eligible: result__1.eligible, denomination: result__1.denomination, taux: result__1.taux };
+  martinique__1 = R.present([result1__1, loc[40]] as const);
+  if (martinique__1.tag === "Absent") {
+    R.error("NoValue", loc[34]);
+  }
+  else if (martinique__1.tag === "Present") {
+    arg = martinique__1.value;
+    martinique = arg[0];
+  }
+  result__2 = tauxPresse({ dateAppreciationIn: R.date(2027, 6, 30), operationIn: R.inj("CompositionImpression", R.UNIT, 3), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: true });
+  result1__2 = { eligible: result__2.eligible, denomination: result__2.denomination, taux: result__2.taux };
+  impression__1 = R.present([result1__2, loc[41]] as const);
+  if (impression__1.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (impression__1.tag === "Present") {
+    arg = impression__1.value;
+    impression = arg[0];
+  }
+  result__3 = tauxPresse({ dateAppreciationIn: R.date(2027, 6, 30), operationIn: R.inj("CompositionImpression", R.UNIT, 3), territoireIn: R.inj("GuadeloupeMartiniqueReunion", R.UNIT, 1), conditionsRempliesIn: true });
+  result1__3 = { eligible: result__3.eligible, denomination: result__3.denomination, taux: result__3.taux };
+  impressionReunion__1 = R.present([result1__3, loc[42]] as const);
+  if (impressionReunion__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (impressionReunion__1.tag === "Present") {
+    arg = impressionReunion__1.value;
+    impressionReunion = arg[0];
+  }
+  result__4 = tauxPresse({ dateAppreciationIn: R.date(2027, 6, 30), operationIn: R.inj("DistributionAgentDeLaVente", R.UNIT, 4), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: true });
+  result1__4 = { eligible: result__4.eligible, denomination: result__4.denomination, taux: result__4.taux };
+  distribution__1 = R.present([result1__4, loc[43]] as const);
+  if (distribution__1.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (distribution__1.tag === "Present") {
+    arg = distribution__1.value;
+    distribution = arg[0];
+  }
+  result__5 = tauxPresse({ dateAppreciationIn: R.date(2027, 6, 30), operationIn: R.inj("PublicationDePresse", R.UNIT, 0), territoireIn: R.inj("Metropole", R.UNIT, 0), conditionsRempliesIn: false });
+  result1__5 = { eligible: result__5.eligible, denomination: result__5.denomination, taux: result__5.taux };
+  horsConditions__1 = R.present([result1__5, loc[44]] as const);
+  if (horsConditions__1.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (horsConditions__1.tag === "Present") {
+    arg = horsConditions__1.value;
+    horsConditions = arg[0];
+  }
+  testTaux1 = publication.denomination;
+  if (testTaux1.tag === "TresReduit") {
+    testTaux__1 = true;
+  }
+  else if (testTaux1.tag === "MinoreOutreMer") {
+    testTaux__1 = false;
+  }
+  else if (testTaux1.tag === "Intermediaire") {
+    testTaux__1 = false;
+  }
+  else if (testTaux1.tag === "Nul") {
+    testTaux__1 = false;
+  }
+  else if (testTaux1.tag === "Aucun") {
+    testTaux__1 = false;
+  }
+  if ((!testTaux__1)) {
+    publication;
+    R.error("AssertionFailed", loc[45]);
+  }
+  if ((!(R.compareRat(publication.taux, R.Decimal.of("21/1000")) === 0))) {
+    publication;
+    R.error("AssertionFailed", loc[46]);
+  }
+  testTaux2 = martinique.denomination;
+  if (testTaux2.tag === "TresReduit") {
+    testTaux__2 = false;
+  }
+  else if (testTaux2.tag === "MinoreOutreMer") {
+    testTaux__2 = true;
+  }
+  else if (testTaux2.tag === "Intermediaire") {
+    testTaux__2 = false;
+  }
+  else if (testTaux2.tag === "Nul") {
+    testTaux__2 = false;
+  }
+  else if (testTaux2.tag === "Aucun") {
+    testTaux__2 = false;
+  }
+  if ((!testTaux__2)) {
+    martinique;
+    R.error("AssertionFailed", loc[47]);
+  }
+  if ((!(R.compareRat(martinique.taux, R.Decimal.of("21/2000")) === 0))) {
+    martinique;
+    R.error("AssertionFailed", loc[48]);
+  }
+  if ((!(R.compareRat(impression.taux, R.Decimal.of("1/10")) === 0))) {
+    impression;
+    R.error("AssertionFailed", loc[49]);
+  }
+  if ((!(R.compareRat(impressionReunion.taux, R.Decimal.of("21/1000")) === 0))) {
+    impressionReunion;
+    R.error("AssertionFailed", loc[50]);
+  }
+  testTaux3 = distribution.denomination;
+  if (testTaux3.tag === "TresReduit") {
+    testTaux__3 = false;
+  }
+  else if (testTaux3.tag === "MinoreOutreMer") {
+    testTaux__3 = false;
+  }
+  else if (testTaux3.tag === "Intermediaire") {
+    testTaux__3 = false;
+  }
+  else if (testTaux3.tag === "Nul") {
+    testTaux__3 = true;
+  }
+  else if (testTaux3.tag === "Aucun") {
+    testTaux__3 = false;
+  }
+  if ((!testTaux__3)) {
+    distribution;
+    R.error("AssertionFailed", loc[51]);
+  }
+  if ((!(R.compareRat(distribution.taux, R.Decimal.of("0")) === 0))) {
+    distribution;
+    R.error("AssertionFailed", loc[52]);
+  }
+  if ((!((!horsConditions.eligible) && (R.compareRat(horsConditions.taux, R.Decimal.of("0")) === 0)))) {
+    horsConditions;
+    R.error("AssertionFailed", loc[53]);
+  }
+  return { publication: publication, martinique: martinique, impression: impression, impressionReunion: impressionReunion, distribution: distribution, horsConditions: horsConditions };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -243,9 +702,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[10], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[13], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -264,6 +723,108 @@ export const __tests: Record<string, () => unknown> = {
     }
     test2027Test = test20271;
     return test2027Test;
+  },
+  "TestAvantBis": () => {
+    let testAvantBis1!: TestAvantBis;
+    let testAvantBisTest!: TestAvantBis;
+    testAvantBis1 = testAvantBis({  });
+    if ((!R.eq(loc[27], testAvantBis1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testAvantBis1;
+      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvantBis1.r.eligible === false))) {
+      testAvantBis1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testAvantBis1.r.denomination, R.inj("Aucun", R.UNIT, 4)))) {
+      testAvantBis1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAvantBis1.r.taux, R.Decimal.of("0")) === 0))) {
+      testAvantBis1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    testAvantBisTest = testAvantBis1;
+    return testAvantBisTest;
+  },
+  "TestTaux": () => {
+    let testTaux1!: TestTaux;
+    let testTauxTest!: TestTaux;
+    testTaux1 = testTaux({  });
+    if ((!(testTaux1.publication.eligible === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.publication.denomination, R.inj("TresReduit", R.UNIT, 0)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.publication.taux, R.Decimal.of("21/1000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.martinique.eligible === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.martinique.denomination, R.inj("MinoreOutreMer", R.UNIT, 1)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.martinique.taux, R.Decimal.of("21/2000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.impression.eligible === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.impression.denomination, R.inj("Intermediaire", R.UNIT, 2)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.impression.taux, R.Decimal.of("1/10")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.impressionReunion.eligible === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.impressionReunion.denomination, R.inj("Intermediaire", R.UNIT, 2)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.impressionReunion.taux, R.Decimal.of("21/1000")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.distribution.eligible === true))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.distribution.denomination, R.inj("Nul", R.UNIT, 3)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.distribution.taux, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaux1.horsConditions.eligible === false))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[3], "Automatic test for éligible: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[4], testTaux1.horsConditions.denomination, R.inj("Aucun", R.UNIT, 4)))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dénomination: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTaux1.horsConditions.taux, R.Decimal.of("0")) === 0))) {
+      testTaux1;
+      R.error("AssertionFailed", loc[5], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    testTauxTest = testTaux1;
+    return testTauxTest;
   },
 }
 

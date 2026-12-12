@@ -1,0 +1,485 @@
+> Module Cgi_1679_a
+
+## Code général des impôts, article 1679 A
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 6 : Taxe sur les salaires_
+
+**What this article computes.** Abattement de taxe sur les salaires des
+associations, fondations reconnues d'utilité publique, syndicats, mutuelles
+visées et, à compter du 31 décembre 2025, fonds de dotation : la taxe n'est
+exigible, au titre d'une année, que pour la partie de son montant dépassant
+une somme relevée chaque année. Le champ Abattement donne la somme de l'année
+des rémunérations (millésime) et la taxe exigible.
+
+La somme d'une année est écrite dans l'article en cours d'année (décret de
+mise à jour du code, en mai, juin ou juillet) : le champ lit la version en
+vigueur le 31 décembre du millésime, qui porte la somme de cette année
+(20 835 € pour 2019, 24 256 € pour 2026 ; mêmes valeurs dans OpenFisca,
+taxsal.abattement_special). La somme de 2027 n'est pas encore publiée :
+montant_connu est faux à partir de 2027, et avant 2018.
+
+Lecture retenue : l'abattement s'applique après la franchise et la décote de
+l'article 1679 (BOI-TPS-TS-30, notice 2502-SD) ; l'article ne le dit pas. La
+qualité de l'employeur (première phrase) est une entrée de l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1679a_2018_06_23
+  -- Cgi1679a_2019_06_08
+  -- Cgi1679a_2020_07_25
+  -- Cgi1679a_2021_06_12
+  -- Cgi1679a_2022_05_07
+  -- Cgi1679a_2023_06_03
+  -- Cgi1679a_2024_06_02
+  -- Cgi1679a_2025_06_19
+  -- Cgi1679a_2025_12_31
+  -- Cgi1679a_2026_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Abattement:
+  # Année des rémunérations au titre de laquelle la taxe est due.
+  entrée millésime contenu entier
+  # Taxe de l'année après franchise et décote (article 1679).
+  entrée taxe contenu argent
+  résultat texte contenu Texte
+  résultat montant_connu contenu booléen
+  résultat abattement contenu argent
+  résultat taxe_exigible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-06-23|
+  conséquence égal à Cgi1679a_2018_06_23
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi1679a_2019_06_08
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi1679a_2020_07_25
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi1679a_2021_06_12
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi1679a_2022_05_07
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi1679a_2023_06_03
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi1679a_2024_06_02
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi1679a_2025_06_19
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2025-12-31|
+  conséquence égal à Cgi1679a_2025_12_31
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi1679a_2026_07_01
+```
+
+### Version du 2018-06-23 au 2019-06-08 | LEGIARTI000037100453
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 20 507 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038686407
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 20 835 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042160214
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 21 044 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2021-06-12 au 2022-05-07 | LEGIARTI000043662848
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 21 086 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045764814
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 21 381 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2023-06-03 au 2024-06-02 | LEGIARTI000047623343
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 22 535 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2024-06-02 au 2025-06-19 | LEGIARTI000049641164
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 23 616 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2025-06-19 au 2025-12-31 | LEGIARTI000051764500
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les centres de
+lutte contre le cancer mentionnés à l'article L. 6162-1 du code de la santé
+publique, les syndicats professionnels et leurs unions mentionnés au titre III
+du livre Ier de la deuxième partie du code du travail, les mutuelles régies
+par le code de la mutualité lorsqu'elles emploient moins de trente salariés ou
+lorsqu'elles relèvent du livre III du même code et emploient au moins trente
+salariés, ainsi que par leurs groupements mentionnés à l'article 239 quater D
+lorsqu'ils sont exclusivement constitués de personnes morales mentionnées au
+présent article n'est exigible, au titre d'une année, que pour la partie de
+son montant dépassant une somme fixée à 24 041 €. Ce montant est relevé chaque
+année dans la même proportion que la limite supérieure de la première tranche
+du barème de l'impôt sur le revenu. Le résultat obtenu est arrondi s'il y a
+lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version du 2025-12-31 au 2026-07-01 | LEGIARTI000053278878
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les fonds de
+dotation, les centres de lutte contre le cancer mentionnés à l'article L.
+6162-1 du code de la santé publique, les syndicats professionnels et leurs
+unions mentionnés au titre III du livre Ier de la deuxième partie du code du
+travail, les mutuelles régies par le code de la mutualité lorsqu'elles
+emploient moins de trente salariés ou lorsqu'elles relèvent du livre III du
+même code et emploient au moins trente salariés, ainsi que par leurs
+groupements mentionnés à l'article 239 quater D lorsqu'ils sont exclusivement
+constitués de personnes morales mentionnées au présent article n'est exigible,
+au titre d'une année, que pour la partie de son montant dépassant une somme
+fixée à 24 041 €. Ce montant est relevé chaque année dans la même proportion
+que la limite supérieure de la première tranche du barème de l'impôt sur le
+revenu. Le résultat obtenu est arrondi s'il y a lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+### Version à compter du 2026-07-01 | LEGIARTI000054373070
+
+La taxe sur les salaires due par les associations régies par la loi du 1er
+juillet 1901, les fondations reconnues d'utilité publique, les fonds de
+dotation, les centres de lutte contre le cancer mentionnés à l'article L.
+6162-1 du code de la santé publique, les syndicats professionnels et leurs
+unions mentionnés au titre III du livre Ier de la deuxième partie du code du
+travail, les mutuelles régies par le code de la mutualité lorsqu'elles
+emploient moins de trente salariés ou lorsqu'elles relèvent du livre III du
+même code et emploient au moins trente salariés, ainsi que par leurs
+groupements mentionnés à l'article 239 quater D lorsqu'ils sont exclusivement
+constitués de personnes morales mentionnées au présent article n'est exigible,
+au titre d'une année, que pour la partie de son montant dépassant une somme
+fixée à 24 256 €. Ce montant est relevé chaque année dans la même proportion
+que la limite supérieure de la première tranche du barème de l'impôt sur le
+revenu. Le résultat obtenu est arrondi s'il y a lieu à l'euro le plus proche.
+
+La mutuelle qui, entre le 1er janvier 2015 et le 31 décembre 2018, constate un
+dépassement du seuil d'effectif mentionné au premier alinéa conserve le
+bénéfice des dispositions qui y sont prévues pour la détermination de la taxe
+sur les salaires due au titre de l'année du franchissement de ce seuil ainsi
+que des trois années suivantes.
+
+```catala
+champ d'application Abattement:
+  # Version en vigueur le 31 décembre du millésime : elle porte la somme de
+  # l'année.
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+          (Date.depuis_année_mois_jour de millésime, 12, 31) }).texte
+
+  # La somme de 2027 viendra d'une nouvelle version de l'article.
+  définition montant_connu égal à
+    non (texte sous forme AucunTexte) et millésime <= 2026
+
+  # Premier alinéa : la somme de chaque année.
+  définition abattement égal à 0 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2018_06_23
+  conséquence égal à 20 507 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2019_06_08
+  conséquence égal à 20 835 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2020_07_25
+  conséquence égal à 21 044 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2021_06_12
+  conséquence égal à 21 086 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2022_05_07
+  conséquence égal à 21 381 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2023_06_03
+  conséquence égal à 22 535 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2024_06_02
+  conséquence égal à 23 616 €
+
+  exception
+  définition abattement sous condition
+    montant_connu
+    et (texte sous forme Cgi1679a_2025_06_19
+        ou texte sous forme Cgi1679a_2025_12_31)
+  conséquence égal à 24 041 €
+
+  exception
+  définition abattement sous condition
+    montant_connu et texte sous forme Cgi1679a_2026_07_01
+  conséquence égal à 24 256 €
+
+  # Premier alinéa : la taxe n'est exigible que pour la partie de son montant
+  # dépassant cette somme.
+  définition taxe_exigible égal à
+    si taxe > abattement alors taxe - abattement sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-06-22| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnées:
+  résultat a2018 contenu Abattement
+  résultat a2019 contenu Abattement
+  résultat a2020 contenu Abattement
+  résultat a2021 contenu Abattement
+  résultat a2022 contenu Abattement
+  résultat a2023 contenu Abattement
+  résultat a2024 contenu Abattement
+  résultat a2025 contenu Abattement
+  résultat a2026 contenu Abattement
+
+champ d'application TestAnnées:
+  définition a2018 égal à résultat de Abattement avec { -- millésime: 2018 -- taxe: 0 € }
+  définition a2019 égal à résultat de Abattement avec { -- millésime: 2019 -- taxe: 0 € }
+  définition a2020 égal à résultat de Abattement avec { -- millésime: 2020 -- taxe: 0 € }
+  définition a2021 égal à résultat de Abattement avec { -- millésime: 2021 -- taxe: 0 € }
+  définition a2022 égal à résultat de Abattement avec { -- millésime: 2022 -- taxe: 0 € }
+  définition a2023 égal à résultat de Abattement avec { -- millésime: 2023 -- taxe: 0 € }
+  définition a2024 égal à résultat de Abattement avec { -- millésime: 2024 -- taxe: 0 € }
+  définition a2025 égal à résultat de Abattement avec { -- millésime: 2025 -- taxe: 0 € }
+  définition a2026 égal à résultat de Abattement avec { -- millésime: 2026 -- taxe: 0 € }
+  assertion a2018.abattement = 20 507 €
+  assertion a2019.abattement = 20 835 €
+  assertion a2020.abattement = 21 044 €
+  assertion a2021.abattement = 21 086 €
+  assertion a2022.abattement = 21 381 €
+  assertion a2023.abattement = 22 535 €
+  assertion a2024.abattement = 23 616 €
+  assertion a2025.abattement = 24 041 €
+  assertion a2025.texte sous forme Cgi1679a_2025_12_31
+  assertion a2026.abattement = 24 256 €
+  assertion a2026.texte sous forme Cgi1679a_2026_07_01
+
+#[test]
+déclaration champ d'application TestAnnéesNonCouvertes:
+  résultat a2017 contenu Abattement
+  résultat a2027 contenu Abattement
+
+champ d'application TestAnnéesNonCouvertes:
+  définition a2017 égal à résultat de Abattement avec { -- millésime: 2017 -- taxe: 0 € }
+  définition a2027 égal à résultat de Abattement avec { -- millésime: 2027 -- taxe: 0 € }
+  assertion non a2017.montant_connu
+  assertion non a2027.montant_connu
+
+#[test]
+déclaration champ d'application TestTaxeExigible:
+  résultat sous_abattement contenu Abattement
+  résultat au_dessus contenu Abattement
+  résultat grand contenu Abattement
+
+champ d'application TestTaxeExigible:
+  définition sous_abattement égal à résultat de Abattement avec { -- millésime: 2026 -- taxe: 24 256 € }
+  définition au_dessus égal à résultat de Abattement avec { -- millésime: 2026 -- taxe: 30 000 € }
+  # 2^33 centimes.
+  définition grand égal à résultat de Abattement avec { -- millésime: 2026 -- taxe: 85 899 345,92 € }
+  assertion sous_abattement.taxe_exigible = 0 €
+  assertion au_dessus.taxe_exigible = 5 744 €
+  assertion grand.taxe_exigible = 85 875 089,92 €
+```

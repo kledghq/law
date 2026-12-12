@@ -1,0 +1,473 @@
+> Module Ccom_l223_27
+
+## Code de commerce, article L223-27
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Décisions des associés d'une SARL : consultation écrite, participation à
+distance, demandes des associés.** Trois champs.
+ConsultationÉcrite (premier alinéa) : une décision peut-elle être prise par
+consultation écrite ? Jusqu'au 13 septembre 2024, seulement si les statuts le
+stipulent et sauf pour l'approbation annuelle des comptes (premier alinéa de
+l'article L223-26) ; à compter du 14 septembre 2024, pour toute décision que
+les statuts désignent. ParticipationÀDistance (troisième alinéa) : les
+associés qui participent par un moyen de télécommunication sont comptés au
+quorum et à la majorité si les statuts le prévoient, sauf quand l'assemblée
+délibère sur les comptes annuels ou consolidés (articles L232-1 et L233-16).
+DemandeAssociés (quatrième et cinquième alinéas) : des associés détenant la
+moitié des parts, ou le dixième des parts s'ils sont au moins le dixième des
+associés, peuvent demander une assemblée ; ceux qui détiennent le vingtième
+des parts peuvent faire inscrire des points à l'ordre du jour.
+
+Lectures retenues : « détenant la moitié », « le dixième », « le vingtième »
+se lisent « au moins ». Restent à l'appréciation : les formes et délais de
+convocation (décret), le droit d'opposition statutaire à la participation à
+distance, la nullité d'une assemblée irrégulièrement convoquée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22327_2017_05_06
+  -- Ccoml22327_2019_07_21
+  -- Ccoml22327_2024_09_14
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ConsultationÉcrite:
+  # Date de la décision.
+  entrée date_appréciation contenu date
+  # Les statuts stipulent que cette décision peut être prise par consultation
+  # écrite.
+  entrée statuts_le_stipulent contenu booléen
+  # La décision est l'approbation annuelle des comptes (L223-26, al. 1).
+  entrée approbation_des_comptes contenu booléen
+  interne texte contenu Texte
+  résultat permise contenu booléen
+
+déclaration champ d'application ParticipationÀDistance:
+  entrée date_appréciation contenu date
+  entrée statuts_le_prévoient contenu booléen
+  # L'assemblée délibère sur les opérations des articles L232-1 et L233-16
+  # (comptes annuels, rapport de gestion, comptes consolidés).
+  entrée délibération_sur_les_comptes contenu booléen
+  interne texte contenu Texte
+  résultat comptée contenu booléen
+
+déclaration champ d'application DemandeAssociés:
+  entrée date_appréciation contenu date
+  entrée parts_des_demandeurs contenu entier
+  entrée parts_totales contenu entier
+  entrée demandeurs contenu entier
+  entrée associés contenu entier
+  interne texte contenu Texte
+  résultat peut_demander_assemblée contenu booléen
+  résultat peut_inscrire_des_points contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-05-06|
+  conséquence égal à Ccoml22327_2017_05_06
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22327_2019_07_21
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-09-14|
+  conséquence égal à Ccoml22327_2024_09_14
+```
+
+### Version du 2017-05-06 au 2019-07-21 | LEGIARTI000034584094
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Hors les cas où l'assemblée délibère sur les opérations mentionnées aux
+articles L. 232-1 et L. 233-16 et lorsque les statuts le prévoient, sont
+réputés présents pour le calcul du quorum et de la majorité les associés qui
+participent à l'assemblée par visioconférence ou par des moyens de
+télécommunication permettant leur identification et dont la nature et les
+conditions d'application sont déterminées par décret en Conseil d'Etat. Les
+statuts peuvent prévoir un droit d'opposition à l'utilisation de ces moyens au
+profit d'un nombre déterminé d'associés et pour une délibération déterminée.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le dixième des associés, le dixième des parts
+sociales, peuvent demander la réunion d'une assemblée.
+
+Un ou plusieurs associés détenant le vingtième des parts sociales ont la
+faculté de faire inscrire à l'ordre du jour de l'assemblée des points ou
+projets de résolution qui sont portés à la connaissance des autres associés,
+dans les conditions déterminées par décret en Conseil d'Etat.
+
+Toute clause contraire aux dispositions des deux alinéas précédents est
+réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+En cas de décès du gérant unique, le commissaire aux comptes ou tout associé
+convoque l'assemblée des associés à seule fin de procéder au remplacement du
+gérant. Cette convocation a lieu dans les formes et délais prévus par décret
+en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version du 2019-07-21 au 2024-09-14 | LEGIARTI000038799336
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler qu'à l'exception de celles prévues au premier alinéa de l'article L.
+223-26 toutes les décisions ou certaines d'entre elles peuvent être prises par
+consultation écrite des associés ou pourront résulter du consentement de tous
+les associés exprimé dans un acte.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Hors les cas où l'assemblée délibère sur les opérations mentionnées aux
+articles L. 232-1 et L. 233-16 et lorsque les statuts le prévoient, sont
+réputés présents pour le calcul du quorum et de la majorité les associés qui
+participent à l'assemblée par visioconférence ou par des moyens de
+télécommunication permettant leur identification et dont la nature et les
+conditions d'application sont déterminées par décret en Conseil d'Etat. Les
+statuts peuvent prévoir un droit d'opposition à l'utilisation de ces moyens au
+profit d'un nombre déterminé d'associés et pour une délibération déterminée.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le dixième des associés, le dixième des parts
+sociales, peuvent demander la réunion d'une assemblée.
+
+Un ou plusieurs associés détenant le vingtième des parts sociales ont la
+faculté de faire inscrire à l'ordre du jour de l'assemblée des points ou
+projets de résolution qui sont portés à la connaissance des autres associés,
+dans les conditions déterminées par décret en Conseil d'Etat.
+
+Toute clause contraire aux dispositions des deux alinéas précédents est
+réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+Si, pour quelque cause que ce soit, la société se trouve dépourvue de gérant
+ou si le gérant unique est placé en tutelle, le commissaire aux comptes ou
+tout associé convoque l'assemblée des associés à seule fin de procéder, le cas
+échéant, à la révocation du gérant unique et, dans tous les cas, à la
+désignation d'un ou de plusieurs gérants. Cette convocation a lieu dans les
+formes et délais prévus par décret en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+### Version à compter du 2024-09-14 | LEGIARTI000049720548
+
+Les décisions sont prises en assemblée. Toutefois, les statuts peuvent
+stipuler que toutes les décisions ou certaines d'entre elles peuvent être
+prises par consultation écrite des associés ou pourront résulter du
+consentement de tous les associés exprimé dans un acte, y compris, dans ces
+cas, par voie électronique, selon les délais et les modalités qu'ils
+définissent. Les statuts peuvent admettre le vote par correspondance au moyen
+d'un formulaire dont les mentions sont déterminées par décret en Conseil
+d'Etat.
+
+Les associés sont convoqués aux assemblées dans les formes et délais prévus
+par décret en Conseil d'Etat. La convocation est faite par le gérant ou, à
+défaut, par le commissaire aux comptes, s'il en existe un.L'assemblée ne peut
+se tenir avant l'expiration du délai de communication des documents mentionnés
+à l'article L. 223-26.
+
+Hors les cas où l'assemblée délibère sur les opérations mentionnées aux
+articles L. 232-1 et L. 233-16 et lorsque les statuts le prévoient, sont
+réputés présents pour le calcul du quorum et de la majorité les associés qui
+participent à l'assemblée par un moyen de télécommunication permettant leur
+identification et dont la nature et les conditions d'application sont
+déterminées par décret en Conseil d'Etat. Les statuts peuvent prévoir un droit
+d'opposition à l'utilisation de ces moyens au profit d'un nombre déterminé
+d'associés et pour une délibération déterminée.
+
+Un ou plusieurs associés détenant la moitié des parts sociales ou détenant,
+s'ils représentent au moins le dixième des associés, le dixième des parts
+sociales, peuvent demander la réunion d'une assemblée.
+
+Un ou plusieurs associés détenant le vingtième des parts sociales ont la
+faculté de faire inscrire à l'ordre du jour de l'assemblée des points ou
+projets de résolution qui sont portés à la connaissance des autres associés,
+dans les conditions déterminées par décret en Conseil d'Etat.
+
+Toute clause contraire aux dispositions des deux alinéas précédents est
+réputée non écrite.
+
+Tout associé peut demander en justice la désignation d'un mandataire chargé de
+convoquer l'assemblée et de fixer son ordre du jour.
+
+Si, pour quelque cause que ce soit, la société se trouve dépourvue de gérant
+ou si le gérant unique est placé en tutelle, le commissaire aux comptes ou
+tout associé convoque l'assemblée des associés à seule fin de procéder, le cas
+échéant, à la révocation du gérant unique et, dans tous les cas, à la
+désignation d'un ou de plusieurs gérants. Cette convocation a lieu dans les
+formes et délais prévus par décret en Conseil d'Etat.
+
+Toute assemblée irrégulièrement convoquée peut être annulée. Toutefois,
+l'action en nullité n'est pas recevable lorsque tous les associés étaient
+présents ou représentés.
+
+```catala
+champ d'application ConsultationÉcrite:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa, rédactions de 2017 et de 2019 : « à l'exception de celles
+  # prévues au premier alinéa de l'article L. 223-26 ».
+  définition permise sous condition
+    texte sous forme Ccoml22327_2017_05_06 ou texte sous forme Ccoml22327_2019_07_21
+  conséquence égal à statuts_le_stipulent et non approbation_des_comptes
+
+  # Premier alinéa, rédaction de 2024 : l'exception a disparu.
+  définition permise sous condition texte sous forme Ccoml22327_2024_09_14
+  conséquence égal à statuts_le_stipulent
+
+champ d'application ParticipationÀDistance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Troisième alinéa, inchangé sur ce point dans les trois rédactions.
+  définition comptée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à statuts_le_prévoient et non délibération_sur_les_comptes
+
+champ d'application DemandeAssociés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Quatrième alinéa : la moitié des parts, ou le dixième des parts pour au
+  # moins le dixième des associés.
+  définition peut_demander_assemblée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    parts_totales > 0 et
+    (parts_des_demandeurs * 2 >= parts_totales
+     ou (demandeurs * 10 >= associés et parts_des_demandeurs * 10 >= parts_totales))
+
+  # Cinquième alinéa : le vingtième des parts.
+  définition peut_inscrire_des_points sous condition non (texte sous forme AucunTexte)
+  conséquence égal à parts_totales > 0 et parts_des_demandeurs * 20 >= parts_totales
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-05-05| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22327_2017_05_06
+
+#[test]
+déclaration champ d'application TestTexte2019Juillet:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019Juillet:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-07-21| }).texte
+  assertion texte sous forme Ccoml22327_2019_07_21
+
+#[test]
+déclaration champ d'application TestTexte2024Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2024Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-09-13| }).texte
+  assertion texte sous forme Ccoml22327_2019_07_21
+
+#[test]
+déclaration champ d'application TestTexte2024:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2024:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-09-14| }).texte
+  assertion texte sous forme Ccoml22327_2024_09_14
+
+#[test]
+déclaration champ d'application TestConsultationComptesAvant2024:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestConsultationComptesAvant2024:
+  # Le 13 septembre 2024 : pas de consultation écrite pour les comptes.
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2024-09-13|
+    -- statuts_le_stipulent: vrai
+    -- approbation_des_comptes: vrai
+  }
+  assertion non r.permise
+
+#[test]
+déclaration champ d'application TestConsultationAutreAvant2024:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestConsultationAutreAvant2024:
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2019-06-30|
+    -- statuts_le_stipulent: vrai
+    -- approbation_des_comptes: faux
+  }
+  assertion r.permise
+
+#[test]
+déclaration champ d'application TestConsultationComptes2024:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestConsultationComptes2024:
+  # Le 14 septembre 2024 : permise pour les comptes si les statuts le disent.
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2024-09-14|
+    -- statuts_le_stipulent: vrai
+    -- approbation_des_comptes: vrai
+  }
+  assertion r.permise
+
+#[test]
+déclaration champ d'application TestConsultationSansStatuts:
+  résultat r contenu ConsultationÉcrite
+
+champ d'application TestConsultationSansStatuts:
+  définition r égal à résultat de ConsultationÉcrite avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_le_stipulent: faux
+    -- approbation_des_comptes: vrai
+  }
+  assertion non r.permise
+
+#[test]
+déclaration champ d'application TestDistanceComptes:
+  résultat r contenu ParticipationÀDistance
+
+champ d'application TestDistanceComptes:
+  définition r égal à résultat de ParticipationÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_le_prévoient: vrai
+    -- délibération_sur_les_comptes: vrai
+  }
+  assertion non r.comptée
+
+#[test]
+déclaration champ d'application TestDistanceAutre:
+  résultat r contenu ParticipationÀDistance
+
+champ d'application TestDistanceAutre:
+  définition r égal à résultat de ParticipationÀDistance avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_le_prévoient: vrai
+    -- délibération_sur_les_comptes: faux
+  }
+  assertion r.comptée
+
+#[test]
+déclaration champ d'application TestDemandeMoitié:
+  résultat r contenu DemandeAssociés
+
+champ d'application TestDemandeMoitié:
+  # Un associé sur vingt, avec exactement la moitié des parts.
+  définition r égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_des_demandeurs: 500
+    -- parts_totales: 1000
+    -- demandeurs: 1
+    -- associés: 20
+  }
+  assertion r.peut_demander_assemblée
+  assertion r.peut_inscrire_des_points
+
+#[test]
+déclaration champ d'application TestDemandeDixième:
+  résultat r contenu DemandeAssociés
+
+champ d'application TestDemandeDixième:
+  # Deux associés sur vingt (le dixième) avec le dixième des parts.
+  définition r égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_des_demandeurs: 100
+    -- parts_totales: 1000
+    -- demandeurs: 2
+    -- associés: 20
+  }
+  assertion r.peut_demander_assemblée
+
+#[test]
+déclaration champ d'application TestDemandeTropPeuNombreux:
+  résultat r contenu DemandeAssociés
+
+champ d'application TestDemandeTropPeuNombreux:
+  # Un associé sur vingt avec 49,9 % des parts : ni la moitié, ni le dixième
+  # des associés.
+  définition r égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_des_demandeurs: 499
+    -- parts_totales: 1000
+    -- demandeurs: 1
+    -- associés: 20
+  }
+  assertion non r.peut_demander_assemblée
+  assertion r.peut_inscrire_des_points
+
+#[test]
+déclaration champ d'application TestVingtième:
+  résultat r contenu DemandeAssociés
+
+champ d'application TestVingtième:
+  # 49 parts sur 1 000 : moins du vingtième.
+  définition r égal à résultat de DemandeAssociés avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_des_demandeurs: 49
+    -- parts_totales: 1000
+    -- demandeurs: 1
+    -- associés: 3
+  }
+  assertion non r.peut_inscrire_des_points
+  assertion non r.peut_demander_assemblée
+```

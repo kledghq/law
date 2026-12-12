@@ -1,0 +1,173 @@
+> Module Travail_l1237_13
+
+## Code du travail, article L1237-13
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre VII : Autres cas de rupture ; Section 3 : Rupture conventionnelle._
+
+**What this article computes.** Deux champs. PlancherIndemnité
+dit si l'indemnité spécifique de rupture conventionnelle atteint son
+plancher : le montant de l'indemnité légale de licenciement de l'article
+L1234-9 (alinéa 1), donné en entrée (articles R1234-1 à R1234-4).
+DatesRupture donne le dernier jour du délai de rétractation, quinze jours
+calendaires à compter de la date de signature (alinéa 3), et le premier
+jour où le contrat peut être rompu, le lendemain de l'homologation (alinéa
+2).
+
+Lecture retenue : le délai court à compter du lendemain de la signature et
+son dernier jour est le quinzième jour qui la suit. Le report au premier
+jour ouvrable suivant quand ce jour est un samedi, un dimanche ou un jour
+férié ou chômé (article R1231-1) n'est pas appliqué ici. L'indemnité
+conventionnelle de licenciement, plancher dans les branches couvertes par
+l'avenant n° 4 du 18 mai 2009 à l'accord national interprofessionnel du 11
+janvier 2008, est hors du code.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill123713_2008_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlancherIndemnité:
+  entrée date_appréciation contenu date
+  entrée indemnité_convenue contenu argent
+  # Indemnité légale de licenciement (L1234-9, R1234-1 à R1234-4).
+  entrée indemnité_légale_de_licenciement contenu argent
+  interne texte contenu Texte
+  résultat conforme contenu booléen
+  résultat insuffisance contenu argent
+
+déclaration champ d'application DatesRupture:
+  entrée date_appréciation contenu date
+  entrée date_signature contenu date
+  entrée date_homologation contenu date
+  interne texte contenu Texte
+  résultat fin_délai_rétractation contenu date
+  résultat rupture_au_plus_tôt contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-06-27|
+  conséquence égal à Travaill123713_2008_06_27
+```
+
+### Version à compter du 2008-06-27 | LEGIARTI000019071182
+
+La convention de rupture définit les conditions de celle-ci, notamment le
+montant de l'indemnité spécifique de rupture conventionnelle qui ne peut pas
+être inférieur à celui de l'indemnité prévue à l'article L. 1234-9.
+
+Elle fixe la date de rupture du contrat de travail, qui ne peut intervenir
+avant le lendemain du jour de l'homologation.
+
+A compter de la date de sa signature par les deux parties, chacune d'entre
+elles dispose d'un délai de quinze jours calendaires pour exercer son droit de
+rétractation. Ce droit est exercé sous la forme d'une lettre adressée par tout
+moyen attestant de sa date de réception par l'autre partie.
+
+```catala
+champ d'application PlancherIndemnité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « ne peut pas être inférieur à celui de l'indemnité prévue à
+  # l'article L. 1234-9 ».
+  définition conforme sous condition texte sous forme Travaill123713_2008_06_27
+  conséquence égal à indemnité_convenue >= indemnité_légale_de_licenciement
+  définition insuffisance sous condition texte sous forme Travaill123713_2008_06_27
+  conséquence égal à
+    Argent.positif de (indemnité_légale_de_licenciement - indemnité_convenue)
+
+champ d'application DatesRupture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : quinze jours calendaires à compter de la signature.
+  définition fin_délai_rétractation sous condition texte sous forme Travaill123713_2008_06_27
+  conséquence égal à date_signature + 15 jour
+  # Alinéa 2 : pas avant le lendemain du jour de l'homologation.
+  définition rupture_au_plus_tôt sous condition texte sous forme Travaill123713_2008_06_27
+  conséquence égal à date_homologation + 1 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-06-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancher:
+  résultat r contenu PlancherIndemnité
+
+champ d'application TestPlancher:
+  définition r égal à résultat de PlancherIndemnité avec {
+    -- date_appréciation: |2026-12-12|
+    -- indemnité_convenue: 3 750 €
+    -- indemnité_légale_de_licenciement: 3 750 €
+  }
+  assertion r.conforme
+  assertion r.insuffisance = 0 €
+
+#[test]
+déclaration champ d'application TestSousPlancher:
+  résultat r contenu PlancherIndemnité
+
+champ d'application TestSousPlancher:
+  définition r égal à résultat de PlancherIndemnité avec {
+    -- date_appréciation: |2026-12-12|
+    -- indemnité_convenue: 25 000 000 €
+    -- indemnité_légale_de_licenciement: 75 000 000 €
+  }
+  assertion non r.conforme
+  assertion r.insuffisance = 50 000 000 €
+
+#[test]
+déclaration champ d'application TestDates:
+  résultat r contenu DatesRupture
+
+champ d'application TestDates:
+  # Signée le 1er juin 2026 : rétractation jusqu'au 16 juin ; homologuée le
+  # 30 juin : rupture au plus tôt le 1er juillet.
+  définition r égal à résultat de DatesRupture avec {
+    -- date_appréciation: |2026-06-01|
+    -- date_signature: |2026-06-01|
+    -- date_homologation: |2026-06-30|
+  }
+  assertion r.fin_délai_rétractation = |2026-06-16|
+  assertion r.rupture_au_plus_tôt = |2026-07-01|
+
+#[test]
+déclaration champ d'application TestDatesFinDeMois:
+  résultat r contenu DatesRupture
+
+champ d'application TestDatesFinDeMois:
+  définition r égal à résultat de DatesRupture avec {
+    -- date_appréciation: |2024-02-20|
+    -- date_signature: |2024-02-20|
+    -- date_homologation: |2024-02-29|
+  }
+  assertion r.fin_délai_rétractation = |2024-03-06|
+  assertion r.rupture_au_plus_tôt = |2024-03-01|
+```

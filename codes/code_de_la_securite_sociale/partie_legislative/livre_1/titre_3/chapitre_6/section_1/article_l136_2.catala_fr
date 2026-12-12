@@ -20,6 +20,27 @@ l'appelant). Le texte ne fixe pas d'arrondi : la réduction est arrondie au
 centime le plus proche ; l'arrondi à l'euro du montant déclaré (article
 L. 133-10) est laissé à l'appelant.
 
+Lecture retenue pour les champs ajoutés ci-dessous :
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 6 : Contribution sociale généralisée ; Section 1 : De la contribution sociale sur les revenus d'activité et sur les revenus de remplacement_
+
+**What this article computes.** AssietteCsg
+donne l'assiette de la contribution sociale généralisée (et de la CRDS, qui
+suit les mêmes règles) sur les revenus d'activité d'un salarié (I) : les
+revenus bruts qui ouvrent droit à la réduction représentative de frais
+professionnels sont réduits de 1,75 % pour leur montant inférieur à quatre
+fois le plafond de l'article L. 241-3 ; la part au-delà et les revenus sans
+réduction (ceux du II de l'article L. 242-1, comme les contributions
+patronales de prévoyance, l'intéressement ou la participation) sont retenus
+pour leur montant entier. Les deux rédactions tenues ont la même règle.
+
+Le plafond est une entrée, sur la même période que les revenus (le mois, ou
+le cumul depuis le 1er janvier pour une régularisation comme celle du II de
+l'article R. 242-2 ; le texte ne dit pas sur quelle période apprécier les
+quatre plafonds). Le texte ne fixe pas d'arrondi : la réduction est au
+centime le plus proche. Le II (assiettes forfaitaires) n'est pas écrit.
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : même assiette abattue.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -39,6 +60,22 @@ déclaration champ d'application AssietteContributionActivité:
   # Plafond de la sécurité sociale de la période (article L. 241-3).
   entrée plafond contenu argent
   interne texte contenu Texte
+  résultat part_réduite contenu argent
+  résultat réduction contenu argent
+  résultat assiette contenu argent
+
+déclaration champ d'application AssietteCsg:
+  entrée date_appréciation contenu date
+  # Revenus bruts d'activité ouvrant droit à la réduction (I, 1° à 3°).
+  entrée revenus_avec_réduction contenu argent
+  # Revenus soumis à la contribution sans réduction.
+  entrée revenus_sans_réduction contenu argent
+  # Plafond de l'article L. 241-3 pour la période des revenus.
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Part des revenus sur laquelle porte la réduction.
   résultat part_réduite contenu argent
   résultat réduction contenu argent
   résultat assiette contenu argent
@@ -194,4 +231,87 @@ champ d'application TestAuDelàDe2Puissance31:
     -- plafond: 48 060 €
   }
   assertion r.assiette = 29 996 635,80 €
+```
+
+```catala
+champ d'application AssietteCsg:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I : « pour leur montant inférieur à quatre fois la valeur du plafond ».
+  définition part_réduite égal à
+    si non applicable ou revenus_avec_réduction <= 0 € alors 0 €
+    sinon (si revenus_avec_réduction < plafond * 4,0
+      alors revenus_avec_réduction sinon plafond * 4,0)
+  définition réduction égal à part_réduite * 1,75%
+  définition assiette égal à
+    revenus_avec_réduction - réduction + revenus_sans_réduction
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantBis:
+  résultat texte contenu Texte
+
+champ d'application TestAvantBis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAssiette:
+  résultat courant contenu AssietteCsg
+  résultat au_delà contenu AssietteCsg
+  résultat avec_prévoyance contenu AssietteCsg
+  résultat r2019 contenu AssietteCsg
+  résultat grand contenu AssietteCsg
+
+champ d'application TestAssiette:
+  # 3 000 € bruts en 2026 : 98,25 %.
+  définition courant égal à résultat de AssietteCsg avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenus_avec_réduction: 3 000 €
+    -- revenus_sans_réduction: 0 €
+    -- plafond: 4 005 €
+  }
+  # 20 000 € bruts : réduction sur 4 x 4 005 € = 16 020 € seulement.
+  définition au_delà égal à résultat de AssietteCsg avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenus_avec_réduction: 20 000 €
+    -- revenus_sans_réduction: 0 €
+    -- plafond: 4 005 €
+  }
+  # 50 € de contribution patronale de prévoyance, sans réduction.
+  définition avec_prévoyance égal à résultat de AssietteCsg avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenus_avec_réduction: 3 000 €
+    -- revenus_sans_réduction: 50 €
+    -- plafond: 4 005 €
+  }
+  définition r2019 égal à résultat de AssietteCsg avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenus_avec_réduction: 2 000 €
+    -- revenus_sans_réduction: 0 €
+    -- plafond: 3 377 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de AssietteCsg avec {
+    -- date_appréciation: |2026-12-31|
+    -- revenus_avec_réduction: 30 000 000 €
+    -- revenus_sans_réduction: 0 €
+    -- plafond: 48 060 €
+  }
+  assertion courant.assiette = 2 947,50 €
+  assertion au_delà.part_réduite = 16 020 €
+  assertion au_delà.réduction = 280,35 €
+  assertion au_delà.assiette = 19 719,65 €
+  assertion avec_prévoyance.assiette = 2 997,50 €
+  assertion r2019.assiette = 1 965 €
+  assertion grand.réduction = 3 364,20 €
+  assertion grand.assiette = 29 996 635,80 €
 ```

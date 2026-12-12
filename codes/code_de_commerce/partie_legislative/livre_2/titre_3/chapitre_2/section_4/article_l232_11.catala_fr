@@ -1,0 +1,270 @@
+> Module Ccom_l232_11
+
+## Code de commerce, article L232-11
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 4 : Des bénéfices_
+
+**Bénéfice distribuable et limite de distribution.** Une seule rédaction, en
+vigueur depuis le 4 janvier 2003 (LEGIARTI000006229026), vérifiée le
+12 décembre 2026 dans la base LEGI de la DILA.
+
+Le champ BénéficeDistribuable calcule le bénéfice distribuable (alinéa 1) :
+bénéfice de l'exercice, moins les pertes antérieures, moins les sommes à
+porter en réserve en application de la loi ou des statuts, plus le report
+bénéficiaire. Le champ LimiteDeDistribution applique l'alinéa 3 : hors
+réduction du capital, aucune distribution quand les capitaux propres sont, ou
+deviendraient après elle, inférieurs au capital augmenté des réserves que la
+loi ou les statuts ne permettent pas de distribuer ; il donne le montant le
+plus élevé qui reste distribuable sous cette limite.
+
+Lectures retenues : la date d'appréciation est le jour de la décision de
+distribution ; un bénéfice distribuable négatif est ramené à 0 € ; les
+capitaux propres donnés à LimiteDeDistribution sont ceux d'avant la
+distribution, résultat de l'exercice compris. Laissé à l'appréciation : les
+réserves dont l'assemblée a la disposition et qu'elle décide de distribuer
+(alinéa 2, avec l'ordre de prélèvement), le montant des réserves non
+distribuables (entrée, l'écart de réévaluation de l'alinéa 4 en fait partie).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23211_2003_01_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application BénéficeDistribuable:
+  # Jour de la décision d'affectation du résultat.
+  entrée date_appréciation contenu date
+  # Résultat de l'exercice : négatif pour une perte.
+  entrée bénéfice contenu argent
+  # Pertes antérieures non apurées, en positif.
+  entrée pertes_antérieures contenu argent
+  # Sommes à porter en réserve en application de la loi (réserve légale,
+  # article L. 232-10) ou des statuts.
+  entrée dotations_aux_réserves contenu argent
+  # Report à nouveau bénéficiaire.
+  entrée report_bénéficiaire contenu argent
+  interne texte contenu Texte
+  résultat bénéfice_distribuable contenu argent
+
+déclaration champ d'application LimiteDeDistribution:
+  # Jour de la décision de distribution.
+  entrée date_appréciation contenu date
+  # Capitaux propres avant la distribution, résultat de l'exercice compris.
+  entrée capitaux_propres contenu argent
+  entrée capital_social contenu argent
+  # Réserves que la loi ou les statuts ne permettent pas de distribuer
+  # (réserve légale, réserves statutaires, écart de réévaluation).
+  entrée réserves_non_distribuables contenu argent
+  # Distribution envisagée.
+  entrée distribution contenu argent
+  interne texte contenu Texte
+  # Capital augmenté des réserves non distribuables.
+  résultat plancher_capitaux_propres contenu argent
+  résultat distribution_maximale contenu argent
+  résultat distribution_permise contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2003-01-04|
+  conséquence égal à Ccoml23211_2003_01_04
+```
+
+### Version à compter du 2003-01-04 | LEGIARTI000006229026
+
+Le bénéfice distribuable est constitué par le bénéfice de l'exercice, diminué
+des pertes antérieures, ainsi que des sommes à porter en réserve en
+application de la loi ou des statuts, et augmenté du report bénéficiaire.
+
+En outre, l'assemblée générale peut décider la mise en distribution de sommes
+prélevées sur les réserves dont elle a la disposition. En ce cas, la décision
+indique expressément les postes de réserve sur lesquels les prélèvements sont
+effectués. Toutefois, les dividendes sont prélevés par priorité sur le
+bénéfice distribuable de l'exercice.
+
+Hors le cas de réduction du capital, aucune distribution ne peut être faite
+aux actionnaires lorsque les capitaux propres sont ou deviendraient à la suite
+de celle-ci inférieurs au montant du capital augmenté des réserves que la loi
+ou les statuts ne permettent pas de distribuer.
+
+L'écart de réévaluation n'est pas distribuable. Il peut être incorporé en tout
+ou partie au capital.
+
+### Calcul
+
+```catala
+champ d'application BénéficeDistribuable:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « le bénéfice de l'exercice, diminué des pertes antérieures,
+  # ainsi que des sommes à porter en réserve en application de la loi ou des
+  # statuts, et augmenté du report bénéficiaire ».
+  définition bénéfice_distribuable sous condition
+    texte sous forme Ccoml23211_2003_01_04
+  conséquence égal à
+    Argent.positif de
+      (bénéfice - pertes_antérieures - dotations_aux_réserves
+       + report_bénéficiaire)
+
+champ d'application LimiteDeDistribution:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : « montant du capital augmenté des réserves que la loi ou les
+  # statuts ne permettent pas de distribuer ».
+  définition plancher_capitaux_propres sous condition
+    texte sous forme Ccoml23211_2003_01_04
+  conséquence égal à capital_social + réserves_non_distribuables
+
+  définition distribution_maximale sous condition
+    texte sous forme Ccoml23211_2003_01_04
+  conséquence égal à
+    Argent.positif de (capitaux_propres - plancher_capitaux_propres)
+
+  # Alinéa 3 : aucune distribution « lorsque les capitaux propres sont ou
+  # deviendraient à la suite de celle-ci inférieurs » à ce montant.
+  définition distribution_permise sous condition
+    texte sous forme Ccoml23211_2003_01_04
+  conséquence égal à
+    capitaux_propres >= plancher_capitaux_propres et
+    capitaux_propres - distribution >= plancher_capitaux_propres
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2003-01-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDistribuable:
+  résultat r contenu BénéficeDistribuable
+
+champ d'application TestDistribuable:
+  # 40 000 € de bénéfice, 10 000 € de pertes antérieures, 1 500 € de réserve
+  # légale, 3 000 € de report bénéficiaire : 31 500 €.
+  définition r égal à résultat de BénéficeDistribuable avec {
+    -- date_appréciation: |2025-06-30|
+    -- bénéfice: 40 000 €
+    -- pertes_antérieures: 10 000 €
+    -- dotations_aux_réserves: 1 500 €
+    -- report_bénéficiaire: 3 000 €
+  }
+  assertion r.bénéfice_distribuable = 31 500 €
+
+#[test]
+déclaration champ d'application TestPerteCouverteParLeReport:
+  résultat r contenu BénéficeDistribuable
+
+champ d'application TestPerteCouverteParLeReport:
+  # Perte de 5 000 € et report bénéficiaire de 8 000 € : 3 000 €.
+  définition r égal à résultat de BénéficeDistribuable avec {
+    -- date_appréciation: |2019-01-01|
+    -- bénéfice: -5 000 €
+    -- pertes_antérieures: 0 €
+    -- dotations_aux_réserves: 0 €
+    -- report_bénéficiaire: 8 000 €
+  }
+  assertion r.bénéfice_distribuable = 3 000 €
+
+#[test]
+déclaration champ d'application TestRienÀDistribuer:
+  résultat r contenu BénéficeDistribuable
+
+champ d'application TestRienÀDistribuer:
+  définition r égal à résultat de BénéficeDistribuable avec {
+    -- date_appréciation: |2026-06-30|
+    -- bénéfice: 5 000 €
+    -- pertes_antérieures: 20 000 €
+    -- dotations_aux_réserves: 0 €
+    -- report_bénéficiaire: 0 €
+  }
+  assertion r.bénéfice_distribuable = 0 €
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu BénéficeDistribuable
+
+champ d'application TestGrandsMontants:
+  # Au-delà de 21 474 836,47 €.
+  définition r égal à résultat de BénéficeDistribuable avec {
+    -- date_appréciation: |2026-06-30|
+    -- bénéfice: 600 000 000 €
+    -- pertes_antérieures: 0 €
+    -- dotations_aux_réserves: 30 000 000 €
+    -- report_bénéficiaire: 45 000 000,55 €
+  }
+  assertion r.bénéfice_distribuable = 615 000 000,55 €
+
+#[test]
+déclaration champ d'application TestLimiteRespectée:
+  résultat r contenu LimiteDeDistribution
+
+champ d'application TestLimiteRespectée:
+  # Capitaux propres 150 000 €, capital 100 000 €, réserve légale 10 000 € :
+  # 40 000 € au plus ; 40 000 € passent.
+  définition r égal à résultat de LimiteDeDistribution avec {
+    -- date_appréciation: |2025-06-30|
+    -- capitaux_propres: 150 000 €
+    -- capital_social: 100 000 €
+    -- réserves_non_distribuables: 10 000 €
+    -- distribution: 40 000 €
+  }
+  assertion r.plancher_capitaux_propres = 110 000 €
+  assertion r.distribution_maximale = 40 000 €
+  assertion r.distribution_permise
+
+#[test]
+déclaration champ d'application TestLimiteDépassée:
+  résultat r contenu LimiteDeDistribution
+
+champ d'application TestLimiteDépassée:
+  # Un centime de trop.
+  définition r égal à résultat de LimiteDeDistribution avec {
+    -- date_appréciation: |2025-06-30|
+    -- capitaux_propres: 150 000 €
+    -- capital_social: 100 000 €
+    -- réserves_non_distribuables: 10 000 €
+    -- distribution: 40 000,01 €
+  }
+  assertion non r.distribution_permise
+
+#[test]
+déclaration champ d'application TestCapitauxPropresDéjàInférieurs:
+  résultat r contenu LimiteDeDistribution
+
+champ d'application TestCapitauxPropresDéjàInférieurs:
+  # Capitaux propres déjà sous le capital : aucune distribution, même nulle
+  # en montant.
+  définition r égal à résultat de LimiteDeDistribution avec {
+    -- date_appréciation: |2025-06-30|
+    -- capitaux_propres: 80 000 €
+    -- capital_social: 100 000 €
+    -- réserves_non_distribuables: 0 €
+    -- distribution: 1 000 €
+  }
+  assertion r.distribution_maximale = 0 €
+  assertion non r.distribution_permise
+```

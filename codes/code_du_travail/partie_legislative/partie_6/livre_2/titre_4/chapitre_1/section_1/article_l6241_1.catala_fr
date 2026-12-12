@@ -1,0 +1,452 @@
+> Module Travail_l6241_1
+
+## Code du travail, article L6241-1
+
+_Partie législative ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre Ier : Taxe d'apprentissage ; Section 1 : Principes._
+
+**What this article computes.** Exonération mensuelle de taxe d'apprentissage
+(IV, à compter du 1er janvier 2022) : l'employeur qui occupe au moins un
+apprenti est exonéré le mois où les rémunérations qu'il doit, telles
+qu'elles entrent dans l'assiette des cotisations (article L. 242-1 du code
+de la sécurité sociale), n'excèdent pas six fois le salaire minimum de
+croissance mensuel. Le champ ExonérationMensuelle le vérifie ; le SMIC
+mensuel de la période d'emploi est une entrée.
+
+Jusqu'au 31 décembre 2021, l'article renvoyait au code général des impôts
+(articles 1599 ter A et suivants) : pas de règle ici, règle_dans_ce_texte est
+faux. Les personnes redevables ou non (I et III) sont des qualifications
+laissées à l'appelant ; à compter du 21 février 2026 les associations et
+organismes sans but lucratif deviennent redevables (I, dernière phrase ; 4°
+du III abrogé).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill62411_2019_01_01
+  -- Travaill62411_2022_01_01
+  -- Travaill62411_2025_02_16
+  -- Travaill62411_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExonérationMensuelle:
+  entrée date_appréciation contenu date
+  # L'employeur occupe au moins un apprenti sous contrat d'apprentissage.
+  entrée occupe_un_apprenti contenu booléen
+  # Rémunérations dues par l'employeur au titre du mois.
+  entrée rémunérations_du_mois contenu argent
+  # SMIC mensuel en vigueur pendant la période d'emploi.
+  entrée smic_mensuel contenu argent
+  résultat texte contenu Texte
+  résultat règle_dans_ce_texte contenu booléen
+  résultat plafond contenu argent
+  résultat exonération contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaill62411_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Travaill62411_2022_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Travaill62411_2025_02_16
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Travaill62411_2026_02_21
+
+  # La rédaction LEGIARTI000043701715 (du 2022-01-01 au 2021-12-31) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2019-01-01 au 2022-01-01 | LEGIARTI000037992096
+
+La taxe d'apprentissage est régie par les articles 1599 ter A à 1599 ter C,
+1599 ter J et 1599 ter K du code général des impôts.
+
+Les dispositions du présent chapitre déterminent les conditions dans
+lesquelles l'employeur s'acquitte de la contribution supplémentaire à
+l'apprentissage et des fractions de la taxe d'apprentissage réservées au
+développement de l'apprentissage.
+
+### Version du 2022-01-01 au 2021-12-31 | LEGIARTI000043701715
+
+I.-La taxe d'apprentissage vise à favoriser l'égal accès à l'apprentissage et
+à contribuer au financement d'actions de développement de l'apprentissage dans
+les conditions prévues à l'article L. 6241-2.
+
+Elle est due par les employeurs passibles de l'impôt sur les sociétés
+mentionné à l'article 205 du code général des impôts, de plein droit ou sur
+option, ainsi que par les personnes physiques et par les sociétés ayant opté
+pour le régime fiscal des sociétés de personnes, lorsque ces personnes et
+sociétés exercent une activité mentionnée aux articles 34 et 35 du même code.
+
+II.-Pour l'application du I et conformément à l'article L. 152 du livre des
+procédures fiscales, les agents des administrations fiscales communiquent,
+dans des conditions fixées par décret, aux organismes mentionnés aux articles
+L. 213-1 et L. 752-4 du code de la sécurité sociale ainsi qu'à ceux mentionnés
+à l'article L. 723-1 du code rural et de la pêche maritime la liste des
+entreprises passibles de l'impôt sur les sociétés mentionnés au I.
+
+III.-Par dérogation au I, ne sont pas redevables de cette taxe :
+
+1° Les sociétés et personnes morales ayant pour objet exclusif les
+enseignements maternel, primaire, secondaire, supérieur, technique agricole,
+industriel et commercial, technologique, ainsi que de l'ensemble des
+disciplines médicales et paramédicales placées sous l'autorité du ministère en
+charge de la santé ;
+
+2° Les groupements d'employeurs agricoles mentionnés à l'article L. 1253-1 du
+présent code ;
+
+3° Les mutuelles ainsi que les organismes mutualistes mentionnés aux 6,7,9 et
+10 de l'article 206 du code général des impôts ;
+
+4° Les associations, organismes fondations, fonds de dotation, congrégations,
+syndicats à activités non lucratives mentionnés au 1 bis de l'article 206 du
+code général des impôts et aux 5°, 5° bis et 11° de l'article 207 du même code
+;
+
+5° Les sociétés coopératives agricoles d'approvisionnement et d'achat ainsi
+que les unions de sociétés coopératives agricoles d'approvisionnement et
+d'achat ;
+
+6° Les sociétés coopératives de production, de transformation, conservation et
+vente de produits agricoles ainsi que les unions de sociétés coopératives de
+production, transformation, conservation et vente de produits agricoles
+mentionnées au 3° du 1 de l'article 207 du code général des impôts ;
+
+7° Les coopératives et unions artisanales, maritimes, de transport fluvial et
+d'entreprises de transport mentionnées au 3° bis de l'article 207 du code
+général des impôts ;
+
+8° Les organismes d'habitations à loyer modéré mentionnés à l'article L. 411-2
+du code de la construction et de l'habitation, les sociétés anonymes de crédit
+immobilier qui exercent uniquement les activités prévues au I et au II de
+l'article L. 422-4 du même code ainsi que les unions d'économie sociale ;
+
+9° Les sociétés coopératives de construction désignées à l'article L. 432-2 du
+code de la construction et de l'habitation.
+
+La réalisation d'activités commerciales accessoires par les employeurs non
+redevables de cette taxe d'apprentissage en application du présent III ne
+remet pas en cause le bénéfice de l'exonération.
+
+IV.-Sont exonérés mensuellement de la taxe d'apprentissage les employeurs
+mentionnés au I occupant un ou plusieurs apprentis avec lesquels ils ont
+conclu un contrat d'apprentissage dans les conditions prévues aux articles L.
+6221-1 à L. 6225-8 du présent code, lorsque les rémunérations mensuellement
+dues par ces employeurs, telles qu'elles sont prises en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+code de la sécurité sociale, n'excèdent pas six fois le montant du salaire
+minimum de croissance mensuel en vigueur au cours de la période d'emploi au
+titre de laquelle les rémunérations sont dues. Les modalités de mise en œuvre
+de cette exonération sont définies par décret.
+
+### Version du 2022-01-01 au 2025-02-16 | LEGIARTI000044981949
+
+I.-La taxe d'apprentissage vise à favoriser l'égal accès à l'apprentissage et
+à contribuer au financement d'actions de développement de l'apprentissage dans
+les conditions prévues à l'article L. 6241-2.
+
+Elle est due par les employeurs passibles de l'impôt sur les sociétés
+mentionné à l'article 205 du code général des impôts, de plein droit ou sur
+option, ainsi que par les personnes physiques et par les sociétés ayant opté
+pour le régime fiscal des sociétés de personnes, lorsque ces personnes et
+sociétés exercent une activité mentionnée aux articles 34 et 35 du même code.
+
+II.-Pour l'application du I et conformément à l'article L. 152 du livre des
+procédures fiscales, les agents des administrations fiscales communiquent,
+dans des conditions fixées par décret, aux organismes mentionnés aux articles
+L. 213-1 et L. 752-4 du code de la sécurité sociale ainsi qu'à ceux mentionnés
+à l'article L. 723-1 du code rural et de la pêche maritime la liste des
+entreprises passibles de l'impôt sur les sociétés mentionnés au I.
+
+III.-Par dérogation au I, ne sont pas redevables de cette taxe :
+
+1° Les sociétés et personnes morales ayant pour objet exclusif les
+enseignements maternel, primaire, secondaire, supérieur, technique agricole,
+industriel et commercial, technologique, ainsi que de l'ensemble des
+disciplines médicales et paramédicales placées sous l'autorité du ministère en
+charge de la santé ;
+
+2° Les groupements d'employeurs agricoles mentionnés à l'article L. 1253-1 du
+présent code ;
+
+3° Les mutuelles régies par les livres Ier et III du code de la mutualité ;
+
+4° Les associations, organismes fondations, fonds de dotation, congrégations,
+syndicats à activités non lucratives mentionnés au 1 bis de l'article 206 du
+code général des impôts et aux 5°, 5° bis et 11° de l'article 207 du même code
+;
+
+5° Les sociétés coopératives agricoles d'approvisionnement et d'achat ainsi
+que les unions de sociétés coopératives agricoles d'approvisionnement et
+d'achat ;
+
+6° Les sociétés coopératives de production, de transformation, conservation et
+vente de produits agricoles ainsi que les unions de sociétés coopératives de
+production, transformation, conservation et vente de produits agricoles
+mentionnées au 3° du 1 de l'article 207 du code général des impôts ;
+
+7° Les coopératives et unions artisanales, maritimes, de transport fluvial et
+d'entreprises de transport mentionnées au 3° bis de l'article 207 du code
+général des impôts ;
+
+8° Les organismes d'habitations à loyer modéré mentionnés à l'article L. 411-2
+du code de la construction et de l'habitation, les sociétés anonymes de crédit
+immobilier qui exercent uniquement les activités prévues au I et au II de
+l'article L. 422-4 du même code ainsi que les unions d'économie sociale ;
+
+9° Les sociétés coopératives de construction désignées à l'article L. 432-2 du
+code de la construction et de l'habitation.
+
+La réalisation d'activités commerciales accessoires par les employeurs non
+redevables de cette taxe d'apprentissage en application du présent III ne
+remet pas en cause le bénéfice de l'exonération.
+
+IV.-Sont exonérés mensuellement de la taxe d'apprentissage les employeurs
+mentionnés au I occupant un ou plusieurs apprentis avec lesquels ils ont
+conclu un contrat d'apprentissage dans les conditions prévues aux articles L.
+6221-1 à L. 6225-8 du présent code, lorsque les rémunérations mensuellement
+dues par ces employeurs, telles qu'elles sont prises en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+code de la sécurité sociale, n'excèdent pas six fois le montant du salaire
+minimum de croissance mensuel en vigueur au cours de la période d'emploi au
+titre de laquelle les rémunérations sont dues. Les modalités de mise en œuvre
+de cette exonération sont définies par décret.
+
+### Version du 2025-02-16 au 2026-02-21 | LEGIARTI000051220359
+
+I.-La taxe d'apprentissage vise à favoriser l'égal accès à l'apprentissage et
+à contribuer au financement d'actions de développement de l'apprentissage dans
+les conditions prévues à l'article L. 6241-2.
+
+Elle est due par les employeurs passibles de l'impôt sur les sociétés
+mentionné à l'article 205 du code général des impôts, de plein droit ou sur
+option, ainsi que par les personnes physiques et par les sociétés ayant opté
+pour le régime fiscal des sociétés de personnes, lorsque ces personnes et
+sociétés exercent une activité mentionnée aux articles 34 et 35 du même code.
+
+II.-Pour l'application du I et conformément à l'article L. 152 du livre des
+procédures fiscales, les agents des administrations fiscales communiquent,
+dans des conditions fixées par décret, aux organismes mentionnés aux articles
+L. 213-1 et L. 752-4 du code de la sécurité sociale ainsi qu'à ceux mentionnés
+à l'article L. 723-1 du code rural et de la pêche maritime la liste des
+entreprises passibles de l'impôt sur les sociétés mentionnés au I.
+
+III.-Par dérogation au I, ne sont pas redevables de cette taxe :
+
+1° Les sociétés et personnes morales ayant pour objet exclusif les
+enseignements maternel, primaire, secondaire, supérieur, technique agricole,
+industriel et commercial, technologique, ainsi que de l'ensemble des
+disciplines médicales et paramédicales placées sous l'autorité du ministère en
+charge de la santé ;
+
+2° Les groupements d'employeurs agricoles mentionnés à l'article L. 1253-1 du
+présent code ;
+
+4° Les associations, organismes fondations, fonds de dotation, congrégations,
+syndicats à activités non lucratives mentionnés au 1 bis de l'article 206 du
+code général des impôts et aux 5°, 5° bis et 11° de l'article 207 du même code
+;
+
+5° Les sociétés coopératives agricoles d'approvisionnement et d'achat ainsi
+que les unions de sociétés coopératives agricoles d'approvisionnement et
+d'achat ;
+
+6° Les sociétés coopératives de production, de transformation, conservation et
+vente de produits agricoles ainsi que les unions de sociétés coopératives de
+production, transformation, conservation et vente de produits agricoles
+mentionnées au 3° du 1 de l'article 207 du code général des impôts ;
+
+7° Les coopératives et unions artisanales, maritimes, de transport fluvial et
+d'entreprises de transport mentionnées au 3° bis de l'article 207 du code
+général des impôts ;
+
+8° Les organismes d'habitations à loyer modéré mentionnés à l'article L. 411-2
+du code de la construction et de l'habitation, les sociétés anonymes de crédit
+immobilier qui exercent uniquement les activités prévues au I et au II de
+l'article L. 422-4 du même code ainsi que les unions d'économie sociale ;
+
+9° Les sociétés coopératives de construction désignées à l'article L. 432-2 du
+code de la construction et de l'habitation.
+
+La réalisation d'activités commerciales accessoires par les employeurs non
+redevables de cette taxe d'apprentissage en application du présent III ne
+remet pas en cause le bénéfice de l'exonération.
+
+IV.-Sont exonérés mensuellement de la taxe d'apprentissage les employeurs
+mentionnés au I occupant un ou plusieurs apprentis avec lesquels ils ont
+conclu un contrat d'apprentissage dans les conditions prévues aux articles L.
+6221-1 à L. 6225-8 du présent code, lorsque les rémunérations mensuellement
+dues par ces employeurs, telles qu'elles sont prises en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+code de la sécurité sociale, n'excèdent pas six fois le montant du salaire
+minimum de croissance mensuel en vigueur au cours de la période d'emploi au
+titre de laquelle les rémunérations sont dues. Les modalités de mise en œuvre
+de cette exonération sont définies par décret.
+
+### Version à compter du 2026-02-21 | LEGIARTI000053564455
+
+I. - La taxe d'apprentissage vise à favoriser l'égal accès à l'apprentissage
+et à contribuer au financement d'actions de développement de l'apprentissage
+dans les conditions prévues à l'article L. 6241-2.
+
+Elle est due par les employeurs passibles de l'impôt sur les sociétés
+mentionné à l'article 205 du code général des impôts, de plein droit ou sur
+option, ainsi que par les personnes physiques et par les sociétés ayant opté
+pour le régime fiscal des sociétés de personnes, lorsque ces personnes et
+sociétés exercent une activité mentionnée aux articles 34 et 35 du même code.
+En sont également redevables les associations, les organismes, les fondations,
+les fonds de dotation, les congrégations et les syndicats à activités non
+lucratives mentionnés au 1 bis de l'article 206 dudit code et aux 5°, 5° bis
+et 11° de l'article 207 du même code.
+
+II. - Pour l'application du I et conformément à l'article L. 152 du livre des
+procédures fiscales, les agents des administrations fiscales communiquent,
+dans des conditions fixées par décret, aux organismes mentionnés aux articles
+L. 213-1 et L. 752-4 du code de la sécurité sociale ainsi qu'à ceux mentionnés
+à l'article L. 723-1 du code rural et de la pêche maritime la liste des
+entreprises passibles de l'impôt sur les sociétés mentionnés au I.
+
+III. - Par dérogation au I, ne sont pas redevables de cette taxe :
+
+1° Les sociétés et personnes morales ayant pour objet exclusif les
+enseignements maternel, primaire, secondaire, supérieur, technique agricole,
+industriel et commercial, technologique, ainsi que de l'ensemble des
+disciplines médicales et paramédicales placées sous l'autorité du ministère en
+charge de la santé ;
+
+2° Les groupements d'employeurs agricoles mentionnés à l'article L. 1253-1 du
+présent code ;
+
+4° (Abrogé) ;
+
+5° Les sociétés coopératives agricoles d'approvisionnement et d'achat ainsi
+que les unions de sociétés coopératives agricoles d'approvisionnement et
+d'achat ;
+
+6° Les sociétés coopératives de production, de transformation, conservation et
+vente de produits agricoles ainsi que les unions de sociétés coopératives de
+production, transformation, conservation et vente de produits agricoles
+mentionnées au 3° du 1 de l'article 207 du code général des impôts ;
+
+7° Les coopératives et unions artisanales, maritimes, de transport fluvial et
+d'entreprises de transport mentionnées au 3° bis de l'article 207 du code
+général des impôts ;
+
+8° Les organismes d'habitations à loyer modéré mentionnés à l'article L. 411-2
+du code de la construction et de l'habitation, les sociétés anonymes de crédit
+immobilier qui exercent uniquement les activités prévues au I et au II de
+l'article L. 422-4 du même code ainsi que les unions d'économie sociale ;
+
+9° Les sociétés coopératives de construction désignées à l'article L. 432-2 du
+code de la construction et de l'habitation.
+
+La réalisation d'activités commerciales accessoires par les employeurs non
+redevables de cette taxe d'apprentissage en application du présent III ne
+remet pas en cause le bénéfice de l'exonération.
+
+IV. - Sont exonérés mensuellement de la taxe d'apprentissage les employeurs
+mentionnés au I occupant un ou plusieurs apprentis avec lesquels ils ont
+conclu un contrat d'apprentissage dans les conditions prévues aux articles L.
+6221-1 à L. 6225-8 du présent code, lorsque les rémunérations mensuellement
+dues par ces employeurs, telles qu'elles sont prises en compte pour la
+détermination de l'assiette des cotisations définie à l'article L. 242-1 du
+code de la sécurité sociale, n'excèdent pas six fois le montant du salaire
+minimum de croissance mensuel en vigueur au cours de la période d'emploi au
+titre de laquelle les rémunérations sont dues. Les modalités de mise en œuvre
+de cette exonération sont définies par décret.
+
+```catala
+champ d'application ExonérationMensuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # IV, dans les rédactions de 2022, de 2025 et de 2026.
+  définition règle_dans_ce_texte égal à
+    texte sous forme Travaill62411_2022_01_01
+    ou texte sous forme Travaill62411_2025_02_16
+    ou texte sous forme Travaill62411_2026_02_21
+
+  # IV : six fois le montant du salaire minimum de croissance mensuel.
+  définition plafond égal à smic_mensuel * 6,0
+
+  définition exonération égal à
+    règle_dans_ce_texte et occupe_un_apprenti
+    et rémunérations_du_mois <= plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat au_plafond contenu ExonérationMensuelle
+  résultat au_dessus contenu ExonérationMensuelle
+  résultat sans_apprenti contenu ExonérationMensuelle
+  résultat en_2021 contenu ExonérationMensuelle
+
+champ d'application TestExonération:
+  # SMIC mensuel de 1 823,03 € : plafond de 10 938,18 €.
+  définition au_plafond égal à résultat de ExonérationMensuelle avec {
+    -- date_appréciation: |2026-03-31|
+    -- occupe_un_apprenti: vrai
+    -- rémunérations_du_mois: 10 938,18 €
+    -- smic_mensuel: 1 823,03 €
+  }
+  définition au_dessus égal à résultat de ExonérationMensuelle avec {
+    -- date_appréciation: |2026-03-31|
+    -- occupe_un_apprenti: vrai
+    -- rémunérations_du_mois: 10 938,19 €
+    -- smic_mensuel: 1 823,03 €
+  }
+  définition sans_apprenti égal à résultat de ExonérationMensuelle avec {
+    -- date_appréciation: |2022-01-01|
+    -- occupe_un_apprenti: faux
+    -- rémunérations_du_mois: 5 000 €
+    -- smic_mensuel: 1 603,12 €
+  }
+  définition en_2021 égal à résultat de ExonérationMensuelle avec {
+    -- date_appréciation: |2021-12-31|
+    -- occupe_un_apprenti: vrai
+    -- rémunérations_du_mois: 5 000 €
+    -- smic_mensuel: 1 589,47 €
+  }
+  assertion au_plafond.plafond = 10 938,18 €
+  assertion au_plafond.exonération
+  assertion non au_dessus.exonération
+  assertion non sans_apprenti.exonération
+  assertion non en_2021.règle_dans_ce_texte et non en_2021.exonération
+```

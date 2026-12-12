@@ -1,0 +1,205 @@
+> Module Cgi_231_a
+
+## Code général des impôts, article 231 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Exonération de taxe sur les salaires des
+rémunérations versées par l'employeur membre d'un assujetti unique à la TVA.
+Le champ ExonérationMembre vérifie les deux conditions : l'employeur ne
+serait pas redevable de la taxe s'il n'était pas membre (1°, une entrée :
+voir Cgi_231, Assujettissement) ; le chiffre d'affaires de l'assujetti
+unique ouvrant droit à déduction est d'au moins 90 % de son chiffre
+d'affaires imposable à la TVA, l'année civile précédente ou, l'année de
+constitution de l'assujetti unique, cette année-là (2° et dernier alinéa :
+l'appelant donne les chiffres de l'année qui convient).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231a_2025_02_16
+  -- Cgi231a_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExonérationMembre:
+  # Date de paiement des rémunérations.
+  entrée date_appréciation contenu date
+  # 1° : l'employeur serait redevable de la taxe sur les salaires s'il
+  # n'était pas membre de l'assujetti unique.
+  entrée redevable_hors_assujetti_unique contenu booléen
+  # 2° : chiffre d'affaires de l'assujetti unique, année de référence.
+  entrée chiffre_affaires_ouvrant_droit_à_déduction contenu argent
+  entrée chiffre_affaires_imposable contenu argent
+  résultat texte contenu Texte
+  résultat part_ouvrant_droit contenu décimal
+  résultat exonération contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi231a_2025_02_16
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi231a_2027_01_01
+
+  # La rédaction LEGIARTI000053154605 (du 2027-01-01 au 2026-07-29) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2025-02-16 au 2027-01-01 | LEGIARTI000051203013
+
+Les rémunérations versées par l'employeur membre d'un assujetti unique
+mentionné à l'article 256 C sont exonérées de la taxe sur les salaires
+mentionnée à l'article 231 lorsque l'ensemble des conditions suivantes sont
+remplies :
+
+1° Cet employeur ne serait pas assujetti à la taxe sur les salaires s'il
+n'était pas membre de cet assujetti unique ;
+
+2° Au titre de l'année civile précédant celle du paiement des rémunérations,
+le chiffre d'affaires des opérations réalisées par cet assujetti unique qui
+ouvrent droit à déduction en application de l'article 271 est au moins égal à
+90 % du montant total de son chiffre d'affaires imposable à la taxe sur la
+valeur ajoutée.
+
+Pour l'application de l'exonération au titre des rémunérations versées au
+cours de l'année civile de constitution de l'assujetti unique, la condition
+mentionnée au 2° du présent article s'apprécie par référence au chiffre
+d'affaires de cette année civile.
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053154605
+
+Les rémunérations versées par l'employeur membre d'un assujetti unique au sens
+de l'article L. 224-2 du code des impositions sur les biens et services sont
+exonérées de la taxe sur les salaires mentionnée à l'article 231 lorsque
+l'ensemble des conditions suivantes sont remplies :
+
+1° Cet employeur ne serait pas assujetti à la taxe sur les salaires s'il
+n'était pas membre de cet assujetti unique ;
+
+2° Au titre de l'année civile précédant celle du paiement des rémunérations,
+le chiffre d'affaires des opérations effectuées par cet assujetti qui ouvrent
+droit à déduction de la taxe d'amont au sens de l'article L. 211-100 du code
+des impositions sur les biens et services est au moins égal à 90 % du montant
+total de son chiffre d'affaires imposable à la taxe sur la valeur ajoutée.
+
+Pour l'application de l'exonération au titre des rémunérations versées au
+cours de l'année civile de constitution de l'assujetti unique, la condition
+mentionnée au 2° du présent article s'apprécie par référence au chiffre
+d'affaires de cette année civile.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567345
+
+Les rémunérations versées par l'employeur membre d'un assujetti unique au sens
+de l'article L. 234-2 du code des impositions sur les biens et services sont
+exonérées de la taxe sur les salaires mentionnée à l'article 231 lorsque
+l'ensemble des conditions suivantes sont remplies :
+
+1° Cet employeur ne serait pas assujetti à la taxe sur les salaires s'il
+n'était pas membre de cet assujetti unique ;
+
+2° Au titre de l'année civile précédant celle du paiement des rémunérations,
+le chiffre d'affaires des opérations effectuées par cet assujetti qui ouvrent
+droit à déduction de la taxe d'amont au sens de l'article L. 221-3 du code des
+impositions sur les biens et services est au moins égal à 90 % du montant
+total de son chiffre d'affaires imposable à la taxe sur la valeur ajoutée.
+
+Pour l'application de l'exonération au titre des rémunérations versées au
+cours de l'année civile de constitution de l'assujetti unique, la condition
+mentionnée au 2° du présent article s'apprécie par référence au chiffre
+d'affaires de cette année civile.
+
+```catala
+champ d'application ExonérationMembre:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition part_ouvrant_droit égal à
+    si chiffre_affaires_imposable <= 0 € alors 0,0
+    sinon chiffre_affaires_ouvrant_droit_à_déduction
+      / chiffre_affaires_imposable
+
+  # 1° et 2°, dans les deux rédactions (celle de 2027 vise les articles
+  # L. 234-2 et L. 221-3 du CIBS au lieu des articles 256 C et 271).
+  définition exonération égal à
+    non (texte sous forme AucunTexte)
+    et non redevable_hors_assujetti_unique
+    et part_ouvrant_droit >= 0,9
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2025-02-15| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat exonéré contenu ExonérationMembre
+  résultat sous_90 contenu ExonérationMembre
+  résultat redevable_seul contenu ExonérationMembre
+  résultat en_2027 contenu ExonérationMembre
+  résultat avant contenu ExonérationMembre
+
+champ d'application TestExonération:
+  # 90 % exactement : exonéré.
+  définition exonéré égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2026-06-30|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 90 000 000 €
+    -- chiffre_affaires_imposable: 100 000 000 €
+  }
+  définition sous_90 égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2026-06-30|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 89 999 999,99 €
+    -- chiffre_affaires_imposable: 100 000 000 €
+  }
+  définition redevable_seul égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2026-06-30|
+    -- redevable_hors_assujetti_unique: vrai
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 100 000 000 €
+    -- chiffre_affaires_imposable: 100 000 000 €
+  }
+  définition en_2027 égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2027-01-01|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 95 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+  }
+  définition avant égal à résultat de ExonérationMembre avec {
+    -- date_appréciation: |2025-02-15|
+    -- redevable_hors_assujetti_unique: faux
+    -- chiffre_affaires_ouvrant_droit_à_déduction: 95 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+  }
+  assertion exonéré.exonération
+  assertion non sous_90.exonération
+  assertion non redevable_seul.exonération
+  assertion en_2027.exonération
+  assertion en_2027.texte sous forme Cgi231a_2027_01_01
+  assertion non avant.exonération
+```

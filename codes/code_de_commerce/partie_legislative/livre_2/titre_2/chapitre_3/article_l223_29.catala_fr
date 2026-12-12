@@ -1,0 +1,232 @@
+> Module Ccom_l223_29
+
+## Code de commerce, article L223-29
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Majorité des décisions ordinaires d'une SARL.** Le champ MajoritéOrdinaire
+dit si une décision est adoptée. Première consultation (premier alinéa) : par
+un ou plusieurs associés représentant plus de la moitié des parts sociales.
+Seconde convocation ou consultation (deuxième alinéa) : à la majorité des
+votes émis, quel que soit le nombre des votants, sauf stipulation contraire
+des statuts.
+
+Lectures retenues : une part donne une voix (L223-28) ; « majorité des votes
+émis » : plus de voix pour que de voix contre, les abstentions n'étant pas des
+votes émis. Quand les statuts écartent la règle de la seconde consultation,
+le champ applique la majorité de la première ; une clause qui fixerait une
+autre majorité reste à l'appréciation, comme la nullité du troisième alinéa.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22329_2000_09_21
+  -- Ccoml22329_2019_07_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MajoritéOrdinaire:
+  # Date de la décision.
+  entrée date_appréciation contenu date
+  entrée parts_totales contenu entier
+  entrée voix_pour contenu entier
+  entrée voix_contre contenu entier
+  entrée seconde_consultation contenu booléen
+  # « sauf stipulation contraire des statuts » (deuxième alinéa).
+  entrée statuts_écartent_la_seconde_consultation contenu booléen
+  interne texte contenu Texte
+  résultat adoptée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml22329_2000_09_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22329_2019_07_21
+```
+
+### Version du 2000-09-21 au 2019-07-21 | LEGIARTI000006223239
+
+Dans les assemblées ou lors des consultations écrites, les décisions sont
+adoptées par un ou plusieurs associés représentant plus de la moitié des parts
+sociales.
+
+Si cette majorité n'est pas obtenue et sauf stipulation contraire des statuts,
+les associés sont, selon les cas, convoqués ou consultés une seconde fois, et
+les décisions sont prises à la majorité des votes émis, quel que soit le
+nombre des votants.
+
+### Version à compter du 2019-07-21 | LEGIARTI000038799356
+
+Dans les assemblées ou lors des consultations écrites, les décisions sont
+adoptées par un ou plusieurs associés représentant plus de la moitié des parts
+sociales.
+
+Si cette majorité n'est pas obtenue et sauf stipulation contraire des statuts,
+les associés sont, selon les cas, convoqués ou consultés une seconde fois, et
+les décisions sont prises à la majorité des votes émis, quel que soit le
+nombre des votants.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+```catala
+champ d'application MajoritéOrdinaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : plus de la moitié des parts sociales.
+  étiquette première
+  définition adoptée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à voix_pour * 2 > parts_totales
+
+  # Deuxième alinéa : la majorité des votes émis.
+  exception première
+  définition adoptée sous condition
+    non (texte sous forme AucunTexte)
+    et seconde_consultation
+    et non statuts_écartent_la_seconde_consultation
+  conséquence égal à voix_pour > voix_contre
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22329_2000_09_21
+
+#[test]
+déclaration champ d'application TestTexte2019Juillet:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019Juillet:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-07-21| }).texte
+  assertion texte sous forme Ccoml22329_2019_07_21
+
+#[test]
+déclaration champ d'application TestMoitiéExacte:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestMoitiéExacte:
+  # 500 parts sur 1 000 : pas « plus de la moitié ».
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_totales: 1000
+    -- voix_pour: 500
+    -- voix_contre: 0
+    -- seconde_consultation: faux
+    -- statuts_écartent_la_seconde_consultation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestPlusDeLaMoitié:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestPlusDeLaMoitié:
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2019-06-30|
+    -- parts_totales: 1000
+    -- voix_pour: 501
+    -- voix_contre: 499
+    -- seconde_consultation: faux
+    -- statuts_écartent_la_seconde_consultation: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestSecondeConsultation:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestSecondeConsultation:
+  # Seconde consultation : 300 voix pour, 200 contre, sur 1 000 parts.
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_totales: 1000
+    -- voix_pour: 300
+    -- voix_contre: 200
+    -- seconde_consultation: vrai
+    -- statuts_écartent_la_seconde_consultation: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestSecondeConsultationÉgalité:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestSecondeConsultationÉgalité:
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_totales: 1000
+    -- voix_pour: 250
+    -- voix_contre: 250
+    -- seconde_consultation: vrai
+    -- statuts_écartent_la_seconde_consultation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestSecondeConsultationÉcartée:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestSecondeConsultationÉcartée:
+  # Les statuts écartent la seconde consultation : majorité des parts.
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_totales: 1000
+    -- voix_pour: 300
+    -- voix_contre: 200
+    -- seconde_consultation: vrai
+    -- statuts_écartent_la_seconde_consultation: vrai
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu MajoritéOrdinaire
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 5 milliards de parts : la moitié plus une.
+  définition r égal à résultat de MajoritéOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- parts_totales: 5000000000
+    -- voix_pour: 2500000001
+    -- voix_contre: 2499999999
+    -- seconde_consultation: faux
+    -- statuts_écartent_la_seconde_consultation: faux
+  }
+  assertion r.adoptée
+```

@@ -1,0 +1,116 @@
+> Module Cibs_l231_23
+
+## Code des impositions sur les biens et services, article L231-23
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 3 : Locations de logements_
+
+**Hébergement à usage touristique ou professionnel, à compter de 2027.** Le
+champ UsageTouristiqueOuProfessionnel dit si une prestation d'hébergement
+(article L231-22, module Cibs_l231_22) est à usage touristique ou
+professionnel : elle relève du secteur hôtelier ou d'un secteur ayant une
+fonction similaire (1°) et le logement est proposé pour trente nuitées au
+plus, hors reconduction (2°). Succède au b du 4° de l'article 261 D du code
+général des impôts (module Cgi_261_d).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23123_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application UsageTouristiqueOuProfessionnel:
+  entrée date_appréciation contenu date
+  # Prestation d'hébergement au sens de l'article L231-22.
+  entrée prestation_hébergement contenu booléen
+  entrée secteur_hôtelier contenu booléen
+  # Durée proposée, en nuitées, hors facultés de reconduction.
+  entrée nuitées_proposées contenu entier
+  interne texte contenu Texte
+  # Faux sans texte.
+  résultat usage_touristique_ou_professionnel contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23123_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524907
+
+La prestation d'hébergement à usage touristique ou professionnel s'entend de
+la prestation d'hébergement qui remplit l'ensemble des conditions suivantes :
+
+1° Elle relève du secteur hôtelier ou de secteurs ayant une fonction similaire
+;
+
+2° La mise à disposition du logement est proposée pour une durée n'excédant
+pas trente nuitées, sans préjudice des facultés de reconduction.
+
+```catala
+champ d'application UsageTouristiqueOuProfessionnel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° et 2° : « pour une durée n'excédant pas trente nuitées ».
+  définition usage_touristique_ou_professionnel égal à
+    texte sous forme Cibsl23123_2027_01_01
+    et prestation_hébergement et secteur_hôtelier
+    et nuitées_proposées <= 30
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestNuitées:
+  résultat trente contenu booléen
+  résultat trente_et_une contenu booléen
+  résultat hors_secteur contenu booléen
+  résultat avant contenu booléen
+
+champ d'application TestNuitées:
+  définition trente égal à (résultat de UsageTouristiqueOuProfessionnel avec {
+    -- date_appréciation: |2027-01-01| -- prestation_hébergement: vrai
+    -- secteur_hôtelier: vrai -- nuitées_proposées: 30
+  }).usage_touristique_ou_professionnel
+  définition trente_et_une égal à
+    (résultat de UsageTouristiqueOuProfessionnel avec {
+    -- date_appréciation: |2027-01-01| -- prestation_hébergement: vrai
+    -- secteur_hôtelier: vrai -- nuitées_proposées: 31
+  }).usage_touristique_ou_professionnel
+  définition hors_secteur égal à
+    (résultat de UsageTouristiqueOuProfessionnel avec {
+    -- date_appréciation: |2027-01-01| -- prestation_hébergement: vrai
+    -- secteur_hôtelier: faux -- nuitées_proposées: 2
+  }).usage_touristique_ou_professionnel
+  définition avant égal à (résultat de UsageTouristiqueOuProfessionnel avec {
+    -- date_appréciation: |2026-12-31| -- prestation_hébergement: vrai
+    -- secteur_hôtelier: vrai -- nuitées_proposées: 2
+  }).usage_touristique_ou_professionnel
+  assertion trente
+  assertion non trente_et_une
+  assertion non hors_secteur
+  assertion non avant
+```

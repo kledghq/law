@@ -1,0 +1,303 @@
+> Module Travail_l3141_24
+
+## Code du travail, article L3141-24
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 4 : Indemnités de congés. ; Sous-section unique : Ordre public._
+
+**What this article computes.** Le champ
+IndemnitéCongé calcule l'indemnité de congé payé : le dixième de la
+rémunération brute totale de la période de référence (I), ajusté à
+proportion de la durée du congé dû quand elle diffère de celle de l'article
+L3141-3, sans pouvoir être inférieure à la rémunération que le salarié
+aurait perçue s'il avait continué à travailler (II). Depuis le 24 avril
+2024, la rémunération associée aux arrêts pour accident ou maladie non
+professionnels (7° de l'article L3141-5) entre dans la base pour 80 % (I,
+4°) ; avant, ces périodes n'y entraient pas.
+
+Entrées : la rémunération brute de la période, où l'appelant a déjà compté
+l'indemnité de congé de l'année précédente, les indemnités de contrepartie
+en repos et la rémunération reconstituée des périodes assimilées (I, 1° à
+3°) ; la rémunération reconstituée des arrêts non professionnels ; le
+maintien de salaire des jours pris (II), que l'appelant calcule.
+
+Lecture retenue : pour une partie du congé, l'indemnité du dixième est celle
+du congé entier à proportion des jours pris, comparée au maintien de salaire
+de ces mêmes jours ; le texte ne dit pas comment arrondir, chaque montant
+est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill314124_2016_08_10
+  -- Travaill314124_2024_04_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application IndemnitéCongé:
+  entrée date_appréciation contenu date
+  # Rémunération brute totale de la période de référence (I, 1° à 3°
+  # compris), hors arrêts non professionnels.
+  entrée rémunération_brute contenu argent
+  # Rémunération reconstituée des arrêts du 7° de L3141-5, à 100 %.
+  entrée rémunération_maladie_non_professionnelle contenu argent
+  # Jours de congé dus pour la période, et jours que L3141-3 donnerait.
+  entrée jours_dus contenu décimal
+  entrée jours_légaux contenu décimal
+  # Jours de congé indemnisés ici.
+  entrée jours_pris contenu décimal
+  # Rémunération qui aurait été perçue pendant ces jours (II).
+  entrée maintien_de_salaire contenu argent
+  interne texte contenu Texte
+  résultat base contenu argent
+  résultat dixième_congé_entier contenu argent
+  résultat dixième contenu argent
+  résultat indemnité contenu argent
+  résultat maintien_retenu contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill314124_2016_08_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2024-04-24|
+  conséquence égal à Travaill314124_2024_04_24
+```
+
+### Version du 2016-08-10 au 2024-04-24 | LEGIARTI000033020699
+
+I.-Le congé annuel prévu à l'article L. 3141-3 ouvre droit à une indemnité
+égale au dixième de la rémunération brute totale perçue par le salarié au
+cours de la période de référence.
+
+Pour la détermination de la rémunération brute totale, il est tenu compte :
+
+1° De l'indemnité de congé de l'année précédente ;
+
+2° Des indemnités afférentes à la contrepartie obligatoire sous forme de repos
+prévues aux articles L. 3121-30, L. 3121-33 et L. 3121-38 ;
+
+3° Des périodes assimilées à un temps de travail par les articles L. 3141-4 et
+L. 3141-5 qui sont considérées comme ayant donné lieu à rémunération en
+fonction de l'horaire de travail de l'établissement.
+
+Lorsque la durée du congé est différente de celle prévue à l'article L.
+3141-3, l'indemnité est calculée selon les règles fixées au présent I et
+proportionnellement à la durée du congé effectivement dû.
+
+II.-Toutefois, l'indemnité prévue au I du présent article ne peut être
+inférieure au montant de la rémunération qui aurait été perçue pendant la
+période de congé si le salarié avait continué à travailler.
+
+Cette rémunération, sous réserve du respect des dispositions légales, est
+calculée en fonction :
+
+1° Du salaire gagné dû pour la période précédant le congé ;
+
+2° De la durée du travail effectif de l'établissement.
+
+III.-Un arrêté du ministre chargé du travail détermine les modalités
+d'application du présent article dans les professions mentionnées à l'article
+L. 3141-32.
+
+### Version à compter du 2024-04-24 | LEGIARTI000049461568
+
+I.-Le congé annuel prévu à l'article L. 3141-3 ouvre droit à une indemnité
+égale au dixième de la rémunération brute totale perçue par le salarié au
+cours de la période de référence.
+
+Pour la détermination de la rémunération brute totale, il est tenu compte :
+
+1° De l'indemnité de congé de l'année précédente ;
+
+2° Des indemnités afférentes à la contrepartie obligatoire sous forme de repos
+prévues aux articles L. 3121-30, L. 3121-33 et L. 3121-38 ;
+
+3° Des périodes assimilées à un temps de travail par l'article L. 3141-4 et
+par les 1° à 6° de l'article L. 3141-5 qui sont considérées comme ayant donné
+lieu à rémunération en fonction de l'horaire de travail de l'établissement ;
+
+4° Des périodes assimilées à un temps de travail par le 7° du même article L.
+3141-5 qui sont considérées comme ayant donné lieu à rémunération en fonction
+de l'horaire de travail de l'établissement, dans la limite d'une prise en
+compte à 80 % de la rémunération associée à ces périodes.
+
+Lorsque la durée du congé est différente de celle prévue à l'article L.
+3141-3, l'indemnité est calculée selon les règles fixées au présent I et
+proportionnellement à la durée du congé effectivement dû.
+
+II.-Toutefois, l'indemnité prévue au I du présent article ne peut être
+inférieure au montant de la rémunération qui aurait été perçue pendant la
+période de congé si le salarié avait continué à travailler.
+
+Cette rémunération, sous réserve du respect des dispositions légales, est
+calculée en fonction :
+
+1° Du salaire gagné dû pour la période précédant le congé ;
+
+2° De la durée du travail effectif de l'établissement.
+
+III.-Un arrêté du ministre chargé du travail détermine les modalités
+d'application du présent article dans les professions mentionnées à l'article
+L. 3141-32.
+
+```catala
+champ d'application IndemnitéCongé:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Rédaction de 2016 : les arrêts non professionnels ne sont pas assimilés.
+  définition base sous condition texte sous forme Travaill314124_2016_08_10
+  conséquence égal à rémunération_brute
+
+  # I, 4° (2024) : « dans la limite d'une prise en compte à 80 % ».
+  définition base sous condition texte sous forme Travaill314124_2024_04_24
+  conséquence égal à
+    rémunération_brute + rémunération_maladie_non_professionnelle * 0,80
+
+  # I : le dixième, « proportionnellement à la durée du congé
+  # effectivement dû » quand elle diffère de celle de L3141-3.
+  définition dixième_congé_entier égal à
+    base * (jours_dus / (10,0 * jours_légaux))
+  définition dixième égal à
+    dixième_congé_entier * (jours_pris / jours_dus)
+
+  # II : pas moins que le salaire maintenu.
+  définition maintien_retenu égal à maintien_de_salaire > dixième
+  définition indemnité égal à Argent.max de dixième, maintien_de_salaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDixième:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestDixième:
+  # 30 000 € sur la période, 30 jours dus, 12 pris : 3 000 × 12/30.
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_brute: 30 000 €
+    -- rémunération_maladie_non_professionnelle: 0 €
+    -- jours_dus: 30,0
+    -- jours_légaux: 30,0
+    -- jours_pris: 12,0
+    -- maintien_de_salaire: 1 150 €
+  }
+  assertion r.dixième_congé_entier = 3 000 €
+  assertion r.dixième = 1 200 €
+  assertion r.indemnité = 1 200 €
+  assertion non r.maintien_retenu
+
+#[test]
+déclaration champ d'application TestMaintien:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestMaintien:
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_brute: 30 000 €
+    -- rémunération_maladie_non_professionnelle: 0 €
+    -- jours_dus: 30,0
+    -- jours_légaux: 30,0
+    -- jours_pris: 12,0
+    -- maintien_de_salaire: 1 250 €
+  }
+  assertion r.indemnité = 1 250 €
+  assertion r.maintien_retenu
+
+#[test]
+déclaration champ d'application TestMaladie2024:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestMaladie2024:
+  # 24 000 € et 6 000 € reconstitués d'arrêt maladie, comptés à 80 % :
+  # base 28 800 €, dixième 2 880 €.
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2024-04-24|
+    -- rémunération_brute: 24 000 €
+    -- rémunération_maladie_non_professionnelle: 6 000 €
+    -- jours_dus: 28,0
+    -- jours_légaux: 28,0
+    -- jours_pris: 28,0
+    -- maintien_de_salaire: 0 €
+  }
+  assertion r.base = 28 800 €
+  assertion r.indemnité = 2 880 €
+
+#[test]
+déclaration champ d'application TestMaladie2023:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestMaladie2023:
+  # Avant le 24 avril 2024, l'arrêt maladie n'entre pas dans la base.
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2024-04-23|
+    -- rémunération_brute: 24 000 €
+    -- rémunération_maladie_non_professionnelle: 6 000 €
+    -- jours_dus: 22,5
+    -- jours_légaux: 22,5
+    -- jours_pris: 22,5
+    -- maintien_de_salaire: 0 €
+  }
+  assertion r.base = 24 000 €
+  assertion r.indemnité = 2 400 €
+
+#[test]
+déclaration champ d'application TestCongéConventionnel:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestCongéConventionnel:
+  # 36 jours dus au lieu de 30 : le dixième est porté à 36/30.
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_brute: 30 000 €
+    -- rémunération_maladie_non_professionnelle: 0 €
+    -- jours_dus: 36,0
+    -- jours_légaux: 30,0
+    -- jours_pris: 36,0
+    -- maintien_de_salaire: 0 €
+  }
+  assertion r.indemnité = 3 600 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu IndemnitéCongé
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de IndemnitéCongé avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_brute: 300 000 000 €
+    -- rémunération_maladie_non_professionnelle: 0 €
+    -- jours_dus: 30,0
+    -- jours_légaux: 30,0
+    -- jours_pris: 30,0
+    -- maintien_de_salaire: 0 €
+  }
+  assertion r.indemnité = 30 000 000 €
+```

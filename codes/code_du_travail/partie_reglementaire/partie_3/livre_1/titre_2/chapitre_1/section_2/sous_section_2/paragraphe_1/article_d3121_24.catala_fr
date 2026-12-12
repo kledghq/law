@@ -1,0 +1,101 @@
+> Module Travail_d3121_24
+
+## Code du travail, article D3121-24
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 2 : Durée légale et heures supplémentaires ; Sous-section 2 : Contingent annuel d'heures supplémentaires et dérogations ; Paragraphe 1 : Dispositions supplétives_
+
+**What this article computes.** Le champ ContingentAnnuel
+donne le contingent annuel d'heures supplémentaires à défaut d'accord : 220
+heures par salarié. Il ne s'applique pas au salarié en convention de forfait
+en heures sur l'année (article L3121-56).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild312124_2017_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContingentAnnuel:
+  entrée date_appréciation contenu date
+  # Convention de forfait en heures sur l'année (L3121-56).
+  entrée forfait_annuel_en_heures contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat heures contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Travaild312124_2017_01_01
+```
+
+### Version à compter du 2017-01-01 | LEGIARTI000033509251
+
+A défaut d'accord prévu au I de l'article L. 3121-33, le contingent annuel
+d'heures supplémentaires est fixé à deux cent vingt heures par salarié.
+
+Le premier alinéa ne s'applique pas aux salariés mentionnés à l'article L.
+3121-56 qui ont conclu une convention de forfait en heures sur l'année.
+
+```catala
+champ d'application ContingentAnnuel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Alinéa 1 : deux cent vingt heures par salarié.
+  définition heures sous condition texte sous forme Travaild312124_2017_01_01
+  conséquence égal à 220,0
+  # Alinéa 2 : pas pour le forfait en heures sur l'année.
+  définition applicable égal à
+    texte sous forme Travaild312124_2017_01_01 et non forfait_annuel_en_heures
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContingent220:
+  résultat r contenu ContingentAnnuel
+
+champ d'application TestContingent220:
+  définition r égal à résultat de ContingentAnnuel avec {
+    -- date_appréciation: |2026-12-12|
+    -- forfait_annuel_en_heures: faux
+  }
+  assertion r.applicable
+  assertion r.heures = 220,0
+
+#[test]
+déclaration champ d'application TestForfaitHeures:
+  résultat r contenu ContingentAnnuel
+
+champ d'application TestForfaitHeures:
+  définition r égal à résultat de ContingentAnnuel avec {
+    -- date_appréciation: |2026-12-12|
+    -- forfait_annuel_en_heures: vrai
+  }
+  assertion non r.applicable
+```

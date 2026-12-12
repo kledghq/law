@@ -1,0 +1,125 @@
+> Module Cibs_l223_24
+
+## Code des impositions sur les biens et services, article L223-24
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 1 : Dispositions générales_
+
+**Période de déduction d'un bien d'investissement, à compter de 2027.** Le
+champ PériodeDéduction donne la période de déduction d'un bien
+d'investissement : les cinq années civiles à compter de celle où le bien
+commence à être utilisé ; pour un bien immeuble, les vingt années civiles de
+l'article L231-31 (module Cibs_l231_31). Il dit si une année donnée en fait
+partie. L'interruption anticipée en cas de réaffectation (second alinéa,
+article L223-37) n'est pas écrite. Avec les articles L223-25 et L223-26,
+succède au II de l'article 207 de l'annexe II au code général des impôts
+(module Cgian2_207).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22324_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeDéduction:
+  entrée date_appréciation contenu date
+  # Année civile où le bien commence à être utilisé par l'assujetti.
+  entrée année_début contenu entier
+  entrée immeuble contenu booléen
+  # Année civile dont on demande si elle est dans la période.
+  entrée année contenu entier
+  interne texte contenu Texte
+  # Nombre d'années civiles ; 0 sans texte.
+  résultat durée contenu entier
+  résultat dernière_année contenu entier
+  résultat dans_la_période contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_2
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22324_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525111
+
+La période de déduction du bien d'investissement d'un assujetti s'entend des
+cinq années civiles à compter de celle au cours de laquelle le bien
+d'investissement commence à être utilisé par l'assujetti. Toutefois,
+s'agissant du bien immeuble, elle s'entend au sens du premier alinéa de
+l'article L. 231-31.
+
+Elle s'interrompt par anticipation en cas de réaffectation du bien dans les
+conditions prévues à l'article L. 223-37.
+
+```catala
+champ d'application PériodeDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « des cinq années civiles à compter de celle au cours de laquelle le
+  # bien d'investissement commence à être utilisé » ; bien immeuble :
+  # premier alinéa de l'article L231-31, vingt années civiles.
+  définition durée égal à
+    selon texte sous forme
+    -- AucunTexte: 0
+    -- Cibsl22324_2027_01_01: (si immeuble alors 20 sinon 5)
+
+  définition dernière_année égal à année_début + durée - 1
+
+  définition dans_la_période égal à
+    durée > 0 et année >= année_début et année <= dernière_année
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu PériodeDéduction
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  définition r égal à résultat de PériodeDéduction avec {
+    -- date_appréciation: |2026-12-31| -- année_début: 2026
+    -- immeuble: faux -- année: 2026 }
+  assertion texte sous forme AucunTexte
+  assertion r.durée = 0 et non r.dans_la_période
+
+#[test]
+déclaration champ d'application TestPériode:
+  résultat meuble contenu PériodeDéduction
+  résultat meuble_après contenu PériodeDéduction
+  résultat immeuble contenu PériodeDéduction
+
+champ d'application TestPériode:
+  # Bien utilisé à partir de 2027 : 2027 à 2031.
+  définition meuble égal à résultat de PériodeDéduction avec {
+    -- date_appréciation: |2027-01-01| -- année_début: 2027
+    -- immeuble: faux -- année: 2031 }
+  définition meuble_après égal à résultat de PériodeDéduction avec {
+    -- date_appréciation: |2027-01-01| -- année_début: 2027
+    -- immeuble: faux -- année: 2032 }
+  # Immeuble : 2027 à 2046.
+  définition immeuble égal à résultat de PériodeDéduction avec {
+    -- date_appréciation: |2027-01-01| -- année_début: 2027
+    -- immeuble: vrai -- année: 2046 }
+  assertion meuble.durée = 5 et meuble.dernière_année = 2031
+  assertion meuble.dans_la_période
+  assertion non meuble_après.dans_la_période
+  assertion immeuble.durée = 20 et immeuble.dernière_année = 2046
+  assertion immeuble.dans_la_période
+```

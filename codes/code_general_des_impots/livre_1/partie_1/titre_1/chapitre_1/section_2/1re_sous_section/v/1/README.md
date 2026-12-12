@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../../README.md) › [Section II : Revenus imposables](../../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../../README.md) › [V : Traitements, salaires, pensions et rentes viagères](../README.md)
 
-23 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+23 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -27,5 +27,5 @@
 - [Article 80 undecies B](article_80_undecies_b.md)
 - [Article 81](article_81.md)
 - [Article 81 bis](article_81_bis.md)
-- [Article 81 quater](article_81_quater.md)
+- [Article 81 quater](article_81_quater.catala_fr): in Catala, module Cgi_81_quater
 - [Article 81 ter](article_81_ter.md)

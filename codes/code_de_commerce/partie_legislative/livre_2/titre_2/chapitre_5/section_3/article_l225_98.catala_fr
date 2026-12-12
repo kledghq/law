@@ -1,0 +1,315 @@
+> Module Ccom_l225_98
+
+## Code de commerce, article L225-98
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Quorum et majorité de l'assemblée générale ordinaire d'une société
+anonyme.** Le champ AssembléeOrdinaire dit si l'assemblée délibère valablement
+et si une résolution est adoptée. Quorum (deuxième alinéa) : sur première
+convocation, les actionnaires présents ou représentés possèdent au moins le
+cinquième des actions ayant le droit de vote ; aucun sur deuxième convocation.
+Majorité (troisième alinéa) : jusqu'au 20 juillet 2019, la majorité des voix
+dont disposent les actionnaires présents ou représentés (une abstention pèse
+comme un vote contre) ; à compter du 21 juillet 2019, la majorité des voix
+exprimées, sans les abstentions ni les votes blancs ou nuls.
+
+Lectures retenues : « majorité » se lit plus de la moitié. Reste à
+l'appréciation : le quorum plus élevé que les statuts peuvent prévoir (dans
+les seules sociétés non cotées jusqu'au 31 décembre 2020). LEGI ne porte pas
+de note d'entrée en vigueur sous la rédaction du 21 juillet 2019 : la date
+retenue pour la nouvelle majorité est celle de la version.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22598_2009_04_01
+  -- Ccoml22598_2019_07_21
+  -- Ccoml22598_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AssembléeOrdinaire:
+  # Date de l'assemblée.
+  entrée date_appréciation contenu date
+  entrée actions_avec_droit_de_vote contenu entier
+  # Actions ayant le droit de vote des actionnaires présents ou représentés.
+  entrée actions_présentes contenu entier
+  # Voix dont disposent les actionnaires présents ou représentés.
+  entrée voix_présentes contenu entier
+  entrée voix_pour contenu entier
+  entrée voix_contre contenu entier
+  entrée deuxième_convocation contenu booléen
+  interne texte contenu Texte
+  résultat quorum_atteint contenu booléen
+  résultat adoptée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-04-01|
+  conséquence égal à Ccoml22598_2009_04_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22598_2019_07_21
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Ccoml22598_2021_01_01
+```
+
+### Version du 2009-04-01 au 2019-07-21 | LEGIARTI000020148456
+
+L'assemblée générale ordinaire prend toutes les décisions autres que celles
+visées aux articles L. 225-96 et L. 225-97.
+
+Elle ne délibère valablement sur première convocation que si les actionnaires
+présents ou représentés possèdent au moins le cinquième des actions ayant le
+droit de vote. Dans les sociétés dont les actions ne sont pas admises aux
+négociations sur un marché réglementé, les statuts peuvent prévoir un quorum
+plus élevé. Sur deuxième convocation, aucun quorum n'est requis.
+
+Elle statue à la majorité des voix dont disposent les actionnaires présents ou
+représentés.
+
+### Version du 2019-07-21 au 2021-01-01 | LEGIARTI000038799445
+
+L'assemblée générale ordinaire prend toutes les décisions autres que celles
+visées aux articles L. 225-96 et L. 225-97.
+
+Elle ne délibère valablement sur première convocation que si les actionnaires
+présents ou représentés possèdent au moins le cinquième des actions ayant le
+droit de vote. Dans les sociétés dont les actions ne sont pas admises aux
+négociations sur un marché réglementé, les statuts peuvent prévoir un quorum
+plus élevé. Sur deuxième convocation, aucun quorum n'est requis.
+
+Elle statue à la majorité des voix exprimées par les actionnaires présents ou
+représentés. Les voix exprimées ne comprennent pas celles attachées aux
+actions pour lesquelles l'actionnaire n'a pas pris part au vote, s'est abstenu
+ou a voté blanc ou nul.
+
+### Version à compter du 2021-01-01 | LEGIARTI000042339455
+
+L'assemblée générale ordinaire prend toutes les décisions autres que celles
+visées aux articles L. 225-96 et L. 225-97.
+
+Elle ne délibère valablement sur première convocation que si les actionnaires
+présents ou représentés possèdent au moins le cinquième des actions ayant le
+droit de vote. Les statuts peuvent prévoir un quorum plus élevé. Sur deuxième
+convocation, aucun quorum n'est requis.
+
+Elle statue à la majorité des voix exprimées par les actionnaires présents ou
+représentés. Les voix exprimées ne comprennent pas celles attachées aux
+actions pour lesquelles l'actionnaire n'a pas pris part au vote, s'est abstenu
+ou a voté blanc ou nul.
+
+```catala
+champ d'application AssembléeOrdinaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Deuxième alinéa : le cinquième des actions ayant le droit de vote sur
+  # première convocation, aucun quorum sur deuxième convocation.
+  définition quorum_atteint sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    deuxième_convocation
+    ou actions_présentes * 5 >= actions_avec_droit_de_vote
+
+  # Troisième alinéa, rédaction de 2009 : « à la majorité des voix dont
+  # disposent les actionnaires présents ou représentés ».
+  définition adoptée sous condition texte sous forme Ccoml22598_2009_04_01
+  conséquence égal à quorum_atteint et voix_pour * 2 > voix_présentes
+
+  # Troisième alinéa, rédactions de 2019 et de 2021 : « à la majorité des
+  # voix exprimées ».
+  définition adoptée sous condition
+    texte sous forme Ccoml22598_2019_07_21 ou texte sous forme Ccoml22598_2021_01_01
+  conséquence égal à quorum_atteint et voix_pour > voix_contre
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-03-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22598_2009_04_01
+
+#[test]
+déclaration champ d'application TestTexte2019Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-07-20| }).texte
+  assertion texte sous forme Ccoml22598_2009_04_01
+
+#[test]
+déclaration champ d'application TestTexte2019Juillet:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019Juillet:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-07-21| }).texte
+  assertion texte sous forme Ccoml22598_2019_07_21
+
+#[test]
+déclaration champ d'application TestTexte2021:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2021:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-01-01| }).texte
+  assertion texte sous forme Ccoml22598_2021_01_01
+
+#[test]
+déclaration champ d'application TestQuorumCinquième:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestQuorumCinquième:
+  # 2 000 actions présentes sur 10 000 : le cinquième exactement.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 900
+    -- voix_contre: 800
+    -- deuxième_convocation: faux
+  }
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestQuorumManqué:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestQuorumManqué:
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 1999
+    -- voix_présentes: 1999
+    -- voix_pour: 1999
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+  }
+  assertion non r.quorum_atteint
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestDeuxièmeConvocation:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestDeuxièmeConvocation:
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 10
+    -- voix_présentes: 10
+    -- voix_pour: 6
+    -- voix_contre: 4
+    -- deuxième_convocation: vrai
+  }
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestAbstentionsAvant2019:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestAbstentionsAvant2019:
+  # Le 20 juillet 2019 : 900 pour, 800 contre, 300 abstentions sur 2 000 voix
+  # présentes : rejetée.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2019-07-20|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 900
+    -- voix_contre: 800
+    -- deuxième_convocation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAbstentionsDepuis2019:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestAbstentionsDepuis2019:
+  # Le 21 juillet 2019 : le même vote est adopté.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2019-07-21|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 900
+    -- voix_contre: 800
+    -- deuxième_convocation: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestÉgalité:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestÉgalité:
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 5000
+    -- voix_présentes: 5000
+    -- voix_pour: 2500
+    -- voix_contre: 2500
+    -- deuxième_convocation: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 10 milliards d'actions : le cinquième est 2 milliards.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000000000
+    -- actions_présentes: 1999999999
+    -- voix_présentes: 1999999999
+    -- voix_pour: 1999999999
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+  }
+  assertion non r.quorum_atteint
+```

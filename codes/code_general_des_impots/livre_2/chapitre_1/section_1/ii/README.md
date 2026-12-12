@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre premier : Paiement de l'impôt](../../README.md) › [Section I : Impôts directs et taxes assimilées](../README.md)
 
-30 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -13,7 +13,7 @@
 - [3 bis : Retenues à la source sur les salaires, rémunérations, pensions, rentes, produits, et gains versés à des personnes non-domiciliés fiscalement en France](3_bis/README.md): 1 article
 - [3 quater : Prélèvement sur les dividendes](3_quater/README.md): 1 article
 - [4 : Retenues à la source et prélèvements sur les revenus de valeurs mobilières](4/README.md): 6 articles
-- [6 : Taxe sur les salaires](6/README.md): 3 articles
+- [6 : Taxe sur les salaires](6/README.md): 3 articles, 2 in Catala
 - [7 bis : Participation des employeurs au développement de la formation professionnelle continue](7_bis/README.md): 1 article
 - [13 : Imposition minimale mondiale des groupes d'entreprises multinationales et des groupes nationaux](13/README.md): 2 articles
 - [12. Taxe d'aménagement.](12/README.md): 2 articles

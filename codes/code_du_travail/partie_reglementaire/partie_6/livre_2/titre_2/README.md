@@ -2,11 +2,11 @@
 
 [Code du travail](../../../../README.md) › [Partie réglementaire](../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../README.md) › [Livre II : L'apprentissage](../README.md)
 
-98 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+98 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre II : Contrat de travail et conditions de travail](chapitre_2/README.md): 50 articles
+- [Chapitre II : Contrat de travail et conditions de travail](chapitre_2/README.md): 50 articles, 1 in Catala
 - [Chapitre IV : Dépôt du contrat](chapitre_4/README.md): 8 articles
 - [Chapitre III : Obligations de l'employeur](chapitre_3/README.md): 13 articles
 - [Chapitre V : Procédures d'opposition, de suspension et d'interdiction de recrutement](chapitre_5/README.md): 12 articles

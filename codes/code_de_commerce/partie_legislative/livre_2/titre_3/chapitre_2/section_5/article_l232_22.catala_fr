@@ -1,0 +1,190 @@
+> Module Ccom_l232_22
+
+## Code de commerce, article L232-22
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 5 : De la publicité des comptes_
+
+**Dépôt des comptes d'une SARL.** Le champ DépôtDesComptes donne le dernier
+jour pour déposer les comptes annuels au greffe : un mois après leur
+approbation par l'assemblée ou l'associé unique, deux mois quand le dépôt est
+fait par voie électronique (I). Deux rédactions tenues, vérifiées le
+12 décembre 2026 dans la base LEGI de la DILA : celle du 24 mars 2012
+(LEGIARTI000025559534) et celle du 1er janvier 2025 (LEGIARTI000048535223),
+qui ajoute aux documents déposés, le cas échéant, le rapport de certification
+des informations en matière de durabilité. Le calcul est le même.
+
+Lectures retenues : la date d'appréciation est le jour de l'approbation des
+comptes ; le délai se compte de quantième à quantième (approbation le
+31 janvier : 28 ou 29 février ; le 30 juin : 30 juillet). Laissé à
+l'appréciation : la liste des documents déposés, et le dépôt de la
+délibération en cas de refus d'approbation (II, même délai). Le rapport de
+gestion d'une SARL n'est pas déposé : il est tenu à la disposition de toute
+personne qui en fait la demande (I, dernier alinéa).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23222_2012_03_24
+  -- Ccoml23222_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DépôtDesComptes:
+  # Jour de l'approbation des comptes annuels.
+  entrée date_appréciation contenu date
+  entrée dépôt_électronique contenu booléen
+  interne texte contenu Texte
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml23222_2012_03_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml23222_2025_01_01
+```
+
+### Version du 2012-03-24 au 2025-01-01 | LEGIARTI000025559534
+
+I. - Toute société à responsabilité limitée est tenue de déposer au greffe du
+tribunal, pour être annexés au registre du commerce et des sociétés, dans le
+mois suivant l'approbation des comptes annuels par l'assemblée ordinaire des
+associés ou par l'associé unique ou dans les deux mois suivant cette
+approbation lorsque ce dépôt est effectué par voie électronique :
+
+1° Les comptes annuels et, le cas échéant, les comptes consolidés, le rapport
+sur la gestion du groupe, les rapports des commissaires aux comptes sur les
+comptes annuels et les comptes consolidés, éventuellement complétés de leurs
+observations sur les modifications apportées par l'assemblée ou l'associé
+unique aux comptes annuels qui leur ont été soumis ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée ou à
+l'associé unique et la résolution d'affectation votée ou la décision
+d'affectation prise.
+
+Le rapport de gestion doit être tenu à la disposition de toute personne qui en
+fait la demande, selon des conditions définies par décret en Conseil d'Etat.
+
+II. - En cas de refus d'approbation ou d'acceptation, une copie de la
+délibération de l'assemblée ou de la décision de l'associé unique est déposée
+dans le même délai.
+
+### Version à compter du 2025-01-01 | LEGIARTI000048535223
+
+I. - Toute société à responsabilité limitée est tenue de déposer au greffe du
+tribunal, pour être annexés au registre du commerce et des sociétés, dans le
+mois suivant l'approbation des comptes annuels par l'assemblée ordinaire des
+associés ou par l'associé unique ou dans les deux mois suivant cette
+approbation lorsque ce dépôt est effectué par voie électronique :
+
+1° Les comptes annuels et, le cas échéant, les comptes consolidés, le rapport
+sur la gestion du groupe, les rapports des commissaires aux comptes sur les
+comptes annuels et les comptes consolidés, éventuellement complétés de leurs
+observations sur les modifications apportées par l'assemblée ou l'associé
+unique aux comptes annuels qui leur ont été soumis, ainsi que, le cas échéant,
+le rapport de certification des informations en matière de durabilité ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée ou à
+l'associé unique et la résolution d'affectation votée ou la décision
+d'affectation prise.
+
+Le rapport de gestion doit être tenu à la disposition de toute personne qui en
+fait la demande, selon des conditions définies par décret en Conseil d'Etat.
+
+II. - En cas de refus d'approbation ou d'acceptation, une copie de la
+délibération de l'assemblée ou de la décision de l'associé unique est déposée
+dans le même délai.
+
+### Calcul
+
+```catala
+champ d'application DépôtDesComptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « dans le mois suivant l'approbation des comptes annuels [...] ou
+  # dans les deux mois suivant cette approbation lorsque ce dépôt est
+  # effectué par voie électronique ».
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si dépôt_électronique
+    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPapier:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestPapier:
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2024-06-15|
+    -- dépôt_électronique: faux
+  }
+  assertion r.date_limite = |2024-07-15|
+
+#[test]
+déclaration champ d'application TestÉlectronique:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestÉlectronique:
+  # Approbation le 30 juin 2026 : 30 août 2026.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépôt_électronique: vrai
+  }
+  assertion r.date_limite = |2026-08-30|
+
+#[test]
+déclaration champ d'application TestFinJanvier:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestFinJanvier:
+  # Approbation le 31 janvier 2025 : pas de 31 février, 28 février 2025.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2025-01-31|
+    -- dépôt_électronique: faux
+  }
+  assertion r.date_limite = |2025-02-28|
+
+#[test]
+déclaration champ d'application TestFinDécembre:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestFinDécembre:
+  # Approbation le 31 décembre 2027, dépôt en ligne : 29 février 2028.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2027-12-31|
+    -- dépôt_électronique: vrai
+  }
+  assertion r.date_limite = |2028-02-29|
+```

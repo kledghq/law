@@ -1,0 +1,175 @@
+> Module Cgian4_28_00_a
+
+## Code général des impôts, annexe IV, article 28-00 A
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; 0I : Limitation du droit à déduction concernant certains biens et services_
+
+**Cadeaux de très faible valeur.** Le champ CadeauTrèsFaibleValeur donne la
+valeur unitaire, toutes taxes comprises, par objet et par an pour un même
+bénéficiaire, jusqu'à laquelle un bien cédé sans rémunération reste un bien
+de très faible valeur dont la TVA est déductible (3° du 2 du IV de l'article
+206 de l'annexe II, module Cgian2_206) : 65 € du 12 juin 2011, 69 € du
+13 juin 2016, 73 € depuis le 12 juin 2021. Il dit si une valeur donnée la
+respecte : « n'excède pas », la valeur égale au plafond est admise.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian42800a_2011_06_12
+  -- Cgian42800a_2016_06_13
+  -- Cgian42800a_2021_06_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CadeauTrèsFaibleValeur:
+  entrée date_appréciation contenu date
+  # Valeur des objets remis dans l'année au même bénéficiaire, toutes taxes
+  # comprises.
+  entrée valeur_toutes_taxes_comprises contenu argent
+  interne texte contenu Texte
+  # 0 € sans texte.
+  résultat plafond contenu argent
+  résultat très_faible_valeur contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-06-12|
+  conséquence égal à Cgian42800a_2011_06_12
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2016-06-13|
+  conséquence égal à Cgian42800a_2016_06_13
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgian42800a_2021_06_12
+```
+
+### Version du 2011-06-12 au 2016-06-13 | LEGIARTI000024181490
+
+Les biens de très faible valeur mentionnés au 3° du 2 du IV de l'article 206
+de l'annexe II au code général des impôts s'entendent de ceux dont la valeur
+unitaire n'excède pas 65 € toutes taxes comprises par objet et par an pour un
+même bénéficiaire.
+
+```catala
+champ d'application CadeauTrèsFaibleValeur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition plafond égal à 0 €
+
+  # « n'excède pas 65 € toutes taxes comprises par objet et par an pour un
+  # même bénéficiaire »
+  exception
+  définition plafond sous condition texte sous forme Cgian42800a_2011_06_12
+  conséquence égal à 65 €
+
+  définition très_faible_valeur égal à
+    non (texte sous forme AucunTexte)
+    et valeur_toutes_taxes_comprises <= plafond
+```
+
+### Version du 2016-06-13 au 2021-06-12 | LEGIARTI000032694393
+
+Les biens de très faible valeur mentionnés au 3° du 2 du IV de l'article 206
+de l'annexe II au code général des impôts s'entendent de ceux dont la valeur
+unitaire n'excède pas 69 € toutes taxes comprises par objet et par an pour un
+même bénéficiaire.
+
+```catala
+champ d'application CadeauTrèsFaibleValeur:
+  # « n'excède pas 69 € toutes taxes comprises »
+  exception
+  définition plafond sous condition texte sous forme Cgian42800a_2016_06_13
+  conséquence égal à 69 €
+```
+
+### Version à compter du 2021-06-12 | LEGIARTI000043644622
+
+Les biens de très faible valeur mentionnés au 3° du 2 du IV de l'article 206
+de l'annexe II au code général des impôts s'entendent de ceux dont la valeur
+unitaire n'excède pas 73 € toutes taxes comprises par objet et par an pour un
+même bénéficiaire.
+
+```catala
+champ d'application CadeauTrèsFaibleValeur:
+  # « n'excède pas 73 € toutes taxes comprises »
+  exception
+  définition plafond sous condition texte sous forme Cgian42800a_2021_06_12
+  conséquence égal à 73 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-06-11| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPlafonds:
+  résultat avant contenu CadeauTrèsFaibleValeur
+  résultat v2011 contenu CadeauTrèsFaibleValeur
+  résultat v2016_veille contenu CadeauTrèsFaibleValeur
+  résultat v2016 contenu CadeauTrèsFaibleValeur
+  résultat v2021_veille contenu CadeauTrèsFaibleValeur
+  résultat v2021 contenu CadeauTrèsFaibleValeur
+  résultat au_dessus contenu CadeauTrèsFaibleValeur
+  résultat grand contenu CadeauTrèsFaibleValeur
+
+champ d'application TestPlafonds:
+  définition avant égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2011-06-11|
+    -- valeur_toutes_taxes_comprises: 10 € }
+  définition v2011 égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2014-01-01|
+    -- valeur_toutes_taxes_comprises: 65 € }
+  définition v2016_veille égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2016-06-12|
+    -- valeur_toutes_taxes_comprises: 65,01 € }
+  définition v2016 égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2016-06-13|
+    -- valeur_toutes_taxes_comprises: 69 € }
+  définition v2021_veille égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2021-06-11|
+    -- valeur_toutes_taxes_comprises: 73 € }
+  définition v2021 égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2026-12-12|
+    -- valeur_toutes_taxes_comprises: 73 € }
+  définition au_dessus égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2026-12-12|
+    -- valeur_toutes_taxes_comprises: 73,01 € }
+  # 2^33 centimes.
+  définition grand égal à résultat de CadeauTrèsFaibleValeur avec {
+    -- date_appréciation: |2026-12-12|
+    -- valeur_toutes_taxes_comprises: 85 899 345,92 € }
+  assertion avant.plafond = 0 € et non avant.très_faible_valeur
+  assertion v2011.plafond = 65 € et v2011.très_faible_valeur
+  assertion non v2016_veille.très_faible_valeur
+  assertion v2016.plafond = 69 € et v2016.très_faible_valeur
+  assertion v2021_veille.plafond = 69 €
+  assertion non v2021_veille.très_faible_valeur
+  assertion v2021.plafond = 73 € et v2021.très_faible_valeur
+  assertion non au_dessus.très_faible_valeur
+  assertion non grand.très_faible_valeur
+```

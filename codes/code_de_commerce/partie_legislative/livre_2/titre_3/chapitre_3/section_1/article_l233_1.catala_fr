@@ -1,0 +1,117 @@
+> Module Ccom_l233_1
+
+## Code de commerce, article L233-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre III : Des filiales, des participations et des sociétés contrôlées ; Section 1 : Définitions_
+
+**Filiale : plus de la moitié du capital.** Le champ Filiale dit si une
+société est la filiale d'une autre : la seconde possède plus de la moitié de
+son capital. Une seule rédaction tenue, en vigueur depuis le 1er janvier 2016
+(LEGIARTI000030927196), vérifiée le 12 décembre 2026 dans la base LEGI de la
+DILA. La qualification vaut pour les sections 2 et 4 du chapitre
+(notifications et informations, participations réciproques).
+
+Lectures retenues : la fraction du capital possédée est une entrée, entre 0
+et 1 ; exactement la moitié n'est pas « plus de la moitié ». Rien n'est
+laissé à l'appréciation dans l'article ; la détention indirecte relève de
+l'article L. 233-4, hors de ce champ.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2331_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Filiale:
+  entrée date_appréciation contenu date
+  # Fraction du capital de la société possédée par l'autre, de 0 à 1.
+  entrée fraction_du_capital contenu décimal
+  interne texte contenu Texte
+  résultat filiale contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml2331_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927196
+
+Lorsqu'une société possède plus de la moitié du capital d'une autre société,
+la seconde est considérée, pour l'application des sections 2 et 4 du présent
+chapitre, comme filiale de la première.
+
+### Calcul
+
+```catala
+champ d'application Filiale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « Lorsqu'une société possède plus de la moitié du capital d'une autre
+  # société, la seconde est considérée [...] comme filiale de la première. »
+  définition filiale sous condition texte sous forme Ccoml2331_2016_01_01
+  conséquence égal à fraction_du_capital > 50 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoitié:
+  résultat r contenu Filiale
+
+champ d'application TestMoitié:
+  # Exactement la moitié : pas une filiale.
+  définition r égal à résultat de Filiale avec {
+    -- date_appréciation: |2025-12-31|
+    -- fraction_du_capital: 50 %
+  }
+  assertion non r.filiale
+
+#[test]
+déclaration champ d'application TestPlusDeLaMoitié:
+  résultat r contenu Filiale
+
+champ d'application TestPlusDeLaMoitié:
+  définition r égal à résultat de Filiale avec {
+    -- date_appréciation: |2019-01-01|
+    -- fraction_du_capital: 50,01 %
+  }
+  assertion r.filiale
+
+#[test]
+déclaration champ d'application TestParticipation:
+  résultat r contenu Filiale
+
+champ d'application TestParticipation:
+  définition r égal à résultat de Filiale avec {
+    -- date_appréciation: |2027-01-01|
+    -- fraction_du_capital: 10 %
+  }
+  assertion non r.filiale
+```

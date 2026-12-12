@@ -1,0 +1,104 @@
+> Module Cibs_l231_31
+
+## Code des impositions sur les biens et services, article L231-31
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 5 : Taxe déductible pour les biens immeubles d'investissement ou utilisés alors qu'ils sont en stock_
+
+**Période de déduction d'un immeuble d'investissement, à compter de 2027.**
+Le champ PériodeDéductionImmeuble donne la période de déduction d'un bien
+immeuble d'investissement : les vingt années civiles à compter de celle où
+il commence à être utilisé, et la fraction de la taxe imputée à chaque
+année : 5 %. Déroge aux articles L223-24 et L223-25 (modules Cibs_l223_24 et
+Cibs_l223_25). Succède au premier alinéa du 3 du II de l'article 207 de
+l'annexe II au code général des impôts (module Cgian2_207).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23131_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PériodeDéductionImmeuble:
+  entrée date_appréciation contenu date
+  # Année civile où l'immeuble commence à être utilisé par l'assujetti.
+  entrée année_début contenu entier
+  interne texte contenu Texte
+  # 0 sans texte.
+  résultat durée contenu entier
+  résultat dernière_année contenu entier
+  résultat fraction contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23131_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524886
+
+Par dérogation au premier alinéa de l'article L. 223-24, la période de
+déduction du bien immeuble d'investissement d'un assujetti s'entend des vingt
+années civiles à compter de celle au cours de laquelle le bien
+d'investissement commence à être utilisé par cet assujetti.
+
+La fraction, mentionnée au premier alinéa de l'article L. 223-25, du montant
+de taxe imputé à chaque année civile est ramenée à 5 %.
+
+```catala
+champ d'application PériodeDéductionImmeuble:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « des vingt années civiles à compter de celle au cours
+  # de laquelle le bien d'investissement commence à être utilisé ».
+  définition durée égal à
+    selon texte sous forme
+    -- AucunTexte: 0
+    -- Cibsl23131_2027_01_01: 20
+  définition dernière_année égal à année_début + durée - 1
+
+  # Second alinéa : « est ramenée à 5 % ».
+  définition fraction égal à
+    selon texte sous forme
+    -- AucunTexte: 0,0
+    -- Cibsl23131_2027_01_01: 5 %
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestImmeuble:
+  résultat r contenu PériodeDéductionImmeuble
+  résultat avant contenu PériodeDéductionImmeuble
+
+champ d'application TestImmeuble:
+  définition r égal à résultat de PériodeDéductionImmeuble avec {
+    -- date_appréciation: |2027-01-01| -- année_début: 2027 }
+  définition avant égal à résultat de PériodeDéductionImmeuble avec {
+    -- date_appréciation: |2026-12-31| -- année_début: 2026 }
+  assertion r.durée = 20 et r.dernière_année = 2046 et r.fraction = 5 %
+  assertion avant.durée = 0 et avant.fraction = 0,0
+```

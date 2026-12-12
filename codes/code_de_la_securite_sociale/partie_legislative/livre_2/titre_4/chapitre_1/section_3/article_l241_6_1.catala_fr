@@ -1,0 +1,339 @@
+> Module Securite_sociale_l241_6_1
+> Usage de Securite_sociale_d241_3_2
+
+## Code de la sécurité sociale, article L241-6-1
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 3 : Prestations familiales_
+
+**What this article computes.** RéductionTauxAllocationsFamiliales
+dit si le taux de la cotisation d'allocations familiales est réduit de
+1,8 point (5,25 % devient 3,45 %), et donne le plafond de revenus d'activité sous
+lequel il l'est : l'employeur est dans le champ du II de l'article L. 241-13
+(ou le salarié est visé au second alinéa) et les revenus d'activité
+n'excèdent pas 3,5 fois le SMIC (2019-2023) ; à compter du 28 décembre 2023,
+le montant fixé par décret (article D. 241-3-2 : le plus élevé de 3,5 SMIC
+du 31 décembre 2023 et de 2 SMIC), dans la limite de 3,5 SMIC, puis de 3,3
+SMIC pour 2025. Article abrogé le 1er janvier 2026 : il n'y a plus de taux
+réduit, la réduction générale de l'article L. 241-13 le remplace.
+
+Les revenus et les SMIC sont des entrées sur la même période (l'année, ou le
+cumul depuis le 1er janvier pour la régularisation progressive), les SMIC
+calculés par l'appelant selon le III de l'article L. 241-13. Du 28 au
+30 décembre 2023 aucun décret ne fixe de montant : le plafond est le minimum
+que fixe la loi. Comparé à OpenFisca : son paramètre famille.taux_reduit (3,45 %) n'a
+pas de fin et vaut encore en 2026, alors que l'article est abrogé.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel24161_2019_01_01
+  -- Securitesocialel24161_2023_12_28
+  -- Securitesocialel24161_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéductionTauxAllocationsFamiliales:
+  entrée date_appréciation contenu date
+  # Revenus d'activité de l'assiette de l'article L. 242-1.
+  entrée revenus_activité contenu argent
+  # SMIC de la même période, calculé selon le III de l'article L. 241-13.
+  entrée smic_période contenu argent
+  # Le même calcul avec le SMIC applicable au 31 décembre 2023.
+  entrée smic_31_décembre_2023 contenu argent
+  # Le même calcul avec le SMIC applicable au 1er janvier 2025.
+  entrée smic_1er_janvier_2025 contenu argent
+  # Employeur dans le champ du II de l'article L. 241-13, ou salarié du
+  # second alinéa (3° de l'article L. 5424-1 du code du travail).
+  entrée employeur_éligible contenu booléen
+  interne texte contenu Texte
+  interne décret contenu Securite_sociale_d241_3_2.MontantPlafond
+  interne minimum_légal contenu argent
+  interne limite_légale contenu argent
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat plafond_revenus contenu argent
+  résultat réduction_applicable contenu booléen
+  # Réduction du taux, en points : 0,018 ou 0,0.
+  résultat réduction_taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel24161_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-12-28|
+  conséquence égal à Securitesocialel24161_2023_12_28
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Securitesocialel24161_2025_01_01
+
+  # Article abrogé le 1er janvier 2026.
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2019-01-01 au 2023-12-28 | LEGIARTI000037947548
+
+Le taux des cotisations d'allocations familiales est réduit de 1,8 point pour
+les salariés dont l'employeur entre dans le champ d'application du II de
+l'article L. 241-13 et dont les revenus d'activité tels qu'ils sont pris en
+compte pour la détermination des assiettes des cotisations définies à
+l'article L. 242-1 n'excèdent pas 3,5 fois le salaire minimum de croissance
+calculé selon les modalités prévues au deuxième alinéa du III de l'article L.
+241-13.
+
+La réduction est également applicable aux rémunérations des salariés
+mentionnés au 3° de l'article L. 5424-1 du code du travail affiliés à un
+régime mentionné à la section 1 du chapitre Ier du titre Ier du livre VII du
+présent code.
+
+### Version du 2023-12-28 au 2025-01-01 | LEGIARTI000048684719
+
+Le taux des cotisations d'allocations familiales est réduit de 1,8 point pour
+les salariés dont l'employeur entre dans le champ d'application du II de
+l'article L. 241-13 et dont les revenus d'activité tels qu'ils sont pris en
+compte pour la détermination des assiettes des cotisations définies à
+l'article L. 242-1 n'excèdent pas un montant, fixé par décret, qui ne peut
+être inférieur à 3,5 fois le salaire minimum de croissance applicable au 31
+décembre 2023 et 2 fois le salaire minimum de croissance calculé selon les
+modalités prévues au deuxième alinéa du III de l'article L. 241-13, dans la
+limite de 3,5 fois le salaire minimum de croissance calculé selon les
+modalités prévues au deuxième alinéa du III de l'article L. 241-13.
+
+La réduction est également applicable aux rémunérations des salariés
+mentionnés au 3° de l'article L. 5424-1 du code du travail affiliés à un
+régime mentionné à la section 1 du chapitre Ier du titre Ier du livre VII du
+présent code.
+
+### Version du 2025-01-01 au 2026-01-01 | LEGIARTI000051285453
+
+Le taux des cotisations d'allocations familiales est réduit de 1,8 point pour
+les salariés dont l'employeur entre dans le champ d'application du II de
+l'article L. 241-13 et dont les revenus d'activité tels qu'ils sont pris en
+compte pour la détermination des assiettes des cotisations définies à
+l'article L. 242-1 n'excèdent pas un montant, fixé par décret, qui ne peut
+être inférieur à 3,3 fois le salaire minimum de croissance applicable au 31
+décembre 2023 et 2 fois le salaire minimum de croissance calculé selon les
+modalités prévues au deuxième alinéa du III de l'article L. 241-13, dans la
+limite de 3,3 fois le salaire minimum de croissance calculé selon les
+modalités prévues au deuxième alinéa du III de l'article L. 241-13.
+
+La réduction est également applicable aux rémunérations des salariés
+mentionnés au 3° de l'article L. 5424-1 du code du travail affiliés à un
+régime mentionné à la section 1 du chapitre Ier du titre Ier du livre VII du
+présent code.
+
+### Règles
+
+```catala
+champ d'application RéductionTauxAllocationsFamiliales:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition décret égal à
+    résultat de Securite_sociale_d241_3_2.MontantPlafond avec {
+      -- date_appréciation: date_appréciation
+      -- smic_période: smic_période
+      -- smic_31_décembre_2023: smic_31_décembre_2023
+      -- smic_1er_janvier_2025: smic_1er_janvier_2025
+    }
+
+  # Minimum que la loi impose au décret, et limite qu'elle lui fixe.
+  étiquette sans_texte
+  définition minimum_légal égal à 0 €
+  étiquette sans_texte
+  définition limite_légale égal à 0 €
+
+  exception sans_texte
+  définition minimum_légal sous condition texte sous forme Securitesocialel24161_2023_12_28
+  conséquence égal à
+    si smic_31_décembre_2023 * 3,5 >= smic_période * 2,0
+    alors smic_31_décembre_2023 * 3,5
+    sinon smic_période * 2,0
+  exception sans_texte
+  définition limite_légale sous condition texte sous forme Securitesocialel24161_2023_12_28
+  conséquence égal à smic_période * 3,5
+
+  exception sans_texte
+  définition minimum_légal sous condition texte sous forme Securitesocialel24161_2025_01_01
+  conséquence égal à
+    si smic_31_décembre_2023 * 3,3 >= smic_période * 2,0
+    alors smic_31_décembre_2023 * 3,3
+    sinon smic_période * 2,0
+  exception sans_texte
+  définition limite_légale sous condition texte sous forme Securitesocialel24161_2025_01_01
+  conséquence égal à smic_période * 3,3
+
+  étiquette sans_plafond
+  définition plafond_revenus égal à 0 €
+
+  # Rédaction de 2019 : 3,5 fois le SMIC.
+  exception sans_plafond
+  définition plafond_revenus sous condition texte sous forme Securitesocialel24161_2019_01_01
+  conséquence égal à smic_période * 3,5
+
+  # Rédactions de 2023 et de 2025 : le montant du décret, ou à défaut de
+  # décret le minimum de la loi, dans la limite de la loi.
+  exception sans_plafond
+  définition plafond_revenus sous condition
+    texte sous forme Securitesocialel24161_2023_12_28 ou texte sous forme Securitesocialel24161_2025_01_01
+  conséquence égal à
+    (soit montant égal à
+      (si décret.fixé alors décret.montant sinon minimum_légal)
+    dans si montant > limite_légale alors limite_légale sinon montant)
+
+  # Premier alinéa : les revenus « n'excèdent pas » le plafond.
+  définition réduction_applicable égal à
+    applicable et employeur_éligible et revenus_activité <= plafond_revenus
+  définition réduction_taux égal à
+    si réduction_applicable alors 1,8% sinon 0,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafonds:
+  résultat r2019 contenu RéductionTauxAllocationsFamiliales
+  résultat au_delà_2019 contenu RéductionTauxAllocationsFamiliales
+  résultat non_éligible contenu RéductionTauxAllocationsFamiliales
+  résultat sans_décret contenu RéductionTauxAllocationsFamiliales
+  résultat r2024 contenu RéductionTauxAllocationsFamiliales
+  résultat début_2025 contenu RéductionTauxAllocationsFamiliales
+  résultat fin_2025 contenu RéductionTauxAllocationsFamiliales
+  résultat r2026 contenu RéductionTauxAllocationsFamiliales
+
+champ d'application TestPlafonds:
+  # 2019 : SMIC annuel de 10,03 € x 1 820 h = 18 254,60 € ; plafond de
+  # 63 891,10 €.
+  définition r2019 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2019-12-31|
+    -- revenus_activité: 63 891,10 €
+    -- smic_période: 18 254,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  définition au_delà_2019 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2019-12-31|
+    -- revenus_activité: 63 891,11 €
+    -- smic_période: 18 254,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  définition non_éligible égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2019-12-31|
+    -- revenus_activité: 20 000 €
+    -- smic_période: 18 254,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: faux
+  }
+  # Le 29 décembre 2023, la loi renvoie à un décret qui n'est pas encore en
+  # vigueur : minimum de la loi, 3,5 x 21 203 €.
+  définition sans_décret égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2023-12-29|
+    -- revenus_activité: 20 000 €
+    -- smic_période: 21 203 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  # 2024 : SMIC de 11,65 € puis 11,88 € en novembre, soit 21 272,77 € pour
+  # l'année ; 3,5 x 21 203 € = 74 210,50 €, sous la limite de 74 454,70 €.
+  définition r2024 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2024-12-31|
+    -- revenus_activité: 74 210,50 €
+    -- smic_période: 21 272,77 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  # Début 2025 : le décret de 2023 donne 74 210,50 €, la loi de 2025 le
+  # limite à 3,3 x 21 621,60 € = 71 351,28 €.
+  définition début_2025 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2025-01-31|
+    -- revenus_activité: 72 000 €
+    -- smic_période: 21 621,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  définition fin_2025 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2025-12-31|
+    -- revenus_activité: 71 351,28 €
+    -- smic_période: 21 621,60 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  # 2026 : article abrogé, plus de taux réduit.
+  définition r2026 égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2026-01-01|
+    -- revenus_activité: 20 000 €
+    -- smic_période: 21 876,40 €
+    -- smic_31_décembre_2023: 21 203 €
+    -- smic_1er_janvier_2025: 21 621,60 €
+    -- employeur_éligible: vrai
+  }
+  assertion r2019.plafond_revenus = 63 891,10 €
+  assertion r2019.réduction_taux = 1,8%
+  assertion non au_delà_2019.réduction_applicable
+  assertion au_delà_2019.réduction_taux = 0,0
+  assertion non non_éligible.réduction_applicable
+  assertion sans_décret.plafond_revenus = 74 210,50 €
+  assertion r2024.plafond_revenus = 74 210,50 €
+  assertion r2024.réduction_applicable
+  assertion début_2025.plafond_revenus = 71 351,28 €
+  assertion non début_2025.réduction_applicable
+  assertion fin_2025.plafond_revenus = 71 351,28 €
+  assertion fin_2025.réduction_applicable
+  assertion non r2026.applicable
+  assertion non r2026.réduction_applicable
+  assertion r2026.réduction_taux = 0,0
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu RéductionTauxAllocationsFamiliales
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de RéductionTauxAllocationsFamiliales avec {
+    -- date_appréciation: |2019-12-31|
+    -- revenus_activité: 100 000 000 €
+    -- smic_période: 30 000 000 €
+    -- smic_31_décembre_2023: 30 000 000 €
+    -- smic_1er_janvier_2025: 30 000 000 €
+    -- employeur_éligible: vrai
+  }
+  assertion r.plafond_revenus = 105 000 000 €
+  assertion r.réduction_applicable
+```

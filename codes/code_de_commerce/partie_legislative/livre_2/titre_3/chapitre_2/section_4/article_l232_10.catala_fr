@@ -1,0 +1,283 @@
+> Module Ccom_l232_10
+
+## Code de commerce, article L232-10
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 4 : Des bénéfices_
+
+**Réserve légale.** Le champ RéserveLégale donne la dotation minimale à la
+réserve légale d'une SARL ou d'une société par actions : un vingtième du
+bénéfice de l'exercice diminué des pertes antérieures (alinéa 1), tant que la
+réserve n'a pas atteint le dixième du capital social (alinéa 2). Deux
+rédactions tenues, vérifiées le 12 décembre 2026 dans la base LEGI de la
+DILA : celle du 21 septembre 2000 (LEGIARTI000006229005) et celle du
+1er octobre 2025 (LEGIARTI000051322888), qui ne change que la formule de la
+nullité des décisions contraires. Le calcul est le même.
+
+Lectures retenues : la date d'appréciation est le jour de la décision
+d'affectation ; le vingtième est arrondi au centime supérieur (« un vingtième
+au moins ») ; la réserve « atteint » le dixième quand dix fois la réserve
+vaut au moins le capital. Le texte dit seulement que le prélèvement cesse
+d'être obligatoire quand la réserve atteint le dixième : le champ donne à la
+fois le vingtième entier et le complément qui suffit à atteindre le dixième,
+et retient le plus petit des deux comme dotation minimale, lecture que Kledg
+applique. Laissé à l'appréciation : savoir si la société est une SARL ou une
+société par actions (entrée), et toute dotation plus forte décidée par les
+associés ou les statuts.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23210_2000_09_21
+  -- Ccoml23210_2025_10_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéserveLégale:
+  # Jour de la décision d'affectation du résultat.
+  entrée date_appréciation contenu date
+  # Société à responsabilité limitée ou société par actions (alinéa 1).
+  entrée société_soumise contenu booléen
+  # Résultat de l'exercice : négatif pour une perte.
+  entrée bénéfice contenu argent
+  # Pertes antérieures non apurées (report à nouveau débiteur), en positif.
+  entrée pertes_antérieures contenu argent
+  # Réserve légale déjà constituée.
+  entrée réserve_légale contenu argent
+  entrée capital_social contenu argent
+  interne texte contenu Texte
+  # Bénéfice de l'exercice diminué des pertes antérieures, au moins 0 €.
+  résultat base contenu argent
+  résultat vingtième contenu argent
+  # Ce qui manque à la réserve pour atteindre le dixième du capital.
+  résultat complément_au_dixième contenu argent
+  résultat prélèvement_obligatoire contenu booléen
+  résultat dotation_minimale contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml23210_2000_09_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-10-01|
+  conséquence égal à Ccoml23210_2025_10_01
+```
+
+### Version du 2000-09-21 au 2025-10-01 | LEGIARTI000006229005
+
+A peine de nullité de toute délibération contraire, dans les sociétés à
+responsabilité limitée et les sociétés par actions, il est fait sur le
+bénéfice de l'exercice, diminué, le cas échéant, des pertes antérieures, un
+prélèvement d'un vingtième au moins affecté à la formation d'un fonds de
+réserve dit " réserve légale ".
+
+Ce prélèvement cesse d'être obligatoire, lorsque la réserve atteint le dixième
+du capital social.
+
+### Version à compter du 2025-10-01 | LEGIARTI000051322888
+
+Dans les sociétés à responsabilité limitée et les sociétés par actions, il est
+fait sur le bénéfice de l'exercice, diminué, le cas échéant, des pertes
+antérieures, un prélèvement d'un vingtième au moins affecté à la formation
+d'un fonds de réserve dit " réserve légale ". Toute décision contraire est
+nulle. L'article 1844-12-1 du code civil n'est pas applicable.
+
+Ce prélèvement cesse d'être obligatoire, lorsque la réserve atteint le dixième
+du capital social.
+
+### Calcul
+
+```catala
+champ d'application RéserveLégale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « le bénéfice de l'exercice, diminué, le cas échéant, des
+  # pertes antérieures ».
+  définition base sous condition non (texte sous forme AucunTexte)
+  conséquence égal à Argent.positif de (bénéfice - pertes_antérieures)
+
+  # Alinéa 1 : « un prélèvement d'un vingtième au moins » ; au centime
+  # supérieur.
+  définition vingtième sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit proche égal à base * 5 % dans
+    si proche * 20,0 < base alors proche + 0,01 € sinon proche
+
+  # Alinéa 2 : « lorsque la réserve atteint le dixième du capital social » ;
+  # le dixième au centime supérieur.
+  définition complément_au_dixième sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit proche égal à capital_social * 10 % dans
+    soit dixième égal à
+      si proche * 10,0 < capital_social alors proche + 0,01 € sinon proche dans
+    Argent.positif de (dixième - réserve_légale)
+
+  définition prélèvement_obligatoire sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    société_soumise et base > 0 € et complément_au_dixième > 0 €
+
+  définition dotation_minimale sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    si prélèvement_obligatoire
+    alors Argent.min de vingtième, complément_au_dixième
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVingtième:
+  résultat r contenu RéserveLégale
+
+champ d'application TestVingtième:
+  # Bénéfice 40 000 €, pertes antérieures 10 000 € : base 30 000 €, vingtième
+  # 1 500 €. Capital 100 000 €, réserve 2 000 € : il manque 8 000 €.
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2025-06-30|
+    -- société_soumise: vrai
+    -- bénéfice: 40 000 €
+    -- pertes_antérieures: 10 000 €
+    -- réserve_légale: 2 000 €
+    -- capital_social: 100 000 €
+  }
+  assertion r.base = 30 000 €
+  assertion r.vingtième = 1 500 €
+  assertion r.complément_au_dixième = 8 000 €
+  assertion r.prélèvement_obligatoire
+  assertion r.dotation_minimale = 1 500 €
+
+#[test]
+déclaration champ d'application TestComplément:
+  résultat r contenu RéserveLégale
+
+champ d'application TestComplément:
+  # Réserve de 9 800 € pour un capital de 100 000 € : 200 € suffisent.
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2025-06-30|
+    -- société_soumise: vrai
+    -- bénéfice: 40 000 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 9 800 €
+    -- capital_social: 100 000 €
+  }
+  assertion r.vingtième = 2 000 €
+  assertion r.dotation_minimale = 200 €
+
+#[test]
+déclaration champ d'application TestDixièmeAtteint:
+  résultat r contenu RéserveLégale
+
+champ d'application TestDixièmeAtteint:
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2019-01-01|
+    -- société_soumise: vrai
+    -- bénéfice: 40 000 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 10 000 €
+    -- capital_social: 100 000 €
+  }
+  assertion non r.prélèvement_obligatoire
+  assertion r.dotation_minimale = 0 €
+
+#[test]
+déclaration champ d'application TestArrondis:
+  résultat r contenu RéserveLégale
+
+champ d'application TestArrondis:
+  # Base 100,01 € : vingtième 5,0005 €, soit 5,01 € au moins. Capital
+  # 1 000,01 € : dixième 100,001 €, atteint à 100,01 € ; réserve 100,00 € :
+  # il manque 0,01 €.
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2025-10-01|
+    -- société_soumise: vrai
+    -- bénéfice: 100,01 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 100 €
+    -- capital_social: 1 000,01 €
+  }
+  assertion r.vingtième = 5,01 €
+  assertion r.complément_au_dixième = 0,01 €
+  assertion r.dotation_minimale = 0,01 €
+
+#[test]
+déclaration champ d'application TestPerteEtPertesAntérieures:
+  résultat r contenu RéserveLégale
+
+champ d'application TestPerteEtPertesAntérieures:
+  # Bénéfice absorbé par les pertes antérieures : aucune dotation.
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2026-06-30|
+    -- société_soumise: vrai
+    -- bénéfice: 5 000 €
+    -- pertes_antérieures: 8 000 €
+    -- réserve_légale: 0 €
+    -- capital_social: 10 000 €
+  }
+  assertion r.base = 0 €
+  assertion non r.prélèvement_obligatoire
+  assertion r.dotation_minimale = 0 €
+
+#[test]
+déclaration champ d'application TestSociétéCivile:
+  résultat r contenu RéserveLégale
+
+champ d'application TestSociétéCivile:
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2026-06-30|
+    -- société_soumise: faux
+    -- bénéfice: 50 000 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 0 €
+    -- capital_social: 10 000 €
+  }
+  assertion non r.prélèvement_obligatoire
+  assertion r.dotation_minimale = 0 €
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu RéserveLégale
+
+champ d'application TestGrandsMontants:
+  # Au-delà de 21 474 836,47 € : bénéfice de 600 000 000 €, vingtième de
+  # 30 000 000 € ; capital de 2 000 000 000 €, réserve de 150 000 000 €.
+  définition r égal à résultat de RéserveLégale avec {
+    -- date_appréciation: |2026-06-30|
+    -- société_soumise: vrai
+    -- bénéfice: 600 000 000 €
+    -- pertes_antérieures: 0 €
+    -- réserve_légale: 150 000 000 €
+    -- capital_social: 2 000 000 000 €
+  }
+  assertion r.vingtième = 30 000 000 €
+  assertion r.complément_au_dixième = 50 000 000 €
+  assertion r.dotation_minimale = 30 000 000 €
+```

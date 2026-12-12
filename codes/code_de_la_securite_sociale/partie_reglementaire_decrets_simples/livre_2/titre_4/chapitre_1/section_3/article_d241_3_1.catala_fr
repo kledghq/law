@@ -1,0 +1,143 @@
+> Module Securite_sociale_d241_3_1
+
+## Code de la sécurité sociale, article D241-3-1
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 3 : Prestations familiales._
+
+**What this article computes.** CotisationAllocationsFamiliales
+donne le taux de la cotisation d'allocations familiales, 5,25 %, à la charge
+de l'employeur (article L. 241-6, 1°), et la cotisation sur l'assiette donnée.
+La réduction de 1,8 point (article L. 241-6-1, abrogé le 1er janvier 2026)
+est une entrée, en points : elle vient de Securite_sociale_l241_6_1. Les deux
+rédactions tenues ont le même taux ; celle de 2026 ne renvoie plus à
+l'article D. 241-3-2, abrogé. Le taux des travailleurs indépendants (article
+D. 613-1) n'est pas ici.
+
+Le texte ne fixe pas d'arrondi : la cotisation est au centime le plus proche.
+Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed24131_2018_01_01
+  -- Securitesocialed24131_2026_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CotisationAllocationsFamiliales:
+  entrée date_appréciation contenu date
+  # Revenus d'activité (assiette de l'article L. 242-1).
+  entrée assiette contenu argent
+  # Réduction du taux, en points (article L. 241-6-1) : 0,0 ou 0,018.
+  entrée réduction_taux contenu décimal
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat cotisation contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialed24131_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Securitesocialed24131_2026_01_01
+```
+
+### Version du 2018-01-01 au 2026-01-01 | LEGIARTI000036475197
+
+Le taux des cotisations d'allocations familiales prévues aux 1°, 2° et 3° de
+l'article L. 241-6 est fixé à 5,25 %, sous réserve des dispositions des
+articles D. 241-3-2 et D. 613-1.
+
+### Version à compter du 2026-01-01 | LEGIARTI000052196883
+
+Le taux des cotisations d'allocations familiales prévues aux 1°, 2° et 3° de
+l'article L. 241-6 est fixé à 5,25 %, sous réserve des dispositions de
+l'article D. 613-1.
+
+### Règles
+
+```catala
+champ d'application CotisationAllocationsFamiliales:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  # 5,25 % dans les deux rédactions, moins la réduction de l'article
+  # L. 241-6-1.
+  exception sans_texte
+  définition taux sous condition applicable
+  conséquence égal à 5,25% - réduction_taux
+
+  définition cotisation égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAllocationsFamiliales:
+  résultat r2019 contenu CotisationAllocationsFamiliales
+  résultat réduit contenu CotisationAllocationsFamiliales
+  résultat r2026 contenu CotisationAllocationsFamiliales
+  résultat grand contenu CotisationAllocationsFamiliales
+
+champ d'application TestAllocationsFamiliales:
+  définition r2019 égal à résultat de CotisationAllocationsFamiliales avec {
+    -- date_appréciation: |2019-06-30|
+    -- assiette: 6 000 €
+    -- réduction_taux: 0,0
+  }
+  # 2024 : 2 000 € au taux réduit de 1,8 point, soit 3,45 %.
+  définition réduit égal à résultat de CotisationAllocationsFamiliales avec {
+    -- date_appréciation: |2024-06-30|
+    -- assiette: 2 000 €
+    -- réduction_taux: 0,018
+  }
+  définition r2026 égal à résultat de CotisationAllocationsFamiliales avec {
+    -- date_appréciation: |2026-01-01|
+    -- assiette: 2 000 €
+    -- réduction_taux: 0,0
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CotisationAllocationsFamiliales avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+    -- réduction_taux: 0,0
+  }
+  assertion r2019.cotisation = 315 €
+  assertion réduit.taux = 3,45%
+  assertion réduit.cotisation = 69 €
+  assertion r2026.cotisation = 105 €
+  assertion grand.cotisation = 1 575 000 €
+```

@@ -1,0 +1,132 @@
+> Module Cibs_l231_22
+
+## Code des impositions sur les biens et services, article L231-22
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 3 : Locations de logements_
+
+**Prestation d'hébergement, à compter de 2027.** Le champ
+PrestationHébergement dit si un service est une prestation d'hébergement :
+la mise à disposition d'un logement meublé (1°) avec au moins trois des
+quatre services : petit déjeuner, nettoyage régulier des locaux, linge de
+maison, réception du client (2°). Une telle prestation, à usage touristique
+ou professionnel (article L231-23, module Cibs_l231_23) ou de résidence
+(article L231-24), n'est pas exonérée comme location de logement (article
+L231-21). Succède au b du 4° de l'article 261 D du code général des impôts
+(module Cgi_261_d).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23122_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PrestationHébergement:
+  entrée date_appréciation contenu date
+  # Logement comportant les biens meubles indispensables à un usage
+  # d'habitation (1°).
+  entrée logement_meublé contenu booléen
+  entrée petit_déjeuner contenu booléen
+  entrée nettoyage_régulier contenu booléen
+  entrée linge_de_maison contenu booléen
+  entrée réception contenu booléen
+  interne texte contenu Texte
+  résultat nombre_services contenu entier
+  # Faux sans texte.
+  résultat prestation_hébergement contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23122_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524909
+
+La prestation d'hébergement s'entend du service qui regroupe l'ensemble des
+éléments suivants :
+
+1° La mise à disposition temporaire ou permanente d'un logement qui comporte
+les biens meubles indispensables à un usage d'habitation ;
+
+2° Au moins trois services parmi les services suivants :
+
+a) La fourniture de petit déjeuner ;
+
+b) Le nettoyage régulier des locaux ;
+
+c) La fourniture de linge de maison ;
+
+d) La réception du client.
+
+```catala
+champ d'application PrestationHébergement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2°, a à d.
+  définition nombre_services égal à
+    (si petit_déjeuner alors 1 sinon 0)
+    + (si nettoyage_régulier alors 1 sinon 0)
+    + (si linge_de_maison alors 1 sinon 0)
+    + (si réception alors 1 sinon 0)
+
+  # « l'ensemble des éléments suivants » : 1° et « au moins trois services ».
+  définition prestation_hébergement égal à
+    texte sous forme Cibsl23122_2027_01_01
+    et logement_meublé et nombre_services >= 3
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu PrestationHébergement
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  définition r égal à résultat de PrestationHébergement avec {
+    -- date_appréciation: |2026-12-31| -- logement_meublé: vrai
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai }
+  assertion texte sous forme AucunTexte
+  assertion non r.prestation_hébergement
+
+#[test]
+déclaration champ d'application TestServices:
+  résultat trois contenu PrestationHébergement
+  résultat deux contenu PrestationHébergement
+  résultat non_meublé contenu PrestationHébergement
+
+champ d'application TestServices:
+  définition trois égal à résultat de PrestationHébergement avec {
+    -- date_appréciation: |2027-01-01| -- logement_meublé: vrai
+    -- petit_déjeuner: faux -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai }
+  définition deux égal à résultat de PrestationHébergement avec {
+    -- date_appréciation: |2027-01-01| -- logement_meublé: vrai
+    -- petit_déjeuner: faux -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: faux }
+  définition non_meublé égal à résultat de PrestationHébergement avec {
+    -- date_appréciation: |2027-01-01| -- logement_meublé: faux
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai }
+  assertion trois.nombre_services = 3 et trois.prestation_hébergement
+  assertion non deux.prestation_hébergement
+  assertion non non_meublé.prestation_hébergement
+```

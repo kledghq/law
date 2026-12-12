@@ -1,0 +1,548 @@
+> Module Ccom_l232_1
+
+> Usage de Ccom_l123_16
+
+## Code de commerce, article L232-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 1 : Des documents comptables_
+
+**Rapport de gestion : dispense et rubriques.** Le champ RapportDeGestion dit
+si une société commerciale est dispensée d'établir un rapport de gestion (IV)
+et quelles rubriques du II la rédaction en vigueur lui demande. Quatre
+rédactions tenues, vérifiées le 12 décembre 2026 dans la base LEGI de la
+DILA :
+
+- du 12 août 2018 au 31 décembre 2024 : LEGIARTI000037313425. Dispense des
+  petites entreprises au sens de l'article L. 123-16, qui comprennent les
+  micro-entreprises ;
+- du 1er janvier au 2 mai 2025 : LEGIARTI000048535240 (ordonnance n°
+  2023-1142). Le II est détaillé en sept points ; la dispense vise les
+  « petites entreprises au sens de l'article L. 230-1 », article qui définit
+  la petite entreprise comme une société « qui n'est pas une
+  micro-entreprise » : à la lettre, les micro-entreprises ne sont pas
+  nommées. Le champ suit la lettre du texte ;
+- du 3 mai 2025 au 31 décembre 2026 : LEGIARTI000051559593 (loi n° 2025-391).
+  La dispense nomme les microentreprises et les petites entreprises ;
+- à compter du 1er janvier 2027 : LEGIARTI000054140365 (loi n° 2026-403,
+  article 6, III). Le 5° bis ajoute le mécénat.
+
+Lectures retenues : la date d'appréciation est le jour où le rapport est
+établi (les dispositions transitoires des textes modificateurs, hors du code,
+ne sont pas tenues ici) ; la catégorie de la société est une entrée, exclusive
+(micro, petite, moyenne ou grande), calculée par ailleurs (Ccom_l123_16).
+Laissé à l'appréciation : le contenu des rubriques, les conditions « dans la
+mesure nécessaire » du 4° et « lorsque cela est pertinent » du 6°, et
+l'exclusion des indicateurs extra-financiers pour les sociétés soumises aux
+informations de durabilité. Les états à joindre à l'annexe (I) ne se
+calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2321_2018_08_12
+  -- Ccoml2321_2025_01_01
+  -- Ccoml2321_2025_05_03
+  -- Ccoml2321_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RapportDeGestion:
+  # Jour où le rapport de gestion est établi.
+  entrée date_appréciation contenu date
+  # Catégorie de la société, exclusive.
+  entrée catégorie contenu Ccom_l123_16.Catégorie
+  # Société de l'une des catégories de l'article L. 123-16-2 (IV).
+  entrée société_l123_16_2 contenu booléen
+  # Activité consistant à gérer des titres de participations ou des valeurs
+  # mobilières (IV).
+  entrée gestion_de_titres contenu booléen
+  interne texte contenu Texte
+  interne taille_dispensée contenu booléen
+  résultat dispensée contenu booléen
+  # II, 1° : analyse de la situation d'endettement.
+  résultat analyse_endettement contenu booléen
+  # II, 4° : indicateurs clefs de performance.
+  résultat indicateurs_clefs contenu booléen
+  # II, 5° : principaux risques et incertitudes.
+  résultat risques_et_incertitudes contenu booléen
+  # II, 5° bis : mécénat.
+  résultat mécénat contenu booléen
+  # II, 6° : couverture et exposition aux risques, lorsque c'est pertinent.
+  résultat instruments_financiers contenu booléen
+  # II, 7° : ressources incorporelles essentielles (grande entreprise).
+  résultat ressources_incorporelles contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-08-12|
+  conséquence égal à Ccoml2321_2018_08_12
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml2321_2025_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-05-03|
+  conséquence égal à Ccoml2321_2025_05_03
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Ccoml2321_2027_01_01
+```
+
+### Version du 2018-08-12 au 2025-01-01 | LEGIARTI000037313425
+
+I. – A la clôture de chaque exercice le conseil d'administration, le
+directoire ou les gérants dressent l'inventaire, les comptes annuels
+conformément aux dispositions de la section 2 du chapitre III du titre II du
+livre Ier et établissent un rapport de gestion écrit. Ils incluent dans
+l'annexe :
+
+1° Un état des cautionnements, avals et garanties donnés par la société. Cette
+disposition n'est pas applicable aux sociétés exploitant un établissement de
+crédit, une société de financement ou une entreprise d'assurance ;
+
+2° Un état des sûretés consenties par elle.
+
+II. – Le rapport de gestion expose la situation de la société durant
+l'exercice écoulé, son évolution prévisible, les événements importants
+survenus entre la date de la clôture de l'exercice et la date à laquelle il
+est établi, ses activités en matière de recherche et de développement. Il y
+est fait mention des succursales existantes.
+
+III. – Les documents mentionnés au présent article sont, le cas échéant, mis à
+la disposition des commissaires aux comptes dans des conditions déterminées
+par décret en Conseil d'Etat.
+
+IV. – Sont dispensées de l'obligation d'établir un rapport de gestion les
+sociétés commerciales qui sont des petites entreprises au sens de l'article L.
+123-16. Cette dispense n'est pas applicable aux sociétés appartenant à l'une
+des catégories définies à l'article L. 123-16-2 ou dont l'activité consiste à
+gérer des titres de participations ou des valeurs mobilières.
+
+### Version du 2025-01-01 au 2025-05-03 | LEGIARTI000048535240
+
+I. – A la clôture de chaque exercice le conseil d'administration, le
+directoire ou les gérants dressent l'inventaire, les comptes annuels
+conformément aux dispositions de la section 2 du chapitre III du titre II du
+livre Ier et établissent un rapport de gestion écrit. Ils incluent dans
+l'annexe :
+
+1° Un état des cautionnements, avals et garanties donnés par la société. Cette
+disposition n'est pas applicable aux sociétés exploitant un établissement de
+crédit, une société de financement ou une entreprise d'assurance ;
+
+2° Un état des sûretés consenties par elle.
+
+II. – Le rapport de gestion :
+
+1° Expose la situation de la société durant l'exercice écoulé, comprenant une
+analyse objective et exhaustive de l'évolution des affaires, des résultats et
+de la situation de celle-ci, notamment de sa situation d'endettement, au
+regard du volume et de la complexité des affaires, ainsi que son évolution
+prévisible, les événements importants survenus entre la date de la clôture de
+l'exercice et la date à laquelle il est établi ;
+
+2° Expose les activités de la société en matière de recherche et de
+développement ;
+
+3° Mentionne les succursales existantes ;
+
+4° Dans la mesure nécessaire à la compréhension de l'évolution des affaires,
+des résultats ou de la situation de la société, comprend des indicateurs clefs
+de performance de nature financière et, le cas échéant, de nature non
+financière ayant trait à son activité spécifique, notamment des informations
+relatives aux questions d'environnement et de personnel ;
+
+5° Décrit les principaux risques et incertitudes auxquels la société est
+confrontée ;
+
+6° Lorsque cela est pertinent pour l'évaluation de son actif, de son passif,
+de sa situation financière et de ses pertes ou profits, comprend des
+indications sur ses objectifs et sa politique concernant la couverture de
+chaque catégorie principale de transactions prévues pour lesquelles il est
+fait usage de la comptabilité de couverture, ainsi que sur son exposition aux
+risques de prix, de crédit, de liquidité et de trésorerie. Ces indications
+comprennent l'utilisation par l'entreprise d'instruments financiers ;
+
+7° Lorsque la société est une grande entreprise, au sens de l'article L.
+230-1, comprend des informations sur ses ressources incorporelles
+essentielles, la manière dont son modèle commercial dépend fondamentalement de
+ces ressources et en quoi elles constituent une source de création de valeur
+pour elle.
+
+L'analyse mentionnée aux 1° et 4° contient, le cas échéant, des renvois aux
+montants indiqués dans les comptes annuels et des explications supplémentaires
+y afférentes.
+
+La disposition prévue au 4° relative aux indicateurs de nature
+extra-financière ne s'applique pas lorsque la société est soumise à l'article
+L. 232-6-3 ou à l'article L. 22-10-36 ou est dispensée de l'application de
+l'article L. 232-6-3 en vertu de son V.
+
+III. – Les documents mentionnés au présent article sont, le cas échéant, mis à
+la disposition des commissaires aux comptes dans des conditions déterminées
+par décret en Conseil d'Etat.
+
+IV. – Sont dispensées de l'obligation d'établir un rapport de gestion les
+sociétés commerciales qui sont des petites entreprises au sens de l'article L.
+230-1. Cette dispense n'est pas applicable aux sociétés appartenant à l'une
+des catégories définies à l'article L. 123-16-2 ou dont l'activité consiste à
+gérer des titres de participations ou des valeurs mobilières.
+
+### Version du 2025-05-03 au 2027-01-01 | LEGIARTI000051559593
+
+I. – A la clôture de chaque exercice le conseil d'administration, le
+directoire ou les gérants dressent l'inventaire, les comptes annuels
+conformément aux dispositions de la section 2 du chapitre III du titre II du
+livre Ier et établissent un rapport de gestion écrit. Ils incluent dans
+l'annexe :
+
+1° Un état des cautionnements, avals et garanties donnés par la société. Cette
+disposition n'est pas applicable aux sociétés exploitant un établissement de
+crédit, une société de financement ou une entreprise d'assurance ;
+
+2° Un état des sûretés consenties par elle.
+
+II. – Le rapport de gestion :
+
+1° Expose la situation de la société durant l'exercice écoulé, comprenant une
+analyse objective et exhaustive de l'évolution des affaires, des résultats et
+de la situation de celle-ci, notamment de sa situation d'endettement, au
+regard du volume et de la complexité des affaires, ainsi que son évolution
+prévisible, les événements importants survenus entre la date de la clôture de
+l'exercice et la date à laquelle il est établi ;
+
+2° Expose les activités de la société en matière de recherche et de
+développement ;
+
+3° Mentionne les succursales existantes ;
+
+4° Dans la mesure nécessaire à la compréhension de l'évolution des affaires,
+des résultats ou de la situation de la société, comprend des indicateurs clefs
+de performance de nature financière et, le cas échéant, de nature non
+financière ayant trait à son activité spécifique, notamment des informations
+relatives aux questions d'environnement et de personnel ;
+
+5° Décrit les principaux risques et incertitudes auxquels la société est
+confrontée ;
+
+6° Lorsque cela est pertinent pour l'évaluation de son actif, de son passif,
+de sa situation financière et de ses pertes ou profits, comprend des
+indications sur ses objectifs et sa politique concernant la couverture de
+chaque catégorie principale de transactions prévues pour lesquelles il est
+fait usage de la comptabilité de couverture, ainsi que sur son exposition aux
+risques de prix, de crédit, de liquidité et de trésorerie. Ces indications
+comprennent l'utilisation par l'entreprise d'instruments financiers ;
+
+7° Lorsque la société est une grande entreprise, au sens de l'article L.
+230-1, comprend des informations sur ses ressources incorporelles
+essentielles, la manière dont son modèle commercial dépend fondamentalement de
+ces ressources et en quoi elles constituent une source de création de valeur
+pour elle.
+
+L'analyse mentionnée aux 1° et 4° contient, le cas échéant, des renvois aux
+montants indiqués dans les comptes annuels et des explications supplémentaires
+y afférentes.
+
+La disposition prévue au 4° relative aux indicateurs de nature
+extra-financière ne s'applique pas lorsque la société est soumise à l'article
+L. 232-6-3 ou à l'article L. 22-10-36 ou est dispensée de l'application de
+l'article L. 232-6-3 en vertu de son V.
+
+III. – Les documents mentionnés au présent article sont, le cas échéant, mis à
+la disposition des commissaires aux comptes dans des conditions déterminées
+par décret en Conseil d'Etat.
+
+IV. – Sont dispensées de l'obligation d'établir un rapport de gestion les
+sociétés commerciales qui sont des microentreprises ou des petites entreprises
+au sens de l'article L. 230-1. Cette dispense n'est pas applicable aux
+sociétés appartenant à l'une des catégories définies à l'article L. 123-16-2
+ou dont l'activité consiste à gérer des titres de participations ou des
+valeurs mobilières.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054140365
+
+I. – A la clôture de chaque exercice le conseil d'administration, le
+directoire ou les gérants dressent l'inventaire, les comptes annuels
+conformément aux dispositions de la section 2 du chapitre III du titre II du
+livre Ier et établissent un rapport de gestion écrit. Ils incluent dans
+l'annexe :
+
+1° Un état des cautionnements, avals et garanties donnés par la société. Cette
+disposition n'est pas applicable aux sociétés exploitant un établissement de
+crédit, une société de financement ou une entreprise d'assurance ;
+
+2° Un état des sûretés consenties par elle.
+
+II. – Le rapport de gestion :
+
+1° Expose la situation de la société durant l'exercice écoulé, comprenant une
+analyse objective et exhaustive de l'évolution des affaires, des résultats et
+de la situation de celle-ci, notamment de sa situation d'endettement, au
+regard du volume et de la complexité des affaires, ainsi que son évolution
+prévisible, les événements importants survenus entre la date de la clôture de
+l'exercice et la date à laquelle il est établi ;
+
+2° Expose les activités de la société en matière de recherche et de
+développement ;
+
+3° Mentionne les succursales existantes ;
+
+4° Dans la mesure nécessaire à la compréhension de l'évolution des affaires,
+des résultats ou de la situation de la société, comprend des indicateurs clefs
+de performance de nature financière et, le cas échéant, de nature non
+financière ayant trait à son activité spécifique, notamment des informations
+relatives aux questions d'environnement et de personnel ;
+
+5° Décrit les principaux risques et incertitudes auxquels la société est
+confrontée ;
+
+5° bis Décrit les principales mesures mises en œuvre par la société en matière
+de mécénat. Il y est fait mention des dons et versements ouvrant droit à la
+réduction d'impôt prévue à l'article 238 bis du code général des impôts, de
+l'identité des bénéficiaires, des actions soutenues, des effets attendus ainsi
+que, le cas échéant, de la valeur des biens et des services reçus en
+contrepartie ;
+
+6° Lorsque cela est pertinent pour l'évaluation de son actif, de son passif,
+de sa situation financière et de ses pertes ou profits, comprend des
+indications sur ses objectifs et sa politique concernant la couverture de
+chaque catégorie principale de transactions prévues pour lesquelles il est
+fait usage de la comptabilité de couverture, ainsi que sur son exposition aux
+risques de prix, de crédit, de liquidité et de trésorerie. Ces indications
+comprennent l'utilisation par l'entreprise d'instruments financiers ;
+
+7° Lorsque la société est une grande entreprise, au sens de l'article L.
+230-1, comprend des informations sur ses ressources incorporelles
+essentielles, la manière dont son modèle commercial dépend fondamentalement de
+ces ressources et en quoi elles constituent une source de création de valeur
+pour elle.
+
+L'analyse mentionnée aux 1° et 4° contient, le cas échéant, des renvois aux
+montants indiqués dans les comptes annuels et des explications supplémentaires
+y afférentes.
+
+La disposition prévue au 4° relative aux indicateurs de nature
+extra-financière ne s'applique pas lorsque la société est soumise à l'article
+L. 232-6-3 ou à l'article L. 22-10-36 ou est dispensée de l'application de
+l'article L. 232-6-3 en vertu de son V.
+
+III. – Les documents mentionnés au présent article sont, le cas échéant, mis à
+la disposition des commissaires aux comptes dans des conditions déterminées
+par décret en Conseil d'Etat.
+
+IV. – Sont dispensées de l'obligation d'établir un rapport de gestion les
+sociétés commerciales qui sont des microentreprises ou des petites entreprises
+au sens de l'article L. 230-1. Cette dispense n'est pas applicable aux
+sociétés appartenant à l'une des catégories définies à l'article L. 123-16-2
+ou dont l'activité consiste à gérer des titres de participations ou des
+valeurs mobilières.
+
+### Calcul
+
+```catala
+champ d'application RapportDeGestion:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # IV, rédaction de 2018 : « petites entreprises au sens de l'article
+  # L. 123-16 », seuils que les micro-entreprises ne dépassent pas non plus.
+  étiquette taille_2018
+  définition taille_dispensée sous condition
+    texte sous forme Ccoml2321_2018_08_12
+  conséquence égal à
+    catégorie sous forme Micro ou catégorie sous forme Petite
+
+  # IV, rédaction du 1er janvier 2025 : « petites entreprises au sens de
+  # l'article L. 230-1 », dont le 2° exclut les micro-entreprises.
+  étiquette taille_2025_01
+  définition taille_dispensée sous condition
+    texte sous forme Ccoml2321_2025_01_01
+  conséquence égal à catégorie sous forme Petite
+
+  # IV, rédactions du 3 mai 2025 et de 2027 : « microentreprises ou petites
+  # entreprises au sens de l'article L. 230-1 ».
+  étiquette taille_2025_05
+  définition taille_dispensée sous condition
+    texte sous forme Ccoml2321_2025_05_03 ou
+    texte sous forme Ccoml2321_2027_01_01
+  conséquence égal à
+    catégorie sous forme Micro ou catégorie sous forme Petite
+
+  # IV : la dispense n'est pas applicable aux sociétés de l'article
+  # L. 123-16-2 ni à celles qui gèrent des titres de participations ou des
+  # valeurs mobilières.
+  définition dispensée sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    taille_dispensée et non société_l123_16_2 et non gestion_de_titres
+
+  # II : les 1° (endettement), 4°, 5° et 6° datent de la rédaction du
+  # 1er janvier 2025.
+  définition analyse_endettement sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à non (texte sous forme Ccoml2321_2018_08_12)
+
+  définition indicateurs_clefs sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à non (texte sous forme Ccoml2321_2018_08_12)
+
+  définition risques_et_incertitudes sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à non (texte sous forme Ccoml2321_2018_08_12)
+
+  définition instruments_financiers sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à non (texte sous forme Ccoml2321_2018_08_12)
+
+  # II, 5° bis : rédaction du 1er janvier 2027.
+  définition mécénat sous condition non (texte sous forme AucunTexte)
+  conséquence égal à texte sous forme Ccoml2321_2027_01_01
+
+  # II, 7° : « lorsque la société est une grande entreprise, au sens de
+  # l'article L. 230-1 », depuis la rédaction du 1er janvier 2025.
+  définition ressources_incorporelles sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    non (texte sous forme Ccoml2321_2018_08_12) et catégorie sous forme Grande
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-08-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMicro2024:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestMicro2024:
+  # Rédaction de 2018, dernier jour : micro-entreprise dispensée, aucune des
+  # rubriques de 2025.
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2024-12-31|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion r.dispensée
+  assertion non r.risques_et_incertitudes
+  assertion non r.mécénat
+
+#[test]
+déclaration champ d'application TestMicroMars2025:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestMicroMars2025:
+  # Rédaction du 1er janvier 2025, à la lettre : la dispense ne nomme que
+  # les petites entreprises de l'article L. 230-1.
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2025-03-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion non r.dispensée
+  assertion r.analyse_endettement
+
+#[test]
+déclaration champ d'application TestPetiteMars2025:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestPetiteMars2025:
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2025-03-15|
+    -- catégorie: Ccom_l123_16.Catégorie.Petite
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion r.dispensée
+
+#[test]
+déclaration champ d'application TestMicroMai2025:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestMicroMai2025:
+  # Rédaction du 3 mai 2025, premier jour.
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2025-05-03|
+    -- catégorie: Ccom_l123_16.Catégorie.Micro
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion r.dispensée
+
+#[test]
+déclaration champ d'application TestHoldingPetite2026:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestHoldingPetite2026:
+  # Petite entreprise qui gère des titres de participations : pas de
+  # dispense. Dernier jour avant le mécénat.
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2026-12-31|
+    -- catégorie: Ccom_l123_16.Catégorie.Petite
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: vrai
+  }
+  assertion non r.dispensée
+  assertion r.risques_et_incertitudes
+  assertion non r.mécénat
+  assertion non r.ressources_incorporelles
+
+#[test]
+déclaration champ d'application TestGrande2027:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestGrande2027:
+  # Rédaction de 2027, premier jour : mécénat, et ressources incorporelles
+  # pour une grande entreprise.
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2027-01-01|
+    -- catégorie: Ccom_l123_16.Catégorie.Grande
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion non r.dispensée
+  assertion r.mécénat
+  assertion r.ressources_incorporelles
+
+#[test]
+déclaration champ d'application TestMoyenne2027:
+  résultat r contenu RapportDeGestion
+
+champ d'application TestMoyenne2027:
+  définition r égal à résultat de RapportDeGestion avec {
+    -- date_appréciation: |2027-06-30|
+    -- catégorie: Ccom_l123_16.Catégorie.Moyenne
+    -- société_l123_16_2: faux
+    -- gestion_de_titres: faux
+  }
+  assertion non r.dispensée
+  assertion r.mécénat
+  assertion non r.ressources_incorporelles
+```

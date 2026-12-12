@@ -1,0 +1,130 @@
+> Module Travail_l3121_30
+
+## Code du travail, article L3121-30
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 1 : Temps de pause._
+
+**What this article computes.** Le champ
+ImputationContingent impute sur le contingent annuel les heures
+supplémentaires de l'année accomplies au-delà de la durée légale, sans celles
+qui ouvrent droit au repos compensateur équivalent (article L3121-28) ni
+celles des travaux urgents (article L3132-4), et donne les heures au-delà du
+contingent, qui ouvrent droit à la contrepartie obligatoire sous forme de
+repos. Le contingent est une entrée : celui de l'accord (article L3121-33)
+ou, à défaut, 220 heures (article D3121-24).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312130_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ImputationContingent:
+  entrée date_appréciation contenu date
+  # Heures supplémentaires de l'année, au-delà de la durée légale.
+  entrée heures_supplémentaires contenu décimal
+  # Parmi elles : remplacées par un repos compensateur équivalent.
+  entrée heures_repos_équivalent contenu décimal
+  # Parmi elles : travaux urgents de l'article L3132-4.
+  entrée heures_travaux_urgents contenu décimal
+  entrée contingent contenu décimal
+  interne texte contenu Texte
+  résultat heures_imputées contenu décimal
+  résultat heures_au_delà_du_contingent contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312130_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033020367
+
+Des heures supplémentaires peuvent être accomplies dans la limite d'un
+contingent annuel. Les heures effectuées au delà de ce contingent annuel
+ouvrent droit à une contrepartie obligatoire sous forme de repos.
+
+Les heures prises en compte pour le calcul du contingent annuel d'heures
+supplémentaires sont celles accomplies au delà de la durée légale.
+
+Les heures supplémentaires ouvrant droit au repos compensateur équivalent
+mentionné à l'article L. 3121-28 et celles accomplies dans les cas de travaux
+urgents énumérés à l'article L. 3132-4 ne s'imputent pas sur le contingent
+annuel d'heures supplémentaires.
+
+```catala
+champ d'application ImputationContingent:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéas 2 et 3 : heures au-delà de la durée légale, sans le repos
+  # compensateur équivalent ni les travaux urgents.
+  définition heures_imputées sous condition texte sous forme Travaill312130_2016_08_10
+  conséquence égal à
+    Décimal.positif de
+      (heures_supplémentaires - heures_repos_équivalent
+       - heures_travaux_urgents)
+
+  # Alinéa 1 : les heures au-delà du contingent ouvrent droit au repos.
+  définition heures_au_delà_du_contingent égal à
+    Décimal.positif de (heures_imputées - contingent)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContingent:
+  résultat r contenu ImputationContingent
+
+champ d'application TestContingent:
+  # 250 heures, dont 10 en repos équivalent et 5 de travaux urgents : 235
+  # imputées, 15 au-delà de 220.
+  définition r égal à résultat de ImputationContingent avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 250,0
+    -- heures_repos_équivalent: 10,0
+    -- heures_travaux_urgents: 5,0
+    -- contingent: 220,0
+  }
+  assertion r.heures_imputées = 235,0
+  assertion r.heures_au_delà_du_contingent = 15,0
+
+#[test]
+déclaration champ d'application TestSousContingent:
+  résultat r contenu ImputationContingent
+
+champ d'application TestSousContingent:
+  définition r égal à résultat de ImputationContingent avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 220,0
+    -- heures_repos_équivalent: 0,0
+    -- heures_travaux_urgents: 0,0
+    -- contingent: 220,0
+  }
+  assertion r.heures_au_delà_du_contingent = 0,0
+```

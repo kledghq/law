@@ -1,0 +1,465 @@
+> Module Ccom_l232_23
+
+## Code de commerce, article L232-23
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 5 : De la publicité des comptes_
+
+**Dépôt des comptes d'une société par actions.** Le champ DépôtDesComptes
+donne le dernier jour pour déposer les comptes annuels au greffe (un mois
+après leur approbation, deux mois par voie électronique, I) et dit si le
+rapport de gestion est déposé avec eux (I, avant-dernier alinéa). Cinq
+rédactions tenues, vérifiées le 12 décembre 2026 dans la base LEGI de la
+DILA :
+
+- du 9 juillet 2017 au 31 août 2019 : LEGIARTI000035141326 ;
+- du 1er septembre au 22 octobre 2019 : LEGIARTI000038610337 ;
+- du 23 octobre 2019 au 31 décembre 2024 : LEGIARTI000039260292. Dans ces
+  trois rédactions, seules déposent leur rapport de gestion les sociétés
+  dont les titres sont admis aux négociations sur un marché réglementé ou
+  sur un système multilatéral de négociation soumis au II de l'article
+  L. 433-3 du code monétaire et financier ;
+- du 1er janvier au 2 mai 2025 : LEGIARTI000048535220 ;
+- à compter du 3 mai 2025 : LEGIARTI000051559583. Dans ces deux rédactions,
+  déposent aussi leur rapport de gestion les sociétés soumises aux articles
+  L. 232-6-3 ou L. 233-28-4 (informations en matière de durabilité).
+
+Lectures retenues : la date d'appréciation est le jour de l'approbation des
+comptes ; le délai se compte de quantième à quantième (approbation le
+31 janvier : 28 ou 29 février ; le 30 juin : 30 juillet). Laissé à
+l'appréciation : la liste des documents déposés, l'omission d'informations
+de durabilité (I, 1°, rédaction du 3 mai 2025), le dépôt de la délibération
+en cas de refus d'approbation (II, même délai) et le dépôt du document
+d'enregistrement (III).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23223_2017_07_09
+  -- Ccoml23223_2019_09_01
+  -- Ccoml23223_2019_10_23
+  -- Ccoml23223_2025_01_01
+  -- Ccoml23223_2025_05_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DépôtDesComptes:
+  # Jour de l'approbation des comptes annuels.
+  entrée date_appréciation contenu date
+  entrée dépôt_électronique contenu booléen
+  # Titres admis aux négociations sur un marché réglementé ou sur un système
+  # multilatéral de négociation soumis au II de l'article L. 433-3 du code
+  # monétaire et financier.
+  entrée titres_admis_aux_négociations contenu booléen
+  # Société soumise à l'article L. 232-6-3 ou à l'article L. 233-28-4.
+  entrée soumise_aux_informations_de_durabilité contenu booléen
+  interne texte contenu Texte
+  résultat date_limite contenu date
+  résultat rapport_de_gestion_déposé contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-07-09|
+  conséquence égal à Ccoml23223_2017_07_09
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-09-01|
+  conséquence égal à Ccoml23223_2019_09_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2019-10-23|
+  conséquence égal à Ccoml23223_2019_10_23
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml23223_2025_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2025-05-03|
+  conséquence égal à Ccoml23223_2025_05_03
+```
+
+### Version du 2017-07-09 au 2019-09-01 | LEGIARTI000035141326
+
+I. – Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, éventuellement complété de leurs observations
+sur les modifications apportées par l'assemblée aux comptes annuels qui ont
+été soumis à cette dernière ainsi que, le cas échéant, les comptes consolidés,
+le rapport sur la gestion du groupe, le rapport des commissaires aux comptes
+sur les comptes consolidés et le rapport du conseil de surveillance ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles dont les titres sont
+admis aux négociations sur un marché réglementé ou sur un système multilatéral
+de négociation soumis aux dispositions du II de l'article L. 433-3 du code
+monétaire et financier dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers. Le rapport de gestion doit toutefois être
+tenu à la disposition de toute personne qui en fait la demande, selon des
+conditions définies par décret en Conseil d'Etat.
+
+II. – En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III. – Les sociétés qui déposent ou soumettent à l'enregistrement un document
+de référence dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers peuvent, dans les délais prévus au premier
+alinéa du I, le déposer également au greffe du tribunal.
+
+Ce dépôt vaut dépôt des documents mentionnés aux 1° et au 2° du I, contenus
+dans le document de référence. Le document de référence comprend une table
+permettant au greffier de les identifier.
+
+Les documents mentionnés aux 1° et 2° du I qui ne sont pas contenus dans le
+document de référence ou dont la table mentionnée au précédent alinéa ne
+permet pas l'identification sont déposés concomitamment à celui-ci au greffe
+du tribunal.
+
+### Version du 2019-09-01 au 2019-10-23 | LEGIARTI000038610337
+
+I. – Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, le cas échéant, éventuellement complété de
+leurs observations sur les modifications apportées par l'assemblée aux comptes
+annuels qui ont été soumis à cette dernière ainsi que, le cas échéant, les
+comptes consolidés, le rapport sur la gestion du groupe, le rapport des
+commissaires aux comptes sur les comptes consolidés et le rapport du conseil
+de surveillance ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles dont les titres sont
+admis aux négociations sur un marché réglementé ou sur un système multilatéral
+de négociation soumis aux dispositions du II de l'article L. 433-3 du code
+monétaire et financier dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers. Le rapport de gestion doit toutefois être
+tenu à la disposition de toute personne qui en fait la demande, selon des
+conditions définies par décret en Conseil d'Etat.
+
+II. – En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III. – Les sociétés qui déposent ou soumettent à l'enregistrement un document
+de référence dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers peuvent, dans les délais prévus au premier
+alinéa du I, le déposer également au greffe du tribunal.
+
+Ce dépôt vaut dépôt des documents mentionnés aux 1° et au 2° du I, contenus
+dans le document de référence. Le document de référence comprend une table
+permettant au greffier de les identifier.
+
+Les documents mentionnés aux 1° et 2° du I qui ne sont pas contenus dans le
+document de référence ou dont la table mentionnée au précédent alinéa ne
+permet pas l'identification sont déposés concomitamment à celui-ci au greffe
+du tribunal.
+
+### Version du 2019-10-23 au 2025-01-01 | LEGIARTI000039260292
+
+I. – Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, le cas échéant, éventuellement complété de
+leurs observations sur les modifications apportées par l'assemblée aux comptes
+annuels qui ont été soumis à cette dernière ainsi que, le cas échéant, les
+comptes consolidés, le rapport sur la gestion du groupe, le rapport des
+commissaires aux comptes sur les comptes consolidés et le rapport du conseil
+de surveillance ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles dont les titres sont
+admis aux négociations sur un marché réglementé ou sur un système multilatéral
+de négociation soumis aux dispositions du II de l'article L. 433-3 du code
+monétaire et financier dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers. Le rapport de gestion doit toutefois être
+tenu à la disposition de toute personne qui en fait la demande, selon des
+conditions définies par décret en Conseil d'Etat.
+
+II. – En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III.-Les sociétés qui, auprès de l'Autorité des marchés financiers, déposent
+ou soumettent à l'enregistrement un document d'enregistrement ou un document
+d'enregistrement universel prévu par le règlement (UE) n° 2017/1129 du 14 juin
+2017, peuvent, dans les délais prévus au premier alinéa du I, le déposer
+également au greffe du tribunal.
+
+Ce dépôt vaut dépôt des documents mentionnés aux 1° et au 2° du I, lorsque ces
+derniers sont inclus dans le document d'enregistrement ou le document
+d'enregistrement universel. Le document d'enregistrement ou le document
+d'enregistrement universel comprend une table permettant au greffier de les
+identifier.
+
+Les documents mentionnés aux 1° et 2° du I qui ne sont pas contenus dans le
+document d'enregistrement ou le document d'enregistrement universel ou dont la
+table mentionnée au précédent alinéa ne permet pas l'identification sont
+déposés concomitamment à celui-ci au greffe du tribunal.
+
+### Version du 2025-01-01 au 2025-05-03 | LEGIARTI000048535220
+
+I. – Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, le cas échéant, éventuellement complété de
+leurs observations sur les modifications apportées par l'assemblée aux comptes
+annuels qui ont été soumis à cette dernière ainsi que, le cas échéant, les
+comptes consolidés, le rapport sur la gestion du groupe, le rapport des
+commissaires aux comptes sur les comptes consolidés et le rapport du conseil
+de surveillance et le rapport de certification des informations en matière de
+durabilité ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles soumises aux articles
+L. 232-6-3 ou L. 233-28-4 ou dont les titres sont admis aux négociations sur
+un marché réglementé ou sur un système multilatéral de négociation soumis aux
+dispositions du II de l'article L. 433-3 du code monétaire et financier dans
+les conditions prévues par le règlement général de l'Autorité des marchés
+financiers. Le rapport de gestion doit toutefois être tenu à la disposition de
+toute personne qui en fait la demande, selon des conditions définies par
+décret en Conseil d'Etat.
+
+II. – En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III.-Les sociétés qui, auprès de l'Autorité des marchés financiers, déposent
+ou soumettent à l'enregistrement un document d'enregistrement ou un document
+d'enregistrement universel prévu par le règlement (UE) n° 2017/1129 du 14 juin
+2017, peuvent, dans les délais prévus au premier alinéa du I, le déposer
+également au greffe du tribunal.
+
+Ce dépôt vaut dépôt des documents mentionnés aux 1° et au 2° du I, lorsque ces
+derniers sont inclus dans le document d'enregistrement ou le document
+d'enregistrement universel. Le document d'enregistrement ou le document
+d'enregistrement universel comprend une table permettant au greffier de les
+identifier.
+
+Les documents mentionnés aux 1° et 2° du I qui ne sont pas contenus dans le
+document d'enregistrement ou le document d'enregistrement universel ou dont la
+table mentionnée au précédent alinéa ne permet pas l'identification sont
+déposés concomitamment à celui-ci au greffe du tribunal.
+
+### Version à compter du 2025-05-03 | LEGIARTI000051559583
+
+I. – Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, le cas échéant, éventuellement complété de
+leurs observations sur les modifications apportées par l'assemblée aux comptes
+annuels qui ont été soumis à cette dernière ainsi que, le cas échéant, les
+comptes consolidés, le rapport sur la gestion du groupe, le rapport des
+commissaires aux comptes sur les comptes consolidés et le rapport du conseil
+de surveillance et le rapport de certification des informations en matière de
+durabilité. Lorsque, selon l'avis dûment motivé du conseil, du directoire ou
+du gérant, la publication de certaines informations en matière de durabilité
+est de nature à nuire gravement à la position commerciale de la société, ces
+informations peuvent être omises du rapport déposé au greffe du tribunal de
+commerce, à condition que cette omission ne fasse pas obstacle à la
+compréhension juste et équilibrée de la situation de la société et des
+incidences de son activité et que ces informations soient transmises à
+l'Autorité des marchés financiers ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles soumises aux articles
+L. 232-6-3 ou L. 233-28-4 ou dont les titres sont admis aux négociations sur
+un marché réglementé ou sur un système multilatéral de négociation soumis aux
+dispositions du II de l'article L. 433-3 du code monétaire et financier dans
+les conditions prévues par le règlement général de l'Autorité des marchés
+financiers. Le rapport de gestion doit toutefois être tenu à la disposition de
+toute personne qui en fait la demande, selon des conditions définies par
+décret en Conseil d'Etat.
+
+II. – En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III.-Les sociétés qui, auprès de l'Autorité des marchés financiers, déposent
+ou soumettent à l'enregistrement un document d'enregistrement ou un document
+d'enregistrement universel prévu par le règlement (UE) n° 2017/1129 du 14 juin
+2017, peuvent, dans les délais prévus au premier alinéa du I, le déposer
+également au greffe du tribunal.
+
+Ce dépôt vaut dépôt des documents mentionnés aux 1° et au 2° du I, lorsque ces
+derniers sont inclus dans le document d'enregistrement ou le document
+d'enregistrement universel. Le document d'enregistrement ou le document
+d'enregistrement universel comprend une table permettant au greffier de les
+identifier.
+
+Les documents mentionnés aux 1° et 2° du I qui ne sont pas contenus dans le
+document d'enregistrement ou le document d'enregistrement universel ou dont la
+table mentionnée au précédent alinéa ne permet pas l'identification sont
+déposés concomitamment à celui-ci au greffe du tribunal.
+
+### Calcul
+
+```catala
+champ d'application DépôtDesComptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I : « dans le mois suivant l'approbation des comptes annuels [...] ou
+  # dans les deux mois suivant cette approbation lorsque ce dépôt est
+  # effectué par voie électronique ».
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si dépôt_électronique
+    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+
+  # I, avant-dernier alinéa, rédactions de 2017 et 2019 : exception au dépôt
+  # du rapport de gestion, sauf pour les sociétés dont les titres sont admis
+  # aux négociations.
+  définition rapport_de_gestion_déposé sous condition
+    texte sous forme Ccoml23223_2017_07_09 ou
+    texte sous forme Ccoml23223_2019_09_01 ou
+    texte sous forme Ccoml23223_2019_10_23
+  conséquence égal à titres_admis_aux_négociations
+
+  # Rédactions de 2025 : « autres que celles soumises aux articles
+  # L. 232-6-3 ou L. 233-28-4 ou dont les titres sont admis aux
+  # négociations ».
+  définition rapport_de_gestion_déposé sous condition
+    texte sous forme Ccoml23223_2025_01_01 ou
+    texte sous forme Ccoml23223_2025_05_03
+  conséquence égal à
+    titres_admis_aux_négociations ou soumise_aux_informations_de_durabilité
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-08| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSas2019:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestSas2019:
+  # Rédaction de 2017 : SAS non cotée, dépôt papier.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2019-06-28|
+    -- dépôt_électronique: faux
+    -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux
+  }
+  assertion r.date_limite = |2019-07-28|
+  assertion non r.rapport_de_gestion_déposé
+
+#[test]
+déclaration champ d'application TestSeptembre2019:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestSeptembre2019:
+  # Rédaction du 1er septembre 2019 : société cotée.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2019-09-30|
+    -- dépôt_électronique: vrai
+    -- titres_admis_aux_négociations: vrai
+    -- soumise_aux_informations_de_durabilité: faux
+  }
+  assertion r.date_limite = |2019-11-30|
+  assertion r.rapport_de_gestion_déposé
+
+#[test]
+déclaration champ d'application TestDurabilité2024:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestDurabilité2024:
+  # Rédaction du 23 octobre 2019, dernier jour : la durabilité ne compte pas
+  # encore.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2024-12-31|
+    -- dépôt_électronique: vrai
+    -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: vrai
+  }
+  assertion r.date_limite = |2025-02-28|
+  assertion non r.rapport_de_gestion_déposé
+
+#[test]
+déclaration champ d'application TestDurabilité2025:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestDurabilité2025:
+  # Rédaction du 1er janvier 2025.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2025-01-01|
+    -- dépôt_électronique: faux
+    -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: vrai
+  }
+  assertion r.date_limite = |2025-02-01|
+  assertion r.rapport_de_gestion_déposé
+
+#[test]
+déclaration champ d'application TestSas2026:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestSas2026:
+  # Rédaction du 3 mai 2025 : approbation le 30 juin 2026, dépôt en ligne.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépôt_électronique: vrai
+    -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux
+  }
+  assertion r.date_limite = |2026-08-30|
+  assertion non r.rapport_de_gestion_déposé
+```

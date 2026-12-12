@@ -1,0 +1,159 @@
+> Module Travail_l3121_36
+
+## Code du travail, article L3121-36
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 3 : Durées hebdomadaires maximales._
+
+**What this article computes.** Le champ
+MajorationLégale calcule, à défaut d'accord, la majoration de salaire des
+heures supplémentaires d'une semaine : 25 % pour chacune des huit premières,
+50 % pour les suivantes. Les heures supplémentaires de la semaine (article
+L3121-28) et le taux horaire sont des entrées.
+
+Lecture retenue : le texte ne dit pas comment arrondir ; la majoration est
+calculée en une fois sur la semaine et arrondie au centime le plus proche,
+de même que le salaire des heures elles-mêmes. Un bulletin qui regroupe les
+heures du mois par taux (heures à 125 %, heures à 150 %) doit sommer les
+heures de chaque taux semaine par semaine avant de multiplier.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312136_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MajorationLégale:
+  entrée date_appréciation contenu date
+  # Heures supplémentaires de la semaine (L3121-28).
+  entrée heures_supplémentaires contenu décimal
+  entrée taux_horaire contenu argent
+  interne texte contenu Texte
+  résultat heures_à_25 contenu décimal
+  résultat heures_à_50 contenu décimal
+  # Salaire des heures au taux normal, sans majoration.
+  résultat salaire_de_base contenu argent
+  résultat majoration contenu argent
+  résultat total contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312136_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033020341
+
+A défaut d'accord, les heures supplémentaires accomplies au-delà de la durée
+légale hebdomadaire fixée à l'article L. 3121-27 ou de la durée considérée
+comme équivalente donnent lieu à une majoration de salaire de 25 % pour
+chacune des huit premières heures supplémentaires. Les heures suivantes
+donnent lieu à une majoration de 50 %.
+
+```catala
+champ d'application MajorationLégale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « 25 % pour chacune des huit premières heures supplémentaires ».
+  définition heures_à_25 sous condition texte sous forme Travaill312136_2016_08_10
+  conséquence égal à
+    Décimal.min de (Décimal.positif de heures_supplémentaires), 8,0
+  # « Les heures suivantes donnent lieu à une majoration de 50 % ».
+  définition heures_à_50 sous condition texte sous forme Travaill312136_2016_08_10
+  conséquence égal à Décimal.positif de (heures_supplémentaires - 8,0)
+
+  définition salaire_de_base égal à
+    taux_horaire * (heures_à_25 + heures_à_50)
+  définition majoration égal à
+    taux_horaire * (heures_à_25 * 0,25 + heures_à_50 * 0,50)
+  définition total égal à salaire_de_base + majoration
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestQuatreHeures:
+  résultat r contenu MajorationLégale
+
+champ d'application TestQuatreHeures:
+  # 39 heures à 12,02 € : 4 heures à 25 %, majoration 12,02 €.
+  définition r égal à résultat de MajorationLégale avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 4,0
+    -- taux_horaire: 12,02 €
+  }
+  assertion r.heures_à_25 = 4,0
+  assertion r.heures_à_50 = 0,0
+  assertion r.salaire_de_base = 48,08 €
+  assertion r.majoration = 12,02 €
+  assertion r.total = 60,10 €
+
+#[test]
+déclaration champ d'application TestHuitièmeHeure:
+  résultat r contenu MajorationLégale
+
+champ d'application TestHuitièmeHeure:
+  # 43 heures : la huitième heure est encore à 25 %.
+  définition r égal à résultat de MajorationLégale avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 8,0
+    -- taux_horaire: 20 €
+  }
+  assertion r.heures_à_50 = 0,0
+  assertion r.majoration = 40 €
+
+#[test]
+déclaration champ d'application TestDixHeures:
+  résultat r contenu MajorationLégale
+
+champ d'application TestDixHeures:
+  # 45 heures à 20 € : 8 heures à 25 % (40 €) et 2 à 50 % (20 €).
+  définition r égal à résultat de MajorationLégale avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 10,0
+    -- taux_horaire: 20 €
+  }
+  assertion r.heures_à_25 = 8,0
+  assertion r.heures_à_50 = 2,0
+  assertion r.majoration = 60 €
+  assertion r.total = 260 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu MajorationLégale
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Taux horaire de 2^31 centimes, 10 heures.
+  définition r égal à résultat de MajorationLégale avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_supplémentaires: 10,0
+    -- taux_horaire: 21 474 836,48 €
+  }
+  assertion r.majoration = 64 424 509,44 €
+  assertion r.total = 279 172 874,24 €
+```

@@ -1,0 +1,133 @@
+> Module Civil_1852
+
+## Code civil, article 1852
+
+_Livre III : Des différentes manières dont on acquiert la propriété ; Titre IX : De la société ; Chapitre II : De la société civile ; Section 3 : Décisions collectives._
+
+**Décisions des associés d'une société civile qui excèdent les pouvoirs des
+gérants.** Le champ DécisionCollective dit si l'unanimité des associés est
+requise (les statuts ne prévoient rien) et si elle est atteinte. Quand les
+statuts fixent une règle, c'est elle qui s'applique : elle n'est pas dans cet
+article et reste à lire dans les statuts, comme la question de savoir si une
+décision excède les pouvoirs des gérants.
+
+Lecture retenue : l'unanimité se compte par associé, non par part.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Civil1852_1978_07_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DécisionCollective:
+  # Date de la décision.
+  entrée date_appréciation contenu date
+  entrée statuts_fixent_une_règle contenu booléen
+  entrée associés contenu entier
+  entrée associés_pour contenu entier
+  interne texte contenu Texte
+  résultat unanimité_requise contenu booléen
+  résultat unanimité_atteinte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |1978-07-01|
+  conséquence égal à Civil1852_1978_07_01
+```
+
+### Version à compter du 1978-07-01 | LEGIARTI000006444292
+
+Les décisions qui excèdent les pouvoirs reconnus aux gérants sont prises selon
+les dispositions statutaires ou, en l'absence de telles dispositions, à
+l'unanimité des associés.
+
+```catala
+champ d'application DécisionCollective:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « selon les dispositions statutaires ou, en l'absence de telles
+  # dispositions, à l'unanimité des associés »
+  définition unanimité_requise sous condition non (texte sous forme AucunTexte)
+  conséquence égal à non statuts_fixent_une_règle
+
+  définition unanimité_atteinte sous condition non (texte sous forme AucunTexte)
+  conséquence égal à associés > 0 et associés_pour = associés
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |1978-06-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Civil1852_1978_07_01
+
+#[test]
+déclaration champ d'application TestSansStatutsUnanime:
+  résultat r contenu DécisionCollective
+
+champ d'application TestSansStatutsUnanime:
+  définition r égal à résultat de DécisionCollective avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_fixent_une_règle: faux
+    -- associés: 3
+    -- associés_pour: 3
+  }
+  assertion r.unanimité_requise
+  assertion r.unanimité_atteinte
+
+#[test]
+déclaration champ d'application TestSansStatutsUnContre:
+  résultat r contenu DécisionCollective
+
+champ d'application TestSansStatutsUnContre:
+  définition r égal à résultat de DécisionCollective avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_fixent_une_règle: faux
+    -- associés: 3
+    -- associés_pour: 2
+  }
+  assertion r.unanimité_requise
+  assertion non r.unanimité_atteinte
+
+#[test]
+déclaration champ d'application TestStatuts:
+  résultat r contenu DécisionCollective
+
+champ d'application TestStatuts:
+  définition r égal à résultat de DécisionCollective avec {
+    -- date_appréciation: |2026-06-30|
+    -- statuts_fixent_une_règle: vrai
+    -- associés: 3
+    -- associés_pour: 2
+  }
+  assertion non r.unanimité_requise
+```

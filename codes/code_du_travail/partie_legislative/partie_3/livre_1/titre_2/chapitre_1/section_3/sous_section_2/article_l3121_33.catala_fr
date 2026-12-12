@@ -1,0 +1,200 @@
+> Module Travail_l3121_33
+
+## Code du travail, article L3121-33
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 2 : Durée quotidienne maximale._
+
+**What this article computes.** Le champ
+PlanchersConventionnels donne les planchers que l'accord collectif doit
+respecter (I) : un taux de majoration des heures supplémentaires d'au moins
+10 % (1°), et une contrepartie obligatoire sous forme de repos d'au moins
+50 % des heures au-delà du contingent dans les entreprises de vingt salariés
+au plus, 100 % au-delà de vingt salariés (3°). Il dit si le taux de l'accord
+respecte le plancher. Depuis le 1er janvier 2020 l'effectif se compte selon
+l'article L130-1 du code de la sécurité sociale : c'est une entrée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312133_2018_01_01
+  -- Travaill312133_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlanchersConventionnels:
+  entrée date_appréciation contenu date
+  # Taux de majoration prévu par l'accord (0,10 pour 10 %).
+  entrée taux_majoration_accord contenu décimal
+  # Effectif de l'entreprise (L130-1 du code de la sécurité sociale depuis
+  # 2020).
+  entrée effectif contenu entier
+  interne texte contenu Texte
+  résultat taux_majoration_minimal contenu décimal
+  résultat taux_majoration_conforme contenu booléen
+  résultat taux_repos_minimal contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Travaill312133_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaill312133_2020_01_01
+```
+
+### Version du 2018-01-01 au 2020-01-01 | LEGIARTI000035653042
+
+I.-Une convention ou un accord collectif d'entreprise ou d'établissement ou, à
+défaut, une convention ou un accord de branche :
+
+1° Prévoit le ou les taux de majoration des heures supplémentaires accomplies
+au-delà de la durée légale ou de la durée considérée comme équivalente. Ce
+taux ne peut être inférieur à 10 % ;
+
+2° Définit le contingent annuel prévu à l'article L. 3121-30 ;
+
+3° Fixe l'ensemble des conditions d'accomplissement d'heures supplémentaires
+au-delà du contingent annuel ainsi que la durée, les caractéristiques et les
+conditions de prise de la contrepartie obligatoire sous forme de repos prévue
+au même article L. 3121-30. Cette contrepartie obligatoire ne peut être
+inférieure à 50 % des heures supplémentaires accomplies au-delà du contingent
+annuel mentionné audit article L. 3121-30 pour les entreprises de vingt
+salariés au plus, et à 100 % de ces mêmes heures pour les entreprises de plus
+de vingt salariés.
+
+Les heures supplémentaires sont accomplies, dans la limite du contingent
+annuel applicable dans l'entreprise, après information du comité social et
+économique.
+
+Les heures supplémentaires sont accomplies, au-delà du contingent annuel
+applicable dans l'entreprise, après avis du comité social et économique.
+
+II.-Une convention ou un accord collectif d'entreprise ou d'établissement ou,
+à défaut, une convention ou un accord de branche peut également :
+
+1° Prévoir qu'une contrepartie sous forme de repos est accordée au titre des
+heures supplémentaires accomplies dans la limite du contingent ;
+
+2° Prévoir le remplacement de tout ou partie du paiement des heures
+supplémentaires, ainsi que des majorations, par un repos compensateur
+équivalent.
+
+III.-Une convention ou un accord d'entreprise peut adapter les conditions et
+les modalités d'attribution et de prise du repos compensateur de remplacement.
+
+### Version à compter du 2020-01-01 | LEGIARTI000038610166
+
+I.-Une convention ou un accord collectif d'entreprise ou d'établissement ou, à
+défaut, une convention ou un accord de branche :
+
+1° Prévoit le ou les taux de majoration des heures supplémentaires accomplies
+au-delà de la durée légale ou de la durée considérée comme équivalente. Ce
+taux ne peut être inférieur à 10 % ;
+
+2° Définit le contingent annuel prévu à l'article L. 3121-30 ;
+
+3° Fixe l'ensemble des conditions d'accomplissement d'heures supplémentaires
+au-delà du contingent annuel ainsi que la durée, les caractéristiques et les
+conditions de prise de la contrepartie obligatoire sous forme de repos prévue
+au même article L. 3121-30. Cette contrepartie obligatoire ne peut être
+inférieure à 50 % des heures supplémentaires accomplies au-delà du contingent
+annuel mentionné audit article L. 3121-30 pour les entreprises de vingt
+salariés au plus, et à 100 % de ces mêmes heures pour les entreprises de plus
+de vingt salariés. L'effectif salarié et le franchissement du seuil de vingt
+salariés sont déterminés selon les modalités prévues à l'article L. 130-1 du
+code de la sécurité sociale.
+
+Les heures supplémentaires sont accomplies, dans la limite du contingent
+annuel applicable dans l'entreprise, après information du comité social et
+économique.
+
+Les heures supplémentaires sont accomplies, au-delà du contingent annuel
+applicable dans l'entreprise, après avis du comité social et économique.
+
+II.-Une convention ou un accord collectif d'entreprise ou d'établissement ou,
+à défaut, une convention ou un accord de branche peut également :
+
+1° Prévoir qu'une contrepartie sous forme de repos est accordée au titre des
+heures supplémentaires accomplies dans la limite du contingent ;
+
+2° Prévoir le remplacement de tout ou partie du paiement des heures
+supplémentaires, ainsi que des majorations, par un repos compensateur
+équivalent.
+
+III.-Une convention ou un accord d'entreprise peut adapter les conditions et
+les modalités d'attribution et de prise du repos compensateur de remplacement.
+
+```catala
+champ d'application PlanchersConventionnels:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I, 1° : « Ce taux ne peut être inférieur à 10 % ».
+  définition taux_majoration_minimal sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à 0,10
+  définition taux_majoration_conforme égal à
+    taux_majoration_accord >= taux_majoration_minimal
+
+  # I, 3° : 50 % jusqu'à vingt salariés, 100 % au-delà.
+  définition taux_repos_minimal sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    si effectif <= 20 alors 0,50 sinon 1,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlanchers2019:
+  résultat r contenu PlanchersConventionnels
+
+champ d'application TestPlanchers2019:
+  définition r égal à résultat de PlanchersConventionnels avec {
+    -- date_appréciation: |2019-06-30|
+    -- taux_majoration_accord: 0,10
+    -- effectif: 20
+  }
+  assertion r.taux_majoration_conforme
+  assertion r.taux_repos_minimal = 0,50
+
+#[test]
+déclaration champ d'application TestPlanchers2026:
+  résultat r contenu PlanchersConventionnels
+
+champ d'application TestPlanchers2026:
+  # 9 % : sous le plancher ; 21 salariés : repos de 100 %.
+  définition r égal à résultat de PlanchersConventionnels avec {
+    -- date_appréciation: |2026-12-12|
+    -- taux_majoration_accord: 0,09
+    -- effectif: 21
+  }
+  assertion non r.taux_majoration_conforme
+  assertion r.taux_repos_minimal = 1,0
+```

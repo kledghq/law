@@ -2,7 +2,7 @@
 
 [Code de la construction et de l'habitation](../README.md)
 
-1370 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+1370 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -13,4 +13,4 @@
 - [Livre V : Bâtiments menaçant ruine ou insalubres.](livre_5/README.md): 49 articles
 - [Livre VI : Mesures tendant à remédier à des difficultés exceptionnelles de logement.](livre_6/README.md): 135 articles
 - [Livre VII : Immeubles relevant du statut de la copropriété](livre_7/README.md): 22 articles
-- [Livre VIII : AIDES PERSONNELLES AU LOGEMENT](livre_8/README.md): 99 articles
+- [Livre VIII : AIDES PERSONNELLES AU LOGEMENT](livre_8/README.md): 99 articles, 1 in Catala

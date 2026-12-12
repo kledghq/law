@@ -1,0 +1,390 @@
+> Module Ccom_l225_248
+
+## Code de commerce, article L225-248
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 7 : De la dissolution des sociétés anonymes._
+
+**Capitaux propres inférieurs à la moitié du capital social (SA, et SAS par
+l'article L. 227-1).** Deux rédactions tenues, vérifiées le 12 décembre 2026
+dans la base LEGI de la DILA : celle du 21 septembre 2000
+(LEGIARTI000006226307) et celle du 11 mars 2023 (LEGIARTI000047292156, loi
+n° 2023-171 du 9 mars 2023).
+
+Le champ CapitauxPropres dit si les capitaux propres sont inférieurs à la
+moitié du capital social (alinéa 1), donne le dernier jour pour convoquer
+l'assemblée générale extraordinaire, quatre mois après l'approbation des
+comptes (alinéa 1), et le dernier jour pour régulariser, la clôture du
+deuxième exercice suivant celui au cours duquel les pertes ont été constatées
+(alinéa 2). Le champ RéductionDuCapital, pour la rédaction de 2023 seulement,
+donne le seuil de capital du quatrième alinéa (article R. 225-166-1 en
+vigueur depuis le 27 juillet 2023 : 1 % du total du bilan de la dernière
+clôture, ou le capital minimal de la forme sociale s'il est plus élevé) et le
+dernier jour pour ramener le capital à ce seuil, la clôture du deuxième
+exercice suivant l'échéance de l'alinéa 2.
+
+Lectures retenues : la date d'appréciation est la date d'approbation des
+comptes ayant fait apparaître la perte ; le délai de quatre mois se compte de
+quantième à quantième (30 octobre + 4 mois : 28 ou 29 février) ; la clôture
+de l'exercice de constatation est une entrée et les exercices suivants sont
+supposés durer douze mois (une clôture de fin de mois reste une fin de mois) ;
+le capital minimal de la forme sociale est une entrée (0 € quand la loi n'en
+impose pas, cas de la SAS). Laissé à l'appréciation : la décision de
+l'assemblée, la reconstitution elle-même, le délai de six mois que le
+tribunal peut accorder, la remise en conformité après une augmentation de
+capital (alinéa 5 de 2023).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml225248_2000_09_21
+  -- Ccoml225248_2023_03_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CapitauxPropres:
+  # Date d'approbation des comptes ayant fait apparaître la perte.
+  entrée date_appréciation contenu date
+  entrée capitaux_propres contenu argent
+  entrée capital_social contenu argent
+  # Clôture de l'exercice au cours duquel la constatation des pertes est
+  # intervenue (celui où les comptes ont été approuvés).
+  entrée clôture_exercice_constatation contenu date
+  # Société en procédure de sauvegarde ou de redressement judiciaire, ou
+  # bénéficiant d'un plan (dernier alinéa).
+  entrée en_sauvegarde_ou_redressement contenu booléen
+  interne texte contenu Texte
+  résultat inférieurs_à_la_moitié contenu booléen
+  résultat article_applicable contenu booléen
+  résultat date_limite_décision contenu date
+  résultat date_limite_régularisation contenu date
+
+déclaration champ d'application RéductionDuCapital:
+  # Date d'approbation des comptes ayant fait apparaître la perte.
+  entrée date_appréciation contenu date
+  entrée capital_social contenu argent
+  # Total du bilan constaté lors de la dernière clôture d'exercice
+  # (article R. 225-166-1).
+  entrée total_bilan contenu argent
+  # Capital social minimal de la forme sociale (article L. 224-2 : 37 000 €
+  # pour une SA) ; 0 € quand la loi n'en impose pas (SAS).
+  entrée capital_minimal contenu argent
+  # Échéance du deuxième alinéa (CapitauxPropres.date_limite_régularisation).
+  entrée échéance_régularisation contenu date
+  interne texte contenu Texte
+  résultat seuil_de_capital contenu argent
+  résultat capital_supérieur_au_seuil contenu booléen
+  résultat date_limite_réduction contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml225248_2000_09_21
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-03-11|
+  conséquence égal à Ccoml225248_2023_03_11
+```
+
+### Version du 2000-09-21 au 2023-03-11 | LEGIARTI000006226307
+
+Si, du fait de pertes constatées dans les documents comptables, les capitaux
+propres de la société deviennent inférieurs à la moitié du capital social, le
+conseil d'administration ou le directoire, selon le cas, est tenu dans les
+quatre mois qui suivent l'approbation des comptes ayant fait apparaître cette
+perte, de convoquer l'assemblée générale extraordinaire à l'effet de décider
+s'il y a lieu à dissolution anticipée de la société.
+
+Si la dissolution n'est pas prononcée, la société est tenue, au plus tard à la
+clôture du deuxième exercice suivant celui au cours duquel la constatation des
+pertes est intervenue et sous réserve des dispositions de l'article L. 224-2
+de réduire son capital d'un montant au moins égal à celui des pertes qui n'ont
+pas pu être imputées sur les réserves, si, dans ce délai, les capitaux propres
+n'ont pas été reconstitués à concurrence d'une valeur au moins égale à la
+moitié du capital social.
+
+Dans les deux cas, la résolution adoptée par l'assemblée générale est publiée
+selon les modalités fixées par décret en Conseil d'Etat.
+
+A défaut de réunion de l'assemblée générale, comme dans le cas où cette
+assemblée n'a pas pu délibérer valablement sur dernière convocation, tout
+intéressé peut demander en justice la dissolution de la société. Il en est de
+même si les dispositions du deuxième alinéa ci-dessus n'ont pas été
+appliquées. Dans tous les cas, le tribunal peut accorder à la société un délai
+maximal de six mois pour régulariser la situation. Il ne peut prononcer la
+dissolution, si, au jour où il statue sur le fond, cette régularisation a eu
+lieu.
+
+Les dispositions du présent article ne sont pas applicables aux sociétés en
+procédure de sauvegarde ou de redressement judiciaire ou qui bénéficient d'un
+plan de sauvegarde ou de redressement judiciaire.
+
+### Version à compter du 2023-03-11 | LEGIARTI000047292156
+
+Si, du fait de pertes constatées dans les documents comptables, les capitaux
+propres de la société deviennent inférieurs à la moitié du capital social, le
+conseil d'administration ou le directoire, selon le cas, est tenu dans les
+quatre mois qui suivent l'approbation des comptes ayant fait apparaître cette
+perte, de convoquer l'assemblée générale extraordinaire à l'effet de décider
+s'il y a lieu à dissolution anticipée de la société.
+
+Si la dissolution n'est pas prononcée, la société est tenue, au plus tard à la
+clôture du deuxième exercice suivant celui au cours duquel la constatation des
+pertes est intervenue, de reconstituer ses capitaux propres à concurrence
+d'une valeur au moins égale à la moitié du capital social ou, sous réserve de
+l'article L. 224-2, de réduire son capital social du montant nécessaire pour
+que la valeur des capitaux propres soit au moins égale à la moitié de son
+montant.
+
+Dans les deux cas, la résolution adoptée par l'assemblée générale est publiée
+selon les modalités fixées par décret en Conseil d'Etat.
+
+Si, avant l'échéance mentionnée au deuxième alinéa du présent article, les
+capitaux propres n'ont pas été reconstitués à concurrence d'une valeur au
+moins égale à la moitié du capital social alors que le capital social de la
+société est supérieur à un seuil fixé par décret en Conseil d'Etat en fonction
+de la taille de son bilan, la société est tenue, au plus tard à la clôture du
+deuxième exercice suivant cette échéance, de réduire son capital social, sous
+réserve de l'article L. 224-2, pour le ramener à une valeur inférieure ou
+égale à ce seuil.
+
+Lorsque, en application du quatrième alinéa du présent article, la société a
+réduit son capital social sans pour autant que ses fonds propres aient été
+reconstitués et procède par la suite à une augmentation de capital, elle se
+remet en conformité avec les dispositions du même quatrième alinéa avant la
+clôture du deuxième exercice suivant celui au cours duquel a eu lieu cette
+augmentation.
+
+A défaut de réunion de l'assemblée générale, comme dans le cas où cette
+assemblée n'a pas pu délibérer valablement sur dernière convocation, tout
+intéressé peut demander en justice la dissolution de la société. Il en est de
+même si les dispositions dudit quatrième alinéa n'ont pas été appliquées. Dans
+tous les cas, le tribunal peut accorder à la société un délai maximal de six
+mois pour régulariser la situation. Il ne peut prononcer la dissolution, si,
+au jour où il statue sur le fond, cette régularisation a eu lieu.
+
+Les dispositions du présent article ne sont pas applicables aux sociétés en
+procédure de sauvegarde ou de redressement judiciaire ou qui bénéficient d'un
+plan de sauvegarde ou de redressement judiciaire.
+
+### Calcul
+
+```catala
+champ d'application CapitauxPropres:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « les capitaux propres de la société deviennent inférieurs à
+  # la moitié du capital social ». Comparaison exacte : deux fois les
+  # capitaux propres contre le capital.
+  définition inférieurs_à_la_moitié sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à capitaux_propres + capitaux_propres < capital_social
+
+  # Dernier alinéa : pas applicable aux sociétés en sauvegarde ou en
+  # redressement judiciaire.
+  définition article_applicable sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    inférieurs_à_la_moitié et non en_sauvegarde_ou_redressement
+
+  # Alinéa 1 : « dans les quatre mois qui suivent l'approbation des comptes
+  # ayant fait apparaître cette perte ».
+  définition date_limite_décision sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 4 mois
+
+  # Alinéa 2 : « au plus tard à la clôture du deuxième exercice suivant celui
+  # au cours duquel la constatation des pertes est intervenue ».
+  définition date_limite_régularisation sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit deux_ans égal à
+      Date.ajout_arrondi_inférieur de clôture_exercice_constatation, 2 an dans
+    si clôture_exercice_constatation =
+      Date.dernier_jour_du_mois de clôture_exercice_constatation
+    alors Date.dernier_jour_du_mois de deux_ans
+    sinon deux_ans
+
+champ d'application RéductionDuCapital:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 4 (rédaction de 2023) et article R. 225-166-1 : 1 % du total du
+  # bilan constaté lors de la dernière clôture d'exercice (a), ou la valeur
+  # la plus élevée entre ce montant et le capital minimal de la forme
+  # sociale (b).
+  définition seuil_de_capital sous condition
+    texte sous forme Ccoml225248_2023_03_11
+  conséquence égal à Argent.max de (total_bilan * 1 %), capital_minimal
+
+  définition capital_supérieur_au_seuil sous condition
+    texte sous forme Ccoml225248_2023_03_11
+  conséquence égal à capital_social > seuil_de_capital
+
+  # Alinéa 4 : « au plus tard à la clôture du deuxième exercice suivant cette
+  # échéance ».
+  définition date_limite_réduction sous condition
+    texte sous forme Ccoml225248_2023_03_11
+  conséquence égal à
+    soit deux_ans égal à
+      Date.ajout_arrondi_inférieur de échéance_régularisation, 2 an dans
+    si échéance_régularisation =
+      Date.dernier_jour_du_mois de échéance_régularisation
+    alors Date.dernier_jour_du_mois de deux_ans
+    sinon deux_ans
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMoitiéExacte:
+  résultat r contenu CapitauxPropres
+
+champ d'application TestMoitiéExacte:
+  # Capitaux propres égaux à la moitié du capital : pas inférieurs.
+  définition r égal à résultat de CapitauxPropres avec {
+    -- date_appréciation: |2022-06-30|
+    -- capitaux_propres: 5 000 €
+    -- capital_social: 10 000 €
+    -- clôture_exercice_constatation: |2022-12-31|
+    -- en_sauvegarde_ou_redressement: faux
+  }
+  assertion non r.inférieurs_à_la_moitié
+  assertion non r.article_applicable
+
+#[test]
+déclaration champ d'application TestUnCentimeSousLaMoitié:
+  résultat r contenu CapitauxPropres
+
+champ d'application TestUnCentimeSousLaMoitié:
+  # Rédaction de 2000. Capital impair en centimes : 10 000,01 €, moitié
+  # 5 000,005 € ; 5 000,00 € est inférieur. Approbation le 30 juin 2022 :
+  # décision au plus tard le 30 octobre 2022, régularisation à la clôture du
+  # 31 décembre 2024.
+  définition r égal à résultat de CapitauxPropres avec {
+    -- date_appréciation: |2022-06-30|
+    -- capitaux_propres: 5 000 €
+    -- capital_social: 10 000,01 €
+    -- clôture_exercice_constatation: |2022-12-31|
+    -- en_sauvegarde_ou_redressement: faux
+  }
+  assertion r.inférieurs_à_la_moitié
+  assertion r.article_applicable
+  assertion r.date_limite_décision = |2022-10-30|
+  assertion r.date_limite_régularisation = |2024-12-31|
+
+#[test]
+déclaration champ d'application TestFinOctobre:
+  résultat r contenu CapitauxPropres
+
+champ d'application TestFinOctobre:
+  # Approbation le 31 octobre 2025 : quatre mois, 28 février 2026. Exercice
+  # de constatation clos le 28 février 2026 : deuxième exercice suivant clos
+  # le 29 février 2028. Capitaux propres négatifs, grands montants.
+  définition r égal à résultat de CapitauxPropres avec {
+    -- date_appréciation: |2025-10-31|
+    -- capitaux_propres: -30 000 000 €
+    -- capital_social: 50 000 000 €
+    -- clôture_exercice_constatation: |2026-02-28|
+    -- en_sauvegarde_ou_redressement: faux
+  }
+  assertion r.inférieurs_à_la_moitié
+  assertion r.date_limite_décision = |2026-02-28|
+  assertion r.date_limite_régularisation = |2028-02-29|
+
+#[test]
+déclaration champ d'application TestSauvegarde:
+  résultat r contenu CapitauxPropres
+
+champ d'application TestSauvegarde:
+  définition r égal à résultat de CapitauxPropres avec {
+    -- date_appréciation: |2025-06-30|
+    -- capitaux_propres: 1 000 €
+    -- capital_social: 10 000 €
+    -- clôture_exercice_constatation: |2025-12-31|
+    -- en_sauvegarde_ou_redressement: vrai
+  }
+  assertion r.inférieurs_à_la_moitié
+  assertion non r.article_applicable
+
+#[test]
+déclaration champ d'application TestSeuil2023:
+  résultat r contenu RéductionDuCapital
+
+champ d'application TestSeuil2023:
+  # Total du bilan de 60 000 000 € : seuil de 600 000 €. Capital de
+  # 25 000 000 € : à ramener à 600 000 € au plus à la clôture du deuxième
+  # exercice suivant le 31 décembre 2027.
+  définition r égal à résultat de RéductionDuCapital avec {
+    -- date_appréciation: |2025-06-30|
+    -- capital_social: 25 000 000 €
+    -- total_bilan: 60 000 000 €
+    -- capital_minimal: 37 000 €
+    -- échéance_régularisation: |2027-12-31|
+  }
+  assertion r.seuil_de_capital = 600 000 €
+  assertion r.capital_supérieur_au_seuil
+  assertion r.date_limite_réduction = |2029-12-31|
+
+#[test]
+déclaration champ d'application TestSousLeSeuil:
+  résultat r contenu RéductionDuCapital
+
+champ d'application TestSousLeSeuil:
+  # Capital de 1 000 € pour un bilan de 100 000 € : égal au seuil, pas
+  # supérieur.
+  définition r égal à résultat de RéductionDuCapital avec {
+    -- date_appréciation: |2023-03-11|
+    -- capital_social: 1 000 €
+    -- total_bilan: 100 000 €
+    -- capital_minimal: 0 €
+    -- échéance_régularisation: |2026-06-30|
+  }
+  assertion r.seuil_de_capital = 1 000 €
+  assertion non r.capital_supérieur_au_seuil
+  assertion r.date_limite_réduction = |2028-06-30|
+
+#[test]
+déclaration champ d'application TestCapitalMinimalSA:
+  résultat r contenu RéductionDuCapital
+
+champ d'application TestCapitalMinimalSA:
+  # SA au bilan de 1 000 000 € : 1 % donne 10 000 €, sous le capital minimal
+  # de 37 000 € ; le seuil est 37 000 €. Capital de 37 000 € : pas supérieur.
+  définition r égal à résultat de RéductionDuCapital avec {
+    -- date_appréciation: |2025-06-30|
+    -- capital_social: 37 000 €
+    -- total_bilan: 1 000 000 €
+    -- capital_minimal: 37 000 €
+    -- échéance_régularisation: |2027-12-31|
+  }
+  assertion r.seuil_de_capital = 37 000 €
+  assertion non r.capital_supérieur_au_seuil
+```

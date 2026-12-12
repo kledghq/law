@@ -1,0 +1,336 @@
+> Module Securite_sociale_l241_18
+
+> Usage de Securite_sociale_d241_24
+
+## Code de la sécurité sociale, article L241-18
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes._
+
+**Déduction forfaitaire de cotisations patronales sur les heures
+supplémentaires, entreprises de moins de vingt salariés.** Le champ
+DéductionForfaitaire dit si l'entreprise y a droit (I : moins de vingt
+salariés ; V bis en 2019 : maintien pendant trois ans pour l'employeur qui a
+atteint ou dépassé vingt salariés au titre de 2016, 2017 ou 2018) et donne
+la déduction : le montant de l'article D. 241-24 (1,50 €) par heure
+supplémentaire, sept fois ce montant par jour de repos auquel renonce un
+salarié au forfait en jours (II), dans la limite des sommes dues aux
+organismes de recouvrement pour le salarié sur la rémunération versée au
+moment du paiement de ces heures (III, IV).
+
+L'effectif est une entrée, compté selon l'article L. 130-1 (qui, depuis
+2020, neutralise pendant cinq ans le franchissement du seuil). Ne sont pas
+écrits : la liste des heures ouvrant droit (I, second alinéa), le respect de
+la durée du travail, la non-substitution et le plafond des aides de minimis
+(IV).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel24118_2019_01_01
+  -- Securitesocialel24118_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéductionForfaitaire:
+  # Un jour de la période d'emploi.
+  entrée date_appréciation contenu date
+  # Effectif de l'entreprise (article L. 130-1).
+  entrée effectif contenu entier
+  # V bis (2019) : employeur ayant atteint ou dépassé vingt salariés au
+  # titre de 2016, 2017 ou 2018, pendant trois ans.
+  entrée maintien_après_franchissement contenu booléen
+  entrée heures_supplémentaires contenu décimal
+  # II : jours de repos auxquels le salarié au forfait en jours renonce.
+  entrée jours_de_repos_renoncés contenu décimal
+  # III, IV : sommes restant dues aux organismes de recouvrement pour le
+  # salarié, sur la rémunération versée au moment du paiement des heures.
+  entrée cotisations_restant_dues contenu argent
+  interne texte contenu Texte
+  résultat éligible contenu booléen
+  résultat montant_par_heure contenu argent
+  résultat déduction_calculée contenu argent
+  résultat déduction contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel24118_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialel24118_2020_01_01
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037947448
+
+I.-Dans les entreprises employant moins de vingt salariés, toute heure
+supplémentaire effectuée par les salariés mentionnés au II de l'article L.
+241-13 ouvre droit à une déduction forfaitaire des cotisations patronales à
+hauteur d'un montant fixé par décret.
+
+La réduction s'applique au titre des heures mentionnées aux 1° à 3° du I de
+l'article L. 241-17.
+
+II.-Dans les mêmes entreprises, une déduction forfaitaire égale à sept fois le
+montant défini au I est également applicable pour chaque jour de repos auquel
+renonce un salarié relevant d'une convention de forfait en jours sur l'année,
+au-delà du plafond de deux cent dix-huit jours mentionné au 3° du I de
+l'article L. 3121-64 du code du travail, dans les conditions prévues à
+l'article L. 3121-59 du même code.
+
+III.-Les déductions mentionnées aux I et II sont imputées sur les sommes dues
+par les employeurs aux organismes de recouvrement mentionnés aux articles L.
+213-1 du présent code et L. 725-3 du code rural et de la pêche maritime pour
+chaque salarié concerné au titre de l'ensemble de sa rémunération versée au
+moment du paiement de cette durée de travail supplémentaire et ne peuvent
+dépasser ce montant.
+
+IV.-Les déductions mentionnées aux I et II sont cumulables avec des
+exonérations de cotisations patronales de sécurité sociale dans la limite des
+cotisations patronales de sécurité sociale, ainsi que des contributions
+patronales recouvrées suivant les mêmes règles, restant dues par l'employeur
+au titre de l'ensemble de la rémunération du salarié concerné.
+
+Les I et II sont applicables sous réserve du respect par l'employeur des
+dispositions légales et conventionnelles relatives à la durée du travail et
+sous réserve que l'heure supplémentaire effectuée fasse l'objet d'une
+rémunération au moins égale à celle d'une heure non majorée.
+
+Ils ne sont pas applicables lorsque ces revenus d'activité se substituent à
+des sommes soumises à cotisations de sécurité sociale en application du
+premier alinéa de l'article L. 242-1 du présent code, à moins qu'un délai de
+douze mois ne se soit écoulé entre le dernier versement de l'élément de
+rémunération en tout ou partie supprimé et le premier versement des revenus
+mentionnés aux I et II du présent article.
+
+Le bénéfice des déductions mentionnées aux I et II du présent article est
+subordonné au respect du règlement (UE) n° 1407/2013 de la Commission, du 18
+décembre 2013, relatif à l'application des articles 107 et 108 du traité sur
+le fonctionnement de l'Union européenne aux aides de minimis.
+
+V.-Le bénéfice des déductions mentionnées aux I et II est subordonné, pour
+l'employeur, à la mise à la disposition des agents chargés du contrôle
+mentionnés à l'article L. 243-7 du présent code et à l'article L. 724-7 du
+code rural et de la pêche maritime d'un document en vue du contrôle de
+l'application du présent article.
+
+V bis.-La déduction mentionnée au I continue de s'appliquer pendant trois ans
+aux employeurs qui atteignent ou dépassent au titre des années 2016,2017 ou
+2018 l'effectif de vingt salariés.
+
+VI.-Un décret fixe les modalités d'application du présent article ainsi que
+les modalités selon lesquelles les heures supplémentaires effectuées par les
+salariés affiliés au régime général dont la durée du travail ne relève pas du
+titre II du livre Ier de la troisième partie du code du travail ou du chapitre
+III du titre Ier du livre VII du code rural et de la pêche maritime ouvrent
+droit aux déductions mentionnées au présent article.
+
+### Version à compter du 2020-01-01 | LEGIARTI000038610232
+
+I.-Dans les entreprises employant moins de vingt salariés, toute heure
+supplémentaire effectuée par les salariés mentionnés au II de l'article L.
+241-13 ouvre droit à une déduction forfaitaire des cotisations patronales à
+hauteur d'un montant fixé par décret.
+
+La réduction s'applique au titre des heures mentionnées aux 1° à 3° du I de
+l'article L. 241-17.
+
+II.-Dans les mêmes entreprises, une déduction forfaitaire égale à sept fois le
+montant défini au I est également applicable pour chaque jour de repos auquel
+renonce un salarié relevant d'une convention de forfait en jours sur l'année,
+au-delà du plafond de deux cent dix-huit jours mentionné au 3° du I de
+l'article L. 3121-64 du code du travail, dans les conditions prévues à
+l'article L. 3121-59 du même code.
+
+III.-Les déductions mentionnées aux I et II sont imputées sur les sommes dues
+par les employeurs aux organismes de recouvrement mentionnés aux articles L.
+213-1 du présent code et L. 725-3 du code rural et de la pêche maritime pour
+chaque salarié concerné au titre de l'ensemble de sa rémunération versée au
+moment du paiement de cette durée de travail supplémentaire et ne peuvent
+dépasser ce montant.
+
+IV.-Les déductions mentionnées aux I et II sont cumulables avec des
+exonérations de cotisations patronales de sécurité sociale dans la limite des
+cotisations patronales de sécurité sociale, ainsi que des contributions
+patronales recouvrées suivant les mêmes règles, restant dues par l'employeur
+au titre de l'ensemble de la rémunération du salarié concerné.
+
+Les I et II sont applicables sous réserve du respect par l'employeur des
+dispositions légales et conventionnelles relatives à la durée du travail et
+sous réserve que l'heure supplémentaire effectuée fasse l'objet d'une
+rémunération au moins égale à celle d'une heure non majorée.
+
+Ils ne sont pas applicables lorsque ces revenus d'activité se substituent à
+des sommes soumises à cotisations de sécurité sociale en application du
+premier alinéa de l'article L. 242-1 du présent code, à moins qu'un délai de
+douze mois ne se soit écoulé entre le dernier versement de l'élément de
+rémunération en tout ou partie supprimé et le premier versement des revenus
+mentionnés aux I et II du présent article.
+
+Le bénéfice des déductions mentionnées aux I et II du présent article est
+subordonné au respect du règlement (UE) n° 1407/2013 de la Commission, du 18
+décembre 2013, relatif à l'application des articles 107 et 108 du traité sur
+le fonctionnement de l'Union européenne aux aides de minimis.
+
+V.-Le bénéfice des déductions mentionnées aux I et II est subordonné, pour
+l'employeur, à la mise à la disposition des agents chargés du contrôle
+mentionnés à l'article L. 243-7 du présent code et à l'article L. 724-7 du
+code rural et de la pêche maritime d'un document en vue du contrôle de
+l'application du présent article.
+
+V bis.-Abrogé.
+
+VI.-Un décret fixe les modalités d'application du présent article ainsi que
+les modalités selon lesquelles les heures supplémentaires effectuées par les
+salariés affiliés au régime général dont la durée du travail ne relève pas du
+titre II du livre Ier de la troisième partie du code du travail ou du chapitre
+III du titre Ier du livre VII du code rural et de la pêche maritime ouvrent
+droit aux déductions mentionnées au présent article.
+
+```catala
+champ d'application DéductionForfaitaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition éligible égal à faux
+
+  # I : « entreprises employant moins de vingt salariés » ; V bis.
+  exception sans_texte
+  définition éligible sous condition
+    texte sous forme Securitesocialel24118_2019_01_01
+  conséquence égal à effectif < 20 ou maintien_après_franchissement
+
+  # I ; le V bis est abrogé.
+  exception sans_texte
+  définition éligible sous condition
+    texte sous forme Securitesocialel24118_2020_01_01
+  conséquence égal à effectif < 20
+
+  définition montant_par_heure égal à
+    (résultat de Securite_sociale_d241_24.MontantDéduction avec
+      { -- date_appréciation: date_appréciation }).montant_l241_18
+
+  # I : par heure ; II : sept fois ce montant par jour de repos.
+  définition déduction_calculée égal à
+    si éligible alors
+      montant_par_heure
+      * (heures_supplémentaires + 7,0 * jours_de_repos_renoncés)
+    sinon 0 €
+  # III : « ne peuvent dépasser ce montant ».
+  définition déduction égal à
+    Argent.min de déduction_calculée, cotisations_restant_dues
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat dix_heures contenu DéductionForfaitaire
+  résultat vingt_salariés contenu DéductionForfaitaire
+  résultat maintien_2019 contenu DéductionForfaitaire
+  résultat maintien_2020 contenu DéductionForfaitaire
+  résultat jours contenu DéductionForfaitaire
+  résultat bornée contenu DéductionForfaitaire
+
+champ d'application TestDéduction:
+  définition dix_heures égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- effectif: 19
+    -- maintien_après_franchissement: faux
+    -- heures_supplémentaires: 10,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 500 €
+  }
+  assertion dix_heures.déduction = 15 €
+  définition vingt_salariés égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- effectif: 20
+    -- maintien_après_franchissement: faux
+    -- heures_supplémentaires: 10,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 500 €
+  }
+  assertion non vingt_salariés.éligible
+  assertion vingt_salariés.déduction = 0 €
+  # V bis, en vigueur en 2019 seulement.
+  définition maintien_2019 égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2019-12-31|
+    -- effectif: 22
+    -- maintien_après_franchissement: vrai
+    -- heures_supplémentaires: 10,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 500 €
+  }
+  assertion maintien_2019.déduction = 15 €
+  définition maintien_2020 égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2020-01-01|
+    -- effectif: 22
+    -- maintien_après_franchissement: vrai
+    -- heures_supplémentaires: 10,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 500 €
+  }
+  assertion maintien_2020.déduction = 0 €
+  # Deux jours de repos : 2 × 7 × 1,50 €.
+  définition jours égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- effectif: 5
+    -- maintien_après_franchissement: faux
+    -- heures_supplémentaires: 0,0
+    -- jours_de_repos_renoncés: 2,0
+    -- cotisations_restant_dues: 500 €
+  }
+  assertion jours.déduction = 21 €
+  définition bornée égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- effectif: 5
+    -- maintien_après_franchissement: faux
+    -- heures_supplémentaires: 10,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 9 €
+  }
+  assertion bornée.déduction_calculée = 15 €
+  assertion bornée.déduction = 9 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 20 000 000 heures × 1,50 €.
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-12-12|
+    -- effectif: 19
+    -- maintien_après_franchissement: faux
+    -- heures_supplémentaires: 20000000,0
+    -- jours_de_repos_renoncés: 0,0
+    -- cotisations_restant_dues: 85 899 345,92 €
+  }
+  assertion r.déduction = 30 000 000 €
+```

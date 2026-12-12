@@ -1,0 +1,146 @@
+> Module Ccom_r223_22
+
+## Code de commerce, article R223-22
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Délai de vote d'une consultation écrite des associés d'une SARL (second
+alinéa).** Les associés disposent de quinze jours au moins à compter de la
+réception des projets de résolution. Le champ DélaiDeVote donne, à partir du
+jour de réception, le premier jour que la date limite de réponse peut
+porter ; le champ RéceptionAuPlusTard donne, à partir de la date limite de
+réponse, le dernier jour où les projets doivent être reçus.
+
+Lecture retenue : le jour de la réception ne compte pas (reçus le 1er, les
+projets peuvent être votés jusqu'au 16 au plus tôt). La forme de l'envoi
+(lettre recommandée, premier alinéa) n'est pas un calcul.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22322_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiDeVote:
+  # Date de réception des projets de résolution.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat date_limite_au_plus_tôt contenu date
+
+déclaration champ d'application RéceptionAuPlusTard:
+  # Date limite de réponse fixée aux associés.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat réception_au_plus_tard contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr22322_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006260426
+
+En cas de consultation écrite, le texte des résolutions proposées ainsi que
+les documents nécessaires à l'information des associés sont adressés à chacun
+de ceux-ci par lettre recommandée.
+
+Les associés disposent d'un délai minimal de quinze jours, à compter de la
+date de réception des projets de résolution, pour émettre leur vote par écrit.
+
+```catala
+champ d'application DélaiDeVote:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Second alinéa : « un délai minimal de quinze jours, à compter de la date
+  # de réception des projets de résolution »
+  définition date_limite_au_plus_tôt sous condition non (texte sous forme AucunTexte)
+  conséquence égal à date_appréciation + 15 jour
+
+champ d'application RéceptionAuPlusTard:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition réception_au_plus_tard sous condition non (texte sous forme AucunTexte)
+  conséquence égal à date_appréciation - 15 jour
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccomr22322_2007_03_27
+
+#[test]
+déclaration champ d'application TestQuinzeJours:
+  résultat r contenu DélaiDeVote
+
+champ d'application TestQuinzeJours:
+  définition r égal à résultat de DélaiDeVote avec {
+    -- date_appréciation: |2026-06-01|
+  }
+  assertion r.date_limite_au_plus_tôt = |2026-06-16|
+
+#[test]
+déclaration champ d'application TestQuinzeJoursFévrier:
+  résultat r contenu DélaiDeVote
+
+champ d'application TestQuinzeJoursFévrier:
+  # Année bissextile : reçus le 20 février 2024, votés jusqu'au 6 mars.
+  définition r égal à résultat de DélaiDeVote avec {
+    -- date_appréciation: |2024-02-20|
+  }
+  assertion r.date_limite_au_plus_tôt = |2024-03-06|
+
+#[test]
+déclaration champ d'application TestRéception:
+  résultat r contenu RéceptionAuPlusTard
+
+champ d'application TestRéception:
+  # Réponse attendue le 30 juin : projets reçus le 15 juin au plus tard.
+  définition r égal à résultat de RéceptionAuPlusTard avec {
+    -- date_appréciation: |2026-06-30|
+  }
+  assertion r.réception_au_plus_tard = |2026-06-15|
+
+#[test]
+déclaration champ d'application TestRéceptionJanvier:
+  résultat r contenu RéceptionAuPlusTard
+
+champ d'application TestRéceptionJanvier:
+  définition r égal à résultat de RéceptionAuPlusTard avec {
+    -- date_appréciation: |2026-01-10|
+  }
+  assertion r.réception_au_plus_tard = |2025-12-26|
+```

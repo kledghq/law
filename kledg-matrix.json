@@ -152,7 +152,7 @@
   "status": "partial"
  },
  "Code de commerce|L233-6": {
-  "note": "Stake thresholds to report (5 %, 10 %, 20 %, 33 %, 50 %, 66 %)",
+  "note": "Stake thresholds to report (5 %, 10 %, 20 %, one third, one half)",
   "status": "candidate"
  },
  "Code de commerce|L441-11": {
@@ -304,7 +304,7 @@
   "status": "candidate"
  },
  "Code général des impôts, annexe IV|28-00 A": {
-  "note": "Cited for fuel VAT",
+  "note": "Gift of very low value: 73 € a year per beneficiary since 2021-06-12",
   "status": "partial"
  },
  "Code général des impôts, annexe IV|39": {
@@ -664,7 +664,7 @@
   "status": "not-suited"
  },
  "Livre des procédures fiscales|L102 B": {
-  "note": "Retention of records: 10 years",
+  "note": "Retention of records: 6 years, 10 for documents dated from 2027-01-01",
   "status": "candidate"
  },
  "Livre des procédures fiscales|L47 A": {

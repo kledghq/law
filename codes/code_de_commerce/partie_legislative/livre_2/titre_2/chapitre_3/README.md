@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie législative](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../README.md)
 
-41 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+41 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -30,12 +30,12 @@
 - [Article L223-23](article_l223_23.md)
 - [Article L223-24](article_l223_24.md)
 - [Article L223-25](article_l223_25.md)
-- [Article L223-26](article_l223_26.md)
-- [Article L223-27](article_l223_27.md)
+- [Article L223-26](article_l223_26.catala_fr): in Catala, module Ccom_l223_26
+- [Article L223-27](article_l223_27.catala_fr): in Catala, module Ccom_l223_27
 - [Article L223-28](article_l223_28.md)
-- [Article L223-29](article_l223_29.md)
-- [Article L223-30](article_l223_30.md)
-- [Article L223-31](article_l223_31.md)
+- [Article L223-29](article_l223_29.catala_fr): in Catala, module Ccom_l223_29
+- [Article L223-30](article_l223_30.catala_fr): in Catala, module Ccom_l223_30
+- [Article L223-31](article_l223_31.catala_fr): in Catala, module Ccom_l223_31
 - [Article L223-32](article_l223_32.md)
 - [Article L223-33](article_l223_33.md)
 - [Article L223-34](article_l223_34.md)
@@ -45,5 +45,5 @@
 - [Article L223-39](article_l223_39.md)
 - [Article L223-40](article_l223_40.md)
 - [Article L223-41](article_l223_41.md)
-- [Article L223-42](article_l223_42.md)
+- [Article L223-42](article_l223_42.catala_fr): in Catala, module Ccom_l223_42
 - [Article L223-43](article_l223_43.md)

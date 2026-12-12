@@ -1,0 +1,159 @@
+> Module Travail_d6325_15
+
+## Code du travail, article D6325-15
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre III : La formation professionnelle continue ; Titre II : Dispositifs de formation professionnelle continue ; Chapitre V : Contrats de professionnalisation ; Section 4 : Salaire_
+
+**What this article computes.** Le champ
+SalaireProfessionnalisation donne le salaire minimum du titulaire d'un
+contrat de professionnalisation de moins de vingt-six ans, en pourcentage du
+SMIC : 55 % avant vingt et un ans et 70 % à partir de vingt et un ans
+(alinéa 1) ; 65 % et 80 % quand il est titulaire d'une qualification au
+moins égale à un baccalauréat professionnel ou d'un titre ou diplôme à
+finalité professionnelle de même niveau (alinéa 2).
+
+Lecture retenue : l'âge donné est celui qui compte pour la paie, après
+application de l'article D6325-16 (le nouveau montant vaut à compter du
+premier jour du mois suivant l'anniversaire). À vingt-six ans et plus la
+règle est ailleurs (article L6325-9 : le SMIC, et 85 % du minimum
+conventionnel selon l'article D6325-18) : le champ ne donne rien. Le SMIC
+est une entrée ; le salaire minimum est arrondi au centime le plus proche,
+le texte ne disant rien de l'arrondi.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild632515_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireProfessionnalisation:
+  entrée date_appréciation contenu date
+  # Âge retenu pour la paie (D6325-16), en années révolues, moins de 26.
+  entrée âge contenu entier
+  # Qualification au moins égale à un baccalauréat professionnel.
+  entrée qualification_bac_professionnel contenu booléen
+  entrée smic contenu argent
+  interne texte contenu Texte
+  résultat pourcentage contenu décimal
+  résultat salaire_minimum contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild632515_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018522997
+
+Le salaire ne peut être inférieur à 55 % du salaire minimum de croissance pour
+les bénéficiaires âgés de moins de vingt et un ans et à 70 % du salaire
+minimum de croissance pour les bénéficiaires âgés de vingt et un ans et plus.
+
+Ces rémunérations ne peuvent, respectivement, être inférieures à 65 % et 80 %
+du salaire minimum de croissance, lorsque le bénéficiaire est titulaire d'une
+qualification au moins égale à celle d'un baccalauréat professionnel ou d'un
+titre ou diplôme à finalité professionnelle de même niveau.
+
+```catala
+champ d'application SalaireProfessionnalisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : 55 % avant vingt et un ans, 70 % ensuite.
+  définition pourcentage sous condition
+    texte sous forme Travaild632515_2008_05_01 et âge < 26
+  conséquence égal à
+    si âge < 21 alors 0,55 sinon 0,70
+
+  # Alinéa 2 : 65 % et 80 % avec un baccalauréat professionnel ou plus.
+  exception
+  définition pourcentage sous condition
+    texte sous forme Travaild632515_2008_05_01 et âge < 26
+    et qualification_bac_professionnel
+  conséquence égal à
+    si âge < 21 alors 0,65 sinon 0,80
+
+  définition salaire_minimum égal à smic * pourcentage
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVingtAns:
+  résultat r contenu SalaireProfessionnalisation
+
+champ d'application TestVingtAns:
+  # 55 % de 1 823,03 € : 1 002,6665, arrondi à 1 002,67 €.
+  définition r égal à résultat de SalaireProfessionnalisation avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 20
+    -- qualification_bac_professionnel: faux
+    -- smic: 1 823,03 €
+  }
+  assertion r.pourcentage = 0,55
+  assertion r.salaire_minimum = 1 002,67 €
+
+#[test]
+déclaration champ d'application TestVingtEtUnAns:
+  résultat r contenu SalaireProfessionnalisation
+
+champ d'application TestVingtEtUnAns:
+  définition r égal à résultat de SalaireProfessionnalisation avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 21
+    -- qualification_bac_professionnel: faux
+    -- smic: 1 000 €
+  }
+  assertion r.salaire_minimum = 700 €
+
+#[test]
+déclaration champ d'application TestBacProfessionnel:
+  résultat r contenu SalaireProfessionnalisation
+
+champ d'application TestBacProfessionnel:
+  définition r égal à résultat de SalaireProfessionnalisation avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 20
+    -- qualification_bac_professionnel: vrai
+    -- smic: 1 000 €
+  }
+  assertion r.salaire_minimum = 650 €
+
+#[test]
+déclaration champ d'application TestBacProfessionnelVingtCinqAns:
+  résultat r contenu SalaireProfessionnalisation
+
+champ d'application TestBacProfessionnelVingtCinqAns:
+  définition r égal à résultat de SalaireProfessionnalisation avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 25
+    -- qualification_bac_professionnel: vrai
+    -- smic: 30 000 000 €
+  }
+  assertion r.salaire_minimum = 24 000 000 €
+```

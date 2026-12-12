@@ -1,0 +1,125 @@
+> Module Travail_l3121_38
+
+## Code du travail, article L3121-38
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 3 : Durées maximales de travail ; Sous-section 3 : Durées hebdomadaires maximales._
+
+**What this article computes.** Le champ
+ContrepartieObligatoire calcule, à défaut d'accord, la contrepartie
+obligatoire sous forme de repos des heures supplémentaires accomplies
+au-delà du contingent annuel (article L3121-30) : 50 % de ces heures dans
+les entreprises de vingt salariés au plus, 100 % dans celles de plus de
+vingt salariés. Depuis le 1er janvier 2020 l'effectif et le franchissement
+du seuil se déterminent selon l'article L130-1 du code de la sécurité
+sociale : l'effectif est une entrée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312138_2016_08_10
+  -- Travaill312138_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContrepartieObligatoire:
+  entrée date_appréciation contenu date
+  entrée heures_au_delà_du_contingent contenu décimal
+  entrée effectif contenu entier
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat heures_de_repos contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312138_2016_08_10
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Travaill312138_2020_01_01
+```
+
+### Version du 2016-08-10 au 2020-01-01 | LEGIARTI000033020334
+
+A défaut d'accord, la contrepartie obligatoire sous forme de repos mentionnée
+à l'article L. 3121-30 est fixée à 50 % des heures supplémentaires accomplies
+au-delà du contingent annuel mentionné au même article L. 3121-30 pour les
+entreprises de vingt salariés au plus, et à 100 % de ces mêmes heures pour les
+entreprises de plus de vingt salariés.
+
+### Version à compter du 2020-01-01 | LEGIARTI000038610163
+
+A défaut d'accord, la contrepartie obligatoire sous forme de repos mentionnée
+à l'article L. 3121-30 est fixée à 50 % des heures supplémentaires accomplies
+au-delà du contingent annuel mentionné au même article L. 3121-30 pour les
+entreprises de vingt salariés au plus, et à 100 % de ces mêmes heures pour les
+entreprises de plus de vingt salariés.
+
+Pour l'application du premier alinéa du présent article, l'effectif salarié et
+le franchissement du seuil de vingt salariés sont déterminés selon les
+modalités prévues à l'article L. 130-1 du code de la sécurité sociale.
+
+```catala
+champ d'application ContrepartieObligatoire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1, dans ses deux rédactions.
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si effectif <= 20 alors 0,50 sinon 1,0
+  définition heures_de_repos égal à
+    (Décimal.positif de heures_au_delà_du_contingent) * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVingtSalariés:
+  résultat r contenu ContrepartieObligatoire
+
+champ d'application TestVingtSalariés:
+  définition r égal à résultat de ContrepartieObligatoire avec {
+    -- date_appréciation: |2019-06-30|
+    -- heures_au_delà_du_contingent: 15,0
+    -- effectif: 20
+  }
+  assertion r.heures_de_repos = 7,5
+
+#[test]
+déclaration champ d'application TestVingtEtUnSalariés:
+  résultat r contenu ContrepartieObligatoire
+
+champ d'application TestVingtEtUnSalariés:
+  définition r égal à résultat de ContrepartieObligatoire avec {
+    -- date_appréciation: |2026-12-12|
+    -- heures_au_delà_du_contingent: 15,0
+    -- effectif: 21
+  }
+  assertion r.heures_de_repos = 15,0
+```

@@ -1,0 +1,242 @@
+> Module Ccom_l223_31
+
+## Code de commerce, article L223-31
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Approbation des comptes d'une SARL à associé unique (deuxième alinéa).**
+Le champ DélaiApprobation donne le dernier jour où l'associé unique peut
+approuver les comptes : six mois après la clôture de l'exercice. Le champ
+DépôtVautApprobation dit si le dépôt au registre du commerce et des sociétés
+de l'inventaire et des comptes annuels signés vaut approbation : l'associé
+unique est le seul gérant et le dépôt est fait dans le même délai. Restent à
+l'appréciation : la signature des documents, la tenue du registre des
+décisions, la nullité.
+
+Lecture retenue. « Dans les six mois de la clôture » : le même jour du
+sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
+le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
+février). La date d'appréciation est la date de clôture de l'exercice.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22331_2008_08_06
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+
+déclaration champ d'application DépôtVautApprobation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée associé_unique_seul_gérant contenu booléen
+  entrée date_dépôt contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+  résultat vaut_approbation contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Ccoml22331_2008_08_06
+```
+
+### Version à compter du 2008-08-06 | LEGIARTI000019291719
+
+Les trois premiers alinéas de l'article L. 223-26 et les articles L. 223-27 à
+L. 223-30 ne sont pas applicables aux sociétés ne comprenant qu'un seul
+associé.
+
+Dans ce cas, le rapport de gestion, l'inventaire et les comptes annuels sont
+établis par le gérant.L'associé unique approuve les comptes, le cas échéant
+après rapport des commissaires aux comptes, dans le délai de six mois à
+compter de la clôture de l'exercice. Lorsque l'associé unique est seul gérant
+de la société, le dépôt au registre du commerce et des sociétés, dans le même
+délai, de l'inventaire et des comptes annuels, dûment signés, vaut approbation
+des comptes sans que l'associé unique ait à porter au registre prévu à
+l'alinéa suivant le récépissé délivré par le greffe du tribunal de commerce.
+
+L'associé unique ne peut déléguer ses pouvoirs. Ses décisions, prises au lieu
+et place de l'assemblée, sont répertoriées dans un registre.
+
+Les décisions prises en violation des dispositions du présent article peuvent
+être annulées à la demande de tout intéressé.
+
+```catala
+champ d'application DélaiApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « dans le délai de six mois à compter de la clôture »
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    soit six_mois égal à Date.ajout_arrondi_inférieur de date_appréciation, 6 mois dans
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors Date.dernier_jour_du_mois de six_mois
+    sinon six_mois
+
+champ d'application DépôtVautApprobation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    (résultat de DélaiApprobation avec
+      { -- date_appréciation: date_appréciation }).date_limite
+
+  # « Lorsque l'associé unique est seul gérant de la société, le dépôt [...],
+  # dans le même délai, [...] vaut approbation des comptes »
+  définition vaut_approbation sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    associé_unique_seul_gérant
+    et date_dépôt > date_appréciation
+    et date_dépôt <= date_limite
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestClôtureDécembre:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureDécembre:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-12-31|
+  }
+  assertion r.date_limite = |2026-06-30|
+
+#[test]
+déclaration champ d'application TestClôtureAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-31|
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestClôtureAoûtBissextile:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureAoûtBissextile:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2023-08-31|
+  }
+  assertion r.date_limite = |2024-02-29|
+
+#[test]
+déclaration champ d'application TestClôtureVingtNeufFévrier:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureVingtNeufFévrier:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2024-02-29|
+  }
+  assertion r.date_limite = |2024-08-31|
+
+#[test]
+déclaration champ d'application TestClôtureJuin:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureJuin:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-06-30|
+  }
+  assertion r.date_limite = |2025-12-31|
+
+#[test]
+déclaration champ d'application TestClôtureQuinzeMars:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureQuinzeMars:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-03-15|
+  }
+  assertion r.date_limite = |2025-09-15|
+
+#[test]
+déclaration champ d'application TestClôtureTrenteAoût:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôtureTrenteAoût:
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2025-08-30|
+  }
+  assertion r.date_limite = |2026-02-28|
+
+#[test]
+déclaration champ d'application TestTexte2019:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-01-01| }).texte
+  assertion texte sous forme Ccoml22331_2008_08_06
+
+#[test]
+déclaration champ d'application TestDépôtDernierJour:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtDernierJour:
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique_seul_gérant: vrai
+    -- date_dépôt: |2026-06-30|
+  }
+  assertion r.vaut_approbation
+
+#[test]
+déclaration champ d'application TestDépôtTardif:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtTardif:
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique_seul_gérant: vrai
+    -- date_dépôt: |2026-07-01|
+  }
+  assertion non r.vaut_approbation
+
+#[test]
+déclaration champ d'application TestDépôtGérantTiers:
+  résultat r contenu DépôtVautApprobation
+
+champ d'application TestDépôtGérantTiers:
+  # Un gérant qui n'est pas l'associé unique, ou un cogérant : pas d'effet.
+  définition r égal à résultat de DépôtVautApprobation avec {
+    -- date_appréciation: |2025-12-31|
+    -- associé_unique_seul_gérant: faux
+    -- date_dépôt: |2026-03-15|
+  }
+  assertion non r.vaut_approbation
+```

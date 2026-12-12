@@ -1,0 +1,354 @@
+> Module Cgi_154_quinquies
+
+## Code général des impôts, article 154 quinquies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section II : Revenus imposables ; 1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; VIII : Dispositions communes aux différentes catégories de revenus ; 4 quater : Déductibilité partielle de la contribution sociale généralisée_
+
+**What this article computes.** CsgDéductible
+donne la part de la contribution sociale généralisée sur les revenus
+d'activité et de remplacement admise en déduction du revenu imposable (I) :
+6,8 points sur les revenus d'activité (taux de 9,2 %) ; pour les revenus de
+remplacement du II de l'article L. 136-8 du code de la sécurité sociale,
+3,8 points quand elle est prélevée à 3,8 % ou 6,2 %, 4,2 points à 6,6 % et
+5,9 points à 8,3 %. Le reste de la contribution (2,4 points sur l'activité)
+n'est pas déductible et entre dans le net imposable. Les deux montants sont
+calculés sur l'assiette donnée. Le I est le même dans les quatre rédactions
+tenues ; le II (revenus du patrimoine imposés au barème) n'est pas écrit.
+
+Le texte ne fixe pas d'arrondi : chaque part est au centime le plus proche,
+calculée séparément (la somme des deux parts peut différer d'un centime de la
+contribution calculée au taux entier ; le texte ne dit pas laquelle ajuster).
+Un taux que le I ne nomme pas donne zéro point déductible. Comparé à
+OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : 6,8 et 2,4 points égaux.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi154quinquies_2018_12_27
+  -- Cgi154quinquies_2019_10_01
+  -- Cgi154quinquies_2023_03_11
+  -- Cgi154quinquies_2026_06_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CsgDéductible:
+  entrée date_appréciation contenu date
+  # Revenu de remplacement mentionné au II de l'article L. 136-8 du code de
+  # la sécurité sociale ; faux pour un revenu d'activité.
+  entrée revenu_de_remplacement contenu booléen
+  # Taux auquel la contribution est prélevée (article L. 136-8).
+  entrée taux_contribution contenu décimal
+  # Assiette de la contribution.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat points_déductibles contenu décimal
+  résultat points_non_déductibles contenu décimal
+  résultat contribution_déductible contenu argent
+  résultat contribution_non_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-12-27|
+  conséquence égal à Cgi154quinquies_2018_12_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-10-01|
+  conséquence égal à Cgi154quinquies_2019_10_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-03-11|
+  conséquence égal à Cgi154quinquies_2023_03_11
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2026-06-27|
+  conséquence égal à Cgi154quinquies_2026_06_27
+```
+
+### Version du 2018-12-27 au 2019-10-01 | LEGIARTI000037995064
+
+I. – Pour la détermination des bases d'imposition à l'impôt sur le revenu, la
+contribution prévue à l'article L. 136-1 du code de la sécurité sociale au
+titre des revenus d'activité et de remplacement est, à hauteur de 6,8 points
+ou, pour les revenus mentionnés au II de l'article L. 136-8 du même code, à
+hauteur de 3,8 points lorsqu'elle est prélevée au taux de 3,8 % ou 6,2 %, à
+hauteur de 4,2 points lorsqu'elle est prélevée au taux de 6,6 % et à hauteur
+de 5,9 points lorsqu'elle est prélevée au taux de 8,3 %, admise en déduction
+du montant brut des sommes payées et des avantages en nature ou en argent
+accordés, ou du bénéfice imposable, au titre desquels la contribution a été
+acquittée. La contribution due sur l'avantage mentionné au I de l'article 80
+bis ainsi que sur l'avantage mentionné au I de l'article 80 quaterdecies
+lorsque ce dernier est imposé à l'impôt sur le revenu selon les règles de
+droit commun des traitements et salaires est admise en déduction du revenu
+imposable de l'année de son paiement.
+
+II. – La contribution afférente aux revenus mentionnés aux a à e et f du I et
+au II de l'article L. 136-6 du code de la sécurité sociale ainsi qu'aux
+premier alinéa et 1° du I de l'article L. 136-7 du même code, imposés dans les
+conditions prévues à l'article 197 du présent code, est admise en déduction du
+revenu imposable de l'année de son paiement, à hauteur de 6,8 points.
+
+La contribution est déductible, dans les conditions et pour la part définies
+au premier alinéa du présent II, à hauteur du rapport entre le montant du
+revenu soumis à l'impôt sur le revenu et le montant de ce même revenu soumis à
+la contribution pour :
+
+a) Les gains mentionnés à l'article 150-0 A qui bénéficient de l'abattement
+prévu au 1 quater de l'article 150-0 D ou de l'abattement fixe prévu au 1 du I
+de l'article 150-0 D ter ;
+
+b) Les avantages salariaux mentionnés au I de l'article 80 quaterdecies qui
+bénéficient des abattements prévus aux 1 ter ou 1 quater de l'article 150-0 D,
+dans sa rédaction antérieure au 1er janvier 2018, de l'abattement fixe prévu
+au 1 du I de l'article 150-0 D ter ou de l'abattement de 50 % prévu au 3 de
+l'article 200 A.
+
+### Version du 2019-10-01 au 2023-03-11 | LEGIARTI000038836652
+
+I. – Pour la détermination des bases d'imposition à l'impôt sur le revenu, la
+contribution prévue à l'article L. 136-1 du code de la sécurité sociale au
+titre des revenus d'activité et de remplacement ou celle afférente aux revenus
+mentionnés au 3° du I de l'article L. 136-7 du code précité est, à hauteur de
+6,8 points ou, pour les revenus mentionnés au II de l'article L. 136-8 du même
+code, à hauteur de 3,8 points lorsqu'elle est prélevée au taux de 3,8 % ou 6,2
+%, à hauteur de 4,2 points lorsqu'elle est prélevée au taux de 6,6 % et à
+hauteur de 5,9 points lorsqu'elle est prélevée au taux de 8,3 %, admise en
+déduction du montant brut des sommes payées et des avantages en nature ou en
+argent accordés, ou du bénéfice imposable, au titre desquels la contribution a
+été acquittée. La contribution due sur l'avantage mentionné au I de l'article
+80 bis ainsi que sur l'avantage mentionné au I de l'article 80 quaterdecies
+lorsque ce dernier est imposé à l'impôt sur le revenu selon les règles de
+droit commun des traitements et salaires est admise en déduction du revenu
+imposable de l'année de son paiement.
+
+II. – La contribution afférente aux revenus mentionnés aux a à e et f du I et
+au II de l'article L. 136-6 du code de la sécurité sociale ainsi qu'aux
+premier alinéa et 1° du I de l'article L. 136-7 du même code, imposés dans les
+conditions prévues à l'article 197 du présent code, est admise en déduction du
+revenu imposable de l'année de son paiement, à hauteur de 6,8 points.
+
+La contribution est déductible, dans les conditions et pour la part définies
+au premier alinéa du présent II, à hauteur du rapport entre le montant du
+revenu soumis à l'impôt sur le revenu et le montant de ce même revenu soumis à
+la contribution pour :
+
+a) Les gains mentionnés à l'article 150-0 A qui bénéficient de l'abattement
+prévu au 1 quater de l'article 150-0 D ou de l'abattement fixe prévu au 1 du I
+de l'article 150-0 D ter ;
+
+b) Les avantages salariaux mentionnés au I de l'article 80 quaterdecies qui
+bénéficient des abattements prévus aux 1 ter ou 1 quater de l'article 150-0 D,
+dans sa rédaction antérieure au 1er janvier 2018, de l'abattement fixe prévu
+au 1 du I de l'article 150-0 D ter ou de l'abattement de 50 % prévu au 3 de
+l'article 200 A.
+
+### Version du 2023-03-11 au 2026-06-27 | LEGIARTI000047288608
+
+I. – Pour la détermination des bases d'imposition à l'impôt sur le revenu, la
+contribution prévue à l'article L. 136-1 du code de la sécurité sociale au
+titre des revenus d'activité et de remplacement ou celle afférente aux revenus
+mentionnés au 4° du I de l'article L. 136-7 du code précité est, à hauteur de
+6,8 points ou, pour les revenus mentionnés au II de l'article L. 136-8 du même
+code, à hauteur de 3,8 points lorsqu'elle est prélevée au taux de 3,8 % ou 6,2
+%, à hauteur de 4,2 points lorsqu'elle est prélevée au taux de 6,6 % et à
+hauteur de 5,9 points lorsqu'elle est prélevée au taux de 8,3 %, admise en
+déduction du montant brut des sommes payées et des avantages en nature ou en
+argent accordés, ou du bénéfice imposable, au titre desquels la contribution a
+été acquittée. La contribution due sur l'avantage mentionné au I de l'article
+80 bis ainsi que sur l'avantage mentionné au I de l'article 80 quaterdecies
+lorsque ce dernier est imposé à l'impôt sur le revenu selon les règles de
+droit commun des traitements et salaires est admise en déduction du revenu
+imposable de l'année de son paiement.
+
+II. – La contribution afférente aux revenus mentionnés aux a à e et f du I et
+au II de l'article L. 136-6 du code de la sécurité sociale ainsi qu'aux
+premier alinéa et 1° du I de l'article L. 136-7 du même code, imposés dans les
+conditions prévues à l'article 197 du présent code, est admise en déduction du
+revenu imposable de l'année de son paiement, à hauteur de 6,8 points.
+
+La contribution est déductible, dans les conditions et pour la part définies
+au premier alinéa du présent II, à hauteur du rapport entre le montant du
+revenu soumis à l'impôt sur le revenu et le montant de ce même revenu soumis à
+la contribution pour :
+
+a) Les gains mentionnés à l'article 150-0 A qui bénéficient de l'abattement
+prévu au 1 quater de l'article 150-0 D ou de l'abattement fixe prévu au 1 du I
+de l'article 150-0 D ter ;
+
+b) Les avantages salariaux mentionnés au I de l'article 80 quaterdecies qui
+bénéficient des abattements prévus aux 1 ter ou 1 quater de l'article 150-0 D,
+dans sa rédaction antérieure au 1er janvier 2018, de l'abattement fixe prévu
+au 1 du I de l'article 150-0 D ter ou de l'abattement de 50 % prévu au 3 de
+l'article 200 A.
+
+### Version à compter du 2026-06-27 | LEGIARTI000054336634
+
+I. – Pour la détermination des bases d'imposition à l'impôt sur le revenu, la
+contribution prévue à l'article L. 136-1 du code de la sécurité sociale au
+titre des revenus d'activité et de remplacement ou celle afférente aux revenus
+mentionnés au 4° du I de l'article L. 136-7 du code précité est, à hauteur de
+6,8 points ou, pour les revenus mentionnés au II de l'article L. 136-8 du même
+code, à hauteur de 3,8 points lorsqu'elle est prélevée au taux de 3,8 % ou 6,2
+%, à hauteur de 4,2 points lorsqu'elle est prélevée au taux de 6,6 % et à
+hauteur de 5,9 points lorsqu'elle est prélevée au taux de 8,3 %, admise en
+déduction du montant brut des sommes payées et des avantages en nature ou en
+argent accordés, ou du bénéfice imposable, au titre desquels la contribution a
+été acquittée. La contribution due sur l'avantage mentionné au I de l'article
+80 bis ainsi que sur l'avantage mentionné au I de l'article 80 quaterdecies
+lorsque ce dernier est imposé à l'impôt sur le revenu selon les règles de
+droit commun des traitements et salaires est admise en déduction du revenu
+imposable de l'année de son paiement.
+
+II. – La contribution afférente aux revenus mentionnés aux a à e et f du I et
+au II de l'article L. 136-6 du code de la sécurité sociale ainsi qu'aux
+premier alinéa et 1° du I de l'article L. 136-7 du même code, imposés dans les
+conditions prévues à l'article 197 du présent code, est admise en déduction du
+revenu imposable de l'année de son paiement, à hauteur de 6,8 points.
+
+La contribution est déductible, dans les conditions et pour la part définies
+au premier alinéa du présent II, à hauteur du rapport entre le montant du
+revenu soumis à l'impôt sur le revenu et le montant de ce même revenu soumis à
+la contribution pour :
+
+a) Les gains mentionnés à l'article 150-0 A qui bénéficient de l'abattement
+prévu au 1 quater de l'article 150-0 D ou de l'abattement fixe prévu au 1 du I
+de l'article 150-0 D ter ;
+
+b) Les avantages salariaux mentionnés au I de l'article 80 quaterdecies qui
+bénéficient des abattements prévus aux 1 ter ou 1 quater de l'article 150-0 D,
+dans sa rédaction antérieure au 1er janvier 2018, de l'abattement fixe prévu
+au 1 du I de l'article 150-0 D ter ou de l'abattement de 50 % prévu au 3 de
+l'article 200 A.
+
+Par dérogation au premier alinéa du présent II, la contribution afférente aux
+sommes mentionnées au a du II de l'article L. 136-6 du code de la sécurité
+sociale qui sont soumises à l'impôt sur le revenu en application de l'article
+1649 quater-0 B bis du présent code n'est pas admise en déduction du revenu
+imposable.
+
+### Règles
+
+Commun aux quatre rédactions (I, première phrase).
+
+```catala
+champ d'application CsgDéductible:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette aucun_point
+  définition points_déductibles égal à 0,0
+
+  # Revenus d'activité : 6,8 points.
+  exception aucun_point
+  définition points_déductibles sous condition
+    applicable et non revenu_de_remplacement
+  conséquence égal à 6,8%
+
+  # Revenus de remplacement : selon le taux du prélèvement.
+  exception aucun_point
+  définition points_déductibles sous condition
+    applicable et revenu_de_remplacement
+  conséquence égal à
+    si taux_contribution = 3,8% ou taux_contribution = 6,2% alors 3,8%
+    sinon (si taux_contribution = 6,6% alors 4,2%
+      sinon (si taux_contribution = 8,3% alors 5,9% sinon 0,0))
+
+  définition points_non_déductibles égal à
+    si taux_contribution > points_déductibles
+    alors taux_contribution - points_déductibles sinon 0,0
+  définition contribution_déductible égal à assiette * points_déductibles
+  définition contribution_non_déductible égal à
+    assiette * points_non_déductibles
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPoints:
+  résultat activité contenu CsgDéductible
+  résultat chômage contenu CsgDéductible
+  résultat pension_médiane contenu CsgDéductible
+  résultat pension contenu CsgDéductible
+  résultat r2019 contenu CsgDéductible
+  résultat grand contenu CsgDéductible
+
+champ d'application TestPoints:
+  # 2 947,50 € d'assiette en 2026 : 200,43 € déductibles, 70,74 € non
+  # déductibles.
+  définition activité égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_de_remplacement: faux
+    -- taux_contribution: 9,2%
+    -- assiette: 2 947,50 €
+  }
+  définition chômage égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_de_remplacement: vrai
+    -- taux_contribution: 6,2%
+    -- assiette: 1 000 €
+  }
+  définition pension_médiane égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_de_remplacement: vrai
+    -- taux_contribution: 6,6%
+    -- assiette: 1 000 €
+  }
+  définition pension égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_de_remplacement: vrai
+    -- taux_contribution: 8,3%
+    -- assiette: 1 000 €
+  }
+  définition r2019 égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2019-06-30|
+    -- revenu_de_remplacement: faux
+    -- taux_contribution: 9,2%
+    -- assiette: 1 965 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de CsgDéductible avec {
+    -- date_appréciation: |2026-06-30|
+    -- revenu_de_remplacement: faux
+    -- taux_contribution: 9,2%
+    -- assiette: 30 000 000 €
+  }
+  assertion activité.contribution_déductible = 200,43 €
+  assertion activité.contribution_non_déductible = 70,74 €
+  assertion chômage.contribution_déductible = 38 €
+  assertion chômage.contribution_non_déductible = 24 €
+  assertion pension_médiane.contribution_déductible = 42 €
+  assertion pension.contribution_déductible = 59 €
+  assertion pension.contribution_non_déductible = 24 €
+  assertion r2019.contribution_déductible = 133,62 €
+  assertion grand.contribution_déductible = 2 040 000 €
+  assertion grand.contribution_non_déductible = 720 000 €
+```

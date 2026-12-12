@@ -1,0 +1,495 @@
+> Module Securite_sociale_r242_2
+
+## Code de la sécurité sociale, article R242-2
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 2 : Assiette, taux et calcul des cotisations ; Section 1 : Cotisations assises sur les rémunérations ou gains versés aux travailleurs salariés ou assimilés ; Sous-section 1 : Dispositions générales._
+
+**What this article computes.** PlafondPériode
+donne le plafond de la sécurité sociale retenu pour une paie (I) : la valeur
+mensuelle, ajustée à la périodicité de la paie (50 % pour une paie deux fois
+par mois, deuxième alinéa), réduite à proportion des jours de la période où le
+salarié est employé (troisième alinéa) et des absences qui réduisent le plafond
+(quatrième à sixième alinéas), puis, si l'employeur use de ce droit, à
+proportion de la durée du travail du salarié à temps partiel, sans jamais
+dépasser la valeur mensuelle (septième alinéa). RégularisationProgressive
+applique le II : l'assiette plafonnée d'une échéance est la part de la masse
+des rémunérations depuis le 1er janvier (ou l'embauche) qui ne dépasse pas la
+somme des plafonds des mêmes périodes, moins l'assiette plafonnée déjà retenue.
+
+Lectures retenues. Le texte dit « à due proportion du nombre de jours » sans
+dire lesquels : les jours sont des entrées (le Bulletin officiel de la sécurité
+sociale compte des jours calendaires ; il n'est pas dans LEGI et n'a pas été
+vérifié ici). Pour l'activité partielle, les intempéries et les congés payés
+par une caisse, le texte ne donne pas de formule : l'appelant convertit ces
+périodes en jours. Les réductions se multiplient entre elles. Le texte ne fixe
+aucun arrondi du plafond réduit : le résultat est au centime le plus proche,
+tout autre arrondi est laissé à l'appelant. Le III (travailleurs à domicile,
+cotisations forfaitaires, depuis 2020) est une condition d'appel : ces champs
+ne sont pas faits pour eux. Les deux rédactions tenues ont les mêmes I et II.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer2422_2018_01_01
+  -- Securitesocialer2422_2020_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Deuxième alinéa du I.
+déclaration énumération Périodicité:
+  -- Mensuelle
+  # Salariés de l'article L. 3242-4 du code du travail : 50 %.
+  -- DeuxFoisParMois
+  # Salariés des articles L. 3242-3 et L. 7313-7 du code du travail : part de
+  # la valeur mensuelle qui répond à la périodicité de la paie (prorata
+  # temporis), donnée par l'appelant.
+  -- AutrePériodicité contenu décimal
+
+déclaration champ d'application PlafondPériode:
+  entrée date_appréciation contenu date
+  # Valeur mensuelle du plafond (article D. 242-17).
+  entrée valeur_mensuelle contenu argent
+  entrée périodicité contenu Périodicité
+  # Nombre de jours de la période de paie.
+  entrée jours_période contenu entier
+  # Jours de la période couverts par le contrat de travail.
+  entrée jours_employés contenu entier
+  # Jours, parmi les jours employés, des périodes qui réduisent le plafond
+  # (quatrième à sixième alinéas du I).
+  entrée jours_absence contenu entier
+  # L'employeur corrige le plafond pour un salarié à temps partiel.
+  entrée correction_temps_partiel contenu booléen
+  # Durée du travail inscrite au contrat, heures complémentaires comprises.
+  entrée durée_contractuelle contenu décimal
+  # Durée légale ou, si elle est inférieure, conventionnelle, sur la même base.
+  entrée durée_référence contenu décimal
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat plafond_périodicité contenu argent
+  résultat proportion_présence contenu décimal
+  résultat proportion_temps_partiel contenu décimal
+  résultat plafond contenu argent
+
+déclaration champ d'application RégularisationProgressive:
+  entrée date_appréciation contenu date
+  # Masse des rémunérations des périodes de travail depuis le 1er janvier, ou
+  # l'embauche si elle est postérieure, jusqu'à l'échéance comprise.
+  entrée rémunérations_cumulées contenu argent
+  # Somme des plafonds périodiques applicables à ces mêmes périodes.
+  entrée plafonds_cumulés contenu argent
+  # Assiette plafonnée déjà retenue aux échéances précédentes.
+  entrée assiette_plafonnée_antérieure contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat assiette_plafonnée_cumulée contenu argent
+  résultat assiette_plafonnée_période contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialer2422_2018_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialer2422_2020_01_01
+```
+
+### Version du 2018-01-01 au 2020-01-01 | LEGIARTI000034668676
+
+I. – Les cotisations d'assurance vieillesse mentionnées au premier alinéa de
+l'article L. 241-3 et au a du 1° du II de l'article L. 741-9 du code rural et
+de la pêche maritime sont calculées chaque mois, dans la limite de la valeur
+mensuelle du plafond mentionné au même alinéa.
+
+Le plafond retenu pour chaque paie est ajusté prorata temporis, en fonction de
+la périodicité de la paie, pour les salariés mentionnés aux articles L. 3242-3
+et L. 7313-7 du code du travail et à hauteur de 50 % pour les salariés
+mentionnés à l'article L. 3242-4 du même code.
+
+Lorsque le contrat de travail d'un salarié ne couvre pas l'intégralité des
+périodes mentionnées aux deux précédents alinéas, les plafonds mentionnés aux
+mêmes alinéas sont réduits à due proportion du nombre de jours de la période
+pendant laquelle les personnes sont employées.
+
+Le plafond est également réduit :
+
+– pour tenir compte des périodes d'activités partielles indemnisées dans les
+conditions fixées à l'article L. 5122-1 du code du travail, en cas
+d'intempéries, indemnisées dans les conditions fixées par les articles L.
+5424-6 et suivants du code du travail ainsi que des périodes d'absence pour
+congés payés, lorsque les indemnités correspondantes sont versées à l'assuré
+par une caisse de congés payés créée en application de l'article L. 3141-30 du
+même code ;
+
+– pour tenir compte de périodes d'absence n'ayant pas donné lieu à
+rémunération.
+
+Pour les salariés mentionnés à l'article L. 3123-1 du code du travail autres
+que ceux mentionnés à l'article L. 242-10, l'employeur est en droit de
+corriger le plafond, sans pouvoir augmenter sa valeur mensuelle, à due
+proportion de la durée de travail inscrite à leur contrat de travail au titre
+de la période où ils sont présents dans l'entreprise, majorée du nombre
+d'heures complémentaires au sens des articles L. 3123-8, L. 3123-20, L.
+3123-21 et L. 3123-28 du code du travail effectuées au cours de la période
+mentionnée aux deux premiers alinéas, rapportée à celle correspondant à la
+plus courte des durées mentionnées au 1° de l'article L. 3123-1 du code du
+travail.
+
+II. – Les cotisations calculées dans la limite d'un plafond annuel sont
+régularisées chaque mois.
+
+L'employeur fait masse, à chaque échéance de cotisations, des sommes dues au
+titre des périodes de travail comprises entre cette échéance et le premier
+jour de l'année ou le jour de l'embauche, si elle est postérieure, et calcule
+les cotisations sur la partie de cette masse qui ne dépasse pas la somme des
+plafonds périodiques applicables à ces mêmes périodes.
+
+La différence éventuelle, entre le montant des cotisations ainsi déterminé et
+le montant de celles qui ont été précédemment versées, fait l'objet d'un
+versement complémentaire.
+
+Ce complément est versé aux échéances prévues, selon le cas, à l'article R.
+243-6, à l'article R. 243-6-1 ou à l'article R. 243-7.
+
+### Version à compter du 2020-01-01 | LEGIARTI000039222466
+
+I. – Les cotisations d'assurance vieillesse mentionnées au premier alinéa de
+l'article L. 241-3 et au a du 1° du II de l'article L. 741-9 du code rural et
+de la pêche maritime sont calculées chaque mois, dans la limite de la valeur
+mensuelle du plafond mentionné au même alinéa.
+
+Le plafond retenu pour chaque paie est ajusté prorata temporis, en fonction de
+la périodicité de la paie, pour les salariés mentionnés aux articles L. 3242-3
+et L. 7313-7 du code du travail et à hauteur de 50 % pour les salariés
+mentionnés à l'article L. 3242-4 du même code.
+
+Lorsque le contrat de travail d'un salarié ne couvre pas l'intégralité des
+périodes mentionnées aux deux précédents alinéas, les plafonds mentionnés aux
+mêmes alinéas sont réduits à due proportion du nombre de jours de la période
+pendant laquelle les personnes sont employées.
+
+Le plafond est également réduit :
+
+– pour tenir compte des périodes d'activités partielles indemnisées dans les
+conditions fixées à l'article L. 5122-1 du code du travail, en cas
+d'intempéries, indemnisées dans les conditions fixées par les articles L.
+5424-6 et suivants du code du travail ainsi que des périodes d'absence pour
+congés payés, lorsque les indemnités correspondantes sont versées à l'assuré
+par une caisse de congés payés créée en application de l'article L. 3141-30 du
+même code ;
+
+– pour tenir compte de périodes d'absence n'ayant pas donné lieu à
+rémunération.
+
+Pour les salariés mentionnés à l'article L. 3123-1 du code du travail autres
+que ceux mentionnés à l'article L. 242-10, l'employeur est en droit de
+corriger le plafond, sans pouvoir augmenter sa valeur mensuelle, à due
+proportion de la durée de travail inscrite à leur contrat de travail au titre
+de la période où ils sont présents dans l'entreprise, majorée du nombre
+d'heures complémentaires au sens des articles L. 3123-8, L. 3123-20, L.
+3123-21 et L. 3123-28 du code du travail effectuées au cours de la période
+mentionnée aux deux premiers alinéas, rapportée à celle correspondant à la
+plus courte des durées mentionnées au 1° de l'article L. 3123-1 du code du
+travail.
+
+II. – Les cotisations calculées dans la limite d'un plafond annuel sont
+régularisées chaque mois.
+
+L'employeur fait masse, à chaque échéance de cotisations, des sommes dues au
+titre des périodes de travail comprises entre cette échéance et le premier
+jour de l'année ou le jour de l'embauche, si elle est postérieure, et calcule
+les cotisations sur la partie de cette masse qui ne dépasse pas la somme des
+plafonds périodiques applicables à ces mêmes périodes.
+
+La différence éventuelle, entre le montant des cotisations ainsi déterminé et
+le montant de celles qui ont été précédemment versées, fait l'objet d'un
+versement complémentaire.
+
+Ce complément est versé aux échéances prévues, selon le cas, à l'article R.
+243-6, à l'article R. 243-6-1 ou à l'article R. 243-7.
+
+III.-Les dispositions du présent article ne sont pas applicables aux
+travailleurs à domicile mentionnés au 1° de l'article L. 311-3, ni aux assurés
+pour lesquels des cotisations forfaitaires sont fixées.
+
+### Règles
+
+Commun aux deux rédactions.
+
+```catala
+champ d'application PlafondPériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I, premier et deuxième alinéas : valeur mensuelle, ajustée à la
+  # périodicité de la paie.
+  définition plafond_périodicité égal à
+    selon périodicité sous forme
+    -- Mensuelle: valeur_mensuelle
+    -- DeuxFoisParMois: valeur_mensuelle * 50%
+    -- AutrePériodicité contenu part: valeur_mensuelle * part
+
+  # I, troisième à sixième alinéas : jours employés, moins les absences qui
+  # réduisent le plafond, sur les jours de la période.
+  définition proportion_présence égal à
+    si jours_employés - jours_absence <= 0 alors 0,0
+    sinon (si jours_employés - jours_absence >= jours_période alors 1,0
+      sinon décimal de (jours_employés - jours_absence)
+        / décimal de jours_période)
+
+  # I, septième alinéa : correction pour le temps partiel, qui ne peut pas
+  # augmenter le plafond.
+  définition proportion_temps_partiel égal à
+    si non correction_temps_partiel ou durée_contractuelle >= durée_référence
+    alors 1,0
+    sinon durée_contractuelle / durée_référence
+
+  définition plafond égal à
+    plafond_périodicité * (proportion_présence * proportion_temps_partiel)
+
+champ d'application RégularisationProgressive:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # II, deuxième alinéa : la partie de la masse qui ne dépasse pas la somme
+  # des plafonds.
+  définition assiette_plafonnée_cumulée égal à
+    si rémunérations_cumulées <= 0 € alors 0 €
+    sinon (si rémunérations_cumulées < plafonds_cumulés
+      alors rémunérations_cumulées sinon plafonds_cumulés)
+
+  # II, troisième alinéa : la différence avec ce qui a déjà été retenu.
+  définition assiette_plafonnée_période égal à
+    assiette_plafonnée_cumulée - assiette_plafonnée_antérieure
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVersions:
+  résultat avant_2020 contenu Texte
+  résultat depuis_2020 contenu Texte
+
+champ d'application TestVersions:
+  définition avant_2020 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  définition depuis_2020 égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-01-01| }).texte
+  assertion avant_2020 sous forme Securitesocialer2422_2018_01_01
+  assertion depuis_2020 sous forme Securitesocialer2422_2020_01_01
+
+#[test]
+déclaration champ d'application TestMoisEntier:
+  résultat r contenu PlafondPériode
+
+champ d'application TestMoisEntier:
+  # Juin 2026, mois entier, temps plein : 4 005 €.
+  définition r égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 30
+    -- jours_absence: 0
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 35,0
+    -- durée_référence: 35,0
+  }
+  assertion r.plafond = 4 005 €
+
+#[test]
+déclaration champ d'application TestEmbaucheEnCoursDeMois:
+  résultat r contenu PlafondPériode
+
+champ d'application TestEmbaucheEnCoursDeMois:
+  # Embauche le 16 juin 2026 : 15 jours sur 30.
+  définition r égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 15
+    -- jours_absence: 0
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 35,0
+    -- durée_référence: 35,0
+  }
+  assertion r.plafond = 2 002,50 €
+
+#[test]
+déclaration champ d'application TestAbsenceNonRémunérée:
+  résultat r contenu PlafondPériode
+
+champ d'application TestAbsenceNonRémunérée:
+  # Cinq jours d'absence non rémunérée en juillet : 26 jours sur 31.
+  définition r égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-07-31|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 31
+    -- jours_employés: 31
+    -- jours_absence: 5
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 35,0
+    -- durée_référence: 35,0
+  }
+  assertion r.plafond = 3 359,03 €
+
+#[test]
+déclaration champ d'application TestTempsPartiel:
+  résultat r contenu PlafondPériode
+  résultat sans_correction contenu PlafondPériode
+  résultat au_delà contenu PlafondPériode
+
+champ d'application TestTempsPartiel:
+  # 24 heures sur 35 : 4 005 € x 24 / 35.
+  définition r égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 30
+    -- jours_absence: 0
+    -- correction_temps_partiel: vrai
+    -- durée_contractuelle: 24,0
+    -- durée_référence: 35,0
+  }
+  # L'employeur n'use pas de son droit : plafond entier.
+  définition sans_correction égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 30
+    -- jours_absence: 0
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 24,0
+    -- durée_référence: 35,0
+  }
+  # La correction ne peut pas augmenter la valeur mensuelle.
+  définition au_delà égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 4 005 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 30
+    -- jours_absence: 0
+    -- correction_temps_partiel: vrai
+    -- durée_contractuelle: 36,0
+    -- durée_référence: 35,0
+  }
+  assertion r.plafond = 2 746,29 €
+  assertion sans_correction.plafond = 4 005 €
+  assertion au_delà.plafond = 4 005 €
+
+#[test]
+déclaration champ d'application TestDeuxFoisParMois:
+  résultat r contenu PlafondPériode
+
+champ d'application TestDeuxFoisParMois:
+  # Paie de quinzaine complète, en 2019 (3 377 € par mois) : 50 %.
+  définition r égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2019-06-15|
+    -- valeur_mensuelle: 3 377 €
+    -- périodicité: DeuxFoisParMois
+    -- jours_période: 15
+    -- jours_employés: 15
+    -- jours_absence: 0
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 35,0
+    -- durée_référence: 35,0
+  }
+  assertion r.plafond = 1 688,50 €
+
+#[test]
+déclaration champ d'application TestRégularisation:
+  résultat janvier contenu RégularisationProgressive
+  résultat février contenu RégularisationProgressive
+  résultat mars contenu RégularisationProgressive
+
+champ d'application TestRégularisation:
+  # Janvier 2026 : 3 000 € sous un plafond de 4 005 €.
+  définition janvier égal à résultat de RégularisationProgressive avec {
+    -- date_appréciation: |2026-01-31|
+    -- rémunérations_cumulées: 3 000 €
+    -- plafonds_cumulés: 4 005 €
+    -- assiette_plafonnée_antérieure: 0 €
+  }
+  # Février : 6 000 €, masse de 9 000 € pour 8 010 € de plafonds.
+  définition février égal à résultat de RégularisationProgressive avec {
+    -- date_appréciation: |2026-02-28|
+    -- rémunérations_cumulées: 9 000 €
+    -- plafonds_cumulés: 8 010 €
+    -- assiette_plafonnée_antérieure: 3 000 €
+  }
+  # Mars : 2 000 €, masse de 11 000 € pour 12 015 € de plafonds.
+  définition mars égal à résultat de RégularisationProgressive avec {
+    -- date_appréciation: |2026-03-31|
+    -- rémunérations_cumulées: 11 000 €
+    -- plafonds_cumulés: 12 015 €
+    -- assiette_plafonnée_antérieure: 8 010 €
+  }
+  assertion janvier.assiette_plafonnée_période = 3 000 €
+  assertion février.assiette_plafonnée_période = 5 010 €
+  assertion mars.assiette_plafonnée_période = 2 990 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat plafond contenu PlafondPériode
+  résultat régularisation contenu RégularisationProgressive
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Valeur de 50 000 000 € (plus de 2^31 centimes), 15 jours sur 30.
+  définition plafond égal à résultat de PlafondPériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- valeur_mensuelle: 50 000 000 €
+    -- périodicité: Mensuelle
+    -- jours_période: 30
+    -- jours_employés: 15
+    -- jours_absence: 0
+    -- correction_temps_partiel: faux
+    -- durée_contractuelle: 35,0
+    -- durée_référence: 35,0
+  }
+  définition régularisation égal à résultat de RégularisationProgressive avec {
+    -- date_appréciation: |2026-12-31|
+    -- rémunérations_cumulées: 30 000 000 €
+    -- plafonds_cumulés: 48 060 €
+    -- assiette_plafonnée_antérieure: 44 055 €
+  }
+  assertion plafond.plafond = 25 000 000 €
+  assertion régularisation.assiette_plafonnée_cumulée = 48 060 €
+  assertion régularisation.assiette_plafonnée_période = 4 005 €
+```

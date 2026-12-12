@@ -7,6 +7,24 @@ _PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉG
 **What this article computes.** The taux particulier of press publications in Guadeloupe, Martinique and La Réunion, 1,05 % (scope TauxParticuliers). Versions held: one section per version
 below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
 
+Lecture retenue pour les champs ajoutés ci-dessous :
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 5 : Communications, culture, loisirs ; Paragraphe 1 : Presse écrite_
+
+**Taux de TVA de la presse, à compter de 2027.** Le champ TauxPresse donne,
+pour chaque ligne du tableau, la dénomination du taux dérogatoire et son
+niveau : les publications de presse (article L213-213) au taux très réduit,
+2,1 %, et à 1,05 % en Guadeloupe, en Martinique et à La Réunion ; les
+échanges d'éléments de presse entre éditeurs, les fournitures des agences de
+presse et les travaux de composition et d'impression au taux intermédiaire ;
+la distribution par un agent de la vente de presse au taux nul. Les niveaux
+des taux très réduit, intermédiaire et nul sont ceux de l'article L213-151 :
+2,1 %, 10 % (2,1 % en Guadeloupe, en Martinique et à La Réunion) et 0 %. Les
+conditions de chaque ligne (articles L213-213 à L213-217) et la réserve de la
+protection de la jeunesse sont une entrée. Succède à l'article 298 septies
+du code général des impôts (module Cgi_298_septies), qui ne traitait que les
+publications.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -23,6 +41,43 @@ déclaration champ d'application TauxParticuliers:
   # Guadeloupe, en Martinique et à La Réunion.
   résultat corse contenu liste de décimal
   résultat outre_mer contenu liste de décimal
+
+déclaration énumération Opération:
+  # Publications de presse (article L213-213).
+  -- PublicationDePresse
+  # Échanges d'éléments de presse entre éditeurs (article L213-214).
+  -- ÉchangeEntreÉditeurs
+  # Fourniture d'éléments d'information par les agences de presse (L213-215).
+  -- FournitureAgenceDePresse
+  # Travaux de composition et d'impression (article L213-216).
+  -- CompositionImpression
+  # Distribution par un agent de la vente de presse (article L213-217).
+  -- DistributionAgentDeLaVente
+
+déclaration énumération Territoire:
+  -- Métropole
+  -- GuadeloupeMartiniqueRéunion
+
+déclaration énumération Dénomination:
+  -- TrèsRéduit
+  # 1,05 %, propre aux publications de presse outre-mer.
+  -- MinoréOutreMer
+  -- Intermédiaire
+  -- Nul
+  -- Aucun
+
+déclaration champ d'application TauxPresse:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  entrée territoire contenu Territoire
+  # Conditions de l'article de la ligne remplies, hors des cas du
+  # paragraphe 6 (protection de la jeunesse).
+  entrée conditions_remplies contenu booléen
+  interne texte contenu Texte
+  résultat éligible contenu booléen
+  résultat dénomination contenu Dénomination
+  # 0 quand l'article ne s'applique pas.
+  résultat taux contenu décimal
 ```
 
 ### Texte applicable
@@ -124,4 +179,94 @@ champ d'application Test2027:
   définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2027-01-01| }
   assertion r.corse = []
   assertion r.outre_mer = [1,05%]
+```
+
+```catala
+champ d'application TauxPresse:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition éligible égal à
+    texte sous forme Cibsl213212_2027_01_01 et conditions_remplies
+
+  # Tableau, ligne par ligne.
+  définition dénomination égal à
+    si non éligible alors Aucun
+    sinon
+      (selon opération sous forme
+       -- PublicationDePresse:
+         (selon territoire sous forme
+          -- Métropole: TrèsRéduit
+          -- GuadeloupeMartiniqueRéunion: MinoréOutreMer)
+       -- ÉchangeEntreÉditeurs: Intermédiaire
+       -- FournitureAgenceDePresse: Intermédiaire
+       -- CompositionImpression: Intermédiaire
+       -- DistributionAgentDeLaVente: Nul)
+
+  # Niveaux de l'article L213-151 ; 1,05 % est écrit au tableau.
+  définition taux égal à
+    selon dénomination sous forme
+    -- TrèsRéduit: 2,1 %
+    -- MinoréOutreMer: 1,05 %
+    -- Intermédiaire:
+      (selon territoire sous forme
+       -- Métropole: 10 %
+       -- GuadeloupeMartiniqueRéunion: 2,1 %)
+    -- Nul: 0,0
+    -- Aucun: 0,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvantBis:
+  résultat texte contenu Texte
+  résultat r contenu TauxPresse
+
+champ d'application TestAvantBis:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  définition r égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2026-12-31| -- opération: PublicationDePresse
+    -- territoire: Métropole -- conditions_remplies: vrai }
+  assertion texte sous forme AucunTexte
+  assertion non r.éligible et r.dénomination sous forme Aucun
+
+#[test]
+déclaration champ d'application TestTaux:
+  résultat publication contenu TauxPresse
+  résultat martinique contenu TauxPresse
+  résultat impression contenu TauxPresse
+  résultat impression_réunion contenu TauxPresse
+  résultat distribution contenu TauxPresse
+  résultat hors_conditions contenu TauxPresse
+
+champ d'application TestTaux:
+  définition publication égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-01-01| -- opération: PublicationDePresse
+    -- territoire: Métropole -- conditions_remplies: vrai }
+  définition martinique égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-01-01| -- opération: PublicationDePresse
+    -- territoire: GuadeloupeMartiniqueRéunion -- conditions_remplies: vrai }
+  définition impression égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-06-30| -- opération: CompositionImpression
+    -- territoire: Métropole -- conditions_remplies: vrai }
+  définition impression_réunion égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-06-30| -- opération: CompositionImpression
+    -- territoire: GuadeloupeMartiniqueRéunion -- conditions_remplies: vrai }
+  définition distribution égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-06-30| -- opération: DistributionAgentDeLaVente
+    -- territoire: Métropole -- conditions_remplies: vrai }
+  définition hors_conditions égal à résultat de TauxPresse avec {
+    -- date_appréciation: |2027-06-30| -- opération: PublicationDePresse
+    -- territoire: Métropole -- conditions_remplies: faux }
+  assertion publication.dénomination sous forme TrèsRéduit
+  assertion publication.taux = 2,1 %
+  assertion martinique.dénomination sous forme MinoréOutreMer
+  assertion martinique.taux = 1,05 %
+  assertion impression.taux = 10 %
+  assertion impression_réunion.taux = 2,1 %
+  assertion distribution.dénomination sous forme Nul
+  assertion distribution.taux = 0,0
+  assertion non hors_conditions.éligible et hors_conditions.taux = 0,0
 ```

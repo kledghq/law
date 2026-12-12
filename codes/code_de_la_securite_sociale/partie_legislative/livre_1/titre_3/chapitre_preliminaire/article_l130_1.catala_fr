@@ -1,0 +1,260 @@
+> Module Securite_sociale_l130_1
+
+## Code de la sécurité sociale, article L130-1
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre préliminaire : Décompte et déclaration des effectifs_
+
+**What this article computes.** Franchissement d'un seuil d'effectif salarié
+(II). Le champ FranchissementSeuil dit si un seuil (11, 20, 50, 250
+salariés...) s'applique à l'employeur une année donnée : le franchissement à
+la hausse n'est pris en compte que lorsque le seuil a été atteint ou dépassé
+pendant cinq années civiles consécutives ; une année sous le seuil fait
+courir à nouveau ce délai.
+
+Lecture retenue (celle du Bulletin officiel de la sécurité sociale,
+rubrique Effectif) : le seuil s'applique l'année N si l'effectif de l'année
+N et ceux des cinq années précédentes l'atteignent tous. L'effectif d'une
+année (I) est la moyenne des effectifs mensuels de l'année civile
+précédente : Securite_sociale_r130_1, EffectifAnnuel. Les dispositions
+transitoires de la loi n° 2019-486 du 22 mai 2019 (article 11, XII et XIII :
+employeurs déjà au-dessus d'un seuil en 2019) ne sont pas dans l'article et
+ne sont pas écrites ici. Le I, alinéas 2 et 3 (accidents du travail, année de
+la première embauche) et le III (groupements d'employeurs) sont des
+qualifications laissées à l'appelant.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel1301_2020_01_01
+  -- Securitesocialel1301_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FranchissementSeuil:
+  entrée date_appréciation contenu date
+  entrée seuil contenu décimal
+  # Effectif salarié annuel de l'année considérée (I).
+  entrée effectif_année contenu décimal
+  # Effectifs salariés annuels des cinq années civiles précédentes ; moins de
+  # cinq valeurs si l'employeur n'existait pas.
+  entrée effectifs_cinq_années_précédentes contenu liste de décimal
+  résultat texte contenu Texte
+  résultat seuil_atteint_cette_année contenu booléen
+  résultat seuil_pris_en_compte contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Securitesocialel1301_2020_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Securitesocialel1301_2025_01_01
+
+  # La rédaction LEGIARTI000048688470 (du 2026-01-01 au 2025-02-28) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2020-01-01 au 2025-01-01 | LEGIARTI000038610270
+
+I.-Au sens du présent code, l'effectif salarié annuel de l'employeur, y
+compris lorsqu'il s'agit d'une personne morale comportant plusieurs
+établissements, correspond à la moyenne du nombre de personnes employées au
+cours de chacun des mois de l'année civile précédente.
+
+Par dérogation au premier alinéa du présent I, pour l'application de la
+tarification au titre du risque “ accidents du travail et maladies
+professionnelles ”, l'effectif pris en compte est celui de la dernière année
+connue.
+
+L'effectif à prendre en compte pour l'année de création du premier emploi
+salarié titulaire d'un contrat de travail dans l'entreprise correspond à
+l'effectif présent le dernier jour du mois au cours duquel a été réalisée
+cette première embauche.
+
+Un décret en Conseil d'Etat définit les catégories de personnes incluses dans
+l'effectif et les modalités de leur décompte.
+
+II.-Le franchissement à la hausse d'un seuil d'effectif salarié est pris en
+compte lorsque ce seuil a été atteint ou dépassé pendant cinq années civiles
+consécutives.
+
+Le franchissement à la baisse d'un seuil d'effectif sur une année civile a
+pour effet de faire à nouveau courir la règle énoncée au premier alinéa du
+présent II.
+
+### Version à compter du 2025-01-01 | LEGIARTI000051287151
+
+I.-Au sens du présent code, l'effectif salarié annuel de l'employeur, y
+compris lorsqu'il s'agit d'une personne morale comportant plusieurs
+établissements, correspond à la moyenne du nombre de personnes employées au
+cours de chacun des mois de l'année civile précédente.
+
+Par dérogation au premier alinéa du présent I, pour l'application de la
+tarification au titre du risque “ accidents du travail et maladies
+professionnelles ”, l'effectif pris en compte est celui de la dernière année
+connue.
+
+L'effectif à prendre en compte pour l'année de création du premier emploi
+salarié titulaire d'un contrat de travail dans l'entreprise correspond à
+l'effectif présent le dernier jour du mois au cours duquel a été réalisée
+cette première embauche.
+
+Un décret en Conseil d'Etat définit les catégories de personnes incluses dans
+l'effectif et les modalités de leur décompte.
+
+II.-Le franchissement à la hausse d'un seuil d'effectif salarié est pris en
+compte lorsque ce seuil a été atteint ou dépassé pendant cinq années civiles
+consécutives.
+
+Le franchissement à la baisse d'un seuil d'effectif sur une année civile a
+pour effet de faire à nouveau courir la règle énoncée au premier alinéa du
+présent II.
+
+III.-Au sens du présent code, les salariés mis à la disposition, en tout ou
+partie, d'un ou de plusieurs de ses membres par un groupement d'employeurs ne
+sont pas pris en compte dans l'effectif de ce groupement d'employeurs, sauf en
+ce qui concerne l'application des dispositions relatives à la tarification des
+risques d'accidents du travail et de maladies professionnelles.
+
+### Version du 2026-01-01 au 2025-02-28 | LEGIARTI000048688470
+
+I.-Au sens du présent code, l'effectif salarié annuel de l'employeur, y
+compris lorsqu'il s'agit d'une personne morale comportant plusieurs
+établissements, correspond à la moyenne du nombre de personnes employées au
+cours de chacun des mois de l'année civile précédente.
+
+Par dérogation au premier alinéa du présent I, pour l'application de la
+tarification au titre du risque “ accidents du travail et maladies
+professionnelles ”, l'effectif pris en compte est celui de la dernière année
+connue.
+
+L'effectif à prendre en compte pour l'année de création du premier emploi
+salarié titulaire d'un contrat de travail dans l'entreprise correspond à
+l'effectif présent le dernier jour du mois au cours duquel a été réalisée
+cette première embauche.
+
+Un décret en Conseil d'Etat définit les catégories de personnes incluses dans
+l'effectif et les modalités de leur décompte.
+
+II.-Le franchissement à la hausse d'un seuil d'effectif salarié est pris en
+compte lorsque ce seuil a été atteint ou dépassé pendant cinq années civiles
+consécutives.
+
+Le franchissement à la baisse d'un seuil d'effectif sur une année civile a
+pour effet de faire à nouveau courir la règle énoncée au premier alinéa du
+présent II.
+
+III.-Au sens du présent code, les salariés mis à la disposition, en tout ou
+partie, d'un ou de plusieurs de ses membres par un groupement d'employeurs ne
+sont pas pris en compte dans l'effectif de ce groupement d'employeurs, sauf en
+ce qui concerne l'application des dispositions relatives à la tarification des
+risques d'accidents du travail et de maladies professionnelles.
+
+IV.-Au sens du présent code, les salariés mis à disposition par un groupement
+d'employeurs sont pris en compte par l'entreprise utilisatrice à due
+proportion de leur temps de travail, pour le calcul de ses effectifs, sauf en
+ce qui concerne l'application des dispositions relatives à la tarification des
+risques d'accidents du travail et de maladies professionnelles.
+
+```catala
+champ d'application FranchissementSeuil:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition seuil_atteint_cette_année égal à effectif_année >= seuil
+
+  # II, premier alinéa : le franchissement à la hausse est pris en compte
+  # lorsque le seuil a été atteint ou dépassé pendant cinq années civiles
+  # consécutives. Second alinéa : une année sous le seuil fait à nouveau
+  # courir ce délai.
+  définition seuil_pris_en_compte égal à
+    non (texte sous forme AucunTexte)
+    et seuil_atteint_cette_année
+    et nombre de effectifs_cinq_années_précédentes = 5
+    et (pour tout e parmi effectifs_cinq_années_précédentes on a e >= seuil)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCinqAnnées:
+  résultat sixième_année contenu FranchissementSeuil
+  résultat cinquième_année contenu FranchissementSeuil
+  résultat retombé contenu FranchissementSeuil
+  résultat sous_le_seuil contenu FranchissementSeuil
+
+champ d'application TestCinqAnnées:
+  # Seuil de 11 atteint de 2020 à 2024 : il s'applique en 2025.
+  définition sixième_année égal à résultat de FranchissementSeuil avec {
+    -- date_appréciation: |2025-01-01|
+    -- seuil: 11,0
+    -- effectif_année: 12,5
+    -- effectifs_cinq_années_précédentes: [11,0; 11,2; 12,0; 13,0; 12,0]
+  }
+  # En 2024, quatre années seulement : pas encore.
+  définition cinquième_année égal à résultat de FranchissementSeuil avec {
+    -- date_appréciation: |2024-01-01|
+    -- seuil: 11,0
+    -- effectif_année: 12,0
+    -- effectifs_cinq_années_précédentes: [9,0; 11,0; 11,2; 12,0; 13,0]
+  }
+  # Une année à 10,99 fait repartir le délai.
+  définition retombé égal à résultat de FranchissementSeuil avec {
+    -- date_appréciation: |2026-01-01|
+    -- seuil: 11,0
+    -- effectif_année: 12,0
+    -- effectifs_cinq_années_précédentes: [11,2; 12,0; 10,99; 12,0; 12,5]
+  }
+  définition sous_le_seuil égal à résultat de FranchissementSeuil avec {
+    -- date_appréciation: |2026-01-01|
+    -- seuil: 11,0
+    -- effectif_année: 10,0
+    -- effectifs_cinq_années_précédentes: [11,0; 11,2; 12,0; 13,0; 12,0]
+  }
+  assertion sixième_année.seuil_pris_en_compte
+  assertion sixième_année.texte sous forme Securitesocialel1301_2025_01_01
+  assertion non cinquième_année.seuil_pris_en_compte
+  assertion cinquième_année.seuil_atteint_cette_année
+  assertion non retombé.seuil_pris_en_compte
+  assertion non sous_le_seuil.seuil_pris_en_compte
+
+#[test]
+déclaration champ d'application TestEmployeurRécent:
+  résultat r contenu FranchissementSeuil
+
+champ d'application TestEmployeurRécent:
+  # Deux années d'existence seulement.
+  définition r égal à résultat de FranchissementSeuil avec {
+    -- date_appréciation: |2026-01-01|
+    -- seuil: 50,0
+    -- effectif_année: 60,0
+    -- effectifs_cinq_années_précédentes: [55,0; 58,0]
+  }
+  assertion non r.seuil_pris_en_compte
+```

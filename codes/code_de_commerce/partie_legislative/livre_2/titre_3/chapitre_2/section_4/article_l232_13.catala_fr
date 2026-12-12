@@ -1,0 +1,143 @@
+> Module Ccom_l232_13
+
+## Code de commerce, article L232-13
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 4 : Des bénéfices_
+
+**Mise en paiement des dividendes : neuf mois après la clôture.** Le champ
+MiseEnPaiementDividendes donne le dernier jour pour mettre en paiement les
+dividendes votés : neuf mois après la clôture de l'exercice (alinéa 2). Une
+seule rédaction, en vigueur depuis le 21 septembre 2000
+(LEGIARTI000006229032), vérifiée le 12 décembre 2026 dans la base LEGI de la
+DILA.
+
+Lectures retenues : la date d'appréciation est la date de clôture de
+l'exercice ; une clôture au dernier jour d'un mois donne le dernier jour du
+neuvième mois suivant (30 juin : 31 mars ; 31 mai : 28 ou 29 février), une
+autre clôture garde son quantième. Laissé à l'appréciation : la prolongation
+accordée par décision de justice, et les modalités de paiement fixées par
+l'assemblée (alinéa 1).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23213_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MiseEnPaiementDividendes:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml23213_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006229032
+
+Les modalités de mise en paiement des dividendes votés par l'assemblée
+générale sont fixées par elle ou, à défaut, par le conseil d'administration,
+le directoire ou les gérants, selon le cas.
+
+Toutefois, la mise en paiement des dividendes doit avoir lieu dans un délai
+maximal de neuf mois après la clôture de l'exercice. La prolongation de ce
+délai peut être accordée par décision de justice.
+
+### Calcul
+
+```catala
+champ d'application MiseEnPaiementDividendes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2 : « dans un délai maximal de neuf mois après la clôture de
+  # l'exercice ».
+  définition date_limite sous condition
+    texte sous forme Ccoml23213_2000_09_21
+  conséquence égal à
+    soit neuf_mois égal à
+      Date.ajout_arrondi_inférieur de date_appréciation, 9 mois dans
+    si date_appréciation = Date.dernier_jour_du_mois de date_appréciation
+    alors Date.dernier_jour_du_mois de neuf_mois
+    sinon neuf_mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClôtureDécembre:
+  résultat r contenu MiseEnPaiementDividendes
+
+champ d'application TestClôtureDécembre:
+  définition r égal à résultat de MiseEnPaiementDividendes avec
+    { -- date_appréciation: |2025-12-31| }
+  assertion r.date_limite = |2026-09-30|
+
+#[test]
+déclaration champ d'application TestClôtureJuin:
+  résultat r contenu MiseEnPaiementDividendes
+
+champ d'application TestClôtureJuin:
+  # 30 juin, fin de mois : 31 mars.
+  définition r égal à résultat de MiseEnPaiementDividendes avec
+    { -- date_appréciation: |2026-06-30| }
+  assertion r.date_limite = |2027-03-31|
+
+#[test]
+déclaration champ d'application TestClôtureMai:
+  résultat r contenu MiseEnPaiementDividendes
+
+champ d'application TestClôtureMai:
+  # 31 mai 2027 : 29 février 2028, année bissextile.
+  définition r égal à résultat de MiseEnPaiementDividendes avec
+    { -- date_appréciation: |2027-05-31| }
+  assertion r.date_limite = |2028-02-29|
+
+#[test]
+déclaration champ d'application TestClôtureFévrierBissextile:
+  résultat r contenu MiseEnPaiementDividendes
+
+champ d'application TestClôtureFévrierBissextile:
+  # 29 février 2024, fin de mois : 30 novembre 2024.
+  définition r égal à résultat de MiseEnPaiementDividendes avec
+    { -- date_appréciation: |2024-02-29| }
+  assertion r.date_limite = |2024-11-30|
+
+#[test]
+déclaration champ d'application TestClôtureEnCoursDeMois:
+  résultat r contenu MiseEnPaiementDividendes
+
+champ d'application TestClôtureEnCoursDeMois:
+  # 15 mars : 15 décembre.
+  définition r égal à résultat de MiseEnPaiementDividendes avec
+    { -- date_appréciation: |2026-03-15| }
+  assertion r.date_limite = |2026-12-15|
+```

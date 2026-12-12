@@ -1,0 +1,165 @@
+> Module Travail_d6243_5
+
+## Code du travail, article D6243-5
+
+_Partie réglementaire ; Sixième partie : La formation professionnelle tout au long de la vie ; Livre II : L'apprentissage ; Titre IV : Financement de l'apprentissage ; Chapitre III : Aides à l'apprentissage ; Section 2 : Exonération de charges salariales_
+
+**Plafond de l'exonération de cotisations salariales de l'apprenti.** Le
+champ Plafond donne le plafond de l'article L. 6243-2 : 79 % du salaire
+minimum de croissance en vigueur au titre du mois considéré ; 50 % pour les
+contrats d'apprentissage conclus à compter du 1er mars 2025 (décret
+n° 2025-290 du 28 mars 2025, article 2). Les contrats conclus avant gardent
+le plafond de 79 %.
+
+Le salaire minimum du mois est une entrée (pour la durée de travail du
+mois). Lecture retenue : le texte ne dit pas comment arrondir, le produit
+est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild62435_2019_01_01
+  -- Travaild62435_2025_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Plafond:
+  # Un jour du mois considéré.
+  entrée date_appréciation contenu date
+  entrée date_de_conclusion_du_contrat contenu date
+  # Salaire minimum de croissance en vigueur au titre du mois.
+  entrée salaire_minimum_du_mois contenu argent
+  interne texte contenu Texte
+  résultat part_du_salaire_minimum contenu décimal
+  résultat plafond contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Travaild62435_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-03-31|
+  conséquence égal à Travaild62435_2025_03_31
+```
+
+### Version du 2019-01-01 au 2025-03-31 | LEGIARTI000038027062
+
+Le plafond mentionné à l'article L. 6243-2 est égal à 79 % du salaire minimum
+de croissance en vigueur au titre du mois considéré.
+
+### Version à compter du 2025-03-31 | LEGIARTI000051400212
+
+Le plafond mentionné à l'article L. 6243-2 est égal à 50 % du salaire minimum
+de croissance en vigueur au titre du mois considéré.
+
+```catala
+champ d'application Plafond:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition part_du_salaire_minimum égal à 0,0
+
+  # Rédaction de 2019 : 79 % ; elle reste applicable aux contrats conclus
+  # avant le 1er mars 2025 (décret n° 2025-290, article 2).
+  étiquette ancien_plafond
+  exception sans_texte
+  définition part_du_salaire_minimum sous condition
+    texte sous forme Travaild62435_2019_01_01
+    ou texte sous forme Travaild62435_2025_03_31
+  conséquence égal à 0,79
+
+  # Rédaction du 31 mars 2025 : 50 %, pour les cotisations dues au titre
+  # des contrats conclus à compter du 1er mars 2025, y compris pour mars.
+  exception ancien_plafond
+  définition part_du_salaire_minimum sous condition
+    non (texte sous forme AucunTexte)
+    et date_de_conclusion_du_contrat >= |2025-03-01|
+  conséquence égal à 0,50
+
+  définition plafond égal à salaire_minimum_du_mois * part_du_salaire_minimum
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlafond:
+  résultat ancien contenu Plafond
+  résultat ancien_en_2026 contenu Plafond
+  résultat nouveau contenu Plafond
+  résultat premier_mars contenu Plafond
+  résultat veille contenu Plafond
+
+champ d'application TestPlafond:
+  # SMIC mensuel de 2025 : 11,88 € × 1 820 / 12 = 1 801,80 €.
+  définition ancien égal à résultat de Plafond avec {
+    -- date_appréciation: |2025-01-31|
+    -- date_de_conclusion_du_contrat: |2024-09-01|
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion ancien.plafond = 1 423,42 €
+  # Contrat de 2024, mois de 2026 : toujours 79 %.
+  définition ancien_en_2026 égal à résultat de Plafond avec {
+    -- date_appréciation: |2026-12-12|
+    -- date_de_conclusion_du_contrat: |2024-09-01|
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion ancien_en_2026.part_du_salaire_minimum = 0,79
+  définition nouveau égal à résultat de Plafond avec {
+    -- date_appréciation: |2026-12-12|
+    -- date_de_conclusion_du_contrat: |2025-09-01|
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion nouveau.plafond = 900,90 €
+  # Contrat conclu le 1er mars 2025, paie de mars : 50 %.
+  définition premier_mars égal à résultat de Plafond avec {
+    -- date_appréciation: |2025-03-15|
+    -- date_de_conclusion_du_contrat: |2025-03-01|
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion premier_mars.part_du_salaire_minimum = 0,50
+  définition veille égal à résultat de Plafond avec {
+    -- date_appréciation: |2025-04-30|
+    -- date_de_conclusion_du_contrat: |2025-02-28|
+    -- salaire_minimum_du_mois: 1 801,80 €
+  }
+  assertion veille.part_du_salaire_minimum = 0,79
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Plafond
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de Plafond avec {
+    -- date_appréciation: |2026-12-12|
+    -- date_de_conclusion_du_contrat: |2025-09-01|
+    -- salaire_minimum_du_mois: 85 899 345,92 €
+  }
+  assertion r.plafond = 42 949 672,96 €
+```

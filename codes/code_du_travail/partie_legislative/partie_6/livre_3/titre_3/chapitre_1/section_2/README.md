@@ -2,10 +2,10 @@
 
 [Code du travail](../../../../../../README.md) › [Partie législative](../../../../../README.md) › [Sixième partie : La formation professionnelle tout au long de la vie](../../../../README.md) › [Livre III : La formation professionnelle continue](../../../README.md) › [Titre III : Financement de la formation professionnelle continue](../../README.md) › [Chapitre Ier : Participation des employeurs au développement de la formation professionnelle continue](../README.md)
 
-3 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+3 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
-- [Article L6331-3](article_l6331_3.md)
+- [Article L6331-3](article_l6331_3.catala_fr): in Catala, module Travail_l6331_3
 - [Article L6331-4](article_l6331_4.md)
 - [Article L6331-5](article_l6331_5.md)

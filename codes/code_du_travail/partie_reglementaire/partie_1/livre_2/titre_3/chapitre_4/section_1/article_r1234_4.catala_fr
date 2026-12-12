@@ -1,0 +1,163 @@
+> Module Travail_r1234_4
+
+## Code du travail, article R1234-4
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre IV : Conséquences du licenciement ; Section 1 : Indemnité de licenciement_
+
+**What this article computes.** Le champ SalaireDeRéférence
+donne le salaire à prendre en considération pour l'indemnité de
+licenciement, selon la formule la plus avantageuse pour le salarié : la
+moyenne mensuelle des douze derniers mois précédant le licenciement, ou de
+l'ensemble des mois quand la durée de service est inférieure à douze mois
+(1°) ; ou le tiers des trois derniers mois, les primes et gratifications
+annuelles ou exceptionnelles versées pendant cette période n'étant prises
+en compte qu'à due proportion (2°).
+
+Lecture retenue : la proportion des primes annuelles ou exceptionnelles
+dépend de la période qu'elles rémunèrent ; l'appelant donne le total des
+trois derniers mois avec ces primes déjà ramenées à due proportion (3/12
+d'une prime annuelle). Le texte ne dit pas comment arrondir : chaque moyenne
+est arrondie au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr12344_2017_09_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireDeRéférence:
+  entrée date_appréciation contenu date
+  # Rémunération brute des douze derniers mois, ou de tous les mois de
+  # service s'il y en a moins de douze.
+  entrée rémunération_douze_mois contenu argent
+  # Nombre de ces mois : 12, ou moins (au moins 1).
+  entrée nombre_de_mois contenu entier
+  # Rémunération brute des trois derniers mois, primes annuelles ou
+  # exceptionnelles ramenées à due proportion.
+  entrée rémunération_trois_mois contenu argent
+  interne texte contenu Texte
+  résultat moyenne_douze_mois contenu argent
+  résultat tiers_trois_mois contenu argent
+  résultat salaire_de_référence contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-09-27|
+  conséquence égal à Travailr12344_2017_09_27
+```
+
+### Version à compter du 2017-09-27 | LEGIARTI000035644695
+
+Le salaire à prendre en considération pour le calcul de l'indemnité de
+licenciement est, selon la formule la plus avantageuse pour le salarié :
+
+1° Soit la moyenne mensuelle des douze derniers mois précédant le
+licenciement, ou lorsque la durée de service du salarié est inférieure à douze
+mois, la moyenne mensuelle de la rémunération de l'ensemble des mois précédant
+le licenciement ;
+
+2° Soit le tiers des trois derniers mois. Dans ce cas, toute prime ou
+gratification de caractère annuel ou exceptionnel, versée au salarié pendant
+cette période, n'est prise en compte que dans la limite d'un montant calculé à
+due proportion.
+
+```catala
+champ d'application SalaireDeRéférence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1° : moyenne mensuelle des douze derniers mois, ou de l'ensemble des
+  # mois.
+  définition moyenne_douze_mois sous condition texte sous forme Travailr12344_2017_09_27
+  conséquence égal à rémunération_douze_mois / (décimal de nombre_de_mois)
+  # 2° : le tiers des trois derniers mois.
+  définition tiers_trois_mois sous condition texte sous forme Travailr12344_2017_09_27
+  conséquence égal à rémunération_trois_mois / 3,0
+
+  # « selon la formule la plus avantageuse pour le salarié ».
+  définition salaire_de_référence égal à
+    Argent.max de moyenne_douze_mois, tiers_trois_mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-09-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTroisMois:
+  résultat r contenu SalaireDeRéférence
+
+champ d'application TestTroisMois:
+  définition r égal à résultat de SalaireDeRéférence avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_douze_mois: 36 000 €
+    -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 600 €
+  }
+  assertion r.moyenne_douze_mois = 3 000 €
+  assertion r.tiers_trois_mois = 3 200 €
+  assertion r.salaire_de_référence = 3 200 €
+
+#[test]
+déclaration champ d'application TestDouzeMois:
+  résultat r contenu SalaireDeRéférence
+
+champ d'application TestDouzeMois:
+  définition r égal à résultat de SalaireDeRéférence avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_douze_mois: 40 000 €
+    -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 9 000 €
+  }
+  assertion r.salaire_de_référence = 3 333,33 €
+
+#[test]
+déclaration champ d'application TestNeufMois:
+  résultat r contenu SalaireDeRéférence
+
+champ d'application TestNeufMois:
+  # Neuf mois de service : moyenne sur neuf mois.
+  définition r égal à résultat de SalaireDeRéférence avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_douze_mois: 18 000 €
+    -- nombre_de_mois: 9
+    -- rémunération_trois_mois: 5 700 €
+  }
+  assertion r.salaire_de_référence = 2 000 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu SalaireDeRéférence
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de SalaireDeRéférence avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_douze_mois: 360 000 000 €
+    -- nombre_de_mois: 12
+    -- rémunération_trois_mois: 60 000 000 €
+  }
+  assertion r.salaire_de_référence = 30 000 000 €
+```

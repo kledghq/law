@@ -1,0 +1,161 @@
+> Module Travail_r1234_2
+
+## Code du travail, article R1234-2
+
+_Partie réglementaire ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre IV : Conséquences du licenciement ; Section 1 : Indemnité de licenciement_
+
+**What this article computes.** Le champ IndemnitéMinimale
+calcule le minimum de l'indemnité légale de licenciement : un quart de mois
+de salaire par année d'ancienneté jusqu'à dix ans (1°), un tiers de mois par
+année à partir de dix ans (2°). En cas d'année incomplète, l'indemnité est
+calculée à proportion des mois complets (article R1234-1). Le salaire de
+référence est celui de l'article R1234-4 ; le droit à l'indemnité est à
+l'article L1234-9.
+
+Lecture retenue : le texte ne dit pas comment arrondir ; l'indemnité est
+calculée en une fois et arrondie au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr12342_2017_09_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application IndemnitéMinimale:
+  entrée date_appréciation contenu date
+  # Salaire mensuel de référence (R1234-4).
+  entrée salaire_de_référence contenu argent
+  # Ancienneté : années pleines, et mois complets au-delà (0 à 11).
+  entrée années_pleines contenu entier
+  entrée mois_complets contenu entier
+  interne texte contenu Texte
+  interne ancienneté contenu décimal
+  résultat années_jusqu_à_dix contenu décimal
+  résultat années_au_delà_de_dix contenu décimal
+  résultat mois_de_salaire contenu décimal
+  résultat indemnité contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-09-27|
+  conséquence égal à Travailr12342_2017_09_27
+```
+
+### Version à compter du 2017-09-27 | LEGIARTI000035644692
+
+L'indemnité de licenciement ne peut être inférieure aux montants suivants :
+
+1° Un quart de mois de salaire par année d'ancienneté pour les années jusqu'à
+dix ans ;
+
+2° Un tiers de mois de salaire par année d'ancienneté pour les années à partir
+de dix ans.
+
+```catala
+champ d'application IndemnitéMinimale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # R1234-1 : années de service et mois accomplis au-delà des années
+  # pleines, à proportion des mois complets.
+  définition ancienneté égal à
+    (décimal de années_pleines) + (décimal de mois_complets) / 12,0
+
+  # 1° : un quart de mois par année jusqu'à dix ans.
+  définition années_jusqu_à_dix sous condition texte sous forme Travailr12342_2017_09_27
+  conséquence égal à Décimal.min de ancienneté, 10,0
+  # 2° : un tiers de mois par année à partir de dix ans.
+  définition années_au_delà_de_dix sous condition texte sous forme Travailr12342_2017_09_27
+  conséquence égal à Décimal.positif de (ancienneté - 10,0)
+
+  définition mois_de_salaire égal à
+    années_jusqu_à_dix / 4,0 + années_au_delà_de_dix / 3,0
+  définition indemnité égal à salaire_de_référence * mois_de_salaire
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-09-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCinqAns:
+  résultat r contenu IndemnitéMinimale
+
+champ d'application TestCinqAns:
+  # 5 ans à 3 000 € : 5 × 1/4 × 3 000.
+  définition r égal à résultat de IndemnitéMinimale avec {
+    -- date_appréciation: |2026-12-12|
+    -- salaire_de_référence: 3 000 €
+    -- années_pleines: 5
+    -- mois_complets: 0
+  }
+  assertion r.indemnité = 3 750 €
+
+#[test]
+déclaration champ d'application TestDouzeAnsSixMois:
+  résultat r contenu IndemnitéMinimale
+
+champ d'application TestDouzeAnsSixMois:
+  # 12 ans et 6 mois à 2 000 € : (10/4 + 2,5/3) × 2 000 = 6 666,67 €.
+  définition r égal à résultat de IndemnitéMinimale avec {
+    -- date_appréciation: |2026-12-12|
+    -- salaire_de_référence: 2 000 €
+    -- années_pleines: 12
+    -- mois_complets: 6
+  }
+  assertion r.années_jusqu_à_dix = 10,0
+  assertion r.années_au_delà_de_dix = 2,5
+  assertion r.indemnité = 6 666,67 €
+
+#[test]
+déclaration champ d'application TestHuitMois:
+  résultat r contenu IndemnitéMinimale
+
+champ d'application TestHuitMois:
+  # 8 mois à 2 400 € : 8/12 × 1/4 × 2 400.
+  définition r égal à résultat de IndemnitéMinimale avec {
+    -- date_appréciation: |2026-12-12|
+    -- salaire_de_référence: 2 400 €
+    -- années_pleines: 0
+    -- mois_complets: 8
+  }
+  assertion r.indemnité = 400 €
+
+#[test]
+déclaration champ d'application TestDixAns:
+  résultat r contenu IndemnitéMinimale
+
+champ d'application TestDixAns:
+  # Dix ans à 30 000 000 € : 2,5 mois.
+  définition r égal à résultat de IndemnitéMinimale avec {
+    -- date_appréciation: |2026-12-12|
+    -- salaire_de_référence: 30 000 000 €
+    -- années_pleines: 10
+    -- mois_complets: 0
+  }
+  assertion r.années_au_delà_de_dix = 0,0
+  assertion r.indemnité = 75 000 000 €
+```

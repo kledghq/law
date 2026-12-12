@@ -1,0 +1,119 @@
+> Module Securite_sociale_l137_40
+
+## Code de la sécurité sociale, article L137-40
+
+_Partie législative ; Livre I : Généralités - Dispositions communes à tout ou partie des régimes de base ; Titre III : Dispositions communes relatives au financement ; Chapitre 7 : Recettes diverses ; Section 14 : Contribution de solidarité pour l'autonomie et contribution additionnelle de solidarité pour l'autonomie_
+
+**What this article computes.** ContributionSolidaritéAutonomie
+donne la contribution de solidarité pour l'autonomie due par l'employeur :
+0,3 % de l'assiette des cotisations patronales d'assurance maladie. Une seule
+rédaction, depuis le 1er janvier 2021 ; avant cette date la contribution
+était à l'article L. 14-10-4 du code de l'action sociale et des familles, qui
+n'est pas écrit ici.
+
+Le texte ne fixe pas d'arrondi : la contribution est au centime le plus
+proche. Comparé à OpenFisca (openfisca/openfisca_comparaisons.catala_fr) : taux égal.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel13740_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ContributionSolidaritéAutonomie:
+  entrée date_appréciation contenu date
+  # Assiette des cotisations patronales d'assurance maladie.
+  entrée assiette contenu argent
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  résultat taux contenu décimal
+  résultat contribution contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Securitesocialel13740_2021_01_01
+```
+
+### Version à compter du 2021-01-01 | LEGIARTI000042675240
+
+Est instituée une contribution de solidarité pour l'autonomie au taux de 0,3
+%, due par les employeurs privés et publics. Cette contribution a la même
+assiette que les cotisations patronales d'assurance maladie affectées au
+financement des régimes de base de l'assurance maladie.
+
+Elle est recouvrée dans les mêmes conditions et sous les mêmes garanties que
+les cotisations mentionnées au premier alinéa.
+
+### Règles
+
+```catala
+champ d'application ContributionSolidaritéAutonomie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition taux égal à 0,0
+
+  # Premier alinéa.
+  exception sans_texte
+  définition taux sous condition texte sous forme Securitesocialel13740_2021_01_01
+  conséquence égal à 0,3%
+
+  définition contribution égal à assiette * taux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestContribution:
+  résultat avant contenu ContributionSolidaritéAutonomie
+  résultat r contenu ContributionSolidaritéAutonomie
+  résultat grand contenu ContributionSolidaritéAutonomie
+
+champ d'application TestContribution:
+  définition avant égal à résultat de ContributionSolidaritéAutonomie avec {
+    -- date_appréciation: |2020-12-31|
+    -- assiette: 3 000 €
+  }
+  définition r égal à résultat de ContributionSolidaritéAutonomie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 3 000 €
+  }
+  # Plus de 2^31 centimes.
+  définition grand égal à résultat de ContributionSolidaritéAutonomie avec {
+    -- date_appréciation: |2026-06-30|
+    -- assiette: 30 000 000 €
+  }
+  assertion non avant.applicable
+  assertion avant.contribution = 0 €
+  assertion r.contribution = 9 €
+  assertion grand.contribution = 90 000 €
+```

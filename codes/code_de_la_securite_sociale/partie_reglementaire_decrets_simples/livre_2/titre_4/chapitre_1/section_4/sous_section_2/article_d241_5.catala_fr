@@ -1,0 +1,213 @@
+> Module Securite_sociale_d241_5
+
+## Code de la sécurité sociale, article D241-5
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 2 : Services à la personne._
+
+**Aide à domicile : condition d'âge et plafond de rémunération de
+l'exonération de l'article L. 241-10, I, a.** Le champ AideÀDomicile donne
+l'âge à partir duquel une personne (ou l'un des membres du couple) a droit à
+l'exonération de cotisations patronales sur la rémunération de son aide à
+domicile : soixante-dix ans, quatre-vingts ans depuis le 11 avril 2026 ; et
+le plafond de rémunération par mois : soixante-cinq fois la valeur horaire
+du salaire minimum de croissance en vigueur au premier jour du mois.
+
+La date d'appréciation est le premier jour du mois ; le salaire minimum
+horaire est une entrée. Lecture retenue : le texte ne dit pas comment
+arrondir, le produit est exact au centime. Ne sont pas écrits : l'âge de
+soixante-dix ans gardé pour le II de l'article L. 241-10 (rédaction de
+2026), l'âge des personnes du d du I (article L. 161-17-2 puis L. 351-1-5),
+ni l'exonération elle-même (article L. 241-10).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed2415_2011_07_01
+  -- Securitesocialed2415_2023_09_01
+  -- Securitesocialed2415_2026_04_11
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AideÀDomicile:
+  # Premier jour du mois considéré.
+  entrée date_appréciation contenu date
+  # Âge de la personne, ou du plus âgé des membres du couple.
+  entrée âge contenu entier
+  entrée smic_horaire contenu argent
+  interne texte contenu Texte
+  résultat âge_requis contenu entier
+  résultat condition_d_âge_remplie contenu booléen
+  résultat plafond_mensuel contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-07-01|
+  conséquence égal à Securitesocialed2415_2011_07_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-09-01|
+  conséquence égal à Securitesocialed2415_2023_09_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2026-04-11|
+  conséquence égal à Securitesocialed2415_2026_04_11
+```
+
+### Version du 2011-07-01 au 2023-09-01 | LEGIARTI000023397630
+
+Pour l'application de l'article L. 241-10, les conditions d'âge sont les
+suivantes :
+
+-soixante-dix ans, pour les personnes mentionnées au a de cet article ; pour
+les couples, la condition est satisfaite dès lors que l'un de ses membres a
+atteint cet âge ;
+
+-l'âge prévu par l'article L. 161-17-2, pour les personnes mentionnées au d du
+même article lorsqu'une condition d'âge est requise.
+
+Le plafond de rémunération prévu au a du I de l'article L. 241-10 est fixé,
+par mois, à soixante-cinq fois la valeur horaire du salaire minimum de
+croissance en vigueur au premier jour du mois considéré.
+
+### Version du 2023-09-01 au 2026-04-11 | LEGIARTI000047634579
+
+Pour l'application de l'article L. 241-10, les conditions d'âge sont les
+suivantes :
+
+-soixante-dix ans, pour les personnes mentionnées au a de cet article ; pour
+les couples, la condition est satisfaite dès lors que l'un de ses membres a
+atteint cet âge ;
+
+-l'âge prévu par l'article L. 351-1-5, pour les personnes mentionnées au d du
+même article lorsqu'une condition d'âge est requise.
+
+Le plafond de rémunération prévu au a du I de l'article L. 241-10 est fixé,
+par mois, à soixante-cinq fois la valeur horaire du salaire minimum de
+croissance en vigueur au premier jour du mois considéré.
+
+### Version à compter du 2026-04-11 | LEGIARTI000053789256
+
+Pour l'application de l'article L. 241-10, les conditions d'âge sont les
+suivantes :
+
+- quatre-vingts ans, pour les personnes mentionnées au a du I du même article.
+Pour les couples, la condition est satisfaite dès lors que l'un de ses membres
+a atteint cet âge ;
+
+- soixante-dix ans pour l'application du II du même article à ces mêmes
+personnes ;
+
+- l'âge prévu par l'article L. 351-1-5, pour les personnes mentionnées au d du
+même article lorsqu'une condition d'âge est requise.
+
+Le plafond de rémunération prévu au a du I de l'article L. 241-10 est fixé,
+par mois, à soixante-cinq fois la valeur horaire du salaire minimum de
+croissance en vigueur au premier jour du mois considéré.
+
+```catala
+champ d'application AideÀDomicile:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition âge_requis égal à 0
+
+  # « soixante-dix ans, pour les personnes mentionnées au a »
+  exception sans_texte
+  définition âge_requis sous condition
+    texte sous forme Securitesocialed2415_2011_07_01
+    ou texte sous forme Securitesocialed2415_2023_09_01
+  conséquence égal à 70
+
+  # « quatre-vingts ans, pour les personnes mentionnées au a du I »
+  exception sans_texte
+  définition âge_requis sous condition
+    texte sous forme Securitesocialed2415_2026_04_11
+  conséquence égal à 80
+
+  définition condition_d_âge_remplie égal à
+    non (texte sous forme AucunTexte) et âge >= âge_requis
+
+  # Dernier alinéa (les trois rédactions) : soixante-cinq fois la valeur
+  # horaire du salaire minimum de croissance.
+  définition plafond_mensuel égal à
+    si texte sous forme AucunTexte alors 0 € sinon smic_horaire * 65,0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2011-06-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAideÀDomicile:
+  résultat en_2025 contenu AideÀDomicile
+  résultat veille contenu AideÀDomicile
+  résultat en_2026 contenu AideÀDomicile
+  résultat à_80_ans contenu AideÀDomicile
+
+champ d'application TestAideÀDomicile:
+  # SMIC de 11,88 € : 65 × 11,88 € = 772,20 €.
+  définition en_2025 égal à résultat de AideÀDomicile avec {
+    -- date_appréciation: |2025-06-01|
+    -- âge: 70
+    -- smic_horaire: 11,88 €
+  }
+  assertion en_2025.condition_d_âge_remplie
+  assertion en_2025.plafond_mensuel = 772,20 €
+  définition veille égal à résultat de AideÀDomicile avec {
+    -- date_appréciation: |2026-04-10|
+    -- âge: 75
+    -- smic_horaire: 12,02 €
+  }
+  assertion veille.condition_d_âge_remplie
+  définition en_2026 égal à résultat de AideÀDomicile avec {
+    -- date_appréciation: |2026-04-11|
+    -- âge: 75
+    -- smic_horaire: 12,02 €
+  }
+  assertion en_2026.âge_requis = 80
+  assertion non en_2026.condition_d_âge_remplie
+  assertion en_2026.plafond_mensuel = 781,30 €
+  définition à_80_ans égal à résultat de AideÀDomicile avec {
+    -- date_appréciation: |2026-12-01|
+    -- âge: 80
+    -- smic_horaire: 12,02 €
+  }
+  assertion à_80_ans.condition_d_âge_remplie
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AideÀDomicile
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de AideÀDomicile avec {
+    -- date_appréciation: |2026-12-01|
+    -- âge: 80
+    -- smic_horaire: 1 000 000 €
+  }
+  assertion r.plafond_mensuel = 65 000 000 €
+```

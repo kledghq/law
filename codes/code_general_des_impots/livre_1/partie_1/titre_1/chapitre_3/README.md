@@ -2,13 +2,13 @@
 
 [Code général des impôts](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première Partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-34 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+34 articles, 3 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Section 0I : Contribution exceptionnelle sur les hauts revenus.](section_0i/README.md): 1 article
 - [Section 0I bis : Contribution différentielle applicable à certains contribuables titulaires de hauts revenus](section_0i_bis/README.md): 1 article
-- [Section II : Taxe sur les salaires](section_2/README.md): 12 articles
+- [Section II : Taxe sur les salaires](section_2/README.md): 12 articles, 2 in Catala
 - [Section II ter : Contribution pour le financement des aides à l'accession à la propriété.](section_2_ter/README.md): 1 article
 - [Section II bis : Taxe annuelle sur les locaux à usage de bureaux, les locaux commerciaux et les locaux de stockage perçue dans la région Ile-de-France](section_2_bis/README.md): 1 article
 - [Section III : Taxe annuelle sur les logements vacants.](section_3/README.md): 1 article

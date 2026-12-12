@@ -2,12 +2,12 @@
 
 [Code de commerce](../../../README.md) › [Partie législative](../../README.md) › [LIVRE IV : De la liberté des prix et de la concurrence.](../README.md)
 
-45 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+45 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Chapitre préliminaire : Dispositions générales.](chapitre_preliminaire/README.md): 1 article
-- [Chapitre Ier : De la transparence.](chapitre_1/README.md): 23 articles, 1 in Catala
+- [Chapitre Ier : De la transparence.](chapitre_1/README.md): 23 articles, 2 in Catala
 - [Chapitre II : Des pratiques restrictives de concurrence.](chapitre_2/README.md): 12 articles
 - [Chapitre III : Autres pratiques prohibées.](chapitre_3/README.md): 8 articles
 - [Chapitre IV : Dispositions générales](chapitre_4/README.md): 1 article

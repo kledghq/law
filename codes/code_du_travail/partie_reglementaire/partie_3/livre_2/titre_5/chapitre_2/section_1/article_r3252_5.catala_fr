@@ -1,0 +1,136 @@
+> Module Travail_r3252_5
+
+## Code du travail, article R3252-5
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre V : Protection du salaire ; Chapitre II : Saisies et cessions ; Section 1 : Dispositions communes_
+
+**What this article computes.** Le champ SommeLaissée applique
+la somme laissée dans tous les cas à la disposition du salarié dont la
+rémunération est saisie ou cédée : le montant forfaitaire du revenu de
+solidarité active pour un foyer d'une seule personne (article L262-2 du
+code de l'action sociale et des familles). La retenue demandée est réduite
+pour que la rémunération restante ne passe pas sous ce montant. Le montant
+forfaitaire, fixé par décret chaque année, est une entrée.
+
+Lecture retenue : l'article vise le prélèvement des créances d'aliments
+(second alinéa de l'article L3252-5) ; le même montant est la fraction
+insaisissable de l'article L3252-3, alinéa 2, pour toute saisie : le champ
+sert aux deux. Rémunération et montant forfaitaire sont pris sur la même
+période (le mois).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travailr32525_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SommeLaissée:
+  entrée date_appréciation contenu date
+  # Rémunération nette de la période (L3252-3).
+  entrée rémunération contenu argent
+  # Retenue demandée : part saisissable (R3252-2) ou créance d'aliments.
+  entrée retenue_demandée contenu argent
+  # Montant forfaitaire du RSA pour une personne seule.
+  entrée montant_forfaitaire_rsa contenu argent
+  interne texte contenu Texte
+  résultat somme_laissée contenu argent
+  résultat retenue_maximale contenu argent
+  résultat retenue contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Travailr32525_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000031694644
+
+La somme laissée dans tous les cas à la disposition du salarié dont la
+rémunération fait l'objet d'une saisie ou d'une cession, en application du
+second alinéa de l'article L. 3252-5, est égale au montant forfaitaire
+mentionné à l'article L. 262-2 du code de l'action sociale et des familles
+fixé pour un foyer composé d'une seule personne.
+
+```catala
+champ d'application SommeLaissée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « égale au montant forfaitaire [...] fixé pour un foyer composé d'une
+  # seule personne ».
+  définition somme_laissée sous condition texte sous forme Travailr32525_2016_01_01
+  conséquence égal à montant_forfaitaire_rsa
+  définition retenue_maximale égal à
+    Argent.positif de (rémunération - somme_laissée)
+  définition retenue égal à
+    Argent.min de (Argent.positif de retenue_demandée), retenue_maximale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSommeLaissée:
+  résultat r contenu SommeLaissée
+
+champ d'application TestSommeLaissée:
+  # 700 € de rémunération, 646,52 € laissés : 53,48 € au plus.
+  définition r égal à résultat de SommeLaissée avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 700 €
+    -- retenue_demandée: 200 €
+    -- montant_forfaitaire_rsa: 646,52 €
+  }
+  assertion r.retenue_maximale = 53,48 €
+  assertion r.retenue = 53,48 €
+
+#[test]
+déclaration champ d'application TestSousLeMontant:
+  résultat r contenu SommeLaissée
+
+champ d'application TestSousLeMontant:
+  définition r égal à résultat de SommeLaissée avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 600 €
+    -- retenue_demandée: 30 €
+    -- montant_forfaitaire_rsa: 646,52 €
+  }
+  assertion r.retenue = 0 €
+
+#[test]
+déclaration champ d'application TestRetenueEntière:
+  résultat r contenu SommeLaissée
+
+champ d'application TestRetenueEntière:
+  définition r égal à résultat de SommeLaissée avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération: 30 000 000 €
+    -- retenue_demandée: 25 000 000 €
+    -- montant_forfaitaire_rsa: 646,52 €
+  }
+  assertion r.retenue = 25 000 000 €
+```

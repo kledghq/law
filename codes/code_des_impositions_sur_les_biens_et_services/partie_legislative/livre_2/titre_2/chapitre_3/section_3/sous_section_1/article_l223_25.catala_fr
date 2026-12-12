@@ -1,0 +1,134 @@
+> Module Cibs_l223_25
+
+## Code des impositions sur les biens et services, article L223-25
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 1 : Dispositions générales_
+
+**Taxe déductible d'une année de la période de déduction, à compter de
+2027.** Le champ TaxeDéductibleAnnée donne, pour un bien d'investissement,
+le montant de taxe imputé à une année de la période de déduction : 20 % de
+la taxe grevant le bien, 5 % pour un immeuble (second alinéa de l'article
+L231-31, module Cibs_l231_31), et la taxe déductible de cette année : ce
+montant multiplié par la proportion de taxe déductible de l'année. Le
+crédit-bail immobilier (article L231-32, inverse de la durée du contrat)
+n'est pas écrit. La proportion est une entrée ; l'article L223-26 (module
+Cibs_l223_26) dit quand celle de la première année est gardée. Lecture
+retenue : les montants sont arrondis au centime le plus proche. Avec les
+articles L223-24 et L223-26, succède au II de l'article 207 de l'annexe II
+au code général des impôts (module Cgian2_207), qui régularisait chaque
+année une déduction faite en une fois.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22325_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeDéductibleAnnée:
+  entrée date_appréciation contenu date
+  # Taxe grevant le bien d'investissement.
+  entrée taxe contenu argent
+  entrée immeuble contenu booléen
+  # Proportion de taxe déductible de l'année, de 0 à 1.
+  entrée proportion_déductible contenu décimal
+  interne texte contenu Texte
+  # 0 sans texte.
+  résultat fraction contenu décimal
+  résultat montant_imputé contenu argent
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22325_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525109
+
+A chaque année de la période de déduction, y compris celles à compter d'une
+interruption anticipée, est imputée une fraction égale à 20 % du montant de la
+taxe grevant le bien d'investissement. Toutefois, dans le cas d'un immeuble,
+la fraction imputée est égale au pourcentage mentionné au second alinéa de
+l'article L. 231-31.
+
+La taxe déductible au titre de chacune de ces années est égale au produit
+entre le montant imputé calculé en application du premier alinéa et la
+proportion de taxe déductible appréciée pour cette année compte tenu des
+opérations d'aval dont le bien d'investissement concerné est l'intrant pendant
+cette seule année.
+
+```catala
+champ d'application TaxeDéductibleAnnée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Premier alinéa : « une fraction égale à 20 % du montant de la taxe
+  # grevant le bien d'investissement » ; immeuble : 5 % (article L231-31).
+  définition fraction égal à
+    selon texte sous forme
+    -- AucunTexte: 0,0
+    -- Cibsl22325_2027_01_01: (si immeuble alors 5 % sinon 20 %)
+
+  définition montant_imputé égal à taxe * fraction
+
+  # Second alinéa : « le produit entre le montant imputé [...] et la
+  # proportion de taxe déductible appréciée pour cette année ».
+  définition taxe_déductible égal à montant_imputé * proportion_déductible
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+  résultat r contenu TaxeDéductibleAnnée
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  définition r égal à résultat de TaxeDéductibleAnnée avec {
+    -- date_appréciation: |2026-12-31| -- taxe: 10 000 €
+    -- immeuble: faux -- proportion_déductible: 1,0 }
+  assertion texte sous forme AucunTexte
+  assertion r.taxe_déductible = 0 €
+
+#[test]
+déclaration champ d'application TestAnnée:
+  résultat meuble contenu TaxeDéductibleAnnée
+  résultat immeuble contenu TaxeDéductibleAnnée
+  résultat grand contenu TaxeDéductibleAnnée
+
+champ d'application TestAnnée:
+  # 10 000 € de taxe, 80 % déductible : 2 000 € imputés, 1 600 € déductibles.
+  définition meuble égal à résultat de TaxeDéductibleAnnée avec {
+    -- date_appréciation: |2027-12-31| -- taxe: 10 000 €
+    -- immeuble: faux -- proportion_déductible: 0,8 }
+  # Immeuble : 200 000 € x 5 % x 0,5.
+  définition immeuble égal à résultat de TaxeDéductibleAnnée avec {
+    -- date_appréciation: |2027-12-31| -- taxe: 200 000 €
+    -- immeuble: vrai -- proportion_déductible: 0,5 }
+  # 2^33 centimes x 20 % x 0,57.
+  définition grand égal à résultat de TaxeDéductibleAnnée avec {
+    -- date_appréciation: |2027-12-31| -- taxe: 85 899 345,92 €
+    -- immeuble: faux -- proportion_déductible: 0,57 }
+  assertion meuble.montant_imputé = 2 000 €
+  assertion meuble.taxe_déductible = 1 600 €
+  assertion immeuble.montant_imputé = 10 000 €
+  assertion immeuble.taxe_déductible = 5 000 €
+  assertion grand.montant_imputé = 17 179 869,18 €
+  assertion grand.taxe_déductible = 9 792 525,43 €
+```

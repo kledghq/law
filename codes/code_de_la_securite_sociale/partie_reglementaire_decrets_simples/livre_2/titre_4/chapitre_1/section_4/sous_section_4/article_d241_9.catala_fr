@@ -1,0 +1,128 @@
+> Module Securite_sociale_d241_9
+
+## Code de la sécurité sociale, article D241-9
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 4 : Allègement général des cotisations patronales._
+
+**Régularisation de la réduction générale.** Le champ Régularisation donne
+le différentiel entre la réduction calculée sur la période et la somme des
+réductions déjà appliquées par anticipation : positif, il s'ajoute à la
+réduction du mois ; négatif, il la diminue et peut laisser un complément de
+cotisations. La même soustraction sert à la régularisation de fin d'année
+ou de fin de contrat (premier alinéa : réduction de l'année) et à la
+régularisation progressive (second alinéa : réduction calculée sur la
+période écoulée depuis le premier jour de l'année ou l'embauche, mois en
+cours compris).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed2419_2012_09_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Régularisation:
+  entrée date_appréciation contenu date
+  # Réduction calculée sur l'année, ou sur la période écoulée depuis le
+  # 1er janvier ou l'embauche (régularisation progressive).
+  entrée réduction_calculée contenu argent
+  # Somme des réductions appliquées par anticipation les mois précédents.
+  entrée réductions_appliquées contenu argent
+  interne texte contenu Texte
+  résultat différentiel contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-09-24|
+  conséquence égal à Securitesocialed2419_2012_09_24
+```
+
+### Version à compter du 2012-09-24 | LEGIARTI000026406988
+
+Les cotisations dues au titre du dernier mois ou du dernier trimestre de
+l'année tiennent compte, le cas échéant, de la régularisation du différentiel
+entre la somme des montants de la réduction mentionnée à l'article L. 241-13
+appliquée par anticipation pour les mois précédents de l'année et le montant
+de cette réduction calculée pour l'année. En cas de cessation du contrat de
+travail en cours d'année, la régularisation s'opère sur les cotisations dues
+au titre du dernier mois ou trimestre d'emploi.
+
+Une régularisation progressive des cotisations peut être opérée en cours
+d'année, d'un versement à l'autre, en faisant masse, à chaque échéance, des
+éléments nécessaires au calcul de la réduction sur la période écoulée depuis
+le premier jour de l'année ou à dater de l'embauche si elle est postérieure.
+
+```catala
+champ d'application Régularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition différentiel égal à 0 €
+
+  exception sans_texte
+  définition différentiel sous condition
+    texte sous forme Securitesocialed2419_2012_09_24
+  conséquence égal à réduction_calculée - réductions_appliquées
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-09-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégularisation:
+  résultat complément contenu Régularisation
+  résultat reprise contenu Régularisation
+
+champ d'application TestRégularisation:
+  # 4 344,65 € pour l'année, 3 900 € appliqués de janvier à novembre.
+  définition complément égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- réduction_calculée: 4 344,65 €
+    -- réductions_appliquées: 3 900 €
+  }
+  assertion complément.différentiel = 444,65 €
+  # Une prime de fin d'année ramène la réduction de l'année sous ce qui a
+  # été appliqué.
+  définition reprise égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- réduction_calculée: 2 336,40 €
+    -- réductions_appliquées: 3 900 €
+  }
+  assertion reprise.différentiel = 0 € - 1 563,60 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Régularisation
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de Régularisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- réduction_calculée: 85 899 345,92 €
+    -- réductions_appliquées: 42 949 672,96 €
+  }
+  assertion r.différentiel = 42 949 672,96 €
+```

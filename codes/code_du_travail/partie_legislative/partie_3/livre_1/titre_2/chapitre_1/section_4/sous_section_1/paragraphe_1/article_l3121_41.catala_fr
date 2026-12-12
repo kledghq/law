@@ -1,0 +1,144 @@
+> Module Travail_l3121_41
+
+## Code du travail, article L3121-41
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre Ier : Durée du travail ; Section 4 : Conventions de forfait ; Sous-section 1 : Dispositions applicables aux cadres ; Paragraphe 1 : Cadres intéressés._
+
+**What this article computes.** Le champ
+HeuresSupplémentairesPériode compte les heures supplémentaires à l'issue
+d'une période de référence supérieure à la semaine : au-delà de 1 607 heures
+quand la période est annuelle (alinéa 3), au-delà d'une moyenne de 35 heures
+par semaine sur la période sinon (alinéa 4). Le nombre de semaines de la
+période est une entrée. La durée maximale de la période (alinéa 2 : trois
+ans par accord, neuf semaines par décision de l'employeur) n'est pas
+vérifiée, ni les heures déjà payées en cours de période au-delà d'une limite
+hebdomadaire fixée par l'accord (article L3121-44).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312141_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application HeuresSupplémentairesPériode:
+  entrée date_appréciation contenu date
+  entrée période_annuelle contenu booléen
+  # Nombre de semaines de la période, quand elle n'est pas annuelle.
+  entrée semaines contenu décimal
+  # Heures de travail effectif accomplies sur la période.
+  entrée heures_accomplies contenu décimal
+  interne texte contenu Texte
+  résultat seuil contenu décimal
+  résultat heures_supplémentaires contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312141_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033020315
+
+Lorsqu'est mis en place un dispositif d'aménagement du temps de travail sur
+une période de référence supérieure à la semaine, les heures supplémentaires
+sont décomptées à l'issue de cette période de référence.
+
+Cette période de référence ne peut dépasser trois ans en cas d'accord
+collectif et neuf semaines en cas de décision unilatérale de l'employeur.
+
+Si la période de référence est annuelle, constituent des heures
+supplémentaires les heures effectuées au delà de 1 607 heures.
+
+Si la période de référence est inférieure ou supérieure à un an, constituent
+des heures supplémentaires les heures effectuées au delà d'une durée
+hebdomadaire moyenne de trente-cinq heures calculée sur la période de
+référence.
+
+```catala
+champ d'application HeuresSupplémentairesPériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 4 : moyenne de trente-cinq heures sur la période.
+  définition seuil sous condition texte sous forme Travaill312141_2016_08_10
+  conséquence égal à 35,0 * semaines
+
+  # Alinéa 3 : période annuelle, 1 607 heures.
+  exception
+  définition seuil sous condition
+    texte sous forme Travaill312141_2016_08_10 et période_annuelle
+  conséquence égal à 1607,0
+
+  définition heures_supplémentaires égal à
+    Décimal.positif de (heures_accomplies - seuil)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnuel:
+  résultat r contenu HeuresSupplémentairesPériode
+
+champ d'application TestAnnuel:
+  définition r égal à résultat de HeuresSupplémentairesPériode avec {
+    -- date_appréciation: |2026-12-12|
+    -- période_annuelle: vrai
+    -- semaines: 0,0
+    -- heures_accomplies: 1650,0
+  }
+  assertion r.seuil = 1607,0
+  assertion r.heures_supplémentaires = 43,0
+
+#[test]
+déclaration champ d'application TestAnnuel1607:
+  résultat r contenu HeuresSupplémentairesPériode
+
+champ d'application TestAnnuel1607:
+  définition r égal à résultat de HeuresSupplémentairesPériode avec {
+    -- date_appréciation: |2026-12-12|
+    -- période_annuelle: vrai
+    -- semaines: 0,0
+    -- heures_accomplies: 1607,0
+  }
+  assertion r.heures_supplémentaires = 0,0
+
+#[test]
+déclaration champ d'application TestQuatreSemaines:
+  résultat r contenu HeuresSupplémentairesPériode
+
+champ d'application TestQuatreSemaines:
+  # Quatre semaines : 140 heures ; 146 accomplies, 6 supplémentaires.
+  définition r égal à résultat de HeuresSupplémentairesPériode avec {
+    -- date_appréciation: |2026-12-12|
+    -- période_annuelle: faux
+    -- semaines: 4,0
+    -- heures_accomplies: 146,0
+  }
+  assertion r.seuil = 140,0
+  assertion r.heures_supplémentaires = 6,0
+```

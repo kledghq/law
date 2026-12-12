@@ -1,0 +1,2027 @@
+> Module Cgi_231
+
+## Code général des impôts, article 231
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre III : Taxes diverses ; Section II : Taxe sur les salaires_
+
+**What this article computes.** Taxe sur les salaires : redevable, rapport
+d'assujettissement, barème.
+
+- Seuils donne les limites des taux majorés (2 bis) de l'année des
+  rémunérations (millésime). Elles sont relevées chaque année et écrites dans
+  l'article en cours d'année : le champ lit la version en vigueur le 31
+  décembre du millésime, qui porte les limites de cette année (7 924 € et
+  15 822 € pour 2019, 9 229 € et 18 423 € pour 2026 ; mêmes valeurs dans
+  OpenFisca, taxsal.taux_maj). Les limites de 2027 ne sont pas publiées :
+  seuils_connus est faux à partir de 2027, et avant 2019.
+- TaxeIndividuelle applique le barème à la rémunération annuelle d'un
+  salarié : 4,25 % jusqu'à la première limite, 8,50 % entre les deux, 13,60 %
+  au-delà (1 et 2 bis) ; dans les départements d'outre-mer, pas de taux
+  majorés (2 bis, second alinéa) et un taux de 2,95 % (Guadeloupe,
+  Martinique, La Réunion) ou de 2,55 % (Guyane, Mayotte) (5).
+- Assujettissement dit si l'employeur est redevable (1, premier alinéa : pas
+  assujetti à la TVA, ou sur moins de 90 % de son chiffre d'affaires de
+  l'année civile précédente) et donne le rapport entre les recettes n'ayant
+  pas ouvert droit à déduction et les recettes totales.
+
+Lectures retenues. Le texte ne dit pas comment arrondir : chaque produit est
+arrondi au centime le plus proche ; la déclaration n° 2502 additionne les
+bases des salariés par tranche, les arrondit à l'euro et arrondit chaque
+taxe à l'euro (notice 2502-SD) : TaxeIndividuelle rend les bases par tranche
+pour que l'appelant le fasse. Sans recettes l'année précédente, le rapport
+est nul et l'employeur n'est pas redevable (lecture littérale du 1). Le
+tableau de la doctrine entre 10 % et 20 % (BOI-TPS-TS-20-30) n'est pas dans
+la loi et n'est pas écrit ici. L'exonération du deuxième alinéa du 1
+(chiffre d'affaires dans les limites de la franchise en base de TVA) est une
+entrée : les plafonds sont dans Cgi_293_b puis, en 2027, Cibs_l233_9 et
+Cibs_l233_10. Les exonérations de personnes (collectivités, etc.) ne sont pas
+écrites.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi231_2019_01_01
+  -- Cgi231_2019_06_08
+  -- Cgi231_2020_07_25
+  -- Cgi231_2021_06_12
+  -- Cgi231_2022_05_07
+  -- Cgi231_2023_06_03
+  -- Cgi231_2023_12_28
+  -- Cgi231_2024_06_02
+  -- Cgi231_2025_01_01
+  -- Cgi231_2025_03_01
+  -- Cgi231_2025_06_19
+  -- Cgi231_2026_07_01
+  -- Cgi231_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Territoire:
+  -- Métropole
+  -- GuadeloupeMartiniqueRéunion
+  -- GuyaneMayotte
+
+déclaration champ d'application Seuils:
+  # Année de paiement des rémunérations.
+  entrée millésime contenu entier
+  résultat texte contenu Texte
+  résultat seuils_connus contenu booléen
+  résultat seuil_bas contenu argent
+  résultat seuil_haut contenu argent
+
+déclaration champ d'application TaxeIndividuelle:
+  entrée millésime contenu entier
+  entrée territoire contenu Territoire
+  # Rémunération annuelle d'un salarié, assiette de la taxe.
+  entrée rémunération_annuelle contenu argent
+  interne seuils contenu Seuils
+  résultat texte contenu Texte
+  résultat seuils_connus contenu booléen
+  résultat taux_normal contenu décimal
+  résultat base_taux_normal contenu argent
+  résultat base_premier_taux_majoré contenu argent
+  résultat base_second_taux_majoré contenu argent
+  résultat taxe contenu argent
+
+déclaration champ d'application Assujettissement:
+  # Date de paiement des rémunérations.
+  entrée date_appréciation contenu date
+  # Recettes et autres produits de l'année civile précédente, y compris hors
+  # du champ de la TVA.
+  entrée recettes_totales contenu argent
+  # Dont recettes et autres produits n'ayant pas ouvert droit à déduction de
+  # la TVA.
+  entrée recettes_sans_droit_à_déduction contenu argent
+  # Chiffre d'affaires de l'année civile précédente dans les limites de la
+  # franchise en base de TVA (1, deuxième alinéa).
+  entrée dans_limites_franchise contenu booléen
+  résultat texte contenu Texte
+  résultat exonération_franchise contenu booléen
+  résultat redevable contenu booléen
+  résultat rapport contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi231_2019_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-06-08|
+  conséquence égal à Cgi231_2019_06_08
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2020-07-25|
+  conséquence égal à Cgi231_2020_07_25
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2021-06-12|
+  conséquence égal à Cgi231_2021_06_12
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2022-05-07|
+  conséquence égal à Cgi231_2022_05_07
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi231_2023_06_03
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2023-12-28|
+  conséquence égal à Cgi231_2023_12_28
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2024-06-02|
+  conséquence égal à Cgi231_2024_06_02
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi231_2025_01_01
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cgi231_2025_03_01
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2025-06-19|
+  conséquence égal à Cgi231_2025_06_19
+
+  étiquette version_12
+  exception version_11
+  définition texte sous condition date_appréciation >= |2026-07-01|
+  conséquence égal à Cgi231_2026_07_01
+
+  étiquette version_13
+  exception version_12
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi231_2027_01_01
+
+  # La rédaction LEGIARTI000051215178 (du 2026-01-01 au 2025-11-05) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+  # La rédaction LEGIARTI000053154595 (du 2027-01-01 au 2026-07-29) n'est jamais entrée en vigueur :
+  # elle n'a pas de constructeur.
+```
+
+### Version du 2019-01-01 au 2019-06-08 | LEGIARTI000037947826
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 7 799 € et 15 572 € et à 13,60 % pour
+la fraction excédant 15 572 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2019-06-08 au 2020-07-25 | LEGIARTI000038687036
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 7 924 € et 15 822 € et à 13,60 % pour
+la fraction excédant 15 822 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2020-07-25 au 2021-06-12 | LEGIARTI000042159738
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 004 € et 15 981 € et à 13,60 % pour
+la fraction excédant 15 981 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2021-06-12 au 2022-05-07 | LEGIARTI000043662490
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 020 € et 16 013 € et à 13,60 % pour
+la fraction excédant 16 013 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2022-05-07 au 2023-06-03 | LEGIARTI000045764651
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 133 € et 16 237 € et à 13,60 % pour
+la fraction excédant 16 237 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2023-06-03 au 2023-12-28 | LEGIARTI000047622885
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle mentionnés à l'article L. 1431-1 du même
+code, des services départementaux de lutte contre l'incendie, des centres
+d'action sociale dotés d'une personnalité propre lorsqu'ils sont subventionnés
+par les collectivités locales, du centre de formation des personnels
+communaux, de l'établissement mentionné à l'article L. 1222-1 du code de la
+santé publique, des caisses des écoles et des établissements d'enseignement
+supérieur visés au livre VII du code de l'éducation qui organisent des
+formations conduisant à la délivrance au nom de l'Etat d'un diplôme
+sanctionnant cinq années d'études après le baccalauréat, qui paient ces
+rémunérations lorsqu'ils ne sont pas assujettis à la taxe sur la valeur
+ajoutée ou ne l'ont pas été sur 90 % au moins de leur chiffre d'affaires au
+titre de l'année civile précédant celle du paiement desdites rémunérations.
+L'assiette de la taxe due par ces personnes ou organismes est constituée par
+une partie des rémunérations versées, déterminée en appliquant à l'ensemble de
+ces rémunérations le rapport existant, au titre de cette même année, entre le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+et le chiffre d'affaires total. Le chiffre d'affaires qui n'a pas été
+assujetti à la taxe sur la valeur ajoutée en totalité ou sur 90 p. 100 au
+moins de son montant, ainsi que le chiffre d'affaires total mentionné au
+dénominateur du rapport s'entendent du total des recettes et autres produits,
+y compris ceux correspondant à des opérations qui n'entrent pas dans le champ
+d'application de la taxe sur la valeur ajoutée. Le chiffre d'affaires qui n'a
+pas été passible de la taxe sur la valeur ajoutée mentionné au numérateur du
+rapport s'entend du total des recettes et autres produits qui n'ont pas ouvert
+droit à déduction de la taxe sur la valeur ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 573 € et 17 114 € et à 13,60 % pour
+la fraction excédant 17 114 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2023-12-28 au 2024-06-02 | LEGIARTI000048684800
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 573 € et 17 114 € et à 13,60 % pour
+la fraction excédant 17 114 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2024-06-02 au 2025-01-01 | LEGIARTI000049641628
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les limites définies aux I, III et IV de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 985 € et 17 936 € et à 13,60 % pour
+la fraction excédant 17 936 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2025-01-01 au 2025-03-01 | LEGIARTI000048827004
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds définis aux I et II de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 985 € et 17 936 € et à 13,60 % pour
+la fraction excédant 17 936 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2025-03-01 au 2025-06-19 | LEGIARTI000052487640
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds définis aux I et I bis de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 8 985 € et 17 936 € et à 13,60 % pour
+la fraction excédant 17 936 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2025-06-19 au 2026-07-01 | LEGIARTI000051764961
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds définis aux I et I bis de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 9 147 € et 18 259 € et à 13,60 % pour
+la fraction excédant 18 259 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2026-01-01 au 2025-11-05 | LEGIARTI000051215178
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds définis au I de l'article 293 B sont exonérées de la
+taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 9 147 € et 18 259 € et à 13,60 % pour
+la fraction excédant 18 259 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2026-07-01 au 2027-01-01 | LEGIARTI000054370158
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds définis aux I et I bis de l'article 293 B sont
+exonérées de la taxe sur les salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 9 229 € et 18 423 € et à 13,60 % pour
+la fraction excédant 18 423 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053154595
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds nationaux de franchise de taxe sur la valeur ajoutée
+mentionnés à l'article L. 223-9 ou à l'article L. 223-10 du code des
+impositions sur les biens et services sont exonérées de la taxe sur les
+salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 9 229 € et 18 423 € et à 13,60 % pour
+la fraction excédant 18 423 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567303
+
+1. Les sommes payées à titre de rémunérations aux salariés sont soumises à une
+taxe au taux de 4,25 %. Les sommes prises en compte sont celles retenues pour
+la détermination de l'assiette de la contribution prévue à l'article L. 136-1
+du code de la sécurité sociale, à l'exception des avantages mentionnés aux I
+des articles 80 bis et 80 quaterdecies du présent code. La réduction
+mentionnée au I de l'article L. 136-2 du code de la sécurité sociale n'est pas
+applicable. Cette taxe est à la charge des entreprises et organismes qui
+emploient ces salariés, à l'exception des collectivités locales, de leurs
+régies personnalisées mentionnées à l'article L. 1412-2 du code général des
+collectivités territoriales et de leurs groupements, des établissements
+publics de coopération culturelle ou des établissements publics de coopération
+environnementale mentionnés à l'article L. 1431-1 du même code, des services
+départementaux de lutte contre l'incendie, des centres d'action sociale dotés
+d'une personnalité propre lorsqu'ils sont subventionnés par les collectivités
+locales, du centre de formation des personnels communaux, de l'établissement
+mentionné à l'article L. 1222-1 du code de la santé publique, des caisses des
+écoles et des établissements d'enseignement supérieur visés au livre VII du
+code de l'éducation qui organisent des formations conduisant à la délivrance
+au nom de l'Etat d'un diplôme sanctionnant cinq années d'études après le
+baccalauréat, qui paient ces rémunérations lorsqu'ils ne sont pas assujettis à
+la taxe sur la valeur ajoutée ou ne l'ont pas été sur 90 % au moins de leur
+chiffre d'affaires au titre de l'année civile précédant celle du paiement
+desdites rémunérations. L'assiette de la taxe due par ces personnes ou
+organismes est constituée par une partie des rémunérations versées, déterminée
+en appliquant à l'ensemble de ces rémunérations le rapport existant, au titre
+de cette même année, entre le chiffre d'affaires qui n'a pas été passible de
+la taxe sur la valeur ajoutée et le chiffre d'affaires total. Le chiffre
+d'affaires qui n'a pas été assujetti à la taxe sur la valeur ajoutée en
+totalité ou sur 90 p. 100 au moins de son montant, ainsi que le chiffre
+d'affaires total mentionné au dénominateur du rapport s'entendent du total des
+recettes et autres produits, y compris ceux correspondant à des opérations qui
+n'entrent pas dans le champ d'application de la taxe sur la valeur ajoutée. Le
+chiffre d'affaires qui n'a pas été passible de la taxe sur la valeur ajoutée
+mentionné au numérateur du rapport s'entend du total des recettes et autres
+produits qui n'ont pas ouvert droit à déduction de la taxe sur la valeur
+ajoutée.
+
+Les rémunérations versées par les employeurs dont le chiffre d'affaires
+réalisé au cours de l'année civile précédant le versement de ces rémunérations
+n'excède pas les plafonds nationaux de franchise de taxe sur la valeur ajoutée
+mentionnés à l'article L. 233-9 ou à l'article L. 233-10 du code des
+impositions sur les biens et services sont exonérées de la taxe sur les
+salaires.
+
+Les entreprises entrant dans le champ d'application de la taxe sur la valeur
+ajoutée qui n'ont pas été soumises en fait à cette taxe en vertu d'une
+interprétation formellement admise par l'administration sont redevables de la
+taxe sur les salaires.
+
+Les rémunérations payées par l'Etat sur le budget général sont exonérées de
+taxe sur les salaires lorsque cette exonération n'entraîne pas de distorsion
+dans les conditions de la concurrence.
+
+1 bis. (Abrogé).
+
+1 ter. (Abrogé pour les rémunérations perçues à compter du 1er janvier 2002).
+
+2. (Abrogé).
+
+2 bis. Le taux de la taxe sur les salaires prévue au 1 est porté de 4,25 % à
+8,50 % pour la fraction comprise entre 9 229 € et 18 423 € et à 13,60 % pour
+la fraction excédant 18 423 € de rémunérations individuelles annuelles. Ces
+limites sont relevées chaque année dans la même proportion que la limite
+supérieure de la première tranche du barème de l'impôt sur le revenu de
+l'année précédente. Les montants obtenus sont arrondis, s'il y a lieu, à
+l'euro supérieur.
+
+Les taux majorés ne sont pas applicables aux rémunérations versées par les
+personnes physiques ou morales, associations et organismes domiciliés ou
+établis dans les départements d'outre-mer.
+
+3 a. Les conditions et modalités d'application du 1 sont fixées par décret. Il
+peut être prévu par ce décret des règles spéciales pour le calcul de la taxe
+sur les salaires en ce qui concerne certaines professions, notamment celles
+qui relèvent du régime agricole au regard des lois sur la sécurité sociale.
+
+Un décret en Conseil d'Etat fixera, en tant que de besoin, les modalités selon
+lesquelles sera déterminé le rapport défini au 1.
+
+b. Un décret en Conseil d'Etat fixe les conditions d'application du premier
+alinéa du 2 bis.
+
+4. (Abrogé)
+
+5. Le taux de 4,25 % prévu au 1 est réduit à 2,95 %, dans les départements de
+la Guadeloupe, de la Martinique et de la Réunion, et à 2,55 % dans les
+départements de la Guyane et de Mayotte.
+
+6. Les dispositions de l'article 1er de la loi n° 68-1043 du 29 novembre 1968,
+qui, sous réserve du 1, ont supprimé la taxe sur les salaires pour les
+rémunérations versées à compter du 1er décembre 1968, n'apportent aucune
+modification aux textes législatifs et réglementaires en vigueur, autres que
+ceux repris sous le présent article, et qui se réfèrent à la taxe sur les
+salaires.
+
+7. Le bénéfice de la non-application des taux majorés mentionnée au second
+alinéa du 2 bis et de l'application des taux réduits définis au 5 du présent
+article est subordonné au respect de l'article 15 du règlement (UE) n°
+651/2014 de la Commission du 17 juin 2014 déclarant certaines catégories
+d'aides compatibles avec le marché intérieur en application des articles 107
+et 108 du traité.
+
+```catala
+champ d'application Seuils:
+  # Version en vigueur le 31 décembre du millésime : elle porte les limites de
+  # l'année.
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation:
+          (Date.depuis_année_mois_jour de millésime, 12, 31) }).texte
+
+  # Les limites de 2027 viendront d'une nouvelle version de l'article.
+  définition seuils_connus égal à
+    non (texte sous forme AucunTexte) et millésime <= 2026
+
+  définition seuil_bas égal à 0 €
+  définition seuil_haut égal à 0 €
+
+  # 2 bis, premier alinéa, dans chaque rédaction.
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2019_06_08
+  conséquence égal à 7 924 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2019_06_08
+  conséquence égal à 15 822 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2020_07_25
+  conséquence égal à 8 004 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2020_07_25
+  conséquence égal à 15 981 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2021_06_12
+  conséquence égal à 8 020 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2021_06_12
+  conséquence égal à 16 013 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2022_05_07
+  conséquence égal à 8 133 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2022_05_07
+  conséquence égal à 16 237 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2023_12_28
+  conséquence égal à 8 573 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2023_12_28
+  conséquence égal à 17 114 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2024_06_02
+  conséquence égal à 8 985 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2024_06_02
+  conséquence égal à 17 936 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2025_06_19
+  conséquence égal à 9 147 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2025_06_19
+  conséquence égal à 18 259 €
+
+  exception
+  définition seuil_bas sous condition
+    seuils_connus et texte sous forme Cgi231_2026_07_01
+  conséquence égal à 9 229 €
+  exception
+  définition seuil_haut sous condition
+    seuils_connus et texte sous forme Cgi231_2026_07_01
+  conséquence égal à 18 423 €
+
+champ d'application TaxeIndividuelle:
+  définition seuils égal à résultat de Seuils avec { -- millésime: millésime }
+  définition texte égal à seuils.texte
+  définition seuils_connus égal à seuils.seuils_connus
+
+  # 1 : taux de 4,25 % ; 5 : 2,95 % en Guadeloupe, en Martinique et à La
+  # Réunion, 2,55 % en Guyane et à Mayotte.
+  définition taux_normal égal à
+    selon territoire sous forme
+    -- Métropole: 0,0425
+    -- GuadeloupeMartiniqueRéunion: 0,0295
+    -- GuyaneMayotte: 0,0255
+
+  # 2 bis, second alinéa : pas de taux majorés pour les employeurs établis
+  # dans les départements d'outre-mer.
+  définition base_premier_taux_majoré égal à
+    si non (territoire sous forme Métropole)
+       ou rémunération_annuelle <= seuils.seuil_bas alors 0 €
+    sinon si rémunération_annuelle >= seuils.seuil_haut alors
+      seuils.seuil_haut - seuils.seuil_bas
+    sinon rémunération_annuelle - seuils.seuil_bas
+  définition base_second_taux_majoré égal à
+    si non (territoire sous forme Métropole)
+       ou rémunération_annuelle <= seuils.seuil_haut alors 0 €
+    sinon rémunération_annuelle - seuils.seuil_haut
+  définition base_taux_normal égal à
+    rémunération_annuelle - base_premier_taux_majoré
+    - base_second_taux_majoré
+
+  # 2 bis, premier alinéa : 8,50 % pour la fraction comprise entre les deux
+  # limites, 13,60 % pour la fraction qui excède la seconde.
+  définition taxe égal à
+    base_taux_normal * taux_normal
+    + base_premier_taux_majoré * 0,085
+    + base_second_taux_majoré * 0,136
+
+champ d'application Assujettissement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1, premier alinéa, dernière phrase : le numérateur est le total des
+  # recettes et autres produits qui n'ont pas ouvert droit à déduction, le
+  # dénominateur le total des recettes et autres produits.
+  définition rapport égal à
+    si recettes_totales <= 0 € ou recettes_sans_droit_à_déduction <= 0 € alors
+      0,0
+    sinon si recettes_sans_droit_à_déduction >= recettes_totales alors 1,0
+    sinon recettes_sans_droit_à_déduction / recettes_totales
+
+  # 1, deuxième alinéa (toutes les rédactions depuis 2019 ; seuls les
+  # plafonds visés changent : I, III et IV de l'article 293 B, puis I et II
+  # en 2025, I et I bis au 1er mars 2025, articles L. 233-9 et L. 233-10 du
+  # CIBS en 2027).
+  définition exonération_franchise égal à
+    non (texte sous forme AucunTexte) et dans_limites_franchise
+
+  # 1, premier alinéa : redevable l'employeur qui n'a pas été assujetti à la
+  # TVA sur 90 % au moins de son chiffre d'affaires de l'année civile
+  # précédente, c'est-à-dire dont plus de 10 % des recettes n'ont pas ouvert
+  # droit à déduction.
+  définition redevable égal à
+    non (texte sous forme AucunTexte)
+    et non exonération_franchise
+    et rapport > 0,1
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuils:
+  résultat s2018 contenu Seuils
+  résultat s2019 contenu Seuils
+  résultat s2020 contenu Seuils
+  résultat s2021 contenu Seuils
+  résultat s2022 contenu Seuils
+  résultat s2023 contenu Seuils
+  résultat s2024 contenu Seuils
+  résultat s2025 contenu Seuils
+  résultat s2026 contenu Seuils
+  résultat s2027 contenu Seuils
+
+champ d'application TestSeuils:
+  définition s2018 égal à résultat de Seuils avec { -- millésime: 2018 }
+  définition s2019 égal à résultat de Seuils avec { -- millésime: 2019 }
+  définition s2020 égal à résultat de Seuils avec { -- millésime: 2020 }
+  définition s2021 égal à résultat de Seuils avec { -- millésime: 2021 }
+  définition s2022 égal à résultat de Seuils avec { -- millésime: 2022 }
+  définition s2023 égal à résultat de Seuils avec { -- millésime: 2023 }
+  définition s2024 égal à résultat de Seuils avec { -- millésime: 2024 }
+  définition s2025 égal à résultat de Seuils avec { -- millésime: 2025 }
+  définition s2026 égal à résultat de Seuils avec { -- millésime: 2026 }
+  définition s2027 égal à résultat de Seuils avec { -- millésime: 2027 }
+  assertion non s2018.seuils_connus
+  assertion s2019.seuil_bas = 7 924 € et s2019.seuil_haut = 15 822 €
+  assertion s2020.seuil_bas = 8 004 € et s2020.seuil_haut = 15 981 €
+  assertion s2021.seuil_bas = 8 020 € et s2021.seuil_haut = 16 013 €
+  assertion s2022.seuil_bas = 8 133 € et s2022.seuil_haut = 16 237 €
+  assertion s2023.seuil_bas = 8 573 € et s2023.seuil_haut = 17 114 €
+  assertion s2024.seuil_bas = 8 985 € et s2024.seuil_haut = 17 936 €
+  assertion s2025.seuil_bas = 9 147 € et s2025.seuil_haut = 18 259 €
+  assertion s2026.seuil_bas = 9 229 € et s2026.seuil_haut = 18 423 €
+  assertion s2026.texte sous forme Cgi231_2026_07_01
+  assertion non s2027.seuils_connus
+
+#[test]
+déclaration champ d'application TestTaxe2026:
+  résultat r contenu TaxeIndividuelle
+
+champ d'application TestTaxe2026:
+  # 30 000 € en 2026 : 9 229 € à 4,25 % (392,23 €), 9 194 € à 8,50 %
+  # (781,49 €), 11 577 € à 13,60 % (1 574,47 €).
+  définition r égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2026
+    -- territoire: Métropole
+    -- rémunération_annuelle: 30 000 €
+  }
+  assertion r.base_taux_normal = 9 229 €
+  assertion r.base_premier_taux_majoré = 9 194 €
+  assertion r.base_second_taux_majoré = 11 577 €
+  assertion r.taxe = 2 748,19 €
+
+#[test]
+déclaration champ d'application TestTaxeSousLePremierSeuil:
+  résultat r contenu TaxeIndividuelle
+
+champ d'application TestTaxeSousLePremierSeuil:
+  # 9 229 € en 2026 : tout au taux de 4,25 %.
+  définition r égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2026
+    -- territoire: Métropole
+    -- rémunération_annuelle: 9 229 €
+  }
+  assertion r.base_premier_taux_majoré = 0 €
+  assertion r.taxe = 392,23 €
+
+#[test]
+déclaration champ d'application TestTaxeOutreMer:
+  résultat réunion contenu TaxeIndividuelle
+  résultat guyane contenu TaxeIndividuelle
+
+champ d'application TestTaxeOutreMer:
+  # Pas de taux majorés ; 2,95 % et 2,55 %.
+  définition réunion égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2026
+    -- territoire: GuadeloupeMartiniqueRéunion
+    -- rémunération_annuelle: 30 000 €
+  }
+  définition guyane égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2019
+    -- territoire: GuyaneMayotte
+    -- rémunération_annuelle: 30 000 €
+  }
+  assertion réunion.taxe = 885 €
+  assertion réunion.base_second_taux_majoré = 0 €
+  assertion guyane.taxe = 765 €
+
+#[test]
+déclaration champ d'application TestTaxeAuDelàDe2Puissance31:
+  résultat r contenu TaxeIndividuelle
+
+champ d'application TestTaxeAuDelàDe2Puissance31:
+  # 2^33 centimes en 2025 : 9 147 € à 4,25 % (388,75 €), 9 112 € à 8,50 %
+  # (774,52 €), 85 881 086,92 € à 13,60 % (11 679 827,82 €).
+  définition r égal à résultat de TaxeIndividuelle avec {
+    -- millésime: 2025
+    -- territoire: Métropole
+    -- rémunération_annuelle: 85 899 345,92 €
+  }
+  assertion r.base_second_taux_majoré = 85 881 086,92 €
+  assertion r.taxe = 11 680 991,09 €
+
+#[test]
+déclaration champ d'application TestAssujettissement:
+  résultat non_redevable contenu Assujettissement
+  résultat redevable contenu Assujettissement
+  résultat franchise contenu Assujettissement
+  résultat sans_recettes contenu Assujettissement
+
+champ d'application TestAssujettissement:
+  # 10 % exactement de recettes sans droit à déduction : assujetti sur 90 %,
+  # pas redevable.
+  définition non_redevable égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-06-30|
+    -- recettes_totales: 100 000 €
+    -- recettes_sans_droit_à_déduction: 10 000 €
+    -- dans_limites_franchise: faux
+  }
+  définition redevable égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-06-30|
+    -- recettes_totales: 100 000 €
+    -- recettes_sans_droit_à_déduction: 25 000 €
+    -- dans_limites_franchise: faux
+  }
+  définition franchise égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2027-01-15|
+    -- recettes_totales: 30 000 €
+    -- recettes_sans_droit_à_déduction: 30 000 €
+    -- dans_limites_franchise: vrai
+  }
+  définition sans_recettes égal à résultat de Assujettissement avec {
+    -- date_appréciation: |2026-06-30|
+    -- recettes_totales: 0 €
+    -- recettes_sans_droit_à_déduction: 0 €
+    -- dans_limites_franchise: faux
+  }
+  assertion non non_redevable.redevable
+  assertion non_redevable.rapport = 0,1
+  assertion redevable.redevable
+  assertion redevable.rapport = 0,25
+  assertion franchise.exonération_franchise et non franchise.redevable
+  assertion franchise.texte sous forme Cgi231_2027_01_01
+  assertion non sans_recettes.redevable
+```

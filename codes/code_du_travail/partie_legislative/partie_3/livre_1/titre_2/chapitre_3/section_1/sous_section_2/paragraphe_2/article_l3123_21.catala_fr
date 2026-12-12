@@ -1,0 +1,95 @@
+> Module Travail_l3123_21
+
+## Code du travail, article L3123-21
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre II : Durée du travail, répartition et aménagement des horaires ; Chapitre III : Travail à temps partiel et travail intermittent ; Section 1 : Travail à temps partiel ; Sous-section 2 : Mise en oeuvre à l'initiative de l'employeur. ; Paragraphe 2 : Durée minimale de travail et heures complémentaires_
+
+**What this article computes.** Le champ
+PlancherConventionnel dit si le taux de majoration des heures
+complémentaires prévu par une convention ou un accord de branche étendu
+respecte le plancher de 10 %.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill312321_2016_08_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlancherConventionnel:
+  entrée date_appréciation contenu date
+  entrée taux_majoration_accord contenu décimal
+  interne texte contenu Texte
+  résultat taux_minimal contenu décimal
+  résultat conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-08-10|
+  conséquence égal à Travaill312321_2016_08_10
+```
+
+### Version à compter du 2016-08-10 | LEGIARTI000033019988
+
+Une convention ou un accord de branche étendu peut prévoir le taux de
+majoration de chacune des heures complémentaires accomplies dans la limite
+fixée à l'article L. 3123-20. Ce taux ne peut être inférieur à 10 %.
+
+```catala
+champ d'application PlancherConventionnel:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « Ce taux ne peut être inférieur à 10 % ».
+  définition taux_minimal sous condition texte sous forme Travaill312321_2016_08_10
+  conséquence égal à 0,10
+  définition conforme égal à taux_majoration_accord >= taux_minimal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-08-09| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlancher:
+  résultat r contenu PlancherConventionnel
+
+champ d'application TestPlancher:
+  définition r égal à résultat de PlancherConventionnel avec {
+    -- date_appréciation: |2026-12-12|
+    -- taux_majoration_accord: 0,10
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestSousPlancher:
+  résultat r contenu PlancherConventionnel
+
+champ d'application TestSousPlancher:
+  définition r égal à résultat de PlancherConventionnel avec {
+    -- date_appréciation: |2026-12-12|
+    -- taux_majoration_accord: 0,08
+  }
+  assertion non r.conforme
+```

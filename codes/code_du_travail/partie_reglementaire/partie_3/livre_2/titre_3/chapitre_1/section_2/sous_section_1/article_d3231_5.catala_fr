@@ -1,0 +1,161 @@
+> Module Travail_d3231_5
+
+## Code du travail, article D3231-5
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre III : Détermination du salaire ; Chapitre Ier : Salaire minimum interprofessionnel de croissance ; Section 2 : Modalités de fixation ; Sous-section 1 : Garantie du pouvoir d'achat des salariés_
+
+**What this article computes.** Le champ ComplémentSmic
+calcule le complément dû au salarié de dix-huit ans révolus dont le salaire
+horaire contractuel est devenu inférieur au SMIC en vigueur : la différence
+entre le SMIC horaire et ce salaire horaire (celui de l'article D3231-6),
+pour chaque heure de travail effectif. Le SMIC horaire est une entrée : son
+montant est fixé par décret, hors du code.
+
+Lecture retenue : le texte vise les salariés de dix-huit ans révolus ; pour
+un salarié plus jeune le champ rend un complément nul et le dit par
+`concerné`, la garantie du SMIC après abattement venant alors des articles
+L3231-1 et D3231-3. Le texte ne dit pas comment arrondir : le complément est
+la différence horaire au centime, multipliée par les heures, arrondie au
+centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild32315_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ComplémentSmic:
+  entrée date_appréciation contenu date
+  # Âge en années révolues.
+  entrée âge contenu entier
+  # Salaire horaire de l'article D3231-6.
+  entrée salaire_horaire contenu argent
+  entrée smic_horaire contenu argent
+  entrée heures_travail_effectif contenu décimal
+  interne texte contenu Texte
+  résultat concerné contenu booléen
+  résultat complément_horaire contenu argent
+  résultat complément contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild32315_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018533878
+
+Les salariés définis à l'article L. 3231-1 âgés de dix-huit ans révolus,
+reçoivent de leurs employeurs, lorsque leur salaire horaire contractuel est
+devenu inférieur au salaire minimum de croissance en vigueur, un complément
+calculé de façon à porter leur rémunération au montant de ce salaire minimum
+de croissance.
+
+```catala
+champ d'application ComplémentSmic:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « âgés de dix-huit ans révolus ».
+  définition concerné égal à texte sous forme Travaild32315_2008_05_01 et âge >= 18
+
+  définition complément_horaire sous condition texte sous forme Travaild32315_2008_05_01
+  conséquence égal à 0 €
+
+  # « un complément calculé de façon à porter leur rémunération au montant
+  # de ce salaire minimum de croissance ».
+  exception
+  définition complément_horaire sous condition
+    concerné et salaire_horaire < smic_horaire
+  conséquence égal à smic_horaire - salaire_horaire
+
+  définition complément égal à complément_horaire * heures_travail_effectif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestComplément:
+  résultat r contenu ComplémentSmic
+
+champ d'application TestComplément:
+  # 11,88 € pour un SMIC de 12,02 € : 0,14 € par heure, 151,67 heures.
+  définition r égal à résultat de ComplémentSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 30
+    -- salaire_horaire: 11,88 €
+    -- smic_horaire: 12,02 €
+    -- heures_travail_effectif: 151,67
+  }
+  assertion r.concerné
+  assertion r.complément_horaire = 0,14 €
+  assertion r.complément = 21,23 €
+
+#[test]
+déclaration champ d'application TestAuSmic:
+  résultat r contenu ComplémentSmic
+
+champ d'application TestAuSmic:
+  définition r égal à résultat de ComplémentSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 18
+    -- salaire_horaire: 12,02 €
+    -- smic_horaire: 12,02 €
+    -- heures_travail_effectif: 151,67
+  }
+  assertion r.complément = 0 €
+
+#[test]
+déclaration champ d'application TestMineur:
+  résultat r contenu ComplémentSmic
+
+champ d'application TestMineur:
+  définition r égal à résultat de ComplémentSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 17
+    -- salaire_horaire: 10 €
+    -- smic_horaire: 12,02 €
+    -- heures_travail_effectif: 100,0
+  }
+  assertion non r.concerné
+  assertion r.complément = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu ComplémentSmic
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de ComplémentSmic avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 40
+    -- salaire_horaire: 0 €
+    -- smic_horaire: 12,02 €
+    -- heures_travail_effectif: 2000000,0
+  }
+  assertion r.complément = 24 040 000 €
+```

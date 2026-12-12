@@ -1,0 +1,375 @@
+> Module Cgi_261_d
+
+## Code général des impôts, article 261 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; III : Opérations exonérées_
+
+**Locations de logements meublés : exonération et hébergement para-hôtelier
+(4°, b et b bis).** Le champ LocationMeublée dit si la location d'un
+logement meublé ou garni à usage d'habitation est exonérée (4°) ou soumise à
+la TVA. Jusqu'au 30 décembre 2023, elle est taxée quand la mise à
+disposition est faite à titre onéreux et de manière habituelle avec au moins
+trois des quatre prestations : petit déjeuner, nettoyage régulier des
+locaux, fourniture de linge de maison, réception de la clientèle (b). Depuis
+le 31 décembre 2023, elle est taxée dans le secteur hôtelier ou assimilé
+quand elle est offerte pour trente nuitées au plus avec au moins trois de ces
+prestations (b), et, dans les autres secteurs, pour un logement à usage
+résidentiel assorti d'au moins trois de ces prestations (b bis). Ne sont pas
+écrits : les autres exonérations (1° à 3°), les hôtels et résidences de
+tourisme classés du a (abrogé fin 2023), les locations à l'exploitant (c) et
+les villages résidentiels de tourisme (d, jusqu'en 2017). À compter du
+1er janvier 2027, la règle est aux articles L231-21 à L231-24 du code des
+impositions sur les biens et services (modules Cibs_l231_22 et
+Cibs_l231_23).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi261d_2010_03_11
+  -- Cgi261d_2017_05_05
+  -- Cgi261d_2023_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application LocationMeublée:
+  entrée date_appréciation contenu date
+  entrée petit_déjeuner contenu booléen
+  entrée nettoyage_régulier contenu booléen
+  entrée linge_de_maison contenu booléen
+  entrée réception contenu booléen
+  # À titre onéreux et de manière habituelle (b, jusqu'en 2023).
+  entrée habituelle contenu booléen
+  # Secteur hôtelier ou secteur ayant une fonction similaire (b, depuis
+  # fin 2023).
+  entrée secteur_hôtelier contenu booléen
+  # Durée offerte au client, en nuitées, hors reconduction.
+  entrée nuitées_offertes contenu entier
+  interne texte contenu Texte
+  résultat nombre_prestations contenu entier
+  # Vrai quand l'exonération du 4° ne s'applique pas ; faux sans texte.
+  résultat soumise_à_la_taxe contenu booléen
+  # Vrai quand le 4° exonère ; faux sans texte.
+  résultat exonérée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-03-11|
+  conséquence égal à Cgi261d_2010_03_11
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2017-05-05|
+  conséquence égal à Cgi261d_2017_05_05
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi261d_2023_12_31
+
+  exception version_3
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-03-11 au 2017-05-05 | LEGIARTI000021957393
+
+Sont exonérées de la taxe sur la valeur ajoutée :
+
+1° Les locations de terres et bâtiments à usage agricole ;
+
+1° bis Les locations d'immeubles résultant d'un bail conférant un droit réel ;
+
+2° Les locations de terrains non aménagés et de locaux nus, à l'exception des
+emplacements pour le stationnement des véhicules ; toutefois, ces dispositions
+ne sont pas applicables lorsque les locations constituent pour le bailleur un
+moyen de poursuivre, sous une autre forme, l'exploitation d'un actif
+commercial ou d'accroître ses débouchés ou lorsque le bailleur participe aux
+résultats de l'entreprise locataire ;
+
+3° Les locations ou concessions de droits portant sur les immeubles visés aux
+1° et 2° dans la mesure où elles relèvent de la gestion d'un patrimoine
+foncier.
+
+4° Les locations occasionnelles, permanentes ou saisonnières de logements
+meublés ou garnis à usage d'habitation.
+
+Toutefois, l'exonération ne s'applique pas :
+
+a. Aux prestations d'hébergement fournies dans les hôtels de tourisme classés,
+les villages de vacances classés ou agréés et les résidences de tourisme
+classées lorsque ces dernières sont destinées à l'hébergement des touristes et
+qu'elles sont louées par un contrat d'une durée d'au moins neuf ans à un ou
+plusieurs exploitants qui ont souscrit un engagement de promotion touristique
+à l'étranger dans les conditions fixées par un décret en Conseil d'Etat ;
+
+b. Aux prestations de mise à disposition d'un local meublé ou garni effectuées
+à titre onéreux et de manière habituelle, comportant en sus de l'hébergement
+au moins trois des prestations suivantes, rendues dans des conditions
+similaires à celles proposées par les établissements d'hébergement à caractère
+hôtelier exploités de manière professionnelle : le petit déjeuner, le
+nettoyage régulier des locaux, la fourniture de linge de maison et la
+réception, même non personnalisée, de la clientèle.
+
+c. Aux locations de locaux nus, meublés ou garnis consenties à l'exploitant
+d'un établissement d'hébergement qui remplit les conditions fixées aux a ou b,
+à l'exclusion de celles consenties à l'exploitant d'un établissement mentionné
+à l'article L. 633-1 du code de la construction et de l'habitation dont
+l'activité n'ouvre pas droit à déduction.
+
+d. Aux prestations d'hébergement fournies dans les villages résidentiels de
+tourisme, lorsque ces derniers sont destinés à l'hébergement des touristes et
+qu'ils sont loués par un contrat d'une durée d'au moins neuf ans à un
+exploitant, dans des conditions fixées par décret en Conseil d'Etat.
+
+Ces villages résidentiels de tourisme s'inscrivent dans une opération de
+réhabilitation de l'immobilier de loisirs définie par l'article L. 318-5 du
+code de l'urbanisme.
+
+```catala
+champ d'application LocationMeublée:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # b : « le petit déjeuner, le nettoyage régulier des locaux, la fourniture
+  # de linge de maison et la réception, même non personnalisée, de la
+  # clientèle ».
+  définition nombre_prestations égal à
+    (si petit_déjeuner alors 1 sinon 0)
+    + (si nettoyage_régulier alors 1 sinon 0)
+    + (si linge_de_maison alors 1 sinon 0)
+    + (si réception alors 1 sinon 0)
+
+  définition soumise_à_la_taxe égal à faux
+
+  # b, rédactions de 2010 et de 2017 : « effectuées à titre onéreux et de
+  # manière habituelle, comportant en sus de l'hébergement au moins trois des
+  # prestations suivantes ».
+  exception
+  définition soumise_à_la_taxe sous condition
+    (texte sous forme Cgi261d_2010_03_11
+     ou texte sous forme Cgi261d_2017_05_05)
+    et habituelle et nombre_prestations >= 3
+  conséquence égal à vrai
+
+  définition exonérée égal à
+    non (texte sous forme AucunTexte) et non soumise_à_la_taxe
+```
+
+### Version du 2017-05-05 au 2023-12-31 | LEGIARTI000034596921
+
+Sont exonérées de la taxe sur la valeur ajoutée :
+
+1° Les locations de terres et bâtiments à usage agricole ;
+
+1° bis Les locations d'immeubles résultant d'un bail conférant un droit réel ;
+
+2° Les locations de terrains non aménagés et de locaux nus, à l'exception des
+emplacements pour le stationnement des véhicules ; toutefois, ces dispositions
+ne sont pas applicables lorsque les locations constituent pour le bailleur un
+moyen de poursuivre, sous une autre forme, l'exploitation d'un actif
+commercial ou d'accroître ses débouchés ou lorsque le bailleur participe aux
+résultats de l'entreprise locataire ;
+
+3° Les locations ou concessions de droits portant sur les immeubles visés aux
+1° et 2° dans la mesure où elles relèvent de la gestion d'un patrimoine
+foncier.
+
+4° Les locations occasionnelles, permanentes ou saisonnières de logements
+meublés ou garnis à usage d'habitation.
+
+Toutefois, l'exonération ne s'applique pas :
+
+a. Aux prestations d'hébergement fournies dans les hôtels de tourisme classés,
+les villages de vacances classés ou agréés et les résidences de tourisme
+classées lorsque ces dernières sont destinées à l'hébergement des touristes et
+qu'elles sont louées par un contrat d'une durée d'au moins neuf ans à un ou
+plusieurs exploitants qui ont souscrit un engagement de promotion touristique
+à l'étranger dans les conditions fixées par un décret en Conseil d'Etat ;
+
+b. Aux prestations de mise à disposition d'un local meublé ou garni effectuées
+à titre onéreux et de manière habituelle, comportant en sus de l'hébergement
+au moins trois des prestations suivantes, rendues dans des conditions
+similaires à celles proposées par les établissements d'hébergement à caractère
+hôtelier exploités de manière professionnelle : le petit déjeuner, le
+nettoyage régulier des locaux, la fourniture de linge de maison et la
+réception, même non personnalisée, de la clientèle.
+
+c. Aux locations de locaux nus, meublés ou garnis consenties à l'exploitant
+d'un établissement d'hébergement qui remplit les conditions fixées aux a ou b,
+à l'exclusion de celles consenties à l'exploitant d'un établissement mentionné
+à l'article L. 633-1 du code de la construction et de l'habitation dont
+l'activité n'ouvre pas droit à déduction.
+
+d. (Sans objet).
+
+### Version du 2023-12-31 au 2027-01-01 | LEGIARTI000048827285
+
+Sont exonérées de la taxe sur la valeur ajoutée :
+
+1° Les locations de terres et bâtiments à usage agricole ;
+
+1° bis Les locations d'immeubles résultant d'un bail conférant un droit réel ;
+
+2° Les locations de terrains non aménagés et de locaux nus, à l'exception des
+emplacements pour le stationnement des véhicules ; toutefois, ces dispositions
+ne sont pas applicables lorsque les locations constituent pour le bailleur un
+moyen de poursuivre, sous une autre forme, l'exploitation d'un actif
+commercial ou d'accroître ses débouchés ou lorsque le bailleur participe aux
+résultats de l'entreprise locataire ;
+
+3° Les locations ou concessions de droits portant sur les immeubles visés aux
+1° et 2° dans la mesure où elles relèvent de la gestion d'un patrimoine
+foncier.
+
+4° Les locations occasionnelles, permanentes ou saisonnières de logements
+meublés ou garnis à usage d'habitation.
+
+Toutefois, l'exonération ne s'applique pas :
+
+a. (Abrogé) ;
+
+b. Aux prestations d'hébergement fournies dans le cadre du secteur hôtelier ou
+de secteurs ayant une fonction similaire qui remplissent les conditions
+cumulatives suivantes :
+
+-elles sont offertes au client pour une durée n'excédant pas trente nuitées,
+sans préjudice des possibilités de reconduction proposées ;
+
+-elles comprennent la mise à disposition d'un local meublé et au moins trois
+des prestations suivantes : le petit déjeuner, le nettoyage régulier des
+locaux, la fourniture de linge de maison et la réception, même non
+personnalisée, de la clientèle ;
+
+b bis. Aux locations de logements meublés à usage résidentiel dans le cadre de
+secteurs autres que ceux mentionnés au b qui sont assorties d'au moins trois
+des prestations suivantes : le petit déjeuner, le nettoyage régulier des
+locaux, la fourniture de linge de maison et la réception, même non
+personnalisée, de la clientèle ;
+
+c. Aux locations de locaux nus, meublés ou garnis consenties à l'exploitant
+d'un établissement d'hébergement qui remplit les conditions fixées aux b ou b
+bis, à l'exclusion de celles consenties à l'exploitant d'un établissement
+mentionné à l'article L. 633-1 du code de la construction et de l'habitation
+dont l'activité n'ouvre pas droit à déduction.
+
+d. (Sans objet).
+
+```catala
+champ d'application LocationMeublée:
+  # b : secteur hôtelier, « durée n'excédant pas trente nuitées » et « au
+  # moins trois des prestations » ; b bis : autres secteurs, « assorties d'au
+  # moins trois des prestations ».
+  exception
+  définition soumise_à_la_taxe sous condition
+    texte sous forme Cgi261d_2023_12_31
+    et nombre_prestations >= 3
+    et ((secteur_hôtelier et nuitées_offertes <= 30)
+        ou non secteur_hôtelier)
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-03-10| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAprès:
+  résultat r contenu LocationMeublée
+
+champ d'application TestAprès:
+  # Abrogé le 1er janvier 2027.
+  définition r égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2027-01-01|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai
+    -- habituelle: vrai -- secteur_hôtelier: vrai -- nuitées_offertes: 3 }
+  assertion non r.soumise_à_la_taxe et non r.exonérée
+
+#[test]
+déclaration champ d'application TestLocations:
+  résultat nue_2014 contenu LocationMeublée
+  résultat para_2014 contenu LocationMeublée
+  résultat occasionnelle_2022 contenu LocationMeublée
+  résultat veille_2023 contenu LocationMeublée
+  résultat hôtel_2024 contenu LocationMeublée
+  résultat hôtel_long_2024 contenu LocationMeublée
+  résultat résidence_2026 contenu LocationMeublée
+  résultat deux_prestations contenu LocationMeublée
+
+champ d'application TestLocations:
+  # Meublé sans service : exonéré.
+  définition nue_2014 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2014-01-01|
+    -- petit_déjeuner: faux -- nettoyage_régulier: faux
+    -- linge_de_maison: faux -- réception: faux
+    -- habituelle: vrai -- secteur_hôtelier: faux -- nuitées_offertes: 7 }
+  # Trois prestations, activité habituelle : taxé.
+  définition para_2014 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2014-01-01|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: faux
+    -- habituelle: vrai -- secteur_hôtelier: faux -- nuitées_offertes: 7 }
+  # Trois prestations, mais pas habituelle (rédaction de 2017) : exonéré.
+  définition occasionnelle_2022 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2022-06-30|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: faux
+    -- habituelle: faux -- secteur_hôtelier: vrai -- nuitées_offertes: 7 }
+  # 30 décembre 2023 : encore l'ancienne règle, la durée ne compte pas.
+  définition veille_2023 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2023-12-30|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai
+    -- habituelle: vrai -- secteur_hôtelier: vrai -- nuitées_offertes: 90 }
+  # Depuis le 31 décembre 2023 : hôtelier, trente nuitées, trois prestations.
+  définition hôtel_2024 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2023-12-31|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: faux
+    -- habituelle: faux -- secteur_hôtelier: vrai -- nuitées_offertes: 30 }
+  # Trente et une nuitées dans le secteur hôtelier : ni b ni b bis.
+  définition hôtel_long_2024 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2024-06-30|
+    -- petit_déjeuner: vrai -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai
+    -- habituelle: vrai -- secteur_hôtelier: vrai -- nuitées_offertes: 31 }
+  # Résidence avec services (b bis) : taxée quelle que soit la durée.
+  définition résidence_2026 égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2026-12-12|
+    -- petit_déjeuner: faux -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: vrai
+    -- habituelle: vrai -- secteur_hôtelier: faux -- nuitées_offertes: 365 }
+  définition deux_prestations égal à résultat de LocationMeublée avec {
+    -- date_appréciation: |2026-12-12|
+    -- petit_déjeuner: faux -- nettoyage_régulier: vrai
+    -- linge_de_maison: vrai -- réception: faux
+    -- habituelle: vrai -- secteur_hôtelier: vrai -- nuitées_offertes: 2 }
+  assertion nue_2014.exonérée et nue_2014.nombre_prestations = 0
+  assertion para_2014.soumise_à_la_taxe et non para_2014.exonérée
+  assertion occasionnelle_2022.exonérée
+  assertion veille_2023.soumise_à_la_taxe
+  assertion hôtel_2024.soumise_à_la_taxe
+  assertion hôtel_long_2024.exonérée
+  assertion résidence_2026.soumise_à_la_taxe
+  assertion deux_prestations.exonérée
+```

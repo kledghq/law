@@ -1,0 +1,229 @@
+> Module Ccom_l232_21
+
+## Code de commerce, article L232-21
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE III : Dispositions communes aux diverses sociétés commerciales. ; Chapitre II : Des comptes sociaux ; Section 5 : De la publicité des comptes_
+
+**Dépôt des comptes d'une société en nom collectif.** Le champ DépôtDesComptes
+dit si une SNC dépose ses comptes au greffe et donne le dernier jour du
+dépôt : un mois après l'approbation des comptes, deux mois quand le dépôt
+est fait par voie électronique (I). Le dépôt n'est dû que si tous les
+associés indéfiniment responsables sont des SARL ou des sociétés par actions,
+ou des SNC ou SCS dont tous les associés indéfiniment responsables le sont
+(I et III), les sociétés étrangères de forme comparable y étant assimilées
+(IV). Deux rédactions tenues, vérifiées le 12 décembre 2026 dans la base LEGI
+de la DILA : celle du 24 mars 2012 (LEGIARTI000025559530) et celle du
+1er janvier 2025 (LEGIARTI000048535225), qui ajoute aux documents déposés le
+rapport de certification des informations en matière de durabilité. Le
+calcul est le même.
+
+Lectures retenues : la date d'appréciation est le jour de l'approbation des
+comptes ; le délai se compte de quantième à quantième (approbation le
+31 janvier : 28 ou 29 février ; le 30 juin : 30 juillet). Laissé à
+l'appréciation : la qualité des associés (entrée), la liste des documents
+déposés, et le dépôt de la délibération en cas de refus d'approbation (II,
+même délai).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml23221_2012_03_24
+  -- Ccoml23221_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DépôtDesComptes:
+  # Jour de l'approbation des comptes annuels.
+  entrée date_appréciation contenu date
+  # Tous les associés indéfiniment responsables sont des SARL ou des sociétés
+  # par actions, ou des SNC ou SCS dont tous les associés indéfiniment
+  # responsables le sont (I, III et IV).
+  entrée associés_tous_à_responsabilité_limitée contenu booléen
+  entrée dépôt_électronique contenu booléen
+  interne texte contenu Texte
+  résultat dépôt_obligatoire contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml23221_2012_03_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml23221_2025_01_01
+```
+
+### Version du 2012-03-24 au 2025-01-01 | LEGIARTI000025559530
+
+I. - Les sociétés en nom collectif dont tous les associés indéfiniment
+responsables sont des sociétés à responsabilité limitée ou des sociétés par
+actions sont tenues de déposer au greffe du tribunal, pour être annexés au
+registre du commerce et des sociétés, dans le mois suivant l'approbation des
+comptes annuels par l'assemblée ordinaire des associés ou dans les deux mois
+suivant cette approbation lorsque ce dépôt est effectué par voie électronique
+:
+
+1° Les comptes annuels et, le cas échéant, les comptes consolidés, le rapport
+sur la gestion du groupe, les rapports des commissaires aux comptes sur les
+comptes annuels et les comptes consolidés, éventuellement complétés de leurs
+observations sur les modifications apportées par l'assemblée qui leur ont été
+soumis ;
+
+2° La proposition d'affectation du résultat soumis à l'assemblée et la
+résolution d'affectation votée ou la décision d'affectation prise.
+
+Le rapport de gestion doit être tenu à la disposition de toute personne qui en
+fait la demande, selon des conditions définies par décret en Conseil d'Etat.
+
+II. - En cas de refus d'approbation ou d'acceptation, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III. - Les obligations définies ci-dessus s'imposent également aux sociétés en
+nom collectif dont tous les associés indéfiniment responsables sont des
+sociétés en nom collectif ou en commandite simple dont tous les associés
+indéfiniment responsables sont des sociétés à responsabilité limitée ou par
+actions.
+
+IV. - Pour l'application du présent article, sont assimilées aux sociétés à
+responsabilité limitée ou par actions les sociétés de droit étranger d'une
+forme juridique comparable.
+
+### Version à compter du 2025-01-01 | LEGIARTI000048535225
+
+I. - Les sociétés en nom collectif dont tous les associés indéfiniment
+responsables sont des sociétés à responsabilité limitée ou des sociétés par
+actions sont tenues de déposer au greffe du tribunal, pour être annexés au
+registre du commerce et des sociétés, dans le mois suivant l'approbation des
+comptes annuels par l'assemblée ordinaire des associés ou dans les deux mois
+suivant cette approbation lorsque ce dépôt est effectué par voie électronique
+:
+
+1° Les comptes annuels et, le cas échéant, les comptes consolidés, le rapport
+sur la gestion du groupe, les rapports des commissaires aux comptes sur les
+comptes annuels et les comptes consolidés, éventuellement complétés de leurs
+observations sur les modifications apportées par l'assemblée qui leur ont été
+soumis, le rapport de certification des informations en matière de durabilité
+;
+
+2° La proposition d'affectation du résultat soumis à l'assemblée et la
+résolution d'affectation votée ou la décision d'affectation prise.
+
+Le rapport de gestion doit être tenu à la disposition de toute personne qui en
+fait la demande, selon des conditions définies par décret en Conseil d'Etat.
+
+II. - En cas de refus d'approbation ou d'acceptation, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+III. - Les obligations définies ci-dessus s'imposent également aux sociétés en
+nom collectif dont tous les associés indéfiniment responsables sont des
+sociétés en nom collectif ou en commandite simple dont tous les associés
+indéfiniment responsables sont des sociétés à responsabilité limitée ou par
+actions.
+
+IV. - Pour l'application du présent article, sont assimilées aux sociétés à
+responsabilité limitée ou par actions les sociétés de droit étranger d'une
+forme juridique comparable.
+
+### Calcul
+
+```catala
+champ d'application DépôtDesComptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # I et III : seules les SNC dont tous les associés indéfiniment
+  # responsables sont des sociétés à responsabilité limitée ou par actions.
+  définition dépôt_obligatoire sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à associés_tous_à_responsabilité_limitée
+
+  # I : « dans le mois suivant l'approbation des comptes annuels [...] ou
+  # dans les deux mois suivant cette approbation lorsque ce dépôt est
+  # effectué par voie électronique ».
+  définition date_limite sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si dépôt_électronique
+    alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
+    sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-03-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPapier:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestPapier:
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2024-06-15|
+    -- associés_tous_à_responsabilité_limitée: vrai
+    -- dépôt_électronique: faux
+  }
+  assertion r.dépôt_obligatoire
+  assertion r.date_limite = |2024-07-15|
+
+#[test]
+déclaration champ d'application TestÉlectronique:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestÉlectronique:
+  # Approbation le 30 juin 2026 : 30 août 2026.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2026-06-30|
+    -- associés_tous_à_responsabilité_limitée: vrai
+    -- dépôt_électronique: vrai
+  }
+  assertion r.date_limite = |2026-08-30|
+
+#[test]
+déclaration champ d'application TestFinJanvier:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestFinJanvier:
+  # Approbation le 31 janvier 2025 : pas de 31 février, 28 février 2025.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2025-01-31|
+    -- associés_tous_à_responsabilité_limitée: vrai
+    -- dépôt_électronique: faux
+  }
+  assertion r.date_limite = |2025-02-28|
+
+#[test]
+déclaration champ d'application TestAssociéPersonnePhysique:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestAssociéPersonnePhysique:
+  # Un associé personne physique : pas de dépôt.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2019-06-28|
+    -- associés_tous_à_responsabilité_limitée: faux
+    -- dépôt_électronique: vrai
+  }
+  assertion non r.dépôt_obligatoire
+```

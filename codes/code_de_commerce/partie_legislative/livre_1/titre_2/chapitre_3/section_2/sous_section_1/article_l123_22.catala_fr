@@ -1,0 +1,114 @@
+> Module Ccom_l123_22
+
+## Code de commerce, article L123-22
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Conservation des documents comptables (alinéa 2).** Le champ Conservation
+donne la fin du délai de dix ans pendant lequel les documents comptables et
+les pièces justificatives sont conservés, comptée depuis une date de départ.
+Une seule rédaction, en vigueur depuis le 4 janvier 2003
+(LEGIARTI000006219327), vérifiée le 12 décembre 2026 dans la base LEGI de la
+DILA.
+
+Laissé à l'appréciation : le texte ne dit pas d'où part le délai. La date de
+départ est une entrée (en pratique la clôture de l'exercice pour les livres,
+la date de la pièce pour une pièce justificative). Un départ le 29 février
+donne le 28 février dix ans plus tard. Les alinéas 1 et 3 (euros, langue
+française, tenue sans blanc ni altération) ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12322_2003_01_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Conservation:
+  # Date de départ du délai : clôture de l'exercice pour les livres, date de
+  # la pièce pour une pièce justificative.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat durée_années contenu entier
+  résultat fin_de_conservation contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2003-01-04|
+  conséquence égal à Ccoml12322_2003_01_04
+```
+
+### Version à compter du 2003-01-04 | LEGIARTI000006219327
+
+Les documents comptables sont établis en euros et en langue française.
+
+Les documents comptables et les pièces justificatives sont conservés pendant
+dix ans.
+
+Les documents comptables relatifs à l'enregistrement des opérations et à
+l'inventaire sont établis et tenus sans blanc ni altération d'aucune sorte,
+dans des conditions fixées par décret en Conseil d'Etat.
+
+### Calcul
+
+```catala
+champ d'application Conservation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2 : « conservés pendant dix ans ».
+  définition durée_années sous condition texte sous forme Ccoml12322_2003_01_04
+  conséquence égal à 10
+
+  définition fin_de_conservation sous condition
+    texte sous forme Ccoml12322_2003_01_04
+  conséquence égal à
+    Date.ajout_arrondi_inférieur de date_appréciation, 10 an
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2003-01-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClôture2025:
+  résultat r contenu Conservation
+
+champ d'application TestClôture2025:
+  définition r égal à résultat de Conservation avec
+    { -- date_appréciation: |2025-12-31| }
+  assertion r.durée_années = 10
+  assertion r.fin_de_conservation = |2035-12-31|
+
+#[test]
+déclaration champ d'application TestVingtNeufFévrier:
+  résultat r contenu Conservation
+
+champ d'application TestVingtNeufFévrier:
+  # 29 février 2024 + 10 ans : 2034 n'est pas bissextile, 28 février.
+  définition r égal à résultat de Conservation avec
+    { -- date_appréciation: |2024-02-29| }
+  assertion r.fin_de_conservation = |2034-02-28|
+```

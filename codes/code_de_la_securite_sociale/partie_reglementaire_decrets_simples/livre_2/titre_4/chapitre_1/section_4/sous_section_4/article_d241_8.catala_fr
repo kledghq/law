@@ -1,0 +1,180 @@
+> Module Securite_sociale_d241_8
+
+> Usage de Securite_sociale_d241_7
+
+## Code de la sécurité sociale, article D241-8
+
+_Partie réglementaire - Décrets simples ; Livre II : Organisation du régime général - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes. ; Sous-section 4 : Allègement général des cotisations patronales._
+
+**Réduction générale appliquée par anticipation chaque mois.** Le champ
+RéductionMensuelle donne le montant de la réduction appliquée aux
+cotisations d'un mois civil : la rémunération du mois par le coefficient de
+l'article D. 241-7, calculé avec la rémunération et le salaire minimum du
+mois. Le salaire minimum du mois est une entrée (module
+Securite_sociale_d241_7, champ SalaireMinimum, période Mois). Lecture
+retenue : le texte ne dit pas comment arrondir, le produit est arrondi au
+centime le plus proche. La régularisation sur l'année est à l'article
+D. 241-9.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialed2418_2012_09_24
+  -- Securitesocialed2418_2026_06_15
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RéductionMensuelle:
+  # Un jour du mois d'emploi.
+  entrée date_appréciation contenu date
+  entrée fnal contenu Securite_sociale_d241_7.TauxFnal
+  entrée somme_taux_effectifs contenu optionnel de décimal
+  entrée salaire_minimum_du_mois contenu argent
+  entrée rémunération_du_mois contenu argent
+  interne texte contenu Texte
+  interne calcul contenu Securite_sociale_d241_7.Coefficient
+  résultat coefficient contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-09-24|
+  conséquence égal à Securitesocialed2418_2012_09_24
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2026-06-15|
+  conséquence égal à Securitesocialed2418_2026_06_15
+```
+
+### Version du 2012-09-24 au 2026-06-15 | LEGIARTI000026406992
+
+Le montant de la réduction prévue à l'article L. 241-13 appliquée par
+anticipation aux cotisations dues au titre des rémunérations versées au cours
+d'un mois civil est égal au produit de la rémunération mensuelle par le
+coefficient mentionné au I de l'article D. 241-7 calculé selon les modalités
+prévues au même article, à l'exception du montant du salaire minimum de
+croissance et de la rémunération qui sont pris en compte pour un mois.
+
+### Version à compter du 2026-06-15 | LEGIARTI000054252229
+
+Le montant de la réduction prévue à l'article L. 241-13 appliquée par
+anticipation aux cotisations dues au titre des rémunérations versées au cours
+d'un mois civil est égal au produit de la rémunération mensuelle par le
+coefficient mentionné au II de l'article D. 241-7 calculé selon les modalités
+prévues au même article, à l'exception du montant du salaire minimum à retenir
+et de la rémunération qui sont pris en compte pour un mois.
+
+```catala
+champ d'application RéductionMensuelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition calcul égal à
+    résultat de Securite_sociale_d241_7.Coefficient avec {
+      -- date_appréciation: date_appréciation
+      -- fnal: fnal
+      -- somme_taux_effectifs: somme_taux_effectifs
+      -- facteur_a: 1,0
+      -- salaire_minimum: salaire_minimum_du_mois
+      -- rémunération: rémunération_du_mois
+    }
+
+  étiquette sans_texte
+  définition coefficient égal à 0,0
+
+  # « à l'exception du montant du salaire minimum [...] et de la
+  # rémunération qui sont pris en compte pour un mois » (les deux
+  # rédactions).
+  exception sans_texte
+  définition coefficient sous condition
+    texte sous forme Securitesocialed2418_2012_09_24
+    ou texte sous forme Securitesocialed2418_2026_06_15
+  conséquence égal à calcul.coefficient
+
+  définition montant égal à rémunération_du_mois * coefficient
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-09-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMois2026:
+  résultat r contenu RéductionMensuelle
+  résultat à_trois contenu RéductionMensuelle
+
+champ d'application TestMois2026:
+  # 1 823,03 € de salaire minimum du mois, 2 500 € de rémunération.
+  définition r égal à résultat de RéductionMensuelle avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- salaire_minimum_du_mois: 1 823,03 €
+    -- rémunération_du_mois: 2 500 €
+  }
+  assertion r.coefficient = 0,1719
+  assertion r.montant = 429,75 €
+  # Un mois à trois salaires minimums (prime) : rien ce mois-là, la
+  # régularisation de l'article D. 241-9 rétablit le droit sur l'année.
+  définition à_trois égal à résultat de RéductionMensuelle avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- salaire_minimum_du_mois: 1 823,03 €
+    -- rémunération_du_mois: 5 469,09 €
+  }
+  assertion à_trois.montant = 0 €
+
+#[test]
+déclaration champ d'application TestMois2024:
+  résultat r contenu RéductionMensuelle
+
+champ d'application TestMois2024:
+  # 11,65 € × 1 820 / 12 = 1 766,92 € ; rémunération au SMIC.
+  définition r égal à résultat de RéductionMensuelle avec {
+    -- date_appréciation: |2024-03-31|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalSecond
+    -- somme_taux_effectifs: Absent
+    -- salaire_minimum_du_mois: 1 766,92 €
+    -- rémunération_du_mois: 1 766,92 €
+  }
+  assertion r.coefficient = 0,3234
+  assertion r.montant = 571,42 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu RéductionMensuelle
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de RéductionMensuelle avec {
+    -- date_appréciation: |2026-12-12|
+    -- fnal: Securite_sociale_d241_7.TauxFnal.FnalPremier
+    -- somme_taux_effectifs: Absent
+    -- salaire_minimum_du_mois: 25 000 000 €
+    -- rémunération_du_mois: 30 000 000 €
+  }
+  assertion r.montant = 7 455 000 €
+```

@@ -1,0 +1,323 @@
+> Module Securite_sociale_l241_17
+
+> Usage de Securite_sociale_d241_21
+
+## Code de la sécurité sociale, article L241-17
+
+_Partie législative ; Livre II : Organisation du régime général, action de prévention, action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 1er : Généralités ; Section 4 : Dispositions communes._
+
+**Réduction de cotisations salariales sur les heures supplémentaires et
+complémentaires.** Le champ RémunérationRetenue donne la rémunération des
+heures ouvrant droit à la réduction : la rémunération de base des heures et
+leur majoration, celle-ci dans la limite du taux de la convention ou de
+l'accord collectif, ou à défaut des taux légaux (IV, 1° : 25 % ou 50 % pour
+les heures supplémentaires, 10 % ou 25 % pour les heures complémentaires).
+Le champ RéductionSalariale donne le montant de la réduction (II) : le taux
+de l'article D. 241-21 par cette rémunération, dans la limite des
+cotisations dont le salarié est redevable au titre de ces heures, et sans
+dépasser les cotisations d'assurance vieillesse de l'article L. 241-3 dues
+sur l'ensemble de sa rémunération de la période, sur lesquelles elle
+s'impute.
+
+Lecture retenue : le texte ne dit pas comment arrondir, le produit est
+arrondi au centime le plus proche. Ne sont pas écrits : la liste des heures
+ouvrant droit (I), les agents publics et régimes spéciaux (III), la
+condition de non-substitution (V), le cumul avec d'autres exonérations (VI ;
+article D. 241-22 : dans la limite des cotisations effectivement à la charge
+du salarié, que les deux limites du champ portent déjà).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialel24117_2019_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application RémunérationRetenue:
+  entrée date_appréciation contenu date
+  # Rémunération des heures hors majoration.
+  entrée rémunération_de_base contenu argent
+  # Taux de majoration appliqué par l'employeur.
+  entrée taux_majoration contenu décimal
+  # Taux de la convention ou de l'accord collectif ; à défaut, taux légal.
+  entrée taux_majoration_limite contenu décimal
+  interne texte contenu Texte
+  résultat majoration_retenue contenu argent
+  résultat rémunération contenu argent
+
+déclaration champ d'application RéductionSalariale:
+  # Un jour de la période d'emploi.
+  entrée date_appréciation contenu date
+  # Rémunération des heures ouvrant droit (I et IV).
+  entrée rémunération_heures contenu argent
+  entrée somme_taux_vieillesse contenu décimal
+  # Cotisations d'origine légale et conventionnelle dont le salarié est
+  # redevable au titre de ces heures.
+  entrée cotisations_sur_heures contenu argent
+  # Cotisations salariales de l'article L. 241-3 dues sur l'ensemble de la
+  # rémunération de la période.
+  entrée cotisations_vieillesse_dues contenu argent
+  interne texte contenu Texte
+  résultat taux contenu décimal
+  résultat montant contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Securitesocialel24117_2019_01_01
+```
+
+### Version à compter du 2019-01-01 | LEGIARTI000037947458
+
+I.-Ouvrent droit à une réduction des cotisations salariales d'origine légale
+mentionnées à l'article L. 241-3 :
+
+1° Les rémunérations versées aux salariés au titre des heures supplémentaires
+de travail définies aux articles L. 3121-28 à L. 3121-39 du code du travail
+et, pour les salariés ayant conclu la convention de forfait en heures sur
+l'année prévue au deuxième alinéa de l'article L. 3121-56 du même code, des
+heures effectuées au delà de 1 607 heures ;
+
+2° Les rémunérations versées au titre des heures mentionnées au troisième
+alinéa de l'article L. 3123-2 du même code ;
+
+3° Les rémunérations versées au titre des heures supplémentaires mentionnées à
+l'article L. 3121-41 du même code, à l'exception des heures effectuées en-deçà
+de 1 607 heures lorsque la durée annuelle fixée par l'accord mentionné au même
+article L. 3121-41 est inférieure à ce niveau ;
+
+4° La majoration de rémunération versée aux salariés ayant conclu la
+convention de forfait en jours sur l'année prévue à l'article L. 3121-58 du
+même code, en contrepartie de leur renonciation, au delà de la limite du
+nombre de jours fixée en application du 3° du I de l'article L. 3121-64 du
+même code, à des jours de repos dans les conditions prévues à l'article L.
+3121-59 du même code ;
+
+5° Les rémunérations versées aux salariés à temps partiel au titre des heures
+complémentaires de travail accomplies en application des articles L. 3123-8,
+L. 3123-9, L. 3123-20 et L. 3123-21, du dernier alinéa de l'article L. 3123-22
+et des articles L. 3123-28 et L. 3123-29 du même code ;
+
+6° Les rémunérations versées aux salariés des particuliers employeurs au titre
+des heures supplémentaires qu'ils réalisent ;
+
+7° Les rémunérations versées aux assistants maternels définis à l'article L.
+421-1 du code de l'action sociale et des familles au titre des heures
+supplémentaires qu'ils accomplissent au delà d'une durée hebdomadaire de
+quarante-cinq heures, ainsi que les salaires qui leur sont versés au titre des
+heures complémentaires accomplies au sens de la convention collective
+nationale qui leur est applicable ;
+
+8° Les rémunérations versées aux autres salariés dont la durée du travail ne
+relève pas des dispositions du titre II du livre Ier de la troisième partie du
+code du travail ou du chapitre III du titre Ier du livre VII du code rural et
+de la pêche maritime au titre des heures supplémentaires ou complémentaires de
+travail qu'ils effectuent ou, dans le cadre de conventions de forfait en jours
+sur l'année, les salaires versés en contrepartie des jours de repos auxquels
+les salariés auront renoncé au delà du plafond de deux cent dix-huit jours.
+
+II.-Le montant de la réduction, prévue au I, de cotisations salariales
+d'origine légale mentionnées à l'article L. 241-3 du présent code est égal au
+produit d'un taux fixé par décret et des rémunérations mentionnées au même I,
+dans la limite des cotisations d'origine légale et conventionnelle dont le
+salarié est redevable au titre des heures concernées. La réduction est imputée
+sur le montant des cotisations salariales d'origine légale mentionnées à
+l'article L. 241-3 dues pour chaque salarié concerné au titre de l'ensemble de
+sa rémunération définie à l'article L. 242-1 pour les périodes au titre
+desquelles elle est attribuée et ne peut dépasser ce montant.
+
+III.-Les I et II sont également applicables, selon des modalités prévues par
+décret :
+
+1° Aux éléments de rémunération versés aux agents publics titulaires et non
+titulaires au titre des heures supplémentaires qu'ils réalisent ou du temps de
+travail additionnel effectif ;
+
+2° A la rémunération des heures supplémentaires ou complémentaires effectuées
+par les salariés relevant des régimes spéciaux mentionnés à l'article L.
+711-1.
+
+IV.-La réduction prévue au I s'applique :
+
+1° Aux rémunérations mentionnées au même I et, en ce qui concerne la
+majoration salariale correspondante, dans la limite :
+
+a) Des taux prévus par la convention ou l'accord collectif applicable
+mentionné au I de l'article L. 3121-33 du code du travail s'agissant des
+heures supplémentaires et à l'article L. 3123-21 ou au dernier alinéa de
+l'article L. 3123-22 du même code s'agissant des heures complémentaires ;
+
+b) A défaut d'une telle convention ou d'un tel accord :
+
+-pour les heures supplémentaires, des taux de 25 % ou de 50 % prévus, selon
+les cas, à l'article L. 3121-36 du même code ;
+
+-pour les heures complémentaires, des taux de 10 % ou de 25 % prévus, selon
+les cas, au dernier alinéa de l'article L. 3123-22 ou à l'article L. 3123-29
+du même code ;
+
+2° Aux éléments de rémunération mentionnés au 1° du III du présent article
+dans la limite des dispositions applicables aux agents concernés.
+
+V.-Les dispositions du présent article ne sont pas applicables lorsque les
+salaires ou éléments de rémunération qui y sont mentionnés se substituent à
+d'autres éléments de rémunération au sens de l'article L. 242-1, à moins qu'un
+délai de douze mois ne se soit écoulé entre le dernier versement de l'élément
+de rémunération en tout ou partie supprimé et le premier versement des
+salaires ou éléments de rémunération précités.
+
+VI.-Le cumul de la réduction prévue au présent article avec l'application
+d'une exonération totale ou partielle de cotisations salariales de sécurité
+sociale ou avec l'application de taux réduits, d'assiettes ou de montants
+forfaitaires de cotisations ne peut être autorisé, dans la limite mentionnée
+au II, que dans des conditions fixées par décret, compte tenu du niveau des
+cotisations dont sont redevables les salariés concernés.
+
+```catala
+champ d'application RémunérationRetenue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  étiquette sans_texte
+  définition majoration_retenue égal à 0 €
+
+  # IV, 1° : la majoration, dans la limite des taux conventionnels ou
+  # légaux.
+  exception sans_texte
+  définition majoration_retenue sous condition
+    texte sous forme Securitesocialel24117_2019_01_01
+  conséquence égal à
+    rémunération_de_base
+    * (si taux_majoration >= taux_majoration_limite alors
+         taux_majoration_limite
+       sinon taux_majoration)
+
+  définition rémunération égal à
+    si texte sous forme AucunTexte alors 0 €
+    sinon rémunération_de_base + majoration_retenue
+
+champ d'application RéductionSalariale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition taux égal à
+    (résultat de Securite_sociale_d241_21.Taux avec {
+      -- date_appréciation: date_appréciation
+      -- somme_taux_vieillesse: somme_taux_vieillesse
+    }).taux
+
+  étiquette sans_texte
+  définition montant égal à 0 €
+
+  # II : produit du taux et des rémunérations, dans la limite des
+  # cotisations dues au titre des heures ; imputée sur les cotisations de
+  # l'article L. 241-3, sans les dépasser.
+  exception sans_texte
+  définition montant sous condition
+    texte sous forme Securitesocialel24117_2019_01_01
+  conséquence égal à
+    Argent.min de
+      (Argent.min de (rémunération_heures * taux), cotisations_sur_heures),
+      cotisations_vieillesse_dues
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRémunérationRetenue:
+  résultat légale contenu RémunérationRetenue
+  résultat au_delà contenu RémunérationRetenue
+
+champ d'application TestRémunérationRetenue:
+  # Dix heures à 15 €, majorées de 25 %.
+  définition légale égal à résultat de RémunérationRetenue avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_de_base: 150 €
+    -- taux_majoration: 0,25
+    -- taux_majoration_limite: 0,25
+  }
+  assertion légale.rémunération = 187,50 €
+  # Majoration de 40 % sans accord : retenue à 25 %.
+  définition au_delà égal à résultat de RémunérationRetenue avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_de_base: 150 €
+    -- taux_majoration: 0,40
+    -- taux_majoration_limite: 0,25
+  }
+  assertion au_delà.majoration_retenue = 37,50 €
+  assertion au_delà.rémunération = 187,50 €
+
+#[test]
+déclaration champ d'application TestRéductionSalariale:
+  résultat r contenu RéductionSalariale
+  résultat limitée contenu RéductionSalariale
+  résultat imputation contenu RéductionSalariale
+
+champ d'application TestRéductionSalariale:
+  # 187,50 € × 11,31 % = 21,21 €.
+  définition r égal à résultat de RéductionSalariale avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_heures: 187,50 €
+    -- somme_taux_vieillesse: 0,1131
+    -- cotisations_sur_heures: 40 €
+    -- cotisations_vieillesse_dues: 300 €
+  }
+  assertion r.taux = 0,1131
+  assertion r.montant = 21,21 €
+  # Apprenti exonéré : pas de cotisations au titre des heures.
+  définition limitée égal à résultat de RéductionSalariale avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_heures: 187,50 €
+    -- somme_taux_vieillesse: 0,1131
+    -- cotisations_sur_heures: 0 €
+    -- cotisations_vieillesse_dues: 0 €
+  }
+  assertion limitée.montant = 0 €
+  définition imputation égal à résultat de RéductionSalariale avec {
+    -- date_appréciation: |2019-01-01|
+    -- rémunération_heures: 187,50 €
+    -- somme_taux_vieillesse: 0,1131
+    -- cotisations_sur_heures: 40 €
+    -- cotisations_vieillesse_dues: 15 €
+  }
+  assertion imputation.montant = 15 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu RéductionSalariale
+
+champ d'application TestAuDelàDe2Puissance31:
+  définition r égal à résultat de RéductionSalariale avec {
+    -- date_appréciation: |2026-12-12|
+    -- rémunération_heures: 30 000 000 €
+    -- somme_taux_vieillesse: 0,1131
+    -- cotisations_sur_heures: 6 000 000 €
+    -- cotisations_vieillesse_dues: 6 000 000 €
+  }
+  assertion r.montant = 3 393 000 €
+```

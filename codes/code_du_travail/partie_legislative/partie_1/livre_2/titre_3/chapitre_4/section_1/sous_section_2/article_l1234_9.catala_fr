@@ -1,0 +1,130 @@
+> Module Travail_l1234_9
+
+## Code du travail, article L1234-9
+
+_Partie législative ; Première partie : Les relations individuelles de travail ; Livre II : Le contrat de travail ; Titre III : Rupture du contrat de travail à durée indéterminée ; Chapitre IV : Conséquences du licenciement ; Section 1 : Préavis et indemnité de licenciement ; Sous-section 2 : Indemnité de licenciement._
+
+**What this article computes.** Le champ DroitIndemnité dit
+si le salarié licencié a droit à l'indemnité légale de licenciement : il est
+titulaire d'un contrat à durée indéterminée, compte huit mois d'ancienneté
+ininterrompus au service du même employeur, et n'est pas licencié pour faute
+grave (alinéa 1). Le montant est aux articles R1234-1 à R1234-4.
+L'ancienneté est une entrée : les périodes de suspension du contrat n'y
+entrent pas (article L1234-11), ce que l'appelant applique. La faute lourde,
+que le texte ne nomme pas, prive aussi de l'indemnité selon la
+jurisprudence : l'appelant la donne comme une faute grave.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill12349_2017_09_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DroitIndemnité:
+  entrée date_appréciation contenu date
+  entrée contrat_à_durée_indéterminée contenu booléen
+  # Mois d'ancienneté ininterrompus, complets, à la notification.
+  entrée mois_ancienneté contenu entier
+  entrée faute_grave contenu booléen
+  interne texte contenu Texte
+  résultat ancienneté_minimale_mois contenu entier
+  résultat droit contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2017-09-24|
+  conséquence égal à Travaill12349_2017_09_24
+```
+
+### Version à compter du 2017-09-24 | LEGIARTI000035644154
+
+Le salarié titulaire d'un contrat de travail à durée indéterminée, licencié
+alors qu'il compte 8 mois d'ancienneté ininterrompus au service du même
+employeur, a droit, sauf en cas de faute grave, à une indemnité de
+licenciement.
+
+Les modalités de calcul de cette indemnité sont fonction de la rémunération
+brute dont le salarié bénéficiait antérieurement à la rupture du contrat de
+travail. Ce taux et ces modalités sont déterminés par voie réglementaire.
+
+```catala
+champ d'application DroitIndemnité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « alors qu'il compte 8 mois d'ancienneté ininterrompus ».
+  définition ancienneté_minimale_mois sous condition texte sous forme Travaill12349_2017_09_24
+  conséquence égal à 8
+
+  définition droit égal à
+    contrat_à_durée_indéterminée
+    et mois_ancienneté >= ancienneté_minimale_mois
+    et non faute_grave
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-09-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestHuitMois:
+  résultat r contenu DroitIndemnité
+
+champ d'application TestHuitMois:
+  définition r égal à résultat de DroitIndemnité avec {
+    -- date_appréciation: |2026-12-12|
+    -- contrat_à_durée_indéterminée: vrai
+    -- mois_ancienneté: 8
+    -- faute_grave: faux
+  }
+  assertion r.droit
+
+#[test]
+déclaration champ d'application TestSeptMois:
+  résultat r contenu DroitIndemnité
+
+champ d'application TestSeptMois:
+  définition r égal à résultat de DroitIndemnité avec {
+    -- date_appréciation: |2026-12-12|
+    -- contrat_à_durée_indéterminée: vrai
+    -- mois_ancienneté: 7
+    -- faute_grave: faux
+  }
+  assertion non r.droit
+
+#[test]
+déclaration champ d'application TestFauteGrave:
+  résultat r contenu DroitIndemnité
+
+champ d'application TestFauteGrave:
+  définition r égal à résultat de DroitIndemnité avec {
+    -- date_appréciation: |2026-12-12|
+    -- contrat_à_durée_indéterminée: vrai
+    -- mois_ancienneté: 120
+    -- faute_grave: vrai
+  }
+  assertion non r.droit
+```

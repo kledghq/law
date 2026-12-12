@@ -1,0 +1,672 @@
+/**
+ * Payslip lines outside the régime général, and taxes on wages:
+ * unemployment insurance and AGS, AGIRC-ARRCO complementary pension, death
+ * cover of cadres, training and apprenticeship contributions, headcount
+ * rules, taxe sur les salaires and the default rate of the income tax
+ * withholding.
+ *
+ * Rules written in an article of a code come from its Catala module. Rates
+ * set outside the codes (Unédic agreement, AGS board, AGIRC-ARRCO agreement
+ * of 17 November 2017) come from the OpenFisca parameters of openfisca/:
+ * this repository does not hold those texts, and the sources say so.
+ */
+
+import * as R from '@kledg/catala-runtime'
+import { art, cents, day, money, type Dated, type LawSource } from './common.js'
+import * as Pss from '../generated/Openfisca_ps_pss.js'
+import * as OfChomage from '../generated/Openfisca_ps_cotisations_regime_assurance_chomage.js'
+import * as OfRetraite from '../generated/Openfisca_ps_regimes_complementaires_retraite_secteur_prive.js'
+import * as Chomage from '../generated/Travail_l5422_9.js'
+import * as FormMoins11 from '../generated/Travail_l6331_1.js'
+import * as Form11 from '../generated/Travail_l6331_3.js'
+import * as CpfCdd from '../generated/Travail_l6331_6.js'
+import * as TaExo from '../generated/Travail_l6241_1.js'
+import * as Ta from '../generated/Travail_l6241_1_1.js'
+import * as TaParts from '../generated/Travail_l6241_2.js'
+import * as Csa from '../generated/Travail_l6242_1.js'
+import * as Seuil from '../generated/Securite_sociale_l130_1.js'
+import * as Effectif from '../generated/Securite_sociale_r130_1.js'
+import * as Ts from '../generated/Cgi_231.js'
+import * as TsMembre from '../generated/Cgi_231_a.js'
+import * as TsDecote from '../generated/Cgi_1679.js'
+import * as TsAbattement from '../generated/Cgi_1679_a.js'
+import * as Pas from '../generated/Cgi_204_h.js'
+
+/** LEGIARTI id of each version, by the date at the end of its Texte constructor. */
+const VERSION_IDS = {
+  cgi_231: { '2019_01_01': 'LEGIARTI000037947826', '2019_06_08': 'LEGIARTI000038687036', '2020_07_25': 'LEGIARTI000042159738', '2021_06_12': 'LEGIARTI000043662490', '2022_05_07': 'LEGIARTI000045764651', '2023_06_03': 'LEGIARTI000047622885', '2023_12_28': 'LEGIARTI000048684800', '2024_06_02': 'LEGIARTI000049641628', '2025_01_01': 'LEGIARTI000048827004', '2025_03_01': 'LEGIARTI000052487640', '2025_06_19': 'LEGIARTI000051764961', '2026_07_01': 'LEGIARTI000054370158', '2027_01_01': 'LEGIARTI000054567303' },
+  cgi_231_a: { '2025_02_16': 'LEGIARTI000051203013', '2027_01_01': 'LEGIARTI000054567345' },
+  cgi_1679: { '2014_01_01': 'LEGIARTI000026950015' },
+  cgi_1679_a: { '2018_06_23': 'LEGIARTI000037100453', '2019_06_08': 'LEGIARTI000038686407', '2020_07_25': 'LEGIARTI000042160214', '2021_06_12': 'LEGIARTI000043662848', '2022_05_07': 'LEGIARTI000045764814', '2023_06_03': 'LEGIARTI000047623343', '2024_06_02': 'LEGIARTI000049641164', '2025_06_19': 'LEGIARTI000051764500', '2025_12_31': 'LEGIARTI000053278878', '2026_07_01': 'LEGIARTI000054373070' },
+  cgi_204_h: { '2019_01_01': 'LEGIARTI000037985556', '2019_06_08': 'LEGIARTI000038687193', '2020_01_01': 'LEGIARTI000041464037', '2020_12_31': 'LEGIARTI000042907548', '2021_06_12': 'LEGIARTI000043662565', '2022_01_01': 'LEGIARTI000044978296', '2022_05_07': 'LEGIARTI000045764668', '2023_01_01': 'LEGIARTI000046860732', '2023_06_03': 'LEGIARTI000047622957', '2024_01_01': 'LEGIARTI000048805400', '2024_06_02': 'LEGIARTI000049641730', '2025_02_16': 'LEGIARTI000051212951', '2025_06_19': 'LEGIARTI000051765116', '2026_02_21': 'LEGIARTI000053542654', '2026_07_01': 'LEGIARTI000054373568' },
+  travail_l5422_9: { '2019_01_01': 'LEGIARTI000037388368', '2019_08_23': 'LEGIARTI000038951969' },
+  travail_l6331_1: { '2019_01_01': 'LEGIARTI000037387044', '2022_01_01': 'LEGIARTI000044981927' },
+  travail_l6331_3: { '2019_01_01': 'LEGIARTI000037387032', '2020_01_01': 'LEGIARTI000038610044', '2022_01_01': 'LEGIARTI000044981918' },
+  travail_l6331_6: { '2019_01_01': 'LEGIARTI000037387015', '2019_08_23': 'LEGIARTI000038952116', '2022_01_01': 'LEGIARTI000043701735' },
+  travail_l6241_1: { '2019_01_01': 'LEGIARTI000037992096', '2022_01_01': 'LEGIARTI000044981949', '2025_02_16': 'LEGIARTI000051220359', '2026_02_21': 'LEGIARTI000053564455' },
+  travail_l6241_1_1: { '2022_01_01': 'LEGIARTI000044981935', '2025_02_16': 'LEGIARTI000051227941' },
+  travail_l6241_2: { '2019_01_01': 'LEGIARTI000037386928', '2019_08_23': 'LEGIARTI000038951775', '2022_01_01': 'LEGIARTI000043701705' },
+  travail_l6242_1: { '2014_08_10': 'LEGIARTI000029355070', '2022_01_01': 'LEGIARTI000043701803', '2023_12_31': 'LEGIARTI000048839886' },
+  securite_sociale_l130_1: { '2020_01_01': 'LEGIARTI000038610270', '2025_01_01': 'LEGIARTI000051287151' },
+  securite_sociale_r130_1: { '2018_01_01': 'LEGIARTI000034668388', '2020_01_02': 'LEGIARTI000041455619' },
+} as const
+
+type Article = keyof typeof VERSION_IDS
+
+/** The source of the version a Texte constructor names (its last ten characters are the version's start date). */
+function versionSource(article: Article, label: string, tag: string): LawSource {
+  const id = (VERSION_IDS[article] as Record<string, string>)[tag.slice(-10)]
+  if (!id) throw new RangeError(`Unknown version ${tag} of ${article}`)
+  return art(label, id)
+}
+
+const openfisca = (parameter: string): LawSource => ({ label: `OpenFisca, ${parameter}`, url: `https://legislation.fr.openfisca.org/${parameter}` })
+
+/** Texts this repository does not hold: the rates come from OpenFisca. */
+const UNEDIC: LawSource = {
+  label: "Convention du 15 novembre 2024 relative à l'assurance chômage (arrêté d'agrément du 19 décembre 2024) ; auparavant règlement annexé au décret n° 2019-797 du 26 juillet 2019 : textes non tenus par @kledg/law",
+  url: 'https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000050797861',
+}
+const ANI_2017: LawSource = {
+  label: 'Accord national interprofessionnel du 17 novembre 2017 instituant le régime AGIRC-ARRCO de retraite complémentaire : texte non tenu par @kledg/law',
+  url: 'https://www.agirc-arrco.fr/wp-content/uploads/2022/01/ANI_17_novembre_2017.pdf',
+}
+const ANI_PREVOYANCE: LawSource = {
+  label: 'Accord national interprofessionnel du 17 novembre 2017 relatif à la prévoyance des cadres, art. 1 : texte non tenu par @kledg/law',
+  url: 'https://www.legifrance.gouv.fr/conv_coll/id/KALITEXT000038507164',
+}
+
+const noValue = (e: unknown) => e instanceof R.CatalaError && e.kind === 'NoValue'
+
+/** The amount of an OpenFisca scale, or null where OpenFisca holds no value on that day. */
+function scale(f: () => { montant: R.Money }): bigint | null {
+  try {
+    return f().montant
+  } catch (e) {
+    if (noValue(e)) return null
+    throw e
+  }
+}
+
+/** A rate as a percentage with at most four decimals: 0,0055 gives 0.55. */
+const percent = (d: R.Decimal) => Number((d.num * 1_000_000n) / d.den) / 10_000
+
+/** A Catala decimal as a number with at most four decimals. */
+const number = (d: R.Decimal) => Number((d.num * 10_000n) / d.den) / 10_000
+
+/** A non-negative number with at most four decimals as a Catala decimal. */
+function decimal(n: number, name: string): R.Decimal {
+  if (!Number.isFinite(n) || n < 0) throw new RangeError(`${name} must be a non-negative number, got ${n}`)
+  return new R.Decimal(BigInt(Math.round(n * 10_000)), 10_000n)
+}
+
+function year(n: number): bigint {
+  if (!Number.isInteger(n) || n < 1900 || n > 2200) throw new RangeError(`year must be a calendar year, got ${n}`)
+  return BigInt(n)
+}
+
+/** The monthly plafond de la sécurité sociale on `asOf`, unless the caller gives the ceiling of the pay period. */
+function ceilingOf(asOf: R.CDate, ceilingCents: number | undefined): bigint | null {
+  if (ceilingCents !== undefined) {
+    if (ceilingCents <= 0) throw new RangeError('ceilingCents must be positive')
+    return money(ceilingCents, 'ceilingCents')
+  }
+  try {
+    return Pss.plafondSecuriteSocialeMensuel({ dateAppreciationIn: asOf }).valeur
+  } catch (e) {
+    if (noValue(e)) return null
+    throw e
+  }
+}
+
+const min = (a: bigint, b: bigint) => (a < b ? a : b)
+
+// Unemployment insurance and AGS (Code du travail art. L5422-9, L3253-18; Unédic agreement)
+
+export interface UnemploymentInsurance {
+  /** Plafond de la sécurité sociale of the pay period used for the ceiling. */
+  ceilingCents: number
+  /** Gross pay up to four times the ceiling. */
+  baseCents: number
+  employerCents: number
+  /** 0 since 1 October 2018 for the general case. */
+  employeeCents: number
+  agsCents: number
+}
+
+/**
+ * Employer contributions to unemployment insurance and to the AGS on a gross
+ * pay: base capped at four times the plafond de la sécurité sociale of the
+ * period (Code du travail art. L5422-9; the ceiling and the rates are those
+ * of the Unédic agreement and of the AGS board, read from OpenFisca), each
+ * amount rounded to the nearest cent. The modulation of the employer rate
+ * (bonus-malus, art. L5422-12) and the schemes of annexes VIII and X are not
+ * computed.
+ */
+export function unemploymentInsurance(input: { asOf: string; grossCents: number; ceilingCents?: number }): Dated<UnemploymentInsurance> {
+  const asOf = day(input.asOf)
+  const { texte } = Chomage.texteApplicable({ dateAppreciationIn: asOf })
+  const pass = ceilingOf(asOf, input.ceilingCents)
+  if (texte.tag === 'AucunTexte' || pass === null) return { applicable: false, asOf: input.asOf }
+  const gross = money(input.grossCents, 'grossCents')
+  const args = { dateAppreciationIn: asOf, assietteIn: gross < 0n ? 0n : gross, plafondSecuriteSocialeIn: pass }
+  const employer = scale(() => OfChomage.chomageEmployeurChomage(args))
+  const ags = scale(() => OfChomage.agsEmployeurAgs(args))
+  if (employer === null || ags === null) return { applicable: false, asOf: input.asOf }
+  const base = Chomage.assiette({ dateAppreciationIn: asOf, remunerationBruteIn: gross, plafondIn: pass * 4n }).assiette
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [
+      versionSource('travail_l5422_9', 'Code du travail, art. L5422-9', texte.tag),
+      art('Code du travail, art. L3253-18', 'LEGIARTI000018767219'),
+      UNEDIC,
+      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.employeur.chomage'),
+      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.ags.employeur.ags'),
+    ],
+    ceilingCents: cents(pass),
+    baseCents: cents(base),
+    employerCents: cents(employer),
+    employeeCents: cents(scale(() => OfChomage.chomageSalarieChomage(args)) ?? 0n),
+    agsCents: cents(ags),
+  }
+}
+
+// AGIRC-ARRCO complementary pension (ANI of 17 November 2017)
+
+export interface ComplementaryPensionShare {
+  /** Pension contribution on tranche 1 (up to the ceiling) and tranche 2 (from 1 to 8 ceilings). */
+  tranche1Cents: number
+  tranche2Cents: number
+  /** Contribution d'équilibre général on each tranche. */
+  cegTranche1Cents: number
+  cegTranche2Cents: number
+  /** Contribution d'équilibre technique: on tranches 1 and 2 when the pay exceeds the ceiling. */
+  cetCents: number
+  /** APEC, cadres only, up to four ceilings. */
+  apecCents: number
+}
+
+export interface ComplementaryPension {
+  ceilingCents: number
+  tranche1BaseCents: number
+  tranche2BaseCents: number
+  employer: ComplementaryPensionShare
+  employee: ComplementaryPensionShare
+}
+
+/**
+ * AGIRC-ARRCO contributions on a gross pay, employer and employee shares:
+ * pension and CEG on tranche 1 and tranche 2, CET when the pay exceeds the
+ * ceiling, APEC for a cadre. Rates of the agreement of 17 November 2017 in
+ * force from 2019, read from OpenFisca (the standard split, 60 % employer and
+ * 40 % employee; a company agreement may set another); each amount rounded to
+ * the nearest cent. No rule before 2019.
+ */
+export function complementaryPension(input: { asOf: string; grossCents: number; executive: boolean; ceilingCents?: number }): Dated<ComplementaryPension> {
+  const asOf = day(input.asOf)
+  const pass = ceilingOf(asOf, input.ceilingCents)
+  if (pass === null) return { applicable: false, asOf: input.asOf }
+  const raw = money(input.grossCents, 'grossCents')
+  const gross = raw < 0n ? 0n : raw
+  const t1 = min(gross, pass)
+  const whole = { dateAppreciationIn: asOf, assietteIn: gross, plafondSecuriteSocialeIn: pass }
+  const first = { ...whole, assietteIn: t1 }
+  const share = (pension: (i: typeof whole) => { montant: R.Money }, ceg: (i: typeof whole) => { montant: R.Money }, cet: (i: typeof whole) => { montant: R.Money }, apec: (i: typeof whole) => { montant: R.Money }): ComplementaryPensionShare | null => {
+    const p1 = scale(() => pension(first))
+    const p = scale(() => pension(whole))
+    const c1 = scale(() => ceg(first))
+    const c = scale(() => ceg(whole))
+    const t = scale(() => cet(whole))
+    const a = scale(() => apec(whole))
+    if (p1 === null || p === null || c1 === null || c === null || t === null || a === null) return null
+    return { tranche1Cents: cents(p1), tranche2Cents: cents(p - p1), cegTranche1Cents: cents(c1), cegTranche2Cents: cents(c - c1), cetCents: gross > pass ? cents(t) : 0, apecCents: input.executive ? cents(a) : 0 }
+  }
+  const employer = share(OfRetraite.agircArrcoEmployeurAgircArrco, OfRetraite.cegEmployeurCeg, OfRetraite.cet2019EmployeurCet2019, OfRetraite.apecEmployeurApec)
+  const employee = share(OfRetraite.agircArrcoSalarieAgircArrco, OfRetraite.cegSalarieCeg, OfRetraite.cet2019SalarieCet2019, OfRetraite.apecSalarieApec)
+  if (employer === null || employee === null) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'AGIRC-ARRCO 2019',
+    sources: [
+      ANI_2017,
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.agirc_arrco'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.ceg'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.cet2019'),
+      openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.apec'),
+    ],
+    ceilingCents: cents(pass),
+    tranche1BaseCents: cents(t1),
+    tranche2BaseCents: cents(min(gross, pass * 8n) - t1),
+    employer,
+    employee,
+  }
+}
+
+/**
+ * Mandatory death cover of cadres: the employer pays 1,50 % of tranche 1 (pay
+ * up to the plafond de la sécurité sociale) to a provident scheme (agreement
+ * of 17 November 2017 on the prévoyance des cadres, art. 1; rate read from
+ * OpenFisca), rounded to the nearest cent. The contract of the company may
+ * provide more.
+ */
+export function executiveDeathCover(input: { asOf: string; grossCents: number; ceilingCents?: number }): Dated<{ ceilingCents: number; baseCents: number; ratePercent: number; employerCents: number }> {
+  const asOf = day(input.asOf)
+  const pass = ceilingOf(asOf, input.ceilingCents)
+  if (pass === null) return { applicable: false, asOf: input.asOf }
+  let rate: R.Decimal
+  try {
+    rate = OfRetraite.prevoyanceDecesCadresEmployeurSousPlafond({ dateAppreciationIn: asOf }).valeur
+  } catch (e) {
+    if (noValue(e)) return { applicable: false, asOf: input.asOf }
+    throw e
+  }
+  const gross = money(input.grossCents, 'grossCents')
+  const base = min(gross < 0n ? 0n : gross, pass)
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'ANI prévoyance des cadres 2017',
+    sources: [ANI_PREVOYANCE, openfisca('prelevements_sociaux.regimes_complementaires_retraite_secteur_prive.prevoyance_deces_cadres.employeur_sous_plafond')],
+    ceilingCents: cents(pass),
+    baseCents: cents(base),
+    ratePercent: percent(rate),
+    employerCents: cents(R.roundRat(new R.Decimal(base * rate.num, rate.den))),
+  }
+}
+
+// Training contributions (Code du travail art. L6331-1, L6331-3, L6331-6)
+
+export interface Contribution {
+  ratePercent: number
+  baseCents: number
+  contributionCents: number
+}
+
+/**
+ * Contribution à la formation professionnelle: 0,55 % of the pay for an
+ * employer of fewer than eleven employees, apprentices' pay left out (Code du
+ * travail art. L6331-1), 1 % from eleven employees, apprentices' pay included
+ * (art. L6331-3); until 2021 the pay exempt from taxe sur les salaires under
+ * CGI art. 231 bis L was left out too. `elevenOrMore` is the threshold as
+ * headcountThreshold gives it. Rounded to the nearest cent; the articles give
+ * no rounding.
+ */
+export function trainingContribution(input: { asOf: string; payCents: number; apprenticePayCents?: number; article231BisLPayCents?: number; elevenOrMore: boolean }): Dated<Contribution> {
+  const asOf = day(input.asOf)
+  const pay = money(input.payCents, 'payCents')
+  const exempt = money(input.article231BisLPayCents ?? 0, 'article231BisLPayCents')
+  if (input.elevenOrMore) {
+    const { texte } = Form11.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const r = Form11.contribution({ dateAppreciationIn: asOf, revenuActiviteIn: pay, remunerations231BisLIn: exempt })
+    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [versionSource('travail_l6331_3', 'Code du travail, art. L6331-3', texte.tag)], ratePercent: percent(r.taux), baseCents: cents(r.assiette), contributionCents: cents(r.montant) }
+  }
+  const { texte } = FormMoins11.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = FormMoins11.contribution({ dateAppreciationIn: asOf, revenuActiviteIn: pay, remunerationsApprentisIn: money(input.apprenticePayCents ?? 0, 'apprenticePayCents'), remunerations231BisLIn: exempt })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [versionSource('travail_l6331_1', 'Code du travail, art. L6331-1', texte.tag)], ratePercent: percent(r.taux), baseCents: cents(r.assiette), contributionCents: cents(r.montant) }
+}
+
+/**
+ * Contribution to the compte personnel de formation on fixed-term contracts
+ * ("CPF-CDD"): 1 % of the pay of the holders of a fixed-term contract (Code du
+ * travail art. L6331-6). `fixedTermPayCents` leaves out the contracts that do
+ * not give rise to it (seasonal jobs, contracts listed by decree). Rounded to
+ * the nearest cent; the article gives no rounding.
+ */
+export function fixedTermTrainingContribution(input: { asOf: string; fixedTermPayCents: number }): Dated<Contribution> {
+  const asOf = day(input.asOf)
+  const { texte } = CpfCdd.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const pay = money(input.fixedTermPayCents, 'fixedTermPayCents')
+  const r = CpfCdd.contribution({ dateAppreciationIn: asOf, revenuActiviteCddIn: pay })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [versionSource('travail_l6331_6', 'Code du travail, art. L6331-6', texte.tag)], ratePercent: percent(r.taux), baseCents: pay < 0n ? 0 : cents(pay), contributionCents: cents(r.montant) }
+}
+
+// Apprenticeship tax (Code du travail art. L6241-1, L6241-1-1, L6241-2) and CSA (art. L6242-1)
+
+export interface ApprenticeshipTax {
+  ratePercent: number
+  /** Apprentices' pay is left out of the base (fewer than eleven employees, or a mutuelle from 16 February 2025). */
+  apprenticesExempt: boolean
+  baseCents: number
+  taxCents: number
+  /** Base and tax as declared: rounded to the nearest euro (CSS art. L133-10), the tax computed on the rounded base. */
+  declaredBaseCents: number
+  declaredTaxCents: number
+  /** Part principale (0,59 %) and solde (0,09 %), in cents; null for an establishment of Alsace-Moselle, which art. L6241-2 does not split. */
+  mainPartCents: number | null
+  balanceCents: number | null
+  declaredMainPartCents: number | null
+  declaredBalanceCents: number | null
+}
+
+/**
+ * Taxe d'apprentissage of an establishment from 2022: 0,68 % of the pay
+ * (0,44 % in Bas-Rhin, Haut-Rhin and Moselle), apprentices' pay left out for
+ * an employer of fewer than eleven employees (Code du travail art.
+ * L6241-1-1), split between the part principale paid with each period's
+ * contributions and the solde paid once a year (art. L6241-2). No rule here
+ * before 2022 (CGI art. 1599 ter A and following).
+ */
+export function apprenticeshipTax(input: { asOf: string; payCents: number; apprenticePayCents?: number; underEleven: boolean; mutual?: boolean; alsaceMoselle?: boolean }): Dated<ApprenticeshipTax> {
+  const asOf = day(input.asOf)
+  const { texte } = Ta.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const alsaceMoselle = input.alsaceMoselle ?? false
+  const r = Ta.taxe({ dateAppreciationIn: asOf, revenuActiviteIn: money(input.payCents, 'payCents'), remunerationsApprentisIn: money(input.apprenticePayCents ?? 0, 'apprenticePayCents'), moinsDeOnzeSalariesIn: input.underEleven, mutuelleIn: input.mutual ?? false, alsaceMoselleIn: alsaceMoselle })
+  const sources = [versionSource('travail_l6241_1_1', 'Code du travail, art. L6241-1-1', texte.tag), art('Code de la sécurité sociale, art. L133-10', 'LEGIARTI000029956107')]
+  const parts = alsaceMoselle ? null : TaParts.parts({ dateAppreciationIn: asOf, assietteIn: r.assiette, taxeIn: r.montant })
+  if (parts) sources.push(versionSource('travail_l6241_2', 'Code du travail, art. L6241-2', parts.texte.tag))
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources,
+    ratePercent: percent(r.taux),
+    apprenticesExempt: r.apprentisExoneres,
+    baseCents: cents(r.assiette),
+    taxCents: cents(r.montant),
+    declaredBaseCents: cents(r.assietteDeclaree),
+    declaredTaxCents: cents(r.montantDeclare),
+    mainPartCents: parts ? cents(parts.partPrincipale) : null,
+    balanceCents: parts ? cents(parts.solde) : null,
+    declaredMainPartCents: parts ? cents(parts.partPrincipaleDeclaree) : null,
+    declaredBalanceCents: parts ? cents(parts.soldeDeclare) : null,
+  }
+}
+
+/**
+ * Monthly exemption from the taxe d'apprentissage (Code du travail art.
+ * L6241-1, IV, from 2022): an employer with at least one apprentice owes no
+ * tax for a month whose pay does not exceed six times the monthly SMIC.
+ */
+export function apprenticeshipTaxMonthlyExemption(input: { asOf: string; hasApprentice: boolean; monthlyPayCents: number; monthlyMinimumWageCents: number }): Dated<{ exempt: boolean; limitCents: number }> {
+  const asOf = day(input.asOf)
+  const r = TaExo.exonerationMensuelle({ dateAppreciationIn: asOf, occupeUnApprentiIn: input.hasApprentice, remunerationsDuMoisIn: money(input.monthlyPayCents, 'monthlyPayCents'), smicMensuelIn: money(input.monthlyMinimumWageCents, 'monthlyMinimumWageCents') })
+  if (!r.regleDansCeTexte) return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('travail_l6241_1', 'Code du travail, art. L6241-1, IV', r.texte.tag)], exempt: r.exoneration, limitCents: cents(r.plafond) }
+}
+
+export interface ApprenticeshipSurcharge {
+  /** Share of work-study employees in the headcount, in percent. */
+  quotaPercent: number
+  /** At least 3 % of work-study employees, up by at least 10 % over a year: no contribution. */
+  progressExemption: boolean
+  liable: boolean
+  ratePercent: number
+  contributionCents: number
+  declaredBaseCents: number
+  declaredContributionCents: number
+}
+
+/**
+ * Contribution supplémentaire à l'apprentissage of a company of at least 250
+ * employees whose work-study employees are under 5 % of the headcount (Code
+ * du travail art. L6242-1, from 2022): 0,4 % under 1 % (0,6 % above 2 000
+ * employees), 0,2 %, 0,1 % then 0,05 %; rates at 52 % in Alsace-Moselle. The
+ * two thresholds are those of headcountThreshold on the headcount of the year
+ * the contribution is due for. Declared amounts rounded to the euro.
+ */
+export function apprenticeshipSurcharge(input: {
+  asOf: string
+  atLeast250: boolean
+  above2000: boolean
+  headcount: number
+  workStudyHeadcount: number
+  previousWorkStudyHeadcount: number
+  baseCents: number
+  alsaceMoselle?: boolean
+}): Dated<ApprenticeshipSurcharge> {
+  const asOf = day(input.asOf)
+  const r = Csa.contribution({
+    dateAppreciationIn: asOf,
+    auMoins250SalariesIn: input.atLeast250,
+    plusDe2000SalariesIn: input.above2000,
+    effectifIn: decimal(input.headcount, 'headcount'),
+    effectifAlternantsIn: decimal(input.workStudyHeadcount, 'workStudyHeadcount'),
+    effectifAlternantsAnneePrecedenteIn: decimal(input.previousWorkStudyHeadcount, 'previousWorkStudyHeadcount'),
+    assietteIn: money(input.baseCents, 'baseCents'),
+    alsaceMoselleIn: input.alsaceMoselle ?? false,
+  })
+  if (!r.regleDansCeTexte) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: r.texte.tag,
+    sources: [versionSource('travail_l6242_1', 'Code du travail, art. L6242-1', r.texte.tag), art('Code de la sécurité sociale, art. L133-10', 'LEGIARTI000029956107')],
+    quotaPercent: percent(r.quotient),
+    progressExemption: r.exonerationProgression,
+    liable: r.redevable,
+    ratePercent: percent(r.taux),
+    contributionCents: cents(r.montant),
+    declaredBaseCents: cents(r.assietteDeclaree),
+    declaredContributionCents: cents(r.montantDeclare),
+  }
+}
+
+// Headcount (CSS art. L130-1 and R130-1)
+
+/**
+ * Annual headcount of an employer (CSS art. R130-1, I): the average of the
+ * headcounts of the months of the previous calendar year, months without any
+ * employee left out, cut to two decimals.
+ */
+export function annualHeadcount(input: { asOf: string; monthlyHeadcounts: readonly number[] }): Dated<{ headcount: number; monthsCounted: number }> {
+  const asOf = day(input.asOf)
+  const r = Effectif.effectifAnnuel({ dateAppreciationIn: asOf, effectifsMensuelsIn: input.monthlyHeadcounts.map((n, i) => decimal(n, `monthlyHeadcounts[${i}]`)) })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('securite_sociale_r130_1', 'Code de la sécurité sociale, art. R130-1, I', r.texte.tag)], headcount: number(r.effectif), monthsCounted: input.monthlyHeadcounts.filter((n) => n > 0).length }
+}
+
+/**
+ * Share of an employee in the headcount of a month (CSS art. R130-1, II):
+ * the working-time fraction (1 full time) in proportion of the days of the
+ * month the person was employed.
+ */
+export function monthlyHeadcountShare(input: { asOf: string; workingTimeFraction: number; daysEmployed: number; daysInMonth: number }): Dated<{ share: number }> {
+  const asOf = day(input.asOf)
+  if (!Number.isInteger(input.daysEmployed) || !Number.isInteger(input.daysInMonth)) throw new RangeError('daysEmployed and daysInMonth must be whole numbers')
+  const r = Effectif.partDuSalarie({ dateAppreciationIn: asOf, quotiteIn: decimal(input.workingTimeFraction, 'workingTimeFraction'), joursEmployesIn: BigInt(input.daysEmployed), joursDuMoisIn: BigInt(input.daysInMonth) })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('securite_sociale_r130_1', 'Code de la sécurité sociale, art. R130-1, II', r.texte.tag)], share: number(r.part) }
+}
+
+/**
+ * Whether a headcount threshold applies to an employer in a year (CSS art.
+ * L130-1, II, from 2020): crossing it upwards counts only once it has been
+ * reached for five consecutive calendar years, and a year below it starts
+ * the five years again. `previousFiveYears` are the annual headcounts of the
+ * five years before, fewer when the employer did not exist. The transitional
+ * rules of the loi n° 2019-486 (employers already above a threshold in 2019)
+ * are not applied.
+ */
+export function headcountThreshold(input: { asOf: string; threshold: number; headcount: number; previousFiveYears: readonly number[] }): Dated<{ reachedThisYear: boolean; applies: boolean }> {
+  const asOf = day(input.asOf)
+  if (input.previousFiveYears.length > 5) throw new RangeError('previousFiveYears holds at most five years')
+  const r = Seuil.franchissementSeuil({ dateAppreciationIn: asOf, seuilIn: decimal(input.threshold, 'threshold'), effectifAnneeIn: decimal(input.headcount, 'headcount'), effectifsCinqAnneesPrecedentesIn: input.previousFiveYears.map((n, i) => decimal(n, `previousFiveYears[${i}]`)) })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('securite_sociale_l130_1', 'Code de la sécurité sociale, art. L130-1, II', r.texte.tag)], reachedThisYear: r.seuilAtteintCetteAnnee, applies: r.seuilPrisEnCompte }
+}
+
+// Taxe sur les salaires (CGI art. 231, 231 A, 1679, 1679 A)
+
+export type PayrollTaxTerritory = 'mainland' | 'guadeloupe_martinique_reunion' | 'guyane_mayotte'
+
+const TERRITORY = { mainland: Ts.Territoire.Metropole, guadeloupe_martinique_reunion: Ts.Territoire.GuadeloupeMartiniqueReunion, guyane_mayotte: Ts.Territoire.GuyaneMayotte }
+
+/**
+ * Limits of the higher rates of the taxe sur les salaires for the pay of
+ * `year` (CGI art. 231, 2 bis): known from 2019 to the last year the article
+ * holds; not applicable for a year whose limits are not published yet.
+ */
+export function payrollTaxThresholds(input: { year: number }): Dated<{ lowerCents: number; upperCents: number }> {
+  const asOf = `${input.year}-12-31`
+  const r = Ts.seuils({ millesimeIn: year(input.year) })
+  if (!r.seuilsConnus) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_231', 'CGI, art. 231, 2 bis', r.texte.tag)], lowerCents: cents(r.seuilBas), upperCents: cents(r.seuilHaut) }
+}
+
+export interface PayrollTaxOnEmployee {
+  normalRatePercent: number
+  /** Annual pay taxed at the normal rate, at 8,50 % and at 13,60 %. */
+  normalBaseCents: number
+  firstHigherBaseCents: number
+  secondHigherBaseCents: number
+  /** Tax on this pay before the rapport d'assujettissement, each bracket rounded to the nearest cent. */
+  taxCents: number
+}
+
+/**
+ * Taxe sur les salaires on the annual pay of one employee, before the
+ * rapport d'assujettissement: 4,25 % up to the lower limit, 8,50 % between
+ * the limits, 13,60 % above (CGI art. 231, 1 and 2 bis); overseas, one rate
+ * of 2,95 % or 2,55 % (art. 231, 5). The law gives no rounding: form 2502
+ * adds the bases of all employees per bracket and rounds bases and taxes to
+ * the euro, which the bases returned here allow.
+ */
+export function payrollTaxOnEmployee(input: { year: number; annualPayCents: number; territory?: PayrollTaxTerritory }): Dated<PayrollTaxOnEmployee> {
+  const asOf = `${input.year}-12-31`
+  const pay = money(input.annualPayCents, 'annualPayCents')
+  if (pay < 0n) throw new RangeError('annualPayCents must not be negative')
+  const r = Ts.taxeIndividuelle({ millesimeIn: year(input.year), territoireIn: TERRITORY[input.territory ?? 'mainland'](null), remunerationAnnuelleIn: pay })
+  if (!r.seuilsConnus) return { applicable: false, asOf }
+  return {
+    applicable: true,
+    asOf,
+    version: r.texte.tag,
+    sources: [versionSource('cgi_231', 'CGI, art. 231', r.texte.tag)],
+    normalRatePercent: percent(r.tauxNormal),
+    normalBaseCents: cents(r.baseTauxNormal),
+    firstHigherBaseCents: cents(r.basePremierTauxMajore),
+    secondHigherBaseCents: cents(r.baseSecondTauxMajore),
+    taxCents: cents(r.taxe),
+  }
+}
+
+/**
+ * Liability to the taxe sur les salaires for pay paid on `asOf` (CGI art.
+ * 231, 1): liable when more than 10 % of the receipts of the previous
+ * calendar year did not open a right to deduct VAT, unless the turnover of
+ * that year is within the VAT franchise ceilings (`withinVatFranchise`).
+ * `ratioPercent` is the exact rapport d'assujettissement; the truncation and
+ * the table between 10 % and 20 % of BOI-TPS-TS-20-30 are doctrine, left to
+ * the caller.
+ */
+export function payrollTaxLiability(input: { asOf: string; totalReceiptsCents: number; nonDeductibleReceiptsCents: number; withinVatFranchise: boolean }): Dated<{ liable: boolean; franchiseExemption: boolean; ratioPercent: number }> {
+  const asOf = day(input.asOf)
+  const r = Ts.assujettissement({ dateAppreciationIn: asOf, recettesTotalesIn: money(input.totalReceiptsCents, 'totalReceiptsCents'), recettesSansDroitADeductionIn: money(input.nonDeductibleReceiptsCents, 'nonDeductibleReceiptsCents'), dansLimitesFranchiseIn: input.withinVatFranchise })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231', 'CGI, art. 231, 1', r.texte.tag)], liable: r.redevable, franchiseExemption: r.exonerationFranchise, ratioPercent: percent(r.rapport) }
+}
+
+/**
+ * Franchise and décote of the taxe sur les salaires (CGI art. 1679): nothing
+ * due up to 1 200 € a year; up to 2 040 €, a décote of three quarters of the
+ * difference between 2 040 € and the tax. Cents, the décote rounded to the
+ * nearest cent (form 2502 rounds to the euro).
+ */
+export function payrollTaxRelief(input: { asOf: string; annualTaxCents: number }): Dated<{ franchise: boolean; decoteCents: number; dueCents: number }> {
+  const asOf = day(input.asOf)
+  const tax = money(input.annualTaxCents, 'annualTaxCents')
+  if (tax < 0n) throw new RangeError('annualTaxCents must not be negative')
+  const r = TsDecote.liquidation({ dateAppreciationIn: asOf, montantAnnuelIn: tax })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_1679', 'CGI, art. 1679', r.texte.tag)], franchise: r.franchise, decoteCents: cents(r.decote), dueCents: cents(r.taxeDue) }
+}
+
+/**
+ * Abatement of the taxe sur les salaires of associations, foundations,
+ * unions and mutuelles for the pay of `year` (CGI art. 1679 A): the tax,
+ * after franchise and décote, is due only above the amount of the year. Not
+ * applicable for a year whose amount is not published yet.
+ */
+export function payrollTaxAssociationAbatement(input: { year: number; taxCents: number }): Dated<{ abatementCents: number; dueCents: number }> {
+  const asOf = `${input.year}-12-31`
+  const r = TsAbattement.abattement({ millesimeIn: year(input.year), taxeIn: money(input.taxCents, 'taxCents') })
+  if (!r.montantConnu) return { applicable: false, asOf }
+  return { applicable: true, asOf, version: r.texte.tag, sources: [versionSource('cgi_1679_a', 'CGI, art. 1679 A', r.texte.tag)], abatementCents: cents(r.abattement), dueCents: cents(r.taxeExigible) }
+}
+
+/**
+ * Exemption of the pay paid by a member of a VAT group (assujetti unique)
+ * that would not be liable on its own, when at least 90 % of the group's
+ * taxable turnover of the reference year opens a right to deduct (CGI art.
+ * 231 A, from 16 February 2025).
+ */
+export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOwn: boolean; deductibleTurnoverCents: number; taxableTurnoverCents: number }): Dated<{ exempt: boolean; deductibleSharePercent: number }> {
+  const asOf = day(input.asOf)
+  const r = TsMembre.exonerationMembre({ dateAppreciationIn: asOf, redevableHorsAssujettiUniqueIn: input.liableOnItsOwn, chiffreAffairesOuvrantDroitADeductionIn: money(input.deductibleTurnoverCents, 'deductibleTurnoverCents'), chiffreAffairesImposableIn: money(input.taxableTurnoverCents, 'taxableTurnoverCents') })
+  if (r.texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: r.texte.tag, sources: [versionSource('cgi_231_a', 'CGI, art. 231 A', r.texte.tag)], exempt: r.exoneration, deductibleSharePercent: percent(r.partOuvrantDroit) }
+}
+
+// Withholding of income tax at the default rate (CGI art. 204 H, III)
+
+export type WithholdingTerritory = 'mainland' | 'guadeloupe_reunion_martinique' | 'guyane_mayotte'
+
+const WITHHOLDING_TERRITORY = { mainland: Pas.Territoire.Metropole, guadeloupe_reunion_martinique: Pas.Territoire.GuadeloupeReunionMartinique, guyane_mayotte: Pas.Territoire.GuyaneMayotte }
+
+/** First version of art. 204 H holding each grid (date at the end of its Texte constructor). */
+const GRID_VERSION: Record<Exclude<Pas.Grille['tag'], 'AucuneGrille'>, keyof (typeof VERSION_IDS)['cgi_204_h']> = {
+  Grille2019: '2019_01_01',
+  Grille2020: '2020_01_01',
+  Grille2021: '2020_12_31',
+  Grille2022: '2022_01_01',
+  Grille2023: '2023_01_01',
+  Grille2024: '2024_01_01',
+  Grille2025: '2025_02_16',
+  Grille2026: '2026_02_21',
+}
+
+export interface DefaultWithholding {
+  /** Grid applied: Grille2019 to Grille2026. */
+  grid: string
+  ratePercent: number
+  /** Base after the abatement of short contracts; the base itself otherwise. */
+  abatedBaseCents: number
+  withholdingCents: number
+}
+
+/**
+ * Income tax withheld at the default rate ("taux neutre", CGI art. 204 H,
+ * III) on a pay paid on `asOf`, when the administration sent no rate: the
+ * grid of the year (from 1 May in 2025 and 2026) and of the taxpayer's
+ * territory, read on the base brought to one month (`periodMonths`, 1 by
+ * default). `baseCents` is the net taxable pay (art. 204 F). For a fixed-term
+ * contract of two months at most, `shortContract` deducts half the monthly
+ * SMIC (`halfMonthlyMinimumWageCents`, published each year) and reads the
+ * monthly grid without proration. Withholding rounded to the nearest cent;
+ * the law gives no rounding.
+ */
+export function defaultWithholding(input: { asOf: string; baseCents: number; territory?: WithholdingTerritory; periodMonths?: number; shortContract?: boolean; halfMonthlyMinimumWageCents?: number }): Dated<DefaultWithholding> {
+  const asOf = day(input.asOf)
+  const base = money(input.baseCents, 'baseCents')
+  if (base < 0n) throw new RangeError('baseCents must not be negative')
+  const period = input.periodMonths ?? 1
+  if (!(period > 0)) throw new RangeError('periodMonths must be positive')
+  const short = input.shortContract ?? false
+  if (short && input.halfMonthlyMinimumWageCents === undefined) throw new RangeError('halfMonthlyMinimumWageCents is required for a short contract')
+  const r = Pas.tauxNeutre({
+    dateAppreciationIn: asOf,
+    territoireIn: WITHHOLDING_TERRITORY[input.territory ?? 'mainland'](null),
+    baseIn: base,
+    proportionPeriodeIn: decimal(period, 'periodMonths'),
+    contratCourtIn: short,
+    demiSmicMensuelIn: money(input.halfMonthlyMinimumWageCents ?? 0, 'halfMonthlyMinimumWageCents'),
+  })
+  if (r.grille.tag === 'AucuneGrille') return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: r.texte.tag,
+    sources: [art('CGI, art. 204 H, III', VERSION_IDS.cgi_204_h[GRID_VERSION[r.grille.tag]]), art('CGI, art. 204 F', 'LEGIARTI000036354271')],
+    grid: r.grille.tag,
+    ratePercent: percent(r.taux),
+    abatedBaseCents: cents(r.baseApresAbattement),
+    withholdingCents: cents(r.retenue),
+  }
+}

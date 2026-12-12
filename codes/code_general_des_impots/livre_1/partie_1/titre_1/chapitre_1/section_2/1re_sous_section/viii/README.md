@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../../README.md) › [Première Partie : Impôts d'État](../../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../../README.md) › [Chapitre premier : Impôt sur le revenu](../../../README.md) › [Section II : Revenus imposables](../../README.md) › [1re Sous-section : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../README.md)
 
-25 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+25 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -19,7 +19,7 @@
 - [4 : Déduction du salaire du conjoint](4/README.md): 1 article
 - [4 bis : Déduction de certaines cotisations sociales](4_bis/README.md): 2 articles
 - [4 bis A : Imposition de certains revenus de remplacement](4_bis_a/README.md): 1 article
-- [4 quater : Déductibilité partielle de la contribution sociale généralisée](4_quater/README.md): 1 article
+- [4 quater : Déductibilité partielle de la contribution sociale généralisée](4_quater/README.md): 1 article, 1 in Catala
 - [5 : Contribuables disposant de revenus professionnels ressortissant à des catégories différentes](5/README.md): 1 article
 - [6 : Sommes perçues par une personne domiciliée ou établie hors de France](6/README.md): 1 article
 - [7 : Dispositions applicables aux impatriés détachés en France](7/README.md): 1 article

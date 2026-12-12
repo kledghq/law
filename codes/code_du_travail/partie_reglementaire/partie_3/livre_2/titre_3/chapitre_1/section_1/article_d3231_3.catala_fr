@@ -1,0 +1,157 @@
+> Module Travail_d3231_3
+
+## Code du travail, article D3231-3
+
+_Partie réglementaire ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre II : Salaire et avantages divers ; Titre III : Détermination du salaire ; Chapitre Ier : Salaire minimum interprofessionnel de croissance ; Section 1 : Dispositions générales_
+
+**What this article computes.** Le champ SmicJeuneTravailleur
+applique au salaire minimum de croissance l'abattement des jeunes
+travailleurs de moins de dix-huit ans : 20 % avant dix-sept ans, 10 % entre
+dix-sept et dix-huit ans, aucun pour le jeune qui justifie de six mois de
+pratique professionnelle dans sa branche d'activité. Le SMIC (horaire ou
+mensuel) est une entrée : son montant est fixé par décret, hors du code.
+
+Lecture retenue : le texte ne dit pas comment arrondir ; le SMIC après
+abattement est arrondi au centime le plus proche.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaild32313_2008_05_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SmicJeuneTravailleur:
+  entrée date_appréciation contenu date
+  # Âge en années révolues.
+  entrée âge contenu entier
+  entrée six_mois_de_pratique contenu booléen
+  entrée smic contenu argent
+  interne texte contenu Texte
+  résultat abattement contenu décimal
+  résultat smic_applicable contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-05-01|
+  conséquence égal à Travaild32313_2008_05_01
+```
+
+### Version à compter du 2008-05-01 | LEGIARTI000018533884
+
+Le salaire minimum de croissance applicable aux jeunes travailleurs de moins
+de dix-huit ans comporte un abattement fixé à :
+
+1° 20 % Avant dix-sept ans ;
+
+2° 10 % Entre dix-sept et dix-huit ans.
+
+Cet abattement est supprimé pour les jeunes travailleurs justifiant de six
+mois de pratique professionnelle dans la branche d'activité dont ils relèvent.
+
+```catala
+champ d'application SmicJeuneTravailleur:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition abattement sous condition texte sous forme Travaild32313_2008_05_01
+  conséquence égal à 0,0
+
+  # 2° : 10 % entre dix-sept et dix-huit ans.
+  exception
+  définition abattement sous condition
+    texte sous forme Travaild32313_2008_05_01 et âge = 17 et non six_mois_de_pratique
+  conséquence égal à 0,10
+
+  # 1° : 20 % avant dix-sept ans.
+  exception
+  définition abattement sous condition
+    texte sous forme Travaild32313_2008_05_01 et âge < 17 et non six_mois_de_pratique
+  conséquence égal à 0,20
+
+  définition smic_applicable égal à smic * (1,0 - abattement)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-04-30| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeizeAns:
+  résultat r contenu SmicJeuneTravailleur
+
+champ d'application TestSeizeAns:
+  # 12,02 € moins 20 % : 9,616, arrondi à 9,62 €.
+  définition r égal à résultat de SmicJeuneTravailleur avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 16
+    -- six_mois_de_pratique: faux
+    -- smic: 12,02 €
+  }
+  assertion r.abattement = 0,20
+  assertion r.smic_applicable = 9,62 €
+
+#[test]
+déclaration champ d'application TestDixSeptAns:
+  résultat r contenu SmicJeuneTravailleur
+
+champ d'application TestDixSeptAns:
+  # 12,02 € moins 10 % : 10,818, arrondi à 10,82 €.
+  définition r égal à résultat de SmicJeuneTravailleur avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 17
+    -- six_mois_de_pratique: faux
+    -- smic: 12,02 €
+  }
+  assertion r.abattement = 0,10
+  assertion r.smic_applicable = 10,82 €
+
+#[test]
+déclaration champ d'application TestPratique:
+  résultat r contenu SmicJeuneTravailleur
+
+champ d'application TestPratique:
+  définition r égal à résultat de SmicJeuneTravailleur avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 16
+    -- six_mois_de_pratique: vrai
+    -- smic: 12,02 €
+  }
+  assertion r.smic_applicable = 12,02 €
+
+#[test]
+déclaration champ d'application TestDixHuitAns:
+  résultat r contenu SmicJeuneTravailleur
+
+champ d'application TestDixHuitAns:
+  définition r égal à résultat de SmicJeuneTravailleur avec {
+    -- date_appréciation: |2026-12-12|
+    -- âge: 18
+    -- six_mois_de_pratique: faux
+    -- smic: 21 474 836,48 €
+  }
+  assertion r.abattement = 0,0
+  assertion r.smic_applicable = 21 474 836,48 €
+```

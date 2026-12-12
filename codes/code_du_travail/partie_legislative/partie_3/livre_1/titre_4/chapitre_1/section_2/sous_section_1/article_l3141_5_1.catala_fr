@@ -1,0 +1,110 @@
+> Module Travail_l3141_5_1
+
+## Code du travail, article L3141-5-1
+
+_Partie législative ; Troisième partie : Durée du travail, salaire, intéressement, participation et épargne salariale ; Livre Ier : Durée du travail, repos et congés ; Titre IV : Congés payés et autres congés ; Chapitre Ier : Congés payés ; Section 2 : Durée du congé. ; Sous-section 1 : Ordre public._
+
+**What this article computes.** Le champ
+CongéMaladieNonProfessionnelle calcule, depuis le 24 avril 2024, le congé
+acquis pendant les arrêts de travail pour accident ou maladie sans
+caractère professionnel (7° de l'article L3141-5) : deux jours ouvrables par
+mois, dans la limite de vingt-quatre jours ouvrables par période de
+référence. Avant cette date ces arrêts n'ouvraient droit à aucun congé dans
+le code : le champ ne donne rien. Les règles d'application dans le temps de
+la loi du 22 avril 2024 (article 37, rétroactivité au 1er décembre 2009)
+sont hors du code et ne sont pas traitées.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Travaill314151_2024_04_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CongéMaladieNonProfessionnelle:
+  entrée date_appréciation contenu date
+  # Mois d'arrêt du 7° de L3141-5 sur la période de référence.
+  entrée mois_arrêt contenu décimal
+  interne texte contenu Texte
+  résultat jours_par_mois contenu décimal
+  résultat plafond contenu décimal
+  résultat jours_ouvrables contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2024-04-24|
+  conséquence égal à Travaill314151_2024_04_24
+```
+
+### Version à compter du 2024-04-24 | LEGIARTI000049459068
+
+Par dérogation au premier alinéa de l'article L. 3141-3, la durée du congé
+auquel le salarié a droit au titre des périodes mentionnées au 7° de l'article
+L. 3141-5 est de deux jours ouvrables par mois, dans la limite d'une
+attribution, à ce titre, de vingt-quatre jours ouvrables par période de
+référence mentionnée à l'article L. 3141-10.
+
+```catala
+champ d'application CongéMaladieNonProfessionnelle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « deux jours ouvrables par mois ».
+  définition jours_par_mois sous condition texte sous forme Travaill314151_2024_04_24
+  conséquence égal à 2,0
+  # « vingt-quatre jours ouvrables par période de référence ».
+  définition plafond sous condition texte sous forme Travaill314151_2024_04_24
+  conséquence égal à 24,0
+
+  définition jours_ouvrables égal à
+    Décimal.min de (jours_par_mois * mois_arrêt), plafond
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-04-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTroisMois:
+  résultat r contenu CongéMaladieNonProfessionnelle
+
+champ d'application TestTroisMois:
+  définition r égal à résultat de CongéMaladieNonProfessionnelle avec {
+    -- date_appréciation: |2024-04-24|
+    -- mois_arrêt: 3,0
+  }
+  assertion r.jours_ouvrables = 6,0
+
+#[test]
+déclaration champ d'application TestAnnéeEntière:
+  résultat r contenu CongéMaladieNonProfessionnelle
+
+champ d'application TestAnnéeEntière:
+  définition r égal à résultat de CongéMaladieNonProfessionnelle avec {
+    -- date_appréciation: |2026-12-12|
+    -- mois_arrêt: 12,0
+  }
+  assertion r.jours_ouvrables = 24,0
+```
