@@ -116,7 +116,9 @@ function apiFunctions() {
 
 const CSS = `
 :root{--fg:#1b1f24;--mut:#5b6470;--bd:#e3e6ea;--bg:#fff;--soft:#f6f7f9;--acc:#2350c8;--kw:#7b2fb0;--ty:#0b7a6b;--lit:#a1470b;--cm:#6b7280}
-@media (prefers-color-scheme:dark){:root{--fg:#e6e8eb;--mut:#9aa3ad;--bd:#2c3239;--bg:#14171a;--soft:#1b1f24;--acc:#7ea2ff;--kw:#d19bff;--ty:#5fd3bf;--lit:#f0a868;--cm:#8b949e}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--fg:#e6e8eb;--mut:#9aa3ad;--bd:#2c3239;--bg:#14171a;--soft:#1b1f24;--acc:#7ea2ff;--kw:#d19bff;--ty:#5fd3bf;--lit:#f0a868;--cm:#8b949e}}
+:root[data-theme=dark]{--fg:#e6e8eb;--mut:#9aa3ad;--bd:#2c3239;--bg:#14171a;--soft:#1b1f24;--acc:#7ea2ff;--kw:#d19bff;--ty:#5fd3bf;--lit:#f0a868;--cm:#8b949e}
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
 header{border-bottom:1px solid var(--bd);padding:14px 28px;display:flex;gap:20px;align-items:baseline;position:sticky;top:0;background:var(--bg);z-index:2}
@@ -140,7 +142,8 @@ ul.list{list-style:none;padding:0;margin:0}ul.list li{padding:7px 0;border-botto
 function page(title, body, depth = 0) {
   const up = depth ? '../'.repeat(depth) : ''
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · @kledg/law ${pkg.version}</title><style>${CSS}</style></head><body>
+<title>${esc(title)} · @kledg/law ${pkg.version}</title>
+<meta name="claude:search" content="Reference of the @kledg/law package: French tax, accounting and commercial law rules written in Catala next to the text of each article, and the TypeScript API compiled from them. One page per article module shows the law text, the rules, their inputs, outputs, versions and tests; a searchable index links them to the API functions. Also called a law-as-code reference or API documentation."><style>${CSS}</style></head><body>
 <header><b><a href="${up}index.html">@kledg/law ${pkg.version}</a></b><nav><a href="${up}index.html#modules">Modules Catala</a><a href="${up}index.html#api">API TypeScript</a><a href="${up}api/index.html">TypeDoc</a></nav></header>
 <main>${body}</main></body></html>`
 }
