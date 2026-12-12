@@ -16,7 +16,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 4 | 54 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 5 | 53 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 15 |
-| Candidate | 106 |
+| In Catala | 16 |
+| Candidate | 105 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -145,7 +145,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [197](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_5/ii/article_197.md) | Candidate |  | `lib/remuneration/income-tax.ts`, `lib/remuneration/rules.ts`, `lib/remuneration/sources.ts` | Income tax scale |
 | CGI | [200 A](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_5/iv/article_200_a.md) | Candidate |  | `lib/remuneration/rules.ts`, `lib/remuneration/simulate.ts`, `lib/remuneration/sources.ts` | Flat tax on investment income |
 | CGI | [206](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_2/i/article_206.md) | Partly computable |  | `lib/companies/profit-taxation.ts`, `lib/corporate-tax/checks.ts`, `lib/corporate-tax/load-corporate-tax.service.ts` | Who is liable to IS: forms and options |
-| CGI | [209](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.md) | Candidate |  | `components/features/onboarding/company-wizard.tsx`, `lib/companies/company-wizard.ts`, `lib/corporate-tax/checks.ts` and 8 more | Deficits carried forward: 1 M€ plus 50 % |
+| CGI | [209](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr) | In Catala |  | `components/features/onboarding/company-wizard.tsx`, `lib/companies/company-wizard.ts`, `lib/corporate-tax/checks.ts` and 8 more | Deficits carried forward: 1 M€ plus 50 %, raised by debt waivers |
 | CGI | [213](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_213.md) | Not suited |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/sources.ts`, `lib/provisions/rules.ts` | IS not deductible from its own base |
 | CGI | [216](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_216.md) | Candidate |  | `lib/corporate-tax/sources.ts`, `lib/group/tax-integration.ts` | Parent-subsidiary: 5 % share of costs |
 | CGI | [217 octies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_217_octies.md) | Candidate |  | `lib/liasse/form-2033d.ts`, `lib/liasse/form-2058c.ts` | Investment in innovative SMEs: deduction caps |

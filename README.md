@@ -258,6 +258,12 @@ current section (`### Version du A au B`), add the new one with its text, a
 `Texte` constructor and its exception in `TexteApplicable`, write the code of
 the new version, add tests on both sides of the date.
 
+## Gaps found in Kledg
+
+[GAPS.md](GAPS.md) lists the differences between Kledg's code and the texts
+found while writing them in Catala: what, where in Kledg, the source and the
+severity.
+
 ## Kledg compatibility matrix
 
 [MATRIX.md](MATRIX.md) lists every article Kledg's code cites (codes and ANC

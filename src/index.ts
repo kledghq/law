@@ -20,6 +20,8 @@
  *   2027 versions);
  * - corporateTax: IS at the rates of CGI art. 219, I (versions of 2023 and
  *   2026);
+ * - deficitCarryForward: deficits carried forward (CGI art. 209, I, versions
+ *   of 2021 and 2024);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
  * - companySize: micro, small, medium or large company (Code de commerce

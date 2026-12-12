@@ -3,6 +3,7 @@
 import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, money, type Dated, type LawSource } from './common.js'
 import * as Is from '../generated/Cgi_219.js'
+import * as Def from '../generated/Cgi_209.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -68,5 +69,63 @@ export function corporateTax(input: CorporateTaxInput): Dated<CorporateTax> {
     reducedTaxCents: cents(r.impotTauxReduit),
     normalTaxCents: cents(r.impotTauxNormal),
     taxCents: cents(r.impot),
+  }
+}
+
+// Deficits carried forward (CGI art. 209, I)
+
+
+export interface DeficitCarryForwardInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Tax result of the exercice before deficits, negative for a loss. */
+  taxResultCents: number
+  /** Deficits carried forward at the opening of the exercice. */
+  openingDeficitsCents: number
+  /** Debt waivers granted in a conciliation agreement (C. com. L611-8) or an insolvency procedure: they raise the 1 000 000 € limit. */
+  procedureWaiversCents?: number
+  /** Debt waivers of CGI art. 39, 1, 9° (version 2021 to 2023 only). */
+  article39WaiversCents?: number
+}
+
+export interface DeficitCarryForward {
+  limitCents: number
+  /** Most deficits the profit may absorb: the limit plus 50 % of the profit above it. */
+  capCents: number
+  imputedCents: number
+  taxableProfitCents: number
+  /** Deficit of the exercice itself (0 for a profit). */
+  createdCents: number
+  closingDeficitsCents: number
+}
+
+const DEFICIT_SOURCES: Record<Exclude<Def.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi209_2020_12_31: [art('CGI, art. 209, I (version 2020-2023)', 'LEGIARTI000042909650')],
+  Cgi209_2023_12_31: [art('CGI, art. 209, I', 'LEGIARTI000048847486')],
+}
+
+/** Deficits deducted from the profit of an exercice and carried to the next (CGI art. 209, I). */
+export function deficitCarryForward(input: DeficitCarryForwardInput): Dated<DeficitCarryForward> {
+  const asOf = day(input.asOf)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Def.imputationDeficits({
+    dateAppreciationIn: asOf,
+    resultatFiscalIn: money(input.taxResultCents, 'taxResultCents'),
+    deficitsAnterieursIn: money(input.openingDeficitsCents, 'openingDeficitsCents'),
+    abandonsProcedureIn: money(input.procedureWaiversCents ?? 0, 'procedureWaiversCents'),
+    abandonsArticle39In: money(input.article39WaiversCents ?? 0, 'article39WaiversCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: DEFICIT_SOURCES[texte.tag],
+    limitCents: cents(r.limite),
+    capCents: cents(r.plafond),
+    imputedCents: cents(r.deficitImpute),
+    taxableProfitCents: cents(r.beneficeImposable),
+    createdCents: cents(r.deficitDeLExercice),
+    closingDeficitsCents: cents(r.deficitsReportables),
   }
 }
