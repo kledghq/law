@@ -1,0 +1,169 @@
+> Module Cibs_l213_167
+
+## Code des impositions sur les biens et services, article L213-167
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 2 : Alimentation et agriculture ; Paragraphe 3 : Production agricole et assimilée_
+
+**What this article computes.** The taux particuliers of live animals for small farmers (scope TauxParticuliers): 0,9 % in Corsica, 1,75 % in Guadeloupe, Martinique and La Réunion. Versions held: one section per version
+below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213167_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxParticuliers:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Niveaux des taux particuliers que l'article fixe, en Corse et en
+  # Guadeloupe, en Martinique et à La Réunion.
+  résultat corse contenu liste de décimal
+  résultat outre_mer contenu liste de décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213167_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525972
+
+Les taux dérogatoires dans le secteur de la production agricole et d'autres
+productions assimilées, les biens auxquels ils s'appliquent et les articles
+prévoyant leurs conditions d'application sont, sans préjudice de l'article L.
+213-40, les suivants :
+
+BIENS ÉLIGIBLES
+
+CONDITIONS D'APPLICATION
+
+TAUX DÉROGATOIRE
+
+Produits agricoles et produits assimilés normalement destinés à l'exploitation
+agricole
+
+L. 213-168
+
+Réduit
+
+Biens mentionnés à la ligne précédente, en Corse
+
+Très réduit
+
+Animaux de boucherie ou de charcuterie vivants à destination des petits
+agriculteurs
+
+L. 213-169
+
+Très réduit
+
+Biens mentionnés à la ligne précédente, en Corse
+
+0,9 %
+
+Biens mentionnés à la deuxième ligne précédente, en Guadeloupe, en Martinique
+et à La Réunion
+
+1,75 %
+
+Produits améliorant la culture agricole et pouvant être utilisés en
+agriculture biologique ou étant d'origine agricole
+
+L. 213-170
+
+Intermédiaire
+
+Biens mentionnés à la ligne précédente, en Corse
+
+Très réduit
+
+Travaux forestiers effectués pour les besoins d'une activité agricole
+
+L. 213-170-1
+
+Intermédiaire
+
+Travaux, autres que forestiers, de prévention des incendies de forêt menés par
+des associations syndicales autorisées
+
+L. 213-170-2
+
+Intermédiaire
+
+Entraide entre agriculteurs
+
+L. 213-171
+
+Nul
+
+Matériel agricole, en Corse
+
+L. 213-172
+
+Intermédiaire
+
+Biens destinés à l'agriculture ou à l'industrie manufacturière en Guadeloupe,
+en Martinique et à La Réunion
+
+L. 213-173
+
+Nul
+
+Plantes et fleurs d'ornement non transformées
+
+L. 213-174
+
+Intermédiaire
+
+Biens mentionnés à la ligne précédente, en Corse
+
+Très réduit
+
+
+```catala
+champ d'application TauxParticuliers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition corse sous condition texte sous forme Cibsl213167_2027_01_01
+  conséquence égal à [0,9%]
+  définition outre_mer sous condition texte sous forme Cibsl213167_2027_01_01
+  conséquence égal à [1,75%]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu TauxParticuliers
+
+champ d'application Test2027:
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2027-01-01| }
+  assertion r.corse = [0,9%]
+  assertion r.outre_mer = [1,75%]
+```

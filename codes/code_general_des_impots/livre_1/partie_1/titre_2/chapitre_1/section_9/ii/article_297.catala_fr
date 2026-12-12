@@ -1,0 +1,501 @@
+> Module Cgi_297
+
+## Code général des impôts, article 297
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; II : Corse_
+
+**What this article computes.** The taux particuliers of Corsica (scope TauxParticuliers): 0,90 % (I, 1, 1°, opérations of art. 281 quater and 281 sexies) and 13 % (I, 1, 6°, b, produits pétroliers). Its 2,10 % and 10 % (2° and 5°) are levels of the general rates applied in Corsica. LEGI holds no version in force from 2026-09-01: TexteApplicable then gives AucunTexte. Versions held: one section per version
+below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi297_2014_01_01
+  -- Cgi297_2018_01_01
+  -- Cgi297_2022_01_01
+  -- Cgi297_2023_01_01
+  -- Cgi297_2023_06_03
+  -- Cgi297_2023_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxParticuliers:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Niveaux des taux particuliers que l'article fixe, en Corse et en
+  # Guadeloupe, en Martinique et à La Réunion.
+  résultat corse contenu liste de décimal
+  résultat outre_mer contenu liste de décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi297_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi297_2018_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi297_2022_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi297_2023_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgi297_2023_06_03
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi297_2023_12_31
+
+  exception version_6
+  définition texte sous condition date_appréciation >= |2026-09-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2018-01-01 | LEGIARTI000028416992
+
+I. - 1. Dans les départements de Corse, la taxe sur la valeur ajoutée est
+perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1° et 3° du A de l'article 278-0 bis et à l'article
+278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. Les fournitures de logement en meublé ou en garni autres que celles visées
+au a de l'article 279 ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers énumérés au tableau B de l'article 265 du
+code des douanes et livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2018-01-01 au 2022-01-01 | LEGIARTI000033469142
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1° et 3° du A de l'article 278-0 bis et à l'article
+278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. Les fournitures de logement en meublé ou en garni autres que celles visées
+au a de l'article 279 ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers énumérés au tableau B de l'article 265 du
+code des douanes et livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2022-01-01 au 2023-01-01 | LEGIARTI000044873462
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1° et 3° du A de l'article 278-0 bis et à l'article
+278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. Les fournitures de logement en meublé ou en garni autres que celles visées
+au a de l'article 279 ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2023-01-01 au 2023-06-03 | LEGIARTI000046869134
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1°, 1° bis A, 1° bis B et 3° du A de l'article 278-0
+bis et à l'article 278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. Les fournitures de logement en meublé ou en garni autres que celles visées
+au a de l'article 279 ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2023-06-03 au 2023-12-31 | LEGIARTI000047622699
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1°, 1°-00 bis, 1°-0 bis et 3° du A de l'article 278-0
+bis et à l'article 278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. Les fournitures de logement en meublé ou en garni autres que celles visées
+au a de l'article 279 ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2023-12-31 au 2026-09-01 | LEGIARTI000048827176
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1°, 1°-00 bis, 1°-0 bis et 3° du A de l'article 278-0
+bis et à l'article 278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. (Abrogé) ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° 13 % en ce qui concerne :
+
+a. (Abrogé à compter du 13 avril 1992) ;
+
+b. Les ventes de produits pétroliers livrés en Corse ;
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+### Version du 2222-02-22 au 2025-12-21 | LEGIARTI000051241675
+
+I. - 1. En Corse, la taxe sur la valeur ajoutée est perçue au taux de :
+
+1° 0,90 % pour les opérations visées aux articles 281 quater et 281 sexies ;
+
+2° 2,10 % en ce qui concerne :
+
+Les opérations visées au 1°, 1°-00 bis, 1°-0 bis et 3° du A de l'article 278-0
+bis et à l'article 278 bis portant sur des produits livrés en Corse ;
+
+Les prestations de services visées aux B, C, et E à H de l'article 278-0 bis
+et aux a à b nonies de l'article 279 ;
+
+3° (Disposition devenue sans objet) ;
+
+4° (Abrogé) ;
+
+5° 10 % en ce qui concerne :
+
+a. Les travaux immobiliers ainsi que les opérations visées au I de l'article
+257 ;
+
+b. Les ventes de matériels agricoles livrés en Corse et dont la liste est
+fixée par arrêté du ministre de l'économie et des finances ;
+
+c. (Abrogé) ;
+
+d. Les ventes à consommer sur place autres que celles visées au a bis de
+l'article 279 ;
+
+e. Les ventes d'électricité effectuées en basse tension ;
+
+f. Les opérations mentionnées à l'article 279-0 bis A ;
+
+6° (Abrogé).
+
+7° (Abrogé).
+
+8° (Disposition devenue sans objet).
+
+2. Les mêmes dispositions sont applicables aux importations et acquisitions
+intracommunautaires en Corse et aux expéditions de France continentale à
+destination de la Corse, des produits qui sont visés au 1.
+
+II. - (Abrogé).
+
+III. - (Dispositions périmées).
+
+
+```catala
+champ d'application TauxParticuliers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # Toutes les versions tenues depuis le 2014-01-01 fixent ces niveaux.
+  définition corse sous condition
+    texte sous forme Cgi297_2014_01_01 ou
+    texte sous forme Cgi297_2018_01_01 ou
+    texte sous forme Cgi297_2022_01_01 ou
+    texte sous forme Cgi297_2023_01_01 ou
+    texte sous forme Cgi297_2023_06_03 ou
+    texte sous forme Cgi297_2023_12_31
+  conséquence égal à [0,9%; 13%]
+  définition outre_mer sous condition non (texte sous forme AucunTexte)
+  conséquence égal à []
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCorse2014:
+  résultat r contenu TauxParticuliers
+
+champ d'application TestCorse2014:
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2014-01-01| }
+  assertion r.corse = [0,9%; 13%]
+  assertion r.outre_mer = []
+
+#[test]
+déclaration champ d'application TestCorse2026:
+  résultat r contenu TauxParticuliers
+
+champ d'application TestCorse2026:
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2026-08-31| }
+  assertion r.corse = [0,9%; 13%]
+  assertion r.outre_mer = []
+```

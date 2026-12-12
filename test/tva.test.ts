@@ -79,3 +79,21 @@ describe('vatRates', () => {
     expect(vatRates({ asOf: '2013-12-31', territory: 'mainland' }).applicable).toBe(false)
   })
 })
+
+describe('vatRates, taux particuliers', () => {
+  it('gives none in mainland France', () => {
+    expect(applied(vatRates({ asOf: '2025-06-30', territory: 'mainland' })).particularBp).toEqual([])
+    expect(applied(vatRates({ asOf: '2027-06-30', territory: 'mainland' })).particularBp).toEqual([])
+  })
+  it('gives those of Corsica, CGI 297 then CIBS', () => {
+    expect(applied(vatRates({ asOf: '2026-08-31', territory: 'corsica' })).particularBp).toEqual([1300, 90])
+    expect(applied(vatRates({ asOf: '2027-01-01', territory: 'corsica' })).particularBp).toEqual([1300, 90])
+  })
+  it('leaves them out in Corsica while LEGI holds no version of CGI 297', () => {
+    expect(applied(vatRates({ asOf: '2026-10-01', territory: 'corsica' })).particularBp).toBeUndefined()
+  })
+  it('gives those overseas, CGI 296 bis then CIBS', () => {
+    expect(applied(vatRates({ asOf: '2026-12-31', territory: 'overseas' })).particularBp).toEqual([175, 105])
+    expect(applied(vatRates({ asOf: '2027-01-01', territory: 'overseas' })).particularBp).toEqual([175, 105])
+  })
+})

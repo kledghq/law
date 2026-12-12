@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 173028 | 29 | 0.017 % |
+| Codes | 173028 | 34 | 0.02 % |
 | ANC regulations | 3223 | 6 | 0.19 % |
-| **All** | **176251** | **35** | **0.02 %** |
+| **All** | **176251** | **40** | **0.023 %** |
 
 ## Codes
 
@@ -58,7 +58,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code des communes](codes/code_des_communes/README.md) | 178 | 0 | 0 % |
 | [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 | 0 % |
 | [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 | 0 % |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 6 | 0.21 % |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 10 | 0.35 % |
 | [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 | 0 % |
 | [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 | 0 % |
 | [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 | 0 % |
@@ -85,7 +85,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
 | [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 15 | 0.62 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 16 | 0.66 % |
 | [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 2 | 0.30 % |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0.09 % |
@@ -208,6 +208,8 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): module Cgi_293_b
 - Code général des impôts, [article 293 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_d.catala_fr): module Cgi_293_d
 - Code général des impôts, [article 296](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/i/article_296.catala_fr): module Cgi_296
+- Code général des impôts, [article 296 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/i/article_296_bis.catala_fr): module Cgi_296_bis
+- Code général des impôts, [article 297](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr): module Cgi_297
 - Code général des impôts, [article 298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.catala_fr): module Cgi_298
 - Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr): module Cgi_1657
 - Code général des impôts, [article 1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr): module Cgi_1668
@@ -215,6 +217,10 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, annexe II, [article 206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr): module Cgian2_206
 - Code général des impôts, annexe III, [article 359](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_359.catala_fr): module Cgian3_359
 - Code des impositions sur les biens et services, [article L213-151](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_1/article_l213_151.catala_fr): module Cibs_l213_151
+- Code des impositions sur les biens et services, [article L213-167](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_2/paragraphe_3/article_l213_167.catala_fr): module Cibs_l213_167
+- Code des impositions sur les biens et services, [article L213-190](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_4/paragraphe_1/article_l213_190.catala_fr): module Cibs_l213_190
+- Code des impositions sur les biens et services, [article L213-212](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_1/article_l213_212.catala_fr): module Cibs_l213_212
+- Code des impositions sur les biens et services, [article L213-230](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_5/paragraphe_4/article_l213_230.catala_fr): module Cibs_l213_230
 - Code des impositions sur les biens et services, [article L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.catala_fr): module Cibs_l221_38
 - Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): module Cibs_l233_3
 - Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): module Cibs_l233_9

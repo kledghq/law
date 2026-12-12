@@ -16,6 +16,12 @@ import * as Rate279 from '../generated/Cgi_279.js'
 import * as Rate2780bis from '../generated/Cgi_278_0_bis.js'
 import * as RateDom from '../generated/Cgi_296.js'
 import * as RateCibs from '../generated/Cibs_l213_151.js'
+import * as PartDom from '../generated/Cgi_296_bis.js'
+import * as PartCorse from '../generated/Cgi_297.js'
+import * as PartAgri from '../generated/Cibs_l213_167.js'
+import * as PartEnergy from '../generated/Cibs_l213_190.js'
+import * as PartPress from '../generated/Cibs_l213_212.js'
+import * as PartShows from '../generated/Cibs_l213_230.js'
 
 // Franchise en base de TVA
 
@@ -344,9 +350,20 @@ export interface VatRates {
   superReducedBp?: number
   /** Taux nul; from 2027 only (CIBS L213-151). */
   zeroBp?: number
+  /**
+   * The taux particuliers of the territory, highest first: Corsica 13 % and
+   * 0,9 %, overseas 1,75 % and 1,05 %; none in mainland France. Left out in
+   * Corsica from 2026-09-01 to 2026-12-31, when LEGI holds no version of
+   * CGI 297 in force.
+   */
+  particularBp?: number[]
 }
 
 const bp = (d: R.Decimal): number => Number((d.num * 10000n) / d.den)
+
+type Particular = { corse: readonly R.Decimal[]; outreMer: readonly R.Decimal[] }
+const particularOf = (territory: VatTerritory, rs: Particular[]): number[] =>
+  territory === 'mainland' ? [] : [...new Set(rs.flatMap((r) => (territory === 'corsica' ? r.corse : r.outreMer).map(bp)))].sort((a, b) => b - a)
 
 /**
  * The general VAT rates in force on `asOf` in a territory: mainland France
@@ -361,8 +378,11 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
   if (cibs.tag !== 'AucunTexte') {
     const T = RateCibs.Territoire
     const r = RateCibs.niveauxTaux({ dateAppreciationIn: asOf, territoireIn: (overseas ? T.GuadeloupeMartiniqueReunion : T.Metropole)(null) })
-    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L213-151', 'LEGIARTI000054526012')],
-      normalBp: bp(r.normal), intermediateBp: bp(r.intermediaire), reducedBp: bp(r.reduit), superReducedBp: bp(r.tresReduit), zeroBp: bp(r.nul) }
+    const a = { dateAppreciationIn: asOf }
+    const particularBp = particularOf(input.territory, [PartAgri.tauxParticuliers(a), PartEnergy.tauxParticuliers(a), PartPress.tauxParticuliers(a), PartShows.tauxParticuliers(a)])
+    const particularSources = input.territory === 'mainland' ? [] : [art('CIBS, art. L213-167', 'LEGIARTI000054525972'), art('CIBS, art. L213-190', 'LEGIARTI000054525892'), art('CIBS, art. L213-212', 'LEGIARTI000054525829'), art('CIBS, art. L213-230', 'LEGIARTI000054525777')]
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L213-151', 'LEGIARTI000054526012'), ...particularSources],
+      normalBp: bp(r.normal), intermediateBp: bp(r.intermediaire), reducedBp: bp(r.reduit), superReducedBp: bp(r.tresReduit), zeroBp: bp(r.nul), particularBp }
   }
   const t278 = Rate278.texteApplicable({ dateAppreciationIn: asOf }).texte
   if (t278.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -370,13 +390,20 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
     const t = RateDom.texteApplicable({ dateAppreciationIn: asOf }).texte
     if (t.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
     const r = RateDom.taux({ dateAppreciationIn: asOf })
-    return { applicable: true, asOf: input.asOf, version: t.tag, sources: [art('CGI, art. 296', 'LEGIARTI000028419532')],
-      normalBp: bp(r.tauxNormal), intermediateBp: bp(r.tauxReduit), reducedBp: bp(r.tauxReduit) }
+    const particularBp = particularOf('overseas', [PartDom.tauxParticuliers({ dateAppreciationIn: asOf })])
+    return { applicable: true, asOf: input.asOf, version: t.tag, sources: [art('CGI, art. 296', 'LEGIARTI000028419532'), art('CGI, art. 296 bis', 'LEGIARTI000006309578')],
+      normalBp: bp(r.tauxNormal), intermediateBp: bp(r.tauxReduit), reducedBp: bp(r.tauxReduit), particularBp }
   }
   const normal = Rate278.taux({ dateAppreciationIn: asOf }).taux
   const intermediate = Rate279.taux({ dateAppreciationIn: asOf }).taux
   const reduced = Rate2780bis.taux({ dateAppreciationIn: asOf }).taux
-  return { applicable: true, asOf: input.asOf, version: t278.tag,
-    sources: [art('CGI, art. 278', 'LEGIARTI000026950057'), art('CGI, art. 279', 'LEGIARTI000053562872'), art('CGI, art. 278-0 bis', 'LEGIARTI000053562844')],
-    normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced) }
+  const sources = [art('CGI, art. 278', 'LEGIARTI000026950057'), art('CGI, art. 279', 'LEGIARTI000053562872'), art('CGI, art. 278-0 bis', 'LEGIARTI000053562844')]
+  let particularBp: number[] | undefined = []
+  if (input.territory === 'corsica') {
+    const t297 = PartCorse.texteApplicable({ dateAppreciationIn: asOf }).texte
+    particularBp = t297.tag === 'AucunTexte' ? undefined : particularOf('corsica', [PartCorse.tauxParticuliers({ dateAppreciationIn: asOf })])
+    if (t297.tag !== 'AucunTexte') sources.push(art('CGI, art. 297', 'LEGIARTI000048827176'))
+  }
+  return { applicable: true, asOf: input.asOf, version: t278.tag, sources,
+    normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(particularBp ? { particularBp } : {}) }
 }

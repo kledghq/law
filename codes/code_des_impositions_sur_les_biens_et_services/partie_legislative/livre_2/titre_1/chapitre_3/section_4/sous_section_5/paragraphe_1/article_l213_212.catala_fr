@@ -1,0 +1,127 @@
+> Module Cibs_l213_212
+
+## Code des impositions sur les biens et services, article L213-212
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 5 : Communications, culture, loisirs ; Paragraphe 1 : Presse écrite_
+
+**What this article computes.** The taux particulier of press publications in Guadeloupe, Martinique and La Réunion, 1,05 % (scope TauxParticuliers). Versions held: one section per version
+below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213212_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TauxParticuliers:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Niveaux des taux particuliers que l'article fixe, en Corse et en
+  # Guadeloupe, en Martinique et à La Réunion.
+  résultat corse contenu liste de décimal
+  résultat outre_mer contenu liste de décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213212_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525829
+
+Les taux dérogatoires dans le secteur de la presse, les biens et services
+auxquels ils s'appliquent et les articles prévoyant leurs conditions
+d'application sont les suivants :
+
+BIENS ET SERVICES ÉLIGIBLES
+
+CONDITIONS D'APPLICATION
+
+TAUX DÉROGATOIRE
+
+Publications de presse
+
+L. 213-213
+
+Très réduit
+
+Biens mentionnés à la ligne précédente, en Guadeloupe, en Martinique et à La
+Réunion
+
+1,05 %
+
+Echanges d'éléments de presse entre éditeurs de publications de presse
+
+L. 213-214
+
+Intermédiaire
+
+Fourniture d'éléments d'information par les agences de presse
+
+L. 213-215
+
+Intermédiaire
+
+Travaux de composition et d'impression des publications de presse
+
+L. 213-216
+
+Intermédiaire
+
+Services de distribution des publications de presse par un agent de la vente
+de presse
+
+L. 213-217
+
+Nul
+
+Ces taux dérogatoires s'appliquent sous réserve des dispositions du paragraphe
+6 de la présente sous-section relatif à la protection de la jeunesse.
+
+
+```catala
+champ d'application TauxParticuliers:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition corse sous condition texte sous forme Cibsl213212_2027_01_01
+  conséquence égal à []
+  définition outre_mer sous condition texte sous forme Cibsl213212_2027_01_01
+  conséquence égal à [1,05%]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application Test2027:
+  résultat r contenu TauxParticuliers
+
+champ d'application Test2027:
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2027-01-01| }
+  assertion r.corse = []
+  assertion r.outre_mer = [1,05%]
+```
