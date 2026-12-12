@@ -1,0 +1,825 @@
+> Module Cgian2_206
+
+## Code général des impôts, annexe II, article 206
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 1 : Modalités d'exercice ; A : Détermination du quantum de taxe déductible_
+
+**Coefficient de déduction de la TVA (I à III, V, 2).** Le champ
+CoefficientDéduction donne le coefficient de déduction d'un bien ou d'un
+service, produit des coefficients d'assujettissement, de taxation et
+d'admission (I). Le coefficient de taxation vaut 1 ou 0 selon que les
+opérations auxquelles le bien sert ouvrent droit à déduction ou non (III, 1 et
+2), et, pour un usage mixte, le rapport du chiffre d'affaires annuel des
+opérations ouvrant droit à déduction à celui des opérations imposables (III,
+3). Chaque coefficient, puis leur produit, est arrondi par excès à la
+deuxième décimale (V, 2). Le champ donne aussi le dernier jour pour arrêter
+définitivement les coefficients de l'année : la veille du 25 avril, ou du
+31 décembre pour un assujetti devenu redevable en cours d'année, de l'année
+suivante.
+
+Le chiffre d'affaires est une entrée, déjà diminué des sommes du III, 3, 3°
+(cessions d'immobilisations, opérations immobilières et financières
+accessoires) et pris sur le secteur du bien (III, 3, 2°). Les coefficients
+d'assujettissement et d'admission sont des entrées : ils dépendent de l'usage
+du bien et de sa nature (II, IV). L'assujetti unique (VI) n'est pas écrit.
+Les trois rédactions tenues ont le même texte pour ce calcul ; la date
+d'appréciation est le dernier jour de l'année civile.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2206_2023_01_01
+  -- Cgian2206_2023_06_03
+  -- Cgian2206_2024_07_08
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération UsageOpérations:
+  # Le bien sert à des opérations ouvrant toutes droit à déduction (III, 1).
+  -- OuvrantDroit
+  # Il sert à des opérations n'ouvrant pas droit à déduction (III, 2).
+  -- NonOuvrantDroit
+  # Il sert concurremment aux deux (III, 3).
+  -- Mixte
+
+déclaration champ d'application CoefficientDéduction:
+  # Dernier jour de l'année civile.
+  entrée date_appréciation contenu date
+  entrée coefficient_assujettissement contenu décimal
+  entrée usage contenu UsageOpérations
+  # Chiffre d'affaires annuel hors TVA des opérations ouvrant droit à déduction.
+  entrée chiffre_affaires_ouvrant_droit contenu argent
+  # Chiffre d'affaires annuel hors TVA des opérations imposables.
+  entrée chiffre_affaires_imposable contenu argent
+  entrée coefficient_admission contenu décimal
+  # Devenu redevable de la TVA en cours d'année.
+  entrée redevable_en_cours_d_année contenu booléen
+  interne texte contenu Texte
+  interne par_excès contenu décimal dépend de x contenu décimal
+  résultat assujettissement contenu décimal
+  résultat taxation contenu décimal
+  résultat admission contenu décimal
+  résultat coefficient contenu décimal
+  résultat date_limite_arrêté contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgian2206_2023_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-06-03|
+  conséquence égal à Cgian2206_2023_06_03
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2024-07-08|
+  conséquence égal à Cgian2206_2024_07_08
+```
+
+### Version du 2023-01-01 au 2023-06-03 | LEGIARTI000046086731
+
+I. – Le coefficient de déduction mentionné à l'article 205 est égal au produit
+des coefficients d'assujettissement, de taxation et d'admission.
+
+II. – Le coefficient d'assujettissement d'un bien ou d'un service est égal à
+sa proportion d'utilisation pour la réalisation d'opérations imposables. Les
+opérations imposables s'entendent des opérations situées dans le champ
+d'application de la taxe sur la valeur ajoutée en vertu des articles 256 et
+suivants du code général des impôts, qu'elles soient imposées ou légalement
+exonérées.
+
+III. – 1. Le coefficient de taxation d'un bien ou d'un service est égal à
+l'unité lorsque les opérations imposables auxquelles il est utilisé ouvrent
+droit à déduction.
+
+2. Le coefficient de taxation d'un bien ou d'un service est nul lorsque les
+opérations auxquelles il est utilisé n'ouvrent pas droit à déduction.
+
+3. Lorsque le bien ou le service est utilisé concurremment pour la réalisation
+d'opérations imposables ouvrant droit à déduction et d'opérations imposables
+n'ouvrant pas droit à déduction, le coefficient de taxation est calculé selon
+les modalités suivantes :
+
+1° Ce coefficient est égal au rapport entre :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations ;
+
+b. Et, au dénominateur, le montant total annuel du chiffre d'affaires afférent
+aux opérations imposables, y compris les subventions directement liées au prix
+de ces opérations.
+
+Les sommes mentionnées aux deux termes de ce rapport s'entendent tous frais et
+taxes compris, à l'exclusion de la taxe sur la valeur ajoutée ;
+
+2° Lorsqu'un assujetti a constitué des secteurs distincts d'activité en
+application de l'article 209, le chiffre d'affaires à retenir pour le calcul
+du rapport défini au 1° est celui du ou des secteurs pour lesquels le bien ou
+le service est utilisé ou, lorsqu'un assujetti unique mentionné à l'article
+256 C du code général des impôts le décide et que le bien ou service est
+utilisé par plusieurs de ses membres, celui de l'ensemble du chiffre
+d'affaires afférent aux opérations imposables de cet assujetti unique.
+
+3° Pour l'application des dispositions du 1°, il est fait abstraction du
+montant du chiffre d'affaires afférent :
+
+a. Aux cessions des biens d'investissements corporels ou incorporels ;
+
+b. Au produit des opérations immobilières et financières accessoires exonérées
+de la taxe sur la valeur ajoutée. Sont considérées comme accessoires les
+opérations qui présentent un lien avec l'activité principale de l'entreprise
+et dont la réalisation nécessite une utilisation limitée au maximum à 10 % des
+biens et des services grevés de taxe sur la valeur ajoutée qu'elle a acquis.
+Ce pourcentage est apprécié en fonction de la proportion d'utilisation pour
+ces opérations de chaque bien et service grevé de taxe sur la valeur ajoutée.
+Cette proportion est appliquée à la valeur d'acquisition par le redevable de
+chacun de ces biens et services pour déterminer leur valeur d'utilisation. Le
+pourcentage résulte du rapport entre, au numérateur, la somme des valeurs
+d'utilisation ainsi déterminées et, au dénominateur, le montant total de la
+valeur d'acquisition de ces biens et services.
+
+IV. – 1. Le coefficient d'admission d'un bien ou d'un service est égal à
+l'unité, sauf dans les cas décrits aux 2 à 4.
+
+2. Le coefficient d'admission est nul dans les cas suivants :
+
+1° Lorsque le bien ou le service est utilisé par l'assujetti à plus de 90 % à
+des fins étrangères à son entreprise ;
+
+2° Lorsque le bien ou le service est relatif à la fourniture à titre gratuit
+du logement des dirigeants ou du personnel de l'entreprise, à l'exception de
+celui du personnel de gardiennage, de sécurité ou de surveillance sur les
+chantiers ou dans les locaux de l'entreprise ;
+
+3° Lorsque le bien est cédé sans rémunération ou moyennant une rémunération
+très inférieure à son prix normal, notamment à titre de commission, salaire,
+gratification, rabais, bonification, cadeau, quelle que soit la qualité du
+bénéficiaire ou la forme de la distribution, sauf quand il s'agit de biens de
+très faible valeur. Un arrêté du ministre chargé du budget en fixe la valeur
+maximale ;
+
+4° Lorsque le bien ou le service est utilisé pour des publicités prohibées par
+les articles L. 3323-2, L. 3323-4 et L. 3323-5 du code de la santé publique ;
+
+5° Pour les prestations de transport de personnes et les prestations
+accessoires à ce transport, à l'exclusion de celles réalisées soit pour le
+compte d'une entreprise de transports publics de voyageurs, soit en vertu d'un
+contrat permanent de transport conclu par les entreprises pour amener leur
+personnel sur les lieux de travail ;
+
+6° Pour les véhicules ou engins, quelle que soit leur nature, conçus pour
+transporter des personnes ou à usages mixtes, à l'exception de ceux :
+
+a. Destinés à être revendus à l'état neuf ;
+
+b. Donnés en location ;
+
+c. Comportant, outre le siège du conducteur, plus de huit places assises et
+utilisés par des entreprises pour amener leur personnel sur les lieux du
+travail ;
+
+d. Affectés de façon exclusive à l'enseignement de la conduite ;
+
+e. De type tout terrain affectés exclusivement à l'exploitation des remontées
+mécaniques et des domaines skiables, dans des conditions fixées par décret ;
+
+f. Acquis par les entreprises de transports publics de voyageurs et affectés
+de façon exclusive à la réalisation desdits transports ;
+
+7° Pour les éléments constitutifs, pièces détachées et accessoires des
+véhicules et engins mentionnés au premier alinéa du 6° ;
+
+8° A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts :
+
+a) Pour les carburéacteurs mentionnés au d du 1° du même 4 ;
+
+b) Pour les produits pétroliers mentionnés au e du 1° du même 4 ;
+
+9° Pour les biens acquis ou construits ainsi que les services acquis dont la
+valeur d'achat, de construction ou de livraison à soi-même est prise en compte
+pour l'application des dispositions du e du 1 de l'article 266 du code général
+des impôts ainsi que de l'article 297 A du code général des impôts ;
+
+10° Pour les prestations de services de toute nature, notamment la location,
+afférentes aux biens dont le coefficient d'admission est nul en application
+des dispositions du 1° au 8°.
+
+3. A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts, le coefficient d'admission est calculé en application des
+dispositions relatives à l'exclusion du droit à déduction fixées aux a, b et c
+du 1° du même 4 concernant, respectivement, les essences, les gazoles et le
+superéthanol E 85 et les gaz de pétrole et autres hydrocarbures présentés à
+l'état gazeux et le pétrole lampant.
+
+4. (Abrogé).
+
+V. – 1. L'assujetti peut, par année civile, retenir :
+
+1° Pour l'ensemble de ses biens et services utilisés concurremment à des
+opérations imposables et à des opérations non imposables, un coefficient
+d'assujettissement unique, sous réserve d'en justifier ;
+
+2° Pour l'ensemble de ses biens et services, un coefficient de taxation unique
+calculé dans les conditions du 3 du III.
+
+Cette option est exercée séparément pour chacun des secteurs mentionnés au
+deuxième alinéa de l'article 209 et aux 1° à 5° du I du même article. Elle
+s'applique aux biens et services utilisés pour les besoins des opérations
+imposables de ce secteur.
+
+2. Les quatre coefficients mentionnés au I sont arrondis par excès à la
+deuxième décimale. Ils sont définitivement arrêtés avant le 25 avril de
+l'année suivante ou le 31 décembre de l'année suivante pour ceux qui
+deviennent redevables de la taxe sur la valeur ajoutée en cours d'année.
+
+Toutefois, lorsque l'option prévue au VI est exercée pour l'un des membres
+d'un assujetti unique, les coefficients mentionnés au I, compte tenu, le cas
+échéant, des arrondis prévus à l'alinéa ci-dessus, sont définitivement arrêtés
+avant le 25 mai de l'année suivante.
+
+VI. – Lorsqu'il est recouru à l'option mentionnée au 2° du 1 du V pour l'un
+des membres d'un assujetti unique constitué en application de l'article 256 C
+du code général des impôts, cette option s'applique à l'ensemble des dépenses
+de ce membre. Dans ce cas, le rapport prévu au 1° du 3 du III pour la
+détermination du coefficient de taxation est ainsi établi :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations, majoré du produit entre, d'une part, le
+montant total annuel du chiffre d'affaires afférent aux opérations effectuées
+par le membre à destination des autres membres de l'assujetti unique et qui
+auraient été imposables en l'absence de constitution de cet assujetti unique,
+en faisant abstraction du montant afférent aux opérations mentionnées au 3° du
+3 du III, d'autre part, un coefficient de taxation de l'assujetti unique
+déterminé à partir de l'ensemble du chiffre d'affaires de ses opérations
+imposables ;
+
+b. Au dénominateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations imposables, y compris les subventions directement liées au prix de
+ces opérations, majoré du montant total annuel du chiffre d'affaires afférent
+aux opérations effectuées par le membre à destination des autres membres de
+l'assujetti unique et qui auraient été imposables en l'absence de constitution
+de cet assujetti unique, en faisant abstraction du montant afférent aux
+opérations mentionnées au 3° du 3 du III.
+
+### Version du 2023-06-03 au 2024-07-08 | LEGIARTI000047623534
+
+I. – Le coefficient de déduction mentionné à l'article 205 est égal au produit
+des coefficients d'assujettissement, de taxation et d'admission.
+
+II. – Le coefficient d'assujettissement d'un bien ou d'un service est égal à
+sa proportion d'utilisation pour la réalisation d'opérations imposables. Les
+opérations imposables s'entendent des opérations situées dans le champ
+d'application de la taxe sur la valeur ajoutée en vertu des articles 256 et
+suivants du code général des impôts, qu'elles soient imposées ou légalement
+exonérées.
+
+III. – 1. Le coefficient de taxation d'un bien ou d'un service est égal à
+l'unité lorsque les opérations imposables auxquelles il est utilisé ouvrent
+droit à déduction.
+
+2. Le coefficient de taxation d'un bien ou d'un service est nul lorsque les
+opérations auxquelles il est utilisé n'ouvrent pas droit à déduction.
+
+3. Lorsque le bien ou le service est utilisé concurremment pour la réalisation
+d'opérations imposables ouvrant droit à déduction et d'opérations imposables
+n'ouvrant pas droit à déduction, le coefficient de taxation est calculé selon
+les modalités suivantes :
+
+1° Ce coefficient est égal au rapport entre :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations ;
+
+b. Et, au dénominateur, le montant total annuel du chiffre d'affaires afférent
+aux opérations imposables, y compris les subventions directement liées au prix
+de ces opérations.
+
+Les sommes mentionnées aux deux termes de ce rapport s'entendent tous frais et
+taxes compris, à l'exclusion de la taxe sur la valeur ajoutée ;
+
+2° Lorsqu'un assujetti a constitué des secteurs distincts d'activité en
+application de l'article 209, le chiffre d'affaires à retenir pour le calcul
+du rapport défini au 1° est celui du ou des secteurs pour lesquels le bien ou
+le service est utilisé ou, lorsqu'un assujetti unique mentionné à l'article
+256 C du code général des impôts le décide et que le bien ou service est
+utilisé par plusieurs de ses membres, celui de l'ensemble du chiffre
+d'affaires afférent aux opérations imposables de cet assujetti unique ;
+
+3° Pour l'application des dispositions du 1°, il est fait abstraction du
+montant du chiffre d'affaires afférent :
+
+a. Aux cessions des biens d'investissements corporels ou incorporels ;
+
+b. Au produit des opérations immobilières et financières accessoires exonérées
+de la taxe sur la valeur ajoutée. Sont considérées comme accessoires les
+opérations qui présentent un lien avec l'activité principale de l'entreprise
+et dont la réalisation nécessite une utilisation limitée au maximum à 10 % des
+biens et des services grevés de taxe sur la valeur ajoutée qu'elle a acquis.
+Ce pourcentage est apprécié en fonction de la proportion d'utilisation pour
+ces opérations de chaque bien et service grevé de taxe sur la valeur ajoutée.
+Cette proportion est appliquée à la valeur d'acquisition par le redevable de
+chacun de ces biens et services pour déterminer leur valeur d'utilisation. Le
+pourcentage résulte du rapport entre, au numérateur, la somme des valeurs
+d'utilisation ainsi déterminées et, au dénominateur, le montant total de la
+valeur d'acquisition de ces biens et services.
+
+IV. – 1. Le coefficient d'admission d'un bien ou d'un service est égal à
+l'unité, sauf dans les cas décrits aux 2 à 4.
+
+2. Le coefficient d'admission est nul dans les cas suivants :
+
+1° Lorsque le bien ou le service est utilisé par l'assujetti à plus de 90 % à
+des fins étrangères à son entreprise ;
+
+2° Lorsque le bien ou le service est relatif à la fourniture à titre gratuit
+du logement des dirigeants ou du personnel de l'entreprise, à l'exception de
+celui du personnel de gardiennage, de sécurité ou de surveillance sur les
+chantiers ou dans les locaux de l'entreprise ;
+
+3° Lorsque le bien est cédé sans rémunération ou moyennant une rémunération
+très inférieure à son prix normal, notamment à titre de commission, salaire,
+gratification, rabais, bonification, cadeau, quelle que soit la qualité du
+bénéficiaire ou la forme de la distribution, sauf quand il s'agit de biens de
+très faible valeur. Un arrêté du ministre chargé du budget en fixe la valeur
+maximale ;
+
+4° Lorsque le bien ou le service est utilisé pour des publicités prohibées par
+les articles L. 3323-2, L. 3323-4 et L. 3323-5 du code de la santé publique ;
+
+5° Pour les prestations de transport de personnes et les prestations
+accessoires à ce transport, à l'exclusion de celles réalisées soit pour le
+compte d'une entreprise de transports publics de voyageurs, soit en vertu d'un
+contrat permanent de transport conclu par les entreprises pour amener leur
+personnel sur les lieux de travail ;
+
+6° Pour les véhicules ou engins, quelle que soit leur nature, conçus pour
+transporter des personnes ou à usages mixtes, à l'exception de ceux :
+
+a. Destinés à être revendus à l'état neuf ;
+
+b. Donnés en location ;
+
+c. Comportant, outre le siège du conducteur, plus de huit places assises et
+utilisés par des entreprises pour amener leur personnel sur les lieux du
+travail ;
+
+d. Affectés de façon exclusive à l'enseignement de la conduite ;
+
+e. De type tout terrain affectés exclusivement à l'exploitation des remontées
+mécaniques et des domaines skiables, dans des conditions fixées par décret ;
+
+f. Acquis par les entreprises de transports publics de voyageurs et affectés
+de façon exclusive à la réalisation desdits transports ;
+
+7° Pour les éléments constitutifs, pièces détachées et accessoires des
+véhicules et engins mentionnés au premier alinéa du 6° ;
+
+8° A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts :
+
+a) Pour les carburéacteurs mentionnés au d du 1° du même 4 ;
+
+b) Pour les produits pétroliers mentionnés au e du 1° du même 4 ;
+
+9° Pour les biens acquis ou construits ainsi que les services acquis dont la
+valeur d'achat, de construction ou de livraison à soi-même est prise en compte
+pour l'application des dispositions du e du 1 de l'article 266 du code général
+des impôts ainsi que de l'article 297 A du code général des impôts ;
+
+10° Pour les prestations de services de toute nature, notamment la location,
+afférentes aux biens dont le coefficient d'admission est nul en application
+des dispositions du 1° au 8°.
+
+3. A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts, le coefficient d'admission est calculé en application des
+dispositions relatives à l'exclusion du droit à déduction fixées aux a, b et c
+du 1° du même 4 concernant, respectivement, les essences, les gazoles et le
+superéthanol E 85 et les gaz de pétrole et autres hydrocarbures présentés à
+l'état gazeux et le pétrole lampant.
+
+4. (Abrogé).
+
+V. – 1. L'assujetti peut, par année civile, retenir :
+
+1° Pour l'ensemble de ses biens et services utilisés concurremment à des
+opérations imposables et à des opérations non imposables, un coefficient
+d'assujettissement unique, sous réserve d'en justifier ;
+
+2° Pour l'ensemble de ses biens et services, un coefficient de taxation unique
+calculé dans les conditions du 3 du III.
+
+Cette option est exercée séparément pour chacun des secteurs mentionnés au
+deuxième alinéa de l'article 209 et aux 1° à 5° du I du même article. Elle
+s'applique aux biens et services utilisés pour les besoins des opérations
+imposables de ce secteur.
+
+2. Les quatre coefficients mentionnés au I sont arrondis par excès à la
+deuxième décimale. Ils sont définitivement arrêtés avant le 25 avril de
+l'année suivante ou le 31 décembre de l'année suivante pour ceux qui
+deviennent redevables de la taxe sur la valeur ajoutée en cours d'année.
+
+Toutefois, lorsque l'option prévue au VI est exercée pour l'un des membres
+d'un assujetti unique, les coefficients mentionnés au I, compte tenu, le cas
+échéant, des arrondis prévus à l'alinéa ci-dessus, sont définitivement arrêtés
+avant le 25 mai de l'année suivante.
+
+VI. – Lorsqu'il est recouru à l'option mentionnée au 2° du 1 du V pour l'un
+des membres d'un assujetti unique constitué en application de l'article 256 C
+du code général des impôts, cette option s'applique à l'ensemble des dépenses
+de ce membre. Dans ce cas, le rapport prévu au 1° du 3 du III pour la
+détermination du coefficient de taxation est ainsi établi :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations, majoré du produit entre, d'une part, le
+montant total annuel du chiffre d'affaires afférent aux opérations effectuées
+par le membre à destination des autres membres de l'assujetti unique et qui
+auraient été imposables en l'absence de constitution de cet assujetti unique,
+en faisant abstraction du montant afférent aux opérations mentionnées au 3° du
+3 du III, d'autre part, un coefficient de taxation de l'assujetti unique
+déterminé à partir de l'ensemble du chiffre d'affaires de ses opérations
+imposables ;
+
+b. Au dénominateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations imposables, y compris les subventions directement liées au prix de
+ces opérations, majoré du montant total annuel du chiffre d'affaires afférent
+aux opérations effectuées par le membre à destination des autres membres de
+l'assujetti unique et qui auraient été imposables en l'absence de constitution
+de cet assujetti unique, en faisant abstraction du montant afférent aux
+opérations mentionnées au 3° du 3 du III.
+
+### Version à compter du 2024-07-08 | LEGIARTI000049904359
+
+I. – Le coefficient de déduction mentionné à l'article 205 est égal au produit
+des coefficients d'assujettissement, de taxation et d'admission.
+
+II. – Le coefficient d'assujettissement d'un bien ou d'un service est égal à
+sa proportion d'utilisation pour la réalisation d'opérations imposables. Les
+opérations imposables s'entendent des opérations situées dans le champ
+d'application de la taxe sur la valeur ajoutée en vertu des articles 256 et
+suivants du code général des impôts, qu'elles soient imposées ou légalement
+exonérées.
+
+III. – 1. Le coefficient de taxation d'un bien ou d'un service est égal à
+l'unité lorsque les opérations imposables auxquelles il est utilisé ouvrent
+droit à déduction.
+
+2. Le coefficient de taxation d'un bien ou d'un service est nul lorsque les
+opérations auxquelles il est utilisé n'ouvrent pas droit à déduction.
+
+3. Lorsque le bien ou le service est utilisé concurremment pour la réalisation
+d'opérations imposables ouvrant droit à déduction et d'opérations imposables
+n'ouvrant pas droit à déduction, le coefficient de taxation est calculé selon
+les modalités suivantes :
+
+1° Ce coefficient est égal au rapport entre :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations ;
+
+b. Et, au dénominateur, le montant total annuel du chiffre d'affaires afférent
+aux opérations imposables, y compris les subventions directement liées au prix
+de ces opérations.
+
+Les sommes mentionnées aux deux termes de ce rapport s'entendent tous frais et
+taxes compris, à l'exclusion de la taxe sur la valeur ajoutée ;
+
+2° Lorsqu'un assujetti a constitué des secteurs distincts d'activité en
+application de l'article 209, le chiffre d'affaires à retenir pour le calcul
+du rapport défini au 1° est celui du ou des secteurs pour lesquels le bien ou
+le service est utilisé ou, lorsqu'un assujetti unique mentionné à l'article
+256 C du code général des impôts le décide et que le bien ou service est
+utilisé par plusieurs de ses membres, celui de l'ensemble du chiffre
+d'affaires afférent aux opérations imposables de cet assujetti unique ;
+
+3° Pour l'application des dispositions du 1°, il est fait abstraction du
+montant du chiffre d'affaires afférent :
+
+a. Aux cessions des biens d'investissements corporels ou incorporels ;
+
+b. Au produit des opérations immobilières et financières accessoires exonérées
+de la taxe sur la valeur ajoutée. Sont considérées comme accessoires les
+opérations qui présentent un lien avec l'activité principale de l'entreprise
+et dont la réalisation nécessite une utilisation limitée au maximum à 10 % des
+biens et des services grevés de taxe sur la valeur ajoutée qu'elle a acquis.
+Ce pourcentage est apprécié en fonction de la proportion d'utilisation pour
+ces opérations de chaque bien et service grevé de taxe sur la valeur ajoutée.
+Cette proportion est appliquée à la valeur d'acquisition par le redevable de
+chacun de ces biens et services pour déterminer leur valeur d'utilisation. Le
+pourcentage résulte du rapport entre, au numérateur, la somme des valeurs
+d'utilisation ainsi déterminées et, au dénominateur, le montant total de la
+valeur d'acquisition de ces biens et services.
+
+IV. – 1. Le coefficient d'admission d'un bien ou d'un service est égal à
+l'unité, sauf dans les cas décrits aux 2 à 4.
+
+2. Le coefficient d'admission est nul dans les cas suivants :
+
+1° Lorsque le bien ou le service est utilisé par l'assujetti à plus de 90 % à
+des fins étrangères à son entreprise ;
+
+2° Lorsque le bien ou le service est relatif à la fourniture à titre gratuit
+du logement des dirigeants ou du personnel de l'entreprise, à l'exception de
+celui du personnel de gardiennage, de sécurité ou de surveillance sur les
+chantiers ou dans les locaux de l'entreprise ;
+
+3° Lorsque le bien est cédé sans rémunération ou moyennant une rémunération
+très inférieure à son prix normal, notamment à titre de commission, salaire,
+gratification, rabais, bonification, cadeau, quelle que soit la qualité du
+bénéficiaire ou la forme de la distribution, sauf quand il s'agit de biens de
+très faible valeur. Un arrêté du ministre chargé du budget en fixe la valeur
+maximale ;
+
+4° Lorsque le bien ou le service est utilisé pour des publicités prohibées par
+les articles L. 3323-2, L. 3323-4 et L. 3323-5 du code de la santé publique ;
+
+5° Pour les prestations de transport de personnes et les prestations
+accessoires à ce transport, à l'exclusion de celles réalisées soit pour le
+compte d'une entreprise de transports publics de voyageurs, soit en vertu d'un
+contrat permanent de transport conclu par les entreprises pour amener leur
+personnel sur les lieux de travail ;
+
+6° Pour les véhicules ou engins, quelle que soit leur nature, conçus pour
+transporter des personnes ou à usages mixtes, à l'exception de ceux :
+
+a. Destinés à être revendus à l'état neuf ;
+
+b. Donnés en location ;
+
+c. Comportant, outre le siège du conducteur, plus de huit places assises et
+utilisés par des entreprises pour amener leur personnel sur les lieux du
+travail ;
+
+d. Affectés de façon exclusive à l'enseignement de la conduite ;
+
+e. De type tout terrain affectés exclusivement à l'exploitation des remontées
+mécaniques et des domaines skiables, dans des conditions fixées par décret ;
+
+f. Acquis par les entreprises de transports publics de voyageurs et affectés
+de façon exclusive à la réalisation desdits transports ;
+
+g. Aménagés pour le transport des équidés ;
+
+7° Pour les éléments constitutifs, pièces détachées et accessoires des
+véhicules et engins mentionnés au premier alinéa du 6° ;
+
+8° A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts :
+
+a) Pour les carburéacteurs mentionnés au d du 1° du même 4 ;
+
+b) Pour les produits pétroliers mentionnés au e du 1° du même 4 ;
+
+9° Pour les biens acquis ou construits ainsi que les services acquis dont la
+valeur d'achat, de construction ou de livraison à soi-même est prise en compte
+pour l'application des dispositions du e du 1 de l'article 266 du code général
+des impôts ainsi que de l'article 297 A du code général des impôts ;
+
+10° Pour les prestations de services de toute nature, notamment la location,
+afférentes aux biens dont le coefficient d'admission est nul en application
+des dispositions du 1° au 8°.
+
+3. A l'exception des cas prévus au 1° bis du 4 de l'article 298 du code
+général des impôts, le coefficient d'admission est calculé en application des
+dispositions relatives à l'exclusion du droit à déduction fixées aux a, b et c
+du 1° du même 4 concernant, respectivement, les essences, les gazoles et le
+superéthanol E 85 et les gaz de pétrole et autres hydrocarbures présentés à
+l'état gazeux et le pétrole lampant.
+
+4. (Abrogé).
+
+V. – 1. L'assujetti peut, par année civile, retenir :
+
+1° Pour l'ensemble de ses biens et services utilisés concurremment à des
+opérations imposables et à des opérations non imposables, un coefficient
+d'assujettissement unique, sous réserve d'en justifier ;
+
+2° Pour l'ensemble de ses biens et services, un coefficient de taxation unique
+calculé dans les conditions du 3 du III.
+
+Cette option est exercée séparément pour chacun des secteurs mentionnés au
+deuxième alinéa de l'article 209 et aux 1° à 5° du I du même article. Elle
+s'applique aux biens et services utilisés pour les besoins des opérations
+imposables de ce secteur.
+
+2. Les quatre coefficients mentionnés au I sont arrondis par excès à la
+deuxième décimale. Ils sont définitivement arrêtés avant le 25 avril de
+l'année suivante ou le 31 décembre de l'année suivante pour ceux qui
+deviennent redevables de la taxe sur la valeur ajoutée en cours d'année.
+
+Toutefois, lorsque l'option prévue au VI est exercée pour l'un des membres
+d'un assujetti unique, les coefficients mentionnés au I, compte tenu, le cas
+échéant, des arrondis prévus à l'alinéa ci-dessus, sont définitivement arrêtés
+avant le 25 mai de l'année suivante.
+
+VI. – Lorsqu'il est recouru à l'option mentionnée au 2° du 1 du V pour l'un
+des membres d'un assujetti unique constitué en application de l'article 256 C
+du code général des impôts, cette option s'applique à l'ensemble des dépenses
+de ce membre. Dans ce cas, le rapport prévu au 1° du 3 du III pour la
+détermination du coefficient de taxation est ainsi établi :
+
+a. Au numérateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations ouvrant droit à déduction, y compris les subventions directement
+liées au prix de ces opérations, majoré du produit entre, d'une part, le
+montant total annuel du chiffre d'affaires afférent aux opérations effectuées
+par le membre à destination des autres membres de l'assujetti unique et qui
+auraient été imposables en l'absence de constitution de cet assujetti unique,
+en faisant abstraction du montant afférent aux opérations mentionnées au 3° du
+3 du III, d'autre part, un coefficient de taxation de l'assujetti unique
+déterminé à partir de l'ensemble du chiffre d'affaires de ses opérations
+imposables ;
+
+b. Au dénominateur, le montant total annuel du chiffre d'affaires afférent aux
+opérations imposables, y compris les subventions directement liées au prix de
+ces opérations, majoré du montant total annuel du chiffre d'affaires afférent
+aux opérations effectuées par le membre à destination des autres membres de
+l'assujetti unique et qui auraient été imposables en l'absence de constitution
+de cet assujetti unique, en faisant abstraction du montant afférent aux
+opérations mentionnées au 3° du 3 du III.
+
+### Calcul des coefficients
+
+Commun aux trois rédactions tenues (I ; III, 1 à 3 ; V, 2).
+
+```catala
+champ d'application CoefficientDéduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « arrondis par excès à la deuxième décimale »
+  définition par_excès de x égal à
+    Décimal.arrondi_par_excès de (x * 100,0) / 100,0
+
+  définition assujettissement égal à par_excès de coefficient_assujettissement
+
+  # III, 1 et 2, puis III, 3, 1° : rapport des chiffres d'affaires annuels.
+  définition taxation égal à
+    selon usage sous forme
+    -- OuvrantDroit: 1,0
+    -- NonOuvrantDroit: 0,0
+    -- Mixte:
+      (si chiffre_affaires_imposable <= 0 € alors 0,0
+       sinon
+         (soit ouvrant égal à
+            (si chiffre_affaires_ouvrant_droit < 0 € alors 0 €
+             sinon si chiffre_affaires_ouvrant_droit > chiffre_affaires_imposable
+             alors chiffre_affaires_imposable
+             sinon chiffre_affaires_ouvrant_droit) dans
+          par_excès de (ouvrant / chiffre_affaires_imposable)))
+
+  définition admission égal à par_excès de coefficient_admission
+
+  # I : le produit des coefficients, arrondi à son tour (BOI-TVA-DED-20-10-40).
+  définition coefficient égal à
+    selon texte sous forme
+    -- AucunTexte: 0,0
+    -- n'importe quel: par_excès de (assujettissement * taxation * admission)
+
+  # « définitivement arrêtés avant le 25 avril de l'année suivante ou le 31
+  # décembre de l'année suivante pour ceux qui deviennent redevables [...] en
+  # cours d'année »
+  définition date_limite_arrêté égal à
+    soit année_suivante égal à Date.accès_année de date_appréciation + 1 dans
+    si redevable_en_cours_d_année
+    alors Date.depuis_année_mois_jour de année_suivante, 12, 30
+    sinon Date.depuis_année_mois_jour de année_suivante, 4, 24
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMixte:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestMixte:
+  # BOI-TVA-DED-20-10-40 : 0,5333 donne 0,54.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 1,0
+    -- usage: Mixte
+    -- chiffre_affaires_ouvrant_droit: 53 330 €
+    -- chiffre_affaires_imposable: 100 000 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: faux
+  }
+  assertion r.taxation = 0,54
+  assertion r.coefficient = 0,54
+  assertion r.date_limite_arrêté = |2026-04-24|
+
+#[test]
+déclaration champ d'application TestProduit:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestProduit:
+  # 0,66 x 0,84 = 0,5544 donne 0,56.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 0,66
+    -- usage: Mixte
+    -- chiffre_affaires_ouvrant_droit: 84 000 €
+    -- chiffre_affaires_imposable: 100 000 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: faux
+  }
+  assertion r.coefficient = 0,56
+
+#[test]
+déclaration champ d'application TestNonOuvrant:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestNonOuvrant:
+  # Opérations exonérées seulement.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 1,0
+    -- usage: NonOuvrantDroit
+    -- chiffre_affaires_ouvrant_droit: 0 €
+    -- chiffre_affaires_imposable: 100 000 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: faux
+  }
+  assertion r.coefficient = 0,0
+
+#[test]
+déclaration champ d'application TestRedevableEnCoursDAnnée:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestRedevableEnCoursDAnnée:
+  # Coefficients à arrêter avant le 31 décembre suivant.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 1,0
+    -- usage: OuvrantDroit
+    -- chiffre_affaires_ouvrant_droit: 0 €
+    -- chiffre_affaires_imposable: 0 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: vrai
+  }
+  assertion r.coefficient = 1,0
+  assertion r.date_limite_arrêté = |2026-12-30|
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Chiffres d'affaires de 2^40 centimes.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 1,0
+    -- usage: Mixte
+    -- chiffre_affaires_ouvrant_droit: 5 497 558 138,88 €
+    -- chiffre_affaires_imposable: 10 995 116 277,76 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: faux
+  }
+  assertion r.taxation = 0,5
+
+#[test]
+déclaration champ d'application TestTropPetit:
+  résultat r contenu CoefficientDéduction
+
+champ d'application TestTropPetit:
+  # Un centime sur 2^33 : arrondi par excès à 0,01.
+  définition r égal à résultat de CoefficientDéduction avec {
+    -- date_appréciation: |2025-12-31|
+    -- coefficient_assujettissement: 1,0
+    -- usage: Mixte
+    -- chiffre_affaires_ouvrant_droit: 0,01 €
+    -- chiffre_affaires_imposable: 85 899 345,92 €
+    -- coefficient_admission: 1,0
+    -- redevable_en_cours_d_année: faux
+  }
+  assertion r.taxation = 0,01
+```

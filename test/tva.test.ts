@@ -1,0 +1,33 @@
+import { describe, expect, it } from 'vitest'
+import { deductibleVat, deductionCoefficient, type Applicable, type Dated } from '../src/index.js'
+
+function applied<T>(r: Dated<T>): Applicable & T {
+  if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
+  return r
+}
+
+describe('deductionCoefficient', () => {
+  it('rounds the taxation coefficient up to the second decimal', () => {
+    expect(applied(deductionCoefficient({ asOf: '2025-12-31', use: 'mixed', deductibleTurnoverCents: 5_333_000, taxableTurnoverCents: 10_000_000 }))).toMatchObject({ taxationPercent: 54, deductionPercent: 54, settleBy: '2026-04-24' })
+  })
+  it('rounds the product up again', () => {
+    expect(applied(deductionCoefficient({ asOf: '2025-12-31', use: 'mixed', deductibleTurnoverCents: 8_400_000, taxableTurnoverCents: 10_000_000, liabilityShare: 0.66 })).deductionPercent).toBe(56)
+  })
+  it('is 1 or 0 for a single use, and gives the later deadline for a new liable', () => {
+    expect(applied(deductionCoefficient({ asOf: '2025-12-31', use: 'non_deductible' })).deductionPercent).toBe(0)
+    expect(applied(deductionCoefficient({ asOf: '2025-12-31', use: 'deductible', liableDuringYear: true }))).toMatchObject({ deductionPercent: 100, settleBy: '2026-12-30' })
+  })
+  it('handles turnovers above 2^31 cents', () => {
+    expect(applied(deductionCoefficient({ asOf: '2025-12-31', use: 'mixed', deductibleTurnoverCents: 1, taxableTurnoverCents: 2 ** 33 })).taxationPercent).toBe(1)
+  })
+  it('has no rule before 2023', () => {
+    expect(deductionCoefficient({ asOf: '2022-12-31', use: 'deductible' }).applicable).toBe(false)
+  })
+})
+
+describe('deductibleVat', () => {
+  it('applies the coefficient, rounded to the cent', () => {
+    expect(applied(deductibleVat({ asOf: '2025-12-31', vatCents: 78_400, deductionPercent: 45 })).deductibleCents).toBe(35_280)
+    expect(applied(deductibleVat({ asOf: '2025-12-31', vatCents: 2 ** 33, deductionPercent: 57 })).deductibleCents).toBe(4_896_262_717)
+  })
+})

@@ -1,0 +1,89 @@
+> Module Cgian2_205
+
+## Code général des impôts, annexe II, article 205
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section III : Liquidation de la taxe ; II : Déductions ; 1 : Modalités d'exercice ; A : Détermination du quantum de taxe déductible_
+
+**TVA déductible.** Le champ TaxeDéductible donne la TVA déductible d'un
+bien ou d'un service : la taxe qui le grève multipliée par son coefficient de
+déduction (article 206, module Cgian2_206), arrondie au centime.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian2205_2008_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TaxeDéductible:
+  entrée date_appréciation contenu date
+  entrée taxe contenu argent
+  entrée coefficient_déduction contenu décimal
+  interne texte contenu Texte
+  résultat taxe_déductible contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-01-01|
+  conséquence égal à Cgian2205_2008_01_01
+```
+
+### Version à compter du 2008-01-01 | LEGIARTI000006294407
+
+La taxe sur la valeur ajoutée grevant un bien ou un service qu'un assujetti à
+cette taxe acquiert, importe ou se livre à lui-même est déductible à
+proportion de son coefficient de déduction.
+
+```catala
+champ d'application TaxeDéductible:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taxe_déductible sous condition texte sous forme Cgian2205_2008_01_01
+  conséquence égal à taxe * coefficient_déduction
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéduction:
+  résultat a contenu argent
+  résultat b contenu argent
+  résultat c contenu argent
+
+champ d'application TestDéduction:
+  # BOI-TVA-DED-20-10-40, exemple 3 : 784 € à 0,5 et à 0,45.
+  définition a égal à (résultat de TaxeDéductible avec {
+    -- date_appréciation: |2025-12-31| -- taxe: 784 € -- coefficient_déduction: 0,5 }).taxe_déductible
+  définition b égal à (résultat de TaxeDéductible avec {
+    -- date_appréciation: |2025-12-31| -- taxe: 784 € -- coefficient_déduction: 0,45 }).taxe_déductible
+  # 2^33 centimes à 0,57.
+  définition c égal à (résultat de TaxeDéductible avec {
+    -- date_appréciation: |2025-12-31| -- taxe: 85 899 345,92 € -- coefficient_déduction: 0,57 }).taxe_déductible
+  assertion a = 392 €
+  assertion b = 352,80 €
+  assertion c = 48 962 627,17 €
+```

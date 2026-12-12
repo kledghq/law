@@ -1,10 +1,12 @@
-/** VAT rules: franchise en base, CA3 periodicity. */
+/** VAT rules: franchise en base, CA3 periodicity, deduction coefficient. */
 
 import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
+import * as Coef from '../generated/Cgian2_206.js'
+import * as Ded from '../generated/Cgian2_205.js'
 
 // Franchise en base de TVA
 
@@ -182,4 +184,84 @@ export function ca3Periodicity(input: Ca3PeriodicityInput): Dated<Ca3Periodicity
     annualVatThresholdCents: optionalCents(r.seuilTaxeAnnuelle),
     turnoverThresholds: previous !== null && current !== null ? { previousYearCents: previous, currentYearCents: current } : null,
   }
+}
+
+// Coefficient de déduction (CGI ann. II art. 205 and 206)
+
+export type OperationsUse = 'deductible' | 'non_deductible' | 'mixed'
+
+export interface DeductionCoefficientInput {
+  /** Last day of the calendar year. */
+  asOf: string
+  use: OperationsUse
+  /** Turnover of the year, excluding VAT, of the operations opening a right to deduct (mixed use). */
+  deductibleTurnoverCents?: number
+  /** Turnover of the year, excluding VAT, of all the taxable operations, without the sums of ann. II 206, III, 3, 3° (mixed use). */
+  taxableTurnoverCents?: number
+  /** Coefficient d'assujettissement as a proportion, 0 to 1; default 1. */
+  liabilityShare?: number
+  /** Coefficient d'admission as a proportion, 0 to 1; default 1. */
+  admissionShare?: number
+  /** Became liable to VAT during the year. */
+  liableDuringYear?: boolean
+}
+
+export interface DeductionCoefficient {
+  /** Each factor and the product, rounded up to the second decimal, in whole percents. */
+  liabilityPercent: number
+  taxationPercent: number
+  admissionPercent: number
+  deductionPercent: number
+  /** Last day to set the coefficients of the year for good. */
+  settleBy: string
+}
+
+const COEFFICIENT_SOURCES: Record<Exclude<Coef.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgian2206_2023_01_01: [art('CGI, ann. II, art. 206 (version janvier-juin 2023)', 'LEGIARTI000046086731')],
+  Cgian2206_2023_06_03: [art('CGI, ann. II, art. 206 (version 2023-2024)', 'LEGIARTI000047623534')],
+  Cgian2206_2024_07_08: [art('CGI, ann. II, art. 206', 'LEGIARTI000049904359')],
+}
+
+const share = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0 || x > 1) throw new RangeError(`${name} must be between 0 and 1`)
+  return R.Decimal.of(String(x))
+}
+const percent = (d: R.Decimal): number => Number((d.num * 100n) / d.den)
+
+/** Coefficient de déduction of a good or service: assujettissement x taxation x admission, each and the product rounded up to the second decimal (CGI ann. II art. 206). */
+export function deductionCoefficient(input: DeductionCoefficientInput): Dated<DeductionCoefficient> {
+  const asOf = day(input.asOf)
+  const { texte } = Coef.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const use = input.use === 'deductible' ? Coef.UsageOperations.OuvrantDroit(null) : input.use === 'non_deductible' ? Coef.UsageOperations.NonOuvrantDroit(null) : Coef.UsageOperations.Mixte(null)
+  const r = Coef.coefficientDeduction({
+    dateAppreciationIn: asOf,
+    coefficientAssujettissementIn: share(input.liabilityShare ?? 1, 'liabilityShare'),
+    usageIn: use,
+    chiffreAffairesOuvrantDroitIn: money(input.deductibleTurnoverCents ?? 0, 'deductibleTurnoverCents'),
+    chiffreAffairesImposableIn: money(input.taxableTurnoverCents ?? 0, 'taxableTurnoverCents'),
+    coefficientAdmissionIn: share(input.admissionShare ?? 1, 'admissionShare'),
+    redevableEnCoursDAnneeIn: input.liableDuringYear ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: COEFFICIENT_SOURCES[texte.tag],
+    liabilityPercent: percent(r.assujettissement),
+    taxationPercent: percent(r.taxation),
+    admissionPercent: percent(r.admission),
+    deductionPercent: percent(r.coefficient),
+    settleBy: `${r.dateLimiteArrete.year}-${String(r.dateLimiteArrete.month).padStart(2, '0')}-${String(r.dateLimiteArrete.day).padStart(2, '0')}`,
+  }
+}
+
+/** VAT deductible on a good or service: the VAT borne times its coefficient de déduction in whole percents, rounded to the cent (CGI ann. II art. 205). */
+export function deductibleVat(input: { asOf: string; vatCents: number; deductionPercent: number }): Dated<{ deductibleCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ded.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isInteger(input.deductionPercent) || input.deductionPercent < 0 || input.deductionPercent > 100) throw new RangeError('deductionPercent must be a whole percent')
+  const r = Ded.taxeDeductible({ dateAppreciationIn: asOf, taxeIn: money(input.vatCents, 'vatCents'), coefficientDeductionIn: new R.Decimal(BigInt(input.deductionPercent), 100n) })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, ann. II, art. 205', 'LEGIARTI000006294407')], deductibleCents: cents(r.taxeDeductible) }
 }

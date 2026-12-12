@@ -20,7 +20,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
-| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 0 | 7 | 0 |
+| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 2 | 5 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7476 | 7 | 0 | 6 | 1 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 1 | 2 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 0 | 1 | 1 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 21 |
-| Candidate | 100 |
+| In Catala | 23 |
+| Candidate | 98 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -216,8 +216,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [1736](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/5/article_1736.md) | Candidate |  | `lib/deadlines/rules.ts` | Fines for undeclared fees (DAS2) |
 | CGI | [1738](codes/code_general_des_impots/livre_2/chapitre_2/section_1/b/7/article_1738.md) | Candidate |  | `lib/deadlines/rules.ts` | Fine for paper filing: 15 € per entry |
 | CGI ann. II | [22](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_1/chapitre_1/section_1/i_bis/6/article_22.md) | Candidate |  | `lib/fixed-assets/depreciation-plan.ts`, `lib/fixed-assets/update-fixed-asset.service.ts` | Declining depreciation: coefficients |
-| CGI ann. II | [205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.md) | Candidate |  | `app/api/companies/[id]/vat-deduction/route.ts`, `components/features/expense-reports/expense-report-detail.tsx`, `components/features/expense-reports/expense-report-editor.tsx` and 12 more | VAT deduction: coefficients |
-| CGI ann. II | [206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.md) | Candidate |  | `components/features/expense-reports/expense-report-editor.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/expense-reports/vat-recovery.ts` and 12 more | VAT deduction: taxation and admission coefficients |
+| CGI ann. II | [205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.catala_fr) | In Catala |  | `app/api/companies/[id]/vat-deduction/route.ts`, `components/features/expense-reports/expense-report-detail.tsx`, `components/features/expense-reports/expense-report-editor.tsx` and 12 more | VAT deduction: coefficients |
+| CGI ann. II | [206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr) | In Catala |  | `components/features/expense-reports/expense-report-editor.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/expense-reports/vat-recovery.ts` and 12 more | VAT deduction: taxation and admission coefficients |
 | CGI ann. II | [207](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/b/article_207.md) | Candidate |  | `lib/mcp/drafts/training.ts`, `lib/mcp/training-tools.ts`, `lib/vat-deduction/load-vat-deduction.service.ts` and 1 more | VAT deduction: regularisations |
 | CGI ann. II | [209](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/c/a/article_209.md) | Candidate |  | `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/vat-deduction/sources.ts` | VAT deduction: separate sectors |
 | CGI ann. II | [242 nonies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.md) | Not suited |  | `app/api/companies/[id]/invoice-numbering/route.ts`, `components/features/companies/vat-on-debits-card.tsx`, `components/features/invoices/invoice-detail.tsx` and 10 more | Invoice mentions |

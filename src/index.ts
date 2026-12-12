@@ -28,6 +28,8 @@
  * - corporateTaxInstalment, lastInstalmentMinimum, instalmentExemption:
  *   acomptes of the IS (CGI art. 1668, ann. III art. 359);
  * - corporateTaxReturnDue: due date of the IS return (CGI art. 223, 1);
+ * - deductionCoefficient, deductibleVat: VAT deduction coefficient (CGI ann.
+ *   II art. 205 and 206);
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
