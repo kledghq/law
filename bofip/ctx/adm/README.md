@@ -1,0 +1,49 @@
+# BOFiP, CTX / ADM
+
+45 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-CTX-ADM](boi_ctx_adm.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant les juridictions de l'ordre administratif
+- [BOI-CTX-ADM-10](boi_ctx_adm_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif
+- [BOI-CTX-ADM-10-10](boi_ctx_adm_10_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Compétence du tribunal administratif
+- [BOI-CTX-ADM-10-10-10](boi_ctx_adm_10_10_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Compétence matérielle du tribunal administratif
+- [BOI-CTX-ADM-10-10-20](boi_ctx_adm_10_10_20.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif - Compétence territoriale
+- [BOI-CTX-ADM-10-10-30](boi_ctx_adm_10_10_30.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Règlement des questions de compétence
+- [BOI-CTX-ADM-10-100](boi_ctx_adm_10_100.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif - Référés devant le juge administratif
+- [BOI-CTX-ADM-10-110](boi_ctx_adm_10_110.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif – Référés spécifiques à la flagrance fiscale
+- [BOI-CTX-ADM-10-120](boi_ctx_adm_10_120.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Dépens et frais irrépétibles
+- [BOI-CTX-ADM-10-20](boi_ctx_adm_10_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Introduction des instances
+- [BOI-CTX-ADM-10-20-10](boi_ctx_adm_10_20_10.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Introduction des instances - Présentation
+- [BOI-CTX-ADM-10-20-20](boi_ctx_adm_10_20_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Introduction des instances - Délais d'introduction
+- [BOI-CTX-ADM-10-20-30](boi_ctx_adm_10_20_30.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif – Introduction des instances - Forme et contenu des demandes
+- [BOI-CTX-ADM-10-30](boi_ctx_adm_10_30.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Instruction des demandes
+- [BOI-CTX-ADM-10-40](boi_ctx_adm_10_40.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Mesure spéciale d'instruction - Expertise
+- [BOI-CTX-ADM-10-40-10](boi_ctx_adm_10_40_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif- Mesure spéciale d'instruction – Recours à l'expertise
+- [BOI-CTX-ADM-10-40-20](boi_ctx_adm_10_40_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Mesure spéciale d'instruction - Opérations d'expertise
+- [BOI-CTX-ADM-10-40-30](boi_ctx_adm_10_40_30.md): CTX - Procédure devant le tribunal administratif - Mesure spéciale d'instruction - Procédure consécutive aux opérations d'expertise
+- [BOI-CTX-ADM-10-50](boi_ctx_adm_10_50.md): CTX - Contentieux de l'assiette de l'assiette de l'impôt – Procédure devant le tribunal administratif - Autres mesures spéciales d'instruction
+- [BOI-CTX-ADM-10-60](boi_ctx_adm_10_60.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif - Incidents de procédure
+- [BOI-CTX-ADM-10-70](boi_ctx_adm_10_70.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif - Jugement
+- [BOI-CTX-ADM-10-70-10](boi_ctx_adm_10_70_10.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal administratif – Jugement - Déroulement de l'audience
+- [BOI-CTX-ADM-10-70-20](boi_ctx_adm_10_70_20.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif – Jugement - Pouvoirs du tribunal
+- [BOI-CTX-ADM-10-70-30](boi_ctx_adm_10_70_30.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif – Jugement - Forme et contenu
+- [BOI-CTX-ADM-10-70-40](boi_ctx_adm_10_70_40.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif – Jugement - Demande d'avis sur une question de droit nouvelle
+- [BOI-CTX-ADM-10-70-50](boi_ctx_adm_10_70_50.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif – Jugement - Notification et effets
+- [BOI-CTX-ADM-10-80](boi_ctx_adm_10_80.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif - Voies de recours contre les jugements
+- [BOI-CTX-ADM-10-90](boi_ctx_adm_10_90.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal administratif - Référé fiscal devant le juge administratif
+- [BOI-CTX-ADM-20](boi_ctx_adm_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant la cour administrative d'appel
+- [BOI-CTX-ADM-20-10](boi_ctx_adm_20_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant la cour administrative d'appel
+- [BOI-CTX-ADM-20-20](boi_ctx_adm_20_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant la cour administrative d'appel - Introduction des requêtes
+- [BOI-CTX-ADM-20-30](boi_ctx_adm_20_30.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant la cour administrative d'appel - Instruction des requêtes
+- [BOI-CTX-ADM-20-40](boi_ctx_adm_20_40.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la cour administrative d'appel – Jugement de l'affaire
+- [BOI-CTX-ADM-20-50](boi_ctx_adm_20_50.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant la cour administrative d'appel - Voies de recours contre les décisions des cours administratives d'appel
+- [BOI-CTX-ADM-20-60](boi_ctx_adm_20_60.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant la cour administrative d'appel - Sursis à exécution et référés
+- [BOI-CTX-ADM-20-70](boi_ctx_adm_20_70.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant la cour administrative d'appel - Dépens et frais irrépétibles
+- [BOI-CTX-ADM-30](boi_ctx_adm_30.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le Conseil d'État, juge de cassation
+- [BOI-CTX-ADM-30-10](boi_ctx_adm_30_10.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Caractéristiques générales du pourvoi en cassation
+- [BOI-CTX-ADM-30-20](boi_ctx_adm_30_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le Conseil d'Etat - Introduction des pourvois
+- [BOI-CTX-ADM-30-30](boi_ctx_adm_30_30.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le Conseil d'Etat - Procédure préalable d'admission
+- [BOI-CTX-ADM-30-40](boi_ctx_adm_30_40.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Instruction des pourvois
+- [BOI-CTX-ADM-30-50](boi_ctx_adm_30_50.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Incidents de procédure
+- [BOI-CTX-ADM-30-60](boi_ctx_adm_30_60.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Jugement
+- [BOI-CTX-ADM-30-70](boi_ctx_adm_30_70.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Voies de recours
+- [BOI-CTX-ADM-30-80](boi_ctx_adm_30_80.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le Conseil d'Etat - Dépens et frais irrépétibles

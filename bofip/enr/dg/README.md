@@ -1,0 +1,69 @@
+# BOFiP, ENR / DG
+
+65 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ENR-DG](boi_enr_dg.md): ENR – Dispositions générales
+- [BOI-ENR-DG-10](boi_enr_dg_10.md): ENR - Dispositions générales - Principes applicables aux formalités de l'enregistrement et de la publicité foncière
+- [BOI-ENR-DG-10-10](boi_enr_dg_10_10.md): ENR – Dispositions générales – Notion de formalité
+- [BOI-ENR-DG-10-20](boi_enr_dg_10_20.md): ENR - Dispositions générales - Champ d'application de la formalité de l'enregistrement
+- [BOI-ENR-DG-10-30](boi_enr_dg_10_30.md): ENR - Dispositions générales - Champ d'application de la formalité fusionnée
+- [BOI-ENR-DG-20](boi_enr_dg_20.md): ENR – Dispositions générales – Règles d'exigibilité de l'impôt
+- [BOI-ENR-DG-20-10](boi_enr_dg_20_10.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Principes généraux
+- [BOI-ENR-DG-20-20](boi_enr_dg_20_20.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière
+- [BOI-ENR-DG-20-20-10](boi_enr_dg_20_20_10.md): ENR – Dispositions générales – Règles d'exigibilité de l'impôt – Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière – Titres taxables
+- [BOI-ENR-DG-20-20-20](boi_enr_dg_20_20_20.md): ENR – Dispositions générales – Règles d'exigibilité de l'impôt – Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière – Actes nuls et actes imparfaits
+- [BOI-ENR-DG-20-20-30](boi_enr_dg_20_20_30.md): ENR – Dispositions générales – Règles d'exigibilité de l'impôt – Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière – Obligations spécifiques
+- [BOI-ENR-DG-20-20-40](boi_enr_dg_20_20_40.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière - Limites à l'exigibilité des droits
+- [BOI-ENR-DG-20-20-50](boi_enr_dg_20_20_50.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Conventions simulées et propriété apparente
+- [BOI-ENR-DG-20-20-60](boi_enr_dg_20_20_60.md): ENR – Dispositions générales – Règles d'exigibilité de l'impôt – Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière – Actes contenant plusieurs dispositions
+- [BOI-ENR-DG-20-20-70](boi_enr_dg_20_20_70.md): ENR – Dispositions générales - Règles d'exigibilité de l'impôt – Actes et conventions passibles des droits d'enregistrement ou de la taxe de publicité foncière – Actes affectés d'une modalité
+- [BOI-ENR-DG-20-30](boi_enr_dg_20_30.md): ENR - Dispositions générales - Actes soumis à un droit fixe d'enregistrement ou à une taxe fixe de publicité foncière
+- [BOI-ENR-DG-20-30-10](boi_enr_dg_20_30_10.md): ENR - Dispositions générales - Actes judiciaires
+- [BOI-ENR-DG-20-30-20](boi_enr_dg_20_30_20.md): ENR - Dispositions générales - Actes extrajudiciaires
+- [BOI-ENR-DG-20-30-30](boi_enr_dg_20_30_30.md): ENR - Dispositions générales - Autres actes soumis à un droit fixe
+- [BOI-ENR-DG-20-30-30-10](boi_enr_dg_20_30_30_10.md): ENR - Dispositions générales - Autres actes soumis à un droit fixe - Actes expressément tarifés par la loi fiscale
+- [BOI-ENR-DG-20-30-30-20](boi_enr_dg_20_30_30_20.md): ENR - Dispositions générales - Actes soumis à un droit fixe d'enregistrement ou à une taxe fixe de publicité foncière – Actes innomés
+- [BOI-ENR-DG-20-30-30-30](boi_enr_dg_20_30_30_30.md): ENR - Dispositions générales - Autres actes soumis à un droit fixe - Actes des notaires
+- [BOI-ENR-DG-20-30-30-40](boi_enr_dg_20_30_30_40.md): ENR - Dispositions générales - Autres actes soumis a un droit fixe - Prestations compensatoires versées entre ex-époux
+- [BOI-ENR-DG-20-40](boi_enr_dg_20_40.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Actes exemptés de l'enregistrement
+- [BOI-ENR-DG-20-50](boi_enr_dg_20_50.md): ENR - Dispositions générales - Règles d'exigibilité de l'impôt - Enregistrement ou publication gratis
+- [BOI-ENR-DG-20-60](boi_enr_dg_20_60.md): ENR – Dispositions générales – Régimes particuliers – Enregistrement en débet
+- [BOI-ENR-DG-30](boi_enr_dg_30.md): ENR – Dispositions générales – Mise en œuvre des droits d'enregistrement et de la taxe de publicité foncière
+- [BOI-ENR-DG-40](boi_enr_dg_40.md): ENR - Dispositions générales - Exécution de la formalité
+- [BOI-ENR-DG-40-10](boi_enr_dg_40_10.md): ENR - Dispositions générales - La formalité de l'enregistrement
+- [BOI-ENR-DG-40-10-10](boi_enr_dg_40_10_10.md): ENR – Dispositions générales – Caractères de la formalité de l'enregistrement
+- [BOI-ENR-DG-40-10-20](boi_enr_dg_40_10_20.md): ENR - Dispositions générales - Formes de l'enregistrement
+- [BOI-ENR-DG-40-10-20-10](boi_enr_dg_40_10_20_10.md): ENR - Dispositions générales - Formes de l'enregistrement - Enregistrement des actes
+- [BOI-ENR-DG-40-10-20-20](boi_enr_dg_40_10_20_20.md): ENR – Dispositions générales – Formes de l'enregistrement – Opérations juridiques non constatées par un acte
+- [BOI-ENR-DG-40-10-20-30](boi_enr_dg_40_10_20_30.md): ENR – Dispositions générales – Formes de l'enregistrement – Refus de la formalité de l'enregistrement
+- [BOI-ENR-DG-40-10-30](boi_enr_dg_40_10_30.md): ENR - Dispositions générales - Exécution de la formalité - Bureaux compétents pour procéder à la formalité de l'enregistrement
+- [BOI-ENR-DG-40-10-40](boi_enr_dg_40_10_40.md): ENR – Dispositions générales – Exécution de la formalité – Délais d'enregistrement
+- [BOI-ENR-DG-40-20](boi_enr_dg_40_20.md): ENR - Dispositions générales - Exécution de la formalité - Formalité fusionnée de publicité foncière et d'enregistrement
+- [BOI-ENR-DG-40-20-10](boi_enr_dg_40_20_10.md): ENR – Dispositions générales – Exécution de la formalité – le rôle fiscal du conservateur
+- [BOI-ENR-DG-40-20-20](boi_enr_dg_40_20_20.md): ENR - Dispositions générales – Exécution de la formalité fusionnée
+- [BOI-ENR-DG-40-20-20-10](boi_enr_dg_40_20_20_10.md): ENR – Dispositions générales – Exécution de la formalité fusionnée – Forme et nature des documents à déposer
+- [BOI-ENR-DG-40-20-20-20](boi_enr_dg_40_20_20_20.md): ENR – Dispositions générales – Modalités d'exécution de la formalité fusionnée
+- [BOI-ENR-DG-40-20-30](boi_enr_dg_40_20_30.md): ENR - Dispositions générales - Exécution de la formalité - Bureaux compétents pour procéder a la formalité fusionnée
+- [BOI-ENR-DG-40-20-40](boi_enr_dg_40_20_40.md): ENR - Dispositions générales - Exécution de la formalité - Délais impartis pour requérir la formalité fusionnée
+- [BOI-ENR-DG-50](boi_enr_dg_50.md): ENR - Dispositions générales – Paiement des droits
+- [BOI-ENR-DG-50-10](boi_enr_dg_50_10.md): ENR - Dispositions générales - Paiement des droits - Paiement immédiat
+- [BOI-ENR-DG-50-10-10](boi_enr_dg_50_10_10.md): ENR – Dispositions générales – Paiement des droits – Caractère indivisible et préalable du paiement à l'exécution de la formalité
+- [BOI-ENR-DG-50-10-20](boi_enr_dg_50_10_20.md): ENR - Dispositions générales - Paiement des droits - Redevable de l'impôt
+- [BOI-ENR-DG-50-10-30](boi_enr_dg_50_10_30.md): ENR - Dispositions générales - Moyens de paiement immédiat des droits
+- [BOI-ENR-DG-50-20](boi_enr_dg_50_20.md): ENR - Dispositions générales - Paiement des droits - Exceptions au paiement immédiat
+- [BOI-ENR-DG-50-20-10](boi_enr_dg_50_20_10.md): ENR - Dispositions générales - Paiement des droits - Principes généraux du paiement des droits d'enregistrement et de la taxe de publicité foncière
+- [BOI-ENR-DG-50-20-20](boi_enr_dg_50_20_20.md): ENR - Dispositions générales - Paiement des droits - Champ d'application du crédit
+- [BOI-ENR-DG-50-20-30](boi_enr_dg_50_20_30.md): ENR - Dispositions générales - Paiement des droits - Exceptions au paiement immédiat - Dispositions particulières
+- [BOI-ENR-DG-50-20-40](boi_enr_dg_50_20_40.md): ENR - Paiement des droits - Examen de la demande de crédit et surveillance des engagements
+- [BOI-ENR-DG-50-20-50](boi_enr_dg_50_20_50.md): ENR - Dispositions générales - Paiement des droits - Exceptions au paiement immédiat -Transmission d'entreprises à titre gratuit
+- [BOI-ENR-DG-60](boi_enr_dg_60.md): ENR - Dispositions générales - Taxes additionnelles aux droits d'enregistrement ou à la taxe de publicité foncière
+- [BOI-ENR-DG-60-10](boi_enr_dg_60_10.md): ENR - Dispositions générales - Taxes additionnelles aux droits d'enregistrement ou à la taxe de publicité foncière - Champ d'application territorial
+- [BOI-ENR-DG-60-10-10](boi_enr_dg_60_10_10.md): ENR - Dispositions générales - Champ d'application personnel des taxes additionnelles aux droits d'enregistrement ou à la taxe de publicité foncière
+- [BOI-ENR-DG-60-10-20](boi_enr_dg_60_10_20.md): ENR - Dispositions générales - Taxes additionnelles aux droits d'enregistrement ou à la taxe de publicité foncière - Champ d'application matériel
+- [BOI-ENR-DG-60-20](boi_enr_dg_60_20.md): ENR - Dispositions générales - Taux, liquidation et recouvrement des taxes additionnelles
+- [BOI-ENR-DG-70](boi_enr_dg_70.md): ENR - Dispositions générales - Contentieux des droits d'enregistrement et de la taxe de publicité foncière
+- [BOI-ENR-DG-70-10](boi_enr_dg_70_10.md): ENR - Dispositions générales - Contentieux des droits d'enregistrement et de la taxe de publicité foncière - Juridictions gracieuses et contentieuses
+- [BOI-ENR-DG-70-20](boi_enr_dg_70_20.md): ENR - Dispositions générales - Contentieux des droits d'enregistrement et de la taxe de publicité foncière - Demandes en restitution des droits perçus sur les actes
+- [BOI-ENR-DG-70-30](boi_enr_dg_70_30.md): ENR – Dispositions générales - Contentieux des droits d'enregistrement et de la taxe de publicité foncière – Demandes en restitution des droits de mutation par décès
+- [BOI-ENR-DG-70-40](boi_enr_dg_70_40.md): ENR - Dispositions générales - Contentieux des droits d'enregistrement et de la taxe de publicité foncière – Demandes en restitution des droits perçus en cas de démembrement du droit de propriété
+- [BOI-ENR-DG-70-50](boi_enr_dg_70_50.md): ENR - Dispositions générales - Contentieux des droits d’enregistrement et de la taxe de publicité foncière - Autres demandes en restitution

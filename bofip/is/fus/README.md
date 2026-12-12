@@ -1,0 +1,61 @@
+# BOFiP, IS / FUS
+
+57 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-IS-FUS](boi_is_fus.md): IS - Fusions et opérations assimilées
+- [BOI-IS-FUS-10](boi_is_fus_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés
+- [BOI-IS-FUS-10-10](boi_is_fus_10_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime de droit commun des fusions
+- [BOI-IS-FUS-10-10-10](boi_is_fus_10_10_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime de droit commun des fusions - Principe et champ d'application
+- [BOI-IS-FUS-10-10-20](boi_is_fus_10_10_20.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime de droit commun des fusions - Conséquences en matière d'impôt sur les sociétés
+- [BOI-IS-FUS-10-20](boi_is_fus_10_20.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions
+- [BOI-IS-FUS-10-20-10](boi_is_fus_10_20_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Définition fiscale des opérations éligibles au régime spécial
+- [BOI-IS-FUS-10-20-20](boi_is_fus_10_20_20.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Champ d'application
+- [BOI-IS-FUS-10-20-30](boi_is_fus_10_20_30.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Conséquences au regard de la société absorbée
+- [BOI-IS-FUS-10-20-40](boi_is_fus_10_20_40.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Obligations de la société absorbante
+- [BOI-IS-FUS-10-20-40-10](boi_is_fus_10_20_40_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Obligations de la société absorbante - Personne morale passible de l'impôt sur les sociétés d'après le régime de droit commun sur l'intégralité de ses résultats - Règles indépendantes du mode de transcription des apports
+- [BOI-IS-FUS-10-20-40-20](boi_is_fus_10_20_40_20.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l’impôt sur les sociétés - Régime spécial des fusions - Obligations de la société absorbante - Personne morale passible de l’impôt sur les sociétés d’après le régime de droit commun sur l’intégralité de ses résultats - Opérations transcrites selon les valeurs réelles ou comptables
+- [BOI-IS-FUS-10-20-40-30](boi_is_fus_10_20_40_30.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Obligations de la société absorbante - Personne morale non passible de l'impôt sur les sociétés, d'après le régime de droit commun, sur l'intégralité de ses résultats (sociétés en commandite simple, organismes sans but lucratif, sociétés partiellement exonérées d'impôt sur les sociétés)
+- [BOI-IS-FUS-10-20-50](boi_is_fus_10_20_50.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Régime spécial des fusions - Droits de la société absorbante
+- [BOI-IS-FUS-10-20-60](boi_is_fus_10_20_60.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Remise en cause du régime spécial des fusions
+- [BOI-IS-FUS-10-30](boi_is_fus_10_30.md): IS - Fusions et opérations assimilées - Date d'effet des actes de fusion
+- [BOI-IS-FUS-10-40](boi_is_fus_10_40.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Notion de fusion rapide
+- [BOI-IS-FUS-10-50](boi_is_fus_10_50.md): IS - Fusions et opérations assimilées - Traitement du boni et du mali de fusion
+- [BOI-IS-FUS-10-50-10](boi_is_fus_10_50_10.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de sociétés relevant de l'impôt sur les sociétés - Règles comptables du boni et du mali de fusion
+- [BOI-IS-FUS-10-50-20](boi_is_fus_10_50_20.md): IS - Fusions et opérations assimilées - Régime de droit commun et régime spécial des fusions de société relevant de l'impôt sur les sociétés - Règles fiscales du boni et du mali de fusion
+- [BOI-IS-FUS-10-60](boi_is_fus_10_60.md): IS - Fusions et opérations assimilées - Transfert de plein droit de déficits antérieurs, de charges financières nettes non déduites et de capacité de déduction inemployée dans le cadre d'une opération de fusion soumise au régime spécial
+- [BOI-IS-FUS-10-60-10](boi_is_fus_10_60_10.md): IS - Fusions et opérations assimilées - Transfert de plein droit de déficits antérieurs, de charges financières nettes non déduites et de capacité de déduction inemployée dans le cadre d'une opération de fusion soumise au régime spécial - Champ d'application
+- [BOI-IS-FUS-10-60-20](boi_is_fus_10_60_20.md): IS - Fusions et opérations assimilées - Transfert de plein droit de déficits antérieurs, de charges financières nettes non déduites et de capacité de déduction inemployée dans le cadre d'une opération de fusion soumise au régime spécial - Conditions de la dispense d'agrément
+- [BOI-IS-FUS-20](boi_is_fus_20.md): IS - Fusions et opérations assimilées - Scissions et apports partiels d'actifs
+- [BOI-IS-FUS-20-10](boi_is_fus_20_10.md): IS - Fusions et opérations assimilées - Scissions et apports partiels d'actif - Définitions fiscales des opérations assimilées aux fusions
+- [BOI-IS-FUS-20-20](boi_is_fus_20_20.md): IS - Fusions et opérations assimilées - Notions communes aux opérations assimilées aux fusions
+- [BOI-IS-FUS-20-30](boi_is_fus_20_30.md): IS - Fusions et opérations assimilées - Scissions et apports partiels d'actifs - Opérations de scissions
+- [BOI-IS-FUS-20-30-10](boi_is_fus_20_30_10.md): IS - Fusions et opérations assimilées - Scissions et apports partiels d'actifs - Conditions et modalités d'application du régime fiscal de faveur des scissions
+- [BOI-IS-FUS-20-30-20](boi_is_fus_20_30_20.md): IS - Fusions et opérations assimilées - Scissions et apports partiels d'actifs - Conséquences du défaut de souscription de l'engagement de conservation et du non respect de l'obligation de conservation des titres par les associés d'une société scindée
+- [BOI-IS-FUS-20-40](boi_is_fus_20_40.md): IS - Fusions et opérations assimilées - Opérations d'apports partiels d'actifs
+- [BOI-IS-FUS-20-40-10](boi_is_fus_20_40_10.md): IS - Fusions et opérations assimilées - Apports partiels d'actifs - Engagements à souscrire par la société apporteuse
+- [BOI-IS-FUS-20-40-20](boi_is_fus_20_40_20.md): IS - Fusions et opérations assimilées - Apports partiels d'actifs - Apports de participation assimilés à une branche complète d'activité
+- [BOI-IS-FUS-20-40-30](boi_is_fus_20_40_30.md): IS - Fusions et opérations assimilées - Apports partiels d'actifs - Modalités d'application du régime spécial aux apports partiels d'actifs
+- [BOI-IS-FUS-20-40-40](boi_is_fus_20_40_40.md): IS - Fusions et opérations assimilées - Apports partiels d'actifs - Attribution en franchise d'impôt aux associés de la société apporteuse des titres émis en rémunération des apports
+- [BOI-IS-FUS-30](boi_is_fus_30.md): IS - Fusions et opérations assimilées - Règles comptables et conséquences fiscales de la valorisation des apports
+- [BOI-IS-FUS-30-10](boi_is_fus_30_10.md): IS - Fusions et opérations assimilées - Règles comptables de valorisation des apports
+- [BOI-IS-FUS-30-20](boi_is_fus_30_20.md): IS - Fusions et opérations assimilées - Règles comptables et fiscales de valorisation des apports - Distinction entre transcription et rémunération des apports et conséquences fiscales de la valorisation des apports
+- [BOI-IS-FUS-40](boi_is_fus_40.md): IS - Fusions et opérations assimilées - Rétroactivité des opérations
+- [BOI-IS-FUS-40-10](boi_is_fus_40_10.md): IS - Fusions et opérations assimilées - Rétroactivité au regard de l'impôt sur les sociétés
+- [BOI-IS-FUS-40-10-10](boi_is_fus_40_10_10.md): IS - Fusions et opérations assimilées - Rétroactivité - Prise en compte obligatoire de la date d'effet rétroactif
+- [BOI-IS-FUS-40-10-20](boi_is_fus_40_10_20.md): IS - Fusions et opérations assimilées - Rétroactivité - Portée de la date d'effet rétroactif
+- [BOI-IS-FUS-40-10-30](boi_is_fus_40_10_30.md): IS - Fusions et opérations assimilées - Rétroactivité - Conséquences fiscales de la date d'effet rétroactif
+- [BOI-IS-FUS-40-20](boi_is_fus_40_20.md): IS - Fusions et opérations assimilées - Rétroactivité au regard de l'imposition forfaitaire annuelle
+- [BOI-IS-FUS-40-30](boi_is_fus_40_30.md): IS - Fusions et opérations assimilées - Rétroactivité au regard de la participation des salariés
+- [BOI-IS-FUS-40-40](boi_is_fus_40_40.md): IS - Fusions et opérations assimilées - Rétroactivité des opérations de dissolution sans liquidation
+- [BOI-IS-FUS-40-50](boi_is_fus_40_50.md): IS - Fusions et opérations assimilées - Incidences de la différence entre rétroactivité fiscale et comptable en matière d'intégration
+- [BOI-IS-FUS-50](boi_is_fus_50.md): IS - Fusions et opérations assimilées - Situation fiscale des entreprises associées
+- [BOI-IS-FUS-50-10](boi_is_fus_50_10.md): IS - Fusions et opérations assimilées - Situation fiscale des entreprises associées - Champ d'application du sursis d'imposition
+- [BOI-IS-FUS-50-20](boi_is_fus_50_20.md): IS - Fusions et opérations assimilées - Modalités d'application du sursis d'imposition
+- [BOI-IS-FUS-50-30](boi_is_fus_50_30.md): IS - Fusions et opérations assimilées - Situation fiscale des entreprises associées - Conséquences de la fusion ou de la scission de sociétés sans échange de titres
+- [BOI-IS-FUS-60](boi_is_fus_60.md): IS - Fusions et opérations assimilées - Obligations déclaratives
+- [BOI-IS-FUS-60-10](boi_is_fus_60_10.md): IS - Fusions et opérations assimilées - Obligations déclaratives - Etats de suivi
+- [BOI-IS-FUS-60-10-10](boi_is_fus_60_10_10.md): IS - Fusions et opérations assimilées - Obligations déclaratives - État de suivi - Entreprises et régimes concernés
+- [BOI-IS-FUS-60-10-20](boi_is_fus_60_10_20.md): IS - Fusions et opérations assimilées - Obligations déclaratives - Production des états de suivi
+- [BOI-IS-FUS-60-10-30](boi_is_fus_60_10_30.md): IS - Fusions et opérations assimilées - Obligations déclaratives - Sanctions en cas d'absence de production des états de suivi
+- [BOI-IS-FUS-60-20](boi_is_fus_60_20.md): IS - Fusions et opérations assimilées - Obligations déclaratives - Registre
+- [BOI-IS-FUS-60-30](boi_is_fus_60_30.md): IS - Fusions et opérations assimilées - Obligations déclaratives - Etat de situation de propriété des titres grevés d’un engagement de conservation de trois ans à la suite d’une scission

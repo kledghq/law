@@ -1,0 +1,54 @@
+# BOFiP, TVA / TVA
+
+50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000189](boi_annx_000189.md): ANNEXE - TVA - Articulation des franchises « avocat », « auteur/artiste » et « autres opérations »
+- [BOI-ANNX-000190](boi_annx_000190.md): ANNEXE - TVA - Fourniture de logement dans les terrains de camping et locations d'emplacements sur les terrains de camping-caravaning classés
+- [BOI-ANNX-000191](boi_annx_000191.md): ANNEXE - TVA - Circulaire n° 161 du 15 avril 1966 relative aux conditions à exiger des psychologues affectés aux hôpitaux psychiatriques et aux autres services médico-psychologiques publics ou semi-publics
+- [BOI-ANNX-000192](boi_annx_000192.md): ANNEXE - TVA - Bénéficiaires de la franchise en base et du régime micro BIC ou BNC n'ayant pas opté pour la TVA
+- [BOI-ANNX-000195](boi_annx_000195.md): ANNEXE - TVA - Codes à utiliser dans la demande de remboursement de crédit de TVA pour ventiler la nature des biens et services acquis par le requérant
+- [BOI-ANNX-000198](boi_annx_000198.md): ANNEXE - TVA - Exemples de taxe due en sortie de régime ou d'entrepôts fiscaux suspensifs
+- [BOI-ANNX-000199](boi_annx_000199.md): ANNEXE - TVA - Les taux de TVA pour les immeubles, appartements ou maisons
+- [BOI-ANNX-000200](boi_annx_000200.md): ANNEXE - TVA - Conditions d'application du taux réduit de la TVA aux travaux portant sur les établissements d'hébergement
+- [BOI-ANNX-000201](boi_annx_000201.md): ANNEXE - TVA - Conditions d’application du taux réduit de la TVA aux travaux portant sur les logements de fonction
+- [BOI-ANNX-000202](boi_annx_000202.md): ANNEXE - TVA - Taux de TVA applicables aux matières premières et fournitures mises en oeuvre pour la réalisation de travaux dans des locaux d'habitation achevés depuis plus de deux ans
+- [BOI-ANNX-000203](boi_annx_000203.md): ANNEXE - TVA - Conditions d’application du taux réduit de TVA aux équipements de chauffage
+- [BOI-ANNX-000204](boi_annx_000204.md): ANNEXE - TVA - Taux de TVA applicables aux équipements de cuisine, salle de bains et de rangement
+- [BOI-ANNX-000205](boi_annx_000205.md): ANNEXE - TVA - Taux de TVA applicables aux systèmes d’ouverture et de fermeture des logements
+- [BOI-ANNX-000206](boi_annx_000206.md): ANNEXE - TVA - Taux de TVA applicables aux équipements de sécurité
+- [BOI-ANNX-000207](boi_annx_000207.md): ANNEXE - TVA - Taux de TVA applicables aux équipements électriques et d'éclairage, équipements de réception de télévision
+- [BOI-ANNX-000208](boi_annx_000208.md): ANNEXE - TVA - Taux applicables aux travaux extérieurs et assimilés
+- [BOI-ANNX-000209](boi_annx_000209.md): ANNEXE - TVA - Taux de TVA applicables aux travaux sur réseaux liés à des locaux d'habitation
+- [BOI-ANNX-000210](boi_annx_000210.md): ANNEXE - TVA - Taux de TVA applicables aux opérations d’entretien, de désinfection et de dépannage
+- [BOI-ANNX-000211](boi_annx_000211.md): ANNEXE - TVA - Taux de TVA applicables aux travaux d’urgence dans des locaux d'habitation
+- [BOI-ANNX-000214](boi_annx_000214.md): ANNEXE - TVA - Exemples pratiques de la détermination du seuil de la quotité rendant un immeuble à l'état neuf
+- [BOI-ANNX-000217](boi_annx_000217.md): Exemple d'application de la méthode « B » de ventilation des opérations
+- [BOI-ANNX-000218](boi_annx_000218.md): Exemple d'application de la méthode « C » de ventilation des opérations
+- [BOI-ANNX-000219](boi_annx_000219.md): ANNEXE -TVA - Exemple d'application de la méthode « A » de ventilation des opérations
+- [BOI-ANNX-000221](boi_annx_000221.md): ANNEXE - TVA - Résumé des obligations déclaratives des organismes sans but lucratif
+- [BOI-ANNX-000222](boi_annx_000222.md): ANNEXE - TVA - Tableau récapitulatif des dispositions d'entrée en vigueur du taux réduit de TVA de 7 % applicable aux prestations de travaux dans les logements de plus de deux ans
+- [BOI-ANNX-000223](boi_annx_000223.md): ANNEXE - TVA - Tableau récapitulatif des modalités déclaratives et ventilation des services d'aide à la personne par taux de TVA (art. 86 de l'annexe III au code général des impôts)
+- [BOI-ANNX-000226](boi_annx_000226.md): ANNEXE - TCA - Exemples de circuit de commercialisation avec détermination du redevable de la taxe due sur la première vente de dispositifs médicaux et de diagnostic in vitro, ou de produits cosmétiques
+- [BOI-ANNX-000443](boi_annx_000443.md): ANNEXE - TVA - Prestations de services susceptibles de constituer des frais accessoires effectuées pour les besoins directs des bateaux et des aéronefs et de leurs cargaisons désignés à l'article 262 du CGI.
+- [BOI-ANNX-000449](boi_annx_000449.md): ANNEXE - TVA - Lexique des termes douaniers couramment utilisés
+- [BOI-ANNX-000498](boi_annx_000498.md): ANNEXE - TVA - Etablissement de factures - Tableaux récapitulatifs des mentions
+- [BOI-ANNX-000514](boi_annx_000514.md): ANNEXE - TVA - Glossaire du code des impositions sur les biens et services (CIBS)
+- [BOI-FORM-000010](boi_form_000010.md): FORMULAIRE - TVA - Déclaration d'importation (article 50 decies de l'annexe IV au CGI)
+- [BOI-FORM-000062](boi_form_000062.md): FORMULAIRE - TVA - Attestation de remise de biens à l'administration chargée des domaines
+- [BOI-FORM-000063](boi_form_000063.md): FORMULAIRE - TVA - Déclaration d'entrée d'un bien sous un régime ou un entrepôt fiscal suspensif (CGI, art. 277 A et CGI, annx III, art. 85 D)
+- [BOI-FORM-000064](boi_form_000064.md): FORMULAIRE - TVA - Déclaration de sortie d'un bien sous un régime ou un entrepôt fiscal suspensif (CGI, art. 277 A et CGI, annx III, art. 85 D)
+- [BOI-LETTRE-000080](boi_lettre_000080.md): LETTRE -TVA - Attestation d'acquisition intracommunautaire de biens ou de services en franchise de taxe sur la valeur ajoutée
+- [BOI-LETTRE-000081](boi_lettre_000081.md): LETTRE - TVA - Obligations des assujettis - Obligations et formalités déclaratives - Le numéro individuel d'identification et la base des assujettis
+- [BOI-LETTRE-000082](boi_lettre_000082.md): LETTRE - TVA - Désignation d’un représentant en matière de taxe sur la valeur ajoutée
+- [BOI-LETTRE-000083](boi_lettre_000083.md): LETTRE - TVA - Dénonciation de la désignation d'un représentant en matière de taxe sur la valeur ajoutée
+- [BOI-LETTRE-000084](boi_lettre_000084.md): LETTRE - TVA - Modèle de désignation d'un mandataire ou d'un représentant fiscal en matière de remboursement de TVA (CGI, art. 271, V-d)
+- [BOI-LETTRE-000085](boi_lettre_000085.md): LETTRE - TVA - Bulletin d'achat de produits agricoles (régime du remboursement forfaitaire agricole)
+- [BOI-LETTRE-000086](boi_lettre_000086.md): LETTRE - TVA - Attestation annuelle d'achats de produits agricoles (régime du remboursement forfaitaire agricole)
+- [BOI-LETTRE-000087](boi_lettre_000087.md): LETTRE - TVA - Modèle de soumission au titre de la procédure de dédouanement à l'importation d'ouvrages de presse étrangère adressés par voie postale
+- [BOI-LETTRE-000088](boi_lettre_000088.md): LETTRE - TVA - Modèle de lettre pour le reversement du complément de taxe (remise en cause du taux réduit prévu à l’article 278 sexies du CGI)
+- [BOI-LETTRE-000089](boi_lettre_000089.md): LETTRE - TVA - Modèle d'attestation d'octroi d'un bail à construction Pass-Foncier
+- [BOI-LETTRE-000215](boi_lettre_000215.md): LETTRE - TVA - Modèle de désignation d’un mandataire permanent en matière de taxe sur la valeur ajoutée
+- [BOI-LETTRE-000238](boi_lettre_000238.md): LETTRE - TVA - Modèle de cautionnement garantissant le remboursement de TVA versé à un mandataire ou représentant fiscal d'un assujetti établi hors de France
+- [BOI-LETTRE-000259](boi_lettre_000259.md): LETTRE - TVA - Modèle de courrier relatif aux obligations en matière de taxe sur la valeur ajoutée en France
+- [BOI-TVA](boi_tva.md): TVA - Taxe sur la valeur ajoutée
+- [BOI-TVA-LIQ-30-10-35](boi_tva_liq_30_10_35.md): TVA - Liquidation - Taux réduits - Produits de la sylviculture, de l'horticulture et de la floriculture

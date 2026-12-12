@@ -1,0 +1,112 @@
+# BOFiP, TVA / SECT
+
+108 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000484](boi_annx_000484.md): ANNEXE - TVA - Taux de TVA applicables aux produits d’origine agricole, de la pêche, de la pisciculture et de l’aviculture
+- [BOI-TVA-SECT](boi_tva_sect.md): TVA - Régimes sectoriels
+- [BOI-TVA-SECT-10](boi_tva_sect_10.md): TVA - Régimes sectoriels - Produits pétroliers
+- [BOI-TVA-SECT-10-10](boi_tva_sect_10_10.md): TVA - Régimes sectoriels - Produits pétroliers - Régime suspensif
+- [BOI-TVA-SECT-10-20](boi_tva_sect_10_20.md): TVA - Régimes sectoriels - Produits pétroliers - Base d'imposition, fait générateur, exigibilité et taux
+- [BOI-TVA-SECT-10-30](boi_tva_sect_10_30.md): TVA - Régimes sectoriels - Produits pétroliers - Déductions et régime suspensif
+- [BOI-TVA-SECT-20](boi_tva_sect_20.md): TVA - Régimes sectoriels - Cinéma
+- [BOI-TVA-SECT-20-10](boi_tva_sect_20_10.md): TVA - Régimes sectoriels - Cinéma - Présentation du régime
+- [BOI-TVA-SECT-20-20](boi_tva_sect_20_20.md): TVA - Régimes sectoriels - Cinéma - Industries techniques
+- [BOI-TVA-SECT-20-30](boi_tva_sect_20_30.md): TVA - Régimes sectoriels - Cinéma - Producteurs d’œuvres cinématographiques
+- [BOI-TVA-SECT-20-40](boi_tva_sect_20_40.md): TVA - Régimes sectoriels - Cinéma - Distributeurs d'œuvres cinématographiques
+- [BOI-TVA-SECT-20-50](boi_tva_sect_20_50.md): TVA - Régimes sectoriels - Cinéma - Exploitants de salles
+- [BOI-TVA-SECT-30](boi_tva_sect_30.md): TVA - Régimes sectoriels - Régime de l'or
+- [BOI-TVA-SECT-30-10](boi_tva_sect_30_10.md): TVA - Régimes sectoriels - Régime de l'or d'investissement
+- [BOI-TVA-SECT-30-20](boi_tva_sect_30_20.md): TVA - Régimes sectoriels - Régime de l’or industriel
+- [BOI-TVA-SECT-40](boi_tva_sect_40.md): TVA - Régimes sectoriels - Régime de la presse
+- [BOI-TVA-SECT-40-10](boi_tva_sect_40_10.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux publications de presse
+- [BOI-TVA-SECT-40-10-10](boi_tva_sect_40_10_10.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux publications de presse - Définitions des publications de presse
+- [BOI-TVA-SECT-40-10-20](boi_tva_sect_40_10_20.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux publications de presse - Opérations portant sur les publications de presse
+- [BOI-TVA-SECT-40-10-30](boi_tva_sect_40_10_30.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux publications de presse - Modalités d'imposition et de déclaration de la taxe portant sur les publications de presse
+- [BOI-TVA-SECT-40-20](boi_tva_sect_40_20.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux fournitures de biens et de services à la presse
+- [BOI-TVA-SECT-40-20-10](boi_tva_sect_40_20_10.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux fournitures de biens et de services à la presse - Matières premières nécessaires à l'impression de publications de presse
+- [BOI-TVA-SECT-40-20-20](boi_tva_sect_40_20_20.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux fournitures de biens et de services à la presse - Services fournis à la presse
+- [BOI-TVA-SECT-40-30](boi_tva_sect_40_30.md): TVA - Régimes sectoriels - Régime de la presse - Régime des écrits périodiques édités par des organismes à but non lucratif et par les collectivités publiques et leurs établissements publics
+- [BOI-TVA-SECT-40-30-10](boi_tva_sect_40_30_10.md): TVA - Régimes sectoriels - Régime de la presse - Ecrits périodiques des organismes à but non lucratif
+- [BOI-TVA-SECT-40-30-20](boi_tva_sect_40_30_20.md): TVA - Régimes sectoriels - Régime de la presse - Écrits périodiques des collectivités publiques et leurs établissements publics
+- [BOI-TVA-SECT-40-40](boi_tva_sect_40_40.md): TVA - Régimes sectoriels - Régime de la presse - Régime applicable aux services de presse en ligne
+- [BOI-TVA-SECT-50](boi_tva_sect_50.md): TVA - Régimes sectoriels - Opérations bancaires et financières
+- [BOI-TVA-SECT-50-10](boi_tva_sect_50_10.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d'application
+- [BOI-TVA-SECT-50-10-10](boi_tva_sect_50_10_10.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d’application - Opérations exonérées
+- [BOI-TVA-SECT-50-10-20](boi_tva_sect_50_10_20.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d'application - Opérations imposables de plein droit
+- [BOI-TVA-SECT-50-10-30](boi_tva_sect_50_10_30.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d'application - Opérations imposables sur option
+- [BOI-TVA-SECT-50-10-30-10](boi_tva_sect_50_10_30_10.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d'application - Opérations imposables sur option - Opérations pouvant faire l'objet de l'option
+- [BOI-TVA-SECT-50-10-30-20](boi_tva_sect_50_10_30_20.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Champ d'application - Opérations imposables sur option - Modalités d'exercice, de fonctionnement et de révocation de de l'option
+- [BOI-TVA-SECT-50-20](boi_tva_sect_50_20.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Territorialité
+- [BOI-TVA-SECT-50-30](boi_tva_sect_50_30.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Liquidation de la TVA
+- [BOI-TVA-SECT-50-40](boi_tva_sect_50_40.md): TVA - Régimes sectoriels - Opérations bancaires et financières - Déductions
+- [BOI-TVA-SECT-60](boi_tva_sect_60.md): TVA - Régimes sectoriels - Agences de voyages et organisation de circuits touristiques
+- [BOI-TVA-SECT-70](boi_tva_sect_70.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs
+- [BOI-TVA-SECT-70-10](boi_tva_sect_70_10.md): TVA – Régimes sectoriels – Opérations intracommunautaires portant sur les moyens de transport neufs – Présentation du régime
+- [BOI-TVA-SECT-70-20](boi_tva_sect_70_20.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Livraison dans un autre État membre
+- [BOI-TVA-SECT-70-30](boi_tva_sect_70_30.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Acquisition intracommunautaire
+- [BOI-TVA-SECT-70-30-10](boi_tva_sect_70_30_10.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Acquisition intracommunautaire - Le certificat fiscal
+- [BOI-TVA-SECT-70-30-20](boi_tva_sect_70_30_20.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transports neufs - Modalités d'obtention anticipée du visa du certificat fiscal
+- [BOI-TVA-SECT-70-30-30](boi_tva_sect_70_30_30.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Dispense de certificat fiscal pour certains assujettis
+- [BOI-TVA-SECT-70-30-40](boi_tva_sect_70_30_40.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Le relevé détaillé
+- [BOI-TVA-SECT-70-40](boi_tva_sect_70_40.md): TVA - Régimes sectoriels - Opérations intracommunautaires portant sur les moyens de transport neufs - Cas particuliers
+- [BOI-TVA-SECT-80](boi_tva_sect_80.md): TVA - Régimes sectoriels - Agriculture
+- [BOI-TVA-SECT-80-10](boi_tva_sect_80_10.md): TVA – Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA
+- [BOI-TVA-SECT-80-10-10](boi_tva_sect_80_10_10.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime général
+- [BOI-TVA-SECT-80-10-20](boi_tva_sect_80_10_20.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime simplifié de l'agriculture (RSA)
+- [BOI-TVA-SECT-80-10-20-10](boi_tva_sect_80_10_20_10.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime simplifié de l'agriculture (RSA) – Exploitants agricoles soumis au RSA
+- [BOI-TVA-SECT-80-10-20-20](boi_tva_sect_80_10_20_20.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime simplifié de l'agriculture (RSA) - Régime d'imposition
+- [BOI-TVA-SECT-80-10-20-30](boi_tva_sect_80_10_20_30.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d’après le régime simplifié de l’agriculture (RSA) - Exploitants agricoles dont les activités sont assimilables à celles de commerçants et d’industriels
+- [BOI-TVA-SECT-80-10-20-40](boi_tva_sect_80_10_20_40.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime simplifié de l'agriculture (RSA) - Exploitants agricoles ayant une activité commerciale de négociants en bestiaux, de chevillards, de grossistes en viande, de bouchers ou charcutiers
+- [BOI-TVA-SECT-80-10-20-50](boi_tva_sect_80_10_20_50.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Opérations obligatoirement soumises à la TVA d'après le régime simplifié de l'agriculture (RSA) - Négociants en bestiaux
+- [BOI-TVA-SECT-80-10-30](boi_tva_sect_80_10_30.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques
+- [BOI-TVA-SECT-80-10-30-10](boi_tva_sect_80_10_30_10.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Régime applicable aux propriétaires et aux éleveurs de chevaux de course
+- [BOI-TVA-SECT-80-10-30-20](boi_tva_sect_80_10_30_20.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Régime applicable à l'exploitation des chevaux de course
+- [BOI-TVA-SECT-80-10-30-30](boi_tva_sect_80_10_30_30.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Régime applicable aux centres équestres
+- [BOI-TVA-SECT-80-10-30-40](boi_tva_sect_80_10_30_40.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Régime applicable aux copropriétés et syndicats d’étalons
+- [BOI-TVA-SECT-80-10-30-50](boi_tva_sect_80_10_30_50.md): TVA - Régimes sectoriels - Agriculture - Exploitants agricoles et marchands de bestiaux soumis de plein droit à la TVA - Activités hippiques - Taux de TVA applicables aux opérations portant sur les équidés
+- [BOI-TVA-SECT-80-20](boi_tva_sect_80_20.md): TVA - Régimes sectoriels - Agriculture - Option pour l'imposition à la TVA d'après le régime simplifié de l'agriculture (RSA)
+- [BOI-TVA-SECT-80-20-10](boi_tva_sect_80_20_10.md): TVA - Régimes sectoriels - Agriculture - Option pour l'imposition à la TVA d'après le régime simplifié de l'agriculture (RSA) - Caractéristiques de l'option pour le RSA
+- [BOI-TVA-SECT-80-20-20](boi_tva_sect_80_20_20.md): TVA - Régimes sectoriels - Agriculture - Option pour l'imposition à la TVA d'après le régime simplifié de l'agriculture (RSA) - Caractéristiques de l'option pour une déclaration selon l’exercice comptable pour les exploitants agricoles relevant du RSA
+- [BOI-TVA-SECT-80-30](boi_tva_sect_80_30.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles
+- [BOI-TVA-SECT-80-30-10](boi_tva_sect_80_30_10.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Champ d'application
+- [BOI-TVA-SECT-80-30-20](boi_tva_sect_80_30_20.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Base d'imposition
+- [BOI-TVA-SECT-80-30-20-10](boi_tva_sect_80_30_20_10.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Base d'imposition - Principe
+- [BOI-TVA-SECT-80-30-20-20](boi_tva_sect_80_30_20_20.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Base d'imposition - Cas particuliers
+- [BOI-TVA-SECT-80-30-30](boi_tva_sect_80_30_30.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Fait générateur et exigibilité
+- [BOI-TVA-SECT-80-30-40](boi_tva_sect_80_30_40.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Régime des déductions
+- [BOI-TVA-SECT-80-30-50](boi_tva_sect_80_30_50.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Obligations et formalités d'ordre administratif et comptable imposées aux exploitants agricoles
+- [BOI-TVA-SECT-80-30-50-10](boi_tva_sect_80_30_50_10.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Obligations et formalités d'ordre administratif et comptable imposées aux exploitants agricoles - Obligations communes
+- [BOI-TVA-SECT-80-30-50-20](boi_tva_sect_80_30_50_20.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Obligations et formalités d'ordre administratif et comptable imposées aux exploitants agricoles - Obligations spécifiques à la détention et la vente des animaux vivants de boucherie et de charcuterie
+- [BOI-TVA-SECT-80-30-60](boi_tva_sect_80_30_60.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Recouvrement de l'impôt
+- [BOI-TVA-SECT-80-30-60-10](boi_tva_sect_80_30_60_10.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Recouvrement de l'impôt - Déclaration des opérations réalisées
+- [BOI-TVA-SECT-80-30-60-20](boi_tva_sect_80_30_60_20.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Recouvrement de l'impôt - Paiement de l'impôt
+- [BOI-TVA-SECT-80-30-60-30](boi_tva_sect_80_30_60_30.md): TVA - Régimes sectoriels - Agriculture - Règles d'application de la TVA aux exploitants agricoles - Recouvrement de l'impôt - Pénalités
+- [BOI-TVA-SECT-80-40](boi_tva_sect_80_40.md): TVA – Régimes sectoriels - Agriculture – Coopération agricole
+- [BOI-TVA-SECT-80-40-10](boi_tva_sect_80_40_10.md): TVA - Régimes sectoriels - Agriculture - Coopératives agricoles
+- [BOI-TVA-SECT-80-40-20](boi_tva_sect_80_40_20.md): TVA - Régimes sectoriels - Agriculture - Autres groupements d'exploitants agricoles
+- [BOI-TVA-SECT-80-50](boi_tva_sect_80_50.md): TVA - Régimes sectoriels - Agriculture - Bailleurs de biens ruraux
+- [BOI-TVA-SECT-80-50-10](boi_tva_sect_80_50_10.md): TVA - Régimes sectoriels - Agriculture - Bailleurs de biens ruraux - Champ d'application de l'option ouverte aux bailleurs de biens ruraux
+- [BOI-TVA-SECT-80-50-20](boi_tva_sect_80_50_20.md): TVA - Régimes sectoriels - Agriculture - Bailleurs de biens ruraux - Portée et durée de l'option
+- [BOI-TVA-SECT-80-50-30](boi_tva_sect_80_50_30.md): TVA – Régimes sectoriels - Agriculture - Bailleurs de biens ruraux - Exercice de l'option
+- [BOI-TVA-SECT-80-50-40](boi_tva_sect_80_50_40.md): TVA - Régimes sectoriels - Bailleurs de biens ruraux - Conséquences de l'option
+- [BOI-TVA-SECT-80-60](boi_tva_sect_80_60.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire
+- [BOI-TVA-SECT-80-60-10](boi_tva_sect_80_60_10.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général
+- [BOI-TVA-SECT-80-60-10-10](boi_tva_sect_80_60_10_10.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général - Champ d'application
+- [BOI-TVA-SECT-80-60-10-20](boi_tva_sect_80_60_10_20.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général - Assiette
+- [BOI-TVA-SECT-80-60-10-30](boi_tva_sect_80_60_10_30.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général - Fait générateur
+- [BOI-TVA-SECT-80-60-10-40](boi_tva_sect_80_60_10_40.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général - Taux
+- [BOI-TVA-SECT-80-60-10-50](boi_tva_sect_80_60_10_50.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Régime général - Formalités
+- [BOI-TVA-SECT-80-60-20](boi_tva_sect_80_60_20.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Animaux vivants
+- [BOI-TVA-SECT-80-60-30](boi_tva_sect_80_60_30.md): TVA - Régimes sectoriels - Agriculture - Régime du remboursement forfaitaire - Ostréiculture
+- [BOI-TVA-SECT-80-70](boi_tva_sect_80_70.md): TVA - Régimes sectoriels - Agriculture - Opérations de façon sur les produits agricoles et travaux forestiers
+- [BOI-TVA-SECT-90](boi_tva_sect_90.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquité
+- [BOI-TVA-SECT-90-10](boi_tva_sect_90_10.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquité - Définitions
+- [BOI-TVA-SECT-90-20](boi_tva_sect_90_20.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquité - Principes d'imposition
+- [BOI-TVA-SECT-90-20-10](boi_tva_sect_90_20_10.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquité - Principes d'imposition - Biens livrés par des personnes qui les ont utilisés pour les besoins de leurs exploitations
+- [BOI-TVA-SECT-90-20-20](boi_tva_sect_90_20_20.md): TVA - Régimes sectoriels - Biens d’occasion, œuvres d’art, objets de collection ou d’antiquité - Principes d’imposition - Biens livrés par des assujettis-revendeurs
+- [BOI-TVA-SECT-90-30](boi_tva_sect_90_30.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquité - Dispositions particulières applicables aux biens d'occasion
+- [BOI-TVA-SECT-90-40](boi_tva_sect_90_40.md): TVA - Régimes sectoriels - Dispositions particulières applicables aux œuvres d’art, objets de collection ou d’antiquité
+- [BOI-TVA-SECT-90-50](boi_tva_sect_90_50.md): TVA - Régimes sectoriels - Biens d’occasion, œuvres d’art, objets de collection ou d’antiquité - Ventes aux enchères publiques
+- [BOI-TVA-SECT-90-60](boi_tva_sect_90_60.md): TVA - Régimes sectoriels - Biens d’occasion, œuvres d’art, objets de collection ou d’antiquité - Opérations effectuées entre deux États membres
+- [BOI-TVA-SECT-90-70](boi_tva_sect_90_70.md): TVA - Régimes sectoriels - Biens d’occasion, œuvres d’art, objets de collection ou d’antiquité - Opérations effectuées avec des pays tiers à l’Union européenne
+- [BOI-TVA-SECT-90-80](boi_tva_sect_90_80.md): TVA - Régimes sectoriels - Biens d'occasion, œuvres d'art, objets de collection ou d'antiquités - Obligations des redevables

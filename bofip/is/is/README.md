@@ -1,0 +1,53 @@
+# BOFiP, IS / IS
+
+49 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000157](boi_annx_000157.md): ANNEXE - INT - Liste des États ou territoires avec lesquels la France a conclu une convention fiscale lui offrant la possibilité d’imposer effectivement les bénéfices des établissements stables situés dans l’autre État (liste à jour au 1er novembre 2006)
+- [BOI-ANNX-000161](boi_annx_000161.md): Fiche de calcul pour les opérations réalisées avant le 1er janvier 2007
+- [BOI-ANNX-000164](boi_annx_000164.md): ANNEXE - IS - État faisant apparaître la décomposition du résultat fiscal d’une SIIC et de celui des organismes visés à l’article 8 du CGI selon les opérations visées aux deuxième, troisième et quatrième alinéa du II de l’article 208 C du CGI ainsi que les obligations de distribution y afférentes et le respect des obligations antérieures
+- [BOI-ANNX-000165](boi_annx_000165.md): ANNEXE - BIC - Définition du secteur automobile exclu du régime d’exonération du crédit d'impôt pour investissement en Corse (CGI, art. 244 quater E)
+- [BOI-ANNX-000166](boi_annx_000166.md): Définition des navires dont la construction est exclue du régime d’exonération
+- [BOI-ANNX-000167](boi_annx_000167.md): ANNEXE - IS - Régime fiscal applicable aux différentes catégories de revenus de capitaux mobiliers perçus par des organismes sans but lucratif et par les caisses de retraite et de prévoyance
+- [BOI-ANNX-000168](boi_annx_000168.md): Impôts équivalents à l’impôt sur les sociétés dans l’Union Européenne, en Norvège et en Islande
+- [BOI-ANNX-000176](boi_annx_000176.md): ANNEXE - IS - Critère d'appréciation de la non lucrativité - Démarche à suivre par chaque mutuelle ou chaque union régie par le livre I ou le livre III du code de la mutualité
+- [BOI-ANNX-000177](boi_annx_000177.md): ANNEXE - IS - Activité liée aux aides à domicile (secteur médico-social) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000178](boi_annx_000178.md): ANNEXE - IS - Activité liée à l'hospitalisation à domicile (secteur sanitaire) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000179](boi_annx_000179.md): ANNEXE - IS - Activité liée aux centres de santé (secteur ambulatoire) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000180](boi_annx_000180.md): ANNEXE - IS - Activité liée aux établissements d'accueil pour personnes âgées (secteur médico-social) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000181](boi_annx_000181.md): ANNEXE - IS - Activité liée aux établissements de santé à but non lucratif gérés par des mutuelles (secteur sanitaire) relevant du livre III du code de la mutualité
+- [BOI-ANNX-000182](boi_annx_000182.md): ANNEXE - IS - Activité liée aux établissements de santé à but non lucratif gérés par des mutuelles (secteur sanitaire) relevant du Livre III du code de la mutualité - Période transitoire
+- [BOI-ANNX-000183](boi_annx_000183.md): ANNEXE - IS - Activité liée aux foyers d'accueil pour familles d'hospitalisés - Appréciation du critère de non lucrativité
+- [BOI-ANNX-000184](boi_annx_000184.md): ANNEXE - IS - Activité liée aux établissements d'accueil pour personnes en situation de handicap (secteur médico-social) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000185](boi_annx_000185.md): ANNEXE - IS- Activité liée aux services de soins infirmiers à domicile (secteur médico-social) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000186](boi_annx_000186.md): ANNEXE - IS - Activité liée aux pharmacies mutualistes (secteur ambulatoire) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000187](boi_annx_000187.md): ANNEXE - IS - Activité liée aux centres d'optique (secteur ambulatoire) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000188](boi_annx_000188.md): ANNEXE - IS - Activité liée aux centres d'audioprothèse (secteur ambulatoire) relevant du Livre III du code de la mutualité
+- [BOI-ANNX-000496](boi_annx_000496.md): ANNEXE - IS - Fiche de calcul du plafond de l'exonération d'impôt sur les sociétés en faveur des sociétés créées pour la reprise d'une entreprise industrielle en difficulté
+- [BOI-FORM-000007](boi_form_000007.md): FORMULAIRE - IS - Etat annexe à la déclaration annuelle à remplir en cas d'investissement par la SCR dans une entité d'investissement dont les droits sont retenus pour l'appréciation du quota de 50 %
+- [BOI-FORM-000008](boi_form_000008.md): FORMULAIRE - IS - Imputation de déficits subis à l'étranger par les PME (état prévu à l'article 46 quater-0 ZS ter de l'annexe III au CGI)
+- [BOI-FORM-000009](boi_form_000009.md): FORMULAIRE - IS - Questionnaire relatif à la situation fiscale des organismes sans but lucratif n'ayant pas leur siège social en France
+- [BOI-FORM-000017](boi_form_000017.md): FORMULAIRE - IS - Etat de suivi des sursis et reports d'imposition prévu au I de l'article 54 septies du code général des impôts
+- [BOI-FORM-000018](boi_form_000018.md): FORMULAIRE - BIC - IS - Etat de suivi prévu au II de l'article 151 octies du code général des impôts
+- [BOI-FORM-000033](boi_form_000033.md): FORMULAIRE - IS - Etat de suivi des plus-values en sursis d'imposition
+- [BOI-FORM-000034](boi_form_000034.md): FORMULAIRE - IS - Etat de suivi des plus et moins values de cessions intragroupe
+- [BOI-FORM-000041](boi_form_000041.md): FORMULAIRE - IS - Modèle de relevé de souscription en numéraire au capital d'une SOFICA délivré par les SOFICA à leurs souscripteurs
+- [BOI-FORM-000043](boi_form_000043.md): FORMULAIRE - IS - Modèle d'état de suivi des écarts de valeurs liquidatives de titres détenus dans une personne ou un organisme établi hors de France (article 209-0 A du CGI)
+- [BOI-FORM-000044](boi_form_000044.md): FORMULAIRE - IS - Détermination du résultat des cessions d'OPC, titres ou droits dans une personne ou un organisme établi hors de France en cas d'écart des valeurs liquidatives (article 209-0 A du CGI)
+- [BOI-FORM-000045](boi_form_000045.md): FORMULAIRE - IS - Modèle d'état de suivi des écarts de valeurs liquidatives des titres d'OPC détenus par les entreprises (article 209-0 A du CGI)
+- [BOI-FORM-000061](boi_form_000061.md): FORMULAIRE - BIC - Déclaration de réintégration des ristournes pour certaines sociétés coopératives
+- [BOI-FORM-000067](boi_form_000067.md): FORMULAIRE - IS - Etat de détermination des déficits subis par les sociétés filiales de l'ancien groupe, et par celles absorbées ou scindées au profit de ces dernières, pour lesquels la société a demandé une imputation élargie (y compris le cas échéant par la société mère absorbée)
+- [BOI-FORM-000068](boi_form_000068.md): FORMULAIRE - IS - État de suivi des déficits reportables d'une société bénéficiant d'une base élargie d'imputation prévue au 5 de l'article 223 I du CGI
+- [BOI-FORM-000069](boi_form_000069.md): FORMULAIRE - IS - Calcul et état de suivi des déficits reportables perdus à la suite de la sortie du nouveau groupe de sociétés membres de l'ancien groupe (CGI, art. 223 R, dernier alinéa)
+- [BOI-FORM-000096](boi_form_000096.md): FORMULAIRE - IS - État à joindre à la déclaration des résultats pour les entreprises créées pour reprendre une entreprise en difficulté (CGI, art. 44 septies)
+- [BOI-IS](boi_is.md): IS - Impôts sur les sociétés
+- [BOI-LETTRE-000063](boi_lettre_000063.md): LETTRE - IS - Modèle de pouvoir relatif aux obligations déclaratives d'entreprises relevant d'un même groupe économique ( article 41-00 A de l'annexe III au CGI)
+- [BOI-LETTRE-000064](boi_lettre_000064.md): LETTRE - IS - Modèle de lettre d'engagement de maintien des investissements réalisés dans les DOM (Article 217 undecies du CGI), les COM ou en Nouvelle-Calédonie (Article 244 quater Y du CGI)
+- [BOI-LETTRE-000065](boi_lettre_000065.md): LETTRE - IS - Option pour le régime fiscal de groupe prévu à l'article 223 A du code général des impôts ou à l'article 223 A bis du code général des impôts
+- [BOI-LETTRE-000066](boi_lettre_000066.md): LETTRE - IS - Dénonciation de l'option pour le régime fiscal des groupes de sociétés
+- [BOI-LETTRE-000067](boi_lettre_000067.md): LETTRE - IS - Accord formulé à la suite de l'option pour le régime de groupe prévu à l'article 223 A du code général des impôts
+- [BOI-LETTRE-000068](boi_lettre_000068.md): LETTRE - IS - Modèle d'attestation à établir par une société souhaitant revêtir la qualité de société intermédiaire ou formuler son accord en tant qu'entité mère non résidente ou société étrangère
+- [BOI-LETTRE-000069](boi_lettre_000069.md): LETTRE - RPPM - Attestation à produire par la société qui réalise des bénéfices en France et Attestation de l'administration fiscale du pays de résidence du bénéficiaire en vue de bénéficier de l'exonération de la retenue à la source sur les bénéfices réalisés en France par un établissement stable d'une société étrangère (CGI, art. 115 quinquies)
+- [BOI-LETTRE-000071](boi_lettre_000071.md): LETTRE - INT - Conditions et modalités d'octroi des avantages conventionnels
+- [BOI-LETTRE-000077](boi_lettre_000077.md): LETTRE - RPPM - Attestation à produire par une société-mère résidente européenne pour bénéficier en France du dispositif de suppression de la retenue à la source sur les dividendes de source française
+- [BOI-LETTRE-000079](boi_lettre_000079.md): LETTRE - BIC - IS - Modèle de lettre d'option pour le régime fiscal des sociétés de personnes (article 239 bis AB du CGI)
+- [BOI-LETTRE-000216](boi_lettre_000216.md): LETTRE - IS - Dénonciation de l'accord donné par une société filiale d'un groupe

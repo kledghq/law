@@ -1,0 +1,64 @@
+# BOFiP, BIC / AMT
+
+60 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-AMT](boi_bic_amt.md): BIC - Amortissements
+- [BOI-BIC-AMT-10](boi_bic_amt_10.md): BIC - Amortissements - Règles de déduction
+- [BOI-BIC-AMT-10-10](boi_bic_amt_10_10.md): BIC - Amortissements - Règles de déduction - Notion d’amortissement et principes généraux de déduction
+- [BOI-BIC-AMT-10-20](boi_bic_amt_10_20.md): BIC - Amortissements - Règles de déduction - Éléments amortissables
+- [BOI-BIC-AMT-10-30](boi_bic_amt_10_30.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement
+- [BOI-BIC-AMT-10-30-10](boi_bic_amt_10_30_10.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Prise en compte du prix de revient
+- [BOI-BIC-AMT-10-30-20](boi_bic_amt_10_30_20.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Incidences des nouvelles normes comptables
+- [BOI-BIC-AMT-10-30-30](boi_bic_amt_10_30_30.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Biens n'ayant fait l'objet d'aucune réévaluation
+- [BOI-BIC-AMT-10-30-30-10](boi_bic_amt_10_30_30_10.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Biens n'ayant fait l'objet d'aucune réévaluation - Biens acquis à titre onéreux
+- [BOI-BIC-AMT-10-30-30-20](boi_bic_amt_10_30_30_20.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Biens n'ayant fait l'objet d'aucune réévaluation - Biens autres que ceux acquis à titre onéreux
+- [BOI-BIC-AMT-10-30-40](boi_bic_amt_10_30_40.md): BIC - Amortissements - Règles de déduction - Base de l'amortissement - Biens ayant fait l'objet d'une réévaluation
+- [BOI-BIC-AMT-10-40](boi_bic_amt_10_40.md): BIC - Amortissements - Règles de déduction - Durée et taux d'amortissement
+- [BOI-BIC-AMT-10-40-10](boi_bic_amt_10_40_10.md): BIC - Amortissements - Règles de déduction - Durée et taux d'amortissement - Durée normale d'utilisation des biens amortissables
+- [BOI-BIC-AMT-10-40-20](boi_bic_amt_10_40_20.md): BIC - Amortissements - Règles de déduction - Durée et taux d'amortissement - Durée d'amortissement des subventions d'équipement
+- [BOI-BIC-AMT-10-40-30](boi_bic_amt_10_40_30.md): BIC - Amortissements - Règles de déduction - Taux d'amortissement
+- [BOI-BIC-AMT-10-40-40](boi_bic_amt_10_40_40.md): BIC - Amortissements - Règles de déduction - Durée et taux d'amortissement - Amortissements exagérés
+- [BOI-BIC-AMT-10-50](boi_bic_amt_10_50.md): BIC - Amortissements - Règles de déduction - Comptabilisation des amortissements
+- [BOI-BIC-AMT-10-50-10](boi_bic_amt_10_50_10.md): BIC - Amortissements – Règles de déduction – Comptabilisation des amortissements – Obligation de constater l'amortissement en comptabilité
+- [BOI-BIC-AMT-10-50-20](boi_bic_amt_10_50_20.md): BIC - Amortissements – Règles de déduction – Comptabilisation des amortissements - Obligation d'annexer à la déclaration de résultats un relevé normalisé des amortissements
+- [BOI-BIC-AMT-10-50-30](boi_bic_amt_10_50_30.md): BIC - Amortissements - Règles de déduction - Comptabilisation des amortissements - Obligation de constater un amortissement minimal
+- [BOI-BIC-AMT-10-50-40](boi_bic_amt_10_50_40.md): BIC - Amortissements - Règles de déduction - Comptabilisation des amortissements - Amortissements réellement différés
+- [BOI-BIC-AMT-20](boi_bic_amt_20.md): BIC - Régimes d'amortissement
+- [BOI-BIC-AMT-20-10](boi_bic_amt_20_10.md): BIC – Amortissements- Régime de l'amortissement linéaire
+- [BOI-BIC-AMT-20-20](boi_bic_amt_20_20.md): BIC - Amortissements – Régime de l'amortissement dégressif
+- [BOI-BIC-AMT-20-20-10](boi_bic_amt_20_20_10.md): BIC – Amortissements - Régime de l'amortissement dégressif - Entreprises concernées
+- [BOI-BIC-AMT-20-20-20](boi_bic_amt_20_20_20.md): BIC- Amortissements - Régime de l'amortissement dégressif - Biens concernés
+- [BOI-BIC-AMT-20-20-20-10](boi_bic_amt_20_20_20_10.md): BIC – Régime de l'amortissement dégressif - Biens concernés – Biens éligibles en raison de la nature des immobilisations concernées
+- [BOI-BIC-AMT-20-20-20-20](boi_bic_amt_20_20_20_20.md): BIC – Amortissements - Régime de l'amortissement dégressif - Biens concernés - Biens éligibles en raison de la date d'acquisition, de fabrication ou de construction
+- [BOI-BIC-AMT-20-20-20-30](boi_bic_amt_20_20_20_30.md): BIC – Amortissements - Régime de l'amortissement dégressif - Biens exclus
+- [BOI-BIC-AMT-20-20-30](boi_bic_amt_20_20_30.md): BIC – Amortissements – Régime de l'amortissement dégressif – Modalités de calcul des amortissements déductibles
+- [BOI-BIC-AMT-20-20-40](boi_bic_amt_20_20_40.md): BIC - Amortissements - Régime de l'amortissement dégressif - Amortissement des biens décomposés
+- [BOI-BIC-AMT-20-20-50](boi_bic_amt_20_20_50.md): BIC - Amortissements - Régime de l'amortissement dégressif spécifique à certains biens
+- [BOI-BIC-AMT-20-30](boi_bic_amt_20_30.md): BIC - Amortissements - Régime des amortissements exceptionnels
+- [BOI-BIC-AMT-20-30-10](boi_bic_amt_20_30_10.md): BIC - Amortissements - Régime des amortissements exceptionnels - Mesures en faveur de la lutte contre les pollutions
+- [BOI-BIC-AMT-20-30-100](boi_bic_amt_20_30_100.md): BIC - Amortissements - Régime des amortissements exceptionnels - Mesure en faveur de la mise en conformité des entreprises exerçant dans le secteur des hôtels, cafés et restaurants
+- [BOI-BIC-AMT-20-30-110](boi_bic_amt_20_30_110.md): BIC - Amortissments - Régime des amortissements exceptionnels - Manipulateurs multi-applications reprogrammables destinés à une utilisation dans des applications industrielles d’automation (robots) et équipements de fabrication additive (imprimantes 3D)
+- [BOI-BIC-AMT-20-30-20](boi_bic_amt_20_30_20.md): BIC - Amortissements - Régime des amortissements exceptionnels - Mesures en faveur de la protection de l’environnement
+- [BOI-BIC-AMT-20-30-30](boi_bic_amt_20_30_30.md): BIC - Amortissements - Régime des amortissements exceptionnels - Immeubles affectés à la recherche scientifique ou technique
+- [BOI-BIC-AMT-20-30-40](boi_bic_amt_20_30_40.md): BIC - Amortissements - Régime des amortissements exceptionnels - Immobilisations acquises ou créées au moyen de certaines primes d’équipement
+- [BOI-BIC-AMT-20-30-50](boi_bic_amt_20_30_50.md): BIC - Amortissements - Régime des amortissements exceptionnels - Actions ou parts des sociétés conventionnées pour le développement de l’industrie, du commerce et de l’agriculture
+- [BOI-BIC-AMT-20-30-60](boi_bic_amt_20_30_60.md): BIC - Amortissements - Régime des amortissements exceptionnels - Sociétés de recherche agréées et sociétés financières d’innovation
+- [BOI-BIC-AMT-20-30-60-10](boi_bic_amt_20_30_60_10.md): BIC - Amortissements - Régime des amortissements exceptionnels - Actions ou parts de sociétés de recherche agréées
+- [BOI-BIC-AMT-20-30-60-20](boi_bic_amt_20_30_60_20.md): BIC - Amortisements - Régime des amortissements exceptionnels - Titres des sociétés financières d’innovation ayant conclu une convention avec l’État
+- [BOI-BIC-AMT-20-30-70](boi_bic_amt_20_30_70.md): BIC - Amortissements - Régime des amortissements exceptionnels - Dépenses d’acquisition de logiciels
+- [BOI-BIC-AMT-20-30-80](boi_bic_amt_20_30_80.md): BIC - Amortissements - Régime des amortissements exceptionnels - Matériels destinés à réaliser des économies d’énergie et équipements de production d’énergies renouvelables
+- [BOI-BIC-AMT-20-30-90](boi_bic_amt_20_30_90.md): BIC - Amortissements - Régime des amortissements exceptionnels - Immeubles construits dans le cadre d’opérations d’aménagement du territoire
+- [BOI-BIC-AMT-20-40](boi_bic_amt_20_40.md): BIC - Amortissements – Régimes particuliers d'amortissement
+- [BOI-BIC-AMT-20-40-10](boi_bic_amt_20_40_10.md): BIC – Amortissements - Régimes particuliers – Amortissement des biens donnés en location ou mis à disposition
+- [BOI-BIC-AMT-20-40-10-10](boi_bic_amt_20_40_10_10.md): BIC - Amortissements - Régimes particuliers - Amortissement des biens donnés en location ou mis à disposition - Principes généraux
+- [BOI-BIC-AMT-20-40-10-20](boi_bic_amt_20_40_10_20.md): BIC - Amortissements - Régimes particuliers - Biens donnés en location ou mis à disposition - Calcul de l'amortissement fiscalement déductible
+- [BOI-BIC-AMT-20-40-10-30](boi_bic_amt_20_40_10_30.md): BIC – Amortissements – Régimes particuliers des biens donnés en location ou mis à disposition – Conséquences des limitations sur le résultat des associés, copropriétaires ou membres
+- [BOI-BIC-AMT-20-40-10-40](boi_bic_amt_20_40_10_40.md): BIC – Amortissements – Régimes particuliers - Amortissement des biens donnés en location ou mis à disposition – Obligations déclaratives
+- [BOI-BIC-AMT-20-40-20](boi_bic_amt_20_40_20.md): BIC – Amortissements – Régimes particuliers - Amortissement des biens dans le cadre d'opérations de crédit-bail mobilier et immobilier
+- [BOI-BIC-AMT-20-40-30](boi_bic_amt_20_40_30.md): BIC - Amortissements - Régimes particuliers - Amortissement des constructions et aménagements sur sol d'autrui
+- [BOI-BIC-AMT-20-40-40](boi_bic_amt_20_40_40.md): BIC - Amortissements - Régimes particuliers - Amortissements financiers et entreprises concessionnaires
+- [BOI-BIC-AMT-20-40-50](boi_bic_amt_20_40_50.md): BIC - Amortissements - Régimes particuliers - Amortissements des véhicules de tourisme
+- [BOI-BIC-AMT-20-40-60](boi_bic_amt_20_40_60.md): BIC – Amortissements – Régimes particuliers – Solutions particulières admises dans certains secteurs professionnels et à l'égard de certains biens
+- [BOI-BIC-AMT-20-40-60-10](boi_bic_amt_20_40_60_10.md): BIC – Amortissements – Régimes particuliers – Solutions particulières admises dans les secteurs aéronautique, maritime, du cinéma et des œuvres audiovisuelles
+- [BOI-BIC-AMT-20-40-60-20](boi_bic_amt_20_40_60_20.md): BIC – Amortissements – Régimes particuliers – Solutions particulières admises dans certains secteurs autres que les secteurs aéronautiques, maritimes, du cinéma et des œuvres audiovisuelles
+- [BOI-BIC-AMT-20-40-60-30](boi_bic_amt_20_40_60_30.md): BIC - Amortissements - Régimes particuliers - Solutions particulières admises à l'égard de certains biens

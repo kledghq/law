@@ -1,0 +1,60 @@
+# BOFiP, BIC / DECLA
+
+56 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-DECLA](boi_bic_decla.md): BIC - Régimes d'imposition et obligations déclaratives
+- [BOI-BIC-DECLA-10](boi_bic_decla_10.md): BIC - Régimes d'imposition et obligations déclaratives - Champ d'application des différents régimes d'imposition
+- [BOI-BIC-DECLA-10-10](boi_bic_decla_10_10.md): BIC - Régimes d’imposition et obligations déclaratives - Chiffres d’affaires à prendre en considération
+- [BOI-BIC-DECLA-10-10-10](boi_bic_decla_10_10_10.md): BIC - Régimes d’imposition et obligations déclaratives - Chiffres d’affaires limites
+- [BOI-BIC-DECLA-10-10-20](boi_bic_decla_10_10_20.md): BIC - Régimes d’imposition et obligations déclaratives - Détermination des chiffres d’affaires annuels
+- [BOI-BIC-DECLA-10-20](boi_bic_decla_10_20.md): BIC - Régimes d'imposition et obligations déclaratives - Entreprises ou opérations exclues du régime simplifié ou du régime des micro-entreprises
+- [BOI-BIC-DECLA-10-30](boi_bic_decla_10_30.md): BIC - Régimes d'imposition et obligations déclaratives - Option pour un régime réel d'imposition
+- [BOI-BIC-DECLA-10-40](boi_bic_decla_10_40.md): BIC - Régimes d'imposition et obligations déclaratives - Versement forfaitaire libératoire de l'impôt sur le revenu dans le cadre du régime de l'auto-entrepreneur
+- [BOI-BIC-DECLA-10-40-10](boi_bic_decla_10_40_10.md): BIC - Régimes d'imposition et obligations déclaratives - Versement forfaitaire libératoire de l'impôt sur le revenu dans le cadre du régime de l'auto-entrepreneur - Conditions d'éligibilité
+- [BOI-BIC-DECLA-10-40-20](boi_bic_decla_10_40_20.md): BIC - Régimes d'imposition et obligations déclaratives - Versement forfaitaire libératoire de l'impôt sur le revenu dans le cadre du régime de l'auto-entrepreneur - Fonctionnement du dispositif
+- [BOI-BIC-DECLA-10-40-30](boi_bic_decla_10_40_30.md): BIC - Régimes d'imposition et obligations déclaratives - Versement forfaitaire libératoire de l'impôt sur le revenu dans le cadre du régime de l'auto-entrepreneur - Sortie du dispositif
+- [BOI-BIC-DECLA-20](boi_bic_decla_20.md): BIC - Régimes d’imposition et obligations déclaratives - Incidence du régime des micro-entreprises sur la détermination du résultat imposable des entreprises relevant de ce régime
+- [BOI-BIC-DECLA-30](boi_bic_decla_30.md): BIC - Obligations déclaratives
+- [BOI-BIC-DECLA-30-10](boi_bic_decla_30_10.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition
+- [BOI-BIC-DECLA-30-10-10](boi_bic_decla_30_10_10.md): BIC - Régimes d'impositions et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Obligations fiscales
+- [BOI-BIC-DECLA-30-10-10-10](boi_bic_decla_30_10_10_10.md): BIC - Obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Personnes tenues de souscrire la déclaration spéciale
+- [BOI-BIC-DECLA-30-10-10-20](boi_bic_decla_30_10_10_20.md): BIC - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Forme et contenu de la déclaration spéciale de résultats
+- [BOI-BIC-DECLA-30-10-10-30](boi_bic_decla_30_10_10_30.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Obligations fiscales - Documents annexes à la déclaration spéciale de résultats
+- [BOI-BIC-DECLA-30-10-20](boi_bic_decla_30_10_20.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Obligations comptables
+- [BOI-BIC-DECLA-30-10-20-10](boi_bic_decla_30_10_20_10.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Tenue de la comptabilité
+- [BOI-BIC-DECLA-30-10-20-20](boi_bic_decla_30_10_20_20.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Normalisation des comptabilités
+- [BOI-BIC-DECLA-30-10-20-30](boi_bic_decla_30_10_20_30.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Conservation et représentation des livres, documents et pièces comptables dans le cadre d'une comptabilité manuelle
+- [BOI-BIC-DECLA-30-10-20-40](boi_bic_decla_30_10_20_40.md): BIC - Obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Conservation et représentation des livres, documents et pièces comptables dans le cadre d'une comptabilité informatisée
+- [BOI-BIC-DECLA-30-10-20-50](boi_bic_decla_30_10_20_50.md): BIC - Obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel normal d'imposition - Valeur probante des comptabilités
+- [BOI-BIC-DECLA-30-20](boi_bic_decla_30_20.md): BIC - Obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime du réel simplifié d'imposition
+- [BOI-BIC-DECLA-30-20-10](boi_bic_decla_30_20_10.md): BIC - Obligations fiscales et comptables dans le cadre du régime du réel simplifié d’imposition - Obligations fiscales
+- [BOI-BIC-DECLA-30-20-20](boi_bic_decla_30_20_20.md): BIC - Obligations fiscales et comptables dans le cadre du régime du réel simplifié d'imposition - Obligations comptables
+- [BOI-BIC-DECLA-30-25](boi_bic_decla_30_25.md): BIC – Obligations déclaratives fiscales et comptables des entreprises dans le cadre des régimes réel et simplifié d'imposition – Déclaration des rémunérations d'associés – État de répartition des parts de bénéfices
+- [BOI-BIC-DECLA-30-30](boi_bic_decla_30_30.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations fiscales et comptables dans le cadre du régime des micro-entreprises
+- [BOI-BIC-DECLA-30-40](boi_bic_decla_30_40.md): BIC - Obligations déclaratives - Lieu de l'imposition
+- [BOI-BIC-DECLA-30-40-10](boi_bic_decla_30_40_10.md): BIC - Obligations déclaratives - Lieu de l'imposition - Règle générale
+- [BOI-BIC-DECLA-30-40-20](boi_bic_decla_30_40_20.md): BIC - Obligations déclaratives - Lieu de l'imposition - Règles spécifiques à certains contribuables
+- [BOI-BIC-DECLA-30-40-20-10](boi_bic_decla_30_40_20_10.md): BIC - Régimes d'imposition et obligations déclaratives - Lieu de l'imposition - Loueurs en meublé ou bailleurs de fonds de commerce ou d'industrie
+- [BOI-BIC-DECLA-30-40-20-20](boi_bic_decla_30_40_20_20.md): BIC - Régimes d’imposition et obligations déclaratives - Lieu de l’imposition - Règles spécifiques à certains contribuables - Entreprises utilisant une adresse dite de domiciliation
+- [BOI-BIC-DECLA-30-40-20-30](boi_bic_decla_30_40_20_30.md): BIC – Régimes d'imposition et obligations déclaratives – Lieu de l'imposition – Sociétés de construction-vente relevant de l'impôt sur le revenu
+- [BOI-BIC-DECLA-30-40-20-40](boi_bic_decla_30_40_20_40.md): BIC - Régimes d'imposition et obligations déclaratives - Lieu de l'imposition - Personnes exerçant une activité lucrative sur la voie publique ou dans un lieu public sans avoir en France de domicile ou résidence fixe depuis plus de six mois
+- [BOI-BIC-DECLA-30-50](boi_bic_decla_30_50.md): BIC – Obligations déclaratives – Période d'imposition
+- [BOI-BIC-DECLA-30-60](boi_bic_decla_30_60.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives - Téléprocédures
+- [BOI-BIC-DECLA-30-60-10](boi_bic_decla_30_60_10.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Dispositions générales et communes
+- [BOI-BIC-DECLA-30-60-20](boi_bic_decla_30_60_20.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Présentation de l'EFI
+- [BOI-BIC-DECLA-30-60-30](boi_bic_decla_30_60_30.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Présentation de l'EDI
+- [BOI-BIC-DECLA-30-60-30-10](boi_bic_decla_30_60_30_10.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Fonctionnement de la filière EDI
+- [BOI-BIC-DECLA-30-60-30-20](boi_bic_decla_30_60_30_20.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Présentation et partenaires de l'EDI
+- [BOI-BIC-DECLA-30-60-30-30](boi_bic_decla_30_60_30_30.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Formalités préalables et organisation des transmissions EDI
+- [BOI-BIC-DECLA-30-60-40](boi_bic_decla_30_60_40.md): BIC - Régimes d'imposition et obligations déclaratives - Téléprocédures - Obligations de télétransmission des déclarations de TVA, de CVAE, de résultats et de RCM, et des règlements de TVA, d'IS, de TS, de CVAE et de RCM
+- [BOI-BIC-DECLA-30-70](boi_bic_decla_30_70.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes
+- [BOI-BIC-DECLA-30-70-10](boi_bic_decla_30_70_10.md): BIC - Régimes d’imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Déclaration annuelle des traitements et salaires
+- [BOI-BIC-DECLA-30-70-10-10](boi_bic_decla_30_70_10_10.md): BIC - Régimes d’imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Déclaration annuelle des traitements et salaires - Personnes tenues de souscrire la déclaration
+- [BOI-BIC-DECLA-30-70-10-20](boi_bic_decla_30_70_10_20.md): BIC - Régimes d’imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Déclaration annuelle des traitements et salaires - Contenu de la déclaration
+- [BOI-BIC-DECLA-30-70-10-30](boi_bic_decla_30_70_10_30.md): BIC - Régimes d’imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Déclaration annuelle des traitements et salaires - Obligations déclaratives et sanctions
+- [BOI-BIC-DECLA-30-70-20](boi_bic_decla_30_70_20.md): BIC - Régimes d’imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Déclaration des commissions, courtages, ristournes commerciales, vacations, honoraires, gratifications et autres rémunérations
+- [BOI-BIC-DECLA-30-70-30](boi_bic_decla_30_70_30.md): BIC – Obligations déclaratives communes - Déclaration des versements au titre des contrats de location d'emplacement d'affichage
+- [BOI-BIC-DECLA-30-70-40](boi_bic_decla_30_70_40.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Obligations des opérateurs de plateforme de mise en relation par voie électronique
+- [BOI-BIC-DECLA-30-70-40-10](boi_bic_decla_30_70_40_10.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives - Obligations déclaratives spécifiques ou communes - Obligations des opérateurs de plateforme de mise en relation par voie électronique - Champ d'application des obligations
+- [BOI-BIC-DECLA-30-70-40-20](boi_bic_decla_30_70_40_20.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives - Obligations déclaratives spécifiques ou communes - Obligations des opérateurs de plateforme de mise en relation par voie électronique - Contenu des obligations
+- [BOI-BIC-DECLA-30-70-50](boi_bic_decla_30_70_50.md): BIC - Régimes d'imposition et obligations déclaratives - Obligations déclaratives spécifiques ou communes - Obligations afférentes aux entreprises dont l'activité consiste à obtenir, pour autrui, divers avantages fiscaux en faveur des investissements outre-mer

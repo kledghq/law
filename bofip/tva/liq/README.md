@@ -1,0 +1,47 @@
+# BOFiP, TVA / LIQ
+
+43 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000481](boi_annx_000481.md): ANNEXE - TVA - Taux applicables aux opérations relevant du service public de gestion des déchets
+- [BOI-ANNX-000495](boi_annx_000495.md): ANNEXE - TVA - Tableau récapitulatif des taux applicables pour les ventes à emporter ou à livrer de produits alimentaires préparés en vue d’une consommation immédiate, en fonction des produits et des situations
+- [BOI-ANNX-000509](boi_annx_000509.md): ANNEXE - TVA - Taux applicables aux livraisons de biens et prestations de services dans le secteur de la sylviculture
+- [BOI-TVA-LIQ](boi_tva_liq.md): TVA - Liquidation - Taux
+- [BOI-TVA-LIQ-10](boi_tva_liq_10.md): TVA - Liquidation - Taux - Généralités
+- [BOI-TVA-LIQ-20](boi_tva_liq_20.md): TVA - Liquidation - Taux - Le taux normal
+- [BOI-TVA-LIQ-20-10](boi_tva_liq_20_10.md): TVA - Liquidation - Taux - Produits imposables au taux normal
+- [BOI-TVA-LIQ-20-20](boi_tva_liq_20_20.md): TVA - Liquidation - Taux normal - Prestations de services imposables au taux normal
+- [BOI-TVA-LIQ-30](boi_tva_liq_30.md): TVA - Liquidation - Taux - Taux réduits
+- [BOI-TVA-LIQ-30-10](boi_tva_liq_30_10.md): TVA - Liquidation - Taux - Taux réduits - Produits imposables aux taux réduits
+- [BOI-TVA-LIQ-30-10-10](boi_tva_liq_30_10_10.md): TVA - Liquidation - Taux réduits - Produits destinés à l’alimentation humaine
+- [BOI-TVA-LIQ-30-10-20](boi_tva_liq_30_10_20.md): TVA - Liquidation - Taux réduits - Produits destinés à l'alimentation animale
+- [BOI-TVA-LIQ-30-10-30](boi_tva_liq_30_10_30.md): TVA - Liquidation - Taux réduits - Produits à usage agricole
+- [BOI-TVA-LIQ-30-10-40](boi_tva_liq_30_10_40.md): TVA - Liquidation - Taux réduits - Livres
+- [BOI-TVA-LIQ-30-10-50](boi_tva_liq_30_10_50.md): TVA - Liquidation - Taux réduits - Appareillages et équipements spéciaux pour personnes handicapées
+- [BOI-TVA-LIQ-30-10-55](boi_tva_liq_30_10_55.md): TVA - Liquidation - Taux - Taux réduits - Produits imposables aux taux réduits - Produits adaptés à la lutte contre la propagation du virus covid-19
+- [BOI-TVA-LIQ-30-10-60](boi_tva_liq_30_10_60.md): TVA - Liquidation - Taux réduits - Autres biens et opérations soumis aux taux réduits
+- [BOI-TVA-LIQ-30-10-70](boi_tva_liq_30_10_70.md): TVA - Liquidation - Taux réduits - Fourniture d’énergie calorifique et frigorifique
+- [BOI-TVA-LIQ-30-20](boi_tva_liq_30_20.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits
+- [BOI-TVA-LIQ-30-20-10](boi_tva_liq_30_20_10.md): TVA - Liquidation - Prestations de services imposables aux taux réduits - Hébergement, logement et restauration
+- [BOI-TVA-LIQ-30-20-10-10](boi_tva_liq_30_20_10_10.md): TVA - Liquidation - Prestations de services imposables aux taux réduits - Opérations d’hébergement et locations de logements ou d’emplacements aménagés
+- [BOI-TVA-LIQ-30-20-10-20](boi_tva_liq_30_20_10_20.md): TVA - Liquidation - Prestations de services imposables aux taux réduits - Ventes à consommer sur place, restauration collective
+- [BOI-TVA-LIQ-30-20-10-30](boi_tva_liq_30_20_10_30.md): TVA - Liquidation - Taux - Prestations de services imposables aux taux réduits - Hébergement, restauration et autres prestations réservés à certains publics
+- [BOI-TVA-LIQ-30-20-100](boi_tva_liq_30_20_100.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Autres prestations de services imposables aux taux réduits
+- [BOI-TVA-LIQ-30-20-20](boi_tva_liq_30_20_20.md): TVA - Liquidation - Taux - Taux réduits - Prestations de services imposables aux taux réduits - Abonnements à l’énergie calorifique et fourniture de chaleur et de froid distribués par réseaux
+- [BOI-TVA-LIQ-30-20-30](boi_tva_liq_30_20_30.md): TVA - Liquidation - Taux - Prestations de services imposables aux taux réduits - Opérations relatives aux réseaux de distribution et d'évacuation de l'eau
+- [BOI-TVA-LIQ-30-20-40](boi_tva_liq_30_20_40.md): TVA - Liquidation - Taux - Taux réduits - Prestations de services imposables aux taux réduits - Spectacles
+- [BOI-TVA-LIQ-30-20-50](boi_tva_liq_30_20_50.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Expositions, sites, installations et appareils à caractère culturel, ludique, éducatif ou professionnel
+- [BOI-TVA-LIQ-30-20-60](boi_tva_liq_30_20_60.md): TVA - Taux réduit - Prestations de services - Transports de voyageurs
+- [BOI-TVA-LIQ-30-20-70](boi_tva_liq_30_20_70.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Prestations relevant du service public de gestion des déchets des ménages
+- [BOI-TVA-LIQ-30-20-80](boi_tva_liq_30_20_80.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Services d'aide à la personne
+- [BOI-TVA-LIQ-30-20-90](boi_tva_liq_30_20_90.md): TVA - Liquidation - Taux réduits - Prestations imposables aux taux réduits - Travaux (autres que de construction ou de reconstruction) portant sur des locaux à usage d’habitation achevés depuis plus de deux ans
+- [BOI-TVA-LIQ-30-20-90-10](boi_tva_liq_30_20_90_10.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Travaux (autres que de construction ou de reconstruction) portant sur des locaux à usage d’habitation achevés depuis plus de deux ans - Locaux concernés
+- [BOI-TVA-LIQ-30-20-90-20](boi_tva_liq_30_20_90_20.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Travaux (autres que de construction ou de reconstruction) portant sur des locaux à usage d’habitation achevés depuis plus de deux ans - Opérations concernées
+- [BOI-TVA-LIQ-30-20-90-30](boi_tva_liq_30_20_90_30.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Travaux (autres que de construction ou de reconstruction) portant sur des locaux à usage d’habitation achevés depuis plus de deux ans - Opérations particulières
+- [BOI-TVA-LIQ-30-20-90-40](boi_tva_liq_30_20_90_40.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Travaux (autres que de construction ou de reconstruction) portant sur des locaux à usage d’habitation achevés depuis plus de deux ans - Modalités d’application
+- [BOI-TVA-LIQ-30-20-95](boi_tva_liq_30_20_95.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Travaux d’amélioration de la qualité énergétique
+- [BOI-TVA-LIQ-30-20-97](boi_tva_liq_30_20_97.md): TVA - Liquidation - Taux réduits - Prestations de services imposables aux taux réduits - Livraison et installation d’équipements de production d’électricité utilisant l’énergie radiative du soleil
+- [BOI-TVA-LIQ-30-30](boi_tva_liq_30_30.md): TVA - Liquidation - Taux réduits - Conditions de mise en oeuvre de l'introduction d'un second taux réduit
+- [BOI-TVA-LIQ-40](boi_tva_liq_40.md): TVA - Liquidation - Taux - Taux particuliers
+- [BOI-TVA-LIQ-40-10](boi_tva_liq_40_10.md): TVA - Liquidation - Taux - Produits imposables au taux particulier de 2,10 %
+- [BOI-TVA-LIQ-40-20](boi_tva_liq_40_20.md): TVA - Liquidation - Taux - Prestations de services imposables au taux particulier de 2,10 %
+- [BOI-TVA-LIQ-50](boi_tva_liq_50.md): TVA - Liquidation - Conditions de mise en oeuvre des taux de TVA de 5,5 %, 10 % et 20 %

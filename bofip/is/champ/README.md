@@ -1,0 +1,90 @@
+# BOFiP, IS / CHAMP
+
+86 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-IS-BASE-20-30-40](boi_is_base_20_30_40.md): IS - Base d’imposition - Plus-values et moins-values - Régimes particuliers applicables aux plus-values ou moins-values réalisées par les sociétés passibles de l’impôt sur les sociétés - Régime d’exonération des plus-values et profits se rapportant à des indemnités perçues en cas d’abattage d’animaux sur ordre de l’administration
+- [BOI-IS-CHAMP](boi_is_champ.md): IS - Champ d'application et territorialité
+- [BOI-IS-CHAMP-10](boi_is_champ_10.md): IS - Champ d'application et territorialité - Collectivités imposables
+- [BOI-IS-CHAMP-10-10](boi_is_champ_10_10.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés de capitaux et assimilées
+- [BOI-IS-CHAMP-10-20](boi_is_champ_10_20.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés coopératives et leurs unions
+- [BOI-IS-CHAMP-10-20-10](boi_is_champ_10_20_10.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés coopératives et leurs unions - Statut général de la coopération
+- [BOI-IS-CHAMP-10-20-20](boi_is_champ_10_20_20.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés coopératives et leurs unions - Les différents organismes
+- [BOI-IS-CHAMP-10-30](boi_is_champ_10_30.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés civiles
+- [BOI-IS-CHAMP-10-40](boi_is_champ_10_40.md): IS - Champ d'application et territorialité - Collectivités imposables - Sociétés en commandite simple et sociétés en participation
+- [BOI-IS-CHAMP-10-50](boi_is_champ_10_50.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés
+- [BOI-IS-CHAMP-10-50-10](boi_is_champ_10_50_10.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Conditions d'assujettissement des organismes privés
+- [BOI-IS-CHAMP-10-50-10-10](boi_is_champ_10_50_10_10.md): IS - Champ d’application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Conditions d’assujettissement des organismes privés - Présentation générale des conditions d’assujettissement
+- [BOI-IS-CHAMP-10-50-10-20](boi_is_champ_10_50_10_20.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Conditions d'assujettissement des organismes privés - Critères généraux d'appréciation de la non-lucrativité
+- [BOI-IS-CHAMP-10-50-10-30](boi_is_champ_10_50_10_30.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Organismes entretenant des relations privilégiées avec les entreprises
+- [BOI-IS-CHAMP-10-50-10-40](boi_is_champ_10_50_10_40.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés, percevant des revenus patrimoniaux ne se rattachant pas à une activité lucrative
+- [BOI-IS-CHAMP-10-50-20](boi_is_champ_10_50_20.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Organismes réalisant des activités lucratives accessoires
+- [BOI-IS-CHAMP-10-50-20-10](boi_is_champ_10_50_20_10.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés, réalisant des activités lucratives accessoires - Sectorisation ou filialisation
+- [BOI-IS-CHAMP-10-50-20-20](boi_is_champ_10_50_20_20.md): IS - Champ d’application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Organismes réalisant des activités lucratives accessoires - Franchise
+- [BOI-IS-CHAMP-10-50-30](boi_is_champ_10_50_30.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité à différents organismes privés
+- [BOI-IS-CHAMP-10-50-30-10](boi_is_champ_10_50_30_10.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité aux organismes intervenant dans les domaines sportifs et culturels
+- [BOI-IS-CHAMP-10-50-30-20](boi_is_champ_10_50_30_20.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité à différents organismes privés - Organismes intervenant dans les secteurs du tourisme et des loisirs
+- [BOI-IS-CHAMP-10-50-30-30](boi_is_champ_10_50_30_30.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité à différents organismes privés - Organismes intervenant dans le domaine socio-éducatif
+- [BOI-IS-CHAMP-10-50-30-40](boi_is_champ_10_50_30_40.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité à différents organismes privés - Associations particulières régies par la loi du 1er juillet 1901
+- [BOI-IS-CHAMP-10-50-30-50](boi_is_champ_10_50_30_50.md): IS - Champ d’application et territorialité - Collectivités imposables - Organismes privés autres que les sociétés - Application des critères de non-lucrativité à différents organismes privés - Congrégations religieuses, fonds de dotation, syndicats professionnels, caisses de sécurité sociale et d’allocations familiales (autres que les caisses nationales)
+- [BOI-IS-CHAMP-10-60](boi_is_champ_10_60.md): IS - Champ d'application et territorialité - Collectivités imposables - Organismes publics
+- [BOI-IS-CHAMP-20](boi_is_champ_20.md): IS - Champ d'application et territorialité - Collectivités exclues
+- [BOI-IS-CHAMP-20-10](boi_is_champ_20_10.md): IS - Champ d'application et territorialité - Collectivités exclues par une disposition légale particulière
+- [BOI-IS-CHAMP-20-10-10](boi_is_champ_20_10_10.md): IS - Champ d'application et territorialité - Collectivités exclues par une disposition légale particulière - Organismes autres que les sociétés
+- [BOI-IS-CHAMP-20-10-20](boi_is_champ_20_10_20.md): IS - Champ d'application et territorialité - Collectivités exclues par une disposition légale particulière - Sociétés
+- [BOI-IS-CHAMP-20-20](boi_is_champ_20_20.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes
+- [BOI-IS-CHAMP-20-20-10](boi_is_champ_20_20_10.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - SARL à caractère familial
+- [BOI-IS-CHAMP-20-20-20](boi_is_champ_20_20_20.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Sociétés de capitaux
+- [BOI-IS-CHAMP-20-20-20-10](boi_is_champ_20_20_20_10.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Sociétés de capitaux - Sociétés éligibles
+- [BOI-IS-CHAMP-20-20-20-20](boi_is_champ_20_20_20_20.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Sociétés de capitaux - Modalités et conséquences de l'option
+- [BOI-IS-CHAMP-20-20-20-30](boi_is_champ_20_20_20_30.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Sociétés de capitaux - Sortie du régime des sociétés de personnes
+- [BOI-IS-CHAMP-20-20-30](boi_is_champ_20_20_30.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Renonciation à l'option pour l'assujettissement à l'IS
+- [BOI-IS-CHAMP-20-20-40](boi_is_champ_20_20_40.md): IS - Champ d'application et territorialité - Collectivités exclues du fait d'une option pour le régime des sociétés de personnes - Circonstances mettant fin à l'application du régime des sociétés de personnes
+- [BOI-IS-CHAMP-30](boi_is_champ_30.md): IS - Champ d'application et territorialité - Exonérations
+- [BOI-IS-CHAMP-30-10](boi_is_champ_30_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives
+- [BOI-IS-CHAMP-30-10-10](boi_is_champ_30_10_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions
+- [BOI-IS-CHAMP-30-10-10-10](boi_is_champ_30_10_10_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions - Statut juridique
+- [BOI-IS-CHAMP-30-10-10-20](boi_is_champ_30_10_10_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions - Etendue de l'exonération
+- [BOI-IS-CHAMP-30-10-10-30](boi_is_champ_30_10_10_30.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions - Cas particuliers d'opérations exonérées ou imposables
+- [BOI-IS-CHAMP-30-10-10-40](boi_is_champ_30_10_10_40.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives agricoles et leurs unions - Opérations réalisées au profit des sociétés dans lesquelles elles détiennent des participations, et relations avec les sociétés d'intérêt agricole (SICA)
+- [BOI-IS-CHAMP-30-10-20](boi_is_champ_30_10_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives artisanales, maritimes, de transport fluvial et d'entreprises de transport
+- [BOI-IS-CHAMP-30-10-20-10](boi_is_champ_30_10_20_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives artisanales, maritimes, de transport fluvial et d'entreprises de transport - Champ d'application de l'exonération
+- [BOI-IS-CHAMP-30-10-20-20](boi_is_champ_30_10_20_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés coopératives artisanales, maritimes, de transport fluvial et d'entreprises de transport - Assujettissement partiel ou total à l'IS
+- [BOI-IS-CHAMP-30-20](boi_is_champ_30_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés d'investissements immobiliers cotées (SIIC)
+- [BOI-IS-CHAMP-30-20-10](boi_is_champ_30_20_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés d'investissements immobiliers cotées (SIIC) - Statut juridique
+- [BOI-IS-CHAMP-30-20-20](boi_is_champ_30_20_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés d'investissements immobiliers cotées (SIIC) - Exercice de l'option
+- [BOI-IS-CHAMP-30-20-30](boi_is_champ_30_20_30.md): IS - Champ d'application et territorialité - Exonérations - Sociétés d'investissements immobiliers cotées (SIIC) - Détermination des résultats
+- [BOI-IS-CHAMP-30-20-40](boi_is_champ_30_20_40.md): IS - Champ d'application et territorialité - Exonérations - Sociétés immobilières d'investissements cotées (SIIC) - Régime des distributions
+- [BOI-IS-CHAMP-30-20-50](boi_is_champ_30_20_50.md): IS - Champ d'application et territorialité - Exonérations - Sociétés d'investissements immobiliers cotées (SIIC) - Sortie du régime et obligations déclaratives
+- [BOI-IS-CHAMP-30-30](boi_is_champ_30_30.md): IS - Champ d'application et territorialité - Exonérations - Organismes contribuant à l'aménagement du territoire et à la construction d'immeubles et sociétés facilitant le logement des salariés et leur mobilité
+- [BOI-IS-CHAMP-30-30-10](boi_is_champ_30_30_10.md): IS - Champ d'application et territorialité - Exonérations - Organismes contribuant à l'aménagement du territoire et à la construction d'immeubles - Organismes de logement social
+- [BOI-IS-CHAMP-30-30-10-10](boi_is_champ_30_30_10_10.md): IS - Champ d'application et territorialité - Exonérations - Organismes contribuant à l'aménagement du territoire et à la construction d'immeubles - Organismes de logement social - Organismes exonérés
+- [BOI-IS-CHAMP-30-30-10-15](boi_is_champ_30_30_10_15.md): IS - Champ d'application et territorialité - Exonérations - Organismes contribuant à l'aménagement du territoire et à la construction d'immeubles - Organismes de logement social - Opérations exonérées
+- [BOI-IS-CHAMP-30-30-10-20](boi_is_champ_30_30_10_20.md): IS - Champ d'application et territorialité - Exonérations - Organismes contribuant à l'aménagement du territoire et à la construction d'immeubles - Organismes de logement social - Mise en œuvre des exonérations
+- [BOI-IS-CHAMP-30-30-20](boi_is_champ_30_30_20.md): IS - Champ d'application et territorialité - Exonérations - Organismes effectuant des opérations de lotissement et sociétés coopératives de construction
+- [BOI-IS-CHAMP-30-30-30](boi_is_champ_30_30_30.md): IS - Champ d'application et territorialité - Exonérations - Sociétés facilitant le logement des salariés et leur mobilité
+- [BOI-IS-CHAMP-30-40](boi_is_champ_30_40.md): IS - Champ d'application et territorialité - Exonérations - Sociétés mobilières d'investissement (SICAF et SICAV)
+- [BOI-IS-CHAMP-30-50](boi_is_champ_30_50.md): IS - Champ d'application et territorialité - Exonérations - Sociétés de capital-risque (SCR)
+- [BOI-IS-CHAMP-30-50-10](boi_is_champ_30_50_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés de capital-risque (SCR) - Statut juridique
+- [BOI-IS-CHAMP-30-50-20](boi_is_champ_30_50_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés de capital-risque (SCR) - Régime fiscal
+- [BOI-IS-CHAMP-30-60](boi_is_champ_30_60.md): IS - Champ d'application et territorialité - Exonérations - Organismes publics
+- [BOI-IS-CHAMP-30-70](boi_is_champ_30_70.md): IS - Champ d'application et territorialité - Exonérations - Organismes sans but lucratif et organisations syndicales
+- [BOI-IS-CHAMP-30-80](boi_is_champ_30_80.md): IS - Champ d'application et territorialité - Exonérations - Sociétés immobilières d'investissement (SII)
+- [BOI-IS-CHAMP-30-80-10](boi_is_champ_30_80_10.md): IS - Champ d'application et territorialité - Exonérations - Sociétés immobilières d'investissement (SII) - Statut juridique
+- [BOI-IS-CHAMP-30-80-20](boi_is_champ_30_80_20.md): IS - Champ d'application et territorialité - Exonérations - Sociétés immobilières d'investissement (SII) - Régime fiscal
+- [BOI-IS-CHAMP-30-90](boi_is_champ_30_90.md): IS - Champ d'application et territorialité - Exonérations - Sociétés immobilières de gestion (SIG)
+- [BOI-IS-CHAMP-40](boi_is_champ_40.md): IS - Champ d'application et territorialité - Option pour l'impôt sur les sociétés
+- [BOI-IS-CHAMP-50](boi_is_champ_50.md): IS - Champ d'application et territorialité - Régimes particuliers
+- [BOI-IS-CHAMP-50-10](boi_is_champ_50_10.md): IS - Champ d'application et territorialité - Régimes particuliers - Établissements et organismes de recherche et d'enseignement supérieur
+- [BOI-IS-CHAMP-50-20](boi_is_champ_50_20.md): IS - Champ d'application et territorialité - Régimes particuliers - Société anonyme de gestion de stocks de sécurité (SAGESS)
+- [BOI-IS-CHAMP-50-30](boi_is_champ_50_30.md): IS - Champ d'application et territorialité - Régimes particuliers - Sociétés unipersonnelles d'investissement à risque (SUIR)
+- [BOI-IS-CHAMP-60](boi_is_champ_60.md): IS - Champ d'application et territorialité - Territorialité
+- [BOI-IS-CHAMP-60-10](boi_is_champ_60_10.md): IS - Champ d'application et territorialité - Principes généraux de détermination du lieu d'imposition
+- [BOI-IS-CHAMP-60-10-10](boi_is_champ_60_10_10.md): IS - Champ d'application et territorialité - Définition des règles de territorialité
+- [BOI-IS-CHAMP-60-10-20](boi_is_champ_60_10_20.md): IS - Champ d'application et territorialité - Détermination du lieu d'imposition des entreprises dont le siège est situé en France
+- [BOI-IS-CHAMP-60-10-30](boi_is_champ_60_10_30.md): IS - Champ d'application et territorialité - Détermination du lieu d'imposition des entreprises dont le siège est situé hors de France
+- [BOI-IS-CHAMP-60-10-40](boi_is_champ_60_10_40.md): IS - Champ d'application et territorialité - Détermination du lieu d'imposition lorsque l'activité est exercée conjointement en France et à l'étranger
+- [BOI-IS-CHAMP-60-20](boi_is_champ_60_20.md): IS - Champ d'application et territorialité - Dérogations légales aux principes généraux de détermination du lieu d'imposition
+- [BOI-IS-CHAMP-60-20-10](boi_is_champ_60_20_10.md): IS - Champ d'application et territorialité - Dérogations légales aux principes généraux de détermination du lieu d'imposition - Entreprises placées sous la dépendance ou possédant le contrôle d'entreprises étrangères
+- [BOI-IS-CHAMP-60-20-20](boi_is_champ_60_20_20.md): IS - Champ d'application et territorialité - Dérogations légales aux principes généraux de détermination du lieu d'imposition - Paiements à des personnes domiciliées à l'étranger et soumises à un régime fiscal privilégié
+- [BOI-IS-CHAMP-60-20-30](boi_is_champ_60_20_30.md): IS - Champ d'application et territorialité - Dérogations légales aux principes généraux de détermination du lieu d'imposition - Sommes perçues par une personne physique ou morale étrangère en contrepartie de services rendus ou de droits concédés par une personne physique ou morale domiciliée ou établie en France
+- [BOI-IS-CHAMP-60-20-40](boi_is_champ_60_20_40.md): IS - Champ d'application et territorialité - Dérogations légales aux principes généraux de détermination du lieu d'imposition - Déficits réalisés par les petites et moyennes entreprises (PME) françaises au travers de leurs filiales ou succursales à l'étranger

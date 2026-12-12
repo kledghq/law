@@ -1,0 +1,50 @@
+# BOFiP, CF / IOR
+
+46 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-CF-IOR](boi_cf_ior.md): CF - Procédures de rectification et d'imposition d'office
+- [BOI-CF-IOR-10](boi_cf_ior_10.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire
+- [BOI-CF-IOR-10-10](boi_cf_ior_10_10.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Champ d'application de la procédure de rectification contradictoire
+- [BOI-CF-IOR-10-20](boi_cf_ior_10_20.md): CF - Procédures de rectification et d'imposition d'office - Règles relatives au contrôle et à la rectification des résultats
+- [BOI-CF-IOR-10-30](boi_cf_ior_10_30.md): CF - Procédures de rectification et d'imposition d'office - Règles relatives à l'envoi de la proposition de rectification
+- [BOI-CF-IOR-10-40](boi_cf_ior_10_40.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Règles relatives au contenu de la proposition de rectification
+- [BOI-CF-IOR-10-50](boi_cf_ior_10_50.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Effets de la proposition de rectification et de la réponse du contribuable
+- [BOI-CF-IOR-10-50-10](boi_cf_ior_10_50_10.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Effets de la proposition de rectification et de la réponse du contribuable - Effets de la proposition de rectification
+- [BOI-CF-IOR-10-50-20](boi_cf_ior_10_50_20.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Effets de la proposition de rectification et de la réponse du contribuable - Suites données par le contribuable à la proposition de rectification
+- [BOI-CF-IOR-10-50-30](boi_cf_ior_10_50_30.md): CF - Procédures de rectification et d'imposition d'office - Procédure de rectification contradictoire - Effets de la proposition de rectification et de la réponse du contribuable - Conséquences pour l'administration de la réponse du contribuable à la proposition de rectification
+- [BOI-CF-IOR-10-60](boi_cf_ior_10_60.md): CF - Procédures de rectification et d'imposition d'office - Intervention de la commission départementale ou nationale des impôts directs et des taxes sur le chiffre d'affaires, du comité consultatif du crédit d'impôt pour dépenses de recherche ou de la commission départementale de conciliation
+- [BOI-CF-IOR-20](boi_cf_ior_20.md): CF - Procédures de rectification et d'imposition d'office - Procédures de régularisation en cours de contrôle
+- [BOI-CF-IOR-20-10](boi_cf_ior_20_10.md): CF - Procédures de rectification et d’imposition d’office - Procédures de régularisation en cours de contrôle - Procédure de régularisation en cours de contrôle prévue à l’article L. 62 du livre des procédures fiscales
+- [BOI-CF-IOR-20-15](boi_cf_ior_20_15.md): CF - Procédures de rectification et d'imposition d'office - Procédure de régularisation en cours d'examen de comptabilité
+- [BOI-CF-IOR-20-20](boi_cf_ior_20_20.md): CF - Procédure de régularisation en cas de rectification portant sur des transferts de bénéfices à l'étranger ou de remise en cause de la déductibilité d'une charge
+- [BOI-CF-IOR-30](boi_cf_ior_30.md): CF - Procédures de rectification et d'imposition d'office - Procédures de l'abus de droit fiscal
+- [BOI-CF-IOR-30-10](boi_cf_ior_30_10.md): CF - Procédures de rectification et d'imposition d'office - Procédures de l'abus de droit fiscal - Procédure de l'abus de droit fiscal au sens de l'article L. 64 du LPF
+- [BOI-CF-IOR-30-20](boi_cf_ior_30_20.md): CF - Procédures de rectification et d'imposition d'office - Procédures de l'abus de droit fiscal - Procédure de l'abus de droit fiscal au sens de l'article L. 64 A du LPF
+- [BOI-CF-IOR-30-30](boi_cf_ior_30_30.md): CF - Procédures de rectification et d'imposition d'office - Procédures de l'abus de droit fiscal - Comité de l'abus de droit fiscal
+- [BOI-CF-IOR-40](boi_cf_ior_40.md): CF - Procédures de rectification et d'imposition d'office - Évaluation d'office en cas d'opposition à contrôle fiscal
+- [BOI-CF-IOR-50](boi_cf_ior_50.md): CF - Procédures de rectification et d'imposition d'office - Procédures de taxation et d'évaluation d'office
+- [BOI-CF-IOR-50-10](boi_cf_ior_50_10.md): CF - Procédures de rectification et d'imposition d'office - Mise en oeuvre des procédures de taxation ou d'évaluation d'office en cas de défaut ou dépôt tardif de déclaration
+- [BOI-CF-IOR-50-10-10](boi_cf_ior_50_10_10.md): CF - Procédures de rectification et d'imposition d'office - Conditions de mise en œuvre de l'évaluation d'office (EO) en cas de défaut ou dépôt tardif de déclaration
+- [BOI-CF-IOR-50-10-20](boi_cf_ior_50_10_20.md): CF - Procédures de rectification et d'imposition d'office - Conditions de mise en œuvre de la taxation d'office (TO) en cas de défaut ou dépôt tardif de déclaration
+- [BOI-CF-IOR-50-10-20-10](boi_cf_ior_50_10_20_10.md): CF - Procédures de rectification et d'imposition d'office - Conditions de mise en œuvre de la taxation d'office (TO) en cas de défaut ou dépôt tardif de déclaration - Impôts et déclarations concernés
+- [BOI-CF-IOR-50-10-20-20](boi_cf_ior_50_10_20_20.md): CF - Procédures de rectification et d'imposition d'office - Conditions de mise en œuvre de la taxation d'office (TO) en cas de défaut ou dépôt tardif de déclaration - Manquements sanctionnés par la TO
+- [BOI-CF-IOR-50-20](boi_cf_ior_50_20.md): CF - Procédures de rectification et d'imposition d'office - Modalités d'établissement de l'imposition d'office et sanctions applicables en cas de défaut ou dépôt tardif de déclaration
+- [BOI-CF-IOR-50-30](boi_cf_ior_50_30.md): CF - Procédures de rectification et d'imposition d'office - Mise en oeuvre des procédures de taxation ou d'évaluation d'office en cas d'absence ou insuffisance de réponse aux demandes d'éclaircissements et de justifications, en cas de défaut de désignation d'un représentant en France ou en matière de régime micro-entreprise (BIC) ou déclaratif spécial (BNC)
+- [BOI-CF-IOR-60](boi_cf_ior_60.md): CF - Procédures de rectification et d'imposition d'office - Modalités particulières de contrôle
+- [BOI-CF-IOR-60-10](boi_cf_ior_60_10.md): CF - Procédures de rectification et d'imposition d'office - Modalités particulières de contrôle - Dispositions diverses
+- [BOI-CF-IOR-60-20](boi_cf_ior_60_20.md): CF - Procédures de rectification et d'imposition d'office - Taxation d'après les éléments du train de vie
+- [BOI-CF-IOR-60-20-10](boi_cf_ior_60_20_10.md): CF - Procédures de rectification et d'imposition d'office - Évaluation forfaitaire minimale d'après certains éléments du train de vie
+- [BOI-CF-IOR-60-20-10-10](boi_cf_ior_60_20_10_10.md): CF - Procédures de rectification et d'imposition d'office - Evaluation forfaitaire minimale - Mise en œuvre des dispositions de taxation en fonction des éléments du train de vie
+- [BOI-CF-IOR-60-20-10-20](boi_cf_ior_60_20_10_20.md): CF – Procédures de rectification et d'imposition d'office – Évaluation forfaitaire minimale - Détermination de la base forfaitaire d'imposition afférente aux moyens de transport
+- [BOI-CF-IOR-60-20-10-30](boi_cf_ior_60_20_10_30.md): CF – Procédures de rectification et d'imposition d'office – Évaluation forfaitaire minimale - Détermination de la base forfaitaire d'imposition afférente aux éléments du train de vie autres que les moyens de transports
+- [BOI-CF-IOR-60-20-20](boi_cf_ior_60_20_20.md): CF - Procédures de rectification et d'imposition d'office – Taxation forfaitaire d'après certains éléments du train de vie liés à des activités occultes ou illégales
+- [BOI-CF-IOR-60-30](boi_cf_ior_60_30.md): CF - Procédures de rectification et d'imposition d'office - Modalités particulières de contrôle - Contrôle des groupes de sociétés
+- [BOI-CF-IOR-60-40](boi_cf_ior_60_40.md): CF - Procédures de rectification et d'imposition d'office - Contrôle des comptabilités informatisées
+- [BOI-CF-IOR-60-40-10](boi_cf_ior_60_40_10.md): CF - Procédures de rectification et d'imposition d'office - Contrôle des comptabilités informatisées - Représentation de la comptabilité par la remise d'une copie des fichiers des écritures comptables
+- [BOI-CF-IOR-60-40-20](boi_cf_ior_60_40_20.md): CF - Procédures de rectification et d'imposition d'office - Contrôle des comptabilités informatisées - Format du fichier des écritures comptables
+- [BOI-CF-IOR-60-40-30](boi_cf_ior_60_40_30.md): CF - Procédures de rectification et d'imposition d'office - Contrôle des comptabilités informatisées - Mise en oeuvre de traitements informatiques
+- [BOI-CF-IOR-60-40-40](boi_cf_ior_60_40_40.md): CF - Procédures de rectification et d'imposition d'office - Contrôle des comptabilités informatisées - Copie et emport de fichiers informatiques lors d'un contrôle inopiné
+- [BOI-CF-IOR-60-50](boi_cf_ior_60_50.md): CF - Procédures de rectification et d’imposition d’office - Modalités particulières de contrôle - Contrôle des prix de transfert
+- [BOI-CF-IOR-60-60](boi_cf_ior_60_60.md): CF – Procédures de rectification et d'imposition d'office – Contrôle des contributions indirectes
+- [BOI-CF-IOR-60-70](boi_cf_ior_60_70.md): IR - BIC - CF - Procédures de rectification et d'imposition d'office - Modalités particulières de contrôle - Examen des comptes financiers du contribuable en cas de non respect de ses obligations déclaratives relatives aux comptes, contrats de capitalisation et placements à l’étranger
+- [BOI-LETTRE-000236](boi_lettre_000236.md): LETTRE - CF - Modèle de demande du bénéfice de la procédure de régularisation en cas de rectification portant sur des transferts de bénéfices à l'étranger ou de remise en cause de la déductibilité d'une charge (LPF, art. L. 62 A)

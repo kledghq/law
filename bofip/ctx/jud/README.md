@@ -1,0 +1,59 @@
+# BOFiP, CTX / JUD
+
+55 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-CTX-JUD](boi_ctx_jud.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant les juridictions de l'ordre judiciaire
+- [BOI-CTX-JUD-10](boi_ctx_jud_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant les juridictions de l'ordre judiciaire - Procédure devant le Tribunal de grande instance (TGI)
+- [BOI-CTX-JUD-10-10](boi_ctx_jud_10_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Compétence du TGI
+- [BOI-CTX-JUD-10-20](boi_ctx_jud_10_20.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Introduction des instances devant le TGI
+- [BOI-CTX-JUD-10-20-10](boi_ctx_jud_10_20_10.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) – Introduction des instances - Engagement de la procédure et saisine du TGI
+- [BOI-CTX-JUD-10-20-20](boi_ctx_jud_10_20_20.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) – Introduction des instances - Délais d'introduction
+- [BOI-CTX-JUD-10-20-30](boi_ctx_jud_10_20_30.md): CTX – Contentieux de l’assiette de l’impôt - Procédure devant le tribunal judiciaire (TJ) – Introduction des instances - Forme et contenu de l’assignation
+- [BOI-CTX-JUD-10-30](boi_ctx_jud_10_30.md): CTX - Procédure contentieuse – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Instruction des instances et mesures spéciales d'instruction
+- [BOI-CTX-JUD-10-30-10](boi_ctx_jud_10_30_10.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Instruction des instances
+- [BOI-CTX-JUD-10-30-20](boi_ctx_jud_10_30_20.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal de grande instance - Mesures spéciales d'instruction
+- [BOI-CTX-JUD-10-40](boi_ctx_jud_10_40.md): CTX - Procédure contentieuse – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Incidents de procédure
+- [BOI-CTX-JUD-10-40-10](boi_ctx_jud_10_40_10.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) - Incidents de procédure – Exceptions
+- [BOI-CTX-JUD-10-40-20](boi_ctx_jud_10_40_20.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grand instance - Incidents de procédure - Fins de non-recevoir
+- [BOI-CTX-JUD-10-40-30](boi_ctx_jud_10_40_30.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) – Incidents de procédure - Question prioritaire de constitutionnalité et questions préjudicielles
+- [BOI-CTX-JUD-10-40-40](boi_ctx_jud_10_40_40.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le Tribunal de grande instance (TGI) – Incidents de procédure - Demandes incidentes
+- [BOI-CTX-JUD-10-40-50](boi_ctx_jud_10_40_50.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) - Incidents de procédure – Incidents d'instance proprement dits
+- [BOI-CTX-JUD-10-50](boi_ctx_jud_10_50.md): CTX - Procédure contentieuse – Contentieux de l'assiette de l'impôt – Procédure devant le Tribunal de grande instance (TGI) – Jugement
+- [BOI-CTX-JUD-10-50-10](boi_ctx_jud_10_50_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le Tribunal de grande instance (TGI) - Jugement – Composition du tribunal
+- [BOI-CTX-JUD-10-50-20](boi_ctx_jud_10_50_20.md): CTX – Procédure contentieuse - Contentieux de l'assiette de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) - Jugement - Procédure à l'audience
+- [BOI-CTX-JUD-10-50-30](boi_ctx_jud_10_50_30.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) – Jugement – Demande d'avis
+- [BOI-CTX-JUD-10-50-40](boi_ctx_jud_10_50_40.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) - Jugement - Rédaction du jugement
+- [BOI-CTX-JUD-10-50-50](boi_ctx_jud_10_50_50.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) - Jugement - Notification et exécution
+- [BOI-CTX-JUD-10-60](boi_ctx_jud_10_60.md): CTX – Contentieux de l'assiette de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) - Voies de recours contre les jugements des TGI
+- [BOI-CTX-JUD-10-70](boi_ctx_jud_10_70.md): CTX - Contentieux de l'assiette de l'impôt – Procédures de référés devant le Tribunal de grande instance (TGI)
+- [BOI-CTX-JUD-10-70-10](boi_ctx_jud_10_70_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Procédure du référé fiscal devant le TGI
+- [BOI-CTX-JUD-10-70-20](boi_ctx_jud_10_70_20.md): CTX - Contentieux de l'assiette de l'impôt – Procédure devant le tribunal de grande instance (TGI) – Procédure du référé relatif à l'arrêt ou à l'aménagement de l'exécution provisoire du jugement du TGI
+- [BOI-CTX-JUD-10-70-30](boi_ctx_jud_10_70_30.md): CTX – Contentieux de l'assiette de l'impôt - Procédures de référés devant le tribunal de grande instance – Compétence générale du Président du TGI en matière de référé
+- [BOI-CTX-JUD-10-80](boi_ctx_jud_10_80.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le Tribunal de grande instance (TGI) – Dépens et frais irrépétibles devant le TGI
+- [BOI-CTX-JUD-10-80-10](boi_ctx_jud_10_80_10.md): CTX – Contentieux de l'assiette de l'impôt Procédure devant le tribunal de grande instance (TGI) – Dépens et frais irrépétibles devant le TGI –Dépens
+- [BOI-CTX-JUD-10-80-20](boi_ctx_jud_10_80_20.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant le tribunal de grande instance (TGI) – Frais irrépétibles
+- [BOI-CTX-JUD-20](boi_ctx_jud_20.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la Cour d'appel (CA)
+- [BOI-CTX-JUD-20-10](boi_ctx_jud_20_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la Cour d'appel (CA) - Caractéristiques générales de la procédure d'appel
+- [BOI-CTX-JUD-20-20](boi_ctx_jud_20_20.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la cour d'appel (CA)
+- [BOI-CTX-JUD-20-20-10](boi_ctx_jud_20_20_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la cour d'appel (CA) – Compétence de la CA
+- [BOI-CTX-JUD-20-20-20](boi_ctx_jud_20_20_20.md): CTX - Contentieux de l'assiette de l'impôt - Procédure devant la cour d'appel (CA) - Délai d'appel
+- [BOI-CTX-JUD-20-20-30](boi_ctx_jud_20_20_30.md): CTX – Contentieux de l'assiette de l'impôt - Procédure d'appel devant la cour d'appel (CA) - Formation de l'appel
+- [BOI-CTX-JUD-20-20-40](boi_ctx_jud_20_20_40.md): CTX – Contentieux de l'assiette de l'impôt - Instruction de l'appel devant la cour d'appel (CA)
+- [BOI-CTX-JUD-20-20-50](boi_ctx_jud_20_20_50.md): CTX - Procédures contentieuses – Contentieux de l'assiette de l'impôt - Audience devant la cour d'appel (CA)
+- [BOI-CTX-JUD-20-20-60](boi_ctx_jud_20_20_60.md): CTX - Procédure devant la cour d'appel (CA) – Question prioritaire de constitutionnalité et questions préjudicielles
+- [BOI-CTX-JUD-20-20-70](boi_ctx_jud_20_20_70.md): CTX – Contentieux de l'assiette de l'impôt - Procédure devant la cour d'appel (CA) - Arrêt de la CA
+- [BOI-CTX-JUD-20-20-80](boi_ctx_jud_20_20_80.md): CTX - Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la cour d'appel (CA) - Frais et dépens
+- [BOI-CTX-JUD-20-30](boi_ctx_jud_20_30.md): CTX - Procédures contentieuses – Contentieux de l'assiette de l'impôt – Procédure devant la cour d'appel (CA) - Voies de recours contre les arrêts de la CA
+- [BOI-CTX-JUD-20-40](boi_ctx_jud_20_40.md): CTX - Procédures contentieuses – Contentieux de l'assiette de l'impôt - Procédure devant la cour d'appel (CA) - Procédures particulières
+- [BOI-CTX-JUD-30](boi_ctx_jud_30.md): CTX - Procédures contentieuses – Le contentieux de l'assiette de l'impôt – Procédure devant la Cour de cassation
+- [BOI-CTX-JUD-30-10](boi_ctx_jud_30_10.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la Cour de cassation – Caractéristiques générales du pourvoi devant la Cour de cassation
+- [BOI-CTX-JUD-30-10-10](boi_ctx_jud_30_10_10.md): CTX - Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de cassation (C. Cass) – Conditions générales du pourvoi
+- [BOI-CTX-JUD-30-10-20](boi_ctx_jud_30_10_20.md): CTX - Procédures contentieuses - Procédure devant la Cour de Cassation (C. Cass) - CompétencesCTX - Procédures contentieuses - Procédure devant la Cour de Cassation (C. Cass) - Compétences
+- [BOI-CTX-JUD-30-20](boi_ctx_jud_30_20.md): CTX - Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de Cassation - Introduction du pourvoi
+- [BOI-CTX-JUD-30-30](boi_ctx_jud_30_30.md): CTX - Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de Cassation (C.Cass.) - Dénonciation du pourvoi au défendeur
+- [BOI-CTX-JUD-30-40](boi_ctx_jud_30_40.md): CTX – Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de Cassation (C. Cass) - Instruction du pourvoi et déroulement de la procédure
+- [BOI-CTX-JUD-30-50](boi_ctx_jud_30_50.md): CTX - Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de Cassation (C. Cass.) - Incidents de procédure
+- [BOI-CTX-JUD-30-60](boi_ctx_jud_30_60.md): CTX – Contentieux de l'assiette de l'impôt – Procédure devant la Cour de Cassation (C. Cass.) - Jugement de l'affaire
+- [BOI-CTX-JUD-30-70](boi_ctx_jud_30_70.md): CTX – Procédures contentieuses - Contentieux de l'assiette - Procédure devant la Cour de Cassation (C.Cass) - Voies de recours contre les arrêts de la Cour de Cassation
+- [BOI-CTX-JUD-30-80](boi_ctx_jud_30_80.md): CTX – Procédures Contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de cassation (C. Cass.) - Dépens et frais irrépétibles
+- [BOI-CTX-JUD-30-90](boi_ctx_jud_30_90.md): CTX – Procédures contentieuses - Contentieux de l'assiette de l'impôt - Procédure devant la Cour de Cassation (C. Cass.) - Juridiction de renvoi

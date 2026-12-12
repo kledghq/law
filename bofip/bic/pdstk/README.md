@@ -1,0 +1,54 @@
+# BOFiP, BIC / PDSTK
+
+50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-PDSTK](boi_bic_pdstk.md): BIC - Produits et stocks
+- [BOI-BIC-PDSTK-10](boi_bic_pdstk_10.md): BIC - Produits et stocks - Produits
+- [BOI-BIC-PDSTK-10-10](boi_bic_pdstk_10_10.md): BIC - Produits et stocks - Produits d'exploitation
+- [BOI-BIC-PDSTK-10-10-10](boi_bic_pdstk_10_10_10.md): BIC - Produits et stocks - Produits d'exploitation - Ventes, travaux et prestations de service
+- [BOI-BIC-PDSTK-10-10-20](boi_bic_pdstk_10_10_20.md): BIC - Produits et stocks - Produits d'exploitation - Produits autres que les ventes, travaux et prestations de service
+- [BOI-BIC-PDSTK-10-20](boi_bic_pdstk_10_20.md): BIC - Produits et stocks - Produits financiers
+- [BOI-BIC-PDSTK-10-20-10](boi_bic_pdstk_10_20_10.md): BIC - Produits et stocks - Participations dans une société passible de l'IS détenues par une entreprise soumise à l'IR
+- [BOI-BIC-PDSTK-10-20-100](boi_bic_pdstk_10_20_100.md): BIC - Produits et stocks - Titres à revenu fixe détenus par les entreprises d'assurance et de capitalisation
+- [BOI-BIC-PDSTK-10-20-110](boi_bic_pdstk_10_20_110.md): BIC - Produits et stocks - Copropriétés d'étalon
+- [BOI-BIC-PDSTK-10-20-110-10](boi_bic_pdstk_10_20_110_10.md): BIC - Produits et stocks - Copropriétés d'étalon - Régimes juridiques
+- [BOI-BIC-PDSTK-10-20-110-20](boi_bic_pdstk_10_20_110_20.md): BIC - Produits et stocks - Copropriétés d'étalon - Régime fiscal
+- [BOI-BIC-PDSTK-10-20-110-30](boi_bic_pdstk_10_20_110_30.md): BIC - Produits et stocks - Copropriétés d'étalon - Cas pratiques d'imposition des propriétaires
+- [BOI-BIC-PDSTK-10-20-20](boi_bic_pdstk_10_20_20.md): BIC - Produits et stocks - Revenus des valeurs mobilières autres que les actions ou parts sociales
+- [BOI-BIC-PDSTK-10-20-30](boi_bic_pdstk_10_20_30.md): BIC - Produits et stocks - Intérêts de produits financiers
+- [BOI-BIC-PDSTK-10-20-40](boi_bic_pdstk_10_20_40.md): BIC - Produits et stocks - Créances négociables sur un marché réglementé
+- [BOI-BIC-PDSTK-10-20-50](boi_bic_pdstk_10_20_50.md): BIC - Produits et stocks - Rachat de créances pour un prix inférieur à leur montant nominal
+- [BOI-BIC-PDSTK-10-20-60](boi_bic_pdstk_10_20_60.md): BIC - Produits et stocks - Primes de remboursement
+- [BOI-BIC-PDSTK-10-20-60-10](boi_bic_pdstk_10_20_60_10.md): BIC - Produits et stocks - Primes de remboursement - Champ d'application du régime spécial
+- [BOI-BIC-PDSTK-10-20-60-20](boi_bic_pdstk_10_20_60_20.md): BIC - Produits et stocks - Primes de remboursement - Modalités d'imposition
+- [BOI-BIC-PDSTK-10-20-70](boi_bic_pdstk_10_20_70.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme
+- [BOI-BIC-PDSTK-10-20-70-10](boi_bic_pdstk_10_20_70_10.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Contrats à terme d'instruments financiers en cours à la clôture de l'exercice
+- [BOI-BIC-PDSTK-10-20-70-20](boi_bic_pdstk_10_20_70_20.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Couverture du risque d'une opération de l'un des deux exercices suivants
+- [BOI-BIC-PDSTK-10-20-70-30](boi_bic_pdstk_10_20_70_30.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Pertes afférentes à des positions symétriques
+- [BOI-BIC-PDSTK-10-20-70-40](boi_bic_pdstk_10_20_70_40.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Couverture des opérations soumises à un risque de change
+- [BOI-BIC-PDSTK-10-20-70-50](boi_bic_pdstk_10_20_70_50.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Cas particulier des contrats d'option
+- [BOI-BIC-PDSTK-10-20-70-60](boi_bic_pdstk_10_20_70_60.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Régularisations extra-comptables
+- [BOI-BIC-PDSTK-10-20-70-70](boi_bic_pdstk_10_20_70_70.md): BIC - Produits et stocks - Opérations réalisées par les entreprises sur les marchés financiers à terme - Cas pratiques d'opérations réalisées sur les marchés financiers à terme
+- [BOI-BIC-PDSTK-10-20-80](boi_bic_pdstk_10_20_80.md): BIC - Produits et stocks - Opérations réalisées par les établissements de crédit et les entreprises d’investissement
+- [BOI-BIC-PDSTK-10-20-80-10](boi_bic_pdstk_10_20_80_10.md): BIC - Produits et stocks - Titres de transaction détenus par les établissements de crédit et les entreprises d’investissement
+- [BOI-BIC-PDSTK-10-20-80-20](boi_bic_pdstk_10_20_80_20.md): BIC - Produits et stocks - Titres à revenu fixe détenus par les établissements de crédit et les entreprises d’investissement
+- [BOI-BIC-PDSTK-10-20-80-30](boi_bic_pdstk_10_20_80_30.md): BIC - Produits et stocks - Titres libellés en devises détenus par les établissements de crédit et les entreprises d’investissement
+- [BOI-BIC-PDSTK-10-20-80-40](boi_bic_pdstk_10_20_80_40.md): BIC - Produits et stocks - Contrats d'échange de taux d'intérêt ou de devises (swaps)
+- [BOI-BIC-PDSTK-10-20-90](boi_bic_pdstk_10_20_90.md): BIC - Produits et stocks - Produits financiers - Prêts de titres
+- [BOI-BIC-PDSTK-10-30](boi_bic_pdstk_10_30.md): BIC - Produits et stocks - Produits exceptionnels
+- [BOI-BIC-PDSTK-10-30-10](boi_bic_pdstk_10_30_10.md): BIC - Produits et stocks - Produits exceptionnels - Subventions
+- [BOI-BIC-PDSTK-10-30-10-10](boi_bic_pdstk_10_30_10_10.md): BIC - Produits et stocks - Subventions soumises au régime de droit commun
+- [BOI-BIC-PDSTK-10-30-10-20](boi_bic_pdstk_10_30_10_20.md): BIC - Produits et stocks - Subventions d'équipement et sommes perçues en raison d'opérations permettant la réalisation d'économies d'énergie ouvrant droit à l'attribution de certificats d'économie d'énergie
+- [BOI-BIC-PDSTK-10-30-10-30](boi_bic_pdstk_10_30_10_30.md): BIC - Produits et stocks - Subventions à l'industrie du cinéma
+- [BOI-BIC-PDSTK-10-30-10-40](boi_bic_pdstk_10_30_10_40.md): BIC - Produits et stocks - Aides publiques à la recherche
+- [BOI-BIC-PDSTK-10-30-10-50](boi_bic_pdstk_10_30_10_50.md): BIC - Produits et stocks - Primes à la construction
+- [BOI-BIC-PDSTK-10-30-20](boi_bic_pdstk_10_30_20.md): BIC - Produits et stocks - Produits exceptionnels - Indemnités
+- [BOI-BIC-PDSTK-10-30-30](boi_bic_pdstk_10_30_30.md): BIC - Produits et stocks - Produits exceptionnels - Profits autres que les subventions et les indemnités
+- [BOI-BIC-PDSTK-20](boi_bic_pdstk_20.md): BIC - Produits et stocks - Stocks et productions (ou travaux) en cours
+- [BOI-BIC-PDSTK-20-10](boi_bic_pdstk_20_10.md): BIC - Produits et stocks - Notion de stocks et de productions (ou travaux) en cours
+- [BOI-BIC-PDSTK-20-20](boi_bic_pdstk_20_20.md): BIC - Produits et stocks - Evaluation des stocks et des productions (ou travaux) en cours
+- [BOI-BIC-PDSTK-20-20-10](boi_bic_pdstk_20_20_10.md): BIC - Produits et stocks - Evaluation des stocks
+- [BOI-BIC-PDSTK-20-20-10-10](boi_bic_pdstk_20_20_10_10.md): BIC - Produits et stocks - Valorisation des stocks
+- [BOI-BIC-PDSTK-20-20-10-20](boi_bic_pdstk_20_20_10_20.md): BIC - Produits et stocks - Dépréciation des stocks
+- [BOI-BIC-PDSTK-20-20-20](boi_bic_pdstk_20_20_20.md): BIC - Produits et stocks - Evaluation des productions (ou travaux) en cours
+- [BOI-BIC-PDSTK-20-30](boi_bic_pdstk_20_30.md): BIC - Produits et stocks - Modalités particulières d'évaluation

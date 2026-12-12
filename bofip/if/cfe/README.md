@@ -1,0 +1,112 @@
+# BOFiP, IF / CFE
+
+108 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-IF-CFE](boi_if_cfe.md): IF - Cotisation foncière des entreprises
+- [BOI-IF-CFE-10](boi_if_cfe_10.md): IF – Cotisation foncière des entreprises (CFE) – Champ d'application
+- [BOI-IF-CFE-10-10](boi_if_cfe_10_10.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes passibles de la CFE
+- [BOI-IF-CFE-10-10-10](boi_if_cfe_10_10_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes passibles de la CFE - Personnes physiques ou morales
+- [BOI-IF-CFE-10-10-20](boi_if_cfe_10_10_20.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes passibles de la CFE - Entités non dotées de la personnalité morale
+- [BOI-IF-CFE-10-20](boi_if_cfe_10_20.md): IF – Cotisation foncière des entreprises – Champ d'application - Activités passibles de la cotisation foncière des entreprises
+- [BOI-IF-CFE-10-20-10](boi_if_cfe_10_20_10.md): IF - Cotisation foncière des entreprises - Champ d’application - Activités passibles de la CFE - Territorialité
+- [BOI-IF-CFE-10-20-20](boi_if_cfe_10_20_20.md): IF - Cotisation foncière des entreprises - Champ d’application - Activités passibles de la CFE - Caractéristiques générales des activités imposables
+- [BOI-IF-CFE-10-20-20-10](boi_if_cfe_10_20_20_10.md): IF - Cotisation foncière des entreprises - Activités passibles de la cotisation foncière des entreprises - Caractère habituel
+- [BOI-IF-CFE-10-20-20-20](boi_if_cfe_10_20_20_20.md): IF - Cotisation foncière des entreprises - Champ d'application - Activités passibles de la CFE - Caractéristiques générales des activités imposables - Caractère professionnel - Activités sans but lucratif
+- [BOI-IF-CFE-10-20-20-30](boi_if_cfe_10_20_20_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Activités passibles de la cotisation foncière des entreprises - Caractéristiques générales des activités imposables - Caractère professionnel - Activités ne se rapportant pas à la gestion d'un patrimoine privé
+- [BOI-IF-CFE-10-20-20-40](boi_if_cfe_10_20_20_40.md): IF – Cotisation foncière des entreprises – Champ d'application - Activités passibles de la cotisation foncière des entreprises – Caractère professionnel - Activités non salariées
+- [BOI-IF-CFE-10-20-30](boi_if_cfe_10_20_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Activités passibles de la cotisation foncière des entreprises - Location ou sous-location d'immeubles nus
+- [BOI-IF-CFE-10-30](boi_if_cfe_10_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées
+- [BOI-IF-CFE-10-30-10](boi_if_cfe_10_30_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit permanentes
+- [BOI-IF-CFE-10-30-10-10](boi_if_cfe_10_30_10_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activités exercées par les organismes de l'État, les collectivités territoriales, les établissements publics et les ports
+- [BOI-IF-CFE-10-30-10-20](boi_if_cfe_10_30_10_20.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit permanentes - Exploitants agricoles
+- [BOI-IF-CFE-10-30-10-25](boi_if_cfe_10_30_10_25.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activité de méthanisation agricole
+- [BOI-IF-CFE-10-30-10-30](boi_if_cfe_10_30_10_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit permanentes - Sociétés coopératives agricoles et leurs unions, sociétés d'intérêt collectif agricole et organismes agricoles divers
+- [BOI-IF-CFE-10-30-10-40](boi_if_cfe_10_30_10_40.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activités industrielles et commerciales
+- [BOI-IF-CFE-10-30-10-45](boi_if_cfe_10_30_10_45.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Diffuseurs de presse spécialistes
+- [BOI-IF-CFE-10-30-10-50](boi_if_cfe_10_30_10_50.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit permanentes - Locations meublées et parties communes des immeubles loués ou sous-loués
+- [BOI-IF-CFE-10-30-10-60](boi_if_cfe_10_30_10_60.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activités non commerciales et assimilées
+- [BOI-IF-CFE-10-30-10-70](boi_if_cfe_10_30_10_70.md): IF – Cotisation foncière des entreprises - Personnes et activités exonérées – Exonérations de plein droit permanentes – Concessionnaires de mines
+- [BOI-IF-CFE-10-30-10-80](boi_if_cfe_10_30_10_80.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activités à caractère social
+- [BOI-IF-CFE-10-30-10-90](boi_if_cfe_10_30_10_90.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit permanentes - Activités artisanales et assimilées
+- [BOI-IF-CFE-10-30-20](boi_if_cfe_10_30_20_20190626.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit temporaires
+- [BOI-IF-CFE-10-30-20](boi_if_cfe_10_30_20_20190626.md): IF - Cotisation foncière des entreprises - Exonération de plein droit temporaire en faveur des « jeunes avocats »
+- [BOI-IF-CFE-10-30-20-20](boi_if_cfe_10_30_20_20.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit temporaires - Auto-entrepreneurs
+- [BOI-IF-CFE-10-30-20-30](boi_if_cfe_10_30_20_30.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations de plein droit temporaires - Activité de méthanisation agricole
+- [BOI-IF-CFE-10-30-30](boi_if_cfe_10_30_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives permanentes
+- [BOI-IF-CFE-10-30-30-10](boi_if_cfe_10_30_30_10.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations facultatives permanentes - Caisses de crédit municipal
+- [BOI-IF-CFE-10-30-30-20](boi_if_cfe_10_30_30_20.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives permanentes - Entreprises de spectacles vivants et établissements cinématographiques
+- [BOI-IF-CFE-10-30-30-30](boi_if_cfe_10_30_30_30.md): IF - Cotisation foncière des entreprises - Exonérations facultatives permanentes - Services d'activités industrielles et commerciales
+- [BOI-IF-CFE-10-30-30-40](boi_if_cfe_10_30_30_40.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations facultatives permanentes - Librairies indépendantes de référence labellisées
+- [BOI-IF-CFE-10-30-30-45](boi_if_cfe_10_30_30_45.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations facultatives permanentes - Librairies autres que les librairies indépendantes de référence labellisées
+- [BOI-IF-CFE-10-30-30-50](boi_if_cfe_10_30_30_50.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives permanentes - Loueurs en meublé
+- [BOI-IF-CFE-10-30-30-60](boi_if_cfe_10_30_30_60_20170301.md): IF - Cotisation foncière des entreprises - Personnes et activités exonérées - Exonérations facultatives permanentes - Diffuseurs de presse spécialistes
+- [BOI-IF-CFE-10-30-30-60](boi_if_cfe_10_30_30_60_20190717.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives permanentes - Disquaires indépendants
+- [BOI-IF-CFE-10-30-30-70](boi_if_cfe_10_30_30_70.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives permanentes - Zones franches d’activité nouvelle génération situées dans les départements d’outre-mer (DOM)
+- [BOI-IF-CFE-10-30-40](boi_if_cfe_10_30_40.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l’aménagement du territoire
+- [BOI-IF-CFE-10-30-40-10](boi_if_cfe_10_30_40_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l'aménagement du territoire - Entreprises nouvelles (CGI, art. 1464 B et CGI, art. 1464 C)
+- [BOI-IF-CFE-10-30-40-20](boi_if_cfe_10_30_40_20.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l'aménagement du territoire - Entreprises implantées dans les zones d'aide à finalité régionale
+- [BOI-IF-CFE-10-30-40-30](boi_if_cfe_10_30_40_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l'aménagement du territoire - Entreprises implantées dans les zones d'aide à l'investissement des PME
+- [BOI-IF-CFE-10-30-40-40](boi_if_cfe_10_30_40_40.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l’aménagement du territoire - Zones de revitalisation rurale
+- [BOI-IF-CFE-10-30-40-50](boi_if_cfe_10_30_40_50.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l’aménagement du territoire - Zones de revitalisation des commerces en milieu rural
+- [BOI-IF-CFE-10-30-40-60](boi_if_cfe_10_30_40_60.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de l’aménagement du territoire - Entreprises et activités créées ou reprises dans les zones France ruralités revitalisation ou France ruralités revitalisation « plus »
+- [BOI-IF-CFE-10-30-45](boi_if_cfe_10_30_45.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit et facultative temporaires accordées pour les entreprises créées dans les bassins urbains à dynamiser
+- [BOI-IF-CFE-10-30-47](boi_if_cfe_10_30_47.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations de plein droit et facultative temporaires accordées pour les entreprises créées dans les zones de développement prioritaire
+- [BOI-IF-CFE-10-30-50](boi_if_cfe_10_30_50.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville
+- [BOI-IF-CFE-10-30-50-10](boi_if_cfe_10_30_50_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones urbaines sensibles et quartiers prioritaires de la politique de la ville
+- [BOI-IF-CFE-10-30-50-20](boi_if_cfe_10_30_50_20.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones de redynamisation urbaine
+- [BOI-IF-CFE-10-30-50-30](boi_if_cfe_10_30_50_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones franches urbaines de première génération
+- [BOI-IF-CFE-10-30-50-40](boi_if_cfe_10_30_50_40.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones franches urbaines de seconde génération
+- [BOI-IF-CFE-10-30-50-50](boi_if_cfe_10_30_50_50.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones franches urbaines-territoires entrepreneurs de troisième génération
+- [BOI-IF-CFE-10-30-50-60](boi_if_cfe_10_30_50_60.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Activités commerciales dans les quartiers prioritaires de la politique de la ville
+- [BOI-IF-CFE-10-30-50-70](boi_if_cfe_10_30_50_70.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Exonérations facultatives temporaires accordées dans le cadre de la politique de la ville - Zones de revitalisation des centres-villes
+- [BOI-IF-CFE-10-30-60](boi_if_cfe_10_30_60.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Autres exonérations facultatives temporaires
+- [BOI-IF-CFE-10-30-60-10](boi_if_cfe_10_30_60_10.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Médecins, auxiliaires médicaux et vétérinaires
+- [BOI-IF-CFE-10-30-60-20](boi_if_cfe_10_30_60_20.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Jeunes entreprises innovantes, jeunes entreprises universitaires, jeunes entreprises de croissance et jeunes entreprises d’innovation à impact
+- [BOI-IF-CFE-10-30-60-30](boi_if_cfe_10_30_60_30.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Exonération facultative temporaire en faveur des entreprises implantées dans les zones de recherche et de développement des pôles de compétitivité
+- [BOI-IF-CFE-10-30-60-40](boi_if_cfe_10_30_60_40.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Régime d'aide à l'investissement en Corse
+- [BOI-IF-CFE-10-30-60-50](boi_if_cfe_10_30_60_50.md): IF - Cotisation foncière des entreprises - Champ d’application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Bassins d’emploi à redynamiser
+- [BOI-IF-CFE-10-30-60-60](boi_if_cfe_10_30_60_60.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Exonération temporaire en faveur des créations et extensions d'établissement dans les zones de restructuration de la défense
+- [BOI-IF-CFE-10-30-60-70](boi_if_cfe_10_30_60_70.md): IF - Cotisation foncière des entreprises - Champ d'application - Personnes et activités exonérées - Autres exonérations facultatives temporaires - Zones franches d'activités ancienne génération en Guadeloupe, en Guyane, en Martinique, à La Réunion et à Mayotte
+- [BOI-IF-CFE-20](boi_if_cfe_20.md): IF - Cotisation foncière des entreprises – Base d'imposition
+- [BOI-IF-CFE-20-10](boi_if_cfe_20_10.md): IF – Cotisation foncière des entreprises - Base d'imposition – La période de référence
+- [BOI-IF-CFE-20-20](boi_if_cfe_20_20.md): IF - Cotisation foncière des entreprises - Détermination de la base d'imposition
+- [BOI-IF-CFE-20-20-10](boi_if_cfe_20_20_10.md): IF - Cotisation foncière des entreprises - Base d'imposition - Détermination de la base d'imposition - Définition des biens imposables
+- [BOI-IF-CFE-20-20-10-10](boi_if_cfe_20_20_10_10.md): IF - Cotisation foncière des entreprises - Base d'imposition -Immobilisations corporelles disponibles pour les besoins de l'activité professionnelle
+- [BOI-IF-CFE-20-20-10-20](boi_if_cfe_20_20_10_20.md): IF - Cotisation foncière des entreprises - Base d’imposition - Détermination de la base d’imposition - Définition des biens imposables - Immobilisations exonérées
+- [BOI-IF-CFE-20-20-20](boi_if_cfe_20_20_20.md): IF - Cotisation foncière des entreprises - Base d'imposition - Détermination de la base d'imposition - Détermination de la valeur locative imposable
+- [BOI-IF-CFE-20-20-20-10](boi_if_cfe_20_20_20_10.md): IF - Cotisation foncière des entreprises - Base d'imposition - Immobilisations évaluées comme en matière de taxes foncières
+- [BOI-IF-CFE-20-20-20-20](boi_if_cfe_20_20_20_20.md): IF - Cotisation foncière des entreprises - Base d'imposition - Valeur locative plancher
+- [BOI-IF-CFE-20-20-30](boi_if_cfe_20_20_30.md): IF - Cotisation foncière des entreprises - Base d'imposition - Réductions de valeur locative imposable
+- [BOI-IF-CFE-20-20-40](boi_if_cfe_20_20_40.md): IF - Cotisation foncière des entreprises - Base d'imposition - Cotisation minimum
+- [BOI-IF-CFE-20-20-40-10](boi_if_cfe_20_20_40_10.md): IF - Cotisation foncière des entreprises - Détermination de la base d'imposition - Cotisation minimum - Règles générales
+- [BOI-IF-CFE-20-20-40-20](boi_if_cfe_20_20_40_20.md): IF - Cotisation foncière des entreprises - Base d'imposition - Cotisation minimum - Dispositif de convergence des bases minimum
+- [BOI-IF-CFE-20-30](boi_if_cfe_20_30.md): IF - Cotisation foncière des entreprises - Réductions de la base d'imposition
+- [BOI-IF-CFE-20-30-10](boi_if_cfe_20_30_10.md): IF - Cotisation foncière des entreprises - Réduction de la base d'imposition - Artisans et entreprises assimilées
+- [BOI-IF-CFE-20-30-20](boi_if_cfe_20_30_20.md): IF - Cotisation foncière des entreprises - Réductions de la base d'imposition - Coopératives agricoles et entreprises assimilées
+- [BOI-IF-CFE-20-30-30](boi_if_cfe_20_30_30.md): IF - Cotisation foncière des entreprises - Réduction de la base d'imposition - Diffuseurs de presse
+- [BOI-IF-CFE-20-30-40](boi_if_cfe_20_30_40.md): IF - Cotisation foncière des entreprises - Réduction de la base d'imposition - Entreprises situées en Corse
+- [BOI-IF-CFE-20-30-50](boi_if_cfe_20_30_50.md): IF - Cotisation foncière des entreprises - Réductions de la base d'imposition - Création d'établissement
+- [BOI-IF-CFE-20-30-60](boi_if_cfe_20_30_60.md): IF - Cotisation foncière des entreprises - Réduction de la base d'imposition - Entreprises saisonnières
+- [BOI-IF-CFE-20-40](boi_if_cfe_20_40.md): IF - Cotisation foncière des entreprises – Base d'imposition – Lieu d'imposition –
+- [BOI-IF-CFE-20-40-10](boi_if_cfe_20_40_10.md): IF - Cotisation foncière des entreprises - Établissement de la cotisation - Lieu d'imposition - Cas général
+- [BOI-IF-CFE-20-40-20](boi_if_cfe_20_40_20.md): IF - Cotisation foncière des entreprises - Base d'imposition - Lieu d'imposition - Règles particulières de répartition
+- [BOI-IF-CFE-20-50](boi_if_cfe_20_50.md): IF - Cotisation foncière des entreprises - Base d'imposition - Annualité de la cotisation
+- [BOI-IF-CFE-20-50-10](boi_if_cfe_20_50_10.md): IF - Cotisation foncière des Entreprises - Annualité de la cotisation - Création et extension d'établissement
+- [BOI-IF-CFE-20-50-20](boi_if_cfe_20_50_20.md): IF - Cotisation foncière des entreprises - Annualité de la cotisation - Cessation d'activité
+- [BOI-IF-CFE-20-50-30](boi_if_cfe_20_50_30.md): IF - Cotisation foncière des entreprises - Annualité de la cotisation - Changement d'exploitant
+- [BOI-IF-CFE-30](boi_if_cfe_30.md): IF - Cotisation foncière des entreprises - Obligations déclaratives
+- [BOI-IF-CFE-30-10](boi_if_cfe_30_10.md): IF - Cotisation foncière des entreprises - Obligations déclaratives - Déclaration de modification de la valeur foncière ou demande d'exonération
+- [BOI-IF-CFE-30-20](boi_if_cfe_30_20.md): IF - Cotisation foncière des entreprises – Obligations déclaratives – Déclaration de création ou de changement d'exploitant
+- [BOI-IF-CFE-30-30](boi_if_cfe_30_30.md): IF - Cotisation foncière des entreprises - Obligations déclaratives - Déclaration spécifique
+- [BOI-IF-CFE-40](boi_if_cfe_40.md): IF - Cotisation foncière des entreprises - Recouvrement - Contrôle - Contentieux
+- [BOI-IF-CFE-40-10](boi_if_cfe_40_10.md): IF - Cotisation foncière des entreprises - Recouvrement
+- [BOI-IF-CFE-40-20](boi_if_cfe_40_20.md): IF – Cotisation foncière des entreprises – Contrôle
+- [BOI-IF-CFE-40-30](boi_if_cfe_40_30.md): IF - Cotisation foncière des entreprises - Contentieux
+- [BOI-IF-CFE-40-30-10](boi_if_cfe_40_30_10.md): IF - Cotisation foncière des entreprises - Contentieux - Cas général
+- [BOI-IF-CFE-40-30-20](boi_if_cfe_40_30_20.md): IF - Cotisation foncière des entreprises - Contentieux - Cas particuliers
+- [BOI-IF-CFE-40-30-20-10](boi_if_cfe_40_30_20_10.md): IF - Cotisation foncière des entreprises – Contentieux - Cas particulier - Dégrèvements pour cessation d'activité en cours d'année
+- [BOI-IF-CFE-40-30-20-20](boi_if_cfe_40_30_20_20.md): IF - Cotisation foncière des entreprises - Contentieux - Cas particulier -Dégrèvement pour diminution des bases d'imposition
+- [BOI-IF-CFE-40-30-20-30](boi_if_cfe_40_30_20_30.md): IF - Cotisation foncière des entreprises - Contentieux - Cas particuliers - Plafonnement de la contribution économique territoriale en fonction de la valeur ajoutée
+- [BOI-IF-CFE-40-30-20-40](boi_if_cfe_40_30_20_40.md): IF - Cotisation foncière des entreprises - Contentieux - Cas particuliers - Dégrèvement temporaire
+- [BOI-IF-CFE-40-30-20-50](boi_if_cfe_40_30_20_50.md): IF - Cotisation foncière des entreprises - Contentieux - Cas particuliers - Dégrèvement transitoire
+- [BOI-IF-CFE-40-30-30](boi_if_cfe_40_30_30.md): IF - Cotisation foncière des entreprises - Contentieux - Crédit de cotisation foncière des entreprises en faveur des micro-entreprises situées dans une zone de restructuration de la défense

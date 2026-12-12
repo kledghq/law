@@ -1,0 +1,76 @@
+# BOFiP, BIC / PROV
+
+72 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-PROV](boi_bic_prov.md): BIC – Provisions
+- [BOI-BIC-PROV-10](boi_bic_prov_10.md): BIC – Provisions – Définition et caractères distinctifs des provisions
+- [BOI-BIC-PROV-20](boi_bic_prov_20.md): BIC – Provisions – Conditions de constitution des provisions
+- [BOI-BIC-PROV-20-10](boi_bic_prov_20_10.md): BIC - provisions – conditions de constitution – conditions de fond
+- [BOI-BIC-PROV-20-10-10](boi_bic_prov_20_10_10.md): BIC - Provisions - Conditions de constitution - Conditions de fond - Objet de la provision
+- [BOI-BIC-PROV-20-10-20](boi_bic_prov_20_10_20.md): BIC - Provisions – Conditions de constitution – Conditions de fond – Caractère précis de la perte ou de la charge
+- [BOI-BIC-PROV-20-10-30](boi_bic_prov_20_10_30.md): BIC - Provisions – Conditions de constitution – Conditions de fond – Caractère probable de la perte ou de la charge
+- [BOI-BIC-PROV-20-10-40](boi_bic_prov_20_10_40.md): BIC - Provisions – Conditions de constitution – Conditions de fond – Origine de la perte ou de la charge
+- [BOI-BIC-PROV-20-20](boi_bic_prov_20_20.md): BIC - Provisions – Conditions de constitution – Conditions de forme
+- [BOI-BIC-PROV-30](boi_bic_prov_30.md): BIC – Provisions – Provisions pour risques et charges
+- [BOI-BIC-PROV-30-10](boi_bic_prov_30_10.md): BIC - Provisions pour risques et charges – Provisions pour risques
+- [BOI-BIC-PROV-30-10-10](boi_bic_prov_30_10_10.md): BIC - Provisions pour risques – Provisions pour risques – Provisions pour risques liés aux ventes
+- [BOI-BIC-PROV-30-10-20](boi_bic_prov_30_10_20.md): BIC - Provisions pour risques – Provisions pour pertes afférentes à des opérations en cours à la clôture de l'exercice ou à des produits en stock en instance de commercialisation
+- [BOI-BIC-PROV-30-10-30](boi_bic_prov_30_10_30.md): BIC - Provisions pour risques - Provisions pour pertes de change, provision pour risque afférent à un engagement de caution, provisions de propre assureur
+- [BOI-BIC-PROV-30-20](boi_bic_prov_30_20.md): BIC – Provisions – Provisions pour risques et charges – Provisions pour charges
+- [BOI-BIC-PROV-30-20-10](boi_bic_prov_30_20_10.md): BIC – Provisions – Provisions pour risques et charges – Provisions pour charges - Charges de personnel
+- [BOI-BIC-PROV-30-20-10-10](boi_bic_prov_30_20_10_10.md): BIC – Provisions pour risques et charges – Charges de personnel – Provisions pour charges de congés à payer
+- [BOI-BIC-PROV-30-20-10-20](boi_bic_prov_30_20_10_20.md): BIC - Provisions pour charges de personnel autres que les congés payés
+- [BOI-BIC-PROV-30-20-20](boi_bic_prov_30_20_20.md): BIC – Provisions pour charges – Provisions pour impôts et cotisations
+- [BOI-BIC-PROV-30-20-30](boi_bic_prov_30_20_30.md): BIC - Autres provisions pour charges - Provisions comptabilisées dans le cadre de plans d'options d'achat d'actions et de plans d'attribution d'actions gratuites existantes
+- [BOI-BIC-PROV-30-20-40](boi_bic_prov_30_20_40.md): BIC - Provisions pour risques et charges - Provisions pour charges – Provisions pour travaux
+- [BOI-BIC-PROV-30-30](boi_bic_prov_30_30.md): BIC - Provisions pour risques et charges - Provisions pour charges afférentes aux immobilisations
+- [BOI-BIC-PROV-30-30-10](boi_bic_prov_30_30_10.md): BIC - Provisions pour risques et charges - Provisions pour charges afférentes aux immobilisations – Provisions pour renouvellement de l'outillage et du matériel
+- [BOI-BIC-PROV-30-30-20](boi_bic_prov_30_30_20.md): BIC - Provisions pour risques et charges - Charges afférentes aux immobilisations - Provisions pour renouvellement des immobilisations exploitées par des entreprises tenues à une obligation de renouvellement
+- [BOI-BIC-PROV-30-30-20-10](boi_bic_prov_30_30_20_10.md): BIC - Provisions pour risques et charges - Provisions pour charges afférentes aux immobilisations - Provisions pour renouvellement des immobilisations exploitées par des entreprises tenues à une obligation de renouvellement – Champ d'application et conditions de déduction
+- [BOI-BIC-PROV-30-30-20-20](boi_bic_prov_30_30_20_20.md): BIC - Provisions pour risques et charges - Provisions pour charges afférentes aux immobilisations - Provisions pour renouvellement des immobilisations exploitées par des entreprises tenues à une obligation de renouvellement – Modalités de déduction et sort de la provision
+- [BOI-BIC-PROV-30-30-30](boi_bic_prov_30_30_30.md): BIC - Provisions pour charges afférentes aux immobilisations - Détermination des provisions constituées par les entreprises de crédit-bail en cas de perte subie lors de la levée d'option
+- [BOI-BIC-PROV-40](boi_bic_prov_40.md): Bénéfices industriels et commerciaux – Provisions – Provisions pour dépréciation
+- [BOI-BIC-PROV-40-10](boi_bic_prov_40_10.md): Bénéfices industriels et commerciaux - Provisions - Provisions pour dépréciation - Provisions pour dépréciation des immobilisations
+- [BOI-BIC-PROV-40-10-10](boi_bic_prov_40_10_10.md): BIC - Provisions pour dépréciation des immobilisations - Conditions d’admission
+- [BOI-BIC-PROV-40-10-20](boi_bic_prov_40_10_20.md): BIC – Provisions pour dépréciation des immobilisations – Plafonnement des provisions pour dépréciation des titres de participations de sociétés à prépondérance immobilière et des immeubles de placement
+- [BOI-BIC-PROV-40-10-20-10](boi_bic_prov_40_10_20_10.md): BIC - Provisions pour dépréciation des immobilisations - Plafonnement des provisions pour dépréciation des titres de participations de sociétés à prépondérance immobilière et des immeubles de placement - Champ d'application
+- [BOI-BIC-PROV-40-10-20-20](boi_bic_prov_40_10_20_20.md): BIC - Provisions pour dépréciation des immobilisations – Modalités d'application du plafonnement des provisions pour dépréciation des titres de participation
+- [BOI-BIC-PROV-40-10-20-30](boi_bic_prov_40_10_20_30.md): BIC - Provisions pour dépréciation des immobilisations - Modalités d'application du plafonnement des provisions pour dépréciation des immeubles de placement
+- [BOI-BIC-PROV-40-10-20-40](boi_bic_prov_40_10_20_40.md): BIC - Provisions pour dépréciation des immobilisations - Plafonnement des provisions pour dépréciation des titres de participation de sociétés à prépondérance immobilière et des immeubles de placement - Modalités d'application communes et suivi
+- [BOI-BIC-PROV-40-20](boi_bic_prov_40_20.md): BIC - Provisions pour dépréciation - Stocks et en cours et créances douteuses ou litigieuses
+- [BOI-BIC-PROV-50](boi_bic_prov_50.md): BIC - Provisions - Sort et surveillance des provisions
+- [BOI-BIC-PROV-60](boi_bic_prov_60.md): Bénéfices industriels et commerciaux – Provisions – Provisions réglementées
+- [BOI-BIC-PROV-60-10](boi_bic_prov_60_10.md): BIC - Provisions réglementées - Provisions pour reconstitution des gisements pétroliers et miniers
+- [BOI-BIC-PROV-60-10-10](boi_bic_prov_60_10_10.md): Bénéfices industriels et commerciaux – Provisions – Provisions réglementées – Provisions pour reconstitution des gisements pétroliers et miniers – Provisions pour reconstitution des gisements d'hydrocarbures
+- [BOI-BIC-PROV-60-10-10-10](boi_bic_prov_60_10_10_10.md): BIC – Provisions réglementées – Provisions pour reconstitution des gisements d'hydrocarbures - Champ d'application et calcul de la provision
+- [BOI-BIC-PROV-60-10-10-20](boi_bic_prov_60_10_10_20.md): BIC – Provisions réglementées – Provisions pour reconstitution des gisements d'hydrocarbures – Constitution, utilisation et suivi de la provision
+- [BOI-BIC-PROV-60-10-20](boi_bic_prov_60_10_20.md): BIC - Provisions réglementées - Provision pour reconstitution des gisements pétroliers et miniers – Provisions pour reconstitution des gisements de substances minérales solides
+- [BOI-BIC-PROV-60-10-20-10](boi_bic_prov_60_10_20_10.md): BIC - Provisions réglementées - Provision pour reconstitution des gisements pétroliers et miniers – Provisions pour reconstitution des gisements de substances minérales solides – Champ d'application et calcul de la dotation annuelle
+- [BOI-BIC-PROV-60-10-20-20](boi_bic_prov_60_10_20_20.md): BIC - Provisions réglementées - Provision pour reconstitution des gisements pétroliers et miniers – Provisions pour reconstitution des gisements de substances minérales solides - Constitution, utilisation et sort de la provision
+- [BOI-BIC-PROV-60-100](boi_bic_prov_60_100.md): BIC – Provisions – Autres provisions réglementées – Provisions pour frais de démantèlement
+- [BOI-BIC-PROV-60-100-10](boi_bic_prov_60_100_10.md): BIC – Provisions – Provisions réglementées – Provision pour frais de démantèlement – Périmètre de la mesure
+- [BOI-BIC-PROV-60-100-20](boi_bic_prov_60_100_20.md): BIC – Provisions – Provisions réglementées – Provision pour frais de démantèlement – Principes généraux d'application
+- [BOI-BIC-PROV-60-100-30](boi_bic_prov_60_100_30.md): BIC – Provisions – Provisions réglementées – Provision pour frais de démantèlement – Modalités particulières d'application
+- [BOI-BIC-PROV-60-110](boi_bic_prov_60_110.md): BIC – Provisions – Provisions réglementées – Provisions pour implantation d'entreprises à l'étranger
+- [BOI-BIC-PROV-60-20](boi_bic_prov_60_20.md): BIC – Provisions - Provisions réglementées – Provisions pour investissements
+- [BOI-BIC-PROV-60-30](boi_bic_prov_60_30.md): BIC - Provisions réglementées - Provisions pour hausse des prix
+- [BOI-BIC-PROV-60-30-10](boi_bic_prov_60_30_10.md): BIC – Provisions réglementées – Provisions pour hausse des prix – Champ d'application et calcul de la dotation annuelle
+- [BOI-BIC-PROV-60-30-20](boi_bic_prov_60_30_20.md): BIC –Provisions réglementées – Provisions pour hausse des prix – Comptabilisation de la provision
+- [BOI-BIC-PROV-60-30-30](boi_bic_prov_60_30_30.md): BIC –Provisions réglementées – Provisions pour hausse des prix – Rapport de la provision aux bénéfices imposables
+- [BOI-BIC-PROV-60-30-40](boi_bic_prov_60_30_40.md): BIC –Provisions réglementées – Provisions pour hausse des prix – Obligations des entreprises
+- [BOI-BIC-PROV-60-40](boi_bic_prov_60_40.md): BIC - Provisions - Provisions réglementées - Amortissements dérogatoires
+- [BOI-BIC-PROV-60-50](boi_bic_prov_60_50.md): BIC - Provisions réglementées - Provisions pour risques afférents à des opérations de crédit
+- [BOI-BIC-PROV-60-60](boi_bic_prov_60_60.md): BIC - Provisions réglementées - Entreprises de presse
+- [BOI-BIC-PROV-60-60-10](boi_bic_prov_60_60_10.md): BIC - Provisions réglementées - Entreprises de presse - Champ d'application et portée du régime spécial
+- [BOI-BIC-PROV-60-60-20](boi_bic_prov_60_60_20.md): BIC - Provisions réglementées - Entreprises de presse - Limitation et emplois des déductions
+- [BOI-BIC-PROV-60-60-30](boi_bic_prov_60_60_30.md): BIC - Provisions réglementées - Entreprises de presse - Constitution, utilisation et suivi de la provision
+- [BOI-BIC-PROV-60-70](boi_bic_prov_60_70.md): Bénéfices industriels et commerciaux - Provisions - Provisions réglementées - Entreprises d'assurance et de réassurance
+- [BOI-BIC-PROV-60-70-10](boi_bic_prov_60_70_10.md): BIC - Provisions réglementées - Entreprises d'assurance et de réassurance - Provisions pour égalisation
+- [BOI-BIC-PROV-60-70-15](boi_bic_prov_60_70_15.md): BIC - Provisions réglementées - Entreprises d'assurance et de réassurance - Provision pour résilience des entreprises captives de réassurance
+- [BOI-BIC-PROV-60-70-20](boi_bic_prov_60_70_20.md): BIC – Provisions réglementées – Entreprises d'assurance et de réassurance – Provisions pour perte globale de gestion
+- [BOI-BIC-PROV-60-70-30](boi_bic_prov_60_70_30.md): BIC – Provisions réglementées – Entreprises d'assurance et de réassurance –Provisions pour sinistres non encore manifestés
+- [BOI-BIC-PROV-60-70-40](boi_bic_prov_60_70_40.md): BIC – Provisions réglementées – Entreprises d'assurance et de réassurance – Provisions globales pour risque d'exigibilité
+- [BOI-BIC-PROV-60-80](boi_bic_prov_60_80.md): BIC – Provisions réglementées – Prêts d'installation consentis par les entreprises à leurs salariés
+- [BOI-BIC-PROV-60-80-10](boi_bic_prov_60_80_10.md): BIC – Provisions réglementées – Prêts d'installation consentis par les entreprises à leurs salariés – Entreprises concernées et conditions d'application
+- [BOI-BIC-PROV-60-80-20](boi_bic_prov_60_80_20.md): BIC - Provisions réglementées - Prêts d'installation consentis par les entreprises à leurs salariés - Calcul et fonctionnement de la provision
+- [BOI-BIC-PROV-60-90](boi_bic_prov_60_90.md): BIC – Provisions – Provisions réglementées - Provision pour mise en conformité

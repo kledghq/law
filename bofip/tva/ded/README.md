@@ -1,0 +1,55 @@
+# BOFiP, TVA / DED
+
+51 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-TVA-DED](boi_tva_ded.md): TVA - Droits à déduction
+- [BOI-TVA-DED-10](boi_tva_ded_10.md): TVA - Droits à déduction - Principes généraux
+- [BOI-TVA-DED-10-10](boi_tva_ded_10_10.md): TVA - Droits à déduction - Principes généraux - Objet et portée du droit à déduction
+- [BOI-TVA-DED-10-20](boi_tva_ded_10_20.md): TVA - Droits à déduction - Principes généraux - Opérations ouvrant droit à déduction
+- [BOI-TVA-DED-10-30](boi_tva_ded_10_30.md): TVA - Droits à déduction - Principes généraux - Naissance du droit à déduction
+- [BOI-TVA-DED-20](boi_tva_ded_20.md): TVA - Droits à déduction - Détermination des droits à déduction et secteurs distincts d'activité
+- [BOI-TVA-DED-20-10](boi_tva_ded_20_10.md): TVA - Droits à déduction - Détermination des droits à déduction
+- [BOI-TVA-DED-20-10-10](boi_tva_ded_20_10_10.md): TVA - Droits à déduction - Détermination des droits à déduction - Coefficient d'assujettissement
+- [BOI-TVA-DED-20-10-20](boi_tva_ded_20_10_20.md): TVA - Droits à déduction - Détermination des droits à déduction - Coefficient de taxation
+- [BOI-TVA-DED-20-10-30](boi_tva_ded_20_10_30.md): TVA - Droits à déduction - Détermination des droits à déduction - Coefficient d'admission
+- [BOI-TVA-DED-20-10-40](boi_tva_ded_20_10_40.md): TVA - Droits à déduction - Détermination des droits à déduction - Coefficient de déduction
+- [BOI-TVA-DED-20-20](boi_tva_ded_20_20.md): TVA - Droits à déduction - Secteurs distincts d'activité
+- [BOI-TVA-DED-30](boi_tva_ded_30.md): TVA - Droits à déduction - Exclusions du droit à déduction
+- [BOI-TVA-DED-30-10](boi_tva_ded_30_10.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitation d'ordre général
+- [BOI-TVA-DED-30-20](boi_tva_ded_30_20.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations propres à certaines entreprises
+- [BOI-TVA-DED-30-30](boi_tva_ded_30_30.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services
+- [BOI-TVA-DED-30-30-10](boi_tva_ded_30_30_10.md): TVA - Exclusions du droit à déduction - Limitations concernant certains biens et services - Dépenses de logement
+- [BOI-TVA-DED-30-30-20](boi_tva_ded_30_30_20.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services - Véhicules ou engins de transport de personnes
+- [BOI-TVA-DED-30-30-30](boi_tva_ded_30_30_30.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services - Transports de personnes et opérations accessoires
+- [BOI-TVA-DED-30-30-40](boi_tva_ded_30_30_40.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services - Produits pétroliers
+- [BOI-TVA-DED-30-30-50](boi_tva_ded_30_30_50.md): TVA - Exclusions du droit à déduction - Limitations concernant certains biens et services cédés sans rémunération ou moyennant une rémunération très inférieure à leur prix
+- [BOI-TVA-DED-30-30-60](boi_tva_ded_30_30_60.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services - Dépenses afférentes à des biens ou des services utilisés pour des publicités prohibées
+- [BOI-TVA-DED-30-30-70](boi_tva_ded_30_30_70.md): TVA - Droits à déduction - Exclusions du droit à déduction - Limitations concernant certains biens et services - Services de toute nature afférents à des biens exclus du droit à déduction
+- [BOI-TVA-DED-40](boi_tva_ded_40.md): TVA - Droits à déduction - Conditions d'exercice du droit à déduction
+- [BOI-TVA-DED-40-10](boi_tva_ded_40_10.md): TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction
+- [BOI-TVA-DED-40-10-10](boi_tva_ded_40_10_10.md): TVA - Droits à déduction - Conditions formelles d’exercice du droit à déduction - Mentions sur les factures d’achat
+- [BOI-TVA-DED-40-10-20](boi_tva_ded_40_10_20.md): TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction - Récupération de la TVA en cas de créances définitivement irrécouvrables et d'opérations résiliées ou annulées
+- [BOI-TVA-DED-40-10-30](boi_tva_ded_40_10_30.md): TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction - Importation de biens meubles corporels
+- [BOI-TVA-DED-40-10-40](boi_tva_ded_40_10_40.md): TVA - Droits à déduction - Conditions formelles d'exercice du droit à déduction - Déduction de la taxe dont l'assujetti est lui-même redevable au titre de certaines opérations
+- [BOI-TVA-DED-40-20](boi_tva_ded_40_20.md): TVA - Droits à déduction - Conditions d’exercice du droit à déduction - Conditions de temps et date de la déduction
+- [BOI-TVA-DED-40-30](boi_tva_ded_40_30.md): TVA - Droits à déduction - Conditions d'exercice du droit à déduction - Condition de propriété et dispositions réglementaires autorisant l'exercice du droit à déduction par l'utilisateur
+- [BOI-TVA-DED-40-40](boi_tva_ded_40_40.md): TVA - Droits à déduction - Conditions d'exercice du droit à déduction - Régimes particuliers
+- [BOI-TVA-DED-50](boi_tva_ded_50.md): TVA - Droits à déduction - Modalités d'exercice du droit à déduction
+- [BOI-TVA-DED-50-10](boi_tva_ded_50_10.md): TVA - Droits à déduction - Modalités d'exercice du droit à déduction - Imputation
+- [BOI-TVA-DED-50-20](boi_tva_ded_50_20.md): TVA - Droits à déduction - Modalités d'exercice du droit à déduction - Remboursement
+- [BOI-TVA-DED-50-20-10](boi_tva_ded_50_20_10.md): TVA - Droits à déduction - Remboursement - Régime général
+- [BOI-TVA-DED-50-20-20](boi_tva_ded_50_20_20.md): TVA - Droits à déduction - Remboursement - Régimes particuliers et modalités spécifiques à certaines entreprises
+- [BOI-TVA-DED-50-20-30](boi_tva_ded_50_20_30.md): TVA - Droits à déduction - Remboursement - Remboursement de la taxe aux assujettis non établis dans l'Etat dans lequel la TVA a été supportée
+- [BOI-TVA-DED-50-20-30-10](boi_tva_ded_50_20_30_10.md): TVA - Droits à déduction - Remboursement de la TVA supportée en France par les assujettis non établis en France mais dans un autre État membre de l'Union européenne
+- [BOI-TVA-DED-50-20-30-20](boi_tva_ded_50_20_30_20.md): TVA – Déductions – Modalités d'exercice du droit à déduction - Remboursement - Modalités du remboursement à l'assujetti communautaire non établi
+- [BOI-TVA-DED-50-20-30-30](boi_tva_ded_50_20_30_30.md): TVA - Droits à déduction - Remboursement de la TVA supportée par un assujetti établi en France, dans un autre État membre de l'Union européenne dans lequel il n'est pas établi
+- [BOI-TVA-DED-50-20-30-40](boi_tva_ded_50_20_30_40.md): TVA - Modalités d'exercice du droit à déduction - Modalités et conditions du remboursement de la TVA supportée en France par un assujetti établi hors de l'Union européenne
+- [BOI-TVA-DED-60](boi_tva_ded_60.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations
+- [BOI-TVA-DED-60-10](boi_tva_ded_60_10.md): TVA - Droits à déductions - Remise en cause de la déduction : Régularisations - Régularisations annuelles
+- [BOI-TVA-DED-60-20](boi_tva_ded_60_20.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations globales se traduisant par le reversement d'une fraction de la taxe initialement déduite ou la déduction complémentaire
+- [BOI-TVA-DED-60-20-10](boi_tva_ded_60_20_10.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations globales se traduisant par le reversement d'une fraction de la taxe initialement déduite ou la déduction complémentaire - Événements rendant exigible une régularisation de la taxe initialement déduite
+- [BOI-TVA-DED-60-20-20](boi_tva_ded_60_20_20.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations globales se traduisant par le reversement d'une fraction de la taxe initialement déduite ou la déduction complémentaire - Événements rendant exigible une déduction complémentaire
+- [BOI-TVA-DED-60-20-30](boi_tva_ded_60_20_30.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations globales se traduisant par le reversement d'une fraction de la taxe initialement déduite ou la déduction complémentaire - Calcul du reversement ou de la déduction complémentaire
+- [BOI-TVA-DED-60-20-40](boi_tva_ded_60_20_40.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations globales se traduisant par le reversement d'une fraction de la taxe initialement déduite ou la déduction complémentaire - Articulation entre les régularisations annuelles et les régularisations globales
+- [BOI-TVA-DED-60-30](boi_tva_ded_60_30.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Régularisations de la TVA initialement déduite afférente aux biens autres que les immobilisations et aux services
+- [BOI-TVA-DED-60-40](boi_tva_ded_60_40.md): TVA - Droits à déduction - Remise en cause de la déduction : Régularisations - Mécanisme du « Crédit de départ »

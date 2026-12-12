@@ -1,0 +1,57 @@
+# BOFiP, IF / TH
+
+53 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-IF-TH](boi_if_th.md): Impôts Fonciers (IF) - Taxe d'habitation (TH)
+- [BOI-IF-TH-10](boi_if_th_10.md): IF - TH - Champ d'application et territorialité
+- [BOI-IF-TH-10-10](boi_if_th_10_10.md): IF - TH - Champ d'application - Locaux imposables
+- [BOI-IF-TH-10-10-10](boi_if_th_10_10_10.md): IF - TH - Champ d'application - Locaux imposables - Locaux meublés affectés à l'habitation et locaux assimilés
+- [BOI-IF-TH-10-10-20](boi_if_th_10_10_20.md): IF - TH – Champ d'application - Locaux imposables - Locaux meublés et à usage privatif des sociétés, associations ou organismes privés non soumis à la CFE
+- [BOI-IF-TH-10-10-30](boi_if_th_10_10_30.md): IF - TH – Champ d'application - Locaux imposables - Locaux meublés sans caractère industriel ou commercial des organismes de l'Etat, des régions et des départements
+- [BOI-IF-TH-10-10-40](boi_if_th_10_10_40.md): IF - TH - Champ d'application - Locaux imposables - Logements vacants depuis plus de cinq ans
+- [BOI-IF-TH-10-20](boi_if_th_10_20.md): IF - TH - Champ d'application - Personnes imposables
+- [BOI-IF-TH-10-20-10](boi_if_th_10_20_10.md): IF - TH – Champ d'application - Personnes imposables - Conditions d'assujettissement
+- [BOI-IF-TH-10-20-20](boi_if_th_10_20_20.md): IF - TH - Champ d'application - Personnes imposables - Cas particuliers
+- [BOI-IF-TH-10-30](boi_if_th_10_30.md): IF - TH – Champ d'application – Annualité, débiteur de l'impôt et lieu d'imposition
+- [BOI-IF-TH-10-40](boi_if_th_10_40.md): IF - TH - Champ d'application - Exonérations liées aux locaux
+- [BOI-IF-TH-10-40-10](boi_if_th_10_40_10.md): IF - TH - Champ d'application - Locaux exonérés de plein droit
+- [BOI-IF-TH-10-40-20](boi_if_th_10_40_20.md): IF - TH - Champ d'application - Locaux exonérés sur délibérations
+- [BOI-IF-TH-10-50](boi_if_th_10_50.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable
+- [BOI-IF-TH-10-50-10](boi_if_th_10_50_10.md): IF - Taxe d'Habitation - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Personnes exonérées en raison de leur statut
+- [BOI-IF-TH-10-50-20](boi_if_th_10_50_20.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Gestionnaires de foyer et assimilés
+- [BOI-IF-TH-10-50-30](boi_if_th_10_50_30.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Exonérations en faveur des personnes de condition modeste
+- [BOI-IF-TH-10-50-30-10](boi_if_th_10_50_30_10.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Exonérations en faveur des personnes de condition modeste - Bénéficiaires
+- [BOI-IF-TH-10-50-30-20](boi_if_th_10_50_30_20.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Exonérations en faveur des personnes de condition modeste - Conditions relatives au ressources
+- [BOI-IF-TH-10-50-30-30](boi_if_th_10_50_30_30.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Exonérations en faveur des personnes de condition modeste - Conditions relatives à l'habitation
+- [BOI-IF-TH-10-50-30-40](boi_if_th_10_50_30_40_20201222.md): IF - TH - Champ d'application - Exonérations et dégrèvements liés aux revenus - Plafonnement des cotisations en fonction du revenu - Conditions d'octroi du plafonnement
+- [BOI-IF-TH-10-50-30-40](boi_if_th_10_50_30_40_20201222.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Exonération en faveur des personnes de condition modeste - Dispositif de maintien des exonérations
+- [BOI-IF-TH-10-50-30-45](boi_if_th_10_50_30_45.md): IF - TH - Champ d'application - Exonérations et dégrèvements liés aux revenus - Plafonnement des cotisations en fonction du revenu - modalités de calcul du dégrèvement
+- [BOI-IF-TH-10-50-30-50](boi_if_th_10_50_30_50.md): IF - TH - Personnes exonérées ou dégrevées - Personnes âgées ou nécessitant des soins de longue durée hébergées dans certains établissements
+- [BOI-IF-TH-10-50-40](boi_if_th_10_50_40_20201222.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Autres exonérations
+- [BOI-IF-TH-10-50-40](boi_if_th_10_50_40_20201222.md): IF - TH - Champ d'application - Dégrèvement lié au relogement
+- [BOI-IF-TH-10-50-50](boi_if_th_10_50_50.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Plafonnement de la TH en fonction du revenu
+- [BOI-IF-TH-10-50-60](boi_if_th_10_50_60.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Dégrèvement de la taxe d'habitation afférente à la résidence principale
+- [BOI-IF-TH-10-50-60-10](boi_if_th_10_50_60_10.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Dégrèvement de la taxe d'habitation afférente à la résidence principale - Conditions d'octroi
+- [BOI-IF-TH-10-50-60-20](boi_if_th_10_50_60_20.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Dégrèvement de la taxe d'habitation afférente à la résidence principale - Modalités de calcul
+- [BOI-IF-TH-10-50-70](boi_if_th_10_50_70.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Redevables hébergés en maison de retraite ou dans un établissement de soins de longue durée
+- [BOI-IF-TH-10-50-80](boi_if_th_10_50_80.md): IF - TH - Champ d'application - Exonération et dégrèvement d'office liés au redevable - Dégrèvement lié au relogement
+- [BOI-IF-TH-10-50-90](boi_if_th_10_50_90.md): IF - TH - Champ d'application - Exonérations et dégrèvements d'office liés au redevable - Dégrèvement en faveur des établissements d'hébergement des personnes âgées dépendantes sans but lucratif
+- [BOI-IF-TH-20](boi_if_th_20.md): IF - TH - Base d'imposition
+- [BOI-IF-TH-20-10](boi_if_th_20_10.md): IF - TH - Base d'imposition - Détermination de la valeur locative
+- [BOI-IF-TH-20-20](boi_if_th_20_20.md): IF - TH - Base d'imposition - Abattements
+- [BOI-IF-TH-20-20-10](boi_if_th_20_20_10.md): IF - TH - Base d'imposition - Abattements - Typologie et délibérations des collectivités territoriales
+- [BOI-IF-TH-20-20-10-10](boi_if_th_20_20_10_10.md): IF - TH - Base d'imposition - Abattements - Typologie et délibérations des collectivités territoriales - Abattement obligatoire pour charges de famille
+- [BOI-IF-TH-20-20-10-20](boi_if_th_20_20_10_20.md): IF - TH - Base d'imposition - Abattements - Typologie et délibérations des collectivités locales - Abattements facultatifs
+- [BOI-IF-TH-20-20-20](boi_if_th_20_20_20.md): IF - TH - Base d'imposition - Abattements - Champ d'application
+- [BOI-IF-TH-20-20-30](boi_if_th_20_20_30.md): IF - TH - Base d'imposition - Abattements - Calcul
+- [BOI-IF-TH-20-20-40](boi_if_th_20_20_40.md): IF - TH - Base d'imposition - Abattements - Délibérations des collectivités territoriales
+- [BOI-IF-TH-30](boi_if_th_30.md): IF - TH - Liquidation
+- [BOI-IF-TH-40](boi_if_th_40.md): IF - TH – Obligations déclaratives
+- [BOI-IF-TH-50](boi_if_th_50.md): IF - TH - Recouvrement, contrôle et contentieux
+- [BOI-IF-TH-50-10](boi_if_th_50_10.md): IF - TH – Recouvrement
+- [BOI-IF-TH-50-20](boi_if_th_50_20.md): IF - TH - Recouvrement, contrôle et contentieux - Régularisations et droit de reprise
+- [BOI-IF-TH-50-30](boi_if_th_50_30.md): IF - TH - Recouvrement, contrôle et contentieux - Contentieux
+- [BOI-IF-TH-50-30-10](boi_if_th_50_30_10.md): IF - TH - Recouvrement, contrôle et contentieux - Règles contentieuses spécifiques à la taxe d'habitation
+- [BOI-IF-TH-50-30-20](boi_if_th_50_30_20.md): IF - TH - Contentieux - Cas des maisons de retraite sans but lucratif
+- [BOI-IF-TH-60](boi_if_th_60.md): IF - TH - Règles spécifiques d'assujettissement des logements vacants à la taxe d'habitation
+- [BOI-IF-TH-70](boi_if_th_70.md): IF - TH - Majoration de la taxe d'habitation des logements meublés non affectés à l'habitation principale

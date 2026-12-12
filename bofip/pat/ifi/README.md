@@ -1,0 +1,73 @@
+# BOFiP, PAT / IFI
+
+69 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-PAT-IFI](boi_pat_ifi.md): PAT - Impôt sur la fortune immobilière
+- [BOI-PAT-IFI-10](boi_pat_ifi_10.md): PAT - IFI - Champ d'application
+- [BOI-PAT-IFI-10-10](boi_pat_ifi_10_10.md): PAT - IFI - Champ d'application - Fait générateur et annualité de l'imposition
+- [BOI-PAT-IFI-10-20](boi_pat_ifi_10_20.md): PAT - IFI - Champ d'application - Personnes imposables
+- [BOI-PAT-IFI-10-20-10](boi_pat_ifi_10_20_10.md): PAT - IFI - Champ d'application - Personnes imposables - Personnes physiques
+- [BOI-PAT-IFI-10-20-20](boi_pat_ifi_10_20_20.md): PAT - IFI - Champ d'application - Personnes imposables - Personnes physiques domiciliées en France
+- [BOI-PAT-IFI-10-20-30](boi_pat_ifi_10_20_30.md): PAT - IFI - Champ d'application - Personnes imposables - Personnes physiques domiciliées hors de France
+- [BOI-PAT-IFI-20](boi_pat_ifi_20.md): PAT - IFI - Assiette
+- [BOI-PAT-IFI-20-10](boi_pat_ifi_20_10.md): PAT - IFI - Assiette - Détermination des personnes imposables - Le redevable et son foyer fiscal
+- [BOI-PAT-IFI-20-20](boi_pat_ifi_20_20.md): PAT - IFI - Assiette - Biens soumis à l'impôt
+- [BOI-PAT-IFI-20-20-10](boi_pat_ifi_20_20_10.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Biens et droits immobiliers imposables appartenant au redevable
+- [BOI-PAT-IFI-20-20-20](boi_pat_ifi_20_20_20.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Parts ou actions de sociétés ou d’organismes
+- [BOI-PAT-IFI-20-20-20-10](boi_pat_ifi_20_20_20_10.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Parts ou actions de sociétés ou d’organismes - Valeur des parts ou actions de sociétés ou d'organismes représentative de biens ou droits immobiliers
+- [BOI-PAT-IFI-20-20-20-20](boi_pat_ifi_20_20_20_20.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Parts ou actions de sociétés ou d’organismes - Exclusions de certaines parts ou actions de sociétés ou d'organismes en raison du niveau de participation
+- [BOI-PAT-IFI-20-20-20-30](boi_pat_ifi_20_20_20_30.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Parts ou actions de sociétés ou d’organismes - Définition des activités industrielles, commerciales, artisanales, agricoles et libérales
+- [BOI-PAT-IFI-20-20-30](boi_pat_ifi_20_20_30.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Régimes particuliers d'imposition
+- [BOI-PAT-IFI-20-20-30-10](boi_pat_ifi_20_20_30_10.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Régimes particuliers d'imposition - Biens ou droits démembrés, grevés d'un usufruit, d'un droit d'habitation ou d'un droit d'usage
+- [BOI-PAT-IFI-20-20-30-20](boi_pat_ifi_20_20_30_20.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Régimes particuliers d'imposition - Biens ou droits mis en trust
+- [BOI-PAT-IFI-20-20-30-30](boi_pat_ifi_20_20_30_30.md): PAT - IFI - Assiette - Biens soumis à l'impôt - Régimes particuliers d'imposition - Modalités particulières d'imposition
+- [BOI-PAT-IFI-20-20-40](boi_pat_ifi_20_20_40.md): PAT- IFI - Assiette - Biens soumis à l'impôt - Preuve du droit de propriété
+- [BOI-PAT-IFI-20-30](boi_pat_ifi_20_30.md): PAT - IFI - Assiette - Évaluation des actifs imposables
+- [BOI-PAT-IFI-20-30-10](boi_pat_ifi_20_30_10.md): PAT - IFI - Assiette - Évaluation des actifs imposables - Principes, valeur vénale, immeubles grevés d’un contrat et titres des sociétés ou d’organismes
+- [BOI-PAT-IFI-20-30-20](boi_pat_ifi_20_30_20.md): PAT - IFI - Assiette - Évaluation des actifs imposables - Dispositions légales spécifiques pour l’évaluation de certains actifs
+- [BOI-PAT-IFI-20-30-30](boi_pat_ifi_20_30_30.md): PAT - IFI - Assiette - Évaluation des actifs imposables - Parts ou actions de sociétés ou d'organismes - Dettes contractées par la société ou l'organisme
+- [BOI-PAT-IFI-20-40](boi_pat_ifi_20_40.md): PAT - IFI - Assiette - Déduction du passif
+- [BOI-PAT-IFI-20-40-10](boi_pat_ifi_20_40_10.md): PAT - IFI - Assiette - Déduction du passif - Conditions de déductibilité des dettes
+- [BOI-PAT-IFI-20-40-20](boi_pat_ifi_20_40_20.md): PAT - IFI - Assiette - Déduction du passif - Passif soumis à imputation spéciale
+- [BOI-PAT-IFI-20-40-30](boi_pat_ifi_20_40_30.md): PAT - IFI - Assiette - Déduction du passif - Passif non déductible
+- [BOI-PAT-IFI-30](boi_pat_ifi_30.md): PAT - IFI - Actifs exonérés
+- [BOI-PAT-IFI-30-10](boi_pat_ifi_30_10.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels
+- [BOI-PAT-IFI-30-10-10](boi_pat_ifi_30_10_10.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à l'activité principale industrielle, commerciale, artisanale, agricole ou libérale exercée sous forme individuelle
+- [BOI-PAT-IFI-30-10-10-10](boi_pat_ifi_30_10_10_10.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à l’activité exercée sous la forme individuelle - Utilisation des actifs dans le cadre d'une profession industrielle, commerciale, artisanale, agricole ou libérale
+- [BOI-PAT-IFI-30-10-10-20](boi_pat_ifi_30_10_10_20.md): PAT- IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à l’activité exercée sous la forme individuelle - Exercice de l'activité professionnelle par le propriétaire des actifs ou par son conjoint, son partenaire lié par un pacte civil de solidarité ou son concubin notoire
+- [BOI-PAT-IFI-30-10-10-30](boi_pat_ifi_30_10_10_30.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à l’activité exercée sous la forme individuelle - Exercice à titre principal de l’activité professionnelle par le propriétaire des actifs
+- [BOI-PAT-IFI-30-10-10-40](boi_pat_ifi_30_10_10_40.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à l’activité exercée sous la forme individuelle - Affectation des actifs immobiliers à l'exercice de la profession
+- [BOI-PAT-IFI-30-10-20](boi_pat_ifi_30_10_20.md): PAT - IFI - Actifs exonérés - Exonérations des actifs professionnels - Actifs affectés à la profession exercée dans le cadre d'une société de personnes soumise à l'impôt sur le revenu
+- [BOI-PAT-IFI-30-10-30](boi_pat_ifi_30_10_30.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à la profession exercée dans le cadre de sociétés soumises à l'impôt sur les sociétés
+- [BOI-PAT-IFI-30-10-30-10](boi_pat_ifi_30_10_30_10.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à la profession exercée dans le cadre d'une société soumise à l'impôt sur les sociétés - Conditions relatives aux fonctions exercées
+- [BOI-PAT-IFI-30-10-30-20](boi_pat_ifi_30_10_30_20.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à la profession exercée dans le cadre d’une société soumise à l'impôt sur les sociétés - Conditions relatives à la participation détenue
+- [BOI-PAT-IFI-30-10-30-30](boi_pat_ifi_30_10_30_30.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Actifs affectés à la profession exercée dans le cadre d'une société soumise à l'impôt sur les sociétés - Opérations de fusion, scission de sociétés, apports partiels d'actifs et apports à titre pur et simple
+- [BOI-PAT-IFI-30-10-40](boi_pat_ifi_30_10_40.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Dispositions communes aux diverses sociétés
+- [BOI-PAT-IFI-30-10-50](boi_pat_ifi_30_10_50.md): PAT - IFI - Actifs exonérés - Exonération des actifs professionnels - Biens ruraux donnés à bail à long terme ou à bail cessible, parts de groupements fonciers agricoles ou de groupements agricoles fonciers non exploitants et biens situés hors de France
+- [BOI-PAT-IFI-30-20](boi_pat_ifi_30_20.md): PAT - IFI - Actifs exonérés - Autres exonérations - Bois et forêts, parts de groupements forestiers, biens ruraux loués à long terme et parts de groupements fonciers agricoles non exploitants qui ne peuvent être qualifiés d’actifs professionnels
+- [BOI-PAT-IFI-40](boi_pat_ifi_40.md): PAT - IFI - Calcul de l'impôt
+- [BOI-PAT-IFI-40-10](boi_pat_ifi_40_10.md): PAT - IFI - Calcul de l'impôt - Tarif de l'impôt
+- [BOI-PAT-IFI-40-20](boi_pat_ifi_40_20.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons à certains organismes d'intérêt général
+- [BOI-PAT-IFI-40-20-10](boi_pat_ifi_40_20_10.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt
+- [BOI-PAT-IFI-40-20-10-10](boi_pat_ifi_40_20_10_10.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Conditions relatives aux contribuables concernés et aux dons éligibles
+- [BOI-PAT-IFI-40-20-10-20](boi_pat_ifi_40_20_10_20.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Établissements de recherche ou d’enseignement supérieur ou d’enseignement artistique publics ou privés, d’intérêt général, à but non lucratif et des établissements d'enseignement supérieur consulaire
+- [BOI-PAT-IFI-40-20-10-30](boi_pat_ifi_40_20_10_30.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Dons à des fondations reconnues d’utilité publique
+- [BOI-PAT-IFI-40-20-10-40](boi_pat_ifi_40_20_10_40.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Dons effectués au profit d'organismes chargés d'insertion
+- [BOI-PAT-IFI-40-20-10-50](boi_pat_ifi_40_20_10_50.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Dons à l’Agence nationale de la recherche, au profit des fondations universitaires et des fondations partenariales
+- [BOI-PAT-IFI-40-20-10-60](boi_pat_ifi_40_20_10_60.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Dons effectués au profit des associations reconnues d'utilité publique de financement et d'accompagnement de la création et de la reprise d'entreprise
+- [BOI-PAT-IFI-40-20-10-70](boi_pat_ifi_40_20_10_70.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Champ d'application de la réduction d'impôt - Application de la réglementation européenne des aides d'Etat relative aux aides de minimis
+- [BOI-PAT-IFI-40-20-20](boi_pat_ifi_40_20_20.md): PAT - IFI - Calcul de l'impôt - Réduction d'impôt au titre des dons aux organismes d'intérêt général - Modalités d'application de la réduction d'impôt et obligations déclaratives
+- [BOI-PAT-IFI-40-30](boi_pat_ifi_40_30.md): PAT - IFI - Calcul de l'impôt - Plafonnement
+- [BOI-PAT-IFI-40-30-10](boi_pat_ifi_40_30_10.md): PAT - IFI - Calcul de l'impôt - Plafonnement - Modalités d'application du plafonnement
+- [BOI-PAT-IFI-40-30-20](boi_pat_ifi_40_30_20.md): PAT - IFI - Calcul de l'impôt - Plafonnement - Clause anti-abus - Prise en compte des revenus distribués à certaines sociétés passibles de l’impôt sur les sociétés
+- [BOI-PAT-IFI-40-40](boi_pat_ifi_40_40.md): PAT - IFI - Calcul de l'impôt - Droit à restitution acquis par les redevables de l'ISF au titre des années 2011 et 2012
+- [BOI-PAT-IFI-50](boi_pat_ifi_50.md): PAT - IFI - Obligations des redevables
+- [BOI-PAT-IFI-50-10](boi_pat_ifi_50_10.md): PAT - IFI - Obligations des redevables - Souscription d'une déclaration
+- [BOI-PAT-IFI-50-10-10](boi_pat_ifi_50_10_10.md): PAT - IFI - Obligations des redevables - Souscription d'une déclaration - Personnes tenues de souscrire une déclaration
+- [BOI-PAT-IFI-50-10-20](boi_pat_ifi_50_10_20.md): PAT - IFI - Obligations des redevables - Souscription d'une déclaration - Établissement d'une déclaration
+- [BOI-PAT-IFI-50-10-30](boi_pat_ifi_50_10_30.md): PAT - IFI - Obligations des redevables - Souscription d'une déclaration - Informations à fournir par la société ou l’organisme
+- [BOI-PAT-IFI-50-20](boi_pat_ifi_50_20.md): PAT - IFI - Obligations des redevables - Paiement de l'impôt
+- [BOI-PAT-IFI-60](boi_pat_ifi_60.md): PAT - IFI - Contrôle, pénalités et contentieux
+- [BOI-PAT-IFI-60-10](boi_pat_ifi_60_10.md): PAT - IFI - Contrôle, pénalités et contentieux - Contrôle des déclarations
+- [BOI-PAT-IFI-60-20](boi_pat_ifi_60_20.md): PAT - IFI - Contrôle, pénalités et contentieux - Pénalités applicables
+- [BOI-PAT-IFI-60-30](boi_pat_ifi_60_30.md): PAT - IFI - Contrôle, pénalités et contentieux - Contentieux

@@ -1,0 +1,131 @@
+# BOFiP, TVA / CHAMP
+
+127 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000215](boi_annx_000215.md): ANNEXE - TVA - Liste des compagnies aériennes françaises réputées remplir les conditions du 4° du II de l’article 262 du CGI et pouvoir bénéficier de la dispense d’attestation auprès de leurs fournisseurs
+- [BOI-ANNX-000479](boi_annx_000479.md): Annexe - TVA - Liste indicative des produits exclus du régime suspensif
+- [BOI-ANNX-000499](boi_annx_000499.md): ANNEXE - TVA - Liste des compagnies aériennes étrangères réputées ne pas remplir la condition de l'exonération prévue au 4° du II de l'article 262 du CGI
+- [BOI-ANNX-000503](boi_annx_000503.md): ANNEXE - TVA - Offres composites - Liste indicative de la jurisprudence européenne
+- [BOI-FORM-000027](boi_form_000027.md): FORMULAIRE - TVA - Modèles de document de transport de biens
+- [BOI-LETTRE-000235](boi_lettre_000235.md): LETTRE - TVA - Modèle d'attestation à fournir en vue de bénéficier des exonérations de TVA relatives aux opérations afférentes à certains navires prévues au II de l'article 262 du CGI
+- [BOI-TVA-CHAMP](boi_tva_champ.md): TVA - Champ d'application et territorialité
+- [BOI-TVA-CHAMP-10](boi_tva_champ_10.md): TVA - Champ d'application et territorialité - Opérations imposables
+- [BOI-TVA-CHAMP-10-10](boi_tva_champ_10_10.md): TVA - Champ d'application et territorialité - Opérations imposables - Opérations imposables en raison de leur nature
+- [BOI-TVA-CHAMP-10-10-10](boi_tva_champ_10_10_10.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Condition de lien direct pour les opérations réalisées à titre onéreux
+- [BOI-TVA-CHAMP-10-10-20](boi_tva_champ_10_10_20.md): TVA - Champ d’application et territorialité - Opérations imposables en raison de leur nature - Notion d’assujetti
+- [BOI-TVA-CHAMP-10-10-30](boi_tva_champ_10_10_30.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Activités économiques concernées
+- [BOI-TVA-CHAMP-10-10-40](boi_tva_champ_10_10_40.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations concernées
+- [BOI-TVA-CHAMP-10-10-40-10](boi_tva_champ_10_10_40_10.md): TVA - Champ d’application et territorialité - Opérations imposables en raison de leur nature - Livraisons de biens meubles corporels
+- [BOI-TVA-CHAMP-10-10-40-20](boi_tva_champ_10_10_40_20.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Acquisitions intracommunautaires de biens meubles corporels
+- [BOI-TVA-CHAMP-10-10-40-30](boi_tva_champ_10_10_40_30.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Prestations de services
+- [BOI-TVA-CHAMP-10-10-40-40](boi_tva_champ_10_10_40_40.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations des intermédiaires
+- [BOI-TVA-CHAMP-10-10-40-50](boi_tva_champ_10_10_40_50.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations réalisées au moyen de bons
+- [BOI-TVA-CHAMP-10-10-40-60](boi_tva_champ_10_10_40_60.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations concernées - Cas particulier des livraisons du commerce électronique
+- [BOI-TVA-CHAMP-10-10-50](boi_tva_champ_10_10_50.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Application des principes aux activités commerciales, industrielles ou artisanales
+- [BOI-TVA-CHAMP-10-10-50-10](boi_tva_champ_10_10_50_10.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations portant sur les fonds de commerce
+- [BOI-TVA-CHAMP-10-10-50-20](boi_tva_champ_10_10_50_20.md): TVA - Champ d’application et territorialité - Opérations imposables en raison de leur nature - Prestations d’hébergement hôtelières et parahôtelières et locations meublées à usage d’habitation
+- [BOI-TVA-CHAMP-10-10-50-30](boi_tva_champ_10_10_50_30.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Locations de biens autres que les logements meublés ou garnis à usage d'habitation
+- [BOI-TVA-CHAMP-10-10-50-40](boi_tva_champ_10_10_50_40.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Application des principes aux activités commerciales, industrielles ou artisanales - Opérations de façon
+- [BOI-TVA-CHAMP-10-10-50-50](boi_tva_champ_10_10_50_50.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Groupements
+- [BOI-TVA-CHAMP-10-10-50-60](boi_tva_champ_10_10_50_60.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Opérations portant sur les déchets neufs d'industrie et les matières de récupération
+- [BOI-TVA-CHAMP-10-10-50-70](boi_tva_champ_10_10_50_70.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Autres activités commerciales, industrielles ou artisanales
+- [BOI-TVA-CHAMP-10-10-60](boi_tva_champ_10_10_60.md): TVA - Champ d'application et territorialité - Opérations imposables - Opérations imposables en raison de leur nature - Application des principes aux activités libérales
+- [BOI-TVA-CHAMP-10-10-60-10](boi_tva_champ_10_10_60_10.md): TVA - Champ d'application et territorialité - Opérations imposables - Opérations imposables en raison de leur nature - Application des principes aux activités libérales - Professions juridiques
+- [BOI-TVA-CHAMP-10-10-60-20](boi_tva_champ_10_10_60_20.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Application des principes aux activités libérales - Règles générales applicables aux auteurs et interprètes des œuvres de l'esprit et aux artistes du spectacle
+- [BOI-TVA-CHAMP-10-10-60-30](boi_tva_champ_10_10_60_30.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Application des principes aux activités libérales - Dispositif de la retenue applicable aux auteurs des œuvres de l'esprit
+- [BOI-TVA-CHAMP-10-10-60-40](boi_tva_champ_10_10_60_40.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Enseignement
+- [BOI-TVA-CHAMP-10-10-60-50](boi_tva_champ_10_10_60_50.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Autres activités libérales
+- [BOI-TVA-CHAMP-10-10-70](boi_tva_champ_10_10_70.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Radios locales privées
+- [BOI-TVA-CHAMP-10-10-80](boi_tva_champ_10_10_80.md): TVA - Champ d'application et territorialité - Opérations imposables en raison de leur nature - Coproductions audiovisuelles
+- [BOI-TVA-CHAMP-10-20](boi_tva_champ_10_20.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi
+- [BOI-TVA-CHAMP-10-20-10](boi_tva_champ_10_20_10.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Opérations réalisées par les personnes morales de droit public
+- [BOI-TVA-CHAMP-10-20-10-10](boi_tva_champ_10_20_10_10.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Opérations réalisées par les personnes morales de droit public - Principes généraux
+- [BOI-TVA-CHAMP-10-20-10-20](boi_tva_champ_10_20_10_20.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Opérations réalisées par les personnes morales de droit public - Règles applicables à certains organismes
+- [BOI-TVA-CHAMP-10-20-10-30](boi_tva_champ_10_20_10_30.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Opérations réalisées par les personnes morales de droit public - Règles applicables à certaines activités exercées par les collectivités territoriales, leurs groupements ou établissements
+- [BOI-TVA-CHAMP-10-20-20](boi_tva_champ_10_20_20.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Livraisons à soi-même de biens et de services
+- [BOI-TVA-CHAMP-10-20-30](boi_tva_champ_10_20_30.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Cessions de biens mobiliers d'investissement
+- [BOI-TVA-CHAMP-10-20-40](boi_tva_champ_10_20_40.md): TVA - Champ d'application et territorialité - Opérations imposables par disposition expresse de la loi - Autres opérations
+- [BOI-TVA-CHAMP-10-30](boi_tva_champ_10_30.md): TVA - Champ d'application et territorialité - Opérations imposables - Importations
+- [BOI-TVA-CHAMP-20](boi_tva_champ_20.md): TVA - Champ d'application et territorialité - Territorialité
+- [BOI-TVA-CHAMP-20-10](boi_tva_champ_20_10.md): TVA - Champ d'application et territorialité - Territorialité - Définition du territoire d'application de la TVA
+- [BOI-TVA-CHAMP-20-20](boi_tva_champ_20_20.md): TVA - Champ d'application et territorialité - Lieu des livraisons de biens meubles corporels
+- [BOI-TVA-CHAMP-20-20-10](boi_tva_champ_20_20_10.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des livraisons de biens meubles corporels - Règles générales
+- [BOI-TVA-CHAMP-20-20-20](boi_tva_champ_20_20_20.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des livraisons de biens meubles corporels - Régime applicable aux livraisons de biens à emporter par les voyageurs se rendant dans un autre État membre de l'Union européenne ou dans un pays ou un territoire tiers à l'Union européenne
+- [BOI-TVA-CHAMP-20-20-30](boi_tva_champ_20_20_30.md): TVA - Champ d'application et territorialité - Lieu des livraisons de biens meubles corporels - Règles applicables aux ventes à distance de biens dans le cadre du commerce électronique
+- [BOI-TVA-CHAMP-20-30](boi_tva_champ_20_30.md): TVA - Champ d'application et territorialité - Lieu des acquisitions intracommunautaires de biens meubles corporels
+- [BOI-TVA-CHAMP-20-40](boi_tva_champ_20_40.md): TVA - Champ d'application et territorialité - Opérations triangulaires intracommunautaires portant sur des biens meubles corporels
+- [BOI-TVA-CHAMP-20-50](boi_tva_champ_20_50.md): TVA - Champ d'application et territorialité - Lieu des prestations de services
+- [BOI-TVA-CHAMP-20-50-10](boi_tva_champ_20_50_10.md): TVA - Champ d'application et territorialité - Lieu des prestations de services - Définition des notions utilisées
+- [BOI-TVA-CHAMP-20-50-20](boi_tva_champ_20_50_20.md): TVA - Champ d'application et territorialité - Lieu des prestations de services - Règles générales
+- [BOI-TVA-CHAMP-20-50-30](boi_tva_champ_20_50_30.md): TVA - Champ d'application et territorialité - Lieu des prestations de services - Dérogations aux règles générales afférentes à des prestations de services fournies à des assujettis ou à des personnes non assujetties
+- [BOI-TVA-CHAMP-20-50-40](boi_tva_champ_20_50_40.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des prestations de services - Dérogations à la règle générale afférente à des prestations de services fournies à des personnes non assujetties
+- [BOI-TVA-CHAMP-20-50-40-10](boi_tva_champ_20_50_40_10.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des prestations de services - Dérogations à la règle générale afférente à des prestations de services fournies à des personnes non assujetties - Prestations diverses
+- [BOI-TVA-CHAMP-20-50-40-20](boi_tva_champ_20_50_40_20.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des prestations de services - Dérogations à la règle générale afférente à des prestations de services fournies à des personnes non assujetties - Prestations de telécommunications, services de télévision et de radiodiffusion et services fournis par voie électronique
+- [BOI-TVA-CHAMP-20-50-50](boi_tva_champ_20_50_50.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des prestations de services - Dérogations à la règle générale afférentes à des prestations de services fournies à des personnes non assujetties établies ou domiciliées hors de l'Union européenne
+- [BOI-TVA-CHAMP-20-60](boi_tva_champ_20_60.md): TVA - Champ d'application et territorialité - Territorialité - Transports internationaux
+- [BOI-TVA-CHAMP-20-60-10](boi_tva_champ_20_60_10.md): TVA - Champ d'application et territorialité - Transports internationaux de voyageurs
+- [BOI-TVA-CHAMP-20-60-20](boi_tva_champ_20_60_20.md): TVA - Champ d'application et territorialité - Territorialité - Transports internationaux de marchandises
+- [BOI-TVA-CHAMP-20-65](boi_tva_champ_20_65.md): TVA - Champ d'application et territorialité - Territorialité - Lieu des importations
+- [BOI-TVA-CHAMP-20-70](boi_tva_champ_20_70.md): TVA - Champ d’application et territorialité - Territorialité - Précisions relatives à certaines opérations réalisées par des assujettis non établis en France
+- [BOI-TVA-CHAMP-30](boi_tva_champ_30.md): TVA - Champ d'application et territorialité - Exonérations
+- [BOI-TVA-CHAMP-30-10](boi_tva_champ_30_10.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur
+- [BOI-TVA-CHAMP-30-10-10](boi_tva_champ_30_10_10.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Exonérations tendant à éviter une double imposition
+- [BOI-TVA-CHAMP-30-10-20](boi_tva_champ_30_10_20.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Professions libérales et assimilées
+- [BOI-TVA-CHAMP-30-10-20-10](boi_tva_champ_30_10_20_10.md): TVA - Champ d’application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Professions libérales et assimilées - Professions médicales et paramédicales
+- [BOI-TVA-CHAMP-30-10-20-20](boi_tva_champ_30_10_20_20.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Professions libérales et assimilées -Établissements de soins privés
+- [BOI-TVA-CHAMP-30-10-20-30](boi_tva_champ_30_10_20_30.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Professions libérales et assimilées - Opérations portant sur les organes, le sang et le lait humains
+- [BOI-TVA-CHAMP-30-10-20-40](boi_tva_champ_30_10_20_40.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Transports sanitaires
+- [BOI-TVA-CHAMP-30-10-20-50](boi_tva_champ_30_10_20_50.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Professions libérales et assimilées - Enseignement
+- [BOI-TVA-CHAMP-30-10-30](boi_tva_champ_30_10_30.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Organismes d'utilité générale
+- [BOI-TVA-CHAMP-30-10-30-10](boi_tva_champ_30_10_30_10.md): TVA - Champ d’application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Organismes d’utilité générale - Principes généraux applicables aux organismes sans but lucratif
+- [BOI-TVA-CHAMP-30-10-30-20](boi_tva_champ_30_10_30_20.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Organismes d'utilité générale - Cas particuliers d'organismes sans but lucratif
+- [BOI-TVA-CHAMP-30-10-30-30](boi_tva_champ_30_10_30_30.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Organismes d'utilité générale - Organismes philosophiques, religieux, politiques, patriotiques, civiques ou syndicaux
+- [BOI-TVA-CHAMP-30-10-40](boi_tva_champ_30_10_40.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Services rendus à leurs membres par certains groupements
+- [BOI-TVA-CHAMP-30-10-50](boi_tva_champ_30_10_50.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Locations immobilières
+- [BOI-TVA-CHAMP-30-10-60](boi_tva_champ_30_10_60.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Exonérations diverses
+- [BOI-TVA-CHAMP-30-10-60-10](boi_tva_champ_30_10_60_10.md): TVA - Champ d’application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Exonérations diverses - Exonérations résultant de dispositions expresses de la loi
+- [BOI-TVA-CHAMP-30-10-60-20](boi_tva_champ_30_10_60_20.md): TVA - Champ d'application et territorialité - Opérations exonérées en régime intérieur - Autres exonérations
+- [BOI-TVA-CHAMP-30-10-70](boi_tva_champ_30_10_70.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées en régime intérieur - Opérations d'assurance et de réassurance
+- [BOI-TVA-CHAMP-30-20](boi_tva_champ_30_20.md): TVA - Champ d'application et territorialité - Exonérations - Échanges intracommunautaires
+- [BOI-TVA-CHAMP-30-20-10](boi_tva_champ_30_20_10.md): TVA - Champ d’application et territorialité - Exonérations - Échanges intracommunautaires - Livraisons intracommunautaires de biens exonérées
+- [BOI-TVA-CHAMP-30-20-20](boi_tva_champ_30_20_20.md): TVA - Champ d'application et territorialité - Acquisitions intracommunautaires de biens exonérées
+- [BOI-TVA-CHAMP-30-30](boi_tva_champ_30_30.md): TVA - Champ d'application et territorialité - Exonérations - Exportations et opérations assimilées
+- [BOI-TVA-CHAMP-30-30-10](boi_tva_champ_30_30_10.md): TVA - Champ d'application et territorialité - Exonérations - Exportations et livraisons assimilées à des exportations
+- [BOI-TVA-CHAMP-30-30-10-10](boi_tva_champ_30_30_10_10.md): TVA - Champ d'application et territorialité - Exonérations - Livraisons de biens expédiés ou transportés hors de l'Union européenne effectuées par le vendeur ou pour son compte
+- [BOI-TVA-CHAMP-30-30-10-20](boi_tva_champ_30_30_10_20.md): TVA - Champ d’application et territorialité - Exonérations - Exportations et opérations assimilées - Livraisons de biens expédiés ou transportés hors de l’Union européenne par l’acheteur qui n’est pas établi en France ou pour son compte
+- [BOI-TVA-CHAMP-30-30-10-30](boi_tva_champ_30_30_10_30.md): TVA - Champ d'application et territorialité - Exonérations - Livraisons d'or aux instituts d'émission
+- [BOI-TVA-CHAMP-30-30-20](boi_tva_champ_30_30_20.md): TVA - Champ d'application et territorialité - Exonérations - Prestations de services se rapportant au trafic international des biens
+- [BOI-TVA-CHAMP-30-30-20-10](boi_tva_champ_30_30_20_10.md): TVA - Champ d'application et territorialité - Exonérations - Prestations de services liées à l'exportation de biens
+- [BOI-TVA-CHAMP-30-30-20-20](boi_tva_champ_30_30_20_20.md): TVA - Champ d'application et territorialité - Exonérations - Travaux portant sur des biens meubles acquis ou importés en vue de faire l'objet de ces travaux et expédiés ou transportés hors de l'Union européenne
+- [BOI-TVA-CHAMP-30-30-20-30](boi_tva_champ_30_30_20_30.md): TVA - Champ d'application et territorialité - Exonérations - Exportations et opérations assimilées - Prestations de services directement liées au placement d'un bien dans une situation ou sous régime douanier de report des importations
+- [BOI-TVA-CHAMP-30-30-20-40](boi_tva_champ_30_30_20_40.md): TVA - Champ d'application et territorialité - Exonérations - Prestations de services se rapportant à l'importation de biens et dont la valeur est comprise dans la base d'imposition à l'importation
+- [BOI-TVA-CHAMP-30-30-30](boi_tva_champ_30_30_30.md): TVA - Champ d'application et territorialité - Exonérations - Livraisons et prestations de services portant sur les bateaux, les aéronefs et leur cargaison
+- [BOI-TVA-CHAMP-30-30-30-10](boi_tva_champ_30_30_30_10.md): TVA - Champ d'application et territorialité - Exonérations - Opérations afférentes aux navires
+- [BOI-TVA-CHAMP-30-30-30-20](boi_tva_champ_30_30_30_20.md): TVA - Champ d'application et territorialité - Exonérations - Opérations afférentes aux aéronefs
+- [BOI-TVA-CHAMP-30-30-40](boi_tva_champ_30_30_40.md): TVA - Champ d'application et territorialité - Exonérations - Prestations de services effectuées par les intermédiaires intervenant dans des opérations exonérées ou situées hors de l'Union européenne
+- [BOI-TVA-CHAMP-30-30-50](boi_tva_champ_30_30_50.md): TVA - Champ d'application et territorialité - Exonérations - Exportations et opérations assimilées - Achats en franchise
+- [BOI-TVA-CHAMP-30-30-50-10](boi_tva_champ_30_30_50_10.md): TVA - Champ d’application et territorialité - Exonérations - Exportations et opérations assimilées - Achats en franchise - Champ d’application
+- [BOI-TVA-CHAMP-30-30-50-20](boi_tva_champ_30_30_50_20.md): TVA - Champ d’application et territorialité - Exonérations - Exportations et opérations assimilées - Achats en franchise - Formalités
+- [BOI-TVA-CHAMP-30-30-50-30](boi_tva_champ_30_30_50_30.md): TVA – Champ d'application et territorialité – Exonérations - Exportations et opérations assimilées – Achats en franchise - Cas particuliers
+- [BOI-TVA-CHAMP-30-40](boi_tva_champ_30_40.md): TVA - Champ d'application et territorialité - Exonérations - Opérations exonérées à l'importation
+- [BOI-TVA-CHAMP-40](boi_tva_champ_40.md): TVA - Champ d'application et territorialité - Suspension de la taxe
+- [BOI-TVA-CHAMP-40-10](boi_tva_champ_40_10.md): TVA - Champ d'application et territorialité - Suspension de la taxe - Situations ou régimes douaniers
+- [BOI-TVA-CHAMP-40-10-10](boi_tva_champ_40_10_10.md): TVA - Champ d'application et territorialité - Suspension de la taxe - Situations ou régimes douaniers - Opérations concernées
+- [BOI-TVA-CHAMP-40-10-20](boi_tva_champ_40_10_20.md): TVA - Champ d'application et territorialité - Suspension de la taxe - Situations ou régimes douaniers - Obligations des opérateurs
+- [BOI-TVA-CHAMP-40-10-30](boi_tva_champ_40_10_30.md): TVA - Champ d'application et territorialité - Suspension de la taxe - Situations ou régimes douaniers - Sortie des biens
+- [BOI-TVA-CHAMP-40-20](boi_tva_champ_40_20.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations réalisées sous un régime ou un entrepôt fiscal suspensif
+- [BOI-TVA-CHAMP-40-20-10](boi_tva_champ_40_20_10.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations réalisées sous un régime ou un entrepôt fiscal suspensif - Opérations concernées
+- [BOI-TVA-CHAMP-40-20-20](boi_tva_champ_40_20_20.md): TVA - Champ d'application et territorialité - Régime fiscal suspensif - Opérations réalisées sous un régime fiscal suspensif ou un entrepôt fiscal suspensif - Biens concernés
+- [BOI-TVA-CHAMP-40-20-30](boi_tva_champ_40_20_30.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations réalisées sous un régime ou un entrepôt fiscal suspensif - Fonctionnement du régime ou de l'entrepôt
+- [BOI-TVA-CHAMP-40-20-40](boi_tva_champ_40_20_40.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations réalisées sous un régime ou un entrepôt fiscal suspensif - Obligations des opérateurs
+- [BOI-TVA-CHAMP-40-20-50](boi_tva_champ_40_20_50.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations réalisées sous un régime ou un entrepôt fiscal suspensif - Sortie des biens du régime ou de l'entrepôt
+- [BOI-TVA-CHAMP-40-30](boi_tva_champ_40_30.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations portant sur des matières premières textiles
+- [BOI-TVA-CHAMP-40-40](boi_tva_champ_40_40.md): TVA - Champ d'application et territorialité - Régime suspensif - Opérations relatives aux produits pétroliers sous un régime suspensif
+- [BOI-TVA-CHAMP-50](boi_tva_champ_50.md): TVA - Champ d'application et territorialité - Opérations imposables sur option
+- [BOI-TVA-CHAMP-50-10](boi_tva_champ_50_10.md): TVA - Champ d'application et territorialité - Opérations imposables sur option - Personnes effectuant des locations immobilières
+- [BOI-TVA-CHAMP-50-20](boi_tva_champ_50_20.md): TVA - Champ d'application et territorialité - Opérations imposables sur option - Collectivités locales, leurs groupements et leurs établissements publics
+- [BOI-TVA-CHAMP-60](boi_tva_champ_60.md): TVA - Champ d’application et territorialité - Offres composites
+- [BOI-TVA-CHAMP-60-10](boi_tva_champ_60_10.md): TVA - Champ d’application et territorialité - Offres composites - Principes et définitions
+- [BOI-TVA-CHAMP-60-20](boi_tva_champ_60_20.md): TVA - Champ d’application et territorialité - Offres composites - Étendue d’une opération
+- [BOI-TVA-CHAMP-60-30](boi_tva_champ_60_30.md): TVA - Champ d’application et territorialité - Offres composites - Traitement fiscal
+- [BOI-TVA-CHAMP-60-40](boi_tva_champ_60_40.md): TVA - Champ d’application et territorialité - Offres composites - Cas particuliers

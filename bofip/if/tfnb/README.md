@@ -1,0 +1,62 @@
+# BOFiP, IF / TFNB
+
+58 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000248](boi_annx_000248.md): ANNEXE - IF - Instruction générale sur l'évaluation des propriétés non bâties du 31 décembre 1908
+- [BOI-IF-TFNB](boi_if_tfnb.md): IF - Taxe foncière sur les propriétés non bâties
+- [BOI-IF-TFNB-10](boi_if_tfnb_10.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité
+- [BOI-IF-TFNB-10-10](boi_if_tfnb_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Annualité de l'impôt et territorialité
+- [BOI-IF-TFNB-10-20](boi_if_tfnb_10_20.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Personnes imposables
+- [BOI-IF-TFNB-10-30](boi_if_tfnb_10_30.md): IF - Taxe foncière sur les propriétés non bâties - Champ d’application et territorialité - Propriétés imposables
+- [BOI-IF-TFNB-10-40](boi_if_tfnb_10_40.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes
+- [BOI-IF-TFNB-10-40-10](boi_if_tfnb_10_40_10.md): IF - Taxe Foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques
+- [BOI-IF-TFNB-10-40-10-10](boi_if_tfnb_10_40_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Modalités d'application des exonérations permanentes
+- [BOI-IF-TFNB-10-40-10-100](boi_if_tfnb_10_40_10_100.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Propriétés des grands ports maritimes
+- [BOI-IF-TFNB-10-40-10-20](boi_if_tfnb_10_40_10_20.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Notion de domanialité publique
+- [BOI-IF-TFNB-10-40-10-30](boi_if_tfnb_10_40_10_30.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application de la taxe - Exonérations permanentes - Propriétés publiques - Domaine public fluvial
+- [BOI-IF-TFNB-10-40-10-40](boi_if_tfnb_10_40_10_40.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Domaine public maritime
+- [BOI-IF-TFNB-10-40-10-50](boi_if_tfnb_10_40_10_50.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Domaine public aéronautique
+- [BOI-IF-TFNB-10-40-10-60](boi_if_tfnb_10_40_10_60.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Domaine public terrestre
+- [BOI-IF-TFNB-10-40-10-70](boi_if_tfnb_10_40_10_70.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Amodiation de produits ou occupation temporaire
+- [BOI-IF-TFNB-10-40-10-80](boi_if_tfnb_10_40_10_80.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Application au domaine privé
+- [BOI-IF-TFNB-10-40-10-90](boi_if_tfnb_10_40_10_90.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Propriétés publiques - Établissements publics, organismes de l'État et des collectivités territoriales
+- [BOI-IF-TFNB-10-40-20](boi_if_tfnb_10_40_20.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes – Terrains appartenant à certaines associations
+- [BOI-IF-TFNB-10-40-30](boi_if_tfnb_10_40_30.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations permanentes - Sols et terrains passibles de la taxe foncière sur les propriétés bâties
+- [BOI-IF-TFNB-10-40-40](boi_if_tfnb_10_40_40.md): IF - Taxe foncière sur les propriétés non bâties - Champ d’application et territorialité - Exonérations permanentes - Exonérations applicables dans les départements d’outre-mer (DOM)
+- [BOI-IF-TFNB-10-40-50](boi_if_tfnb_10_40_50.md): IF - Taxe foncière sur les propriétés non bâties - Champ d’application et territorialité - Exonérations permanentes - Terrains à usage agricole
+- [BOI-IF-TFNB-10-40-60](boi_if_tfnb_10_40_60.md): IF -Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité – Exonérations permanentes - Terrains plantés en oliviers
+- [BOI-IF-TFNB-10-50](boi_if_tfnb_10_50.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations temporaires
+- [BOI-IF-TFNB-10-50-10](boi_if_tfnb_10_50_10.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations temporaires - Exonérations temporaires de plein droit
+- [BOI-IF-TFNB-10-50-10-10](boi_if_tfnb_10_50_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations temporaires - Exonérations de plein droit - Les bois
+- [BOI-IF-TFNB-10-50-10-20](boi_if_tfnb_10_50_10_20.md): IF - Taxe foncière sur les propriétés non bâties - Champ d’application et territorialité - Exonérations temporaires - Exonérations de plein droit - Terrains situés dans des zones protégées
+- [BOI-IF-TFNB-10-50-10-30](boi_if_tfnb_10_50_10_30.md): IF - Taxe foncière sur les propriétés non bâties - Champ d'application et territorialité - Exonérations temporaires - Exonérations de plein droit - Mesure particulière applicable dans les DOM
+- [BOI-IF-TFNB-10-50-20](boi_if_tfnb_10_50_20.md): IF - Taxe foncière sur les propriétés non-bâties - Champ d’application et territorialité - Exonérations temporaires - Exonérations sur délibération des collectivités territoriales
+- [BOI-IF-TFNB-20](boi_if_tfnb_20.md): IF - Taxe foncière sur les propriétés non bâties - Base d’imposition
+- [BOI-IF-TFNB-20-10](boi_if_tfnb_20_10.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale
+- [BOI-IF-TFNB-20-10-10](boi_if_tfnb_20_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux préparatoires à l'évaluation
+- [BOI-IF-TFNB-20-10-10-10](boi_if_tfnb_20_10_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux préparatoires à l'évaluation - Nomenclature des différentes natures de culture ou de propriété
+- [BOI-IF-TFNB-20-10-10-20](boi_if_tfnb_20_10_10_20.md): IF - Taxe foncière sur les propriétés non-bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux préparatoires à l'évaluation - Classification au sein de chaque groupe de natures de culture ou de propriété
+- [BOI-IF-TFNB-20-10-10-30](boi_if_tfnb_20_10_10_30.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux préparatoires à l'évaluation - Choix des parcelles types
+- [BOI-IF-TFNB-20-10-10-40](boi_if_tfnb_20_10_10_40.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux préparatoires à l'évaluation - Constatation de la nature de culture et classement de chaque parcelle
+- [BOI-IF-TFNB-20-10-20](boi_if_tfnb_20_10_20.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux d'évaluation
+- [BOI-IF-TFNB-20-10-20-10](boi_if_tfnb_20_10_20_10.md): IF - Taxe foncière sur les propriétés non-bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux d'évaluation - Modalités générales d'évaluation
+- [BOI-IF-TFNB-20-10-20-20](boi_if_tfnb_20_10_20_20.md): IF-Taxe foncière sur les propriétés non-bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux d'évaluation - Modalités particulières d'évaluation
+- [BOI-IF-TFNB-20-10-20-30](boi_if_tfnb_20_10_20_30.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux d'évaluation - Mesures d'harmonisation
+- [BOI-IF-TFNB-20-10-20-40](boi_if_tfnb_20_10_20_40.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Travaux d'évaluation - Établissement des tarifs d'évaluation communaux
+- [BOI-IF-TFNB-20-10-30](boi_if_tfnb_20_10_30.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrales - Fixation du tarif définitif
+- [BOI-IF-TFNB-20-10-40](boi_if_tfnb_20_10_40.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Majoration sur délibération des communes de la valeur locative des terrains constructibles
+- [BOI-IF-TFNB-20-10-40-10](boi_if_tfnb_20_10_40_10.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Majoration sur délibération des communes de la valeur locative des terrains constructibles - Champ d'application
+- [BOI-IF-TFNB-20-10-40-20](boi_if_tfnb_20_10_40_20.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Majoration sur délibération des communes de la valeur locative des terrains constructibles - Modalités d'application
+- [BOI-IF-TFNB-20-10-50](boi_if_tfnb_20_10_50.md): IF- Taxe foncière sur les propriétés non bâties - Base d'imposition - Détermination de la valeur locative cadastrale - Cas des terrains dont la cession est soumise à la TVA
+- [BOI-IF-TFNB-20-20](boi_if_tfnb_20_20.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Mise à jour des valeurs locatives
+- [BOI-IF-TFNB-20-20-10](boi_if_tfnb_20_20_10.md): IF - Taxe foncière sur les propriétés non bâties – Base d'imposition - Définition des changements pris en compte
+- [BOI-IF-TFNB-20-20-20](boi_if_tfnb_20_20_20.md): IF -Taxe foncière sur les propriétés non bâties - Base d'imposition - Evaluation des changements
+- [BOI-IF-TFNB-20-20-30](boi_if_tfnb_20_20_30.md): IF - Taxe foncière sur les propriétés non bâties - Base d'imposition - Mise à jour des valeurs locatives - Changements constatés d'office par l'administration
+- [BOI-IF-TFNB-20-30](boi_if_tfnb_20_30.md): IF - Taxe foncière sur les propriétés non bâties - Base d’imposition - Abattement spécial pour les terrains situés à Mayotte et faisant l’objet pour la première fois de l’attribution d’un titre de propriété
+- [BOI-IF-TFNB-30](boi_if_tfnb_30.md): IF - Taxe foncière sur les propriétés non bâties - Liquidation
+- [BOI-IF-TFNB-40](boi_if_tfnb_40.md): IF - Taxe foncière sur les propriétés non bâties - Obligations déclaratives
+- [BOI-IF-TFNB-50](boi_if_tfnb_50.md): IF - Taxe foncière sur les propriétés non bâties - Recouvrement, contrôle et contentieux
+- [BOI-IF-TFNB-50-10](boi_if_tfnb_50_10.md): IF - Taxe foncière sur les propriétés non bâties - Recouvrement, contrôle et contentieux - Juridiction contentieuse
+- [BOI-IF-TFNB-50-10-10](boi_if_tfnb_50_10_10.md): IF - Taxe foncière sur les propriétés non bâties - Recouvrement, contrôle et contentieux - Juridiction contentieuse - Changements affectant le débiteur de l'impôt
+- [BOI-IF-TFNB-50-10-20](boi_if_tfnb_50_10_20.md): IF - Taxe foncière sur les propriétés non bâties - Recouvrement, contrôle et contentieux - Juridiction contentieuse - Dégrèvements spéciaux
+- [BOI-IF-TFNB-50-20](boi_if_tfnb_50_20.md): IF - Taxe foncière sur les propriétés non bâties - Recouvrement, contrôle et contentieux - Juridiction gracieuse

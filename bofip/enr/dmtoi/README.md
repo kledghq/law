@@ -1,0 +1,48 @@
+# BOFiP, ENR / DMTOI
+
+44 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ENR-DMTOI](boi_enr_dmtoi.md): ENR - Mutations de propriété à titre onéreux d'immeubles
+- [BOI-ENR-DMTOI-10](boi_enr_dmtoi_10.md): ENR – Mutations de propriété à titre onéreux d'immeubles – Mutations autres que les échanges
+- [BOI-ENR-DMTOI-10-10](boi_enr_dmtoi_10_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Principes de taxation
+- [BOI-ENR-DMTOI-10-10-10](boi_enr_dmtoi_10_10_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Champ d'application
+- [BOI-ENR-DMTOI-10-10-20](boi_enr_dmtoi_10_10_20.md): ENR - Mutation de propriété à titre onéreux d'immeubles – Mutations autres que les échanges – Assiette des droits
+- [BOI-ENR-DMTOI-10-10-20-10](boi_enr_dmtoi_10_10_20_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles autres que les échanges - Assiette des droits - Consistance du prix et modalités de paiement
+- [BOI-ENR-DMTOI-10-10-20-20](boi_enr_dmtoi_10_10_20_20.md): ENR - Mutation de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Principe de taxation - Assiette des droits - Éléments imposables autres que le prix
+- [BOI-ENR-DMTOI-10-10-20-30](boi_enr_dmtoi_10_10_20_30.md): ENR - Mutation de propriété à titre onéreux d'immeubles autres que les échanges - Assiette des droits - Déductions à opérer sur le prix
+- [BOI-ENR-DMTOI-10-10-20-40](boi_enr_dmtoi_10_10_20_40.md): ENR – Mutation de propriété à titre onéreux d'immeubles autres que les échanges – Assiette des droits – Valeur vénale réelle
+- [BOI-ENR-DMTOI-10-10-20-50](boi_enr_dmtoi_10_10_20_50.md): ENR – Mutation de propriété à titre onéreux d'immeubles autres que les échanges – Assiette des droits – Abattements sur la base
+- [BOI-ENR-DMTOI-10-10-30](boi_enr_dmtoi_10_10_30.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations à titre onéreux de nature particulière
+- [BOI-ENR-DMTOI-10-10-30-10](boi_enr_dmtoi_10_10_30_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Ventes conditionnelles
+- [BOI-ENR-DMTOI-10-10-30-20](boi_enr_dmtoi_10_10_30_20.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Adjudication
+- [BOI-ENR-DMTOI-10-10-30-30](boi_enr_dmtoi_10_10_30_30.md): ENR - Mutations de propriété à titre onéreux d'immeubles – Déclaration de command et d'adjudicataire
+- [BOI-ENR-DMTOI-10-10-30-40](boi_enr_dmtoi_10_10_30_40.md): ENR - Mutation de propriété à titre onéreux d'immeubles - Rétrocessions, annulations, résolutions amiables de contrats translatifs et ventes avec faculté de rachat
+- [BOI-ENR-DMTOI-10-10-30-50](boi_enr_dmtoi_10_10_30_50.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations diverses
+- [BOI-ENR-DMTOI-10-100](boi_enr_dmtoi_10_100.md): ENR - Mutations de propriété à titre onéreux d’immeubles - Mutations autres que les échanges - Régimes en faveur de l’outre-mer
+- [BOI-ENR-DMTOI-10-110](boi_enr_dmtoi_10_110.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régime spécial applicable aux ventes par lots d'un immeuble déclenchant le droit de préemption
+- [BOI-ENR-DMTOI-10-120](boi_enr_dmtoi_10_120.md): ENR - Mutations à titre onéreux d'immeubles autres que les échanges-Principes de taxation-Assiette des droits-Vente simultanée de meubles et d'immeubles
+- [BOI-ENR-DMTOI-10-130](boi_enr_dmtoi_10_130.md): ENR - Mutations à titre onéreux d'immeubles – Mutations autres que les échanges – Régimes spéciaux divers
+- [BOI-ENR-DMTOI-10-20](boi_enr_dmtoi_10_20.md): ENR - Mutations de propriété à titre onéreux d’immeubles - Mutations autres que les échanges - Régime de droit commun
+- [BOI-ENR-DMTOI-10-30](boi_enr_dmtoi_10_30.md): ENR - Mutations de propriété à titre onéreux d'immeubles autres que les échanges - Régimes applicables aux immeubles destinés à l'habitation et aux garages
+- [BOI-ENR-DMTOI-10-40](boi_enr_dmtoi_10_40.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Opérations concourant à la production ou à la livraison d'immeubles
+- [BOI-ENR-DMTOI-10-50](boi_enr_dmtoi_10_50.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régime spécial des achats destinés à la revente
+- [BOI-ENR-DMTOI-10-60](boi_enr_dmtoi_10_60.md): ENR - Mutations de propriété a titre onéreux d'immeubles - Mutations autres que les échanges - Crédit-bail, cession-bail et opérations assimilées
+- [BOI-ENR-DMTOI-10-70](boi_enr_dmtoi_10_70.md): ENR – Mutations de propriété à titre onéreux d'immeubles – Mutations autres que les échanges - Régimes spéciaux en faveur de l'agriculture
+- [BOI-ENR-DMTOI-10-70-10](boi_enr_dmtoi_10_70_10.md): ENR - Mutations à titre onéreux d'immeubles autres que les échanges - Régimes spéciaux en faveur de l'agriculture - Acquisitions par les jeunes agriculteurs bénéficiaires des aides à l'installation d'immeubles ruraux situés dans les zones de revitalisation rurale (ZRR)
+- [BOI-ENR-DMTOI-10-70-20](boi_enr_dmtoi_10_70_20.md): ENR - Mutations à titre onéreux d'immeubles autres que les échanges -Régimes spéciaux en faveur de l'agriculture - Acquisitions d'immeubles ruraux situés dans les zones de revitalisation rurale réalisées en vue de les donner à bail à de jeunes agriculteurs bénéficiaires des aides à l'installation
+- [BOI-ENR-DMTOI-10-70-30](boi_enr_dmtoi_10_70_30.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes spéciaux en faveur de l'agriculture - Acquisition d'immeubles ruraux par les fermiers
+- [BOI-ENR-DMTOI-10-70-40](boi_enr_dmtoi_10_70_40.md): ENR - Mutations de propriété à titre onéreux d’immeubles - Mutations autres que les échanges - Régimes spéciaux en faveur de l’agriculture - Opérations immobilières réalisées par les SAFER
+- [BOI-ENR-DMTOI-10-70-50](boi_enr_dmtoi_10_70_50.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes spéciaux en faveur de l'agriculture - Acquisitions de bois et forêts et de terrains destinés à un reboisement
+- [BOI-ENR-DMTOI-10-70-60](boi_enr_dmtoi_10_70_60.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes spéciaux en faveur de l'agriculture - Opérations immobilières réalisées par les coopératives agricoles
+- [BOI-ENR-DMTOI-10-70-70](boi_enr_dmtoi_10_70_70.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes spéciaux en faveur de l'agriculture - Opérations immobilières réalisées en vue de la mise en valeur des terres incultes
+- [BOI-ENR-DMTOI-10-80](boi_enr_dmtoi_10_80.md): ENR- Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes applicables aux opérations réalisées par les collectivités publiques ou par des organismes parapublics
+- [BOI-ENR-DMTOI-10-80-10](boi_enr_dmtoi_10_80_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes applicables aux opérations réalisées par les collectivités publiques ou par des organismes parapublics - Régime fiscal privilégié des acquisitions réalisées par les personnes de droit public en raison de leur qualité
+- [BOI-ENR-DMTOI-10-80-20](boi_enr_dmtoi_10_80_20.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régime fiscal privilégié des acquisitions réalisées par les personnes de droit public en raison de leur finalité
+- [BOI-ENR-DMTOI-10-90](boi_enr_dmtoi_10_90.md): ENR - Mutations à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes à caractère social
+- [BOI-ENR-DMTOI-10-90-10](boi_enr_dmtoi_10_90_10.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Mesures en faveur des organismes sociaux d'aide aux personnes
+- [BOI-ENR-DMTOI-10-90-20](boi_enr_dmtoi_10_90_20.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes à caractère social - Mesures en faveur des organismes HLM
+- [BOI-ENR-DMTOI-10-90-30](boi_enr_dmtoi_10_90_30.md): ENR - Mutations de propriété à titre onéreux d'immeubles - Mutations autres que les échanges - Régimes à caractère social - Dispositifs particuliers d'accession sociale à la propriété
+- [BOI-ENR-DMTOI-20](boi_enr_dmtoi_20.md): ENR - Mutations de propriété à titre onéreux d'immeubles – Échanges
+- [BOI-ENR-DMTOI-20-10](boi_enr_dmtoi_20_10.md): ENR - Mutations de propriété a titre onéreux d'immeubles - Échanges - Régime de droit commun
+- [BOI-ENR-DMTOI-20-20](boi_enr_dmtoi_20_20.md): ENR – Mutation de propriété à titre onéreux d'immeubles – Régime d'échanges d'un immeuble contre un meuble
+- [BOI-ENR-DMTOI-20-30](boi_enr_dmtoi_20_30.md): ENR - Mutation de propriété à titre onéreux d'immeubles - Échanges - Régimes spéciaux

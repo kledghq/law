@@ -1,0 +1,89 @@
+# BOFiP, BIC / CHG
+
+85 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-CHG](boi_bic_chg.md): BIC - Frais et charges
+- [BOI-BIC-CHG-10](boi_bic_chg_10.md): BIC - Frais et charges - Conditions générales de déduction des frais et charges
+- [BOI-BIC-CHG-10-10](boi_bic_chg_10_10.md): BIC - Frais et charges - Conditions générales de déduction - Frais et charges exposés dans l'intérêt de l'entreprise
+- [BOI-BIC-CHG-10-10-10](boi_bic_chg_10_10_10.md): BIC - Frais et charges d'exploitation - Conditions générales de déduction - Frais et charges engagés dans l'intérêt de l'entreprise ou dans le cadre d'une gestion normale
+- [BOI-BIC-CHG-10-10-20](boi_bic_chg_10_10_20.md): BIC - Frais et charges - Conditions générales de déduction - Exclusion des frais et charges non engagés dans l'intérêt de l'entreprise ou dans le cadre d'une gestion normale
+- [BOI-BIC-CHG-10-10-30](boi_bic_chg_10_10_30.md): BIC – Frais et charges - Conditions générales de déduction – Frais et charges partiellement engagés dans l'intérêt de l'entreprise ou dans le cadre d'une gestion normale (frais et charges dits « mixtes »)
+- [BOI-BIC-CHG-10-20](boi_bic_chg_10_20.md): BIC - Frais et charges - Conditions générales de déduction - Charges effectives et justifiées
+- [BOI-BIC-CHG-10-20-10](boi_bic_chg_10_20_10.md): BIC - Frais et charges - Conditions générales de déduction - Charges effectives et justifiées - Comptabilisation des frais et charges
+- [BOI-BIC-CHG-10-20-20](boi_bic_chg_10_20_20.md): BIC - Frais et charges - Conditions générales de déduction - Charges effectives et justifiées - Justification des frais et charges
+- [BOI-BIC-CHG-10-30](boi_bic_chg_10_30.md): BIC - Frais et charges - Conditions générales de déduction - Exercice de rattachement des frais et charges
+- [BOI-BIC-CHG-10-30-10](boi_bic_chg_10_30_10.md): BIC - Frais et charges - Conditions générales de déduction - Exercice de rattachement des frais et charges - Règles générales de rattachement des frais et des charges
+- [BOI-BIC-CHG-10-30-20](boi_bic_chg_10_30_20.md): BIC - Frais et charges - Conditions générales de déduction - Exercice de rattachement - Règles de rattachement des frais et charges en cas d'option pour la comptabilité super-simplifiée
+- [BOI-BIC-CHG-20](boi_bic_chg_20.md): BIC - Frais et charges - Distinction avec les éléments d'actif
+- [BOI-BIC-CHG-20-10](boi_bic_chg_20_10.md): BIC – Frais et charges – Distinction entre éléments d'actif et charges – Définition des actifs immobilisés
+- [BOI-BIC-CHG-20-10-10](boi_bic_chg_20_10_10.md): BIC – Frais et charges – Distinction entre éléments d'actif et charges – Définition des actifs immobilisés – Définitions comptable et fiscale
+- [BOI-BIC-CHG-20-10-20](boi_bic_chg_20_10_20.md): BIC - Distinction entre éléments d'actif et charges - Définition des actifs immobilisés - Application à diverses acquisitions d'immobilisations ou d'éléments de l'actif circulant
+- [BOI-BIC-CHG-20-20](boi_bic_chg_20_20.md): BIC – Frais et charges – Distinction entre éléments d'actif et charges – Valorisation des actifs
+- [BOI-BIC-CHG-20-20-10](boi_bic_chg_20_20_10.md): BIC - Frais et charges - Distinction entre éléments d'actif et charges - Valorisation des actifs - Immobilisations acquises ou créées
+- [BOI-BIC-CHG-20-20-20](boi_bic_chg_20_20_20.md): BIC - Frais et charges - Distinction entre éléments d'actif et charges - Valorisation des actifs - Dépenses relatives à des immobilisations existantes
+- [BOI-BIC-CHG-20-30](boi_bic_chg_20_30.md): BIC – Frais et charges – Distinction entre éléments d'actif et charges – Dérogation aux principes généraux de détermination des actifs et décisions de gestion
+- [BOI-BIC-CHG-20-30-10](boi_bic_chg_20_30_10.md): BIC - Frais et charges - Distinction entre éléments d'actif et charges - Dérogation aux principes généraux de détermination des actifs et décisions de gestion - Dépenses d'acquisition de biens de faible valeur
+- [BOI-BIC-CHG-20-30-20](boi_bic_chg_20_30_20.md): BIC - Frais et charges - Distinction entre éléments d'actif et charges - Dérogation aux principes généraux de détermination des actifs et décisions de gestion - Frais d'établissement
+- [BOI-BIC-CHG-20-30-30](boi_bic_chg_20_30_30.md): BIC - Distinction entre éléments d'actif et charges - Dérogation aux principes généraux de détermination des actifs et décision de gestion - Dépenses de recherche et développement, de conception de logiciels, de création de site internet et de brevets et marques développés en interne
+- [BOI-BIC-CHG-20-30-40](boi_bic_chg_20_30_40.md): BIC - Frais et charges - Distinction entre éléments d'actif et charges - Dérogation aux principes généraux de détermination des actifs et décisions de gestion - Frais d'émission des emprunts
+- [BOI-BIC-CHG-30](boi_bic_chg_30.md): BIC – Frais et charges – Dépenses somptuaires
+- [BOI-BIC-CHG-30-10](boi_bic_chg_30_10.md): BIC - Frais et charges - Dépenses somptuaires - Règles applicables à l'ensemble des dépenses somptuaires
+- [BOI-BIC-CHG-30-20](boi_bic_chg_30_20.md): BIC - Frais et charges – Dépenses somptuaires - Règles spécifiques aux résidences de plaisance ou d'agrément,aux activités de chasse et pêche et aux yachts et bateaux de plaisance
+- [BOI-BIC-CHG-40](boi_bic_chg_40.md): BIC – Frais et charges – Frais et charges d'exploitation
+- [BOI-BIC-CHG-40-10](boi_bic_chg_40_10.md): BIC - Frais et charges - Charges d'exploitation - Achats
+- [BOI-BIC-CHG-40-20](boi_bic_chg_40_20.md): BIC – Frais et charges – Charges d'exploitation - Charges externes
+- [BOI-BIC-CHG-40-20-10](boi_bic_chg_40_20_10.md): BIC - Charges d'exploitation externes - Redevances, loyers et charges locatives
+- [BOI-BIC-CHG-40-20-20](boi_bic_chg_40_20_20.md): BIC - Charges d'exploitation externes - Primes d'assurance
+- [BOI-BIC-CHG-40-20-30](boi_bic_chg_40_20_30.md): BIC - Frais et charges d’exploitation - Charges externes - Commissions, courtages, honoraires et autres rémunérations versées à des intermédiaires
+- [BOI-BIC-CHG-40-20-40](boi_bic_chg_40_20_40.md): BIC - Frais et charges - Charges d'exploitation - Autres charges externes
+- [BOI-BIC-CHG-40-30](boi_bic_chg_40_30.md): BIC - Frais et charges d'exploitation - Impôts et taxes
+- [BOI-BIC-CHG-40-40](boi_bic_chg_40_40.md): BIC - Frais et charges - Charges d'exploitation - Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société et charges sociales correspondantes
+- [BOI-BIC-CHG-40-40-10](boi_bic_chg_40_40_10.md): BIC – Charges d'exploitation - Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société et autres charges sociales correspondantes - Principes généraux de déduction
+- [BOI-BIC-CHG-40-40-20](boi_bic_chg_40_40_20.md): BIC - Charges d'exploitation - Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société - Rémunérations autres que les avantages en nature ou en argent
+- [BOI-BIC-CHG-40-40-30](boi_bic_chg_40_40_30.md): BIC - Charges d'exploitation - Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société - Avantages en nature ou en argent
+- [BOI-BIC-CHG-40-40-40](boi_bic_chg_40_40_40.md): BIC – Charges d'exploitation – Charges sociales afférentes aux rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société
+- [BOI-BIC-CHG-40-40-50](boi_bic_chg_40_40_50.md): BIC – Charges d'exploitation – Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société - Pensions de retraite, allocations et secours
+- [BOI-BIC-CHG-40-40-60](boi_bic_chg_40_40_60.md): BIC – Charges d'exploitation - Rémunérations des salariés autres que le conjoint de l'exploitant individuel ou de l'associé d'une société – Dépenses à caractère social engagées dans l'intérêt du personnel
+- [BOI-BIC-CHG-40-50](boi_bic_chg_40_50.md): BIC – Charges d'exploitation – Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles et charges sociales correspondantes
+- [BOI-BIC-CHG-40-50-10](boi_bic_chg_40_50_10.md): BIC - Charges d'exploitation - Charges de personnel et rémunération des dirigeants - Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles
+- [BOI-BIC-CHG-40-50-20](boi_bic_chg_40_50_20.md): BIC – Charges d'exploitation - Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles – Champ d'application du régime de déduction des cotisations sociales
+- [BOI-BIC-CHG-40-50-30](boi_bic_chg_40_50_30.md): BIC - Frais et charges - Charges d'exploitation - Charges de personnel et rémunérations des dirigeants - Charges sociales concernant l'exploitant individuel, son conjoint-collaborateur et les associés de sociétés de personnes et organismes assimilés non soumis à l'impôt sur les sociétés - Cotisations déductibles sans limitation
+- [BOI-BIC-CHG-40-50-40](boi_bic_chg_40_50_40.md): BIC – Charges d'exploitation – Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles – Cotisations sociales dont la déduction est plafonnée
+- [BOI-BIC-CHG-40-50-40-10](boi_bic_chg_40_50_40_10.md): BIC - Frais et charges d'exploitation - Cotisations sociales liées aux rémunérations de l'exploitant individuel, de son conjoint-collaborateur et des associés de sociétés de personnes et organismes assimilés, dont la déduction est plafonnée - Cotisations concernées
+- [BOI-BIC-CHG-40-50-40-20](boi_bic_chg_40_50_40_20.md): BIC – Charges d'exploitation - Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles – Cotisations sociales dont la déduction est plafonnée - Limites de déduction
+- [BOI-BIC-CHG-40-50-40-30](boi_bic_chg_40_50_40_30.md): BIC – Charges d'exploitation - Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles – Cotisations sociales dont la déduction est plafonnée – Mesure transitoire
+- [BOI-BIC-CHG-40-50-40-40](boi_bic_chg_40_50_40_40.md): BIC – Charges d'exploitation - Rémunérations de l'exploitant individuel, des associés de sociétés et des membres de leurs familles – Cotisations sociales dont la déduction est plafonnée – Exercice ou année d'imputation
+- [BOI-BIC-CHG-40-60](boi_bic_chg_40_60.md): BIC - Frais et charges - Charges d’exploitation - Relevé de certains frais généraux
+- [BOI-BIC-CHG-40-60-10](boi_bic_chg_40_60_10.md): BIC - Frais et charges d’exploitation - Relevé de certains frais généraux - Catégories de dépenses et seuil de déclaration
+- [BOI-BIC-CHG-40-60-20](boi_bic_chg_40_60_20.md): BIC - Charges d'exploitation - Relevé de certains frais généraux - Modalités relatives à l'obligation de déclaration
+- [BOI-BIC-CHG-40-60-30](boi_bic_chg_40_60_30.md): BIC – Charges d'exploitation - Relevé de certains frais généraux – Appréciation du caractère déductible des dépenses mentionnées sur le relevé
+- [BOI-BIC-CHG-50](boi_bic_chg_50.md): BIC - Frais et charges - Charges financières
+- [BOI-BIC-CHG-50-10](boi_bic_chg_50_10.md): BIC – Frais et charges - Charges financières - Intérêts des capitaux propres
+- [BOI-BIC-CHG-50-20](boi_bic_chg_50_20.md): BIC - Frais et charges - Charges financières - Intérêts des capitaux appartenant à des tiers
+- [BOI-BIC-CHG-50-20-10](boi_bic_chg_50_20_10.md): BIC - Frais et charges - Charges financières - Intérêts des capitaux appartenant à des tiers - Conditions de déduction
+- [BOI-BIC-CHG-50-20-20](boi_bic_chg_50_20_20.md): BIC - Frais et charges - Charges financières - Intérêts des capitaux appartenant à des tiers - Exercice de déduction
+- [BOI-BIC-CHG-50-30](boi_bic_chg_50_30.md): BIC - Frais et charges - Charges financières - Frais et charges relatifs aux emprunts
+- [BOI-BIC-CHG-50-30-10](boi_bic_chg_50_30_10.md): BIC - Frais et charges financiers - Intérêts des emprunts obligataires, des bons de caisse et des primes d'émission ou de remboursement et lots afférents aux emprunts obligataires autres que ceux visés au 1° ter du 1 de l'article 39 du CGI
+- [BOI-BIC-CHG-50-30-20](boi_bic_chg_50_30_20.md): BIC - Frais et charges - Charges financières - Frais et charges relatifs aux emprunts - Emprunts dont la rémunération autre que les intérêts est supérieure à 10 % des sommes reçues à l'émission
+- [BOI-BIC-CHG-50-30-20-10](boi_bic_chg_50_30_20_10.md): BIC - Frais et charges - Charges financières - Frais et charges relatifs aux emprunts - Emprunts dont la rémunération autre que les intérêts est supérieure à 10 % des sommes reçues à l'émission - Champ d'application
+- [BOI-BIC-CHG-50-30-20-20](boi_bic_chg_50_30_20_20.md): BIC - Frais et charges - Charges financières - Frais et charges relatifs aux emprunts - Emprunts dont la rémunération autre que les intérêts est supérieure à 10 % des sommes reçues à l'émission – Modalités de déduction
+- [BOI-BIC-CHG-50-40](boi_bic_chg_50_40.md): BIC - Frais et charges - Charges financières - Emprunts et découverts bancaires de l'entreprise lorsque le « compte de l'exploitant » est débiteur
+- [BOI-BIC-CHG-50-50](boi_bic_chg_50_50.md): BIC - Frais et charges d'exploitation - Charges financières - Intérêts des avances consenties par les associés en sus de leur part de capital
+- [BOI-BIC-CHG-50-50-10](boi_bic_chg_50_50_10.md): BIC - Frais et charges d'exploitation - Charges financières - Intérêts des avances consenties par les associés en sus de leur part de capital - Champ d'application de la déduction
+- [BOI-BIC-CHG-50-50-20](boi_bic_chg_50_50_20.md): BIC - Frais et charges - Charges financières - Intérêts des avances consenties par les associés en sus de leur part de capital - Condition relative à la libération du capital
+- [BOI-BIC-CHG-50-50-30](boi_bic_chg_50_50_30.md): BIC - Frais et charges - Charges financières - Intérêts des avances consenties par les associés en sus de leur part de capital - Taux d’intérêt limite
+- [BOI-BIC-CHG-50-50-40](boi_bic_chg_50_50_40.md): BIC – Frais et charges - Charges financières - Intérêts des avances consenties par les associés en sus de leur part de capital - Incidence de la rémunération de certains emprunts sur le montant déductible des intérêts servis aux associés
+- [BOI-BIC-CHG-50-60](boi_bic_chg_50_60.md): BIC – Frais et charges – Charges financières - Clauses d'indexation
+- [BOI-BIC-CHG-50-70](boi_bic_chg_50_70.md): BIC - Frais et charges - Charges financières - Pertes résultant d'une modification des taux de change
+- [BOI-BIC-CHG-60](boi_bic_chg_60.md): BIC - Frais et charges – Charges exceptionnelles
+- [BOI-BIC-CHG-60-10](boi_bic_chg_60_10.md): BIC - Frais et charges - Charges exceptionnelles - Aspects comptable et fiscal
+- [BOI-BIC-CHG-60-20](boi_bic_chg_60_20.md): BIC - Frais et charges - Charges exceptionnelles - Opérations concernées
+- [BOI-BIC-CHG-60-20-10](boi_bic_chg_60_20_10.md): BIC - Frais et charges - Charges exceptionnelles - Opérations concernées - Pertes résultant de la disparition ou de la destruction d'éléments d'actif
+- [BOI-BIC-CHG-60-20-20](boi_bic_chg_60_20_20.md): BIC – Frais et charges - Charges exceptionnelles – Opérations concernées - Pénalités et amendes
+- [BOI-BIC-CHG-60-20-30](boi_bic_chg_60_20_30.md): BIC - Frais et charges - Charges exceptionnelles - Opérations concernées - Dommages-intérêts et frais de procès
+- [BOI-BIC-CHG-70](boi_bic_chg_70.md): BIC - Frais et charges d'exploitation - Dépenses non liées à l'objet de l'entreprise rendues déductibles par la loi en matière de mécénat
+- [BOI-BIC-CHG-70-10](boi_bic_chg_70_10.md): BIC - Frais et charges d’exploitation - Dépenses non liées à l’objet de l’entreprise rendues déductibles par la loi en matière de mécénat - Dépenses d’acquisition d’œuvres originales d’artistes vivants ou d’instruments de musique
+- [BOI-BIC-CHG-70-20](boi_bic_chg_70_20.md): BIC - Frais et charges - Dépenses non liées à l'objet de l'entreprise rendues déductibles par la loi : mesures en faveur du mécénat - Versements à fonds perdus en faveur de la construction
+- [BOI-BIC-CHG-80](boi_bic_chg_80.md): BIC - Frais et charges - Versements effectués dans les pays dont le régime fiscal est privilégié
+- [BOI-BIC-CHG-80-10](boi_bic_chg_80_10.md): BIC - Frais et charges - Versements effectués dans les pays dont le régime fiscal est privilégié - Opérations pouvant entraîner la non déductibilité fiscale des versements
+- [BOI-BIC-CHG-80-20](boi_bic_chg_80_20.md): BIC - Frais et charges - Versements effectués dans les pays dont le régime fiscal est privilégié - Conséquences de la non déductibilité fiscale des versements

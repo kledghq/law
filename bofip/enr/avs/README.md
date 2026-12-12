@@ -1,0 +1,54 @@
+# BOFiP, ENR / AVS
+
+50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ENR-AVS](boi_enr_avs.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés
+- [BOI-ENR-AVS-10](boi_enr_avs_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Constitution des sociétés et assimilés
+- [BOI-ENR-AVS-10-10](boi_enr_avs_10_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports purs et simples
+- [BOI-ENR-AVS-10-10-10](boi_enr_avs_10_10_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apport purs et simples soumis au régime de droit commun
+- [BOI-ENR-AVS-10-10-20](boi_enr_avs_10_10_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports purs et simples assimilés à des mutations à titre onéreux soumis au régime spécial
+- [BOI-ENR-AVS-10-10-30](boi_enr_avs_10_10_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports mobiliers faits aux sociétés créées pour le rachat d'une entreprise par ses salariés
+- [BOI-ENR-AVS-10-10-40](boi_enr_avs_10_10_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Transfert de biens, droits et obligations réalisés par un syndicat de défense des appellations d'origine ou un syndicat agricole
+- [BOI-ENR-AVS-10-20](boi_enr_avs_10_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports à titre onéreux
+- [BOI-ENR-AVS-10-30](boi_enr_avs_10_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports mixtes
+- [BOI-ENR-AVS-10-40](boi_enr_avs_10_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Autres dispositions contenues dans les contrats de société
+- [BOI-ENR-AVS-10-50](boi_enr_avs_10_50.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés – Règles de territorialité applicables aux apports en société
+- [BOI-ENR-AVS-10-60](boi_enr_avs_10_60.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés – Recouvrement des droits exigibles lors de la constitution des sociétés
+- [BOI-ENR-AVS-20](boi_enr_avs_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Actes passés au cours de l'existence des sociétés
+- [BOI-ENR-AVS-20-10](boi_enr_avs_20_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Augmentation de capital
+- [BOI-ENR-AVS-20-20](boi_enr_avs_20_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Réduction et amortissement du capital
+- [BOI-ENR-AVS-20-30](boi_enr_avs_20_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Transformation de sociétés
+- [BOI-ENR-AVS-20-30-10](boi_enr_avs_20_30_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Notion de création d'une personne morale nouvelle
+- [BOI-ENR-AVS-20-30-20](boi_enr_avs_20_30_20.md): ENR – Droits dus sur les actes relatifs à la vie des sociétés et assimilés – Modifications des statuts emportant ou non création d'une personne morale nouvelle
+- [BOI-ENR-AVS-20-30-30](boi_enr_avs_20_30_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régime fiscal applicable aux transformations de sociétés et autres modifications statutaires assimilables
+- [BOI-ENR-AVS-20-40](boi_enr_avs_20_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Changement de régime fiscal des sociétés
+- [BOI-ENR-AVS-20-50](boi_enr_avs_20_50.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Prorogation de société
+- [BOI-ENR-AVS-20-60](boi_enr_avs_20_60.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Fusions de sociétés
+- [BOI-ENR-AVS-20-60-10](boi_enr_avs_20_60_10.md): ENR – Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Fusion des sociétés - Champ d'application
+- [BOI-ENR-AVS-20-60-20](boi_enr_avs_20_60_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Fusions de sociétés - Régime de droit commun
+- [BOI-ENR-AVS-20-60-30](boi_enr_avs_20_60_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régime spécial des fusions
+- [BOI-ENR-AVS-20-60-30-10](boi_enr_avs_20_60_30_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Champ d'application du régime spécial des fusions
+- [BOI-ENR-AVS-20-60-30-20](boi_enr_avs_20_60_30_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Contenu du régime spécial des fusions
+- [BOI-ENR-AVS-20-60-40](boi_enr_avs_20_60_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés - Fusions de sociétés - Accomplissement des formalités d'enregistrement et de publicité foncière
+- [BOI-ENR-AVS-20-70](boi_enr_avs_20_70.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Division ou scission de société
+- [BOI-ENR-AVS-20-80](boi_enr_avs_20_80.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Apports partiels d'actif
+- [BOI-ENR-AVS-30](boi_enr_avs_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Actes relatifs à la dissolution et au partage
+- [BOI-ENR-AVS-30-10](boi_enr_avs_30_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Dissolution de société
+- [BOI-ENR-AVS-30-20](boi_enr_avs_30_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Partage de société
+- [BOI-ENR-AVS-30-20-10](boi_enr_avs_30_20_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Partage des sociétés passibles de l'impôt sur les sociétés
+- [BOI-ENR-AVS-30-20-20](boi_enr_avs_30_20_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Partage des sociétés non passibles de l'impôt sur les sociétés
+- [BOI-ENR-AVS-40](boi_enr_avs_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux
+- [BOI-ENR-AVS-40-10](boi_enr_avs_40_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés – Régimes spéciaux - Opérations assujetties à la TVA
+- [BOI-ENR-AVS-40-20](boi_enr_avs_40_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Sociétés immobilières
+- [BOI-ENR-AVS-40-30](boi_enr_avs_40_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Sociétés et groupements agricoles
+- [BOI-ENR-AVS-40-40](boi_enr_avs_40_40.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Sociétés de fait et sociétés en participation
+- [BOI-ENR-AVS-40-50](boi_enr_avs_40_50.md): ENR – Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Souscription de parts de fonds communs de placement immobilier
+- [BOI-ENR-AVS-40-60](boi_enr_avs_40_60.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés – Régimes spéciaux - Groupements d'intérêt économique et d'intérêt public
+- [BOI-ENR-AVS-40-60-10](boi_enr_avs_40_60_10.md): Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Groupements d'intérêt économique
+- [BOI-ENR-AVS-40-60-20](boi_enr_avs_40_60_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Groupements européens d'intérêt économique
+- [BOI-ENR-AVS-40-60-30](boi_enr_avs_40_60_30.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Groupements d'intérêt public
+- [BOI-ENR-AVS-40-70](boi_enr_avs_40_70.md): ENR – Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Fonds communs de placement et fonds communs de titrisation
+- [BOI-ENR-AVS-40-80](boi_enr_avs_40_80.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Autres régimes spéciaux
+- [BOI-ENR-AVS-40-80-10](boi_enr_avs_40_80_10.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Régimes spéciaux - Associations loi de 1901 et syndicats professionnels
+- [BOI-ENR-AVS-40-80-20](boi_enr_avs_40_80_20.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Mutuelles et leurs unions, fédérations d'unions de mutuelles, associations d'étudiants reconnues d'utilité publique, sociétés de secours des ouvriers et employés des mines
+- [BOI-ENR-AVS-50](boi_enr_avs_50.md): ENR - Droits dus sur les actes relatifs à la vie des sociétés et assimilés - Taxe d'accroissement

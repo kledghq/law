@@ -1,0 +1,54 @@
+# BOFiP, CF / INF
+
+50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-CF-INF](boi_cf_inf.md): CF - Infractions et sanctions
+- [BOI-CF-INF-10](boi_cf_inf_10.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts
+- [BOI-CF-INF-10-10](boi_cf_inf_10_10.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Règles générales concernant l'intérêt de retard
+- [BOI-CF-INF-10-10-10](boi_cf_inf_10_10_10.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Règles générales concernant l'intérêt de retard - Nature et champ d'application de l'intérêt de retard
+- [BOI-CF-INF-10-10-20](boi_cf_inf_10_10_20.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Calcul de l'intérêt de retard
+- [BOI-CF-INF-10-20](boi_cf_inf_10_20.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Infractions relatives à l'assiette de l'impôt
+- [BOI-CF-INF-10-20-10](boi_cf_inf_10_20_10.md): CF - Infractions et pénalités fiscales communes à tous les impôts et relatives à l'assiette - Défaut ou retard dans la souscription d’une déclaration ou la présentation d’un acte à la formalité
+- [BOI-CF-INF-10-20-20](boi_cf_inf_10_20_20.md): CF - Infractions et pénalités fiscales communes à tous les impôts et relatives à l'assiette - Insuffisances, omissions ou inexactitudes relevées dans les déclarations souscrites ou les actes présentés à la formalité
+- [BOI-CF-INF-10-20-30](boi_cf_inf_10_20_30.md): CF - Infractions et pénalités fiscales communes à tous les impôts et relatives à l'assiette - Règles communes aux pénalités prévues pour défaut ou retard de déclaration et insuffisance de déclaration
+- [BOI-CF-INF-10-20-30-10](boi_cf_inf_10_20_30_10.md): CF - Infractions et pénalités fiscales communes à tous les impôts et relatives à l'assiette - Règles communes aux pénalités prévues pour défaut ou retard de déclaration et insuffisance de déclaration - Modalités de calcul hors cas d'infractions distinctes
+- [BOI-CF-INF-10-20-30-20](boi_cf_inf_10_20_30_20.md): CF - Infractions et pénalités fiscales communes à tous les impôts et relatives à l'assiette - Règles communes aux pénalités prévues pour défaut ou retard de déclaration et insuffisance de déclaration - Modalités de calcul en cas d’infractions distinctes
+- [BOI-CF-INF-10-30](boi_cf_inf_10_30.md): CF - Infractions et pénalités fiscales communes à tous les impôts - Infractions relatives au recouvrement de l'impôt
+- [BOI-CF-INF-10-40](boi_cf_inf_10_40.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Autres infractions et pénalités communes
+- [BOI-CF-INF-10-40-10](boi_cf_inf_10_40_10.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Infractions relatives aux documents ne comportant pas d’éléments à retenir pour l’assiette ou la liquidation de l’impôt
+- [BOI-CF-INF-10-40-20](boi_cf_inf_10_40_20.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Obstacle au contrôle de l’impôt
+- [BOI-CF-INF-10-40-30](boi_cf_inf_10_40_30.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Infractions commises par les tiers déclarants
+- [BOI-CF-INF-10-40-40](boi_cf_inf_10_40_40.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Infractions aux règles de facturation
+- [BOI-CF-INF-10-40-50](boi_cf_inf_10_40_50.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Non-respect des obligations de déclaration ou paiement par voie électronique
+- [BOI-CF-INF-10-40-55](boi_cf_inf_10_40_55.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Autres infractions et pénalités communes - Non-respect des obligations déclaratives mises à la charge des opérateurs de plateforme de mise en relation par voie électronique
+- [BOI-CF-INF-10-40-60](boi_cf_inf_10_40_60.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Non respect des conditions auxquelles sont subordonnés des avantages fiscaux et délivrance irrégulière de documents permettant à un tiers de bénéficier d'un avantage fiscal
+- [BOI-CF-INF-10-40-70](boi_cf_inf_10_40_70.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Procédure de flagrance fiscale
+- [BOI-CF-INF-10-40-80](boi_cf_inf_10_40_80.md): CF - Infractions et sanctions - Infractions et pénalités fiscales communes à tous les impôts - Autres infractions et pénalités communes - Non-respect des obligations permettant les échanges automatiques de renseignements
+- [BOI-CF-INF-20](boi_cf_inf_20.md): CF - Infractions et sanctions - Infractions et pénalités fiscales particulières
+- [BOI-CF-INF-20-10](boi_cf_inf_20_10.md): CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées
+- [BOI-CF-INF-20-10-10](boi_cf_inf_20_10_10.md): CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Majorations de droits
+- [BOI-CF-INF-20-10-20](boi_cf_inf_20_10_20.md): CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Amendes fiscales
+- [BOI-CF-INF-20-10-30](boi_cf_inf_20_10_30.md): CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Sanctions relatives aux infractions constitutives de manquements graves
+- [BOI-CF-INF-20-10-40](boi_cf_inf_20_10_40.md): CF - Infractions et sanctions - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Sanctions relatives aux manquements aux obligations documentaire et déclarative en matière de prix de transfert
+- [BOI-CF-INF-20-10-50](boi_cf_inf_20_10_50.md): CF - Infractions et pénalités particulières aux impôts directs et taxes assimilées - Sanctions relatives aux manquements aux obligations déclaratives concernant les comptes, contrats de capitalisation, placements et trust à l'étranger
+- [BOI-CF-INF-20-20](boi_cf_inf_20_20.md): CF - Infractions et sanctions - Infractions et pénalités particulières aux taxes sur le chiffre d'affaires et taxes assimilées
+- [BOI-CF-INF-20-30](boi_cf_inf_20_30.md): CF - Infractions et sanctions - Infractions et pénalités particulières aux droits d’enregistrement et à la taxe de publicité foncière
+- [BOI-CF-INF-20-40](boi_cf_inf_20_40.md): CF - Infractions et sanctions - Autres infractions et pénalités particulières
+- [BOI-CF-INF-30](boi_cf_inf_30.md): CF - Infractions et sanctions - Mise en œuvre des pénalités fiscales
+- [BOI-CF-INF-30-10](boi_cf_inf_30_10.md): CF - Infractions et sanctions - Mise en œuvre des pénalités fiscales - Constatation et preuve des infractions
+- [BOI-CF-INF-30-20](boi_cf_inf_30_20.md): CF - Infractions et sanctions - Mise en œuvre des pénalités fiscales - Application et motivation des sanctions fiscales
+- [BOI-CF-INF-30-30](boi_cf_inf_30_30.md): CF - Infractions et sanctions - Mise en œuvre des pénalités fiscales - Règles relatives au recouvrement, au contentieux, à la prescription et à la solidarité dans le paiement des pénalités fiscales
+- [BOI-CF-INF-30-40](boi_cf_inf_30_40.md): CF - Infractions et sanctions - Autres règles relatives à la mise en œuvre des pénalités fiscales
+- [BOI-CF-INF-40](boi_cf_inf_40.md): CF - Infractions et sanctions - Infractions et sanctions pénales
+- [BOI-CF-INF-40-10](boi_cf_inf_40_10.md): CF - Infractions et sanctions - Infractions et sanctions pénales - Délits de fraude fiscale et assimilés
+- [BOI-CF-INF-40-10-10](boi_cf_inf_40_10_10.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale
+- [BOI-CF-INF-40-10-10-10](boi_cf_inf_40_10_10_10.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Éléments constitutifs du délit
+- [BOI-CF-INF-40-10-10-15](boi_cf_inf_40_10_10_15.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Dénonciations obligatoires de faits de fraude fiscale
+- [BOI-CF-INF-40-10-10-20](boi_cf_inf_40_10_10_20.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Mise en œuvre des poursuites par dépôt de plainte
+- [BOI-CF-INF-40-10-10-30](boi_cf_inf_40_10_10_30.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Procédure judiciaire d'enquête fiscale
+- [BOI-CF-INF-40-10-10-40](boi_cf_inf_40_10_10_40.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Personnes responsables du délit
+- [BOI-CF-INF-40-10-10-50](boi_cf_inf_40_10_10_50.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Délit général de fraude fiscale - Les peines
+- [BOI-CF-INF-40-10-20](boi_cf_inf_40_10_20.md): CF - Infractions et sanctions pénales - Poursuites correctionnelles - Infractions assimilées au délit de fraude fiscale et délits spéciaux de fraude fiscale
+- [BOI-CF-INF-40-20](boi_cf_inf_40_20.md): CF - Infractions et sanctions pénales - Délits d'opposition à fonctions
+- [BOI-CF-INF-40-30](boi_cf_inf_40_30.md): CF - Infractions et sanctions pénales - Le délit d'escroquerie de nature fiscale
+- [BOI-CF-INF-40-40](boi_cf_inf_40_40.md): CF - Infractions et sanctions - Infractions et sanctions pénales - Délit de mise à disposition d'instruments de facilitation de la fraude fiscale

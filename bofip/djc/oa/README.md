@@ -1,0 +1,54 @@
+# BOFiP, DJC / OA
+
+50 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000403](boi_annx_000403.md): ANNEXE - DJC - Tableau des ratios et autres éléments caractérisant la situation financière et économique des industriels, commerçants ou artisans adhérant à un centre de gestion agréé (Arrêté du 4 février 1985)
+- [BOI-DJC-LETTRE-000258](boi_djc_lettre_000258.md): Bulletin de transfert d'adhérents ou de clients à la suite de la cessation d'activité d'un organisme de gestion agréé ou d'un professionnel de l'expertise comptable conventionné viseur fiscal
+- [BOI-DJC-OA](boi_djc_oa.md): DJC - Organismes agréés - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA)
+- [BOI-DJC-OA-10](boi_djc_oa_10.md): DJC - Organismes agréés - Création des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-10](boi_djc_oa_10_10.md): DJC - Organismes agréés - Centres de gestion, associations et organismes mixtes de gestion agréés - Création des CGA, des AA et des OMGA - Conditions d'agrément
+- [BOI-DJC-OA-10-10-10](boi_djc_oa_10_10_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Création des CGA, des AA et des OMGA - Conditions d'agrément - Initiative de la création des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-10-20](boi_djc_oa_10_10_20.md): DJC - Organismes agréés - Forme juridique des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-10-30](boi_djc_oa_10_10_30.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Création des CGA, des AA et des OMGA - Conditions d'agrément - Statut des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-10-40](boi_djc_oa_10_10_40.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Création des CGA, des AA et des OMGA - Conditions d'agrément - Effectif des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-20](boi_djc_oa_10_20.md): DJC - Organismes agréés - Centres de gestion, associations et organismes mixtes de gestion agréés - Création des CGA, des AA et des OMGA - Modalités de l'agrément
+- [BOI-DJC-OA-10-20-10](boi_djc_oa_10_20_10.md): DJC - Organismes agréés - Création des CGA, des AA et des OMGA - Modalités de l'agrément - Signature de la convention
+- [BOI-DJC-OA-10-20-20](boi_djc_oa_10_20_20.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Création des CGA, des AA et des OMGA - Modalités de l'agrément - Octroi et renouvellement de l'agrément des CGA, des AA et des OMGA
+- [BOI-DJC-OA-10-20-30](boi_djc_oa_10_20_30.md): DJC - Centres de gestion et associations agréés (OA) - Création des CGA et des AA - Modalités de l'agrément - Octroi et renouvellement de l'agrément des AA
+- [BOI-DJC-OA-20](boi_djc_oa_20.md): DJC - Organismes agréés - Fonctionnement des organsimes agréés
+- [BOI-DJC-OA-20-10](boi_djc_oa_20_10.md): DJC - Organismes agréés - Fonctionnement des organismes agréés - Missions des organismes agréés
+- [BOI-DJC-OA-20-10-10](boi_djc_oa_20_10_10.md): DJC - Organismes agréés - Mission des centres et organismes mixtes de gestion agréés
+- [BOI-DJC-OA-20-10-10-10](boi_djc_oa_20_10_10_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Mission des centres et organismes mixtes de gestion agréés - Rôle des centres et organismes mixtes en matière de gestion et de prévention des difficultés économiques et financières
+- [BOI-DJC-OA-20-10-10-20](boi_djc_oa_20_10_10_20.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des CGA et OMGA - Rôle des CGA et OMGA en matière d'assistance et de prévention fiscales
+- [BOI-DJC-OA-20-10-10-30](boi_djc_oa_20_10_10_30.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des centres de gestion agréés (CGA) et des organismes mixtes de gestion agréés (OMGA) - Examen par les CGA et les OMGA des déclarations et documents communiqués par les adhérents
+- [BOI-DJC-OA-20-10-20](boi_djc_oa_20_10_20.md): DJC - Organismes agréés - Fonctionnement des organismes agrées - Mission des organismes agréés - Mission des associations agréées et des organismes mixtes de gestion agréés
+- [BOI-DJC-OA-20-10-20-10](boi_djc_oa_20_10_20_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Mission des AA et des OMGA - Rôle des AA et des OMGA en matière de développement de l'usage de la comptabilité et d'assistance fiscale
+- [BOI-DJC-OA-20-10-20-20](boi_djc_oa_20_10_20_20.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des organismes agréés - Missions des associations agréées (AA) et organismes mixtes de gestion agréés (OMGA) - Examen par les AA et les OMGA des déclarations et documents communiqués par les adhérents
+- [BOI-DJC-OA-20-10-20-30](boi_djc_oa_20_10_20_30.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Mission des associations agréées et des organismes mixtes de gestion agréés - Exercice par les AA et les OMGA de la mission de prévention des difficultés économiques et financières
+- [BOI-DJC-OA-20-10-30](boi_djc_oa_20_10_30.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des organismes agréés - Compte rendu de mission
+- [BOI-DJC-OA-20-10-40](boi_djc_oa_20_10_40.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des organismes agréés - Obligation de télétransmission
+- [BOI-DJC-OA-20-10-50](boi_djc_oa_20_10_50.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Mission des centres et organismes mixtes de gestion agréés - Mission de formation et d'information
+- [BOI-DJC-OA-20-10-60](boi_djc_oa_20_10_60.md): DJC - Organismes agréés - Limites au rôle des CGA, des AA et des OMGA
+- [BOI-DJC-OA-20-10-70](boi_djc_oa_20_10_70.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Missions des organismes agréés - Missions accessoires au profit des non-adhérents et des adhérents
+- [BOI-DJC-OA-20-20](boi_djc_oa_20_20.md): Dispositions Juridiques Communes - Organismes agréés – Moyens des organismes agréés
+- [BOI-DJC-OA-20-20-10](boi_djc_oa_20_20_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Moyens financiers
+- [BOI-DJC-OA-20-20-20](boi_djc_oa_20_20_20.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Moyens des organismes agréés - Principe d'autonomie des organismes agréés vis-à-vis de leurs membres fondateurs
+- [BOI-DJC-OA-20-30](boi_djc_oa_20_30.md): Dispositions Juridiques Communes - Organismes agréés - Adhérents
+- [BOI-DJC-OA-20-30-10](boi_djc_oa_20_30_10.md): DJC - Organismes agréés - Définition des adhérents et portée de l'adhésion
+- [BOI-DJC-OA-20-30-10-10](boi_djc_oa_20_30_10_10.md): DJC - Organismes agréés - Définition des adhérents des organismes agréés
+- [BOI-DJC-OA-20-30-10-20](boi_djc_oa_20_30_10_20.md): DJC - Organismes agréés - Fonctionnement des organismes agréés - Les adhérents - Portée de l'adhésion
+- [BOI-DJC-OA-20-30-20](boi_djc_oa_20_30_20.md): DJC - Organismes agréés - Obligations des adhérents
+- [BOI-DJC-OA-20-40](boi_djc_oa_20_40.md): DJC - Organismes agréés - Rôle de l'administration
+- [BOI-DJC-OA-20-40-10](boi_djc_oa_20_40_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Rôle de l'administration - Mission d'assistance exercée par l'administration fiscale auprès des organismes agréés
+- [BOI-DJC-OA-20-40-20](boi_djc_oa_20_40_20.md): DJC - Organismes agréés - Communication aux présidents des centres, associations et organismes mixtes de gestion agréés d'informations couvertes par le secret professionnel
+- [BOI-DJC-OA-20-40-30](boi_djc_oa_20_40_30.md): DJC - Organismes agréés - Mission de surveillance, de contrôle et pouvoir de sanction de l'administration
+- [BOI-DJC-OA-20-40-30-10](boi_djc_oa_20_40_30_10.md): DJC - Centres de gestion, associations agréés et organismes mixtes agréés (CGA, AA et OMGA) - Fonctionnement des CGA, des AA et des OMGA - Rôle de l'administration - Mission de surveillance, de contrôle et pouvoir de sanction de l'administration - Surveillance de l'activité des organismes agréés
+- [BOI-DJC-OA-20-40-30-20](boi_djc_oa_20_40_30_20.md): DJC - Organismes agréés - Contrôle des organismes agréés
+- [BOI-DJC-OA-20-40-30-30](boi_djc_oa_20_40_30_30.md): DJC - Organismes agréés - Pouvoir de sanction de l'administration
+- [BOI-DJC-OA-20-40-40](boi_djc_oa_20_40_40.md): DJC - Organismes agréés - Contrôle fiscal
+- [BOI-DJC-OA-30](boi_djc_oa_30.md): DJC - Organismes agréés - Avantages attachés à l'adhésion à un centre de gestion, à une association ou à un organisme mixte de gestion agréés
+- [BOI-DJC-OA-40](boi_djc_oa_40.md): DJC - Organismes agréés - Régime fiscal des centres, des associations et des organismes mixtes de gestion agréés
+- [BOI-FORM-000088](boi_form_000088.md): FORMULAIRE - DJC - Annexes de l'état OA1 spécifiques aux organismes mixtes de gestion agréés (OMGA) pour leurs adhérents industriels, commerçants, artisans, agriculteurs, membres des professions libérales ou titulaires de charges et offices
+- [BOI-LETTRE-000243](boi_lettre_000243.md): LETTRE - DJC - Modèle de décision d'agrément pour un organisme mixte de gestion agréé
+- [BOI-LETTRE-000244](boi_lettre_000244.md): LETTRE - DJC - Modèle de décision de refus d'agrément pour un organisme mixte de gestion agréé
+- [BOI-LETTRE-000245](boi_lettre_000245.md): LETTRE - DJC - Modèle de lettre d'appel à renouvellement de l'agrément d'un organisme mixte de gestion agréé

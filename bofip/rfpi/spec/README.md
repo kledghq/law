@@ -1,0 +1,58 @@
+# BOFiP, RFPI / SPEC
+
+54 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BAREME-000017](boi_bareme_000017.md): BAREME - RFPI - IR - Investissement immobilier locatif - Plafonds de loyer et de ressources pour l’année 2026
+- [BOI-RFPI-SPEC](boi_rfpi_spec.md): RFPI - Revenus fonciers - Régimes spéciaux
+- [BOI-RFPI-SPEC-10](boi_rfpi_spec_10.md): RFPI - Revenus fonciers - Régimes spéciaux - Propriétés rurales
+- [BOI-RFPI-SPEC-20](boi_rfpi_spec_20.md): RFPI - Revenus fonciers - Régimes spéciaux - Encouragement à la location de logements neufs
+- [BOI-RFPI-SPEC-20-10](boi_rfpi_spec_20_10.md): RFPI - Revenus fonciers - Dispositifs "Périssol", "Besson", "Besson ancien" et "Lienemann"
+- [BOI-RFPI-SPEC-20-10-10](boi_rfpi_spec_20_10_10.md): RFPI - Revenus fonciers - Régimes spéciaux - amortissement des logements neufs ou assimilés donnés en location (amortissement dit « Périssol » (*))
+- [BOI-RFPI-SPEC-20-10-10-10](boi_rfpi_spec_20_10_10_10.md): RFPI - Revenus fonciers – Régimes spéciaux - Champ d'application du dispositif « Périssol »
+- [BOI-RFPI-SPEC-20-10-10-20](boi_rfpi_spec_20_10_10_20.md): RFPI – Revenus fonciers – Régimes spéciaux – Économie du dispositif d'amortissement « Périssol »
+- [BOI-RFPI-SPEC-20-10-10-30](boi_rfpi_spec_20_10_10_30.md): RFPI – Revenus fonciers – Régimes spéciaux – Obligations déclaratives et modalités de remise en cause des déductions pratiquées au titre de l'amortissement « Périssol »
+- [BOI-RFPI-SPEC-20-10-20](boi_rfpi_spec_20_10_20.md): RFPI - Revenus fonciers – Régimes spéciaux – Déduction au titre de l'amortissement Besson neuf
+- [BOI-RFPI-SPEC-20-10-20-10](boi_rfpi_spec_20_10_20_10.md): RFPI - Revenus fonciers – Dispositif "Besson neuf" - Personnes concernées
+- [BOI-RFPI-SPEC-20-10-20-20](boi_rfpi_spec_20_10_20_20.md): RFPI - Revenus fonciers - Dispositif « Besson neuf » - Affectation des logements
+- [BOI-RFPI-SPEC-20-10-20-30](boi_rfpi_spec_20_10_20_30.md): RFPI – Revenus fonciers – Dispositif « Besson neuf » – Conditions d'application de la déduction
+- [BOI-RFPI-SPEC-20-10-20-40](boi_rfpi_spec_20_10_20_40.md): RFPI – Revenus fonciers – Dispositif « Besson neuf » – Amortissement du prix d'acquisition de l'immeuble
+- [BOI-RFPI-SPEC-20-10-20-50](boi_rfpi_spec_20_10_20_50.md): RFPI – Revenus fonciers – Dispositif « Besson » – Amortissement des dépenses de reconstruction, d'agrandissement et d'amélioration
+- [BOI-RFPI-SPEC-20-10-20-60](boi_rfpi_spec_20_10_20_60.md): RFPI – Revenus fonciers – Dispositif « Besson neuf » – Conséquences sur le régime fiscal du bailleur - Remise en cause de l'avantage fiscal
+- [BOI-RFPI-SPEC-20-10-20-70](boi_rfpi_spec_20_10_20_70.md): RFPI - Revenus fonciers - Dispositif « Besson neuf » - Obligations des contribuables et des sociétés
+- [BOI-RFPI-SPEC-20-10-30](boi_rfpi_spec_20_10_30.md): RFPI - Revenus fonciers - Dispositifs Besson-ancien et Lienemann
+- [BOI-RFPI-SPEC-20-10-30-10](boi_rfpi_spec_20_10_30_10.md): RFPI - Revenus Fonciers - Déduction forfaitaire majorée pour les logements anciens « Dispositif Besson-ancien »
+- [BOI-RFPI-SPEC-20-10-30-20](boi_rfpi_spec_20_10_30_20.md): RFPI – Revenus fonciers – Déduction forfaitaire majorée de 60% « Dispositif Liennemann »
+- [BOI-RFPI-SPEC-20-10-30-30](boi_rfpi_spec_20_10_30_30.md): RFPI - Revenus fonciers - Suspension de l'application des dispositifs "Besson"
+- [BOI-RFPI-SPEC-20-20](boi_rfpi_spec_20_20.md): RFPI - Revenus fonciers - Déduction au titre de l’amortissement « Robien »
+- [BOI-RFPI-SPEC-20-20-10](boi_rfpi_spec_20_20_10.md): RFPI – Revenus fonciers – Déduction au titre de l'amortissement « Robien » - Champ d'application
+- [BOI-RFPI-SPEC-20-20-20](boi_rfpi_spec_20_20_20.md): RFPI - Revenus fonciers - Déduction au titre de l'amortissement « Robien » - Conditions d’application
+- [BOI-RFPI-SPEC-20-20-30](boi_rfpi_spec_20_20_30.md): RFPI - Revenus fonciers – Déduction au titre de l'amortissement « Robien » - Amortissement du prix d’acquisition de l’immeuble et des dépenses de reconstruction, d'agrandissement et d'amélioration
+- [BOI-RFPI-SPEC-20-20-40](boi_rfpi_spec_20_20_40.md): RFPI - Revenus fonciers – Déduction au titre de l'amortissement « Robien » - Conséquences sur le régime fiscal du bailleur et cas de remise en cause de l'avantage fiscal
+- [BOI-RFPI-SPEC-20-20-50](boi_rfpi_spec_20_20_50.md): RFPI – Revenus fonciers – Déduction au titre de l'amortissement « Robien » - Obligations déclaratives
+- [BOI-RFPI-SPEC-20-20-60](boi_rfpi_spec_20_20_60.md): RFPI – Régimes spéciaux – Déduction au titre de l'amortissement « Robien » - Déduction spécifique pour les logements situés en zone de revitalisation rurale
+- [BOI-RFPI-SPEC-20-20-70](boi_rfpi_spec_20_20_70.md): RFPI – Revenus fonciers - Déduction au titre de l’amortissement de la souscription en numéraire de parts de SCPI (« ROBIEN SCPI »)
+- [BOI-RFPI-SPEC-20-30](boi_rfpi_spec_20_30.md): RFPI - Revenus fonciers - Dispositif « Borloo-neuf »
+- [BOI-RFPI-SPEC-20-40](boi_rfpi_spec_20_40.md): RFPI - Revenus fonciers - Conventionnement ANAH (« Borloo-ancien »)
+- [BOI-RFPI-SPEC-20-40-10](boi_rfpi_spec_20_40_10.md): RFPI - Revenus fonciers - Conventionnement Anah (ou « Borloo ancien ») - Champ d'application du dispositif
+- [BOI-RFPI-SPEC-20-40-20](boi_rfpi_spec_20_40_20.md): RFPI - Revenus fonciers – Conventionnement Anah (ou « Borloo ancien ») - Conditions d'application de la déduction spécifique
+- [BOI-RFPI-SPEC-20-40-20-10](boi_rfpi_spec_20_40_20_10.md): RFPI - Revenus fonciers – Conventionnement Anah (ou « Borloo ancien ») - Conditions d'application de la déduction spécifique - Engagement de location ou de conservation des parts
+- [BOI-RFPI-SPEC-20-40-20-20](boi_rfpi_spec_20_40_20_20.md): RFPI - Revenus fonciers - Conventionnement Anah (ou « Borloo ancien ») - Conditions d'application de la déduction spécifique - Conditions de mise en location
+- [BOI-RFPI-SPEC-20-40-20-30](boi_rfpi_spec_20_40_20_30.md): RFPI - Revenus fonciers - Conventionnement Anah (ou « Borloo ancien ») - Conditions d'application de la déduction spécifique - Plafonds de loyer et de ressources des locataires
+- [BOI-RFPI-SPEC-20-40-30](boi_rfpi_spec_20_40_30.md): RFPI - Revenus fonciers - Conventionnement Anah (ou « Borloo ancien ») - Modalités d'application de la déduction spécifique
+- [BOI-RFPI-SPEC-20-40-40](boi_rfpi_spec_20_40_40.md): RFPI - Revenus fonciers – Conventionnement Anah (ou « Borloo ancien ») - Obligations des contribuables et des sociétés
+- [BOI-RFPI-SPEC-20-40-50](boi_rfpi_spec_20_40_50.md): RFPI - Revenus fonciers – Conventionnement Anah (ou « Borloo ancien ») - Remise en cause de la déduction spécifique
+- [BOI-RFPI-SPEC-20-50](boi_rfpi_spec_20_50.md): RFPI - Revenus fonciers - Déduction spécifique en faveur des logements vacants remis en location
+- [BOI-RFPI-SPEC-20-60](boi_rfpi_spec_20_60.md): RFPI - Revenus fonciers - Déduction pour mobilité professionnelle du bailleur
+- [BOI-RFPI-SPEC-30](boi_rfpi_spec_30.md): RFPI - Revenus fonciers - Régimes spéciaux - Régime des monuments historiques et assimilés
+- [BOI-RFPI-SPEC-30-10](boi_rfpi_spec_30_10.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Immeubles concernés
+- [BOI-RFPI-SPEC-30-20](boi_rfpi_spec_30_20.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Modalités de déduction
+- [BOI-RFPI-SPEC-30-20-10](boi_rfpi_spec_30_20_10.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Modalités de déduction - Immeuble procurant des recettes imposables et non occupé par son propriétaire
+- [BOI-RFPI-SPEC-30-20-20](boi_rfpi_spec_30_20_20.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Modalités de déduction - Immeuble ne procurant aucune recette imposable
+- [BOI-RFPI-SPEC-30-20-30](boi_rfpi_spec_30_20_30.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Modalités de déduction - Immeuble procurant des recettes imposables et occupé par son propriétaire
+- [BOI-RFPI-SPEC-30-30](boi_rfpi_spec_30_30.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Conditions d'application
+- [BOI-RFPI-SPEC-30-40](boi_rfpi_spec_30_40.md): RFPI - Revenus fonciers - Régimes spéciaux - Monuments historiques et assimilés - Obligations des propriétaires et sanctions
+- [BOI-RFPI-SPEC-40](boi_rfpi_spec_40.md): RFPI - Revenus fonciers - Régimes spéciaux - Dispositif « Ancien Malraux »
+- [BOI-RFPI-SPEC-40-10](boi_rfpi_spec_40_10.md): RFPI - Revenus fonciers - Régimes spéciaux - Dispositif « Ancien Malraux » - Champ d’application
+- [BOI-RFPI-SPEC-40-20](boi_rfpi_spec_40_20.md): RFPI - Revenus fonciers - Régimes spéciaux - Dispositif « Ancien Malraux » - Dépenses éligibles, modalités et conditions d’application
+- [BOI-RFPI-SPEC-40-30](boi_rfpi_spec_40_30.md): RFPI - Revenus fonciers - Régimes spéciaux - Dispositif « Ancien Malraux » - Obligations déclaratives - Cas de remise en cause
+- [BOI-RFPI-SPEC-50](boi_rfpi_spec_50.md): RFPI - Revenus fonciers - Régime « protection du patrimoine naturel » pour certains espaces naturels bénéficiant du label « Fondation du patrimoine »

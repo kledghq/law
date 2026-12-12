@@ -1,0 +1,67 @@
+# BOFiP, REC / GAR
+
+63 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-REC-GAR](boi_rec_gar.md): REC - Sûretés et garanties du recouvrement
+- [BOI-REC-GAR-10](boi_rec_gar_10.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles
+- [BOI-REC-GAR-10-10](boi_rec_gar_10_10.md): REC - Sûretés et garanties du recouvrement - Suretés réelles - Privilèges
+- [BOI-REC-GAR-10-10-10](boi_rec_gar_10_10_10.md): REC – Sûretés et garanties du recouvrement - Nature et classement des privilèges
+- [BOI-REC-GAR-10-10-10-10](boi_rec_gar_10_10_10_10.md): REC – Sûretés et garanties du recouvrement – Suretés réelles - Privilège - Nature
+- [BOI-REC-GAR-10-10-10-20](boi_rec_gar_10_10_10_20.md): REC - Sûretés et garanties du recouvrement - Suretés réelles - Privilèges - Classement
+- [BOI-REC-GAR-10-10-20](boi_rec_gar_10_10_20.md): REC - Sûretés et garanties - Sûretés réelles - Privilège du Trésor
+- [BOI-REC-GAR-10-10-20-10](boi_rec_gar_10_10_20_10.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilège du Trésor - Champ d'application
+- [BOI-REC-GAR-10-10-20-20](boi_rec_gar_10_10_20_20.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges du Trésor - Mise en œuvre
+- [BOI-REC-GAR-10-10-30](boi_rec_gar_10_10_30.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges - Publicité du privilège du Trésor
+- [BOI-REC-GAR-10-10-30-10](boi_rec_gar_10_10_30_10.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges - Publicité du privilège du Trésor - Champ d'application
+- [BOI-REC-GAR-10-10-30-20](boi_rec_gar_10_10_30_20.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges - Publicité du privilège du Trésor - Mise en œuvre
+- [BOI-REC-GAR-10-10-30-30](boi_rec_gar_10_10_30_30.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Privilèges - Publicité du privilège du Trésor - Effets
+- [BOI-REC-GAR-10-10-40](boi_rec_gar_10_10_40.md): REC – Sûretés et garanties du recouvrement – Sûretés réelles- Privilège du Trésor- Contentieux
+- [BOI-REC-GAR-10-20](boi_rec_gar_10_20.md): REC - Sûretés et garanties du recouvrement - Sûretés réelles - Hypothèques
+- [BOI-REC-GAR-10-20-10](boi_rec_gar_10_20_10.md): REC - Sûretés et garanties du recouvrement - Droit commun des hypothèques
+- [BOI-REC-GAR-10-20-10-10](boi_rec_gar_10_20_10_10.md): REC - Sûretés et garanties du recouvrement - Droit commun des hypothèques - Nature et champ d'application
+- [BOI-REC-GAR-10-20-10-20](boi_rec_gar_10_20_10_20.md): REC - Sûretés et garanties du recouvrement - Droit commun des hypothèques - Catégories d'hypothèques
+- [BOI-REC-GAR-10-20-10-30](boi_rec_gar_10_20_10_30.md): REC - Sûretés et garanties du recouvrement - Droit commun des hypothèques - Modalités d'inscription
+- [BOI-REC-GAR-10-20-10-40](boi_rec_gar_10_20_10_40.md): REC - Sûretés et garanties du recouvrement - Droit commun des hypothèques - Effets de l'inscription d'une hypothèque et suites possibles
+- [BOI-REC-GAR-10-20-10-50](boi_rec_gar_10_20_10_50.md): REC - Sûretés et garanties du recouvrement – Droit commun des hypothèques- Dépenses occasionnées par l'inscription, le renouvellement et la radiation d'une hypothèque
+- [BOI-REC-GAR-10-20-20](boi_rec_gar_10_20_20.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor
+- [BOI-REC-GAR-10-20-20-10](boi_rec_gar_10_20_20_10.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor - Champ d'application
+- [BOI-REC-GAR-10-20-20-20](boi_rec_gar_10_20_20_20.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor - Modalités d'inscription
+- [BOI-REC-GAR-10-20-20-30](boi_rec_gar_10_20_20_30.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor - Renouvellement de l'inscription
+- [BOI-REC-GAR-10-20-20-40](boi_rec_gar_10_20_20_40.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor - Effets
+- [BOI-REC-GAR-10-20-20-50](boi_rec_gar_10_20_20_50.md): REC - Sûretés et garanties du recouvrement - Hypothèque légale du Trésor - Extinction réduction et contentieux
+- [BOI-REC-GAR-10-20-30](boi_rec_gar_10_20_30.md): REC – Sûretés et garanties du recouvrement - Hypothèques portant sur les navires, bateaux et aéronefs
+- [BOI-REC-GAR-10-20-30-10](boi_rec_gar_10_20_30_10.md): REC – Sûretés et garanties du recouvrement - Hypothèques maritimes
+- [BOI-REC-GAR-10-20-30-20](boi_rec_gar_10_20_30_20.md): REC – Sûretés et garanties du recouvrement - Hypothèques fluviales
+- [BOI-REC-GAR-10-20-30-30](boi_rec_gar_10_20_30_30.md): REC – Sûretés et garanties du recouvrement - Hypothèques portant sur aéronefs
+- [BOI-REC-GAR-10-20-40](boi_rec_gar_10_20_40.md): REC - Suretés et garanties du recouvrement - Hypothèques particulières à certains droits d'enregistrement
+- [BOI-REC-GAR-20](boi_rec_gar_20.md): REC - Sûretés et garanties du recouvrement - Garanties du recouvrement
+- [BOI-REC-GAR-20-10](boi_rec_gar_20_10.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires
+- [BOI-REC-GAR-20-10-10](boi_rec_gar_20_10_10.md): REC – Sûretés et garanties du recouvrement – Mesures conservatoires prises par les comptables de la DGFIP
+- [BOI-REC-GAR-20-10-20](boi_rec_gar_20_10_20.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires - Contestation des mesures conservatoires prises par les comptables de la DGFiP
+- [BOI-REC-GAR-20-10-30](boi_rec_gar_20_10_30.md): REC - Sûretés et garanties du recouvrement - Les différentes mesures conservatoires
+- [BOI-REC-GAR-20-10-30-10](boi_rec_gar_20_10_30_10.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires - Saisie conservatoire des biens meubles corporels
+- [BOI-REC-GAR-20-10-30-20](boi_rec_gar_20_10_30_20.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires - Saisie conservatoire des créances
+- [BOI-REC-GAR-20-10-30-30](boi_rec_gar_20_10_30_30.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires - Saisie conservatoire des droits des associés et des valeurs mobilières
+- [BOI-REC-GAR-20-10-30-40](boi_rec_gar_20_10_30_40.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires - Saisie conservatoire des biens placés dans un coffre-fort
+- [BOI-REC-GAR-20-20](boi_rec_gar_20_20.md): REC - Sûretés et garanties du recouvrement - Sûretés judiciaires
+- [BOI-REC-GAR-20-30](boi_rec_gar_20_30.md): REC – Sûretés et garanties du recouvrement – Mesures conservatoires particulières sur le fonds de commerce
+- [BOI-REC-GAR-20-30-10](boi_rec_gar_20_30_10.md): REC - Sûretés et garanties du recouvrement – Mesures conservatoires particulières sur le fonds de commerce- Définitions du fonds de commerce
+- [BOI-REC-GAR-20-30-20](boi_rec_gar_20_30_20.md): REC –Sûretés et garanties du recouvrement – Mesures conservatoires particulières sur le fonds de commerce – Mode d'utilisation du gage relatif au fonds de commerce
+- [BOI-REC-GAR-20-30-20-10](boi_rec_gar_20_30_20_10.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires sur le fonds de commerce - Publicité de la vente amiable et de l'apport en société d'un fonds de commerce
+- [BOI-REC-GAR-20-30-20-20](boi_rec_gar_20_30_20_20.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires sur le fonds de commerce - Opposition au paiement du prix de vente d'un fonds de commerce
+- [BOI-REC-GAR-20-30-20-30](boi_rec_gar_20_30_20_30.md): REC - Sûretés et garanties du recouvrement - Mesures conservatoires sur le fonds de commerce - Apport à une société d'un fonds de commerce
+- [BOI-REC-GAR-20-40](boi_rec_gar_20_40.md): REC - Sûretés et garanties du recouvrement - Le cautionnement
+- [BOI-REC-GAR-20-40-10](boi_rec_gar_20_40_10.md): REC – Sûretés et garanties du recouvrement – Cautionnement - Formation de l'acte de cautionnement
+- [BOI-REC-GAR-20-40-10-10](boi_rec_gar_20_40_10_10.md): REC – Sûretés et garanties du recouvrement – Cautionnement - Règles de validité de droit commun des contrats
+- [BOI-REC-GAR-20-40-10-20](boi_rec_gar_20_40_10_20.md): REC – Sûretés et garanties du recouvrement – Cautionnement - Règles spécifiques de validité de l'acte de cautionnement
+- [BOI-REC-GAR-20-40-20](boi_rec_gar_20_40_20.md): REC – Sûretés et garanties – Cautionnement - Obligations mises à la charge de la caution et obligation d'information du créancier
+- [BOI-REC-GAR-20-40-20-10](boi_rec_gar_20_40_20_10.md): REC – Sûretés et garanties du recouvrement – Cautionnement - Obligations mises à la charge de la caution – Obligations de couverture et de paiement
+- [BOI-REC-GAR-20-40-20-20](boi_rec_gar_20_40_20_20.md): REC – Sûretés et garanties du recouvrement – Cautionnement – Obligation d'information du créancier
+- [BOI-REC-GAR-20-40-30](boi_rec_gar_20_40_30.md): REC - Sûretés et garanties du recouvrement - Cautionnement - Mise en cause de la caution
+- [BOI-REC-GAR-20-40-30-10](boi_rec_gar_20_40_30_10.md): REC – Sûretés et garanties du recouvrement – Cautionnement – Conditions de mise en cause de la caution
+- [BOI-REC-GAR-20-40-30-20](boi_rec_gar_20_40_30_20.md): REC - Sûretés et garanties du recouvrement - Cautionnement - Modalités de mise en cause de la caution
+- [BOI-REC-GAR-20-40-30-30](boi_rec_gar_20_40_30_30.md): REC - Sûretés et garanties du recouvrement - Cautionnement - Subrogation après paiement de la caution
+- [BOI-REC-GAR-20-40-30-40](boi_rec_gar_20_40_30_40.md): REC - Sûretés et garanties du recouvrement - Cautionnement - Contestations de la caution
+- [BOI-REC-GAR-20-40-40](boi_rec_gar_20_40_40.md): REC - Sûretés et garanties du recouvrement - Cautionnement - Incidences d'une procédure collective et extinction du cautionnement
+- [BOI-REC-GAR-20-40-40-10](boi_rec_gar_20_40_40_10.md): REC - Sûretés et garanties du recouvrement - Garanties du recouvrement - Cautionnement - Incidences de l'ouverture d'une procédure collective à l'encontre du redevable
+- [BOI-REC-GAR-20-40-40-20](boi_rec_gar_20_40_40_20.md): REC – Sûretés et garanties du recouvrement – Cautionnement - L'extinction du cautionnement

@@ -1,0 +1,17 @@
+# BOFiP, RES / IS
+
+13 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-RES-IS](boi_res_is.md): RES - Impôt sur les sociétés
+- [BOI-RES-IS-000028](boi_res_is_000028.md): RES - Impôt sur les sociétés - Fusions et opérations assimilées - Régime spécial des fusions - Cession ou apport de plein droit de titres grevés de l'engagement de conservation de trois ans pris à l'occasion d'opérations d'apport partiel d'actifs réalisées avant le 1er janvier 2018
+- [BOI-RES-IS-000035](boi_res_is_000035.md): RES - Impôt sur les sociétés - Produits de participation provenant de sociétés soumises au Royaume-Uni à un impôt équivalent à l'impôt sur les sociétés - Conséquences du retrait du Royaume-Uni de l'Union européenne et de l'accord sur l'Espace économique européen
+- [BOI-RES-IS-000088](boi_res_is_000088.md): RES - Impôt sur les sociétés - Régime fiscal des groupes de sociétés - Condition tenant à la permanence de détention - Acquisition de titres d’une société le premier jour de l’exercice de la société acquéreuse
+- [BOI-RES-IS-000090](boi_res_is_000090.md): RES - Impôt sur les sociétés - Réductions et crédits d'impôt - Prise en compte des dépenses de ventousage dans l'assiette du crédit d'impôt en faveur du cinéma et de l'audiovisuel
+- [BOI-RES-IS-000093](boi_res_is_000093.md): RES - Impôt sur les sociétés - Régime territorial spécifique à l'outre-mer - Déduction fiscale au titre des investissements en outre-mer - Absence de dépréciation des parts de la société de portage
+- [BOI-RES-IS-000095](boi_res_is_000095.md): RES - Impôt sur les sociétés - Régime territorial spécifique à l'outre-mer - Déduction fiscale en faveur des investissements en outre-mer - Non-imposition des indemnités versées aux investisseurs en exécution d'un contrat de garantie fiscale
+- [BOI-RES-IS-000103](boi_res_is_000103.md): RES - Impôt sur les sociétés - Fusions et opérations assimilées - Maintien du droit au report des déficits transférés sur agrément en cas de changement d'activité de la société bénéficiaire
+- [BOI-RES-IS-000108](boi_res_is_000108.md): RES - Impôt sur les sociétés - Champ d’application et territorialité - Traitement fiscal des prestations de coopération commerciale rendues par une coopérative agricole d’approvisionnement au regard de l’exonération d’impôt sur les sociétés prévue au 2° du 1 de l’article 207 du CGI
+- [BOI-RES-IS-000110](boi_res_is_000110.md): RES - Impôt sur les sociétés - Champ d’application et territorialité - Assujettissement des organismes sans but lucratif à l’impôt sur les sociétés au taux réduit à raison de leurs revenus patrimoniaux - Revenus tirés de la location d’immeubles bâtis et non bâtis résultant de participations détenues dans des sociétés civiles immobilières
+- [BOI-RES-IS-000158](boi_res_is_000158.md): RES - Impôt sur les sociétés - Régime fiscal des groupes de sociétés - Éligibilité des filiales établies à Saint-Barthélemy au régime fiscal des groupes de sociétés
+- [BOI-RES-IS-000186](boi_res_is_000186.md): RES - Impôt sur les sociétés - Champ d’application et territorialité - Conséquences sur le bénéfice du régime fiscal des SIIC du changement de statut de filiale de SIIC en filiale de SPPICAV
+- [BOI-RES-IS-000273](boi_res_is_000273.md): RES - Impôt sur les sociétés - Champ d’application et territorialité - Conséquences de la cession du « dernier actif immobilier » au regard du régime d’exonération d’IS prévu à l’article 208 C du CGI en faveur des SIIC, de leurs filiales et des filiales de SPPICAV

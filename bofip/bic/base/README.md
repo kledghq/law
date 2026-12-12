@@ -1,0 +1,57 @@
+# BOFiP, BIC / BASE
+
+53 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BIC-BASE](boi_bic_base.md): BIC - Base d'imposition
+- [BOI-BIC-BASE-10](boi_bic_base_10.md): BIC - Base d'imposition - Définition du résultat imposable
+- [BOI-BIC-BASE-10-10](boi_bic_base_10_10.md): BIC - Base d'imposition - Définition générale du bénéfice net
+- [BOI-BIC-BASE-10-20](boi_bic_base_10_20.md): BIC - Base d'imposition - Définition de la part de bénéfices imposables en cas de participations dans une société de personnes
+- [BOI-BIC-BASE-10-20-10](boi_bic_base_10_20_10.md): BIC - Base d'imposition - Définition du résultat imposable - Définition de la part de bénéfices imposables en cas de participations dans une société de personnes - Règles générales
+- [BOI-BIC-BASE-10-20-20](boi_bic_base_10_20_20.md): BIC - Base d'imposition - Définition du résultat imposable - Définition de la part de bénéfices imposables en cas de participations dans une société de personnes - Précisions sur les copropriétés de navires de commerce et les copropriétés d'étalon
+- [BOI-BIC-BASE-10-30](boi_bic_base_10_30.md): BIC - Base d'imposition - Définition du bénéfice imposable en cas de distribution par un FPI de revenus issus d'une activité de location meublée
+- [BOI-BIC-BASE-100](boi_bic_base_100.md): BIC - Base d'imposition - Déductions exceptionnelles
+- [BOI-BIC-BASE-100-10](boi_bic_base_100_10.md): BIC - Base d'imposition - Déductions exceptionnelles - Dispositions communes
+- [BOI-BIC-BASE-100-20](boi_bic_base_100_20.md): BIC - Base d’imposition - Déductions exceptionnelles - Dispositifs applicables aux poids lourds et aux véhicules utilitaires légers utilisant des énergies propres
+- [BOI-BIC-BASE-100-30](boi_bic_base_100_30.md): BIC - Base d'imposition - Déduction exceptionnelle en faveur des investissements de transformation numérique et de robotisation des PME industrielles
+- [BOI-BIC-BASE-100-40](boi_bic_base_100_40.md): BIC - Base d’imposition - Déductions exceptionnelles - Déduction exceptionnelle en faveur des équipements permettant aux navires et aux bateaux de transport de marchandises ou de passagers d’utiliser des énergies propres
+- [BOI-BIC-BASE-100-50](boi_bic_base_100_50.md): BIC - Base d'imposition - Déductions exceptionnelles - Déduction exceptionnelle en faveur des investissements dans des équipements de réfrigération et de traitement de l'air n'utilisant pas d'hydrofluorocarbures
+- [BOI-BIC-BASE-100-60](boi_bic_base_100_60.md): BIC - Base d'imposition - Déductions exceptionnelles - Déduction exceptionnelle applicable aux simulateurs d'apprentissage de la conduite dotés d'un poste de conduite
+- [BOI-BIC-BASE-100-70](boi_bic_base_100_70.md): BIC - Base d'imposition - Déductions exceptionnelles - Déductions exceptionnelles en faveur des investissements dans des engins non routiers de substitution à ceux fonctionnant au gazole non routier (GNR)
+- [BOI-BIC-BASE-100-80](boi_bic_base_100_80.md): BIC - Base d'imposition - Déductions exceptionnelles - Déduction exceptionnelle en faveur de certaines entreprises de commerce de détail de gazole non routier (GNR)
+- [BOI-BIC-BASE-110](boi_bic_base_110.md): BIC - Base d'imposition - Régime optionnel applicable aux opérations portant sur les brevets et actifs incorporels assimilés
+- [BOI-BIC-BASE-110-10](boi_bic_base_110_10.md): BIC - Base d'imposition - Régime optionnel applicable aux opérations portant sur les brevets et actifs incorporels assimilés - Champ d'application
+- [BOI-BIC-BASE-110-20](boi_bic_base_110_20.md): BIC - Base d'imposition - Régime optionnel applicable aux opérations portant sur les brevets et actifs incorporels assimilés - Conditions d'application
+- [BOI-BIC-BASE-110-30](boi_bic_base_110_30.md): BIC - Base d'imposition - Régime optionnel applicable aux opérations portant sur les brevets et actifs incorporels assimilés - Régime fiscal
+- [BOI-BIC-BASE-20](boi_bic_base_20.md): BIC - Base d'imposition - Créances acquises et dettes certaines
+- [BOI-BIC-BASE-20-10](boi_bic_base_20_10.md): BIC - Base d'imposition - Créances acquises et dettes certaines - Définition et règles de rattachement
+- [BOI-BIC-BASE-20-20](boi_bic_base_20_20.md): BIC – Base d'imposition - Créances acquises et dettes certaines - Évaluation des créances et dettes libellées en monnaies étrangères
+- [BOI-BIC-BASE-30](boi_bic_base_30.md): BIC - Base d'imposition - Rectifications extra-comptables
+- [BOI-BIC-BASE-40](boi_bic_base_40.md): BIC - Base d'imposition - Erreurs et décisions de gestion
+- [BOI-BIC-BASE-40-10](boi_bic_base_40_10.md): BIC - Base d'imposition - Conséquences fiscales découlant de la distinction entre erreurs et décisions de gestion
+- [BOI-BIC-BASE-40-20](boi_bic_base_40_20.md): BIC - Base d'imposition - Erreurs et décisions de gestion - Intangibilité du bilan d'ouverture du premier exercice non prescrit
+- [BOI-BIC-BASE-40-20-10](boi_bic_base_40_20_10.md): BIC - Base d'imposition - Erreurs et décisions de gestion - Intangibilité du bilan d'ouverture du premier exercice non prescrit - Champ d'application et principe
+- [BOI-BIC-BASE-40-20-20](boi_bic_base_40_20_20.md): BIC - Base d'imposition – Erreurs et décisions de gestion - Exceptions à l’application de la règle de l’intangibilité du bilan d’ouverture
+- [BOI-BIC-BASE-40-20-20-10](boi_bic_base_40_20_20_10.md): BIC - Règles de détermination du résultat fiscal - Erreurs et décisions de gestion - Exceptions à l’application de la règle de l’intangibilité du bilan d’ouverture du premier exercice non prescrit - Erreurs ou omissions visées
+- [BOI-BIC-BASE-40-20-20-20](boi_bic_base_40_20_20_20.md): BIC - Règles de détermination du résultat fiscal - Erreurs et décisions de gestion - Intangibilité du bilan d'ouverture du premier exercice non prescrit - Exceptions à l’application de la règle de l’intangibilité du bilan d’ouverture – Conséquences des corrections comptables opérées
+- [BOI-BIC-BASE-50](boi_bic_base_50.md): BIC - Base d'imposition - Abandons de créances et subventions entre entreprises
+- [BOI-BIC-BASE-50-10](boi_bic_base_50_10.md): BIC - Base d'imposition - Abandons de créances et subventions entre entreprises - Définition générale
+- [BOI-BIC-BASE-50-20](boi_bic_base_50_20.md): BIC - Base d'imposition - Abandons de créances et subventions entre entreprises - Conséquences fiscales des abandons de créances et subventions
+- [BOI-BIC-BASE-50-20-10](boi_bic_base_50_20_10.md): BIC - Base d'imposition - Abandons de créances et subventions entre entreprises - Conséquences fiscales chez l'entreprise qui consent l'abandon
+- [BOI-BIC-BASE-50-20-20](boi_bic_base_50_20_20.md): BIC - Base d'imposition - Abandons de créances et subventions entre entreprises - Conséquences fiscales chez l'entreprise bénéficiaire de l'abandon
+- [BOI-BIC-BASE-60](boi_bic_base_60.md): BIC – Base d'imposition - Opérations de crédit-bail mobilier et immobilier
+- [BOI-BIC-BASE-60-10](boi_bic_base_60_10.md): BIC – Base d'imposition - Opérations de crédit-bail mobilier et immobilier – champ d'application
+- [BOI-BIC-BASE-60-20](boi_bic_base_60_20.md): BIC - Base d'imposition - Opérations de crédit-bail mobilier et immobilier - Régime fiscal des opérations de crédit-bail mobilier
+- [BOI-BIC-BASE-60-30](boi_bic_base_60_30.md): BIC – Base d'imposition - Opérations de crédit-bail mobilier et immobilier - Régime fiscal des opérations de crédit bail immobilier
+- [BOI-BIC-BASE-60-30-10](boi_bic_base_60_30_10.md): BIC - Base d'imposition - Régime fiscal des opérations de crédit-bail immobilier - Champ d’application et règles applicables en cours de contrat
+- [BOI-BIC-BASE-60-30-20](boi_bic_base_60_30_20.md): BIC - Base d'imposition - Opérations de crédit-bail mobilier et immobilier - Régime fiscal des opérations de crédit-bail immobilier - Levée d'option d'achat et cession de l'immeuble acquis au terme du contrat de crédit-bail
+- [BOI-BIC-BASE-60-40](boi_bic_base_60_40.md): BIC - Détermination du bénéfice imposable - Opérations de crédit-bail mobilier et immobilier - Obligations déclaratives liées aux opérations de crédit-bail
+- [BOI-BIC-BASE-70](boi_bic_base_70.md): BIC – Base d'imposition - Opérations de crédit-bail sur fonds de commerce ou établissements artisanaux
+- [BOI-BIC-BASE-80](boi_bic_base_80.md): BIC – Base d'imposition – Transfert indirect de bénéfices à l'étranger entre entreprises dépendantes
+- [BOI-BIC-BASE-80-10](boi_bic_base_80_10.md): BIC - Base d’imposition - Transfert indirect de bénéfices à l’étranger entre entreprises dépendantes - Définition, détermination, politique de contrôle et obligations déclarative et documentaire en matière de prix de transfert
+- [BOI-BIC-BASE-80-10-10](boi_bic_base_80_10_10.md): BIC - Base d’imposition - Transfert indirect de bénéfices à l’étranger entre entreprises dépendantes - Définition et principes de détermination des prix de transfert
+- [BOI-BIC-BASE-80-10-20](boi_bic_base_80_10_20.md): BIC - Base d'imposition - Transfert indirect de bénéfices entre entreprises dépendantes - Politique de contrôle
+- [BOI-BIC-BASE-80-10-30](boi_bic_base_80_10_30.md): BIC - Base d'imposition - Transfert indirect de bénéfices entre entreprises dépendantes - Obligation déclarative en matière de prix de transfert
+- [BOI-BIC-BASE-80-10-40](boi_bic_base_80_10_40.md): BIC - Base d’imposition - Transfert indirect de bénéfices à l’étranger entre entreprises dépendantes - Obligation documentaire permettant le contrôle des prix de transfert
+- [BOI-BIC-BASE-80-10-50](boi_bic_base_80_10_50.md): BIC - Base d’imposition - Transfert indirect de bénéfices à l’étranger entre entreprises dépendantes - Définition, détermination, politique de contrôle et obligations déclaratives et documentaires en matière de prix de transfert - Application simplifiée du principe de pleine concurrence pour certaines activités de commercialisation et de distribution (« Montant B »)
+- [BOI-BIC-BASE-80-20](boi_bic_base_80_20.md): BIC - Base d’imposition - Transfert indirect de bénéfices à l’étranger entre entreprises dépendantes - Contrôle et procédure de remise en cause des prix de transfert
+- [BOI-BIC-BASE-90](boi_bic_base_90.md): BIC - Base d'imposition - Exclusion du résultat net des produits et des charges sans lien avec l'activité professionnelle - Suppression des effets fiscaux de la théorie du bilan

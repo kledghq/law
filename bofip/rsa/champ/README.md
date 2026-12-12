@@ -1,0 +1,58 @@
+# BOFiP, RSA / CHAMP
+
+54 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-RSA-CHAMP](boi_rsa_champ.md): RSA - Champ d'application
+- [BOI-RSA-CHAMP-10](boi_rsa_champ_10.md): RSA – Champ d'application – Définition des revenus imposables
+- [BOI-RSA-CHAMP-10-10](boi_rsa_champ_10_10.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations versées aux personnes placées dans un état de subordination
+- [BOI-RSA-CHAMP-10-10-10](boi_rsa_champ_10_10_10.md): RSA – Champ d'application – Définition des revenus imposables – Rémunérations versées aux personnes placées dans un état de subordination – Principes généraux
+- [BOI-RSA-CHAMP-10-10-20](boi_rsa_champ_10_10_20.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations versées aux personnes placées dans un état de subordination - Solutions doctrinales et jurisprudentielles par professions de A à C
+- [BOI-RSA-CHAMP-10-10-30](boi_rsa_champ_10_10_30.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations versées aux personnes placées dans un état de subordination - Solutions doctrinales et jurisprudentielles par professions de D à Z
+- [BOI-RSA-CHAMP-10-20](boi_rsa_champ_10_20.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations des titulaires d'un statut particulier
+- [BOI-RSA-CHAMP-10-20-10](boi_rsa_champ_10_20_10.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations des titulaires d'un statut particulier - Statut des activités ou des professions commençant par « A »
+- [BOI-RSA-CHAMP-10-20-20](boi_rsa_champ_10_20_20.md): RSA - Champ d'application - Définition des revenus imposables - Rémunérations des titulaires d'un statut particulier - Statut des activités et professions de « G à M »
+- [BOI-RSA-CHAMP-10-20-30](boi_rsa_champ_10_20_30.md): RSA – Champ d'application – Définition des revenus imposables - Rémunérations des titulaires d'un statut particulier – Statut des activités et professions de « P à V »
+- [BOI-RSA-CHAMP-10-30](boi_rsa_champ_10_30.md): RSA - Champ d'application - Définition des revenus imposables - Traitements publics et privés
+- [BOI-RSA-CHAMP-10-30-10](boi_rsa_champ_10_30_10.md): RSA - Champ d'application - Définition des revenus imposables - Traitements publics et privés – Traitement publics
+- [BOI-RSA-CHAMP-10-30-20](boi_rsa_champ_10_30_20.md): RSA - Champ d'application - Définition des revenus imposables - Traitements publics et privés - Rémunérations de certaines fonctions privées
+- [BOI-RSA-CHAMP-10-40](boi_rsa_champ_10_40.md): RSA - Champ d'application – Définition des revenus imposables – Revenus considérés comme des salaires par le code général des impôts
+- [BOI-RSA-CHAMP-10-40-10](boi_rsa_champ_10_40_10.md): RSA - Définition des revenus imposables - Revenus considérés comme des salaires par le code général des impôts - Rémunérations des travailleurs à domicile - Gains des gérants non salariés des succursales des commerces de détail alimentaires ou des coopératives de consommation - Rémunérations des dirigeants d'organismes sans but lucratif - Indemnités pour préjudice moral, au-delà d'un million d'euros
+- [BOI-RSA-CHAMP-10-40-20](boi_rsa_champ_10_40_20.md): RSA - Champ d'application – Définition des revenus imposables - Revenus considérés comme des salaires par le code général des impôts - Rémunérations « à la part » des artisans pêcheurs et des pêcheurs associés embarqués d'une société de pêche artisanale
+- [BOI-RSA-CHAMP-10-40-30](boi_rsa_champ_10_40_30.md): RSA - Champ d'application - Définition des revenus imposables - Revenus considérés comme des salaires - Rémunérations des accueillants familiaux
+- [BOI-RSA-CHAMP-10-40-40](boi_rsa_champ_10_40_40.md): RSA - Champ d'application - Définition des revenus imposables - Revenus considérés comme des salaires par le code général des impôts - Salaires du conjoint de l'exploitant individuel ou de l'associé d'une société de personnes
+- [BOI-RSA-CHAMP-10-50](boi_rsa_champ_10_50.md): RSA - Champ d'application – Définition des revenus imposables – Revenus divers déterminés suivant les règles applicables aux traitements et salaires
+- [BOI-RSA-CHAMP-20](boi_rsa_champ_20.md): RSA - Champ d'application - Éléments du revenu imposable
+- [BOI-RSA-CHAMP-20-10](boi_rsa_champ_20_10.md): RSA - Champ d’application - Éléments du revenu imposable - Rémunération principale des personnes en activité
+- [BOI-RSA-CHAMP-20-20](boi_rsa_champ_20_20.md): RSA - Champ d'application - Éléments du revenu imposable - Indemnités des salariés privés d'emploi, allocations de préretraite, aides à la réinsertion versées aux travailleurs étrangers regagnant leur pays d'origine
+- [BOI-RSA-CHAMP-20-30](boi_rsa_champ_20_30.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Éléments du revenu imposable - Revenus accessoires
+- [BOI-RSA-CHAMP-20-30-10](boi_rsa_champ_20_30_10.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Eléments du revenu imposable - Revenus accessoires - Indemnités, primes, allocations et gratifications
+- [BOI-RSA-CHAMP-20-30-10-10](boi_rsa_champ_20_30_10_10.md): RSA - Champ d’application - Éléments du revenu imposable - Revenus accessoires - Indemnités, primes, allocations et gratifications - Salariés du secteur privé
+- [BOI-RSA-CHAMP-20-30-10-20](boi_rsa_champ_20_30_10_20.md): RSA - Champ d’application - Éléments du revenu imposable - Revenus accessoires - Indemnités, primes, allocations, gratifications - Avantage résultant de la prise en charge des frais de trajet
+- [BOI-RSA-CHAMP-20-30-10-30](boi_rsa_champ_20_30_10_30.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Éléments du revenu imposable - Revenus accessoires - Indemnités, primes, allocations, gratifications - Personnel du secteur public
+- [BOI-RSA-CHAMP-20-30-20](boi_rsa_champ_20_30_20.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus accessoires - Indemnités ou allocations journalières versées aux salariés en cas de maladie, accident ou maternité
+- [BOI-RSA-CHAMP-20-30-30](boi_rsa_champ_20_30_30.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus accessoires - Autres prestations à caractère social
+- [BOI-RSA-CHAMP-20-30-40](boi_rsa_champ_20_30_40.md): RSA - Champ d’application - Éléments du revenu imposable - Revenus accessoires - Compte épargne-temps
+- [BOI-RSA-CHAMP-20-30-50](boi_rsa_champ_20_30_50.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus accessoires - Avantages en argent ou en nature
+- [BOI-RSA-CHAMP-20-40](boi_rsa_champ_20_40.md): RSA - Champ d'application - Éléments du revenu imposable - Sommes perçues en fin d'activité
+- [BOI-RSA-CHAMP-20-40-10](boi_rsa_champ_20_40_10.md): RSA - Champ d'application - Éléments du revenu imposable - Sommes perçues en fin d'activité - Sommes perçues en cas de rupture du contrat de travail
+- [BOI-RSA-CHAMP-20-40-10-10](boi_rsa_champ_20_40_10_10.md): RSA – Champ d'application – Éléments du revenu imposable – Sommes perçues en fin d'activité - Définitions de la rupture du contrat de travail
+- [BOI-RSA-CHAMP-20-40-10-20](boi_rsa_champ_20_40_10_20.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Éléments du revenu imposable - Sommes perçues en fin d'activité - Sommes perçues en cas de rupture du contrat de travail - Principe d'assujettissement des indemnités
+- [BOI-RSA-CHAMP-20-40-10-30](boi_rsa_champ_20_40_10_30.md): RSA - Champ d’application - Éléments du revenu imposable - Sommes perçues en fin d’activité - Sommes perçues en cas de rupture du contrat de travail - Exceptions au principe d’imposition des indemnités
+- [BOI-RSA-CHAMP-20-40-20](boi_rsa_champ_20_40_20.md): RSA - Champ d'application - Éléments du revenu imposable - Sommes perçues en fin d'activité - Indemnités de cessation de fonctions des dirigeants ou mandataires sociaux
+- [BOI-RSA-CHAMP-20-40-30](boi_rsa_champ_20_40_30.md): RSA – Champ d'application – Eléments du revenu imposable – Sommes perçues en fin d'activité – Obligations déclaratives de la partie versante
+- [BOI-RSA-CHAMP-20-50](boi_rsa_champ_20_50.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés
+- [BOI-RSA-CHAMP-20-50-10](boi_rsa_champ_20_50_10.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des allocations pour frais d'emploi
+- [BOI-RSA-CHAMP-20-50-10-10](boi_rsa_champ_20_50_10_10.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Éléments du revenu imposable - Revenus exonérés - Exonérations des allocations pour frais d'emploi - Conditions générales d'exonération
+- [BOI-RSA-CHAMP-20-50-10-20](boi_rsa_champ_20_50_10_20.md): RSA - Champ d'application - Éléments du revenu imposable - Exonération des allocations pour frais d'emploi - Cas particulier des allocations forfaitaires
+- [BOI-RSA-CHAMP-20-50-10-30](boi_rsa_champ_20_50_10_30.md): RSA - Champ d'application des traitements, salaires, et revenus assimilés - Éléments du revenu imposable - Revenus exonérés - Exonérations des allocations pour frais d'emploi - Exonération des allocations perçues dans l'exercice de certaines activités
+- [BOI-RSA-CHAMP-20-50-20](boi_rsa_champ_20_50_20.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des heures supplémentaires
+- [BOI-RSA-CHAMP-20-50-20-10](boi_rsa_champ_20_50_20_10.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des heures supplémentaires (salariés à temps plein) et des heures complémentaires (salariés à temps partiel) de travail - Champ d'application de l'exonération - Présentation générale
+- [BOI-RSA-CHAMP-20-50-20-20](boi_rsa_champ_20_50_20_20.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des heures supplémentaires - Salariés relevant du code du travail
+- [BOI-RSA-CHAMP-20-50-20-30](boi_rsa_champ_20_50_20_30.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des heures supplémentaires - Salariés autres que ceux relevant du code du travail
+- [BOI-RSA-CHAMP-20-50-20-40](boi_rsa_champ_20_50_20_40.md): RSA - Champ d'application - Éléments du revenu imposable - Exonération des heures supplémentaires - Limites et conditions
+- [BOI-RSA-CHAMP-20-50-20-50](boi_rsa_champ_20_50_20_50.md): RSA - Champ d'application - Éléments du revenu imposable - Exonération des heures supplémentaires - Documents de contrôle et obligations déclaratives
+- [BOI-RSA-CHAMP-20-50-20-60](boi_rsa_champ_20_50_20_60.md): RSA - Champ d'application - Éléments du revenu imposable - Exonération des heures supplémentaires - Travailleurs frontaliers
+- [BOI-RSA-CHAMP-20-50-30](boi_rsa_champ_20_50_30.md): RSA - Champ d’application - Éléments du revenu imposable - Revenus exonérés - Exonérations à caractère social
+- [BOI-RSA-CHAMP-20-50-40](boi_rsa_champ_20_50_40.md): RSA - Champ d’application - Éléments du revenu imposable - Revenus exonérés - Exonérations ayant un caractère de reconnaissance nationale
+- [BOI-RSA-CHAMP-20-50-50](boi_rsa_champ_20_50_50.md): RSA - Champ d'application des traitements, salaires et revenus assimilés - Éléments du revenu imposable - Revenus exonérés - Exonérations diverses
+- [BOI-RSA-CHAMP-20-50-60](boi_rsa_champ_20_50_60.md): RSA - Champ d'application - Éléments du revenu imposable - Revenus exonérés - Exonération des indemnités et prestations allouées dans le cadre du service civique et du volontariat pour l'insertion

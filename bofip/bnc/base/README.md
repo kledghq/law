@@ -1,0 +1,55 @@
+# BOFiP, BNC / BASE
+
+51 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BNC-BASE](boi_bnc_base.md): BNC - Base d'imposition
+- [BOI-BNC-BASE-10](boi_bnc_base_10.md): BNC - Base d'imposition - Règles de détermination du bénéfice imposable
+- [BOI-BNC-BASE-10-10](boi_bnc_base_10_10.md): BNC - Base d'imposition - Règles de détermination du bénéfice imposable - Bénéfice net
+- [BOI-BNC-BASE-10-20](boi_bnc_base_10_20.md): BNC - Base d'imposition - Règles de détermination du bénéfice imposable - Détermination du patrimoine professionnel
+- [BOI-BNC-BASE-20](boi_bnc_base_20.md): BNC - Base d'imposition - Recettes
+- [BOI-BNC-BASE-20-10](boi_bnc_base_20_10.md): BNC - Base d'imposition - Recettes - Principes de comptabilisation des recettes
+- [BOI-BNC-BASE-20-10-10](boi_bnc_base_20_10_10.md): BNC - Base d'imposition - Principe des recettes encaissées
+- [BOI-BNC-BASE-20-10-20](boi_bnc_base_20_10_20.md): BNC - Base d'imposition - Recettes - Principes de comptabilisation des recettes - Dérogations au principe des recettes encaissées
+- [BOI-BNC-BASE-20-10-30](boi_bnc_base_20_10_30.md): BNC - Base d'imposition - Comptabilisation des opérations hors taxes
+- [BOI-BNC-BASE-20-20](boi_bnc_base_20_20.md): BNC - Base d’imposition - Recettes - Nature des recettes
+- [BOI-BNC-BASE-20-30](boi_bnc_base_20_30.md): BNC - Base d'imposition - Recettes des avoués et des notaires
+- [BOI-BNC-BASE-30](boi_bnc_base_30.md): BNC - Base d'imposition - Plus-values et moins-values
+- [BOI-BNC-BASE-30-10](boi_bnc_base_30_10.md): BNC - Base d'imposition - Plus-values et moins-values - Définition
+- [BOI-BNC-BASE-30-20](boi_bnc_base_30_20.md): BNC - Base d'imposition - Plus-values et moins-values - Détermination
+- [BOI-BNC-BASE-30-30](boi_bnc_base_30_30.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités d'imposition
+- [BOI-BNC-BASE-30-30-10](boi_bnc_base_30_30_10.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités générales d'imposition
+- [BOI-BNC-BASE-30-30-20](boi_bnc_base_30_30_20.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition
+- [BOI-BNC-BASE-30-30-20-10](boi_bnc_base_30_30_20_10.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition - Crédit-bail immobilier
+- [BOI-BNC-BASE-30-30-20-20](boi_bnc_base_30_30_20_20.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulière d'imposition - Biens figurant ou ayant figuré dans le patrimoine privé
+- [BOI-BNC-BASE-30-30-20-30](boi_bnc_base_30_30_20_30.md): BNC -Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition - Réévaluation des immobilisations
+- [BOI-BNC-BASE-30-30-20-40](boi_bnc_base_30_30_20_40.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition - Annulation ou résolution de la cession d'un élément du patrimoine professionnel et réduction du prix de cession
+- [BOI-BNC-BASE-30-30-20-50](boi_bnc_base_30_30_20_50.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition - Échange de droits sociaux résultant d'une fusion ou d'une scission de sociétés
+- [BOI-BNC-BASE-30-30-20-60](boi_bnc_base_30_30_20_60.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités particulières d'imposition - Autres cas particuliers
+- [BOI-BNC-BASE-30-30-30](boi_bnc_base_30_30_30.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités d'imposition - Exonérations
+- [BOI-BNC-BASE-30-30-30-10](boi_bnc_base_30_30_30_10.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités d'imposition - Exonérations en fonction des recettes
+- [BOI-BNC-BASE-30-30-30-20](boi_bnc_base_30_30_30_20.md): BNC - Base d'imposition - Plus-values ou moins-values - Modalités d'imposition - Exonérations - Reports ou sursis d'imposition
+- [BOI-BNC-BASE-30-30-30-30](boi_bnc_base_30_30_30_30.md): BNC - Base d'imposition - Plus-values et moins-values - Modalités d'imposition - Exonérations - Cession d'une entreprise individuelle ou d'une branche complète d'activité et cessation de mandat des agents généraux d'assurances
+- [BOI-BNC-BASE-30-30-30-40](boi_bnc_base_30_30_30_40.md): BNC - Base d'imposition - Plus-values ou moins-values - Modalités d'imposition - Exonération des plus-values de cession d'un droit de surélévation
+- [BOI-BNC-BASE-40](boi_bnc_base_40.md): BNC - Base d'imposition - Dépenses
+- [BOI-BNC-BASE-40-10](boi_bnc_base_40_10.md): BNC - Base d’imposition - Nature et période des dépenses admises en déduction
+- [BOI-BNC-BASE-40-20](boi_bnc_base_40_20.md): BNC - Base d'imposition - Évaluation des dépenses admises en déduction
+- [BOI-BNC-BASE-40-30](boi_bnc_base_40_30.md): BNC - Base d'imposition - Dépenses - Frais d'établissement
+- [BOI-BNC-BASE-40-40](boi_bnc_base_40_40.md): BNC - Base d'imposition - Dépenses - Droits de mutation à titre gratuit
+- [BOI-BNC-BASE-40-50](boi_bnc_base_40_50.md): BNC – Base d'imposition – Dépenses - Achats
+- [BOI-BNC-BASE-40-60](boi_bnc_base_40_60.md): BNC - Base d'imposition - Dépenses - Frais généraux
+- [BOI-BNC-BASE-40-60-10](boi_bnc_base_40_60_10.md): BNC - Base d'imposition - Dépenses - Frais généraux - Frais de personnel
+- [BOI-BNC-BASE-40-60-20](boi_bnc_base_40_60_20.md): BNC - Base d'imposition - Dépenses - Frais généraux - Impôts et taxes
+- [BOI-BNC-BASE-40-60-30](boi_bnc_base_40_60_30.md): BNC – Base d'imposition – Dépenses - Frais généraux - Travaux, fournitures et services extérieurs
+- [BOI-BNC-BASE-40-60-40](boi_bnc_base_40_60_40.md): BNC - Base d'imposition – Dépenses - Frais généraux - Transports et déplacements
+- [BOI-BNC-BASE-40-60-40-10](boi_bnc_base_40_60_40_10.md): BNC - Base d'imposition - Dépenses - Frais généraux - Transports et déplacements - Frais de déplacement
+- [BOI-BNC-BASE-40-60-40-20](boi_bnc_base_40_60_40_20.md): BNC - Base d'imposition - Dépenses - Frais généraux - Transports et déplacements - Frais de voiture
+- [BOI-BNC-BASE-40-60-40-30](boi_bnc_base_40_60_40_30.md): BNC - Base d'imposition - Dépenses - Transports et déplacements - Frais de motos, vélomoteurs et scooters
+- [BOI-BNC-BASE-40-60-50](boi_bnc_base_40_60_50.md): BNC - Base d'imposition - Dépenses - Frais généraux - Charges sociales personnelles
+- [BOI-BNC-BASE-40-60-50-10](boi_bnc_base_40_60_50_10.md): BNC - Base d'imposition - Dépenses - Frais généraux - Charges sociales personnelles - Champ d'application
+- [BOI-BNC-BASE-40-60-50-20](boi_bnc_base_40_60_50_20.md): BNC - Base d'imposition - Dépenses - Frais généraux - Charges sociales personnelles - Modalités de déduction
+- [BOI-BNC-BASE-40-60-50-30](boi_bnc_base_40_60_50_30.md): BNC - Base d'imposition - Dépenses - Frais généraux - Charges sociales personnelles - Prestations servies sous forme de revenus de remplacement ou de rentes
+- [BOI-BNC-BASE-40-60-60](boi_bnc_base_40_60_60.md): BNC - Base d’imposition - Dépenses - Frais généraux - Frais divers de gestion, dons et subventions
+- [BOI-BNC-BASE-40-60-70](boi_bnc_base_40_60_70.md): BNC - Base d'imposition - Dépenses - Frais généraux - Frais financiers
+- [BOI-BNC-BASE-50](boi_bnc_base_50.md): BNC - Base d’imposition - Amortissements
+- [BOI-BNC-BASE-60](boi_bnc_base_60.md): BNC - Base d'imposition - Déficits
+- [BOI-BNC-CHAMP-10-10-20-40](boi_bnc_champ_10_10_20_40.md): BNC - Champ d'application - Activités et revenus imposables - Généralités - Exploitations lucratives et sources de profits - Professions ou activités dont la classification fiscale des revenus a donné lieu à des solutions législatives, jurisprudentielles ou administratives

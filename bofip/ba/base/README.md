@@ -1,0 +1,78 @@
+# BOFiP, BA / BASE
+
+74 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BA-BASE](boi_ba_base.md): BA - Base d'imposition
+- [BOI-BA-BASE-10](boi_ba_base_10.md): BA - Base d'imposition - Régime du bénéfice forfaitaire agricole
+- [BOI-BA-BASE-10-10](boi_ba_base_10_10.md): BA - Base d'imposition - Forfait agricole - Caractéristiques du régime
+- [BOI-BA-BASE-10-20](boi_ba_base_10_20.md): BA - Base d'imposition - Forfait agricole - Détermination des éléments de calcul des bénéfices forfaitaires moyens unitaires
+- [BOI-BA-BASE-10-20-10](boi_ba_base_10_20_10.md): BA - Base d'imposition - Forfait agricole - Détermination des éléments de calcul des bénéfices forfaitaires moyens unitaires - Éléments à retenir
+- [BOI-BA-BASE-10-20-20](boi_ba_base_10_20_20.md): BA - Base d'imposition - Forfait agricole - Détermination des éléments de calcul des bénéfices forfaitaires moyens unitaires - Procédure de fixation des éléments de calcul
+- [BOI-BA-BASE-10-30](boi_ba_base_10_30.md): BA - Base d'imposition - Forfait agricole - Détermination des bases d'imposition individuelles
+- [BOI-BA-BASE-10-30-10](boi_ba_base_10_30_10.md): BA - Base d'imposition - Forfait agricole - Détermination des bases d'imposition individuelles - Classement des exploitations de polyculture
+- [BOI-BA-BASE-10-30-20](boi_ba_base_10_30_20.md): BA - Base d'imposition - Forfait agricole - Détermination des bases d'imposition individuelles - Détermination du bénéfice forfaitaire agricole individuel
+- [BOI-BA-BASE-10-40](boi_ba_base_10_40.md): BA - Base d'imposition - Forfait agricole - Calamités agricoles
+- [BOI-BA-BASE-15](boi_ba_base_15.md): BA - Base d'imposition - Régime des micro-exploitations
+- [BOI-BA-BASE-15-10](boi_ba_base_15_10.md): BA - Base d’imposition - Régime des micro-exploitations - Détermination du résultat imposable de droit commun
+- [BOI-BA-BASE-15-20](boi_ba_base_15_20.md): BA - Base d'imposition - Régime des micro-exploitations - Détermination des plus-values
+- [BOI-BA-BASE-20](boi_ba_base_20.md): BA - Base d'imposition - Régimes réels d'imposition
+- [BOI-BA-BASE-20-10](boi_ba_base_20_10.md): BA - Base d'imposition - Régimes réels d'imposition - Principes généraux
+- [BOI-BA-BASE-20-10-10](boi_ba_base_20_10_10.md): BA - Base d'imposition - Régimes réels d'imposition - Principes généraux - Période d'imposition et détermination du bénéfice imposable
+- [BOI-BA-BASE-20-10-20](boi_ba_base_20_10_20.md): BA - Base d'imposition - Régimes réels d'imposition - Dispositions concernant les immobilisations
+- [BOI-BA-BASE-20-20](boi_ba_base_20_20.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut
+- [BOI-BA-BASE-20-20-10](boi_ba_base_20_20_10.md): BA - Base d'imposition - Régimes réels d'imposition - Produits de l'exploitation
+- [BOI-BA-BASE-20-20-20](boi_ba_base_20_20_20.md): BA - Base d'imposition - Régimes réels d'imposition - Détermination du produit brut - Stocks
+- [BOI-BA-BASE-20-20-20-10](boi_ba_base_20_20_20_10.md): BA - Base d'imposition - Régimes réels d'imposition - Détermination du produit brut - Stocks - Composition et évaluation
+- [BOI-BA-BASE-20-20-20-20](boi_ba_base_20_20_20_20.md): BA - Base d'imposition - Stocks - Méthodes optionnelles forfaitaires d'évaluation réservées aux exploitants relevant du régime simplifié d'imposition
+- [BOI-BA-BASE-20-20-20-30](boi_ba_base_20_20_20_30.md): BA - Base d'imposition - Régimes réels d'imposition - Détermination du produit brut - Stocks - Modalités spécifiques d'évaluation des avances aux cultures, des chevaux comptabilisés en stocks, des apports en sociétés et des productions agricoles interposées
+- [BOI-BA-BASE-20-20-20-40](boi_ba_base_20_20_20_40.md): BA - Base d'imposition - Régimes réels d'imposition - Détermination du produit brut - Stocks - Régime optionnel de blocage de la valeur des stocks à rotation lente
+- [BOI-BA-BASE-20-20-30](boi_ba_base_20_20_30.md): BA - Base d'imposition - Régimes réels d'imposition - Plus et moins-values de cession d'éléments d'actif
+- [BOI-BA-BASE-20-20-30-10](boi_ba_base_20_20_30_10.md): BA - Base d'imposition - Plus-value de cession d'éléments d'actif - Qualification de la plus ou moins-value réalisée
+- [BOI-BA-BASE-20-20-30-20](boi_ba_base_20_20_30_20.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut - Plus et moins-values de cession d’éléments d’actif - Périmètre du régime général d’exonération des plus-values en fonction des recettes
+- [BOI-BA-BASE-20-20-30-30](boi_ba_base_20_20_30_30.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut - Plus et moins-values de cession d’éléments d’actif - Cas des plus-values réalisées par les entreprises de travaux agricoles ou forestiers ou par les sociétés civiles agricoles
+- [BOI-BA-BASE-20-20-30-40](boi_ba_base_20_20_30_40.md): BA - Base d'imposition - Plus-values et moins-values de cession d'éléments d'actif - Cas des plus-values réalisées lors de la cession de terres ou de bâtiments d'exploitation
+- [BOI-BA-BASE-20-20-30-50](boi_ba_base_20_20_30_50.md): BA - Base d'imposition - Plus-values et moins-values de cessions d'éléments d'actif - Cas des plus-values réalisées dans le cadre d'opérations de remembrement
+- [BOI-BA-BASE-20-20-30-60](boi_ba_base_20_20_30_60.md): BA - Base d'imposition - Plus-values et moins values de cessions d'éléments d'actif - Cas des plus-values en cas d'apports d'un ou plusieurs éléments d'actif
+- [BOI-BA-BASE-20-20-30-70](boi_ba_base_20_20_30_70.md): BA - Base d'imposition - Plus-values et moins-values de cessions d'éléments d'actif - Cas des plus-values relatives aux biens ayant figuré une partie du temps dans le patrimoine privé de l'exploitant
+- [BOI-BA-BASE-20-20-30-80](boi_ba_base_20_20_30_80.md): BA - Base d'imposition - Plus-values et moins-values de cessions d'éléments d'actif – Exonération des plus-values de cession d'un droit de surélévation
+- [BOI-BA-BASE-20-20-40](boi_ba_base_20_20_40.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut - Indemnités, aides, subventions et gains divers
+- [BOI-BA-BASE-20-20-40-10](boi_ba_base_20_20_40_10.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut - Indemnités, aides, subventions et gains divers - Règles de détermination du produit brut se rapportant à des indemnités, aides, subventions ou gains divers
+- [BOI-BA-BASE-20-20-40-20](boi_ba_base_20_20_40_20.md): BA - Base d’imposition - Régimes réels d’imposition - Détermination du produit brut - Indemnités, aides, subventions et gains divers - Règles et modalités d’application du régime d’exonération des plus-values et profits se rapportant à des indemnités perçues en cas d’abattage d’animaux sur ordre de l’administration
+- [BOI-BA-BASE-20-30](boi_ba_base_20_30.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges
+- [BOI-BA-BASE-20-30-10](boi_ba_base_20_30_10.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Amortissements
+- [BOI-BA-BASE-20-30-10-10](boi_ba_base_20_30_10_10.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Amortissements - Conditions générales de déduction et base de l’amortissement
+- [BOI-BA-BASE-20-30-10-20](boi_ba_base_20_30_10_20.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Amortissements - Calcul de l'amortissement
+- [BOI-BA-BASE-20-30-10-30](boi_ba_base_20_30_10_30.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Amortissements - Amortissement exceptionnel des bâtiments d’élevage et installations destinés au stockage des effluents d’élevage
+- [BOI-BA-BASE-20-30-20](boi_ba_base_20_30_20.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Provisions
+- [BOI-BA-BASE-20-30-20-10](boi_ba_base_20_30_20_10.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Provisions - Conditions générales de déduction
+- [BOI-BA-BASE-20-30-20-20](boi_ba_base_20_30_20_20.md): BA - Base d’imposition - Régimes réels d’imposition - Frais et charges - Provisions - Conditions spécifiques de déduction de la provision pour augmentation de la valeur des stocks de vaches laitières et allaitantes
+- [BOI-BA-BASE-20-30-30](boi_ba_base_20_30_30.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Dépenses relatives aux immeubles
+- [BOI-BA-BASE-20-30-40](boi_ba_base_20_30_40.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Charges de personnel
+- [BOI-BA-BASE-20-30-40-10](boi_ba_base_20_30_40_10.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Charges de personnel - Rémunérations et cotisations sociales obligatoires
+- [BOI-BA-BASE-20-30-40-20](boi_ba_base_20_30_40_20.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Charges de personnel - Régime complémentaire facultatif d'assurance vieillesse
+- [BOI-BA-BASE-20-30-50](boi_ba_base_20_30_50.md): BA - Base d'imposition - Régimes réels d'imposition - Frais et charges - Frais financiers et charges diverses
+- [BOI-BA-BASE-20-40](boi_ba_base_20_40.md): BA - Base d'imposition - Régimes réels d'imposition - Incidence de la situation des exploitants agricoles au regard de la TVA sur la détermination des bénéfices imposables
+- [BOI-BA-BASE-30](boi_ba_base_30.md): BA - Base d'imposition - Abattements et déductions
+- [BOI-BA-BASE-30-10](boi_ba_base_30_10.md): BA - Base d’imposition - Abattements et déductions - Abattement sur les bénéfices des jeunes agriculteurs
+- [BOI-BA-BASE-30-10-10](boi_ba_base_30_10_10.md): BA - Base d’imposition - Abattements et déductions - Abattement sur les bénéfices des jeunes agriculteurs - Exploitants concernés
+- [BOI-BA-BASE-30-10-20](boi_ba_base_30_10_20.md): BA - Base d'imposition - Abattement sur les bénéfices des jeunes agriculteurs - Période d'application
+- [BOI-BA-BASE-30-10-30](boi_ba_base_30_10_30.md): BA - Base d’imposition - Abattements et déductions - Abattement sur les bénéfices des jeunes agriculteurs - Modalités d’application et remise en cause
+- [BOI-BA-BASE-30-10-40](boi_ba_base_30_10_40.md): BA - Base d'imposition - Abattement sur les bénéfices des jeunes agriculteurs - Obligations déclaratives
+- [BOI-BA-BASE-30-20](boi_ba_base_30_20.md): BA - Base d'imposition - Déduction pour investissement (DPI)
+- [BOI-BA-BASE-30-20-10](boi_ba_base_30_20_10.md): BA - Base d'imposition - Déduction pour investissement - Champ d'application
+- [BOI-BA-BASE-30-20-20](boi_ba_base_30_20_20_20140417.md): BA - Base d'imposition - Déduction pour investissement - Calcul de la déduction
+- [BOI-BA-BASE-30-20-20](boi_ba_base_30_20_20_20190619.md): BA - Base d'imposition - Déduction pour investissement - Utilisation de la déduction
+- [BOI-BA-BASE-30-20-30](boi_ba_base_30_20_30.md): BA - Base d'imposition - Déduction pour investissement - Réintégration de la déduction
+- [BOI-BA-BASE-30-20-30-10](boi_ba_base_30_20_30_10.md): BA - Base d'imposition - Déduction pour investissement - Réintégration des déductions non utilisées conformément à leur objet
+- [BOI-BA-BASE-30-20-30-20](boi_ba_base_30_20_30_20.md): BA - Base d'imposition - Déduction pour investissement - Réintégration spécifique aux acquisitions de parts de coopératives agricoles
+- [BOI-BA-BASE-30-30](boi_ba_base_30_30.md): BA - Base d'imposition - Déduction pour aléas (DPA)
+- [BOI-BA-BASE-30-30-10](boi_ba_base_30_30_10.md): BA - Base d'imposition - Déduction pour aléas - Champ d'application
+- [BOI-BA-BASE-30-30-20](boi_ba_base_30_30_20_20140417.md): BA - Base d'imposition - Déduction pour aléas - Détermination de la déduction
+- [BOI-BA-BASE-30-30-20](boi_ba_base_30_30_20_20190619.md): BA - Base d'imposition - Déduction pour aléas - Utilisation de la déduction
+- [BOI-BA-BASE-30-40](boi_ba_base_30_40.md): BA - Base d'imposition - Abattements et déductions - Modalité de détermination du plafond commun de déduction
+- [BOI-BA-BASE-30-45](boi_ba_base_30_45.md): BA - Base d’imposition - Abattements et déductions - Déduction pour épargne de précaution (DEP)
+- [BOI-BA-BASE-30-45-10](boi_ba_base_30_45_10.md): BA - Base d'imposition - Abattements et déductions - Déduction pour épargne de précaution - Champ d'application
+- [BOI-BA-BASE-30-45-20](boi_ba_base_30_45_20.md): BA - Base d’imposition - Abattements et déductions - Déduction pour épargne de précaution - Modalités de détermination du plafond de déduction
+- [BOI-BA-BASE-30-45-30](boi_ba_base_30_45_30.md): BA - Base d’imposition - Abattements et déductions - Déduction pour épargne de précaution - Modalités d’utilisation de la déduction
+- [BOI-BA-BASE-30-50](boi_ba_base_30_50.md): BA - Base d'imposition - Exonération partielle d'impôt sur le revenu en faveur des impatriés
+- [BOI-BA-BASE-40](boi_ba_base_40.md): BA - Base d'imposition - Imputation des déficits

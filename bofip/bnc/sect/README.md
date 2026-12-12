@@ -1,0 +1,49 @@
+# BOFiP, BNC / SECT
+
+45 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-BNC-SECT](boi_bnc_sect.md): BNC - Régimes sectoriels
+- [BOI-BNC-SECT-10](boi_bnc_sect_10.md): BNC – Régime sectoriels - Agents généraux d'assurances
+- [BOI-BNC-SECT-10-10](boi_bnc_sect_10_10.md): BNC - Régime sectoriels - Agents généraux d'assurance - Conditions d'application du régime spécial
+- [BOI-BNC-SECT-10-20](boi_bnc_sect_10_20.md): BNC - Régimes sectoriels - Agents généraux d'assurances - Modalités d'imposition et obligations
+- [BOI-BNC-SECT-10-30](boi_bnc_sect_10_30.md): BNC - Régimes sectoriels - Agents généraux d'assurances - Membres d'une société en participation
+- [BOI-BNC-SECT-20](boi_bnc_sect_20.md): BNC – Régimes sectoriels - Bénéfices de la production littéraire, scientifique ou artistique, revenus provenant de la pratique d'un sport
+- [BOI-BNC-SECT-20-10](boi_bnc_sect_20_10.md): BNC –Régimes sectoriels – Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Régime spécial
+- [BOI-BNC-SECT-20-10-10](boi_bnc_sect_20_10_10.md): BNC - Régimes sectoriels - Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Régime spécial - champ d'application
+- [BOI-BNC-SECT-20-10-20](boi_bnc_sect_20_10_20.md): BNC - Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Régime spécial - Conditions d'application et modalités d'imposition
+- [BOI-BNC-SECT-20-10-30](boi_bnc_sect_20_10_30.md): BNC - Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Régime spécial - Obligations des contribuables
+- [BOI-BNC-SECT-20-10-40](boi_bnc_sect_20_10_40.md): BNC - Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Régime spécial - Frais professionnels exposés par les écrivains et compositeurs
+- [BOI-BNC-SECT-20-10-50](boi_bnc_sect_20_10_50.md): BNC - Bénéfices de la production littéraire, scientifique ou artistique, revenus provenant de la pratique d'un sport - Régime spécial - Option pour le régime de droit commun
+- [BOI-BNC-SECT-20-10-60](boi_bnc_sect_20_10_60.md): BNC - Régimes sectoriels - Bénéfices de la production littéraire, scientifique ou artistique, revenus provenant de la pratique d’un sport - Régime spécial - Déclaration des droits d’auteur et d’inventeur
+- [BOI-BNC-SECT-20-20](boi_bnc_sect_20_20.md): BNC - Régimes sectoriels - Bénéfices de la production littéraire, scientifique ou artistique revenus provenant de la pratique d'un sport - Imposition des bénéfices en fonction de la moyenne des recettes et des dépenses
+- [BOI-BNC-SECT-20-30](boi_bnc_sect_20_30.md): BNC - Régimes sectoriels - Abattement sur le bénéfice des jeunes artistes de la création plastique
+- [BOI-BNC-SECT-30](boi_bnc_sect_30.md): BNC - Régimes sectoriels - Produits de la propriété industrielle et produits des cessions de droits portant sur des logiciels originaux
+- [BOI-BNC-SECT-30-10](boi_bnc_sect_30_10.md): BNC – Régimes sectoriels - Produits de la propriété industrielle
+- [BOI-BNC-SECT-30-10-10](boi_bnc_sect_30_10_10.md): BNC - Régimes sectoriels - Produits de la propriété industrielle - Cession et concession de brevets, d'inventions brevetables et de procédés de fabrication industriels
+- [BOI-BNC-SECT-30-10-20](boi_bnc_sect_30_10_20.md): BNC - Régimes sectoriels - Produits de la propriété industrielle - Régime du report d'imposition de la plus-value d'apport d'un brevet, d'une invention brevetable ou d'un procédé de fabrication industriel
+- [BOI-BNC-SECT-30-10-30](boi_bnc_sect_30_10_30.md): BNC - Régimes sectoriels – Produits de la propriété industrielle - Cession et concession de marques de fabrique, de procédés de fabrication, de formules de fabrication, de dessins, de modèles
+- [BOI-BNC-SECT-30-10-40](boi_bnc_sect_30_10_40.md): BNC - Régimes sectoriels - Produits de la propriété industrielle - Imputation des déficits des inventeurs non professionnels
+- [BOI-BNC-SECT-30-20](boi_bnc_sect_30_20.md): BNC - Régimes sectoriels - Produits des cessions de droits portant sur des logiciels originaux par leur auteur, personne physique
+- [BOI-BNC-SECT-40](boi_bnc_sect_40.md): BNC - Régimes sectoriels - Médecins conventionnés
+- [BOI-BNC-SECT-50](boi_bnc_sect_50.md): BNC - Régimes sectoriels - Opérations réalisées à titre habituel sur les instruments financiers à terme
+- [BOI-BNC-SECT-50-10](boi_bnc_sect_50_10.md): BNC - Régimes sectoriels - Opérations réalisées à titre habituel sur les instruments financiers à terme - Opérations imposables
+- [BOI-BNC-SECT-50-20](boi_bnc_sect_50_20.md): BNC - Régimes sectoriels - Opérations réalisées à titre habituel sur les instruments financiers à terme - Opérations réalisées à titre habituel
+- [BOI-BNC-SECT-50-30](boi_bnc_sect_50_30.md): BNC - Régimes sectoriels - Opérations réalisées sur les instruments financiers à terme - Obligations des contribuables et des personnes ou établissements teneurs de compte du contribuable et des sociétés de personnes interposées
+- [BOI-BNC-SECT-60](boi_bnc_sect_60.md): BNC - Régimes sectoriels - Éleveurs, propriétaires et entraîneurs de chevaux de course
+- [BOI-BNC-SECT-60-10](boi_bnc_sect_60_10.md): BNC - Régimes sectoriels - Propriétaires de chevaux de course non éleveurs, non entraîneurs, éleveurs sans sol
+- [BOI-BNC-SECT-60-20](boi_bnc_sect_60_20.md): BNC - Régimes sectoriels - Association de carrière de chevaux de course
+- [BOI-BNC-SECT-70](boi_bnc_sect_70.md): BNC – Régimes sectoriels - Sociétés civiles professionnelles, sociétés civiles de moyens et autres formes d'exercice en commun de la profession
+- [BOI-BNC-SECT-70-10](boi_bnc_sect_70_10.md): BNC – Régimes sectoriels - Sociétés civiles professionnelles
+- [BOI-BNC-SECT-70-10-10](boi_bnc_sect_70_10_10.md): BNC - Régimes sectoriels - Sociétés civiles professionnelles - Régime fiscal et option pour l'IS
+- [BOI-BNC-SECT-70-10-20](boi_bnc_sect_70_10_20.md): BNC - Régimes sectoriels - Imposition des plus-values consécutives à restructurations ou à cessions de parts de sociétés civiles professionnelles (SCP)
+- [BOI-BNC-SECT-70-10-20-10](boi_bnc_sect_70_10_20_10.md): BNC - Régimes sectoriels - Imposition des plus-values consécutives à une restructuration de sociétés civiles professionnelles (SCP)
+- [BOI-BNC-SECT-70-10-20-20](boi_bnc_sect_70_10_20_20.md): BNC - Régimes sectoriels - Imposition des plus-values consécutives à la cession de parts de sociétés civiles professionnelles (SCP)
+- [BOI-BNC-SECT-70-10-30](boi_bnc_sect_70_10_30.md): BNC - Régimes sectoriels - Sociétés civiles professionnelles - Imposition des plus-values d'apport en société
+- [BOI-BNC-SECT-70-10-40](boi_bnc_sect_70_10_40.md): BNC - Régimes sectoriels – Sociétés civiles professionnelles, sociétés civiles de moyens et autres formes d'exercice en commun de la profession - Transformations
+- [BOI-BNC-SECT-70-20](boi_bnc_sect_70_20.md): BNC - Régimes sectoriels - Sociétés civiles de moyens
+- [BOI-BNC-SECT-70-30](boi_bnc_sect_70_30.md): BNC – Régimes sectoriels - Contrat de collaboration et convention d'exercice conjoint
+- [BOI-BNC-SECT-70-40](boi_bnc_sect_70_40.md): BNC - Régimes sectoriels - Sociétés d'exercice libéral
+- [BOI-BNC-SECT-70-50](boi_bnc_sect_70_50.md): BNC – Régimes sectoriels – Association d'avocats
+- [BOI-BNC-SECT-70-50-10](boi_bnc_sect_70_50_10.md): BNC - Régimes sectoriels - Associations d'avocats - Régime fiscal
+- [BOI-BNC-SECT-70-50-20](boi_bnc_sect_70_50_20.md): BNC – Régimes sectoriels - Associations d'avocats – Transformation de société en association d'avocats
+- [BOI-BNC-SECT-80](boi_bnc_sect_80.md): BNC - Régime sectoriel - Sociétés de personnes

@@ -1,0 +1,66 @@
+# BOFiP, INT / INT
+
+62 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-0000476](boi_annx_0000476.md): ANNEXE - INT - Echange de lettres des 28 mai 2018 et 29 janvier 2019 entre les autorités compétentes françaises et argentines relatif à l'exonération des intérêts bénéficiant d'une garantie publique
+- [BOI-ANNX-000092](boi_annx_000092.md): ANNEXE - INT - Échange de lettres des 5 et 14 décembre 1983 entre la France et le Maroc relatif aux bénéfices d'entreprises, contrats clés en main
+- [BOI-ANNX-000296](boi_annx_000296.md): ANNEXE - INT - Echange de lettres (convention fiscale franco-danoise)
+- [BOI-ANNX-000297](boi_annx_000297.md): ANNEXE - INT - Echange de notes du 28 février 1930 (convention fiscale franco-danoise)
+- [BOI-ANNX-000304](boi_annx_000304.md): ANNEXE - INT - Echange de lettres des 5 février et 4 mars 1974 (convention fiscale franco-brésilienne)
+- [BOI-ANNX-000306](boi_annx_000306.md): INT - Liste des conventions fiscales conclues par la France
+- [BOI-ANNX-000307](boi_annx_000307.md): ANNEXE - INT - RSA - Liste des accords relatifs à l'échange de renseignements en matière fiscale conclus par la France
+- [BOI-ANNX-000309](boi_annx_000309.md): ANNEXE - IS - Liste des Etats ou territoires ayant conclu avec la France une convention contenant une clause d'assistance administrative en vue de lutter contre la fraude et l'évasion fiscales et permettant l'imputation en France des retenues à la source d'amont ayant grevé les revenus passifs perçus par l'entreprise ou l'entité juridique étrangère
+- [BOI-ANNX-000310](boi_annx_000310.md): ANNEXE - INT - Arrangement entre les autorités compétentes de la France et de la Belgique en matière d'échange de renseignements et de coopération administrative en vue de lutter contre l'évasion et la fraude fiscales (convention fiscale franco-belge)
+- [BOI-ANNX-000311](boi_annx_000311.md): ANNEXE - INT - Échange de lettres franco-belge des 17 décembre 1965 et 4 janvier 1966 au regard de la situation des artistes (convention fiscale franco-belge)
+- [BOI-ANNX-000312](boi_annx_000312.md): ANNEXE - INT - Entente entre les autorités compétentes de la République Française et de la République d'Allemagne en matière d'échange de renseignements (convention fiscale franco-allemande)
+- [BOI-ANNX-000319](boi_annx_000319.md): ANNEXE - INT - Échange de lettres du 19 février 1998 (convention fiscale franco-espagnole)
+- [BOI-ANNX-000320](boi_annx_000320.md): ANNEXE - INT - Échange de lettres des 1er mars 2005 et 22 avril 2005 (convention fiscale franco-espagnole)
+- [BOI-ANNX-000321](boi_annx_000321.md): ANNEXE - INT - Échange de lettres des 22 décembre 2003 et 1er mars 2005 (convention fiscale franco-espagnole)
+- [BOI-ANNX-000327](boi_annx_000327.md): ANNEXE - INT - « Limited partnership » ayant des revenus de source française dont tous les associés sont des personnes physiques, parmi lesquels certains ne sont pas résidents des États-Unis
+- [BOI-ANNX-000328](boi_annx_000328.md): ANNEXE - INT -« General partnership » recevant des dividendes de source française dont les associés sont trois sociétés résidentes des États-Unis
+- [BOI-ANNX-000329](boi_annx_000329.md): ANNEXE - INT - « Limited partnership » ayant des revenus immobiliers rattachés à un établissement stable en France
+- [BOI-ANNX-000330](boi_annx_000330.md): ANNEXE - INT - « General partnership » membre d'une SAS française détenant 80 % des parts d'une société civile immobilière française et ayant deux associés personnes morales, l'un résident de France, l'autre des États-Unis
+- [BOI-ANNX-000331](boi_annx_000331.md): ANNEXE - INT - « Limited partnership » percevant des revenus de source française et ayant des associés résidents des États-Unis et d'Espagne
+- [BOI-ANNX-000332](boi_annx_000332.md): ANNEXE - INT - « General partnership » percevant des dividendes de source allemande et ayant un associé résident de France
+- [BOI-ANNX-000333](boi_annx_000333.md): ANNEXE - INT - Société en commandite simple ayant un associé commanditaire et un associé commandité résidents des États-Unis
+- [BOI-ANNX-000334](boi_annx_000334.md): ANNEXE - INT - Société de capitaux américaine membre d'un groupement d'intérêt économique français
+- [BOI-ANNX-000335](boi_annx_000335.md): ANNEXE - INT - « General partnership » ayant une activité indépendante ayant des revenus de source française, américaine et allemande et des associés résidents de France, des États-Unis et d'Allemagne
+- [BOI-ANNX-000336](boi_annx_000336.md): ANNEXE - INT - « Partnership » américain réalisant une plus-value immobilière de la cession de biens immobiliers situés en France
+- [BOI-ANNX-000337](boi_annx_000337.md): ANNEXE - INT - Liste des villes et communes allemandes dont tout ou partie du territoire est situé à une distance de la frontière n'excédant pas trente kilomètres (convention fiscale franco-allemande)
+- [BOI-ANNX-000338](boi_annx_000338.md): ANNEXE - INT - Échange de lettres des 29 mai et 24 juin 1985 entre le service de la législation fiscale français et la direction générale des impôts tunisienne (convention fiscale franco-tunisienne)
+- [BOI-ANNX-000341](boi_annx_000341.md): ANNEXE - INT - Liste des régimes de retraites reconnus à des fins fiscales (échange de lettres du 20 décembre 2000 entre la France et l'Italie)
+- [BOI-ANNX-000349](boi_annx_000349.md): ANNEXE - PAT - Liste des États ou territoires hors Union européenne ayant conclu avec la France une convention d’assistance administrative pour l’application du 3° de l’article 990 E du Code général des impôts (liste à jour au 01/01/2012)
+- [BOI-ANNX-000350](boi_annx_000350.md): ANNEXE - PAT - Liste des États ou territoires hors Union européenne ayant conclu avec la France un traité contenant une clause de non discrimination permettant l’application du 3° de l’article 990 E du Code général des impôts (liste à jour au 01/01/2012)
+- [BOI-ANNX-000368](boi_annx_000368.md): INT - Exemple de computation de la suspension du délai d'établissement des impositions (LPF, art. L. 189 A)
+- [BOI-ANNX-000436](boi_annx_000436.md): ANNEXE - INT - Liste des communes comprises dans la zone frontalière entre la France et la Belgique
+- [BOI-ANNX-000469](boi_annx_000469.md): ANNEXE - INT - Listes des instruments d'échange automatique de renseignements sur les comptes financiers
+- [BOI-ANNX-000474](boi_annx_000474.md): ANNEXE - INT - Échange de lettres du 30 avril 2018 et du 21 janvier 2019 entre la France et le Maroc sur les rémunérations d’études techniques ou économiques traitées comme des redevances
+- [BOI-ANNX-000508](boi_annx_000508.md): ANNEXE - INT - Liste des dispositifs de droit interne requérant l’existence d’une clause d’échange de renseignements et/ou d’assistance administrative internationale au recouvrement et liste des pays avec lesquels la France dispose d’une telle clause
+- [BOI-BAREME-000023](boi_bareme_000023.md): BAREME - INT - Taux d'imposition en France des redevances de source française versées aux résidents des Etats et territoires conventionnés (tableau à jour au 1er août 2011)
+- [BOI-FORM-000011](boi_form_000011.md): FORMULAIRE - INT - Demande d'exonération de l'impôt français (convention fiscale entre la France et l'Allemagne en matière d' impôts sur le revenu et sur la fortune)
+- [BOI-FORM-000012](boi_form_000012.md): FORMULAIRE - INT - Demande d'exonération de l'impôt allemand (convention fiscale entre la France et l'Allemagne en matière d'impôts sur le revenu et sur la fortune)
+- [BOI-FORM-000013](boi_form_000013.md): FORMULAIRE - INT - Formulaire à présenter à l'administration grecque par les résidents de France qui perçoivent des redevances de source grecque
+- [BOI-FORM-000014](boi_form_000014.md): FORMULAIRE - INT - Attestation de résidence fiscale suisse des travailleurs frontaliers résidents suisses
+- [BOI-FORM-000022](boi_form_000022.md): FORMULAIRE - INT - Demande d'exonération ou de remboursement partiels de l'impôt néerlandais sur les dividendes
+- [BOI-FORM-000023](boi_form_000023.md): FORMULAIRE - INT - Réduction de l'impôt néerlandais sur les dividendes en vertu de l'article 10, paragraphe 2, b de la convention
+- [BOI-FORM-000051](boi_form_000051.md): FORMULAIRE - INT - Imputation des droits de mutation à titre gratuit (imprimé 2740)
+- [BOI-FORM-000075](boi_form_000075.md): FORMULAIRE - INT - Demande en remboursement de l'impôt anticipé suisse perçu sur les dividendes et les intérêts (convention fiscale franco-suisse)
+- [BOI-FORM-000079](boi_form_000079.md): FORMULAIRE - INT - Modèle d'attestation en Français à produire par les organismes canadiens en matière de dividendes (convention fiscale franco-canadienne)
+- [BOI-FORM-000080](boi_form_000080.md): FORMULAIRE - INT - Modèle d'attestation en Anglais à produire par les organismes canadiens en matière de dividendes (convention fiscale franco-canadienne)
+- [BOI-FORM-000081](boi_form_000081.md): FORMULAIRE - INT - Modèle d'attestation en Français à produire par les organismes canadiens en matière d'intérêts (convention fiscale franco-canadienne)
+- [BOI-FORM-000082](boi_form_000082.md): FORMULAIRE - INT - Modèle d'attestation en Anglais à produire par les organismes canadiens en matière d'intérêts (convention fiscale franco-canadienne)
+- [BOI-FORM-000083](boi_form_000083.md): FORMULAIRE - INT - Modèle d'attestation à produire en Français par les organismes canadiens de placement collectif (convention fiscale franco-canadienne)
+- [BOI-FORM-000084](boi_form_000084.md): FORMULAIRE - INT - Modèle d'attestation à produire en Anglais par les organismes canadiens de placement collectif (convention fiscale franco-canadienne)
+- [BOI-INT](boi_int.md): INT - FISCALITE INTERNATIONALE
+- [BOI-LETTRE-000076](boi_lettre_000076.md): LETTRE - INT - Modèle de convention relative au paiement par une personne morale établie dans un État de l’Espace économique européen (EEE) de la retenue à la source sur les revenus distribués par les sociétés françaises
+- [BOI-LETTRE-000137](boi_lettre_000137.md): LETTRE - INT - Questionnaire à remplir par les organismes à but non lucratif des Etats de l'Union Européenne autres que la France et des autres Etats de l'Espace Economique Européen ayant conclu avec la France une convention d'assistance administrative en vue de lutter contre la fraude et l'évasion fiscales
+- [BOI-LETTRE-000138](boi_lettre_000138.md): LETTRE - INT - Modèle d'attestation délivrée par l'établissement financier américain pour les résidents des Etats-Unis dans le cadre de la procédure simplifiée
+- [BOI-LETTRE-000139](boi_lettre_000139.md): LETTRE - INT - Modèle d'attestation certifiée par le gestionnaire à l'étranger du compte-titre du non-résident
+- [BOI-LETTRE-000140](boi_lettre_000140.md): LETTRE - INT - Modèle d'attestation établie par l'établissement payeur en France des dividendes
+- [BOI-LETTRE-000141](boi_lettre_000141.md): LETTRE - INT - Protocole d'accord de transmission par voie dématérialisée des données relatives aux bénéficiaires non-résidents de dividendes de source française
+- [BOI-LETTRE-000144](boi_lettre_000144.md): LETTRE - INT - Demande d'exonération de retenue à la source sur les revenus de valeurs mobilières françaises perçus au Liban par un résident libanais (Convention fiscale entre la France et le Liban)
+- [BOI-LETTRE-000145](boi_lettre_000145.md): LETTRE - INT - Demande d'exonération de retenue à la source sur les revenus de valeurs mobilières françaises perçus hors du Liban par un résident libanais (Convention fiscale entre la France et le Liban)
+- [BOI-LETTRE-000146](boi_lettre_000146.md): LETTRE - INT - Demande d'exonération de l'impôt sur les revenus des valeurs immobilières libanaises perçues par un résident français (Convention fiscale entre la France et le Liban)
+- [BOI-LETTRE-000147](boi_lettre_000147.md): LETTRE - INT - Demande collective d'exonération de l'impôt libanais à la source (Convention fiscale entre la France et le Liban)
+- [BOI-LETTRE-000149](boi_lettre_000149.md): LETTRE - INT - Demande de dégrèvement de l’impôt français sur les dividendes, les intérêts et les redevances présentée en application des dispositions de l'article 25 § 2.b) de la convention fiscale franco-italienne du 5 octobre 1989
+- [BOI-LETTRE-000150](boi_lettre_000150.md): LETTRE - INT - Demande d'application de la convention fiscale franco-italienne du 5 octobre 1989. Renseignements à communiquer à l'administration française a l'appui d'une demande de déduction des cotisations de retraite payées en Italie

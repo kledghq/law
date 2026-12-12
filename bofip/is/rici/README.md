@@ -1,0 +1,57 @@
+# BOFiP, IS / RICI
+
+53 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-IS-RICI](boi_is_rici.md): IS - Réductions et crédits d'impôt
+- [BOI-IS-RICI-10](boi_is_rici_10.md): IS - Réductions et crédits d'impôt - Crédits d'impôt
+- [BOI-IS-RICI-10-10](boi_is_rici_10_10.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production d'œuvres phonographiques
+- [BOI-IS-RICI-10-10-10](boi_is_rici_10_10_10.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production d'œuvres phonographiques - Champ d'application
+- [BOI-IS-RICI-10-10-20](boi_is_rici_10_10_20.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production d'œuvres phonographiques - Dépenses éligibles
+- [BOI-IS-RICI-10-10-30](boi_is_rici_10_10_30.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production d'œuvres phonographiques - Modalités de calcul, d'utilisation, de déclaration et de contrôle
+- [BOI-IS-RICI-10-15](boi_is_rici_10_15.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses d'édition d'œuvres musicales
+- [BOI-IS-RICI-10-15-10](boi_is_rici_10_15_10.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses d'édition d'œuvres musicales - Champ d'application
+- [BOI-IS-RICI-10-15-20](boi_is_rici_10_15_20.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses d'édition d'œuvres musicales - Dépenses éligibles
+- [BOI-IS-RICI-10-15-30](boi_is_rici_10_15_30.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses d'édition d'œuvres musicales - Modalités de calcul, d’utilisation, de déclaration et de contrôle
+- [BOI-IS-RICI-10-20](boi_is_rici_10_20.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production cinématographique (Crédit d'impôt cinéma)
+- [BOI-IS-RICI-10-20-10](boi_is_rici_10_20_10.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production cinématographique (Crédit d'impôt cinéma) - Champ d'application
+- [BOI-IS-RICI-10-20-20](boi_is_rici_10_20_20.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production cinématographique (Crédit d'impôt cinéma) - Dépenses éligibles et modalités de calcul
+- [BOI-IS-RICI-10-20-30](boi_is_rici_10_20_30.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production cinématographique (Crédit d'impôt cinéma) - Modalités d'utilisation, de déclaration et de contrôle
+- [BOI-IS-RICI-10-30](boi_is_rici_10_30.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production déléguée d'œuvres audiovisuelles (Crédit d'impôt audiovisuel)
+- [BOI-IS-RICI-10-30-10](boi_is_rici_10_30_10.md): IS - Réductions et crédits d’impôt - Crédit d’impôt pour dépenses de production déléguée d’œuvres audiovisuelles (crédit d’impôt audiovisuel) - Champ d’application
+- [BOI-IS-RICI-10-30-20](boi_is_rici_10_30_20.md): IS - Réductions et crédits d’impôt - Crédit d’impôt pour dépenses de production déléguée d’œuvres audiovisuelles (crédit d’impôt audiovisuel) - Dépenses éligibles et modalités de calcul
+- [BOI-IS-RICI-10-30-30](boi_is_rici_10_30_30.md): IS - Réductions et crédits d’impôt - Crédit d’impôt pour dépenses de production déléguée d’œuvres audiovisuelles (crédit d’impôt audiovisuel) - Modalités d’utilisation, de déclaration et de contrôle
+- [BOI-IS-RICI-10-40](boi_is_rici_10_40.md): IS - Réductions et crédits d’impôt - Crédit d’impôt pour dépenses de production exécutive d’œuvres cinématographiques et audiovisuelles étrangères
+- [BOI-IS-RICI-10-45](boi_is_rici_10_45.md): IS - Réductions et crédits d'impôt - Crédit d'impôt pour dépenses de production de spectacles vivants musicaux ou de variétés
+- [BOI-IS-RICI-10-47](boi_is_rici_10_47.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur des représentations théâtrales d’œuvres dramatiques ou de cirque
+- [BOI-IS-RICI-10-50](boi_is_rici_10_50.md): IS - Réductions et crédits d’impôt - Crédit d’impôt en faveur des créateurs de jeux vidéo
+- [BOI-IS-RICI-10-60](boi_is_rici_10_60.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur des sociétés constituées pour le rachat du capital d'une société par ses salariés
+- [BOI-IS-RICI-10-70](boi_is_rici_10_70.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur de l'acquisition ou de la construction de logements sociaux outre-mer
+- [BOI-IS-RICI-10-70-10](boi_is_rici_10_70_10.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur de l'acquisition ou de la construction de logements sociaux outre-mer - Champ d'application
+- [BOI-IS-RICI-10-70-20](boi_is_rici_10_70_20.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur de l'acquisition ou de la construction de logements sociaux outre-mer - Modalités de détermination du crédit d'impôt
+- [BOI-IS-RICI-10-70-30](boi_is_rici_10_70_30.md): IS - Réductions et crédits d'impôt - Crédit d'impôt en faveur de l'acquisition ou de la construction de logements sociaux outre-mer - Utilisation du crédit d'impôt et obligations des bénéficiaires
+- [BOI-IS-RICI-20](boi_is_rici_20.md): IS - Réductions et crédits d'impôt - Réductions d'impôt
+- [BOI-IS-RICI-20-10](boi_is_rici_20_10.md): IS - Réductions et crédits d’impôt - Réduction d’impôt pour souscription au capital des entreprises de presse
+- [BOI-IS-RICI-20-20](boi_is_rici_20_20.md): IS - Réductions et crédits d'impôt - Réduction d'impôt pour les dons en faveur de l'achat par l'État ou toute personne publique d'un trésor national
+- [BOI-IS-RICI-20-30](boi_is_rici_20_30.md): IS - Réductions et crédits d’impôt - Réduction d’impôt pour mise à disposition d’une flotte de vélos
+- [BOI-IS-RICI-20-40](boi_is_rici_20_40.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie
+- [BOI-IS-RICI-20-40-10](boi_is_rici_20_40_10.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Entreprises bénéficiaires de la réduction d’impôt
+- [BOI-IS-RICI-20-40-20](boi_is_rici_20_40_20.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Nature et localisation des investissements éligibles
+- [BOI-IS-RICI-20-40-20-10](boi_is_rici_20_40_20_10.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Nature et localisation des investissements éligibles - Investissements productifs et assimilés
+- [BOI-IS-RICI-20-40-20-20](boi_is_rici_20_40_20_20.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Nature et localisation des investissements éligibles - Investissements réalisés dans le secteur du logement locatif
+- [BOI-IS-RICI-20-40-20-30](boi_is_rici_20_40_20_30.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Souscription au capital des sociétés qui réalisent des investissements dans les COM ou en Nouvelle-Calédonie
+- [BOI-IS-RICI-20-40-30](boi_is_rici_20_40_30.md): IS - Réductions et crédits d’impôt - Réduction d’impôt en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Modalités de détermination et d’utilisation de la réduction d’impôt
+- [BOI-IS-RICI-20-40-40](boi_is_rici_20_40_40.md): IS - Réductions et crédits d’impôt - Réduction en faveur des investissements réalisés dans les collectivités d’outre-mer et en Nouvelle-Calédonie - Obligations de conservation des biens, obligations déclaratives, contrôle et sanctions
+- [BOI-IS-RICI-30](boi_is_rici_30.md): IS - Réductions et crédits d'impôt - Dispositifs d'imputation des réductions et crédits d'impôt
+- [BOI-IS-RICI-30-10](boi_is_rici_30_10.md): IS - Réductions et crédits d'impôt - Dispositif général d'imputation
+- [BOI-IS-RICI-30-10-10](boi_is_rici_30_10_10.md): IS - Réductions et crédits d'impôt - Dispositif général d'imputation - Champ d'application
+- [BOI-IS-RICI-30-10-20](boi_is_rici_30_10_20.md): IS - Réductions et crédits d'impôt - Dispositif général d'imputation - Mécanisme d'imputation des crédits d'impôt
+- [BOI-IS-RICI-30-10-20-10](boi_is_rici_30_10_20_10.md): IS - Réductions et crédits d'impôts - Dispositif général d'imputation - Modalités d'imputation des crédits d'impôts
+- [BOI-IS-RICI-30-10-20-20](boi_is_rici_30_10_20_20.md): IS - Réductions et crédits d'impôt - Dispositif général d'imputation - Mécanisme d'imputation - Limitation de l'imputation des crédits d'impôts
+- [BOI-IS-RICI-30-10-30](boi_is_rici_30_10_30.md): IS - Réductions et crédits d'impôt - Dispositif général d'imputation - Obligations déclaratives
+- [BOI-IS-RICI-30-20](boi_is_rici_30_20.md): IS - Réductions et crédits d'impôt - Dispositifs particuliers d'imputation et de restitution
+- [BOI-IS-RICI-40](boi_is_rici_40.md): IS - Réductions et crédits d'impôt - Créances d'impôt sur les sociétés
+- [BOI-IS-RICI-40-10](boi_is_rici_40_10.md): IS - Réductions et crédits d'impôt - Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire
+- [BOI-IS-RICI-40-10-10](boi_is_rici_40_10_10.md): IS - Réductions et crédits d'impôt - Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire - Champ d’application
+- [BOI-IS-RICI-40-10-20](boi_is_rici_40_10_20.md): IS - Réductions et crédits d'impôt - Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire - Modalités de détermination de la créance
+- [BOI-IS-RICI-40-10-30](boi_is_rici_40_10_30.md): IS - Réductions et crédits d'impôt - Créance d’impôt sur les sociétés en faveur du logement locatif intermédiaire - Utilisation de la créance et obligations des bénéficiaires
+- [BOI-LETTRE-000227](boi_lettre_000227.md): LETTRE - IS - Modèle de lettre d'option pour le crédit d'impôt en faveur de l'acquisition ou de la construction de logements sociaux outre-mer prévu à l'article 244 quater X du CGI

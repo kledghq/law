@@ -1,0 +1,61 @@
+# BOFiP, BIC / BIC
+
+57 documents. Written by `python3 -I scripts/bofip.py sync` from the BOFiP export: do not edit.
+
+- [BOI-ANNX-000112](boi_annx_000112.md): ANNEXE - BIC - Obligations comptables des commerçants soumis au régime réel simplifié
+- [BOI-ANNX-000114](boi_annx_000114.md): ANNEXE - BIC - Détermination de l'intangibilité du bilan d'ouverture en fonction de la nature de l'erreur ou de l'omission
+- [BOI-ANNX-000115](boi_annx_000115.md): ANNEXE - BIC - Evaluation des actifs immobilisés - Méthode par « composants »
+- [BOI-ANNX-000120](boi_annx_000120.md): ANNEXE - BIC - IS - Impôts et taxes déductibles (liste non exhaustive)
+- [BOI-ANNX-000121](boi_annx_000121.md): ANNEXE - BIC - IS - Impôts, taxes et autres contributions non déductibles (liste non exhaustive)
+- [BOI-ANNX-000123](boi_annx_000123.md): ANNEXE - BIC - Plans comptables professionnels
+- [BOI-ANNX-000124](boi_annx_000124.md): ANNEXE - BIC - Obligations comptables des commerçants soumis au régime simplifié
+- [BOI-ANNX-000127](boi_annx_000127.md): Formalités préalables à un dépôt par TDFC et gestion des demandes d'habilitation en qualité de partenaire EDI
+- [BOI-ANNX-000128](boi_annx_000128.md): Liste des informations à transmettre dans le cadre de la procédure TDFC :
+- [BOI-ANNX-000129](boi_annx_000129.md): Télétransmission obligatoire de la déclaration n°2083 et/ou de la déclaration n°1330 CVAE – Déclaration de transmission par l'intermédiaire d'un prestataire de service
+- [BOI-ANNX-000130](boi_annx_000130.md): Déclaration de télétransmission des déclarations de résultat par l'intermédiaire d'un prestataire de services
+- [BOI-ANNX-000134](boi_annx_000134.md): ANNEXE - BIC - Schéma de raisonnement et de détermination des provisions pour coûts de démantèlement (CGI, art. 39 ter C)
+- [BOI-ANNX-000137](boi_annx_000137.md): ANNEXE - BIC - Schémas de transactions intragroupes
+- [BOI-ANNX-000138](boi_annx_000138.md): Exemples de fonctions exercées
+- [BOI-ANNX-000139](boi_annx_000139.md): Exemple de calcul par rapport à une marge nette
+- [BOI-ANNX-000140](boi_annx_000140.md): Exemple de calcul avec partage des bénéfices
+- [BOI-ANNX-000141](boi_annx_000141.md): Exemple de calcul à partir du prix de revient majoré
+- [BOI-ANNX-000142](boi_annx_000142.md): Exemple de calcul à partir du prix de revente
+- [BOI-ANNX-000143](boi_annx_000143.md): Exemples de comparables
+- [BOI-ANNX-000144](boi_annx_000144.md): Exemples de répartition du coût des risques
+- [BOI-ANNX-000145](boi_annx_000145.md): Exemple de l'impact d'un actif incorporel
+- [BOI-ANNX-000146](boi_annx_000146.md): Exemple de risques
+- [BOI-ANNX-000149](boi_annx_000149.md): ANNEXE - BIC - Conditions pour bénéficier du régime défini au IV bis de l’article 151 septies A du CGI
+- [BOI-ANNX-000150](boi_annx_000150.md): ANNEXE - BIC - Tableau de calcul de la provision déductible constituée par les entreprise de crédit-bail en cas de perte subie lors de la levée d'option
+- [BOI-ANNX-000151](boi_annx_000151.md): ANNEXE - BIC - Relevé d’information prévu par l’article 49 septies WH de l’annexe III au CGI en cas de remise en cause de tout ou partie du crédit d’impôt
+- [BOI-ANNX-000154](boi_annx_000154.md): ANNEXE - BIC - Plans comptables particuliers (Plans de normalisation comptable)
+- [BOI-ANNX-000160](boi_annx_000160.md): ANNEXE - BIC - IF - Tableau synoptique des exonérations fiscales en zone franche urbaine-territoire entrepreneur (ZFU-TE)
+- [BOI-ANNX-000212](boi_annx_000212.md): ANNEXE - BIC - TVA - Lexique sur les instruments financiers à terme (IFT)
+- [BOI-ANNX-000442](boi_annx_000442.md): ANNEXE - BIC - Entreprises en difficulté - Renseignements à fournir à l'appui de la demande d'agrément pour l'application du crédit d'impôt pour investissement en Corse
+- [BOI-BAREME-000044](boi_bareme_000044.md): BAREME - BA - BIC - BNC - Seuils des régimes d’imposition (BA - BIC - BNC) et seuil de la dispense de bilan (BIC)
+- [BOI-BIC](boi_bic.md): BIC - Bénéfices industriels et commerciaux
+- [BOI-FORM-000006](boi_form_000006.md): FORMULAIRE - BIC - Option pour le régime fiscal des sociétés de personne (état prévu au II de l'article 46 terdecies DA de l'annexe III au CGI)
+- [BOI-FORM-000019](boi_form_000019.md): FORMULAIRE - BIC - Modèle de tableau de calcul d'amortissement que doivent produire les quirataires « non professionnels »
+- [BOI-FORM-000020](boi_form_000020.md): FORMULAIRE - BIC - État de suivi à joindre à la déclaration d'ensemble des revenus de l'associé (article 151 nonies, VI du CGI)
+- [BOI-FORM-000032](boi_form_000032.md): FORMULAIRE - BIC - Zones franches urbaines - territoires entrepreneurs (ZFU-TE) - Modèle de fiche de calcul complémentaire à joindre à la déclaration afférente au résultat de la période d’imposition (CGI, art. 44 octies A)
+- [BOI-FORM-000038](boi_form_000038.md): FORMULAIRE - BIC - État de suivi des amortissements régulièrement comptabilisés dont la déduction est écartée (article 39 C, II-1et 2 du CGI)
+- [BOI-FORM-000039](boi_form_000039.md): FORMULAIRE - BIC - État de suivi des quote-parts de déficits dont l'imputation sur le résultat des associés, copropriétaires ou membres est limitée (article 39 C, II-1-2ème alinéa du CGI)
+- [BOI-FORM-000040](boi_form_000040.md): FORMULAIRE - BIC - Réserve spéciale constituée en application de l'article 238 bis AB du CGI
+- [BOI-FORM-000042](boi_form_000042.md): FORMULAIRE - BIC - Modèle d'état de suivi des plus-values à long terme en report d'imposition à joindre à la déclaration d'ensemble des revenus du cédant (article 151 septies du CGI)
+- [BOI-FORM-000053](boi_form_000053.md): FORMULAIRE - BIC - Modèle de fiche de calcul à joindre à la déclaration de résultat de la période d'imposition pour les activités exercées dans un bassin d'emploi à redynamiser (BER)
+- [BOI-FORM-000054](boi_form_000054.md): FORMULAIRE - BIC - Modèle de l'état déclaratif de la déduction pratiquée en application du II de l'article 217 quinquies du code général des impôts
+- [BOI-FORM-000055](boi_form_000055.md): FORMULAIRE - BIC - Etat de suivi des provisions pour prêts d'installation consentis par les entreprises à leurs salariés
+- [BOI-FORM-000056](boi_form_000056.md): FORMULAIRE - BIC - Relevé de positions symétriques en cours à la clôture de l'exercice au titre des provisions pour dépréciation
+- [BOI-FORM-000057](boi_form_000057.md): FORMULAIRE - BIC - Relevé de positions symétriques prises au cours de l'exercice au titre des provisions pour dépréciation
+- [BOI-FORM-000058](boi_form_000058.md): FORMULAIRE - BIC - État de suivi établi pour chaque emprunt, titre, contrat ou droit pouvant prétendre à la prime de remboursement (CGI, art. 238 septies E)
+- [BOI-FORM-000059](boi_form_000059.md): FORMULAIRE - BIC - Etat et tableau de suivi des provisions pour dépréciation des titres "mis en équivalence"
+- [BOI-FORM-000060](boi_form_000060.md): FORMULAIRE - BIC - Etat de versement des cotisations ouvrant droit à déduction (CGI, art. 154 bis)
+- [BOI-FORM-000065](boi_form_000065.md): FORMULAIRE - BIC - Plan de financement prévisionnel (exemple OECCA pour les artisans pêcheurs)
+- [BOI-FORM-000072](boi_form_000072.md): FORMULAIRE - BIC - Zones franches urbaines - territoires entrepreneurs (ZFU -TE) - Modèle de fiche de calcul principale à joindre à la déclaration afférente au résultat de la période d’imposition (CGI, art. 44 octies A)
+- [BOI-FORM-000076](boi_form_000076.md): FORMULAIRE - BIC - Etat de suivi des contrats à terme destinés à la couverture d'une opération de l'un des deux exercices suivants
+- [BOI-FORM-000078](boi_form_000078.md): FORMULAIRE - BIC - Zones franches urbaines (ZFU) - Modèle de fiche de calcul à joindre à la déclaration afférente au résultat de la période d’imposition (CGI, art. 44 octies)
+- [BOI-FORM-000085](boi_form_000085.md): FORMULAIRE - BIC - Zones de restructuration de la défense (ZRD) - Modèle de fiche de calcul à joindre à la déclaration de résultat de la période d'imposition (CGI, art. 44 terdecies)
+- [BOI-FORM-000097](boi_form_000097.md): FORMULAIRE - BIC - Déclaration de contribution au fonds d'expérimentation de la jeunesse
+- [BOI-LETTRE-000054](boi_lettre_000054.md): LETTRE - BIC - Modèle de lettre option pour l'évaluation forfaitaire des frais de carburant supportés par l'exploitant individuel au titre des déplacements professionnels (à joindre à la déclaration de résultats)
+- [BOI-LETTRE-000058](boi_lettre_000058.md): LETTRE - BIC - Modèle de lettre option pour le régime spécial des plus-values nettes réalisées lors de l'apport d'une entreprise individuelle à une société
+- [BOI-LETTRE-000230](boi_lettre_000230.md): LETTRE - BIC - Modèle de l'état à joindre à la déclaration de résultats par les entreprises nouvelles bénéficiant des allègements prévus à l'article 44 sexies du CGI
+- [BOI-LETTRE-000234](boi_lettre_000234.md): LETTRE - BIC - Modèle de convention souscrite entre la Direction générale des Finances publiques et le partenaire pour les échanges de données informatisés
