@@ -1,6 +1,6 @@
 /** VAT rules: franchise en base, CA3 periodicity. */
 
-import * as R from '../runtime'
+import * as R from '@kledg/catala-runtime'
 import { art, cents, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common'
 import * as Cgi293B from '../generated/Cgi_293_b'
 import * as CibsL2333 from '../generated/Cibs_l233_3'

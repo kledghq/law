@@ -2,7 +2,7 @@
 /* eslint-disable */
 // @ts-nocheck is not used: the generated code is type checked.
 
-import * as R from "../runtime"
+import * as R from "@kledg/catala-runtime"
 import * as periodInternal from "./Period_internal"
 import * as dateInternal from "./Date_internal"
 import * as listInternal from "./List_internal"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Regenerates src/generated and src/runtime from the articles in Catala
+# Regenerates src/generated from the articles in Catala
 # (modules/ links each one), with the TypeScript
 # backend of the Catala fork (https://github.com/kledghq/catala, branch
 # typescript-backend), and writes manifest.json.
@@ -11,14 +11,13 @@
 set -eu
 . "$(dirname "$0")/catala.sh"
 out=$root/src/generated
-rt=$root/src/runtime
 
 python3 -I "$root/scripts/law.py" check --structure-only >/dev/null
-rm -rf "$out" "$rt"
-mkdir -p "$out" "$rt"
+rm -rf "$out"
+mkdir -p "$out"
 
 in_catala '
-  opts="--runtime ../runtime --import-ext="
+  opts="--runtime @kledg/catala-runtime --import-ext="
   # --autotest runs the interpreter, which needs the modules an article uses
   # compiled: clerk run compiles them.
   for f in $MODULES; do clerk run $f >/dev/null; done
@@ -41,15 +40,13 @@ for l in "$root"/modules/*.catala_fr; do
   done
 done
 
-# Hand-written parts of the stdlib and the runtime, extensionless imports.
+# Hand-written parts of the stdlib, importing the published runtime
+# (@kledg/catala-runtime, a dependency of this package).
 # (stdlib/typescript/date_internal.ts is the module Date_internal.)
 for f in "$catala_repo"/stdlib/typescript/*.ts; do
   b=$(basename "$f")
   m=$(printf %s "$b" | cut -c1 | tr a-z A-Z)$(printf %s "$b" | cut -c2-)
-  sed "s#from '@catala-lang/catala-runtime'#from '../runtime'#" "$f" > "$out/$m"
-done
-for f in dates.ts runtime.ts index.ts; do
-  sed "s#from './\([a-z]*\)\.js'#from './\1'#g" "$catala_repo/runtimes/typescript/src/$f" > "$rt/$f"
+  sed "s#from '@catala-lang/catala-runtime'#from '@kledg/catala-runtime'#" "$f" > "$out/$m"
 done
 
 commit=$(git -C "$catala_repo" rev-parse --short HEAD)

@@ -125,7 +125,6 @@ src/
   index.ts                               the API: typed functions, cents and yyyy-mm-dd
   api/                                   one file per area (tva, impot-societes, commerce)
   generated/                             one file per article module, and the Catala stdlib
-  runtime/                               @catala-lang/catala-runtime (copied)
 test/                                    interpreter results, API tests, manifest check
 scripts/
   law.py                                 sync, implement, where, check
@@ -237,7 +236,10 @@ the new version, add tests on both sides of the date.
 - The LEGI database at `~/legal-data/legi/legi.sqlite` (or `LEGI_DB`), for
   `law.py`. Every code the database holds is synced (its index, built by
   `legi.py index`, holds every code in force).
-- Node 20+ and pnpm, for the TypeScript package.
+- Node 20+ and pnpm, for the TypeScript package. The generated code imports
+  the runtime from npm, [`@kledg/catala-runtime`](https://www.npmjs.com/package/@kledg/catala-runtime),
+  pinned in `package.json`; `manifest.json` records the version it was
+  generated for, and the tests check that the installed one matches.
 
 CI can run `pnpm typecheck`, `pnpm test` (which checks the manifest) and
 `law.py check --structure-only` without Docker or LEGI.

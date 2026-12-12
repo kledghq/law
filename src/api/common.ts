@@ -5,7 +5,7 @@
  * { applicable: false } before the first version held.
  */
 
-import * as R from '../runtime'
+import * as R from '@kledg/catala-runtime'
 
 export const LEGIFRANCE = 'https://www.legifrance.gouv.fr/codes/article_lc/'
 

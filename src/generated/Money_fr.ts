@@ -2,7 +2,7 @@
 /* eslint-disable */
 // @ts-nocheck is not used: the generated code is type checked.
 
-import * as R from "../runtime"
+import * as R from "@kledg/catala-runtime"
 import * as moneyInternal from "./Money_internal"
 
 

@@ -3,17 +3,23 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 // @ts-expect-error plain ES module without types
-import { computeManifest } from '../scripts/manifest.mjs'
+import { computeManifest, runtimeDependency } from '../scripts/manifest.mjs'
 
 describe('generated code is up to date (scripts/generate.sh)', () => {
-  const manifest = JSON.parse(readFileSync(join(__dirname, '..', 'manifest.json'), 'utf8')) as { compiler: string; files: Record<string, string> }
+  const manifest = JSON.parse(readFileSync(join(__dirname, '..', 'manifest.json'), 'utf8')) as { compiler: string; runtime: string; files: Record<string, string> }
   const actual = computeManifest() as Record<string, string>
 
   it('records the compiler commit', () => {
     expect(manifest.compiler).toMatch(/^kledghq\/catala@[0-9a-f]{7,}$/)
   })
 
-  it('lists exactly the sources, generated files and runtime', () => {
+  it('records the runtime it was generated for, as package.json pins it', () => {
+    expect(manifest.runtime).toBe(runtimeDependency())
+    const installed = JSON.parse(readFileSync(join(__dirname, '..', 'node_modules', '@kledg', 'catala-runtime', 'package.json'), 'utf8')) as { version: string }
+    expect(`@kledg/catala-runtime@${installed.version}`).toBe(manifest.runtime)
+  })
+
+  it('lists exactly the sources and generated files', () => {
     expect(Object.keys(manifest.files).sort()).toEqual(Object.keys(actual).sort())
   })
 

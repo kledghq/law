@@ -4,7 +4,7 @@
  * to TypeScript (src/generated) by the
  * TypeScript backend of the Catala fork, https://github.com/kledghq/catala
  * (branch typescript-backend). Regenerate with scripts/generate.sh; never
- * edit generated/ or runtime/ by hand (the manifest test fails). The whole
+ * edit generated/ by hand (the manifest test fails). The whole
  * workflow: README.md.
  *
  * This file is the typed API Kledg uses: amounts in cents as plain numbers
@@ -24,7 +24,7 @@
  *   commerce art. L441-10, I (versions of 2019 and 2027).
  */
 
-export { CatalaError } from './runtime'
+export { CatalaError } from '@kledg/catala-runtime'
 export * from './api/common'
 export * from './api/tva'
 export * from './api/impot-societes'

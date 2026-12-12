@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src'
-import * as R from '../src/runtime'
+import * as R from '@kledg/catala-runtime'
 import * as Cgi293B from '../src/generated/Cgi_293_b'
 import * as CibsL2333 from '../src/generated/Cibs_l233_3'
 import * as CibsL2339 from '../src/generated/Cibs_l233_9'

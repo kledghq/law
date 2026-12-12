@@ -2,7 +2,7 @@
 /* eslint-disable */
 // @ts-nocheck is not used: the generated code is type checked.
 
-import * as R from "../runtime"
+import * as R from "@kledg/catala-runtime"
 
 const $P0 = R.pos("duration_fr.catala_fr", 17, 8, 17, 18, ["Fonctions utilitaires", "Durées"])
 
