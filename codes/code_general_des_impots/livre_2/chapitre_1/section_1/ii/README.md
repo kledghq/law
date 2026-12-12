@@ -2,11 +2,11 @@
 
 [Code général des impôts](../../../../README.md) › [Livre II : Recouvrement de l'impôt](../../../README.md) › [Chapitre premier : Paiement de l'impôt](../../README.md) › [Section I : Impôts directs et taxes assimilées](../README.md)
 
-30 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+30 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [1 : Impôts directs et taxes assimilées. Impôt sur le revenu. Impôt sur les sociétés. Droits et pénalités](1/README.md): 8 articles
+- [1 : Impôts directs et taxes assimilées. Impôt sur le revenu. Impôt sur les sociétés. Droits et pénalités](1/README.md): 8 articles, 1 in Catala
 - [1 bis : Contribution sur l'impôt sur les sociétés. Droits et pénalités](1_bis/README.md): 1 article
 - [1 quater : Contribution sociale sur l'impôt sur les sociétés. Droits et pénalités](1_quater/README.md): 1 article
 - [3 : Retenue à la source sur les salaires, pensions et rentes viagères à titre gratuit](3/README.md): 1 article

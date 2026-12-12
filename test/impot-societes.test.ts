@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { carryBack, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
+import { carryBack, corporateTaxInstalment, instalmentExemption, lastInstalmentMinimum, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -67,5 +67,26 @@ describe('carryBack', () => {
   })
   it('handles amounts above 2^31 cents', () => {
     expect(applied(carryBack({ asOf: '2025-12-31', deficitCents: 2 ** 33, previousProfitCents: 2 ** 33 })).carriedForwardCents).toBe(2 ** 33 - eur(1_000_000))
+  })
+})
+
+describe('IS acomptes', () => {
+  it('is a quarter of the reference IS, rounded to the euro', () => {
+    expect(applied(corporateTaxInstalment({ asOf: '2026-03-15', referenceProfitCents: eur(100_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ referenceTaxCents: eur(20_750), exempt: false, instalmentCents: eur(5_188) })
+  })
+  it('is not due at 3 000 € of reference IS or less', () => {
+    expect(applied(corporateTaxInstalment({ asOf: '2026-06-15', referenceProfitCents: eur(20_000), length: { months: 12 }, reducedRate: true }))).toMatchObject({ exempt: true, instalmentCents: 0 })
+  })
+  it('brings a long exercice to twelve months, above 2^31 cents too', () => {
+    expect(applied(corporateTaxInstalment({ asOf: '2026-09-15', referenceProfitCents: eur(150_000), length: { months: 18 }, reducedRate: false })).instalmentCents).toBe(eur(6_250))
+    expect(applied(corporateTaxInstalment({ asOf: '2026-12-15', referenceProfitCents: 2 ** 35, length: { months: 12 }, reducedRate: false })).instalmentCents).toBe(eur(21_474_837))
+  })
+  it('sets the last acompte of large companies', () => {
+    expect(applied(lastInstalmentMinimum({ asOf: '2026-12-15', turnoverTwelveMonthsCents: eur(500_000_000), estimatedTaxCents: eur(40_000_000), paidCents: eur(27_000_000) }))).toMatchObject({ percent: 95, minimumCents: eur(11_000_000) })
+  })
+  it('exempts small non-profits and first exercices', () => {
+    expect(applied(instalmentExemption({ asOf: '2026-03-15', nonProfit: true, lastTurnoverCents: eur(50_000) })).exempt).toBe(true)
+    expect(applied(instalmentExemption({ asOf: '2026-03-15', firstExercice: true })).exempt).toBe(true)
+    expect(applied(instalmentExemption({ asOf: '2026-03-15' })).exempt).toBe(false)
   })
 })

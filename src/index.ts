@@ -25,6 +25,8 @@
  * - socialContribution: contribution sociale of 3,3 % on the IS (CGI art.
  *   235 ter ZC);
  * - carryBack: carry-back of a deficit (CGI art. 220 quinquies);
+ * - corporateTaxInstalment, lastInstalmentMinimum, instalmentExemption:
+ *   acomptes of the IS (CGI art. 1668, ann. III art. 359);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
  * - companySize: micro, small, medium or large company (Code de commerce

@@ -1,0 +1,213 @@
+> Module Cgian3_359
+
+> Usage de Cgi_219
+
+> Usage de Cgi_1668
+
+## Code général des impôts, annexe III, article 359
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 3 : Impôt sur les sociétés_
+
+**Montant des acomptes d'impôt sur les sociétés (1 et 3).** Le champ
+Acompte donne l'impôt de référence, calculé aux taux de l'article 219 du
+code sur le bénéfice du dernier exercice de référence rapporté à douze mois,
+la dispense quand cet impôt n'excède pas 3 000 €, et l'acompte, le quart de
+cet impôt arrondi à l'euro (code, art. 1668, 1, module Cgi_1668). Le taux
+réduit est appliqué quand l'exercice de référence en a bénéficié. Le choix de
+l'exercice de référence et la régularisation du premier acompte (1, deuxième
+et troisième alinéas) restent au calendrier qui appelle ce champ.
+
+La date d'appréciation est la date d'échéance de l'acompte ; les taux de
+l'article 219 sont tenus à partir de 2023.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian3359_2007_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Acompte:
+  # Date d'échéance de l'acompte.
+  entrée date_appréciation contenu date
+  # Bénéfice imposable de l'exercice de référence.
+  entrée bénéfice_référence contenu argent
+  entrée durée_exercice contenu Cgi_219.DuréeExercice
+  # L'exercice de référence a bénéficié du taux réduit de l'article 219, I, b.
+  entrée taux_réduit contenu booléen
+  interne texte contenu Texte
+  interne prorata contenu décimal
+  résultat bénéfice_douze_mois contenu argent
+  résultat impôt_référence contenu argent
+  résultat dispensé contenu booléen
+  résultat acompte contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-01-01|
+  conséquence égal à Cgian3359_2007_01_01
+```
+
+### Version à compter du 2007-01-01 | LEGIARTI000006299811
+
+1. Sous réserve des dispositions des cinquième à neuvième alinéas du 1 de
+l'article 1668 du code général des impôts, chacun des acomptes est égal au
+quart de l'impôt liquidé par application aux éléments de résultats mentionnés
+au premier alinéa du 1 du même article des taux correspondants fixés à
+l'article 219 du même code.
+
+Les résultats servant de base au calcul de chacun des acomptes sont ceux
+afférents au plus récent exercice ou, le cas échéant, à la dernière période
+d'imposition prévue à l'article 37 du code précité, clos à la date de son
+échéance et dont le délai de déclaration fixé au deuxième alinéa du 1 de
+l'article 223 du même code est expiré.
+
+Le montant de l'acompte dont l'échéance est comprise entre la date de clôture
+d'un exercice ou la fin d'une période d'imposition et l'expiration du délai de
+déclaration fixé au deuxième alinéa du 1 de l'article 223 précité est
+régularisé sur la base des résultats de ce dernier exercice ou de cette
+dernière période d'imposition lors du versement de l'acompte suivant.
+
+En cas d'exercice d'une durée inférieure ou supérieure à un an, les acomptes
+sont calculés sur la base des bénéfices rapportés à une période de douze mois.
+
+```catala
+champ d'application Acompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition prorata égal à
+    selon durée_exercice sous forme
+    -- Cgi_219.DuréeExercice.MoisEntiers contenu nb_mois: décimal de nb_mois / 12,0
+    -- Cgi_219.DuréeExercice.Jours contenu nb_jours: décimal de nb_jours / 365,0
+
+  définition bénéfice_douze_mois égal à
+    si bénéfice_référence > 0 € alors bénéfice_référence / prorata sinon 0 €
+
+  # « l'impôt liquidé par application [...] des taux correspondants fixés à
+  # l'article 219 » : le taux réduit est demandé tel que l'exercice de
+  # référence l'a eu (chiffre d'affaires et capital mis aux valeurs qui
+  # l'ouvrent ou le ferment).
+  définition impôt_référence égal à
+    (résultat de Cgi_219.ImpôtSurLesSociétés avec {
+      -- date_appréciation: date_appréciation
+      -- bénéfice_imposable: bénéfice_douze_mois
+      -- chiffre_affaires: 0 €
+      -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+      -- capital_entièrement_libéré: vrai
+      -- détention_personnes_physiques: taux_réduit }).impôt
+
+  # « chacun des acomptes est égal au quart de l'impôt liquidé »
+  définition acompte égal à
+    si dispensé alors 0 €
+    sinon
+      (résultat de Cgi_1668.ArrondiAcompte avec {
+        -- date_appréciation: date_appréciation
+        -- montant: impôt_référence / 4,0 }).montant_arrondi
+```
+
+2. Pour les sociétés en commandite simple et les sociétés en participation
+passibles de l'impôt sur les sociétés en application du 4 de l'article 206 du
+code général des impôts, les acomptes sont calculés en fonction de la part de
+bénéfices correspondant soit aux droits des commanditaires, soit à ceux des
+associés dont les noms et adresses n'ont pas été indiqués à l'administration.
+
+3. Sont dispensés de verser des acomptes, les redevables pour lesquels le
+montant de l'impôt de référence mentionné aux alinéas précédents n'excède pas
+3 000 euros.
+
+```catala
+champ d'application Acompte:
+  définition dispensé sous condition texte sous forme Cgian3359_2007_01_01
+  conséquence égal à impôt_référence <= 3 000 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2006-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPme:
+  résultat r contenu Acompte
+
+champ d'application TestPme:
+  # Bénéfice 100 000 € : 6 375 € + 14 375 € = 20 750 €, acompte 5 188 €.
+  définition r égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-03-15|
+    -- bénéfice_référence: 100 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- taux_réduit: vrai
+  }
+  assertion r.impôt_référence = 20 750 €
+  assertion r.dispensé = faux
+  assertion r.acompte = 5 188 €
+
+#[test]
+déclaration champ d'application TestDispense:
+  résultat r contenu Acompte
+
+champ d'application TestDispense:
+  # Bénéfice 20 000 € au taux réduit : 3 000 €, pas d'acompte.
+  définition r égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-06-15|
+    -- bénéfice_référence: 20 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- taux_réduit: vrai
+  }
+  assertion r.impôt_référence = 3 000 €
+  assertion r.dispensé = vrai
+  assertion r.acompte = 0 €
+
+#[test]
+déclaration champ d'application TestExerciceLong:
+  résultat r contenu Acompte
+
+champ d'application TestExerciceLong:
+  # 18 mois : bénéfice rapporté à douze mois.
+  définition r égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-09-15|
+    -- bénéfice_référence: 150 000 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 18
+    -- taux_réduit: faux
+  }
+  assertion r.bénéfice_douze_mois = 100 000 €
+  assertion r.impôt_référence = 25 000 €
+  assertion r.acompte = 6 250 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu Acompte
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Bénéfice de 2^35 centimes.
+  définition r égal à résultat de Acompte avec {
+    -- date_appréciation: |2026-12-15|
+    -- bénéfice_référence: 343 597 383,68 €
+    -- durée_exercice: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- taux_réduit: faux
+  }
+  assertion r.impôt_référence = 85 899 346 €
+  assertion r.acompte = 21 474 837 €
+```

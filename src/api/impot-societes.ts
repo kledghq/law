@@ -6,6 +6,8 @@ import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
+import * as Ac from '../generated/Cgian3_359.js'
+import * as Ac1668 from '../generated/Cgi_1668.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -250,4 +252,110 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
     carriedBackCents: cents(r.deficitReporteEnArriere),
     carriedForwardCents: cents(r.deficitReportableEnAvant),
   }
+}
+
+// Acomptes of the IS (CGI art. 1668; CGI ann. III art. 359)
+
+export interface CorporateTaxInstalmentInput {
+  /** Due day of the acompte (15 March, June, September or December). */
+  asOf: string
+  /** Taxable profit of the reference exercice (not brought to twelve months). */
+  referenceProfitCents: number
+  length: ExerciceLength
+  /** The reference exercice had the reduced rate of art. 219, I, b. */
+  reducedRate: boolean
+}
+
+export interface CorporateTaxInstalment {
+  profitTwelveMonthsCents: number
+  /** IS of the reference profit brought to twelve months, at the rates of art. 219. */
+  referenceTaxCents: number
+  /** Reference IS of 3 000 € or less: no acompte. */
+  exempt: boolean
+  /** A quarter of the reference IS, rounded to the euro. */
+  instalmentCents: number
+}
+
+const INSTALMENT_SOURCES: LawSource[] = [
+  art('CGI, ann. III, art. 359', 'LEGIARTI000006299811'),
+  art('CGI, art. 1668, 1', 'LEGIARTI000033836779'),
+]
+
+/** One acompte of the IS: a quarter of the IS of the reference profit brought to twelve months, none at 3 000 € or less. */
+export function corporateTaxInstalment(input: CorporateTaxInstalmentInput): Dated<CorporateTaxInstalment> {
+  const asOf = day(input.asOf)
+  const rates = Is.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte' || rates.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac.acompte({
+    dateAppreciationIn: asOf,
+    beneficeReferenceIn: money(input.referenceProfitCents, 'referenceProfitCents'),
+    dureeExerciceIn: lengthOf(input.length),
+    tauxReduitIn: input.reducedRate,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...INSTALMENT_SOURCES, ...IS_SOURCES[rates.tag]],
+    profitTwelveMonthsCents: cents(r.beneficeDouzeMois),
+    referenceTaxCents: cents(r.impotReference),
+    exempt: r.dispense,
+    instalmentCents: cents(r.acompte),
+  }
+}
+
+export interface LastInstalmentInput {
+  asOf: string
+  /** Chiffre d'affaires of the last exercice closed, brought to twelve months (sum of the group for a parent). */
+  turnoverTwelveMonthsCents: number
+  /** IS estimated for the exercice. */
+  estimatedTaxCents: number
+  /** Acomptes already paid for the exercice. */
+  paidCents: number
+}
+
+/** Least amount of the last acompte of a company with a turnover of 250 M€ or more (CGI art. 1668, 1, a and b): 95 % or 98 % of the estimated IS, less the acomptes paid. */
+export function lastInstalmentMinimum(input: LastInstalmentInput): Dated<{ percent: 0 | 95 | 98; minimumCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac1668.dernierAcompte({
+    dateAppreciationIn: asOf,
+    chiffreAffairesDouzeMoisIn: money(input.turnoverTwelveMonthsCents, 'turnoverTwelveMonthsCents'),
+    impotEstimeIn: money(input.estimatedTaxCents, 'estimatedTaxCents'),
+    acomptesVersesIn: money(input.paidCents, 'paidCents'),
+  })
+  const minimumCents = cents(r.montantMinimal)
+  const percent = input.turnoverTwelveMonthsCents > 100_000_000_000 ? 98 : input.turnoverTwelveMonthsCents >= 25_000_000_000 ? 95 : 0
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668, 1', 'LEGIARTI000033836779')], percent, minimumCents }
+}
+
+export interface InstalmentExemptionInput {
+  asOf: string
+  /** First exercice of activity or first period at the IS. */
+  firstExercice?: boolean
+  /** Organisme of art. 206, 1 bis (non-profit). */
+  nonProfit?: boolean
+  lastTurnoverCents?: number
+  /** Taxed at the rate of art. 219 bis. */
+  article219bis?: boolean
+  /** The acomptes paid already reach the IS of the exercice (art. 1668, 4 bis). */
+  paidCoverTax?: boolean
+}
+
+/** Whether a company need not pay acomptes (CGI art. 1668, 1 and 4 bis); the 3 000 € exemption is in corporateTaxInstalment. */
+export function instalmentExemption(input: InstalmentExemptionInput): Dated<{ exempt: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ac1668.dispenseAcomptes({
+    dateAppreciationIn: asOf,
+    premierExerciceIn: input.firstExercice ?? false,
+    organismeSansButLucratifIn: input.nonProfit ?? false,
+    chiffreAffairesDernierExerciceIn: money(input.lastTurnoverCents ?? 0, 'lastTurnoverCents'),
+    tauxArticle219BisIn: input.article219bis ?? false,
+    acomptesCouvrentLImpotIn: input.paidCoverTax ?? false,
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1668', 'LEGIARTI000033836779')], exempt: r.dispense }
 }

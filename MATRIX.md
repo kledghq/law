@@ -16,7 +16,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 7 | 51 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 8 | 50 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
@@ -26,7 +26,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 0 | 1 | 1 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 0 | 1 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 0 | 1 | 1 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0 | 1 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 1 | 1 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 | 0 | 0 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 18 |
-| Candidate | 103 |
+| In Catala | 19 |
+| Candidate | 102 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -205,7 +205,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [1647 D](codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.md) | Candidate |  | `components/features/local-taxes/local-taxes-page.tsx`, `lib/local-taxes/cfe.ts`, `lib/local-taxes/load-local-taxes.service.ts` and 1 more | CFE minimum base |
 | CGI | [1649 quater B quater](codes/code_general_des_impots/livre_1/partie_3/titre_1/chapitre_00i_ter/article_1649_quater_b_quater.md) | Not suited |  | `lib/liasse/tables.ts` | E-filing obligation |
 | CGI | [1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr) | In Catala |  | `lib/corporate-tax/compute.ts`, `lib/corporate-tax/rules.ts` |  |
-| CGI | [1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.md) | Candidate |  | `lib/corporate-tax/acomptes.ts`, `lib/corporate-tax/load-corporate-tax.service.ts`, `lib/corporate-tax/non-professional-assets.ts` and 7 more | IS acomptes: dates, amounts, exemptions |
+| CGI | [1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr) | In Catala |  | `lib/corporate-tax/acomptes.ts`, `lib/corporate-tax/load-corporate-tax.service.ts`, `lib/corporate-tax/non-professional-assets.ts` and 7 more | IS acomptes: dates, amounts, exemptions |
 | CGI | [1668 D](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1_quater/article_1668_d.md) | Candidate |  | `lib/corporate-tax/forms.ts` | IS acomptes: limit on request |
 | CGI | [1679](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/6/article_1679.md) | Candidate |  | `components/features/payroll-tax/payroll-tax-page.tsx`, `lib/deadlines/engine.ts`, `lib/local-taxes/cfe.ts` and 1 more | Taxe sur les salaires: payment periodicity |
 | CGI | [1679 A](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/6/article_1679_a.md) | Candidate |  | `components/features/payroll-tax/payroll-tax-page.tsx`, `lib/mcp/drafts/training.ts`, `lib/payroll-tax/sources.ts` | Taxe sur les salaires: allowance for associations |

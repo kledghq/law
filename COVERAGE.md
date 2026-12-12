@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 171008 | 14 | 0.0082 % |
+| Codes | 171008 | 16 | 0.0094 % |
 | ANC regulations | 2313 | 6 | 0.26 % |
-| **All** | **173321** | **20** | **0.012 %** |
+| **All** | **173321** | **22** | **0.013 %** |
 
 ## Codes
 
@@ -78,10 +78,10 @@ comptables, its articles; then those written in Catala. Written by
 | [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
 | [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 7 | 0.29 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 8 | 0.33 % |
 | [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 0 | 0 % |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 0 | 0 % |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0.09 % |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 0 | 0 % |
 | [Code minier](codes/code_minier/README.md) | 167 | 0 | 0 % |
 | [Code minier (nouveau)](codes/code_minier_nouveau/README.md) | 572 | 0 | 0 % |
@@ -121,6 +121,8 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): module Cgi_287
 - Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): module Cgi_293_b
 - Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr): module Cgi_1657
+- Code général des impôts, [article 1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr): module Cgi_1668
+- Code général des impôts, annexe III, [article 359](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_359.catala_fr): module Cgian3_359
 - Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): module Cibs_l233_3
 - Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): module Cibs_l233_9
 - Code des impositions sur les biens et services, [article L233-10](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_10.catala_fr): module Cibs_l233_10
