@@ -1,13 +1,15 @@
 /** VAT rules: franchise en base, CA3 periodicity, deduction coefficient. */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
+import { art, cents, count, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
 import * as Ded from '../generated/Cgian2_205.js'
 import * as FuelCgi from '../generated/Cgi_298.js'
+import * as Prorata from '../generated/Cgi_293_d.js'
+import * as ProrataCibs from '../generated/Cibs_l233_13.js'
 import * as FuelCibs from '../generated/Cibs_l221_38.js'
 
 // Franchise en base de TVA
@@ -301,4 +303,22 @@ export function fuelVatDeduction(input: FuelVatInput): Dated<{ nonDeductiblePerc
   const fuel = { diesel: K.Gazole, petrol: K.Essence, natural_gas: K.GazNaturel, lpg: K.GazDePetroleLiquefie, jet_fuel: K.Carbureacteur, lubricant: K.Lubrifiant }[input.fuel]
   const r = FuelCgi.deductionCarburant({ dateAppreciationIn: asOf, carburantIn: fuel(null), vehiculeExcluIn: input.excludedVehicle, horsLimitationIn: input.outsideLimit ?? false, taxeIn: money(input.vatCents, 'vatCents') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 298, 4, 1°', 'LEGIARTI000044873424')], nonDeductiblePercent: pct(r.fractionNonDeductible), deductibleCents: cents(r.taxeDeductible) }
+}
+
+// Franchise ceilings of the first year (CGI art. 293 D, III; CIBS art. L233-13 from 2027)
+
+/** A franchise ceiling of `year`, in proportion of the days left in the year from the start of the activity (start day included), rounded to the nearest cent; the whole ceiling in any other year. */
+export function proratedFranchiseCeiling(input: { asOf: string; year: number; activityStart: string; ceilingCents: number }): Dated<{ ceilingCents: number }> {
+  const asOf = day(input.asOf)
+  const args = { dateAppreciationIn: asOf, anneeIn: count(input.year, 'year'), debutActiviteIn: day(input.activityStart), plafondIn: money(input.ceilingCents, 'ceilingCents') }
+  const cibs = ProrataCibs.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (cibs.tag !== 'AucunTexte') {
+    const r = ProrataCibs.plafondAjuste(args)
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L233-13', 'LEGIARTI000054524556')], ceilingCents: cents(r.plafondAjuste) }
+  }
+  const { texte } = Prorata.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const id = { Cgi293d2008_08_06: 'LEGIARTI000019288097', Cgi293d2025_01_01: 'LEGIARTI000048826679', Cgi293d2025_03_01: 'LEGIARTI000052488147' }[texte.tag]
+  const r = Prorata.plafondAjuste(args)
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 D, III', id)], ceilingCents: cents(r.plafondAjuste) }
 }

@@ -1,0 +1,350 @@
+> Module Cgi_293_d
+
+## Code général des impôts, article 293 D
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section VIII bis : Franchise en base_
+
+**Plafonds de franchise de l'année du début d'activité (III).** Le champ
+PlafondAjusté ajuste un plafond de la franchise en base (articles 293 B et
+293 B bis) à proportion de la durée de l'année restant à courir à la date du
+début d'activité, comptée en jours, le jour du début compris. Les autres
+années, le plafond reste entier. La rédaction de 2008 parle du « temps
+d'exploitation » pendant l'année : elle couvre aussi la cessation, que ce
+champ ne traite pas (la date de fin est le 31 décembre).
+
+Lecture retenue : le texte ne dit pas comment arrondir ; le plafond ajusté est
+arrondi au centime le plus proche. Les opérations comptées (I et II) restent
+des entrées de Cgi_293_b. À compter du 1er janvier 2027, la règle est à
+l'article L233-13 du code des impositions sur les biens et services.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi293d_2008_08_06
+  -- Cgi293d_2025_01_01
+  -- Cgi293d_2025_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondAjusté:
+  entrée date_appréciation contenu date
+  # Année civile de référence du plafond.
+  entrée année contenu entier
+  entrée début_activité contenu date
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  interne premier_jour contenu date
+  interne dernier_jour contenu date
+  résultat proportion contenu décimal
+  résultat plafond_ajusté contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2008-08-06|
+  conséquence égal à Cgi293d_2008_08_06
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi293d_2025_01_01
+
+  # La rédaction LEGIARTI000051215058 n'a été en vigueur qu'un jour nul (du
+  # 1er mars 2025 au 1er mars 2025) : elle n'a pas d'étiquette propre.
+  étiquette version_4
+  exception version_2
+  définition texte sous condition date_appréciation >= |2025-03-01|
+  conséquence égal à Cgi293d_2025_03_01
+
+  exception version_4
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2008-08-06 au 2025-01-01 | LEGIARTI000019288097
+
+I. - Les chiffres d'affaires mentionnés aux I et IV de l'article 293 B sont
+constitués par le montant hors taxe sur la valeur ajoutée des livraisons de
+biens et des prestations de services effectuées au cours de la période de
+référence, à l'exception des opérations exonérées et des cessions de biens
+d'investissement corporels ou incorporels mais y compris les opérations
+immobilières, bancaires, financières et des assurances qui n'ont pas le
+caractère d'opérations accessoires et les opérations visées au I et aux 1° à
+7°, 12° et 14° du II de l'article 262 et à l'article 263.
+
+II. - Les chiffres d'affaires mentionnés au III de l'article 293 B sont
+constitués par le montant hors taxe sur la valeur ajoutée, réalisé au cours de
+la période de référence :
+
+1° Des prestations de services relevant de l'activité réglementée de chacune
+des professions citées au 1 du III de l'article 293 B ;
+
+2° Des livraisons et des cessions de droits visées au 2 du III de l'article
+293 B.
+
+III. - Pour l'application des dispositions prévues à l'article 293 B, les
+limites mentionnées au I, au III et au IV du même article sont ajustées au
+prorata du temps d'exploitation de l'entreprise ou d'exercice de l'activité
+pendant l'année de référence.
+
+### Version du 2025-01-01 au 2025-03-01 | LEGIARTI000048826679
+
+I.-A.-Le chiffre d'affaires réalisé en France qui sert de référence pour
+l'application de la franchise prévue aux articles 293 B et 293 B bis est le
+montant total annuel des livraisons de biens et des prestations de services,
+hors taxe sur la valeur ajoutée, réalisées en France.
+
+B.-Le chiffre d'affaires mentionné au A du présent I est constitué des
+montants hors taxes suivants :
+
+1° Le montant des livraisons de biens et des prestations de services, dans la
+mesure où elles seraient taxées si elles étaient effectuées par un assujetti
+ne bénéficiant pas de la franchise ;
+
+2° Le montant des opérations exonérées avec droit à déduction en application
+des 8° à 10° du II de l'article 262 et de l'article 298 undecies ;
+
+3° Le montant des opérations exonérées en application du I et des 1° à 7°, 12°
+et 14° du II de l'article 262 et des articles 262-00 bis et 263 ;
+
+4° Le montant des opérations exonérées en application des 1° et 3° du I de
+l'article 262 ter ;
+
+5° Le montant des opérations immobilières, ainsi que des opérations
+financières, d'assurance et de réassurance mentionnées aux 1° et 2° de
+l'article 261 C qui n'ont pas le caractère d'opérations accessoires.
+
+Les cessions de biens d'investissement corporels ou incorporels de l'assujetti
+ne sont pas prises en considération pour la détermination du chiffre
+d'affaires.
+
+II.-A.-Le chiffre d'affaires annuel réalisé dans l'Union européenne qui sert
+de référence pour l'application des articles 293 B bis et 293 B ter est le
+montant total annuel des livraisons de biens et des prestations de services,
+hors taxe sur la valeur ajoutée, réalisées sur le territoire de l'Union
+européenne.
+
+B.-Les chiffres d'affaires réalisés dans les autres Etats membres de l'Union
+européenne entrant dans la composition du chiffre d'affaires annuel dans
+l'Union européenne sont déterminés en application des dispositions transposant
+dans ces Etats l'article 288 de la directive 2006/112/ CE du Conseil du 28
+novembre 2006 relative au système commun de taxe sur la valeur ajoutée.
+
+III.-Pour l'assujetti débutant son activité en cours d'année, les plafonds
+mentionnés au I et au A du II de l'article 293 B et au 1° du I de l'article
+293 B bis sont ajustés à proportion de la durée de l'année restant à courir à
+la date du début d'activité.
+
+### Version du 2025-03-01 au 2025-03-01 | LEGIARTI000051215058
+
+I.-A.-Le chiffre d'affaires réalisé en France qui sert de référence pour
+l'application de la franchise prévue aux articles 293 B et 293 B bis est le
+montant total annuel des livraisons de biens et des prestations de services,
+hors taxe sur la valeur ajoutée, réalisées en France.
+
+B.-Le chiffre d'affaires mentionné au A du présent I est constitué des
+montants hors taxes suivants :
+
+1° Le montant des livraisons de biens et des prestations de services, dans la
+mesure où elles seraient taxées si elles étaient effectuées par un assujetti
+ne bénéficiant pas de la franchise ;
+
+2° Le montant des opérations exonérées avec droit à déduction en application
+des 8° à 10° du II de l'article 262 et de l'article 298 undecies ;
+
+3° Le montant des opérations exonérées en application du I et des 1° à 7°, 12°
+et 14° du II de l'article 262 et des articles 262-00 bis et 263 ;
+
+4° Le montant des opérations exonérées en application des 1° et 3° du I de
+l'article 262 ter ;
+
+5° Le montant des opérations immobilières, ainsi que des opérations
+financières, d'assurance et de réassurance mentionnées aux 1° et 2° de
+l'article 261 C qui n'ont pas le caractère d'opérations accessoires.
+
+Les cessions de biens d'investissement corporels ou incorporels de l'assujetti
+ne sont pas prises en considération pour la détermination du chiffre
+d'affaires.
+
+II.-A.-Le chiffre d'affaires annuel réalisé dans l'Union européenne qui sert
+de référence pour l'application des articles 293 B bis et 293 B ter est le
+montant total annuel des livraisons de biens et des prestations de services,
+hors taxe sur la valeur ajoutée, réalisées sur le territoire de l'Union
+européenne.
+
+B.-Les chiffres d'affaires réalisés dans les autres Etats membres de l'Union
+européenne entrant dans la composition du chiffre d'affaires annuel dans
+l'Union européenne sont déterminés en application des dispositions transposant
+dans ces Etats l'article 288 de la directive 2006/112/ CE du Conseil du 28
+novembre 2006 relative au système commun de taxe sur la valeur ajoutée.
+
+III.-Pour l'assujetti débutant son activité en cours d'année, les plafonds
+mentionnés au I de l'article 293 B et au 1° du I de l'article 293 B bis sont
+ajustés à proportion de la durée de l'année restant à courir à la date du
+début d'activité.
+
+### Version du 2025-03-01 au 2027-01-01 | LEGIARTI000052488147
+
+I.- A. - Le chiffre d'affaires réalisé en France qui sert de référence pour
+l'application de la franchise prévue aux articles 293 B et 293 B bis est le
+montant total annuel des livraisons de biens et des prestations de services,
+hors taxe sur la valeur ajoutée, réalisées en France.
+
+B. - Le chiffre d'affaires mentionné au A du présent I est constitué des
+montants hors taxes suivants :
+
+1° Le montant des livraisons de biens et des prestations de services, dans la
+mesure où elles seraient taxées si elles étaient effectuées par un assujetti
+ne bénéficiant pas de la franchise ;
+
+2° Le montant des opérations exonérées avec droit à déduction en application
+des 8° à 10° du II de l'article 262 et de l'article 298 undecies ;
+
+3° Le montant des opérations exonérées en application du I et des 1° à 7°, 12°
+et 14° du II de l'article 262 et des articles 262-00 bis et 263 ;
+
+4° Le montant des opérations exonérées en application des 1° et 3° du I de
+l'article 262 ter ;
+
+5° Le montant des opérations immobilières, ainsi que des opérations
+financières, d'assurance et de réassurance mentionnées aux 1° et 2° de
+l'article 261 C qui n'ont pas le caractère d'opérations accessoires.
+
+Les cessions de biens d'investissement corporels ou incorporels de l'assujetti
+ne sont pas prises en considération pour la détermination du chiffre
+d'affaires.
+
+II. - A. - Le chiffre d'affaires annuel réalisé dans l'Union européenne qui
+sert de référence pour l'application des articles 293 B bis et 293 B ter est
+le montant total annuel des livraisons de biens et des prestations de
+services, hors taxe sur la valeur ajoutée, réalisées sur le territoire de
+l'Union européenne.
+
+B. - Les chiffres d'affaires réalisés dans les autres Etats membres de l'Union
+européenne entrant dans la composition du chiffre d'affaires annuel dans
+l'Union européenne sont déterminés en application des dispositions transposant
+dans ces Etats l'article 288 de la directive 2006/112/CE du Conseil du 28
+novembre 2006 relative au système commun de taxe sur la valeur ajoutée.
+
+III. - Pour l'assujetti débutant son activité en cours d'année, les plafonds
+mentionnés au I et au A du I bis de l'article 293 B et au 1° du I de l'article
+293 B bis sont ajustés à proportion de la durée de l'année restant à courir à
+la date du début d'activité.
+
+```catala
+champ d'application PlafondAjusté:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
+
+  définition proportion égal à 1,0
+
+  # III, dans ses trois rédactions : l'activité commence pendant l'année de
+  # référence.
+  exception
+  définition proportion sous condition
+    non (texte sous forme AucunTexte)
+    et début_activité > premier_jour et début_activité <= dernier_jour
+  conséquence égal à
+    (dernier_jour - début_activité + 1 jour)
+    / (dernier_jour - premier_jour + 1 jour)
+
+  définition plafond_ajusté égal à plafond * proportion
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-08-05| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDébutJuillet:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestDébutJuillet:
+  # Début le 1er juillet 2026 : 184 jours sur 365.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_activité: |2026-07-01|
+    -- plafond: 37 500 €
+  }
+  assertion r.plafond_ajusté = 18 904,11 €
+
+#[test]
+déclaration champ d'application TestAnnéeBissextile:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestAnnéeBissextile:
+  # Début le 1er mars 2024 : 306 jours sur 366.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2024-12-31|
+    -- année: 2024
+    -- début_activité: |2024-03-01|
+    -- plafond: 85 000 €
+  }
+  assertion r.plafond_ajusté = 71 065,57 €
+
+#[test]
+déclaration champ d'application TestAnnéeSuivante:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestAnnéeSuivante:
+  # Activité commencée l'année d'avant : plafond entier.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_activité: |2025-07-01|
+    -- plafond: 37 500 €
+  }
+  assertion r.plafond_ajusté = 37 500 €
+
+#[test]
+déclaration champ d'application TestPremierJanvier:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestPremierJanvier:
+  # Début le 1er janvier : plafond entier.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_activité: |2026-01-01|
+    -- plafond: 37 500 €
+  }
+  assertion r.plafond_ajusté = 37 500 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Plafond de 2^33 centimes, début le 31 décembre.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2026-06-30|
+    -- année: 2026
+    -- début_activité: |2026-12-31|
+    -- plafond: 85 899 345,92 €
+  }
+  assertion r.plafond_ajusté = 235 340,67 €
+```

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deductibleVat, deductionCoefficient, fuelVatDeduction, type Applicable, type Dated } from '../src/index.js'
+import { deductibleVat, deductionCoefficient, fuelVatDeduction, proratedFranchiseCeiling, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -46,5 +46,20 @@ describe('fuelVatDeduction', () => {
     expect(r.deductibleCents).toBe(6_871_947_674)
     expect(r.sources[0].label).toContain('L221-38')
     expect(fuelVatDeduction({ asOf: '2027-03-31', fuel: 'lubricant', excludedVehicle: true, vatCents: 1 }).applicable).toBe(false)
+  })
+})
+
+describe('proratedFranchiseCeiling', () => {
+  it('prorates the ceiling of the first year by days left', () => {
+    expect(applied(proratedFranchiseCeiling({ asOf: '2026-06-30', year: 2026, activityStart: '2026-07-01', ceilingCents: 3_750_000 })).ceilingCents).toBe(1_890_411)
+    expect(applied(proratedFranchiseCeiling({ asOf: '2024-12-31', year: 2024, activityStart: '2024-03-01', ceilingCents: 8_500_000 })).ceilingCents).toBe(7_106_557)
+  })
+  it('keeps the whole ceiling the following years', () => {
+    expect(applied(proratedFranchiseCeiling({ asOf: '2026-06-30', year: 2026, activityStart: '2025-07-01', ceilingCents: 3_750_000 })).ceilingCents).toBe(3_750_000)
+  })
+  it('follows CIBS L233-13 from 2027, above 2^31 cents', () => {
+    const r = applied(proratedFranchiseCeiling({ asOf: '2027-06-30', year: 2027, activityStart: '2027-12-31', ceilingCents: 2 ** 33 }))
+    expect(r.ceilingCents).toBe(23_534_067)
+    expect(r.sources[0].label).toContain('L233-13')
   })
 })

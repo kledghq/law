@@ -1,0 +1,136 @@
+> Module Cibs_l233_13
+
+## Code des impositions sur les biens et services, article L233-13
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre III : ENTREPRISES FRANCHISÉES ; Section 1 : Champ d'application ; Sous-section 2 : Plafonds de franchise ; Paragraphe 1 : Niveaux_
+
+**Plafonds de franchise de l'année du début d'activité, à compter de 2027.**
+Le champ PlafondAjusté ajuste un plafond français ou européen de franchise
+(article L233-11) à proportion de la durée de la période allant du début des
+activités économiques à la fin de l'année civile, comptée en jours, le jour du
+début compris. Succède au III de l'article 293 D du code général des impôts
+(module Cgi_293_d).
+
+Lecture retenue : le texte ne dit pas comment arrondir ; le plafond ajusté est
+arrondi au centime le plus proche, comme dans Cgi_293_d.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23313_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondAjusté:
+  entrée date_appréciation contenu date
+  # Année civile d'évaluation du plafond.
+  entrée année contenu entier
+  entrée début_activité contenu date
+  entrée plafond contenu argent
+  interne texte contenu Texte
+  interne premier_jour contenu date
+  interne dernier_jour contenu date
+  résultat proportion contenu décimal
+  résultat plafond_ajusté contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23313_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524556
+
+Lorsque l'année civile d'évaluation d'un plafond français ou européen de
+franchise est celle du début des activités économiques de l'assujetti, le
+plafond est ajusté à proportion de la durée de la période comprise entre le
+début de ces activités et la fin de l'année civile.
+
+```catala
+champ d'application PlafondAjusté:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition premier_jour égal à Date.depuis_année_mois_jour de année, 1, 1
+  définition dernier_jour égal à Date.depuis_année_mois_jour de année, 12, 31
+
+  définition proportion égal à 1,0
+
+  exception
+  définition proportion sous condition
+    texte sous forme Cibsl23313_2027_01_01
+    et début_activité > premier_jour et début_activité <= dernier_jour
+  conséquence égal à
+    (dernier_jour - début_activité + 1 jour)
+    / (dernier_jour - premier_jour + 1 jour)
+
+  définition plafond_ajusté égal à plafond * proportion
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDébutJuillet:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestDébutJuillet:
+  # Début le 1er juillet 2027 : 184 jours sur 365.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2027-06-30|
+    -- année: 2027
+    -- début_activité: |2027-07-01|
+    -- plafond: 37 500 €
+  }
+  assertion r.plafond_ajusté = 18 904,11 €
+
+#[test]
+déclaration champ d'application TestAnnéeSuivante:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestAnnéeSuivante:
+  # Activité commencée l'année d'avant.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2027-06-30|
+    -- année: 2027
+    -- début_activité: |2026-07-01|
+    -- plafond: 37 500 €
+  }
+  assertion r.plafond_ajusté = 37 500 €
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu PlafondAjusté
+
+champ d'application TestAuDelàDe2Puissance31:
+  # Plafond de 2^33 centimes, début le 31 décembre.
+  définition r égal à résultat de PlafondAjusté avec {
+    -- date_appréciation: |2027-06-30|
+    -- année: 2027
+    -- début_activité: |2027-12-31|
+    -- plafond: 85 899 345,92 €
+  }
+  assertion r.plafond_ajusté = 235 340,67 €
+```

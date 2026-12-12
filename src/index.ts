@@ -31,6 +31,8 @@
  * - deductionCoefficient, deductibleVat: VAT deduction coefficient (CGI ann.
  *   II art. 205 and 206);
  * - fuelVatDeduction: VAT deductible on fuel (CGI art. 298, 4; CIBS L221-38);
+ * - proratedFranchiseCeiling: franchise ceilings of the first year (CGI art.
+ *   293 D, III; CIBS L233-13);
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
