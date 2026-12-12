@@ -33,6 +33,7 @@
  * - fuelVatDeduction: VAT deductible on fuel (CGI art. 298, 4; CIBS L221-38);
  * - proratedFranchiseCeiling: franchise ceilings of the first year (CGI art.
  *   293 D, III; CIBS L233-13);
+ * - vatRates: the general VAT rates on a day, mainland, Corsica or overseas;
  * - socialSecurityCeiling: plafond de la sécurité sociale (PASS), yearly,
  *   monthly and hourly;
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);

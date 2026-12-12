@@ -1,0 +1,87 @@
+> Module Cgi_278
+
+## Code général des impôts, article 278
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; A : Taux normal_
+
+**What this article computes.** The taux normal (scope Taux). Versions held: one section per version
+below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi278_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi278_2014_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2027-01-01 | LEGIARTI000026950057
+
+Le taux normal de la taxe sur la valeur ajoutée est fixé à 20 %.
+
+
+```catala
+# Toutes les versions tenues depuis le 2014-01-01 fixent ce taux.
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 20%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu Taux
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de Taux avec { -- date_appréciation: |2014-01-01| }
+  assertion r.taux = 20%
+
+#[test]
+déclaration champ d'application TestDernierJour:
+  résultat r contenu Taux
+
+champ d'application TestDernierJour:
+  définition r égal à résultat de Taux avec { -- date_appréciation: |2026-12-31| }
+  assertion r.taux = 20%
+```

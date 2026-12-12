@@ -1,0 +1,92 @@
+> Module Cgi_296
+
+## Code général des impôts, article 296
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; I : Départements d'outre-mer_
+
+**What this article computes.** The rates in Guadeloupe, Martinique and La Réunion (scope Taux). Versions held: one section per version
+below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi296_2014_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux_normal contenu décimal
+  résultat taux_réduit contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi296_2014_01_01
+
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2027-01-01 | LEGIARTI000028419532
+
+Dans les départements de la Guadeloupe, de la Martinique et de la Réunion, la
+taxe sur la valeur ajoutée est perçue :
+
+1° a) Au taux réduit de 2,10 % pour les opérations visées aux articles 278-0
+bis à 279-0 bis A et à l'article 298 octies ;
+
+b) Au taux normal de 8,50 % dans les autres cas ;
+
+2° (Abrogé).
+
+
+```catala
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # 1° a) : opérations des articles 278-0 bis à 279-0 bis A et 298 octies.
+  définition taux_réduit sous condition texte sous forme Cgi296_2014_01_01
+  conséquence égal à 2,1%
+  # 1° b) : les autres cas.
+  définition taux_normal sous condition texte sous forme Cgi296_2014_01_01
+  conséquence égal à 8,5%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDom2026:
+  résultat r contenu Taux
+
+champ d'application TestDom2026:
+  définition r égal à résultat de Taux avec { -- date_appréciation: |2026-06-30| }
+  assertion r.taux_normal = 8,5%
+  assertion r.taux_réduit = 2,1%
+```

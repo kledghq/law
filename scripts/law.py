@@ -302,16 +302,24 @@ def module_skeleton(code, num, rows):
     name = module_name(code, num)
     tag = lambda debut: f"{ascii_slug(code).capitalize().replace('_', '')}{ascii_slug(num).replace('_', '')}_{debut.replace('-', '_')}"
     head, versions = article_content(code, num, rows).split("\n### Version", 1)
-    ctors = "\n".join(f"  -- {tag(r[1])}" for r in rows)
+    # A version that never applied (it ends on or before its start, "mort-né")
+    # keeps its text below but gets no constructor; of versions starting the
+    # same day, the one that lasts applies.
+    live = {}
+    for r in rows:
+        if r[2] > r[1] and (r[1] not in live or r[2] > live[r[1]][2]):
+            live[r[1]] = r
+    live = [live[k] for k in sorted(live)]
+    ctors = "\n".join(f"  -- {tag(r[1])}" for r in live)
     picker = ["champ d'application TexteApplicable:", "  étiquette avant_kledg", "  définition texte égal à AucunTexte"]
     previous = "avant_kledg"
-    for i, r in enumerate(rows):
+    for i, r in enumerate(live):
         label = f"version_{i + 1}"
         picker += ["", f"  étiquette {label}", f"  exception {previous}",
                    f"  définition texte sous condition date_appréciation >= |{r[1]}|", f"  conséquence égal à {tag(r[1])}"]
         previous = label
-    if rows[-1][2] != OPEN_END:
-        picker += ["", f"  exception {previous}", f"  définition texte sous condition date_appréciation >= |{rows[-1][2]}|",
+    if live[-1][2] != OPEN_END:
+        picker += ["", f"  exception {previous}", f"  définition texte sous condition date_appréciation >= |{live[-1][2]}|",
                    "  conséquence égal à AucunTexte"]
     first = rows[0][1]
     return f"""> Module {name}

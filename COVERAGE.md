@@ -7,9 +7,9 @@ comptables, its articles; then those written in Catala. Written by
 
 | | Articles | In Catala | Share |
 |---|---:|---:|---:|
-| Codes | 173028 | 24 | 0.014 % |
-| ANC regulations | 2313 | 6 | 0.26 % |
-| **All** | **175341** | **30** | **0.017 %** |
+| Codes | 173028 | 29 | 0.017 % |
+| ANC regulations | 3223 | 6 | 0.19 % |
+| **All** | **176251** | **35** | **0.02 %** |
 
 ## Codes
 
@@ -58,7 +58,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code des communes](codes/code_des_communes/README.md) | 178 | 0 | 0 % |
 | [Code des communes de la Nouvelle-Calédonie](codes/code_des_communes_de_la_nouvelle_caledonie/README.md) | 819 | 0 | 0 % |
 | [Code des douanes](codes/code_des_douanes/README.md) | 1428 | 0 | 0 % |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 5 | 0.17 % |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2859 | 6 | 0.21 % |
 | [Code des instruments monétaires et des médailles](codes/code_des_instruments_monetaires_et_des_medailles/README.md) | 6 | 0 | 0 % |
 | [Code des juridictions financières](codes/code_des_juridictions_financieres/README.md) | 1310 | 0 | 0 % |
 | [Code des pensions civiles et militaires de retraite](codes/code_des_pensions_civiles_et_militaires_de_retraite/README.md) | 264 | 0 | 0 % |
@@ -85,7 +85,7 @@ comptables, its articles; then those written in Catala. Written by
 | [Code général de la fonction publique](codes/code_general_de_la_fonction_publique/README.md) | 4248 | 0 | 0 % |
 | [Code général de la propriété des personnes publiques](codes/code_general_de_la_propriete_des_personnes_publiques/README.md) | 1131 | 0 | 0 % |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 0 % |
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 11 | 0.46 % |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 15 | 0.62 % |
 | [Code général des impôts, annexe I](codes/code_general_des_impots_annexe_1/README.md) | 71 | 0 | 0 % |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 2 | 0.30 % |
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 0.09 % |
@@ -121,8 +121,69 @@ comptables, its articles; then those written in Catala. Written by
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 % |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 6 | 1.06 % |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 % |
+| [Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2015_04/README.md) | 30 | 0 | 0 % |
 | [Règlement ANC n° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d'assurance](normes/anc/reglement_2015_11/README.md) | 317 | 0 | 0 % |
+| [Règlement ANC n° 2018-01 du 20 avril 2018 modifiant le règlement ANC N°2014-03 relatif au plan comptable général](normes/anc/reglement_2018_01/README.md) | 23 | 0 | 0 % |
+| [Règlement ANC n° 2018-02 du 6 juillet 2018 modifiant le règlement ANC N°2014-03 relatif au plan comptable général](normes/anc/reglement_2018_02/README.md) | 5 | 0 | 0 % |
+| [Règlement ANC n° 2018-03 du 12 octobre 2018 relatif aux comptes d’ensemble des partis ou groupements politiques](normes/anc/reglement_2018_03/README.md) | 74 | 0 | 0 % |
+| [Règlement ANC n° 2018-05 du 12 octobre 2018 modifiant le règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2018_05/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2018_06/README.md) | 108 | 0 | 0 % |
+| [Règlement ANC n° 2018-07 du 10 décembre 2018 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général modifié](normes/anc/reglement_2018_07/README.md) | 11 | 0 | 0 % |
+| [Règlement ANC n° 2018-08 du 11 décembre 2018 modifiant le règlement ANC N° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d’assurance](normes/anc/reglement_2018_08/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2019-01 du 08 février 2019 modifiant le règlement ANC N°2014-03 relatif au plan comptable général Concernant les opérations relatives à l’activité agricole](normes/anc/reglement_2019_01/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2019-02 du 07 juin 2019 modifiant le règlement ANC N° 2014-03 relatif au plan comptable général concernant les documents de synthèse des moyennes entreprises](normes/anc/reglement_2019_02/README.md) | 1 | 0 | 0 % |
+| [Règlement ANC n° 2019-03 du 5 juillet 2019 relatif aux comptes annuels des organismes paritaires de la formation professionnelle et de France Compétences](normes/anc/reglement_2019_03/README.md) | 24 | 0 | 0 % |
+| [Règlement ANC n° 2019-04 du 08 novembre 2019 relatif aux activités sociales et médico-sociales gérées par des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2019_04/README.md) | 15 | 0 | 0 % |
+| [Règlement ANC n° 2019-05 du 08 novembre 2019 relatif aux comptes annuels des fonds de pérennité](normes/anc/reglement_2019_05/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2019-06 du 08 novembre 2019 modifiant le règlement ANC N°2014-03 relatif au plan comptable général concernant les fusions et scissions sans échange de titres](normes/anc/reglement_2019_06/README.md) | 5 | 0 | 0 % |
+| [Règlement ANC n° 2019-07 du 6 décembre 2019 modifiant le règlement ANC N° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d’assurance](normes/anc/reglement_2019_07/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2019-08 du 6 décembre 2019 relatif aux modalités d’établissement des comptes annuels lors d’un transfert de siège social vers la France depuis un pays étranger](normes/anc/reglement_2019_08/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2019-09 du 18 décembre 2019 modifiant le règlement ANC N°2014-03 relatif aux frais de formation](normes/anc/reglement_2019_09/README.md) | 4 | 0 | 0 % |
 | [Règlement ANC n° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés](normes/anc/reglement_2020_01/README.md) | 228 | 0 | 0 % |
+| [Règlement ANC n° 2020-02 du 05 juin 2020 modifiant le règlement ANC N° 2014-03 relatif au plan comptable général concernant l’annexe rendue publique par les moyennes entreprises Suivi des modifications](normes/anc/reglement_2020_02/README.md) | 1 | 0 | 0 % |
+| [Règlement ANC n° 2020-03 du 3 juillet 2020 modifiant le règlement ANC N°2014-03 relatif au plan comptable général concernant les opérations relatives à l’activité agricole](normes/anc/reglement_2020_03/README.md) | 9 | 0 | 0 % |
+| [Règlement ANC n° 2020-04 du 03 juillet 2020 relatif aux comptes annuels des exploitations agricoles](normes/anc/reglement_2020_04/README.md) | 10 | 0 | 0 % |
+| [Règlement ANC n° 2020-05 du 24 juillet 2020 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général modifié](normes/anc/reglement_2020_05/README.md) | 9 | 0 | 0 % |
+| [Règlement ANC n° 2020-07 du 4 décembre 2020 relatif aux comptes annuels des organismes de placement collectif à capital variable](normes/anc/reglement_2020_07/README.md) | 161 | 0 | 0 % |
+| [Règlement ANC n° 2020-08 du 4 décembre 2020 modifiant le règlement ANC N° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2020_08/README.md) | 11 | 0 | 0 % |
+| [Règlement ANC n° 2020-09 du 4 décembre 2020 modifiant le règlement ANC N°2014-03 relatif à des corrections mineures](normes/anc/reglement_2020_09/README.md) | 12 | 0 | 0 % |
+| [Règlement ANC n° 2020-10 du 22 décembre 2020 modifiant le règlement ANC N° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2020_10/README.md) | 10 | 0 | 0 % |
+| [Règlement ANC n° 2020-11 du 22 décembre 2020 modifiant le règlement ANC N° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d’assurance](normes/anc/reglement_2020_11/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2021-01 du 7 mai 2021 relatif aux comptes annuels des coopératives agricoles et de leurs unions](normes/anc/reglement_2021_01/README.md) | 28 | 0 | 0 % |
+| [Règlement ANC n° 2021-02 du 4 juin 2021 modifiant le règlement ANC N° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2021_02/README.md) | 1 | 0 | 0 % |
+| [Règlement ANC n° 2021-03 du 4 juin 2021 modifiant le règlement ANC n° 2016-02 relatif aux comptes annuels des organismes de titrisation](normes/anc/reglement_2021_03/README.md) | 1 | 0 | 0 % |
+| [Règlement ANC n° 2021-04 du 2 juillet 2021 modifiant le règlement CRC N°2009-07 du 3 décembre 2009 relatif à la transformation d’une société en SCOP](normes/anc/reglement_2021_04/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2021-05 du 3 septembre 2021 relatif aux comptes annuels des comités sociaux et économiques relevant de l’’article L. 2315-64 du code du travail](normes/anc/reglement_2021_05/README.md) | 14 | 0 | 0 % |
+| [Règlement ANC n° 2021-06 du 3 septembre 2021 relatif aux documents comptables des comités sociaux et économiques relevant de l’article L. 2315-65 du code du travail](normes/anc/reglement_2021_06/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2021-07 du 3 septembre 2021 relatif aux comptes consolidés des comités sociaux et économiques](normes/anc/reglement_2021_07/README.md) | 7 | 0 | 0 % |
+| [Règlement ANC n° 2021-08 du 8 octobre 2021 modifiant le règlement ANC N° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2021_08/README.md) | 5 | 0 | 0 % |
+| [Règlement ANC n° 2021-09 du 5 novembre 2021 relatif aux comptes annuels des organismes de placement collectif immobilier](normes/anc/reglement_2021_09/README.md) | 92 | 0 | 0 % |
+| [Règlement ANC n° 2022-01 du 11 mars 2022 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2022_01/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2022-02 du 11 mars 2022 modifiant le règlement ANC N° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2022_02/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2022-03 du 3 juin 2022 modifiant le règlement ANC N° 2020-07 du 4 décembre 2020 relatif aux comptes annuels des organismes de placement collectif à capital variable](normes/anc/reglement_2022_03/README.md) | 23 | 0 | 0 % |
+| [Règlement ANC n° 2022-04 du 30 juin 2022 modifiant le règlement ANC N° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2022_04/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2022-05 du 7 octobre 2022 modifiant le règlement ANC N° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social](normes/anc/reglement_2022_05/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2022-06 du 4 novembre 2022 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2022_06/README.md) | 27 | 0 | 0 % |
+| [Règlement ANC n° 2023-01 du 12 mai 2023 modifiant le règlement ANC N° 2018-06 du 5 décembre 2018 relatif aux comptes annuels des personnes morales de droit privé à but non lucratif](normes/anc/reglement_2023_01/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2023-02 du 7 juillet 2023 modifiant le règlement ANC n° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés](normes/anc/reglement_2023_02/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2023-03 du 7 juillet 2023 modifiant divers règlements de l’ANC en coordination avec le règlement ANC N° 2022-06 du 4 novembre 2022 relatif à la modernisation des états financiers](normes/anc/reglement_2023_03/README.md) | 8 | 0 | 0 % |
+| [Règlement ANC n° 2023-04 du 8 novembre 2023 modifiant le règlement ANC N° 2015-11 du 26 novembre 2015 relatif aux comptes annuels des entreprises d’assurance](normes/anc/reglement_2023_04/README.md) | 9 | 0 | 0 % |
+| [Règlement ANC n° 2023-05 du 10 novembre 2023 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2023_05/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2023-06 du 10 novembre 2023 modifiant le règlement ANC n° 2021-01 du 7 mai 2021 relatif aux comptes annuels des coopératives agricoles et de leurs unions](normes/anc/reglement_2023_06/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2023-07 du 10 novembre 2023 modifiant le règlement n° 2019-03 relatif aux comptes annuels des organismes paritaires de la formation professionnelle et de France Compétences](normes/anc/reglement_2023_07/README.md) | 10 | 0 | 0 % |
+| [Règlement ANC n° 2023-08 du 22 novembre 2023 modifiant le règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2023_08/README.md) | 7 | 0 | 0 % |
+| [Règlement ANC n° 2024-01 du 5 avril 2024 modifiant le règlement ANC N° 2021-09 du 5 novembre 2021 relatif au plan comptable des organismes de placement collectif immobilier](normes/anc/reglement_2024_01/README.md) | 4 | 0 | 0 % |
+| [Règlement ANC n° 2024-02 du 5 juillet 2024 modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2024_02/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2024-03 du 6 septembre 2024 modifiant le règlement ANC N° 2017-02 du 5 juillet 2017 aux comptes annuels et consolidés du groupe Action Logement](normes/anc/reglement_2024_03/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2024-04 du 6 septembre 2024 relatif aux dates d’entrée en vigueur de deux règlements](normes/anc/reglement_2024_04/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2024-05 du 3 octobre 2024 modifiant le règlement ANC N° 2020-01 du 9 octobre 2020 relatif aux comptes consolidés](normes/anc/reglement_2024_05/README.md) | 24 | 0 | 0 % |
+| [Règlement ANC n° 2024-06 du 4 octobre 2024 relatif aux comptes annuels des sociétés d’épargne forestière et des groupements forestiers d’investissement](normes/anc/reglement_2024_06/README.md) | 34 | 0 | 0 % |
+| [Règlement ANC n° 2024-07 du 6 décembre 2024 relatif à la distinction dettes – autres fonds propres, modifiant divers règlements de l’ANC](normes/anc/reglement_2024_07/README.md) | 6 | 0 | 0 % |
+| [Règlement ANC n° 2025-01 du 7 février 2025 modifiant divers règlements de l’ANC](normes/anc/reglement_2025_01/README.md) | 0 | 0 | 0 % |
+| [Règlement ANC n° 2025-02 du 4 avril 2025 relatif aux articles 48 et 95 de la loi n° 2025-127 du 14 février 2025 de finances pour 2025, modifiant le règlement ANC N° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2025_02/README.md) | 2 | 0 | 0 % |
+| [Règlement ANC n° 2025-03 du 4 avril 2025 relatif au plan de comptes des commissaires de justice](normes/anc/reglement_2025_03/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2025-04 du 4 avril 2025 relatif au plan de comptes des huissiers de justice](normes/anc/reglement_2025_04/README.md) | 3 | 0 | 0 % |
+| [Règlement ANC n° 2025-05 du 5 décembre 2025 modifiant les règlements ANC N° 2023-03 et N° 2015-04](normes/anc/reglement_2025_05/README.md) | 3 | 0 | 0 % |
 | [Règlement ANC n° 2026-01 du 9 janvier 2026 relatif aux crypto-actifs et assimilés, modifiant les règlements ANC n° 2014-03 et 2018-06](normes/anc/reglement_2026_01/README.md) | 9 | 0 | 0 % |
 | [Règlement ANC n° 2026-02 du 9 janvier 2026 modifiant le règlement ANC n° 2014-07 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2026_02/README.md) | 12 | 0 | 0 % |
 | [Règlement ANC n° 2026-03 du 6 mars 2026 modifiant divers règlements de l'ANC](normes/anc/reglement_2026_03/README.md) | 4 | 0 | 0 % |
@@ -140,15 +201,20 @@ comptables, its articles; then those written in Catala. Written by
 - Code général des impôts, [article 220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr): module Cgi_220_quinquies
 - Code général des impôts, [article 223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.catala_fr): module Cgi_223
 - Code général des impôts, [article 235 ter ZC](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_3/section_19/article_235_ter_zc.catala_fr): module Cgi_235_ter_zc
+- Code général des impôts, [article 278](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/a/article_278.catala_fr): module Cgi_278
+- Code général des impôts, [article 278-0 bis](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/b/article_278_0_bis.catala_fr): module Cgi_278_0_bis
+- Code général des impôts, [article 279](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_5/i/b/article_279.catala_fr): module Cgi_279
 - Code général des impôts, [article 287](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_7/i/b/article_287.catala_fr): module Cgi_287
 - Code général des impôts, [article 293 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_b.catala_fr): module Cgi_293_b
 - Code général des impôts, [article 293 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_8_bis/article_293_d.catala_fr): module Cgi_293_d
+- Code général des impôts, [article 296](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/i/article_296.catala_fr): module Cgi_296
 - Code général des impôts, [article 298](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/iii/article_298.catala_fr): module Cgi_298
 - Code général des impôts, [article 1657](codes/code_general_des_impots/livre_2/chapitre_1/section_1/i/1/article_1657.catala_fr): module Cgi_1657
 - Code général des impôts, [article 1668](codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr): module Cgi_1668
 - Code général des impôts, annexe II, [article 205](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_205.catala_fr): module Cgian2_205
 - Code général des impôts, annexe II, [article 206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr): module Cgian2_206
 - Code général des impôts, annexe III, [article 359](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/3/article_359.catala_fr): module Cgian3_359
+- Code des impositions sur les biens et services, [article L213-151](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_1/chapitre_3/section_4/sous_section_1/article_l213_151.catala_fr): module Cibs_l213_151
 - Code des impositions sur les biens et services, [article L221-38](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_2/chapitre_1/section_6/sous_section_3/article_l221_38.catala_fr): module Cibs_l221_38
 - Code des impositions sur les biens et services, [article L233-3](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_1/article_l233_3.catala_fr): module Cibs_l233_3
 - Code des impositions sur les biens et services, [article L233-9](codes/code_des_impositions_sur_les_biens_et_services/partie_legislative/livre_2/titre_3/chapitre_3/section_1/sous_section_2/paragraphe_1/article_l233_9.catala_fr): module Cibs_l233_9

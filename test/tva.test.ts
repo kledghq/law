@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deductibleVat, deductionCoefficient, fuelVatDeduction, proratedFranchiseCeiling, type Applicable, type Dated } from '../src/index.js'
+import { deductibleVat, deductionCoefficient, fuelVatDeduction, proratedFranchiseCeiling, vatRates, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -61,5 +61,21 @@ describe('proratedFranchiseCeiling', () => {
     const r = applied(proratedFranchiseCeiling({ asOf: '2027-06-30', year: 2027, activityStart: '2027-12-31', ceilingCents: 2 ** 33 }))
     expect(r.ceilingCents).toBe(23_534_067)
     expect(r.sources[0].label).toContain('L233-13')
+  })
+})
+
+describe('vatRates', () => {
+  it('gives the mainland rates of the CGI until 2026', () => {
+    expect(applied(vatRates({ asOf: '2026-12-31', territory: 'mainland' }))).toMatchObject({ normalBp: 2000, intermediateBp: 1000, reducedBp: 550, version: 'Cgi278_2014_01_01' })
+  })
+  it('gives the overseas rates of CGI 296', () => {
+    expect(applied(vatRates({ asOf: '2025-06-30', territory: 'overseas' }))).toMatchObject({ normalBp: 850, intermediateBp: 210, reducedBp: 210 })
+  })
+  it('reads the CIBS table from 2027', () => {
+    expect(applied(vatRates({ asOf: '2027-01-01', territory: 'corsica' }))).toMatchObject({ normalBp: 2000, intermediateBp: 1000, reducedBp: 550, superReducedBp: 210, zeroBp: 0 })
+    expect(applied(vatRates({ asOf: '2030-07-01', territory: 'overseas' }))).toMatchObject({ normalBp: 850, intermediateBp: 210, reducedBp: 210, superReducedBp: 210 })
+  })
+  it('has no rule before 2014', () => {
+    expect(vatRates({ asOf: '2013-12-31', territory: 'mainland' }).applicable).toBe(false)
   })
 })

@@ -11,6 +11,11 @@ import * as FuelCgi from '../generated/Cgi_298.js'
 import * as Prorata from '../generated/Cgi_293_d.js'
 import * as ProrataCibs from '../generated/Cibs_l233_13.js'
 import * as FuelCibs from '../generated/Cibs_l221_38.js'
+import * as Rate278 from '../generated/Cgi_278.js'
+import * as Rate279 from '../generated/Cgi_279.js'
+import * as Rate2780bis from '../generated/Cgi_278_0_bis.js'
+import * as RateDom from '../generated/Cgi_296.js'
+import * as RateCibs from '../generated/Cibs_l213_151.js'
 
 // Franchise en base de TVA
 
@@ -321,4 +326,57 @@ export function proratedFranchiseCeiling(input: { asOf: string; year: number; ac
   const id = { Cgi293d2008_08_06: 'LEGIARTI000019288097', Cgi293d2025_01_01: 'LEGIARTI000048826679', Cgi293d2025_03_01: 'LEGIARTI000052488147' }[texte.tag]
   const r = Prorata.plafondAjuste(args)
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 293 D, III', id)], ceilingCents: cents(r.plafondAjuste) }
+}
+
+// VAT rates (CGI art. 278, 279, 278-0 bis and 296; CIBS art. L213-151 from 2027)
+
+export type VatTerritory = 'mainland' | 'corsica' | 'overseas'
+
+/** The general VAT rates on a day, in basis points (2000 = 20 %). */
+export interface VatRates {
+  /** Taux normal. */
+  normalBp: number
+  /** Taux intermédiaire (CIBS), taux réduit of CGI 279. */
+  intermediateBp: number
+  /** Taux réduit (CGI 278-0 bis). */
+  reducedBp: number
+  /** Taux très réduit; from 2027 only (CIBS L213-151): before, the 2,1 % rates are set article by article. */
+  superReducedBp?: number
+  /** Taux nul; from 2027 only (CIBS L213-151). */
+  zeroBp?: number
+}
+
+const bp = (d: R.Decimal): number => Number((d.num * 10000n) / d.den)
+
+/**
+ * The general VAT rates in force on `asOf` in a territory: mainland France
+ * and Corsica (its particular rates of CGI 297 / CIBS L213-152 aside), or
+ * Guadeloupe, Martinique and La Réunion. Which rate applies to a good or a
+ * service is not computed here.
+ */
+export function vatRates(input: { asOf: string; territory: VatTerritory }): Dated<VatRates> {
+  const asOf = day(input.asOf)
+  const overseas = input.territory === 'overseas'
+  const cibs = RateCibs.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (cibs.tag !== 'AucunTexte') {
+    const T = RateCibs.Territoire
+    const r = RateCibs.niveauxTaux({ dateAppreciationIn: asOf, territoireIn: (overseas ? T.GuadeloupeMartiniqueReunion : T.Metropole)(null) })
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L213-151', 'LEGIARTI000054526012')],
+      normalBp: bp(r.normal), intermediateBp: bp(r.intermediaire), reducedBp: bp(r.reduit), superReducedBp: bp(r.tresReduit), zeroBp: bp(r.nul) }
+  }
+  const t278 = Rate278.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t278.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (overseas) {
+    const t = RateDom.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (t.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const r = RateDom.taux({ dateAppreciationIn: asOf })
+    return { applicable: true, asOf: input.asOf, version: t.tag, sources: [art('CGI, art. 296', 'LEGIARTI000028419532')],
+      normalBp: bp(r.tauxNormal), intermediateBp: bp(r.tauxReduit), reducedBp: bp(r.tauxReduit) }
+  }
+  const normal = Rate278.taux({ dateAppreciationIn: asOf }).taux
+  const intermediate = Rate279.taux({ dateAppreciationIn: asOf }).taux
+  const reduced = Rate2780bis.taux({ dateAppreciationIn: asOf }).taux
+  return { applicable: true, asOf: input.asOf, version: t278.tag,
+    sources: [art('CGI, art. 278', 'LEGIARTI000026950057'), art('CGI, art. 279', 'LEGIARTI000053562872'), art('CGI, art. 278-0 bis', 'LEGIARTI000053562844')],
+    normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced) }
 }

@@ -1,0 +1,168 @@
+> Module Cibs_l213_151
+
+## Code des impositions sur les biens et services, article L213-151
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 1 : Niveaux des taux_
+
+**What this article computes.** The levels of the VAT rates by territory (scope NiveauxTaux). Versions held: one section per version
+below. Before 2027-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213151_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Territoire:
+  -- Métropole
+  -- GuadeloupeMartiniqueRéunion
+
+déclaration champ d'application NiveauxTaux:
+  entrée date_appréciation contenu date
+  # Corse : niveaux de la métropole ; ses taux particuliers relèvent des
+  # sous-sections 2 à 7.
+  entrée territoire contenu Territoire
+  interne texte contenu Texte
+  résultat normal contenu décimal
+  résultat intermédiaire contenu décimal
+  résultat réduit contenu décimal
+  résultat très_réduit contenu décimal
+  résultat nul contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213151_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054526012
+
+Les niveaux des taux mentionnés au 1° de l'article L. 213-150, déterminés en
+fonction de la localisation de l'opération en cause dans les conditions
+prévues à l'article L. 213-152, sont les suivants :
+
+DÉNOMINATION DU TAUX
+
+NIVEAU EN MÉTROPOLE
+
+NIVEAU
+
+EN GUADELOUPE, EN MARTINIQUE
+
+ET À LA RÉUNION
+
+Taux normal
+
+20 %
+
+8,5 %
+
+Taux intermédiaire
+
+10 %
+
+2,1 %
+
+Taux réduit
+
+5,5 %
+
+Taux très réduit
+
+2,1 %
+
+Taux nul
+
+0 %
+
+Les niveaux des taux particuliers mentionnés au 2° du même article L. 213-150,
+également déterminés en fonction de la localisation de l'opération en cause
+dans les conditions prévues à l'article L. 213-152, sont ceux prévus par les
+dispositions des sous-sections 2 à 7 de la présente section qui sont
+spécifiques aux biens ou services qui en relèvent.
+
+
+```catala
+# Dans le tableau, le taux de 2,1 % de la Guadeloupe, de la Martinique et
+# de La Réunion couvre trois lignes (taux intermédiaire, réduit et très
+# réduit) et le taux nul de 0 % les deux colonnes.
+champ d'application NiveauxTaux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition normal sous condition texte sous forme Cibsl213151_2027_01_01
+  conséquence égal à
+    selon territoire sous forme
+    -- Métropole: 20%
+    -- GuadeloupeMartiniqueRéunion: 8,5%
+  définition intermédiaire sous condition texte sous forme Cibsl213151_2027_01_01
+  conséquence égal à
+    selon territoire sous forme
+    -- Métropole: 10%
+    -- GuadeloupeMartiniqueRéunion: 2,1%
+  définition réduit sous condition texte sous forme Cibsl213151_2027_01_01
+  conséquence égal à
+    selon territoire sous forme
+    -- Métropole: 5,5%
+    -- GuadeloupeMartiniqueRéunion: 2,1%
+  définition très_réduit sous condition texte sous forme Cibsl213151_2027_01_01
+  conséquence égal à 2,1%
+  définition nul sous condition texte sous forme Cibsl213151_2027_01_01
+  conséquence égal à 0%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMétropole:
+  résultat r contenu NiveauxTaux
+
+champ d'application TestMétropole:
+  définition r égal à résultat de NiveauxTaux avec {
+    -- date_appréciation: |2027-01-01|
+    -- territoire: Métropole
+  }
+  assertion r.normal = 20%
+  assertion r.intermédiaire = 10%
+  assertion r.réduit = 5,5%
+  assertion r.très_réduit = 2,1%
+  assertion r.nul = 0%
+
+#[test]
+déclaration champ d'application TestOutreMer:
+  résultat r contenu NiveauxTaux
+
+champ d'application TestOutreMer:
+  définition r égal à résultat de NiveauxTaux avec {
+    -- date_appréciation: |2030-07-01|
+    -- territoire: GuadeloupeMartiniqueRéunion
+  }
+  assertion r.normal = 8,5%
+  assertion r.intermédiaire = 2,1%
+  assertion r.réduit = 2,1%
+  assertion r.très_réduit = 2,1%
+```

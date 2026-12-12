@@ -1,0 +1,1728 @@
+> Module Cgi_279
+
+## Code général des impôts, article 279
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; B : Taux réduit_
+
+**What this article computes.** The taux réduit of 10 % (scope Taux), called taux intermédiaire in the CIBS. Versions held: one section per version
+below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi279_2014_01_01
+  -- Cgi279_2014_12_30
+  -- Cgi279_2017_12_30
+  -- Cgi279_2018_01_01
+  -- Cgi279_2018_03_01
+  -- Cgi279_2019_12_30
+  -- Cgi279_2021_01_01
+  -- Cgi279_2023_07_12
+  -- Cgi279_2023_12_31
+  -- Cgi279_2026_02_21
+  -- Cgi279_2026_03_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Taux:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi279_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2014-12-30|
+  conséquence égal à Cgi279_2014_12_30
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2017-12-30|
+  conséquence égal à Cgi279_2017_12_30
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi279_2018_01_01
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2018-03-01|
+  conséquence égal à Cgi279_2018_03_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2019-12-30|
+  conséquence égal à Cgi279_2019_12_30
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Cgi279_2021_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2023-07-12|
+  conséquence égal à Cgi279_2023_07_12
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2023-12-31|
+  conséquence égal à Cgi279_2023_12_31
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi279_2026_02_21
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cgi279_2026_03_01
+
+  exception version_11
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2014-01-01 au 2014-12-30 | LEGIARTI000028416998
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logement dans les terrains de camping classés, lorsque
+l'exploitant du terrain de camping délivre une note dans les conditions fixées
+au a ter, assure l'accueil et consacre 1,5 % de son chiffre d'affaires total
+hors taxes à des dépenses de publicité, ou si l'hébergement est assuré par un
+tiers lorsque celui-ci consacre 1,5 % de son chiffre d'affaires total en
+France à la publicité ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret ;
+
+a ter. Les locations d'emplacements sur les terrains de camping classés, à
+condition que soit délivrée à tout client une note d'un modèle agréé par
+l'administration indiquant les dates de séjour et le montant de la somme due ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les spectacles suivants :
+
+foires, salons, expositions autorisés ;
+
+jeux et manèges forains à l'exception des appareils automatiques autres que
+ceux qui sont assimilés à des loteries foraines en application de l'article L.
+322-5 du code de la sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. les droits d'entrée pour la visite des parcs zoologiques et botaniques,
+des musées, monuments, grottes et sites ainsi que des expositions culturelles
+;
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. les travaux sylvicoles et d'exploitation forestière réalisés au
+profit d'exploitants agricoles, y compris les travaux d'entretien des sentiers
+forestiers, ainsi que les travaux de prévention des incendies de forêt menés
+par des associations syndicales autorisées ayant pour objet la réalisation de
+ces travaux ;
+
+b octies. Les abonnements souscrits par les usagers afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Le taux prévu à l'article 278 est applicable lorsque la distribution de
+services de télévision est comprise dans une offre unique qui comporte pour un
+prix forfaitaire l'accès à un réseau de communications électroniques au sens
+du 2° de l'article L. 32 du code des postes et des communications
+électroniques. Néanmoins, lorsque les droits de distribution des services de
+télévision ont été acquis en tout ou partie contre rémunération par le
+fournisseur des services, le taux réduit de 10 % est applicable à la part de
+l'abonnement correspondante. Cette part est égale, en fonction du choix opéré
+par le distributeur des services, soit aux sommes payées, par usager, pour
+l'acquisition des droits susmentionnés, soit au prix auquel les services
+correspondant aux mêmes droits sont distribués effectivement par ce
+distributeur dans une offre de services de télévision distincte de l'accès à
+un réseau de communications électroniques.
+
+b nonies. les droits d'entrée perçus pour la visite des parcs à décors animés
+qui illustrent un thème culturel et pour la pratique des activités directement
+liées à ce thème.
+
+Les attractions, manèges, spectacles, loteries, jeux et divertissements
+sportifs présentés à titre accessoire dans ces parcs demeurent soumis au taux
+qui leur est propre. Il en est de même des recettes procurées par la vente
+d'articles divers et des ventes à consommer sur place.
+
+Lorsqu'un prix forfaitaire et global donne l'accès à l'ensemble des
+manifestations organisées, l'exploitant doit faire apparaître dans sa
+comptabilité une ventilation des recettes correspondant à chaque taux. La
+détermination de l'assiette de l'impôt s'effectue sur une base réelle ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2014-12-30 au 2017-12-30 | LEGIARTI000030061519
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logement dans les terrains de camping classés, lorsque
+l'exploitant du terrain de camping délivre une note dans les conditions fixées
+au a ter, assure l'accueil et consacre 1,5 % de son chiffre d'affaires total
+hors taxes à des dépenses de publicité, ou si l'hébergement est assuré par un
+tiers lorsque celui-ci consacre 1,5 % de son chiffre d'affaires total en
+France à la publicité ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret ;
+
+a ter. Les locations d'emplacements sur les terrains de camping classés, à
+condition que soit délivrée à tout client une note d'un modèle agréé par
+l'administration indiquant les dates de séjour et le montant de la somme due ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les spectacles suivants :
+
+foires, salons, expositions autorisés ;
+
+jeux et manèges forains à l'exception des appareils automatiques autres que
+ceux qui sont assimilés à des loteries foraines en application de l'article L.
+322-5 du code de la sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. les droits d'entrée pour la visite des parcs zoologiques et botaniques,
+des musées, monuments, grottes et sites ainsi que des expositions culturelles
+;
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. les travaux sylvicoles et d'exploitation forestière réalisés au
+profit d'exploitants agricoles, y compris les travaux d'entretien des sentiers
+forestiers, ainsi que les travaux de prévention des incendies de forêt menés
+par des associations syndicales autorisées ayant pour objet la réalisation de
+ces travaux ;
+
+b octies. Les abonnements souscrits par les usagers afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Le taux prévu à l'article 278 est applicable lorsque la distribution de
+services de télévision est comprise dans une offre unique qui comporte pour un
+prix forfaitaire l'accès à un réseau de communications électroniques au sens
+du 2° de l'article L. 32 du code des postes et des communications
+électroniques. Néanmoins, lorsque les droits de distribution des services de
+télévision ont été acquis en tout ou partie contre rémunération par le
+fournisseur des services, le taux réduit de 10 % est applicable à la part de
+l'abonnement correspondante. Cette part est égale aux sommes payées, par
+usager, pour l'acquisition des droits susmentionnés.
+
+b nonies. les droits d'entrée perçus pour la visite des parcs à décors animés
+qui illustrent un thème culturel et pour la pratique des activités directement
+liées à ce thème.
+
+Les attractions, manèges, spectacles, loteries, jeux et divertissements
+sportifs présentés à titre accessoire dans ces parcs demeurent soumis au taux
+qui leur est propre. Il en est de même des recettes procurées par la vente
+d'articles divers et des ventes à consommer sur place.
+
+Lorsqu'un prix forfaitaire et global donne l'accès à l'ensemble des
+manifestations organisées, l'exploitant doit faire apparaître dans sa
+comptabilité une ventilation des recettes correspondant à chaque taux. La
+détermination de l'assiette de l'impôt s'effectue sur une base réelle ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2017-12-30 au 2018-01-01 | LEGIARTI000036365705
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logement dans les terrains de camping classés, lorsque
+l'exploitant du terrain de camping délivre une note dans les conditions fixées
+au a ter, assure l'accueil et consacre 1,5 % de son chiffre d'affaires total
+hors taxes à des dépenses de publicité, ou si l'hébergement est assuré par un
+tiers lorsque celui-ci consacre 1,5 % de son chiffre d'affaires total en
+France à la publicité ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret ;
+
+a ter. Les locations d'emplacements sur les terrains de camping classés, à
+condition que soit délivrée à tout client une note d'un modèle agréé par
+l'administration indiquant les dates de séjour et le montant de la somme due ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les spectacles suivants :
+
+foires, salons, expositions autorisés ;
+
+jeux et manèges forains à l'exception des appareils automatiques autres que
+ceux qui sont assimilés à des loteries foraines en application de l'article L.
+322-5 du code de la sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. les droits d'entrée pour la visite des parcs botaniques, des musées,
+monuments, grottes et sites ainsi que des expositions culturelles ;
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. les travaux sylvicoles et d'exploitation forestière réalisés au
+profit d'exploitants agricoles, y compris les travaux d'entretien des sentiers
+forestiers, ainsi que les travaux de prévention des incendies de forêt menés
+par des associations syndicales autorisées ayant pour objet la réalisation de
+ces travaux ;
+
+b octies. Les abonnements souscrits par les usagers afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Le taux prévu à l'article 278 est applicable lorsque la distribution de
+services de télévision est comprise dans une offre unique qui comporte pour un
+prix forfaitaire l'accès à un réseau de communications électroniques au sens
+du 2° de l'article L. 32 du code des postes et des communications
+électroniques. Néanmoins, lorsque les droits de distribution des services de
+télévision ont été acquis en tout ou partie contre rémunération par le
+fournisseur des services, le taux réduit de 10 % est applicable à la part de
+l'abonnement correspondante. Cette part est égale aux sommes payées, par
+usager, pour l'acquisition des droits susmentionnés.
+
+b nonies. les droits d'entrée perçus pour la visite des parcs à décors animés
+qui illustrent un thème culturel et pour la pratique des activités directement
+liées à ce thème.
+
+Les attractions, manèges, spectacles, loteries, jeux et divertissements
+sportifs présentés à titre accessoire dans ces parcs demeurent soumis au taux
+qui leur est propre. Il en est de même des recettes procurées par la vente
+d'articles divers et des ventes à consommer sur place.
+
+Lorsqu'un prix forfaitaire et global donne l'accès à l'ensemble des
+manifestations organisées, l'exploitant doit faire apparaître dans sa
+comptabilité une ventilation des recettes correspondant à chaque taux. La
+détermination de l'assiette de l'impôt s'effectue sur une base réelle ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2018-01-01 au 2018-03-01 | LEGIARTI000036444245
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logement dans les terrains de camping classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret ;
+
+a ter. Les locations d'emplacements sur les terrains de camping classés, à
+condition que soit délivrée à tout client une note d'un modèle agréé par
+l'administration indiquant les dates de séjour et le montant de la somme due ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les spectacles suivants :
+
+foires, salons, expositions autorisés ;
+
+jeux et manèges forains à l'exception des appareils automatiques autres que
+ceux qui sont assimilés à des loteries foraines en application de l'article L.
+322-5 du code de la sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. les droits d'entrée pour la visite des parcs botaniques, des musées,
+monuments, grottes et sites ainsi que des expositions culturelles ;
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. les travaux sylvicoles et d'exploitation forestière réalisés au
+profit d'exploitants agricoles, y compris les travaux d'entretien des sentiers
+forestiers, ainsi que les travaux de prévention des incendies de forêt menés
+par des associations syndicales autorisées ayant pour objet la réalisation de
+ces travaux ;
+
+b octies. Les abonnements souscrits par les usagers afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Le taux prévu à l'article 278 est applicable lorsque la distribution de
+services de télévision est comprise dans une offre unique qui comporte pour un
+prix forfaitaire l'accès à un réseau de communications électroniques au sens
+du 2° de l'article L. 32 du code des postes et des communications
+électroniques. Néanmoins, lorsque les droits de distribution des services de
+télévision ont été acquis en tout ou partie contre rémunération par le
+fournisseur des services, le taux réduit de 10 % est applicable à la part de
+l'abonnement correspondante. Cette part est égale aux sommes payées, par
+usager, pour l'acquisition des droits susmentionnés.
+
+b nonies. les droits d'entrée perçus pour la visite des parcs à décors animés
+qui illustrent un thème culturel et pour la pratique des activités directement
+liées à ce thème.
+
+Les attractions, manèges, spectacles, loteries, jeux et divertissements
+sportifs présentés à titre accessoire dans ces parcs demeurent soumis au taux
+qui leur est propre. Il en est de même des recettes procurées par la vente
+d'articles divers et des ventes à consommer sur place.
+
+Lorsqu'un prix forfaitaire et global donne l'accès à l'ensemble des
+manifestations organisées, l'exploitant doit faire apparaître dans sa
+comptabilité une ventilation des recettes correspondant à chaque taux. La
+détermination de l'assiette de l'impôt s'effectue sur une base réelle ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2018-03-01 au 2019-12-30 | LEGIARTI000036426346
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les spectacles suivants :
+
+foires, salons, expositions autorisés ;
+
+jeux et manèges forains à l'exception des appareils automatiques autres que
+ceux qui sont assimilés à des loteries foraines en application de l'article L.
+322-5 du code de la sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. les droits d'entrée pour la visite des parcs botaniques, des musées,
+monuments, grottes et sites ainsi que des expositions culturelles ;
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. les travaux sylvicoles et d'exploitation forestière réalisés au
+profit d'exploitants agricoles, y compris les travaux d'entretien des sentiers
+forestiers, ainsi que les travaux de prévention des incendies de forêt menés
+par des associations syndicales autorisées ayant pour objet la réalisation de
+ces travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Lorsque la distribution de services de télévision est comprise dans une offre,
+composée ou non de plusieurs autres offres, qui comprend l'accès à un réseau
+de communications électroniques au sens du 2° de l'article L. 32 du code des
+postes et des communications électroniques ou à un équipement terminal au sens
+du 10° du même article L. 32, le taux réduit est applicable au supplément de
+prix payé par le client par rapport à une offre identique, mais ne comprenant
+pas tout ou partie de ces services de télévision, commercialisée dans des
+conditions comparables. Le cas échéant, cette assiette est majorée de celle
+établie pour l'application du taux réduit à cette autre offre.
+
+A défaut d'une telle autre offre, le taux réduit est applicable aux sommes
+payées, par client, pour l'acquisition des droits de distribution des services
+de télévision, dans la limite, le cas échéant, du prix auquel les services de
+télévision afférents aux mêmes droits sont commercialisés par ailleurs par le
+fournisseur.
+
+b nonies. les droits d'entrée perçus pour la visite des parcs à décors animés
+qui illustrent un thème culturel et pour la pratique des activités directement
+liées à ce thème.
+
+Les attractions, manèges, spectacles, loteries, jeux et divertissements
+sportifs présentés à titre accessoire dans ces parcs demeurent soumis au taux
+qui leur est propre. Il en est de même des recettes procurées par la vente
+d'articles divers et des ventes à consommer sur place.
+
+Lorsqu'un prix forfaitaire et global donne l'accès à l'ensemble des
+manifestations organisées, l'exploitant doit faire apparaître dans sa
+comptabilité une ventilation des recettes correspondant à chaque taux. La
+détermination de l'assiette de l'impôt s'effectue sur une base réelle ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2019-12-30 au 2021-01-01 | LEGIARTI000041496726
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement et aux trois quarts du prix de pension ou de
+demi-pension dans les établissements d'hébergement ; ce taux s'applique aux
+locations meublées dans les mêmes conditions que pour les établissements
+d'hébergement ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé) ;
+
+b quater. Les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2023, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+Lorsque la distribution de services de télévision est comprise dans une offre,
+composée ou non de plusieurs autres offres, qui comprend l'accès à un réseau
+de communications électroniques au sens du 2° de l'article L. 32 du code des
+postes et des communications électroniques ou à un équipement terminal au sens
+du 10° du même article L. 32, le taux réduit est applicable au supplément de
+prix payé par le client par rapport à une offre identique, mais ne comprenant
+pas tout ou partie de ces services de télévision, commercialisée dans des
+conditions comparables. Le cas échéant, cette assiette est majorée de celle
+établie pour l'application du taux réduit à cette autre offre.
+
+A défaut d'une telle autre offre, le taux réduit est applicable aux sommes
+payées, par client, pour l'acquisition des droits de distribution des services
+de télévision, dans la limite, le cas échéant, du prix auquel les services de
+télévision afférents aux mêmes droits sont commercialisés par ailleurs par le
+fournisseur.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2021-01-01 au 2023-07-12 | LEGIARTI000041467650
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement dans les établissements d'hébergement ; ce taux
+s'applique aux locations meublées dans les mêmes conditions que pour les
+établissements d'hébergement ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé)
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2023, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Lorsqu'elles ne relèvent pas du taux réduit prévu au M de l'article 278-0
+bis, les prestations de collecte et de traitement des déchets des ménages et
+des autres déchets que les collectivités mentionnées à l'article L. 2224-13 du
+code général des collectivités territoriales peuvent, eu égard à leurs
+caractéristiques et aux quantités produites, collecter et traiter sans
+sujétions techniques particulières, ainsi que les prestations de services qui
+concourent au bon déroulement de ces opérations ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2021-01-01 au 2020-12-31 | LEGIARTI000042910092
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement dans les établissements d'hébergement ; ce taux
+s'applique aux locations meublées dans les mêmes conditions que pour les
+établissements d'hébergement ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé) ;
+
+b quater. Les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2023, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Les prestations de collecte, de tri et de traitement des déchets visés aux
+articles L. 2224-13 et L. 2224-14 du code général des collectivités
+territoriales, portant sur des matériaux ayant fait l'objet d'un contrat
+conclu entre une commune ou un établissement public de coopération
+intercommunale et un organisme ou une entreprise agréé au titre de l'article
+L. 541-2 du code de l'environnement ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2023-07-12 au 2023-12-31 | LEGIARTI000047810848
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture de logement dans les établissements d'hébergement ; ce taux
+s'applique aux locations meublées dans les mêmes conditions que pour les
+établissements d'hébergement ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé)
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2025, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Lorsqu'elles ne relèvent pas du taux réduit prévu au M de l'article 278-0
+bis, les prestations de collecte et de traitement des déchets des ménages et
+des autres déchets que les collectivités mentionnées à l'article L. 2224-13 du
+code général des collectivités territoriales peuvent, eu égard à leurs
+caractéristiques et aux quantités produites, collecter et traiter sans
+sujétions techniques particulières, ainsi que les prestations de services qui
+concourent au bon déroulement de ces opérations ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2023-12-31 au 2026-02-21 | LEGIARTI000048827223
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture d'un hébergement dans le cadre du secteur hôtelier ou de
+secteurs ayant une fonction similaire et répondant aux conditions fixées au b
+du 4° de l'article 261 D ;
+
+A la location de logements meublés répondant aux conditions fixées au b bis du
+même 4° ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé)
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2025, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Lorsqu'elles ne relèvent pas du taux réduit prévu au M de l'article 278-0
+bis, les prestations de collecte et de traitement des déchets des ménages et
+des autres déchets que les collectivités mentionnées à l'article L. 2224-13 du
+code général des collectivités territoriales peuvent, eu égard à leurs
+caractéristiques et aux quantités produites, collecter et traiter sans
+sujétions techniques particulières, ainsi que les prestations de services qui
+concourent au bon déroulement de ces opérations ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2026-02-21 au 2026-03-01 | LEGIARTI000053574745
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture d'un hébergement dans le cadre du secteur hôtelier ou de
+secteurs ayant une fonction similaire et répondant aux conditions fixées au b
+du 4° de l'article 261 D ;
+
+A la location de logements meublés répondant aux conditions fixées au b bis du
+même 4° ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé)
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2028, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. Lorsqu'elles ne relèvent pas du taux réduit prévu au M de l'article 278-0
+bis, les prestations de collecte et de traitement des déchets des ménages et
+des autres déchets que les collectivités mentionnées à l'article L. 2224-13 du
+code général des collectivités territoriales peuvent, eu égard à leurs
+caractéristiques et aux quantités produites, collecter et traiter sans
+sujétions techniques particulières, ainsi que les prestations de services qui
+concourent au bon déroulement de ces opérations ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+### Version du 2026-03-01 au 2027-01-01 | LEGIARTI000053562872
+
+La taxe sur la valeur ajoutée est perçue au taux réduit de 10 % en ce qui
+concerne :
+
+a. Les prestations relatives :
+
+A la fourniture d'un hébergement dans le cadre du secteur hôtelier ou de
+secteurs ayant une fonction similaire et répondant aux conditions fixées au b
+du 4° de l'article 261 D ;
+
+A la location de logements meublés répondant aux conditions fixées au b bis du
+même 4° ;
+
+A la fourniture de logements dans les terrains de campings classés et à la
+location d'emplacement sur les terrains de campings classés ;
+
+A la location d'aires d'accueil ou de terrains de passage des gens du voyage ;
+
+a bis. Les recettes provenant de la fourniture des repas dans les cantines
+d'entreprises et répondant aux conditions qui sont fixées par décret, à
+l'exclusion de celles relatives aux boissons alcooliques qui relèvent du taux
+prévu à l'article 278 ;
+
+a ter. (Abrogé) ;
+
+a quater. (Abrogé) ;
+
+a quinquies. Les prestations de soins dispensées par les établissements
+thermaux autorisés dans les conditions fixées par l'article L. 162-21 du code
+de la sécurité sociale ;
+
+b. 1° Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants des services de distribution d'eau et
+d'assainissement.
+
+2° Les taxes, surtaxes et redevances perçues sur les usagers des réseaux
+d'assainissement ;
+
+b bis. Les loteries foraines mentionnées à l'article L. 322-5 du code de la
+sécurité intérieure ;
+
+b bis a. (Abrogé) ;
+
+b ter. (Abrogé)
+
+b quater. les transports de voyageurs ;
+
+b quinquies. (Abrogé) ;
+
+b sexies. (Abrogé) ;
+
+b septies. S'ils sont réalisés jusqu'au 31 décembre 2028, les travaux
+sylvicoles et d'exploitation forestière réalisés au profit d'exploitants
+agricoles, y compris les travaux d'entretien des sentiers forestiers, ainsi
+que les travaux de prévention des incendies de forêt menés par des
+associations syndicales autorisées ayant pour objet la réalisation de ces
+travaux ;
+
+b octies. Les abonnements souscrits par les clients afin de recevoir les
+services de télévision mentionnés à l'article 2 de la loi n° 86-1067 du 30
+septembre 1986 relative à la liberté de communication.
+
+b nonies. Les droits d'admission aux expositions, sites et installations à
+caractère culturel, ludique, éducatif ou professionnel.
+
+Le présent b nonies ne s'applique pas aux opérations relevant de l'article
+278-0 bis ou aux sommes payées pour utiliser des installations ou des
+équipements sportifs, assister à des spectacles, faire fonctionner des
+appareils automatiques ou participer à des jeux d'argent et de hasard ;
+
+b decies. (Abrogé) ;
+
+c, d, e. (Abrogés à compter du 1er janvier 1993) ;
+
+f. (Abrogé) ;
+
+g. Les cessions des droits patrimoniaux reconnus par la loi aux auteurs des
+oeuvres de l'esprit et aux artistes-interprètes ainsi que de tous droits
+portant sur les oeuvres cinématographiques et sur les livres.
+
+Cette disposition n'est pas applicable aux cessions de droits portant sur des
+oeuvres d'architecture et des logiciels, ainsi qu'aux cessions de droits
+patrimoniaux portant sur des œuvres cinématographiques représentées au cours
+des séances de spectacles cinématographiques mentionnées à l'article L. 214-1
+du code du cinéma et de l'image animée ou dans le cadre de festivals de cinéma
+;
+
+h. (Abrogé) ;
+
+i Les prestations de services fournies à titre exclusif, ou à titre non
+exclusif pour celles qui bénéficient d'une dérogation à la condition
+d'activité exclusive selon l'article L. 7232-1-2 du code du travail, par des
+associations, des entreprises ou des organismes déclarés en application de
+l'article L. 7232-1-1 du même code, et dont la liste est fixée par décret ;
+
+j. Les rémunérations versées par les collectivités territoriales et leurs
+groupements pour la mise en oeuvre d'un contrat d'objectifs et de moyens
+correspondant à l'édition d'un service de télévision locale ;
+
+k. Les remboursements et les rémunérations versés par les communes ou leurs
+groupements aux exploitants assurant les prestations de balayage des caniveaux
+et voies publiques lorsqu'elles se rattachent au service public de voirie
+communale ;
+
+l. Les remboursements et les rémunérations versés par les départements, les
+communes ou leurs groupements aux exploitants assurant les prestations de
+déneigement des voies publiques lorsqu'elles se rattachent à un service public
+de voirie communale ou départementale ;
+
+m. Les ventes à consommer sur place, à l'exclusion de celles relatives aux
+boissons alcooliques qui relèvent du taux prévu à l'article 278 ;
+
+n. Les ventes à emporter ou à livrer de produits alimentaires préparés en vue
+d'une consommation immédiate, à l'exclusion de celles relatives aux boissons
+alcooliques qui relèvent du taux prévu à l'article 278.
+
+
+```catala
+# Toutes les versions tenues depuis le 2014-01-01 fixent ce taux.
+champ d'application Taux:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 10%
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat r contenu Taux
+
+champ d'application TestPremierJour:
+  définition r égal à résultat de Taux avec { -- date_appréciation: |2014-01-01| }
+  assertion r.taux = 10%
+
+#[test]
+déclaration champ d'application TestDernierJour:
+  résultat r contenu Taux
+
+champ d'application TestDernierJour:
+  définition r égal à résultat de Taux avec { -- date_appréciation: |2026-12-31| }
+  assertion r.taux = 10%
+```
