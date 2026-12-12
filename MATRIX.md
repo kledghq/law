@@ -16,7 +16,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 6 | 52 | 20 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2415 | 90 | 7 | 51 | 20 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 4 | 22 | 5 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 6 | 4 | 26 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 3 | 6 | 2 |
@@ -45,8 +45,8 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 
 | Status | Articles |
 |---|---:|
-| In Catala | 17 |
-| Candidate | 104 |
+| In Catala | 18 |
+| Candidate | 103 |
 | Partly computable | 56 |
 | Not suited | 43 |
 
@@ -150,7 +150,7 @@ does not cite ([COVERAGE.md](COVERAGE.md)).
 | CGI | [216](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_216.md) | Candidate |  | `lib/corporate-tax/sources.ts`, `lib/group/tax-integration.ts` | Parent-subsidiary: 5 % share of costs |
 | CGI | [217 octies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_217_octies.md) | Candidate |  | `lib/liasse/form-2033d.ts`, `lib/liasse/form-2058c.ts` | Investment in innovative SMEs: deduction caps |
 | CGI | [219](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/article_219.catala_fr) | In Catala |  | `components/features/remuneration/remuneration-page.tsx`, `lib/annexe/fixed-asset-report.ts`, `lib/corporate-tax/checks.ts` and 12 more | In Catala (rates); the long-term gains rates are not |
-| CGI | [220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.md) | Candidate |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/forms.ts` | Carry-back: 1 M€ cap |
+| CGI | [220 quinquies](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr) | In Catala |  | `lib/corporate-tax/adjustments.ts`, `lib/corporate-tax/forms.ts` | Carry-back: 1 M€ cap, undistributed profit; the créance amount is not written |
 | CGI | [222 bis](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_222_bis.md) | Not suited |  | `lib/liasse/form-2065.ts` | Cited for a form box |
 | CGI | [223](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_7/article_223.md) | Candidate |  | `lib/deadlines/rules.ts`, `lib/liasse/form-2065.ts` | IS return due date |
 | CGI | [223 A](codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_8/1re_sous_section/article_223_a.md) | Partly computable |  | `lib/corporate-tax/checks.ts`, `lib/group/tax-integration.ts`, `lib/liasse/value-added.ts` and 1 more | Tax group: 95 % held, the rest conditions |

@@ -2,7 +2,7 @@
 
 [Code général des impôts](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première Partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](../README.md)
 
-41 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+41 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -11,7 +11,7 @@
 - [4° Crédit d'impôt pour dépenses de production d'oeuvres phonographiques](4/README.md): 1 article
 - [10 ° : Crédit d'impôt pour dépenses de production exécutive d'œuvres cinématographiques et audiovisuelles](10/README.md): 1 article
 - [11° Crédit d'impôt pour dépenses de production de spectacles vivants](11/README.md): 1 article
-- [1° : Report en arrière](1/README.md): 1 article
+- [1° : Report en arrière](1/README.md): 1 article, 1 in Catala
 - [13° : Crédit d'impôt pour dépenses d'édition d'œuvres musicales](13/README.md): 1 article
 - [12° : Crédit d'impôt en faveur des représentations théâtrales d'œuvres dramatiques](12/README.md): 1 article
 - [2° : Crédit d'impôt pour dépenses de production déléguée d'oeuvres cinématographiques ou audiovisuelles](2/README.md): 1 article

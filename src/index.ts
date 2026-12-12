@@ -24,6 +24,7 @@
  *   of 2021 and 2024);
  * - socialContribution: contribution sociale of 3,3 % on the IS (CGI art.
  *   235 ter ZC);
+ * - carryBack: carry-back of a deficit (CGI art. 220 quinquies);
  * - maxPaymentDueDate: latest due date of the general rule of Code de
  *   commerce art. L441-10, I (versions of 2019 and 2027);
  * - companySize: micro, small, medium or large company (Code de commerce

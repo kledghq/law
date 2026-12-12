@@ -5,6 +5,7 @@ import { art, cents, count, day, money, type Dated, type LawSource } from './com
 import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
+import * as Cb from '../generated/Cgi_220_quinquies.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -188,5 +189,65 @@ export function socialContribution(input: SocialContributionInput): Dated<Social
     allowanceCents: cents(r.abattement),
     baseCents: cents(r.base),
     contributionCents: cents(r.contribution),
+  }
+}
+
+// Carry-back of a deficit (CGI art. 220 quinquies)
+
+export interface CarryBackInput {
+  /** Closing day of the exercice of the deficit. */
+  asOf: string
+  /** Deficit of the exercice, as a positive amount. */
+  deficitCents: number
+  /** Amount the option is exercised on; defaults to the whole deficit. */
+  optionCents?: number
+  /** Profit declared for the previous exercice. */
+  previousProfitCents: number
+  /** Part of that profit distributed. */
+  distributedCents?: number
+  /** Part exempt, taxed at the rate of art. 219, I, f, or whose tax was paid with credits or reductions. */
+  excludedCents?: number
+  /** Exercice of a sale or total cessation, merger or similar operation, or liquidation judgment (II). */
+  optionExcluded?: boolean
+}
+
+export interface CarryBack {
+  /** Least of the declared profit, 1 000 000 € and the undistributed, non-excluded profit. */
+  limitCents: number
+  carriedBackCents: number
+  /** Rest of the deficit, carried forward (art. 209). */
+  carriedForwardCents: number
+}
+
+const CARRY_BACK_SOURCES: Record<Exclude<Cb.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi220quinquies2023_01_01: [art('CGI, art. 220 quinquies (version 2023-2024)', 'LEGIARTI000046860020')],
+  Cgi220quinquies2024_07_01: [art('CGI, art. 220 quinquies (version 2024-2025)', 'LEGIARTI000048846455')],
+  Cgi220quinquies2025_06_19: [art('CGI, art. 220 quinquies (version 2025)', 'LEGIARTI000051765044')],
+  Cgi220quinquies2026_01_01: [art('CGI, art. 220 quinquies (version janvier-février 2026)', 'LEGIARTI000053544452')],
+  Cgi220quinquies2026_02_21: [art('CGI, art. 220 quinquies', 'LEGIARTI000053560738')],
+}
+
+/** Part of a deficit carried back to the previous exercice's profit (CGI art. 220 quinquies, I and II). */
+export function carryBack(input: CarryBackInput): Dated<CarryBack> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cb.reportEnArriere({
+    dateAppreciationIn: asOf,
+    deficitIn: money(input.deficitCents, 'deficitCents'),
+    montantOptionIn: money(input.optionCents ?? input.deficitCents, 'optionCents'),
+    beneficePrecedentIn: money(input.previousProfitCents, 'previousProfitCents'),
+    beneficeDistribueIn: money(input.distributedCents ?? 0, 'distributedCents'),
+    beneficeExcluIn: money(input.excludedCents ?? 0, 'excludedCents'),
+    optionExclueIn: input.optionExcluded ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CARRY_BACK_SOURCES[texte.tag],
+    limitCents: cents(r.limite),
+    carriedBackCents: cents(r.deficitReporteEnArriere),
+    carriedForwardCents: cents(r.deficitReportableEnAvant),
   }
 }

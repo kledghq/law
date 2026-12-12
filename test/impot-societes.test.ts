@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
+import { carryBack, deficitCarryForward, socialContribution, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -50,5 +50,22 @@ describe('socialContribution', () => {
   })
   it('handles amounts above 2^31 cents', () => {
     expect(applied(socialContribution({ ...base, corporateTaxCents: 2 ** 34, turnoverCents: eur(1_000_000_000) })).contributionCents).toBe(eur(5_644_178))
+  })
+})
+
+describe('carryBack', () => {
+  it('caps at 1 M€ and the declared profit', () => {
+    expect(applied(carryBack({ asOf: '2025-12-31', deficitCents: eur(2_500_000), previousProfitCents: eur(3_000_000) }))).toMatchObject({ limitCents: eur(1_000_000), carriedBackCents: eur(1_000_000), carriedForwardCents: eur(1_500_000) })
+  })
+  it('keeps to the undistributed, non-excluded profit and the option amount', () => {
+    expect(applied(carryBack({ asOf: '2024-06-30', deficitCents: eur(500_000), previousProfitCents: eur(800_000), distributedCents: eur(600_000) })).carriedBackCents).toBe(eur(200_000))
+    expect(applied(carryBack({ asOf: '2026-12-31', deficitCents: eur(500_000), optionCents: eur(100_000), previousProfitCents: eur(800_000), excludedCents: eur(50_000) }))).toMatchObject({ limitCents: eur(750_000), carriedBackCents: eur(100_000) })
+  })
+  it('is excluded in a merger year, and not held before 2023', () => {
+    expect(applied(carryBack({ asOf: '2026-12-31', deficitCents: eur(500_000), previousProfitCents: eur(800_000), optionExcluded: true })).carriedBackCents).toBe(0)
+    expect(carryBack({ asOf: '2022-12-31', deficitCents: 1, previousProfitCents: 1 }).applicable).toBe(false)
+  })
+  it('handles amounts above 2^31 cents', () => {
+    expect(applied(carryBack({ asOf: '2025-12-31', deficitCents: 2 ** 33, previousProfitCents: 2 ** 33 })).carriedForwardCents).toBe(2 ** 33 - eur(1_000_000))
   })
 })
