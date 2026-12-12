@@ -26,6 +26,7 @@ in the collections) are counted by sync, not written.
 """
 import argparse
 import collections
+import json
 import os
 import re
 import sys
@@ -170,6 +171,23 @@ SOURCES = [
         "footer": r"^page n°\d+/\d+$|^AUTORITÉ$|^DES NORMES COMPTABLES$",
     },
 ]
+
+SOURCES.append({
+    "folder": "reglement_2015_04",
+    "title": "Règlement ANC n° 2015-04 du 4 juin 2015 relatif aux comptes annuels des organismes de logement social",
+    "short": "Règlement ANC n° 2015-04 (logement social)",
+    "in_force": "2026-01-01",
+    "file": "ANC_2015-04",
+    "url": "https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/REGLT-2015-04-recueil-V-2026.pdf",
+    "inline_doctrine": True,
+    "first_page": 1,
+    "footer": r"^Version du 1er janvier 2026$|^Version en vigueur au 1er janvier 2026$|^AUTORIT[ÉE]$|^DES NORMES COMPTABLES$|^\d+$",
+})
+# The other regulations from 2018, as published (most amend a regulation
+# above, whose consolidated version already includes them): one entry each
+# in anc_reglements.json, written from the first page of their PDF.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "anc_reglements.json"), encoding="utf-8") as _f:
+    SOURCES.extend(json.load(_f))
 
 KINDS = ["partie", "tome", "livre", "titre", "chapitre", "section", "sous-section", "paragraphe", "sous-paragraphe"]
 HEADING = re.compile(
@@ -497,7 +515,7 @@ def plan(srcs):
 
     def key(p):
         if p not in first:
-            ks = [k for k, _, _ in folders[p]["articles"]] + [key(c) for c in folders[p]["dirs"]]
+            ks = [k if isinstance(k, list) else [k] for k, _, _ in folders[p]["articles"]] + [key(c) for c in folders[p]["dirs"]]
             first[p] = min(ks) if ks else [10**9]
         return first[p]
 

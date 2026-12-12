@@ -28,6 +28,18 @@ app.
 
 [COVERAGE.md](COVERAGE.md) shows how much of each code is in Catala.
 
+Beyond the codes, the same layout holds every other text French tax and
+accounting law rests on:
+
+| Folder | Texts | Source | Script |
+|---|---|---|---|
+| `codes/textes_non_codifies/` | Laws, ordinances, decrees and orders outside the codes that apps rely on, including orders published only in the Journal officiel | LEGI and JORF (DILA) | `law.py sync` |
+| `normes/anc/` | Accounting standards of the ANC: the consolidated collections and every regulation since 2018 as published | ANC | `normes.py sync` |
+| `bofip/` | The tax administration's doctrine in force (BOFiP-Impôts), 6 363 documents | data.economie.gouv.fr, bofip-vigueur | `bofip.py sync` |
+| `eu/` | EU VAT directive 2006/112/CE, consolidated, with its versions to come (2027, 2030) | Publications Office (Cellar) | `eu.py sync` |
+
+Each script has a `check` that compares the folder with its source.
+
 ## Accounting standards (normes/)
 
 The accounting standards of the Autorité des normes comptables (ANC) are not

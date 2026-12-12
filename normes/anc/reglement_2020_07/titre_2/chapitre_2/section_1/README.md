@@ -1,0 +1,8 @@
+# Section 1 : à leur date d’émission
+
+3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Subdivisions
+
+- [Sous-section 1 : Définition des passifs de financement](sous_section_1/README.md): 2 articles
+- [Sous-section 2 : Comptabilisation et évaluation des charges sur les passifs de financement](sous_section_2/README.md): 1 articles

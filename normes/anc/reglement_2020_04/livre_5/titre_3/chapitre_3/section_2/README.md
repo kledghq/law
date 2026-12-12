@@ -1,0 +1,9 @@
+# Section 2 : Fonctionnement des comptes
+
+3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 132-1](article_132_1.md)
+- [Article 132-2](article_132_2.md)
+- [Article 132-3](article_132_3.md)

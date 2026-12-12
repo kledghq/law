@@ -1,0 +1,8 @@
+# Section 2 : Informations générales
+
+2 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 332-1](article_332_1.md)
+- [Article 332-2](article_332_2.md)

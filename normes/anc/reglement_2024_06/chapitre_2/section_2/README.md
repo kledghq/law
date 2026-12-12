@@ -1,0 +1,9 @@
+# Section 2 : Le compte de résultat
+
+3 articles. Written by `python3 -I scripts/normes.py sync`: do not edit.
+
+## Articles
+
+- [Article 122-1](article_122_1.md)
+- [Article 122-2](article_122_2.md)
+- [Article 122-3](article_122_3.md)
