@@ -1,6 +1,162 @@
+> Module Ca12_2026_cadre_iv
+
 ## Formulaire n° 3517-S-SD 2026, cadre IV : Décompte des taxes assimilées
 
 _Cerfa n° 11417*27, notice n° 51306#18, impots.gouv.fr, retrieved 2026-12-12: 3517-s-sd_5291.pdf, pages 3 à 5; 3517-s-sd_5424.pdf, pages 6 à 9._
+
+**Décompte des taxes assimilées, déclaration n° 3517-S-SD CA12 / CA12E
+(millésime 2026).** Le cadre IV liquide une soixantaine de taxes, chacune sur
+sa ligne ; son seul total est celui des lignes 36 à 94, reporté ligne 55
+(cadre VI). Chaque base et chaque taxe s'arrondit à l'euro le plus proche
+(Ca12_2026_arrondis).
+
+- Le champ TaxesAssimilées arrondit le montant de chaque ligne servie et en
+  fait le total à reporter ligne 55.
+- Le champ TaxeÀTaux calcule les lignes dont le formulaire imprime le taux
+  (36, 38A, 38B, 46, 47, 67 à 73A, 76A, 78A, 76B, 78B, 79, 80A) et la ligne
+  94, au taux que la notice dit « actuellement en vigueur » (0,46 %) : base
+  imposable × taux.
+- Le champ TaxeSurAbonnementsEtPaiementsÀLActe calcule les lignes 42, 43,
+  43A et 43B : (a + b) × 5,15 % ou × 15 %.
+- Le champ PrélèvementJeux calcule les lignes dont le formulaire renvoie à la
+  notice pour le taux : 74 et 75 (26,8 % à compter du 1er janvier 2026),
+  77A et 77B (10,6 % et 6,6 % jusqu'au 30 juin 2025, 15 % et 7,6 % à compter
+  du 1er juillet 2025), 80 (0,2 % jusqu'au 30 juin 2025, 10 % à compter du
+  1er juillet 2025), selon la date des opérations ; la notice ne donne pas
+  le taux des lignes 74 et 75 avant 2026, et le champ n'en donne pas.
+- Le champ TaxeParUnité calcule les lignes 44 (14,89 € par acte) et 64
+  (125 € par établissement).
+- Les champs TaxeProduitsPhytopharmaceutiques (66A : a × 0,9 % + b × 0,1 %),
+  TaxeVéhiculesLourds (70A : 1a + 1b + 2a + 2b + 3), TaxeExplorationHydrocarbures
+  (84) et ContributionEauxMinérales (92), qui totalisent les droits de chaque
+  collectivité ou commune, et TaxeServicesNumériques (93 : a + b) font les
+  opérations que le formulaire imprime.
+
+Les autres lignes (37, 45, 45B, 4F, 4K, 4L, 4M, 4N, 60A à 63, 65, 66, 70B,
+70C, 70D, 88 à 90), les tarifs par véhicule ou par hectolitre, et les bases
+imposables elles-mêmes (dont l'abattement de 100 000 € des lignes 43A et 43B
+et l'exclusion des sommes reversées des lignes 42 et 43) restent au
+déclarant.
+
+```catala-metadata
+# Lignes dont le formulaire imprime le taux, et la ligne 94.
+déclaration énumération LigneÀTaux:
+  -- Ligne36
+  -- Ligne38A
+  -- Ligne38B
+  -- Ligne46
+  -- Ligne47
+  -- Ligne67
+  -- Ligne68
+  -- Ligne69
+  -- Ligne70
+  -- Ligne71
+  -- Ligne72
+  -- Ligne73
+  -- Ligne73A
+  -- Ligne76A
+  -- Ligne78A
+  -- Ligne76B
+  -- Ligne78B
+  -- Ligne79
+  -- Ligne80A
+  -- Ligne94
+
+# Lignes dont la base est le total des abonnements (a) et des paiements à
+# l'acte (b).
+déclaration énumération LigneAbonnementsEtActes:
+  -- Ligne42
+  -- Ligne43
+  -- Ligne43A
+  -- Ligne43B
+
+# Lignes dont le taux est dans la notice (« cf. notice pour les taux
+# applicables »).
+déclaration énumération LigneJeux:
+  -- Ligne74
+  -- Ligne75
+  -- Ligne77A
+  -- Ligne77B
+  -- Ligne80
+
+# Lignes à tarif unitaire.
+déclaration énumération LigneParUnité:
+  -- Ligne44
+  -- Ligne64
+
+déclaration champ d'application TaxesAssimilées:
+  # Montant de la taxe de chaque ligne servie, lignes 36 à 94, avant arrondi.
+  entrée taxes contenu liste de argent
+  résultat total_lignes_36_à_94 contenu argent
+
+déclaration champ d'application TaxeÀTaux:
+  entrée ligne contenu LigneÀTaux
+  entrée base_imposable contenu argent
+  résultat taux contenu décimal
+  résultat taxe_brute contenu argent
+
+déclaration champ d'application TaxeSurAbonnementsEtPaiementsÀLActe:
+  entrée ligne contenu LigneAbonnementsEtActes
+  # Base imposable sur les abonnements (a) et sur les paiements à l'acte (b).
+  entrée abonnements contenu argent
+  entrée paiements_à_l_acte contenu argent
+  résultat total_a_plus_b contenu argent
+  résultat taux contenu décimal
+  résultat taxe_brute contenu argent
+
+déclaration champ d'application PrélèvementJeux:
+  entrée ligne contenu LigneJeux
+  # Date des enjeux ou des opérations taxées, qui fixe le taux.
+  entrée date_des_opérations contenu date
+  entrée base_imposable contenu argent
+  résultat taux contenu décimal
+  résultat taxe_brute contenu argent
+
+déclaration champ d'application TaxeParUnité:
+  entrée ligne contenu LigneParUnité
+  # Nombre d'actes (ligne 44) ou d'établissements (ligne 64).
+  entrée quantité contenu entier
+  résultat tarif contenu argent
+  résultat taxe_brute contenu argent
+
+déclaration champ d'application TaxeProduitsPhytopharmaceutiques:
+  # Base imposable au taux de 0,9 % (a) et au taux de 0,1 % (b).
+  entrée base_a contenu argent
+  entrée base_b contenu argent
+  résultat ligne_66a contenu argent
+
+déclaration champ d'application TaxeVéhiculesLourds:
+  # Montant de la taxe de chaque catégorie de véhicules.
+  entrée montant_1a contenu argent
+  entrée montant_1b contenu argent
+  entrée montant_2a contenu argent
+  entrée montant_2b contenu argent
+  entrée montant_3 contenu argent
+  résultat ligne_70a contenu argent
+
+déclaration champ d'application TaxeExplorationHydrocarbures:
+  # Droits pour chaque département ou collectivité territoriale.
+  entrée droits contenu liste de argent
+  résultat ligne_84 contenu argent
+
+déclaration champ d'application ContributionEauxMinérales:
+  # Droits pour chaque commune.
+  entrée droits contenu liste de argent
+  résultat ligne_92 contenu argent
+
+déclaration champ d'application TaxeServicesNumériques:
+  # Montant dû au titre de la mise en relation (a) et de la publicité (b).
+  entrée mise_en_relation contenu argent
+  entrée publicité contenu argent
+  résultat ligne_93 contenu argent
+
+# Arrondi à l'euro le plus proche, la règle de la notice (« Les arrondis
+# fiscaux », module Ca12_2026_arrondis, qui fait de même) ; Catala n'appelle
+# pas un champ d'application hors d'un champ d'application.
+déclaration arrondi_fiscal contenu argent
+  dépend de montant contenu argent
+  égal à arrondi de montant
+```
 
 ### Formulaire
 
@@ -784,3 +940,297 @@ mentionnées au I-A § 10 (CIBS, art. L. 453-42). Le montant de la taxe est
 calculé en appliquant à la base d’imposition un taux fixé par un arrêté
 conjoint des ministres chargés du budget, des transports et du travail et ne
 peut excéder 0,5 %. Le taux actuellement en vigueur est fixé à 0,46 %.
+
+```catala
+champ d'application TaxesAssimilées:
+  # « TOTAL DES LIGNES 36 à 94 (à reporter ligne 55) »
+  définition total_lignes_36_à_94 égal à
+    combine tout x parmi taxes dans total initialement 0 € avec total + (arrondi_fiscal de x)
+
+champ d'application TaxeÀTaux:
+  # Les taux imprimés sur chaque ligne ; ligne 94 : « Le taux actuellement en
+  # vigueur est fixé à 0,46 %. »
+  définition taux égal à
+    selon ligne sous forme
+    -- Ligne36: 5 %
+    -- Ligne38A: 1,8025 %
+    -- Ligne38B: 15 %
+    -- Ligne46: 0,75 %
+    -- Ligne47: 1 %
+    -- Ligne67: 11 %
+    -- Ligne68: 6 %
+    -- Ligne69: 0,5 %
+    -- Ligne70: 0,5 %
+    -- Ligne71: 20,2 %
+    -- Ligne72: 6,9 %
+    -- Ligne73: 12 %
+    -- Ligne73A: 20,2 %
+    -- Ligne76A: 33,7 %
+    -- Ligne78A: 10,6 %
+    -- Ligne76B: 27,9 %
+    -- Ligne78B: 6,6 %
+    -- Ligne79: 1,8 %
+    -- Ligne80A: 15 %
+    -- Ligne94: 0,46 %
+  définition taxe_brute égal à arrondi_fiscal de ((arrondi_fiscal de base_imposable) * taux)
+
+champ d'application TaxeSurAbonnementsEtPaiementsÀLActe:
+  # « Total a + b »
+  définition total_a_plus_b égal à
+    (arrondi_fiscal de abonnements) + (arrondi_fiscal de paiements_à_l_acte)
+  # « au taux de 5,15 % », « au taux de 15 % »
+  définition taux égal à
+    selon ligne sous forme
+    -- Ligne42: 5,15 %
+    -- Ligne43: 15 %
+    -- Ligne43A: 5,15 %
+    -- Ligne43B: 15 %
+  définition taxe_brute égal à arrondi_fiscal de (total_a_plus_b * taux)
+
+champ d'application PrélèvementJeux:
+  # Lignes 74 et 75 : « À compter du 1er janvier 2026, le taux de la
+  # redevance est fixé à 26,8 % ».
+  définition taux
+    sous condition (ligne sous forme Ligne74 ou ligne sous forme Ligne75)
+      et date_des_opérations >= |2026-01-01|
+    conséquence égal à 26,8 %
+
+  # Lignes 77A et 77B : « Jusqu'au 30 juin 2025, le taux du prélèvement est
+  # fixé à : 6,6 % [...] en réseau physique de distribution ; 10,6 % pour les
+  # paris sportifs en ligne. À compter du 1er juillet 2025 [...] : 7,6 % [...] ;
+  # 15 % pour les paris sportifs en ligne. »
+  définition taux
+    sous condition ligne sous forme Ligne77A et date_des_opérations < |2025-07-01|
+    conséquence égal à 10,6 %
+  définition taux
+    sous condition ligne sous forme Ligne77A et date_des_opérations >= |2025-07-01|
+    conséquence égal à 15 %
+  définition taux
+    sous condition ligne sous forme Ligne77B et date_des_opérations < |2025-07-01|
+    conséquence égal à 6,6 %
+  définition taux
+    sous condition ligne sous forme Ligne77B et date_des_opérations >= |2025-07-01|
+    conséquence égal à 7,6 %
+
+  # Ligne 80 : « Jusqu'au 30 juin 2025, le taux du prélèvement est fixé à
+  # 0,2 % sur les sommes engagées par les joueurs. À compter du 1er juillet
+  # 2025, le taux du prélèvement est fixé à 10 % sur le produit brut des
+  # jeux. »
+  définition taux
+    sous condition ligne sous forme Ligne80 et date_des_opérations < |2025-07-01|
+    conséquence égal à 0,2 %
+  définition taux
+    sous condition ligne sous forme Ligne80 et date_des_opérations >= |2025-07-01|
+    conséquence égal à 10 %
+
+  définition taxe_brute égal à arrondi_fiscal de ((arrondi_fiscal de base_imposable) * taux)
+
+champ d'application TaxeParUnité:
+  # « (14,89 € par acte accompli à compter du 1er janvier 2017) »,
+  # « (125 € par établissement) »
+  définition tarif égal à
+    selon ligne sous forme
+    -- Ligne44: 14,89 €
+    -- Ligne64: 125 €
+  définition taxe_brute égal à arrondi_fiscal de (tarif * (décimal de quantité))
+
+champ d'application TaxeProduitsPhytopharmaceutiques:
+  # « Total de la taxe sur les produits phytopharmaceutiques due
+  # (a*0,9%+b*0,1%) »
+  définition ligne_66a égal à
+    arrondi_fiscal de ((arrondi_fiscal de base_a) * 0,9 % + (arrondi_fiscal de base_b) * 0,1 %)
+
+champ d'application TaxeVéhiculesLourds:
+  # « Total de la taxe annuelle sur les véhicules lourds de transport de
+  # marchandises due (1a + 1b + 2a + 2b + 3) »
+  définition ligne_70a égal à
+    (arrondi_fiscal de montant_1a) + (arrondi_fiscal de montant_1b)
+    + (arrondi_fiscal de montant_2a) + (arrondi_fiscal de montant_2b)
+    + (arrondi_fiscal de montant_3)
+
+champ d'application TaxeExplorationHydrocarbures:
+  # « les droits sont déclarés par département ou collectivité territoriale »
+  définition ligne_84 égal à
+    combine tout x parmi droits dans total initialement 0 € avec total + (arrondi_fiscal de x)
+
+champ d'application ContributionEauxMinérales:
+  # « Droits pour la commune », une ligne par commune.
+  définition ligne_92 égal à
+    combine tout x parmi droits dans total initialement 0 € avec total + (arrondi_fiscal de x)
+
+champ d'application TaxeServicesNumériques:
+  # « Montant dû au titre de la mise en relation (a) », « Montant dû au titre
+  # de la publicité (b) »
+  définition ligne_93 égal à (arrondi_fiscal de mise_en_relation) + (arrondi_fiscal de publicité)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTotal:
+  résultat r contenu TaxesAssimilées
+
+champ d'application TestTotal:
+  # Au-delà de 2^31 centimes : 25 000 000 € = 2,5 × 10^9 centimes.
+  définition r égal à résultat de TaxesAssimilées avec {
+    -- taxes: [120,50 €; 30,49 €; 25 000 000 €]
+  }
+  assertion r.total_lignes_36_à_94 = 25 000 151 €
+
+#[test]
+déclaration champ d'application TestTaux:
+  résultat l36 contenu TaxeÀTaux
+  résultat l38a contenu TaxeÀTaux
+  résultat l47 contenu TaxeÀTaux
+  résultat l94 contenu TaxeÀTaux
+
+champ d'application TestTaux:
+  définition l36 égal à résultat de TaxeÀTaux avec {
+    -- ligne: Ligne36
+    -- base_imposable: 10 000,40 €
+  }
+  # 10 000 € × 5 % = 500 €.
+  assertion l36.taxe_brute = 500 €
+  définition l38a égal à résultat de TaxeÀTaux avec {
+    -- ligne: Ligne38A
+    -- base_imposable: 100 000 €
+  }
+  # 100 000 € × 1,8025 % = 1 802,50 €, arrondi à 1 803 €.
+  assertion l38a.taxe_brute = 1 803 €
+  définition l47 égal à résultat de TaxeÀTaux avec {
+    -- ligne: Ligne47
+    -- base_imposable: 3 000 000 050 €
+  }
+  assertion l47.taxe_brute = 30 000 001 €
+  définition l94 égal à résultat de TaxeÀTaux avec {
+    -- ligne: Ligne94
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l94.taxe_brute = 4 600 €
+
+#[test]
+déclaration champ d'application TestAbonnementsEtActes:
+  résultat l42 contenu TaxeSurAbonnementsEtPaiementsÀLActe
+  résultat l43b contenu TaxeSurAbonnementsEtPaiementsÀLActe
+
+champ d'application TestAbonnementsEtActes:
+  définition l42 égal à résultat de TaxeSurAbonnementsEtPaiementsÀLActe avec {
+    -- ligne: Ligne42
+    -- abonnements: 60 000 000 €
+    -- paiements_à_l_acte: 2 000 000 €
+  }
+  assertion l42.total_a_plus_b = 62 000 000 €
+  assertion l42.taxe_brute = 3 193 000 €
+  définition l43b égal à résultat de TaxeSurAbonnementsEtPaiementsÀLActe avec {
+    -- ligne: Ligne43B
+    -- abonnements: 1 000 €
+    -- paiements_à_l_acte: 3,30 €
+  }
+  # 1 003 € × 15 % = 150,45 €, arrondi à 150 €.
+  assertion l43b.taxe_brute = 150 €
+
+#[test]
+déclaration champ d'application TestJeuxAvantLe1erJuillet2025:
+  résultat l77a contenu PrélèvementJeux
+  résultat l77b contenu PrélèvementJeux
+  résultat l80 contenu PrélèvementJeux
+
+champ d'application TestJeuxAvantLe1erJuillet2025:
+  définition l77a égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne77A
+    -- date_des_opérations: |2025-06-30|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l77a.taux = 10,6 %
+  assertion l77a.taxe_brute = 106 000 €
+  définition l77b égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne77B
+    -- date_des_opérations: |2025-06-30|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l77b.taxe_brute = 66 000 €
+  définition l80 égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne80
+    -- date_des_opérations: |2025-06-30|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l80.taxe_brute = 2 000 €
+
+#[test]
+déclaration champ d'application TestJeuxÀCompterDu1erJuillet2025:
+  résultat l74 contenu PrélèvementJeux
+  résultat l77a contenu PrélèvementJeux
+  résultat l77b contenu PrélèvementJeux
+  résultat l80 contenu PrélèvementJeux
+
+champ d'application TestJeuxÀCompterDu1erJuillet2025:
+  définition l74 égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne74
+    -- date_des_opérations: |2026-01-01|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l74.taxe_brute = 268 000 €
+  définition l77a égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne77A
+    -- date_des_opérations: |2025-07-01|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l77a.taxe_brute = 150 000 €
+  définition l77b égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne77B
+    -- date_des_opérations: |2025-07-01|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l77b.taxe_brute = 76 000 €
+  définition l80 égal à résultat de PrélèvementJeux avec {
+    -- ligne: Ligne80
+    -- date_des_opérations: |2025-07-01|
+    -- base_imposable: 1 000 000 €
+  }
+  assertion l80.taxe_brute = 100 000 €
+
+#[test]
+déclaration champ d'application TestLignesCalculées:
+  résultat l44 contenu TaxeParUnité
+  résultat l64 contenu TaxeParUnité
+  résultat phyto contenu TaxeProduitsPhytopharmaceutiques
+  résultat lourds contenu TaxeVéhiculesLourds
+  résultat hydrocarbures contenu TaxeExplorationHydrocarbures
+  résultat eaux contenu ContributionEauxMinérales
+  résultat tsn contenu TaxeServicesNumériques
+
+champ d'application TestLignesCalculées:
+  définition l44 égal à résultat de TaxeParUnité avec { -- ligne: Ligne44 -- quantité: 3 }
+  # 3 × 14,89 € = 44,67 €, arrondi à 45 €.
+  assertion l44.taxe_brute = 45 €
+  définition l64 égal à résultat de TaxeParUnité avec { -- ligne: Ligne64 -- quantité: 2 }
+  assertion l64.taxe_brute = 250 €
+  définition phyto égal à résultat de TaxeProduitsPhytopharmaceutiques avec {
+    -- base_a: 100 000 €
+    -- base_b: 50 500 €
+  }
+  # 900 € + 50,50 € = 950,50 €, arrondi à 951 €.
+  assertion phyto.ligne_66a = 951 €
+  définition lourds égal à résultat de TaxeVéhiculesLourds avec {
+    -- montant_1a: 100 €
+    -- montant_1b: 200,50 €
+    -- montant_2a: 300 €
+    -- montant_2b: 400 €
+    -- montant_3: 0 €
+  }
+  assertion lourds.ligne_70a = 1 001 €
+  définition hydrocarbures égal à résultat de TaxeExplorationHydrocarbures avec {
+    -- droits: [1 500 €; 2 499,49 €]
+  }
+  assertion hydrocarbures.ligne_84 = 3 999 €
+  définition eaux égal à résultat de ContributionEauxMinérales avec {
+    -- droits: [580 €; 700 €; 12,50 €]
+  }
+  assertion eaux.ligne_92 = 1 293 €
+  définition tsn égal à résultat de TaxeServicesNumériques avec {
+    -- mise_en_relation: 15 000 000 000 €
+    -- publicité: 9 000 000 000 €
+  }
+  assertion tsn.ligne_93 = 24 000 000 000 €
+```
