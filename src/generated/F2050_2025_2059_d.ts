@@ -27,34 +27,41 @@ const $P4 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr",
 const $P5 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 51, 11, 51, 21, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
 const $P6 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 53, 12, 53, 19, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
 const $P7 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 54, 12, 54, 32, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 60, 5, 60, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 64, 5, 65, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 64, 36, 64, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 68, 5, 69, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 68, 36, 68, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 73, 5, 73, 63, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 73, 36, 73, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 75, 5, 75, 76, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 79, 5, 79, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 85, 5, 87, 45, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 88, 42, 88, 55, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 208, 12, 208, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 215, 23, 220, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 221, 3, 221, 72, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 221, 13, 221, 72, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 222, 3, 222, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 222, 13, 222, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 223, 3, 223, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 223, 13, 223, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 224, 3, 224, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 228, 12, 228, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 231, 23, 236, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 237, 3, 237, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 238, 3, 238, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 242, 12, 242, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 245, 23, 250, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 251, 3, 251, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
-const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 252, 3, 252, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P8 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 62, 12, 62, 16, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P9 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 68, 5, 68, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P10 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 72, 5, 73, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P11 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 72, 36, 72, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P12 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 76, 5, 77, 41, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P13 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 76, 36, 76, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P14 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 81, 5, 81, 63, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P15 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 81, 36, 81, 54, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P16 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 83, 5, 83, 76, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P17 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 87, 5, 87, 97, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P18 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 93, 5, 95, 45, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P19 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 96, 42, 96, 55, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P20 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 104, 26, 104, 56, ["Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P21 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 224, 12, 224, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P22 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 231, 23, 236, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P23 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 237, 3, 237, 72, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P24 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 237, 13, 237, 72, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P25 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 238, 3, 238, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P26 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 238, 13, 238, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P27 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 239, 3, 239, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P28 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 239, 13, 239, 69, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P29 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 240, 3, 240, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P30 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 244, 12, 244, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P31 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 247, 23, 252, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P32 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 253, 3, 253, 37, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P33 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 254, 3, 254, 39, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P34 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 258, 12, 258, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P35 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 261, 23, 266, 4, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P36 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 267, 3, 267, 31, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P37 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 268, 3, 268, 35, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P38 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 272, 12, 272, 13, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P39 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 275, 23, 275, 57, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P40 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 276, 3, 276, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P41 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 276, 13, 276, 52, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
+const $P42 = R.pos("formulaires/dgfip/2050_liasse/2025/article_2059_d.catala_fr", 277, 3, 277, 33, ["Tests", "Formulaire n° 2050-LIASSE 2025, tableau n° 2059-D-SD : Réserve spéciale des plus-values à long terme, réserve spéciale des provisions pour fluctuation des cours"])
 
 export interface ReserveSpecialeDesPlusValues {
   readonly ligne3: readonly (R.Money)[];
@@ -68,6 +75,10 @@ export interface ReserveSpecialeFluctuationDesCours {
   readonly prelevementExcessif: boolean;
 }
 
+export interface SousComptesDeLaReserve {
+  readonly taux: readonly (R.Decimal)[];
+}
+
 export interface TestReserve {
   readonly r: ReserveSpecialeDesPlusValues;
 }
@@ -78,6 +89,10 @@ export interface TestFluctuationDesCours {
 
 export interface TestPrelevementExcessif {
   readonly r: ReserveSpecialeFluctuationDesCours;
+}
+
+export interface TestSousComptesDeLaReserve {
+  readonly r: SousComptesDeLaReserve;
 }
 
 export interface ReserveSpecialeDesPlusValuesIn {
@@ -94,6 +109,9 @@ export interface ReserveSpecialeFluctuationDesCoursIn {
   readonly prelevesSansComplementIn: R.Money;
 }
 
+export interface SousComptesDeLaReserveIn {
+}
+
 export interface TestReserveIn {
 }
 
@@ -103,7 +121,10 @@ export interface TestFluctuationDesCoursIn {
 export interface TestPrelevementExcessifIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35];
+export interface TestSousComptesDeLaReserveIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42];
 
 export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: ReserveSpecialeDesPlusValuesIn): ReserveSpecialeDesPlusValues {
   let ligne1!: readonly (R.Money)[];
@@ -138,7 +159,7 @@ export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: Res
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[8]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[9]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[0]);
                 }
@@ -153,7 +174,7 @@ export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: Res
   ligne3__2 = (a: R.Money, b: R.Money): readonly [R.Money, R.Money] => {
                 return [a, b] as const;
   };
-  ligne3__3 = R.present([R.map(ligne3__1, R.map2(loc[10], ligne3__2, ligne1, ligne2)), loc[9]] as const);
+  ligne3__3 = R.present([R.map(ligne3__1, R.map2(loc[11], ligne3__2, ligne1, ligne2)), loc[10]] as const);
   if (ligne3__3.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -167,7 +188,7 @@ export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: Res
   ligne6__2 = (a__1: R.Money, b__1: R.Money): readonly [R.Money, R.Money] => {
                 return [a__1, b__1] as const;
   };
-  ligne6__3 = R.present([R.map(ligne6__1, R.map2(loc[12], ligne6__2, ligne4, ligne5)), loc[11]] as const);
+  ligne6__3 = R.present([R.map(ligne6__1, R.map2(loc[13], ligne6__2, ligne4, ligne5)), loc[12]] as const);
   if (ligne6__3.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -181,7 +202,7 @@ export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: Res
   ligne7__2 = (a__2: R.Money, b__2: R.Money): readonly [R.Money, R.Money] => {
                 return [a__2, b__2] as const;
   };
-  ligne7__3 = R.present([R.map(ligne7__1, R.map2(loc[14], ligne7__2, ligne3, ligne6)), loc[13]] as const);
+  ligne7__3 = R.present([R.map(ligne7__1, R.map2(loc[15], ligne7__2, ligne3, ligne6)), loc[14]] as const);
   if (ligne7__3.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -192,7 +213,7 @@ export function reserveSpecialeDesPlusValues(reserveSpecialeDesPlusValuesIn: Res
   prelevementExcessif__1 = (b__3: boolean, x: R.Money): boolean => {
                              return (b__3 || (x < BigInt(0)));
   };
-  prelevementExcessif__2 = R.present([R.fold(prelevementExcessif__1, false, ligne7), loc[15]] as const);
+  prelevementExcessif__2 = R.present([R.fold(prelevementExcessif__1, false, ligne7), loc[16]] as const);
   if (prelevementExcessif__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -225,7 +246,7 @@ export function reserveSpecialeFluctuationDesCours(reserveSpecialeFluctuationDes
                 let arg!: readonly [R.Money, R.SourcePosition];
                 result = f2050_2025Arrondis.arrondiFiscal({ montantIn: montant });
                 result1 = { montantArrondi: result.montantArrondi };
-                arrondiDe__1 = R.present([result1.montantArrondi, loc[16]] as const);
+                arrondiDe__1 = R.present([result1.montantArrondi, loc[17]] as const);
                 if (arrondiDe__1.tag === "Absent") {
                   R.error("NoValue", loc[5]);
                 }
@@ -234,7 +255,7 @@ export function reserveSpecialeFluctuationDesCours(reserveSpecialeFluctuationDes
                   return arg[0];
                 }
   };
-  cloture__1 = R.present([(((arrondiDe(ouverture) + arrondiDe(societesAbsorbees)) - arrondiDe(prelevesAvecComplement)) - arrondiDe(prelevesSansComplement)), loc[17]] as const);
+  cloture__1 = R.present([(((arrondiDe(ouverture) + arrondiDe(societesAbsorbees)) - arrondiDe(prelevesAvecComplement)) - arrondiDe(prelevesSansComplement)), loc[18]] as const);
   if (cloture__1.tag === "Absent") {
     R.error("NoValue", loc[6]);
   }
@@ -242,7 +263,7 @@ export function reserveSpecialeFluctuationDesCours(reserveSpecialeFluctuationDes
     arg = cloture__1.value;
     cloture = arg[0];
   }
-  prelevementExcessif__1 = R.present([(cloture < BigInt(0)), loc[18]] as const);
+  prelevementExcessif__1 = R.present([(cloture < BigInt(0)), loc[19]] as const);
   if (prelevementExcessif__1.tag === "Absent") {
     R.error("NoValue", loc[7]);
   }
@@ -253,6 +274,21 @@ export function reserveSpecialeFluctuationDesCours(reserveSpecialeFluctuationDes
   return { cloture: cloture, prelevementExcessif: prelevementExcessif };
 }
 
+export function sousComptesDeLaReserve(sousComptesDeLaReserveIn: SousComptesDeLaReserveIn): SousComptesDeLaReserve {
+  let taux!: readonly (R.Decimal)[];
+  let taux__1!: R.Option<readonly [readonly (R.Decimal)[], R.SourcePosition]>;
+  let arg!: readonly [readonly (R.Decimal)[], R.SourcePosition];
+  taux__1 = R.present([[R.Decimal.of("1/10"), R.Decimal.of("3/20"), R.Decimal.of("9/50"), R.Decimal.of("19/100"), R.Decimal.of("1/4")], loc[20]] as const);
+  if (taux__1.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (taux__1.tag === "Present") {
+    arg = taux__1.value;
+    taux = arg[0];
+  }
+  return { taux: taux };
+}
+
 export function testReserve(testReserveIn: TestReserveIn): TestReserve {
   let r!: ReserveSpecialeDesPlusValues;
   let result!: ReserveSpecialeDesPlusValues;
@@ -261,29 +297,29 @@ export function testReserve(testReserveIn: TestReserveIn): TestReserve {
   let arg!: readonly [ReserveSpecialeDesPlusValues, R.SourcePosition];
   result = reserveSpecialeDesPlusValues({ ligne1In: [BigInt(0), BigInt(100000050), BigInt(0), BigInt(25000000000), BigInt(100000)], ligne2In: [BigInt(0), BigInt(0), BigInt(0), BigInt(3000000000), BigInt(0)], ligne4In: [BigInt(0), BigInt(20000000), BigInt(0), BigInt(5000000000), BigInt(150000)], ligne5In: [BigInt(0), BigInt(0), BigInt(0), BigInt(1000000000), BigInt(0)] });
   result1 = { ligne3: result.ligne3, ligne6: result.ligne6, ligne7: result.ligne7, prelevementExcessif: result.prelevementExcessif };
-  r__1 = R.present([result1, loc[20]] as const);
+  r__1 = R.present([result1, loc[22]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[21]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
     r = arg[0];
   }
-  if ((!R.eq(loc[22], r.ligne3, [BigInt(0), BigInt(100000100), BigInt(0), BigInt(28000000000), BigInt(100000)]))) {
-    r;
-    R.error("AssertionFailed", loc[21]);
-  }
-  if ((!R.eq(loc[24], r.ligne6, [BigInt(0), BigInt(20000000), BigInt(0), BigInt(6000000000), BigInt(150000)]))) {
+  if ((!R.eq(loc[24], r.ligne3, [BigInt(0), BigInt(100000100), BigInt(0), BigInt(28000000000), BigInt(100000)]))) {
     r;
     R.error("AssertionFailed", loc[23]);
   }
-  if ((!R.eq(loc[26], r.ligne7, [BigInt(0), BigInt(80000100), BigInt(0), BigInt(22000000000), BigInt(-50000)]))) {
+  if ((!R.eq(loc[26], r.ligne6, [BigInt(0), BigInt(20000000), BigInt(0), BigInt(6000000000), BigInt(150000)]))) {
     r;
     R.error("AssertionFailed", loc[25]);
   }
-  if ((!r.prelevementExcessif)) {
+  if ((!R.eq(loc[28], r.ligne7, [BigInt(0), BigInt(80000100), BigInt(0), BigInt(22000000000), BigInt(-50000)]))) {
     r;
     R.error("AssertionFailed", loc[27]);
+  }
+  if ((!r.prelevementExcessif)) {
+    r;
+    R.error("AssertionFailed", loc[29]);
   }
   return { r: r };
 }
@@ -296,9 +332,9 @@ export function testFluctuationDesCours(testFluctuationDesCoursIn: TestFluctuati
   let arg!: readonly [ReserveSpecialeFluctuationDesCours, R.SourcePosition];
   result = reserveSpecialeFluctuationDesCours({ ouvertureIn: BigInt(4000000000), societesAbsorbeesIn: BigInt(200000000), prelevesAvecComplementIn: BigInt(500000049), prelevesSansComplementIn: BigInt(100000000) });
   result1 = { cloture: result.cloture, prelevementExcessif: result.prelevementExcessif };
-  r__1 = R.present([result1, loc[29]] as const);
+  r__1 = R.present([result1, loc[31]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[30]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -306,11 +342,11 @@ export function testFluctuationDesCours(testFluctuationDesCoursIn: TestFluctuati
   }
   if ((!(r.cloture === BigInt(3600000000)))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[32]);
   }
   if ((!(!r.prelevementExcessif))) {
     r;
-    R.error("AssertionFailed", loc[31]);
+    R.error("AssertionFailed", loc[33]);
   }
   return { r: r };
 }
@@ -323,9 +359,9 @@ export function testPrelevementExcessif(testPrelevementExcessifIn: TestPreleveme
   let arg!: readonly [ReserveSpecialeFluctuationDesCours, R.SourcePosition];
   result = reserveSpecialeFluctuationDesCours({ ouvertureIn: BigInt(100000), societesAbsorbeesIn: BigInt(0), prelevesAvecComplementIn: BigInt(60000), prelevesSansComplementIn: BigInt(50000) });
   result1 = { cloture: result.cloture, prelevementExcessif: result.prelevementExcessif };
-  r__1 = R.present([result1, loc[33]] as const);
+  r__1 = R.present([result1, loc[35]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[34]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -333,11 +369,38 @@ export function testPrelevementExcessif(testPrelevementExcessifIn: TestPreleveme
   }
   if ((!(r.cloture === BigInt(-10000)))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[36]);
   }
   if ((!r.prelevementExcessif)) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[37]);
+  }
+  return { r: r };
+}
+
+export function testSousComptesDeLaReserve(testSousComptesDeLaReserveIn: TestSousComptesDeLaReserveIn): TestSousComptesDeLaReserve {
+  let r!: SousComptesDeLaReserve;
+  let result!: SousComptesDeLaReserve;
+  let result1!: SousComptesDeLaReserve;
+  let r__1!: R.Option<readonly [SousComptesDeLaReserve, R.SourcePosition]>;
+  let arg!: readonly [SousComptesDeLaReserve, R.SourcePosition];
+  result = sousComptesDeLaReserve({  });
+  result1 = { taux: result.taux };
+  r__1 = R.present([result1, loc[39]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[38]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[41], r.taux, [R.Decimal.of("1/10"), R.Decimal.of("3/20"), R.Decimal.of("9/50"), R.Decimal.of("19/100"), R.Decimal.of("1/4")]))) {
+    r;
+    R.error("AssertionFailed", loc[40]);
+  }
+  if ((!(R.length(r.taux) === BigInt(5)))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
   }
   return { r: r };
 }
@@ -396,6 +459,17 @@ export const __tests: Record<string, () => unknown> = {
     }
     testPrelevementExcessifTest = testPrelevementExcessif1;
     return testPrelevementExcessifTest;
+  },
+  "TestSousComptesDeLaRéserve": () => {
+    let testSousComptesDeLaReserve1!: TestSousComptesDeLaReserve;
+    let testSousComptesDeLaReserveTest!: TestSousComptesDeLaReserve;
+    testSousComptesDeLaReserve1 = testSousComptesDeLaReserve({  });
+    if ((!R.eq(loc[8], testSousComptesDeLaReserve1.r.taux, [R.Decimal.of("1/10"), R.Decimal.of("3/20"), R.Decimal.of("9/50"), R.Decimal.of("19/100"), R.Decimal.of("1/4")]))) {
+      testSousComptesDeLaReserve1;
+      R.error("AssertionFailed", loc[8], "Automatic test for taux: inconsistency between interpreter and runtime detected");
+    }
+    testSousComptesDeLaReserveTest = testSousComptesDeLaReserve1;
+    return testSousComptesDeLaReserveTest;
   },
 }
 
