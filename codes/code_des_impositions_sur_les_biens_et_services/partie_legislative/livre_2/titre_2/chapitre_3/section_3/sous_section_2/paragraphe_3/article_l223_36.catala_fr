@@ -1,0 +1,137 @@
+> Module Cibs_l223_36
+
+## Code des impositions sur les biens et services, article L223-36
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Transfert entre secteurs autonomes, à compter de 2027.** Le champ
+TransfertEntreSecteurs dit si un changement d'affectation d'un bien
+d'investissement est un transfert entre secteurs autonomes (2° de l'article
+L223-35, module Cibs_l223_35) : les trois conditions de l'article, données
+comme des faits.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22336_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application TransfertEntreSecteurs:
+  entrée date_appréciation contenu date
+  # 1° Avant le transfert, bien d'investissement (article L223-22)
+  # affecté à un ou plusieurs secteurs autonomes (article L223-16).
+  entrée affecté_à_des_secteurs_avant contenu booléen
+  # 2°, a : à l'issue du transfert, bien d'investissement affecté à un ou
+  # plusieurs secteurs autonomes.
+  entrée affecté_à_des_secteurs_après contenu booléen
+  # 2°, b : l'un des secteurs d'avant n'est pas parmi ceux d'après.
+  entrée secteur_d_origine_quitté contenu booléen
+  # 3° Opération interne de régularisation (article L221-22).
+  entrée opération_interne_de_régularisation contenu booléen
+  interne texte contenu Texte
+  résultat transfert contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22336_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525079
+
+Le transfert entre secteurs autonomes s'entend du changement d'affectation
+d'un bien d'investissement qui remplit l'ensemble des conditions suivantes :
+
+1° Avant le transfert, le bien est un bien d'investissement au sens de
+l'article L. 223-22 qui est affecté à un ou plusieurs secteurs autonomes
+mentionnés à l'article L. 223-16 ;
+
+2° A l'issue du transfert :
+
+a) Le bien est un bien d'investissement affecté à un ou plusieurs secteurs
+autonomes ;
+
+b) L'un des secteurs mentionnés au 1° ne fait pas partie des secteurs
+mentionnés au a du présent 2° ;
+
+3° Ce changement n'est pas une opération interne de régularisation mentionnée
+à l'article L. 221-22.
+
+```catala
+champ d'application TransfertEntreSecteurs:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « l'ensemble des conditions suivantes »
+  définition transfert égal à
+    (texte sous forme Cibsl22336_2027_01_01)
+    et affecté_à_des_secteurs_avant
+    et affecté_à_des_secteurs_après
+    et secteur_d_origine_quitté
+    et non opération_interne_de_régularisation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTransfert:
+  résultat transfert contenu TransfertEntreSecteurs
+  résultat même_secteur contenu TransfertEntreSecteurs
+  résultat opération_interne contenu TransfertEntreSecteurs
+  résultat avant contenu TransfertEntreSecteurs
+
+champ d'application TestTransfert:
+  définition transfert égal à résultat de TransfertEntreSecteurs avec {
+    -- date_appréciation: |2027-01-01|
+    -- affecté_à_des_secteurs_avant: vrai
+    -- affecté_à_des_secteurs_après: vrai
+    -- secteur_d_origine_quitté: vrai
+    -- opération_interne_de_régularisation: faux }
+  définition même_secteur égal à résultat de TransfertEntreSecteurs avec {
+    -- date_appréciation: |2027-01-01|
+    -- affecté_à_des_secteurs_avant: vrai
+    -- affecté_à_des_secteurs_après: vrai
+    -- secteur_d_origine_quitté: faux
+    -- opération_interne_de_régularisation: faux }
+  définition opération_interne égal à résultat de TransfertEntreSecteurs avec {
+    -- date_appréciation: |2027-01-01|
+    -- affecté_à_des_secteurs_avant: vrai
+    -- affecté_à_des_secteurs_après: vrai
+    -- secteur_d_origine_quitté: vrai
+    -- opération_interne_de_régularisation: vrai }
+  définition avant égal à résultat de TransfertEntreSecteurs avec {
+    -- date_appréciation: |2026-12-31|
+    -- affecté_à_des_secteurs_avant: vrai
+    -- affecté_à_des_secteurs_après: vrai
+    -- secteur_d_origine_quitté: vrai
+    -- opération_interne_de_régularisation: faux }
+  assertion transfert.transfert
+  assertion non même_secteur.transfert
+  assertion non opération_interne.transfert
+  assertion non avant.transfert
+```
