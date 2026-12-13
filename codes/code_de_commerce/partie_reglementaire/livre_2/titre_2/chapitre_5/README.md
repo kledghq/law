@@ -2,12 +2,12 @@
 
 [Code de commerce](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../README.md)
 
-174 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+174 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
 - [Section 2 : De la direction et de l'administration des sociétés anonymes.](section_2/README.md): 54 articles
-- [Section 3 : Des assemblées d'actionnaires.](section_3/README.md): 53 articles
+- [Section 3 : Des assemblées d'actionnaires.](section_3/README.md): 53 articles, 2 in Catala
 - [Section 5 : Du contrôle des sociétés anonymes.](section_5/README.md): 5 articles
 - [Section 1 : De la constitution des sociétés anonymes.](section_1/README.md): 3 articles
 - [Section 4 : Des modifications du capital social et de l'actionnariat des salariés.](section_4/README.md): 50 articles

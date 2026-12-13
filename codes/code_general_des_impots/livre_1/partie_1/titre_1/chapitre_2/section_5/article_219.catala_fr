@@ -40,6 +40,20 @@ fraction du 2 du a sexies. Le texte ne fixe pas d'arrondi propre à ces
 impositions : les produits sont au centime le plus proche, l'arrondi de la
 cotisation (article 1657) est laissé à l'appelant.
 
+**Capital entièrement libéré et détenu pour 75 % par des personnes
+physiques (I, b, deuxième alinéa).** Le champ DétentionCapital dit si le
+capital est entièrement libéré (aucun capital souscrit non appelé ni appelé
+non versé) et calcule la part détenue par des personnes physiques,
+directement ou par des sociétés qui remplissent elles-mêmes les conditions
+(chiffre d'affaires, capital libéré) et dont le capital est détenu pour 75 %
+au moins directement par des personnes physiques ; les participations des
+sociétés de capital-risque et fonds sans lien de dépendance sont écartées,
+le pourcentage se calculant sur le reste du capital (lecture de la doctrine,
+BOI-IS-LIQ-20-10, § 210). La détention « continue » est laissée à
+l'appelant : les parts données sont les plus basses de l'exercice. Les
+résultats alimentent les entrées capital_entièrement_libéré et
+détention_personnes_physiques du champ ImpôtSurLesSociétés.
+
 La date d'appréciation est celle de la clôture de l'exercice. Avant le 1er
 janvier 2023, Kledg ne tient pas de règle.
 
@@ -128,6 +142,37 @@ déclaration champ d'application ImpositionPlusValueLongTerme:
   # Montant à comprendre dans le résultat soumis au taux normal : le gain
   # exclu du régime, ou la quote-part de frais et charges.
   résultat montant_au_taux_normal contenu argent
+
+# Associé personne morale de la société, pour le seuil de 75 % du I, b.
+déclaration structure DétentionParSociété:
+  # Part du capital de la société détenue par cet associé.
+  donnée part contenu décimal
+  # L'associé respecte la condition de chiffre d'affaires du I, b.
+  donnée chiffre_affaires_conforme contenu booléen
+  donnée capital_entièrement_libéré contenu booléen
+  # Part du capital de l'associé détenue directement par des personnes
+  # physiques.
+  donnée part_personnes_physiques contenu décimal
+
+déclaration champ d'application DétentionCapital:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Capital souscrit non appelé (compte 109) et capital souscrit appelé non
+  # versé, à la clôture.
+  entrée capital_souscrit_non_appelé contenu argent
+  entrée capital_appelé_non_versé contenu argent
+  # Part du capital détenue directement par des personnes physiques, au plus
+  # bas de l'exercice.
+  entrée part_personnes_physiques contenu décimal
+  entrée sociétés contenu liste de DétentionParSociété
+  # Part du capital détenue par des sociétés de capital-risque, FCPR, FPCI,
+  # SDR et SFI sans lien de dépendance avec la société.
+  entrée part_capital_risque_sans_dépendance contenu décimal
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat capital_entièrement_libéré contenu booléen
+  résultat part_retenue contenu décimal
+  résultat détention_personnes_physiques contenu booléen
 
 déclaration champ d'application ImpôtSurLesSociétés:
   # Date de clôture de l'exercice.
@@ -225,6 +270,20 @@ champ d'application ImpôtSurLesSociétés:
       -- date_appréciation: date_appréciation
       -- montant: base_taux_normal * taux_normal }).montant_arrondi
   définition impôt égal à impôt_taux_réduit + impôt_taux_normal
+```
+
+```catala
+champ d'application DétentionCapital:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  étiquette sans_texte_libéré
+  définition capital_entièrement_libéré égal à faux
+  étiquette sans_texte_part
+  définition part_retenue égal à 0,0
+  étiquette sans_texte_détention
+  définition détention_personnes_physiques égal à faux
 ```
 
 ### Version du 2023-01-01 au 2026-02-21 | LEGIARTI000046868562
@@ -392,6 +451,48 @@ des sociétés mentionnées au premier alinéa du présent b doit être
 entièrement libéré et détenu de manière continue pour 75 % au moins par des
 personnes physiques ou par une société répondant aux mêmes conditions dont
 le capital est détenu, pour 75 % au moins, par des personnes physiques.
+Pour la détermination de ce pourcentage, les participations des sociétés de
+capital-risque, des fonds communs de placement à risques, des fonds
+professionnels spécialisés relevant de l'article L. 214-37 du code monétaire
+et financier dans sa rédaction antérieure à l'ordonnance n° 2013-676 du 25
+juillet 2013 modifiant le cadre juridique de la gestion d'actifs, des fonds
+professionnels de capital investissement, des sociétés de développement
+régional et des sociétés financières d'innovation ne sont pas prises en
+compte à la condition qu'il n'existe pas de lien de dépendance au sens du 12
+de l'article 39 entre la société en cause et ces dernières sociétés ou ces
+fonds.
+
+```catala
+champ d'application DétentionCapital:
+  exception sans_texte_libéré
+  définition capital_entièrement_libéré
+  sous condition texte sous forme Cgi219_2023
+  conséquence égal à
+    capital_souscrit_non_appelé = 0 € et capital_appelé_non_versé = 0 €
+
+  # « ou par une société répondant aux mêmes conditions dont le capital est
+  # détenu, pour 75 % au moins, par des personnes physiques » : chiffre
+  # d'affaires, capital entièrement libéré, et 75 % détenus directement par
+  # des personnes physiques (un seul niveau d'interposition).
+  exception sans_texte_part
+  définition part_retenue sous condition texte sous forme Cgi219_2023
+  conséquence égal à
+    soit détenue égal à
+      part_personnes_physiques +
+      (combine tout d parmi sociétés dans total initialement 0,0
+        avec (si d.chiffre_affaires_conforme et d.capital_entièrement_libéré
+                 et d.part_personnes_physiques >= 75%
+              alors total + d.part sinon total)) dans
+    # « ne sont pas prises en compte » : le pourcentage se calcule sur la
+    # part du capital que ces sociétés et fonds ne détiennent pas.
+    si part_capital_risque_sans_dépendance >= 1,0 alors 0,0
+    sinon détenue / (1,0 - part_capital_risque_sans_dépendance)
+
+  exception sans_texte_détention
+  définition détention_personnes_physiques
+  sous condition texte sous forme Cgi219_2023
+  conséquence égal à part_retenue >= 75%
+```
 
 [...]
 
@@ -591,6 +692,48 @@ des sociétés mentionnées au premier alinéa du présent b doit être
 entièrement libéré et détenu de manière continue pour 75 % au moins par des
 personnes physiques ou par une société répondant aux mêmes conditions dont
 le capital est détenu, pour 75 % au moins, par des personnes physiques.
+Pour la détermination de ce pourcentage, les participations des sociétés de
+capital-risque, des fonds communs de placement à risques, des fonds
+professionnels spécialisés relevant de l'article L. 214-37 du code monétaire
+et financier dans sa rédaction antérieure à l'ordonnance n° 2013-676 du 25
+juillet 2013 modifiant le cadre juridique de la gestion d'actifs, des fonds
+professionnels de capital investissement, des sociétés de développement
+régional et des sociétés financières d'innovation ne sont pas prises en
+compte à la condition qu'il n'existe pas de lien de dépendance au sens du 12
+de l'article 39 entre la société en cause et ces dernières sociétés ou ces
+fonds.
+
+```catala
+champ d'application DétentionCapital:
+  exception sans_texte_libéré
+  définition capital_entièrement_libéré
+  sous condition texte sous forme Cgi219_2026
+  conséquence égal à
+    capital_souscrit_non_appelé = 0 € et capital_appelé_non_versé = 0 €
+
+  # « ou par une société répondant aux mêmes conditions dont le capital est
+  # détenu, pour 75 % au moins, par des personnes physiques » : chiffre
+  # d'affaires, capital entièrement libéré, et 75 % détenus directement par
+  # des personnes physiques (un seul niveau d'interposition).
+  exception sans_texte_part
+  définition part_retenue sous condition texte sous forme Cgi219_2026
+  conséquence égal à
+    soit détenue égal à
+      part_personnes_physiques +
+      (combine tout d parmi sociétés dans total initialement 0,0
+        avec (si d.chiffre_affaires_conforme et d.capital_entièrement_libéré
+                 et d.part_personnes_physiques >= 75%
+              alors total + d.part sinon total)) dans
+    # « ne sont pas prises en compte » : le pourcentage se calcule sur la
+    # part du capital que ces sociétés et fonds ne détiennent pas.
+    si part_capital_risque_sans_dépendance >= 1,0 alors 0,0
+    sinon détenue / (1,0 - part_capital_risque_sans_dépendance)
+
+  exception sans_texte_détention
+  définition détention_personnes_physiques
+  sous condition texte sous forme Cgi219_2026
+  conséquence égal à part_retenue >= 75%
+```
 
 [...]
 
@@ -950,4 +1093,97 @@ champ d'application TestParamètresPremierJour2026:
   assertion r.taux_réduit = 15%
   assertion r.plafond_bénéfice_douze_mois = 42 500 €
   assertion r.plafond_chiffre_affaires = 10 000 000 €
+
+#[test]
+déclaration champ d'application TestDétentionCapital:
+  résultat directe contenu DétentionCapital
+  résultat par_holding contenu DétentionCapital
+  résultat holding_non_conforme contenu DétentionCapital
+  résultat capital_risque contenu DétentionCapital
+  résultat non_libéré contenu DétentionCapital
+  résultat avant contenu DétentionCapital
+
+champ d'application TestDétentionCapital:
+  définition directe égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2026-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 75%
+    -- sociétés: []
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  # 20 % en direct et 60 % par une holding détenue à 80 % par des personnes
+  # physiques : 80 %.
+  définition par_holding égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2026-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 20%
+    -- sociétés: [ DétentionParSociété {
+         -- part: 60%
+         -- chiffre_affaires_conforme: vrai
+         -- capital_entièrement_libéré: vrai
+         -- part_personnes_physiques: 80% } ]
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  # BOI-IS-LIQ-20-10, § 240 : la holding détenue à 74 % ne compte pas.
+  définition holding_non_conforme égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2026-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 20%
+    -- sociétés: [ DétentionParSociété {
+         -- part: 60%
+         -- chiffre_affaires_conforme: vrai
+         -- capital_entièrement_libéré: vrai
+         -- part_personnes_physiques: 74% } ]
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  # 60 % de personnes physiques, 20 % d'un FCPR : 60 / 80 = 75 %.
+  définition capital_risque égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2026-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 60%
+    -- sociétés: []
+    -- part_capital_risque_sans_dépendance: 20% }
+  # Capital souscrit non appelé au-delà de 2^31 centimes.
+  définition non_libéré égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2026-12-31|
+    -- capital_souscrit_non_appelé: 25 000 000 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 100%
+    -- sociétés: []
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  définition avant égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2022-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0 €
+    -- part_personnes_physiques: 100%
+    -- sociétés: []
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  assertion directe.capital_entièrement_libéré et directe.détention_personnes_physiques
+  assertion par_holding.part_retenue = 80%
+  assertion par_holding.détention_personnes_physiques
+  assertion holding_non_conforme.part_retenue = 20%
+  assertion non holding_non_conforme.détention_personnes_physiques
+  assertion capital_risque.part_retenue = 75%
+  assertion capital_risque.détention_personnes_physiques
+  assertion non non_libéré.capital_entièrement_libéré
+  assertion non avant.applicable
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDétentionCapital2025:
+  résultat r contenu DétentionCapital
+
+champ d'application TestDétentionCapital2025:
+  définition r égal à résultat de DétentionCapital avec {
+    -- date_appréciation: |2025-12-31|
+    -- capital_souscrit_non_appelé: 0 €
+    -- capital_appelé_non_versé: 0,01 €
+    -- part_personnes_physiques: 74,99%
+    -- sociétés: []
+    -- part_capital_risque_sans_dépendance: 0,0 }
+  assertion r.applicable
+  assertion non r.capital_entièrement_libéré
+  assertion non r.détention_personnes_physiques
 ```

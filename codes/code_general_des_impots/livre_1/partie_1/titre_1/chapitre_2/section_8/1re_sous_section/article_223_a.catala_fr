@@ -20,8 +20,16 @@ taux d'une détention indirecte se calcule hors de ce champ : l'article 46
 quater-0 ZF de l'annexe III multiplie les taux successifs et tient pour
 détenu en totalité le capital d'une société détenue à 95 % au moins. Restent
 à l'appréciation : la détention continue au cours de l'exercice, les droits
-de vote et à dividendes, l'assujettissement à l'impôt sur les sociétés, les
-dates d'exercice communes, l'accord des sociétés et les délais de l'option.
+de vote et à dividendes, l'accord des sociétés et les délais de l'option.
+
+Le champ ExercicesDuGroupe dit si l'exercice d'une société peut être celui
+d'un membre du groupe (III, quatrième alinéa, le même dans les cinq
+rédactions ; I, premier alinéa, pour l'assujettissement) : soumise à l'impôt
+sur les sociétés, ouverture et clôture aux mêmes dates que la société mère,
+durée de douze mois, ou autre durée par l'exception admise une seule fois
+pendant la période d'une même option (le fait qu'elle a déjà servi est une
+entrée). Douze mois s'entendent du lendemain d'une clôture au même jour
+l'année suivante.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -54,6 +62,23 @@ déclaration champ d'application DétentionGroupe:
   résultat seuil contenu décimal
   résultat seuil_atteint contenu booléen
   résultat durée_option_en_exercices contenu entier
+
+déclaration champ d'application ExercicesDuGroupe:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée soumise_à_l_impôt_sur_les_sociétés contenu booléen
+  entrée ouverture contenu date
+  entrée clôture contenu date
+  entrée ouverture_société_mère contenu date
+  entrée clôture_société_mère contenu date
+  # L'exception d'un exercice qui n'a pas douze mois a déjà servi pendant la
+  # période couverte par la même option.
+  entrée exception_déjà_utilisée contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat mêmes_dates contenu booléen
+  résultat douze_mois contenu booléen
+  résultat exercice_conforme contenu booléen
 ```
 
 ### Texte applicable
@@ -1188,6 +1213,29 @@ dénonciation au plus tard à l'expiration du délai prévu au 1 de l'article 22
 pour le dépôt de la déclaration de résultat du dernier exercice de chaque
 période.
 
+```catala
+# Le même alinéa figure dans les cinq rédactions tenues.
+champ d'application ExercicesDuGroupe:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « doivent ouvrir et clore leurs exercices aux mêmes dates »
+  définition mêmes_dates égal à
+    ouverture = ouverture_société_mère et clôture = clôture_société_mère
+
+  # « les exercices ont en principe, une durée de douze mois »
+  définition douze_mois égal à
+    Date.ajout_arrondi_inférieur de ouverture, 1 an = clôture + 1 jour
+
+  # « Cette exception ne peut s'appliquer qu'une seule fois au cours d'une
+  # période couverte par une même option. »
+  définition exercice_conforme égal à
+    applicable et soumise_à_l_impôt_sur_les_sociétés et mêmes_dates
+    et (douze_mois ou non exception_déjà_utilisée)
+```
+
 Pour chacun des exercices arrêtés au cours de la période de validité de
 l'option, la société mère notifie à l'administration, au plus tard à la date
 mentionnée au deuxième alinéa du présent III, une liste des sociétés membres
@@ -1337,4 +1385,51 @@ champ d'application TestVeille2015:
     -- titres_des_salariés: 0
   }
   assertion non r.seuil_atteint
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExercicesDuGroupe:
+  résultat année contenu ExercicesDuGroupe
+  résultat décalé contenu ExercicesDuGroupe
+  résultat court_une_fois contenu ExercicesDuGroupe
+  résultat court_deux_fois contenu ExercicesDuGroupe
+  résultat avant contenu ExercicesDuGroupe
+
+champ d'application TestExercicesDuGroupe:
+  définition année égal à résultat de ExercicesDuGroupe avec {
+    -- date_appréciation: |2026-12-31|
+    -- soumise_à_l_impôt_sur_les_sociétés: vrai
+    -- ouverture: |2026-01-01| -- clôture: |2026-12-31|
+    -- ouverture_société_mère: |2026-01-01| -- clôture_société_mère: |2026-12-31|
+    -- exception_déjà_utilisée: faux }
+  définition décalé égal à résultat de ExercicesDuGroupe avec {
+    -- date_appréciation: |2026-12-31|
+    -- soumise_à_l_impôt_sur_les_sociétés: vrai
+    -- ouverture: |2026-01-01| -- clôture: |2026-12-31|
+    -- ouverture_société_mère: |2025-07-01| -- clôture_société_mère: |2026-06-30|
+    -- exception_déjà_utilisée: faux }
+  définition court_une_fois égal à résultat de ExercicesDuGroupe avec {
+    -- date_appréciation: |2026-09-30|
+    -- soumise_à_l_impôt_sur_les_sociétés: vrai
+    -- ouverture: |2026-01-01| -- clôture: |2026-09-30|
+    -- ouverture_société_mère: |2026-01-01| -- clôture_société_mère: |2026-09-30|
+    -- exception_déjà_utilisée: faux }
+  définition court_deux_fois égal à résultat de ExercicesDuGroupe avec {
+    -- date_appréciation: |2026-09-30|
+    -- soumise_à_l_impôt_sur_les_sociétés: vrai
+    -- ouverture: |2026-01-01| -- clôture: |2026-09-30|
+    -- ouverture_société_mère: |2026-01-01| -- clôture_société_mère: |2026-09-30|
+    -- exception_déjà_utilisée: vrai }
+  définition avant égal à résultat de ExercicesDuGroupe avec {
+    -- date_appréciation: |2013-12-31|
+    -- soumise_à_l_impôt_sur_les_sociétés: vrai
+    -- ouverture: |2013-01-01| -- clôture: |2013-12-31|
+    -- ouverture_société_mère: |2013-01-01| -- clôture_société_mère: |2013-12-31|
+    -- exception_déjà_utilisée: faux }
+  assertion année.exercice_conforme
+  assertion non décalé.mêmes_dates et non décalé.exercice_conforme
+  assertion non court_une_fois.douze_mois et court_une_fois.exercice_conforme
+  assertion non court_deux_fois.exercice_conforme
+  assertion non avant.exercice_conforme
 ```

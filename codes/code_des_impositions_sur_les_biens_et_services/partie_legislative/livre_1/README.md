@@ -2,11 +2,11 @@
 
 [Code des impositions sur les biens et services](../../README.md) › [PARTIE LÉGISLATIVE](../README.md)
 
-94 articles, 5 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+94 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Titre Ier : ÉLÉMENTS TAXABLES ET TERRITOIRES](titre_1/README.md): 23 articles
+- [Titre Ier : ÉLÉMENTS TAXABLES ET TERRITOIRES](titre_1/README.md): 23 articles, 1 in Catala
 - [Titre II : FAIT GÉNÉRATEUR](titre_2/README.md): 5 articles
 - [Titre III : MONTANT DE L'IMPÔT](titre_3/README.md): 8 articles
 - [Titre IV : EXIGIBILITÉ](titre_4/README.md): 9 articles

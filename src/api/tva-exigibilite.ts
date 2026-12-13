@@ -6,7 +6,8 @@
  * nonies A, II, and the restaurant tolerance of BOI-TVA-DECLA-30-20-20-20.
  */
 
-import { art, cents, day, iso, money, type Dated, type LawSource } from './common.js'
+import * as R from '@kledg/catala-runtime'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as Cgi269 from '../generated/Cgi_269.js'
 import * as Cgi271 from '../generated/Cgi_271.js'
 import * as Cgi272 from '../generated/Cgi_272.js'
@@ -381,4 +382,82 @@ export function restaurantBillTolerance(input: { asOf: string; amountExclVatCent
   })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'BOI-TVA-DECLA-30-20-20-20-20220119', sources: [RESTAURANT_SOURCE], ceilingCents: cents(r.seuil), toleranceApplies: r.toleranceAdmise, identificationSufficientToDeduct: r.identificationSuffisantePourDeduire }
+}
+
+// Invoice mentions: numbering, operation date, totals per rate, exemption (CGI ann. II art. 242 nonies A, I, 6°, 7°, 10° to 12°)
+
+const MENTIONS_I_SOURCES: Record<Exclude<Mentions.Texte['tag'], 'AucunTexte'>, LawSource> = {
+  Cgian2242noniesa2013_04_26: art('CGI, annexe II, art. 242 nonies A, I (version 2013-2022)', 'LEGIARTI000027356476'),
+  Cgian2242noniesa2022_10_10: art('CGI, annexe II, art. 242 nonies A, I (version 2022)', 'LEGIARTI000050189336'),
+  Cgian2242noniesa2023_01_01: art('CGI, annexe II, art. 242 nonies A, I (version 2023-2024)', 'LEGIARTI000046086694'),
+  Cgian2242noniesa2025_01_01: art('CGI, annexe II, art. 242 nonies A, I', 'LEGIARTI000050811276'),
+}
+
+/**
+ * Whether the numbers of one invoice series, in issue order, form a unique
+ * chronological and continuous sequence (I, 7°): each number follows the
+ * previous one by one, and no issue date is earlier than the previous one.
+ * The series (and whether distinct series are justified) is the caller's.
+ */
+export function invoiceNumbering(input: { asOf: string; numbers: number[]; issueDates: string[] }): Dated<{ continuous: boolean; chronological: boolean }> {
+  if (input.numbers.length !== input.issueDates.length) throw new RangeError('numbers and issueDates must have the same length')
+  const r = Mentions.numerotationDesFactures({
+    dateAppreciationIn: day(input.asOf),
+    numerosIn: input.numbers.map((n, i) => count(n, `numbers[${i}]`)),
+    datesEmissionIn: input.issueDates.map(day),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { texte } = Mentions.texteApplicable({ dateAppreciationIn: day(input.asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [MENTIONS_I_SOURCES[texte.tag]], continuous: r.sequenceContinue, chronological: r.chronologique }
+}
+
+export interface InvoiceLine {
+  /** Amount of the line, cents HT, rebates deducted. */
+  baseCents: number
+  /** VAT rate, e.g. 0.2; ignored for an exempt line. */
+  rate: number
+  /** The line benefits from an exemption; default false. */
+  exempt?: boolean
+}
+
+export interface InvoiceVatTotals {
+  /** Per rate, in order of first appearance: total HT and VAT, computed once on the total of the rate. */
+  perRate: { rate: number; totalExclVatCents: number; vatCents: number }[]
+  /** VAT to pay (I, 11°). */
+  vatCents: number
+  /** The delivery, service or deposit date must be shown (I, 10°). */
+  operationDateRequired: boolean
+  /** The invoice must cite the exemption provision (I, 12°), unless the II allows leaving it out. */
+  exemptionReferenceRequired: boolean
+}
+
+/**
+ * Totals of an invoice (CGI ann. II art. 242 nonies A, I, 10° to 12°): per
+ * rate, the total HT and the VAT computed once on it and rounded to the
+ * nearest cent (half away from zero; the text sets no rounding and asks no
+ * VAT per line); the VAT to pay; whether the operation date must be shown
+ * (determined and different from the issue date); whether an exemption
+ * must be referenced.
+ */
+export function invoiceVatTotals(input: { issueDate: string; lines: InvoiceLine[]; operationDate?: string }): Dated<InvoiceVatTotals> {
+  const asOf = day(input.issueDate)
+  const { texte } = Mentions.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.issueDate }
+  const r = Mentions.mentionsDeLaFacture({
+    dateAppreciationIn: asOf,
+    lignesIn: input.lines.map((l, i) => ({ base: money(l.baseCents, `lines[${i}].baseCents`), taux: R.Decimal.of(String(l.rate)), exoneree: l.exempt ?? false })),
+    dateOperationDetermineeIn: input.operationDate !== undefined,
+    dateOperationIn: input.operationDate !== undefined ? day(input.operationDate) : asOf,
+  })
+  return {
+    applicable: true,
+    asOf: input.issueDate,
+    version: texte.tag,
+    sources: [MENTIONS_I_SOURCES[texte.tag]],
+    perRate: r.totauxParTaux.map((t) => ({ rate: Number(t.taux.num) / Number(t.taux.den), totalExclVatCents: cents(t.totalHorsTaxe), vatCents: cents(t.taxe) })),
+    vatCents: cents(r.taxeAPayer),
+    operationDateRequired: r.dateOperationAMentionner,
+    exemptionReferenceRequired: r.referenceExonerationDue,
+  }
 }

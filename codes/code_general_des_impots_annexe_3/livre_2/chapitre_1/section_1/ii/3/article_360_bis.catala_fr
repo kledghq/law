@@ -1,0 +1,273 @@
+> Module Cgian3_360_bis
+
+## Code général des impôts, annexe III, article 360 bis
+
+_Livre II : Recouvrement de l'impôt ; Chapitre premier : Paiement de l'impôt ; Section I : Impôts directs et taxes assimilées ; II : Exigibilité de l'impôt ; 3 : Impôt sur les sociétés_
+
+**Dates des acomptes et du relevé de solde d'impôt sur les sociétés.** Le
+champ ÉchéancesAcomptes donne, pour un exercice, la date du premier acompte
+selon la date de clôture de l'exercice précédent (tableau de l'article), et
+les dates des acomptes suivants, de trois mois en trois mois. Le nombre
+d'acomptes d'un exercice qui n'a pas douze mois n'est pas dans l'article :
+il vient de la doctrine (BOI-IS-DECLA-20-10, § 60 et 70, citée plus bas), le
+nombre d'échéances trimestrielles (15 mars, 15 juin, 15 septembre, 15
+décembre) comprises dans l'exercice. Le champ DépôtSolde donne la date
+limite du relevé de solde de l'article : le 15 du quatrième mois qui suit la
+clôture. Pour un exercice clos le 31 décembre, l'article 1668, 2 du code
+porte cette date au 15 mai (module Cgi_1668, champ DateSolde), qui prévaut.
+
+Lectures retenues. La date d'appréciation est le premier jour de l'exercice
+pour les acomptes, le jour de la clôture pour le solde. Les bornes du
+tableau sont incluses (« inclus »). Avant le 1er janvier 2005, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian3360bis_2005_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉchéancesAcomptes:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  entrée clôture_exercice_précédent contenu date
+  entrée clôture_exercice contenu date
+  interne texte contenu Texte
+  interne mois_de_référence contenu entier
+  # Première échéance trimestrielle comprise dans l'exercice.
+  interne première_échéance_trimestrielle contenu date
+  résultat applicable contenu booléen
+  résultat premier_acompte contenu date
+  # Doctrine (BOI-IS-DECLA-20-10, § 60) : nombre d'échéances trimestrielles
+  # comprises dans l'exercice.
+  résultat nombre_acomptes contenu entier
+  résultat échéances contenu liste de date
+
+déclaration champ d'application DépôtSolde:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2005-01-01|
+  conséquence égal à Cgian3360bis_2005_01_01
+```
+
+### Version à compter du 2005-01-01 | LEGIARTI000006299585
+
+Les versements d'acomptes effectués au titre d'un exercice le sont au plus
+tard aux dates fixées ci-après en fonction des dates de clôture de l'exercice
+précédent :
+
+| DATE DE CLÔTURE COMPRISE ENTRE | 1er ACOMPTE | 2e ACOMPTE | 3e ACOMPTE | 4e ACOMPTE |
+|---|---|---|---|---|
+| Le 20 novembre et le 19 février inclus | 15 mars | 15 juin | 15 septembre | 15 décembre |
+| Le 20 février et le 19 mai inclus | 15 juin | 15 septembre | 15 décembre | 15 mars |
+| Le 20 mai et le 19 août inclus | 15 septembre | 15 décembre | 15 mars | 15 juin |
+| Le 20 août et le 19 novembre inclus | 15 décembre | 15 mars | 15 juin | 15 septembre |
+
+```catala
+champ d'application ÉchéancesAcomptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Le tableau rattache une clôture du 20 d'un mois au dernier jour du mois
+  # au mois suivant : une clôture du 20 février au 19 mai donne le 15 juin,
+  # la première échéance trimestrielle après le mois de référence.
+  définition mois_de_référence égal à
+    Date.accès_mois de clôture_exercice_précédent
+    + (si Date.accès_jour de clôture_exercice_précédent >= 20 alors 1 sinon 0)
+
+  définition premier_acompte sous condition applicable conséquence égal à
+    soit année égal à Date.accès_année de clôture_exercice_précédent dans
+    si mois_de_référence < 3 alors Date.depuis_année_mois_jour de année, 3, 15
+    sinon si mois_de_référence < 6 alors Date.depuis_année_mois_jour de année, 6, 15
+    sinon si mois_de_référence < 9 alors Date.depuis_année_mois_jour de année, 9, 15
+    sinon si mois_de_référence < 12 alors Date.depuis_année_mois_jour de année, 12, 15
+    sinon Date.depuis_année_mois_jour de (année + 1), 3, 15
+
+  définition échéances égal à
+    si applicable alors
+      transforme chaque i parmi Liste.séquence de 0, (nombre_acomptes - 1)
+      en Date.ajout_arrondi_inférieur de premier_acompte, (3 mois * i)
+    sinon []
+```
+
+Le dépôt du relevé de solde est effectué au plus tard le 15 du quatrième mois
+qui suit la clôture de l'exercice ou, si aucun exercice n'est clos en cours
+d'année, le 15 mai de l'année suivante.
+
+```catala
+champ d'application DépôtSolde:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « le 15 du quatrième mois qui suit la clôture de l'exercice »
+  définition date_limite égal à
+    soit quatrième_mois égal à
+      Date.ajout_arrondi_inférieur de date_appréciation, 4 mois dans
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de quatrième_mois), (Date.accès_mois de quatrième_mois), 15
+```
+
+### Doctrine administrative : BOI-IS-DECLA-20-10, § 60 et 70
+
+BOI-IS-DECLA-20-10, publication en vigueur depuis le 10 juin 2020
+(bofip/is/decla/boi_is_decla_20_10.md,
+https://bofip.impots.gouv.fr/bofip/3558-PGP.html/identifiant=BOI-IS-DECLA-20-10-20200610),
+II, A, « Époque et nombre de versements des acomptes d'impôt sur les
+sociétés » :
+
+Le nombre d'acomptes à verser au titre de chaque exercice social est, en
+principe, de quatre (CGI, art. 1668). Lorsque la durée de l’exercice d’une
+société est inférieure ou supérieure à douze mois, le nombre d’acomptes à
+verser au titre de cet exercice est égal au nombre d’échéances trimestrielles
+comprises dans la durée de l’exercice ou de la période d’imposition. Les
+acomptes sont calculés sur la base des bénéfices rapportés à une période de
+douze mois (CGI, ann. III, art. 359).
+
+**70** Ainsi, lorsqu'une société fixe la durée d'un exercice à neuf mois
+(1<sup>er</sup> mars - 30 novembre), elle doit verser au titre de cet
+exercice, trois acomptes exigibles respectivement les 15 juin, 15 septembre
+et 15 décembre.
+
+```catala
+champ d'application ÉchéancesAcomptes:
+  # La première des dates du 15 mars, 15 juin, 15 septembre ou 15 décembre
+  # qui tombe dans l'exercice (le premier jour est la date d'appréciation).
+  définition première_échéance_trimestrielle égal à
+    soit année égal à Date.accès_année de date_appréciation dans
+    soit mo égal à Date.accès_mois de date_appréciation dans
+    soit jo égal à Date.accès_jour de date_appréciation dans
+    soit m égal à
+      si mo = 3 ou mo = 6 ou mo = 9 ou mo = 12 alors
+        (si jo <= 15 alors mo sinon mo + 3)
+      sinon si mo < 3 alors 3
+      sinon si mo < 6 alors 6
+      sinon si mo < 9 alors 9
+      sinon 12 dans
+    si m > 12 alors Date.depuis_année_mois_jour de (année + 1), (m - 12), 15
+    sinon Date.depuis_année_mois_jour de année, m, 15
+
+  # « égal au nombre d’échéances trimestrielles comprises dans la durée de
+  # l’exercice » : un exercice ne dépasse pas ici dix ans.
+  définition nombre_acomptes égal à
+    nombre de (liste de i parmi Liste.séquence de 0, 40 tel que
+      Date.ajout_arrondi_inférieur de première_échéance_trimestrielle, (3 mois * i)
+      <= clôture_exercice)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2004-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAnnéeCivile:
+  résultat r contenu ÉchéancesAcomptes
+  résultat solde contenu date
+
+champ d'application TestAnnéeCivile:
+  définition r égal à résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2026-01-01|
+    -- clôture_exercice_précédent: |2025-12-31|
+    -- clôture_exercice: |2026-12-31| }
+  définition solde égal à (résultat de DépôtSolde avec {
+    -- date_appréciation: |2026-06-30| }).date_limite
+  assertion r.premier_acompte = |2026-03-15|
+  assertion r.nombre_acomptes = 4
+  assertion r.échéances = [|2026-03-15|; |2026-06-15|; |2026-09-15|; |2026-12-15|]
+  assertion solde = |2026-10-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestBornesDuTableau:
+  résultat dix_neuf_février contenu date
+  résultat vingt_février contenu date
+  résultat dix_neuf_novembre contenu date
+  résultat vingt_novembre contenu date
+
+champ d'application TestBornesDuTableau:
+  définition dix_neuf_février égal à (résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2026-02-20|
+    -- clôture_exercice_précédent: |2026-02-19|
+    -- clôture_exercice: |2027-02-19| }).premier_acompte
+  définition vingt_février égal à (résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2026-02-21|
+    -- clôture_exercice_précédent: |2026-02-20|
+    -- clôture_exercice: |2027-02-20| }).premier_acompte
+  définition dix_neuf_novembre égal à (résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2025-11-20|
+    -- clôture_exercice_précédent: |2025-11-19|
+    -- clôture_exercice: |2026-11-19| }).premier_acompte
+  définition vingt_novembre égal à (résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2025-11-21|
+    -- clôture_exercice_précédent: |2025-11-20|
+    -- clôture_exercice: |2026-11-20| }).premier_acompte
+  assertion dix_neuf_février = |2026-03-15|
+  assertion vingt_février = |2026-06-15|
+  assertion dix_neuf_novembre = |2025-12-15|
+  assertion vingt_novembre = |2026-03-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExercicesCourtEtLong:
+  résultat neuf_mois contenu ÉchéancesAcomptes
+  résultat vingt_trois_mois contenu ÉchéancesAcomptes
+
+champ d'application TestExercicesCourtEtLong:
+  # § 70 : exercice du 1er mars au 30 novembre, trois acomptes.
+  définition neuf_mois égal à résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2026-03-01|
+    -- clôture_exercice_précédent: |2026-02-28|
+    -- clôture_exercice: |2026-11-30| }
+  # § 70 : clôture le 31 janvier, puis le 31 décembre de l'année suivante,
+  # huit acomptes du 15 mars au 15 décembre de la deuxième année.
+  définition vingt_trois_mois égal à résultat de ÉchéancesAcomptes avec {
+    -- date_appréciation: |2026-02-01|
+    -- clôture_exercice_précédent: |2026-01-31|
+    -- clôture_exercice: |2027-12-31| }
+  assertion neuf_mois.échéances = [|2026-06-15|; |2026-09-15|; |2026-12-15|]
+  assertion vingt_trois_mois.nombre_acomptes = 8
+  assertion Liste.premier_élément de vingt_trois_mois.échéances = Présent contenu |2026-03-15|
+  assertion Liste.dernier_élément de vingt_trois_mois.échéances = Présent contenu |2027-12-15|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSoldeAvant:
+  résultat r contenu DépôtSolde
+
+champ d'application TestSoldeAvant:
+  définition r égal à résultat de DépôtSolde avec {
+    -- date_appréciation: |2004-12-31| }
+  assertion non r.applicable
+```

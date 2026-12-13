@@ -11,14 +11,13 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**107 of 111 rule modules covered (96 %).** 27 constants named like legal values remain in modules that call `@kledg/law`.
+**116 of 119 rule modules covered (97 %).** 38 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 62 |
+| Calls @kledg/law | 71 |
 | Not suited | 8 |
 | No rule | 37 |
-| Local, parity-tested (should call @kledg/law) | 1 |
 | Local | 3 |
 
 ## Local
@@ -26,10 +25,6 @@ constants: they are listed under it, and counted below.
 - `lib/annexe/schemas.ts`
 - `lib/invoices/create-in-qonto.service.ts`
 - `lib/mcp/group-tools.ts`
-
-## Local, parity-tested (should call @kledg/law)
-
-- `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 
 ## Calls @kledg/law
 
@@ -42,15 +37,18 @@ constants: they are listed under it, and counted below.
 - `lib/approval/votes.ts`
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
-- `lib/corporate-tax/acomptes.ts`
+- `lib/companies/siren-lookup.ts`: `ISO_DAY`
+- `lib/corporate-tax/acomptes.ts`: `RATE_PROBE_CENTS`
 - `lib/corporate-tax/adjustments.ts`
 - `lib/corporate-tax/compute.ts`
-- `lib/corporate-tax/forms.ts`
+- `lib/corporate-tax/form-2572.ts`: `RATE_PROBE_CENTS`
+- `lib/corporate-tax/forms.ts`: `RENT_PROBE_CENTS`
 - `lib/corporate-tax/non-professional-assets.ts`
 - `lib/corporate-tax/partner-interest.ts`
 - `lib/corporate-tax/rules.ts`: `TWELVE_MONTHS`, `RATE_PROBE_CENTS`
 - `lib/corporate-tax/vehicle-depreciation.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
+- `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
 - `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`
 - `lib/expense-reports/amounts.ts`
@@ -58,6 +56,8 @@ constants: they are listed under it, and counted below.
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
+- `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_CREDIT`, `ALLOWANCE_DEBITS_FR`
+- `lib/fixed-assets/record-disposal.service.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
@@ -72,22 +72,26 @@ constants: they are listed under it, and counted below.
 - `lib/mcp/expense-report-tools.ts`: `TICKET_CEILING`
 - `lib/mcp/full-control/settings.ts`
 - `lib/mcp/local-tax-tools.ts`
+- `lib/mcp/simple-mode-tools.ts`: `LOW_VALUE_CEILING`
 - `lib/mcp/tools.ts`
 - `lib/mcp/training-tools.ts`
 - `lib/mcp/year-end-tools.ts`
 - `lib/payroll-tax/rules.ts`
 - `lib/payroll-tax/sources.ts`
 - `lib/pcg/assets/depreciation.ts`
-- `lib/provisions/rules.ts`
+- `lib/pdf/templates/corporate-tax-pdf.tsx`
+- `lib/provisions/rules.ts`: `DEFAULT_ALLOWANCE_ACCOUNTS`
 - `lib/provisions/tax.ts`
 - `lib/reconciliation/validation.ts`
+- `lib/remuneration/breakdown.ts`
 - `lib/remuneration/income-tax.ts`
 - `lib/remuneration/rules.ts`: `ASSIETTE_UNIQUE_FIRST_DAY`
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
+- `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
-- `lib/rules-library/template.ts`
+- `lib/rules-library/template.ts`: `PCG_LIST_DAY`
 - `lib/simple/categories.ts`
 - `lib/vat-deduction/fixed-asset-regularisation.ts`
 - `lib/vat-deduction/share.ts`

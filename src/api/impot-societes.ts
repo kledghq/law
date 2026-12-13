@@ -9,6 +9,7 @@ import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
+import * as Cal from '../generated/Cgian3_360_bis.js'
 import * as Decl from '../generated/Cgi_223.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
@@ -114,6 +115,21 @@ export interface DeficitCarryForward {
 const DEFICIT_SOURCES: Record<Exclude<Def.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
   Cgi209_2020_12_31: [art('CGI, art. 209, I (version 2020-2023)', 'LEGIARTI000042909650')],
   Cgi209_2023_12_31: [art('CGI, art. 209, I', 'LEGIARTI000048847486')],
+}
+
+/**
+ * First IS period of a company created from 1984 that draws up no balance
+ * sheet in its first calendar year (CGI art. 209, I, second paragraph): it
+ * ends at the closing of the first exercice, at the latest on 31 December of
+ * the year after creation; a later closing is taxed in two periods (the
+ * second one, the rest of the exercice, is a reading). Read on the closing.
+ */
+export function firstCorporateTaxPeriod(input: { created: string; firstClosing: string; balanceSheetInFirstYear?: boolean }): Dated<{ ruleApplies: boolean; firstPeriodEnd: string; twoPeriods: boolean }> {
+  const asOf = day(input.firstClosing)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.firstClosing }
+  const r = Def.premierePeriode({ dateAppreciationIn: asOf, dateCreationIn: day(input.created), bilanDressePremiereAnneeIn: input.balanceSheetInFirstYear ?? false })
+  return { applicable: true, asOf: input.firstClosing, version: texte.tag, sources: DEFICIT_SOURCES[texte.tag], ruleApplies: r.regleApplicable, firstPeriodEnd: iso(r.finPremierePeriode), twoPeriods: r.deuxPeriodes }
 }
 
 /** Deficits deducted from the profit of an exercice and carried to the next (CGI art. 209, I). */
@@ -690,5 +706,150 @@ export function corporateTaxInstalmentRates(input: { asOf: string }): Dated<Corp
     sources: INSTALMENT_SOURCES.slice(0, 1),
     sharePercent: percentOf(r.fractionDeLImpot),
     exemptUpToCents: cents(r.seuilDispense),
+  }
+}
+
+// Calendar of the acomptes and of the solde (CGI art. 1668, 1 and 2; ann. III art. 359 and 360 bis)
+
+const CALENDAR_SOURCES: LawSource[] = [
+  art('CGI, ann. III, art. 360 bis', 'LEGIARTI000006299585'),
+  { label: 'BOI-IS-DECLA-20-10, § 60 et 70', url: 'https://bofip.impots.gouv.fr/bofip/3558-PGP.html/identifiant=BOI-IS-DECLA-20-10-20200610' },
+]
+
+/**
+ * Due days of the acomptes of an exercice (CGI ann. III art. 360 bis): the
+ * first one follows the closing of the previous exercice (closing from 20
+ * November to 19 February: 15 March; 20 February to 19 May: 15 June...),
+ * the next ones every three months. The number of acomptes of an exercice
+ * longer or shorter than twelve months is the number of quarterly due days
+ * (15 March, June, September, December) within it (BOI-IS-DECLA-20-10, § 60,
+ * doctrine). The exemptions are in instalmentExemption and
+ * corporateTaxInstalment.
+ */
+export function corporateTaxInstalmentDates(input: { previousClosing: string; closing: string }): Dated<{ firstDue: string; count: number; dueDates: string[] }> {
+  const p = day(input.previousClosing)
+  const next = new Date(Date.UTC(p.year, p.month - 1, p.day + 1))
+  const asOf = next.toISOString().slice(0, 10)
+  const opening = day(asOf)
+  const { texte } = Cal.texteApplicable({ dateAppreciationIn: opening })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cal.echeancesAcomptes({ dateAppreciationIn: opening, clotureExercicePrecedentIn: day(input.previousClosing), clotureExerciceIn: day(input.closing) })
+  return { applicable: true, asOf, version: texte.tag, sources: CALENDAR_SOURCES, firstDue: iso(r.premierAcompte), count: Number(r.nombreAcomptes), dueDates: r.echeances.map(iso) }
+}
+
+const SOLDE_SOURCE = art('CGI, art. 1668, 2', 'LEGIARTI000033836779')
+
+/** Last day to file the relevé de solde and pay the balance of the IS (CGI art. 1668, 2): the 15th of the fourth month after the closing, 15 May of the next year for a closing on 31 December (or a period of taxation stopped on 31 December without a closing in the year). */
+export function corporateTaxBalanceDue(closing: string): Dated<{ dueDate: string }> {
+  const asOf = day(closing)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: closing }
+  const r = Ac1668.dateSolde({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: closing, version: texte.tag, sources: [SOLDE_SOURCE, art('CGI, ann. III, art. 360 bis', 'LEGIARTI000006299585')], dueDate: iso(r.dateLimite) }
+}
+
+export interface CorporateTaxSettlementInput {
+  /** Closing day of the exercice. */
+  closing: string
+  /** IS due for the exercice, tax credits deducted. */
+  taxDueCents: number
+  /** Acomptes paid for the exercice, due or not. */
+  instalmentsPaidCents: number
+  /** Other direct taxes due by the company, set off against the excess. */
+  otherDirectTaxesDueCents?: number
+  /** Day the relevé de solde and the declaration of results were filed (the later of the two). */
+  filedOn: string
+}
+
+/** Liquidation of the IS (CGI art. 1668, 2): the balance to pay with the relevé de solde, or the excess of the acomptes paid, refunded within thirty days of filing. An acompte paid stays the company's: set against the tax or refunded. */
+export function corporateTaxSettlement(input: CorporateTaxSettlementInput): Dated<{ balanceCents: number; refundCents: number; refundBy: string }> {
+  const asOf = day(input.closing)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+  const r = Ac1668.liquidation({
+    dateAppreciationIn: asOf,
+    impotDuIn: money(input.taxDueCents, 'taxDueCents'),
+    acomptesVersesIn: money(input.instalmentsPaidCents, 'instalmentsPaidCents'),
+    autresImpotsDirectsDusIn: money(input.otherDirectTaxesDueCents ?? 0, 'otherDirectTaxesDueCents'),
+    dateDepotIn: day(input.filedOn),
+  })
+  return { applicable: true, asOf: input.closing, version: texte.tag, sources: [SOLDE_SOURCE], balanceCents: cents(r.complement), refundCents: cents(r.excedentRestitue), refundBy: iso(r.dateLimiteRestitution) }
+}
+
+/** Which exercice an acompte is computed on (CGI ann. III art. 359, 1): the last one closed at its due day once its declaration delay has run out, else the one before, the acompte being then regularised with the next one. */
+export function corporateTaxInstalmentReference(input: { dueDate: string; lastClosing: string; lastReturnDue: string }): Dated<{ lastClosedExerciceUsed: boolean; regularisedWithNext: boolean }> {
+  const asOf = day(input.dueDate)
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.dueDate }
+  const r = Ac.exerciceDeReference({ dateAppreciationIn: asOf, clotureDernierExerciceIn: day(input.lastClosing), dateLimiteDeclarationIn: day(input.lastReturnDue) })
+  return { applicable: true, asOf: input.dueDate, version: texte.tag, sources: [INSTALMENT_SOURCES[0]], lastClosedExerciceUsed: r.dernierExerciceClosRetenu, regularisedWithNext: r.regulariseALAcompteSuivant }
+}
+
+// Conditions of capital for the reduced rate (CGI art. 219, I, b, second paragraph)
+
+const share = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0 || x > 1) throw new RangeError(`${name} must be between 0 and 1, got ${x}`)
+  return R.Decimal.of(String(x))
+}
+const fraction = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+
+export interface CorporateShareholder {
+  /** Share of the capital held by this company, 0 to 1. */
+  share: number
+  /** The shareholder meets the turnover condition of art. 219, I, b. */
+  turnoverConditionMet: boolean
+  capitalFullyPaidUp: boolean
+  /** Share of the shareholder's own capital held directly by natural persons, 0 to 1. */
+  naturalPersonsShare: number
+}
+
+export interface ReducedRateCapitalInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Capital subscribed and not called (account 109), at the closing. */
+  uncalledCapitalCents: number
+  /** Capital called and not paid (account 4562), at the closing. */
+  calledUnpaidCapitalCents: number
+  /** Share held directly by natural persons, at its lowest over the exercice, 0 to 1. */
+  naturalPersonsShare: number
+  corporateShareholders?: CorporateShareholder[]
+  /** Share held by venture-capital companies and funds (SCR, FCPR, FPCI, SDR, SFI) without a link of dependence with the company, 0 to 1. */
+  ventureCapitalShare?: number
+}
+
+/**
+ * The capital conditions of the reduced IS rate (CGI art. 219, I, b): capital
+ * fully paid up, and held for 75 % at least by natural persons, directly or
+ * through companies meeting the same conditions and held for 75 % at least
+ * directly by natural persons; venture-capital holdings without dependence
+ * are set aside, the share being computed on the rest of the capital
+ * (BOI-IS-LIQ-20-10 § 210). Feeds `capitalFullyPaidUp` and
+ * `heldByNaturalPersons75` of corporateTax.
+ */
+export function reducedRateCapitalConditions(input: ReducedRateCapitalInput): Dated<{ capitalFullyPaidUp: boolean; naturalPersonsShare: number; heldByNaturalPersons75: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Is.detentionCapital({
+    dateAppreciationIn: asOf,
+    capitalSouscritNonAppeleIn: money(input.uncalledCapitalCents, 'uncalledCapitalCents'),
+    capitalAppeleNonVerseIn: money(input.calledUnpaidCapitalCents, 'calledUnpaidCapitalCents'),
+    partPersonnesPhysiquesIn: share(input.naturalPersonsShare, 'naturalPersonsShare'),
+    societesIn: (input.corporateShareholders ?? []).map((c, i) => ({
+      part: share(c.share, `corporateShareholders[${i}].share`),
+      chiffreAffairesConforme: c.turnoverConditionMet,
+      capitalEntierementLibere: c.capitalFullyPaidUp,
+      partPersonnesPhysiques: share(c.naturalPersonsShare, `corporateShareholders[${i}].naturalPersonsShare`),
+    })),
+    partCapitalRisqueSansDependanceIn: share(input.ventureCapitalShare ?? 0, 'ventureCapitalShare'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...IS_SOURCES[texte.tag], { label: 'BOI-IS-LIQ-20-10, § 210', url: 'https://bofip.impots.gouv.fr/bofip/2062-PGP.html/identifiant=BOI-IS-LIQ-20-10-20230621' }],
+    capitalFullyPaidUp: r.capitalEntierementLibere,
+    naturalPersonsShare: fraction(r.partRetenue),
+    heldByNaturalPersons75: r.detentionPersonnesPhysiques,
   }
 }

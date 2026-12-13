@@ -1,7 +1,10 @@
 /** Commercial law: payment terms between professionals, the form of the SIREN and SIRET numbers. */
 
-import { art, day, type Dated, type LawSource } from './common.js'
+import { art, cents, day, iso, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
+import * as Invoicing from '../generated/Ccom_l441_9.js'
+import * as Indemnity from '../generated/Ccom_d441_5.js'
+import * as Export from '../generated/Ccom_l441_12.js'
 import * as Sirene from '../generated/Ccom_r123_221.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
@@ -106,6 +109,62 @@ export function paymentTerm(input: PaymentTermInput): Dated<PaymentTerm> {
     dueDate: r.echeance.toString(),
     withinCap: r.dansLesPlafonds,
   }
+}
+
+// Payment mentions of invoices between professionals (C. com. L441-9, I; D441-5)
+
+export interface LatePaymentMentions {
+  /** The invoice must show the payment date, the early-payment discount terms, the late-payment penalty rate and the fixed recovery indemnity. */
+  paymentMentionsRequired: boolean
+  /** The purchase order number must be shown (one was issued by the buyer). */
+  purchaseOrderNumberRequired: boolean
+  /** Fixed indemnity for recovery costs (D441-5), cents. */
+  recoveryIndemnityCents: number
+  /** Maximum administrative fine for a breach of L441-9, I (II), cents. */
+  maxFineCents: number
+}
+
+/**
+ * Mentions an invoice for a professional purchase must carry (C. com.
+ * L441-9, I): payment date, discount terms, late-payment penalty rate, the
+ * amount of the fixed recovery indemnity (40 €, D441-5), and the purchase
+ * order number when there is one; with the fine of L441-9, II.
+ */
+export function latePaymentMentions(input: { asOf: string; professionalPurchase: boolean; purchaseOrder?: boolean; legalPerson?: boolean; repeated?: boolean }): Dated<LatePaymentMentions> {
+  const d = day(input.asOf)
+  const r = Invoicing.mentionsDeReglement({ dateAppreciationIn: d, activiteProfessionnelleIn: input.professionalPurchase, bonDeCommandeEtabliIn: input.purchaseOrder ?? false, personneMoraleIn: input.legalPerson ?? true, reiterationIn: input.repeated ?? false })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Invoicing.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const i = Indemnity.indemniteForfaitaire({ dateAppreciationIn: d })
+  const ti = Indemnity.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const sources: LawSource[] = [
+    art('C. com., art. L441-9', t === 'Ccoml4419_2027_01_01' ? 'LEGIARTI000054567625' : 'LEGIARTI000038414397'),
+    art('C. com., art. D441-5', ti === 'Ccomd4415_2021_02_27' ? 'LEGIARTI000043197457' : 'LEGIARTI000026454267'),
+  ]
+  return {
+    applicable: true, asOf: input.asOf, version: t, sources,
+    paymentMentionsRequired: r.dateDeReglement && r.tauxDesPenalites && r.indemniteForfaitaire && r.conditionsDEscompte,
+    purchaseOrderNumberRequired: r.numeroBonDeCommande,
+    recoveryIndemnityCents: cents(i.montant),
+    maxFineCents: cents(r.amendeMaximale),
+  }
+}
+
+// Payment term of purchases in franchise for export (C. com. L441-12)
+
+/**
+ * Purchases made in VAT franchise (CGI 275; CIBS L214-16, 2° from 2027) of
+ * goods delivered as such outside the EU: up to 90 days after the invoice,
+ * expressly stipulated; not for purchases of large companies. Penalties are
+ * due without express stipulation or if the goods are not exported.
+ */
+export function exportPurchasePaymentTerm(input: { asOf: string; franchiseExportPurchase: boolean; largeCompany: boolean; expresslyStipulated: boolean; exportedAsSuch: boolean }): Dated<{ derogation: boolean; maxDueDate: string; penaltiesDue: boolean }> {
+  const d = day(input.asOf)
+  const r = Export.delaiExport({ dateAppreciationIn: d, achatEnFranchisePourExportIn: input.franchiseExportPurchase, grandeEntrepriseIn: input.largeCompany, delaiStipuleExpressementIn: input.expresslyStipulated, biensExportesEnLEtatIn: input.exportedAsSuch })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Export.texteApplicable({ dateAppreciationIn: d }).texte.tag
+  const id = { Ccoml44112_2019_04_26: 'LEGIARTI000038411644', Ccoml44112_2021_11_01: 'LEGIARTI000043750784', Ccoml44112_2027_01_01: 'LEGIARTI000053151434', AucunTexte: '' }[t]
+  return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. L441-12', id)], derogation: r.derogation, maxDueDate: iso(r.echeanceMaximale), penaltiesDue: r.penalitesExigibles }
 }
 
 // SIREN and SIRET (Code de commerce art. R123-221)

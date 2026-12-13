@@ -25,6 +25,25 @@ du bien et de sa nature (II, IV). L'assujetti unique (VI) n'est pas écrit.
 Les trois rédactions tenues ont le même texte pour ce calcul ; la date
 d'appréciation est le dernier jour de l'année civile.
 
+**Coefficient d'admission nul (IV, 2).** Le champ AdmissionNulle dit, pour
+une dépense décrite par sa nature, si elle relève d'un cas d'exclusion du IV,
+2 (1° à 10°) et lequel, et donne alors un coefficient d'admission nul :
+usage à plus de 90 % étranger à l'entreprise (1°), logement gratuit des
+dirigeants ou du personnel hors gardiennage, sécurité et surveillance (2°),
+biens cédés sans rémunération hors biens de très faible valeur (3° ; le
+plafond est à l'article 28-00 A de l'annexe IV), publicités prohibées (4°),
+transport de personnes hors transports publics et contrats permanents de
+ramassage du personnel (5°), véhicules conçus pour transporter des personnes
+ou à usages mixtes hors exceptions a à g (6°), leurs éléments, pièces et
+accessoires (7°), carburéacteurs et produits pétroliers du 4 de l'article
+298 hors 1° bis (8°), biens et services des articles 266, 1, e et 297 A
+(9°), services afférents aux biens exclus par les 1° à 8° (10°). Sinon le
+coefficient vaut 1 (IV, 1) ; les carburants du IV, 3 ont leur propre
+fraction (article 298, 4, module Cgi_298). Lecture retenue : les éléments
+d'un véhicule couvert par une exception a à g suivent le véhicule (7°, «
+véhicules et engins mentionnés au premier alinéa du 6° »). Le IV est le même
+dans les trois rédactions tenues.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -43,6 +62,54 @@ déclaration énumération UsageOpérations:
   -- NonOuvrantDroit
   # Il sert concurremment aux deux (III, 3).
   -- Mixte
+
+# Exceptions du IV, 2, 6°, a à g.
+déclaration énumération ExceptionVéhicule:
+  -- AucuneException
+  -- DestinéÀLaReventeÀLÉtatNeuf
+  -- DonnéEnLocation
+  -- PlusDeHuitPlacesRamassageDuPersonnel
+  -- EnseignementDeLaConduite
+  -- ToutTerrainRemontéesMécaniques
+  -- TransportPublicDeVoyageurs
+  -- TransportDesÉquidés
+
+# Nature de la dépense au regard du IV, 2.
+déclaration énumération Dépense:
+  -- AutreDépense
+  # 1° : part de l'usage étrangère à l'entreprise.
+  -- UsageÉtrangerÀLEntreprise contenu décimal
+  # 2° : vrai pour le logement du personnel de gardiennage, de sécurité ou
+  # de surveillance.
+  -- LogementGratuitDirigeantsOuPersonnel contenu booléen
+  # 3° : vrai pour un bien de très faible valeur.
+  -- BienCédéSansRémunération contenu booléen
+  -- PublicitéProhibée
+  # 5° : vrai pour un transport pour le compte d'une entreprise de
+  # transports publics de voyageurs ou par un contrat permanent amenant le
+  # personnel sur les lieux de travail.
+  -- TransportDePersonnes contenu booléen
+  -- VéhiculeTransportDePersonnes contenu ExceptionVéhicule
+  -- ÉlémentDeVéhicule contenu ExceptionVéhicule
+  # 8° : vrai dans les cas du 1° bis du 4 de l'article 298.
+  -- CarburéacteurOuProduitPétrolier contenu booléen
+  -- BienOuServiceArticle266Ou297A
+
+déclaration champ d'application AdmissionNulle:
+  # Date d'exigibilité de la taxe sur la dépense.
+  entrée date_appréciation contenu date
+  # Le bien ou le service, ou, pour une prestation afférente à un bien, ce
+  # bien.
+  entrée dépense contenu Dépense
+  # 10° : la dépense est une prestation de services (location, entretien...)
+  # afférente au bien décrit.
+  entrée service_afférent contenu booléen
+  interne texte contenu Texte
+  interne cas_du_bien contenu entier
+  résultat applicable contenu booléen
+  # Numéro du cas du IV, 2 (1 à 10), 0 si aucun.
+  résultat cas contenu entier
+  résultat coefficient_admission contenu décimal
 
 déclaration champ d'application CoefficientDéduction:
   # Dernier jour de l'année civile.
@@ -703,6 +770,54 @@ champ d'application CoefficientDéduction:
     sinon Date.depuis_année_mois_jour de année_suivante, 4, 24
 ```
 
+### Coefficient d'admission nul (IV, 2)
+
+Commun aux trois rédactions tenues.
+
+```catala
+champ d'application AdmissionNulle:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # Cas d'exclusion du bien ou du service décrit, hors 10°.
+  définition cas_du_bien égal à
+    selon dépense sous forme
+    -- AutreDépense: 0
+    # « utilisé par l'assujetti à plus de 90 % à des fins étrangères »
+    -- UsageÉtrangerÀLEntreprise contenu part: si part > 90% alors 1 sinon 0
+    -- LogementGratuitDirigeantsOuPersonnel contenu gardiennage:
+      si gardiennage alors 0 sinon 2
+    -- BienCédéSansRémunération contenu très_faible_valeur:
+      si très_faible_valeur alors 0 sinon 3
+    -- PublicitéProhibée: 4
+    -- TransportDePersonnes contenu excepté: si excepté alors 0 sinon 5
+    -- VéhiculeTransportDePersonnes contenu exc:
+      (selon exc sous forme
+       -- AucuneException: 6
+       -- n'importe quel: 0)
+    -- ÉlémentDeVéhicule contenu exc:
+      (selon exc sous forme
+       -- AucuneException: 7
+       -- n'importe quel: 0)
+    -- CarburéacteurOuProduitPétrolier contenu cas_298_1_bis:
+      si cas_298_1_bis alors 0 sinon 8
+    -- BienOuServiceArticle266Ou297A: 9
+
+  définition cas égal à
+    si non applicable alors 0
+    # 10° : « afférentes aux biens dont le coefficient d'admission est nul en
+    # application des dispositions du 1° au 8° ».
+    sinon si service_afférent alors
+      (si cas_du_bien >= 1 et cas_du_bien <= 8 alors 10 sinon 0)
+    sinon cas_du_bien
+
+  # IV, 1 : « égal à l'unité, sauf dans les cas décrits aux 2 à 4 ».
+  définition coefficient_admission égal à
+    si cas > 0 alors 0,0 sinon 1,0
+```
+
 ### Tests
 
 ```catala
@@ -822,4 +937,77 @@ champ d'application TestTropPetit:
     -- redevable_en_cours_d_année: faux
   }
   assertion r.taxation = 0,01
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAdmissionNulle:
+  résultat taxi contenu AdmissionNulle
+  résultat ramassage contenu AdmissionNulle
+  résultat hôtel_dirigeant contenu AdmissionNulle
+  résultat gardien contenu AdmissionNulle
+  résultat voiture contenu AdmissionNulle
+  résultat voiture_louée contenu AdmissionNulle
+  résultat location_voiture contenu AdmissionNulle
+  résultat entretien_utilitaire contenu AdmissionNulle
+  résultat usage_privé contenu AdmissionNulle
+  résultat cadeau contenu AdmissionNulle
+  résultat avant contenu AdmissionNulle
+
+champ d'application TestAdmissionNulle:
+  définition taxi égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: TransportDePersonnes contenu faux
+    -- service_afférent: faux }
+  définition ramassage égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: TransportDePersonnes contenu vrai
+    -- service_afférent: faux }
+  définition hôtel_dirigeant égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: LogementGratuitDirigeantsOuPersonnel contenu faux
+    -- service_afférent: faux }
+  définition gardien égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: LogementGratuitDirigeantsOuPersonnel contenu vrai
+    -- service_afférent: faux }
+  définition voiture égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: VéhiculeTransportDePersonnes contenu AucuneException
+    -- service_afférent: faux }
+  définition voiture_louée égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: VéhiculeTransportDePersonnes contenu DonnéEnLocation
+    -- service_afférent: faux }
+  définition location_voiture égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: VéhiculeTransportDePersonnes contenu AucuneException
+    -- service_afférent: vrai }
+  définition entretien_utilitaire égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: AutreDépense
+    -- service_afférent: vrai }
+  définition usage_privé égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: UsageÉtrangerÀLEntreprise contenu 90%
+    -- service_afférent: faux }
+  définition cadeau égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2026-06-30|
+    -- dépense: BienCédéSansRémunération contenu vrai
+    -- service_afférent: faux }
+  définition avant égal à résultat de AdmissionNulle avec {
+    -- date_appréciation: |2022-12-31|
+    -- dépense: TransportDePersonnes contenu faux
+    -- service_afférent: faux }
+  assertion taxi.cas = 5 et taxi.coefficient_admission = 0,0
+  assertion ramassage.cas = 0 et ramassage.coefficient_admission = 1,0
+  assertion hôtel_dirigeant.cas = 2
+  assertion gardien.cas = 0
+  assertion voiture.cas = 6
+  assertion voiture_louée.cas = 0
+  assertion location_voiture.cas = 10
+  assertion entretien_utilitaire.cas = 0
+  assertion usage_privé.cas = 0
+  assertion cadeau.cas = 0
+  assertion non avant.applicable et avant.cas = 0
 ```

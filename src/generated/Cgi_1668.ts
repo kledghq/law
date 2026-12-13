@@ -18,55 +18,98 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 28, 12, 28, 17, ["Code général des impôts, article 1668"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 34, 12, 34, 27, ["Code général des impôts, article 1668"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 48, 12, 48, 20, ["Code général des impôts, article 1668"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 58, 12, 58, 20, ["Code général des impôts, article 1668"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 59, 12, 59, 27, ["Code général des impôts, article 1668"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 67, 27, 67, 37, ["Texte applicable", "Code général des impôts, article 1668"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 72, 22, 72, 40, ["Texte applicable", "Code général des impôts, article 1668"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 92, 5, 93, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 98, 5, 98, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 99, 22, 99, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 108, 5, 109, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 111, 45, 111, 50, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 112, 22, 112, 40, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 128, 5, 128, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 131, 22, 131, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 154, 5, 155, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 157, 30, 157, 33, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 161, 5, 161, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 164, 22, 164, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 168, 5, 168, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 170, 22, 170, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 173, 5, 178, 14, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 220, 5, 220, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 221, 22, 221, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 224, 30, 224, 34, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 236, 12, 236, 17, ["Tests", "Code général des impôts, article 1668"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 240, 5, 241, 52, ["Tests", "Code général des impôts, article 1668"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 242, 3, 242, 40, ["Tests", "Code général des impôts, article 1668"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 248, 12, 248, 13, ["Tests", "Code général des impôts, article 1668"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 249, 12, 249, 13, ["Tests", "Code général des impôts, article 1668"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 252, 23, 253, 82, ["Tests", "Code général des impôts, article 1668"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 254, 23, 255, 82, ["Tests", "Code général des impôts, article 1668"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 256, 3, 256, 25, ["Tests", "Code général des impôts, article 1668"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 257, 3, 257, 25, ["Tests", "Code général des impôts, article 1668"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 261, 12, 261, 23, ["Tests", "Code général des impôts, article 1668"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 262, 12, 262, 19, ["Tests", "Code général des impôts, article 1668"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 265, 33, 271, 51, ["Tests", "Code général des impôts, article 1668"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 272, 29, 278, 51, ["Tests", "Code général des impôts, article 1668"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 279, 3, 279, 24, ["Tests", "Code général des impôts, article 1668"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 280, 3, 280, 24, ["Tests", "Code général des impôts, article 1668"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 284, 12, 284, 17, ["Tests", "Code général des impôts, article 1668"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 285, 12, 285, 17, ["Tests", "Code général des impôts, article 1668"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 286, 12, 286, 17, ["Tests", "Code général des impôts, article 1668"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 290, 27, 294, 39, ["Tests", "Code général des impôts, article 1668"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 296, 27, 300, 40, ["Tests", "Code général des impôts, article 1668"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 301, 27, 305, 39, ["Tests", "Code général des impôts, article 1668"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 306, 3, 306, 49, ["Tests", "Code général des impôts, article 1668"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 307, 3, 307, 50, ["Tests", "Code général des impôts, article 1668"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 308, 3, 308, 40, ["Tests", "Code général des impôts, article 1668"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 41, 12, 41, 17, ["Code général des impôts, article 1668"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 47, 12, 47, 27, ["Code général des impôts, article 1668"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 61, 12, 61, 20, ["Code général des impôts, article 1668"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 71, 12, 71, 20, ["Code général des impôts, article 1668"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 72, 12, 72, 27, ["Code général des impôts, article 1668"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 79, 12, 79, 22, ["Code général des impôts, article 1668"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 80, 12, 80, 23, ["Code général des impôts, article 1668"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 94, 12, 94, 22, ["Code général des impôts, article 1668"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 95, 12, 95, 22, ["Code général des impôts, article 1668"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 96, 12, 96, 29, ["Code général des impôts, article 1668"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 97, 12, 97, 35, ["Code général des impôts, article 1668"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 105, 27, 105, 37, ["Texte applicable", "Code général des impôts, article 1668"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 110, 22, 110, 40, ["Texte applicable", "Code général des impôts, article 1668"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 130, 5, 131, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 136, 5, 136, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 137, 22, 137, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 146, 5, 147, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 149, 45, 149, 50, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 150, 22, 150, 40, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 166, 5, 166, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 169, 22, 169, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 192, 5, 193, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 195, 30, 195, 33, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 199, 5, 199, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 202, 22, 202, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 206, 5, 206, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 208, 22, 208, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 211, 5, 216, 14, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 242, 5, 243, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 244, 32, 244, 65, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 244, 37, 244, 42, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 248, 5, 251, 84, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 250, 5, 250, 32, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 261, 5, 261, 32, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 261, 5, 261, 86, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 272, 5, 273, 57, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 274, 32, 274, 65, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 274, 37, 274, 42, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 278, 5, 278, 77, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 283, 5, 285, 14, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 289, 45, 289, 65, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 306, 5, 306, 10, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 307, 22, 307, 26, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 310, 30, 310, 34, ["Version à compter du 2020-01-01", "Code général des impôts, article 1668"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 322, 12, 322, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 326, 5, 327, 52, ["Tests", "Code général des impôts, article 1668"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 328, 3, 328, 40, ["Tests", "Code général des impôts, article 1668"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 334, 12, 334, 13, ["Tests", "Code général des impôts, article 1668"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 335, 12, 335, 13, ["Tests", "Code général des impôts, article 1668"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 338, 23, 339, 82, ["Tests", "Code général des impôts, article 1668"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 340, 23, 341, 82, ["Tests", "Code général des impôts, article 1668"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 342, 3, 342, 25, ["Tests", "Code général des impôts, article 1668"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 343, 3, 343, 25, ["Tests", "Code général des impôts, article 1668"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 347, 12, 347, 23, ["Tests", "Code général des impôts, article 1668"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 348, 12, 348, 19, ["Tests", "Code général des impôts, article 1668"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 351, 33, 357, 51, ["Tests", "Code général des impôts, article 1668"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 358, 29, 364, 51, ["Tests", "Code général des impôts, article 1668"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 365, 3, 365, 24, ["Tests", "Code général des impôts, article 1668"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 366, 3, 366, 24, ["Tests", "Code général des impôts, article 1668"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 370, 12, 370, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 371, 12, 371, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 372, 12, 372, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 376, 27, 380, 39, ["Tests", "Code général des impôts, article 1668"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 382, 27, 386, 40, ["Tests", "Code général des impôts, article 1668"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 387, 27, 391, 39, ["Tests", "Code général des impôts, article 1668"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 392, 3, 392, 49, ["Tests", "Code général des impôts, article 1668"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 393, 3, 393, 50, ["Tests", "Code général des impôts, article 1668"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 394, 3, 394, 40, ["Tests", "Code général des impôts, article 1668"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 400, 12, 400, 20, ["Tests", "Code général des impôts, article 1668"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 401, 12, 401, 16, ["Tests", "Code général des impôts, article 1668"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 402, 12, 402, 16, ["Tests", "Code général des impôts, article 1668"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 403, 12, 403, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 407, 5, 407, 84, ["Tests", "Code général des impôts, article 1668"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 409, 5, 409, 84, ["Tests", "Code général des impôts, article 1668"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 411, 5, 411, 84, ["Tests", "Code général des impôts, article 1668"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 413, 5, 413, 83, ["Tests", "Code général des impôts, article 1668"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 414, 3, 414, 36, ["Tests", "Code général des impôts, article 1668"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 415, 3, 415, 32, ["Tests", "Code général des impôts, article 1668"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 416, 3, 416, 32, ["Tests", "Code général des impôts, article 1668"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 417, 3, 417, 22, ["Tests", "Code général des impôts, article 1668"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 423, 12, 423, 22, ["Tests", "Code général des impôts, article 1668"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 424, 12, 424, 20, ["Tests", "Code général des impôts, article 1668"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 425, 12, 425, 17, ["Tests", "Code général des impôts, article 1668"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 428, 32, 433, 34, ["Tests", "Code général des impôts, article 1668"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 436, 30, 441, 34, ["Tests", "Code général des impôts, article 1668"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 443, 27, 448, 34, ["Tests", "Code général des impôts, article 1668"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 449, 3, 449, 44, ["Tests", "Code général des impôts, article 1668"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 450, 3, 450, 47, ["Tests", "Code général des impôts, article 1668"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 451, 3, 451, 38, ["Tests", "Code général des impôts, article 1668"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 452, 3, 452, 49, ["Tests", "Code général des impôts, article 1668"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 453, 3, 453, 60, ["Tests", "Code général des impôts, article 1668"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/1/article_1668.catala_fr", 454, 3, 454, 46, ["Tests", "Code général des impôts, article 1668"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -93,6 +136,18 @@ export interface DernierAcompte {
   readonly montantMinimal: R.Money;
 }
 
+export interface DateSolde {
+  readonly applicable: boolean;
+  readonly dateLimite: R.CDate;
+}
+
+export interface Liquidation {
+  readonly applicable: boolean;
+  readonly complement: R.Money;
+  readonly excedentRestitue: R.Money;
+  readonly dateLimiteRestitution: R.CDate;
+}
+
 export interface TestAvant {
   readonly texte: Texte;
 }
@@ -111,6 +166,19 @@ export interface TestDernierAcompte {
   readonly moyen: DernierAcompte;
   readonly grand: DernierAcompte;
   readonly petit: DernierAcompte;
+}
+
+export interface TestDateSolde {
+  readonly decembre: R.CDate;
+  readonly juin: R.CDate;
+  readonly mars: R.CDate;
+  readonly avant: boolean;
+}
+
+export interface TestLiquidation {
+  readonly complement: Liquidation;
+  readonly excedent: Liquidation;
+  readonly grand: Liquidation;
 }
 
 export interface TexteApplicableIn {
@@ -138,6 +206,18 @@ export interface DernierAcompteIn {
   readonly acomptesVersesIn: R.Money;
 }
 
+export interface DateSoldeIn {
+  readonly dateAppreciationIn: R.CDate;
+}
+
+export interface LiquidationIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly impotDuIn: R.Money;
+  readonly acomptesVersesIn: R.Money;
+  readonly autresImpotsDirectsDusIn: R.Money;
+  readonly dateDepotIn: R.CDate;
+}
+
 export interface TestAvantIn {
 }
 
@@ -150,7 +230,13 @@ export interface TestDispenseIn {
 export interface TestDernierAcompteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48];
+export interface TestDateSoldeIn {
+}
+
+export interface TestLiquidationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -161,12 +247,12 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
-    texte1 = R.present([R.inj("Cgi1668_2020_01_01", R.UNIT, 1), loc[6]] as const);
+    texte1 = R.present([R.inj("Cgi1668_2020_01_01", R.UNIT, 1), loc[12]] as const);
   } else {
      texte1 = R.absent;
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -197,9 +283,9 @@ export function arrondiAcompte(arrondiAcompteIn: ArrondiAcompteIn): ArrondiAcomp
   montant = arrondiAcompteIn.montantIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
+  texte = R.present([result1.texte, loc[16]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -212,7 +298,7 @@ export function arrondiAcompte(arrondiAcompteIn: ArrondiAcompteIn): ArrondiAcomp
     montantArrondi1 = true;
   }
   if (montantArrondi1) {
-    montantArrondi__1 = R.present([R.roundMoney(montant), loc[12]] as const);
+    montantArrondi__1 = R.present([R.roundMoney(montant), loc[18]] as const);
   } else {
      montantArrondi__1 = R.absent;
   }
@@ -257,9 +343,9 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
   acomptesCouvrentLImpot = dispenseAcomptesIn.acomptesCouvrentLImpotIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[7]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -272,13 +358,13 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
     dispense11__1 = acomptesCouvrentLImpot;
   }
   if (dispense11__1) {
-    dispense11 = R.present([true, loc[23]] as const);
+    dispense11 = R.present([true, loc[42]] as const);
   } else {
      dispense11 = R.absent;
   }
   if (dispense11.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[8]);
+      R.error("NoValue", loc[14]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -291,7 +377,7 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
       dispense11__2 = premierExercice;
     }
     if (dispense11__2) {
-      dispense1__1 = R.present([true, loc[9]] as const);
+      dispense1__1 = R.present([true, loc[15]] as const);
     } else {
        dispense1__1 = R.absent;
     }
@@ -302,7 +388,7 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
   }
   if (dispense1__1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[13]);
+      R.error("NoValue", loc[19]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -315,7 +401,7 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
       dispense1__2 = ((organismeSansButLucratif && (chiffreAffairesDernierExercice < BigInt(8400000))) || tauxArticle219Bis);
     }
     if (dispense1__2) {
-      dispense1 = R.present([true, loc[14]] as const);
+      dispense1 = R.present([true, loc[20]] as const);
     } else {
        dispense1 = R.absent;
     }
@@ -325,7 +411,7 @@ export function dispenseAcomptes(dispenseAcomptesIn: DispenseAcomptesIn): Dispen
     dispense1 = R.present(x);
   }
   if (dispense1.tag === "Absent") {
-    dispense__1 = R.present([false, loc[24]] as const);
+    dispense__1 = R.present([false, loc[43]] as const);
   }
   else if (dispense1.tag === "Present") {
     x = dispense1.value;
@@ -372,9 +458,9 @@ export function dernierAcompte(dernierAcompteIn: DernierAcompteIn): DernierAcomp
   acomptesVerses = dernierAcompteIn.acomptesVersesIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[15]] as const);
+  texte = R.present([result1.texte, loc[21]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[23]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -387,12 +473,12 @@ export function dernierAcompte(dernierAcompteIn: DernierAcompteIn): DernierAcomp
     fraction1__1 = ((chiffreAffairesDouzeMois >= BigInt(25000000000)) && (chiffreAffairesDouzeMois <= BigInt(100000000000)));
   }
   if (fraction1__1) {
-    fraction1 = R.present([R.Decimal.of("19/20"), loc[18]] as const);
+    fraction1 = R.present([R.Decimal.of("19/20"), loc[24]] as const);
   } else {
      fraction1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -405,13 +491,13 @@ export function dernierAcompte(dernierAcompteIn: DernierAcompteIn): DernierAcomp
     fraction12 = (chiffreAffairesDouzeMois > BigInt(100000000000));
   }
   if (fraction12) {
-    fraction1__2 = R.present([R.Decimal.of("49/50"), loc[20]] as const);
+    fraction1__2 = R.present([R.Decimal.of("49/50"), loc[26]] as const);
   } else {
      fraction1__2 = R.absent;
   }
   fraction1__3 = R.handleExceptions([fraction1, fraction1__2]);
   if (fraction1__3.tag === "Absent") {
-    fraction__1 = R.present([R.Decimal.of("0"), loc[16]] as const);
+    fraction__1 = R.present([R.Decimal.of("0"), loc[22]] as const);
   }
   else if (fraction1__3.tag === "Present") {
     x = fraction1__3.value;
@@ -432,7 +518,7 @@ export function dernierAcompte(dernierAcompteIn: DernierAcompteIn): DernierAcomp
   } else {
      montantMinimal__1 = BigInt(0);
   }
-  montantMinimal__2 = R.present([montantMinimal__1, loc[21]] as const);
+  montantMinimal__2 = R.present([montantMinimal__1, loc[27]] as const);
   if (montantMinimal__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -441,6 +527,157 @@ export function dernierAcompte(dernierAcompteIn: DernierAcompteIn): DernierAcomp
     montantMinimal = arg[0];
   }
   return { fraction: fraction, montantMinimal: montantMinimal };
+}
+
+export function dateSolde(dateSoldeIn: DateSoldeIn): DateSolde {
+  let dateAppreciation!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dateLimite!: R.CDate;
+  let dateLimite__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let dateLimite1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let quatriemeMois!: R.CDate;
+  let x!: readonly [R.CDate, R.SourcePosition];
+  dateAppreciation = dateSoldeIn.dateAppreciationIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[28]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi1668_2020_01_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[29]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if (((dateFr.accesMois(dateAppreciation) === BigInt(12)) && (dateFr.accesJour(dateAppreciation) === BigInt(31)))) {
+    dateLimite1 = R.present([dateFr.depuisAnneeMoisJour(loc[33], (dateFr.accesAnnee(dateAppreciation) + BigInt(1)), BigInt(5), BigInt(15)), loc[34]] as const);
+  } else {
+     dateLimite1 = R.absent;
+  }
+  if (dateLimite1.tag === "Absent") {
+    quatriemeMois = dateFr.ajoutArrondiInferieur(dateAppreciation, R.duration(0, 4, 0));
+    dateLimite__1 = R.present([dateFr.depuisAnneeMoisJour(loc[32], dateFr.accesAnnee(quatriemeMois), dateFr.accesMois(quatriemeMois), BigInt(15)), loc[31]] as const);
+  }
+  else if (dateLimite1.tag === "Present") {
+    x = dateLimite1.value;
+    dateLimite__1 = R.present(x);
+  }
+  if (dateLimite__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (dateLimite__1.tag === "Present") {
+    arg = dateLimite__1.value;
+    dateLimite = arg[0];
+  }
+  return { applicable: applicable, dateLimite: dateLimite };
+}
+
+export function liquidation(liquidationIn: LiquidationIn): Liquidation {
+  let dateAppreciation!: R.CDate;
+  let impotDu!: R.Money;
+  let acomptesVerses!: R.Money;
+  let autresImpotsDirectsDus!: R.Money;
+  let dateDepot!: R.CDate;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let complement!: R.Money;
+  let complement__1!: R.Money;
+  let complement__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let excedentRestitue!: R.Money;
+  let excedentRestitue__1!: R.Money;
+  let excedentRestitue__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let dateLimiteRestitution!: R.CDate;
+  let dateLimiteRestitution__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  dateAppreciation = liquidationIn.dateAppreciationIn;
+  impotDu = liquidationIn.impotDuIn;
+  acomptesVerses = liquidationIn.acomptesVersesIn;
+  autresImpotsDirectsDus = liquidationIn.autresImpotsDirectsDusIn;
+  dateDepot = liquidationIn.dateDepotIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[35]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi1668_2020_01_01") {
+    applicable__1 = false;
+  }
+  applicable__2 = R.present([(!applicable__1), loc[36]] as const);
+  if (applicable__2.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (applicable__2.tag === "Present") {
+    arg = applicable__2.value;
+    applicable = arg[0];
+  }
+  if ((impotDu > acomptesVerses)) {
+    complement__1 = (impotDu - acomptesVerses);
+  } else {
+     complement__1 = BigInt(0);
+  }
+  complement__2 = R.present([complement__1, loc[38]] as const);
+  if (complement__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (complement__2.tag === "Present") {
+    arg = complement__2.value;
+    complement = arg[0];
+  }
+  if ((acomptesVerses > (impotDu + autresImpotsDirectsDus))) {
+    excedentRestitue__1 = ((acomptesVerses - impotDu) - autresImpotsDirectsDus);
+  } else {
+     excedentRestitue__1 = BigInt(0);
+  }
+  excedentRestitue__2 = R.present([excedentRestitue__1, loc[39]] as const);
+  if (excedentRestitue__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (excedentRestitue__2.tag === "Present") {
+    arg = excedentRestitue__2.value;
+    excedentRestitue = arg[0];
+  }
+  dateLimiteRestitution__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[40], dateDepot, R.duration(0, 0, 30)), loc[40]] as const);
+  if (dateLimiteRestitution__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (dateLimiteRestitution__1.tag === "Present") {
+    arg = dateLimiteRestitution__1.value;
+    dateLimiteRestitution = arg[0];
+  }
+  return { applicable: applicable, complement: complement, excedentRestitue: excedentRestitue, dateLimiteRestitution: dateLimiteRestitution };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -452,9 +689,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[26]] as const);
+  texte__1 = R.present([result1.texte, loc[45]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[44]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -468,7 +705,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[27]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { texte: texte };
 }
@@ -485,9 +722,9 @@ export function testArrondi(testArrondiIn: TestArrondiIn): TestArrondi {
   let b__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   result = arrondiAcompte({ dateAppreciationIn: R.date(2026, 3, 15), montantIn: BigInt(1062550) });
   result1 = { montantArrondi: result.montantArrondi };
-  a__1 = R.present([result1.montantArrondi, loc[30]] as const);
+  a__1 = R.present([result1.montantArrondi, loc[49]] as const);
   if (a__1.tag === "Absent") {
-    R.error("NoValue", loc[28]);
+    R.error("NoValue", loc[47]);
   }
   else if (a__1.tag === "Present") {
     arg = a__1.value;
@@ -495,9 +732,9 @@ export function testArrondi(testArrondiIn: TestArrondiIn): TestArrondi {
   }
   result__1 = arrondiAcompte({ dateAppreciationIn: R.date(2026, 3, 15), montantIn: BigInt(1062549) });
   result1__1 = { montantArrondi: result__1.montantArrondi };
-  b__1 = R.present([result1__1.montantArrondi, loc[31]] as const);
+  b__1 = R.present([result1__1.montantArrondi, loc[50]] as const);
   if (b__1.tag === "Absent") {
-    R.error("NoValue", loc[29]);
+    R.error("NoValue", loc[48]);
   }
   else if (b__1.tag === "Present") {
     arg = b__1.value;
@@ -505,11 +742,11 @@ export function testArrondi(testArrondiIn: TestArrondiIn): TestArrondi {
   }
   if ((!(a === BigInt(1062600)))) {
     a;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(b === BigInt(1062500)))) {
     b;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { a: a, b: b };
 }
@@ -526,9 +763,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   let societe__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   result = dispenseAcomptes({ dateAppreciationIn: R.date(2026, 3, 15), premierExerciceIn: false, organismeSansButLucratifIn: true, chiffreAffairesDernierExerciceIn: BigInt(5000000), tauxArticle219BisIn: false, acomptesCouvrentLImpotIn: false });
   result1 = { dispense: result.dispense };
-  association__1 = R.present([result1.dispense, loc[36]] as const);
+  association__1 = R.present([result1.dispense, loc[55]] as const);
   if (association__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[53]);
   }
   else if (association__1.tag === "Present") {
     arg = association__1.value;
@@ -536,9 +773,9 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   result__1 = dispenseAcomptes({ dateAppreciationIn: R.date(2026, 3, 15), premierExerciceIn: false, organismeSansButLucratifIn: false, chiffreAffairesDernierExerciceIn: BigInt(5000000), tauxArticle219BisIn: false, acomptesCouvrentLImpotIn: false });
   result1__1 = { dispense: result__1.dispense };
-  societe__1 = R.present([result1__1.dispense, loc[37]] as const);
+  societe__1 = R.present([result1__1.dispense, loc[56]] as const);
   if (societe__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[54]);
   }
   else if (societe__1.tag === "Present") {
     arg = societe__1.value;
@@ -546,11 +783,11 @@ export function testDispense(testDispenseIn: TestDispenseIn): TestDispense {
   }
   if ((!association)) {
     association;
-    R.error("AssertionFailed", loc[38]);
+    R.error("AssertionFailed", loc[57]);
   }
   if ((!(!societe))) {
     societe;
-    R.error("AssertionFailed", loc[39]);
+    R.error("AssertionFailed", loc[58]);
   }
   return { association: association, societe: societe };
 }
@@ -571,9 +808,9 @@ export function testDernierAcompte(testDernierAcompteIn: TestDernierAcompteIn): 
   let petit__1!: R.Option<readonly [DernierAcompte, R.SourcePosition]>;
   result = dernierAcompte({ dateAppreciationIn: R.date(2026, 12, 15), chiffreAffairesDouzeMoisIn: BigInt(50000000000), impotEstimeIn: BigInt(4000000000), acomptesVersesIn: BigInt(2700000000) });
   result1 = { fraction: result.fraction, montantMinimal: result.montantMinimal };
-  moyen__1 = R.present([result1, loc[43]] as const);
+  moyen__1 = R.present([result1, loc[62]] as const);
   if (moyen__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[59]);
   }
   else if (moyen__1.tag === "Present") {
     arg = moyen__1.value;
@@ -581,9 +818,9 @@ export function testDernierAcompte(testDernierAcompteIn: TestDernierAcompteIn): 
   }
   result__1 = dernierAcompte({ dateAppreciationIn: R.date(2026, 12, 15), chiffreAffairesDouzeMoisIn: BigInt(200000000000), impotEstimeIn: BigInt(68719476736), acomptesVersesIn: BigInt(50000000000) });
   result1__1 = { fraction: result__1.fraction, montantMinimal: result__1.montantMinimal };
-  grand__1 = R.present([result1__1, loc[44]] as const);
+  grand__1 = R.present([result1__1, loc[63]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[60]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
@@ -591,9 +828,9 @@ export function testDernierAcompte(testDernierAcompteIn: TestDernierAcompteIn): 
   }
   result__2 = dernierAcompte({ dateAppreciationIn: R.date(2026, 12, 15), chiffreAffairesDouzeMoisIn: BigInt(24999999900), impotEstimeIn: BigInt(4000000000), acomptesVersesIn: BigInt(2700000000) });
   result1__2 = { fraction: result__2.fraction, montantMinimal: result__2.montantMinimal };
-  petit__1 = R.present([result1__2, loc[45]] as const);
+  petit__1 = R.present([result1__2, loc[64]] as const);
   if (petit__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[61]);
   }
   else if (petit__1.tag === "Present") {
     arg = petit__1.value;
@@ -601,17 +838,165 @@ export function testDernierAcompte(testDernierAcompteIn: TestDernierAcompteIn): 
   }
   if ((!(moyen.montantMinimal === BigInt(1100000000)))) {
     moyen;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[65]);
   }
   if ((!(grand.montantMinimal === BigInt(17345087200)))) {
     grand;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[66]);
   }
   if ((!(petit.montantMinimal === BigInt(0)))) {
     petit;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[67]);
   }
   return { moyen: moyen, grand: grand, petit: petit };
+}
+
+export function testDateSolde(testDateSoldeIn: TestDateSoldeIn): TestDateSolde {
+  let decembre!: R.CDate;
+  let result!: DateSolde;
+  let result1!: DateSolde;
+  let decembre__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let arg!: any;
+  let juin!: R.CDate;
+  let result__1!: DateSolde;
+  let result1__1!: DateSolde;
+  let juin__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let mars!: R.CDate;
+  let result__2!: DateSolde;
+  let result1__2!: DateSolde;
+  let mars__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let avant!: boolean;
+  let result__3!: DateSolde;
+  let result1__3!: DateSolde;
+  let avant__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  result = dateSolde({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { applicable: result.applicable, dateLimite: result.dateLimite };
+  decembre__1 = R.present([result1.dateLimite, loc[72]] as const);
+  if (decembre__1.tag === "Absent") {
+    R.error("NoValue", loc[68]);
+  }
+  else if (decembre__1.tag === "Present") {
+    arg = decembre__1.value;
+    decembre = arg[0];
+  }
+  result__1 = dateSolde({ dateAppreciationIn: R.date(2026, 6, 30) });
+  result1__1 = { applicable: result__1.applicable, dateLimite: result__1.dateLimite };
+  juin__1 = R.present([result1__1.dateLimite, loc[73]] as const);
+  if (juin__1.tag === "Absent") {
+    R.error("NoValue", loc[69]);
+  }
+  else if (juin__1.tag === "Present") {
+    arg = juin__1.value;
+    juin = arg[0];
+  }
+  result__2 = dateSolde({ dateAppreciationIn: R.date(2026, 3, 31) });
+  result1__2 = { applicable: result__2.applicable, dateLimite: result__2.dateLimite };
+  mars__1 = R.present([result1__2.dateLimite, loc[74]] as const);
+  if (mars__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (mars__1.tag === "Present") {
+    arg = mars__1.value;
+    mars = arg[0];
+  }
+  result__3 = dateSolde({ dateAppreciationIn: R.date(2019, 12, 31) });
+  result1__3 = { applicable: result__3.applicable, dateLimite: result__3.dateLimite };
+  avant__1 = R.present([result1__3.applicable, loc[75]] as const);
+  if (avant__1.tag === "Absent") {
+    R.error("NoValue", loc[71]);
+  }
+  else if (avant__1.tag === "Present") {
+    arg = avant__1.value;
+    avant = arg[0];
+  }
+  if ((!(R.compareDate(decembre, R.date(2027, 5, 15)) === 0))) {
+    decembre;
+    R.error("AssertionFailed", loc[76]);
+  }
+  if ((!(R.compareDate(juin, R.date(2026, 10, 15)) === 0))) {
+    juin;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!(R.compareDate(mars, R.date(2026, 7, 15)) === 0))) {
+    mars;
+    R.error("AssertionFailed", loc[78]);
+  }
+  if ((!(!avant))) {
+    avant;
+    R.error("AssertionFailed", loc[79]);
+  }
+  return { decembre: decembre, juin: juin, mars: mars, avant: avant };
+}
+
+export function testLiquidation(testLiquidationIn: TestLiquidationIn): TestLiquidation {
+  let complement!: Liquidation;
+  let result!: Liquidation;
+  let result1!: Liquidation;
+  let complement__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
+  let arg!: readonly [Liquidation, R.SourcePosition];
+  let excedent!: Liquidation;
+  let result__1!: Liquidation;
+  let result1__1!: Liquidation;
+  let excedent__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
+  let grand!: Liquidation;
+  let result__2!: Liquidation;
+  let result1__2!: Liquidation;
+  let grand__1!: R.Option<readonly [Liquidation, R.SourcePosition]>;
+  result = liquidation({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(1200000), acomptesVersesIn: BigInt(900000), autresImpotsDirectsDusIn: BigInt(0), dateDepotIn: R.date(2027, 5, 15) });
+  result1 = { applicable: result.applicable, complement: result.complement, excedentRestitue: result.excedentRestitue, dateLimiteRestitution: result.dateLimiteRestitution };
+  complement__1 = R.present([result1, loc[83]] as const);
+  if (complement__1.tag === "Absent") {
+    R.error("NoValue", loc[80]);
+  }
+  else if (complement__1.tag === "Present") {
+    arg = complement__1.value;
+    complement = arg[0];
+  }
+  result__1 = liquidation({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(0), acomptesVersesIn: BigInt(900000), autresImpotsDirectsDusIn: BigInt(100000), dateDepotIn: R.date(2027, 5, 15) });
+  result1__1 = { applicable: result__1.applicable, complement: result__1.complement, excedentRestitue: result__1.excedentRestitue, dateLimiteRestitution: result__1.dateLimiteRestitution };
+  excedent__1 = R.present([result1__1, loc[84]] as const);
+  if (excedent__1.tag === "Absent") {
+    R.error("NoValue", loc[81]);
+  }
+  else if (excedent__1.tag === "Present") {
+    arg = excedent__1.value;
+    excedent = arg[0];
+  }
+  result__2 = liquidation({ dateAppreciationIn: R.date(2026, 12, 31), impotDuIn: BigInt(3000000000), acomptesVersesIn: BigInt(2500000001), autresImpotsDirectsDusIn: BigInt(0), dateDepotIn: R.date(2027, 5, 15) });
+  result1__2 = { applicable: result__2.applicable, complement: result__2.complement, excedentRestitue: result__2.excedentRestitue, dateLimiteRestitution: result__2.dateLimiteRestitution };
+  grand__1 = R.present([result1__2, loc[85]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[82]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(complement.complement === BigInt(300000)))) {
+    complement;
+    R.error("AssertionFailed", loc[86]);
+  }
+  if ((!(complement.excedentRestitue === BigInt(0)))) {
+    complement;
+    R.error("AssertionFailed", loc[87]);
+  }
+  if ((!(excedent.complement === BigInt(0)))) {
+    excedent;
+    R.error("AssertionFailed", loc[88]);
+  }
+  if ((!(excedent.excedentRestitue === BigInt(800000)))) {
+    excedent;
+    R.error("AssertionFailed", loc[89]);
+  }
+  if ((!(R.compareDate(excedent.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
+    excedent;
+    R.error("AssertionFailed", loc[90]);
+  }
+  if ((!(grand.complement === BigInt(499999999)))) {
+    grand;
+    R.error("AssertionFailed", loc[91]);
+  }
+  return { complement: complement, excedent: excedent, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -620,9 +1005,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[25], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[44], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[25], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[44], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -633,11 +1018,11 @@ export const __tests: Record<string, () => unknown> = {
     testArrondi1 = testArrondi({  });
     if ((!(testArrondi1.a === BigInt(1062600)))) {
       testArrondi1;
-      R.error("AssertionFailed", loc[28], "Automatic test for a: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[47], "Automatic test for a: inconsistency between interpreter and runtime detected");
     }
     if ((!(testArrondi1.b === BigInt(1062500)))) {
       testArrondi1;
-      R.error("AssertionFailed", loc[29], "Automatic test for b: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[48], "Automatic test for b: inconsistency between interpreter and runtime detected");
     }
     testArrondiTest = testArrondi1;
     return testArrondiTest;
@@ -648,11 +1033,11 @@ export const __tests: Record<string, () => unknown> = {
     testDispense1 = testDispense({  });
     if ((!(testDispense1.association === true))) {
       testDispense1;
-      R.error("AssertionFailed", loc[34], "Automatic test for association: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[53], "Automatic test for association: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDispense1.societe === false))) {
       testDispense1;
-      R.error("AssertionFailed", loc[35], "Automatic test for société: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[54], "Automatic test for société: inconsistency between interpreter and runtime detected");
     }
     testDispenseTest = testDispense1;
     return testDispenseTest;
@@ -687,6 +1072,84 @@ export const __tests: Record<string, () => unknown> = {
     }
     testDernierAcompteTest = testDernierAcompte1;
     return testDernierAcompteTest;
+  },
+  "TestDateSolde": () => {
+    let testDateSolde1!: TestDateSolde;
+    let testDateSoldeTest!: TestDateSolde;
+    testDateSolde1 = testDateSolde({  });
+    if ((!(R.compareDate(testDateSolde1.decembre, R.date(2027, 5, 15)) === 0))) {
+      testDateSolde1;
+      R.error("AssertionFailed", loc[68], "Automatic test for décembre: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDateSolde1.juin, R.date(2026, 10, 15)) === 0))) {
+      testDateSolde1;
+      R.error("AssertionFailed", loc[69], "Automatic test for juin: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testDateSolde1.mars, R.date(2026, 7, 15)) === 0))) {
+      testDateSolde1;
+      R.error("AssertionFailed", loc[70], "Automatic test for mars: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDateSolde1.avant === false))) {
+      testDateSolde1;
+      R.error("AssertionFailed", loc[71], "Automatic test for avant: inconsistency between interpreter and runtime detected");
+    }
+    testDateSoldeTest = testDateSolde1;
+    return testDateSoldeTest;
+  },
+  "TestLiquidation": () => {
+    let testLiquidation1!: TestLiquidation;
+    let testLiquidationTest!: TestLiquidation;
+    testLiquidation1 = testLiquidation({  });
+    if ((!(testLiquidation1.complement.applicable === true))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.complement.complement === BigInt(300000)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[8], "Automatic test for complément: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.complement.excedentRestitue === BigInt(0)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[9], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testLiquidation1.complement.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.excedent.applicable === true))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.excedent.complement === BigInt(0)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[8], "Automatic test for complément: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.excedent.excedentRestitue === BigInt(800000)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[9], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testLiquidation1.excedent.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.grand.applicable === true))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[7], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.grand.complement === BigInt(499999999)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[8], "Automatic test for complément: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testLiquidation1.grand.excedentRestitue === BigInt(0)))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[9], "Automatic test for excédent_restitué: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testLiquidation1.grand.dateLimiteRestitution, R.date(2027, 6, 14)) === 0))) {
+      testLiquidation1;
+      R.error("AssertionFailed", loc[10], "Automatic test for date_limite_restitution: inconsistency between interpreter and runtime detected");
+    }
+    testLiquidationTest = testLiquidation1;
+    return testLiquidationTest;
   },
 }
 

@@ -16,20 +16,20 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 90 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 46 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 92 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 53 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 75 | 0 | 0 |
-| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 69 | 0 | 0 |
+| [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 77 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 11 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
-| [Code civil](codes/code_civil/README.md) | 2900 | 3 | 2 | 0 | 0 |
+| [Code civil](codes/code_civil/README.md) | 2900 | 3 | 3 | 0 | 0 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 2 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 3 | 0 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 4 | 0 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 6 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 2406 | 0 | 38 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 2424 | 0 | 40 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)](normes/anc/reglement_2014_03_2019/README.md) | 1 | 0 | 1 | 0 | 0 |
@@ -109,8 +109,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 165 |
-| Not suited | 55 |
+| In Catala | 169 |
+| Not suited | 51 |
 
 ## Articles
 
@@ -118,7 +118,7 @@ does not cite.
 |---|---|---|---|---|---|
 | Code civil | [1852](codes/code_civil/livre_3/titre_9/chapitre_2/section_3/article_1852.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/approval/legal-regime.ts`, `lib/approval/votes.ts` | Decisions of a société civile beyond management: unanimity unless the statutes say otherwise |
 | Code civil | [1853](codes/code_civil/livre_3/titre_9/chapitre_2/section_3/article_1853.catala_fr) | In Catala |  | `lib/approval/votes.ts` | Majority of a société civile's decisions |
-| Code civil | [1856](codes/code_civil/livre_3/titre_9/chapitre_2/section_4/article_1856.md) | Not suited |  | `lib/approval/pack.ts` | Approval of the accounts of a société civile: procedure |
+| Code civil | [1856](codes/code_civil/livre_3/titre_9/chapitre_2/section_4/article_1856.catala_fr) | In Catala |  | `lib/approval/pack.ts` | Approval of the accounts of a société civile: procedure |
 | Code de commerce | [D123-200](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_2/sous_section_1/paragraphe_5/article_d123_200.catala_fr) | In Catala |  | `lib/annexe/build-annexe.ts`, `lib/annexe/schemas.ts`, `lib/approval/size.ts` | Thresholds of micro, small and medium companies (balance sheet, turnover, employees) |
 | Code de commerce | [L123-12](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_12.catala_fr) | In Catala |  | `components/features/onboarding/company-wizard.tsx`, `lib/accounting/default-fiscal-year-dates.ts`, `lib/accounting/entry-guards.ts` and 2 more | Obligation to keep accounts |
 | Code de commerce | [L123-16](codes/code_de_commerce/partie_legislative/livre_1/titre_2/chapitre_3/section_2/sous_section_1/article_l123_16.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/annexe/build-annexe.ts`, `lib/approval/size.ts` and 1 more | Small and medium company categories: two of three thresholds, two consecutive fiscal years |
@@ -160,9 +160,9 @@ does not cite.
 | Code de commerce | [L441-14](codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_14.md) | Not suited |  | `lib/approval/pack.ts` | Payment terms in the management report: a table to show |
 | Code de commerce | [R123-111-1](codes/code_de_commerce/partie_reglementaire/livre_1/titre_2/chapitre_3/section_1/sous_section_2/paragraphe_3/sous_paragraphe_1/sous_sous_paragraphe_3/article_r123_111_1.md) | Not suited |  | `lib/approval/documents/build.ts` | Filing format |
 | Code de commerce | [R221-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_1/article_r221_3.md) | Not suited |  | `lib/approval/pseudonymise.ts`, `lib/companies/manage-persons.service.ts` | Register entries |
-| Code de commerce | [R223-18](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_18.md) | Not suited |  | `lib/approval/documents/build.ts` | Contents of SARL minutes |
+| Code de commerce | [R223-18](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_18.catala_fr) | In Catala |  | `lib/approval/documents/build.ts` | Contents of SARL minutes |
 | Code de commerce | [R223-22](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_3/article_r223_22.catala_fr) | In Catala |  | `lib/approval/pack.ts` | SARL written consultation: 15 days to answer |
-| Code de commerce | [R225-101](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_101.md) | Not suited |  | `components/features/approval/approval-form.tsx`, `lib/approval/pack.ts`, `lib/approval/schemas.ts` and 1 more | SA meeting bureau |
+| Code de commerce | [R225-101](codes/code_de_commerce/partie_reglementaire/livre_2/titre_2/chapitre_5/section_3/article_r225_101.catala_fr) | In Catala |  | `components/features/approval/approval-form.tsx`, `lib/approval/pack.ts`, `lib/approval/schemas.ts` and 1 more | SA meeting bureau |
 | Code de commerce | [R247-3](codes/code_de_commerce/partie_reglementaire/livre_2/titre_4/chapitre_7/article_r247_3.md) | Not suited |  | `lib/approval/pack.ts` | Penalty for not filing: a court procedure |
 | Code de la sécurité sociale | [D613-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_1/chapitre_3/section_1/article_d613_1.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution thresholds of the self-employed |
 | Code de la sécurité sociale | [D621-1](codes/code_de_la_securite_sociale/partie_reglementaire_decrets_simples/livre_6/titre_2/chapitre_1/article_d621_1.catala_fr) | In Catala |  | `lib/remuneration/rules.ts` | Contribution rates of the self-employed |
@@ -235,7 +235,7 @@ does not cite.
 | CGI | [260](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260.md) | Not suited |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` | VAT options |
 | CGI | [260 B](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/ii/article_260_b.md) | Not suited |  | `lib/rules-library/catalog/finance.ts` | VAT option for financial operations |
 | CGI | [261](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261.catala_fr) | In Catala |  | `components/features/invoices/invoice-form.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/companies/nav-features.ts` and 8 more | VAT exemptions: a list |
-| CGI | [261 C](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261_c.md) | Not suited |  | `lib/rules-library/catalog/finance.ts`, `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` and 3 more | List of exempt banking, insurance and stamp operations, no threshold or date |
+| CGI | [261 C](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261_c.catala_fr) | In Catala |  | `lib/rules-library/catalog/finance.ts`, `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts` and 3 more | List of exempt banking, insurance and stamp operations, no threshold or date |
 | CGI | [261 D](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_261_d.catala_fr) | In Catala |  | `lib/rules-library/catalog/services.ts`, `lib/rules-library/catalog/sources.ts`, `lib/simple/categories.ts` | VAT exemptions of lettings |
 | CGI | [262](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_1/iii/article_262.md) | Not suited |  | `lib/rules-library/catalog/sources.ts`, `lib/rules-library/catalog/travel.ts` | List of export and international exemptions; its figures are not Kledg inputs |
 | CGI | [269](codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_3/article_269.catala_fr) | In Catala |  | `app/api/companies/[id]/vat-settings/route.ts`, `components/features/companies/vat-on-debits-card.tsx`, `components/features/invoices/invoice-detail.tsx` and 12 more | When VAT is due: delivery, payment or debits option |

@@ -1,0 +1,267 @@
+> Module Ccom_l441_9
+
+## Code de commerce, article L441-9
+
+_Partie législative ; LIVRE IV : De la liberté des prix et de la concurrence. ; TITRE IV : De la transparence, des pratiques restrictives de concurrence et d'autres pratiques prohibées. ; Chapitre Ier : De la transparence. ; Section 3 : La facturation et les délais de paiement ; Sous-section 1 : Facturation_
+
+**Mentions de règlement des factures entre professionnels (I).** Le champ
+MentionsDeRèglement dit, pour un achat de produits ou une prestation de
+services pour une activité professionnelle, que la facture mentionne la
+date de règlement, les conditions d'escompte, le taux des pénalités de
+retard et le montant de l'indemnité forfaitaire pour frais de recouvrement,
+et le numéro du bon de commande quand l'acheteur en a établi un ; et donne
+l'amende administrative maximale encourue (II). Les deux rédactions en
+vigueur (2019 et 2027 ; la rédaction publiée en 2025 pour 2027 n'est jamais
+entrée en vigueur) ont les mêmes mentions de règlement. Le montant de
+l'indemnité est à l'article D. 441-5 (module Ccom_d441_5) ; le taux des
+pénalités, au II de l'article L. 441-10.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml4419_2019_04_26
+  -- Ccoml4419_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MentionsDeRèglement:
+  # Date d'émission de la facture.
+  entrée date_appréciation contenu date
+  # Achat de produits ou prestation de services pour une activité
+  # professionnelle.
+  entrée activité_professionnelle contenu booléen
+  entrée bon_de_commande_établi contenu booléen
+  entrée personne_morale contenu booléen
+  entrée réitération contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat facture_due contenu booléen
+  résultat date_de_règlement contenu booléen
+  résultat conditions_d_escompte contenu booléen
+  résultat taux_des_pénalités contenu booléen
+  résultat indemnité_forfaitaire contenu booléen
+  résultat numéro_bon_de_commande contenu booléen
+  résultat amende_maximale contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-04-26|
+  conséquence égal à Ccoml4419_2019_04_26
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Ccoml4419_2027_01_01
+```
+
+### Version du 2019-04-26 au 2027-01-01 | LEGIARTI000038414397
+
+I.-Tout achat de produits ou toute prestation de service pour une activité
+professionnelle fait l'objet d'une facturation.
+
+Le vendeur est tenu de délivrer la facture dès la réalisation de la livraison
+ou de la prestation de services au sens du 3 du I de l'article 289 du code
+général des impôts. L'acheteur est tenu de la réclamer.
+
+Le vendeur et l'acheteur conservent chacun un exemplaire de toute facture
+émise dans la limite de durée prévue par les dispositions applicables du code
+général des impôts. La facture émise sous forme papier est rédigée en double
+exemplaire.
+
+Sous réserve du c du II de l'article 242 nonies A de l'annexe II au code
+général des impôts, dans sa version en vigueur au 26 avril 2013, la facture
+mentionne le nom des parties ainsi que leur adresse et leur adresse de
+facturation si elle est différente, la date de la vente ou de la prestation de
+service, la quantité, la dénomination précise, et le prix unitaire hors TVA
+des produits vendus et des services rendus ainsi que toute réduction de prix
+acquise à la date de la vente ou de la prestation de services et directement
+liée à cette opération de vente ou de prestation de services, à l'exclusion
+des escomptes non prévus sur la facture.
+
+La facture mentionne la date à laquelle le règlement doit intervenir. Elle
+précise les conditions d'escompte applicables en cas de paiement à une date
+antérieure à celle résultant de l'application des conditions générales de
+vente, le taux des pénalités exigibles le jour suivant la date de règlement
+inscrite sur la facture ainsi que le montant de l'indemnité forfaitaire pour
+frais de recouvrement due au créancier en cas de retard de paiement. Le
+règlement est réputé réalisé à la date à laquelle les fonds sont mis, par le
+client, à la disposition du bénéficiaire ou de son subrogé.
+
+La facture mentionne le numéro du bon de commande lorsqu'il a été
+préalablement établi par l'acheteur.
+
+II.-Tout manquement au I est passible d'une amende administrative dont le
+montant ne peut excéder 75 000 € pour une personne physique et 375 000 € pour
+une personne morale.
+
+Le maximum de l'amende encourue est porté à 150 000 € pour une personne
+physique et 750 000 € pour une personne morale en cas de réitération du
+manquement dans un délai de deux ans à compter de la date à laquelle la
+première décision de sanction est devenue définitive.
+
+### Version du 2027-01-01 au 2026-07-29 | LEGIARTI000053151449
+
+I.-Tout achat de produits ou toute prestation de service pour une activité
+professionnelle fait l'objet d'une facturation.
+
+Le vendeur est tenu de délivrer la facture dès la réalisation de la livraison
+ou de la prestation de services au sens du 3 du I de l'article 289 du code
+général des impôts. L'acheteur est tenu de la réclamer.
+
+Le vendeur et l'acheteur conservent chacun un exemplaire de toute facture
+émise dans les conditions prévues en application de l'article L. 216-42 du
+code des impositions sur les biens et services. La facture émise sous forme
+papier est rédigée en double exemplaire.
+
+Sous réserve des dérogations spécifiques aux opérations mentionnées à
+l'article L. 216-36 du code des impositions sur les biens et services prévues
+en application de l'article L. 216-41 du même code, la facture mentionne le
+nom des parties ainsi que leur adresse et leur adresse de facturation si elle
+est différente, la date de la vente ou de la prestation de service, la
+quantité, la dénomination précise, et le prix unitaire hors TVA des produits
+vendus et des services rendus ainsi que toute réduction de prix acquise à la
+date de la vente ou de la prestation de services et directement liée à cette
+opération de vente ou de prestation de services, à l'exclusion des escomptes
+non prévus sur la facture.
+
+La facture mentionne la date à laquelle le règlement doit intervenir. Elle
+précise les conditions d'escompte applicables en cas de paiement à une date
+antérieure à celle résultant de l'application des conditions générales de
+vente, le taux des pénalités exigibles le jour suivant la date de règlement
+inscrite sur la facture ainsi que le montant de l'indemnité forfaitaire pour
+frais de recouvrement due au créancier en cas de retard de paiement. Le
+règlement est réputé réalisé à la date à laquelle les fonds sont mis, par le
+client, à la disposition du bénéficiaire ou de son subrogé.
+
+La facture mentionne le numéro du bon de commande lorsqu'il a été
+préalablement établi par l'acheteur.
+
+II.-Tout manquement au I est passible d'une amende administrative dont le
+montant ne peut excéder 75 000 € pour une personne physique et 375 000 € pour
+une personne morale.
+
+Le maximum de l'amende encourue est porté à 150 000 € pour une personne
+physique et 750 000 € pour une personne morale en cas de réitération du
+manquement dans un délai de deux ans à compter de la date à laquelle la
+première décision de sanction est devenue définitive.
+
+### Version à compter du 2027-01-01 | LEGIARTI000054567625
+
+I.-Tout achat de produits ou toute prestation de service pour une activité
+professionnelle fait l'objet d'une facturation.
+
+Le vendeur est tenu de délivrer la facture dès la réalisation de la livraison
+ou de la prestation de services au sens du 3 du I de l'article 289 du code
+général des impôts. L'acheteur est tenu de la réclamer.
+
+Le vendeur et l'acheteur conservent chacun un exemplaire de toute facture
+émise dans les conditions prévues en application de l'article L. 216-34 du
+code des impositions sur les biens et services. La facture émise sous forme
+papier est rédigée en double exemplaire.
+
+Sous réserve des dérogations spécifiques aux opérations mentionnées à
+l'article L. 216-28 du code des impositions sur les biens et services prévues
+en application de l'article L. 216-33 du même code, la facture mentionne le
+nom des parties ainsi que leur adresse et leur adresse de facturation si elle
+est différente, la date de la vente ou de la prestation de service, la
+quantité, la dénomination précise, et le prix unitaire hors TVA des produits
+vendus et des services rendus ainsi que toute réduction de prix acquise à la
+date de la vente ou de la prestation de services et directement liée à cette
+opération de vente ou de prestation de services, à l'exclusion des escomptes
+non prévus sur la facture.
+
+La facture mentionne la date à laquelle le règlement doit intervenir. Elle
+précise les conditions d'escompte applicables en cas de paiement à une date
+antérieure à celle résultant de l'application des conditions générales de
+vente, le taux des pénalités exigibles le jour suivant la date de règlement
+inscrite sur la facture ainsi que le montant de l'indemnité forfaitaire pour
+frais de recouvrement due au créancier en cas de retard de paiement. Le
+règlement est réputé réalisé à la date à laquelle les fonds sont mis, par le
+client, à la disposition du bénéficiaire ou de son subrogé.
+
+La facture mentionne le numéro du bon de commande lorsqu'il a été
+préalablement établi par l'acheteur.
+
+II.-Tout manquement au I est passible d'une amende administrative dont le
+montant ne peut excéder 75 000 € pour une personne physique et 375 000 € pour
+une personne morale.
+
+Le maximum de l'amende encourue est porté à 150 000 € pour une personne
+physique et 750 000 € pour une personne morale en cas de réitération du
+manquement dans un délai de deux ans à compter de la date à laquelle la
+première décision de sanction est devenue définitive.
+
+```catala
+champ d'application MentionsDeRèglement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Tout achat de produits ou toute prestation de service pour une activité
+  # professionnelle fait l'objet d'une facturation. »
+  définition facture_due égal à applicable et activité_professionnelle
+  # « La facture mentionne la date à laquelle le règlement doit intervenir.
+  # Elle précise les conditions d'escompte [...], le taux des pénalités [...]
+  # ainsi que le montant de l'indemnité forfaitaire »
+  définition date_de_règlement égal à facture_due
+  définition conditions_d_escompte égal à facture_due
+  définition taux_des_pénalités égal à facture_due
+  définition indemnité_forfaitaire égal à facture_due
+  # « le numéro du bon de commande lorsqu'il a été préalablement établi »
+  définition numéro_bon_de_commande égal à
+    facture_due et bon_de_commande_établi
+  # II : 75 000 € / 375 000 €, portés à 150 000 € / 750 000 € en cas de
+  # réitération dans les deux ans.
+  définition amende_maximale égal à
+    si non applicable alors 0 €
+    sinon si personne_morale alors
+      (si réitération alors 750 000 € sinon 375 000 €)
+    sinon (si réitération alors 150 000 € sinon 75 000 €)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-04-25| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMentions:
+  résultat facture contenu MentionsDeRèglement
+  résultat particulier contenu MentionsDeRèglement
+
+champ d'application TestMentions:
+  définition facture égal à résultat de MentionsDeRèglement avec {
+    -- date_appréciation: |2026-06-30| -- activité_professionnelle: vrai
+    -- bon_de_commande_établi: faux -- personne_morale: vrai
+    -- réitération: vrai }
+  définition particulier égal à résultat de MentionsDeRèglement avec {
+    -- date_appréciation: |2027-06-30| -- activité_professionnelle: faux
+    -- bon_de_commande_établi: vrai -- personne_morale: faux
+    -- réitération: faux }
+  assertion facture.taux_des_pénalités et facture.indemnité_forfaitaire
+  assertion non facture.numéro_bon_de_commande
+  assertion facture.amende_maximale = 750 000 €
+  assertion non particulier.facture_due
+  assertion non particulier.numéro_bon_de_commande
+  assertion particulier.amende_maximale = 75 000 €
+```

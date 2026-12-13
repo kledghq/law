@@ -16,9 +16,22 @@ que le II de l'article 1586 quinquies réserve aux articles 1586 ter et
 1586 quater. Une valeur ajoutée négative est rendue telle quelle : la
 cotisation qui en découle est nulle (module Cgi_1586_quater).
 
-Reste à l'appréciation : le calcul du chiffre d'affaires et de la valeur
-ajoutée eux-mêmes à partir des comptes (1 à 6 du I : produits à retenir,
-charges déductibles, loyers de plus de six mois, production immobilisée) et
+**Chiffre d'affaires et valeur ajoutée de la généralité des entreprises (I,
+1 et 4).** Le champ ValeurAjoutéeGénérale fait les sommes du 1 (ventes,
+redevances, plus-values de cession courantes, refacturations de frais) et
+du 4 (chiffre d'affaires majoré des produits du a, diminué des charges du
+b), puis applique le plafond du 7. Chaque poste du texte est une entrée, en
+montant positif ; les variations de stocks sont données en valeur signée
+(positive au a, négative au b). Le classement des comptes dans ces postes,
+la part des loyers de plus de six mois exclue des services extérieurs et la
+part de la production immobilisée retenue sont laissés à l'appelant. Le 1 et
+le 4 sont les mêmes dans toutes les rédactions tenues (« contributions
+indirectes » devient « contributions douanières » en 2029, hors des versions
+tenues).
+
+Reste à l'appréciation : le classement des comptes dans les postes des 1 et
+4, les 2, 3, 5 et 6 du I (titulaires de bénéfices non commerciaux, revenus
+fonciers) et
 les régimes propres aux établissements de crédit, aux entreprises de gestion
 d'instruments financiers, aux sociétés de location et aux assurances (II à
 VI), ainsi que le report des plus-values de l'année de création (VII).
@@ -38,6 +51,37 @@ déclaration champ d'application TexteApplicable:
   résultat texte contenu Texte
 
 # --- déclarations ajoutées ---
+déclaration champ d'application ValeurAjoutéeGénérale:
+  entrée date_appréciation contenu date
+  # I, 1.
+  entrée ventes contenu argent
+  entrée redevances contenu argent
+  entrée plus_values_courantes contenu argent
+  entrée refacturations_de_frais contenu argent
+  # I, 4, a.
+  entrée autres_produits_de_gestion_courante contenu argent
+  entrée production_immobilisée_retenue contenu argent
+  entrée subventions_d_exploitation contenu argent
+  # Variation des stocks : positive au a, négative au b.
+  entrée variation_des_stocks contenu argent
+  entrée transferts_de_charges_déductibles contenu argent
+  entrée rentrées_sur_créances_amorties contenu argent
+  # I, 4, b.
+  # Achats, frais accessoires compris, diminués des rabais obtenus.
+  entrée achats_nets contenu argent
+  # Services extérieurs diminués des rabais, hors loyers de plus de six mois.
+  entrée services_extérieurs_retenus contenu argent
+  entrée taxes_sur_le_chiffre_d_affaires_et_assimilées contenu argent
+  entrée autres_charges_de_gestion_courante contenu argent
+  entrée dotations_biens_donnés_en_location contenu argent
+  entrée moins_values_courantes contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat chiffre_affaires contenu argent
+  résultat valeur_ajoutée contenu argent
+  résultat plafonnée contenu booléen
+  résultat valeur_ajoutée_retenue contenu argent
+
 déclaration champ d'application PlafondValeurAjoutée:
   # 1er janvier de l'année d'imposition.
   entrée date_appréciation contenu date
@@ -2153,6 +2197,44 @@ champ d'application PlafondValeurAjoutée:
     si plafonnée alors plafond sinon valeur_ajoutée
 ```
 
+```catala
+champ d'application ValeurAjoutéeGénérale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I, 1 : « Le chiffre d'affaires est égal à la somme »
+  définition chiffre_affaires égal à
+    si non applicable alors 0 € sinon
+    ventes + redevances + plus_values_courantes + refacturations_de_frais
+  # I, 4 : « la différence entre : a) D'une part, le chiffre d'affaires [...]
+  # majoré [...] b) Et, d'autre part »
+  définition valeur_ajoutée égal à
+    si non applicable alors 0 € sinon
+    (chiffre_affaires + autres_produits_de_gestion_courante
+     + production_immobilisée_retenue + subventions_d_exploitation
+     + (si variation_des_stocks > 0 € alors variation_des_stocks sinon 0 €)
+     + transferts_de_charges_déductibles + rentrées_sur_créances_amorties)
+    - (achats_nets
+       + (si variation_des_stocks < 0 € alors 0 € - variation_des_stocks
+          sinon 0 €)
+       + services_extérieurs_retenus
+       + taxes_sur_le_chiffre_d_affaires_et_assimilées
+       + autres_charges_de_gestion_courante
+       + dotations_biens_donnés_en_location + moins_values_courantes)
+  # I, 7.
+  définition plafonnée égal à
+    (résultat de PlafondValeurAjoutée avec {
+      -- date_appréciation: date_appréciation
+      -- chiffre_affaires: chiffre_affaires
+      -- valeur_ajoutée: valeur_ajoutée }).plafonnée
+  définition valeur_ajoutée_retenue égal à
+    (résultat de PlafondValeurAjoutée avec {
+      -- date_appréciation: date_appréciation
+      -- chiffre_affaires: chiffre_affaires
+      -- valeur_ajoutée: valeur_ajoutée }).valeur_ajoutée_retenue
+```
+
 ### Tests
 
 ```catala
@@ -2243,4 +2325,48 @@ champ d'application TestParamètres:
   assertion r.seuil_chiffre_affaires = 7 600 000 €
   assertion r.pourcentage_jusqu_au_seuil = 80 %
   assertion r.pourcentage_au_delà_du_seuil = 85 %
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurAjoutée:
+  résultat pme contenu ValeurAjoutéeGénérale
+  résultat services contenu ValeurAjoutéeGénérale
+
+champ d'application TestValeurAjoutée:
+  # Montants au-delà de 2^31 centimes ; destockage de 200 000 €.
+  définition pme égal à résultat de ValeurAjoutéeGénérale avec {
+    -- date_appréciation: |2026-01-01|
+    -- ventes: 50 000 000 € -- redevances: 0 € -- plus_values_courantes: 0 €
+    -- refacturations_de_frais: 100 000 €
+    -- autres_produits_de_gestion_courante: 50 000 €
+    -- production_immobilisée_retenue: 0 €
+    -- subventions_d_exploitation: 250 000 €
+    -- variation_des_stocks: -200 000 €
+    -- transferts_de_charges_déductibles: 0 €
+    -- rentrées_sur_créances_amorties: 0 €
+    -- achats_nets: 30 000 000 € -- services_extérieurs_retenus: 5 000 000 €
+    -- taxes_sur_le_chiffre_d_affaires_et_assimilées: 100 000 €
+    -- autres_charges_de_gestion_courante: 100 000 €
+    -- dotations_biens_donnés_en_location: 0 € -- moins_values_courantes: 0 € }
+  # Société de services : la valeur ajoutée dépasse 80 % du chiffre d'affaires.
+  définition services égal à résultat de ValeurAjoutéeGénérale avec {
+    -- date_appréciation: |2026-01-01|
+    -- ventes: 1 000 000 € -- redevances: 0 € -- plus_values_courantes: 0 €
+    -- refacturations_de_frais: 0 €
+    -- autres_produits_de_gestion_courante: 0 €
+    -- production_immobilisée_retenue: 0 €
+    -- subventions_d_exploitation: 0 € -- variation_des_stocks: 0 €
+    -- transferts_de_charges_déductibles: 0 €
+    -- rentrées_sur_créances_amorties: 0 €
+    -- achats_nets: 0 € -- services_extérieurs_retenus: 100 000 €
+    -- taxes_sur_le_chiffre_d_affaires_et_assimilées: 0 €
+    -- autres_charges_de_gestion_courante: 0 €
+    -- dotations_biens_donnés_en_location: 0 € -- moins_values_courantes: 0 € }
+  assertion pme.chiffre_affaires = 50 100 000 €
+  assertion pme.valeur_ajoutée = 15 000 000 €
+  assertion non pme.plafonnée
+  assertion services.valeur_ajoutée = 900 000 €
+  assertion services.plafonnée
+  assertion services.valeur_ajoutée_retenue = 800 000 €
 ```

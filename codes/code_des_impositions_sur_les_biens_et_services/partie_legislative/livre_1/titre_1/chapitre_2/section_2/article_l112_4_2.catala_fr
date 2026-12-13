@@ -1,0 +1,88 @@
+> Module Cibs_l112_4_2
+
+## Code des impositions sur les biens et services, article L112-4-2
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre Ier : ÉLÉMENTS TAXABLES ET TERRITOIRES ; Chapitre II : TERRITOIRES ; Section 2 : Territoires de taxation_
+
+**Monaco dans le territoire de taxation.** Le champ MonacoInclus dit si le
+territoire de Monaco est compris dans le territoire de taxation, sans former
+de territoire distinct du territoire métropolitain, à compter du 1er janvier
+2027. Il vaut pour les impositions relevant de l'article 6 de la convention
+douanière du 18 mai 1963, dont la taxe sur la valeur ajoutée (lecture : la
+convention n'est pas tenue ici).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl11242_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application MonacoInclus:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat inclus contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl11242_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054562052
+
+Conformément à l'article 6 de la convention douanière signée à Paris le 18 mai
+1963 entre le Gouvernement de la Principauté de Monaco et le Gouvernement de
+la République française, pour toute imposition relevant de cet article, le
+territoire de taxation comprend le territoire de Monaco.
+
+Ce territoire et le territoire métropolitain ne sont pas regardés comme
+formant des territoires de taxation distincts.
+
+```catala
+champ d'application MonacoInclus:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  # « le territoire de taxation comprend le territoire de Monaco »
+  définition inclus égal à texte sous forme Cibsl11242_2027_01_01
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMonaco:
+  résultat avant contenu booléen
+  résultat après contenu booléen
+
+champ d'application TestMonaco:
+  définition avant égal à
+    (résultat de MonacoInclus avec { -- date_appréciation: |2026-12-31| }).inclus
+  définition après égal à
+    (résultat de MonacoInclus avec { -- date_appréciation: |2027-01-01| }).inclus
+  assertion non avant
+  assertion après
+```
