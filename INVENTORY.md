@@ -18,20 +18,20 @@ fails when a `calls` row's file no longer imports the function named.
 - **not-suited**: doctrine that cannot be quoted, or a judgment call.
 - **no-rule**: a product choice or a UI limit that looks like a legal value.
 
-**906 rules: 352 call `@kledg/law`.**
+**906 rules: 361 call `@kledg/law`.**
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Accounting (PCG)](#accounting-pcg) | 64 | 27 | 57 | 10 | 22 | 16 | 196 |
+| [Accounting (PCG)](#accounting-pcg) | 69 | 27 | 56 | 6 | 22 | 16 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 32 | 6 | 14 | 0 | 6 | 5 | 63 |
 | [VAT](#vat) | 91 | 23 | 13 | 32 | 7 | 11 | 177 |
-| [Corporate tax](#corporate-tax) | 52 | 11 | 34 | 24 | 8 | 3 | 132 |
-| [Local taxes](#local-taxes) | 20 | 3 | 14 | 4 | 1 | 1 | 43 |
-| [Forms](#forms) | 31 | 11 | 40 | 7 | 3 | 4 | 96 |
+| [Corporate tax](#corporate-tax) | 53 | 11 | 33 | 24 | 8 | 3 | 132 |
+| [Local taxes](#local-taxes) | 21 | 3 | 13 | 4 | 1 | 1 | 43 |
+| [Forms](#forms) | 33 | 11 | 39 | 6 | 3 | 4 | 96 |
 | [Company law](#company-law) | 37 | 5 | 32 | 16 | 2 | 3 | 95 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 20 | 9 | 42 | 5 | 3 | 3 | 82 |
 | [Other](#other) | 5 | 2 | 1 | 6 | 4 | 4 | 22 |
-| **Total** | **352** | **97** | **247** | **104** | **56** | **50** | **906** |
+| **Total** | **361** | **97** | **243** | **99** | **56** | **50** | **906** |
 
 ## Differences from the text
 
@@ -141,7 +141,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | ACC-078 | `lib/annexe/build-annexe.ts:273` `ACCRUED_CHARGES / ACCRUED_INCOME` | Accounts of charges à payer / produits à recevoir | PCG art. 832-19 | not-suited |  | PCG 832-19 asks the annexe for the nature and amount of accrued items without naming accounts; the account grouping (408, 418, 428...) is Kledg's |
 | ACC-079 | `lib/annexe/methods/manage-accounting-methods.service.ts:207` `reference method` | Adoption of a reference method is irreversible | PCG art. 121-5 | api-unused | `accountingChangeTreatment` | PCG 122-2: a method the entity held as giving better information may not be reverted (remetEnCause); IR 2 lists the reference method among the reasons to change |
 | ACC-080 | `lib/annexe/methods/rules.ts:102` `allowedTreatments / treatmentError` | Change of method: retrospective vs prospective treatment | PCG art. 122-2, 122-3 | api-unused | `accountingChangeTreatment` |  |
-| ACC-081 | `lib/annexe/methods/rules.ts:150` `ACCOUNT_LABELS` | Change entry on 110/119/678/778/444 with hard-coded labels | PCG art. 122-3, 1121-1 | api-unused | `pcgAccount` |  |
+| ACC-081 | `lib/annexe/methods/rules.ts:150` `ACCOUNT_LABELS` | Change entry on 110/119/678/778/444 with hard-coded labels | PCG art. 122-3, 1121-1 | calls | `pcgAccount` |  |
 | ACC-082 | `lib/approval/equity.ts:124` `equityFromBalances` | Capitaux propres = credit balance of classes 10 to 14 plus result (classes 7 minus 6); capital = credit of 101 | PCG art. 1141-1 (balance sheet, capitaux propres) | missing |  | Account classification decided locally; write a PCG rule mapping accounts to capitaux propres. |
 | ACC-083 | `lib/approval/get-approval.service.ts:53` `loadApprovalContext (balances)` | Accounts read for allocation: 1061 legal reserve, 101 capital, 110 report à nouveau, 119 prior losses, non-distributable 1061/1062/1063/105, free reserves 1068, 120/129 unallocated, revenue = credit of 70 | PCG art. 1141-1, list of accounts; C. com. L232-11 | api-unused | `resultAllocationAccounts` | resultAllocationAccounts gives 1061, 101, 110, 119, 457 |
 | ACC-084 | `lib/approval/get-approval.service.ts:81` `loadYearHints` | Gifts = debits of 6238 and 6713 (mécénat hint); stakes acquired = debits of 261 and 266 (L233-6 hint) | PCG account list; C. com. L232-1 II 5° bis, L233-6 | not-suited |  | hints read from list accounts (6238, 6713, 261, 266); no article fixes which accounts reveal gifts or stakes |
@@ -228,12 +228,12 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | ACC-165 | `lib/provisions/rules.ts:115` `impairmentAccountOfAsset` | Impairment account of asset 2X = 29X | PCG art. 1121-1 (not cited) | not-suited |  | the list numbers 29X after 2X but no article states the rule; pcgAccount checks that the impairment account exists |
 | ACC-166 | `lib/provisions/rules.ts:153` `isGoodwillImpairment` | 2907 goodwill impairment never reversed | PCG art. 214-19 | calls | `impairmentMovement` |  |
 | ACC-167 | `lib/remuneration/load-remuneration.service.ts:131` `loadRemuneration (booked pay)` | Director pay already booked = net debit of 644 and 646 added back, IS (69) added back, current accounts = 455 | PCG account list (644, 646, 69, 455) (not cited) | not-suited |  | reading of booked pay from list accounts (644, 646, 69, 455): Kledg grouping |
-| ACC-168 | `lib/reports/balance-sheet/config/default-pcg-config-complete-2026.ts:1` `COMPLETE_BALANCE_SHEET_CONFIG_2026` | Account-to-line mapping of balance sheet 2050/2051 | PCG art. 821-1; notice 2032-NOT-SD | missing |  | law has form2050Assets/form2051Liabilities (totals), no account mapping |
-| ACC-169 | `lib/reports/balance-sheet/config/default-pcg-config-simplified-2026.ts:1` `SIMPLIFIED_BALANCE_SHEET_CONFIG_2026` | Account-to-line mapping of simplified balance sheet 2033-A | PCG art. 821-1; notice 2033-NOT-SD | missing |  | law has form2033ABalanceSheet |
+| ACC-168 | `lib/reports/statements/law-placement.ts:1` `COMPLETE_BALANCE_SHEET_CONFIG_2026` | Account-to-line mapping of balance sheet 2050/2051 | PCG art. 821-1; notice 2032-NOT-SD | calls | `balanceSheetPlacement` | The 2050/2051 layout takes its accounts from balanceSheetPlacement via law-placement.ts; Kledg choices where IR4 leaves one are marked (statements swap). |
+| ACC-169 | `lib/reports/statements/law-placement.ts:1` `SIMPLIFIED_BALANCE_SHEET_CONFIG_2026` | Account-to-line mapping of simplified balance sheet 2033-A | PCG art. 821-1; notice 2033-NOT-SD | calls | `abridgedBalanceSheetPlacement` | The 2033-A layout takes its accounts from abridgedBalanceSheetPlacement via law-placement.ts; form lines kept where the form differs (statements swap). |
 | ACC-170 | `lib/reports/financial-indicators/balance-indicators.ts:45` `OPERATING_RECEIVABLE_PREFIXES` | Operating receivables 40-44 | PCG art. 1121-1 (not cited) | not-suited |  | financial analysis |
 | ACC-171 | `lib/reports/financial-indicators/sig.ts:75` `PREFIXES (SIG)` | Soldes intermédiaires de gestion buckets by account | PCG 1982 système développé; ANC 2022-06 | not-suited |  | analysis table, not current norm |
-| ACC-172 | `lib/reports/income-statement/config/default-pcg-config-complete-2026.ts:1` `COMPLETE_INCOME_STATEMENT_CONFIG_2026` | Account-to-line mapping of 2052/2053 | PCG art. 821-2; notice 2032-NOT-SD | missing |  | law has form2052IncomeStatement/form2053Result |
-| ACC-173 | `lib/reports/income-statement/config/default-pcg-config-simplified-2026.ts:1` `SIMPLIFIED_INCOME_STATEMENT_CONFIG_2026` | Account-to-line mapping of 2033-B | PCG art. 822-2; notice 2033-NOT-SD | missing |  | law has form2033BAccountingResult |
+| ACC-172 | `lib/reports/statements/law-placement.ts:1` `COMPLETE_INCOME_STATEMENT_CONFIG_2026` | Account-to-line mapping of 2052/2053 | PCG art. 821-2; notice 2032-NOT-SD | calls | `incomeStatementPlacement` | The 2052/2053 layout takes its accounts from incomeStatementPlacement via law-placement.ts (statements swap). |
+| ACC-173 | `lib/reports/statements/law-placement.ts:1` `SIMPLIFIED_INCOME_STATEMENT_CONFIG_2026` | Account-to-line mapping of 2033-B | PCG art. 822-2; notice 2033-NOT-SD | calls | `abridgedIncomeStatementPlacement` | The 2033-B layout takes its accounts from abridgedIncomeStatementPlacement via law-placement.ts (statements swap). |
 | ACC-174 | `lib/reports/statements/allocation.ts:1` `allocate` | Debit balances to assets, credit to liabilities; longest prefix wins | PCG art. 821-1; notices 2033-A, 2050-2051 | api-unused | `accountsPresentation` |  |
 | ACC-175 | `lib/reports/third-parties/third-party-balances.ts:23` `tiers kind` | Customers 411, suppliers 401 | PCG art. 1214-40 (not cited) | no-rule |  |  |
 | ACC-176 | `lib/rules-library/account-mapping.ts:98` `mapAccountCode` | A company account is a subdivision of a template code when it starts with it and is longer; nearest PCG account decides | PCG art. 1121-1, 1131-1 | api-unused | `isSubdivisionOf`, `pcgAccount` | 445662 preference for self-assessed VAT is a product choice |
@@ -536,7 +536,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | IS-022 | `components/features/remuneration/remuneration-page.tsx:133` `ReducedRateField` | Label: reduced IS rate 15 % | CGI art. 219, I, b (not cited) | api-unused | `corporateTax` | hard-coded in copy; |
 | IS-023 | `components/features/remuneration/remuneration-page.tsx:263` `HighIncomeSection` | Copy: CEHR and CDHR above 250 000 € (500 000 € couple); 1 500 € per dependent in the CDHR | CGI art. 223 sexies, 224 | api-unused | `highIncomeContribution`, `highIncomeDifferentialContribution` | hard-coded in copy; |
 | IS-024 | `components/features/simple-mode/expenses-review.tsx:449` `MealQuestion` | Meal of the operator of an IR company: only the extra cost is deductible, remainder isolated on 62568 | BOI-BNC-BASE-40-60-60 | not-suited |  | doctrine; the split itself comes from lib (mealSplit); account 62568 is a Kledg sub-account |
-| IS-025 | `lib/annexe/fixed-asset-report.ts:72` `longTermRate` | Long-term rate 0 % (participations) or 15 % | CGI art. 219 I a quinquies, 39 quindecies | api-unused | `longTermGainTax` |  |
+| IS-025 | `lib/annexe/fixed-asset-report.ts:72` `longTermRate` | Long-term rate 0 % (participations) or 15 % | CGI art. 219 I a quinquies, 39 quindecies | calls | `longTermGainRate` | The long-term column at the IS uses longTermGainRate. |
 | IS-026 | `lib/approval/documents/build.ts:233` `resolution (sumptuary expenses)` | Minutes approve the global amount of non-deductible expenses of CGI 39, 4 | CGI art. 223 quater, 39, 4 | missing |  | Text only, no Catala. |
 | IS-027 | `lib/approval/pack.ts:219` `isSubjectToCorporateTax` | Company at IS when regime normal/simplified; with no regime, a société civile is at IR and every other form at IS | CGI art. 206, 8 (not cited) | calls | `corporateTaxLiability` | Duplicates lib/companies/profit-taxation.ts with a different rule; call corporateTaxLiability. **Differs: see above.** |
 | IS-028 | `lib/approval/pack.ts:517` `allowanceSplitMissing` | Split eligible/non-eligible to the 40 % allowance asked only of companies at IS | CGI art. 158, 3, 2°; 243 bis | missing |  | Write the eligibility rule (distributions of IS companies) in Catala. |
@@ -667,7 +667,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | LOC-016 | `lib/deadlines/engine.ts:1104` | 1330-CVAE due date, threshold, acomptes 15 June / 15 September, solde, abolition from 2030 | CGI art. 1586 octies, 1679 septies | calls | `cvaeDeclarationDue`, `cvaeLiability`, `cvaeInstalments`, `cvaeRate` | cvaeInForce local |
 | LOC-017 | `lib/deadlines/engine.ts:1146` | 1447-C initial declaration the year of creation | CGI art. 1477 II | calls | `cfeDeclarationsDue` |  |
 | LOC-018 | `lib/deadlines/engine.ts:1167` | CFE acompte 15 June, balance 15 December | CGI art. 1679 quinquies; BOI-IF-CFE-40-10 (not cited) | calls | `cfeInstalment` | Dates hard-coded |
-| LOC-019 | `lib/liasse/value-added.ts:58` `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS` | 2033-E / 2059-E required above 152 500 EUR turnover | CGI art. 1586 ter, 1586 octies | api-unused | `cvaeLiability`, `cvaeReference1330` | Also hard-coded in copy around line 391 |
+| LOC-019 | `lib/liasse/value-added.ts:58` `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS` | 2033-E / 2059-E required above 152 500 EUR turnover | CGI art. 1586 ter, 1586 octies | calls | `cvaeLiability` | Whether the 2059-E/2033-E is due comes from cvaeLiability; no rule for the year shows a notice. |
 | LOC-020 | `lib/local-taxes/cfe.ts:34` `CFE_CHARGE_ACCOUNT` | CFE charged to 63511 | PCG art. 944-63 (not cited) | missing | `pcgAccount` |  |
 | LOC-021 | `lib/local-taxes/cfe.ts:50` `cfeYearSituation, cfeAcompteOf, cfeMinimum` | No CFE year of creation, half base next year; acompte 50 % at 3 000 EUR; minimum base bands | CGI art. 1478, 1679 quinquies, 1647 D | calls | `cfeYearSituation`, `cfeInstalment`, `cfeMinimumBase` |  |
 | LOC-022 | `lib/local-taxes/cfe.ts:90` `cfeSchedule` | No acompte in the half-base year; balance on 15 December | CGI art. 1679 quinquies; BOI-IF-CFE-40-10 §110 | calls | `cfeInstalment` | 15 December from doctrine: not-suited |
@@ -710,7 +710,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FRM-011 | `components/features/vat-returns/vat-return-page.tsx:340` `AdjustmentsForm` | Hints: energy excise credit line X4 imputed X5 within TD / line 33; excise due Z4 -> Z5 added to 32 / 56; assimilated taxes line 29 (3310 A) / 55; VAT group transfer line AA | 3310-CA3-SD 2026 lines X4, X5, Z4, Z5, 29, AA; 3517-S-SD lines 33, 55, 56 (not cited) | api-unused | `ca3Totals`, `ca12Totals`, `annex3310A` | hard-coded in copy; box numbers |
 | FRM-012 | `components/features/year-end/capital-composition-page.tsx:141` `CapitalCompositionPage` | Copy: holders of 10 % or more appear on 2033-F or 2059-F | 2033-F-SD / 2059-F-SD | calls | `form2033FCapital`, `form2059FCapital` | Threshold in copy and badge (line 124); flag computed by lib |
 | FRM-013 | `lib/annexe/fixed-asset-forms.ts:73` `FORM_2054 / FORM_2055 / FORM_2033C_*` | Box codes and account prefixes of forms 2054, 2055, 2033-C | DGFiP notices 2032-NOT-SD, 2033-NOT-SD | missing |  | law has form2054FixedAssets/form2055Depreciation/form2033CFixedAssets for totals, not the account mapping |
-| FRM-014 | `lib/annexe/fixed-asset-report.ts:110` `disposalEuros / 2059-A totals` | Disposal gains per 2059-A / 2033-C cadre III, rounded to euros | DGFiP 2059-A-SD, 2033-C-SD | api-unused | `form2059AGains`, `form2033CGains` | comment names the law fns but the file does not import them |
+| FRM-014 | `lib/annexe/fixed-asset-report.ts:110` `disposalEuros / 2059-A totals` | Disposal gains per 2059-A / 2033-C cadre III, rounded to euros | DGFiP 2059-A-SD, 2033-C-SD | calls | `form2059AGains`, `form2033CGains` | comment names the law fns but the file does not import them |
 | FRM-015 | `lib/annexe/movements.ts:202` `form2054Rows` | Form totals from rounded lines | DGFiP 2054-SD | api-unused | `form2054FixedAssets`, `form2033CFixedAssets` |  |
 | FRM-016 | `lib/approval/documents/build.ts:599` `confidentiality declaration` | Content of the confidentiality / simplified publication declaration (category, exclusions L123-16-2, L233-16) | C. com. L232-25, R123-111-1 (model fixed by arrêté) | missing |  | Model of the arrêté not in the law repo. |
 | FRM-017 | `lib/corporate-tax/acomptes.ts:72` `releve2571` | Relevé d'acompte 2571 lines | Formulaire 2571-SD | calls | `isInstalment2571` |  |
@@ -740,7 +740,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | FRM-041 | `lib/deadlines/engine.ts:335` `liasseLegalDate` | Results return due date (second business day after 1 May or 3 months), local fallback before 2009 | CGI art. 223 | calls | `corporateTaxReturnDue` |  |
 | FRM-042 | `lib/declarations/status.ts:20` `DECLARATION_KINDS` | Which deadlines are a return, a payment or both (CA3/CA12 filed and paid together, CVAE solde, TS 2502, IS acomptes, CFE...) | CGI art. 1692 (CIBS L171-2 from 2027), 1668, 1679 quinquies, 1679 septies | missing |  | no @kledg/law function says file vs pay per obligation |
 | FRM-043 | `lib/expense-reports/exploitant-meals.ts:110` `ADD_BACK_LINES` | Add-back of the non-deductible part on line 316 of 2033-B-SD or WD of 2058-A-SD. | 2033-B-SD line 316; 2058-A-SD line WD | api-unused | `liasseAdjustmentLine` | liasseAdjustmentLine('nonDeductiblePersonalBenefits'): 316 / WD |
-| FRM-044 | `lib/liasse/answers.ts:154` `RESERVE_RATES` | Long-term gains reserve rates 10/15/18/19/25 % | CGI art. 209 quater; formulaire 2059-D (not cited) | missing |  |  |
+| FRM-044 | `lib/liasse/answers.ts:154` `RESERVE_RATES` | Long-term gains reserve rates 10/15/18/19/25 % | CGI art. 209 quater; formulaire 2059-D (not cited) | calls | `form2059DReserveRates` | RESERVE_RATES is built from form2059DReserveRates over the millésimes the law holds. |
 | FRM-045 | `lib/liasse/capital.ts:1` | 2059-F/G: shareholders and subsidiaries at 10 % | CGI ann. III art. 38 | calls | `form2059FCapital`, `form2059GSubsidiaries` | 'Not required for an EI' decided locally |
 | FRM-046 | `lib/liasse/cells.ts:1` | Liasse amounts in whole euros | Notice 2032; CGI art. 1657 1 bis (not cited) | calls | `taxBaseRounding` |  |
 | FRM-047 | `lib/liasse/deficits.ts:36` `DEFICIT_CODES_2033D` | Deficit box codes 982, 982 bis, 982 ter, 983, 984, 860, 870 | Formulaire 2033-D, 2058-B | calls | `form2033DDeficits`, `form2058BDeficits` | Totals from the law, codes local |

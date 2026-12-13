@@ -11,14 +11,14 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**107 of 113 rule modules covered (94 %).** 28 constants named like legal values remain in modules that call `@kledg/law`.
+**107 of 111 rule modules covered (96 %).** 27 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
 | Calls @kledg/law | 62 |
 | Not suited | 8 |
 | No rule | 37 |
-| Local, parity-tested (should call @kledg/law) | 3 |
+| Local, parity-tested (should call @kledg/law) | 1 |
 | Local | 3 |
 
 ## Local
@@ -29,13 +29,12 @@ constants: they are listed under it, and counted below.
 
 ## Local, parity-tested (should call @kledg/law)
 
-- `lib/annexe/fixed-asset-report.ts`
-- `lib/liasse/answers.ts`: `RESERVE_RATES`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 
 ## Calls @kledg/law
 
 - `lib/annexe/build-annexe.ts`
+- `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/equity.ts`
 - `lib/approval/pack.ts`
 - `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
@@ -67,7 +66,6 @@ constants: they are listed under it, and counted below.
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
 - `lib/invoices/vat-rates.ts`: `VAT_RATES_HELD_FROM`, `NO_VAT_BP`
-- `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
 - `lib/mcp/drafts/expense-reports.ts`: `TICKET_CEILING`, `GIFT_CEILING`, `FUEL_SHARE`
 - `lib/mcp/drafts/simple-mode.ts`: `FUEL_SHARE`, `GIFT_CEILING`
