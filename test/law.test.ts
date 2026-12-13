@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, type Applicable, type Dated } from '../src/index.js'
+import { ca3Periodicity, CatalaError, corporateTax, franchiseEligibility, maxPaymentDueDate, paymentTerm, type Applicable, type Dated } from '../src/index.js'
 import * as R from '@kledg/catala-runtime'
 import * as Cgi293B from '../src/generated/Cgi_293_b.js'
 import * as CibsL2333 from '../src/generated/Cibs_l233_3.js'
@@ -194,5 +194,28 @@ describe('maxPaymentDueDate (Code de commerce art. L441-10, I)', () => {
     const r = applied(maxPaymentDueDate({ asOf: '2027-01-01', periodic: true }))
     expect(r).toMatchObject({ version: 'Ccom2027', maxDueDate: '2027-02-15' })
     expect(r.sources[0].url).toContain('LEGIARTI000054567689')
+  })
+})
+
+describe('paymentTerm (Code de commerce art. L441-10, I)', () => {
+  it('has no rule before 2019-04-26', () => {
+    expect(paymentTerm({ asOf: '2019-04-25', receivedOrPerformedOn: '2019-04-20' })).toEqual({ applicable: false, asOf: '2019-04-25' })
+  })
+
+  it('runs the default 30 days from the receipt or the performance, not the invoice', () => {
+    const r = paymentTerm({ asOf: '2026-01-10', receivedOrPerformedOn: '2026-01-05' })
+    expect(r).toMatchObject({ applicable: true, defaultDueDate: '2026-02-04', dueDate: '2026-02-04', withinCap: true, agreedTermCap: '2026-03-11' })
+  })
+
+  it('applies an agreed due date within its cap', () => {
+    const agreed = (agreedDueDate: string, endOfMonthExpresslyAgreed = false) => paymentTerm({ asOf: '2026-01-10', receivedOrPerformedOn: '2026-01-05', agreedDueDate, endOfMonthExpresslyAgreed })
+    expect(agreed('2026-03-11')).toMatchObject({ dueDate: '2026-03-11', withinCap: true })
+    expect(agreed('2026-03-12')).toMatchObject({ withinCap: false })
+    expect(agreed('2026-03-17', true)).toMatchObject({ agreedTermCap: '2026-03-17', withinCap: true })
+  })
+
+  it('caps a periodic invoice at 45 days, in the 2027 version too', () => {
+    const r = paymentTerm({ asOf: '2027-01-01', receivedOrPerformedOn: '2026-12-31', agreedDueDate: '2027-02-16', periodic: true })
+    expect(r).toMatchObject({ version: 'Ccom2027', agreedTermCap: '2027-02-15', withinCap: false })
   })
 })

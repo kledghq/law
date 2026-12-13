@@ -18,9 +18,17 @@ sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
 le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
 février). La date d'appréciation est la date de clôture de l'exercice.
 
+Rédactions tenues depuis celle en vigueur le 1er janvier 2014, vérifiées le
+13 décembre 2026 dans la base LEGI : du 22 décembre 2004 au 13 juillet 2017
+(LEGIARTI000006222502), du 14 au 21 juillet 2017 (LEGIARTI000035181810),
+puis celles de 2017, 2021 et 2025 ; le délai de six mois est le même dans
+toutes.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml2217_2004_12_22
+  -- Ccoml2217_2017_07_14
   -- Ccoml2217_2017_07_22
   -- Ccoml2217_2021_01_01
   -- Ccoml2217_2025_01_01
@@ -43,8 +51,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_0a
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2004-12-22|
+  conséquence égal à Ccoml2217_2004_12_22
+
+  étiquette version_0b
+  exception version_0a
+  définition texte sous condition date_appréciation >= |2017-07-14|
+  conséquence égal à Ccoml2217_2017_07_14
+
+  étiquette version_1
+  exception version_0b
   définition texte sous condition date_appréciation >= |2017-07-22|
   conséquence égal à Ccoml2217_2017_07_22
 
@@ -58,6 +76,50 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Ccoml2217_2025_01_01
 ```
+
+### Version du 2004-12-22 au 2017-07-14 | LEGIARTI000006222502
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants sont soumis à l'approbation de l'assemblée des associés, dans le délai
+de six mois à compter de la clôture dudit exercice.
+
+A cette fin, les documents visés à l'alinéa précédent, le texte des
+résolutions proposées ainsi que, le cas échéant, le rapport des commissaires
+aux comptes, les comptes consolidés et le rapport sur la gestion du groupe
+sont communiqués aux associés dans les conditions et délais déterminés par
+décret en Conseil d'Etat. Toute délibération, prise en violation des
+dispositions du présent alinéa et du décret pris pour son application, peut
+être annulée.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application est réputée non écrite.
+
+Les troisième à sixième alinéas de l'article L. 225-100 et l'article L.
+225-100-1 s'appliquent au rapport de gestion lorsque l'ensemble des parts sont
+détenues par des personnes ayant l'une des formes suivantes : société anonyme,
+société en commandite par actions ou société à responsabilité limitée.
+
+### Version du 2017-07-14 au 2017-07-22 | LEGIARTI000035181810
+
+Le rapport de gestion, l'inventaire et les comptes annuels établis par les
+gérants sont soumis à l'approbation de l'assemblée des associés, dans le délai
+de six mois à compter de la clôture dudit exercice.
+
+A cette fin, les documents visés à l'alinéa précédent, le texte des
+résolutions proposées ainsi que, le cas échéant, le rapport des commissaires
+aux comptes, les comptes consolidés et le rapport sur la gestion du groupe
+sont communiqués aux associés dans les conditions et délais déterminés par
+décret en Conseil d'Etat. Toute délibération, prise en violation des
+dispositions du présent alinéa et du décret pris pour son application, peut
+être annulée.
+
+Toute clause contraire aux dispositions du présent article et du décret pris
+pour son application est réputée non écrite.
+
+Le I de l'article L. 225-100-1 s'applique au rapport de gestion lorsque
+l'ensemble des parts sont détenues par des personnes ayant l'une des formes
+suivantes : société anonyme, société en commandite par actions ou société à
+responsabilité limitée.
 
 ### Version du 2017-07-22 au 2021-01-01 | LEGIARTI000035255464
 
@@ -158,7 +220,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-07-21| }).texte
+      { -- date_appréciation: |2004-12-21| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -280,4 +342,45 @@ champ d'application TestTexte2025:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2025-01-01| }).texte
   assertion texte sous forme Ccoml2217_2025_01_01
+
+#[test]
+déclaration champ d'application TestTexte2004:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2004:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-13| }).texte
+  assertion texte sous forme Ccoml2217_2004_12_22
+
+#[test]
+déclaration champ d'application TestTexteJuillet2017:
+  résultat texte contenu Texte
+
+champ d'application TestTexteJuillet2017:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-14| }).texte
+  assertion texte sous forme Ccoml2217_2017_07_14
+
+#[test]
+déclaration champ d'application TestTexteJuillet2017Fin:
+  résultat texte contenu Texte
+
+champ d'application TestTexteJuillet2017Fin:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-21| }).texte
+  assertion texte sous forme Ccoml2217_2017_07_14
+
+#[test]
+déclaration champ d'application TestClôture2014:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôture2014:
+  # Exercice clos le 31 décembre 2014 : rédaction de 2004.
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2014-12-31|
+  }
+  assertion r.date_limite = |2015-06-30|
 ```

@@ -20,7 +20,9 @@ import * as L12316 from '../generated/Ccom_l123_16.js'
 import * as L12322 from '../generated/Ccom_l123_22.js'
 import * as L12325 from '../generated/Ccom_l123_25.js'
 import * as L22342 from '../generated/Ccom_l223_42.js'
+import * as L2242 from '../generated/Ccom_l224_2.js'
 import * as L225248 from '../generated/Ccom_l225_248.js'
+import * as L2271 from '../generated/Ccom_l227_1.js'
 import * as L2321 from '../generated/Ccom_l232_1.js'
 import * as L23263 from '../generated/Ccom_l232_6_3.js'
 import * as L23210 from '../generated/Ccom_l232_10.js'
@@ -49,6 +51,27 @@ const CATEGORY: Record<SizeCategory, L12316.Categorie> = {
 function share(bp: number, name: string): R.Decimal {
   if (!Number.isSafeInteger(bp) || bp < 0 || bp > 10_000) throw new RangeError(`${name} must be a whole number of basis points from 0 to 10000, got ${bp}`)
   return new R.Decimal(BigInt(bp), 10_000n)
+}
+
+// Legal forms
+
+/** Legal forms of the companies Kledg keeps the books of (SCI: any société civile). */
+export const COMPANY_LEGAL_FORMS = ['SARL', 'EURL', 'SELARL', 'SA', 'SAS', 'SASU', 'SELAS', 'SCA', 'SNC', 'SCS', 'SCI', 'EI'] as const
+export type CompanyLegalForm = (typeof COMPANY_LEGAL_FORMS)[number]
+
+const FORME: Record<CompanyLegalForm, L23210.FormeSociale> = {
+  SARL: L23210.FormeSociale.SocieteAResponsabiliteLimitee(null),
+  EURL: L23210.FormeSociale.EntrepriseUnipersonnelleAResponsabiliteLimitee(null),
+  SELARL: L23210.FormeSociale.SocieteDExerciceLiberalAResponsabiliteLimitee(null),
+  SA: L23210.FormeSociale.SocieteAnonyme(null),
+  SAS: L23210.FormeSociale.SocieteParActionsSimplifiee(null),
+  SASU: L23210.FormeSociale.SocieteParActionsSimplifieeUnipersonnelle(null),
+  SELAS: L23210.FormeSociale.SocieteDExerciceLiberalParActionsSimplifiee(null),
+  SCA: L23210.FormeSociale.SocieteEnCommanditeParActions(null),
+  SNC: L23210.FormeSociale.SocieteEnNomCollectif(null),
+  SCS: L23210.FormeSociale.SocieteEnCommanditeSimple(null),
+  SCI: L23210.FormeSociale.SocieteCivile(null),
+  EI: L23210.FormeSociale.EntrepreneurIndividuel(null),
 }
 
 // Retention of accounting documents (Code de commerce art. L123-22, al. 2)
@@ -135,13 +158,59 @@ export function simplifiedAccounting(input: SimplifiedAccountingInput): Dated<Si
   }
 }
 
+// Minimum share capital (Code de commerce art. L224-2; L227-1 for the SAS)
+
+const MIN_CAPITAL_SOURCES: Versions<L2242.Texte> = {
+  Ccoml2242_2009_04_01: [art('Code de commerce, art. L224-2', 'LEGIARTI000020148425')],
+}
+const SAS_RULES_SOURCES: Versions<L2271.Texte> = {
+  Ccoml2271_2009_01_01: [art('Code de commerce, art. L227-1 (version 2009-2014)', 'LEGIARTI000019291777')],
+  Ccoml2271_2015_01_01: [art('Code de commerce, art. L227-1 (version 2015-2016)', 'LEGIARTI000030053998')],
+  Ccoml2271_2016_12_11: [art('Code de commerce, art. L227-1 (version 2016-2019)', 'LEGIARTI000033613539')],
+  Ccoml2271_2019_05_24: [art('Code de commerce, art. L227-1 (version de mai 2019)', 'LEGIARTI000038612784')],
+  Ccoml2271_2019_07_21: [art('Code de commerce, art. L227-1 (version 2019-2023)', 'LEGIARTI000038799575')],
+  Ccoml2271_2023_05_26: [art('Code de commerce, art. L227-1 (version 2023-2024)', 'LEGIARTI000047591332')],
+  Ccoml2271_2025_01_01: [art('Code de commerce, art. L227-1', 'LEGIARTI000048535177')],
+}
+
+/** Sociétés par actions whose minimum capital these articles set: SA and SCA (L224-2), SAS and SASU (L227-1 sets L224-2 aside). */
+export type SharesCompanyForm = 'SA' | 'SCA' | 'SAS' | 'SASU'
+
+export interface MinimumShareCapital {
+  /** Minimum share capital; 0 for an SAS, which L227-1 exempts from L224-2. */
+  minimumCents: number
+  /** The capital given reaches it. */
+  sufficient: boolean
+}
+
+/**
+ * Minimum share capital of a société par actions on `asOf`: 37 000 € for an
+ * SA or an SCA (L224-2, al. 1; 300 € for a société de rédacteurs de presse
+ * formed as an SA, al. 3), none for an SAS or an SASU (L227-1, al. 3).
+ */
+export function minimumShareCapital(input: { asOf: string; form: SharesCompanyForm; shareCapitalCents: number; pressEditorsCompany?: boolean }): Dated<MinimumShareCapital> {
+  const asOf = day(input.asOf)
+  const capital = money(input.shareCapitalCents, 'shareCapitalCents')
+  if (input.form === 'SAS' || input.form === 'SASU') {
+    const { texte } = L2271.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const r = L2271.regleDesSocietesAnonymes({ dateAppreciationIn: asOf, dispositionIn: L2271.RegleSocieteAnonyme.ArticleL224_2(null) })
+    if (r.applicable) throw new Error('L227-1 applies L224-2 to the SAS: not a version held')
+    return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SAS_RULES_SOURCES[texte.tag], minimumCents: 0, sufficient: capital >= 0n }
+  }
+  const { texte } = L2242.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L2242.capitalMinimal({ dateAppreciationIn: asOf, societeDeRedacteursDePresseIn: input.pressEditorsCompany ?? false, capitalSocialIn: capital })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: MIN_CAPITAL_SOURCES[texte.tag], minimumCents: cents(r.capitalMinimal), sufficient: r.capitalSuffisant }
+}
+
 // Equity below half the share capital (Code de commerce art. L223-42 SARL, L225-248 SA and, by L227-1, SAS)
 
 export interface EquityBelowHalfCapitalInput {
   /** Day the accounts showing the loss were approved: it picks the version and starts the four months. */
   asOf: string
-  /** 'SARL' (L223-42, EURL included) or 'SA' (L225-248, also the SAS by L227-1). */
-  form: 'SARL' | 'SA'
+  /** 'SARL' (L223-42, EURL and SELARL included), 'SA' (L225-248, SCA too) or 'SAS' (L225-248 by L227-1, SASU and SELAS included). */
+  form: 'SARL' | 'SA' | 'SAS'
   /** Capitaux propres at the closing, the result of the year included. */
   equityCents: number
   shareCapitalCents: number
@@ -151,7 +220,7 @@ export interface EquityBelowHalfCapitalInput {
   inSafeguardOrReceivership?: boolean
   /** Balance sheet total at the last closing, for the capital threshold of al. 4 (2023 version); omit to skip it. */
   totalAssetsCents?: number
-  /** Minimum share capital of the legal form (37 000 € for an SA, L224-2); default 0 (SARL, SAS). */
+  /** Minimum share capital of the legal form; default: 37 000 € for an SA (L224-2), none for an SAS (L227-1) or a SARL. */
   minimumCapitalCents?: number
 }
 
@@ -229,19 +298,35 @@ export function equityBelowHalfCapital(input: EquityBelowHalfCapitalInput): Date
   }
   const { texte } = L225248.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  // L227-1, al. 3: the rules of the SA apply to the SAS, but for those it sets aside (L224-2 among them, never L225-248).
+  let sasSources: LawSource[] = []
+  if (input.form === 'SAS') {
+    const sas = L2271.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (sas.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+    const applies = L2271.regleDesSocietesAnonymes({ dateAppreciationIn: asOf, dispositionIn: L2271.RegleSocieteAnonyme.ArticleL225_248(null) }).applicable
+    if (!applies) return { applicable: false, asOf: input.asOf }
+    sasSources = SAS_RULES_SOURCES[sas.tag]
+  }
   const r = L225248.capitauxPropres(common)
   let reduction: EquityBelowHalfCapital['capitalReduction'] = null
   if (texte.tag === 'Ccoml225248_2023_03_11' && input.totalAssetsCents !== undefined) {
+    let minimum = input.minimumCapitalCents
+    if (minimum === undefined) {
+      const m = minimumShareCapital({ asOf: input.asOf, form: input.form, shareCapitalCents: input.shareCapitalCents })
+      if (!m.applicable) return { applicable: false, asOf: input.asOf }
+      minimum = m.minimumCents
+      if (input.form === 'SA') sasSources = m.sources
+    }
     const c = L225248.reductionDuCapital({
       dateAppreciationIn: asOf,
       capitalSocialIn: capital,
       totalBilanIn: money(input.totalAssetsCents, 'totalAssetsCents'),
-      capitalMinimalIn: money(input.minimumCapitalCents ?? 0, 'minimumCapitalCents'),
+      capitalMinimalIn: money(minimum, 'minimumCapitalCents'),
       echeanceRegularisationIn: r.dateLimiteRegularisation,
     })
     reduction = { thresholdCents: cents(c.seuilDeCapital), capitalAboveThreshold: c.capitalSuperieurAuSeuil, reduceBy: iso(c.dateLimiteReduction) }
   }
-  return result(texte.tag, EQUITY_SOURCES_SA[texte.tag], r, reduction)
+  return result(texte.tag, [...EQUITY_SOURCES_SA[texte.tag], ...sasSources], r, reduction)
 }
 
 // Management report (Code de commerce art. L232-1, II and IV)
@@ -367,8 +452,10 @@ export function sustainabilityInformation(input: SustainabilityInformationInput)
 export interface LegalReserveInput {
   /** Day of the allocation decision. */
   asOf: string
-  /** SARL or société par actions (SA, SAS, SCA and their one-person and liberal forms). */
-  subject: boolean
+  /** Legal form of the company: L232-10 decides whether it is subject (legalReserveRequired). Give it or `subject`. */
+  legalForm?: CompanyLegalForm
+  /** SARL or société par actions (SA, SAS, SCA and their one-person and liberal forms), when the form is not given. */
+  subject?: boolean
   /** Result of the year, negative for a loss. */
   profitCents: number
   /** Prior losses not yet cleared (debit report à nouveau), positive. */
@@ -396,14 +483,34 @@ const RESERVE_SOURCES: Versions<L23210.Texte> = {
   Ccoml23210_2025_10_01: [art('Code de commerce, art. L232-10', 'LEGIARTI000051322888')],
 }
 
-/** Minimum allocation to the legal reserve: 5 % of the profit less prior losses, until the reserve reaches 10 % of the capital. */
+/**
+ * Whether a company of this legal form funds a legal reserve: L232-10 names
+ * the SARL (EURL and SELARL included) and the sociétés par actions (SA,
+ * SAS, SASU, SELAS, SCA); not the SNC, SCS, sociétés civiles nor the
+ * entrepreneur individuel.
+ */
+export function legalReserveRequired(input: { asOf: string; legalForm: CompanyLegalForm }): Dated<{ required: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = L23210.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = L23210.societeSoumise({ dateAppreciationIn: asOf, formeIn: FORME[input.legalForm] })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: RESERVE_SOURCES[texte.tag], required: r.soumise }
+}
+
+/**
+ * Minimum allocation to the legal reserve: 5 % of the profit less prior
+ * losses, until the reserve reaches 10 % of the capital. With `legalForm`,
+ * the article decides whether the company is subject.
+ */
 export function legalReserve(input: LegalReserveInput): Dated<LegalReserve> {
   const asOf = day(input.asOf)
   const { texte } = L23210.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if ((input.legalForm === undefined) === (input.subject === undefined)) throw new TypeError('legalReserve needs exactly one of legalForm and subject')
+  const subject = input.legalForm !== undefined ? L23210.societeSoumise({ dateAppreciationIn: asOf, formeIn: FORME[input.legalForm] }).soumise : (input.subject as boolean)
   const r = L23210.reserveLegale({
     dateAppreciationIn: asOf,
-    societeSoumiseIn: input.subject,
+    societeSoumiseIn: subject,
     beneficeIn: money(input.profitCents, 'profitCents'),
     pertesAnterieuresIn: money(input.priorLossesCents, 'priorLossesCents'),
     reserveLegaleIn: money(input.legalReserveCents, 'legalReserveCents'),
@@ -525,7 +632,7 @@ export interface AccountsFilingInput {
   online: boolean
   /** SNC: every partner with unlimited liability is a SARL or a société par actions (or an SNC or SCS made of such); default false. */
   partnersAllLimitedCompanies?: boolean
-  /** Sociétés par actions: securities admitted to a regulated market or to an MTF under CMF L433-3 II; default false. */
+  /** Sociétés par actions: securities admitted to a regulated market or to an MTF under CMF L433-3 II (before 2016-12-11: an MTF that submits to the rules protecting investors); default false. */
   listed?: boolean
   /** Sociétés par actions: subject to L232-6-3 or L233-28-4 (sustainability information); default false. */
   subjectToSustainabilityReporting?: boolean
@@ -549,6 +656,8 @@ const FILING_SOURCES_SARL: Versions<L23222.Texte> = {
   Ccoml23222_2025_01_01: [art('Code de commerce, art. L232-22', 'LEGIARTI000048535223')],
 }
 const FILING_SOURCES_SA: Versions<L23223.Texte> = {
+  Ccoml23223_2012_03_24: [art('Code de commerce, art. L232-23 (version 2012-2016)', 'LEGIARTI000025559536')],
+  Ccoml23223_2016_12_11: [art('Code de commerce, art. L232-23 (version 2016-2017)', 'LEGIARTI000033611867')],
   Ccoml23223_2017_07_09: [art('Code de commerce, art. L232-23 (version 2017-2019)', 'LEGIARTI000035141326')],
   Ccoml23223_2019_09_01: [art('Code de commerce, art. L232-23 (version de septembre 2019)', 'LEGIARTI000038610337')],
   Ccoml23223_2019_10_23: [art('Code de commerce, art. L232-23 (version 2019-2024)', 'LEGIARTI000039260292')],

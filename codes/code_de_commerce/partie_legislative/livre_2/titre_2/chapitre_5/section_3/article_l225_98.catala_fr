@@ -14,9 +14,19 @@ dont disposent les actionnaires présents ou représentés (une abstention pèse
 comme un vote contre) ; à compter du 21 juillet 2019, la majorité des voix
 exprimées, sans les abstentions ni les votes blancs ou nuls.
 
-Lectures retenues : « majorité » se lit plus de la moitié. Reste à
-l'appréciation : le quorum plus élevé que les statuts peuvent prévoir (dans
-les seules sociétés non cotées jusqu'au 31 décembre 2020). LEGI ne porte pas
+Le quorum requis est aussi donné en fraction (quorum_requis) : le cinquième,
+ou le quorum plus élevé des statuts, qu'ils peuvent prévoir jusqu'au
+31 décembre 2020 dans les seules sociétés dont les actions ne sont pas
+admises aux négociations sur un marché réglementé, depuis le 1er janvier 2021
+dans toutes. Aucune rédaction de 2024 : la loi n° 2024-537 du 13 juin 2024 ne
+modifie pas cet article (base LEGI, 13 décembre 2026).
+
+Lectures retenues : « majorité » se lit plus de la moitié ; le quorum des
+statuts est une fraction des actions ayant le droit de vote (0 quand les
+statuts n'en prévoient pas), sans effet sur deuxième convocation (« aucun
+quorum n'est requis » : le texte ne réserve les statuts qu'au quorum de la
+première), plus bas que le cinquième, ou prévu par des statuts qui ne le
+peuvent pas. LEGI ne porte pas
 de note d'entrée en vigueur sous la rédaction du 21 juillet 2019 : la date
 retenue pour la nouvelle majorité est celle de la version.
 
@@ -42,7 +52,15 @@ déclaration champ d'application AssembléeOrdinaire:
   entrée voix_pour contenu entier
   entrée voix_contre contenu entier
   entrée deuxième_convocation contenu booléen
+  # Quorum des statuts sur première convocation, fraction des actions ayant
+  # le droit de vote ; 0 quand les statuts n'en prévoient pas.
+  entrée quorum_statutaire contenu décimal
+  entrée actions_admises_sur_un_marché_réglementé contenu booléen
   interne texte contenu Texte
+  résultat quorum_légal contenu décimal
+  # Les statuts peuvent prévoir un quorum plus élevé.
+  résultat quorum_statutaire_permis contenu booléen
+  résultat quorum_requis contenu décimal
   résultat quorum_atteint contenu booléen
   résultat adoptée contenu booléen
 ```
@@ -123,10 +141,33 @@ champ d'application AssembléeOrdinaire:
 
   # Deuxième alinéa : le cinquième des actions ayant le droit de vote sur
   # première convocation, aucun quorum sur deuxième convocation.
+  définition quorum_légal sous condition non (texte sous forme AucunTexte)
+  conséquence égal à si deuxième_convocation alors 0,0 sinon 0,2
+
+  # Deuxième alinéa, rédactions de 2009 et de 2019 : « Dans les sociétés
+  # dont les actions ne sont pas admises aux négociations sur un marché
+  # réglementé, les statuts peuvent prévoir un quorum plus élevé. »
+  définition quorum_statutaire_permis sous condition
+    texte sous forme Ccoml22598_2009_04_01 ou texte sous forme Ccoml22598_2019_07_21
+  conséquence égal à non actions_admises_sur_un_marché_réglementé
+
+  # Rédaction de 2021 : « Les statuts peuvent prévoir un quorum plus élevé. »
+  définition quorum_statutaire_permis sous condition
+    texte sous forme Ccoml22598_2021_01_01
+  conséquence égal à vrai
+
+  définition quorum_requis sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si non deuxième_convocation et quorum_statutaire_permis
+      et quorum_statutaire > quorum_légal
+    alors quorum_statutaire
+    sinon quorum_légal
+
   définition quorum_atteint sous condition non (texte sous forme AucunTexte)
   conséquence égal à
     deuxième_convocation
-    ou actions_présentes * 5 >= actions_avec_droit_de_vote
+    ou décimal de actions_présentes
+      >= quorum_requis * (décimal de actions_avec_droit_de_vote)
 
   # Troisième alinéa, rédaction de 2009 : « à la majorité des voix dont
   # disposent les actionnaires présents ou représentés ».
@@ -207,6 +248,8 @@ champ d'application TestQuorumCinquième:
     -- voix_pour: 900
     -- voix_contre: 800
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion r.quorum_atteint
   assertion r.adoptée
@@ -224,6 +267,8 @@ champ d'application TestQuorumManqué:
     -- voix_pour: 1999
     -- voix_contre: 0
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion non r.quorum_atteint
   assertion non r.adoptée
@@ -241,6 +286,8 @@ champ d'application TestDeuxièmeConvocation:
     -- voix_pour: 6
     -- voix_contre: 4
     -- deuxième_convocation: vrai
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion r.quorum_atteint
   assertion r.adoptée
@@ -260,6 +307,8 @@ champ d'application TestAbstentionsAvant2019:
     -- voix_pour: 900
     -- voix_contre: 800
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion non r.adoptée
 
@@ -277,6 +326,8 @@ champ d'application TestAbstentionsDepuis2019:
     -- voix_pour: 900
     -- voix_contre: 800
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion r.adoptée
 
@@ -293,6 +344,8 @@ champ d'application TestÉgalité:
     -- voix_pour: 2500
     -- voix_contre: 2500
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion non r.adoptée
 
@@ -310,6 +363,109 @@ champ d'application TestAuDelàDe2Puissance31:
     -- voix_pour: 1999999999
     -- voix_contre: 0
     -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
   }
   assertion non r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestQuorumLégal:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestQuorumLégal:
+  # Sans quorum des statuts : le cinquième.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 2000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_légal = 0,2
+  assertion r.quorum_requis = 0,2
+
+#[test]
+déclaration champ d'application TestStatutsCotée2020:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestStatutsCotée2020:
+  # Société cotée, statuts à 30 % : sans effet jusqu'au 31 décembre 2020.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2020-12-31|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2500
+    -- voix_présentes: 2500
+    -- voix_pour: 2500
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,3
+    -- actions_admises_sur_un_marché_réglementé: vrai
+  }
+  assertion non r.quorum_statutaire_permis
+  assertion r.quorum_requis = 0,2
+  assertion r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsCotée2021:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestStatutsCotée2021:
+  # Le lendemain : le quorum des statuts s'applique.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2021-01-01|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2500
+    -- voix_présentes: 2500
+    -- voix_pour: 2500
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,3
+    -- actions_admises_sur_un_marché_réglementé: vrai
+  }
+  assertion r.quorum_requis = 0,3
+  assertion non r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsNonCotée2014:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestStatutsNonCotée2014:
+  # Société non cotée, statuts à 30 % : 3 000 actions sur 10 000 suffisent.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2014-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 3000
+    -- voix_présentes: 3000
+    -- voix_pour: 3000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,3
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_requis = 0,3
+  assertion r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsDeuxièmeConvocation:
+  résultat r contenu AssembléeOrdinaire
+
+champ d'application TestStatutsDeuxièmeConvocation:
+  # Sur deuxième convocation, aucun quorum.
+  définition r égal à résultat de AssembléeOrdinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 10
+    -- voix_présentes: 10
+    -- voix_pour: 10
+    -- voix_contre: 0
+    -- deuxième_convocation: vrai
+    -- quorum_statutaire: 0,3
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_requis = 0,0
+  assertion r.quorum_atteint
 ```

@@ -5,21 +5,41 @@
 _Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 5 : De la présentation comptable simplifiée._
 
 **Seuils des micro, petites et moyennes entreprises.** Code de commerce,
-article D123-200, en deux rédactions vérifiées le 12 décembre 2026 dans la
+article D123-200, en quatre rédactions vérifiées le 13 décembre 2026 dans la
 base LEGI de la DILA :
 
+- LEGIARTI000028620622 (décret n° 2014-136 du 17 février 2014), en vigueur
+  du 20 février 2014 au 30 mai 2019 : seuils des micro et des petites
+  entreprises ; « les présentes dispositions s'appliquent aux comptes
+  afférents aux exercices clos à compter du 31 décembre 2013 et déposés à
+  compter du 1er avril 2014 » (article 3, note LEGI) ;
+- LEGIARTI000038617141 (décret n° 2019-539 du 29 mai 2019, article 1er), en
+  vigueur du 31 mai 2019 au 8 février 2020 : seuils des petites entreprises
+  relevés, seuils des moyennes entreprises ajoutés ; le décret ne porte
+  aucune disposition d'entrée en vigueur (ses deux articles, lus au Journal
+  officiel, base JORF de la DILA) ;
 - LEGIARTI000041553396 (décret n° 2020-101) : « à compter du premier exercice
   ouvert à compter de son entrée en vigueur » (9 février 2020, article 15) ;
 - LEGIARTI000049216681 (décret n° 2024-152) : « aux comptes et rapports
   afférents aux exercices ouverts à compter du 1er janvier 2024 » (article 4).
 
-La date d'appréciation est donc la date d'ouverture de l'exercice dont on
+La date d'appréciation est la date d'ouverture de l'exercice dont on
 établit les comptes, et non la date d'entrée en vigueur du texte : un
 exercice ouvert le 1er janvier 2024 relève des seuils de 2024. Les deux
 exercices comparés par la règle des deux exercices consécutifs (L123-16,
 L123-16-1) sont appréciés aux mêmes seuils, ceux de l'exercice dont on
-établit les comptes. Avant les exercices ouverts le 9 février 2020, Kledg ne
-tient pas de règle.
+établit les comptes.
+
+Lectures retenues pour les rédactions de 2014 et de 2019, que leurs décrets
+ne rattachent pas à la date d'ouverture : chacune vaut pour les exercices
+ouverts pendant qu'elle est en vigueur (du 20 février 2014 au 30 mai 2019,
+puis du 31 mai 2019 au 8 février 2020), comme celles de 2020 et de 2024.
+Ce n'est pas la seule lecture : la note du décret de 2014 vise les exercices
+clos à compter du 31 décembre 2013, et le décret de 2019, sans disposition
+transitoire, peut se lire comme applicable aux comptes établis après le
+31 mai 2019 quel que soit l'exercice. Un exercice ouvert avant le 20 février
+2014 n'a pas de seuils ici (AucunTexte). La rédaction de 2014 ne fixe pas de
+seuils des moyennes entreprises : le résultat `moyenne` est alors absent.
 
 Le texte définit aussi le total du bilan, le chiffre d'affaires net et le
 nombre moyen de salariés : Kledg les lit dans ses comptes (et demande
@@ -28,6 +48,8 @@ l'effectif), ce champ d'application ne donne que les seuils.
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccom2014
+  -- Ccom2019
   -- Ccom2020
   -- Ccom2024
 
@@ -46,7 +68,8 @@ déclaration champ d'application Seuils:
   interne texte contenu Texte
   résultat micro contenu Seuil
   résultat petite contenu Seuil
-  résultat moyenne contenu Seuil
+  # Absent dans la rédaction de 2014, qui ne fixe pas ces seuils.
+  résultat moyenne contenu optionnel de Seuil
 ```
 
 ### Texte applicable
@@ -56,8 +79,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette ccom_2020
+  étiquette ccom_2014
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-02-20|
+  conséquence égal à Ccom2014
+
+  étiquette ccom_2019
+  exception ccom_2014
+  définition texte sous condition date_appréciation >= |2019-05-31|
+  conséquence égal à Ccom2019
+
+  étiquette ccom_2020
+  exception ccom_2019
   définition texte sous condition date_appréciation >= |2020-02-09|
   conséquence égal à Ccom2020
 
@@ -69,6 +102,86 @@ champ d'application Seuils:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2014-02-20 au 2019-05-31 | LEGIARTI000028620622
+
+Pour l'application des articles L. 123-16 et L. 123-16-1 :
+
+1° En ce qui concerne les micro-entreprises, le total du bilan est fixé à 350
+000 euros, le montant net du chiffre d'affaires à 700 000 euros et le nombre
+moyen de salariés employés au cours de l'exercice à 10 ;
+
+2° En ce qui concerne les petites entreprises, le total du bilan est fixé à 4
+000 000 euros, le montant net du chiffre d'affaires à 8 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 50.
+
+Le total du bilan est égal à la somme des montants nets des éléments d'actif.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante, diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+Le nombre moyen de salariés employés au cours de l'exercice est égal à la
+moyenne arithmétique des effectifs à la fin de chaque trimestre de l'année
+civile, ou de l'exercice comptable lorsque celui-ci ne coïncide pas avec
+l'année civile, liés à l'entreprise par un contrat de travail.
+
+```catala
+champ d'application Seuils:
+  étiquette ccom_2014
+  définition micro sous condition texte sous forme Ccom2014 conséquence égal à
+    Seuil { -- total_bilan: 350 000 € -- chiffre_affaires: 700 000 € -- salariés: 10 }
+  étiquette ccom_2014
+  définition petite sous condition texte sous forme Ccom2014 conséquence égal à
+    Seuil { -- total_bilan: 4 000 000 € -- chiffre_affaires: 8 000 000 € -- salariés: 50 }
+  # Pas de seuils des moyennes entreprises dans cette rédaction.
+  étiquette ccom_2014
+  définition moyenne sous condition texte sous forme Ccom2014 conséquence égal à
+    Absent
+```
+
+### Version du 2019-05-31 au 2020-02-09 | LEGIARTI000038617141
+
+Pour l'application des articles L. 123-16 et L. 123-16-1 :
+
+1° En ce qui concerne les micro-entreprises, le total du bilan est fixé à 350
+000 euros, le montant net du chiffre d'affaires à 700 000 euros et le nombre
+moyen de salariés employés au cours de l'exercice à 10 ;
+
+2° En ce qui concerne les petites entreprises, le total du bilan est fixé à 6
+000 000 euros, le montant net du chiffre d'affaires à 12 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 50.
+
+En ce qui concerne les moyennes entreprises, le total du bilan est fixé à 20
+000 000 euros, le montant net du chiffre d'affaires à 40 000 000 euros et le
+nombre moyen de salariés employés au cours de l'exercice à 250.
+
+Le total du bilan est égal à la somme des montants nets des éléments d'actif.
+
+Le montant net du chiffre d'affaires est égal au montant des ventes de
+produits et services liés à l'activité courante, diminué des réductions sur
+ventes, de la taxe sur la valeur ajoutée et des taxes assimilées.
+
+Le nombre moyen de salariés employés au cours de l'exercice est égal à la
+moyenne arithmétique des effectifs à la fin de chaque trimestre de l'année
+civile, ou de l'exercice comptable lorsque celui-ci ne coïncide pas avec
+l'année civile, liés à l'entreprise par un contrat de travail.
+
+```catala
+champ d'application Seuils:
+  étiquette ccom_2019
+  exception ccom_2014
+  définition micro sous condition texte sous forme Ccom2019 conséquence égal à
+    Seuil { -- total_bilan: 350 000 € -- chiffre_affaires: 700 000 € -- salariés: 10 }
+  étiquette ccom_2019
+  exception ccom_2014
+  définition petite sous condition texte sous forme Ccom2019 conséquence égal à
+    Seuil { -- total_bilan: 6 000 000 € -- chiffre_affaires: 12 000 000 € -- salariés: 50 }
+  étiquette ccom_2019
+  exception ccom_2014
+  définition moyenne sous condition texte sous forme Ccom2019 conséquence égal à
+    Présent contenu Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
 ```
 
 ### Version du 2020-02-09 au 2024-03-01 | LEGIARTI000041553396
@@ -101,14 +214,17 @@ celui-ci ne correspond pas à l'année civile précédente.
 ```catala
 champ d'application Seuils:
   étiquette ccom_2020
+  exception ccom_2019
   définition micro sous condition texte sous forme Ccom2020 conséquence égal à
     Seuil { -- total_bilan: 350 000 € -- chiffre_affaires: 700 000 € -- salariés: 10 }
   étiquette ccom_2020
+  exception ccom_2019
   définition petite sous condition texte sous forme Ccom2020 conséquence égal à
     Seuil { -- total_bilan: 6 000 000 € -- chiffre_affaires: 12 000 000 € -- salariés: 50 }
   étiquette ccom_2020
+  exception ccom_2019
   définition moyenne sous condition texte sous forme Ccom2020 conséquence égal à
-    Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
+    Présent contenu Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
 ```
 
 ### Version à compter du 2024-03-01 | LEGIARTI000049216681
@@ -148,21 +264,66 @@ champ d'application Seuils:
     Seuil { -- total_bilan: 7 500 000 € -- chiffre_affaires: 15 000 000 € -- salariés: 50 }
   exception ccom_2020
   définition moyenne sous condition texte sous forme Ccom2024 conséquence égal à
-    Seuil { -- total_bilan: 25 000 000 € -- chiffre_affaires: 50 000 000 € -- salariés: 250 }
+    Présent contenu Seuil { -- total_bilan: 25 000 000 € -- chiffre_affaires: 50 000 000 € -- salariés: 250 }
 ```
 
 ### Tests
 
 ```catala
 #[test]
-déclaration champ d'application TestAvant2020:
+déclaration champ d'application TestAvant2014:
   résultat texte contenu Texte
 
-champ d'application TestAvant2020:
+champ d'application TestAvant2014:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-02-19| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestExercice2014:
+  résultat s contenu Seuils
+
+champ d'application TestExercice2014:
+  # Exercice ouvert le 20 février 2014 : seuils de 2014, sans moyennes
+  # entreprises.
+  définition s égal à résultat de Seuils avec { -- date_appréciation: |2014-02-20| }
+  assertion s.micro.chiffre_affaires = 700 000 €
+  assertion s.petite.total_bilan = 4 000 000 €
+  assertion s.petite.chiffre_affaires = 8 000 000 €
+  assertion s.petite.salariés = 50
+  assertion s.moyenne = Absent
+
+#[test]
+déclaration champ d'application TestVeille2019:
+  résultat s contenu Seuils
+
+champ d'application TestVeille2019:
+  définition s égal à résultat de Seuils avec { -- date_appréciation: |2019-05-30| }
+  assertion s.petite.total_bilan = 4 000 000 €
+
+#[test]
+déclaration champ d'application TestExercice2019:
+  résultat s contenu Seuils
+
+champ d'application TestExercice2019:
+  # Exercice ouvert le 31 mai 2019 : petites entreprises relevées, moyennes
+  # ajoutées.
+  définition s égal à résultat de Seuils avec { -- date_appréciation: |2019-05-31| }
+  assertion s.micro.total_bilan = 350 000 €
+  assertion s.petite.total_bilan = 6 000 000 €
+  assertion s.petite.chiffre_affaires = 12 000 000 €
+  assertion s.moyenne = Présent contenu Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
+
+#[test]
+déclaration champ d'application TestVeille2020:
+  résultat texte contenu Texte
+
+champ d'application TestVeille2020:
   définition texte égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2020-02-08| }).texte
-  assertion texte sous forme AucunTexte
+  assertion texte sous forme Ccom2019
 
 #[test]
 déclaration champ d'application TestExercice2023:
@@ -173,7 +334,7 @@ champ d'application TestExercice2023:
   définition s égal à résultat de Seuils avec { -- date_appréciation: |2023-01-01| }
   assertion s.micro.total_bilan = 350 000 €
   assertion s.petite.chiffre_affaires = 12 000 000 €
-  assertion s.moyenne.salariés = 250
+  assertion s.moyenne = Présent contenu Seuil { -- total_bilan: 20 000 000 € -- chiffre_affaires: 40 000 000 € -- salariés: 250 }
 
 #[test]
 déclaration champ d'application TestExercice2024:
@@ -185,5 +346,5 @@ champ d'application TestExercice2024:
   définition s égal à résultat de Seuils avec { -- date_appréciation: |2024-01-01| }
   assertion s.micro.chiffre_affaires = 900 000 €
   assertion s.petite.total_bilan = 7 500 000 €
-  assertion s.moyenne.chiffre_affaires = 50 000 000 €
+  assertion s.moyenne = Présent contenu Seuil { -- total_bilan: 25 000 000 € -- chiffre_affaires: 50 000 000 € -- salariés: 250 }
 ```

@@ -1,0 +1,564 @@
+> Module Ccom_l227_1
+
+## Code de commerce, article L227-1
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre VII : Des sociétés par actions simplifiées._
+
+**Règles des sociétés anonymes applicables à la société par actions
+simplifiée.** Le champ RègleDesSociétésAnonymes dit si une règle des
+sociétés anonymes que Kledg applique vaut aussi pour la société par actions
+simplifiée, la SASU comprise, au troisième alinéa : elles sont applicables
+« dans la mesure où elles sont compatibles avec les dispositions
+particulières prévues par le présent chapitre », sauf celles que l'alinéa
+écarte. Sept rédactions depuis le 1er janvier 2009, vérifiées le 13 décembre
+2026 dans la base LEGI de la DILA ; la liste des exceptions change en 2015,
+2019, 2023 et 2025, sans changer le sort des règles tenues ici :
+
+- l'article L224-2 (capital minimal de 37 000 €) est écarté dans toutes les
+  rédactions : la SAS n'a pas de capital minimal légal ;
+- les articles L225-96 (assemblée extraordinaire), L225-98 (assemblée
+  ordinaire) et L225-100 (approbation des comptes) sont dans les plages
+  écartées (« L. 225-17 à L. 225-126 », puis « L. 225-17 à L. 225-102-2,
+  L. 225-103 à L. 225-126 », puis « L. 225-17 à L. 225-102, L. 225-103 à
+  L. 225-126 ») : les statuts de la SAS en décident (article L227-9) ;
+- l'article L225-248 (capitaux propres inférieurs à la moitié du capital)
+  n'est écarté par aucune rédaction : il s'applique à la SAS.
+
+Lectures retenues : la date d'appréciation est le jour de la règle appliquée
+(pour L225-248, le jour de l'approbation des comptes) ; une règle non
+écartée est réputée compatible avec le chapitre VII, ce que le texte laisse
+à l'appréciation : le champ dit seulement qu'elle n'est pas écartée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2271_2009_01_01
+  -- Ccoml2271_2015_01_01
+  -- Ccoml2271_2016_12_11
+  -- Ccoml2271_2019_05_24
+  -- Ccoml2271_2019_07_21
+  -- Ccoml2271_2023_05_26
+  -- Ccoml2271_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Règles des sociétés anonymes que Kledg applique.
+déclaration énumération RègleSociétéAnonyme:
+  -- ArticleL224_2
+  -- ArticleL225_96
+  -- ArticleL225_98
+  -- ArticleL225_100
+  -- ArticleL225_248
+
+déclaration champ d'application RègleDesSociétésAnonymes:
+  entrée date_appréciation contenu date
+  entrée disposition contenu RègleSociétéAnonyme
+  interne texte contenu Texte
+  # La règle n'est pas au nombre des exceptions du troisième alinéa.
+  résultat applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-01-01|
+  conséquence égal à Ccoml2271_2009_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Ccoml2271_2015_01_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2016-12-11|
+  conséquence égal à Ccoml2271_2016_12_11
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2019-05-24|
+  conséquence égal à Ccoml2271_2019_05_24
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml2271_2019_07_21
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2023-05-26|
+  conséquence égal à Ccoml2271_2023_05_26
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Ccoml2271_2025_01_01
+```
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+```
+
+### Version du 2009-01-01 au 2015-01-01 | LEGIARTI000019291777
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+"associé unique". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception des articles L. 224-2, L. 225-17 à L. 225-126, L. 225-243 et du
+I de l'article L. 233-8, sont applicables à la société par actions simplifiée.
+Pour l'application de ces règles, les attributions du conseil d'administration
+ou de son président sont exercées par le président de la société par actions
+simplifiée ou celui ou ceux de ses dirigeants que les statuts désignent à cet
+effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions. Ils fixent également le délai au terme duquel, après leur
+émission, ces actions font l'objet d'une évaluation dans les conditions
+prévues à l'article L. 225-8.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # « à l'exception des articles L. 224-2, L. 225-17 à L. 225-126, L. 225-243
+  # et du I de l'article L. 233-8 ».
+  définition applicable sous condition texte sous forme Ccoml2271_2009_01_01
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2015-01-01 au 2016-12-11 | LEGIARTI000030053998
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+"associé unique". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception des articles L. 224-2, L. 225-17 à L. 225-102-2, L. 225-103 à L.
+225-126, L. 225-243 et du I de l'article L. 233-8, sont applicables à la
+société par actions simplifiée. Pour l'application de ces règles, les
+attributions du conseil d'administration ou de son président sont exercées par
+le président de la société par actions simplifiée ou celui ou ceux de ses
+dirigeants que les statuts désignent à cet effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions. Ils fixent également le délai au terme duquel, après leur
+émission, ces actions font l'objet d'une évaluation dans les conditions
+prévues à l'article L. 225-8.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # « à l'exception des articles L. 224-2, L. 225-17 à L. 225-102-2, L. 225-103
+  # à L. 225-126, L. 225-243 et du I de l'article L. 233-8 ».
+  définition applicable sous condition texte sous forme Ccoml2271_2015_01_01
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2016-12-11 au 2019-05-24 | LEGIARTI000033613539
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+" associé unique ". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception des articles L. 224-2, L. 225-17 à L. 225-102-2, L. 225-103 à L.
+225-126, L. 225-243 et du I de l'article L. 233-8, sont applicables à la
+société par actions simplifiée. Pour l'application de ces règles, les
+attributions du conseil d'administration ou de son président sont exercées par
+le président de la société par actions simplifiée ou celui ou ceux de ses
+dirigeants que les statuts désignent à cet effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions. Ils fixent également le délai au terme duquel, après leur
+émission, ces actions font l'objet d'une évaluation dans les conditions
+prévues à l'article L. 225-8.
+
+Par dérogation à l'article L. 225-14, les futurs associés peuvent décider à
+l'unanimité que le recours à un commissaire aux apports ne sera pas
+obligatoire, lorsque la valeur d'aucun apport en nature n'excède un montant
+fixé par décret et si la valeur totale de l'ensemble des apports en nature non
+soumis à l'évaluation d'un commissaire aux apports n'excède pas la moitié du
+capital.
+
+Lorsque la société est constituée par une seule personne, le commissaire aux
+apports est désigné par l'associé unique. Toutefois le recours à un
+commissaire aux apports n'est pas obligatoire si les conditions prévues au
+cinquième alinéa du présent article sont réunies ou si l'associé unique,
+personne physique, exerçant son activité professionnelle en nom propre avant
+la constitution de la société, y compris sous le régime prévu aux articles L.
+526-6 à L. 526-21, apporte des éléments qui figuraient dans le bilan de son
+dernier exercice.
+
+Lorsqu'il n'y a pas eu de commissaire aux apports ou lorsque la valeur retenue
+est différente de celle proposée par le commissaire aux apports, les associés
+sont solidairement responsables pendant cinq ans, à l'égard des tiers, de la
+valeur attribuée aux apports en nature lors de la constitution de la société.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # Même liste qu'en 2015.
+  définition applicable sous condition texte sous forme Ccoml2271_2016_12_11
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2019-05-24 au 2019-07-21 | LEGIARTI000038612784
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+" associé unique ". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception des articles L. 224-2, L. 225-17 à L. 225-102-2, L. 225-103 à L.
+225-126, L. 225-243, du I de l'article L. 233-8 et du troisième alinéa de
+l'article L. 236-6, sont applicables à la société par actions simplifiée. Pour
+l'application de ces règles, les attributions du conseil d'administration ou
+de son président sont exercées par le président de la société par actions
+simplifiée ou celui ou ceux de ses dirigeants que les statuts désignent à cet
+effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions. Ils fixent également le délai au terme duquel, après leur
+émission, ces actions font l'objet d'une évaluation dans les conditions
+prévues à l'article L. 225-8.
+
+Par dérogation à l'article L. 225-14, les futurs associés peuvent décider à
+l'unanimité que le recours à un commissaire aux apports ne sera pas
+obligatoire, lorsque la valeur d'aucun apport en nature n'excède un montant
+fixé par décret et si la valeur totale de l'ensemble des apports en nature non
+soumis à l'évaluation d'un commissaire aux apports n'excède pas la moitié du
+capital.
+
+Lorsque la société est constituée par une seule personne, le commissaire aux
+apports est désigné par l'associé unique. Toutefois le recours à un
+commissaire aux apports n'est pas obligatoire si les conditions prévues au
+cinquième alinéa du présent article sont réunies ou si l'associé unique,
+personne physique, exerçant son activité professionnelle en nom propre avant
+la constitution de la société, y compris sous le régime prévu aux articles L.
+526-6 à L. 526-21, apporte des éléments qui figuraient dans le bilan de son
+dernier exercice.
+
+Lorsqu'il n'y a pas eu de commissaire aux apports ou lorsque la valeur retenue
+est différente de celle proposée par le commissaire aux apports, les associés
+sont solidairement responsables pendant cinq ans, à l'égard des tiers, de la
+valeur attribuée aux apports en nature lors de la constitution de la société.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # La liste de 2015, plus « du troisième alinéa de l'article L. 236-6 ».
+  définition applicable sous condition texte sous forme Ccoml2271_2019_05_24
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2019-07-21 au 2023-05-26 | LEGIARTI000038799575
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+" associé unique ". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception de l'article L. 224-2, du second alinéa de l'article L. 225-14,
+des articles L. 225-17 à L. 225-102-2, L. 225-103 à L. 225-126, L. 225-243, du
+I de l'article L. 233-8 et du troisième alinéa de l'article L. 236-6, sont
+applicables à la société par actions simplifiée. Pour l'application de ces
+règles, les attributions du conseil d'administration ou de son président sont
+exercées par le président de la société par actions simplifiée ou celui ou
+ceux de ses dirigeants que les statuts désignent à cet effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions.
+
+Par dérogation au premier alinéa de l'article L. 225-14, les futurs associés
+peuvent décider à l'unanimité que le recours à un commissaire aux apports ne
+sera pas obligatoire, lorsque la valeur d'aucun apport en nature n'excède un
+montant fixé par décret et si la valeur totale de l'ensemble des apports en
+nature non soumis à l'évaluation d'un commissaire aux apports n'excède pas la
+moitié du capital.
+
+Lorsque la société est constituée par une seule personne, le commissaire aux
+apports est désigné par l'associé unique. Toutefois le recours à un
+commissaire aux apports n'est pas obligatoire si les conditions prévues au
+cinquième alinéa du présent article sont réunies ou si l'associé unique,
+personne physique, exerçant son activité professionnelle en nom propre avant
+la constitution de la société, y compris sous le régime prévu aux articles L.
+526-6 à L. 526-21, apporte des éléments qui figuraient dans le bilan de son
+dernier exercice.
+
+Lorsqu'il n'y a pas eu de commissaire aux apports ou lorsque la valeur retenue
+est différente de celle proposée par le commissaire aux apports, les associés
+sont solidairement responsables pendant cinq ans, à l'égard des tiers, de la
+valeur attribuée aux apports en nature lors de la constitution de la société.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # La liste de mai 2019, plus « du second alinéa de l'article L. 225-14 ».
+  définition applicable sous condition texte sous forme Ccoml2271_2019_07_21
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version du 2023-05-26 au 2025-01-01 | LEGIARTI000047591332
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+" associé unique ". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception de l'article L. 224-2, du second alinéa de l'article L. 225-14,
+des articles L. 225-17 à L. 225-102-2, L. 225-103 à L. 225-126, L. 225-243, du
+I de l'article L. 233-8 et de l'article L. 236-17, sont applicables à la
+société par actions simplifiée. Pour l'application de ces règles, les
+attributions du conseil d'administration ou de son président sont exercées par
+le président de la société par actions simplifiée ou celui ou ceux de ses
+dirigeants que les statuts désignent à cet effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions.
+
+Par dérogation au premier alinéa de l'article L. 225-14, les futurs associés
+peuvent décider à l'unanimité que le recours à un commissaire aux apports ne
+sera pas obligatoire, lorsque la valeur d'aucun apport en nature n'excède un
+montant fixé par décret et si la valeur totale de l'ensemble des apports en
+nature non soumis à l'évaluation d'un commissaire aux apports n'excède pas la
+moitié du capital.
+
+Lorsque la société est constituée par une seule personne, le commissaire aux
+apports est désigné par l'associé unique. Toutefois le recours à un
+commissaire aux apports n'est pas obligatoire si les conditions prévues au
+cinquième alinéa du présent article sont réunies ou si l'associé unique,
+personne physique, exerçant son activité professionnelle en nom propre avant
+la constitution de la société, y compris sous le régime prévu aux articles L.
+526-6 à L. 526-21, apporte des éléments qui figuraient dans le bilan de son
+dernier exercice.
+
+Lorsqu'il n'y a pas eu de commissaire aux apports ou lorsque la valeur retenue
+est différente de celle proposée par le commissaire aux apports, les associés
+sont solidairement responsables pendant cinq ans, à l'égard des tiers, de la
+valeur attribuée aux apports en nature lors de la constitution de la société.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # « de l'article L. 236-17 » remplace le troisième alinéa de l'article
+  # L. 236-6.
+  définition applicable sous condition texte sous forme Ccoml2271_2023_05_26
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000048535177
+
+Une société par actions simplifiée peut être instituée par une ou plusieurs
+personnes qui ne supportent les pertes qu'à concurrence de leur apport.
+
+Lorsque cette société ne comporte qu'une seule personne, celle-ci est dénommée
+" associé unique ". L'associé unique exerce les pouvoirs dévolus aux associés
+lorsque le présent chapitre prévoit une prise de décision collective.
+
+Dans la mesure où elles sont compatibles avec les dispositions particulières
+prévues par le présent chapitre, les règles concernant les sociétés anonymes,
+à l'exception de l'article L. 224-2, du second alinéa de l'article L. 225-14,
+des articles L. 225-17 à L. 225-102, L. 225-103 à L. 225-126, L. 225-243, du I
+de l'article L. 233-8 et de l'article L. 236-17, sont applicables à la société
+par actions simplifiée. Pour l'application de ces règles, les attributions du
+conseil d'administration ou de son président sont exercées par le président de
+la société par actions simplifiée ou celui ou ceux de ses dirigeants que les
+statuts désignent à cet effet.
+
+La société par actions simplifiée peut émettre des actions inaliénables
+résultant d'apports en industrie tels que définis à l'article 1843-2 du code
+civil. Les statuts déterminent les modalités de souscription et de répartition
+de ces actions.
+
+Par dérogation au premier alinéa de l'article L. 225-14, les futurs associés
+peuvent décider à l'unanimité que le recours à un commissaire aux apports ne
+sera pas obligatoire, lorsque la valeur d'aucun apport en nature n'excède un
+montant fixé par décret et si la valeur totale de l'ensemble des apports en
+nature non soumis à l'évaluation d'un commissaire aux apports n'excède pas la
+moitié du capital.
+
+Lorsque la société est constituée par une seule personne, le commissaire aux
+apports est désigné par l'associé unique. Toutefois le recours à un
+commissaire aux apports n'est pas obligatoire si les conditions prévues au
+cinquième alinéa du présent article sont réunies ou si l'associé unique,
+personne physique, exerçant son activité professionnelle en nom propre avant
+la constitution de la société, y compris sous le régime prévu aux articles L.
+526-6 à L. 526-21, apporte des éléments qui figuraient dans le bilan de son
+dernier exercice.
+
+Lorsqu'il n'y a pas eu de commissaire aux apports ou lorsque la valeur retenue
+est différente de celle proposée par le commissaire aux apports, les associés
+sont solidairement responsables pendant cinq ans, à l'égard des tiers, de la
+valeur attribuée aux apports en nature lors de la constitution de la société.
+
+La société par actions simplifiée dont l'associé unique, personne physique,
+assume personnellement la présidence est soumise à des formalités de publicité
+allégées déterminées par décret en Conseil d'Etat. Ce décret prévoit les
+conditions de dispense d'insertion au Bulletin officiel des annonces civiles
+et commerciales.
+
+```catala
+champ d'application RègleDesSociétésAnonymes:
+  # « à l'exception de l'article L. 224-2, du second alinéa de l'article
+  # L. 225-14, des articles L. 225-17 à L. 225-102, L. 225-103 à L. 225-126,
+  # L. 225-243, du I de l'article L. 233-8 et de l'article L. 236-17 ».
+  définition applicable sous condition texte sous forme Ccoml2271_2025_01_01
+  conséquence égal à
+    selon disposition sous forme
+    -- ArticleL225_248: vrai
+    -- n'importe quel: faux
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2008-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCapitalMinimalÉcarté:
+  résultat avant contenu booléen
+  résultat après contenu booléen
+
+champ d'application TestCapitalMinimalÉcarté:
+  définition avant égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2014-01-01| -- disposition: ArticleL224_2 }).applicable
+  définition après égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2026-06-30| -- disposition: ArticleL224_2 }).applicable
+  assertion non avant et non après
+
+#[test]
+déclaration champ d'application TestCapitauxPropres:
+  résultat v2009 contenu booléen
+  résultat v2024 contenu booléen
+  résultat v2025 contenu booléen
+
+champ d'application TestCapitauxPropres:
+  définition v2009 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2014-12-31| -- disposition: ArticleL225_248 }).applicable
+  définition v2024 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2024-12-31| -- disposition: ArticleL225_248 }).applicable
+  définition v2025 égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2025-01-01| -- disposition: ArticleL225_248 }).applicable
+  assertion v2009 et v2024 et v2025
+
+#[test]
+déclaration champ d'application TestAssemblées:
+  résultat extraordinaire contenu booléen
+  résultat ordinaire contenu booléen
+  résultat approbation contenu booléen
+
+champ d'application TestAssemblées:
+  définition extraordinaire égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2015-01-01| -- disposition: ArticleL225_96 }).applicable
+  définition ordinaire égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2019-07-21| -- disposition: ArticleL225_98 }).applicable
+  définition approbation égal à (résultat de RègleDesSociétésAnonymes avec
+    { -- date_appréciation: |2023-05-26| -- disposition: ArticleL225_100 }).applicable
+  assertion non extraordinaire et non ordinaire et non approbation
+```

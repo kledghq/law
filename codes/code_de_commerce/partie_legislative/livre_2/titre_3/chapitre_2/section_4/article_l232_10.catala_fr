@@ -13,6 +13,17 @@ DILA : celle du 21 septembre 2000 (LEGIARTI000006229005) et celle du
 1er octobre 2025 (LEGIARTI000051322888), qui ne change que la formule de la
 nullité des décisions contraires. Le calcul est le même.
 
+Le champ SociétéSoumise dit si une forme de société est l'une de celles que
+l'alinéa 1 nomme : les sociétés à responsabilité limitée, l'EURL comprise (la
+SARL « peut être instituée par une ou plusieurs personnes », article L223-1),
+et les sociétés par actions : la société anonyme, la société en commandite
+par actions (article L226-1) et la société par actions simplifiée, la SASU
+comprise (article L227-1). Les sociétés d'exercice libéral « à responsabilité
+limitée » et « par actions simplifiée » sont des SARL et des SAS régies par le
+livre II du code de commerce (loi n° 90-1258 du 31 décembre 1990, article 1er).
+Ne sont pas nommées : la société en nom collectif, la société en commandite
+simple, la société civile et l'entrepreneur individuel.
+
 Lectures retenues : la date d'appréciation est le jour de la décision
 d'affectation ; le vingtième est arrondi au centime supérieur (« un vingtième
 au moins ») ; la réserve « atteint » le dixième quand dix fois la réserve
@@ -20,9 +31,8 @@ vaut au moins le capital. Le texte dit seulement que le prélèvement cesse
 d'être obligatoire quand la réserve atteint le dixième : le champ donne à la
 fois le vingtième entier et le complément qui suffit à atteindre le dixième,
 et retient le plus petit des deux comme dotation minimale, lecture que Kledg
-applique. Laissé à l'appréciation : savoir si la société est une SARL ou une
-société par actions (entrée), et toute dotation plus forte décidée par les
-associés ou les statuts.
+applique. Laissé à l'appréciation : toute dotation plus forte décidée par les associés
+ou les statuts.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -33,6 +43,29 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+# Formes de société que Kledg tient.
+déclaration énumération FormeSociale:
+  -- SociétéÀResponsabilitéLimitée
+  -- EntrepriseUnipersonnelleÀResponsabilitéLimitée
+  -- SociétéDExerciceLibéralÀResponsabilitéLimitée
+  -- SociétéAnonyme
+  -- SociétéParActionsSimplifiée
+  -- SociétéParActionsSimplifiéeUnipersonnelle
+  -- SociétéDExerciceLibéralParActionsSimplifiée
+  -- SociétéEnCommanditeParActions
+  -- SociétéEnNomCollectif
+  -- SociétéEnCommanditeSimple
+  -- SociétéCivile
+  -- EntrepreneurIndividuel
+
+déclaration champ d'application SociétéSoumise:
+  entrée date_appréciation contenu date
+  entrée forme contenu FormeSociale
+  interne texte contenu Texte
+  # La forme est une société à responsabilité limitée ou une société par
+  # actions (alinéa 1).
+  résultat soumise contenu booléen
 
 déclaration champ d'application RéserveLégale:
   # Jour de la décision d'affectation du résultat.
@@ -99,6 +132,28 @@ du capital social.
 ### Calcul
 
 ```catala
+champ d'application SociétéSoumise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « dans les sociétés à responsabilité limitée et les sociétés
+  # par actions ». L'EURL est une SARL à associé unique (L223-1), la SASU une
+  # SAS à associé unique (L227-1) ; SELARL et SELAS sont des SARL et des SAS
+  # (loi n° 90-1258, article 1er).
+  définition soumise sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    selon forme sous forme
+    -- SociétéÀResponsabilitéLimitée: vrai
+    -- EntrepriseUnipersonnelleÀResponsabilitéLimitée: vrai
+    -- SociétéDExerciceLibéralÀResponsabilitéLimitée: vrai
+    -- SociétéAnonyme: vrai
+    -- SociétéParActionsSimplifiée: vrai
+    -- SociétéParActionsSimplifiéeUnipersonnelle: vrai
+    -- SociétéDExerciceLibéralParActionsSimplifiée: vrai
+    -- SociétéEnCommanditeParActions: vrai
+    -- n'importe quel: faux
+
 champ d'application RéserveLégale:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -154,6 +209,54 @@ champ d'application TestAvant:
 ```
 
 ```catala
+#[test]
+déclaration champ d'application TestFormesSoumises:
+  résultat sarl contenu booléen
+  résultat eurl contenu booléen
+  résultat selarl contenu booléen
+  résultat sa contenu booléen
+  résultat sas contenu booléen
+  résultat sasu contenu booléen
+  résultat selas contenu booléen
+  résultat sca contenu booléen
+
+champ d'application TestFormesSoumises:
+  définition sarl égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2014-06-30| -- forme: SociétéÀResponsabilitéLimitée }).soumise
+  définition eurl égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2025-09-30| -- forme: EntrepriseUnipersonnelleÀResponsabilitéLimitée }).soumise
+  définition selarl égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2025-10-01| -- forme: SociétéDExerciceLibéralÀResponsabilitéLimitée }).soumise
+  définition sa égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéAnonyme }).soumise
+  définition sas égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéParActionsSimplifiée }).soumise
+  définition sasu égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéParActionsSimplifiéeUnipersonnelle }).soumise
+  définition selas égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéDExerciceLibéralParActionsSimplifiée }).soumise
+  définition sca égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéEnCommanditeParActions }).soumise
+  assertion sarl et eurl et selarl et sa et sas et sasu et selas et sca
+
+#[test]
+déclaration champ d'application TestFormesNonSoumises:
+  résultat snc contenu booléen
+  résultat scs contenu booléen
+  résultat sci contenu booléen
+  résultat ei contenu booléen
+
+champ d'application TestFormesNonSoumises:
+  définition snc égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéEnNomCollectif }).soumise
+  définition scs égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéEnCommanditeSimple }).soumise
+  définition sci égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2026-06-30| -- forme: SociétéCivile }).soumise
+  définition ei égal à (résultat de SociétéSoumise avec
+    { -- date_appréciation: |2014-01-01| -- forme: EntrepreneurIndividuel }).soumise
+  assertion non snc et non scs et non sci et non ei
+
 #[test]
 déclaration champ d'application TestVingtième:
   résultat r contenu RéserveLégale

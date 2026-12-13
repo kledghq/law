@@ -38,10 +38,12 @@
  * - socialSecurityCeiling: plafond de la sécurité sociale (PASS), yearly,
  *   monthly and hourly;
  * - publicHolidays: public holidays of a year (C. trav. L3133-1);
- * - maxPaymentDueDate: latest due date of the general rule of Code de
- *   commerce art. L441-10, I (versions of 2019 and 2027);
+ * - maxPaymentDueDate, paymentTerm: latest due date of the general rule
+ *   and default term of 30 days of Code de commerce art. L441-10, I
+ *   (versions of 2019 and 2027);
  * - companySize: micro, small, medium or large company (Code de commerce
- *   L123-16, L123-16-1, D123-200 in its 2020 and 2024 versions);
+ *   L123-16, L123-16-1, D123-200 in its 2014, 2019, 2020 and 2024
+ *   versions);
  * - annexRequirements: the annex the annual accounts carry (PCG art. 811-7
  *   to 811-9);
  * - depreciationPeriod, depreciableAmount, depreciationMethod: PCG art.

@@ -10,7 +10,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
 - [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles
 - [Code civil](code_civil/README.md): 2900 articles, 2 in Catala
-- [Code de commerce](code_de_commerce/README.md): 7267 articles, 41 in Catala
+- [Code de commerce](code_de_commerce/README.md): 7267 articles, 44 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
 - [Code de justice administrative](code_de_justice_administrative/README.md): 1280 articles
 - [Code de justice militaire (nouveau)](code_de_justice_militaire_nouveau/README.md): 735 articles

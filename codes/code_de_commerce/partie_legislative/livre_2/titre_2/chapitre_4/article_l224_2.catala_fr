@@ -1,0 +1,162 @@
+> Module Ccom_l224_2
+
+## Code de commerce, article L224-2
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre IV : Dispositions générales applicables aux sociétés par actions._
+
+**Capital minimal des sociétés par actions.** Le champ CapitalMinimal donne
+le capital social minimal (alinéa 1 : 37 000 € ; alinéa 3 : 300 € pour une
+société de rédacteurs de presse constituée sous la forme de société anonyme)
+et dit si un capital l'atteint. Une rédaction tenue, en vigueur depuis le
+1er avril 2009 (LEGIARTI000020148425), vérifiée le 13 décembre 2026 dans la
+base LEGI de la DILA ; avant, aucune règle.
+
+L'article est au chapitre des dispositions générales applicables aux
+sociétés par actions : il vaut pour la société anonyme et la société en
+commandite par actions. L'article L227-1 l'écarte pour la société par
+actions simplifiée (module Ccom_l227_1).
+
+Lectures retenues : la date d'appréciation est le jour où l'on apprécie le
+capital (constitution, réduction, ou le jour de la règle qui renvoie au
+capital minimal, comme l'article R225-166-1) ; « 37 000 € au moins » se lit
+supérieur ou égal. Non exprimé : la condition suspensive et la dissolution
+judiciaire de l'alinéa 2, qui ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml2242_2009_04_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CapitalMinimal:
+  entrée date_appréciation contenu date
+  # Société de rédacteurs de presse constituée sous la forme de société
+  # anonyme (alinéa 3).
+  entrée société_de_rédacteurs_de_presse contenu booléen
+  entrée capital_social contenu argent
+  interne texte contenu Texte
+  résultat capital_minimal contenu argent
+  résultat capital_suffisant contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-04-01|
+  conséquence égal à Ccoml2242_2009_04_01
+```
+
+### Version à compter du 2009-04-01 | LEGIARTI000020148425
+
+Le capital social doit être de 37 000 € au moins.
+
+La réduction du capital social à un montant inférieur ne peut être décidée que
+sous la condition suspensive d'une augmentation de capital destinée à amener
+celui-ci à un montant au moins égal au montant prévu à l'alinéa précédent, à
+moins que la société ne se transforme en société d'une autre forme. En cas
+d'inobservation des dispositions du présent alinéa, tout intéressé peut
+demander en justice la dissolution de la société. Cette dissolution ne peut
+être prononcée si, au jour où le tribunal statue sur le fond, la
+régularisation a eu lieu.
+
+Par dérogation au premier alinéa, le capital des sociétés de rédacteurs de
+presse est de 300 euros au moins lorsqu'elles sont constituées sous la forme
+de société anonyme.
+
+```catala
+champ d'application CapitalMinimal:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « Le capital social doit être de 37 000 € au moins. »
+  définition capital_minimal sous condition
+    texte sous forme Ccoml2242_2009_04_01
+  conséquence égal à 37 000 €
+
+  # Alinéa 3 : « le capital des sociétés de rédacteurs de presse est de 300
+  # euros au moins lorsqu'elles sont constituées sous la forme de société
+  # anonyme ».
+  exception définition capital_minimal sous condition
+    texte sous forme Ccoml2242_2009_04_01 et société_de_rédacteurs_de_presse
+  conséquence égal à 300 €
+
+  définition capital_suffisant sous condition non (texte sous forme AucunTexte)
+  conséquence égal à capital_social >= capital_minimal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTrenteSeptMille:
+  résultat r contenu CapitalMinimal
+
+champ d'application TestTrenteSeptMille:
+  définition r égal à résultat de CapitalMinimal avec {
+    -- date_appréciation: |2009-04-01|
+    -- société_de_rédacteurs_de_presse: faux
+    -- capital_social: 37 000 €
+  }
+  assertion r.capital_minimal = 37 000 €
+  assertion r.capital_suffisant
+
+#[test]
+déclaration champ d'application TestEnDessous:
+  résultat r contenu CapitalMinimal
+
+champ d'application TestEnDessous:
+  définition r égal à résultat de CapitalMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- société_de_rédacteurs_de_presse: faux
+    -- capital_social: 36 999,99 €
+  }
+  assertion non r.capital_suffisant
+
+#[test]
+déclaration champ d'application TestRédacteursDePresse:
+  résultat r contenu CapitalMinimal
+
+champ d'application TestRédacteursDePresse:
+  définition r égal à résultat de CapitalMinimal avec {
+    -- date_appréciation: |2014-01-01|
+    -- société_de_rédacteurs_de_presse: vrai
+    -- capital_social: 300 €
+  }
+  assertion r.capital_minimal = 300 €
+  assertion r.capital_suffisant
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu CapitalMinimal
+
+champ d'application TestGrandsMontants:
+  # Capital de 50 000 000 € (5 000 000 000 centimes).
+  définition r égal à résultat de CapitalMinimal avec {
+    -- date_appréciation: |2026-06-30|
+    -- société_de_rédacteurs_de_presse: faux
+    -- capital_social: 50 000 000 €
+  }
+  assertion r.capital_suffisant
+```

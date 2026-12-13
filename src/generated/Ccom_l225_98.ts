@@ -18,60 +18,93 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 32, 12, 32, 17, ["Code de commerce, article L225-98"])
-const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 46, 12, 46, 26, ["Code de commerce, article L225-98"])
-const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 47, 12, 47, 19, ["Code de commerce, article L225-98"])
-const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 55, 27, 55, 37, ["Texte applicable", "Code de commerce, article L225-98"])
-const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 60, 22, 60, 43, ["Texte applicable", "Code de commerce, article L225-98"])
-const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 65, 22, 65, 43, ["Texte applicable", "Code de commerce, article L225-98"])
-const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 70, 22, 70, 43, ["Texte applicable", "Code de commerce, article L225-98"])
-const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 121, 5, 122, 57, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 126, 49, 126, 54, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 128, 5, 129, 59, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 133, 37, 133, 42, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 134, 22, 134, 70, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 139, 5, 139, 10, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 139, 47, 139, 52, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 140, 22, 140, 63, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
-const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 148, 12, 148, 17, ["Tests", "Code de commerce, article L225-98"])
-const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 152, 5, 153, 52, ["Tests", "Code de commerce, article L225-98"])
-const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 154, 3, 154, 40, ["Tests", "Code de commerce, article L225-98"])
-const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 158, 12, 158, 17, ["Tests", "Code de commerce, article L225-98"])
-const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 162, 5, 163, 52, ["Tests", "Code de commerce, article L225-98"])
-const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 164, 3, 164, 51, ["Tests", "Code de commerce, article L225-98"])
-const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 168, 12, 168, 17, ["Tests", "Code de commerce, article L225-98"])
-const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 172, 5, 173, 52, ["Tests", "Code de commerce, article L225-98"])
-const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 174, 3, 174, 51, ["Tests", "Code de commerce, article L225-98"])
-const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 178, 12, 178, 17, ["Tests", "Code de commerce, article L225-98"])
-const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 182, 5, 183, 52, ["Tests", "Code de commerce, article L225-98"])
-const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 184, 3, 184, 51, ["Tests", "Code de commerce, article L225-98"])
-const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 188, 12, 188, 17, ["Tests", "Code de commerce, article L225-98"])
-const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 192, 5, 193, 52, ["Tests", "Code de commerce, article L225-98"])
-const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 194, 3, 194, 51, ["Tests", "Code de commerce, article L225-98"])
-const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 198, 12, 198, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 202, 23, 210, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 211, 3, 211, 29, ["Tests", "Code de commerce, article L225-98"])
-const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 212, 3, 212, 22, ["Tests", "Code de commerce, article L225-98"])
-const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 216, 12, 216, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 219, 23, 227, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 228, 3, 228, 33, ["Tests", "Code de commerce, article L225-98"])
-const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 229, 3, 229, 26, ["Tests", "Code de commerce, article L225-98"])
-const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 233, 12, 233, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 236, 23, 244, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 245, 3, 245, 29, ["Tests", "Code de commerce, article L225-98"])
-const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 246, 3, 246, 22, ["Tests", "Code de commerce, article L225-98"])
-const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 250, 12, 250, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 255, 23, 263, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 264, 3, 264, 26, ["Tests", "Code de commerce, article L225-98"])
-const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 268, 12, 268, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 272, 23, 280, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 281, 3, 281, 22, ["Tests", "Code de commerce, article L225-98"])
-const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 285, 12, 285, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 288, 23, 296, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 297, 3, 297, 26, ["Tests", "Code de commerce, article L225-98"])
-const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 301, 12, 301, 13, ["Tests", "Code de commerce, article L225-98"])
-const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 305, 23, 313, 4, ["Tests", "Code de commerce, article L225-98"])
-const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 314, 3, 314, 33, ["Tests", "Code de commerce, article L225-98"])
+const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 42, 12, 42, 17, ["Code de commerce, article L225-98"])
+const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 60, 12, 60, 24, ["Code de commerce, article L225-98"])
+const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 62, 12, 62, 36, ["Code de commerce, article L225-98"])
+const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 63, 12, 63, 25, ["Code de commerce, article L225-98"])
+const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 64, 12, 64, 26, ["Code de commerce, article L225-98"])
+const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 65, 12, 65, 19, ["Code de commerce, article L225-98"])
+const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 73, 27, 73, 37, ["Texte applicable", "Code de commerce, article L225-98"])
+const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 78, 22, 78, 43, ["Texte applicable", "Code de commerce, article L225-98"])
+const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 83, 22, 83, 43, ["Texte applicable", "Code de commerce, article L225-98"])
+const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 88, 22, 88, 43, ["Texte applicable", "Code de commerce, article L225-98"])
+const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 139, 5, 140, 57, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 144, 47, 144, 52, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 145, 22, 145, 65, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 151, 5, 151, 10, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 151, 47, 151, 52, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 152, 22, 152, 66, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 156, 5, 156, 10, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 157, 22, 157, 26, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 159, 48, 159, 53, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 161, 5, 164, 23, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 166, 49, 166, 54, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 168, 5, 170, 65, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 174, 37, 174, 42, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 175, 22, 175, 70, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 180, 5, 180, 10, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 180, 47, 180, 52, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 181, 22, 181, 63, ["Version à compter du 2021-01-01", "Code de commerce, article L225-98"])
+const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 189, 12, 189, 17, ["Tests", "Code de commerce, article L225-98"])
+const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 193, 5, 194, 52, ["Tests", "Code de commerce, article L225-98"])
+const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 195, 3, 195, 40, ["Tests", "Code de commerce, article L225-98"])
+const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 199, 12, 199, 17, ["Tests", "Code de commerce, article L225-98"])
+const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 203, 5, 204, 52, ["Tests", "Code de commerce, article L225-98"])
+const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 205, 3, 205, 51, ["Tests", "Code de commerce, article L225-98"])
+const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 209, 12, 209, 17, ["Tests", "Code de commerce, article L225-98"])
+const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 213, 5, 214, 52, ["Tests", "Code de commerce, article L225-98"])
+const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 215, 3, 215, 51, ["Tests", "Code de commerce, article L225-98"])
+const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 219, 12, 219, 17, ["Tests", "Code de commerce, article L225-98"])
+const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 223, 5, 224, 52, ["Tests", "Code de commerce, article L225-98"])
+const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 225, 3, 225, 51, ["Tests", "Code de commerce, article L225-98"])
+const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 229, 12, 229, 17, ["Tests", "Code de commerce, article L225-98"])
+const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 233, 5, 234, 52, ["Tests", "Code de commerce, article L225-98"])
+const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 235, 3, 235, 51, ["Tests", "Code de commerce, article L225-98"])
+const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 239, 12, 239, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 243, 23, 253, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 254, 3, 254, 29, ["Tests", "Code de commerce, article L225-98"])
+const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 255, 3, 255, 22, ["Tests", "Code de commerce, article L225-98"])
+const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 259, 12, 259, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 262, 23, 272, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 273, 3, 273, 33, ["Tests", "Code de commerce, article L225-98"])
+const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 274, 3, 274, 26, ["Tests", "Code de commerce, article L225-98"])
+const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 278, 12, 278, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 281, 23, 291, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 292, 3, 292, 29, ["Tests", "Code de commerce, article L225-98"])
+const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 293, 3, 293, 22, ["Tests", "Code de commerce, article L225-98"])
+const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 297, 12, 297, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 302, 23, 312, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 313, 3, 313, 26, ["Tests", "Code de commerce, article L225-98"])
+const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 317, 12, 317, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 321, 23, 331, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 332, 3, 332, 22, ["Tests", "Code de commerce, article L225-98"])
+const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 336, 12, 336, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P61 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 339, 23, 349, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P62 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 350, 3, 350, 26, ["Tests", "Code de commerce, article L225-98"])
+const $P63 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 354, 12, 354, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P64 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 358, 23, 368, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P65 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 369, 3, 369, 33, ["Tests", "Code de commerce, article L225-98"])
+const $P66 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 373, 12, 373, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P67 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 377, 23, 387, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P68 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 388, 3, 388, 33, ["Tests", "Code de commerce, article L225-98"])
+const $P69 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 389, 3, 389, 34, ["Tests", "Code de commerce, article L225-98"])
+const $P70 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 393, 12, 393, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P71 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 397, 23, 407, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P72 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 408, 3, 408, 43, ["Tests", "Code de commerce, article L225-98"])
+const $P73 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 409, 3, 409, 34, ["Tests", "Code de commerce, article L225-98"])
+const $P74 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 410, 3, 410, 29, ["Tests", "Code de commerce, article L225-98"])
+const $P75 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 414, 12, 414, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P76 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 418, 23, 428, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P77 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 429, 3, 429, 34, ["Tests", "Code de commerce, article L225-98"])
+const $P78 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 430, 3, 430, 33, ["Tests", "Code de commerce, article L225-98"])
+const $P79 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 434, 12, 434, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P80 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 438, 23, 448, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P81 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 449, 3, 449, 34, ["Tests", "Code de commerce, article L225-98"])
+const $P82 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 450, 3, 450, 29, ["Tests", "Code de commerce, article L225-98"])
+const $P83 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 454, 12, 454, 13, ["Tests", "Code de commerce, article L225-98"])
+const $P84 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 458, 23, 468, 4, ["Tests", "Code de commerce, article L225-98"])
+const $P85 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 469, 3, 469, 34, ["Tests", "Code de commerce, article L225-98"])
+const $P86 = R.pos("codes/code_de_commerce/partie_legislative/livre_2/titre_2/chapitre_5/section_3/article_l225_98.catala_fr", 470, 3, 470, 29, ["Tests", "Code de commerce, article L225-98"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -90,6 +123,9 @@ export interface TexteApplicable {
 }
 
 export interface AssembleeOrdinaire {
+  readonly quorumLegal: R.Decimal;
+  readonly quorumStatutairePermis: boolean;
+  readonly quorumRequis: R.Decimal;
   readonly quorumAtteint: boolean;
   readonly adoptee: boolean;
 }
@@ -142,6 +178,26 @@ export interface TestAuDelaDe2Puissance31 {
   readonly r: AssembleeOrdinaire;
 }
 
+export interface TestQuorumLegal {
+  readonly r: AssembleeOrdinaire;
+}
+
+export interface TestStatutsCotee2020 {
+  readonly r: AssembleeOrdinaire;
+}
+
+export interface TestStatutsCotee2021 {
+  readonly r: AssembleeOrdinaire;
+}
+
+export interface TestStatutsNonCotee2014 {
+  readonly r: AssembleeOrdinaire;
+}
+
+export interface TestStatutsDeuxiemeConvocation {
+  readonly r: AssembleeOrdinaire;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -154,6 +210,8 @@ export interface AssembleeOrdinaireIn {
   readonly voixPourIn: R.Integer;
   readonly voixContreIn: R.Integer;
   readonly deuxiemeConvocationIn: boolean;
+  readonly quorumStatutaireIn: R.Decimal;
+  readonly actionsAdmisesSurUnMarcheReglementeIn: boolean;
 }
 
 export interface TestAvantIn {
@@ -192,7 +250,22 @@ export interface TestEgaliteIn {
 export interface TestAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53];
+export interface TestQuorumLegalIn {
+}
+
+export interface TestStatutsCotee2020In {
+}
+
+export interface TestStatutsCotee2021In {
+}
+
+export interface TestStatutsNonCotee2014In {
+}
+
+export interface TestStatutsDeuxiemeConvocationIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -205,13 +278,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2021, 1, 1)) >= 0)) {
-    texte11 = R.present([R.inj("Ccoml22598_2021_01_01", R.UNIT, 3), loc[6]] as const);
+    texte11 = R.present([R.inj("Ccoml22598_2021_01_01", R.UNIT, 3), loc[9]] as const);
   } else {
      texte11 = R.absent;
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 7, 21)) >= 0)) {
-      texte1__1 = R.present([R.inj("Ccoml22598_2019_07_21", R.UNIT, 2), loc[5]] as const);
+      texte1__1 = R.present([R.inj("Ccoml22598_2019_07_21", R.UNIT, 2), loc[8]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -222,7 +295,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2009, 4, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Ccoml22598_2009_04_01", R.UNIT, 1), loc[4]] as const);
+      texte1 = R.present([R.inj("Ccoml22598_2009_04_01", R.UNIT, 1), loc[7]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -232,7 +305,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[3]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[6]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -256,14 +329,36 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
   let voixPour!: R.Integer;
   let voixContre!: R.Integer;
   let deuxiemeConvocation!: boolean;
+  let quorumStatutaire!: R.Decimal;
+  let actionsAdmisesSurUnMarcheReglemente!: boolean;
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let quorumLegal!: R.Decimal;
+  let quorumLegal__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let quorumLegal1!: boolean;
+  let quorumLegal1__1!: Texte;
+  let arg!: any;
+  let quorumLegal1__2!: R.Decimal;
+  let quorumStatutairePermis!: boolean;
+  let quorumStatutairePermis__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let quorumStatutairePermis1!: boolean;
+  let quorumStatutairePermis1__1!: Texte;
+  let quorumStatutairePermis1__2!: boolean;
+  let quorumStatutairePermis12!: Texte;
+  let quorumStatutairePermis__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let quorumStatutairePermis2!: boolean;
+  let quorumStatutairePermis2__1!: Texte;
+  let quorumStatutairePermis__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let quorumRequis!: R.Decimal;
+  let quorumRequis__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let quorumRequis1!: boolean;
+  let quorumRequis1__1!: Texte;
+  let quorumRequis1__2!: R.Decimal;
   let quorumAtteint!: boolean;
   let quorumAtteint__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let quorumAtteint1!: boolean;
   let quorumAtteint1__1!: Texte;
-  let arg!: any;
   let adoptee!: boolean;
   let adoptee__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let adoptee1!: boolean;
@@ -281,11 +376,160 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
   voixPour = assembleeOrdinaireIn.voixPourIn;
   voixContre = assembleeOrdinaireIn.voixContreIn;
   deuxiemeConvocation = assembleeOrdinaireIn.deuxiemeConvocationIn;
+  quorumStatutaire = assembleeOrdinaireIn.quorumStatutaireIn;
+  actionsAdmisesSurUnMarcheReglemente = assembleeOrdinaireIn.actionsAdmisesSurUnMarcheReglementeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[7]] as const);
+  texte = R.present([result1.texte, loc[10]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[11]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    quorumLegal1__1 = arg[0];
+  }
+  if (quorumLegal1__1.tag === "AucunTexte") {
+    quorumLegal1 = true;
+  }
+  else if (quorumLegal1__1.tag === "Ccoml22598_2009_04_01") {
+    quorumLegal1 = false;
+  }
+  else if (quorumLegal1__1.tag === "Ccoml22598_2019_07_21") {
+    quorumLegal1 = false;
+  }
+  else if (quorumLegal1__1.tag === "Ccoml22598_2021_01_01") {
+    quorumLegal1 = false;
+  }
+  if ((!quorumLegal1)) {
+    if (deuxiemeConvocation) {
+      quorumLegal1__2 = R.Decimal.of("0");
+    } else {
+       quorumLegal1__2 = R.Decimal.of("1/5");
+    }
+    quorumLegal__1 = R.present([quorumLegal1__2, loc[12]] as const);
+  } else {
+     quorumLegal__1 = R.absent;
+  }
+  if (quorumLegal__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (quorumLegal__1.tag === "Present") {
+    arg = quorumLegal__1.value;
+    quorumLegal = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    quorumStatutairePermis1__1 = arg[0];
+  }
+  if (quorumStatutairePermis1__1.tag === "AucunTexte") {
+    quorumStatutairePermis1 = false;
+  }
+  else if (quorumStatutairePermis1__1.tag === "Ccoml22598_2009_04_01") {
+    quorumStatutairePermis1 = true;
+  }
+  else if (quorumStatutairePermis1__1.tag === "Ccoml22598_2019_07_21") {
+    quorumStatutairePermis1 = false;
+  }
+  else if (quorumStatutairePermis1__1.tag === "Ccoml22598_2021_01_01") {
+    quorumStatutairePermis1 = false;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[14]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    quorumStatutairePermis12 = arg[0];
+  }
+  if (quorumStatutairePermis12.tag === "AucunTexte") {
+    quorumStatutairePermis1__2 = false;
+  }
+  else if (quorumStatutairePermis12.tag === "Ccoml22598_2009_04_01") {
+    quorumStatutairePermis1__2 = false;
+  }
+  else if (quorumStatutairePermis12.tag === "Ccoml22598_2019_07_21") {
+    quorumStatutairePermis1__2 = true;
+  }
+  else if (quorumStatutairePermis12.tag === "Ccoml22598_2021_01_01") {
+    quorumStatutairePermis1__2 = false;
+  }
+  if ((quorumStatutairePermis1 || quorumStatutairePermis1__2)) {
+    quorumStatutairePermis__1 = R.present([(!actionsAdmisesSurUnMarcheReglemente), loc[15]] as const);
+  } else {
+     quorumStatutairePermis__1 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[16]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    quorumStatutairePermis2__1 = arg[0];
+  }
+  if (quorumStatutairePermis2__1.tag === "AucunTexte") {
+    quorumStatutairePermis2 = false;
+  }
+  else if (quorumStatutairePermis2__1.tag === "Ccoml22598_2009_04_01") {
+    quorumStatutairePermis2 = false;
+  }
+  else if (quorumStatutairePermis2__1.tag === "Ccoml22598_2019_07_21") {
+    quorumStatutairePermis2 = false;
+  }
+  else if (quorumStatutairePermis2__1.tag === "Ccoml22598_2021_01_01") {
+    quorumStatutairePermis2 = true;
+  }
+  if (quorumStatutairePermis2) {
+    quorumStatutairePermis__2 = R.present([true, loc[17]] as const);
+  } else {
+     quorumStatutairePermis__2 = R.absent;
+  }
+  quorumStatutairePermis__3 = R.handleExceptions([quorumStatutairePermis__1, quorumStatutairePermis__2]);
+  if (quorumStatutairePermis__3.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (quorumStatutairePermis__3.tag === "Present") {
+    arg = quorumStatutairePermis__3.value;
+    quorumStatutairePermis = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    quorumRequis1__1 = arg[0];
+  }
+  if (quorumRequis1__1.tag === "AucunTexte") {
+    quorumRequis1 = true;
+  }
+  else if (quorumRequis1__1.tag === "Ccoml22598_2009_04_01") {
+    quorumRequis1 = false;
+  }
+  else if (quorumRequis1__1.tag === "Ccoml22598_2019_07_21") {
+    quorumRequis1 = false;
+  }
+  else if (quorumRequis1__1.tag === "Ccoml22598_2021_01_01") {
+    quorumRequis1 = false;
+  }
+  if ((!quorumRequis1)) {
+    if (((!deuxiemeConvocation) && (quorumStatutairePermis && (R.compareRat(quorumStatutaire, quorumLegal) > 0)))) {
+      quorumRequis1__2 = quorumStatutaire;
+    } else {
+       quorumRequis1__2 = quorumLegal;
+    }
+    quorumRequis__1 = R.present([quorumRequis1__2, loc[19]] as const);
+  } else {
+     quorumRequis__1 = R.absent;
+  }
+  if (quorumRequis__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (quorumRequis__1.tag === "Present") {
+    arg = quorumRequis__1.value;
+    quorumRequis = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[20]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -304,19 +548,19 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
     quorumAtteint1 = false;
   }
   if ((!quorumAtteint1)) {
-    quorumAtteint__1 = R.present([(deuxiemeConvocation || ((actionsPresentes * BigInt(5)) >= actionsAvecDroitDeVote)), loc[9]] as const);
+    quorumAtteint__1 = R.present([(deuxiemeConvocation || (R.compareRat(R.decimalOfInteger(actionsPresentes), R.mulRat(quorumRequis, R.decimalOfInteger(actionsAvecDroitDeVote))) >= 0)), loc[21]] as const);
   } else {
      quorumAtteint__1 = R.absent;
   }
   if (quorumAtteint__1.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[4]);
   }
   else if (quorumAtteint__1.tag === "Present") {
     arg = quorumAtteint__1.value;
     quorumAtteint = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -335,12 +579,12 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
     adoptee1 = false;
   }
   if (adoptee1) {
-    adoptee__1 = R.present([(quorumAtteint && ((voixPour * BigInt(2)) > voixPresentes)), loc[11]] as const);
+    adoptee__1 = R.present([(quorumAtteint && ((voixPour * BigInt(2)) > voixPresentes)), loc[23]] as const);
   } else {
      adoptee__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[12]);
+    R.error("NoValue", loc[24]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -359,7 +603,7 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
     adoptee2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -378,19 +622,19 @@ export function assembleeOrdinaire(assembleeOrdinaireIn: AssembleeOrdinaireIn): 
     adoptee2__2 = true;
   }
   if ((adoptee2 || adoptee2__2)) {
-    adoptee__2 = R.present([(quorumAtteint && (voixPour > voixContre)), loc[14]] as const);
+    adoptee__2 = R.present([(quorumAtteint && (voixPour > voixContre)), loc[26]] as const);
   } else {
      adoptee__2 = R.absent;
   }
   adoptee__3 = R.handleExceptions([adoptee__1, adoptee__2]);
   if (adoptee__3.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[5]);
   }
   else if (adoptee__3.tag === "Present") {
     arg = adoptee__3.value;
     adoptee = arg[0];
   }
-  return { quorumAtteint: quorumAtteint, adoptee: adoptee };
+  return { quorumLegal: quorumLegal, quorumStatutairePermis: quorumStatutairePermis, quorumRequis: quorumRequis, quorumAtteint: quorumAtteint, adoptee: adoptee };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -402,9 +646,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2009, 3, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[16]] as const);
+  texte__1 = R.present([result1.texte, loc[28]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[27]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -424,7 +668,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[17]);
+    R.error("AssertionFailed", loc[29]);
   }
   return { texte: texte };
 }
@@ -438,9 +682,9 @@ export function testTexte2019(testTexte2019In: TestTexte2019In): TestTexte2019 {
   let testTexte2019__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 1, 1) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[19]] as const);
+  texte__1 = R.present([result1.texte, loc[31]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -460,7 +704,7 @@ export function testTexte2019(testTexte2019In: TestTexte2019In): TestTexte2019 {
   }
   if ((!testTexte2019__1)) {
     texte;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[32]);
   }
   return { texte: texte };
 }
@@ -474,9 +718,9 @@ export function testTexte2019Veille(testTexte2019VeilleIn: TestTexte2019VeilleIn
   let testTexte2019Veille__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 7, 20) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[34]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -496,7 +740,7 @@ export function testTexte2019Veille(testTexte2019VeilleIn: TestTexte2019VeilleIn
   }
   if ((!testTexte2019Veille__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { texte: texte };
 }
@@ -510,9 +754,9 @@ export function testTexte2019Juillet(testTexte2019JuilletIn: TestTexte2019Juille
   let testTexte2019Juillet__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 7, 21) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[25]] as const);
+  texte__1 = R.present([result1.texte, loc[37]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[36]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -532,7 +776,7 @@ export function testTexte2019Juillet(testTexte2019JuilletIn: TestTexte2019Juille
   }
   if ((!testTexte2019Juillet__1)) {
     texte;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[38]);
   }
   return { texte: texte };
 }
@@ -546,9 +790,9 @@ export function testTexte2021(testTexte2021In: TestTexte2021In): TestTexte2021 {
   let testTexte2021__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2021, 1, 1) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[28]] as const);
+  texte__1 = R.present([result1.texte, loc[40]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[39]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -568,7 +812,7 @@ export function testTexte2021(testTexte2021In: TestTexte2021In): TestTexte2021 {
   }
   if ((!testTexte2021__1)) {
     texte;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[41]);
   }
   return { texte: texte };
 }
@@ -579,11 +823,11 @@ export function testQuorumCinquieme(testQuorumCinquiemeIn: TestQuorumCinquiemeIn
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[31]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[43]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[42]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -591,11 +835,11 @@ export function testQuorumCinquieme(testQuorumCinquiemeIn: TestQuorumCinquiemeIn
   }
   if ((!r.quorumAtteint)) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!r.adoptee)) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[45]);
   }
   return { r: r };
 }
@@ -606,11 +850,11 @@ export function testQuorumManque(testQuorumManqueIn: TestQuorumManqueIn): TestQu
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(1999), voixPresentesIn: BigInt(1999), voixPourIn: BigInt(1999), voixContreIn: BigInt(0), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[35]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(1999), voixPresentesIn: BigInt(1999), voixPourIn: BigInt(1999), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[47]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[46]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -618,11 +862,11 @@ export function testQuorumManque(testQuorumManqueIn: TestQuorumManqueIn): TestQu
   }
   if ((!(!r.quorumAtteint))) {
     r;
-    R.error("AssertionFailed", loc[36]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(!r.adoptee))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { r: r };
 }
@@ -633,11 +877,11 @@ export function testDeuxiemeConvocation(testDeuxiemeConvocationIn: TestDeuxiemeC
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(10), voixPresentesIn: BigInt(10), voixPourIn: BigInt(6), voixContreIn: BigInt(4), deuxiemeConvocationIn: true });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[39]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(10), voixPresentesIn: BigInt(10), voixPourIn: BigInt(6), voixContreIn: BigInt(4), deuxiemeConvocationIn: true, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -645,11 +889,11 @@ export function testDeuxiemeConvocation(testDeuxiemeConvocationIn: TestDeuxiemeC
   }
   if ((!r.quorumAtteint)) {
     r;
-    R.error("AssertionFailed", loc[40]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!r.adoptee)) {
     r;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { r: r };
 }
@@ -660,11 +904,11 @@ export function testAbstentionsAvant2019(testAbstentionsAvant2019In: TestAbstent
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2019, 7, 20), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[43]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2019, 7, 20), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[55]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[54]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -672,7 +916,7 @@ export function testAbstentionsAvant2019(testAbstentionsAvant2019In: TestAbstent
   }
   if ((!(!r.adoptee))) {
     r;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[56]);
   }
   return { r: r };
 }
@@ -683,11 +927,11 @@ export function testAbstentionsDepuis2019(testAbstentionsDepuis2019In: TestAbste
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2019, 7, 21), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[46]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2019, 7, 21), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(900), voixContreIn: BigInt(800), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[58]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[45]);
+    R.error("NoValue", loc[57]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -695,7 +939,7 @@ export function testAbstentionsDepuis2019(testAbstentionsDepuis2019In: TestAbste
   }
   if ((!r.adoptee)) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
@@ -706,11 +950,11 @@ export function testEgalite(testEgaliteIn: TestEgaliteIn): TestEgalite {
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(5000), voixPresentesIn: BigInt(5000), voixPourIn: BigInt(2500), voixContreIn: BigInt(2500), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[49]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(5000), voixPresentesIn: BigInt(5000), voixPourIn: BigInt(2500), voixContreIn: BigInt(2500), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[61]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[60]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -718,7 +962,7 @@ export function testEgalite(testEgaliteIn: TestEgaliteIn): TestEgalite {
   }
   if ((!(!r.adoptee))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[62]);
   }
   return { r: r };
 }
@@ -729,11 +973,11 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let result1!: AssembleeOrdinaire;
   let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
   let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
-  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000000000), actionsPresentesIn: BigInt(1999999999), voixPresentesIn: BigInt(1999999999), voixPourIn: BigInt(1999999999), voixContreIn: BigInt(0), deuxiemeConvocationIn: false });
-  result1 = { quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
-  r__1 = R.present([result1, loc[52]] as const);
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000000000), actionsPresentesIn: BigInt(1999999999), voixPresentesIn: BigInt(1999999999), voixPourIn: BigInt(1999999999), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[64]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[63]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -741,7 +985,146 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(!r.quorumAtteint))) {
     r;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[65]);
+  }
+  return { r: r };
+}
+
+export function testQuorumLegal(testQuorumLegalIn: TestQuorumLegalIn): TestQuorumLegal {
+  let r!: AssembleeOrdinaire;
+  let result!: AssembleeOrdinaire;
+  let result1!: AssembleeOrdinaire;
+  let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
+  let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2000), voixPresentesIn: BigInt(2000), voixPourIn: BigInt(2000), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("0"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[67]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!(R.compareRat(r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[69]);
+  }
+  return { r: r };
+}
+
+export function testStatutsCotee2020(testStatutsCotee2020In: TestStatutsCotee2020In): TestStatutsCotee2020 {
+  let r!: AssembleeOrdinaire;
+  let result!: AssembleeOrdinaire;
+  let result1!: AssembleeOrdinaire;
+  let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
+  let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2020, 12, 31), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2500), voixPresentesIn: BigInt(2500), voixPourIn: BigInt(2500), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("3/10"), actionsAdmisesSurUnMarcheReglementeIn: true });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[71]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.quorumStatutairePermis))) {
+    r;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(R.compareRat(r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[73]);
+  }
+  if ((!r.quorumAtteint)) {
+    r;
+    R.error("AssertionFailed", loc[74]);
+  }
+  return { r: r };
+}
+
+export function testStatutsCotee2021(testStatutsCotee2021In: TestStatutsCotee2021In): TestStatutsCotee2021 {
+  let r!: AssembleeOrdinaire;
+  let result!: AssembleeOrdinaire;
+  let result1!: AssembleeOrdinaire;
+  let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
+  let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2021, 1, 1), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(2500), voixPresentesIn: BigInt(2500), voixPourIn: BigInt(2500), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("3/10"), actionsAdmisesSurUnMarcheReglementeIn: true });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[76]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[75]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.quorumRequis, R.Decimal.of("3/10")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[77]);
+  }
+  if ((!(!r.quorumAtteint))) {
+    r;
+    R.error("AssertionFailed", loc[78]);
+  }
+  return { r: r };
+}
+
+export function testStatutsNonCotee2014(testStatutsNonCotee2014In: TestStatutsNonCotee2014In): TestStatutsNonCotee2014 {
+  let r!: AssembleeOrdinaire;
+  let result!: AssembleeOrdinaire;
+  let result1!: AssembleeOrdinaire;
+  let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
+  let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2014, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(3000), voixPresentesIn: BigInt(3000), voixPourIn: BigInt(3000), voixContreIn: BigInt(0), deuxiemeConvocationIn: false, quorumStatutaireIn: R.Decimal.of("3/10"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[80]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[79]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.quorumRequis, R.Decimal.of("3/10")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[81]);
+  }
+  if ((!r.quorumAtteint)) {
+    r;
+    R.error("AssertionFailed", loc[82]);
+  }
+  return { r: r };
+}
+
+export function testStatutsDeuxiemeConvocation(testStatutsDeuxiemeConvocationIn: TestStatutsDeuxiemeConvocationIn): TestStatutsDeuxiemeConvocation {
+  let r!: AssembleeOrdinaire;
+  let result!: AssembleeOrdinaire;
+  let result1!: AssembleeOrdinaire;
+  let r__1!: R.Option<readonly [AssembleeOrdinaire, R.SourcePosition]>;
+  let arg!: readonly [AssembleeOrdinaire, R.SourcePosition];
+  result = assembleeOrdinaire({ dateAppreciationIn: R.date(2026, 6, 30), actionsAvecDroitDeVoteIn: BigInt(10000), actionsPresentesIn: BigInt(10), voixPresentesIn: BigInt(10), voixPourIn: BigInt(10), voixContreIn: BigInt(0), deuxiemeConvocationIn: true, quorumStatutaireIn: R.Decimal.of("3/10"), actionsAdmisesSurUnMarcheReglementeIn: false });
+  result1 = { quorumLegal: result.quorumLegal, quorumStatutairePermis: result.quorumStatutairePermis, quorumRequis: result.quorumRequis, quorumAtteint: result.quorumAtteint, adoptee: result.adoptee };
+  r__1 = R.present([result1, loc[84]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[83]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.quorumRequis, R.Decimal.of("0")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[85]);
+  }
+  if ((!r.quorumAtteint)) {
+    r;
+    R.error("AssertionFailed", loc[86]);
   }
   return { r: r };
 }
@@ -752,9 +1135,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[15], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[27], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[15], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -763,9 +1146,9 @@ export const __tests: Record<string, () => unknown> = {
     let testTexte20191!: TestTexte2019;
     let testTexte2019Test!: TestTexte2019;
     testTexte20191 = testTexte2019({  });
-    if ((!R.eq(loc[18], testTexte20191.texte, R.inj("Ccoml22598_2009_04_01", R.UNIT, 1)))) {
+    if ((!R.eq(loc[30], testTexte20191.texte, R.inj("Ccoml22598_2009_04_01", R.UNIT, 1)))) {
       testTexte20191;
-      R.error("AssertionFailed", loc[18], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[30], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testTexte2019Test = testTexte20191;
     return testTexte2019Test;
@@ -774,9 +1157,9 @@ export const __tests: Record<string, () => unknown> = {
     let testTexte2019Veille1!: TestTexte2019Veille;
     let testTexte2019VeilleTest!: TestTexte2019Veille;
     testTexte2019Veille1 = testTexte2019Veille({  });
-    if ((!R.eq(loc[21], testTexte2019Veille1.texte, R.inj("Ccoml22598_2009_04_01", R.UNIT, 1)))) {
+    if ((!R.eq(loc[33], testTexte2019Veille1.texte, R.inj("Ccoml22598_2009_04_01", R.UNIT, 1)))) {
       testTexte2019Veille1;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testTexte2019VeilleTest = testTexte2019Veille1;
     return testTexte2019VeilleTest;
@@ -785,9 +1168,9 @@ export const __tests: Record<string, () => unknown> = {
     let testTexte2019Juillet1!: TestTexte2019Juillet;
     let testTexte2019JuilletTest!: TestTexte2019Juillet;
     testTexte2019Juillet1 = testTexte2019Juillet({  });
-    if ((!R.eq(loc[24], testTexte2019Juillet1.texte, R.inj("Ccoml22598_2019_07_21", R.UNIT, 2)))) {
+    if ((!R.eq(loc[36], testTexte2019Juillet1.texte, R.inj("Ccoml22598_2019_07_21", R.UNIT, 2)))) {
       testTexte2019Juillet1;
-      R.error("AssertionFailed", loc[24], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[36], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testTexte2019JuilletTest = testTexte2019Juillet1;
     return testTexte2019JuilletTest;
@@ -796,9 +1179,9 @@ export const __tests: Record<string, () => unknown> = {
     let testTexte20211!: TestTexte2021;
     let testTexte2021Test!: TestTexte2021;
     testTexte20211 = testTexte2021({  });
-    if ((!R.eq(loc[27], testTexte20211.texte, R.inj("Ccoml22598_2021_01_01", R.UNIT, 3)))) {
+    if ((!R.eq(loc[39], testTexte20211.texte, R.inj("Ccoml22598_2021_01_01", R.UNIT, 3)))) {
       testTexte20211;
-      R.error("AssertionFailed", loc[27], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[39], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testTexte2021Test = testTexte20211;
     return testTexte2021Test;
@@ -807,13 +1190,25 @@ export const __tests: Record<string, () => unknown> = {
     let testQuorumCinquieme1!: TestQuorumCinquieme;
     let testQuorumCinquiemeTest!: TestQuorumCinquieme;
     testQuorumCinquieme1 = testQuorumCinquieme({  });
+    if ((!(R.compareRat(testQuorumCinquieme1.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testQuorumCinquieme1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testQuorumCinquieme1.r.quorumStatutairePermis === true))) {
+      testQuorumCinquieme1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuorumCinquieme1.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testQuorumCinquieme1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testQuorumCinquieme1.r.quorumAtteint === true))) {
       testQuorumCinquieme1;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testQuorumCinquieme1.r.adoptee === true))) {
       testQuorumCinquieme1;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testQuorumCinquiemeTest = testQuorumCinquieme1;
     return testQuorumCinquiemeTest;
@@ -822,13 +1217,25 @@ export const __tests: Record<string, () => unknown> = {
     let testQuorumManque1!: TestQuorumManque;
     let testQuorumManqueTest!: TestQuorumManque;
     testQuorumManque1 = testQuorumManque({  });
+    if ((!(R.compareRat(testQuorumManque1.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testQuorumManque1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testQuorumManque1.r.quorumStatutairePermis === true))) {
+      testQuorumManque1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuorumManque1.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testQuorumManque1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testQuorumManque1.r.quorumAtteint === false))) {
       testQuorumManque1;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testQuorumManque1.r.adoptee === false))) {
       testQuorumManque1;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testQuorumManqueTest = testQuorumManque1;
     return testQuorumManqueTest;
@@ -837,13 +1244,25 @@ export const __tests: Record<string, () => unknown> = {
     let testDeuxiemeConvocation1!: TestDeuxiemeConvocation;
     let testDeuxiemeConvocationTest!: TestDeuxiemeConvocation;
     testDeuxiemeConvocation1 = testDeuxiemeConvocation({  });
+    if ((!(R.compareRat(testDeuxiemeConvocation1.r.quorumLegal, R.Decimal.of("0")) === 0))) {
+      testDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testDeuxiemeConvocation1.r.quorumStatutairePermis === true))) {
+      testDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxiemeConvocation1.r.quorumRequis, R.Decimal.of("0")) === 0))) {
+      testDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testDeuxiemeConvocation1.r.quorumAtteint === true))) {
       testDeuxiemeConvocation1;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testDeuxiemeConvocation1.r.adoptee === true))) {
       testDeuxiemeConvocation1;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testDeuxiemeConvocationTest = testDeuxiemeConvocation1;
     return testDeuxiemeConvocationTest;
@@ -852,13 +1271,25 @@ export const __tests: Record<string, () => unknown> = {
     let testAbstentionsAvant20191!: TestAbstentionsAvant2019;
     let testAbstentionsAvant2019Test!: TestAbstentionsAvant2019;
     testAbstentionsAvant20191 = testAbstentionsAvant2019({  });
+    if ((!(R.compareRat(testAbstentionsAvant20191.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testAbstentionsAvant20191;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbstentionsAvant20191.r.quorumStatutairePermis === true))) {
+      testAbstentionsAvant20191;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAbstentionsAvant20191.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testAbstentionsAvant20191;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAbstentionsAvant20191.r.quorumAtteint === true))) {
       testAbstentionsAvant20191;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbstentionsAvant20191.r.adoptee === false))) {
       testAbstentionsAvant20191;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testAbstentionsAvant2019Test = testAbstentionsAvant20191;
     return testAbstentionsAvant2019Test;
@@ -867,13 +1298,25 @@ export const __tests: Record<string, () => unknown> = {
     let testAbstentionsDepuis20191!: TestAbstentionsDepuis2019;
     let testAbstentionsDepuis2019Test!: TestAbstentionsDepuis2019;
     testAbstentionsDepuis20191 = testAbstentionsDepuis2019({  });
+    if ((!(R.compareRat(testAbstentionsDepuis20191.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testAbstentionsDepuis20191;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAbstentionsDepuis20191.r.quorumStatutairePermis === true))) {
+      testAbstentionsDepuis20191;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAbstentionsDepuis20191.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testAbstentionsDepuis20191;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAbstentionsDepuis20191.r.quorumAtteint === true))) {
       testAbstentionsDepuis20191;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAbstentionsDepuis20191.r.adoptee === true))) {
       testAbstentionsDepuis20191;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testAbstentionsDepuis2019Test = testAbstentionsDepuis20191;
     return testAbstentionsDepuis2019Test;
@@ -882,13 +1325,25 @@ export const __tests: Record<string, () => unknown> = {
     let testEgalite1!: TestEgalite;
     let testEgaliteTest!: TestEgalite;
     testEgalite1 = testEgalite({  });
+    if ((!(R.compareRat(testEgalite1.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testEgalite1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testEgalite1.r.quorumStatutairePermis === true))) {
+      testEgalite1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testEgalite1.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testEgalite1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testEgalite1.r.quorumAtteint === true))) {
       testEgalite1;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testEgalite1.r.adoptee === false))) {
       testEgalite1;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testEgaliteTest = testEgalite1;
     return testEgaliteTest;
@@ -897,16 +1352,163 @@ export const __tests: Record<string, () => unknown> = {
     let testAuDelaDe2Puissance311!: TestAuDelaDe2Puissance31;
     let testAuDelaDe2Puissance31Test!: TestAuDelaDe2Puissance31;
     testAuDelaDe2Puissance311 = testAuDelaDe2Puissance31({  });
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAuDelaDe2Puissance311.r.quorumStatutairePermis === true))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testAuDelaDe2Puissance311.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testAuDelaDe2Puissance311;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAuDelaDe2Puissance311.r.quorumAtteint === false))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[1], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAuDelaDe2Puissance311.r.adoptee === false))) {
       testAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[2], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
     }
     testAuDelaDe2Puissance31Test = testAuDelaDe2Puissance311;
     return testAuDelaDe2Puissance31Test;
+  },
+  "TestQuorumLégal": () => {
+    let testQuorumLegal1!: TestQuorumLegal;
+    let testQuorumLegalTest!: TestQuorumLegal;
+    testQuorumLegal1 = testQuorumLegal({  });
+    if ((!(R.compareRat(testQuorumLegal1.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testQuorumLegal1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testQuorumLegal1.r.quorumStatutairePermis === true))) {
+      testQuorumLegal1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuorumLegal1.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testQuorumLegal1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testQuorumLegal1.r.quorumAtteint === true))) {
+      testQuorumLegal1;
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testQuorumLegal1.r.adoptee === true))) {
+      testQuorumLegal1;
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+    }
+    testQuorumLegalTest = testQuorumLegal1;
+    return testQuorumLegalTest;
+  },
+  "TestStatutsCotée2020": () => {
+    let testStatutsCotee20201!: TestStatutsCotee2020;
+    let testStatutsCotee2020Test!: TestStatutsCotee2020;
+    testStatutsCotee20201 = testStatutsCotee2020({  });
+    if ((!(R.compareRat(testStatutsCotee20201.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testStatutsCotee20201;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20201.r.quorumStatutairePermis === false))) {
+      testStatutsCotee20201;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testStatutsCotee20201.r.quorumRequis, R.Decimal.of("1/5")) === 0))) {
+      testStatutsCotee20201;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20201.r.quorumAtteint === true))) {
+      testStatutsCotee20201;
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20201.r.adoptee === true))) {
+      testStatutsCotee20201;
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+    }
+    testStatutsCotee2020Test = testStatutsCotee20201;
+    return testStatutsCotee2020Test;
+  },
+  "TestStatutsCotée2021": () => {
+    let testStatutsCotee20211!: TestStatutsCotee2021;
+    let testStatutsCotee2021Test!: TestStatutsCotee2021;
+    testStatutsCotee20211 = testStatutsCotee2021({  });
+    if ((!(R.compareRat(testStatutsCotee20211.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testStatutsCotee20211;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20211.r.quorumStatutairePermis === true))) {
+      testStatutsCotee20211;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testStatutsCotee20211.r.quorumRequis, R.Decimal.of("3/10")) === 0))) {
+      testStatutsCotee20211;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20211.r.quorumAtteint === false))) {
+      testStatutsCotee20211;
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsCotee20211.r.adoptee === false))) {
+      testStatutsCotee20211;
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+    }
+    testStatutsCotee2021Test = testStatutsCotee20211;
+    return testStatutsCotee2021Test;
+  },
+  "TestStatutsNonCotée2014": () => {
+    let testStatutsNonCotee20141!: TestStatutsNonCotee2014;
+    let testStatutsNonCotee2014Test!: TestStatutsNonCotee2014;
+    testStatutsNonCotee20141 = testStatutsNonCotee2014({  });
+    if ((!(R.compareRat(testStatutsNonCotee20141.r.quorumLegal, R.Decimal.of("1/5")) === 0))) {
+      testStatutsNonCotee20141;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsNonCotee20141.r.quorumStatutairePermis === true))) {
+      testStatutsNonCotee20141;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testStatutsNonCotee20141.r.quorumRequis, R.Decimal.of("3/10")) === 0))) {
+      testStatutsNonCotee20141;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsNonCotee20141.r.quorumAtteint === true))) {
+      testStatutsNonCotee20141;
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsNonCotee20141.r.adoptee === true))) {
+      testStatutsNonCotee20141;
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+    }
+    testStatutsNonCotee2014Test = testStatutsNonCotee20141;
+    return testStatutsNonCotee2014Test;
+  },
+  "TestStatutsDeuxièmeConvocation": () => {
+    let testStatutsDeuxiemeConvocation1!: TestStatutsDeuxiemeConvocation;
+    let testStatutsDeuxiemeConvocationTest!: TestStatutsDeuxiemeConvocation;
+    testStatutsDeuxiemeConvocation1 = testStatutsDeuxiemeConvocation({  });
+    if ((!(R.compareRat(testStatutsDeuxiemeConvocation1.r.quorumLegal, R.Decimal.of("0")) === 0))) {
+      testStatutsDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[1], "Automatic test for quorum_légal: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsDeuxiemeConvocation1.r.quorumStatutairePermis === true))) {
+      testStatutsDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[2], "Automatic test for quorum_statutaire_permis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testStatutsDeuxiemeConvocation1.r.quorumRequis, R.Decimal.of("0")) === 0))) {
+      testStatutsDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[3], "Automatic test for quorum_requis: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsDeuxiemeConvocation1.r.quorumAtteint === true))) {
+      testStatutsDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[4], "Automatic test for quorum_atteint: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testStatutsDeuxiemeConvocation1.r.adoptee === true))) {
+      testStatutsDeuxiemeConvocation1;
+      R.error("AssertionFailed", loc[5], "Automatic test for adoptée: inconsistency between interpreter and runtime detected");
+    }
+    testStatutsDeuxiemeConvocationTest = testStatutsDeuxiemeConvocation1;
+    return testStatutsDeuxiemeConvocationTest;
   },
 }
 

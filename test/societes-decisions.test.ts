@@ -5,6 +5,7 @@ import {
   civilCompanyDecision,
   civilCompanyWrittenConsultation,
   filingWorthApproval,
+  saExtraordinaryMeetingVote,
   saOrdinaryMeetingVote,
   sarlAssociatesRequest,
   sarlOrdinaryVote,
@@ -57,6 +58,20 @@ describe('accountsApprovalDeadline', () => {
     expect(id('SA', '2025-12-31')).toBe('LEGIARTI000048535138')
     expect(id('SASU', '2025-09-30')).toBe('LEGIARTI000019291762')
     expect(id('SASU', '2025-10-01')).toBe('LEGIARTI000051322706')
+    expect(id('SNC', '2014-12-31')).toBe('LEGIARTI000006222502')
+    expect(id('SNC', '2017-07-14')).toBe('LEGIARTI000035181810')
+    expect(id('SARL', '2014-08-02')).toBe('LEGIARTI000025576512')
+    expect(id('SARL', '2014-08-03')).toBe('LEGIARTI000029329309')
+    expect(id('SA', '2014-12-31')).toBe('LEGIARTI000025576520')
+    expect(id('SA', '2016-12-31')).toBe('LEGIARTI000033614139')
+  })
+
+  it('holds every version since 2014 and the court extension of the SARL from 2014-08-03', () => {
+    for (const form of forms) expect(applied(accountsApprovalDeadline({ form, closing: '2014-01-01' })).deadline).toBe('2014-07-01')
+    expect(applied(accountsApprovalDeadline({ form: 'SARL', closing: '2013-12-31' })).extendableByCourt).toBe(false)
+    expect(applied(accountsApprovalDeadline({ form: 'SARL', closing: '2014-12-31' })).extendableByCourt).toBe(true)
+    expect(applied(accountsApprovalDeadline({ form: 'SA', closing: '2014-12-31' })).extendableByCourt).toBe(true)
+    expect(accountsApprovalDeadline({ form: 'SARL', closing: '2012-03-23' })).toEqual({ applicable: false, asOf: '2012-03-23' })
   })
 
   it('says which deadlines a court may extend', () => {
@@ -66,8 +81,9 @@ describe('accountsApprovalDeadline', () => {
   })
 
   it('has no rule before the first version held', () => {
-    expect(accountsApprovalDeadline({ form: 'SNC', closing: '2017-07-21' }).applicable).toBe(false)
-    expect(accountsApprovalDeadline({ form: 'SARL', closing: '2017-07-13' }).applicable).toBe(false)
+    expect(accountsApprovalDeadline({ form: 'SNC', closing: '2004-12-21' }).applicable).toBe(false)
+    expect(accountsApprovalDeadline({ form: 'SARL', closing: '2012-03-23' }).applicable).toBe(false)
+    expect(accountsApprovalDeadline({ form: 'SA', closing: '2012-03-23' }).applicable).toBe(false)
   })
 
   it('refuses a day that does not exist', () => {
@@ -242,5 +258,58 @@ describe('sociétés civiles', () => {
     const after = applied(civilCompanyWrittenConsultation({ asOf: '2024-09-14', statutesProvideIt: true }))
     expect(after).toMatchObject({ allowed: true, electronicInTheText: true })
     expect(after.sources[0].url).toContain('LEGIARTI000049720558')
+  })
+})
+
+describe('saOrdinaryMeetingVote with a quorum of the statuts (C. com. L225-98)', () => {
+  const base = { votingShares: 10_000, presentShares: 2_500, votesFor: 2_500, votesAgainst: 0 }
+
+  it('gives the legal quorum, a fifth, or none on second call', () => {
+    const r = applied(saOrdinaryMeetingVote({ ...base, asOf: '2026-06-30' }))
+    expect(r).toMatchObject({ legalQuorumPercent: 20, requiredQuorumPercent: 20, statutoryQuorumAllowed: true, quorumMet: true })
+    expect(applied(saOrdinaryMeetingVote({ ...base, asOf: '2026-06-30', secondCall: true, statutoryQuorumPercent: 30 })).requiredQuorumPercent).toBe(0)
+  })
+
+  it('lets the statuts of a listed company raise it from 2021 only', () => {
+    expect(applied(saOrdinaryMeetingVote({ ...base, asOf: '2020-12-31', statutoryQuorumPercent: 30, listed: true }))).toMatchObject({ statutoryQuorumAllowed: false, requiredQuorumPercent: 20, quorumMet: true })
+    expect(applied(saOrdinaryMeetingVote({ ...base, asOf: '2021-01-01', statutoryQuorumPercent: 30, listed: true }))).toMatchObject({ statutoryQuorumAllowed: true, requiredQuorumPercent: 30, quorumMet: false })
+    expect(applied(saOrdinaryMeetingVote({ ...base, asOf: '2014-06-30', statutoryQuorumPercent: 33.33 }))).toMatchObject({ requiredQuorumPercent: 33.33, quorumMet: false })
+  })
+})
+
+describe('saExtraordinaryMeetingVote (C. com. L225-96)', () => {
+  it('has no rule before 2009-04-01', () => {
+    expect(saExtraordinaryMeetingVote({ asOf: '2009-03-31', votingShares: 1, presentShares: 1, votesFor: 1, votesAgainst: 0 })).toEqual({ applicable: false, asOf: '2009-03-31' })
+  })
+
+  it('asks a quarter on first call, a fifth on second call', () => {
+    const vote = (presentShares: number, secondCall: boolean) =>
+      applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 10_000, presentShares, votesFor: presentShares, votesAgainst: 0, secondCall }))
+    expect(vote(2_500, false)).toMatchObject({ legalQuorumPercent: 25, quorumMet: true, adopted: true })
+    expect(vote(2_499, false)).toMatchObject({ quorumMet: false, adopted: false })
+    expect(vote(2_000, true)).toMatchObject({ legalQuorumPercent: 20, quorumMet: true })
+    expect(vote(1_999, true).quorumMet).toBe(false)
+  })
+
+  it('counts two thirds of the votes present before 2019-07-21, of the votes cast from then', () => {
+    const vote = (asOf: string) => applied(saExtraordinaryMeetingVote({ asOf, votingShares: 300, presentShares: 300, votesFor: 199, votesAgainst: 50 }))
+    expect(vote('2019-07-20')).toMatchObject({ adopted: false, version: 'Ccoml22596_2009_04_01' })
+    expect(vote('2019-07-21')).toMatchObject({ adopted: true, version: 'Ccoml22596_2019_07_21' })
+    expect(applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 300, presentShares: 300, votesFor: 200, votesAgainst: 100 })).adopted).toBe(true)
+    expect(applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 300, presentShares: 300, votesFor: 199, votesAgainst: 101 })).adopted).toBe(false)
+  })
+
+  it('applies a higher quorum of the statuts, in listed companies from 2021', () => {
+    const vote = (asOf: string, listed: boolean) =>
+      applied(saExtraordinaryMeetingVote({ asOf, votingShares: 10_000, presentShares: 3_000, votesFor: 3_000, votesAgainst: 0, statutoryQuorumPercent: 40, listed }))
+    expect(vote('2020-12-31', true)).toMatchObject({ requiredQuorumPercent: 25, quorumMet: true })
+    expect(vote('2021-01-01', true)).toMatchObject({ requiredQuorumPercent: 40, quorumMet: false })
+    expect(vote('2014-06-30', false)).toMatchObject({ requiredQuorumPercent: 40, quorumMet: false })
+    expect(vote('2021-01-01', true).sources[0].url).toContain('LEGIARTI000042339458')
+  })
+
+  it('counts above 2^31 shares', () => {
+    const r = applied(saExtraordinaryMeetingVote({ asOf: '2026-06-30', votingShares: 10_000_000_000, presentShares: 2_500_000_000, votesFor: 1_666_666_667, votesAgainst: 833_333_333 }))
+    expect(r).toMatchObject({ quorumMet: true, adopted: true })
   })
 })

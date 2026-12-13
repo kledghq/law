@@ -7,17 +7,22 @@ _Partie législative ; LIVRE II : Des sociétés commerciales et des groupements
 **Dépôt des comptes d'une société par actions.** Le champ DépôtDesComptes
 donne le dernier jour pour déposer les comptes annuels au greffe (un mois
 après leur approbation, deux mois par voie électronique, I) et dit si le
-rapport de gestion est déposé avec eux (I, avant-dernier alinéa). Cinq
+rapport de gestion est déposé avec eux (I, avant-dernier alinéa). Sept
 rédactions tenues, vérifiées le 12 décembre 2026 dans la base LEGI de la
 DILA :
 
+- du 24 mars 2012 au 10 décembre 2016 : LEGIARTI000025559536 ;
+- du 11 décembre 2016 au 8 juillet 2017 : LEGIARTI000033611867 ;
 - du 9 juillet 2017 au 31 août 2019 : LEGIARTI000035141326 ;
 - du 1er septembre au 22 octobre 2019 : LEGIARTI000038610337 ;
 - du 23 octobre 2019 au 31 décembre 2024 : LEGIARTI000039260292. Dans ces
   trois rédactions, seules déposent leur rapport de gestion les sociétés
   dont les titres sont admis aux négociations sur un marché réglementé ou
   sur un système multilatéral de négociation soumis au II de l'article
-  L. 433-3 du code monétaire et financier ;
+  L. 433-3 du code monétaire et financier (rédaction de 2012 : un système
+  multilatéral « qui se soumet aux dispositions [...] visant à protéger les
+  investisseurs », que l'entrée titres_admis_aux_négociations couvre
+  aussi) ;
 - du 1er janvier au 2 mai 2025 : LEGIARTI000048535220 ;
 - à compter du 3 mai 2025 : LEGIARTI000051559583. Dans ces deux rédactions,
   déposent aussi leur rapport de gestion les sociétés soumises aux articles
@@ -34,6 +39,8 @@ d'enregistrement (III).
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml23223_2012_03_24
+  -- Ccoml23223_2016_12_11
   -- Ccoml23223_2017_07_09
   -- Ccoml23223_2019_09_01
   -- Ccoml23223_2019_10_23
@@ -66,8 +73,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_0a
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml23223_2012_03_24
+
+  étiquette version_0b
+  exception version_0a
+  définition texte sous condition date_appréciation >= |2016-12-11|
+  conséquence égal à Ccoml23223_2016_12_11
+
+  étiquette version_1
+  exception version_0b
   définition texte sous condition date_appréciation >= |2017-07-09|
   conséquence égal à Ccoml23223_2017_07_09
 
@@ -91,6 +108,68 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2025-05-03|
   conséquence égal à Ccoml23223_2025_05_03
 ```
+
+### Version du 2012-03-24 au 2016-12-11 | LEGIARTI000025559536
+
+I. - Toute société par actions est tenue de déposer au greffe du tribunal,
+pour être annexés au registre du commerce et des sociétés, dans le mois
+suivant l'approbation des comptes annuels par l'assemblée générale des
+actionnaires ou dans les deux mois suivant cette approbation lorsque ce dépôt
+est effectué par voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, éventuellement complété de leurs observations
+sur les modifications apportées par l'assemblée aux comptes annuels qui ont
+été soumis à cette dernière ainsi que, le cas échéant, les comptes consolidés,
+le rapport sur la gestion du groupe, le rapport des commissaires aux comptes
+sur les comptes consolidés et le rapport du conseil de surveillance ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles dont les titres sont
+admis aux négociations sur un marché réglementé ou sur un système multilatéral
+de négociation qui se soumet aux dispositions législatives ou réglementaires
+visant à protéger les investisseurs contre les opérations d'initiés, les
+manipulations de cours et la diffusion de fausses informations dans les
+conditions prévues par le règlement général de l'Autorité des marchés
+financiers. Le rapport de gestion doit toutefois être tenu à la disposition de
+toute personne qui en fait la demande, selon des conditions définies par
+décret en Conseil d'Etat.
+
+II. - En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
+
+### Version du 2016-12-11 au 2017-07-09 | LEGIARTI000033611867
+
+I.-Toute société par actions est tenue de déposer au greffe du tribunal, pour
+être annexés au registre du commerce et des sociétés, dans le mois suivant
+l'approbation des comptes annuels par l'assemblée générale des actionnaires ou
+dans les deux mois suivant cette approbation lorsque ce dépôt est effectué par
+voie électronique :
+
+1° Les comptes annuels, le rapport de gestion, le rapport des commissaires aux
+comptes sur les comptes annuels, éventuellement complété de leurs observations
+sur les modifications apportées par l'assemblée aux comptes annuels qui ont
+été soumis à cette dernière ainsi que, le cas échéant, les comptes consolidés,
+le rapport sur la gestion du groupe, le rapport des commissaires aux comptes
+sur les comptes consolidés et le rapport du conseil de surveillance ;
+
+2° La proposition d'affectation du résultat soumise à l'assemblée et la
+résolution d'affectation votée.
+
+Il est fait exception à l'obligation de déposer le rapport de gestion pour les
+sociétés mentionnées au premier alinéa autres que celles dont les titres sont
+admis aux négociations sur un marché réglementé ou sur un système multilatéral
+de négociation soumis aux dispositions du II de l'article L. 433-3 du code
+monétaire et financier dans les conditions prévues par le règlement général de
+l'Autorité des marchés financiers. Le rapport de gestion doit toutefois être
+tenu à la disposition de toute personne qui en fait la demande, selon des
+conditions définies par décret en Conseil d'Etat.
+
+II.-En cas de refus d'approbation des comptes annuels, une copie de la
+délibération de l'assemblée est déposée dans le même délai.
 
 ### Version du 2017-07-09 au 2019-09-01 | LEGIARTI000035141326
 
@@ -353,10 +432,12 @@ champ d'application DépôtDesComptes:
     alors Date.ajout_arrondi_inférieur de date_appréciation, 2 mois
     sinon Date.ajout_arrondi_inférieur de date_appréciation, 1 mois
 
-  # I, avant-dernier alinéa, rédactions de 2017 et 2019 : exception au dépôt
+  # I, avant-dernier alinéa, rédactions de 2012 à 2019 : exception au dépôt
   # du rapport de gestion, sauf pour les sociétés dont les titres sont admis
   # aux négociations.
   définition rapport_de_gestion_déposé sous condition
+    texte sous forme Ccoml23223_2012_03_24 ou
+    texte sous forme Ccoml23223_2016_12_11 ou
     texte sous forme Ccoml23223_2017_07_09 ou
     texte sous forme Ccoml23223_2019_09_01 ou
     texte sous forme Ccoml23223_2019_10_23
@@ -382,7 +463,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-07-08| }).texte
+      { -- date_appréciation: |2012-03-23| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -461,5 +542,41 @@ champ d'application TestSas2026:
     -- soumise_aux_informations_de_durabilité: faux
   }
   assertion r.date_limite = |2026-08-30|
+  assertion non r.rapport_de_gestion_déposé
+
+#[test]
+déclaration champ d'application TestTexte2016:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2016:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-11| }).texte
+  assertion texte sous forme Ccoml23223_2016_12_11
+
+#[test]
+déclaration champ d'application TestTexte2017Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2017Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-08| }).texte
+  assertion texte sous forme Ccoml23223_2016_12_11
+
+#[test]
+déclaration champ d'application TestSa2014:
+  résultat r contenu DépôtDesComptes
+
+champ d'application TestSa2014:
+  # Approbation le 30 juin 2014, dépôt électronique : 30 août ; société non
+  # cotée : pas de dépôt du rapport de gestion.
+  définition r égal à résultat de DépôtDesComptes avec {
+    -- date_appréciation: |2014-06-30|
+    -- dépôt_électronique: vrai
+    -- titres_admis_aux_négociations: faux
+    -- soumise_aux_informations_de_durabilité: faux
+  }
+  assertion r.date_limite = |2014-08-30|
   assertion non r.rapport_de_gestion_déposé
 ```

@@ -10,7 +10,10 @@ import {
   dividendPaymentDeadline,
   equityBelowHalfCapital,
   isSubsidiary,
+  COMPANY_LEGAL_FORMS,
   legalReserve,
+  legalReserveRequired,
+  minimumShareCapital,
   managementReport,
   PAYMENT_SECTORS,
   sectorPaymentDueDate,
@@ -124,7 +127,9 @@ describe('equityBelowHalfCapital (C. com. L223-42, L225-248)', () => {
     expect(r.capitalReduction).toBeNull()
     const sa = applied(equityBelowHalfCapital({ asOf: '2023-03-11', form: 'SA', ...base, lossesNotedYearEnd: '2023-12-31', totalAssetsCents: eur(100_000) }))
     expect(sa.version).toBe('Ccoml225248_2023_03_11')
-    expect(sa.capitalReduction?.thresholdCents).toBe(eur(1_000))
+    // No minimum capital given: 37 000 € for an SA (L224-2), above 1 % of the balance sheet total.
+    expect(sa.capitalReduction?.thresholdCents).toBe(eur(37_000))
+    expect(applied(equityBelowHalfCapital({ asOf: '2023-03-11', form: 'SA', ...base, lossesNotedYearEnd: '2023-12-31', totalAssetsCents: eur(100_000), minimumCapitalCents: 0 })).capitalReduction?.thresholdCents).toBe(eur(1_000))
   })
 })
 
@@ -458,5 +463,69 @@ describe('taxRecordsRetention (LPF L102 B)', () => {
 
   it('has no rule before 2017-03-31', () => {
     expect(taxRecordsRetention({ asOf: '2017-03-30' }).applicable).toBe(false)
+  })
+})
+
+describe('legalReserveRequired (C. com. L232-10)', () => {
+  it('names the SARL and the sociétés par actions, with their one-person and liberal forms', () => {
+    const required = COMPANY_LEGAL_FORMS.filter((legalForm) => applied(legalReserveRequired({ asOf: '2026-06-30', legalForm })).required)
+    expect(required).toEqual(['SARL', 'EURL', 'SELARL', 'SA', 'SAS', 'SASU', 'SELAS', 'SCA'])
+  })
+
+  it('cites the version of the day and has no rule before 2000-09-21', () => {
+    expect(applied(legalReserveRequired({ asOf: '2014-01-01', legalForm: 'SARL' })).sources[0].url).toContain('LEGIARTI000006229005')
+    expect(applied(legalReserveRequired({ asOf: '2025-10-01', legalForm: 'SARL' })).sources[0].url).toContain('LEGIARTI000051322888')
+    expect(legalReserveRequired({ asOf: '2000-09-20', legalForm: 'SA' })).toEqual({ applicable: false, asOf: '2000-09-20' })
+  })
+
+  it('lets legalReserve decide from the legal form', () => {
+    const base = { asOf: '2026-06-30', profitCents: 4_000_000_000, priorLossesCents: 0, legalReserveCents: 0, shareCapitalCents: 10_000_000_000 }
+    expect(applied(legalReserve({ ...base, legalForm: 'SASU' })).minimumAllocationCents).toBe(200_000_000)
+    expect(applied(legalReserve({ ...base, legalForm: 'SCI' })).minimumAllocationCents).toBe(0)
+    expect(applied(legalReserve({ ...base, legalForm: 'SNC' })).mandatory).toBe(false)
+    expect(() => legalReserve({ ...base })).toThrow(TypeError)
+    expect(() => legalReserve({ ...base, legalForm: 'SA', subject: true })).toThrow(TypeError)
+  })
+})
+
+describe('minimumShareCapital (C. com. L224-2, L227-1)', () => {
+  it('is 37 000 € for an SA or an SCA, 300 € for a société de rédacteurs de presse', () => {
+    expect(applied(minimumShareCapital({ asOf: '2026-06-30', form: 'SA', shareCapitalCents: 3_700_000 }))).toMatchObject({ minimumCents: 3_700_000, sufficient: true })
+    expect(applied(minimumShareCapital({ asOf: '2014-01-01', form: 'SCA', shareCapitalCents: 3_699_999 }))).toMatchObject({ minimumCents: 3_700_000, sufficient: false })
+    expect(applied(minimumShareCapital({ asOf: '2026-06-30', form: 'SA', shareCapitalCents: 30_000, pressEditorsCompany: true }))).toMatchObject({ minimumCents: 30_000, sufficient: true })
+    expect(minimumShareCapital({ asOf: '2009-03-31', form: 'SA', shareCapitalCents: 3_700_000 })).toEqual({ applicable: false, asOf: '2009-03-31' })
+  })
+
+  it('is none for an SAS, which L227-1 exempts from L224-2', () => {
+    const r = applied(minimumShareCapital({ asOf: '2026-06-30', form: 'SASU', shareCapitalCents: 100 }))
+    expect(r).toMatchObject({ minimumCents: 0, sufficient: true, version: 'Ccoml2271_2025_01_01' })
+    expect(applied(minimumShareCapital({ asOf: '2014-06-30', form: 'SAS', shareCapitalCents: 100 })).sources[0].url).toContain('LEGIARTI000019291777')
+  })
+
+  it('checks capitals above 2^31 cents', () => {
+    expect(applied(minimumShareCapital({ asOf: '2026-06-30', form: 'SA', shareCapitalCents: 5_000_000_000 })).sufficient).toBe(true)
+  })
+})
+
+describe('equityBelowHalfCapital for an SAS (C. com. L225-248 by L227-1)', () => {
+  it('applies L225-248 with no minimum capital, citing L227-1', () => {
+    const input = { asOf: '2026-06-30', equityCents: 0, shareCapitalCents: 100_000, lossesNotedYearEnd: '2026-12-31', totalAssetsCents: 1_000_000_000 }
+    const sas = applied(equityBelowHalfCapital({ ...input, form: 'SAS' }))
+    expect(sas.belowHalf).toBe(true)
+    expect(sas.capitalReduction?.thresholdCents).toBe(10_000_000)
+    expect(sas.sources.map((s) => s.url.slice(-20))).toContain('LEGIARTI000048535177')
+    // An SA: the threshold cannot fall below 37 000 € (L224-2), read without the caller giving it.
+    const sa = applied(equityBelowHalfCapital({ ...input, form: 'SA', totalAssetsCents: 100_000_000 }))
+    expect(sa.capitalReduction?.thresholdCents).toBe(3_700_000)
+    expect(sa.sources.map((s) => s.url.slice(-20))).toContain('LEGIARTI000020148425')
+  })
+})
+
+describe('accountsFiling before 2017 (C. com. L232-23)', () => {
+  it('holds the versions of 2012 and 2016', () => {
+    const r = applied(accountsFiling({ asOf: '2014-06-30', form: 'SA', online: true }))
+    expect(r).toMatchObject({ required: true, deadline: '2014-08-30', managementReportFiled: false, version: 'Ccoml23223_2012_03_24' })
+    expect(applied(accountsFiling({ asOf: '2016-12-11', form: 'SA', online: false, listed: true }))).toMatchObject({ deadline: '2017-01-11', managementReportFiled: true, version: 'Ccoml23223_2016_12_11' })
+    expect(accountsFiling({ asOf: '2012-03-23', form: 'SA', online: false })).toEqual({ applicable: false, asOf: '2012-03-23' })
   })
 })

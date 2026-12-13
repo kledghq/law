@@ -85,10 +85,21 @@ export interface CompanySize {
   categoryOfYear: SizeCategory
   /** Revenue brought to twelve months. */
   annualRevenueCents: number
-  thresholds: Record<Exclude<SizeCategory, 'large'>, Thresholds>
+  /** Thresholds of D123-200; `medium` is null for fiscal years opened before 2019-05-31 (no medium companies then). */
+  thresholds: { micro: Thresholds; small: Thresholds; medium: Thresholds | null }
 }
 
 const SIZE_SOURCES: Record<Exclude<D123200.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccom2014: [
+    art('Code de commerce, art. L123-16 (version 2014-2019)', 'LEGIARTI000028556283'),
+    art('Code de commerce, art. L123-16-1', 'LEGIARTI000028556285'),
+    art('Code de commerce, art. D123-200 (version 2014-2019)', 'LEGIARTI000028620622'),
+  ],
+  Ccom2019: [
+    art('Code de commerce, art. L123-16', 'LEGIARTI000038611029'),
+    art('Code de commerce, art. L123-16-1', 'LEGIARTI000028556285'),
+    art('Code de commerce, art. D123-200 (version 2019-2020)', 'LEGIARTI000038617141'),
+  ],
   Ccom2020: [
     art('Code de commerce, art. L123-16', 'LEGIARTI000038611029'),
     art('Code de commerce, art. L123-16-1', 'LEGIARTI000028556285'),
@@ -117,7 +128,10 @@ function thresholds(s: D123200.Seuil): Thresholds {
 
 /**
  * Size category of a company under the Code de commerce: micro (L123-16-1),
- * small or medium (L123-16), large beyond. A company belongs to a category
+ * small or medium (L123-16), large beyond. For a fiscal year opened before
+ * 2019-05-24, L123-16 knows no medium companies: above the small
+ * thresholds, the category is large. Thresholds of D123-200 held for
+ * fiscal years opened from 2014-02-20. A company belongs to a category
  * when it does not exceed two of its three thresholds (D123-200, at the
  * opening day of the fiscal year), and crossing a set of thresholds, either
  * way, only counts when it holds on two consecutive fiscal years.
@@ -126,6 +140,7 @@ export function companySize(input: CompanySizeInput): Dated<CompanySize> {
   const asOf = day(input.asOf)
   const { texte } = D123200.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (L12316.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const year = exercice(input.year, 'year')
   const previous = input.previousYear === null ? null : exercice(input.previousYear, 'previousYear')
   const alone = (e: L123161.Exercice) =>
@@ -147,7 +162,7 @@ export function companySize(input: CompanySizeInput): Dated<CompanySize> {
     category: FROM_CATALA[r.categorie.tag],
     categoryOfYear: FROM_CATALA[r.categorieDeLExercice.tag],
     annualRevenueCents: cents(chiffreAffairesAnnuel),
-    thresholds: { micro: thresholds(s.micro), small: thresholds(s.petite), medium: thresholds(s.moyenne) },
+    thresholds: { micro: thresholds(s.micro), small: thresholds(s.petite), medium: s.moyenne.tag === 'Present' ? thresholds(s.moyenne.value) : null },
   }
 }
 

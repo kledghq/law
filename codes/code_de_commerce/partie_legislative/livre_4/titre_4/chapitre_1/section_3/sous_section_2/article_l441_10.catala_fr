@@ -15,8 +15,27 @@ décembre 2026 dans la base LEGI de la DILA :
 La date d'appréciation est la date d'émission de la facture. Avant le 26
 avril 2019, Kledg ne tient pas de règle.
 
-Ce champ d'application donne l'échéance la plus tardive permise par la règle
-générale. Un délai plus long reste licite dans les cas que la loi prévoit
+Le champ DélaiMaximalPaiement donne l'échéance la plus tardive permise par
+la règle générale.
+
+Le champ DélaiDeRèglement donne le délai supplétif du premier alinéa du I :
+« Sauf dispositions contraires figurant aux conditions de vente ou
+convenues entre les parties », trente jours après la réception des
+marchandises ou l'exécution de la prestation, et l'articule avec les
+plafonds : quand un délai est convenu, c'est lui qui s'applique, dans la
+limite de soixante jours après l'émission de la facture, de quarante-cinq
+jours fin de mois quand ce délai est expressément stipulé, de quarante-cinq
+jours après l'émission pour une facture périodique. Les trente jours courent
+de la réception ou de l'exécution, non de la facture.
+
+Lectures retenues : « ne peut dépasser » se lit au plus tard le jour
+atteint (trente jours après la réception, l'échéance est ce jour-là) ; le
+délai supplétif n'est pas soumis aux plafonds du délai convenu, que le
+texte ne vise que pour le « délai convenu » ; les « quarante-cinq jours fin
+de mois » expressément stipulés se lisent selon la lecture la plus tardive
+admise (échéance_règle_générale). Laissé à l'appréciation : l'« abus
+manifeste à l'égard du créancier », qui écarte les quarante-cinq jours fin
+de mois. Un délai plus long reste licite dans les cas que la loi prévoit
 (article L441-11 pour certains secteurs, L441-12 pour l'export) : Kledg
 avertit, il ne refuse pas.
 
@@ -41,6 +60,29 @@ déclaration champ d'application DélaiMaximalPaiement:
   résultat échéance_règle_générale contenu date
   résultat échéance_facture_périodique contenu date
   résultat échéance_maximale contenu date
+
+déclaration champ d'application DélaiDeRèglement:
+  # Date d'émission de la facture, qui est aussi la date d'appréciation.
+  entrée date_appréciation contenu date
+  # Date de réception des marchandises ou d'exécution de la prestation.
+  entrée date_réception_ou_exécution contenu date
+  # Les conditions de vente ou les parties ont convenu d'un délai.
+  entrée délai_convenu contenu booléen
+  # Échéance convenue ; ignorée sans délai convenu.
+  entrée échéance_convenue contenu date
+  entrée facture_périodique contenu booléen
+  # Quarante-cinq jours fin de mois expressément stipulés par contrat.
+  entrée fin_de_mois_stipulée contenu booléen
+  interne texte contenu Texte
+  interne plafonds contenu DélaiMaximalPaiement
+  # Trente jours après la réception ou l'exécution (premier alinéa).
+  résultat échéance_supplétive contenu date
+  # Échéance la plus tardive que le délai convenu peut atteindre.
+  résultat plafond_du_délai_convenu contenu date
+  # L'échéance convenue, ou à défaut l'échéance supplétive.
+  résultat échéance contenu date
+  # Le délai convenu respecte son plafond ; vrai sans délai convenu.
+  résultat dans_les_plafonds contenu booléen
 ```
 
 ### Texte applicable
@@ -90,6 +132,49 @@ champ d'application DélaiMaximalPaiement:
       fin_de_mois_puis_quarante_cinq_jours
 
   définition échéance_facture_périodique égal à date_appréciation + 45 jour
+```
+
+### Le délai supplétif, commun aux deux rédactions
+
+Le premier alinéa du I est le même dans les deux rédactions, comme le
+deuxième et le troisième, qui plafonnent le délai convenu ; seul le
+quatrième (facture périodique) change de renvoi.
+
+```catala
+champ d'application DélaiDeRèglement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition plafonds égal à
+    résultat de DélaiMaximalPaiement avec {
+      -- date_appréciation: date_appréciation
+      -- facture_périodique: facture_périodique
+    }
+
+  # Premier alinéa : « Sauf dispositions contraires [...], le délai de
+  # règlement des sommes dues ne peut dépasser trente jours après la date de
+  # réception des marchandises ou d'exécution de la prestation demandée. »
+  définition échéance_supplétive sous condition non (texte sous forme AucunTexte)
+  conséquence égal à date_réception_ou_exécution + 30 jour
+
+  # Deuxième à quatrième alinéas : soixante jours après l'émission ;
+  # quarante-cinq jours fin de mois expressément stipulés ; quarante-cinq
+  # jours pour une facture périodique.
+  définition plafond_du_délai_convenu sous condition
+    non (texte sous forme AucunTexte)
+  conséquence égal à
+    si facture_périodique alors plafonds.échéance_facture_périodique
+    sinon si fin_de_mois_stipulée alors plafonds.échéance_règle_générale
+    sinon plafonds.soixante_jours
+
+  définition échéance sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si délai_convenu alors échéance_convenue sinon échéance_supplétive
+
+  définition dans_les_plafonds sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    non délai_convenu ou échéance_convenue <= plafond_du_délai_convenu
 ```
 
 ### Version du 2019-04-26 au 2027-01-01 | LEGIARTI000038414392
@@ -211,4 +296,107 @@ champ d'application TestPériodique2027:
     -- facture_périodique: vrai
   }
   assertion r.échéance_maximale = |2027-02-15|
+
+#[test]
+déclaration champ d'application TestSupplétif:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestSupplétif:
+  # Rien de convenu : trente jours après la livraison du 5 janvier, le 4 février, et non après la facture.
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2026-01-10|
+    -- date_réception_ou_exécution: |2026-01-05|
+    -- délai_convenu: faux
+    -- échéance_convenue: |2026-01-10|
+    -- facture_périodique: faux
+    -- fin_de_mois_stipulée: faux
+  }
+  assertion r.échéance_supplétive = |2026-02-04|
+  assertion r.échéance = |2026-02-04|
+  assertion r.dans_les_plafonds
+
+#[test]
+déclaration champ d'application TestConvenuSoixanteJours:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestConvenuSoixanteJours:
+  # Soixante jours convenus : le 11 mars, le plafond exactement.
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2026-01-10|
+    -- date_réception_ou_exécution: |2026-01-05|
+    -- délai_convenu: vrai
+    -- échéance_convenue: |2026-03-11|
+    -- facture_périodique: faux
+    -- fin_de_mois_stipulée: faux
+  }
+  assertion r.échéance = |2026-03-11|
+  assertion r.plafond_du_délai_convenu = |2026-03-11|
+  assertion r.dans_les_plafonds
+
+#[test]
+déclaration champ d'application TestConvenuAuDelà:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestConvenuAuDelà:
+  # Un jour de plus, sans quarante-cinq jours fin de mois stipulés : au-delà.
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2026-01-10|
+    -- date_réception_ou_exécution: |2026-01-05|
+    -- délai_convenu: vrai
+    -- échéance_convenue: |2026-03-12|
+    -- facture_périodique: faux
+    -- fin_de_mois_stipulée: faux
+  }
+  assertion non r.dans_les_plafonds
+
+#[test]
+déclaration champ d'application TestFinDeMoisStipulée:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestFinDeMoisStipulée:
+  # Quarante-cinq jours fin de mois stipulés : jusqu'au 17 mars (fin de janvier puis 45 jours).
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2026-01-10|
+    -- date_réception_ou_exécution: |2026-01-05|
+    -- délai_convenu: vrai
+    -- échéance_convenue: |2026-03-17|
+    -- facture_périodique: faux
+    -- fin_de_mois_stipulée: vrai
+  }
+  assertion r.plafond_du_délai_convenu = |2026-03-17|
+  assertion r.dans_les_plafonds
+
+#[test]
+déclaration champ d'application TestPériodique:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestPériodique:
+  # Facture périodique du 1er janvier 2027 : 45 jours, le 15 février.
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2027-01-01|
+    -- date_réception_ou_exécution: |2026-12-31|
+    -- délai_convenu: vrai
+    -- échéance_convenue: |2027-02-16|
+    -- facture_périodique: vrai
+    -- fin_de_mois_stipulée: faux
+  }
+  assertion r.plafond_du_délai_convenu = |2027-02-15|
+  assertion non r.dans_les_plafonds
+
+#[test]
+déclaration champ d'application TestSupplétifPremierJour:
+  résultat r contenu DélaiDeRèglement
+
+champ d'application TestSupplétifPremierJour:
+  # Premier jour de la rédaction de 2019 : prestation exécutée le 31 mars,
+  # trente jours, le 30 avril.
+  définition r égal à résultat de DélaiDeRèglement avec {
+    -- date_appréciation: |2019-04-26|
+    -- date_réception_ou_exécution: |2019-03-31|
+    -- délai_convenu: faux
+    -- échéance_convenue: |2019-04-26|
+    -- facture_périodique: faux
+    -- fin_de_mois_stipulée: faux
+  }
+  assertion r.échéance = |2019-04-30|
 ```

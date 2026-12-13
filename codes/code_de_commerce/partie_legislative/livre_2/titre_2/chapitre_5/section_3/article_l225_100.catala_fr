@@ -16,9 +16,18 @@ sixième mois suivant, et le dernier jour de ce mois quand l'exercice est clos
 le dernier jour d'un mois (30 juin : 31 décembre ; 31 août : 28 ou 29
 février). La date d'appréciation est la date de clôture de l'exercice.
 
+Rédactions antérieures tenues depuis celle en vigueur le 1er janvier 2014,
+vérifiées le 13 décembre 2026 dans la base LEGI : du 24 mars 2012 au
+10 décembre 2016 (LEGIARTI000025576520) et du 11 décembre 2016 au 13 juillet
+2017 (LEGIARTI000033614139) ; leur premier alinéa porte le même délai
+(« dans les six mois de la clôture de l'exercice, sous réserve de
+prolongation de ce délai par décision de justice »).
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccoml225100_2012_03_24
+  -- Ccoml225100_2016_12_11
   -- Ccoml225100_2017_07_14
   -- Ccoml225100_2019_09_01
   -- Ccoml225100_2019_11_29
@@ -43,8 +52,18 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette version_0a
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-03-24|
+  conséquence égal à Ccoml225100_2012_03_24
+
+  étiquette version_0b
+  exception version_0a
+  définition texte sous condition date_appréciation >= |2016-12-11|
+  conséquence égal à Ccoml225100_2016_12_11
+
+  étiquette version_1
+  exception version_0b
   définition texte sous condition date_appréciation >= |2017-07-14|
   conséquence égal à Ccoml225100_2017_07_14
 
@@ -68,6 +87,151 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2025-01-01|
   conséquence égal à Ccoml225100_2025_01_01
 ```
+
+### Version du 2012-03-24 au 2016-12-11 | LEGIARTI000025576520
+
+L'assemblée générale ordinaire est réunie au moins une fois par an, dans les
+six mois de la clôture de l'exercice, sous réserve de prolongation de ce délai
+par décision de justice. Si l'assemblée générale ordinaire n'a pas été réunie
+dans ce délai, le ministère public ou tout actionnaire peut saisir le
+président du tribunal compétent statuant en référé afin d'enjoindre, le cas
+échéant sous astreinte, aux dirigeants de convoquer cette assemblée ou de
+désigner un mandataire pour y procéder.
+
+Le conseil d'administration ou le directoire présente à l'assemblée son
+rapport ainsi que les comptes annuels et, le cas échéant, les comptes
+consolidés accompagnés du rapport de gestion y afférent.
+
+Ce rapport comprend une analyse objective et exhaustive de l'évolution des
+affaires, des résultats et de la situation financière de la société, notamment
+de sa situation d'endettement, au regard du volume et de la complexité des
+affaires. Dans la mesure nécessaire à la compréhension de l'évolution des
+affaires, des résultats ou de la situation de la société et indépendamment des
+indicateurs clés de performance de nature financière devant être insérés dans
+le rapport en vertu d'autres dispositions du présent code, l'analyse comporte
+le cas échéant des indicateurs clés de performance de nature non financière
+ayant trait à l'activité spécifique de la société, notamment des informations
+relatives aux questions d'environnement et de personnel.
+
+Le rapport comporte également une description des principaux risques et
+incertitudes auxquels la société est confrontée.
+
+L'analyse mentionnée au troisième alinéa contient, le cas échéant, des renvois
+aux montants indiqués dans les comptes annuels et des explications
+supplémentaires y afférentes.
+
+Le rapport comporte en outre des indications sur l'utilisation des instruments
+financiers par l'entreprise, lorsque cela est pertinent pour l'évaluation de
+son actif, de son passif, de sa situation financière et de ses pertes ou
+profits. Ces indications portent sur les objectifs et la politique de la
+société en matière de gestion des risques financiers, y compris sa politique
+concernant la couverture de chaque catégorie principale de transactions
+prévues pour lesquelles il est fait usage de la comptabilité de couverture.
+Elles portent également sur l'exposition de la société aux risques de prix, de
+crédit, de liquidité et de trésorerie.
+
+Est joint à ce rapport un tableau récapitulatif des délégations en cours de
+validité accordées par l'assemblée générale des actionnaires au conseil
+d'administration ou au directoire dans le domaine des augmentations de
+capital, par application des articles L. 225-129-1 et L. 225-129-2. Le tableau
+fait apparaître l'utilisation faite de ces délégations au cours de l'exercice.
+
+Les commissaires aux comptes relatent, dans leur rapport, l'accomplissement de
+la mission qui leur est dévolue par les articles L. 823-9, L. 823-10 et L.
+823-11.
+
+L'assemblée délibère et statue sur toutes les questions relatives aux comptes
+annuels et, le cas échéant, aux comptes consolidés de l'exercice écoulé.
+
+Elle exerce les pouvoirs qui lui sont attribués notamment par l'article L.
+225-18, le quatrième alinéa de l'article L. 225-24, le troisième alinéa de
+l'article L. 225-40, le troisième alinéa de l'article L. 225-42 et par
+l'article L. 225-45 ou, le cas échéant, par l'article L. 225-75, le quatrième
+alinéa de l'article L. 225-78, l'article L. 225-83, le troisième alinéa de
+l'article L. 225-88 et le troisième alinéa de l'article L. 225-90.
+
+### Version du 2016-12-11 au 2017-07-14 | LEGIARTI000033614139
+
+L'assemblée générale ordinaire est réunie au moins une fois par an, dans les
+six mois de la clôture de l'exercice, sous réserve de prolongation de ce délai
+par décision de justice. Si l'assemblée générale ordinaire n'a pas été réunie
+dans ce délai, le ministère public ou tout actionnaire peut saisir le
+président du tribunal compétent statuant en référé afin d'enjoindre, le cas
+échéant sous astreinte, aux dirigeants de convoquer cette assemblée ou de
+désigner un mandataire pour y procéder.
+
+Le conseil d'administration ou le directoire présente à l'assemblée son
+rapport ainsi que les comptes annuels et, le cas échéant, les comptes
+consolidés accompagnés du rapport de gestion y afférent.
+
+Ce rapport comprend une analyse objective et exhaustive de l'évolution des
+affaires, des résultats et de la situation financière de la société, notamment
+de sa situation d'endettement, au regard du volume et de la complexité des
+affaires. Dans la mesure nécessaire à la compréhension de l'évolution des
+affaires, des résultats ou de la situation de la société et indépendamment des
+indicateurs clés de performance de nature financière devant être insérés dans
+le rapport en vertu d'autres dispositions du présent code, l'analyse comporte
+le cas échéant des indicateurs clés de performance de nature non financière
+ayant trait à l'activité spécifique de la société, notamment des informations
+relatives aux questions d'environnement et de personnel.
+
+Le rapport comporte également une description des principaux risques et
+incertitudes auxquels la société est confrontée.
+
+L'analyse mentionnée au troisième alinéa contient, le cas échéant, des renvois
+aux montants indiqués dans les comptes annuels et des explications
+supplémentaires y afférentes.
+
+Le rapport comporte en outre des indications sur l'utilisation des instruments
+financiers par l'entreprise, lorsque cela est pertinent pour l'évaluation de
+son actif, de son passif, de sa situation financière et de ses pertes ou
+profits. Ces indications portent sur les objectifs et la politique de la
+société en matière de gestion des risques financiers, y compris sa politique
+concernant la couverture de chaque catégorie principale de transactions
+prévues pour lesquelles il est fait usage de la comptabilité de couverture.
+Elles portent également sur l'exposition de la société aux risques de prix, de
+crédit, de liquidité et de trésorerie.
+
+Est joint à ce rapport un tableau récapitulatif des délégations en cours de
+validité accordées par l'assemblée générale des actionnaires au conseil
+d'administration ou au directoire dans le domaine des augmentations de
+capital, par application des articles L. 225-129-1 et L. 225-129-2. Le tableau
+fait apparaître l'utilisation faite de ces délégations au cours de l'exercice.
+
+Les commissaires aux comptes relatent, dans leur rapport, l'accomplissement de
+la mission qui leur est dévolue par les articles L. 823-9, L. 823-10 et L.
+823-11.
+
+L'assemblée délibère et statue sur toutes les questions relatives aux comptes
+annuels et, le cas échéant, aux comptes consolidés de l'exercice écoulé.
+
+Dans les sociétés dont les titres sont admis aux négociations sur un marché
+réglementé, lorsqu'une assemblée générale a statué sur des principes et
+critères dans les conditions prévues aux articles L. 225-37-2 ou L. 225-82-2,
+l'assemblée générale statue sur les éléments fixes, variables et exceptionnels
+composant la rémunération totale et les avantages de toute nature versés ou
+attribués au titre de l'exercice antérieur par des résolutions distinctes pour
+le président du conseil d'administration ou du conseil de surveillance, le
+directeur général, les directeurs généraux délégués, ou pour le président du
+directoire et les autres membres du directoire ou le directeur général unique.
+
+Les éléments de rémunération variables ou exceptionnels dont le versement a
+été conditionné à l'approbation par une assemblée générale ordinaire, dans les
+conditions prévues aux mêmes articles L. 225-37-2 ou L. 225-82-2, attribués au
+titre de l'exercice écoulé au président du conseil d'administration ou du
+conseil de surveillance, au directeur général, au président du directoire ou
+directeur général unique, aux directeurs généraux délégués ou aux autres
+membres du directoire ne peuvent être versés qu'après approbation de la
+rémunération par une assemblée générale des éléments de rémunération de la
+personne concernée dans les conditions prévues au dixième alinéa du présent
+article.
+
+Elle exerce les pouvoirs qui lui sont attribués notamment par l'article L.
+225-18, le quatrième alinéa de l'article L. 225-24, le troisième alinéa de
+l'article L. 225-40, le troisième alinéa de l'article L. 225-42 et par
+l'article L. 225-45 ou, le cas échéant, par l'article L. 225-75, le quatrième
+alinéa de l'article L. 225-78, l'article L. 225-83, le troisième alinéa de
+l'article L. 225-88 et le troisième alinéa de l'article L. 225-90.
 
 ### Version du 2017-07-14 au 2019-09-01 | LEGIARTI000035181737
 
@@ -335,7 +499,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2017-07-13| }).texte
+      { -- date_appréciation: |2012-03-23| }).texte
   assertion texte sous forme AucunTexte
 
 #[test]
@@ -457,4 +621,45 @@ champ d'application TestTexte2025:
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2025-01-01| }).texte
   assertion texte sous forme Ccoml225100_2025_01_01
+
+#[test]
+déclaration champ d'application TestTexte2016Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2016Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-10| }).texte
+  assertion texte sous forme Ccoml225100_2012_03_24
+
+#[test]
+déclaration champ d'application TestTexte2016:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2016:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2016-12-11| }).texte
+  assertion texte sous forme Ccoml225100_2016_12_11
+
+#[test]
+déclaration champ d'application TestTexte2017Veille:
+  résultat texte contenu Texte
+
+champ d'application TestTexte2017Veille:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-07-13| }).texte
+  assertion texte sous forme Ccoml225100_2016_12_11
+
+#[test]
+déclaration champ d'application TestClôture2014:
+  résultat r contenu DélaiApprobation
+
+champ d'application TestClôture2014:
+  # Exercice clos le 30 septembre 2014 : rédaction de 2012.
+  définition r égal à résultat de DélaiApprobation avec {
+    -- date_appréciation: |2014-09-30|
+  }
+  assertion r.date_limite = |2015-03-31|
 ```

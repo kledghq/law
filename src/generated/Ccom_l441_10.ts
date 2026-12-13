@@ -18,42 +18,83 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 31, 12, 31, 17, ["Code de commerce, article L441-10"])
-const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 38, 12, 38, 26, ["Code de commerce, article L441-10"])
-const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 39, 12, 39, 48, ["Code de commerce, article L441-10"])
-const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 40, 12, 40, 48, ["Code de commerce, article L441-10"])
-const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 41, 12, 41, 35, ["Code de commerce, article L441-10"])
-const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 42, 12, 42, 39, ["Code de commerce, article L441-10"])
-const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 43, 12, 43, 29, ["Code de commerce, article L441-10"])
-const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 51, 27, 51, 37, ["Texte applicable", "Code de commerce, article L441-10"])
-const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 56, 22, 56, 30, ["Texte applicable", "Code de commerce, article L441-10"])
-const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 60, 22, 60, 30, ["Texte applicable", "Code de commerce, article L441-10"])
-const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 64, 5, 65, 57, ["Texte applicable", "Code de commerce, article L441-10"])
-const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 79, 36, 79, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 82, 5, 82, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 82, 34, 82, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 85, 5, 85, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 88, 5, 90, 43, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 92, 49, 92, 76, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
-const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 117, 47, 117, 52, ["Version du 2019-04-26 au 2027-01-01", "Code de commerce, article L441-10"])
-const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 119, 5, 120, 34, ["Version du 2019-04-26 au 2027-01-01", "Code de commerce, article L441-10"])
-const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 146, 47, 146, 52, ["Version à compter du 2027-01-01", "Code de commerce, article L441-10"])
-const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 148, 5, 149, 34, ["Version à compter du 2027-01-01", "Code de commerce, article L441-10"])
-const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 157, 12, 157, 17, ["Tests", "Code de commerce, article L441-10"])
-const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 161, 5, 162, 52, ["Tests", "Code de commerce, article L441-10"])
-const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 163, 3, 163, 40, ["Tests", "Code de commerce, article L441-10"])
-const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 167, 12, 167, 13, ["Tests", "Code de commerce, article L441-10"])
-const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 172, 23, 175, 4, ["Tests", "Code de commerce, article L441-10"])
-const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 176, 3, 176, 47, ["Tests", "Code de commerce, article L441-10"])
-const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 180, 12, 180, 13, ["Tests", "Code de commerce, article L441-10"])
-const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 184, 23, 187, 4, ["Tests", "Code de commerce, article L441-10"])
-const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 188, 3, 188, 47, ["Tests", "Code de commerce, article L441-10"])
-const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 192, 12, 192, 13, ["Tests", "Code de commerce, article L441-10"])
-const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 197, 23, 200, 4, ["Tests", "Code de commerce, article L441-10"])
-const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 201, 3, 201, 47, ["Tests", "Code de commerce, article L441-10"])
-const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 205, 12, 205, 13, ["Tests", "Code de commerce, article L441-10"])
-const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 209, 23, 212, 4, ["Tests", "Code de commerce, article L441-10"])
-const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 213, 3, 213, 47, ["Tests", "Code de commerce, article L441-10"])
+const $P0 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 50, 12, 50, 17, ["Code de commerce, article L441-10"])
+const $P1 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 57, 12, 57, 26, ["Code de commerce, article L441-10"])
+const $P2 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 58, 12, 58, 48, ["Code de commerce, article L441-10"])
+const $P3 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 59, 12, 59, 48, ["Code de commerce, article L441-10"])
+const $P4 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 60, 12, 60, 35, ["Code de commerce, article L441-10"])
+const $P5 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 61, 12, 61, 39, ["Code de commerce, article L441-10"])
+const $P6 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 62, 12, 62, 29, ["Code de commerce, article L441-10"])
+const $P7 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 79, 12, 79, 31, ["Code de commerce, article L441-10"])
+const $P8 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 81, 12, 81, 36, ["Code de commerce, article L441-10"])
+const $P9 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 83, 12, 83, 20, ["Code de commerce, article L441-10"])
+const $P10 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 85, 12, 85, 29, ["Code de commerce, article L441-10"])
+const $P11 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 93, 27, 93, 37, ["Texte applicable", "Code de commerce, article L441-10"])
+const $P12 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 98, 22, 98, 30, ["Texte applicable", "Code de commerce, article L441-10"])
+const $P13 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 102, 22, 102, 30, ["Texte applicable", "Code de commerce, article L441-10"])
+const $P14 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 106, 5, 107, 57, ["Texte applicable", "Code de commerce, article L441-10"])
+const $P15 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 121, 36, 121, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P16 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 124, 5, 124, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P17 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 124, 34, 124, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P18 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 127, 5, 127, 63, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P19 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 130, 5, 132, 43, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P20 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 134, 49, 134, 76, ["Les délais, communs aux deux rédactions", "Code de commerce, article L441-10"])
+const $P21 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 146, 5, 147, 57, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P22 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 150, 5, 153, 6, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P23 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 158, 54, 158, 59, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P24 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 159, 22, 159, 59, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P25 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 165, 10, 165, 15, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P26 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 167, 5, 169, 34, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P27 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 167, 33, 167, 41, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P28 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 168, 41, 168, 49, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P29 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 169, 11, 169, 19, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P30 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 171, 43, 171, 48, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P31 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 173, 5, 173, 71, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P32 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 175, 52, 175, 57, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P33 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 177, 5, 177, 71, ["Le délai supplétif, commun aux deux rédactions", "Code de commerce, article L441-10"])
+const $P34 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 202, 47, 202, 52, ["Version du 2019-04-26 au 2027-01-01", "Code de commerce, article L441-10"])
+const $P35 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 204, 5, 205, 34, ["Version du 2019-04-26 au 2027-01-01", "Code de commerce, article L441-10"])
+const $P36 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 231, 47, 231, 52, ["Version à compter du 2027-01-01", "Code de commerce, article L441-10"])
+const $P37 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 233, 5, 234, 34, ["Version à compter du 2027-01-01", "Code de commerce, article L441-10"])
+const $P38 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 242, 12, 242, 17, ["Tests", "Code de commerce, article L441-10"])
+const $P39 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 246, 5, 247, 52, ["Tests", "Code de commerce, article L441-10"])
+const $P40 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 248, 3, 248, 40, ["Tests", "Code de commerce, article L441-10"])
+const $P41 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 252, 12, 252, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P42 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 257, 23, 260, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P43 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 261, 3, 261, 47, ["Tests", "Code de commerce, article L441-10"])
+const $P44 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 265, 12, 265, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P45 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 269, 23, 272, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P46 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 273, 3, 273, 47, ["Tests", "Code de commerce, article L441-10"])
+const $P47 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 277, 12, 277, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P48 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 282, 23, 285, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P49 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 286, 3, 286, 47, ["Tests", "Code de commerce, article L441-10"])
+const $P50 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 290, 12, 290, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P51 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 294, 23, 297, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P52 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 298, 3, 298, 47, ["Tests", "Code de commerce, article L441-10"])
+const $P53 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 302, 12, 302, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P54 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 306, 23, 313, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P55 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 314, 3, 314, 49, ["Tests", "Code de commerce, article L441-10"])
+const $P56 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 315, 3, 315, 38, ["Tests", "Code de commerce, article L441-10"])
+const $P57 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 316, 3, 316, 32, ["Tests", "Code de commerce, article L441-10"])
+const $P58 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 320, 12, 320, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P59 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 324, 23, 331, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P60 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 332, 3, 332, 38, ["Tests", "Code de commerce, article L441-10"])
+const $P61 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 333, 3, 333, 54, ["Tests", "Code de commerce, article L441-10"])
+const $P62 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 334, 3, 334, 32, ["Tests", "Code de commerce, article L441-10"])
+const $P63 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 338, 12, 338, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P64 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 342, 23, 349, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P65 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 350, 3, 350, 36, ["Tests", "Code de commerce, article L441-10"])
+const $P66 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 354, 12, 354, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P67 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 358, 23, 365, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P68 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 366, 3, 366, 54, ["Tests", "Code de commerce, article L441-10"])
+const $P69 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 367, 3, 367, 32, ["Tests", "Code de commerce, article L441-10"])
+const $P70 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 371, 12, 371, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P71 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 375, 23, 382, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P72 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 383, 3, 383, 54, ["Tests", "Code de commerce, article L441-10"])
+const $P73 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 384, 3, 384, 36, ["Tests", "Code de commerce, article L441-10"])
+const $P74 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 388, 12, 388, 13, ["Tests", "Code de commerce, article L441-10"])
+const $P75 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 393, 23, 400, 4, ["Tests", "Code de commerce, article L441-10"])
+const $P76 = R.pos("codes/code_de_commerce/partie_legislative/livre_4/titre_4/chapitre_1/section_3/sous_section_2/article_l441_10.catala_fr", 401, 3, 401, 38, ["Tests", "Code de commerce, article L441-10"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -78,6 +119,13 @@ export interface DelaiMaximalPaiement {
   readonly echeanceMaximale: R.CDate;
 }
 
+export interface DelaiDeReglement {
+  readonly echeanceSuppletive: R.CDate;
+  readonly plafondDuDelaiConvenu: R.CDate;
+  readonly echeance: R.CDate;
+  readonly dansLesPlafonds: boolean;
+}
+
 export interface TestAvant2019 {
   readonly texte: Texte;
 }
@@ -98,6 +146,30 @@ export interface TestPeriodique2027 {
   readonly r: DelaiMaximalPaiement;
 }
 
+export interface TestSuppletif {
+  readonly r: DelaiDeReglement;
+}
+
+export interface TestConvenuSoixanteJours {
+  readonly r: DelaiDeReglement;
+}
+
+export interface TestConvenuAuDela {
+  readonly r: DelaiDeReglement;
+}
+
+export interface TestFinDeMoisStipulee {
+  readonly r: DelaiDeReglement;
+}
+
+export interface TestPeriodique {
+  readonly r: DelaiDeReglement;
+}
+
+export interface TestSuppletifPremierJour {
+  readonly r: DelaiDeReglement;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -105,6 +177,15 @@ export interface TexteApplicableIn {
 export interface DelaiMaximalPaiementIn {
   readonly dateAppreciationIn: R.CDate;
   readonly facturePeriodiqueIn: boolean;
+}
+
+export interface DelaiDeReglementIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly dateReceptionOuExecutionIn: R.CDate;
+  readonly delaiConvenuIn: boolean;
+  readonly echeanceConvenueIn: R.CDate;
+  readonly facturePeriodiqueIn: boolean;
+  readonly finDeMoisStipuleeIn: boolean;
 }
 
 export interface TestAvant2019In {
@@ -122,7 +203,25 @@ export interface TestFinDecembre2026In {
 export interface TestPeriodique2027In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35];
+export interface TestSuppletifIn {
+}
+
+export interface TestConvenuSoixanteJoursIn {
+}
+
+export interface TestConvenuAuDelaIn {
+}
+
+export interface TestFinDeMoisStipuleeIn {
+}
+
+export interface TestPeriodiqueIn {
+}
+
+export interface TestSuppletifPremierJourIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -134,13 +233,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Ccom2027", R.UNIT, 2), loc[9]] as const);
+    texte1__1 = R.present([R.inj("Ccom2027", R.UNIT, 2), loc[13]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 4, 26)) >= 0)) {
-      texte1 = R.present([R.inj("Ccom2019", R.UNIT, 1), loc[8]] as const);
+      texte1 = R.present([R.inj("Ccom2019", R.UNIT, 1), loc[12]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -150,7 +249,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -196,8 +295,8 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
   facturePeriodique = delaiMaximalPaiementIn.facturePeriodiqueIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[10]] as const);
-  soixanteJours__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[11], dateAppreciation, R.duration(0, 0, 60)), loc[11]] as const);
+  texte = R.present([result1.texte, loc[14]] as const);
+  soixanteJours__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[15], dateAppreciation, R.duration(0, 0, 60)), loc[15]] as const);
   if (soixanteJours__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -205,7 +304,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     arg = soixanteJours__1.value;
     soixanteJours = arg[0];
   }
-  quaranteCinqJoursPuisFinDeMois__1 = R.present([dateFr.dernierJourDuMois(R.addDatDur(R.DateRounding.AbortOnRound, loc[13], dateAppreciation, R.duration(0, 0, 45))), loc[12]] as const);
+  quaranteCinqJoursPuisFinDeMois__1 = R.present([dateFr.dernierJourDuMois(R.addDatDur(R.DateRounding.AbortOnRound, loc[17], dateAppreciation, R.duration(0, 0, 45))), loc[16]] as const);
   if (quaranteCinqJoursPuisFinDeMois__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -213,7 +312,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     arg = quaranteCinqJoursPuisFinDeMois__1.value;
     quaranteCinqJoursPuisFinDeMois = arg[0];
   }
-  finDeMoisPuisQuaranteCinqJours__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[14], dateFr.dernierJourDuMois(dateAppreciation), R.duration(0, 0, 45)), loc[14]] as const);
+  finDeMoisPuisQuaranteCinqJours__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[18], dateFr.dernierJourDuMois(dateAppreciation), R.duration(0, 0, 45)), loc[18]] as const);
   if (finDeMoisPuisQuaranteCinqJours__1.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -221,7 +320,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     arg = finDeMoisPuisQuaranteCinqJours__1.value;
     finDeMoisPuisQuaranteCinqJours = arg[0];
   }
-  echeanceRegleGenerale__1 = R.present([dateFr.max(dateFr.max(soixanteJours, quaranteCinqJoursPuisFinDeMois), finDeMoisPuisQuaranteCinqJours), loc[15]] as const);
+  echeanceRegleGenerale__1 = R.present([dateFr.max(dateFr.max(soixanteJours, quaranteCinqJoursPuisFinDeMois), finDeMoisPuisQuaranteCinqJours), loc[19]] as const);
   if (echeanceRegleGenerale__1.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -229,7 +328,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     arg = echeanceRegleGenerale__1.value;
     echeanceRegleGenerale = arg[0];
   }
-  echeanceFacturePeriodique__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[16], dateAppreciation, R.duration(0, 0, 45)), loc[16]] as const);
+  echeanceFacturePeriodique__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[20], dateAppreciation, R.duration(0, 0, 45)), loc[20]] as const);
   if (echeanceFacturePeriodique__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -238,7 +337,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     echeanceFacturePeriodique = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[36]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -259,13 +358,13 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
     } else {
        echeanceMaximale1__2 = echeanceRegleGenerale;
     }
-    echeanceMaximale1 = R.present([echeanceMaximale1__2, loc[20]] as const);
+    echeanceMaximale1 = R.present([echeanceMaximale1__2, loc[37]] as const);
   } else {
      echeanceMaximale1 = R.absent;
   }
   if (echeanceMaximale1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[17]);
+      R.error("NoValue", loc[34]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -286,7 +385,7 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
       } else {
          echeanceMaximale1__3 = echeanceRegleGenerale;
       }
-      echeanceMaximale__1 = R.present([echeanceMaximale1__3, loc[18]] as const);
+      echeanceMaximale__1 = R.present([echeanceMaximale1__3, loc[35]] as const);
     } else {
        echeanceMaximale__1 = R.absent;
     }
@@ -305,6 +404,201 @@ export function delaiMaximalPaiement(delaiMaximalPaiementIn: DelaiMaximalPaiemen
   return { soixanteJours: soixanteJours, quaranteCinqJoursPuisFinDeMois: quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: echeanceRegleGenerale, echeanceFacturePeriodique: echeanceFacturePeriodique, echeanceMaximale: echeanceMaximale };
 }
 
+export function delaiDeReglement(delaiDeReglementIn: DelaiDeReglementIn): DelaiDeReglement {
+  let dateAppreciation!: R.CDate;
+  let dateReceptionOuExecution!: R.CDate;
+  let delaiConvenu!: boolean;
+  let echeanceConvenue!: R.CDate;
+  let facturePeriodique!: boolean;
+  let finDeMoisStipulee!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let plafonds!: R.Option<readonly [DelaiMaximalPaiement, R.SourcePosition]>;
+  let result__1!: DelaiMaximalPaiement;
+  let result1__1!: DelaiMaximalPaiement;
+  let echeanceSuppletive!: R.CDate;
+  let echeanceSuppletive__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let echeanceSuppletive1!: boolean;
+  let echeanceSuppletive1__1!: Texte;
+  let arg!: any;
+  let plafondDuDelaiConvenu!: R.CDate;
+  let plafondDuDelaiConvenu__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let plafondDuDelaiConvenu1!: boolean;
+  let plafondDuDelaiConvenu1__1!: Texte;
+  let plafondDuDelaiConvenu1__2!: R.CDate;
+  let plafondDuDelaiConvenu12!: DelaiMaximalPaiement;
+  let echeance!: R.CDate;
+  let echeance__1!: R.Option<readonly [R.CDate, R.SourcePosition]>;
+  let echeance1!: boolean;
+  let echeance1__1!: Texte;
+  let echeance1__2!: R.CDate;
+  let dansLesPlafonds!: boolean;
+  let dansLesPlafonds__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let dansLesPlafonds1!: boolean;
+  let dansLesPlafonds1__1!: Texte;
+  dateAppreciation = delaiDeReglementIn.dateAppreciationIn;
+  dateReceptionOuExecution = delaiDeReglementIn.dateReceptionOuExecutionIn;
+  delaiConvenu = delaiDeReglementIn.delaiConvenuIn;
+  echeanceConvenue = delaiDeReglementIn.echeanceConvenueIn;
+  facturePeriodique = delaiDeReglementIn.facturePeriodiqueIn;
+  finDeMoisStipulee = delaiDeReglementIn.finDeMoisStipuleeIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[21]] as const);
+  result__1 = delaiMaximalPaiement({ dateAppreciationIn: dateAppreciation, facturePeriodiqueIn: facturePeriodique });
+  result1__1 = { soixanteJours: result__1.soixanteJours, quaranteCinqJoursPuisFinDeMois: result__1.quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: result__1.finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: result__1.echeanceRegleGenerale, echeanceFacturePeriodique: result__1.echeanceFacturePeriodique, echeanceMaximale: result__1.echeanceMaximale };
+  plafonds = R.present([result1__1, loc[22]] as const);
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    echeanceSuppletive1__1 = arg[0];
+  }
+  if (echeanceSuppletive1__1.tag === "AucunTexte") {
+    echeanceSuppletive1 = true;
+  }
+  else if (echeanceSuppletive1__1.tag === "Ccom2019") {
+    echeanceSuppletive1 = false;
+  }
+  else if (echeanceSuppletive1__1.tag === "Ccom2027") {
+    echeanceSuppletive1 = false;
+  }
+  if ((!echeanceSuppletive1)) {
+    echeanceSuppletive__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[24], dateReceptionOuExecution, R.duration(0, 0, 30)), loc[24]] as const);
+  } else {
+     echeanceSuppletive__1 = R.absent;
+  }
+  if (echeanceSuppletive__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (echeanceSuppletive__1.tag === "Present") {
+    arg = echeanceSuppletive__1.value;
+    echeanceSuppletive = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafondDuDelaiConvenu1__1 = arg[0];
+  }
+  if (plafondDuDelaiConvenu1__1.tag === "AucunTexte") {
+    plafondDuDelaiConvenu1 = true;
+  }
+  else if (plafondDuDelaiConvenu1__1.tag === "Ccom2019") {
+    plafondDuDelaiConvenu1 = false;
+  }
+  else if (plafondDuDelaiConvenu1__1.tag === "Ccom2027") {
+    plafondDuDelaiConvenu1 = false;
+  }
+  if ((!plafondDuDelaiConvenu1)) {
+    if (facturePeriodique) {
+      if (plafonds.tag === "Absent") {
+        R.error("NoValue", loc[27]);
+      }
+      else if (plafonds.tag === "Present") {
+        arg = plafonds.value;
+        plafondDuDelaiConvenu12 = arg[0];
+      }
+      plafondDuDelaiConvenu1__2 = plafondDuDelaiConvenu12.echeanceFacturePeriodique;
+    } else {
+       if (finDeMoisStipulee) {
+         if (plafonds.tag === "Absent") {
+           R.error("NoValue", loc[28]);
+         }
+         else if (plafonds.tag === "Present") {
+           arg = plafonds.value;
+           plafondDuDelaiConvenu12 = arg[0];
+         }
+         plafondDuDelaiConvenu1__2 = plafondDuDelaiConvenu12.echeanceRegleGenerale;
+       } else {
+          if (plafonds.tag === "Absent") {
+            R.error("NoValue", loc[29]);
+          }
+          else if (plafonds.tag === "Present") {
+            arg = plafonds.value;
+            plafondDuDelaiConvenu12 = arg[0];
+          }
+          plafondDuDelaiConvenu1__2 = plafondDuDelaiConvenu12.soixanteJours;
+       }
+    }
+    plafondDuDelaiConvenu__1 = R.present([plafondDuDelaiConvenu1__2, loc[26]] as const);
+  } else {
+     plafondDuDelaiConvenu__1 = R.absent;
+  }
+  if (plafondDuDelaiConvenu__1.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (plafondDuDelaiConvenu__1.tag === "Present") {
+    arg = plafondDuDelaiConvenu__1.value;
+    plafondDuDelaiConvenu = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    echeance1__1 = arg[0];
+  }
+  if (echeance1__1.tag === "AucunTexte") {
+    echeance1 = true;
+  }
+  else if (echeance1__1.tag === "Ccom2019") {
+    echeance1 = false;
+  }
+  else if (echeance1__1.tag === "Ccom2027") {
+    echeance1 = false;
+  }
+  if ((!echeance1)) {
+    if (delaiConvenu) {
+      echeance1__2 = echeanceConvenue;
+    } else {
+       echeance1__2 = echeanceSuppletive;
+    }
+    echeance__1 = R.present([echeance1__2, loc[31]] as const);
+  } else {
+     echeance__1 = R.absent;
+  }
+  if (echeance__1.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (echeance__1.tag === "Present") {
+    arg = echeance__1.value;
+    echeance = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[32]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    dansLesPlafonds1__1 = arg[0];
+  }
+  if (dansLesPlafonds1__1.tag === "AucunTexte") {
+    dansLesPlafonds1 = true;
+  }
+  else if (dansLesPlafonds1__1.tag === "Ccom2019") {
+    dansLesPlafonds1 = false;
+  }
+  else if (dansLesPlafonds1__1.tag === "Ccom2027") {
+    dansLesPlafonds1 = false;
+  }
+  if ((!dansLesPlafonds1)) {
+    dansLesPlafonds__1 = R.present([((!delaiConvenu) || (R.compareDate(echeanceConvenue, plafondDuDelaiConvenu) <= 0)), loc[33]] as const);
+  } else {
+     dansLesPlafonds__1 = R.absent;
+  }
+  if (dansLesPlafonds__1.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (dansLesPlafonds__1.tag === "Present") {
+    arg = dansLesPlafonds__1.value;
+    dansLesPlafonds = arg[0];
+  }
+  return { echeanceSuppletive: echeanceSuppletive, plafondDuDelaiConvenu: plafondDuDelaiConvenu, echeance: echeance, dansLesPlafonds: dansLesPlafonds };
+}
+
 export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   let texte!: Texte;
   let result!: TexteApplicable;
@@ -314,9 +608,9 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   let testAvant2019__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2019, 4, 25) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[39]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[38]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -333,7 +627,7 @@ export function testAvant2019(testAvant2019In: TestAvant2019In): TestAvant2019 {
   }
   if ((!testAvant2019__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[40]);
   }
   return { texte: texte };
 }
@@ -346,9 +640,9 @@ export function testDixJanvier2026(testDixJanvier2026In: TestDixJanvier2026In): 
   let arg!: readonly [DelaiMaximalPaiement, R.SourcePosition];
   result = delaiMaximalPaiement({ dateAppreciationIn: R.date(2026, 1, 10), facturePeriodiqueIn: false });
   result1 = { soixanteJours: result.soixanteJours, quaranteCinqJoursPuisFinDeMois: result.quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: result.finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: result.echeanceRegleGenerale, echeanceFacturePeriodique: result.echeanceFacturePeriodique, echeanceMaximale: result.echeanceMaximale };
-  r__1 = R.present([result1, loc[25]] as const);
+  r__1 = R.present([result1, loc[42]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[41]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -356,7 +650,7 @@ export function testDixJanvier2026(testDixJanvier2026In: TestDixJanvier2026In): 
   }
   if ((!(R.compareDate(r.echeanceMaximale, R.date(2026, 3, 17)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[43]);
   }
   return { r: r };
 }
@@ -369,9 +663,9 @@ export function testVingtMars2026(testVingtMars2026In: TestVingtMars2026In): Tes
   let arg!: readonly [DelaiMaximalPaiement, R.SourcePosition];
   result = delaiMaximalPaiement({ dateAppreciationIn: R.date(2026, 3, 20), facturePeriodiqueIn: false });
   result1 = { soixanteJours: result.soixanteJours, quaranteCinqJoursPuisFinDeMois: result.quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: result.finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: result.echeanceRegleGenerale, echeanceFacturePeriodique: result.echeanceFacturePeriodique, echeanceMaximale: result.echeanceMaximale };
-  r__1 = R.present([result1, loc[28]] as const);
+  r__1 = R.present([result1, loc[45]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[44]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -379,7 +673,7 @@ export function testVingtMars2026(testVingtMars2026In: TestVingtMars2026In): Tes
   }
   if ((!(R.compareDate(r.echeanceMaximale, R.date(2026, 5, 31)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { r: r };
 }
@@ -392,9 +686,9 @@ export function testFinDecembre2026(testFinDecembre2026In: TestFinDecembre2026In
   let arg!: readonly [DelaiMaximalPaiement, R.SourcePosition];
   result = delaiMaximalPaiement({ dateAppreciationIn: R.date(2026, 12, 31), facturePeriodiqueIn: false });
   result1 = { soixanteJours: result.soixanteJours, quaranteCinqJoursPuisFinDeMois: result.quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: result.finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: result.echeanceRegleGenerale, echeanceFacturePeriodique: result.echeanceFacturePeriodique, echeanceMaximale: result.echeanceMaximale };
-  r__1 = R.present([result1, loc[31]] as const);
+  r__1 = R.present([result1, loc[48]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[47]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -402,7 +696,7 @@ export function testFinDecembre2026(testFinDecembre2026In: TestFinDecembre2026In
   }
   if ((!(R.compareDate(r.echeanceMaximale, R.date(2027, 3, 1)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[49]);
   }
   return { r: r };
 }
@@ -415,9 +709,9 @@ export function testPeriodique2027(testPeriodique2027In: TestPeriodique2027In): 
   let arg!: readonly [DelaiMaximalPaiement, R.SourcePosition];
   result = delaiMaximalPaiement({ dateAppreciationIn: R.date(2027, 1, 1), facturePeriodiqueIn: true });
   result1 = { soixanteJours: result.soixanteJours, quaranteCinqJoursPuisFinDeMois: result.quaranteCinqJoursPuisFinDeMois, finDeMoisPuisQuaranteCinqJours: result.finDeMoisPuisQuaranteCinqJours, echeanceRegleGenerale: result.echeanceRegleGenerale, echeanceFacturePeriodique: result.echeanceFacturePeriodique, echeanceMaximale: result.echeanceMaximale };
-  r__1 = R.present([result1, loc[34]] as const);
+  r__1 = R.present([result1, loc[51]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[50]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -425,7 +719,169 @@ export function testPeriodique2027(testPeriodique2027In: TestPeriodique2027In): 
   }
   if ((!(R.compareDate(r.echeanceMaximale, R.date(2027, 2, 15)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[35]);
+    R.error("AssertionFailed", loc[52]);
+  }
+  return { r: r };
+}
+
+export function testSuppletif(testSuppletifIn: TestSuppletifIn): TestSuppletif {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2026, 1, 10), dateReceptionOuExecutionIn: R.date(2026, 1, 5), delaiConvenuIn: false, echeanceConvenueIn: R.date(2026, 1, 10), facturePeriodiqueIn: false, finDeMoisStipuleeIn: false });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[54]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareDate(r.echeanceSuppletive, R.date(2026, 2, 4)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[55]);
+  }
+  if ((!(R.compareDate(r.echeance, R.date(2026, 2, 4)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[56]);
+  }
+  if ((!r.dansLesPlafonds)) {
+    r;
+    R.error("AssertionFailed", loc[57]);
+  }
+  return { r: r };
+}
+
+export function testConvenuSoixanteJours(testConvenuSoixanteJoursIn: TestConvenuSoixanteJoursIn): TestConvenuSoixanteJours {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2026, 1, 10), dateReceptionOuExecutionIn: R.date(2026, 1, 5), delaiConvenuIn: true, echeanceConvenueIn: R.date(2026, 3, 11), facturePeriodiqueIn: false, finDeMoisStipuleeIn: false });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[59]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareDate(r.echeance, R.date(2026, 3, 11)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(R.compareDate(r.plafondDuDelaiConvenu, R.date(2026, 3, 11)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[61]);
+  }
+  if ((!r.dansLesPlafonds)) {
+    r;
+    R.error("AssertionFailed", loc[62]);
+  }
+  return { r: r };
+}
+
+export function testConvenuAuDela(testConvenuAuDelaIn: TestConvenuAuDelaIn): TestConvenuAuDela {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2026, 1, 10), dateReceptionOuExecutionIn: R.date(2026, 1, 5), delaiConvenuIn: true, echeanceConvenueIn: R.date(2026, 3, 12), facturePeriodiqueIn: false, finDeMoisStipuleeIn: false });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[64]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[63]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.dansLesPlafonds))) {
+    r;
+    R.error("AssertionFailed", loc[65]);
+  }
+  return { r: r };
+}
+
+export function testFinDeMoisStipulee(testFinDeMoisStipuleeIn: TestFinDeMoisStipuleeIn): TestFinDeMoisStipulee {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2026, 1, 10), dateReceptionOuExecutionIn: R.date(2026, 1, 5), delaiConvenuIn: true, echeanceConvenueIn: R.date(2026, 3, 17), facturePeriodiqueIn: false, finDeMoisStipuleeIn: true });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[67]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[66]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareDate(r.plafondDuDelaiConvenu, R.date(2026, 3, 17)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[68]);
+  }
+  if ((!r.dansLesPlafonds)) {
+    r;
+    R.error("AssertionFailed", loc[69]);
+  }
+  return { r: r };
+}
+
+export function testPeriodique(testPeriodiqueIn: TestPeriodiqueIn): TestPeriodique {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2027, 1, 1), dateReceptionOuExecutionIn: R.date(2026, 12, 31), delaiConvenuIn: true, echeanceConvenueIn: R.date(2027, 2, 16), facturePeriodiqueIn: true, finDeMoisStipuleeIn: false });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[71]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareDate(r.plafondDuDelaiConvenu, R.date(2027, 2, 15)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(!r.dansLesPlafonds))) {
+    r;
+    R.error("AssertionFailed", loc[73]);
+  }
+  return { r: r };
+}
+
+export function testSuppletifPremierJour(testSuppletifPremierJourIn: TestSuppletifPremierJourIn): TestSuppletifPremierJour {
+  let r!: DelaiDeReglement;
+  let result!: DelaiDeReglement;
+  let result1!: DelaiDeReglement;
+  let r__1!: R.Option<readonly [DelaiDeReglement, R.SourcePosition]>;
+  let arg!: readonly [DelaiDeReglement, R.SourcePosition];
+  result = delaiDeReglement({ dateAppreciationIn: R.date(2019, 4, 26), dateReceptionOuExecutionIn: R.date(2019, 3, 31), delaiConvenuIn: false, echeanceConvenueIn: R.date(2019, 4, 26), facturePeriodiqueIn: false, finDeMoisStipuleeIn: false });
+  result1 = { echeanceSuppletive: result.echeanceSuppletive, plafondDuDelaiConvenu: result.plafondDuDelaiConvenu, echeance: result.echeance, dansLesPlafonds: result.dansLesPlafonds };
+  r__1 = R.present([result1, loc[75]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[74]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareDate(r.echeance, R.date(2019, 4, 30)) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[76]);
   }
   return { r: r };
 }
@@ -436,9 +892,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant20191!: TestAvant2019;
     let testAvant2019Test!: TestAvant2019;
     testAvant20191 = testAvant2019({  });
-    if ((!R.eq(loc[21], testAvant20191.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[38], testAvant20191.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant20191;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[38], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvant2019Test = testAvant20191;
     return testAvant2019Test;
@@ -566,6 +1022,144 @@ export const __tests: Record<string, () => unknown> = {
     }
     testPeriodique2027Test = testPeriodique20271;
     return testPeriodique2027Test;
+  },
+  "TestSupplétif": () => {
+    let testSuppletif1!: TestSuppletif;
+    let testSuppletifTest!: TestSuppletif;
+    testSuppletif1 = testSuppletif({  });
+    if ((!(R.compareDate(testSuppletif1.r.echeanceSuppletive, R.date(2026, 2, 4)) === 0))) {
+      testSuppletif1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSuppletif1.r.plafondDuDelaiConvenu, R.date(2026, 3, 11)) === 0))) {
+      testSuppletif1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSuppletif1.r.echeance, R.date(2026, 2, 4)) === 0))) {
+      testSuppletif1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSuppletif1.r.dansLesPlafonds === true))) {
+      testSuppletif1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testSuppletifTest = testSuppletif1;
+    return testSuppletifTest;
+  },
+  "TestConvenuSoixanteJours": () => {
+    let testConvenuSoixanteJours1!: TestConvenuSoixanteJours;
+    let testConvenuSoixanteJoursTest!: TestConvenuSoixanteJours;
+    testConvenuSoixanteJours1 = testConvenuSoixanteJours({  });
+    if ((!(R.compareDate(testConvenuSoixanteJours1.r.echeanceSuppletive, R.date(2026, 2, 4)) === 0))) {
+      testConvenuSoixanteJours1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testConvenuSoixanteJours1.r.plafondDuDelaiConvenu, R.date(2026, 3, 11)) === 0))) {
+      testConvenuSoixanteJours1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testConvenuSoixanteJours1.r.echeance, R.date(2026, 3, 11)) === 0))) {
+      testConvenuSoixanteJours1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testConvenuSoixanteJours1.r.dansLesPlafonds === true))) {
+      testConvenuSoixanteJours1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testConvenuSoixanteJoursTest = testConvenuSoixanteJours1;
+    return testConvenuSoixanteJoursTest;
+  },
+  "TestConvenuAuDelà": () => {
+    let testConvenuAuDela1!: TestConvenuAuDela;
+    let testConvenuAuDelaTest!: TestConvenuAuDela;
+    testConvenuAuDela1 = testConvenuAuDela({  });
+    if ((!(R.compareDate(testConvenuAuDela1.r.echeanceSuppletive, R.date(2026, 2, 4)) === 0))) {
+      testConvenuAuDela1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testConvenuAuDela1.r.plafondDuDelaiConvenu, R.date(2026, 3, 11)) === 0))) {
+      testConvenuAuDela1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testConvenuAuDela1.r.echeance, R.date(2026, 3, 12)) === 0))) {
+      testConvenuAuDela1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testConvenuAuDela1.r.dansLesPlafonds === false))) {
+      testConvenuAuDela1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testConvenuAuDelaTest = testConvenuAuDela1;
+    return testConvenuAuDelaTest;
+  },
+  "TestFinDeMoisStipulée": () => {
+    let testFinDeMoisStipulee1!: TestFinDeMoisStipulee;
+    let testFinDeMoisStipuleeTest!: TestFinDeMoisStipulee;
+    testFinDeMoisStipulee1 = testFinDeMoisStipulee({  });
+    if ((!(R.compareDate(testFinDeMoisStipulee1.r.echeanceSuppletive, R.date(2026, 2, 4)) === 0))) {
+      testFinDeMoisStipulee1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testFinDeMoisStipulee1.r.plafondDuDelaiConvenu, R.date(2026, 3, 17)) === 0))) {
+      testFinDeMoisStipulee1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testFinDeMoisStipulee1.r.echeance, R.date(2026, 3, 17)) === 0))) {
+      testFinDeMoisStipulee1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testFinDeMoisStipulee1.r.dansLesPlafonds === true))) {
+      testFinDeMoisStipulee1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testFinDeMoisStipuleeTest = testFinDeMoisStipulee1;
+    return testFinDeMoisStipuleeTest;
+  },
+  "TestPériodique": () => {
+    let testPeriodique1!: TestPeriodique;
+    let testPeriodiqueTest!: TestPeriodique;
+    testPeriodique1 = testPeriodique({  });
+    if ((!(R.compareDate(testPeriodique1.r.echeanceSuppletive, R.date(2027, 1, 30)) === 0))) {
+      testPeriodique1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPeriodique1.r.plafondDuDelaiConvenu, R.date(2027, 2, 15)) === 0))) {
+      testPeriodique1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testPeriodique1.r.echeance, R.date(2027, 2, 16)) === 0))) {
+      testPeriodique1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testPeriodique1.r.dansLesPlafonds === false))) {
+      testPeriodique1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testPeriodiqueTest = testPeriodique1;
+    return testPeriodiqueTest;
+  },
+  "TestSupplétifPremierJour": () => {
+    let testSuppletifPremierJour1!: TestSuppletifPremierJour;
+    let testSuppletifPremierJourTest!: TestSuppletifPremierJour;
+    testSuppletifPremierJour1 = testSuppletifPremierJour({  });
+    if ((!(R.compareDate(testSuppletifPremierJour1.r.echeanceSuppletive, R.date(2019, 4, 30)) === 0))) {
+      testSuppletifPremierJour1;
+      R.error("AssertionFailed", loc[7], "Automatic test for échéance_supplétive: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSuppletifPremierJour1.r.plafondDuDelaiConvenu, R.date(2019, 6, 25)) === 0))) {
+      testSuppletifPremierJour1;
+      R.error("AssertionFailed", loc[8], "Automatic test for plafond_du_délai_convenu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testSuppletifPremierJour1.r.echeance, R.date(2019, 4, 30)) === 0))) {
+      testSuppletifPremierJour1;
+      R.error("AssertionFailed", loc[9], "Automatic test for échéance: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSuppletifPremierJour1.r.dansLesPlafonds === true))) {
+      testSuppletifPremierJour1;
+      R.error("AssertionFailed", loc[10], "Automatic test for dans_les_plafonds: inconsistency between interpreter and runtime detected");
+    }
+    testSuppletifPremierJourTest = testSuppletifPremierJour1;
+    return testSuppletifPremierJourTest;
   },
 }
 
