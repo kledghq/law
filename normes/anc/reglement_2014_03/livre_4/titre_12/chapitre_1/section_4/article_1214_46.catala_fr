@@ -1,0 +1,212 @@
+> Module Pcg_1214_46
+
+## PCG (règlement ANC n° 2014-03), article 1214-46
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Cessions d'immobilisations et de valeurs mobilières de placement.** PCG,
+article 1214-46, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. Le champ d'application `Cession` donne, selon ce
+qui est cédé, le compte de créance débité du prix (462, ou 465 pour les
+valeurs mobilières de placement), le compte crédité du prix et le compte
+débité de la sortie de l'actif. Pour les immobilisations incorporelles et
+corporelles et les immobilisations financières autres que les titres de
+l'activité de portefeuille, le prix va à un compte de produits (757, 7671) et
+la valeur de l'actif sorti à un compte de charges (657, 6671), les
+amortissements déduits pour les premières. Pour les titres immobilisés de
+l'activité de portefeuille et les valeurs mobilières de placement, le résultat
+est net : un seul compte reçoit le prix et la sortie, de produits (7672,
+7673) quand la cession dégage un profit, de charges (6672, 6673) quand elle
+dégage une perte ; le compte d'actif sorti est 273 ou 50.
+
+```catala-metadata
+déclaration énumération ActifCédé:
+  -- ImmobilisationIncorporelleOuCorporelle
+  -- ImmobilisationFinancière
+  -- TitresDeLActivitéDePortefeuille
+  -- ValeursMobilièresDePlacement
+
+déclaration champ d'application Cession:
+  entrée actif contenu ActifCédé
+  # Pour les titres de l'activité de portefeuille et les valeurs mobilières
+  # de placement : la cession est génératrice d'un profit.
+  entrée profit contenu booléen
+  résultat compte_de_créance contenu entier
+  résultat compte_du_prix contenu entier
+  résultat compte_de_la_sortie contenu entier
+  # Le compte d'actif crédité, quand l'article le nomme (sinon le compte
+  # d'immobilisations concerné).
+  résultat compte_d_actif contenu optionnel de entier
+  résultat amortissements_déduits contenu booléen
+  # Le profit ou la perte est présenté net, dans un seul compte.
+  résultat résultat_net contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 169
+
+46 : Débiteurs divers et créditeurs divers
+
+Lors de la cession d'immobilisations incorporelles et corporelles, le compte
+462 « Créances sur cessions d'immobilisations » est débité du prix de cession
+des éléments cédés, par le crédit du compte 757 « Produits des cessions
+d’immobilisations incorporelles et corporelles » ; simultanément, le compte
+d'immobilisations concerné est crédité par le débit du compte 657 « Valeurs
+comptables des immobilisations incorporelles et corporelles cédées » ; les
+amortissements en sont déduits.
+
+Lors de la cession d’immobilisations financières autres que les titres
+immobilisés de l’activité de portefeuille, le compte 462 « Créances sur
+cessions d'immobilisations » est débité du prix de cession des éléments cédés,
+par le crédit du compte 7671 « Produits des cessions d’immobilisations
+financières » ; simultanément, le compte d'immobilisations concerné est
+crédité par le débit du compte
+
+6671 « Valeurs comptables des immobilisations financières cédées ».
+
+Lors de la cession de titres immobilisés de l’activité de portefeuille, le
+compte 462 « Créances sur cessions d'immobilisations » est débité du prix de
+cession des titres immobilisés de l’activité de portefeuille, par le crédit :
+
+• du compte 7672 « Produits nets sur cessions de titres immobilisés de
+l’activité de portefeuille », lorsque la cession est génératrice d'un profit ;
+simultanément, le compte 273 « Titres immobilisés de l'activité de
+portefeuille » est crédité par le débit du compte 7672 ;
+
+• du compte 6672 « Charges nettes sur cessions de titres immobilisés de
+l’activité de portefeuille », lorsque la cession est génératrice d'une perte ;
+simultanément, le compte 273 « Titres immobilisés de l'activité de
+portefeuille » est crédité par le débit du compte 6672.
+
+Lors de la cession de valeurs mobilières de placement, le compte 465 «
+Créances sur cessions de valeurs mobilières de placement » est débité, par le
+crédit :
+
+• du compte 7673 « Produits nets sur cessions de valeurs mobilières de
+placement », lorsque la cession est génératrice d'un profit ; simultanément,
+le compte 50 « Valeurs mobilières de placement » est crédité par le débit du
+compte 7673 ;
+
+• du compte 6673 « Charges nettes sur cessions de valeurs mobilières de
+placement », lorsque la cession est génératrice d'une perte ; simultanément,
+le compte 50 « Valeurs mobilières de placement » est crédité par le débit du
+compte 6673.
+
+Le compte 464 « Dettes sur acquisitions de valeurs mobilières de placement »
+enregistre à son crédit le montant des dettes relatives à l'acquisition de
+valeurs mobilières de placement ; le compte 50 « Valeurs mobilières de
+placement » est débité en contrepartie.
+
+Les opérations dont le solde peut être indifféremment soit débiteur, soit
+créditeur sont comptabilisées à des subdivisions ouvertes sous le compte 467 «
+Divers comptes débiteurs et produits à recevoir » ou le compte 468 « Divers
+comptes créditeurs et charges à payer ».
+
+```catala
+champ d'application Cession:
+  définition compte_de_créance égal à
+    selon actif sous forme
+    -- ValeursMobilièresDePlacement: 465
+    -- n'importe quel: 462
+
+  définition compte_du_prix égal à
+    selon actif sous forme
+    -- ImmobilisationIncorporelleOuCorporelle: 757
+    -- ImmobilisationFinancière: 7671
+    -- TitresDeLActivitéDePortefeuille: si profit alors 7672 sinon 6672
+    -- ValeursMobilièresDePlacement: si profit alors 7673 sinon 6673
+
+  # « simultanément, le compte d'immobilisations concerné est crédité par le
+  # débit du compte 657 » ; « 6671 » ; pour les titres et les valeurs
+  # mobilières, le même compte que le prix.
+  définition compte_de_la_sortie égal à
+    selon actif sous forme
+    -- ImmobilisationIncorporelleOuCorporelle: 657
+    -- ImmobilisationFinancière: 6671
+    -- n'importe quel: compte_du_prix
+
+  définition compte_d_actif égal à
+    selon actif sous forme
+    -- TitresDeLActivitéDePortefeuille: Présent contenu 273
+    -- ValeursMobilièresDePlacement: Présent contenu 50
+    -- n'importe quel: Absent
+
+  # « les amortissements en sont déduits ».
+  définition amortissements_déduits égal à
+    actif sous forme ImmobilisationIncorporelleOuCorporelle
+
+  définition résultat_net égal à
+    actif sous forme TitresDeLActivitéDePortefeuille
+    ou actif sous forme ValeursMobilièresDePlacement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCorporelle:
+  résultat r contenu Cession
+
+champ d'application TestCorporelle:
+  définition r égal à résultat de Cession avec {
+    -- actif: ImmobilisationIncorporelleOuCorporelle
+    -- profit: faux
+  }
+  assertion r.compte_de_créance = 462
+  assertion r.compte_du_prix = 757
+  assertion r.compte_de_la_sortie = 657
+  assertion r.amortissements_déduits
+  assertion non r.résultat_net
+  assertion r.compte_d_actif = Absent
+
+#[test]
+déclaration champ d'application TestFinancière:
+  résultat r contenu Cession
+
+champ d'application TestFinancière:
+  définition r égal à résultat de Cession avec {
+    -- actif: ImmobilisationFinancière
+    -- profit: vrai
+  }
+  assertion r.compte_du_prix = 7671
+  assertion r.compte_de_la_sortie = 6671
+  assertion non r.amortissements_déduits
+
+#[test]
+déclaration champ d'application TestTiapProfit:
+  résultat r contenu Cession
+
+champ d'application TestTiapProfit:
+  définition r égal à résultat de Cession avec {
+    -- actif: TitresDeLActivitéDePortefeuille
+    -- profit: vrai
+  }
+  assertion r.compte_du_prix = 7672
+  assertion r.compte_de_la_sortie = 7672
+  assertion r.compte_d_actif = Présent contenu 273
+  assertion r.résultat_net
+
+#[test]
+déclaration champ d'application TestTiapPerte:
+  résultat r contenu Cession
+
+champ d'application TestTiapPerte:
+  définition r égal à résultat de Cession avec {
+    -- actif: TitresDeLActivitéDePortefeuille
+    -- profit: faux
+  }
+  assertion r.compte_du_prix = 6672
+  assertion r.compte_de_la_sortie = 6672
+
+#[test]
+déclaration champ d'application TestVmpPerte:
+  résultat r contenu Cession
+
+champ d'application TestVmpPerte:
+  définition r égal à résultat de Cession avec {
+    -- actif: ValeursMobilièresDePlacement
+    -- profit: faux
+  }
+  assertion r.compte_de_créance = 465
+  assertion r.compte_du_prix = 6673
+  assertion r.compte_d_actif = Présent contenu 50
+```
