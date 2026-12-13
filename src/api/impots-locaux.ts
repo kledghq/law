@@ -26,6 +26,7 @@ import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
+import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
 import * as VehWeighted from '../generated/Cibs_l421_108.js'
 import * as VehPeriod from '../generated/Cibs_d421_48.js'
 import * as FilingPeriod from '../generated/Cibs_d161_27.js'
@@ -724,6 +725,34 @@ export function vehicleTaxFilingPeriod(input: { asOf: string; regime: CibsFiling
   if (input.regime !== 'monthly' && input.regime !== 'quarterly') sources.push(art('CIBS, art. D161-27', 'LEGIARTI000049803714'))
   const form = input.regime === 'monthly' || input.regime === 'quarterly' ? '3310-A' : input.regime === 'simplified' ? '3517-S' : null
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources, period: kinds[tag], form }
+}
+
+/**
+ * The contribution complémentaire to the CVAE instituted by the loi de
+ * finances pour 2025 (loi n° 2025-127, art. 62, V): due on the CVAE of the
+ * year 2025 only (B, C), at 47,4 % (D), paid by a single instalment of 100 %
+ * by 2025-09-15 and settled by 2026-05-05 (F), outside the cap on value
+ * added (G). `year` is the year of the CVAE; `cvaeCents` the CVAE due for
+ * it. No rule before 2025-02-16.
+ */
+export function cvaeComplementaryContribution(input: { asOf: string; year: number; cvaeCents: number }): Dated<{ due: boolean; rate: number; contributionCents: number; instalmentDueDate: string; settlementDueDate: string; outsideValueAddedCap: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Cvae2025.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  if (!Number.isInteger(input.year)) throw new RangeError(`year must be a whole year, got ${input.year}`)
+  const r = Cvae2025.contributionComplementaire({ dateAppreciationIn: asOf, anneeCotisationIn: BigInt(input.year), cotisationIn: money(input.cvaeCents, 'cvaeCents') })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('Loi n° 2025-127 du 14 février 2025, art. 62, V', 'LEGIARTI000051173263')],
+    due: r.due,
+    rate: Number(r.taux.num) / Number(r.taux.den),
+    contributionCents: cents(r.contribution),
+    instalmentDueDate: iso(r.dateAcompte),
+    settlementDueDate: iso(r.dateLiquidation),
+    outsideValueAddedCap: r.plafonnementExclu,
+  }
 }
 
 // Rounding to the euro of the sums to pay (CGI art. 1724; CIBS art. L171-3 for the taxes of the CIBS)
