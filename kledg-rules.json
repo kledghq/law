@@ -1,0 +1,130 @@
+{
+  "lib/accounting/fiscal-year-duration.ts": {
+    "status": "not-suited",
+    "note": "24 months is the registries' practice; no text held here sets it"
+  },
+  "lib/accounting/services/entry-lifecycle.service.ts": {
+    "status": "no-rule",
+    "note": "entry workflow; cites the texts on records, computes no legal value"
+  },
+  "lib/annexe/get-annexe.service.ts": {
+    "status": "no-rule",
+    "note": "loads the annex; converts a rate for display"
+  },
+  "lib/budgets/manage-budgets.service.ts": {
+    "status": "no-rule",
+    "note": "input bound"
+  },
+  "lib/budgets/report.ts": {
+    "status": "no-rule",
+    "note": "budget variance, a management figure"
+  },
+  "lib/cash-forecast/flows.ts": {
+    "status": "no-rule",
+    "note": "cadence of recurring flows"
+  },
+  "lib/companies/company-wizard.ts": {
+    "status": "not-suited",
+    "note": "same 24-month practice for the first fiscal year; shareholder count is a product limit"
+  },
+  "lib/corporate-tax/deadline-links.ts": {
+    "status": "no-rule",
+    "note": "links deadlines to the page; a pattern, no value"
+  },
+  "lib/deadlines/load-deadlines.service.ts": {
+    "status": "no-rule",
+    "note": "loads the facts; the rules are in engine.ts"
+  },
+  "lib/fixed-assets/create-fixed-asset.service.ts": {
+    "status": "no-rule",
+    "note": "stores an asset; the rules are in plan-rules.ts and depreciation-plan.ts"
+  },
+  "lib/invoices/oss.ts": {
+    "status": "not-suited",
+    "note": "highest standard rate of the member states (27 %); the other states' laws are not held here"
+  },
+  "lib/invoices/stripe-mapping.ts": {
+    "status": "no-rule",
+    "note": "converts Stripe's tax percentages to basis points"
+  },
+  "lib/liasse/get-liasse.service.ts": {
+    "status": "no-rule",
+    "note": "loads the liasse; converts a share percentage"
+  },
+  "lib/management-fees/compute.ts": {
+    "status": "no-rule",
+    "note": "invoice line rounding of a contractual fee"
+  },
+  "lib/management-fees/rules.ts": {
+    "status": "not-suited",
+    "note": "usual markup of 5 to 10 % is administrative practice on intra-group services, not a text"
+  },
+  "lib/mcp/corporate-tax-tools.ts": {
+    "status": "no-rule",
+    "note": "tool output in euros"
+  },
+  "lib/mcp/full-control/chart.ts": {
+    "status": "no-rule",
+    "note": "upload size limit"
+  },
+  "lib/mcp/full-control/invoices.ts": {
+    "status": "no-rule",
+    "note": "upload size limit"
+  },
+  "lib/mcp/full-control/year-end.ts": {
+    "status": "no-rule",
+    "note": "tool descriptions and unit conversions"
+  },
+  "lib/mcp/remuneration-tools.ts": {
+    "status": "no-rule",
+    "note": "tool output in euros"
+  },
+  "lib/mcp/views/builders.ts": {
+    "status": "no-rule",
+    "note": "view formatting"
+  },
+  "lib/payroll-tax/load-payroll-tax.service.ts": {
+    "status": "no-rule",
+    "note": "converts a typed percentage"
+  },
+  "lib/payroll-tax/schemas.ts": {
+    "status": "no-rule",
+    "note": "input validation of typed percentages"
+  },
+  "lib/provisions/doubtful-receivables.service.ts": {
+    "status": "not-suited",
+    "note": "30, 60 and 90 days are review buckets, not a legal rule"
+  },
+  "lib/receipts/match-receipt.ts": {
+    "status": "not-suited",
+    "note": "receipt matching scores, a product heuristic"
+  },
+  "lib/remuneration/load-remuneration.service.ts": {
+    "status": "no-rule",
+    "note": "loads the simulator inputs"
+  },
+  "lib/reports/financial-indicators/indicators.ts": {
+    "status": "not-suited",
+    "note": "management ratios with no text"
+  },
+  "lib/reports/get-monthly-pnl.service.ts": {
+    "status": "no-rule",
+    "note": "report window in months"
+  },
+  "lib/rules-library/catalog/sources.ts": {
+    "status": "no-rule",
+    "note": "labels and links of sources"
+  },
+  "lib/simple/asset-lifetimes.ts": {
+    "status": "not-suited",
+    "note": "usual useful lives are BOFiP (BOI-BIC-AMT-10-40-30), outside the texts held here"
+  },
+  "lib/utils/money.ts": {
+    "status": "no-rule",
+    "note": "generic money arithmetic"
+  },
+  "lib/vat-returns/record-vat-filing.service.ts": {
+    "status": "no-rule",
+    "note": "records a filing; the rules are in compute.ts and checks.ts"
+  }
+}

@@ -5,6 +5,18 @@
                       suited; and the coverage of each text (codes and ANC
                       regulations): articles, cited by Kledg, in Catala
     kledg.py check    fail when MATRIX.md differs from what matrix writes
+    kledg.py rules    write COVERAGE.md: every rule module of Kledg's lib/
+                      (a file holding legal rates, thresholds, ceilings,
+                      day counts or PCG account lists, or computing a tax,
+                      a deadline or a form box from a cited text) and
+                      whether it calls @kledg/law, is checked against it by
+                      a parity test, or is still local
+    kledg.py rules-check  fail when COVERAGE.md is not up to date
+
+The status of a rule module can be set by hand in kledg-rules.json:
+{"lib/x/y.ts": {"status": "not-suited" | "no-rule", "note": "why"}}:
+"not-suited", a rule no text here can hold (a product choice, a value set
+outside the texts); "no-rule", a file the scan picks that holds no rule.
 
 Kledg is read from a checkout (KLEDG_REPO, default ../kledg next to this
 repository): the .ts and .tsx files under lib/, app/ and components/,
@@ -295,6 +307,114 @@ def matrix():
     return "\n".join(lines) + "\n"
 
 
+RULES_FILE = os.path.join(ROOT, "kledg-rules.json")
+COVERAGE = os.path.join(ROOT, "COVERAGE.md")
+# Names of constants that hold a legal value: a rate, a threshold, a ceiling, a day count, a scale.
+RULE_NAME = re.compile(r"(RATE|_BP\b|BP_|THRESHOLD|CEILING|CAP\b|_CAP_|MINIMUM|MAXIMUM|PERCENT|_DAYS?\b|DAYS_|MONTHS?\b|PLAFOND|SEUIL|SMIC|PASS\b|PASS_|LIMIT|ABATEMENT|ALLOWANCE|SCALE|BRACKET|TARIFF|DEADLINE|COEFFICIENT|_CENTS\b|FRANCHISE|DECOTE|QUOTA|SHARE)")
+# Names that hold a legal value whatever the file: a weaker name (a day count, a limit) counts only in a file that cites a text.
+LEGAL_NAME = re.compile(r"(RATE|_BP\b|BP_|THRESHOLD|CEILING|PLAFOND|SEUIL|SMIC|PASS\b|PASS_|ABATEMENT|ALLOWANCE|SCALE|BRACKET|TARIFF|COEFFICIENT|FRANCHISE|DECOTE|QUOTE_PART|MINIMUM_BASE)")
+CONST = re.compile(r"^(?:export\s+)?const\s+([A-Z][A-Z0-9_]{2,})\b[^=\n]*=\s*(.*)$", re.M)
+# Arithmetic on amounts or dates in a file that cites a text: a computed rule.
+COMPUTES = re.compile(r"(Cents\s*[*/]|[*/]\s*\w*(?:Bp|Rate|Percent)\b|Math\.(?:round|floor|ceil)\(|addDays|addMonths|addYears|roundEuros|roundToEuro|prorat)")
+NUMERIC = re.compile(r"(?<![\w.])\d[\d_]*(?:\.\d+)?(?![\w])")
+RULE_STATUSES = {"law": "Calls @kledg/law", "parity": "Parity-tested", "not-suited": "Not suited", "no-rule": "No rule", "local": "Local"}
+
+
+def test_imports():
+    """Test files of Kledg that import @kledg/law, and the Kledg modules they import."""
+    checked = set()
+    for top in SOURCE_DIRS:
+        for d, _, fs in os.walk(os.path.join(KLEDG, top)):
+            if "node_modules" in d:
+                continue
+            for f in fs:
+                if not re.search(r"\.(test|spec)\.tsx?$", f):
+                    continue
+                with open(os.path.join(d, f), encoding="utf-8") as h:
+                    src = h.read()
+                if "@kledg/law" not in src:
+                    continue
+                for m in re.finditer(r"from\s+'([^']+)'", src):
+                    target = m.group(1)
+                    if target.startswith("@/"):
+                        base = target[2:]
+                    elif target.startswith("."):
+                        base = os.path.relpath(os.path.normpath(os.path.join(d, target)), KLEDG)
+                    else:
+                        continue
+                    checked.add(re.sub(r"\.(tsx?|js)$", "", base))
+    return checked
+
+
+def rule_modules():
+    by_num, by_id = index()
+    checked = test_imports()
+    with open(RULES_FILE, encoding="utf-8") as h:
+        manual = json.load(h)
+    rows = []
+    for p in kledg_files():
+        rel = os.path.relpath(p, KLEDG)
+        if not rel.startswith("lib/"):
+            continue
+        with open(p, encoding="utf-8") as h:
+            src = h.read()
+        cites = any(True for _ in citations(src, by_num, by_id))
+        consts = [n for n, v in CONST.findall(src) if NUMERIC.search(v) and (LEGAL_NAME.search(n) or (cites and RULE_NAME.search(n)))]
+        computes = bool(cites and COMPUTES.search(src))
+        if not consts and not computes:
+            continue
+        calls = re.search(r"from\s+'@kledg/law(?:/[^']*)?'", src) is not None
+        if rel in manual:
+            status = manual[rel]["status"]
+        elif calls:
+            status = "law"
+        elif re.sub(r"\.tsx?$", "", rel) in checked:
+            status = "parity"
+        else:
+            status = "local"
+        rows.append((rel, status, consts, manual.get(rel, {}).get("note", "")))
+    return sorted(rows, key=lambda r: natural(r[0]))
+
+
+def coverage():
+    rows = rule_modules()
+    counts = defaultdict(int)
+    for _, status, _, _ in rows:
+        counts[status] += 1
+    total = len(rows)
+    done = total - counts["local"]
+    out = ["# Coverage of Kledg's rules by @kledg/law", ""]
+    out += [
+        "Written by `python3 -I scripts/kledg.py rules` from Kledg's `lib/` (tests left",
+        "out). A rule module is a file that holds a constant named like a legal value",
+        "(rate, threshold, ceiling, day count, scale) with a number in it, or that cites",
+        "a text and computes on amounts or dates. Its status: it imports `@kledg/law`;",
+        "a test compares it with `@kledg/law` (allowed for modules a client component",
+        "imports); it is set by hand in `kledg-rules.json` (not suited, no rule); or it",
+        "is local. The goal is no local module. A module that imports `@kledg/law` may",
+        "still hold local constants: they are listed under it.",
+        "",
+        f"**{done} of {total} rule modules covered ({(100 * done // total) if total else 100} %).**",
+        "",
+        "| Status | Modules |",
+        "|---|---|",
+    ]
+    out += [f"| {RULE_STATUSES[k]} | {counts[k]} |" for k in RULE_STATUSES if counts[k]]
+    for key in ("local", "law", "parity", "not-suited", "no-rule"):
+        part = [r for r in rows if r[1] == key]
+        if not part:
+            continue
+        out += ["", f"## {RULE_STATUSES[key]}", ""]
+        for rel, _, consts, note in part:
+            line = f"- `{rel}`"
+            if consts:
+                line += ": " + ", ".join(f"`{c}`" for c in consts[:12]) + (f" and {len(consts) - 12} more" if len(consts) > 12 else "")
+            if note:
+                line += f" ({note})"
+            out.append(line)
+    return "\n".join(out) + "\n"
+
+
 def short(text):
     return {CGI: "CGI", PCG: "PCG", "Livre des procédures fiscales": "LPF", "Code des impositions sur les biens et services": "CIBS"}.get(text, text.replace("Code général des impôts, annexe", "CGI ann."))
 
@@ -316,6 +436,15 @@ def main():
             if h.read() != matrix():
                 sys.exit("MATRIX.md is not up to date: python3 -I scripts/kledg.py matrix")
         print("MATRIX.md up to date")
+    elif cmd == "rules":
+        with open(COVERAGE, "w", encoding="utf-8") as h:
+            h.write(coverage())
+        print(f"COVERAGE.md written from {KLEDG}")
+    elif cmd == "rules-check":
+        with open(COVERAGE, encoding="utf-8") as h:
+            if h.read() != coverage():
+                sys.exit("COVERAGE.md is not up to date: python3 -I scripts/kledg.py rules")
+        print("COVERAGE.md up to date")
     else:
         sys.exit(__doc__)
 
