@@ -15,6 +15,7 @@ import * as SarlMeetings from '../generated/Ccom_l223_27.js'
 import * as SarlMajority from '../generated/Ccom_l223_29.js'
 import * as SarlStatutes from '../generated/Ccom_l223_30.js'
 import * as Eurl from '../generated/Ccom_l223_31.js'
+import * as SaExtraordinary from '../generated/Ccom_l225_96.js'
 import * as SaVote from '../generated/Ccom_l225_98.js'
 import * as Sa from '../generated/Ccom_l225_100.js'
 import * as Sas from '../generated/Ccom_l227_9.js'
@@ -30,11 +31,15 @@ function whole(n: number, name: string): R.Integer {
 // Version of each article -> its LEGIARTI id
 
 const SNC_SOURCES: Record<Exclude<Snc.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml2217_2004_12_22: [art('Code de commerce, art. L221-7, al. 1 (version 2004-2017)', 'LEGIARTI000006222502')],
+  Ccoml2217_2017_07_14: [art('Code de commerce, art. L221-7, al. 1 (version du 14 juillet 2017)', 'LEGIARTI000035181810')],
   Ccoml2217_2017_07_22: [art('Code de commerce, art. L221-7, al. 1 (version 2017-2020)', 'LEGIARTI000035255464')],
   Ccoml2217_2021_01_01: [art('Code de commerce, art. L221-7, al. 1 (version 2021-2024)', 'LEGIARTI000042339445')],
   Ccoml2217_2025_01_01: [art('Code de commerce, art. L221-7, al. 1', 'LEGIARTI000048535087')],
 }
 const SARL_SOURCES: Record<Exclude<Sarl.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22326_2012_03_24: [art('Code de commerce, art. L223-26, al. 1 (version 2012-2014)', 'LEGIARTI000025576512')],
+  Ccoml22326_2014_08_03: [art('Code de commerce, art. L223-26, al. 1 (version 2014-2017)', 'LEGIARTI000029329309')],
   Ccoml22326_2017_07_14: [art('Code de commerce, art. L223-26, al. 1 (version 2017-2024)', 'LEGIARTI000035181800')],
   Ccoml22326_2025_01_01: [art('Code de commerce, art. L223-26, al. 1', 'LEGIARTI000048535091')],
 }
@@ -42,6 +47,8 @@ const EURL_SOURCES: Record<Exclude<Eurl.Texte['tag'], 'AucunTexte'>, LawSource[]
   Ccoml22331_2008_08_06: [art('Code de commerce, art. L223-31, al. 2', 'LEGIARTI000019291719')],
 }
 const SA_SOURCES: Record<Exclude<Sa.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml225100_2012_03_24: [art('Code de commerce, art. L225-100, al. 1 (version 2012-2016)', 'LEGIARTI000025576520')],
+  Ccoml225100_2016_12_11: [art('Code de commerce, art. L225-100, al. 1 (version 2016-2017)', 'LEGIARTI000033614139')],
   Ccoml225100_2017_07_14: [art('Code de commerce, art. L225-100, I (version 2017-2019)', 'LEGIARTI000035181737')],
   Ccoml225100_2019_09_01: [art('Code de commerce, art. L225-100, I (version de septembre 2019)', 'LEGIARTI000038610470')],
   Ccoml225100_2019_11_29: [art('Code de commerce, art. L225-100, I (version 2019-2020)', 'LEGIARTI000039427445')],
@@ -70,6 +77,11 @@ const SA_VOTE_SOURCES: Record<Exclude<SaVote.Texte['tag'], 'AucunTexte'>, LawSou
   Ccoml22598_2019_07_21: [art('Code de commerce, art. L225-98 (version 2019-2020)', 'LEGIARTI000038799445')],
   Ccoml22598_2021_01_01: [art('Code de commerce, art. L225-98', 'LEGIARTI000042339455')],
 }
+const SA_EXTRAORDINARY_SOURCES: Record<Exclude<SaExtraordinary.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Ccoml22596_2009_04_01: [art('Code de commerce, art. L225-96 (version 2009-2019)', 'LEGIARTI000020148459')],
+  Ccoml22596_2019_07_21: [art('Code de commerce, art. L225-96 (version 2019-2020)', 'LEGIARTI000038799448')],
+  Ccoml22596_2021_01_01: [art('Code de commerce, art. L225-96', 'LEGIARTI000042339458')],
+}
 const WRITTEN_SOURCES: Record<Exclude<Written.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
   Ccomr22322_2007_03_27: [art('Code de commerce, art. R223-22, al. 2', 'LEGIARTI000006260426')],
 }
@@ -94,7 +106,7 @@ export interface ApprovalDeadline {
    * the statuts do.
    */
   deadline: string | null
-  /** The deadline can be extended by a court decision (SARL, SA), which this rule does not know. */
+  /** The article reserves an extension by a court decision (SA; SARL from 3 August 2014), which this rule does not know. */
   extendableByCourt: boolean
 }
 
@@ -123,7 +135,8 @@ export function accountsApprovalDeadline(input: { form: ApprovalDeadlineForm; cl
     case 'SARL': {
       const { texte } = Sarl.texteApplicable({ dateAppreciationIn: asOf })
       if (texte.tag === 'AucunTexte') return none
-      return found(texte.tag, SARL_SOURCES, Sarl.delaiApprobation({ dateAppreciationIn: asOf }).dateLimite, true)
+      const r = Sarl.delaiApprobation({ dateAppreciationIn: asOf })
+      return found(texte.tag, SARL_SOURCES, r.dateLimite, r.prolongeableParJustice)
     }
     case 'EURL': {
       const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
@@ -354,15 +367,42 @@ export interface SaOrdinaryMeetingVoteInput {
   votesFor: number
   votesAgainst: number
   secondCall?: boolean
+  /** Quorum of the statuts on first call, in percent of the voting shares, when they set one (decimals allowed). */
+  statutoryQuorumPercent?: number
+  /** Shares admitted to trading on a regulated market: until 2020 the statuts could not raise the quorum; default false. */
+  listed?: boolean
 }
+
+export interface SaMeetingVote {
+  /** Legal quorum of this call, in percent of the voting shares (0: none). */
+  legalQuorumPercent: number
+  /** The statuts may set a higher quorum. */
+  statutoryQuorumAllowed: boolean
+  /** Quorum that applies: the legal one, or the higher one of the statuts when they may set it. */
+  requiredQuorumPercent: number
+  quorumMet: boolean
+  adopted: boolean
+}
+
+/** A percent of the voting shares as a fraction (33.33 -> 0.3333). */
+function quorumFraction(percent: number | undefined, name: string): R.Decimal {
+  if (percent === undefined) return new R.Decimal(0n)
+  if (!Number.isFinite(percent) || percent < 0 || percent > 100) throw new RangeError(`${name} must be a percent from 0 to 100, got ${percent}`)
+  const d = R.Decimal.of(String(percent))
+  return new R.Decimal(d.num, d.den * 100n)
+}
+
+/** A fraction as a percent, to the ten-thousandth. */
+const percentOf = (d: R.Decimal) => Number((d.num * 1_000_000n) / d.den) / 10_000
 
 /**
  * Quorum and majority of the ordinary general meeting of an SA: a fifth of
- * the voting shares on first call; majority of the votes cast from
- * 21 July 2019, of the votes present or represented before (an abstention
- * then counts against). A higher quorum of the statuts is not known here.
+ * the voting shares on first call, or the higher quorum of the statuts
+ * (until 2020 in unlisted companies only), none on second call; majority
+ * of the votes cast from 21 July 2019, of the votes present or represented
+ * before (an abstention then counts against).
  */
-export function saOrdinaryMeetingVote(input: SaOrdinaryMeetingVoteInput): Dated<{ quorumMet: boolean; adopted: boolean }> {
+export function saOrdinaryMeetingVote(input: SaOrdinaryMeetingVoteInput): Dated<SaMeetingVote> {
   const asOf = day(input.asOf)
   const { texte } = SaVote.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -374,8 +414,58 @@ export function saOrdinaryMeetingVote(input: SaOrdinaryMeetingVoteInput): Dated<
     voixPourIn: whole(input.votesFor, 'votesFor'),
     voixContreIn: whole(input.votesAgainst, 'votesAgainst'),
     deuxiemeConvocationIn: input.secondCall ?? false,
+    quorumStatutaireIn: quorumFraction(input.statutoryQuorumPercent, 'statutoryQuorumPercent'),
+    actionsAdmisesSurUnMarcheReglementeIn: input.listed ?? false,
   })
-  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: SA_VOTE_SOURCES[texte.tag], quorumMet: r.quorumAtteint, adopted: r.adoptee }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: SA_VOTE_SOURCES[texte.tag],
+    legalQuorumPercent: percentOf(r.quorumLegal),
+    statutoryQuorumAllowed: r.quorumStatutairePermis,
+    requiredQuorumPercent: percentOf(r.quorumRequis),
+    quorumMet: r.quorumAtteint,
+    adopted: r.adoptee,
+  }
+}
+
+// SA: extraordinary general meeting (C. com. L225-96)
+
+/**
+ * Quorum and majority of the extraordinary general meeting of an SA: a
+ * quarter of the voting shares on first call, a fifth on second call, or
+ * the higher quorums of the statuts (until 2020 in unlisted companies
+ * only); two thirds of the votes cast from 21 July 2019, of the votes
+ * present or represented before. `statutoryQuorumPercent` is the quorum of
+ * the statuts for the call held.
+ */
+export function saExtraordinaryMeetingVote(input: SaOrdinaryMeetingVoteInput): Dated<SaMeetingVote> {
+  const asOf = day(input.asOf)
+  const { texte } = SaExtraordinary.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = SaExtraordinary.assembleeExtraordinaire({
+    dateAppreciationIn: asOf,
+    actionsAvecDroitDeVoteIn: whole(input.votingShares, 'votingShares'),
+    actionsPresentesIn: whole(input.presentShares, 'presentShares'),
+    voixPresentesIn: whole(input.presentVotes ?? input.presentShares, 'presentVotes'),
+    voixPourIn: whole(input.votesFor, 'votesFor'),
+    voixContreIn: whole(input.votesAgainst, 'votesAgainst'),
+    deuxiemeConvocationIn: input.secondCall ?? false,
+    quorumStatutaireIn: quorumFraction(input.statutoryQuorumPercent, 'statutoryQuorumPercent'),
+    actionsAdmisesSurUnMarcheReglementeIn: input.listed ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: SA_EXTRAORDINARY_SOURCES[texte.tag],
+    legalQuorumPercent: percentOf(r.quorumLegal),
+    statutoryQuorumAllowed: r.quorumStatutairePermis,
+    requiredQuorumPercent: percentOf(r.quorumRequis),
+    quorumMet: r.quorumAtteint,
+    adopted: r.adoptee,
+  }
 }
 
 // SARL: written consultation, fifteen days to vote (C. com. R223-22)
