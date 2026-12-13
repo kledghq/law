@@ -4,17 +4,27 @@
 
 _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre II : Modèles de bilan et de compte de résultat ; Section 1 : Système de base ; Sous-section 2 : Modèle de compte de résultat (produits et charges hors taxes)_
 
-**Compte de résultat du système de base, en liste.** PCG, article 821-2,
-dans la consolidation de l'ANC au 1er janvier 2026, la seule version que ce
-dépôt tient. `CompteDeRésultat` prend les montants des postes du modèle et
-donne ses totaux et soldes : total des produits d'exploitation (I) et des
-charges d'exploitation (II), résultat d'exploitation (I - II), produits (V)
-et charges (VI) financiers, résultat financier (V - VI), résultat courant
-avant impôts (I - II + III - IV + V - VI), résultat exceptionnel (VII -
-VIII), total des produits, total des charges, bénéfice ou perte. Les postes
-sont des montants signés : les variations de stocks et la production stockée
-peuvent être négatives. Le tableau de passage des comptes aux postes est un
-commentaire de l'ANC, à titre indicatif : il n'est pas écrit ici.
+**Compte de résultat du système de base, en liste ; le poste de chaque
+compte.** PCG, article 821-2, dans la consolidation de l'ANC au 1er janvier
+2026, la seule version que ce dépôt tient. `CompteDeRésultat` prend les
+montants des postes du modèle et donne ses totaux et soldes : total des
+produits d'exploitation (I) et des charges d'exploitation (II), résultat
+d'exploitation (I - II), produits (V) et charges (VI) financiers, résultat
+financier (V - VI), résultat courant avant impôts (I - II + III - IV + V -
+VI), résultat exceptionnel (VII - VIII), total des produits, total des
+charges, bénéfice ou perte. Les postes sont des montants signés : les
+variations de stocks et la production stockée peuvent être négatives.
+
+`PosteDuCompte` donne le poste, et la colonne (produits ou charges), d'un
+compte de gestion d'après le tableau de passage du commentaire IR4 de l'ANC
+(« à titre indicatif », doctrine, non réglementaire), rebâti depuis la
+position des cellules dans le PDF. Le numéro est passé par ses débuts (607 :
+[6; 60; 607]), comme à l'article 1131-1. Le résultat est une liste : vide pour
+un compte que le tableau ne cite pas (668, 6812, 768...), plusieurs postes
+pour les comptes que le tableau cite à plusieurs (renvois (c), (e) à (h)).
+Le tableau suit le plan de comptes du règlement ANC n° 2022-06 (exercices
+ouverts à compter du 1er janvier 2025, article 27) : la date d'appréciation
+est le premier jour de l'exercice.
 
 ```catala-metadata
 déclaration structure ProduitsDExploitation:
@@ -83,6 +93,131 @@ déclaration champ d'application CompteDeRésultat:
   résultat total_des_produits contenu argent
   résultat total_des_charges contenu argent
   résultat bénéfice_ou_perte contenu argent
+
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2026
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Les postes du modèle, dans l'ordre du texte.
+déclaration énumération Poste:
+  -- VentesDeMarchandises
+  -- ProductionVendue
+  -- ProductionStockée
+  -- ProductionImmobilisée
+  -- SubventionsDExploitation
+  -- ReprisesSurAmortissementsDépréciationsEtProvisions
+  -- ProduitsDesCessionsDImmobilisations
+  -- AutresProduits
+  -- AchatsDeMarchandises
+  -- VariationDeStocksDeMarchandises
+  -- AchatsDeMatièresPremières
+  -- VariationDeStocksDeMatières
+  -- AutresAchatsEtChargesExternes
+  -- ImpôtsTaxesEtVersementsAssimilés
+  -- Salaires
+  -- CotisationsSociales
+  -- DotationsAuxAmortissementsSurImmobilisations
+  -- DotationsAuxDépréciationsSurImmobilisations
+  -- DotationsAuxDépréciationsSurActifCirculant
+  -- DotationsAuxProvisions
+  -- ValeursComptablesDesImmobilisationsCédées
+  -- AutresCharges
+  -- BénéficeAttribuéOuPerteTransférée
+  -- PerteSupportéeOuBénéficeTransféré
+  -- ProduitsFinanciersDeParticipation
+  -- ProduitsDAutresValeursMobilièresEtCréances
+  -- AutresIntérêtsEtProduitsAssimilés
+  -- ReprisesSurDépréciationsEtProvisions
+  -- DifférencesPositivesDeChange
+  -- ProduitsDesCessionsDImmobilisationsFinancières
+  -- ProduitsNetsSurCessionsDeValeursMobilières
+  -- DotationsFinancières
+  -- IntérêtsEtChargesAssimilées
+  -- DifférencesNégativesDeChange
+  -- ValeursComptablesDesImmobilisationsFinancièresCédées
+  -- ChargesNettesSurCessionsDeValeursMobilières
+  -- ProduitsExceptionnels
+  -- ChargesExceptionnelles
+  -- ParticipationDesSalariés
+  -- ImpôtsSurLesBénéfices
+
+déclaration énumération Colonne:
+  # « (a) » : produits ; le poste prend le solde créditeur, moins un solde
+  # débiteur (comptes entre parenthèses, renvoi (a)).
+  -- Produits
+  # « (b) » : charges ; le poste prend le solde débiteur, moins un solde
+  # créditeur (renvoi (b)).
+  -- Charges
+
+# Une cellule du tableau de passage : les comptes qu'elle cite, et ceux
+# qu'elle exclut (« [sauf ...] »).
+déclaration structure Cellule:
+  donnée poste contenu Poste
+  donnée colonne contenu Colonne
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+
+déclaration structure Affectation:
+  donnée poste contenu Poste
+  donnée colonne contenu Colonne
+
+déclaration champ d'application TableauDePassage:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat cellules contenu liste de Cellule
+
+déclaration champ d'application PosteDuCompte:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  # Les nombres formés par les premiers chiffres du numéro, du premier
+  # chiffre au numéro entier (607 : [6; 60; 607]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne texte contenu Texte
+  interne tableau contenu TableauDePassage
+  résultat applicable contenu booléen
+  résultat affectations contenu liste de Affectation
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
+  # 1er janvier 2025.
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Consolidation2026
+
+champ d'application TableauDePassage:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition cellules sous condition texte sous forme AucunTexte
+  conséquence égal à []
+
+champ d'application PosteDuCompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition tableau égal à
+    résultat de TableauDePassage avec { -- date_appréciation: date_appréciation }
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Une cellule retient le compte s'il commence par l'un des comptes qu'elle
+  # cite et par aucun de ceux qu'elle exclut.
+  définition affectations égal à
+    transforme chaque c parmi
+      (liste de c parmi tableau.cellules tel que
+        (existe n parmi c.comptes tel que débuts_du_numéro contient n)
+        et non (existe n parmi c.sauf tel que débuts_du_numéro contient n))
+    en Affectation { -- poste: c.poste -- colonne: c.colonne }
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 99
@@ -322,83 +457,44 @@ constitue le plan de comptes minimal. A titre indicatif, un tableau de passage
 entre le plan de comptes minimal et les rubriques et les postes du compte de
 résultat est présenté ci-après.
 
-(a) (b)
+(Le tableau est rebâti ici à partir de la position des cellules dans le PDF
+de l'ANC, pages 444 et 445 du recueil ; une cellule écrite sur plusieurs
+lignes y est réunie.)
 
-**Produits d'exploitation :**
-
-| Ventes de marchandises | 707, 708(c), (7097), |
-|---|---|
-|  | (7098(c)) |
-| Production vendue | 701, 702, 703, 704, 705, |
-
-706, 708(c), (7091),
-
-(7092), (7094), (7095),
-
-(7096), (7098(c))
-
-Montant net du chiffre d'affaires
-
-| Production stockée | 71(d) |
-|---|---|
-| Production immobilisée | 72 |
-| Subventions | 74 |
-
-Reprises sur amortissements, dépréciations et provisions
-
-781
-
-Produits des cessions d’immobilisations incorporelles et corporelles
-
-757
-
-Autres produits
-
-75 [sauf 757 et 755]
-
-**Charges d'exploitation :**
-
-| Achats de marchandises | 607, 608(e), (609(f)) |
-|---|---|
-| Variation de stocks | 6037(i) |
-
-Achats de matières premières et autres approvisionnements
-
-601, 602, 608(e), (609(f))
-
-| Variation de stocks | 6031(i), 6032(i) |
-|---|---|
-| Autres achats et charges externes (1) | 604, 605, 606, 608(e) |
-
-, (609(f)), 61 [sauf 619], (619), 62 [sauf 629], (629)
-
-| Impôts, taxes et versements assimilés | 63 |
-|---|---|
-| Salaires | 641, 648(g), (649(h)) |
-| Cotisations sociales | 645, 647, 648(g), (649(h)) |
-| Dotations aux amortissements et aux dépréciations : |  |
-| Sur immobilisations : dotations aux amortissements | 6811 |
-| Sur immobilisations : dotations aux dépréciations | 6816 |
-| Sur actif circulant : dotations aux dépréciations | 6817 |
-| Dotations aux provisions | 6815 |
-
-Valeurs comptables des immobilisations incorporelles et corporelles cédées
-
-657
-
-Autres charges
-
-65 [sauf 657 et 655]
+| | (a) | (b) |
+|---|---|---|
+| **Produits d'exploitation :** | | |
+| Ventes de marchandises | 707, 708(c), (7097), (7098(c)) | |
+| Production vendue | 701, 702, 703, 704, 705, 706, 708(c), (7091), (7092), (7094), (7095), (7096), (7098(c)) | |
+| Montant net du chiffre d'affaires | | |
+| Production stockée | 71(d) | |
+| Production immobilisée | 72 | |
+| Subventions | 74 | |
+| Reprises sur amortissements, dépréciations et provisions | 781 | |
+| Produits des cessions d’immobilisations incorporelles et corporelles | 757 | |
+| Autres produits | 75 [sauf 757 et 755] | |
+| **Charges d'exploitation :** | | |
+| Achats de marchandises | | 607, 608(e), (609(f)) |
+| Variation de stocks | | 6037(i) |
+| Achats de matières premières et autres approvisionnements | | 601, 602, 608(e), (609(f)) |
+| Variation de stocks | | 6031(i), 6032(i) |
+| Autres achats et charges externes (1) | | 604, 605, 606, 608(e), (609(f)), 61 [sauf 619], (619), 62 [sauf 629], (629) |
+| Impôts, taxes et versements assimilés | | 63 |
+| Salaires | | 641, 648(g), (649(h)) |
+| Cotisations sociales | | 645, 647, 648(g), (649(h)) |
+| **Dotations aux amortissements et aux dépréciations :** | | |
+| Sur immobilisations : dotations aux amortissements | | 6811 |
+| Sur immobilisations : dotations aux dépréciations | | 6816 |
+| Sur actif circulant : dotations aux dépréciations | | 6817 |
+| Dotations aux provisions | | 6815 |
+| Valeurs comptables des immobilisations incorporelles et corporelles cédées | | 657 |
+| Autres charges | | 65 [sauf 657 et 655] |
 
 (1) Y compris :
 
-- Redevances de crédit-bail mobilier
+- Redevances de crédit-bail mobilier : 6122
 
-- Redevances de crédit-bail immobilier
-
-6122
-
-6125
+- Redevances de crédit-bail immobilier : 6125
 
 (a) Les comptes indiqués entre parenthèses ont des soldes débiteurs.
 
@@ -427,60 +523,91 @@ sont à rattacher aux postes auxquels elles se rapportent.
 (i) Les soldes des comptes 6037 d'une part, 6031 et 6032 d'autre part, peuvent
 être créditeurs ou débiteurs.
 
-(a) (b)
-
-1. RESULTAT D'EXPLOITATION
-
-**Quote-part de résultat sur opérations faites en commun :**
-
-| Bénéfice attribué ou perte transférée | 755 |  |
+| | (a) | (b) |
 |---|---|---|
-| Perte supportée ou bénéfice transféré |  | 655 |
+| 1. RESULTAT D'EXPLOITATION | | |
+| **Quote-part de résultat sur opérations faites en commun :** | | |
+| Bénéfice attribué ou perte transférée | 755 | |
+| Perte supportée ou bénéfice transféré | | 655 |
+| **Produits financiers :** | | |
+| De participation | 761 | |
+| D'autres valeurs mobilières et créances de l'actif immobilisé | 762, 764 | |
+| Autres intérêts et produits assimilés | 763, 765 | |
+| Reprises sur dépréciations et provisions | 786 | |
+| Différences positives de change | 766 | |
+| Produits des cessions d’immobilisations financières | 7671, 7672 | |
+| Produits nets sur cessions de valeurs mobilières de placement et d’instruments de trésorerie | 7673, 7674 | |
+| **Charges financières :** | | |
+| Dotations aux amortissements, aux dépréciations et aux provisions | | 686 |
+| Intérêts et charges assimilées | | 661, 664, 665 |
+| Différences négatives de change | | 666 |
+| Valeurs comptables des immobilisations financières cédées | | 6671, 6672 |
+| Charges nettes sur cessions de valeurs mobilières de placement et d’instruments de trésorerie | | 6673, 6674 |
+| 2. RESULTAT FINANCIER | | |
+| 3. RESULTAT COURANT avant impôts | | |
+| Produits exceptionnels | 77, 787 | |
+| Charges exceptionnelles | | 67, 687 |
+| 4. RESULTAT EXCEPTIONNEL | | |
+| Participation des salariés aux résultats | | 691 |
+| Impôts sur les bénéfices | | 695, 696, 6981, (6989), (699) |
+| BENEFICE OU PERTE | | |
 
-**Produits financiers :**
+Lectures : un compte entre parenthèses va au même poste que les autres, son
+solde vient en moins (renvois (a) et (b)) ; un compte que le tableau cite à
+deux postes (renvois (c), (e) à (h) : 608, 609, 648, 649, 708, 7098) est
+donné avec ses deux ou trois postes, au déclarant de choisir celui auquel la
+subdivision se rapporte ; les comptes de redevances de crédit-bail 6122 et
+6125, « y compris » dans les autres achats et charges externes, suivent le
+compte 61.
 
-| De participation | 761 |
-|---|---|
-| D'autres valeurs mobilières et créances de l'actif immobilisé | 762, 764 |
-| Autres intérêts et produits assimilés | 763, 765 |
-| Reprises sur dépréciations et provisions | 786 |
-| Différences positives de change | 766 |
-
-Produits des cessions d’immobilisations financières
-
-Produits nets sur cessions de valeurs mobilières de placement et d’instruments
-de trésorerie
-
-7671, 7672
-
-7673, 7674
-
-**Charges financières :**
-
-| Dotations aux amortissements, aux dépréciations et aux provisions | 686 |
-|---|---|
-| Intérêts et charges assimilées | 661, 664, 665 |
-| Différences négatives de change | 666 |
-
-Valeurs comptables des immobilisations financières cédées
-
-Charges nettes sur cessions de valeurs mobilières de placement et
-d’instruments de trésorerie
-
-6671, 6672 6673, 6674
-
-2. RESULTAT FINANCIER
-
-3. RESULTAT COURANT avant impôts
-
-| Produits exceptionnels | 77, 787 |  |
-|---|---|---|
-| Charges exceptionnelles |  | 67, 687 |
-| 4. RESULTAT EXCEPTIONNEL |  |  |
-| Participation des salariés aux résultats |  | 691 |
-| Impôts sur les bénéfices |  | 695, 696, 6981, (6989), |
-
-(699) BENEFICE OU PERTE
+```catala
+champ d'application TableauDePassage:
+  définition cellules sous condition texte sous forme Consolidation2026
+  conséquence égal à [
+    Cellule { -- poste: VentesDeMarchandises -- colonne: Produits -- comptes: [707; 708; 7097; 7098] -- sauf: [] };
+    Cellule { -- poste: ProductionVendue -- colonne: Produits -- comptes: [701; 702; 703; 704; 705; 706; 708; 7091; 7092; 7094; 7095; 7096; 7098] -- sauf: [] };
+    Cellule { -- poste: ProductionStockée -- colonne: Produits -- comptes: [71] -- sauf: [] };
+    Cellule { -- poste: ProductionImmobilisée -- colonne: Produits -- comptes: [72] -- sauf: [] };
+    Cellule { -- poste: SubventionsDExploitation -- colonne: Produits -- comptes: [74] -- sauf: [] };
+    Cellule { -- poste: ReprisesSurAmortissementsDépréciationsEtProvisions -- colonne: Produits -- comptes: [781] -- sauf: [] };
+    Cellule { -- poste: ProduitsDesCessionsDImmobilisations -- colonne: Produits -- comptes: [757] -- sauf: [] };
+    Cellule { -- poste: AutresProduits -- colonne: Produits -- comptes: [75] -- sauf: [757; 755] };
+    Cellule { -- poste: AchatsDeMarchandises -- colonne: Charges -- comptes: [607; 608; 609] -- sauf: [] };
+    Cellule { -- poste: VariationDeStocksDeMarchandises -- colonne: Charges -- comptes: [6037] -- sauf: [] };
+    Cellule { -- poste: AchatsDeMatièresPremières -- colonne: Charges -- comptes: [601; 602; 608; 609] -- sauf: [] };
+    Cellule { -- poste: VariationDeStocksDeMatières -- colonne: Charges -- comptes: [6031; 6032] -- sauf: [] };
+    Cellule { -- poste: AutresAchatsEtChargesExternes -- colonne: Charges -- comptes: [604; 605; 606; 608; 609; 619; 629] -- sauf: [] };
+    Cellule { -- poste: AutresAchatsEtChargesExternes -- colonne: Charges -- comptes: [61] -- sauf: [619] };
+    Cellule { -- poste: AutresAchatsEtChargesExternes -- colonne: Charges -- comptes: [62] -- sauf: [629] };
+    Cellule { -- poste: ImpôtsTaxesEtVersementsAssimilés -- colonne: Charges -- comptes: [63] -- sauf: [] };
+    Cellule { -- poste: Salaires -- colonne: Charges -- comptes: [641; 648; 649] -- sauf: [] };
+    Cellule { -- poste: CotisationsSociales -- colonne: Charges -- comptes: [645; 647; 648; 649] -- sauf: [] };
+    Cellule { -- poste: DotationsAuxAmortissementsSurImmobilisations -- colonne: Charges -- comptes: [6811] -- sauf: [] };
+    Cellule { -- poste: DotationsAuxDépréciationsSurImmobilisations -- colonne: Charges -- comptes: [6816] -- sauf: [] };
+    Cellule { -- poste: DotationsAuxDépréciationsSurActifCirculant -- colonne: Charges -- comptes: [6817] -- sauf: [] };
+    Cellule { -- poste: DotationsAuxProvisions -- colonne: Charges -- comptes: [6815] -- sauf: [] };
+    Cellule { -- poste: ValeursComptablesDesImmobilisationsCédées -- colonne: Charges -- comptes: [657] -- sauf: [] };
+    Cellule { -- poste: AutresCharges -- colonne: Charges -- comptes: [65] -- sauf: [657; 655] };
+    Cellule { -- poste: BénéficeAttribuéOuPerteTransférée -- colonne: Produits -- comptes: [755] -- sauf: [] };
+    Cellule { -- poste: PerteSupportéeOuBénéficeTransféré -- colonne: Charges -- comptes: [655] -- sauf: [] };
+    Cellule { -- poste: ProduitsFinanciersDeParticipation -- colonne: Produits -- comptes: [761] -- sauf: [] };
+    Cellule { -- poste: ProduitsDAutresValeursMobilièresEtCréances -- colonne: Produits -- comptes: [762; 764] -- sauf: [] };
+    Cellule { -- poste: AutresIntérêtsEtProduitsAssimilés -- colonne: Produits -- comptes: [763; 765] -- sauf: [] };
+    Cellule { -- poste: ReprisesSurDépréciationsEtProvisions -- colonne: Produits -- comptes: [786] -- sauf: [] };
+    Cellule { -- poste: DifférencesPositivesDeChange -- colonne: Produits -- comptes: [766] -- sauf: [] };
+    Cellule { -- poste: ProduitsDesCessionsDImmobilisationsFinancières -- colonne: Produits -- comptes: [7671; 7672] -- sauf: [] };
+    Cellule { -- poste: ProduitsNetsSurCessionsDeValeursMobilières -- colonne: Produits -- comptes: [7673; 7674] -- sauf: [] };
+    Cellule { -- poste: DotationsFinancières -- colonne: Charges -- comptes: [686] -- sauf: [] };
+    Cellule { -- poste: IntérêtsEtChargesAssimilées -- colonne: Charges -- comptes: [661; 664; 665] -- sauf: [] };
+    Cellule { -- poste: DifférencesNégativesDeChange -- colonne: Charges -- comptes: [666] -- sauf: [] };
+    Cellule { -- poste: ValeursComptablesDesImmobilisationsFinancièresCédées -- colonne: Charges -- comptes: [6671; 6672] -- sauf: [] };
+    Cellule { -- poste: ChargesNettesSurCessionsDeValeursMobilières -- colonne: Charges -- comptes: [6673; 6674] -- sauf: [] };
+    Cellule { -- poste: ProduitsExceptionnels -- colonne: Produits -- comptes: [77; 787] -- sauf: [] };
+    Cellule { -- poste: ChargesExceptionnelles -- colonne: Charges -- comptes: [67; 687] -- sauf: [] };
+    Cellule { -- poste: ParticipationDesSalariés -- colonne: Charges -- comptes: [691] -- sauf: [] };
+    Cellule { -- poste: ImpôtsSurLesBénéfices -- colonne: Charges -- comptes: [695; 696; 6981; 6989; 699] -- sauf: [] }
+  ]
+```
 
 ### Tests
 
@@ -511,4 +638,165 @@ champ d'application TestCompteDeRésultat:
   assertion r.résultat_exceptionnel = 2 000,00€
   assertion r.bénéfice_ou_perte = 4 442 000,00€
   assertion r.total_des_produits - r.total_des_charges = r.résultat_courant_avant_impôts + r.résultat_exceptionnel - 1 500 000,00€
+
+#[test]
+déclaration champ d'application TestAchatsDeMarchandises:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestAchatsDeMarchandises:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 60; 607]
+  }
+  assertion r.applicable
+  assertion r.affectations = [
+    Affectation { -- poste: AchatsDeMarchandises -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestFraisAccessoiresDAchat:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestFraisAccessoiresDAchat:
+  # Renvoi (e) : trois postes, selon l'achat auquel la subdivision se
+  # rapporte.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 60; 608]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AchatsDeMarchandises -- colonne: Charges };
+    Affectation { -- poste: AchatsDeMatièresPremières -- colonne: Charges };
+    Affectation { -- poste: AutresAchatsEtChargesExternes -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestRabaisAccordésSurMarchandises:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestRabaisAccordésSurMarchandises:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [7; 70; 709; 7097]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: VentesDeMarchandises -- colonne: Produits }
+  ]
+
+#[test]
+déclaration champ d'application TestPrestationsDeServices:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestPrestationsDeServices:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [7; 70; 706; 7061]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: ProductionVendue -- colonne: Produits }
+  ]
+
+#[test]
+déclaration champ d'application TestVariationDesStocksDeMarchandises:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestVariationDesStocksDeMarchandises:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 60; 603; 6037]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: VariationDeStocksDeMarchandises -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestCréditBail:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestCréditBail:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 61; 612; 6122]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresAchatsEtChargesExternes -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestProduitsDesCessions:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestProduitsDesCessions:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [7; 75; 757]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: ProduitsDesCessionsDImmobilisations -- colonne: Produits }
+  ]
+
+#[test]
+déclaration champ d'application TestAutresProduits:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestAutresProduits:
+  # « 75 [sauf 757 et 755] ».
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [7; 75; 758]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresProduits -- colonne: Produits }
+  ]
+
+#[test]
+déclaration champ d'application TestQuotePartDeRésultat:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestQuotePartDeRésultat:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 65; 655]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: PerteSupportéeOuBénéficeTransféré -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestImpôtSurLesSociétés:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestImpôtSurLesSociétés:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 69; 695; 6951]
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: ImpôtsSurLesBénéfices -- colonne: Charges }
+  ]
+
+#[test]
+déclaration champ d'application TestCompteNonCité:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestCompteNonCité:
+  # Le compte 668 (autres charges financières) n'est pas dans le tableau.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 66; 668]
+  }
+  assertion r.applicable
+  assertion r.affectations = []
+
+#[test]
+déclaration champ d'application TestAvantLeRèglement2022_06:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestAvantLeRèglement2022_06:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2024-12-31|
+    -- débuts_du_numéro: [6; 60; 607]
+  }
+  assertion non r.applicable
+  assertion r.affectations = []
 ```
