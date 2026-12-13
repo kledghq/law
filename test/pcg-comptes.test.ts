@@ -9,6 +9,7 @@ import {
   dividendsPayableAccounts,
   otherOperatingIncomeAccount,
   pcgAccount,
+  pcgAccountBefore2025,
   pcgAccountNumbers,
   purchaseInvoiceAccounts,
   resultAllocationAccounts,
@@ -84,7 +85,40 @@ describe('list of accounts (PCG art. 1121-1)', () => {
   })
 })
 
+describe('salesNature: goods or services by the labels of 70 (PCG art. 1121-1, 932-1)', () => {
+  it('reads goods in 701 to 703 and 707, services in 704 to 706, 708 by operation, 709 by its subdivision', () => {
+    const nature = (n: string) => {
+      const a = pcgAccount(n, '2026-12-13')
+      return a.applicable ? [a.salesNature, a.salesRebate] : null
+    }
+    expect(nature('701')).toEqual(['goods', false])
+    expect(nature('7071')).toEqual(['goods', false])
+    expect(nature('704')).toEqual(['services', false])
+    expect(nature('705')).toEqual(['services', false])
+    expect(nature('706100')).toEqual(['services', false])
+    expect(nature('7083')).toEqual(['byOperation', false])
+    expect(nature('70')).toEqual(['byOperation', false])
+    expect(nature('7097')).toEqual(['goods', true])
+    expect(nature('7096')).toEqual(['services', true])
+    expect(nature('7098')).toEqual(['byOperation', true])
+    expect(nature('512')).toEqual([null, false])
+    expect(nature('6061')).toEqual([null, false])
+  })
+
+  it('reads the list of art. 932-1 for fiscal years opened from 2019 to 2024, nothing before', () => {
+    expect(pcgAccount('706', '2025-01-01')).toMatchObject({ applicable: true, salesNature: 'services' })
+    expect(pcgAccount('706', '2024-12-31').applicable).toBe(false)
+    expect(pcgAccountBefore2025('707', '2024-12-31')).toMatchObject({ applicable: true, salesNature: 'goods', salesRebate: false })
+    expect(pcgAccountBefore2025('7092', '2019-01-01')).toMatchObject({ applicable: true, salesNature: 'goods', salesRebate: true })
+    expect(pcgAccountBefore2025('706', '2018-12-31').applicable).toBe(false)
+  })
+})
+
 describe('vatAccountsFor (PCG art. 1214-44)', () => {
+  it('gives 44563, VAT transferred by other entities, under 4456 on the debit side (list of art. 1121-1)', () => {
+    expect(vatAccountsFor('transferredByOtherEntities')).toMatchObject({ account: { number: '4456' }, side: 'debit', subdivision: { number: '44563', label: 'TVA transférée par d\'autres entités' }, subdivisionFromList: true, subAccountToOpen: false })
+  })
+
   it('gives the account, side and subdivision of each kind', () => {
     expect(vatAccountsFor('collected')).toMatchObject({ account: { number: '4457' }, side: 'credit', subdivision: { number: '44571' }, subdivisionFromList: true })
     expect(vatAccountsFor('deductibleFixedAssets')).toMatchObject({ account: { number: '4456' }, side: 'debit', subdivision: { number: '44562' }, subdivisionFromList: false })
@@ -104,7 +138,7 @@ describe('vatAccountsFor (PCG art. 1214-44)', () => {
   })
 
   it('names an account of the list for every kind', () => {
-    const kinds: VatAccountKind[] = ['collected', 'collectedOtherTaxes', 'deductibleFixedAssets', 'deductibleGoodsAndServices', 'deductibleOtherTaxes', 'intraCommunityDue', 'reverseChargePayable', 'reverseChargeDeductible', 'toPay', 'creditCarriedForward', 'pending', 'simplifiedRegimeInstalments', 'refundRequested']
+    const kinds: VatAccountKind[] = ['collected', 'collectedOtherTaxes', 'deductibleFixedAssets', 'deductibleGoodsAndServices', 'deductibleOtherTaxes', 'intraCommunityDue', 'reverseChargePayable', 'reverseChargeDeductible', 'transferredByOtherEntities', 'toPay', 'creditCarriedForward', 'pending', 'simplifiedRegimeInstalments', 'refundRequested']
     for (const k of kinds) expect(() => vatAccountsFor(k)).not.toThrow()
   })
 
@@ -122,6 +156,27 @@ describe('purchaseInvoiceAccounts and salesInvoiceAccounts (PCG art. 1214-40, 12
 
   it('debits 411 and credits 70 and 4457 on a sale', () => {
     expect(salesInvoiceAccounts()).toMatchObject({ customer: { number: '411' }, sales: { number: '70' }, collectedTaxes: { number: '4457' }, advancesReceived: { number: '4191' }, notYetInvoiced: { number: '418' } })
+  })
+
+  it('gives the sides of an invoice and their reversal on a credit note', () => {
+    const invoice = { supplier: 'credit', counterpart: 'debit', recoverableTaxes: 'debit' }
+    const creditNote = { supplier: 'debit', counterpart: 'credit', recoverableTaxes: 'credit' }
+    expect(purchaseInvoiceAccounts('goodsOrServices').sides).toEqual({ invoice, creditNote })
+    expect(purchaseInvoiceAccounts('tangibleAsset', { fiscalYearStart: '2026-12-13' })).toMatchObject({ version: 'Consolidation2026', sides: { invoice, creditNote } })
+    expect(salesInvoiceAccounts({ fiscalYearStart: '2026-12-13' }).sides).toEqual({
+      invoice: { customer: 'debit', sales: 'credit', collectedTaxes: 'credit' },
+      creditNote: { customer: 'credit', sales: 'debit', collectedTaxes: 'debit' },
+    })
+  })
+
+  it('reads art. 944-40 and 944-41 for fiscal years opened from 2019 to 2024, nothing before', () => {
+    expect(purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2025-01-01' }).version).toBe('Consolidation2026')
+    const y2024 = purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2024-12-31' })
+    expect(y2024).toMatchObject({ version: 'Consolidation2019', sides: { invoice: { supplier: 'credit' }, creditNote: { supplier: 'debit' } } })
+    expect(y2024.sources.map((s) => s.label)).toContain('PCG, art. 944-40 (consolidation of 1 January 2019)')
+    expect(salesInvoiceAccounts({ fiscalYearStart: '2019-01-01' })).toMatchObject({ version: 'Consolidation2019', sides: { creditNote: { customer: 'credit', sales: 'debit' } } })
+    expect(purchaseInvoiceAccounts('goodsOrServices', { fiscalYearStart: '2018-12-31' })).toMatchObject({ version: null, sides: null })
+    expect(salesInvoiceAccounts({ fiscalYearStart: '2018-12-31' }).sides).toBeNull()
   })
 })
 
