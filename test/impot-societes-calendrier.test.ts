@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { corporateTaxBalanceDue, corporateTaxInstalmentDates, corporateTaxInstalmentReference, corporateTaxSettlement, type Applicable, type Dated } from '../src/index.js'
+import { corporateTaxBalanceDue, corporateTaxInstalmentDates, corporateTaxInstalmentReference, corporateTaxSettlement, reducedRateCapitalConditions, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -58,5 +58,23 @@ describe('corporateTaxInstalmentReference', () => {
   it('uses the exercice before the last until the return of the last is due, then regularises', () => {
     expect(applied(corporateTaxInstalmentReference({ dueDate: '2026-03-15', lastClosing: '2025-12-31', lastReturnDue: '2026-05-05' }))).toMatchObject({ lastClosedExerciceUsed: false, regularisedWithNext: true })
     expect(applied(corporateTaxInstalmentReference({ dueDate: '2026-06-15', lastClosing: '2025-12-31', lastReturnDue: '2026-05-05' }))).toMatchObject({ lastClosedExerciceUsed: true, regularisedWithNext: false })
+  })
+})
+
+describe('reducedRateCapitalConditions', () => {
+  const base = { asOf: '2026-12-31', uncalledCapitalCents: 0, calledUnpaidCapitalCents: 0 }
+  it('counts natural persons directly and through a qualifying company', () => {
+    const r = applied(reducedRateCapitalConditions({ ...base, naturalPersonsShare: 0.2, corporateShareholders: [{ share: 0.6, turnoverConditionMet: true, capitalFullyPaidUp: true, naturalPersonsShare: 0.8 }] }))
+    expect(r).toMatchObject({ capitalFullyPaidUp: true, naturalPersonsShare: 0.8, heldByNaturalPersons75: true })
+    expect(applied(reducedRateCapitalConditions({ ...base, naturalPersonsShare: 0.2, corporateShareholders: [{ share: 0.6, turnoverConditionMet: true, capitalFullyPaidUp: true, naturalPersonsShare: 0.74 }] })).heldByNaturalPersons75).toBe(false)
+  })
+
+  it('sets venture capital aside and needs the capital fully paid up', () => {
+    expect(applied(reducedRateCapitalConditions({ ...base, naturalPersonsShare: 0.6, ventureCapitalShare: 0.2 })).heldByNaturalPersons75).toBe(true)
+    expect(applied(reducedRateCapitalConditions({ ...base, uncalledCapitalCents: 2_500_000_000, naturalPersonsShare: 1 })).capitalFullyPaidUp).toBe(false)
+  })
+
+  it('has no rule before 2023', () => {
+    expect(reducedRateCapitalConditions({ ...base, asOf: '2022-12-31', naturalPersonsShare: 1 }).applicable).toBe(false)
   })
 })

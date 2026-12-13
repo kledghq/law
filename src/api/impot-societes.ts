@@ -576,3 +576,72 @@ export function corporateTaxInstalmentReference(input: { dueDate: string; lastCl
   const r = Ac.exerciceDeReference({ dateAppreciationIn: asOf, clotureDernierExerciceIn: day(input.lastClosing), dateLimiteDeclarationIn: day(input.lastReturnDue) })
   return { applicable: true, asOf: input.dueDate, version: texte.tag, sources: [INSTALMENT_SOURCES[0]], lastClosedExerciceUsed: r.dernierExerciceClosRetenu, regularisedWithNext: r.regulariseALAcompteSuivant }
 }
+
+// Conditions of capital for the reduced rate (CGI art. 219, I, b, second paragraph)
+
+const share = (x: number, name: string): R.Decimal => {
+  if (!Number.isFinite(x) || x < 0 || x > 1) throw new RangeError(`${name} must be between 0 and 1, got ${x}`)
+  return R.Decimal.of(String(x))
+}
+const fraction = (d: R.Decimal): number => Number(d.num) / Number(d.den)
+
+export interface CorporateShareholder {
+  /** Share of the capital held by this company, 0 to 1. */
+  share: number
+  /** The shareholder meets the turnover condition of art. 219, I, b. */
+  turnoverConditionMet: boolean
+  capitalFullyPaidUp: boolean
+  /** Share of the shareholder's own capital held directly by natural persons, 0 to 1. */
+  naturalPersonsShare: number
+}
+
+export interface ReducedRateCapitalInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** Capital subscribed and not called (account 109), at the closing. */
+  uncalledCapitalCents: number
+  /** Capital called and not paid (account 4562), at the closing. */
+  calledUnpaidCapitalCents: number
+  /** Share held directly by natural persons, at its lowest over the exercice, 0 to 1. */
+  naturalPersonsShare: number
+  corporateShareholders?: CorporateShareholder[]
+  /** Share held by venture-capital companies and funds (SCR, FCPR, FPCI, SDR, SFI) without a link of dependence with the company, 0 to 1. */
+  ventureCapitalShare?: number
+}
+
+/**
+ * The capital conditions of the reduced IS rate (CGI art. 219, I, b): capital
+ * fully paid up, and held for 75 % at least by natural persons, directly or
+ * through companies meeting the same conditions and held for 75 % at least
+ * directly by natural persons; venture-capital holdings without dependence
+ * are set aside, the share being computed on the rest of the capital
+ * (BOI-IS-LIQ-20-10 § 210). Feeds `capitalFullyPaidUp` and
+ * `heldByNaturalPersons75` of corporateTax.
+ */
+export function reducedRateCapitalConditions(input: ReducedRateCapitalInput): Dated<{ capitalFullyPaidUp: boolean; naturalPersonsShare: number; heldByNaturalPersons75: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Is.detentionCapital({
+    dateAppreciationIn: asOf,
+    capitalSouscritNonAppeleIn: money(input.uncalledCapitalCents, 'uncalledCapitalCents'),
+    capitalAppeleNonVerseIn: money(input.calledUnpaidCapitalCents, 'calledUnpaidCapitalCents'),
+    partPersonnesPhysiquesIn: share(input.naturalPersonsShare, 'naturalPersonsShare'),
+    societesIn: (input.corporateShareholders ?? []).map((c, i) => ({
+      part: share(c.share, `corporateShareholders[${i}].share`),
+      chiffreAffairesConforme: c.turnoverConditionMet,
+      capitalEntierementLibere: c.capitalFullyPaidUp,
+      partPersonnesPhysiques: share(c.naturalPersonsShare, `corporateShareholders[${i}].naturalPersonsShare`),
+    })),
+    partCapitalRisqueSansDependanceIn: share(input.ventureCapitalShare ?? 0, 'ventureCapitalShare'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...IS_SOURCES[texte.tag], { label: 'BOI-IS-LIQ-20-10, § 210', url: 'https://bofip.impots.gouv.fr/bofip/2062-PGP.html/identifiant=BOI-IS-LIQ-20-10-20230621' }],
+    capitalFullyPaidUp: r.capitalEntierementLibere,
+    naturalPersonsShare: fraction(r.partRetenue),
+    heldByNaturalPersons75: r.detentionPersonnesPhysiques,
+  }
+}
