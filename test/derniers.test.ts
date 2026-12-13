@@ -65,6 +65,16 @@ describe('taxe sur les salaires (CGI ann. III art. 369)', () => {
     expect(due(2026, { kind: 'death', date: '2026-07-15' })).toBe('2027-01-15')
     expect(() => due(2026, { kind: 'death', date: '2025-07-15' })).toThrow(RangeError)
   })
+  it('adds the 31 January the administration admits (BOI-TPS-TS-40, publication of 2020-06-24)', () => {
+    const r = applied(payrollTaxAnnualReturnDueDate({ asOf: '2026-12-31', year: 2026 }))
+    expect(r).toMatchObject({ dueDate: '2027-01-15', admittedDueDate: '2027-01-31' })
+    expect(r.sources[1].url).toContain('BOI-TPS-TS-40-20200624')
+    expect(applied(payrollTaxAnnualReturnDueDate({ asOf: '2026-12-31', year: 2026, event: { kind: 'transfer_or_end', date: '2026-12-01' } })).admittedDueDate).toBe('2027-01-30')
+    expect(applied(payrollTaxAnnualReturnDueDate({ asOf: '2026-12-31', year: 2026, event: { kind: 'death', date: '2026-03-10' } })).admittedDueDate).toBe('2026-09-10')
+    const before = applied(payrollTaxAnnualReturnDueDate({ asOf: '2020-06-23', year: 2019 }))
+    expect(before).toMatchObject({ dueDate: '2020-01-15', admittedDueDate: null })
+    expect(before.sources).toHaveLength(1)
+  })
   it('exempts from filing up to the franchise or the abattement', () => {
     const exempt = (annualTaxCents: number, abatementCents?: number) => applied(payrollTaxFilingExemption({ asOf: '2026-12-12', annualTaxCents, franchiseCents: 120_000, abatementCents })).exempt
     expect(exempt(120_000)).toBe(true)
