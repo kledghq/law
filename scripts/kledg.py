@@ -322,7 +322,7 @@ RULE_STATUSES = {
     "parity": "Parity-tested (reaches the browser)",
     "not-suited": "Not suited",
     "no-rule": "No rule",
-    "parity-server": "Local, parity-tested (server code: should call @kledg/law)",
+    "parity-server": "Local, parity-tested (should call @kledg/law)",
     "local": "Local",
 }
 NOT_COVERED = ("local", "parity-server")
@@ -419,8 +419,8 @@ def rule_modules():
         elif calls:
             status = "law"
         elif re.sub(r"\.tsx?$", "", rel) in checked:
-            # A parity test stands in for a call only where the call cannot be made: in code that reaches the browser.
-            status = "parity" if rel in client else "parity-server"
+            # A parity test checks a local copy; it does not replace the call (client code imports named rules too).
+            status = "parity-server"
         else:
             status = "local"
         rows.append((rel, status, consts, manual.get(rel, {}).get("note", "")))
@@ -443,10 +443,9 @@ def coverage():
         "a text and computes on amounts or dates. Its status: it imports `@kledg/law`;",
         "a test compares it with `@kledg/law` (allowed for modules a client component",
         "imports); it is set by hand in `kledg-rules.json` (not suited, no rule); or it",
-        "is local. A parity test counts only for a module that reaches the browser (a",
-        "\"use client\" file imports it, directly or not), where `@kledg/law` must not",
-        "go; elsewhere the module should call `@kledg/law` and counts as local. The goal",
-        "is no local module. A module that imports `@kledg/law` may still hold local",
+        "is local. A parity test checks a local copy and does not count: client code",
+        "calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).",
+        "The goal is no local module. A module that imports `@kledg/law` may still hold local",
         "constants: they are listed under it, and counted below.",
         "",
         f"**{done} of {total} rule modules covered ({(100 * done // total) if total else 100} %).** "
