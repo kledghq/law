@@ -1,0 +1,109 @@
+> Module Pcg_122_5
+
+## PCG (règlement ANC n° 2014-03), article 122-5 : Changements d’estimation
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre II : Principes de la comptabilité ; Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs ; Sous-section 2 : Changements d'estimation_
+
+**Changements d'estimation.** PCG, article 122-5, dans la consolidation de
+l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Un changement
+d'estimation (changement de circonstances, nouvelles informations, meilleure
+expérience) n'a d'effet que sur l'exercice en cours et les exercices futurs,
+et son incidence sur l'exercice en cours est dans les comptes de l'exercice.
+Il est une correction d'erreur quand les estimations antérieures reposaient
+sur des données manifestement erronées au vu des informations disponibles à
+l'époque ; une modification qu'on ne peut clairement qualifier de changement
+de méthode ou d'estimation est assimilée à un changement d'estimation.
+`ChangementDEstimation` donne la qualification et le traitement.
+
+```catala-metadata
+déclaration énumération QualificationDeLEstimation:
+  -- ChangementDEstimation
+  -- CorrectionDErreur
+
+déclaration champ d'application ChangementDEstimation:
+  entrée données_antérieures_manifestement_erronées contenu booléen
+  résultat qualification contenu QualificationDeLEstimation
+  # Effet sur l'exercice en cours et les exercices futurs seulement.
+  résultat prospectif contenu booléen
+  résultat incidence_dans_les_comptes_de_l_exercice contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 12
+
+Les changements d’estimation résultent soit :
+
+• d’un changement de circonstances sur lesquelles l’estimation était fondée ;
+
+• de nouvelles informations ou ;
+
+• d’une meilleure expérience.
+
+Les changements d'estimation n'ont un effet que sur l'exercice en cours et les
+exercices futurs.
+
+L'incidence du changement sur l'exercice en cours est enregistrée dans les
+comptes de l'exercice. Les changements d'estimation peuvent avoir un effet sur
+les différentes lignes du bilan et du compte de résultat.
+
+Les changements d'estimations ne constituent pas des corrections d'erreur sauf
+si les estimations antérieures étaient fondées sur des données elles-mêmes
+manifestement erronées sur la base des informations disponibles à l'époque.
+
+A défaut de pouvoir qualifier clairement une modification de changement de
+méthode comptable ou de changement d’estimation, cette modification est
+assimilée à un changement d’estimation.
+
+```catala
+champ d'application ChangementDEstimation:
+  définition qualification égal à
+    si données_antérieures_manifestement_erronées alors CorrectionDErreur
+    sinon ChangementDEstimation
+  définition prospectif égal à qualification sous forme ChangementDEstimation
+  définition incidence_dans_les_comptes_de_l_exercice égal à prospectif
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**IR 3 - Précisions et exemples sur les changements d'estimation**
+
+Un changement d'intention peut conduire l'entité à modifier certaines
+évaluations. Une marque précédemment non amortie peut commencer à être amortie
+sur sa durée d’utilisation résiduelle si l’entité a programmé l’arrêt de son
+exploitation.
+
+Une nouvelle estimation de la durée de vie d'une immobilisation conduit à
+revoir le plan d'amortissement futur.
+
+Un nouvel outil de gestion permettant de suivre de manière plus fiable les
+coûts de garantie par produit peut conduire l’entité à changer les modalités
+d’évaluation de sa provision pour garantie antérieurement calculée sur une
+base forfaitaire.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestEstimation:
+  résultat r contenu ChangementDEstimation
+
+champ d'application TestEstimation:
+  définition r égal à résultat de ChangementDEstimation avec {
+    -- données_antérieures_manifestement_erronées: faux
+  }
+  assertion r.qualification sous forme ChangementDEstimation
+  assertion r.prospectif
+  assertion r.incidence_dans_les_comptes_de_l_exercice
+
+#[test]
+déclaration champ d'application TestErreur:
+  résultat r contenu ChangementDEstimation
+
+champ d'application TestErreur:
+  définition r égal à résultat de ChangementDEstimation avec {
+    -- données_antérieures_manifestement_erronées: vrai
+  }
+  assertion r.qualification sous forme CorrectionDErreur
+  assertion non r.prospectif
+```
