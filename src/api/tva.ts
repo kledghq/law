@@ -4,6 +4,7 @@ import * as R from '@kledg/catala-runtime'
 import { art, cents, count, day, iso, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
+import * as CibsL23321 from '../generated/Cibs_l233_21.js'
 import * as Ca3 from '../generated/Cgi_287.js'
 import * as Coef from '../generated/Cgian2_206.js'
 import * as Terr294 from '../generated/Cgi_294.js'
@@ -83,6 +84,14 @@ export interface Franchise {
   mainCeiling: CeilingPair
   /** Services, or other operations. */
   secondaryCeiling: CeilingPair
+  /**
+   * The company pays no VAT on its sales and services, so collects none: the
+   * franchise « dispense du paiement de la taxe » (CGI art. 293 B, I and I
+   * bis) until 2026; from 2027 its operations fall under the exonération
+   * dérogatoire of CIBS art. L233-21. False when the company is not under
+   * the franchise (ceiling exceeded, option for payment, not established).
+   */
+  vatPaymentWaived: boolean
 }
 
 /** The text that applies: CGI 293 B until 2026, then CIBS L233-3, 9 and 10. */
@@ -131,12 +140,20 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
   }
   let version: FranchiseVersion
   let r: { franchisee: boolean; depassementAnneePrecedente: boolean; depassementAnneeEnCours: boolean; plafondPrincipal: Ceiling; plafondSecondaire: Ceiling }
+  let waived: boolean
+  let sources: LawSource[]
   if (CibsL2333.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'Cibs') {
     version = 'Cibs'
     r = CibsL2333.entrepriseFranchisee({ ...common, activiteIn: general ? CibsL2333.Activite.Generale(null) : CibsL2333.Activite.AvocatAuteurArtisteInterprete(null) })
+    const e = CibsL23321.operationFranchisee({ dateAppreciationIn: asOf, soumiseALaFranchiseFrancaiseIn: r.franchisee })
+    waived = e.exonerationDerogatoire
+    sources = [...FRANCHISE_SOURCES.Cibs, art('CIBS, art. L233-21', 'LEGIARTI000054524534')]
   } else if (Cgi293B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag === 'Cgi293B') {
     version = 'Cgi293B'
-    r = Cgi293B.entrepriseFranchisee({ ...common, activiteIn: general ? Cgi293B.Activite.Generale(null) : Cgi293B.Activite.AvocatAuteurArtisteInterprete(null) })
+    const c = Cgi293B.entrepriseFranchisee({ ...common, activiteIn: general ? Cgi293B.Activite.Generale(null) : Cgi293B.Activite.AvocatAuteurArtisteInterprete(null) })
+    r = c
+    waived = c.dispenseDuPaiement
+    sources = FRANCHISE_SOURCES.Cgi293B
   } else {
     return { applicable: false, asOf: input.asOf }
   }
@@ -145,8 +162,9 @@ export function franchiseEligibility(input: FranchiseInput): Dated<Franchise & {
     applicable: true,
     asOf: input.asOf,
     version,
-    sources: FRANCHISE_SOURCES[version],
+    sources,
     eligible: r.franchisee,
+    vatPaymentWaived: waived,
     exceededPreviousYear: r.depassementAnneePrecedente,
     exceededCurrentYear: r.depassementAnneeEnCours,
     mainCeiling: pair(r.plafondPrincipal),
