@@ -12,7 +12,8 @@
         "capital": {"label": "SARL and sociétés par actions", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS"]},
         "commercial": {"label": "Commercial companies (C. com. L210-1)", "values": ["SARL", "EURL", "SELARL", "SA", "SCA", "SAS", "SASU", "SELAS", "SNC", "SCS"]},
         "company": {"label": "Every company (not an individual entrepreneur)", "values": ["SASU", "SAS", "SARL", "EURL", "SCI", "SA", "SNC", "SELARL", "SELAS", "SCS", "SCA"]},
-        "civil": {"label": "Sociétés civiles (C. civ. 1845 and following)", "values": ["SCI"]}
+        "civil": {"label": "Sociétés civiles (C. civ. 1845 and following)", "values": ["SCI"]},
+        "self-employed-director": {"label": "Forms whose director may be a travailleur non salarié: every form but the SA, SAS, SASU and SELAS, whose directors are assimilés salariés (CSS L311-3, 12° and 23°)", "values": ["SARL", "EURL", "SELARL", "SCI", "SNC", "SCS", "SCA", "EI"]}
       }
     },
     "profitTax": {
@@ -29,6 +30,14 @@
     },
     "employer": {
       "label": "Pays salaries (to employees, or to a director affiliated to the general social security scheme as an assimilé salarié)",
+      "values": ["yes", "no"]
+    },
+    "territory": {
+      "label": "Where the company is established: mainland France, Corsica, or an overseas département (Guadeloupe, Martinique, Guyane, La Réunion, Mayotte)",
+      "values": ["mainland", "corsica", "overseas"]
+    },
+    "trainingProvider": {
+      "label": "Declared training provider (organisme de formation, C. trav. L6351-1), which sends the bilan pédagogique et financier",
       "values": ["yes", "no"]
     }
   }

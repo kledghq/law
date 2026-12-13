@@ -3,6 +3,7 @@
   "company-law",
   "corporate-tax",
   "forms",
+  "payroll",
   "vat"
  ],
  "profiles": [
@@ -229,10 +230,10 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 82,
+     "tagged": true,
+     "rules": 68,
      "counts": {
-      "calls": 70,
+      "calls": 56,
       "partial": 2,
       "api-unused": 1,
       "missing": 1,
@@ -510,10 +511,10 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 82,
+     "tagged": true,
+     "rules": 68,
      "counts": {
-      "calls": 70,
+      "calls": 56,
       "partial": 2,
       "api-unused": 1,
       "missing": 1,
@@ -794,7 +795,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -1075,7 +1076,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -1344,7 +1345,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -1625,10 +1626,10 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 82,
+     "tagged": true,
+     "rules": 68,
      "counts": {
-      "calls": 70,
+      "calls": 56,
       "partial": 2,
       "api-unused": 1,
       "missing": 1,
@@ -1909,7 +1910,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -2190,10 +2191,10 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
-     "rules": 82,
+     "tagged": true,
+     "rules": 68,
      "counts": {
-      "calls": 70,
+      "calls": 56,
       "partial": 2,
       "api-unused": 1,
       "missing": 1,
@@ -2457,7 +2458,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -2736,7 +2737,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -3001,7 +3002,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -3266,7 +3267,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -3547,7 +3548,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
@@ -3809,7 +3810,7 @@
     },
     "payroll": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 82,
      "counts": {
       "calls": 70,
