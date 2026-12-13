@@ -5,6 +5,6 @@
 ## Articles
 
 - [Article 112-1](article_112_1.md)
-- [Article 112-2](article_112_2.md)
+- [Article 112-2](article_112_2.catala_fr): in Catala, module Pcg_112_2
 - [Article 112-3](article_112_3.md)
 - [Article 112-4](article_112_4.md)

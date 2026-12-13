@@ -1,0 +1,220 @@
+> Module Ccom_r123_179
+
+## Code de commerce, article R123-179
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 3 : Des amortissements et provisions._
+
+**Amortissements, dépréciations et provisions.** Une seule rédaction depuis
+le 1er janvier 2016 (LEGIARTI000030927437), vérifiée le 13 décembre 2026
+dans la base LEGI de la DILA. Trois champs :
+
+- Dépréciation (alinéa 3) : le montant de la dépréciation d'un élément de
+  l'actif immobilisé, l'écart entre sa valeur comptable et sa valeur
+  d'inventaire quand celle-ci est inférieure et la perte jugée durable.
+- Provision (alinéa 5) : un risque ou une charge nettement précisé quant à
+  son objet et rendu probable par un événement survenu ou en cours entraîne
+  une provision.
+- Reprise (alinéa 6) : une dépréciation ou une provision dont les raisons
+  ont cessé d'exister est rapportée au résultat, sauf une dépréciation du
+  fonds commercial.
+
+Lecture retenue : la dépréciation est l'écart entier (la valeur comptable
+ramenée à la valeur d'inventaire, R123-178, 5°). Laissé à l'appréciation : la
+durée d'utilisation et le plan d'amortissement (alinéa 1, le PCG 214-13 et
+suivants), la révision du plan (alinéa 2), le caractère durable de la perte,
+la probabilité d'un risque ; l'inscription distincte à l'actif (alinéa 4)
+relève de la présentation.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123179_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Dépréciation:
+  entrée date_appréciation contenu date
+  entrée valeur_comptable contenu argent
+  entrée valeur_d_inventaire contenu argent
+  entrée perte_durable contenu booléen
+  interne texte contenu Texte
+  résultat dépréciation contenu argent
+
+déclaration champ d'application Provision:
+  entrée date_appréciation contenu date
+  entrée objet_nettement_précisé contenu booléen
+  entrée probable contenu booléen
+  interne texte contenu Texte
+  résultat à_constituer contenu booléen
+
+déclaration champ d'application Reprise:
+  entrée date_appréciation contenu date
+  entrée raisons_cessé contenu booléen
+  entrée dépréciation_du_fonds_commercial contenu booléen
+  interne texte contenu Texte
+  résultat à_rapporter contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccomr123179_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927437
+
+Les éléments de l'actif immobilisé dont la durée d'utilisation est limitée
+sont amortis sur cette durée selon un plan d'amortissement. Un règlement de
+l'Autorité des normes comptables peut toutefois prévoir des modalités
+d'amortissement différentes pour ceux des commerçants qui ne dépassent pas, à
+la clôture de l'exercice, deux des trois critères fixés par le 2° de l'article
+D. 123-200.
+
+Toute modification significative des conditions d'utilisation du bien justifie
+la révision du plan en cours d'exécution.
+
+Que leur durée d'utilisation soit limitée ou non, les éléments de l'actif
+immobilisé font l'objet d'une dépréciation lorsque leur valeur d'inventaire
+est inférieure à la valeur comptable et si l'on prévoit que la perte de valeur
+sera durable.
+
+Les amortissements et les dépréciations sont inscrits distinctement à l'actif
+en diminution de la valeur des éléments correspondants.
+
+Les risques et charges, nettement précisés quant à leur objet, que des
+événements survenus ou en cours rendent probables, entraînent la constitution
+de provisions.
+
+Les dépréciations et provisions sont rapportées au résultat quand les raisons
+qui les ont motivées ont cessé d'exister. Par exception, les dépréciations
+afférentes au fonds commercial ne sont jamais rapportées au résultat.
+
+```catala
+champ d'application Dépréciation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3.
+  définition dépréciation sous condition texte sous forme Ccomr123179_2016_01_01
+  conséquence égal à
+    si valeur_d_inventaire < valeur_comptable et perte_durable
+    alors valeur_comptable - valeur_d_inventaire
+    sinon 0 €
+
+champ d'application Provision:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 5.
+  définition à_constituer sous condition texte sous forme Ccomr123179_2016_01_01
+  conséquence égal à objet_nettement_précisé et probable
+
+champ d'application Reprise:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 6 : « Par exception, [...] jamais rapportées au résultat ».
+  définition à_rapporter sous condition texte sous forme Ccomr123179_2016_01_01
+  conséquence égal à raisons_cessé et non dépréciation_du_fonds_commercial
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDépréciationDurable:
+  résultat r contenu Dépréciation
+
+champ d'application TestDépréciationDurable:
+  définition r égal à résultat de Dépréciation avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeur_comptable: 50 000 000 €
+    -- valeur_d_inventaire: 28 525 163,52 €
+    -- perte_durable: vrai
+  }
+  assertion r.dépréciation = 21 474 836,48 €
+
+#[test]
+déclaration champ d'application TestPerteTemporaire:
+  résultat r contenu Dépréciation
+
+champ d'application TestPerteTemporaire:
+  définition r égal à résultat de Dépréciation avec {
+    -- date_appréciation: |2016-01-01|
+    -- valeur_comptable: 1 000 €
+    -- valeur_d_inventaire: 600 €
+    -- perte_durable: faux
+  }
+  assertion r.dépréciation = 0 €
+
+#[test]
+déclaration champ d'application TestValeurSupérieure:
+  résultat r contenu Dépréciation
+
+champ d'application TestValeurSupérieure:
+  définition r égal à résultat de Dépréciation avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeur_comptable: 1 000 €
+    -- valeur_d_inventaire: 1 000 €
+    -- perte_durable: vrai
+  }
+  assertion r.dépréciation = 0 €
+
+#[test]
+déclaration champ d'application TestProvision:
+  résultat r contenu Provision
+
+champ d'application TestProvision:
+  définition r égal à résultat de Provision avec {
+    -- date_appréciation: |2025-12-31|
+    -- objet_nettement_précisé: vrai
+    -- probable: faux
+  }
+  assertion non r.à_constituer
+
+#[test]
+déclaration champ d'application TestRepriseFondsCommercial:
+  résultat r contenu Reprise
+
+champ d'application TestRepriseFondsCommercial:
+  définition r égal à résultat de Reprise avec {
+    -- date_appréciation: |2025-12-31|
+    -- raisons_cessé: vrai
+    -- dépréciation_du_fonds_commercial: vrai
+  }
+  assertion non r.à_rapporter
+
+#[test]
+déclaration champ d'application TestReprise:
+  résultat r contenu Reprise
+
+champ d'application TestReprise:
+  définition r égal à résultat de Reprise avec {
+    -- date_appréciation: |2025-12-31|
+    -- raisons_cessé: vrai
+    -- dépréciation_du_fonds_commercial: faux
+  }
+  assertion r.à_rapporter
+```

@@ -1,0 +1,1576 @@
+> Module Lpf_a47_a_1
+
+## Livre des procédures fiscales, article A47 A-1
+
+_Partie réglementaire - Arrêtés ; Troisième partie : Partie réglementaire, arrêtés ; Titre II : Le contrôle de l'impôt ; Chapitre premier : Le droit de contrôle de l'administration ; Section III : Modalités d'exercice du droit de contrôle_
+
+**Fichier des écritures comptables (FEC).** Une seule rédaction depuis le 2
+août 2013 (LEGIARTI000027804775), vérifiée le 13 décembre 2026 dans la base
+LEGI de la DILA. Les champs :
+
+- Champs (VII 1° et 2°, VIII 3° à 8°) : les informations obligatoires, dans
+  l'ordre, avec leur rang, leur type et si elles peuvent être à blanc, selon
+  le régime du contribuable et selon que l'entreprise tient « débit » et
+  « crédit » ou « montant » et « sens ».
+- EnTête (VII 4°, VIII 9°) : la première ligne d'un fichier à plat nomme les
+  champs dans cet ordre ; les rangs où elle diffère.
+- Ligne : les erreurs d'une ligne d'écriture : zone obligatoire absente ou à
+  blanc, valeur qui n'a pas la forme de son type (XII), numéro de compte dont
+  les trois premiers caractères ne sont pas des chiffres (VII 1°, information
+  5), sens autre que « D », « C », « +1 » ou « -1 » (X).
+- Sens (X) : le fichier utilise l'une des deux conventions, jamais les deux.
+- Écritures (VII 1° et 3°, VIII 1° et 2°) : les écritures qui n'ont pas leur
+  place dans le fichier (centralisation, solde des comptes de charges et de
+  produits), l'ordre chronologique de validation, la séquence continue des
+  numéros et les premiers numéros réservés à la reprise des soldes.
+- NomDuFichier (IX) : la date que porte le nom SirenFECAAAAMMJJ, celle de la
+  clôture de l'exercice.
+
+Catala n'a pas de chaînes de caractères : la lecture des caractères (une date
+AAAAMMJJ, un nombre à virgule sans séparateur de milliers, signé au premier
+ou au dernier caractère, XII 2° et 4°) est faite par l'appelant, qui passe
+pour chaque zone si elle est renseignée et si elle a la forme de son type ;
+les noms des champs du tableau sont repris tels quels par l'API TypeScript.
+
+Lectures retenues. Le régime du VII (« premier alinéa du I de l'article L. 47
+A ») est celui des comptabilités commerciales ; le VIII vise les contribuables
+à l'impôt sur le revenu en bénéfices non commerciaux ou agricoles (3° : qui
+tiennent une comptabilité commerciale ; 5° et 7° : une comptabilité de
+trésorerie). Les zones du tableau qui ne disent pas « à blanc si non utilisé »
+sont obligatoires. Au-delà des informations du tableau, le fichier peut
+porter d'autres zones (« l'ensemble des données comptables ») : une ligne plus
+longue n'est pas une erreur. La « séquence continue » des numéros s'entend du
+fichier ; quand la comptabilité numérote par journal, l'appelant contrôle
+chaque journal à part. L'ordre de validation porte sur la date de
+validation : deux écritures validées le même jour se suivent dans l'ordre
+qu'on voudra. Le tableau du 7° écrit le champ 13 « Crédit », avec un accent :
+c'est le nom que le texte donne, repris tel quel.
+
+Laissé au texte : les supports (V, XIII), la description qui accompagne le
+fichier (II, XI), le jeu de caractères (III 1°, XII 1°), les séparateurs
+d'enregistrement et de zone (VI 1°, que l'appelant applique : tabulation ou
+« | »), le format XML (VI 2°), le fichier scindé (XIII) et les fichiers
+séparés que le vérificateur peut demander aux grandes entreprises (XIV).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Lpfa47a1_2013_08_02
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Régime:
+  # VII : comptabilité tenue selon les règles du droit commercial.
+  -- DroitCommercial
+  # VIII 3° : BNC ou BA tenant une comptabilité selon le droit commercial.
+  -- BncOuBaDroitCommercial
+  # VIII 5° : BA tenant une comptabilité de trésorerie.
+  -- BaTrésorerie
+  # VIII 7° : BNC tenant une comptabilité de trésorerie.
+  -- BncTrésorerie
+
+déclaration énumération Présentation:
+  -- DébitEtCrédit
+  # VII 2°, VIII 4°, 6° et 8° : « montant » et « sens ».
+  -- MontantEtSens
+
+déclaration énumération Champ:
+  -- JournalCode
+  -- JournalLib
+  -- EcritureNum
+  -- EcritureDate
+  -- CompteNum
+  -- CompteLib
+  -- CompAuxNum
+  -- CompAuxLib
+  -- PieceRef
+  -- PieceDate
+  -- EcritureLib
+  -- Debit
+  -- Credit
+  # Le champ 13 au tableau du VIII 7°, que le texte nomme « Crédit ».
+  -- CréditAccentué
+  -- EcritureLet
+  -- DateLet
+  -- ValidDate
+  -- Montantdevise
+  -- Idevise
+  -- Montant
+  -- Sens
+  -- DateRglt
+  -- ModeRglt
+  -- NatOp
+  -- IdClient
+
+déclaration énumération TypeDeChamp:
+  -- Alphanumérique
+  # « Date » : AAAAMMJJ (XII 4°).
+  -- DateAAAAMMJJ
+  -- Numérique
+
+déclaration structure Information:
+  donnée rang contenu entier
+  donnée champ contenu Champ
+  donnée type_de_champ contenu TypeDeChamp
+  # « (à blanc si non utilisé) ».
+  donnée facultative contenu booléen
+
+déclaration champ d'application Champs:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  entrée présentation contenu Présentation
+  interne texte contenu Texte
+  interne tableau contenu liste de Information
+  résultat informations contenu liste de Information
+  résultat nombre_d_informations contenu entier
+
+déclaration champ d'application EnTête:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  entrée présentation contenu Présentation
+  # Les noms de la première ligne, dans l'ordre ; Absent pour un nom qui
+  # n'est pas celui d'un champ du texte.
+  entrée noms contenu liste de optionnel de Champ
+  interne informations contenu liste de Information
+  résultat écarts contenu liste de entier
+  résultat conforme contenu booléen
+
+déclaration énumération ValeurDeSens:
+  -- D
+  -- C
+  -- PlusUn
+  -- MoinsUn
+  -- AutreValeur
+
+déclaration structure Zone:
+  # La zone contient autre chose que des espaces.
+  donnée renseignée contenu booléen
+  # Sa valeur a la forme de son type (date AAAAMMJJ, nombre à virgule).
+  donnée bien_formée contenu booléen
+  # Pour le numéro de compte : ses trois premiers caractères sont des
+  # chiffres.
+  donnée trois_premiers_chiffres contenu booléen
+
+déclaration énumération NatureDErreur:
+  -- ZoneManquante
+  -- ZoneÀBlanc
+  -- ValeurMalFormée
+  -- CompteHorsPlan
+  -- SensInconnu
+
+déclaration structure Erreur:
+  donnée rang contenu entier
+  donnée champ contenu Champ
+  donnée nature contenu NatureDErreur
+
+déclaration champ d'application Ligne:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  entrée présentation contenu Présentation
+  # Les zones de la ligne, dans l'ordre du fichier.
+  entrée zones contenu liste de Zone
+  # Valeur de la zone « Sens » (présentation MontantEtSens).
+  entrée sens contenu ValeurDeSens
+  interne informations contenu liste de Information
+  résultat erreurs contenu liste de Erreur
+  résultat conforme contenu booléen
+
+déclaration champ d'application ConventionDeSens:
+  entrée date_appréciation contenu date
+  entrée valeurs contenu liste de ValeurDeSens
+  interne texte contenu Texte
+  résultat lettres contenu booléen
+  résultat chiffres contenu booléen
+  résultat conforme contenu booléen
+
+déclaration structure Écriture:
+  # Rang du numéro EcritureNum dans sa séquence.
+  donnée numéro contenu entier
+  donnée date_de_validation contenu date
+  donnée reprise_des_soldes contenu booléen
+  donnée centralisation contenu booléen
+  # Écriture de solde des comptes de charges et de produits.
+  donnée solde_des_charges_et_produits contenu booléen
+
+déclaration champ d'application Écritures:
+  entrée date_appréciation contenu date
+  # Les écritures, dans l'ordre du fichier.
+  entrée écritures contenu liste de Écriture
+  interne texte contenu Texte
+  interne numéros_triés contenu liste de entier
+  # Rangs dans le fichier des écritures qui n'y ont pas leur place.
+  résultat exclues contenu liste de entier
+  # Rangs des écritures validées avant la précédente.
+  résultat hors_ordre_de_validation contenu liste de entier
+  # Numéros après lesquels la séquence saute ou se répète.
+  résultat ruptures_de_séquence contenu liste de entier
+  # Numéros des écritures de reprise qui ne sont pas parmi les premiers.
+  résultat reprises_mal_numérotées contenu liste de entier
+  résultat conforme contenu booléen
+
+déclaration champ d'application NomDuFichier:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # AAAAMMJJ du nom.
+  résultat date_du_nom contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-08-02|
+  conséquence égal à Lpfa47a1_2013_08_02
+```
+
+### Version à compter du 2013-08-02 | LEGIARTI000027804775
+
+I. – Les copies mentionnées au I de l'article L. 47 A sont transmises, sous
+forme de fichiers à plat, à organisation séquentielle et structure zonée
+remplissant les critères suivants :
+
+1° Les enregistrements sont séparés par le caractère de contrôle Retour
+chariot et/ ou Fin de ligne ;
+
+2° Ils peuvent être de type mono ou multistructures ;
+
+3° La longueur des enregistrements peut être fixe ou variable, avec ou sans
+séparateur de zone ;
+
+4° Le caractère séparateur de zone éventuellement utilisé est unique et non
+équivoque dans chaque fichier.
+
+II. – Chaque fichier remis est obligatoirement accompagné d'une description,
+qui précise :
+
+1° Le nom, la nature et la signification de chaque zone ;
+
+2° La signification des codes utilisés comme valeurs de zone ;
+
+3° Toutes les informations techniques nécessaires au traitement des fichiers,
+et notamment le jeu de caractères utilisé, le type de structure, la longueur
+des enregistrements, les caractères séparateur de zone et séparateur
+d'enregistrement.
+
+III. – Le codage des informations doit être conforme aux spécifications
+suivantes :
+
+1° Les caractères utilisés appartiennent à l'un des jeux de caractères ASCII,
+norme ISO 8859-15 ou EBCDIC ;
+
+2° Les valeurs numériques sont exprimées en mode caractère et en base
+décimale, cadrées à droite et complétées à gauche par des zéros pour les zones
+de longueur fixe. Le signe est indiqué par le premier caractère à partir de la
+gauche. La virgule sépare la fraction entière de la partie décimale. Aucun
+séparateur de millier n'est accepté ;
+
+3° Les zones alphanumériques sont cadrées à gauche et complétées à droite par
+des espaces ;
+
+4° Les dates sont exprimées au format AAAAMMJJ sans séparateur. Les heures
+sont exprimées au format HH : MM : SS.
+
+IV. – En accord avec le service vérificateur, d'autres solutions d'échange
+peuvent être retenues dans la mesure où elles sont de nature à faciliter le
+traitement des données transmises.
+
+V. – Les copies de fichiers sont remises sur des disques optiques de type CD
+ou DVD non réinscriptibles, clôturés de telle sorte qu'ils ne puissent plus
+recevoir de données et utilisant le système de fichiers UDF et/ ou ISO 9660.
+
+En accord avec le service vérificateur, d'autre supports pourront être
+utilisés.
+
+VI. – Les copies des fichiers mentionnées au I de l'article L. 47 A sont
+transmises, au choix du contribuable sous forme de :
+
+1° Fichiers à plat, à organisation séquentielle et structure zonée remplissant
+les critères suivants :
+
+a. Les enregistrements sont séparés par le caractère de contrôle Retour
+chariot et/ ou Fin de ligne ;
+
+b. La longueur des enregistrements peut être fixe ou variable ;
+
+c. Les zones sont obligatoirement séparées par une tabulation ou le caractère
+" | " ;
+
+2° Fichiers structurés, codés en XML, respectant la structure du fichier XSD
+dont les spécifications sont consultables sur internet sur le site public http
+:// www. impots. gouv. fr/.
+
+VII. – 1° Conformément au premier alinéa du I de l'article L. 47 A, l'ensemble
+des données comptables et des écritures retracées dans tous les journaux
+comptables au titre d'un exercice est remis dans un fichier unique, dénommé
+fichier des écritures comptables, dans lequel les écritures sont classées par
+ordre chronologique de validation. Ce fichier est constitué des écritures
+après opérations d'inventaire, hors écritures de centralisation et hors
+écritures de solde des comptes de charges et de produits. Il comprend les
+écritures de reprise des soldes de l'exercice antérieur et contient, pour
+chaque écriture, l'ensemble des données comptables figurant dans le système
+informatisé comptable de l'entreprise, les dix-huit premières informations
+devant obligatoirement correspondre, dans l'ordre, à celles listées dans le
+tableau suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+1. Le code journal de l'écriture comptable
+
+JournalCode
+
+Alphanumérique
+
+2. Le libellé journal de l'écriture comptable
+
+JournalLib
+
+Alphanumérique
+
+3. Le numéro sur une séquence continue de l'écriture comptable
+
+EcritureNum
+
+Alphanumérique
+
+4. La date de comptabilisation de l'écriture comptable
+
+EcritureDate
+
+Date
+
+5. Le numéro de compte, dont les trois premiers caractères doivent
+correspondre à des chiffres respectant les normes du plan comptable français
+
+CompteNum
+
+Alphanumérique
+
+6. Le libellé de compte, conformément à la nomenclature du plan comptable
+français
+
+CompteLib
+
+Alphanumérique
+
+7. Le numéro de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxNum
+
+Alphanumérique
+
+8. Le libellé de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxLib
+
+Alphanumérique
+
+9. La référence de la pièce justificative
+
+PieceRef
+
+Alphanumérique
+
+10. La date de la pièce justificative
+
+PieceDate
+
+Date
+
+11. Le libellé de l'écriture comptable
+
+EcritureLib
+
+Alphanumérique
+
+12. Le montant au débit
+
+Debit
+
+Numérique
+
+13. Le montant au crédit
+
+Credit
+
+Numérique
+
+14. Le lettrage de l'écriture comptable (à blanc si non utilisé)
+
+EcritureLet
+
+Alphanumérique
+
+15. La date de lettrage (à blanc si non utilisé)
+
+DateLet
+
+Date
+
+16. La date de validation de l'écriture comptable
+
+ValidDate
+
+Date
+
+17. Le montant en devise (à blanc si non utilisé)
+
+Montantdevise
+
+Numérique
+
+18. L'identifiant de la devise (à blanc si non utilisé)
+
+Idevise
+
+Alphanumérique
+
+2° Si les informations " débit " et " crédit " ne sont pas présentes dans le
+système informatisé comptable de l'entreprise, les informations 12 et 13
+peuvent être respectivement remplacées par " montant " et " sens ", sur le
+modèle suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+12. Le montant
+
+Montant
+
+Numérique
+
+13. Le sens
+
+Sens
+
+Alphanumérique
+
+3° Pour chaque exercice, les premiers numéros d'écritures comptables du
+fichier correspondent aux écritures de reprise des soldes de l'exercice
+antérieur ;
+
+4° Pour les fichiers à plat, la première ligne du fichier comporte le nom des
+champs, comme défini dans le tableau mentionné au 1° ou 2°.
+
+VIII. – 1° Conformément au deuxième alinéa du I de l'article L. 47 A,
+l'ensemble des données comptables et des écritures retracées dans tous les
+journaux comptables au titre d'un exercice est remis dans un fichier unique,
+dénommé fichier des écritures comptables, dans lequel les écritures sont
+classées par ordre chronologique de validation. Ce fichier est constitué des
+écritures après opérations d'inventaire, hors écritures de centralisation et
+hors écritures de solde des comptes de charges et de produits. Il comprend les
+écritures de reprise des soldes de l'exercice antérieur ;
+
+2° Pour chaque exercice, les premiers numéros d'écriture comptable du fichier
+correspondent aux écritures de reprise des soldes de l'exercice antérieur ;
+
+3° Lorsque le contribuable, imposable à l'impôt sur le revenu dans la
+catégorie des bénéfices non commerciaux ou dans celle des bénéfices agricoles,
+tient une comptabilité selon les règles du droit commercial, le fichier des
+écritures comptables contient, pour chaque écriture, l'ensemble des données
+comptables figurant dans le système informatisé comptable de l'entreprise, les
+dix-huit premières informations devant obligatoirement correspondre, dans
+l'ordre, à celles listées dans le tableau suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+1. Le code journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalCode
+
+Alphanumérique
+
+2. Le libellé journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalLib
+
+Alphanumérique
+
+3. Le numéro sur une séquence continue de l'écriture comptable
+
+EcritureNum
+
+Alphanumérique
+
+4. La date de comptabilisation de l'écriture comptable
+
+EcritureDate
+
+Date
+
+5. Le numéro de compte (à blanc si non utilisé)
+
+CompteNum
+
+Alphanumérique
+
+6. Le libellé de compte
+
+CompteLib
+
+Alphanumérique
+
+7. Le numéro de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxNum
+
+Alphanumérique
+
+8. Le libellé de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxLib
+
+Alphanumérique
+
+9. La référence de la pièce justificative
+
+PieceRef
+
+Alphanumérique
+
+10. La date de la pièce justificative
+
+PieceDate
+
+Date
+
+11. Le libellé de l'écriture comptable
+
+EcritureLib
+
+Alphanumérique
+
+12. Le montant au débit
+
+Debit
+
+Numérique
+
+13. Le montant au crédit
+
+Credit
+
+Numérique
+
+14. Le lettrage de l'écriture (à blanc si non utilisé)
+
+EcritureLet
+
+Alphanumérique
+
+15. La date de lettrage (à blanc si non utilisé)
+
+DateLet
+
+Date
+
+16. La date de validation de l'écriture comptable
+
+ValidDate
+
+Date
+
+17. Le montant en devise (à blanc si non utilisé)
+
+Montantdevise
+
+Numérique
+
+18. L'identifiant de la devise (à blanc si non utilisé)
+
+Idevise
+
+Alphanumérique
+
+4° Si les informations " débit " et " crédit " ne sont pas présentes dans le
+système informatisé comptable de l'entreprise, les informations 12 et 13
+peuvent être respectivement remplacées par " montant " et " sens ", sur le
+modèle suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+12. Le montant
+
+Montant
+
+Numérique
+
+13. Le sens
+
+Sens
+
+Alphanumérique
+
+5° Lorsque le contribuable, imposable à l'impôt sur le revenu dans la
+catégorie des bénéfices agricoles, tient une comptabilité de trésorerie
+retraçant les recettes et les dépenses professionnelles, le fichier des
+écritures comptables contient, pour chaque écriture, l'ensemble des données
+comptables figurant dans le système informatisé comptable de l'entreprise, les
+vingt et une premières informations devant obligatoirement correspondre, dans
+l'ordre, à celles listées dans le tableau suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+1. Le code journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalCode
+
+Alphanumérique
+
+2. Le libellé journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalLib
+
+Alphanumérique
+
+3. Le numéro sur une séquence continue de l'écriture comptable
+
+EcritureNum
+
+Alphanumérique
+
+4. La date de comptabilisation de l'écriture comptable
+
+EcritureDate
+
+Date
+
+5. Le numéro de compte (à blanc si non utilisé)
+
+CompteNum
+
+Alphanumérique
+
+6. Le libellé de compte
+
+CompteLib
+
+Alphanumérique
+
+7. Le numéro de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxNum
+
+Alphanumérique
+
+8. Le libellé de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxLib
+
+Alphanumérique
+
+9. La référence de la pièce justificative
+
+PieceRef
+
+Alphanumérique
+
+10. La date de la pièce justificative
+
+PieceDate
+
+Date
+
+11. Le libellé de l'écriture comptable
+
+EcritureLib
+
+Alphanumérique
+
+12. Le montant au débit
+
+Debit
+
+Numérique
+
+13. Le montant au crédit
+
+Credit
+
+Numérique
+
+14. Le lettrage de l'écriture (à blanc si non utilisé)
+
+EcritureLet
+
+Alphanumérique
+
+15. La date de lettrage (à blanc si non utilisé)
+
+DateLet
+
+Date
+
+16. La date de validation de l'écriture comptable
+
+ValidDate
+
+Date
+
+17. Le montant en devise (à blanc si non utilisé)
+
+Montantdevise
+
+Numérique
+
+18. L'identifiant de la devise (à blanc si non utilisé)
+
+Idevise
+
+Alphanumérique
+
+19. La date de règlement
+
+DateRglt
+
+Date
+
+20. Le mode de règlement
+
+ModeRglt
+
+Alphanumérique
+
+21. La nature de l'opération (à blanc si non utilisé)
+
+NatOp
+
+Alphanumérique
+
+6° Si les informations " débit " et " crédit " ne sont pas présentes dans le
+système informatisé comptable de l'entreprise, les informations 12 et 13
+peuvent être respectivement remplacées par " montant " et " sens ", sur le
+modèle suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+12. Le montant
+
+Montant
+
+Numérique
+
+13. Le sens
+
+Sens
+
+Alphanumérique
+
+7° Lorsque le contribuable, imposable à l'impôt sur le revenu dans la
+catégorie des bénéfices non commerciaux, tient une comptabilité de trésorerie
+retraçant les recettes et les dépenses professionnelles, le fichier des
+écritures comptables contient, pour chaque écriture, l'ensemble des données
+comptables figurant dans le système informatisé comptable de l'entreprise, les
+vingt-deux premières informations devant obligatoirement correspondre, dans
+l'ordre, à celles listées dans le tableau suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+1. Le code journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalCode
+
+Alphanumérique
+
+2. Le libellé journal de l'écriture comptable (à blanc si non utilisé)
+
+JournalLib
+
+Alphanumérique
+
+3. Le numéro sur une séquence continue de l'écriture comptable
+
+EcritureNum
+
+Alphanumérique
+
+4. La date de comptabilisation de l'écriture comptable
+
+EcritureDate
+
+Date
+
+5. Le numéro de compte (à blanc si non utilisé)
+
+CompteNum
+
+Alphanumérique
+
+6. Le libellé de compte
+
+CompteLib
+
+Alphanumérique
+
+7. Le numéro de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxNum
+
+Alphanumérique
+
+8. Le libellé de compte auxiliaire (à blanc si non utilisé)
+
+CompAuxLib
+
+Alphanumérique
+
+9. La référence de la pièce justificative
+
+PieceRef
+
+Alphanumérique
+
+10. La date de la pièce justificative
+
+PieceDate
+
+Date
+
+11. Le libellé de l'écriture comptable
+
+EcritureLib
+
+Alphanumérique
+
+12. Le montant au débit
+
+Debit
+
+Numérique
+
+13. Le montant au crédit
+
+Crédit
+
+Numérique
+
+14. Le lettrage de l'écriture (à blanc si non utilisé)
+
+EcritureLet
+
+Alphanumérique
+
+15. La date de lettrage (à blanc si non utilisé)
+
+DateLet
+
+Date
+
+16. La date de validation de l'écriture comptable
+
+ValidDate
+
+Date
+
+17. Le montant en devise (à blanc si non utilisé)
+
+Montantdevise
+
+Numérique
+
+18. L'identifiant de la devise (à blanc si non utilisé)
+
+Idevise
+
+Alphanumérique
+
+19. La date de règlement
+
+DateRglt
+
+Date
+
+20. Le mode de règlement
+
+ModeRglt
+
+Alphanumérique
+
+21. La nature de l'opération (à blanc si non utilisé)
+
+NatOp
+
+Alphanumérique
+
+22. L'identification du client (à blanc si non utilisé)
+
+IdClient
+
+Alphanumérique
+
+8° Si les informations " débit " et " crédit " ne sont pas présentes dans le
+système informatisé comptable de l'entreprise, les informations 12 et 13
+peuvent être respectivement remplacées par " montant " et " sens ", sur le
+modèle suivant :
+
+INFORMATION
+
+NOM DU CHAMP
+
+TYPE DE CHAMP
+
+12. Le montant
+
+Montant
+
+Numérique
+
+13. Le sens
+
+Sens
+
+Alphanumérique
+
+9° Pour les fichiers à plat, la première ligne du fichier comporte le nom des
+champs, comme défini dans les tableaux mentionnés aux 3° à 8°.
+
+IX. – Le fichier des écritures comptables est nommé selon la nomenclature
+suivante :
+
+SirenFECAAAAMMJJ, où " Siren " est le Siren du contribuable mentionné à
+l'article L. 47 A et AAAAMMJJ la date de clôture de l'exercice comptable.
+
+X. – Les fichiers comprenant l'information 13 " Sens " doivent obligatoirement
+répondre à l'une des deux conditions suivantes :
+
+1° la valeur " D " indique un montant au débit, la valeur " C " indique un
+montant au crédit ;
+
+2° la valeur " + 1 " indique un montant au débit, la valeur "-1 " indique un
+montant au crédit.
+
+Lorsque les valeurs utilisées sont " + 1/-1 ", il est impératif que celles-ci
+soient enregistrées sans espace entre les deux caractères, c'est-à-dire entre
+le " + ou-" et le " 1 ".
+
+XI. – Chaque fichier remis est accompagné d'une description, qui précise :
+
+1° Le nom, la nature et la signification de chaque zone ;
+
+2° La signification des codes utilisés comme valeurs de zone ;
+
+3° Toutes les informations techniques nécessaires à l'exploitation des
+fichiers, et notamment le jeu de caractères utilisés, le type de structure, la
+longueur des enregistrements.
+
+XII. – Le codage des informations doit être conforme aux spécifications
+suivantes :
+
+1° Les caractères utilisés appartiennent à l'un des jeux de caractères ASCII,
+norme ISO 8859-15 ou jeu de caractères unicode, norme ISO/ CEI 10646, de type
+UTF-8 ;
+
+2° Les valeurs numériques sont exprimées en mode caractère et en base
+décimale, cadrées à droite et complétées à gauche par des zéros pour les zones
+de longueur fixe. La virgule sépare la fraction entière de la partie décimale.
+Aucun séparateur de millier n'est accepté. Les valeurs numériques peuvent être
+signées. Le signe est indiqué soit par le premier caractère à partir de la
+gauche, soit par le dernier caractère figurant à droite de la partie décimale
+;
+
+3° Les zones alphanumériques sont cadrées à gauche et complétées à droite par
+des espaces pour les zones de longueur fixe ;
+
+4° Les dates sont exprimées au format AAAAMMJJ sans séparateur.
+
+XIII. – Les copies des fichiers des écritures comptables sont remises selon
+les modalités définies en accord avec le service vérificateur.
+
+Par dérogation au 1° des VII et VIII et en accord avec le service
+vérificateur, lorsque la volumétrie des données est trop élevée, le fichier
+peut être scindé en plusieurs parties.
+
+Dans ce cas, tous les fichiers respectent le format et les normes définis par
+le présent article et sont remis simultanément. De plus, pour les fichiers à
+plat, tous les fichiers comportent sur la première ligne d'enregistrement le
+nom des champs définis dans le présent article.
+
+XIV. – 1° Par dérogation au 1° des VII et VIII, le service vérificateur peut
+demander que les contribuables mentionnés au 2° remettent plusieurs fichiers
+des écritures comptables. Le premier fichier est constitué des écritures
+centralisées et le ou les suivants des écritures détaillées correspondantes.
+
+Dans ce cas, les fichiers précités respectent le format et les normes définis
+par le présent article. De plus, pour les fichiers à plat, les fichiers
+précités comportent sur la première ligne d'enregistrement le nom des champs
+définis dans le présent article ;
+
+2° Le 1° s'applique aux contribuables autres que ceux soumis au régime défini
+à l'article 50-0 du code général des impôts lorsque leur chiffre d'affaires de
+l'exercice excède 152,4 millions d'euros, s'il s'agit d'entreprises dont le
+commerce principal est de vendre des marchandises, objets, fournitures et
+denrées à emporter ou à consommer sur place ou de fournir le logement, ou 76,2
+millions d'euros, s'il s'agit d'autres entreprises.
+
+Il s'applique également aux contribuables mentionnés à l'article L. 13 AA.
+
+```catala
+champ d'application Champs:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Les tableaux du VII 1° (et du VIII 3°), dans l'ordre ; le VIII 5° ajoute
+  # les informations 19 à 21, le VIII 7° les informations 19 à 22.
+  définition tableau sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    soit montants égal à
+      selon présentation sous forme
+      -- DébitEtCrédit:
+        (selon régime sous forme
+         -- BncTrésorerie: [Debit; CréditAccentué]
+         -- n'importe quel: [Debit; Credit])
+      # VII 2°, VIII 4°, 6° et 8° : « 12. Le montant », « 13. Le sens ».
+      -- MontantEtSens: [Montant; Sens]
+    dans
+    soit champs égal à
+      [JournalCode; JournalLib; EcritureNum; EcritureDate; CompteNum;
+       CompteLib; CompAuxNum; CompAuxLib; PieceRef; PieceDate; EcritureLib]
+      ++ montants
+      ++ [EcritureLet; DateLet; ValidDate; Montantdevise; Idevise]
+      ++ (selon régime sous forme
+          -- BaTrésorerie: [DateRglt; ModeRglt; NatOp]
+          -- BncTrésorerie: [DateRglt; ModeRglt; NatOp; IdClient]
+          -- n'importe quel: [])
+    dans
+    transforme chaque (champ, rang)
+      parmi (champs, (Liste.séquence de 1, nombre de champs))
+    en Information {
+      -- rang: rang
+      -- champ: champ
+      # Colonne « TYPE DE CHAMP ».
+      -- type_de_champ:
+        (selon champ sous forme
+        -- EcritureDate: DateAAAAMMJJ
+        -- PieceDate: DateAAAAMMJJ
+        -- DateLet: DateAAAAMMJJ
+        -- ValidDate: DateAAAAMMJJ
+        -- DateRglt: DateAAAAMMJJ
+        -- Debit: Numérique
+        -- Credit: Numérique
+        -- CréditAccentué: Numérique
+        -- Montant: Numérique
+        -- Montantdevise: Numérique
+        -- n'importe quel: Alphanumérique)
+      # « (à blanc si non utilisé) » : au VII, les informations 7, 8, 14 à
+      # 15, 17 et 18 ; au VIII, aussi 1, 2 et 5, et 21 et 22.
+      -- facultative:
+        (selon champ sous forme
+        -- CompAuxNum: vrai
+        -- CompAuxLib: vrai
+        -- EcritureLet: vrai
+        -- DateLet: vrai
+        -- Montantdevise: vrai
+        -- Idevise: vrai
+        -- NatOp: vrai
+        -- IdClient: vrai
+        -- JournalCode: non (régime sous forme DroitCommercial)
+        -- JournalLib: non (régime sous forme DroitCommercial)
+        -- CompteNum: non (régime sous forme DroitCommercial)
+        -- n'importe quel: faux)
+    }
+
+  définition informations égal à tableau
+  définition nombre_d_informations égal à nombre de tableau
+
+champ d'application EnTête:
+  définition informations égal à
+    (résultat de Champs avec {
+      -- date_appréciation: date_appréciation
+      -- régime: régime
+      -- présentation: présentation
+    }).informations
+
+  # VII 4° et VIII 9° : « la première ligne du fichier comporte le nom des
+  # champs ».
+  définition écarts égal à
+    transforme chaque information parmi informations
+      tel que
+        (selon (Liste.nième_élément de noms, information.rang) sous forme
+         -- Absent: vrai
+         -- Présent contenu nom:
+           (selon nom sous forme
+            -- Absent: vrai
+            -- Présent contenu champ: champ != information.champ))
+      en information.rang
+
+  définition conforme égal à nombre de écarts = 0
+
+champ d'application Ligne:
+  définition informations égal à
+    (résultat de Champs avec {
+      -- date_appréciation: date_appréciation
+      -- régime: régime
+      -- présentation: présentation
+    }).informations
+
+  définition erreurs égal à
+    soit erreurs_de_zone égal à
+      transforme chaque information parmi informations
+      en (selon (Liste.nième_élément de zones, information.rang) sous forme
+          -- Absent:
+            [Erreur { -- rang: information.rang -- champ: information.champ
+                      -- nature: ZoneManquante }]
+          -- Présent contenu zone:
+            si non zone.renseignée
+            alors
+              (si information.facultative alors []
+               sinon [Erreur { -- rang: information.rang
+                               -- champ: information.champ
+                               -- nature: ZoneÀBlanc }])
+            sinon
+              (si zone.bien_formée alors []
+               sinon [Erreur { -- rang: information.rang
+                               -- champ: information.champ
+                               -- nature: ValeurMalFormée }])
+              # VII 1°, information 5 : « dont les trois premiers caractères
+              # doivent correspondre à des chiffres ».
+              ++ (si information.champ = CompteNum
+                     et régime sous forme DroitCommercial
+                     et non zone.trois_premiers_chiffres
+                  alors [Erreur { -- rang: information.rang
+                                  -- champ: information.champ
+                                  -- nature: CompteHorsPlan }]
+                  sinon [])
+              # X : « D » ou « C », « +1 » ou « -1 ».
+              ++ (si information.champ = Sens
+                     et sens sous forme AutreValeur
+                  alors [Erreur { -- rang: information.rang
+                                  -- champ: information.champ
+                                  -- nature: SensInconnu }]
+                  sinon []))
+    dans
+    combine tout e parmi erreurs_de_zone dans toutes initialement []
+    avec toutes ++ e
+
+  définition conforme égal à nombre de erreurs = 0
+
+champ d'application ConventionDeSens:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # X : « l'une des deux conditions suivantes ».
+  définition lettres sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    existe v parmi valeurs tel que (v sous forme D ou v sous forme C)
+
+  définition chiffres sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    existe v parmi valeurs tel que
+      (v sous forme PlusUn ou v sous forme MoinsUn)
+
+  définition conforme sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    non (lettres et chiffres)
+    et non (existe v parmi valeurs tel que v sous forme AutreValeur)
+
+champ d'application Écritures:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # VII 1° : « hors écritures de centralisation et hors écritures de solde
+  # des comptes de charges et de produits ».
+  définition exclues sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    transforme chaque (é, rang)
+      parmi (écritures, (Liste.séquence de 1, nombre de écritures))
+      tel que é.centralisation ou é.solde_des_charges_et_produits
+      en rang
+
+  # VII 1° : « classées par ordre chronologique de validation ».
+  définition hors_ordre_de_validation sous condition
+    texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    transforme chaque (précédente, suivante, rang)
+      parmi ((Liste.retire_dernier_élément de écritures),
+             (Liste.retire_premier_élément de écritures),
+             (Liste.séquence de 2, nombre de écritures))
+      tel que suivante.date_de_validation < précédente.date_de_validation
+      en rang
+
+  définition numéros_triés égal à
+    trie (transforme chaque é parmi écritures en é.numéro)
+    par ordre croissant
+
+  # Information 3 : « Le numéro sur une séquence continue ».
+  définition ruptures_de_séquence sous condition
+    texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    transforme chaque (n, suivant)
+      parmi ((Liste.retire_dernier_élément de numéros_triés),
+             (Liste.retire_premier_élément de numéros_triés))
+      tel que suivant != n + 1
+      en n
+
+  # VII 3° : « les premiers numéros d'écritures comptables du fichier
+  # correspondent aux écritures de reprise des soldes de l'exercice
+  # antérieur ».
+  définition reprises_mal_numérotées sous condition
+    texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    transforme chaque é parmi écritures
+      tel que
+        é.reprise_des_soldes
+        et (existe autre parmi écritures tel que
+              non autre.reprise_des_soldes
+              et autre.numéro < é.numéro)
+      en é.numéro
+
+  définition conforme sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    nombre de exclues = 0
+    et nombre de hors_ordre_de_validation = 0
+    et nombre de ruptures_de_séquence = 0
+    et nombre de reprises_mal_numérotées = 0
+
+champ d'application NomDuFichier:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # IX : « AAAAMMJJ la date de clôture de l'exercice comptable ».
+  définition date_du_nom sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à date_appréciation
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-08-01| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestChampsDroitCommercial:
+  résultat r contenu Champs
+
+champ d'application TestChampsDroitCommercial:
+  définition r égal à résultat de Champs avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: DébitEtCrédit
+  }
+  assertion r.nombre_d_informations = 18
+  assertion (transforme chaque i parmi r.informations en i.champ) =
+    [JournalCode; JournalLib; EcritureNum; EcritureDate; CompteNum;
+     CompteLib; CompAuxNum; CompAuxLib; PieceRef; PieceDate; EcritureLib;
+     Debit; Credit; EcritureLet; DateLet; ValidDate; Montantdevise; Idevise]
+  assertion (transforme chaque i parmi r.informations
+               tel que i.facultative en i.rang) = [7; 8; 14; 15; 17; 18]
+  assertion (transforme chaque i parmi r.informations
+               tel que i.type_de_champ sous forme DateAAAAMMJJ en i.rang)
+            = [4; 10; 15; 16]
+  assertion (transforme chaque i parmi r.informations
+               tel que i.type_de_champ sous forme Numérique en i.rang)
+            = [12; 13; 17]
+
+#[test]
+déclaration champ d'application TestChampsMontantSens:
+  résultat r contenu Champs
+
+champ d'application TestChampsMontantSens:
+  définition r égal à résultat de Champs avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: BncOuBaDroitCommercial
+    -- présentation: MontantEtSens
+  }
+  assertion r.nombre_d_informations = 18
+  assertion (transforme chaque i parmi r.informations
+               tel que i.rang = 12 ou i.rang = 13 en i.champ) = [Montant; Sens]
+  assertion (transforme chaque i parmi r.informations
+               tel que i.facultative en i.rang)
+            = [1; 2; 5; 7; 8; 14; 15; 17; 18]
+
+#[test]
+déclaration champ d'application TestChampsBncTrésorerie:
+  résultat r contenu Champs
+
+champ d'application TestChampsBncTrésorerie:
+  définition r égal à résultat de Champs avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: BncTrésorerie
+    -- présentation: DébitEtCrédit
+  }
+  assertion r.nombre_d_informations = 22
+  assertion (transforme chaque i parmi r.informations
+               tel que i.rang >= 12 et i.rang <= 13 en i.champ)
+            = [Debit; CréditAccentué]
+  assertion (transforme chaque i parmi r.informations
+               tel que i.rang >= 19 en i.champ)
+            = [DateRglt; ModeRglt; NatOp; IdClient]
+
+#[test]
+déclaration champ d'application TestChampsBaTrésorerie:
+  résultat r contenu Champs
+
+champ d'application TestChampsBaTrésorerie:
+  définition r égal à résultat de Champs avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: BaTrésorerie
+    -- présentation: DébitEtCrédit
+  }
+  assertion r.nombre_d_informations = 21
+
+#[test]
+déclaration champ d'application TestEnTêteConforme:
+  résultat r contenu EnTête
+
+champ d'application TestEnTêteConforme:
+  # Une zone de plus après la dix-huitième : permise.
+  définition r égal à résultat de EnTête avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: DébitEtCrédit
+    -- noms: [Présent contenu JournalCode; Présent contenu JournalLib;
+              Présent contenu EcritureNum; Présent contenu EcritureDate;
+              Présent contenu CompteNum; Présent contenu CompteLib;
+              Présent contenu CompAuxNum; Présent contenu CompAuxLib;
+              Présent contenu PieceRef; Présent contenu PieceDate;
+              Présent contenu EcritureLib; Présent contenu Debit;
+              Présent contenu Credit; Présent contenu EcritureLet;
+              Présent contenu DateLet; Présent contenu ValidDate;
+              Présent contenu Montantdevise; Présent contenu Idevise;
+              Absent]
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestEnTêteInversée:
+  résultat r contenu EnTête
+
+champ d'application TestEnTêteInversée:
+  # Debit et Credit inversés, et les deux dernières zones manquent.
+  définition r égal à résultat de EnTête avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: DébitEtCrédit
+    -- noms: [Présent contenu JournalCode; Présent contenu JournalLib;
+              Présent contenu EcritureNum; Présent contenu EcritureDate;
+              Présent contenu CompteNum; Présent contenu CompteLib;
+              Présent contenu CompAuxNum; Présent contenu CompAuxLib;
+              Présent contenu PieceRef; Présent contenu PieceDate;
+              Présent contenu EcritureLib; Présent contenu Credit;
+              Présent contenu Debit; Présent contenu EcritureLet;
+              Présent contenu DateLet; Présent contenu ValidDate]
+  }
+  assertion r.écarts = [12; 13; 17; 18]
+
+#[test]
+déclaration champ d'application TestLigneConforme:
+  résultat r contenu Ligne
+
+champ d'application TestLigneConforme:
+  # Les zones 7, 8, 14, 15, 17 et 18 à blanc.
+  définition r égal à résultat de Ligne avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: DébitEtCrédit
+    -- sens: AutreValeur
+    -- zones:
+      (transforme chaque rang parmi (Liste.séquence de 1, 18)
+       en Zone {
+         -- renseignée: non (rang = 7 ou rang = 8 ou rang = 14 ou rang = 15
+                             ou rang = 17 ou rang = 18)
+         -- bien_formée: vrai
+         -- trois_premiers_chiffres: vrai
+       })
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestLigneErreurs:
+  résultat r contenu Ligne
+
+champ d'application TestLigneErreurs:
+  # Libellé d'écriture à blanc (11), date de pièce mal formée (10), compte
+  # « ABC » (5), et la ligne s'arrête à la zone 16.
+  définition r égal à résultat de Ligne avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: DébitEtCrédit
+    -- sens: AutreValeur
+    -- zones:
+      (transforme chaque rang parmi (Liste.séquence de 1, 16)
+       en Zone {
+         -- renseignée: non (rang = 7 ou rang = 8 ou rang = 11 ou rang = 14
+                             ou rang = 15)
+         -- bien_formée: rang != 10
+         -- trois_premiers_chiffres: rang != 5
+       })
+  }
+  assertion (transforme chaque e parmi r.erreurs en e.rang) =
+    [5; 10; 11; 17; 18]
+  assertion (transforme chaque e parmi r.erreurs en e.nature) =
+    [CompteHorsPlan; ValeurMalFormée; ZoneÀBlanc; ZoneManquante;
+     ZoneManquante]
+
+#[test]
+déclaration champ d'application TestLigneCompteBnc:
+  résultat r contenu Ligne
+
+champ d'application TestLigneCompteBnc:
+  # VIII 3° : le numéro de compte peut être à blanc, et sans la règle des
+  # trois chiffres.
+  définition r égal à résultat de Ligne avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: BncOuBaDroitCommercial
+    -- présentation: DébitEtCrédit
+    -- sens: AutreValeur
+    -- zones:
+      (transforme chaque rang parmi (Liste.séquence de 1, 18)
+       en Zone {
+         -- renseignée: rang != 5
+         -- bien_formée: vrai
+         -- trois_premiers_chiffres: faux
+       })
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestLigneSens:
+  résultat r contenu Ligne
+
+champ d'application TestLigneSens:
+  définition r égal à résultat de Ligne avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: DroitCommercial
+    -- présentation: MontantEtSens
+    -- sens: AutreValeur
+    -- zones:
+      (transforme chaque rang parmi (Liste.séquence de 1, 18)
+       en Zone {
+         -- renseignée: vrai
+         -- bien_formée: vrai
+         -- trois_premiers_chiffres: vrai
+       })
+  }
+  assertion (transforme chaque e parmi r.erreurs en e.nature) = [SensInconnu]
+  assertion (transforme chaque e parmi r.erreurs en e.champ) = [Sens]
+
+#[test]
+déclaration champ d'application TestConventionMélangée:
+  résultat r contenu ConventionDeSens
+
+champ d'application TestConventionMélangée:
+  définition r égal à résultat de ConventionDeSens avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeurs: [D; C; PlusUn]
+  }
+  assertion non r.conforme
+
+#[test]
+déclaration champ d'application TestConventionChiffres:
+  résultat r contenu ConventionDeSens
+
+champ d'application TestConventionChiffres:
+  définition r égal à résultat de ConventionDeSens avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeurs: [PlusUn; MoinsUn; MoinsUn]
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestÉcrituresConformes:
+  résultat r contenu Écritures
+
+champ d'application TestÉcrituresConformes:
+  # Les à-nouveaux portent les numéros 1 et 2, validés en premier.
+  définition r égal à résultat de Écritures avec {
+    -- date_appréciation: |2025-12-31|
+    -- écritures: [
+      Écriture { -- numéro: 1 -- date_de_validation: |2025-01-15|
+                 -- reprise_des_soldes: vrai -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux };
+      Écriture { -- numéro: 2 -- date_de_validation: |2025-01-15|
+                 -- reprise_des_soldes: vrai -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux };
+      Écriture { -- numéro: 3 -- date_de_validation: |2025-02-01|
+                 -- reprise_des_soldes: faux -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux }
+    ]
+  }
+  assertion r.conforme
+
+#[test]
+déclaration champ d'application TestÉcrituresFautives:
+  résultat r contenu Écritures
+
+champ d'application TestÉcrituresFautives:
+  # Reprise numérotée 4 après une écriture courante numérotée 1, validée
+  # avant elle ; numéro 3 absent ; écriture de solde des charges et
+  # produits.
+  définition r égal à résultat de Écritures avec {
+    -- date_appréciation: |2025-12-31|
+    -- écritures: [
+      Écriture { -- numéro: 1 -- date_de_validation: |2025-03-01|
+                 -- reprise_des_soldes: faux -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux };
+      Écriture { -- numéro: 2 -- date_de_validation: |2025-03-02|
+                 -- reprise_des_soldes: faux -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux };
+      Écriture { -- numéro: 4 -- date_de_validation: |2025-02-01|
+                 -- reprise_des_soldes: vrai -- centralisation: faux
+                 -- solde_des_charges_et_produits: faux };
+      Écriture { -- numéro: 5 -- date_de_validation: |2026-01-10|
+                 -- reprise_des_soldes: faux -- centralisation: faux
+                 -- solde_des_charges_et_produits: vrai }
+    ]
+  }
+  assertion r.exclues = [4]
+  assertion r.hors_ordre_de_validation = [3]
+  assertion r.ruptures_de_séquence = [2]
+  assertion r.reprises_mal_numérotées = [4]
+  assertion non r.conforme
+
+#[test]
+déclaration champ d'application TestNom:
+  résultat r contenu NomDuFichier
+
+champ d'application TestNom:
+  définition r égal à résultat de NomDuFichier avec {
+    -- date_appréciation: |2026-06-30|
+  }
+  assertion r.date_du_nom = |2026-06-30|
+```

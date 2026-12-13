@@ -1,0 +1,255 @@
+> Module Ccom_r123_178
+
+## Code de commerce, article R123-178
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 2 : Des méthodes d'évaluation des éléments chiffrés._
+
+**Coûts d'entrée et valeur d'inventaire.** Une seule rédaction depuis le 27
+mars 2007 (LEGIARTI000006257973), vérifiée le 13 décembre 2026 dans la base
+LEGI de la DILA. Trois champs :
+
+- CoûtDAcquisition (1°) : le prix d'achat majoré des frais accessoires.
+- CoûtDeProduction (2°) : matières consommées, charges directes, part des
+  charges indirectes, et les intérêts d'emprunt de la période de fabrication
+  quand le commerçant choisit de les inclure et que la faculté est ouverte
+  (une immobilisation, ou un élément de l'actif circulant dont le cycle de
+  production dépasse nécessairement l'exercice).
+- ValeurDInventaire (5°) : la valeur actuelle, sauf pour une immobilisation
+  non financière dont la valeur actuelle n'est pas jugée notablement
+  inférieure à sa valeur comptable nette, qui garde celle-ci.
+
+Laissé à l'appréciation : ce que sont les frais accessoires « nécessaires »,
+la fraction des charges indirectes, la valeur vénale (3°) et la valeur
+actuelle (4°), et le caractère « notablement inférieure », entrées ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123178_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application CoûtDAcquisition:
+  entrée date_appréciation contenu date
+  entrée prix_d_achat contenu argent
+  entrée frais_accessoires contenu argent
+  interne texte contenu Texte
+  résultat coût contenu argent
+
+déclaration énumération Élément:
+  -- Immobilisation
+  -- ActifCirculant
+
+déclaration champ d'application CoûtDeProduction:
+  entrée date_appréciation contenu date
+  entrée élément contenu Élément
+  entrée matières_consommées contenu argent
+  entrée charges_directes contenu argent
+  entrée fraction_des_charges_indirectes contenu argent
+  # Intérêts des capitaux empruntés pour financer la fabrication, afférents
+  # à la période de fabrication.
+  entrée intérêts_de_la_période_de_fabrication contenu argent
+  entrée inclusion_des_intérêts_choisie contenu booléen
+  entrée cycle_supérieur_à_l_exercice contenu booléen
+  interne texte contenu Texte
+  résultat inclusion_ouverte contenu booléen
+  résultat intérêts_inclus contenu argent
+  résultat coût contenu argent
+
+déclaration champ d'application ValeurDInventaire:
+  entrée date_appréciation contenu date
+  entrée valeur_actuelle contenu argent
+  entrée valeur_comptable_nette contenu argent
+  entrée immobilisation_non_financière contenu booléen
+  # La valeur actuelle est jugée notablement inférieure à la valeur
+  # comptable nette.
+  entrée notablement_inférieure contenu booléen
+  interne texte contenu Texte
+  résultat valeur contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123178_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006257973
+
+Pour l'application de l'article L. 123-18 :
+
+1° Le coût d'acquisition est égal au prix d'achat majoré des frais accessoires
+nécessaires à la mise en état d'utilisation du bien ;
+
+2° Le coût de production est égal au coût d'acquisition des matières
+consommées augmenté des charges directes et d'une fraction des charges
+indirectes de production : les intérêts des capitaux empruntés pour financer
+la fabrication d'une immobilisation peuvent être inclus dans le coût de
+production lorsqu'ils concernent la période de fabrication. En ce qui concerne
+les éléments de l'actif circulant tel qu'il est défini au 2° de l'article R.
+123-182, cette faculté est limitée à ceux dont le cycle de production dépasse
+nécessairement la durée de l'exercice. La justification et le montant de ces
+inclusions figurent à l'annexe ;
+
+3° La valeur vénale d'un bien acquis à titre gratuit correspond au prix qui
+aurait été acquitté dans des conditions normales de marché ;
+
+4° La valeur actuelle est une valeur d'estimation qui s'apprécie en fonction
+du marché et de l'utilité du bien pour l'entreprise ;
+
+5° La valeur d'inventaire est égale à la valeur actuelle ; toutefois, lorsque
+la valeur d'inventaire d'une immobilisation non financière n'est pas jugée
+notablement inférieure à sa valeur comptable nette, celle-ci est retenue comme
+valeur d'inventaire.
+
+```catala
+champ d'application CoûtDAcquisition:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 1°.
+  définition coût sous condition texte sous forme Ccomr123178_2007_03_27
+  conséquence égal à prix_d_achat + frais_accessoires
+
+champ d'application CoûtDeProduction:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2° : la faculté vaut pour une immobilisation, et pour l'actif circulant
+  # dont le cycle de production dépasse nécessairement l'exercice.
+  définition inclusion_ouverte sous condition
+    texte sous forme Ccomr123178_2007_03_27
+  conséquence égal à
+    selon élément sous forme
+    -- Immobilisation: vrai
+    -- ActifCirculant: cycle_supérieur_à_l_exercice
+
+  définition intérêts_inclus sous condition
+    texte sous forme Ccomr123178_2007_03_27
+  conséquence égal à
+    si inclusion_ouverte et inclusion_des_intérêts_choisie
+    alors intérêts_de_la_période_de_fabrication
+    sinon 0 €
+
+  définition coût sous condition texte sous forme Ccomr123178_2007_03_27
+  conséquence égal à
+    matières_consommées + charges_directes + fraction_des_charges_indirectes
+    + intérêts_inclus
+
+champ d'application ValeurDInventaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 5°.
+  définition valeur sous condition texte sous forme Ccomr123178_2007_03_27
+  conséquence égal à
+    si immobilisation_non_financière et non notablement_inférieure
+    alors valeur_comptable_nette
+    sinon valeur_actuelle
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAcquisition:
+  résultat r contenu CoûtDAcquisition
+
+champ d'application TestAcquisition:
+  définition r égal à résultat de CoûtDAcquisition avec {
+    -- date_appréciation: |2007-03-27|
+    -- prix_d_achat: 21 474 836,48 €
+    -- frais_accessoires: 125 163,52 €
+  }
+  assertion r.coût = 21 600 000 €
+
+#[test]
+déclaration champ d'application TestProductionImmobilisation:
+  résultat r contenu CoûtDeProduction
+
+champ d'application TestProductionImmobilisation:
+  définition r égal à résultat de CoûtDeProduction avec {
+    -- date_appréciation: |2026-06-30|
+    -- élément: Immobilisation
+    -- matières_consommées: 20 000 000 €
+    -- charges_directes: 1 000 000 €
+    -- fraction_des_charges_indirectes: 474 836,48 €
+    -- intérêts_de_la_période_de_fabrication: 25 163,52 €
+    -- inclusion_des_intérêts_choisie: vrai
+    -- cycle_supérieur_à_l_exercice: faux
+  }
+  assertion r.inclusion_ouverte
+  assertion r.coût = 21 500 000 €
+
+#[test]
+déclaration champ d'application TestProductionStockCourt:
+  résultat r contenu CoûtDeProduction
+
+champ d'application TestProductionStockCourt:
+  # Stock dont le cycle tient dans l'exercice : pas d'intérêts.
+  définition r égal à résultat de CoûtDeProduction avec {
+    -- date_appréciation: |2026-06-30|
+    -- élément: ActifCirculant
+    -- matières_consommées: 1 000 €
+    -- charges_directes: 500 €
+    -- fraction_des_charges_indirectes: 100 €
+    -- intérêts_de_la_période_de_fabrication: 50 €
+    -- inclusion_des_intérêts_choisie: vrai
+    -- cycle_supérieur_à_l_exercice: faux
+  }
+  assertion non r.inclusion_ouverte
+  assertion r.intérêts_inclus = 0 €
+  assertion r.coût = 1 600 €
+
+#[test]
+déclaration champ d'application TestInventaireImmobilisation:
+  résultat r contenu ValeurDInventaire
+
+champ d'application TestInventaireImmobilisation:
+  # Écart non significatif : la valeur comptable nette est retenue.
+  définition r égal à résultat de ValeurDInventaire avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeur_actuelle: 95 000 €
+    -- valeur_comptable_nette: 100 000 €
+    -- immobilisation_non_financière: vrai
+    -- notablement_inférieure: faux
+  }
+  assertion r.valeur = 100 000 €
+
+#[test]
+déclaration champ d'application TestInventaireTitres:
+  résultat r contenu ValeurDInventaire
+
+champ d'application TestInventaireTitres:
+  # Immobilisation financière : toujours la valeur actuelle.
+  définition r égal à résultat de ValeurDInventaire avec {
+    -- date_appréciation: |2025-12-31|
+    -- valeur_actuelle: 95 000 €
+    -- valeur_comptable_nette: 100 000 €
+    -- immobilisation_non_financière: faux
+    -- notablement_inférieure: faux
+  }
+  assertion r.valeur = 95 000 €
+```

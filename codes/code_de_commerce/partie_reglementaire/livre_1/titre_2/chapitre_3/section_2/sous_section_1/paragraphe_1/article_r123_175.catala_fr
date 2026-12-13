@@ -1,0 +1,108 @@
+> Module Ccom_r123_175
+
+## Code de commerce, article R123-175
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants ; Paragraphe 1 : Des livres, documents et pièces comptables obligatoires._
+
+**Report du livre-journal sur le grand livre.** Une seule rédaction depuis
+le 27 mars 2007 (LEGIARTI000006257948), vérifiée le 13 décembre 2026 dans la
+base LEGI de la DILA. Le champ Report vérifie ce que le report laisse
+contrôler : les écritures du livre-journal portées sur le grand livre, les
+totaux des débits et des crédits du grand livre (de tous ses comptes) égalent
+ceux du livre-journal sur la même période.
+
+Laissé au texte : la ventilation « selon le plan comptable » (un compte du
+grand livre par compte du plan, voir PCG 1131-1).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123175_2007_03_27
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Report:
+  # Dernier jour de la période comparée.
+  entrée date_appréciation contenu date
+  entrée débits_du_livre_journal contenu argent
+  entrée crédits_du_livre_journal contenu argent
+  entrée débits_du_grand_livre contenu argent
+  entrée crédits_du_grand_livre contenu argent
+  interne texte contenu Texte
+  résultat concordant contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123175_2007_03_27
+```
+
+### Version à compter du 2007-03-27 | LEGIARTI000006257948
+
+Les écritures du livre-journal sont portées sur le grand livre et ventilées
+selon le plan comptable.
+
+```catala
+champ d'application Report:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « sont portées sur le grand livre » : toutes, sans rien y ajouter.
+  définition concordant sous condition texte sous forme Ccomr123175_2007_03_27
+  conséquence égal à
+    débits_du_grand_livre = débits_du_livre_journal
+    et crédits_du_grand_livre = crédits_du_livre_journal
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestConcordant:
+  résultat r contenu Report
+
+champ d'application TestConcordant:
+  définition r égal à résultat de Report avec {
+    -- date_appréciation: |2025-12-31|
+    -- débits_du_livre_journal: 21 474 836,49 €
+    -- crédits_du_livre_journal: 21 474 836,49 €
+    -- débits_du_grand_livre: 21 474 836,49 €
+    -- crédits_du_grand_livre: 21 474 836,49 €
+  }
+  assertion r.concordant
+
+#[test]
+déclaration champ d'application TestÉcritureNonReportée:
+  résultat r contenu Report
+
+champ d'application TestÉcritureNonReportée:
+  définition r égal à résultat de Report avec {
+    -- date_appréciation: |2025-12-31|
+    -- débits_du_livre_journal: 1 000 €
+    -- crédits_du_livre_journal: 1 000 €
+    -- débits_du_grand_livre: 880 €
+    -- crédits_du_grand_livre: 880 €
+  }
+  assertion non r.concordant
+```

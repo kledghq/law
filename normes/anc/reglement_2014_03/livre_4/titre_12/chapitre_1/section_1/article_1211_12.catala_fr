@@ -1,0 +1,192 @@
+> Module Pcg_1211_12
+
+## PCG (règlement ANC n° 2014-03), article 1211-12
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)_
+
+**Compte 12 « Résultat de l'exercice ».** PCG, article 1211-12, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Deux champs :
+
+- Résultat : le solde des comptes de charges et de produits porté au compte
+  12, bénéfice (solde créditeur) ou perte (solde débiteur), et la
+  subdivision 120 ou 129 que l'entité peut utiliser.
+- Affectation : le compte où va, après la décision d'affectation, ce qui
+  n'est ni distribué ni affecté aux réserves : 110 ou 119 dans les sociétés
+  (11 quand ces comptes ne sont pas ouverts), 101 dans les entreprises
+  individuelles.
+
+Lectures retenues : un résultat nul n'est ni bénéfice ni perte et ne va ni
+au 120 ni au 129. Laissé au texte : le compte 88 « Résultat en instance
+d'affectation », possibilité à l'ouverture de l'exercice suivant, et le
+compte 1209 des acomptes sur dividendes.
+
+```catala-metadata
+déclaration énumération NatureDuRésultat:
+  -- Bénéfice
+  -- Perte
+  -- Nul
+
+déclaration champ d'application Résultat:
+  entrée total_des_produits contenu argent
+  entrée total_des_charges contenu argent
+  # Solde créditeur du compte 12, positif pour un bénéfice.
+  résultat solde contenu argent
+  résultat nature contenu NatureDuRésultat
+  # 120 ou 129 ; Absent pour un résultat nul.
+  résultat compte_subdivisé contenu optionnel de entier
+
+déclaration énumération Entité:
+  -- Société
+  -- EntrepriseIndividuelle
+
+déclaration champ d'application Affectation:
+  entrée entité contenu Entité
+  # Montant ni distribué ni affecté à un compte de réserves (négatif : report
+  # déficitaire).
+  entrée reliquat contenu argent
+  entrée comptes_110_et_119_ouverts contenu booléen
+  résultat compte contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
+
+12 : Résultat de l’exercice
+
+Le compte 12 « Résultat de l'exercice » enregistre pour solde les comptes de
+charges et les comptes de produits de l'exercice.
+
+Le solde créditeur du compte 12 représente un bénéfice, les produits étant
+supérieurs aux charges. Le solde débiteur du compte 12 représente une perte,
+les charges étant supérieures aux produits.
+
+Le compte 12 est soldé après décision d'affectation du résultat. Dans les
+sociétés, les montants non distribués et non affectés à un compte de réserves
+sont virés au compte 11 « Report à nouveau » : au compte 110, en cas de report
+bénéficiaire, et au compte 119, en cas de report déficitaire, si ces comptes
+sont ouverts. À l'ouverture des comptes de l'exercice suivant, les entités ont
+la possibilité d'utiliser un compte spécial 88 « Résultat en instance
+d'affectation ». Dans les entreprises individuelles, le solde du compte 12 est
+viré au compte 101 « Capital ».
+
+Les entités peuvent utiliser le compte 120 « Résultat de l'exercice – bénéfice
+» pour enregistrer le bénéfice et le compte 129 « Résultat de l'exercice –
+perte » pour enregistrer la perte.
+
+Le compte 1209 « Acomptes sur dividendes » enregistre les acomptes de
+dividendes versés avant l’approbation des comptes de l’exercice dans les
+conditions définies à l’article L. 232-12 du code de commerce. Il est débité
+par le crédit d’une subdivision du compte 457 « Associés – Dividendes à payer
+».
+
+Le compte 1209 est soldé au cours de l’exercice suivant après décision des
+associés sur l’affectation du résultat.
+
+```catala
+champ d'application Résultat:
+  # « enregistre pour solde les comptes de charges et les comptes de
+  # produits de l'exercice ».
+  définition solde égal à total_des_produits - total_des_charges
+
+  définition nature égal à
+    si solde > 0 € alors Bénéfice
+    sinon si solde < 0 € alors Perte
+    sinon Nul
+
+  # « le compte 120 [...] pour enregistrer le bénéfice et le compte 129
+  # [...] pour enregistrer la perte ».
+  définition compte_subdivisé égal à
+    selon nature sous forme
+    -- Bénéfice: Présent contenu 120
+    -- Perte: Présent contenu 129
+    -- Nul: Absent
+
+champ d'application Affectation:
+  # « au compte 110, en cas de report bénéficiaire, et au compte 119, en cas
+  # de report déficitaire, si ces comptes sont ouverts » ; « le solde du
+  # compte 12 est viré au compte 101 ».
+  définition compte égal à
+    selon entité sous forme
+    -- EntrepriseIndividuelle: 101
+    -- Société:
+      si non comptes_110_et_119_ouverts alors 11
+      sinon si reliquat < 0 € alors 119
+      sinon 110
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBénéfice:
+  résultat r contenu Résultat
+
+champ d'application TestBénéfice:
+  définition r égal à résultat de Résultat avec {
+    -- total_des_produits: 52 000 000 €
+    -- total_des_charges: 30 525 163,52 €
+  }
+  assertion r.solde = 21 474 836,48 €
+  assertion r.nature sous forme Bénéfice
+  assertion r.compte_subdivisé = Présent contenu 120
+
+#[test]
+déclaration champ d'application TestPerte:
+  résultat r contenu Résultat
+
+champ d'application TestPerte:
+  définition r égal à résultat de Résultat avec {
+    -- total_des_produits: 1 000 €
+    -- total_des_charges: 1 000,01 €
+  }
+  assertion r.solde = -0,01 €
+  assertion r.compte_subdivisé = Présent contenu 129
+
+#[test]
+déclaration champ d'application TestNul:
+  résultat r contenu Résultat
+
+champ d'application TestNul:
+  définition r égal à résultat de Résultat avec {
+    -- total_des_produits: 1 000 €
+    -- total_des_charges: 1 000 €
+  }
+  assertion r.nature sous forme Nul
+  assertion r.compte_subdivisé = Absent
+
+#[test]
+déclaration champ d'application TestReportDéficitaire:
+  résultat r contenu Affectation
+
+champ d'application TestReportDéficitaire:
+  définition r égal à résultat de Affectation avec {
+    -- entité: Société
+    -- reliquat: -500 €
+    -- comptes_110_et_119_ouverts: vrai
+  }
+  assertion r.compte = 119
+
+#[test]
+déclaration champ d'application TestReportSansSubdivision:
+  résultat r contenu Affectation
+
+champ d'application TestReportSansSubdivision:
+  définition r égal à résultat de Affectation avec {
+    -- entité: Société
+    -- reliquat: 500 €
+    -- comptes_110_et_119_ouverts: faux
+  }
+  assertion r.compte = 11
+
+#[test]
+déclaration champ d'application TestEntrepriseIndividuelle:
+  résultat r contenu Affectation
+
+champ d'application TestEntrepriseIndividuelle:
+  définition r égal à résultat de Affectation avec {
+    -- entité: EntrepriseIndividuelle
+    -- reliquat: -500 €
+    -- comptes_110_et_119_ouverts: vrai
+  }
+  assertion r.compte = 101
+```

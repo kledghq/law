@@ -1,0 +1,114 @@
+> Module Pcg_112_2
+
+## PCG (règlement ANC n° 2014-03), article 112-2
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre I : Objet de la comptabilité ; Section 2 : Définition des comptes annuels_
+
+**Bilan d'ouverture avant répartition (alinéa 4).** PCG, article 112-2, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ BilanDOuverture compare, compte par compte, le solde de
+clôture de l'exercice précédent et le solde d'ouverture : les rangs où ils
+diffèrent, si le bilan d'ouverture correspond, et si le résultat de
+l'exercice précédent est repris tel quel (« avant répartition »).
+
+Ce que l'article ajoute à L123-19 du code de commerce : la comparaison se
+fait avant la répartition du résultat. Les comptes de résultat (12) de la
+clôture se retrouvent donc à l'ouverture ; un résultat déjà viré au report à
+nouveau (11) ou aux réserves dans l'écriture d'ouverture rompt la
+correspondance. L'article 1211-12 permet d'utiliser à l'ouverture le compte
+88 « Résultat en instance d'affectation » : c'est un autre compte, que
+l'appelant apparie avec le 12 s'il l'utilise. Les alinéas 1 à 3 (présentation
+du bilan, pas de compensation) restent au texte.
+
+```catala-metadata
+déclaration structure SoldeDeCompte:
+  # Solde débiteur positif, créditeur négatif.
+  donnée solde_de_clôture contenu argent
+  donnée solde_d_ouverture contenu argent
+  # Compte 12 « Résultat de l'exercice » (ou ses subdivisions).
+  donnée compte_de_résultat contenu booléen
+
+déclaration champ d'application BilanDOuverture:
+  entrée comptes contenu liste de SoldeDeCompte
+  résultat écarts contenu liste de entier
+  résultat correspond contenu booléen
+  # Le résultat de l'exercice précédent est à l'ouverture tel qu'à la
+  # clôture.
+  résultat avant_répartition contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 9
+
+Le bilan décrit séparément les éléments actifs et passifs de l'entité et fait
+apparaître de façon distincte les capitaux propres et les autres fonds
+propres.
+
+Les éléments d'actif et de passif sont évalués séparément.
+
+Aucune compensation ne peut être opérée entre les postes d'actif et de passif.
+
+Le bilan d'ouverture d'un exercice correspond au bilan de clôture avant
+répartition de l'exercice précédent.
+
+```catala
+champ d'application BilanDOuverture:
+  # Alinéa 4 : « correspond au bilan de clôture avant répartition ».
+  définition écarts égal à
+    transforme chaque (compte, rang)
+      parmi (comptes, (Liste.séquence de 1, nombre de comptes))
+      tel que compte.solde_d_ouverture != compte.solde_de_clôture
+      en rang
+
+  définition avant_répartition égal à
+    pour tout compte parmi comptes on a
+      (non compte.compte_de_résultat
+       ou compte.solde_d_ouverture = compte.solde_de_clôture)
+
+  définition correspond égal à nombre de écarts = 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvantRépartition:
+  résultat r contenu BilanDOuverture
+
+champ d'application TestAvantRépartition:
+  # Bénéfice de 30 000 000 € repris au 120 ; banque au 512.
+  définition r égal à résultat de BilanDOuverture avec {
+    -- comptes: [
+      SoldeDeCompte { -- solde_de_clôture: 30 000 000 €
+                      -- solde_d_ouverture: 30 000 000 €
+                      -- compte_de_résultat: faux };
+      SoldeDeCompte { -- solde_de_clôture: -30 000 000 €
+                      -- solde_d_ouverture: -30 000 000 €
+                      -- compte_de_résultat: vrai }
+    ]
+  }
+  assertion r.correspond
+  assertion r.avant_répartition
+
+#[test]
+déclaration champ d'application TestRépartitionAnticipée:
+  résultat r contenu BilanDOuverture
+
+champ d'application TestRépartitionAnticipée:
+  # Le bénéfice est porté au 110 dès l'ouverture : 12 et 110 diffèrent.
+  définition r égal à résultat de BilanDOuverture avec {
+    -- comptes: [
+      SoldeDeCompte { -- solde_de_clôture: 5 000 €
+                      -- solde_d_ouverture: 5 000 €
+                      -- compte_de_résultat: faux };
+      SoldeDeCompte { -- solde_de_clôture: -5 000 €
+                      -- solde_d_ouverture: 0 €
+                      -- compte_de_résultat: vrai };
+      SoldeDeCompte { -- solde_de_clôture: 0 €
+                      -- solde_d_ouverture: -5 000 €
+                      -- compte_de_résultat: faux }
+    ]
+  }
+  assertion non r.correspond
+  assertion non r.avant_répartition
+  assertion r.écarts = [2; 3]
+```
