@@ -8,6 +8,11 @@ _PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : M
 (taxe annuelle sur les émissions de dioxyde de carbone).** Le champ Exonération dit
 qu'est exonéré tout véhicule pris en location pour au plus un mois civil ou trente jours consécutifs. Avant le 2022-01-01 : AucunTexte.
 
+Lecture retenue (LocationCourte) : la location est courte quand elle tient
+dans un seul mois civil (du premier au dernier jour d'un même mois d'une
+même année), ou quand elle dure au plus trente jours, le premier et le
+dernier compris. La date d'appréciation est le premier jour.
+
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
@@ -56,11 +61,6 @@ champ d'application TexteApplicable:
 
 Est exonéré tout véhicule pris en location sur une période d'au plus un mois
 civil ou trente jours consécutifs par l'entreprise affectataire.
-
-Lecture retenue (LocationCourte) : la location est courte quand elle tient
-dans un seul mois civil (du premier au dernier jour d'un même mois d'une
-même année), ou quand elle dure au plus trente jours, le premier et le
-dernier compris. La date d'appréciation est le premier jour.
 
 ```catala
 champ d'application LocationCourte:
