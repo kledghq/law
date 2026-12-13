@@ -12,8 +12,8 @@ const ca3 = (input: Partial<Parameters<typeof ca3Totals>[0]>): Ca3Totals =>
   held(ca3Totals({ millesime: 2026, grossVatCents: [], deductibleVatCents: [], ...input }))
 
 describe('ca3Totals', () => {
-  it('holds the 2026 form only', () => {
-    expect(ca3Totals({ millesime: 2025, grossVatCents: [], deductibleVatCents: [] })).toEqual({ available: false, millesime: 2025 })
+  it('holds the 2025 and 2026 forms only', () => {
+    expect(ca3Totals({ millesime: 2024, grossVatCents: [], deductibleVatCents: [] })).toEqual({ available: false, millesime: 2024 })
     expect(held(ca3Totals({ millesime: 2026, grossVatCents: [], deductibleVatCents: [] })).sources[0].url).toContain('3310-ca3-sd_5377.pdf')
   })
 

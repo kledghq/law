@@ -1,0 +1,1159 @@
+> Module Ca3_2025_cadre_b
+
+> Usage de Ca3_2025_arrondis
+
+## Formulaire n° 3310-CA3-SD 2025, cadre B : Décompte de la TVA à payer
+
+_Cerfa n° 10963*30, notice n° 50449#28, impots.gouv.fr, retrieved 2026-12-13: 3310-ca3-sd_4931.pdf, pages 2 à 3; 3310-ca3-sd_5047.pdf, pages 7 à 13._
+
+**Décompte de la TVA à payer, déclaration n° 3310-CA3-SD (millésime 2025).**
+Le champ DécompteTva fait les opérations que le formulaire imprime à côté de
+ses lignes, à partir des montants que le déclarant reporte, avant arrondi :
+
+- chaque montant est arrondi à l'euro le plus proche (module
+  Ca3_2025_arrondis), et les totaux additionnent les montants arrondis ;
+- ligne 16, total de la TVA brute (lignes 08 à 5B) ; ligne 23, total de la
+  TVA déductible (lignes 19 à 2C) ;
+- ligne 25, crédit (23 − 16), ou ligne TD, TVA due (16 − 23), l'une des deux
+  seulement ;
+- ligne 26, remboursement demandé sur le formulaire n° 3519, jamais plus que
+  le crédit de la ligne 25 (la ligne 27 = 25 − 26 ne peut être négative) ; la
+  notice ne l'admet qu'au-delà d'un seuil (760 €, ou 150 € pour décembre et le
+  quatrième trimestre) : `seuil_remboursement_atteint` le dit ;
+- membre d'un groupe qui a opté pour la consolidation du paiement (CGI, art.
+  1693 ter) : le crédit de la ligne 25 est transféré ligne AA et rien n'est
+  reporté ligne 27 ; le total à payer (28 + 29 + Z5) est acquitté par la
+  société tête de groupe, ligne AB ;
+- ligne X5 (report de X4), le crédit d'accise sur les énergies imputé sur la
+  TVA, dans la limite de la ligne TD ; le reste (ligne Y4) est à rembourser ;
+- ligne 28, TVA nette due (TD − X5), jamais négative ; ligne 32, total à
+  payer (28 + 29 + Z5 − AB).
+
+Ce que le formulaire laisse au déclarant (les montants de chaque ligne de
+taux, les taxes assimilées de l'annexe n° 3310 A, l'accise par produit) est
+une entrée. La TVA brute ne s'inscrit jamais en négatif (notice, « TVA
+brute ») : `montant_négatif` le signale, sans rien corriger.
+
+**Différences avec le millésime 2026.** Aucune sur ce que calcule ce
+champ : mêmes lignes, mêmes codes, même seuil de remboursement de la ligne
+26 (760 €, 150 € en fin d'année). Le cadre « Régularisation d'accise » range
+les lignes de majoration (M1 à M9) sous l'accise qu'elles majorent au lieu
+de les grouper après le gazole non routier, et le total de la colonne (a)
+s'imprime « X1 + X2 + X3 + M1 + M2 + M3 + XA » au lieu de « X1 + X2 + X3 +
+XA + M1 + M2 + M3 » : la même somme.
+
+```catala-metadata
+déclaration champ d'application DécompteTva:
+  # Taxe de chaque ligne de TVA brute, lignes 08 à 5B (taux, importations,
+  # 15 et 5B), avant arrondi.
+  entrée tva_brute contenu liste de argent
+  # Lignes 19, 20, 21, 22 et 2C, avant arrondi.
+  entrée tva_déductible contenu liste de argent
+  # Remboursement demandé sur le formulaire n° 3519.
+  entrée remboursement_demandé contenu argent
+  # Déclaration de décembre ou du quatrième trimestre (seuil de la ligne 26).
+  entrée fin_d_année contenu booléen
+  # Membre d'un groupe de consolidation du paiement (CGI, art. 1693 ter).
+  entrée membre_d_un_groupe contenu booléen
+  # Total des crédits d'accise sur les énergies constatés, colonne (a).
+  entrée crédit_accise_constaté contenu argent
+  # Ligne Z4 : accise sur les énergies due par les consommateurs.
+  entrée accise_due contenu argent
+  # Ligne 29 : taxes assimilées de l'annexe n° 3310 A.
+  entrée taxes_assimilées contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat montant_négatif contenu booléen
+  résultat ligne_16 contenu argent
+  résultat ligne_23 contenu argent
+  résultat ligne_25 contenu argent
+  résultat ligne_td contenu argent
+  résultat ligne_26 contenu argent
+  résultat seuil_remboursement_atteint contenu booléen
+  résultat ligne_aa contenu argent
+  résultat ligne_27 contenu argent
+  résultat ligne_x5 contenu argent
+  résultat ligne_y4 contenu argent
+  résultat ligne_28 contenu argent
+  résultat ligne_29 contenu argent
+  résultat ligne_z5 contenu argent
+  résultat ligne_ab contenu argent
+  résultat ligne_32 contenu argent
+```
+
+### Formulaire
+
+DÉCOMPTE DE LA TVA À PAYER
+
+TVA BRUTE | Base hors taxe | Taxe due
+
+Opérations réalisées en France métropolitaine
+
+08 Taux normal 20 % | 0207
+
+09 Taux réduit 5,5 % | 0105
+
+9B Taux réduit 10 % | 0151
+
+Opérations réalisées dans les DOM
+
+10 Taux normal 8,5 % | 0201
+
+11 Taux réduit 2,1 % | 0100
+
+Opérations imposables à un taux particulier
+
+T1 Opérations réalisées dans les DOM et imposables au taux de 1,75 % | 1120
+
+T2 Opérations réalisées dans les DOM et imposables au taux de 1,05 % | 1110
+
+TC Opérations réalisées en Corse et imposables au taux de 13 % | 1090
+
+T3 Opérations réalisées en Corse et imposables au taux de 10 % | 1081
+
+T4 Opérations réalisées en Corse et imposables au taux de 2,1 % | 1050
+
+T5 Opérations réalisées en Corse et imposables au taux de 0,9 % | 1040
+
+T6 Opérations réalisées en France continentale au taux de 2,1 % | 1010
+
+T7 Retenue de TVA sur droits d’auteur | 0990
+
+13 Anciens taux | 0900
+
+Produits pétroliers
+
+P1 Taux normal 20 % | 0208
+
+P2 Taux réduit 13 % | 0152
+
+Importations
+
+I1 Taux normal 20 % | 0210
+
+I2 Taux réduit 10 % | 0211
+
+I3 Taux réduit 8,5 % | 0212
+
+I4 Taux réduit 5,5 % | 0213
+
+I5 Taux réduit 2,1 % | 0214
+
+I6 Taux réduit 1,05 % | 0215
+
+(dont TVA sur les produits pétroliers ………………..)
+
+15 TVA antérieurement déduite à reverser | 0600
+
+(dont TVA sur les produits importés hors produits pétroliers ………………..)
+
+5B Sommes à ajouter, y compris acompte congés | 0602
+
+16 Total de la TVA brute due (lignes 08 à 5B)…………………
+
+17 Dont TVA sur acquisitions intracommunautaires | 0035
+
+18 Dont TVA sur opérations à destination de Monaco | 0038
+
+TVA DÉDUCTIBLE
+
+19 Biens constituant des immobilisations | 0703
+
+20 Autres biens et services | 0702
+
+21 Autre TVA à déduire | 0059
+
+(dont régularisation de TVA sur les produits pétroliers : | )
+
+(dont régularisation de TVA sur les produits importés hors produits pétroliers : | )
+
+(dont régularisation de TVA collectée sur autres produits ou PS [cf. notice] ou de TVA déductible : | )
+
+22 Report du crédit apparaissant ligne 27 de la précédente déclaration | 8001
+
+2C Sommes à imputer, y compris acompte congés | 0603
+
+23 Total TVA déductible (ligne 19 à 2C) | |___________|
+
+22A Indiquer le coefficient de taxation unique applicable pour la période
+
+s'il est différent de 100 % | % | 24 Dont TVA déductible sur importations hors
+
+produits pétroliers | 0710
+
+2E Dont TVA déductible sur les produits pétroliers | 0711
+
+TVA due ou crédit de TVA
+
+25 Crédit de TVA (ligne 23 – ligne 16) | 0705 | TD TVA due (ligne 16 – ligne 23) | 8900
+
+Consommateurs d’énergie : régularisation d’accise sur les énergies
+
+Crédit d’accise sur les énergies | Versement d’accise sur les énergies
+
+Crédit imputé sur la TVA
+
+Crédit constaté | Reliquat de crédit à rembourser
+
+(dans la limite de la ligne TD) | (a-b) | Taxe due
+
+(a)
+
+(b)
+
+Montant | Montant | Montant | Montant
+
+Accise sur
+
+l’électricité | X1 8100 | Y1 8110 | Z1 8120
+
+Majoration de
+
+l’accise sur | M1 8200 | M4 8210 | M7 8220
+
+l’électricité
+
+Accise sur les
+
+gaz naturels | X2 8101 | Y2 8111 | Z2 8121
+
+Majoration de
+
+l’accise sur les | M2 8201 | M5 8211 | M8 8221
+
+gaz naturels
+
+Accise sur les
+
+charbons | X3 8102 | Y3 8112 | Z3 8122
+
+Majoration de
+
+l’accise sur les | M3 8202 | M6 8212 | M9 8222
+
+charbons
+
+Accise sur les
+
+autres produits | XA 8105 | YA 8115
+
+énergétiques
+
+Accise sur le
+
+gazole non | ZB 8125
+
+routier agricole
+
+X4 | Y4 | Z4
+
+(X1 + X2 + X3 + M1 + | (Y1 + Y2 + Y3 + M4 + | (Z1 + Z2 + Z3 + M7 +
+
+TOTAL………………… | M2 + M3 + XA) | M5 + M6 + YA) | M8 + M9 + ZB)
+
+à reporter ligne X5 | à reporter ligne Y5 | à reporter ligne Z5
+
+ou Y6
+
+Détermination du montant à payer et/ou des crédits de TVA et/ou des crédits d’accise sur les énergies
+
+Crédit d’accise sur les énergies des
+
+26 Remboursement de crédit de TVA demandé sur
+
+formulaire n°3519 | 8002 | X5 consommateurs imputé sur la TVA | 8103
+
+(report de la ligne X4)
+
+AA Crédit de TVA transféré à la société tête de groupe
+
+sur la déclaration récapitulative 3310 CA3G | 8005 | 28 TVA nette due (ligne TD – ligne X5) | 8901
+
+Crédit de TVA à reporter (ligne 25 – ligne 26) (Cette
+
+27 somme est à reporter ligne 22 de la prochaine | 8003 | 29 Taxes assimilées calculées sur l’annexe n° 3310 A | 9979
+
+déclaration)
+
+Remboursement de reliquat d’accise sur les énergies
+
+8113 | Z5 Total de l’accise sur les énergies dû par les
+
+Y5 demandé par les consommateurs | consommateurs (report de la ligne Z4) | 8123
+
+(report de la ligne Y4)
+
+Remboursement de reliquat d’accise sur les énergies
+
+Total à payer acquitté par la société tête de
+
+demandé par les consommateurs, transféré à la
+
+Y6 | 8114 | AB groupe sur la déclaration récapitulative 3310- | 9991
+
+société tête de groupe sur la déclaration
+
+CA3G (lignes 28 + 29 + Z5)
+
+récapitulative 3310-CA3G (report de la ligne Y4)
+
+32 Total à payer (lignes 28 + 29 + Z5 – AB)
+
+(N’oubliez pas d’effectuer le règlement correspondant) | 9992
+
+Attention ! Une situation de TVA créditrice (ligne 25 servie) ne dispense pas du paiement des taxes assimilées déclarées ligne 29 et de l’accise sur les
+
+énergies déclarée ligne Z5.
+
+```catala
+champ d'application DécompteTva:
+  définition arrondi_de de montant égal à
+    (résultat de Ca3_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+
+  définition montant_négatif égal à
+    combine tout x parmi tva_brute dans n initialement faux avec n ou x < 0 €
+
+  # « Total de la TVA brute due (lignes 08 à 5B) »
+  définition ligne_16 égal à
+    combine tout x parmi tva_brute dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Total TVA déductible (ligne 19 à 2C) »
+  définition ligne_23 égal à
+    combine tout x parmi tva_déductible dans total initialement 0 € avec total + arrondi_de de x
+
+  # « Crédit de TVA (ligne 23 – ligne 16) », « TVA due (ligne 16 – ligne 23) »
+  définition ligne_25 égal à si ligne_23 > ligne_16 alors ligne_23 - ligne_16 sinon 0 €
+  définition ligne_td égal à si ligne_16 > ligne_23 alors ligne_16 - ligne_23 sinon 0 €
+
+  définition ligne_26 égal à
+    si membre_d_un_groupe alors 0 €
+    sinon (si arrondi_de de remboursement_demandé > ligne_25 alors ligne_25
+           sinon (si remboursement_demandé < 0 € alors 0 € sinon arrondi_de de remboursement_demandé))
+
+  définition ligne_aa égal à si membre_d_un_groupe alors ligne_25 sinon 0 €
+
+  # « Crédit de TVA à reporter (ligne 25 – ligne 26) »
+  définition ligne_27 égal à si membre_d_un_groupe alors 0 € sinon ligne_25 - ligne_26
+
+  # X5, report de X4 : crédit d'accise imputé « dans la limite de la ligne TD »
+  définition ligne_x5 égal à
+    si arrondi_de de crédit_accise_constaté > ligne_td alors ligne_td
+    sinon arrondi_de de crédit_accise_constaté
+  définition ligne_y4 égal à arrondi_de de crédit_accise_constaté - ligne_x5
+
+  # « TVA nette due (ligne TD – ligne X5) »
+  définition ligne_28 égal à ligne_td - ligne_x5
+  définition ligne_29 égal à arrondi_de de taxes_assimilées
+  définition ligne_z5 égal à arrondi_de de accise_due
+
+  # « Total à payer acquitté par la société tête de groupe sur la CA3G
+  # (lignes 28 + 29 + Z5) », « Total à payer (lignes 28 + 29 + Z5 – AB) »
+  définition ligne_ab égal à
+    si membre_d_un_groupe alors ligne_28 + ligne_29 + ligne_z5 sinon 0 €
+  définition ligne_32 égal à ligne_28 + ligne_29 + ligne_z5 - ligne_ab
+```
+
+### Notice
+
+**CADRE B : DÉCOMPTE DE LA TVA À PAYER**
+
+Les bases d’imposition et la TVA correspondante sont arrondies à l’euro le
+plus proche.
+
+Les fractions d’euro inférieures à 0,50 sont négligées, celles supérieures ou
+égales à 0,50 sont comptées pour 1.
+
+**TVA BRUTE**
+
+Ne jamais indiquer de sommes négatives. Pour la TVA récupérable (opérations
+résiliées ou impayées) ou acquittée à tort (factures rectificatives ou notes
+d’avoirs) se reporter à la page 9, ligne 21.
+
+**1) OPÉRATIONS RÉALISÉES EN FRANCE CONTINENTALE**
+
+**✔ Lignes 08, 09 et 9B :**
+
+Indiquer, pour chaque taux, la base hors TVA et l’impôt correspondant. Le taux
+normal est fixé à 20 %.
+
+**2) OPÉRATIONS RÉALISÉES DANS LES DOM**
+
+Les départements de la Guyane, de Mayotte et de la Réunion constituent un
+territoire d’exportation entre eux et par rapport aux départements de la
+Guadeloupe et de la Martinique.
+
+En revanche, les départements de la Guadeloupe et de la Martinique ne sont pas
+considérés comme territoires d’exportation l’un par rapport à l’autre. Les
+échanges sont taxables au taux de 2,10 % (taux réduit) ou 8,5 % (taux normal).
+
+Les entreprises qui réalisent des opérations taxables à la fois en métropole
+et dans les DOM, peuvent regrouper l’ensemble des opérations sur une seule
+déclaration, déposée en un lieu unique, ce choix étant irrévocable. Les
+entreprises conservent la possibilité de déposer des déclarations de TVA en
+métropole et dans les différents départements d’outre-mer (BOFiP-Impôts :
+BOI-TVA-GEO-20).
+
+– – – – – – –
+
+**✔ Lignes 10 et 11 :**
+
+Indiquer, pour chaque taux, la base hors TVA et l’impôt correspondant. Le taux
+normal est fixé à 8,5 %.
+
+**3) OPÉRATIONS IMPOSABLES À UN TAUX PARTICULIER**
+
+**✔ Lignes T1 et T2 :**
+
+Déclarer les opérations réalisées dans les DOM imposables aux taux de 1,75 %
+et 1,05 %.
+
+**✔ Lignes TC et T3 à T5 :**
+
+Déclarer les opérations réalisées en Corse imposables aux taux de 13 %, 10 %,
+2,1 % et 0,9 %.
+
+Doivent être portées en ligne TC, les opérations de ventes de produits
+pétroliers réalisées en Corse postérieurement à leur mise à la consommation.
+
+Les opérations de mise à la consommation de produits pétroliers réalisées en
+Corse sont quant à elles déclarées en ligne P2.
+
+**✔ Ligne T6 :**
+
+Déclarer les opérations réalisées en France continentale imposables au taux de
+2,1 %.
+
+**✔ Ligne T7 :**
+
+Déclarer les droits d’auteur soumis à la retenue de TVA.
+
+**✔ Ligne 13 :**
+
+Déclarer le montant total hors TVA des opérations passibles d’anciens taux et
+la taxe due correspondante.
+
+**4) OPÉRATIONS PORTANT SUR LES PRODUITS PÉTROLIERS**
+
+**✔ Ligne P1/P2 :**
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021) déclarés à la DGDDI
+dans l’application ISOPE, indiquer la base hors TVA et l'impôt correspondant.
+
+Les montants de la taxe due relative à la mise à la consommation des produits
+pétroliers en France continentale au taux de 20 % et en Corse au taux de 13 %
+sont préremplis des informations qui sont transmises par la DGDDI lors des
+opérations déclarées en TICPE. Vous pouvez corriger ces montants si besoin.
+
+5) IMPORTATIONS : cf notice dédiée sur le site impots.gouv.fr (menu
+Professionnel/Comment faire pour gérer mon entreprise/Je déclare et je paie
+les impôts de mon entreprise).
+
+**✔ Lignes I1 à I6 :**
+
+Indiquer, pour chaque taux, la base hors TVA et l’impôt correspondant. Le
+montant de la base imposable est pré-rempli à partir des données déclarées à
+la DGDDI lors des opérations d’importations. Vous pouvez corriger ce montant
+si besoin.
+
+**6) Lignes 15 à 18**
+
+**✔ Ligne 15 :**
+
+Procéder, en respectant les règles des arrondis fiscaux énoncées au cadre I,
+au reversement de la TVA antérieurement déduite lorsque des régularisations de
+déductions sont nécessaires, notamment : modification du pourcentage de
+déduction ; renonciation à une option ; réception de factures d’avoirs des
+fournisseurs ; reversement de la taxe déductible en application de l’article
+207 de l’annexe II au CGI ; reversement de la taxe déductible résultant des
+variations du pourcentage de déduction ; régularisations de crédit de TVA à la
+suite de contrôles fiscaux ; déductions opérées à tort (y compris celles se
+rapportant aux produits pétroliers mentionnés aux articles L.312-2 du CIBS
+(anciennement tableau B de l’article 265 du code des douanes) ou à des
+acquisitions intracommunautaires).
+
+Dans ce dernier cas, il convient de préciser dans le cadre réservé à la
+correspondance la nature de l’erreur initialement commise, la déclaration
+entachée de cette erreur et les modalités de calcul de la correction opérée.
+
+Par ailleurs, les entreprises qui ont des secteurs d’activité distincts et
+choisissent de joindre à leur déclaration n° 3310-CA3 l’annexe n° 3310 ter,
+doivent faire figurer sur cette ligne le montant de la TVA à reverser afin de
+faire apparaître ligne 25 le crédit effectivement restituable.
+
+**✔ Ligne 5B :**
+
+– Ajouter les insuffisances de déclaration commises par les entreprises.
+
+– Reporter le montant de la ligne « g » calculé sur le bulletin n° 3515 qui
+doit obligatoirement être télédéclaré avec la déclaration
+
+n° 3310-CA3 (entreprises autorisées à bénéficier du régime des acomptes
+provisionnels).
+
+NOTA : l’entreprise qui corrige spontanément une erreur de déclaration à
+l’aide des lignes 2C et 5B doit mentionner dans le cadre réservé à la
+correspondance, pour chaque période d’imposition :
+
+– la nature de l’erreur ;
+
+– la (ou les) déclaration(s) concernée(s) ;
+
+– les modalités de détermination du complément d’impôt porté sur la ligne 5B.
+
+✔ Ligne 17 : (pour les DOM, cf. III encadré)
+
+Doit être impérativement mentionnée ici la taxe brute correspondant aux
+acquisitions taxables déclarées ligne B2.
+
+✔ Ligne 18 : (ne concerne pas les DOM)
+
+Doit être impérativement mentionnée ici la taxe correspondant aux opérations
+imposables réalisées à destination de Monaco, c’est-à-dire la taxe qui devrait
+être acquittée à Monaco si les opérations réalisées en France métropolitaine
+et à Monaco étaient déclarées dans chacun des deux États.
+
+Remarque : les assujettis établis ou disposant d’un établissement stable en
+France, qui réalisent des opérations en France métropolitaine et à Monaco
+déclarent l’ensemble des opérations réalisées dans chacun des États sur la
+déclaration de TVA déposée en France métropolitaine. Les entrepreneurs de
+travaux immobiliers et les établissements bancaires ne sont pas concernés par
+cette mesure.
+
+**TVA DÉDUCTIBLE**
+
+**IMPORTANT**
+
+Les règles relatives au droit à déduction de la TVA sont prévues par les
+articles 205 à 207 de l’annexe II au code général des impôts).
+
+Ces dispositions sont commentées au BOFiP Impôts : BOI-TVA-DED-20-10 auquel il
+convient de se reporter. La TVA supportée par les assujettis est déductible à
+proportion d’un coefficient dénommé « coefficient de déduction » qui est égal
+au produit de trois autres coefficients à savoir les coefficients «
+d’assujettissement », de « taxation » et « d’admission ». Le coefficient
+d’assujettissement est égal, pour chaque bien ou service, à la proportion
+d’utilisation de ce bien ou de ce service à des opérations imposables. Le
+coefficient de taxation permet de déterminer la proportion d’utilisation du
+bien ou du service pour des opérations ouvrant droit ou non à déduction. Le
+coefficient d’admission traduit l’existence d’une disposition légale ou
+réglementaire qui exclut de la déduction tout ou partie de la taxe afférente à
+certains biens ou services.
+
+**✔ Lignes 19 et 20 :**
+
+Déterminer les droits à déduction de la période en indiquant la taxe
+déductible correspondant aux biens et services ouvrant droit à déduction. La
+TVA déduite au titre de chacune des catégories est arrondie à l’unité la plus
+proche.
+
+Les fractions d’euro inférieures à 0,50 sont négligées, celles supérieures ou
+égales à 0,50 sont comptées pour 1.
+
+La déduction est effectuée sur la déclaration déposée au titre du mois (ou du
+trimestre) au cours duquel est intervenue l’exigibilité de la taxe. Par
+exemple, cette dernière intervient généralement lors du transfert de propriété
+lorsqu’il s’agit de l’acquisition sur le marché intérieur d’un bien meuble
+corporel.
+
+– les biens constituant des immobilisations sont les biens acquis ou créés,
+non pour être vendus, mais pour être utilisés d’une manière durable comme
+instruments de travail ou moyens d’exploitation : terrains, constructions,
+matériels… ;
+
+– les autres biens et services sont, d’une part, les biens qui constituent des
+valeurs d’exploitation comme les marchandises, les matières premières, les
+combustibles et, d’autre part, les services comme les prestations d’entretien
+et de réparation, les locations… Seulement si vous êtes redevable de TICPE,
+c’est-à-dire que vous mettez à la consommation des produits pétroliers
+mentionnés aux articles L.312-2 et suivants du CIBS (anciennement tableau B de
+l’article 265 du code des douanes dans sa rédaction en vigueur au 31 décembre
+2021), déclarés à la DGDDI dans l’application ISOPE, indiquer également la TVA
+déductible portant sur les acquisitions intra-communautaires de produits
+pétroliers.
+
+CAS PARTICULIER : les assujettis partiels sont les personnes qui ne réalisent
+pas exclusivement des opérations situées dans le champ d’application de la
+TVA. Ces personnes doivent, pour l’application des droits à déduction,
+comptabiliser dans des comptes distincts les opérations hors du champ
+d’application de la TVA et les opérations situées dans le champ d’application
+de la taxe.
+
+Cette obligation, prévue au premier alinéa du I de l’article 209 de l’annexe
+II au CGI, ne doit pas être confondue avec l’obligation pour les redevables
+partiels (c’est-à-dire les personnes qui ne sont redevables qu’au titre d’une
+partie de leurs opérations situées dans le champ d’application de la taxe) de
+comptabiliser dans des comptes distincts les opérations de chacun de leurs
+secteurs distincts d’activité, prévue au deuxième alinéa du I du même article.
+
+À cet égard, il est rappelé que sont tenus de constituer en secteurs distincts
+pour l’application du droit à déduction les redevables partiels qui exercent
+plusieurs activités placées dans le champ d’application de la taxe, non
+soumises à des dispositions identiques en matière de TVA. Pour faciliter le
+calcul des droits à déductions par secteur ainsi constitué, les redevables
+partiels peuvent joindre à leur déclaration n° 3310-CA3 une annexe n° 3310
+ter.
+
+COEFFICIENT D’ASSUJETTISSEMENT : les assujettis partiels (cf. définition
+supra) doivent, dès la réalisation de leurs dépenses, les affecter à leurs
+activités hors du champ d’application de la taxe ou à leurs activités situées
+dans le champ en fonction de leur utilisation.
+
+Dans le cas des dépenses de biens et de services qu’ils utilisent
+concurremment pour la réalisation d’opérations imposables et d’opérations
+situées hors du champ d’application de la TVA, ces assujettis doivent, pour
+connaître le montant de la TVA qu’ils seront en droit de déduire, déterminer
+la proportion d’utilisation de ces dépenses aux opérations imposables. À titre
+indicatif, les critères suivants peuvent notamment être utilisés : répartition
+en fonction du temps d’utilisation des principaux matériels communs, en
+fonction des salaires, en fonction des surfaces, etc.
+
+Cette proportion d’utilisation devra être mentionnée pour information dans le
+cadre réservé à la correspondance ou sur une note annexée à la déclaration.
+
+**POURCENTAGE DE DÉDUCTION OU COEFFICIENT DE TAXATION FORFAITAIRE : en principe, l’assujetti doit calculer un**
+
+coefficient de taxation pour chacun des biens et services qu’il acquiert. À
+cet égard, il est précisé que le coefficient de taxation des biens et services
+utilisés concurremment pour la réalisation d’opérations exonérées et ouvrant
+droit à déduction est calculé forfaitairement selon le rapport suivant :
+
+Chiffre d ’ affaires, TVA exclue,afférent aux opérationsouvrant droit
+àdéduction y comprisles subventionsdirectement liéesau prix deces opérations
+Total du chiffre d ’affaires ,TVA exclue , afférentaux opérations situées
+dans≤champ d ’application de laTVA y comprisles subventionsdirectement liéesau
+prix de cesopérations
+
+Toutefois, conformément au 2° du 1 du V de l’article 206 de l’annexe II au
+CGI, les redevables partiels peuvent, par année civile, retenir pour
+l’ensemble des biens et services acquis un coefficient de taxation unique,
+calculé de manière forfaitaire selon le rapport ci-dessus.
+
+**Précisions :**
+
+Le coefficient de taxation forfaitaire se détermine de manière identique
+quelle que soit la nature du bien ou du service (immobilisation ou autres
+biens et services).
+
+Les subventions non imposables ne sont pas prises en compte dans le calcul du
+coefficient de taxation (sont ici visées les subventions ne constituant ni une
+contrepartie directe ni un complément de prix d’opérations imposables).
+
+Le coefficient de taxation forfaitaire ainsi calculé doit être inscrit dans le
+cadre spécifique prévu à la ligne 22A de la déclaration n°3310-CA3.
+
+Pour toutes précisions complémentaires, se reporter au BOFiP-Impôts :
+BOI-TVA-DED-20-10-20.
+
+**✔ Ligne 21 :**
+
+Doit être indiqué ici le complément de la taxe déductible, notamment : –
+
+– la taxe dont la déduction a été omise sur les déclarations déposées depuis
+le 1er janvier de la deuxième année précédant celle du dépôt de la déclaration
+y compris pour les produits pétroliers ; le complément de déduction résultant
+des variations du pourcentage de déduction ;
+
+– les transferts de droits à déduction reçus ;
+
+– le complément de déduction qui résulte de l’application de l’article 207 de
+l’annexe II au CGI ;
+
+– la taxe acquittée à tort au titre d’opérations non imposables ou
+d’opérations facturées à un taux supérieur au taux légalement exigible
+(l’envoi d’une facture rectificative est également exigé) y compris pour la
+taxe due sur les produits pétroliers ;
+
+– la taxe acquittée par les entreprises soumises au paiement de la TVA d’après
+les encaissements et correspondant à des chèques non provisionnés ;
+
+– la taxe acquittée à l’occasion de ventes ou services définitivement impayés,
+résiliés, annulés ;
+
+La récupération de cette taxe est subordonnée à la justification de la
+rectification préalable de la facture initiale. En ce qui concerne les
+opérations impayées (y compris en cas de liquidation judiciaire), l’entreprise
+doit adresser à son débiteur un duplicata de la facture initiale surchargée de
+la mention « facture demeurée impayée pour la somme de
+................................................ € (prix hors taxe) et pour la
+somme de ................................................ € (TVA
+correspondante) qui ne peut faire l’objet d’une déduction (art. 272 du CGI) ».
+
+L’entreprise est dispensée d’adresser ce duplicata pour chaque facture impayée
+à condition qu’elle délivre à chaque client défaillant un état récapitulatif
+des factures impayées qui mentionne pour chacune d’entre elles :
+
+– le numéro d’ordre, le libellé, la date et la référence du folio
+d’enregistrement de la facture initiale ;
+
+– le montant hors taxe ;
+
+– la mention « facture impayée pour la somme de
+................................................ € (HT) et pour la somme de
+................................................ € (taxe correspondante) qui
+ne peut faire l’objet d’une déduction (art. 272 du CGI) ».
+
+Une copie de l’état récapitulatif doit être conservée à l’appui de la
+comptabilité. Un exemplaire doit être produit au service des impôts lorsque
+celui-ci en fait la demande.
+
+– la taxe acquittée sur des opérations pour lesquelles une réduction de prix a
+été consentie après l’établissement de la facture (l’envoi d’une note d’avoir
+ou l’émission d’une nouvelle facture annulant et remplaçant la précédente est
+également exigé).
+
+La TVA, acquittée au titre des opérations énoncées aux deux derniers tirets,
+doit être individualisée à la rubrique « (dont régularisation sur de la TVA
+collectée…) » qui figure sous la ligne 21.
+
+Il est à noter que l’envoi de factures rectificatives à un client assujetti
+étranger non établi en France, qui a obtenu le remboursement de la taxe (CGI,
+ann. II, art. 242-0 M à 242-0 Z ter), n’est pas autorisé. Les notes d’avoir,
+éventuellement adressées à ces clients, doivent être nettes de taxes.
+
+**✔ Ligne 22 :**
+
+Le crédit dont le remboursement a été demandé ne peut plus donner lieu à
+imputation. (CGI, ann II, art 242-0-E)
+
+Le montant du crédit dont le remboursement a été refusé pour des motifs
+d’irrecevabilité de la demande en la forme pourra être reporté sur la
+déclaration suivant la décision de rejet.
+
+**✔ Ligne 2C :**
+
+Imputer les excédents de déclaration qui ont été signalés aux entreprises ou
+constatés par les entreprises elles-mêmes.
+
+Reporter le montant de la ligne h calculé sur le bulletin n° 3515 qui doit
+obligatoirement être télédéclaré à l’appui de la déclaration n° 3310-CA3
+(entreprises autorisées à bénéficier du régime des acomptes provisionnels).
+
+**✔ Ligne 24 :**
+
+Indiquer le montant de TVA déductible relative aux importations hors produits
+pétroliers.
+
+**✔ Ligne 2E :**
+
+Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
+consommation des produits pétroliers mentionnés aux articles L.312-2 et
+suivants du CIBS (anciennement tableau B du 1 de l’article 265 du code des
+douanes dans sa rédaction en vigueur au 31 décembre 2021, déclarés à la DGDDI
+dans l’application ISOPE, indiquer le montant de TVA déductible relative aux
+produits pétroliers mis à la consommation selon les dispositions prévues par
+l’article 298-3 du CGI.
+
+**✔ Ligne TD :**
+
+Indiquer le montant de la TVA due (TVA brute ligne 16 – TVA déductible ligne
+23 si ≥ 0).
+
+**RÉGULARISATION D’ACCISE SUR LES ÉNERGIES**
+
+**ENCADRÉ « Consommateurs d’énergie : régularisation d’accise sur les énergies**
+
+**»**
+
+À compter du 1er août 2025, les tarifs pleins d’accise sur l’électricité, les
+gaz naturels et les charbons comprennent une majoration prévue à l’article L.
+312-37-1 du CIBS. Cette majoration fait l’objet d’un suivi dédié car le
+montant collecté est utilisé pour permettre la production et la fourniture
+d’électricité dans les zones non interconnectées au réseau métropolitain
+continental (ZNI).
+
+**1) Colonne (a) « Crédit constaté**
+
+**»**
+
+**:**
+
+Le montant total des crédits d’accise sur l’électricité (ex-TICFE), d’accise
+sur les gaz naturels (ex-TICGN), d’accise sur les charbons (ex-TICC) et/ou
+d’accise sur les autres produits énergétiques (ex-TICPE) est complété
+automatiquement à partir des données renseignées sur l’annexe 3310-TIC-SD.
+
+**2) Colonne (b) « Crédit imputé sur la TVA (dans la limite de la ligne TD)**
+
+**»**
+
+**:**
+
+Les crédits d’accise sur les énergies constatés colonne (a) doivent
+obligatoirement être imputés sur la TVA due, dans la limite du montant inscrit
+ligne TD. Les reliquats éventuels de crédits d’accise sur les énergies qui
+n’ont pas pu être imputés font l’objet d’une demande de remboursement.
+
+**✔ Lignes X1, X2, X3, M1, M2, M3 et XA :**
+
+Indiquer sur les lignes X1, X2, X3, M1, M2, M3 et XA le montant de crédit
+constaté colonne (a) à imputer sur le montant de TVA due.
+
+La ligne X1 correspond au montant d‘accise sur l’électricité, constaté colonne
+(a), imputé sur le montant de TVA due.
+
+La ligne X2 correspond au montant d‘accise sur les gaz naturels, constaté
+colonne (a), imputé sur le montant de TVA due.
+
+La ligne X3 correspond au montant d‘accise sur les charbons, constaté colonne
+(a), imputé sur le montant de TVA due.
+
+La ligne M1 correspond au montant de la majoration d‘accise sur l’électricité,
+constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne M2 correspond au montant de la majoration d‘accise sur les gaz
+naturels, constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne M3 correspond au montant de la majoration d‘accise sur les charbons,
+constaté colonne (a), imputé sur le montant de TVA due.
+
+La ligne XA correspond au montant d‘accise sur les autres produits
+énergétiques constaté colonne (a), imputé sur le montant de TVA due.
+
+Il n’y a pas de priorité d’imputation, vous êtes libre d’imputer les crédits
+d’accise sur les énergies dans l’ordre que vous souhaitez.
+
+**✔ Lignes X4 et X5 :**
+
+La ligne X4 correspond au montant total d’accise sur les énergies (somme des
+lignes X1, X2, X3, M1, M2, M3 et XA) imputé sur le total de TVA due pour
+obtenir la TVA nette due ligne 28. Ce montant est à reporter ligne X5.
+
+**3) Colonne « Reliquat de crédit à rembourser**
+
+**»**
+
+**:**
+
+Cette colonne est à compléter lorsque le montant de crédit d’accise sur les
+énergies est supérieur au montant de TVA due constaté ligne TD. Elle
+correspond au calcul « a-b » : crédit d’accise sur les énergies constaté –
+crédit d’accise sur les énergies imputé sur la TVA.
+
+**✔ Lignes Y1, Y2, Y3, M4, M5, M6 et YA :**
+
+La ligne Y1 correspond au reliquat de crédit à rembourser d‘accise sur
+l’électricité.
+
+La ligne Y2 correspond au reliquat de crédit à rembourser d’accise sur les gaz
+naturels.
+
+La ligne Y3 correspond au reliquat de crédit à rembourser d’accise sur les
+charbons.
+
+La ligne M4 correspond au reliquat de crédit à rembourser de majoration
+d‘accise sur l’électricité.
+
+La ligne M5 correspond au reliquat de crédit à rembourser de majoration
+d’accise sur les gaz naturels.
+
+La ligne M6 correspond au reliquat de crédit à rembourser de majoration
+d’accise sur les charbons.
+
+La ligne YA correspond au reliquat de crédit à rembourser d’accise sur les
+autres produits énergétiques.
+
+**✔ Lignes Y4, Y5 et Y6 :**
+
+La ligne Y4 correspond au total d’accise sur les énergies (somme des lignes
+Y1, Y2, Y3, M4, M5, M6 et YA) restant à rembourser après imputation sur la TVA
+due. Ce montant est à reporter ligne Y5, ou Y6 si vous êtes membre d’un groupe
+ayant opté pour le régime de consolidation du paiement de la TVA.
+
+**ENCADRÉ « Versement d’accise sur les énergies**
+
+**»**
+
+**✔ Lignes Z1, Z2, Z3, M7, M8 et M9 :**
+
+Les lignes Z1, Z2, Z3, M7, M8 et M9 sont automatiquement complétées, à partir
+des données renseignées sur l’annexe 3310-TIC-SD, des montants des versements
+complémentaires d‘accise sur l’électricité (ligne Z1), d’accise sur les gaz
+naturels (ligne Z2), d’accise sur les charbons (ligne Z3), de la majoration
+d‘accise sur l’électricité (M7), de la majoration d’accise sur les gaz
+naturels (M8), et / ou de la majoration d’accise sur les charbons (M9) à
+effectuer.
+
+**✔ Ligne ZB:**
+
+Cette ligne est à compléter du montant d'accise sur les acquisitions de gazole
+non routier à régulariser lorsque vous avez bénéficié à tort du tarif réduit à
+la pompe, pour les quantités de gazole qui n’ont pas été consommées pour les
+besoins de travaux agricoles ou forestiers.
+
+**✔ Lignes Z4 et Z5 :**
+
+TVA due.
+
+La ligne Z4 correspond au total des lignes Z1, Z2, Z3, M7, M8, M9 et ZB. Le
+montant est à reporter ligne Z5 et à payer en sus de la
+
+Cas particulier : pour l’assujetti unique (AU) à la TVA prévu à l’article 256
+C du CGI, la régularisation de l’accise sur les énergies est effectuée par
+chaque membre sur la déclaration n° 3310-CA3 qui sert de support au paiement
+des taxes assimilées.
+
+En conséquence, le formulaire n° 3310-CA3 déposé par le représentant de l’AU
+ne doit comporter aucun montant dans l’encadré «
+
+Consommateurs d’énergie : régularisation d’accise sur les énergies ».
+
+**MONTANT À PAYER**
+
+✔ Lignes X5 et Z5 : se reporter au chapitre consacré aux régularisations
+d’accise sur les énergies.
+
+**✔ Ligne 28 :**
+
+Indiquer le montant de TVA nette due après imputation d’un éventuel crédit
+d’accise sur les énergies (ligne TD – ligne X5). Attention, ce montant ne peut
+pas être négatif. L’imputation du crédit d’accise sur les énergies s’effectue
+dans la limite de la TVA due ligne TD.
+
+**✔ Ligne 29 :**
+
+Reporter ici le montant total des taxes assimilées (calculées sur l'annexe
+3310 A) dont l’entreprise est redevable (cf. paragraphe VI).
+
+**✔ Ligne AB :**
+
+Si vous êtes membre d’un groupe ayant opté pour le régime de consolidation du
+paiement de la TVA, vous devez indiquer le total à payer (lignes 28 + 29 + Z5)
+qui est acquitté par la société tête de groupe sur la déclaration
+récapitulative n° 3310-CA3G (CGI, article 1693 ter).
+
+**✔ Ligne 32 :**
+
+Pour les redevables autres que les assujettis uniques, le total à payer tient
+compte, le cas échéant, des régularisations d’accise sur les énergies et des
+taxes assimilées dues.
+
+**CRÉDIT DE TVA ET RELIQUAT D‘ACCISE SUR LES ÉNERGIES À REMBOURSER**
+
+**✔ Ligne 26 :**
+
+La demande de remboursement d’un crédit de TVA est autorisée dès lors que le
+crédit dégagé remplit les conditions de seuil minimum suivantes :
+
+- 760 euros : remboursement mensuel ou trimestriel formulé au titre de janvier
+à novembre ou des trois premiers trimestres.
+
+- 150 euros : remboursement annuel formulé au titre de décembre ou du 4ème
+trimestre.
+
+**✔ Ligne AA :**
+
+Si vous êtes membre d’un groupe ayant opté pour le régime de consolidation du
+paiement de la TVA, vous devez indiquer le crédit de TVA (report de la ligne
+25) qui est transféré et déclaré par la société tête de groupe sur la
+déclaration récapitulative n° 3310-CA3G (CGI, article 1693 ter). Le crédit de
+TVA constaté en ligne 25 ne peut faire l’objet d’aucun report sur une
+déclaration ultérieure (ligne 27). Il est définitivement transmis à la société
+tête de groupe.
+
+**✔ Ligne 27 :**
+
+Le crédit de TVA dont le remboursement n’est pas demandé (ligne 25 – ligne 26)
+est reporté ligne 22 de la prochaine déclaration.
+
+**✔ Ligne Y5 :**
+
+Se reporter au chapitre consacré aux régularisations d’accise sur les
+énergies.
+
+**✔ Ligne Y6 :**
+
+Si vous êtes membre d’un groupe ayant opté pour le régime de consolidation du
+paiement de la TVA, vous devez indiquer le crédit d’accise sur les énergies
+(ligne Y4) qui est transféré et déclaré par la société tête de groupe sur la
+déclaration récapitulative n° 3310-CA3G (CGI, article 1693 ter).
+
+Précision : les lignes Y5 et Y6 sont exclusives l’une de l’autre. Le report en
+ligne Y5 ou Y6 du reliquat de crédit d‘accise sur les énergies à rembourser
+vaut demande de remboursement.
+
+**Attention : une situation de TVA créditrice (ligne 25 servie) ne dispense pas du paiement des taxes assimilées déclarées ligne 29 et de**
+
+**l’accise sur les énergies déclarée ligne Z5.CONGÉS PAYÉS – TOLÉRANCE ADMINISTRATIVE**
+
+**V. LES CONGÉS PAYÉS – TOLÉRANCE ADMINISTRATIVE**
+
+Si vous avez des difficultés, pendant la période des congés payés, pour
+établir et souscrire dans les délais légaux votre déclaration
+
+n° 3310-CA3, vous pouvez bénéficier de la tolérance suivante.
+
+Vous êtes autorisé à ne pas remplir les rubriques habituelles à la condition
+de verser un acompte qui doit être au moins égal à 80 %, soit de la somme
+acquittée le mois précédent, soit de la somme réellement exigible. Il en
+résulte que :
+
+**Le mois des congés payés, vous devez :**
+
+– indiquer dans le cadre réservé à la correspondance la mention : « Congés
+payés. Versement d’un acompte de ....................... €
+
+– reporter cette somme à la ligne 5B ainsi qu’à la ligne « Total à payer » de
+la déclaration. » ;
+
+**Le mois suivant, vous devez régulariser comme suit :**
+
+– indiquer dans le cadre réservé à la correspondance la mention : « Période
+des congés payés. Régularisation » ; –
+
+– cumuler, à titre exceptionnel, les éléments de l’imposition du mois écoulé
+et du mois précédent et mentionner ligne 2C l’acompte payé le mois précédent.
+L’impôt qui en résulte est porté ligne 28 (TVA nette due) ; le complément à
+payer apparaît à la ligne « Total à payer ».
+
+**Cas particuliers :**
+
+– si l’acompte versé a été inférieur à 80 % de la somme acquittée le mois
+précédent le versement de celui-ci : la différence est assortie de pénalités
+sauf si vous justifiez que l’acompte était au moins égal à 80 % de l’impôt
+réellement dû.
+
+– si la déclaration qui précède le versement de l’acompte est créditrice et
+mentionne un crédit à reporter en ligne 27, mentionner celui-ci en ligne 22 de
+la déclaration déposée pendant la période des congés payés ainsi que sur les
+lignes 25 et 27 de cette même déclaration.
+
+```catala
+champ d'application DécompteTva:
+  # Ligne 26 : 760 € au titre de janvier à novembre ou des trois premiers
+  # trimestres, 150 € au titre de décembre ou du quatrième trimestre.
+  définition seuil_remboursement_atteint égal à
+    ligne_25 >= (si fin_d_année alors 150 € sinon 760 €)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestTvaDue:
+  résultat r contenu DécompteTva
+
+champ d'application TestTvaDue:
+  # 20 000,40 € + 1 000,50 € de TVA brute, 6 000,49 € déductibles : chaque
+  # ligne est arrondie avant le total.
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [20 000,40 €; 1 000,50 €]
+    -- tva_déductible: [6 000,49 €; 0 €]
+    -- remboursement_demandé: 0 €
+    -- fin_d_année: faux
+    -- membre_d_un_groupe: faux
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 120,50 €
+  }
+  assertion r.ligne_16 = 21 001 €
+  assertion r.ligne_23 = 6 000 €
+  assertion r.ligne_td = 15 001 €
+  assertion r.ligne_25 = 0 €
+  assertion r.ligne_28 = 15 001 €
+  assertion r.ligne_32 = 15 122 €
+
+#[test]
+déclaration champ d'application TestCréditEtRemboursement:
+  résultat r contenu DécompteTva
+
+champ d'application TestCréditEtRemboursement:
+  # Crédit de 1 500 € ; 2 000 € demandés : la ligne 26 s'arrête à 1 500 €.
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [1 000 €]
+    -- tva_déductible: [2 000 €; 500 €]
+    -- remboursement_demandé: 2 000 €
+    -- fin_d_année: faux
+    -- membre_d_un_groupe: faux
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion r.ligne_25 = 1 500 €
+  assertion r.ligne_26 = 1 500 €
+  assertion r.ligne_27 = 0 €
+  assertion r.seuil_remboursement_atteint
+  assertion r.ligne_32 = 0 €
+
+#[test]
+déclaration champ d'application TestSeuilRemboursement:
+  résultat r contenu DécompteTva
+
+champ d'application TestSeuilRemboursement:
+  # Crédit de 500 € : sous 760 € en cours d'année, au-dessus de 150 € en fin
+  # d'année.
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [500 €]
+    -- tva_déductible: [1 000 €]
+    -- remboursement_demandé: 0 €
+    -- fin_d_année: vrai
+    -- membre_d_un_groupe: faux
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion r.ligne_27 = 500 €
+  assertion r.seuil_remboursement_atteint
+
+#[test]
+déclaration champ d'application TestCréditAccise:
+  résultat r contenu DécompteTva
+
+champ d'application TestCréditAccise:
+  # TVA due 300 €, crédit d'accise 450 € : 300 € imputés, 150 € à
+  # rembourser, TVA nette nulle ; l'accise due s'ajoute au total.
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [1 300 €]
+    -- tva_déductible: [1 000 €]
+    -- remboursement_demandé: 0 €
+    -- fin_d_année: faux
+    -- membre_d_un_groupe: faux
+    -- crédit_accise_constaté: 450 €
+    -- accise_due: 80 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion r.ligne_x5 = 300 €
+  assertion r.ligne_y4 = 150 €
+  assertion r.ligne_28 = 0 €
+  assertion r.ligne_32 = 80 €
+
+#[test]
+déclaration champ d'application TestMembreDUnGroupe:
+  résultat r contenu DécompteTva
+
+champ d'application TestMembreDUnGroupe:
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [2 000 €]
+    -- tva_déductible: [500 €]
+    -- remboursement_demandé: 0 €
+    -- fin_d_année: faux
+    -- membre_d_un_groupe: vrai
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 10 €
+  }
+  assertion r.ligne_ab = 1 510 €
+  assertion r.ligne_32 = 0 €
+
+#[test]
+déclaration champ d'application TestMontantsAuDelàDe2Puissance31:
+  résultat r contenu DécompteTva
+
+champ d'application TestMontantsAuDelàDe2Puissance31:
+  # 2^31 centimes font 21 474 836,48 € : au-delà des entiers de 32 bits.
+  définition r égal à résultat de DécompteTva avec {
+    -- tva_brute: [42 949 672,96 €; 0,50 €]
+    -- tva_déductible: [21 474 836,48 €]
+    -- remboursement_demandé: 0 €
+    -- fin_d_année: faux
+    -- membre_d_un_groupe: faux
+    -- crédit_accise_constaté: 0 €
+    -- accise_due: 0 €
+    -- taxes_assimilées: 0 €
+  }
+  assertion r.ligne_16 = 42 949 674 €
+  assertion r.ligne_23 = 21 474 836 €
+  assertion r.ligne_32 = 21 474 838 €
+  assertion non r.montant_négatif
+```
