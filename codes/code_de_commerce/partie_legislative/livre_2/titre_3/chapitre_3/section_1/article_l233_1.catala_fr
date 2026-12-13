@@ -30,6 +30,9 @@ déclaration champ d'application Filiale:
   # Fraction du capital de la société possédée par l'autre, de 0 à 1.
   entrée fraction_du_capital contenu décimal
   interne texte contenu Texte
+  # La part du capital au-delà de laquelle la société est une filiale (« plus
+  # de la moitié »), donnée en résultat pour que l'API l'expose.
+  résultat seuil contenu décimal
   résultat filiale contenu booléen
 ```
 
@@ -62,8 +65,9 @@ champ d'application Filiale:
 
   # « Lorsqu'une société possède plus de la moitié du capital d'une autre
   # société, la seconde est considérée [...] comme filiale de la première. »
-  définition filiale sous condition texte sous forme Ccoml2331_2016_01_01
-  conséquence égal à fraction_du_capital > 50 %
+  définition seuil sous condition texte sous forme Ccoml2331_2016_01_01
+  conséquence égal à 1,0 / 2,0
+  définition filiale égal à fraction_du_capital > seuil
 ```
 
 ### Tests
@@ -114,4 +118,17 @@ champ d'application TestParticipation:
     -- fraction_du_capital: 10 %
   }
   assertion non r.filiale
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuil:
+  résultat r contenu Filiale
+
+champ d'application TestSeuil:
+  définition r égal à résultat de Filiale avec {
+    -- date_appréciation: |2016-01-01|
+    -- fraction_du_capital: 0 %
+  }
+  assertion r.seuil = 50 %
 ```
