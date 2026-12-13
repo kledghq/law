@@ -1423,8 +1423,23 @@
    },
    "obligations": {
     "supported": [],
-    "partial": [],
-    "missing": [],
+    "partial": [
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
+     "IR-MICRO-BOOKS",
+     "IR-MICRO-CEILING"
+    ],
+    "missing": [
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-MICRO-DECLARATION",
+     "IR-PAS-ACOMPTE"
+    ],
     "out-of-scope": []
    }
   },
@@ -2292,7 +2307,8 @@
    "status": "later",
    "facts": {
     "form": "SCI",
-    "profitTax": "IR"
+    "profitTax": "IR",
+    "profitCategory": "foncier"
    },
    "domains": {
     "accounting": {
@@ -2552,8 +2568,17 @@
    },
    "obligations": {
     "supported": [],
-    "partial": [],
-    "missing": [],
+    "partial": [
+     "IR-CFE-SCI"
+    ],
+    "missing": [
+     "IR-PARTNERS",
+     "IR-2072",
+     "IR-SCI-46B",
+     "IR-2044-SCI",
+     "IR-2036",
+     "IR-PAS-ACOMPTE"
+    ],
     "out-of-scope": []
    }
   },
@@ -3104,8 +3129,20 @@
    },
    "obligations": {
     "supported": [],
-    "partial": [],
-    "missing": [],
+    "partial": [
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC"
+    ],
+    "missing": [
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-PAS-ACOMPTE"
+    ],
     "out-of-scope": []
    }
   },
@@ -3373,8 +3410,20 @@
    },
    "obligations": {
     "supported": [],
-    "partial": [],
-    "missing": [],
+    "partial": [
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC"
+    ],
+    "missing": [
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-PARTNERS",
+     "IR-2042-C-PRO",
+     "IR-PAS-ACOMPTE"
+    ],
     "out-of-scope": []
    }
   },
@@ -3926,8 +3975,24 @@
    },
    "obligations": {
     "supported": [],
-    "partial": [],
-    "missing": [],
+    "partial": [
+     "IR-BNC-BOOKS",
+     "IR-FEC-BNC",
+     "IR-MICRO-BOOKS",
+     "IR-MICRO-CEILING",
+     "IR-EI-DENOMINATION"
+    ],
+    "missing": [
+     "IR-2031",
+     "IR-2033",
+     "IR-2050",
+     "IR-2033D-RBS",
+     "IR-2035",
+     "IR-2042-C-PRO",
+     "IR-MICRO-DECLARATION",
+     "IR-VERSEMENT-LIBERATOIRE",
+     "IR-PAS-ACOMPTE"
+    ],
     "out-of-scope": []
    }
   }

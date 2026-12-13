@@ -20,6 +20,10 @@
       "label": "Tax on the profit",
       "values": ["IS", "IR"]
     },
+    "profitCategory": {
+      "label": "Category of the profit taxed at the impôt sur le revenu: bénéfices industriels et commerciaux (CGI 34, return 2031), bénéfices non commerciaux (CGI 92, return 2035; with taxRegime, normal or simplified stands for the déclaration contrôlée of CGI 96 and micro for CGI 102 ter), revenus fonciers of a société immobilière (CGI 14 and 172 bis, return 2072)",
+      "values": ["BIC", "BNC", "foncier"]
+    },
     "taxRegime": {
       "label": "Tax regime of the profit (liasse)",
       "values": ["normal", "simplified", "micro"]
