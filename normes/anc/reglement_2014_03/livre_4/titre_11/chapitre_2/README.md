@@ -4,4 +4,4 @@
 
 ## Articles
 
-- [Article 1121-1](article_1121_1.md)
+- [Article 1121-1](article_1121_1.catala_fr): in Catala, module Pcg_1121_1

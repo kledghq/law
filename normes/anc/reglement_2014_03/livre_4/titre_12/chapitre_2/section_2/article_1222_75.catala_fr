@@ -1,0 +1,129 @@
+> Module Pcg_1222_75
+
+## PCG (règlement ANC n° 2014-03), article 1222-75
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 2 : Comptes de produits (Classe 7)_
+
+**Autres produits de gestion courante.** PCG, article 1222-75, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `ProduitDeGestion` donne le compte d'un produit que l'article range :
+le prix de cession d'une immobilisation incorporelle ou corporelle (757, par
+le débit de 462), l'indemnité d'assurance reçue pour la destruction totale ou
+le vol d'une immobilisation (757 aussi), l'indemnité d'assurance couvrant un
+autre sinistre (7587), les redevances (751), les ristournes des coopératives
+(754, à la date de la décision de l'assemblée), la quote-part de résultat sur
+opérations faites en commun (755, contrepartie 458) et les gains de change
+commerciaux (756).
+
+```catala-metadata
+déclaration énumération Produit:
+  -- PrixDeCessionDImmobilisation
+  -- IndemnitéDestructionTotaleOuVol
+  -- IndemnitéDAssuranceDeSinistre
+  -- Redevances
+  -- RistournesDesCoopératives
+  -- QuotePartOpérationsEnCommun
+  -- GainsDeChangeCommerciaux
+
+déclaration champ d'application ProduitDeGestion:
+  entrée produit contenu Produit
+  résultat compte contenu entier
+  résultat contrepartie contenu optionnel de entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 180
+
+75 : Autres produits de gestion courante
+
+Les redevances acquises pour concessions, brevets, licences, marques,
+procédés, solutions informatiques, droits et valeurs similaires sont
+comptabilisées au compte 751 « Redevances pour concessions, brevets, licences,
+marques, procédés, solutions informatiques, droits et valeurs similaires ».
+
+Le compte 754 « Ristournes perçues des coopératives provenant des excédents »
+enregistre la quote-part des excédents répartis entre les associés
+coopérateurs au prorata des opérations traitées. Elle est comptabilisée à la
+date de la décision de l'assemblée générale des associés ayant statué sur la
+répartition du résultat.
+
+Le compte 755 « Quote-part de résultat sur opérations faites en commun »
+enregistre à son crédit :
+
+• la quote-part de résultat sur opérations faites en commun qui représente
+pour l'entité non gérante sa participation aux bénéfices. En contrepartie, le
+compte 458 « Associés - Opérations faites en commun et en GIE » est débité ;
+
+• la quote-part de résultat sur opérations faites en commun qui représente
+pour l'entité gérante le montant des pertes mises à la charge des associés non
+gérants. En contrepartie, le compte 458 est débité.
+
+Les gains de change sur créances et dettes commerciales sont enregistrés au
+crédit du compte 756 « Gains de change sur créances et dettes commerciales ».
+
+Le compte 757 « Produits des cessions des immobilisations incorporelles et
+corporelles » est crédité du prix de cession des immobilisations incorporelles
+et corporelles par le débit du compte 462 « Créances sur cessions
+d'immobilisations ».
+
+Les indemnités d’assurance couvrant un sinistre dans un compte 7587 «
+Indemnités d’assurance ». En revanche, les indemnités d’assurance reçues en
+compensation de la destruction totale ou du vol d’une immobilisation sont
+comptabilisées au compte 757 « Produits des cessions d’immobilisations
+incorporelles et corporelles ».
+
+```catala
+champ d'application ProduitDeGestion:
+  définition compte égal à
+    selon produit sous forme
+    -- PrixDeCessionDImmobilisation: 757
+    # « En revanche, les indemnités d'assurance reçues en compensation de la
+    # destruction totale ou du vol d'une immobilisation sont comptabilisées au
+    # compte 757 ».
+    -- IndemnitéDestructionTotaleOuVol: 757
+    -- IndemnitéDAssuranceDeSinistre: 7587
+    -- Redevances: 751
+    -- RistournesDesCoopératives: 754
+    -- QuotePartOpérationsEnCommun: 755
+    -- GainsDeChangeCommerciaux: 756
+  définition contrepartie égal à
+    selon produit sous forme
+    -- PrixDeCessionDImmobilisation: Présent contenu 462
+    -- QuotePartOpérationsEnCommun: Présent contenu 458
+    -- n'importe quel: Absent
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPrix:
+  résultat r contenu ProduitDeGestion
+
+champ d'application TestPrix:
+  définition r égal à résultat de ProduitDeGestion avec {
+    -- produit: PrixDeCessionDImmobilisation
+  }
+  assertion r.compte = 757
+  assertion r.contrepartie = Présent contenu 462
+
+#[test]
+déclaration champ d'application TestVol:
+  résultat r contenu ProduitDeGestion
+
+champ d'application TestVol:
+  définition r égal à résultat de ProduitDeGestion avec {
+    -- produit: IndemnitéDestructionTotaleOuVol
+  }
+  assertion r.compte = 757
+  assertion r.contrepartie = Absent
+
+#[test]
+déclaration champ d'application TestSinistre:
+  résultat r contenu ProduitDeGestion
+
+champ d'application TestSinistre:
+  définition r égal à résultat de ProduitDeGestion avec {
+    -- produit: IndemnitéDAssuranceDeSinistre
+  }
+  assertion r.compte = 7587
+```

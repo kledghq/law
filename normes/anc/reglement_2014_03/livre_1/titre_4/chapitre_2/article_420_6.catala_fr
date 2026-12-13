@@ -1,0 +1,168 @@
+> Module Pcg_420_6
+
+## PCG (règlement ANC n° 2014-03), article 420-6
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre IV : Actifs et passifs dont la valeur dépend des fluctuations des monnaies étrangères ; Chapitre II : Règles spécifiques_
+
+**Provision pour perte de change : couverture et position globale.** PCG,
+article 420-6, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. Il ajuste la provision que l'article 420-5
+attache aux pertes latentes. `ProvisionPourPerteDeChange` prend les créances,
+dettes et autres opérations en devises, regroupées devise par devise, chacune
+avec sa perte latente, son gain latent, la part de son risque couverte par
+une couverture de change (1°, article 628-6), si elle est qualifiée
+d'instrument de couverture (2°, article 628-7) et si elle peut concourir à
+une position globale de change (3° : termes suffisamment voisins, élément
+réalisable, échéance dans le même exercice : un jugement de l'entité). Sans
+position globale, chaque perte latente est provisionnée pour le risque non
+couvert, rien pour un instrument de couverture. Quand l'entité retient la
+position globale (« peut être limité »), les éléments qui y concourent sont
+compensés devise par devise et la dotation est l'excédent des pertes sur les
+gains de chaque devise ; opérations de couverture et éléments couverts en
+sont exclus, et gardent leur provision propre.
+
+```catala-metadata
+déclaration structure Élément:
+  donnée perte_latente contenu argent
+  donnée gain_latent contenu argent
+  # 1° : partie du risque couverte par une couverture de change.
+  donnée risque_couvert contenu argent
+  # 2° : l'opération est qualifiée d'instrument de couverture.
+  donnée instrument_de_couverture contenu booléen
+  # 3° : l'élément peut concourir à une position globale de change.
+  donnée dans_la_position contenu booléen
+
+déclaration structure Devise:
+  donnée éléments contenu liste de Élément
+
+déclaration champ d'application ProvisionIsolée:
+  entrée élément contenu Élément
+  résultat provision contenu argent
+  # Couverture ou élément couvert : hors de la position (3°, deuxième tiret).
+  résultat exclu_de_la_position contenu booléen
+
+déclaration champ d'application ProvisionPourPerteDeChange:
+  # Une entrée par devise (« devise par devise »).
+  entrée devises contenu liste de Devise
+  entrée position_globale_retenue contenu booléen
+  résultat provision contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 39
+
+Lorsque les circonstances suppriment en tout ou partie le risque de perte, les
+provisions sont ajustées en conséquence. Il en est ainsi dans les cas suivants
+:
+
+1. Lorsque l’opération traitée en devises est assortie par l’entité d’une
+opération symétrique destinées à couvrir les conséquences de la fluctuation du
+change, appelée couverture de change conformément à l’article 628-6, la
+provision n’est constituée qu’à concurrence du risque non couvert.
+
+2. Lorsqu’une opération en devise sur laquelle est constatée une perte latente
+est qualifiée d’instrument de couverture conformément à l’article 628-7,
+celle-ci ne donne lieu à aucune provision.
+
+3. Lorsque pour des opérations dont les termes sont suffisamment voisins, les
+pertes et les gains latents peuvent être considérés comme concourant à une
+position globale de change, le montant de la dotation peut être limité à
+l’excédent des pertes sur les gains. Il est précisé que :
+
+• La position doit être déterminée devise par devise ;
+
+• Les opérations de couverture et les éléments couverts sont exclus de cette
+position ;
+
+• L’échéance des éléments inclus dans la position doit être comprise dans le
+même exercice comptable ;
+
+• Ne doivent être inclus dans la position que des éléments réalisables
+(notamment des créances, dettes, instruments financiers à terme) ;
+
+• La position est utilisée uniquement pour la détermination de la provision.
+
+```catala
+champ d'application ProvisionIsolée:
+  # 2° : « celle-ci ne donne lieu à aucune provision ». 1° : « la provision
+  # n'est constituée qu'à concurrence du risque non couvert ».
+  définition provision égal à
+    si élément.instrument_de_couverture alors 0€
+    sinon si élément.perte_latente > élément.risque_couvert
+    alors élément.perte_latente - élément.risque_couvert
+    sinon 0€
+  définition exclu_de_la_position égal à
+    élément.instrument_de_couverture ou élément.risque_couvert > 0€
+
+champ d'application ProvisionPourPerteDeChange:
+  définition provision égal à
+    Argent.somme de
+      transforme chaque d parmi devises en
+        (soit dans_la_position égal à
+          liste de e parmi d.éléments tel que
+            position_globale_retenue et e.dans_la_position et
+            non (résultat de ProvisionIsolée avec
+              { -- élément: e }).exclu_de_la_position
+        dans
+        soit hors_position égal à
+          liste de e parmi d.éléments tel que
+            non (dans_la_position contient e)
+        dans
+        soit excédent égal à
+          Argent.somme de
+            (transforme chaque e parmi dans_la_position en e.perte_latente)
+          - Argent.somme de
+            (transforme chaque e parmi dans_la_position en e.gain_latent)
+        dans
+        (si excédent > 0€ alors excédent sinon 0€)
+        + Argent.somme de
+          (transforme chaque e parmi hors_position en
+            (résultat de ProvisionIsolée avec { -- élément: e }).provision))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestSansPosition:
+  résultat r contenu ProvisionPourPerteDeChange
+
+champ d'application TestSansPosition:
+  définition r égal à résultat de ProvisionPourPerteDeChange avec {
+    -- devises: [Devise { -- éléments: [Élément { -- perte_latente: 30 000 000,00€ -- gain_latent: 0€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 0€ -- gain_latent: 12 000 000,00€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 500,00€ -- gain_latent: 0€ -- risque_couvert: 200,00€ -- instrument_de_couverture: faux -- dans_la_position: vrai }] }; Devise { -- éléments: [Élément { -- perte_latente: 0€ -- gain_latent: 900,00€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 400,00€ -- gain_latent: 0€ -- risque_couvert: 0€ -- instrument_de_couverture: vrai -- dans_la_position: faux }] }]
+    -- position_globale_retenue: faux
+  }
+  assertion r.provision = 30 000 300,00€
+
+#[test]
+déclaration champ d'application TestPositionParDevise:
+  résultat r contenu ProvisionPourPerteDeChange
+
+champ d'application TestPositionParDevise:
+  définition r égal à résultat de ProvisionPourPerteDeChange avec {
+    -- devises: [Devise { -- éléments: [Élément { -- perte_latente: 30 000 000,00€ -- gain_latent: 0€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 0€ -- gain_latent: 12 000 000,00€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 500,00€ -- gain_latent: 0€ -- risque_couvert: 200,00€ -- instrument_de_couverture: faux -- dans_la_position: vrai }] }; Devise { -- éléments: [Élément { -- perte_latente: 0€ -- gain_latent: 900,00€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 400,00€ -- gain_latent: 0€ -- risque_couvert: 0€ -- instrument_de_couverture: vrai -- dans_la_position: faux }] }]
+    -- position_globale_retenue: vrai
+  }
+  assertion r.provision = 18 000 300,00€
+
+#[test]
+déclaration champ d'application TestGainsSupérieurs:
+  résultat r contenu ProvisionPourPerteDeChange
+
+champ d'application TestGainsSupérieurs:
+  définition r égal à résultat de ProvisionPourPerteDeChange avec {
+    -- devises: [Devise { -- éléments: [Élément { -- perte_latente: 100,00€ -- gain_latent: 0€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }; Élément { -- perte_latente: 0€ -- gain_latent: 250,00€ -- risque_couvert: 0€ -- instrument_de_couverture: faux -- dans_la_position: vrai }] }]
+    -- position_globale_retenue: vrai
+  }
+  assertion r.provision = 0€
+
+#[test]
+déclaration champ d'application TestCouvertureTotale:
+  résultat r contenu ProvisionIsolée
+
+champ d'application TestCouvertureTotale:
+  définition r égal à résultat de ProvisionIsolée avec {
+    -- élément: Élément { -- perte_latente: 100,00€ -- gain_latent: 0€ -- risque_couvert: 150,00€ -- instrument_de_couverture: faux -- dans_la_position: vrai }
+  }
+  assertion r.provision = 0€
+  assertion r.exclu_de_la_position
+```

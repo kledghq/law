@@ -544,7 +544,7 @@ export function resultOfTheYear(input: { incomeCents: number; expensesCents: num
  */
 export function resultAllocationAccount(input: { entity: 'company' | 'soleProprietorship'; remainderCents: number; subAccountsOpen?: boolean }): { account: '110' | '119' | '11' | '101'; sources: LawSource[] } {
   const r = Pcg121112.affectation({
-    entiteIn: input.entity === 'company' ? Pcg121112.Entite.Societe(R.UNIT) : Pcg121112.Entite.EntrepriseIndividuelle(R.UNIT),
+    entiteIn: input.entity === 'company' ? Pcg121112.FormeDeLEntite.Societe(R.UNIT) : Pcg121112.FormeDeLEntite.EntrepriseIndividuelle(R.UNIT),
     reliquatIn: money(input.remainderCents, 'remainderCents'),
     comptes110Et119OuvertsIn: input.subAccountsOpen ?? true,
   })

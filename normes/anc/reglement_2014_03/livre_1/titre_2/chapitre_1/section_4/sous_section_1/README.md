@@ -4,7 +4,7 @@
 
 ## Articles
 
-- [Article 214-1](article_214_1.md)
+- [Article 214-1](article_214_1.catala_fr): in Catala, module Pcg_214_1
 - [Article 214-2](article_214_2.md)
 - [Article 214-3](article_214_3.catala_fr): in Catala, module Pcg_214_3
 - [Article 214-4](article_214_4.catala_fr): in Catala, module Pcg_214_4

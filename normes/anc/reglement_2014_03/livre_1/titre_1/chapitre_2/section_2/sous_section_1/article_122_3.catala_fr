@@ -1,0 +1,173 @@
+> Module Pcg_122_3
+
+## PCG (règlement ANC n° 2014-03), article 122-3
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre II : Principes de la comptabilité ; Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs ; Sous-section 1 : Méthodes comptables et changements de méthodes comptables_
+
+**Traitement d'un changement de méthode comptable.** PCG, article 122-3, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `TraitementDuChangementDeMéthode` dit si le changement s'applique de
+façon rétrospective (effet calculé comme si la nouvelle méthode avait
+toujours été appliquée) ou prospective (effet à l'ouverture impossible à
+calculer de façon objective), où va l'impact déterminé à l'ouverture : en
+report à nouveau dès l'ouverture, ou, quand des règles fiscales imposent de
+le passer en résultat, dans le résultat hors du résultat courant de l'article
+821-2 ; et le montant de cet impact, après impôt.
+
+```catala-metadata
+déclaration énumération Application:
+  -- Rétrospective
+  -- Prospective
+
+déclaration énumération Imputation:
+  -- ReportÀNouveau
+  -- RésultatHorsRésultatCourant
+  -- AucuneÀLOuverture
+
+déclaration champ d'application TraitementDuChangementDeMéthode:
+  entrée effet_à_l_ouverture_calculable contenu booléen
+  entrée règles_fiscales_imposent_le_résultat contenu booléen
+  # Effet à l'ouverture avant impôt, et l'impôt qui s'y rapporte.
+  entrée effet_avant_impôt contenu argent
+  entrée impôt contenu argent
+  résultat application contenu Application
+  résultat imputation contenu Imputation
+  résultat impact_après_impôt contenu argent
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 11
+
+Lors de changements de méthodes comptables, l'effet, après impôt sur le
+résultat, de la nouvelle méthode est calculé de façon rétrospective, comme si
+celle-ci avait toujours été appliquée. Si l'effet à l'ouverture ne peut être
+calculé de façon objective, en particulier lorsque la nouvelle méthode est
+caractérisée par la prise en compte d'hypothèses, le changement est appliqué
+de manière prospective.
+
+L'impact du changement déterminé à l'ouverture, après effet d'impôt, est
+imputé en « report à nouveau» dès l'ouverture de l'exercice sauf si, en raison
+de l'application de règles fiscales, l'entité est amenée à le comptabiliser
+dans le résultat de l’exercice. Dans ce dernier cas, l’impact net d’impôt est
+comptabilisé en dehors du résultat courant tel que défini à l’article 821-2.
+
+```catala
+champ d'application TraitementDuChangementDeMéthode:
+  définition application égal à
+    si effet_à_l_ouverture_calculable alors Rétrospective sinon Prospective
+  définition imputation égal à
+    selon application sous forme
+    -- Prospective: AucuneÀLOuverture
+    -- Rétrospective:
+      si règles_fiscales_imposent_le_résultat
+      alors RésultatHorsRésultatCourant
+      sinon ReportÀNouveau
+  définition impact_après_impôt égal à
+    selon application sous forme
+    -- Prospective: 0€
+    -- Rétrospective: effet_avant_impôt - impôt
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**IR 3 - Précisions sur la comptabilisation de l'impact du changement**
+
+L'application de la nouvelle méthode comptable aux opérations en cours ne peut
+avoir pour effet de modifier les comptes des exercices antérieurs.
+
+Ainsi :
+
+- le bilan et le compte de résultat du dernier exercice clos avant le
+changement de méthode comptable ne peuvent être affectés par celui-ci ;
+
+- le résultat de l'exercice du changement de méthode n'est pas affecté par
+l’effet du changement de méthode comptable sauf exception fiscale ;
+
+- ce changement n'affecte pas non plus la détermination, par l'assemblée
+générale des actionnaires, du bénéfice distribuable antérieur à la
+comptabilisation de l’effet du changement de méthode, constitué aux termes de
+l'article L 232-11 du Code de commerce.
+
+Si, en raison de l'application de règles fiscales, l'entité est amenée à
+comptabiliser l'impact du changement de méthode dans le compte de résultat de
+ses comptes individuels, une telle écriture est retraitée dans les comptes
+consolidés.
+
+**IR 3 - Précisions sur le calcul de l’effet d’impôt du changement de méthode**
+
+Lorsque l’entité ne comptabilise pas d’impôts différés dans ses comptes
+individuels, l’impôt à considérer est égal à la différence entre l’impôt
+exigible calculé sur le résultat de l’exercice après prise en compte du
+changement de méthode et celui calculé avant prise en compte du changement de
+méthode. En cas d’utilisation de déficits fiscaux reportables de l’entité
+durant l’exercice du changement de méthode, l’effet du changement de méthode
+est imputé prioritairement sur les déficits fiscaux reportables.
+
+**IR 4 - Exemple de calcul de l’effet d’impôt du changement de méthode**
+
+Une entité A, dont l'exercice coïncide avec l'année civile, réalise au titre
+de l’année N un bénéfice fiscal de 400 K€ avant prise en compte du changement
+de méthode et de 500 K€ après prise en compte du changement de méthode, soit
+un impact de 100 K€ lié au changement de méthode. Elle a enregistré par
+ailleurs un déficit fiscal au titre de l'exercice N - 1 s'élevant à 200 K€.
+Conformément à la règle de calcul ci-dessus, l’effet du changement de méthode,
+100K€, est imputé prioritairement sur les déficits fiscaux de 200 K€. En
+conséquence, l’entité ne comptabilisera aucun impôt exigible au titre du
+changement de méthode. L’effet du changement sera comptabilisé en capitaux
+propres ou, le cas échéant en résultat, pour un montant de 100 K€.
+
+**IR 3 - Comptabilisation des réserves**
+
+La part des sommes perçues lors de la cession des éléments du patrimoine
+immobilier qui est portée en réserves en application de l’alinéa 5 de
+l’article L 443-13 du CCH, est inscrite dans un sous-compte spécial du compte
+106 « Autres réserves » (compte 10685). Ce compte ne peut être débiteur.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRétrospectif:
+  résultat r contenu TraitementDuChangementDeMéthode
+
+champ d'application TestRétrospectif:
+  définition r égal à résultat de TraitementDuChangementDeMéthode avec {
+    -- effet_à_l_ouverture_calculable: vrai
+    -- règles_fiscales_imposent_le_résultat: faux
+    -- effet_avant_impôt: 40 000 000,00€
+    -- impôt: 10 000 000,00€
+  }
+  assertion r.application sous forme Rétrospective
+  assertion r.imputation sous forme ReportÀNouveau
+  assertion r.impact_après_impôt = 30 000 000,00€
+
+#[test]
+déclaration champ d'application TestFiscal:
+  résultat r contenu TraitementDuChangementDeMéthode
+
+champ d'application TestFiscal:
+  définition r égal à résultat de TraitementDuChangementDeMéthode avec {
+    -- effet_à_l_ouverture_calculable: vrai
+    -- règles_fiscales_imposent_le_résultat: vrai
+    -- effet_avant_impôt: 100,00€
+    -- impôt: 25,00€
+  }
+  assertion r.imputation sous forme RésultatHorsRésultatCourant
+  assertion r.impact_après_impôt = 75,00€
+
+#[test]
+déclaration champ d'application TestProspectif:
+  résultat r contenu TraitementDuChangementDeMéthode
+
+champ d'application TestProspectif:
+  définition r égal à résultat de TraitementDuChangementDeMéthode avec {
+    -- effet_à_l_ouverture_calculable: faux
+    -- règles_fiscales_imposent_le_résultat: faux
+    -- effet_avant_impôt: 100,00€
+    -- impôt: 25,00€
+  }
+  assertion r.application sous forme Prospective
+  assertion r.imputation sous forme AucuneÀLOuverture
+  assertion r.impact_après_impôt = 0€
+```

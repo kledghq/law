@@ -1,0 +1,121 @@
+> Module Pcg_1222_78
+> Usage de Pcg_1212_28
+> Usage de Pcg_1221_68
+
+## PCG (règlement ANC n° 2014-03), article 1222-78
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 2 : Comptes de produits (Classe 7)_
+
+**Reprises sur amortissements, dépréciations et provisions.** PCG, article
+1222-78, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient. `Reprise` donne le compte crédité de la reprise (781,
+786 ou 787 selon la rubrique ; 7872 pour les amortissements dérogatoires
+réintégrés au résultat) et, quand il est unique, le compte débité (28 pour un
+amortissement, 145 pour les amortissements dérogatoires). L'article ne connaît
+pas de reprise d'amortissement financière : 786 et 787 reprennent des
+« dépréciations et provisions ».
+
+```catala-metadata
+déclaration champ d'application Reprise:
+  entrée élément contenu Pcg_1221_68.Élément
+  entrée rubrique contenu Pcg_1212_28.Rubrique
+  résultat compte_crédité contenu entier
+  résultat subdivision_créditée contenu optionnel de entier
+  résultat compte_débité contenu optionnel de entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 181
+
+78 : Reprises sur amortissements, dépréciations et provisions
+
+Les comptes 781 « Reprises sur amortissements, dépréciations et provisions (à
+inscrire dans les produits d’exploitation) », compte 786 « Reprises sur
+dépréciations et provisions (à inscrire dans les produits financiers) » ou 787
+« Reprises sur dépréciations et provisions (à inscrire dans les produits
+exceptionnels) » sont crédités du montant respectif des reprises sur
+amortissements, dépréciations et provisions par le débit des subdivisions des
+comptes d'amortissements, de dépréciations et des provisions concernés.
+
+Les amortissements dérogatoires sont réintégrés dans le résultat, en fonction
+de la durée de vie des immobilisations concernées, par le crédit du compte
+7872 « Reprises sur provisions réglementées (immobilisations) ».
+
+Lorsque la charge effective est inférieure à la dépréciation ou la provision,
+ces comptes peuvent être subdivisés de façon à permettre de distinguer les
+reprises qui correspondent aux excédents de dépréciations ou de provisions.
+
+```catala
+champ d'application Reprise:
+  # « réintégrés dans le résultat [...] par le crédit du compte 7872 ».
+  définition compte_crédité égal à
+    selon élément sous forme
+    -- AmortissementDérogatoire: 7872
+    -- n'importe quel:
+      selon rubrique sous forme
+      -- Exploitation: 781
+      -- Financière: 786
+      -- Exceptionnelle: 787
+  # Liste des comptes (article 1121-1) : 7811 reprises sur amortissements
+  # des immobilisations incorporelles et corporelles, 78725 amortissements
+  # dérogatoires.
+  définition subdivision_créditée égal à
+    selon élément sous forme
+    -- AmortissementDérogatoire: Présent contenu 78725
+    -- Amortissement:
+      (selon rubrique sous forme
+       -- Exploitation: Présent contenu 7811
+       -- n'importe quel: Absent)
+    -- n'importe quel: Absent
+  définition compte_débité égal à
+    selon élément sous forme
+    -- Amortissement: Présent contenu 28
+    -- AmortissementDérogatoire: Présent contenu 145
+    -- n'importe quel: Absent
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+Chapitre III – Comptes spéciaux (Classe 8)
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRepriseAmortissement:
+  résultat r contenu Reprise
+
+champ d'application TestRepriseAmortissement:
+  définition r égal à résultat de Reprise avec {
+    -- élément: Pcg_1221_68.Élément.Amortissement
+    -- rubrique: Pcg_1212_28.Rubrique.Exploitation
+  }
+  assertion r.compte_crédité = 781
+  assertion r.subdivision_créditée = Présent contenu 7811
+  assertion r.compte_débité = Présent contenu 28
+
+#[test]
+déclaration champ d'application TestRepriseDérogatoire:
+  résultat r contenu Reprise
+
+champ d'application TestRepriseDérogatoire:
+  définition r égal à résultat de Reprise avec {
+    -- élément: Pcg_1221_68.Élément.AmortissementDérogatoire
+    -- rubrique: Pcg_1212_28.Rubrique.Exceptionnelle
+  }
+  assertion r.compte_crédité = 7872
+  assertion r.compte_débité = Présent contenu 145
+
+#[test]
+déclaration champ d'application TestRepriseDépréciationFinancière:
+  résultat r contenu Reprise
+
+champ d'application TestRepriseDépréciationFinancière:
+  définition r égal à résultat de Reprise avec {
+    -- élément: Pcg_1221_68.Élément.Dépréciation
+    -- rubrique: Pcg_1212_28.Rubrique.Financière
+  }
+  assertion r.compte_crédité = 786
+  assertion r.compte_débité = Absent
+```

@@ -5,7 +5,7 @@
 ## Articles
 
 - [Article 214-11](article_214_11.md)
-- [Article 214-12](article_214_12.md)
+- [Article 214-12](article_214_12.catala_fr): in Catala, module Pcg_214_12
 - [Article 214-13](article_214_13.catala_fr): in Catala, module Pcg_214_13
 - [Article 214-14](article_214_14.catala_fr): in Catala, module Pcg_214_14
 - [Article 214-15](article_214_15.catala_fr): in Catala, module Pcg_214_15

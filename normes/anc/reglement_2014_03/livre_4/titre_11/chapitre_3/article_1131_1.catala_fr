@@ -1,20 +1,32 @@
 > Module Pcg_1131_1
+> Usage de Pcg_1121_1
 
 ## PCG (règlement ANC n° 2014-03), article 1131-1
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre III : Règles d’établissement d’un plan de comptes_
 
-**Subdivision des comptes.** PCG, article 1131-1, dans la consolidation de
-l'ANC au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
-Subdivision dit si un compte peut être la subdivision d'un autre : le compte
-subdivisé a deux chiffres au moins, et le numéro du compte divisionnaire,
-plus long, commence par le sien (alinéa 4).
+**Subdivisions du plan de comptes.** PCG, article 1131-1, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. L'entité peut ouvrir toute subdivision nécessaire des comptes de la
+liste (article 1121-1), et le numéro d'un compte divisionnaire commence
+toujours par celui du compte qu'il subdivise. Deux champs :
 
-Catala n'a pas de chaînes : un numéro de compte est passé comme la liste de
-ses caractères, chacun par un entier (les chiffres 0 à 9 par leur valeur ;
-l'appelant donne à une lettre d'un plan importé un code distinct des
-chiffres). Laissé au texte : le détail suffisant du plan, l'ouverture de
-subdivisions « nécessaires » et le passage aux documents de synthèse.
+- Subdivision : si un compte peut être la subdivision d'un autre, quel qu'il
+  soit (un compte d'un plan importé par exemple) : le compte subdivisé a deux
+  chiffres au moins, et le numéro du compte divisionnaire, plus long,
+  commence par le sien (alinéa 4). Catala n'a pas de chaînes : un numéro de
+  compte est passé comme la liste de ses caractères, chacun par un entier
+  (les chiffres 0 à 9 par leur valeur ; l'appelant donne à une lettre d'un
+  plan importé un code distinct des chiffres).
+- CompteDivisionnaire : si un numéro est dans la liste de l'article 1121-1,
+  le compte de la liste qu'il subdivise (le plus long de ses débuts qui y
+  figure) et s'il peut être ouvert comme subdivision. Les débuts du numéro
+  (ses deux premiers chiffres, ses trois premiers...) sont une entrée : le
+  plus long d'abord, sans le numéro lui-même.
+
+Laissé au texte : le détail suffisant du plan, le passage aux documents de
+synthèse ; le dernier alinéa (subdivision plus détaillée pour l'information
+des documents de synthèse) est un choix de l'entité.
 
 ```catala-metadata
 déclaration champ d'application Subdivision:
@@ -25,6 +37,19 @@ déclaration champ d'application Subdivision:
   résultat subdivisable contenu booléen
   résultat commence_par_le_compte_subdivisé contenu booléen
   résultat subdivision contenu booléen
+
+déclaration champ d'application CompteDivisionnaire:
+  # Premier jour de l'exercice (article 1121-1).
+  entrée date_appréciation contenu date
+  entrée numéro contenu entier
+  # Les nombres formés par les premiers chiffres du numéro, du plus long au
+  # plus court (deux chiffres), le numéro lui-même exclu.
+  entrée débuts_du_numéro contenu liste de entier
+  interne plan contenu Pcg_1121_1.PlanDeComptes
+  résultat applicable contenu booléen
+  résultat dans_la_liste contenu booléen
+  résultat compte_subdivisé contenu optionnel de entier
+  résultat subdivision_admise contenu booléen
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 149
@@ -69,6 +94,28 @@ champ d'application Subdivision:
 
   définition subdivision égal à
     subdivisable et commence_par_le_compte_subdivisé
+
+champ d'application CompteDivisionnaire:
+  définition plan égal à
+    résultat de Pcg_1121_1.PlanDeComptes avec
+      { -- date_appréciation: date_appréciation }
+  définition applicable égal à
+    (résultat de Pcg_1121_1.CompteDuPlan avec
+      { -- date_appréciation: date_appréciation -- numéro: numéro }).applicable
+  définition dans_la_liste égal à plan.comptes contient numéro
+  # Quatrième alinéa : « commence toujours par le numéro du compte ou
+  # sous-compte dont il constitue une subdivision » ; le compte subdivisé est
+  # le plus proche, donc le plus long des débuts qui est un compte de la
+  # liste.
+  définition compte_subdivisé égal à
+    Liste.premier_élément de
+      (liste de d parmi débuts_du_numéro tel que plan.comptes contient d)
+  # Troisième alinéa : « elle peut ouvrir toute subdivision nécessaire ».
+  définition subdivision_admise égal à
+    non dans_la_liste et
+    (selon compte_subdivisé sous forme
+     -- Présent contenu c: vrai
+     -- Absent: faux)
 ```
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
@@ -135,6 +182,75 @@ marques, procédés, solutions informatiques, droits et valeurs similaires » :
 ### Tests
 
 ```catala
+#[test]
+déclaration champ d'application TestSousCompteDeBanque:
+  résultat r contenu CompteDivisionnaire
+
+champ d'application TestSousCompteDeBanque:
+  définition r égal à résultat de CompteDivisionnaire avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 512001
+    -- débuts_du_numéro: [51200; 5120; 512; 51]
+  }
+  assertion r.applicable
+  assertion non r.dans_la_liste
+  assertion r.compte_subdivisé = Présent contenu 512
+  assertion r.subdivision_admise
+
+#[test]
+déclaration champ d'application TestTvaEnAttente:
+  résultat r contenu CompteDivisionnaire
+
+champ d'application TestTvaEnAttente:
+  définition r égal à résultat de CompteDivisionnaire avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 44588
+    -- débuts_du_numéro: [4458; 445; 44]
+  }
+  assertion r.compte_subdivisé = Présent contenu 4458
+  assertion r.subdivision_admise
+
+#[test]
+déclaration champ d'application TestCompteDeLaListe:
+  résultat r contenu CompteDivisionnaire
+
+champ d'application TestCompteDeLaListe:
+  définition r égal à résultat de CompteDivisionnaire avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 44566
+    -- débuts_du_numéro: [4456; 445; 44]
+  }
+  assertion r.dans_la_liste
+  assertion r.compte_subdivisé = Présent contenu 4456
+  assertion non r.subdivision_admise
+
+#[test]
+déclaration champ d'application TestHorsDeLaListe:
+  résultat r contenu CompteDivisionnaire
+
+champ d'application TestHorsDeLaListe:
+  définition r égal à résultat de CompteDivisionnaire avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 9999
+    -- débuts_du_numéro: [999; 99]
+  }
+  assertion non r.dans_la_liste
+  assertion r.compte_subdivisé = Absent
+  assertion non r.subdivision_admise
+
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat r contenu CompteDivisionnaire
+
+champ d'application TestAvant2025:
+  définition r égal à résultat de CompteDivisionnaire avec {
+    -- date_appréciation: |2024-12-31|
+    -- numéro: 512001
+    -- débuts_du_numéro: [51200; 5120; 512; 51]
+  }
+  assertion non r.applicable
+  assertion non r.subdivision_admise
+
 #[test]
 déclaration champ d'application TestSousCompte:
   résultat r contenu Subdivision

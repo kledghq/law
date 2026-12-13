@@ -17,33 +17,100 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as pcg1121_1 from "./Pcg_1121_1.js"
 
-const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 25, 12, 25, 24, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 26, 12, 26, 44, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 27, 12, 27, 23, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 56, 34, 56, 65, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 61, 5, 68, 57, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 63, 17, 64, 68, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 71, 5, 71, 53, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 140, 12, 140, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 144, 23, 147, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 148, 3, 148, 26, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 152, 12, 152, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 156, 23, 159, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 160, 3, 160, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 161, 3, 161, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 165, 12, 165, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 168, 23, 171, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 172, 3, 172, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 176, 12, 176, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 180, 23, 183, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 184, 3, 184, 31, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
-const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 185, 3, 185, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P0 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 37, 12, 37, 24, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P1 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 38, 12, 38, 44, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P2 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 39, 12, 39, 23, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P3 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 49, 12, 49, 22, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P4 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 50, 12, 50, 25, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P5 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 51, 12, 51, 28, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P6 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 52, 12, 52, 30, ["PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P7 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 81, 34, 81, 65, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P8 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 86, 5, 93, 57, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P9 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 88, 17, 89, 68, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P10 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 96, 5, 96, 53, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P11 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 100, 5, 101, 50, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P12 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 103, 5, 104, 80, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P13 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 105, 35, 105, 39, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P14 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 105, 35, 105, 63, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P15 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 111, 5, 112, 74, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P16 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 112, 50, 112, 54, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P17 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 115, 5, 118, 22, ["Version en vigueur au 2026-01-01", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P18 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 187, 12, 187, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P19 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 190, 23, 194, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P20 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 195, 3, 195, 25, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P21 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 196, 3, 196, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P22 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 197, 3, 197, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P23 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 197, 13, 197, 53, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P24 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 198, 3, 198, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P25 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 202, 12, 202, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P26 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 205, 23, 209, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P27 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 210, 3, 210, 54, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P28 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 210, 13, 210, 54, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P29 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 211, 3, 211, 33, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P30 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 215, 12, 215, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P31 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 218, 23, 222, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P32 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 223, 3, 223, 28, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P33 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 224, 3, 224, 54, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P34 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 224, 13, 224, 54, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P35 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 225, 3, 225, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P36 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 229, 12, 229, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P37 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 232, 23, 236, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P38 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 237, 3, 237, 32, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P39 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 238, 3, 238, 40, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P40 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 238, 13, 238, 40, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P41 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 239, 3, 239, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P42 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 243, 12, 243, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P43 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 246, 23, 250, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P44 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 251, 3, 251, 29, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P45 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 252, 3, 252, 37, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P46 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 256, 12, 256, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P47 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 260, 23, 263, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P48 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 264, 3, 264, 26, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P49 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 268, 12, 268, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P50 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 272, 23, 275, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P51 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 276, 3, 276, 51, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P52 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 277, 3, 277, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P53 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 281, 12, 281, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P54 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 284, 23, 287, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P55 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 288, 3, 288, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P56 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 292, 12, 292, 13, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P57 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 296, 23, 299, 4, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P58 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 300, 3, 300, 31, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
+const $P59 = R.pos("normes/anc/reglement_2014_03/livre_4/titre_11/chapitre_3/article_1131_1.catala_fr", 301, 3, 301, 30, ["Tests", "PCG (règlement ANC n° 2014-03), article 1131-1"])
 
 export interface Subdivision {
   readonly subdivisable: boolean;
   readonly commenceParLeCompteSubdivise: boolean;
   readonly subdivision: boolean;
+}
+
+export interface CompteDivisionnaire {
+  readonly applicable: boolean;
+  readonly dansLaListe: boolean;
+  readonly compteSubdivise: R.Option<R.Integer>;
+  readonly subdivisionAdmise: boolean;
+}
+
+export interface TestSousCompteDeBanque {
+  readonly r: CompteDivisionnaire;
+}
+
+export interface TestTvaEnAttente {
+  readonly r: CompteDivisionnaire;
+}
+
+export interface TestCompteDeLaListe {
+  readonly r: CompteDivisionnaire;
+}
+
+export interface TestHorsDeLaListe {
+  readonly r: CompteDivisionnaire;
+}
+
+export interface TestAvant2025 {
+  readonly r: CompteDivisionnaire;
 }
 
 export interface TestSousCompte {
@@ -67,6 +134,27 @@ export interface SubdivisionIn {
   readonly compteSubdiviseIn: readonly (R.Integer)[];
 }
 
+export interface CompteDivisionnaireIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly numeroIn: R.Integer;
+  readonly debutsDuNumeroIn: readonly (R.Integer)[];
+}
+
+export interface TestSousCompteDeBanqueIn {
+}
+
+export interface TestTvaEnAttenteIn {
+}
+
+export interface TestCompteDeLaListeIn {
+}
+
+export interface TestHorsDeLaListeIn {
+}
+
+export interface TestAvant2025In {
+}
+
 export interface TestSousCompteIn {
 }
 
@@ -79,7 +167,7 @@ export interface TestMemeNumeroIn {
 export interface TestClasseIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20];
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59];
 
 export function subdivision(subdivisionIn: SubdivisionIn): Subdivision {
   let compte!: readonly (R.Integer)[];
@@ -95,7 +183,7 @@ export function subdivision(subdivisionIn: SubdivisionIn): Subdivision {
   let subdivision1__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   compte = subdivisionIn.compteIn;
   compteSubdivise = subdivisionIn.compteSubdiviseIn;
-  subdivisable__1 = R.present([(R.length(compteSubdivise) >= BigInt(2)), loc[3]] as const);
+  subdivisable__1 = R.present([(R.length(compteSubdivise) >= BigInt(2)), loc[7]] as const);
   if (subdivisable__1.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -122,7 +210,7 @@ export function subdivision(subdivisionIn: SubdivisionIn): Subdivision {
   commenceParLeCompteSubdivise__2 = (c: R.Integer, rang: R.Integer): readonly [R.Integer, R.Integer] => {
                                       return [c, rang] as const;
   };
-  commenceParLeCompteSubdivise__3 = R.present([((R.length(compte) > R.length(compteSubdivise)) && (R.find(commenceParLeCompteSubdivise__1, R.map2(loc[5], commenceParLeCompteSubdivise__2, compteSubdivise, listFr.sequence(BigInt(1), R.length(compteSubdivise)))).tag === "Absent")), loc[4]] as const);
+  commenceParLeCompteSubdivise__3 = R.present([((R.length(compte) > R.length(compteSubdivise)) && (R.find(commenceParLeCompteSubdivise__1, R.map2(loc[9], commenceParLeCompteSubdivise__2, compteSubdivise, listFr.sequence(BigInt(1), R.length(compteSubdivise)))).tag === "Absent")), loc[8]] as const);
   if (commenceParLeCompteSubdivise__3.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -130,7 +218,7 @@ export function subdivision(subdivisionIn: SubdivisionIn): Subdivision {
     arg = commenceParLeCompteSubdivise__3.value;
     commenceParLeCompteSubdivise = arg[0];
   }
-  subdivision1__1 = R.present([(subdivisable && commenceParLeCompteSubdivise), loc[6]] as const);
+  subdivision1__1 = R.present([(subdivisable && commenceParLeCompteSubdivise), loc[10]] as const);
   if (subdivision1__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -141,6 +229,256 @@ export function subdivision(subdivisionIn: SubdivisionIn): Subdivision {
   return { subdivisable: subdivisable, commenceParLeCompteSubdivise: commenceParLeCompteSubdivise, subdivision: subdivision1 };
 }
 
+export function compteDivisionnaire(compteDivisionnaireIn: CompteDivisionnaireIn): CompteDivisionnaire {
+  let dateAppreciation!: R.CDate;
+  let numero!: R.Integer;
+  let debutsDuNumero!: readonly (R.Integer)[];
+  let plan!: R.Option<readonly [pcg1121_1.PlanDeComptes, R.SourcePosition]>;
+  let result!: pcg1121_1.PlanDeComptes;
+  let result1!: pcg1121_1.PlanDeComptes;
+  let applicable!: boolean;
+  let result__1!: pcg1121_1.CompteDuPlan;
+  let result1__1!: pcg1121_1.CompteDuPlan;
+  let applicable__1!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let arg!: any;
+  let dansLaListe!: boolean;
+  let dansLaListe__1!: ((a0: R.Integer) => boolean);
+  let dansLaListe__2!: pcg1121_1.PlanDeComptes;
+  let dansLaListe__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let compteSubdivise!: R.Option<R.Integer>;
+  let compteSubdivise__1!: ((a0: R.Integer) => boolean);
+  let compteSubdivise__2!: R.Option<readonly [R.Option<R.Integer>, R.SourcePosition]>;
+  let subdivisionAdmise!: boolean;
+  let subdivisionAdmise__1!: boolean;
+  let c!: R.Integer;
+  let subdivisionAdmise__2!: R.Option<readonly [boolean, R.SourcePosition]>;
+  dateAppreciation = compteDivisionnaireIn.dateAppreciationIn;
+  numero = compteDivisionnaireIn.numeroIn;
+  debutsDuNumero = compteDivisionnaireIn.debutsDuNumeroIn;
+  result = pcg1121_1.planDeComptes({ dateAppreciationIn: dateAppreciation });
+  result1 = { comptes: result.comptes };
+  plan = R.present([result1, loc[11]] as const);
+  result__1 = pcg1121_1.compteDuPlan({ dateAppreciationIn: dateAppreciation, numeroIn: numero });
+  result1__1 = { applicable: result__1.applicable, dansLaListe: result__1.dansLaListe };
+  applicable__1 = R.present([result1__1.applicable, loc[12]] as const);
+  if (applicable__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (applicable__1.tag === "Present") {
+    arg = applicable__1.value;
+    applicable = arg[0];
+  }
+  dansLaListe__1 = (x: R.Integer): boolean => {
+                     return (numero === x);
+  };
+  if (plan.tag === "Absent") {
+    R.error("NoValue", loc[13]);
+  }
+  else if (plan.tag === "Present") {
+    arg = plan.value;
+    dansLaListe__2 = arg[0];
+  }
+  dansLaListe__3 = R.present([(R.find(dansLaListe__1, dansLaListe__2.comptes).tag === "Present"), loc[14]] as const);
+  if (dansLaListe__3.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (dansLaListe__3.tag === "Present") {
+    arg = dansLaListe__3.value;
+    dansLaListe = arg[0];
+  }
+  compteSubdivise__1 = (d: R.Integer): boolean => {
+                         let compteSubdivise1!: ((a0: R.Integer) => boolean);
+                         let compteSubdivise1__1!: pcg1121_1.PlanDeComptes;
+                         let arg!: readonly [pcg1121_1.PlanDeComptes, R.SourcePosition];
+                         compteSubdivise1 = (x__1: R.Integer): boolean => {
+                                              return (d === x__1);
+                         };
+                         if (plan.tag === "Absent") {
+                           R.error("NoValue", loc[16]);
+                         }
+                         else if (plan.tag === "Present") {
+                           arg = plan.value;
+                           compteSubdivise1__1 = arg[0];
+                         }
+                         return (R.find(compteSubdivise1, compteSubdivise1__1.comptes).tag === "Present");
+  };
+  compteSubdivise__2 = R.present([listFr.premierElement(R.filter(compteSubdivise__1, debutsDuNumero)), loc[15]] as const);
+  if (compteSubdivise__2.tag === "Absent") {
+    R.error("NoValue", loc[5]);
+  }
+  else if (compteSubdivise__2.tag === "Present") {
+    arg = compteSubdivise__2.value;
+    compteSubdivise = arg[0];
+  }
+  if (compteSubdivise.tag === "Absent") {
+    subdivisionAdmise__1 = false;
+  }
+  else if (compteSubdivise.tag === "Present") {
+    c = compteSubdivise.value;
+    subdivisionAdmise__1 = true;
+  }
+  subdivisionAdmise__2 = R.present([((!dansLaListe) && subdivisionAdmise__1), loc[17]] as const);
+  if (subdivisionAdmise__2.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (subdivisionAdmise__2.tag === "Present") {
+    arg = subdivisionAdmise__2.value;
+    subdivisionAdmise = arg[0];
+  }
+  return { applicable: applicable, dansLaListe: dansLaListe, compteSubdivise: compteSubdivise, subdivisionAdmise: subdivisionAdmise };
+}
+
+export function testSousCompteDeBanque(testSousCompteDeBanqueIn: TestSousCompteDeBanqueIn): TestSousCompteDeBanque {
+  let r!: CompteDivisionnaire;
+  let result!: CompteDivisionnaire;
+  let result1!: CompteDivisionnaire;
+  let r__1!: R.Option<readonly [CompteDivisionnaire, R.SourcePosition]>;
+  let arg!: readonly [CompteDivisionnaire, R.SourcePosition];
+  result = compteDivisionnaire({ dateAppreciationIn: R.date(2026, 1, 1), numeroIn: BigInt(512001), debutsDuNumeroIn: [BigInt(51200), BigInt(5120), BigInt(512), BigInt(51)] });
+  result1 = { applicable: result.applicable, dansLaListe: result.dansLaListe, compteSubdivise: result.compteSubdivise, subdivisionAdmise: result.subdivisionAdmise };
+  r__1 = R.present([result1, loc[19]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[18]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.applicable)) {
+    r;
+    R.error("AssertionFailed", loc[20]);
+  }
+  if ((!(!r.dansLaListe))) {
+    r;
+    R.error("AssertionFailed", loc[21]);
+  }
+  if ((!R.eq(loc[23], r.compteSubdivise, R.present(BigInt(512))))) {
+    r;
+    R.error("AssertionFailed", loc[22]);
+  }
+  if ((!r.subdivisionAdmise)) {
+    r;
+    R.error("AssertionFailed", loc[24]);
+  }
+  return { r: r };
+}
+
+export function testTvaEnAttente(testTvaEnAttenteIn: TestTvaEnAttenteIn): TestTvaEnAttente {
+  let r!: CompteDivisionnaire;
+  let result!: CompteDivisionnaire;
+  let result1!: CompteDivisionnaire;
+  let r__1!: R.Option<readonly [CompteDivisionnaire, R.SourcePosition]>;
+  let arg!: readonly [CompteDivisionnaire, R.SourcePosition];
+  result = compteDivisionnaire({ dateAppreciationIn: R.date(2026, 1, 1), numeroIn: BigInt(44588), debutsDuNumeroIn: [BigInt(4458), BigInt(445), BigInt(44)] });
+  result1 = { applicable: result.applicable, dansLaListe: result.dansLaListe, compteSubdivise: result.compteSubdivise, subdivisionAdmise: result.subdivisionAdmise };
+  r__1 = R.present([result1, loc[26]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[28], r.compteSubdivise, R.present(BigInt(4458))))) {
+    r;
+    R.error("AssertionFailed", loc[27]);
+  }
+  if ((!r.subdivisionAdmise)) {
+    r;
+    R.error("AssertionFailed", loc[29]);
+  }
+  return { r: r };
+}
+
+export function testCompteDeLaListe(testCompteDeLaListeIn: TestCompteDeLaListeIn): TestCompteDeLaListe {
+  let r!: CompteDivisionnaire;
+  let result!: CompteDivisionnaire;
+  let result1!: CompteDivisionnaire;
+  let r__1!: R.Option<readonly [CompteDivisionnaire, R.SourcePosition]>;
+  let arg!: readonly [CompteDivisionnaire, R.SourcePosition];
+  result = compteDivisionnaire({ dateAppreciationIn: R.date(2026, 1, 1), numeroIn: BigInt(44566), debutsDuNumeroIn: [BigInt(4456), BigInt(445), BigInt(44)] });
+  result1 = { applicable: result.applicable, dansLaListe: result.dansLaListe, compteSubdivise: result.compteSubdivise, subdivisionAdmise: result.subdivisionAdmise };
+  r__1 = R.present([result1, loc[31]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[30]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.dansLaListe)) {
+    r;
+    R.error("AssertionFailed", loc[32]);
+  }
+  if ((!R.eq(loc[34], r.compteSubdivise, R.present(BigInt(4456))))) {
+    r;
+    R.error("AssertionFailed", loc[33]);
+  }
+  if ((!(!r.subdivisionAdmise))) {
+    r;
+    R.error("AssertionFailed", loc[35]);
+  }
+  return { r: r };
+}
+
+export function testHorsDeLaListe(testHorsDeLaListeIn: TestHorsDeLaListeIn): TestHorsDeLaListe {
+  let r!: CompteDivisionnaire;
+  let result!: CompteDivisionnaire;
+  let result1!: CompteDivisionnaire;
+  let r__1!: R.Option<readonly [CompteDivisionnaire, R.SourcePosition]>;
+  let arg!: readonly [CompteDivisionnaire, R.SourcePosition];
+  result = compteDivisionnaire({ dateAppreciationIn: R.date(2026, 1, 1), numeroIn: BigInt(9999), debutsDuNumeroIn: [BigInt(999), BigInt(99)] });
+  result1 = { applicable: result.applicable, dansLaListe: result.dansLaListe, compteSubdivise: result.compteSubdivise, subdivisionAdmise: result.subdivisionAdmise };
+  r__1 = R.present([result1, loc[37]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.dansLaListe))) {
+    r;
+    R.error("AssertionFailed", loc[38]);
+  }
+  if ((!R.eq(loc[40], r.compteSubdivise, R.absent))) {
+    r;
+    R.error("AssertionFailed", loc[39]);
+  }
+  if ((!(!r.subdivisionAdmise))) {
+    r;
+    R.error("AssertionFailed", loc[41]);
+  }
+  return { r: r };
+}
+
+export function testAvant2025(testAvant2025In: TestAvant2025In): TestAvant2025 {
+  let r!: CompteDivisionnaire;
+  let result!: CompteDivisionnaire;
+  let result1!: CompteDivisionnaire;
+  let r__1!: R.Option<readonly [CompteDivisionnaire, R.SourcePosition]>;
+  let arg!: readonly [CompteDivisionnaire, R.SourcePosition];
+  result = compteDivisionnaire({ dateAppreciationIn: R.date(2024, 12, 31), numeroIn: BigInt(512001), debutsDuNumeroIn: [BigInt(51200), BigInt(5120), BigInt(512), BigInt(51)] });
+  result1 = { applicable: result.applicable, dansLaListe: result.dansLaListe, compteSubdivise: result.compteSubdivise, subdivisionAdmise: result.subdivisionAdmise };
+  r__1 = R.present([result1, loc[43]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[42]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[44]);
+  }
+  if ((!(!r.subdivisionAdmise))) {
+    r;
+    R.error("AssertionFailed", loc[45]);
+  }
+  return { r: r };
+}
+
 export function testSousCompte(testSousCompteIn: TestSousCompteIn): TestSousCompte {
   let r!: Subdivision;
   let result!: Subdivision;
@@ -149,9 +487,9 @@ export function testSousCompte(testSousCompteIn: TestSousCompteIn): TestSousComp
   let arg!: readonly [Subdivision, R.SourcePosition];
   result = subdivision({ compteIn: [BigInt(2), BigInt(0), BigInt(5), BigInt(3)], compteSubdiviseIn: [BigInt(2), BigInt(0), BigInt(5)] });
   result1 = { subdivisable: result.subdivisable, commenceParLeCompteSubdivise: result.commenceParLeCompteSubdivise, subdivision: result.subdivision };
-  r__1 = R.present([result1, loc[8]] as const);
+  r__1 = R.present([result1, loc[47]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[46]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -159,7 +497,7 @@ export function testSousCompte(testSousCompteIn: TestSousCompteIn): TestSousComp
   }
   if ((!r.subdivision)) {
     r;
-    R.error("AssertionFailed", loc[9]);
+    R.error("AssertionFailed", loc[48]);
   }
   return { r: r };
 }
@@ -172,9 +510,9 @@ export function testAutreRacine(testAutreRacineIn: TestAutreRacineIn): TestAutre
   let arg!: readonly [Subdivision, R.SourcePosition];
   result = subdivision({ compteIn: [BigInt(2), BigInt(1), BigInt(5), BigInt(3)], compteSubdiviseIn: [BigInt(2), BigInt(0), BigInt(5)] });
   result1 = { subdivisable: result.subdivisable, commenceParLeCompteSubdivise: result.commenceParLeCompteSubdivise, subdivision: result.subdivision };
-  r__1 = R.present([result1, loc[11]] as const);
+  r__1 = R.present([result1, loc[50]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[49]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -182,11 +520,11 @@ export function testAutreRacine(testAutreRacineIn: TestAutreRacineIn): TestAutre
   }
   if ((!(!r.commenceParLeCompteSubdivise))) {
     r;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(!r.subdivision))) {
     r;
-    R.error("AssertionFailed", loc[13]);
+    R.error("AssertionFailed", loc[52]);
   }
   return { r: r };
 }
@@ -199,9 +537,9 @@ export function testMemeNumero(testMemeNumeroIn: TestMemeNumeroIn): TestMemeNume
   let arg!: readonly [Subdivision, R.SourcePosition];
   result = subdivision({ compteIn: [BigInt(4), BigInt(1), BigInt(1)], compteSubdiviseIn: [BigInt(4), BigInt(1), BigInt(1)] });
   result1 = { subdivisable: result.subdivisable, commenceParLeCompteSubdivise: result.commenceParLeCompteSubdivise, subdivision: result.subdivision };
-  r__1 = R.present([result1, loc[15]] as const);
+  r__1 = R.present([result1, loc[54]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[53]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -209,7 +547,7 @@ export function testMemeNumero(testMemeNumeroIn: TestMemeNumeroIn): TestMemeNume
   }
   if ((!(!r.subdivision))) {
     r;
-    R.error("AssertionFailed", loc[16]);
+    R.error("AssertionFailed", loc[55]);
   }
   return { r: r };
 }
@@ -222,9 +560,9 @@ export function testClasse(testClasseIn: TestClasseIn): TestClasse {
   let arg!: readonly [Subdivision, R.SourcePosition];
   result = subdivision({ compteIn: [BigInt(4), BigInt(1)], compteSubdiviseIn: [BigInt(4)] });
   result1 = { subdivisable: result.subdivisable, commenceParLeCompteSubdivise: result.commenceParLeCompteSubdivise, subdivision: result.subdivision };
-  r__1 = R.present([result1, loc[18]] as const);
+  r__1 = R.present([result1, loc[57]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[56]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -232,17 +570,132 @@ export function testClasse(testClasseIn: TestClasseIn): TestClasse {
   }
   if ((!(!r.subdivisable))) {
     r;
-    R.error("AssertionFailed", loc[19]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(!r.subdivision))) {
     r;
-    R.error("AssertionFailed", loc[20]);
+    R.error("AssertionFailed", loc[59]);
   }
   return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
+  "TestSousCompteDeBanque": () => {
+    let testSousCompteDeBanque1!: TestSousCompteDeBanque;
+    let testSousCompteDeBanqueTest!: TestSousCompteDeBanque;
+    testSousCompteDeBanque1 = testSousCompteDeBanque({  });
+    if ((!(testSousCompteDeBanque1.r.applicable === true))) {
+      testSousCompteDeBanque1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSousCompteDeBanque1.r.dansLaListe === false))) {
+      testSousCompteDeBanque1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dans_la_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testSousCompteDeBanque1.r.compteSubdivise, R.present(BigInt(512))))) {
+      testSousCompteDeBanque1;
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_subdivisé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testSousCompteDeBanque1.r.subdivisionAdmise === true))) {
+      testSousCompteDeBanque1;
+      R.error("AssertionFailed", loc[6], "Automatic test for subdivision_admise: inconsistency between interpreter and runtime detected");
+    }
+    testSousCompteDeBanqueTest = testSousCompteDeBanque1;
+    return testSousCompteDeBanqueTest;
+  },
+  "TestTvaEnAttente": () => {
+    let testTvaEnAttente1!: TestTvaEnAttente;
+    let testTvaEnAttenteTest!: TestTvaEnAttente;
+    testTvaEnAttente1 = testTvaEnAttente({  });
+    if ((!(testTvaEnAttente1.r.applicable === true))) {
+      testTvaEnAttente1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTvaEnAttente1.r.dansLaListe === false))) {
+      testTvaEnAttente1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dans_la_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testTvaEnAttente1.r.compteSubdivise, R.present(BigInt(4458))))) {
+      testTvaEnAttente1;
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_subdivisé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTvaEnAttente1.r.subdivisionAdmise === true))) {
+      testTvaEnAttente1;
+      R.error("AssertionFailed", loc[6], "Automatic test for subdivision_admise: inconsistency between interpreter and runtime detected");
+    }
+    testTvaEnAttenteTest = testTvaEnAttente1;
+    return testTvaEnAttenteTest;
+  },
+  "TestCompteDeLaListe": () => {
+    let testCompteDeLaListe1!: TestCompteDeLaListe;
+    let testCompteDeLaListeTest!: TestCompteDeLaListe;
+    testCompteDeLaListe1 = testCompteDeLaListe({  });
+    if ((!(testCompteDeLaListe1.r.applicable === true))) {
+      testCompteDeLaListe1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCompteDeLaListe1.r.dansLaListe === true))) {
+      testCompteDeLaListe1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dans_la_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testCompteDeLaListe1.r.compteSubdivise, R.present(BigInt(4456))))) {
+      testCompteDeLaListe1;
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_subdivisé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCompteDeLaListe1.r.subdivisionAdmise === false))) {
+      testCompteDeLaListe1;
+      R.error("AssertionFailed", loc[6], "Automatic test for subdivision_admise: inconsistency between interpreter and runtime detected");
+    }
+    testCompteDeLaListeTest = testCompteDeLaListe1;
+    return testCompteDeLaListeTest;
+  },
+  "TestHorsDeLaListe": () => {
+    let testHorsDeLaListe1!: TestHorsDeLaListe;
+    let testHorsDeLaListeTest!: TestHorsDeLaListe;
+    testHorsDeLaListe1 = testHorsDeLaListe({  });
+    if ((!(testHorsDeLaListe1.r.applicable === true))) {
+      testHorsDeLaListe1;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testHorsDeLaListe1.r.dansLaListe === false))) {
+      testHorsDeLaListe1;
+      R.error("AssertionFailed", loc[4], "Automatic test for dans_la_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testHorsDeLaListe1.r.compteSubdivise, R.absent))) {
+      testHorsDeLaListe1;
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_subdivisé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testHorsDeLaListe1.r.subdivisionAdmise === false))) {
+      testHorsDeLaListe1;
+      R.error("AssertionFailed", loc[6], "Automatic test for subdivision_admise: inconsistency between interpreter and runtime detected");
+    }
+    testHorsDeLaListeTest = testHorsDeLaListe1;
+    return testHorsDeLaListeTest;
+  },
+  "TestAvant2025": () => {
+    let testAvant20251!: TestAvant2025;
+    let testAvant2025Test!: TestAvant2025;
+    testAvant20251 = testAvant2025({  });
+    if ((!(testAvant20251.r.applicable === false))) {
+      testAvant20251;
+      R.error("AssertionFailed", loc[3], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant20251.r.dansLaListe === false))) {
+      testAvant20251;
+      R.error("AssertionFailed", loc[4], "Automatic test for dans_la_liste: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[5], testAvant20251.r.compteSubdivise, R.absent))) {
+      testAvant20251;
+      R.error("AssertionFailed", loc[5], "Automatic test for compte_subdivisé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testAvant20251.r.subdivisionAdmise === false))) {
+      testAvant20251;
+      R.error("AssertionFailed", loc[6], "Automatic test for subdivision_admise: inconsistency between interpreter and runtime detected");
+    }
+    testAvant2025Test = testAvant20251;
+    return testAvant2025Test;
+  },
   "TestSousCompte": () => {
     let testSousCompte1!: TestSousCompte;
     let testSousCompteTest!: TestSousCompte;

@@ -18,7 +18,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 83 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 41 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 34 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 60 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 68 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 9 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
@@ -108,8 +108,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 156 |
-| Not suited | 64 |
+| In Catala | 162 |
+| Not suited | 58 |
 
 ## Articles
 
@@ -292,14 +292,14 @@ does not cite.
 | LPF | [L102 B](codes/livre_des_procedures_fiscales/partie_legislative/partie_1/titre_2/chapitre_2_bis/article_l102_b.catala_fr) | In Catala |  | `lib/invoices/import-e-invoice.service.ts` | Retention of records: 6 years, 10 for documents dated from 2027-01-01 |
 | PCG | [112-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_1/section_2/article_112_2.catala_fr) | In Catala |  | `lib/accounting/opening-balance/opening-lines.ts` | Opening balance: principle |
 | PCG | [121-5](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_1/sous_section_5/article_121_5.md) | Not suited |  | `app/api/accounting-methods/[id]/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/methods/manage-accounting-methods.service.ts` and 1 more | Accounting methods: principle |
-| PCG | [122-1](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_1.md) | Not suited |  | `app/api/accounting-changes/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/build-annexe.ts` and 2 more | Change of method: conditions |
-| PCG | [122-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_2.md) | Not suited |  | `lib/annexe/methods/rules.ts` | Change of method: accounting |
-| PCG | [122-3](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_3.md) | Not suited |  | `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/methods/manage-accounting-methods.service.ts`, `lib/annexe/methods/rules.ts` | Change of estimate |
-| PCG | [122-5](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_2/article_122_5.md) | Not suited |  | `lib/annexe/methods/rules.ts` | Correction of errors |
-| PCG | [122-6](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_3/article_122_6.md) | Not suited |  | `lib/annexe/methods/rules.ts` | Change of method: annex |
+| PCG | [122-1](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_1.catala_fr) | In Catala |  | `app/api/accounting-changes/route.ts`, `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/build-annexe.ts` and 2 more | Change of method: conditions |
+| PCG | [122-2](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_2.catala_fr) | In Catala |  | `lib/annexe/methods/rules.ts` | Change of method: accounting |
+| PCG | [122-3](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_1/article_122_3.catala_fr) | In Catala |  | `components/features/annexe/accounting-methods-page.tsx`, `lib/annexe/methods/manage-accounting-methods.service.ts`, `lib/annexe/methods/rules.ts` | Change of estimate |
+| PCG | [122-5](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_2/article_122_5.catala_fr) | In Catala |  | `lib/annexe/methods/rules.ts` | Correction of errors |
+| PCG | [122-6](normes/anc/reglement_2014_03/livre_1/titre_1/chapitre_2/section_2/sous_section_3/article_122_6.catala_fr) | In Catala |  | `lib/annexe/methods/rules.ts` | Change of method: annex |
 | PCG | [212-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_2/sous_section_1/article_212_1.md) | Not suited |  | `lib/simple/categories.ts` | Asset definition |
 | PCG | [213-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_3/sous_section_1/article_213_1.catala_fr) | In Catala |  | `lib/fixed-assets/acquisition-entry.ts`, `lib/fixed-assets/create-fixed-asset.service.ts` | Acquisition cost: what is included |
-| PCG | [214-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_1/article_214_1.md) | Not suited |  | `lib/simple/asset-lifetimes.ts` | Depreciation: definitions |
+| PCG | [214-1](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_1/article_214_1.catala_fr) | In Catala |  | `lib/simple/asset-lifetimes.ts` | Depreciation: definitions |
 | PCG | [214-10](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_2/article_214_10.catala_fr) | In Catala |  | `lib/fixed-assets/disposal.ts` | Depreciation start: date the asset is ready for use |
 | PCG | [214-13](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_13.catala_fr) | In Catala |  | `components/features/fixed-assets/fixed-asset-form-dialog.tsx`, `lib/fixed-assets/depreciation-entries.ts`, `lib/fixed-assets/depreciation-plan.ts` and 4 more | Depreciation plan: straight line, prorata temporis |
 | PCG | [214-14](normes/anc/reglement_2014_03/livre_1/titre_2/chapitre_1/section_4/sous_section_3/article_214_14.catala_fr) | In Catala |  | `lib/fixed-assets/depreciation-plan.ts` | Depreciation plan: residual value, components |

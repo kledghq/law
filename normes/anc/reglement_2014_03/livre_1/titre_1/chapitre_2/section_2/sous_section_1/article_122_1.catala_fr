@@ -1,0 +1,74 @@
+> Module Pcg_122_1
+
+## PCG (règlement ANC n° 2014-03), article 122-1 : Changement de méthode
+
+_Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre II : Principes de la comptabilité ; Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs ; Sous-section 1 : Méthodes comptables et changements de méthodes comptables_
+
+**Origine d'un changement de méthode comptable.** PCG, article 122-1, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Un changement de méthode résulte d'un changement de réglementation
+comptable, qui s'impose et n'a pas à être justifié, ou d'un changement à
+l'initiative de l'entité, soumis aux conditions de l'article 122-2.
+`OrigineDuChangement` dit si le changement doit être justifié.
+
+```catala-metadata
+déclaration énumération Origine:
+  -- ChangementDeRéglementation
+  -- InitiativeDeLEntité
+
+déclaration champ d'application OrigineDuChangement:
+  entrée origine contenu Origine
+  résultat imposé contenu booléen
+  résultat à_justifier contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 11
+
+Un changement de méthode résulte soit d’un changement de réglementation
+comptable, soit d’un changement de méthode comptable à l’initiative de
+l’entité.
+
+Un changement de règlementation s’impose à l’entité et le changement comptable
+en résultant n’a pas à être justifié.
+
+```catala
+champ d'application OrigineDuChangement:
+  définition imposé égal à origine sous forme ChangementDeRéglementation
+  # « le changement comptable en résultant n'a pas à être justifié ».
+  définition à_justifier égal à origine sous forme InitiativeDeLEntité
+```
+
+### Commentaires de l'ANC (doctrine, non réglementaire)
+
+_Recueil des normes comptables, Recueil-PCG-Janvier-2026-2-.pdf._
+
+**IR 2 - Modalités de première application d’une nouvelle réglementation comptable**
+
+Lors d’un changement de réglementation comptable, l’Autorité des normes
+comptables peut prévoir des modalités particulières de première application.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestRéglementation:
+  résultat r contenu OrigineDuChangement
+
+champ d'application TestRéglementation:
+  définition r égal à résultat de OrigineDuChangement avec {
+    -- origine: ChangementDeRéglementation
+  }
+  assertion r.imposé
+  assertion non r.à_justifier
+
+#[test]
+déclaration champ d'application TestInitiative:
+  résultat r contenu OrigineDuChangement
+
+champ d'application TestInitiative:
+  définition r égal à résultat de OrigineDuChangement avec {
+    -- origine: InitiativeDeLEntité
+  }
+  assertion non r.imposé
+  assertion r.à_justifier
+```
