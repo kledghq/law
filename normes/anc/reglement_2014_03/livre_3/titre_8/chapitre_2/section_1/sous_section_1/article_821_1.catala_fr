@@ -4,14 +4,42 @@
 
 _Livre III : modèles de documents de synthèse ; Titre VIII : Comptes annuels et intermédiaires ; Chapitre II : Modèles de bilan et de compte de résultat ; Section 1 : Système de base ; Sous-section 1 : Modèle de bilan_
 
-**Modèle de bilan du système de base : les totaux.** PCG, article 821-1, dans
-la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
-tient. Le champ d'application additionne les rubriques du modèle : total
-général de l'actif (I + II + III + IV + V + VI + VII, en montants nets) et
-total général du passif (I + II + III + IV + V), et dit si le bilan est
-équilibré. Le modèle ne dit pas quels comptes alimentent chaque poste : ce
-rattachement vient du plan de comptes (article 1121-1) et n'est pas écrit ici
-; la liste des postes est celle du texte.
+**Modèle de bilan du système de base : les totaux, et le poste de chaque
+compte.** PCG, article 821-1, dans la consolidation de l'ANC au 1er janvier
+2026, la seule version que ce dépôt tient. Deux champs :
+
+- TotauxDuBilan additionne les rubriques du modèle : total général de l'actif
+  (I + II + III + IV + V + VI + VII, en montants nets) et total général du
+  passif (I + II + III + IV + V), et dit si le bilan est équilibré.
+- PosteDuCompte donne le poste du bilan, et la colonne, où va le solde d'un
+  compte, d'après le tableau de passage du commentaire IR4 de l'ANC (« à titre
+  indicatif », doctrine, non réglementaire : le texte de l'article ne
+  rattache aucun compte). Le numéro est passé par ses débuts (les nombres
+  formés par ses premiers chiffres, du premier au numéro entier : 4, 44, 445,
+  4455, 44551), comme à l'article 1131-1 ; « 44(D) » vise tout compte qui
+  commence par 44 et dont le solde est débiteur. Le résultat est une liste :
+  vide pour un compte que le tableau ne cite pas (compte 22, comptes d'attente
+  47, classes 6 à 8) ; deux postes lorsque le tableau en nomme deux, sans
+  dire lequel (compte 4088, renvoi (c) : « à rattacher aux postes auxquels
+  elles se rapportent » ; compte 590, cité aux actions propres et aux autres
+  titres).
+
+Lectures du tableau, rebâti depuis la position des cellules dans le PDF de
+l'ANC (le Markdown extrait mêlait les colonnes) :
+
+- un compte cité sans (D) ni (C) va à son poste quel que soit le sens de son
+  solde : le compte 467 n'est cité qu'à l'actif (« Autres créances »), le
+  compte 11 au report à nouveau, montant négatif s'il s'agit de pertes ;
+- « [sauf ...] » retire les comptes qui commencent par les numéros cités ;
+- les comptes 28 et 29 et les comptes de dépréciation 39, 49 et 59 vont dans
+  la colonne « Amortissements et dépréciations » du poste de l'actif ;
+- le compte 169 (primes de remboursement des obligations), de la classe 1, va
+  à l'actif (VI).
+
+Dates : le tableau de passage suit le plan de comptes de l'article 1121-1 du
+règlement ANC n° 2022-06, applicable aux exercices ouverts à compter du 1er
+janvier 2025 (son article 27) ; la date d'appréciation est le premier jour de
+l'exercice, et avant le 1er janvier 2025 aucun poste n'est donné.
 
 ```catala-metadata
 déclaration champ d'application TotauxDuBilan:
@@ -44,6 +72,262 @@ déclaration champ d'application TotauxDuBilan:
   résultat total_général_de_l_actif contenu argent
   résultat total_général_du_passif contenu argent
   résultat bilan_équilibré contenu booléen
+
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2026
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Les postes du modèle, dans l'ordre du texte.
+déclaration énumération Poste:
+  # Actif.
+  -- CapitalSouscritNonAppelé
+  -- FraisDÉtablissement
+  -- FraisDeDéveloppement
+  -- ConcessionsBrevetsLicences
+  -- FondsCommercial
+  -- AutresImmobilisationsIncorporelles
+  -- ImmobilisationsIncorporellesEnCours
+  -- Terrains
+  -- Constructions
+  -- InstallationsTechniques
+  -- AutresImmobilisationsCorporelles
+  -- ImmobilisationsCorporellesEnCours
+  -- Participations
+  -- CréancesRattachéesÀDesParticipations
+  -- TitresImmobilisésDeLActivitéDePortefeuille
+  -- AutresTitresImmobilisés
+  -- Prêts
+  -- AutresImmobilisationsFinancières
+  -- MatièresPremières
+  -- EnCoursDeProduction
+  -- ProduitsFinis
+  -- Marchandises
+  -- AvancesEtAcomptesVersésSurCommandes
+  -- CréancesClients
+  -- AutresCréances
+  -- ChargesConstatéesDAvance
+  -- CapitalSouscritAppeléNonVersé
+  -- ActionsPropres
+  -- AutresTitres
+  -- InstrumentsFinanciersÀTermeEtJetonsDétenus
+  -- Disponibilités
+  -- FraisDÉmissionDesEmprunts
+  -- PrimesDeRemboursementDesEmprunts
+  -- ÉcartsDeConversionActif
+  # Passif.
+  -- Capital
+  -- PrimesDÉmissionDeFusionDApport
+  -- ÉcartsDeRéévaluation
+  -- ÉcartDÉquivalence
+  -- RéserveLégale
+  -- RéservesStatutairesOuContractuelles
+  -- RéservesRéglementées
+  -- AutresRéserves
+  -- ReportÀNouveau
+  -- RésultatDeLExercice
+  -- SubventionsDInvestissement
+  -- ProvisionsRéglementées
+  -- FondsNonRemboursables
+  -- AvancesConditionnées
+  -- DroitsDuConcédant
+  -- ProvisionsPourRisques
+  -- ProvisionsPourCharges
+  -- EmpruntsObligatairesConvertibles
+  -- AutresEmpruntsObligataires
+  -- EmpruntsAuprèsDesÉtablissementsDeCrédit
+  -- EmpruntsEtDettesFinancièresDiverses
+  -- InstrumentsFinanciersÀTerme
+  -- AvancesEtAcomptesReçusSurCommandes
+  -- DettesFournisseurs
+  -- DettesFiscalesEtSociales
+  -- DettesSurImmobilisations
+  -- AutresDettes
+  -- ProduitsConstatésDAvance
+  -- ÉcartsDeConversionPassif
+
+# Les rubriques du modèle ; l'actif immobilisé (III) par ses trois titres.
+déclaration énumération Rubrique:
+  -- CapitalSouscritNonAppeléI
+  -- FraisDÉtablissementII
+  -- ImmobilisationsIncorporelles
+  -- ImmobilisationsCorporelles
+  -- ImmobilisationsFinancières
+  -- ActifCirculantIV
+  -- FraisDÉmissionDesEmpruntsV
+  -- PrimesDeRemboursementDesEmpruntsVI
+  -- ÉcartsDeConversionActifVII
+  -- CapitauxPropresI
+  -- AutresFondsPropresII
+  -- ProvisionsIII
+  -- DettesIV
+  -- ÉcartsDeConversionPassifV
+
+déclaration énumération Colonne:
+  # Actif, « Brut (a) ».
+  -- Brut
+  # Actif, « Amortissements et dépréciations (b) ».
+  -- AmortissementsEtDépréciations
+  # Passif, « (a) ».
+  -- Passif
+
+# Le sens du solde qu'une cellule du tableau retient.
+déclaration énumération Solde:
+  -- TousSoldes
+  # « (D) » : « Sont repris dans la colonne les soldes débiteurs des comptes ».
+  -- SoldeDébiteur
+  # « (C) » : « Sont repris dans la colonne les soldes créditeurs des comptes ».
+  -- SoldeCréditeur
+
+# Une cellule du tableau de passage : les comptes qu'elle cite, ceux qu'elle
+# exclut (« [sauf ...] ») et le sens du solde.
+déclaration structure Cellule:
+  donnée poste contenu Poste
+  donnée colonne contenu Colonne
+  donnée comptes contenu liste de entier
+  donnée sauf contenu liste de entier
+  donnée solde contenu Solde
+
+déclaration structure Affectation:
+  donnée poste contenu Poste
+  donnée rubrique contenu Rubrique
+  donnée colonne contenu Colonne
+
+déclaration champ d'application TableauDePassage:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat cellules contenu liste de Cellule
+
+déclaration champ d'application PosteDuCompte:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  # Les nombres formés par les premiers chiffres du numéro, du premier
+  # chiffre au numéro entier (512 : [5; 51; 512]).
+  entrée débuts_du_numéro contenu liste de entier
+  # Le solde du compte est débiteur (faux : créditeur).
+  entrée solde_débiteur contenu booléen
+  interne texte contenu Texte
+  interne tableau contenu TableauDePassage
+  résultat applicable contenu booléen
+  résultat affectations contenu liste de Affectation
+
+déclaration rubrique_du_poste contenu Rubrique
+  dépend de poste contenu Poste
+  égal à
+    selon poste sous forme
+    -- CapitalSouscritNonAppelé: CapitalSouscritNonAppeléI
+    -- FraisDÉtablissement: FraisDÉtablissementII
+    -- FraisDeDéveloppement: ImmobilisationsIncorporelles
+    -- ConcessionsBrevetsLicences: ImmobilisationsIncorporelles
+    -- FondsCommercial: ImmobilisationsIncorporelles
+    -- AutresImmobilisationsIncorporelles: ImmobilisationsIncorporelles
+    -- ImmobilisationsIncorporellesEnCours: ImmobilisationsIncorporelles
+    -- Terrains: ImmobilisationsCorporelles
+    -- Constructions: ImmobilisationsCorporelles
+    -- InstallationsTechniques: ImmobilisationsCorporelles
+    -- AutresImmobilisationsCorporelles: ImmobilisationsCorporelles
+    -- ImmobilisationsCorporellesEnCours: ImmobilisationsCorporelles
+    -- Participations: ImmobilisationsFinancières
+    -- CréancesRattachéesÀDesParticipations: ImmobilisationsFinancières
+    -- TitresImmobilisésDeLActivitéDePortefeuille: ImmobilisationsFinancières
+    -- AutresTitresImmobilisés: ImmobilisationsFinancières
+    -- Prêts: ImmobilisationsFinancières
+    -- AutresImmobilisationsFinancières: ImmobilisationsFinancières
+    -- MatièresPremières: ActifCirculantIV
+    -- EnCoursDeProduction: ActifCirculantIV
+    -- ProduitsFinis: ActifCirculantIV
+    -- Marchandises: ActifCirculantIV
+    -- AvancesEtAcomptesVersésSurCommandes: ActifCirculantIV
+    -- CréancesClients: ActifCirculantIV
+    -- AutresCréances: ActifCirculantIV
+    -- ChargesConstatéesDAvance: ActifCirculantIV
+    -- CapitalSouscritAppeléNonVersé: ActifCirculantIV
+    -- ActionsPropres: ActifCirculantIV
+    -- AutresTitres: ActifCirculantIV
+    -- InstrumentsFinanciersÀTermeEtJetonsDétenus: ActifCirculantIV
+    -- Disponibilités: ActifCirculantIV
+    -- FraisDÉmissionDesEmprunts: FraisDÉmissionDesEmpruntsV
+    -- PrimesDeRemboursementDesEmprunts: PrimesDeRemboursementDesEmpruntsVI
+    -- ÉcartsDeConversionActif: ÉcartsDeConversionActifVII
+    -- Capital: CapitauxPropresI
+    -- PrimesDÉmissionDeFusionDApport: CapitauxPropresI
+    -- ÉcartsDeRéévaluation: CapitauxPropresI
+    -- ÉcartDÉquivalence: CapitauxPropresI
+    -- RéserveLégale: CapitauxPropresI
+    -- RéservesStatutairesOuContractuelles: CapitauxPropresI
+    -- RéservesRéglementées: CapitauxPropresI
+    -- AutresRéserves: CapitauxPropresI
+    -- ReportÀNouveau: CapitauxPropresI
+    -- RésultatDeLExercice: CapitauxPropresI
+    -- SubventionsDInvestissement: CapitauxPropresI
+    -- ProvisionsRéglementées: CapitauxPropresI
+    -- FondsNonRemboursables: AutresFondsPropresII
+    -- AvancesConditionnées: AutresFondsPropresII
+    -- DroitsDuConcédant: AutresFondsPropresII
+    -- ProvisionsPourRisques: ProvisionsIII
+    -- ProvisionsPourCharges: ProvisionsIII
+    -- EmpruntsObligatairesConvertibles: DettesIV
+    -- AutresEmpruntsObligataires: DettesIV
+    -- EmpruntsAuprèsDesÉtablissementsDeCrédit: DettesIV
+    -- EmpruntsEtDettesFinancièresDiverses: DettesIV
+    -- InstrumentsFinanciersÀTerme: DettesIV
+    -- AvancesEtAcomptesReçusSurCommandes: DettesIV
+    -- DettesFournisseurs: DettesIV
+    -- DettesFiscalesEtSociales: DettesIV
+    -- DettesSurImmobilisations: DettesIV
+    -- AutresDettes: DettesIV
+    -- ProduitsConstatésDAvance: DettesIV
+    -- ÉcartsDeConversionPassif: ÉcartsDeConversionPassifV
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
+  # 1er janvier 2025.
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Consolidation2026
+
+champ d'application TableauDePassage:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition cellules sous condition texte sous forme AucunTexte
+  conséquence égal à []
+
+champ d'application PosteDuCompte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition tableau égal à
+    résultat de TableauDePassage avec { -- date_appréciation: date_appréciation }
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Une cellule retient le compte s'il commence par l'un des comptes qu'elle
+  # cite, par aucun de ceux qu'elle exclut, et si son solde est du sens
+  # qu'elle demande.
+  définition affectations égal à
+    transforme chaque c parmi
+      (liste de c parmi tableau.cellules tel que
+        (existe n parmi c.comptes tel que débuts_du_numéro contient n)
+        et non (existe n parmi c.sauf tel que débuts_du_numéro contient n)
+        et (selon c.solde sous forme
+            -- TousSoldes: vrai
+            -- SoldeDébiteur: solde_débiteur
+            -- SoldeCréditeur: non solde_débiteur))
+    en Affectation {
+      -- poste: c.poste
+      -- rubrique: rubrique_du_poste de c.poste
+      -- colonne: c.colonne
+    }
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 96
@@ -301,108 +585,34 @@ constitue le plan de comptes minimal.
 A titre indicatif, un tableau de passage entre le plan de comptes minimal et
 les rubriques et les postes du bilan est présenté ci-après.
 
-ACTIF
+(Le tableau est rebâti ici à partir de la position des cellules dans le PDF
+de l'ANC, pages 439 à 441 du recueil ; une cellule écrite sur deux lignes y
+est réunie.)
 
-Brut (a)
-
-Amortissements et dépréciations (b) Capital souscrit non appelé
-
-Frais d'établissement
-
-**Immobilisations incorporelles :**
-
-Frais de développement
-
-Concessions, brevets, licences, marques, procédés, solutions informatiques,
-droits et valeurs similaires
-
-Fonds commercial
-
-Autres immobilisations incorporelles
-
-Immobilisations incorporelles en cours, avances et acomptes
-
-**Immobilisations corporelles :**
-
-Terrains
-
-Constructions
-
-Installations techniques, matériel et outillage industriels
-
-Autres immobilisations corporelles
-
-Immobilisations corporelles en cours, avances et acomptes
-
-**Immobilisations financières :**
-
-Participations
-
-Créances rattachées à des participations
-
-Titres immobilisés de l’activité de portefeuille
-
-Autres titres immobilisés
-
-Prêts
-
-Autres immobilisations financières
-
-109
-
-201
-
-203
-
-205
-
-207
-
-206, 208
-
-232, 237
-
-211, 212
-
-213, 214
-
-215
-
-218
-
-231, 238
-
-261, 262, 266
-
-267, 268
-
-273
-
-271, 272, 27682,
-
-277
-
-274, 27684
-
-275, 2761, 27685,
-
-27688
-
-2801, 2901
-
-2803, 2903 2805, 2905
-
-2807, 2907 2806, 2808, 2906, 2908 2932
-
-2911, 2812, 2912 2813, 2814, 2913, 2914 2815, 2915 2818, 2918 2931
-
-2961, 2962, 2966 2967, 2968 2973
-
-2971, 2972 2974
-
-2975, 2976
-
-Total de l’actif immobilisé
+| ACTIF | Brut (a) | Amortissements et dépréciations (b) |
+|---|---|---|
+| Capital souscrit non appelé | 109 | |
+| Frais d'établissement | 201 | 2801, 2901 |
+| **Immobilisations incorporelles :** | | |
+| Frais de développement | 203 | 2803, 2903 |
+| Concessions, brevets, licences, marques, procédés, solutions informatiques, droits et valeurs similaires | 205 | 2805, 2905 |
+| Fonds commercial | 207 | 2807, 2907 |
+| Autres immobilisations incorporelles | 206, 208 | 2806, 2808, 2906, 2908 |
+| Immobilisations incorporelles en cours, avances et acomptes | 232, 237 | 2932 |
+| **Immobilisations corporelles :** | | |
+| Terrains | 211, 212 | 2911, 2812, 2912 |
+| Constructions | 213, 214 | 2813, 2814, 2913, 2914 |
+| Installations techniques, matériel et outillage industriels | 215 | 2815, 2915 |
+| Autres immobilisations corporelles | 218 | 2818, 2918 |
+| Immobilisations corporelles en cours, avances et acomptes | 231, 238 | 2931 |
+| **Immobilisations financières :** | | |
+| Participations | 261, 262, 266 | 2961, 2962, 2966 |
+| Créances rattachées à des participations | 267, 268 | 2967, 2968 |
+| Titres immobilisés de l’activité de portefeuille | 273 | 2973 |
+| Autres titres immobilisés | 271, 272, 27682, 277 | 2971, 2972 |
+| Prêts | 274, 27684 | 2974 |
+| Autres immobilisations financières | 275, 2761, 27685, 27688 | 2975, 2976 |
+| Total de l’actif immobilisé | | |
 
 (a) Les comptes relatifs aux immobilisations en concession (compte 22) ne sont
 pas repris dans la colonne.
@@ -411,226 +621,70 @@ pas repris dans la colonne.
 immobilisations en concession (comptes 282 et 292) ne sont pas repris dans la
 colonne.
 
-ACTIF
-
-Brut
-
-Amortissements et dépréciations
-
-**Stocks et en-cours :**
-
-Matières premières et autres approvisionnements
-
-En-cours de production
-
-Produits finis
-
-Marchandises
-
-Avances et acomptes versés sur commandes
-
-**Créances :**
-
-Créances Clients et comptes rattachés
-
-Autres créances
-
-Charges constatées d’avance
-
-Capital souscrit appelé, non versé
-
-**Valeurs mobilières de placement :**
-
-Actions propres
-
-Autres titres
-
-Instruments financiers à terme et jetons détenus
-
-Disponibilités
-
-Total de l’actif circulant
-
-31, 32
-
-33, 34
-
-35
-
-37
-
-4091
-
-411, 413, 416, 418
-
-4096, 4097, 4098, 425, 439,
-
-44(D), 45(D) [sauf 4562], 462,
-
-465, 467
-
-486
-
-4562
-
-502
-
-50 [sauf 502 et 509]
-
-52(D)
-
-51(D), 53
-
-391, 392 393, 394 395 397
-
-491
-
-495, 496
-
-590 590
-
-| Frais d’émission des emprunts | 481 |
-|---|---|
-| Primes de remboursement des emprunts | 169 |
-
-Écarts de conversion et différences d’évaluation
-
-- Actif
-
-474, 476
-
-TOTAL GENERAL DE L’ACTIF
+| ACTIF | Brut | Amortissements et dépréciations |
+|---|---|---|
+| **Stocks et en-cours :** | | |
+| Matières premières et autres approvisionnements | 31, 32 | 391, 392 |
+| En-cours de production | 33, 34 | 393, 394 |
+| Produits finis | 35 | 395 |
+| Marchandises | 37 | 397 |
+| Avances et acomptes versés sur commandes | 4091 | |
+| **Créances :** | | |
+| Créances Clients et comptes rattachés | 411, 413, 416, 418 | 491 |
+| Autres créances | 4096, 4097, 4098, 425, 439, 44(D), 45(D) [sauf 4562], 462, 465, 467 | 495, 496 |
+| Charges constatées d’avance | 486 | |
+| Capital souscrit appelé, non versé | 4562 | |
+| **Valeurs mobilières de placement :** | | |
+| Actions propres | 502 | 590 |
+| Autres titres | 50 [sauf 502 et 509] | 590 |
+| Instruments financiers à terme et jetons détenus | 52(D) | |
+| Disponibilités | 51(D), 53 | |
+| Total de l’actif circulant | | |
+| Frais d’émission des emprunts | 481 | |
+| Primes de remboursement des emprunts | 169 | |
+| Écarts de conversion et différences d’évaluation - Actif | 474, 476 | |
+| TOTAL GENERAL DE L’ACTIF | | |
 
 Les comptes avec la mention (D) peuvent présenter des soldes débiteurs ou
 créditeurs. Sont repris dans la colonne les soldes débiteurs des comptes.
 
-PASSIF (a)
-
-Capital [dont versé...]
-
-Primes d'émission, de fusion, d'apport
-
-Écarts de réévaluation
-
-Écart d’équivalence
-
-**Réserves :**
-
-Réserve légale
-
-Réserves statutaires ou contractuelles
-
-Réserves réglementées
-
-Autres réserves
-
-Report à nouveau
-
-Résultat de l'exercice [bénéfice ou perte]
-
-Subventions d'investissement
-
-Provisions réglementées
-
-101, 108
-
-104
-
-105
-
-107
-
-1061
-
-1062, 1063
-
-1064
-
-1068
-
-11 (b)
-
-12 (b)
-
-13
-
-14
-
-Total des capitaux propres
-
-Fonds non remboursables
-
-Avances conditionnées
-
-Droits du concédant
-
-1671
-
-1673, 1674
-
-229
-
-Total des autres fonds propres
-
-Provisions pour risques
-
-Provisions pour charges
-
-151
-
-152
-
-Total des provisions
-
-Emprunts obligataires convertibles
-
-Autres emprunts obligataires
-
-Emprunts et dettes auprès des établissements de crédit
-
-Emprunts et dettes financières diverses
-
-Instruments financiers à terme
-
-Avances et acomptes reçus sur commandes en cours
-
-Dettes fournisseurs et comptes rattachés
-
-Dettes fiscales et sociales
-
-Dettes sur immobilisations et comptes rattachés
-
-Autres dettes
-
-Produits constatés d’avance
-
-161
-
-163
-
-164, 51(C)
-
-165, 166, 168, 17
-
-52(C)
-
-4191
-
-401, 403, 4081, 4088(c) 421, 422, 424, 426, 427, 428, 431, 437, 438, 44(C)
-
-269, 279, 404, 405, 4084, 4088(c)
-
-4196, 4197, 4198, 45 (C), 464, 468, 509
-
-487
-
-Total des dettes
-
-Écarts de conversion et différences d’évaluation - Passif
-
-475, 477
-
-TOTAL GENERAL DU PASSIF
+| PASSIF | (a) |
+|---|---|
+| Capital [dont versé...] | 101, 108 |
+| Primes d'émission, de fusion, d'apport | 104 |
+| Écarts de réévaluation | 105 |
+| Écart d’équivalence | 107 |
+| **Réserves :** | |
+| Réserve légale | 1061 |
+| Réserves statutaires ou contractuelles | 1062, 1063 |
+| Réserves réglementées | 1064 |
+| Autres réserves | 1068 |
+| Report à nouveau | 11 (b) |
+| Résultat de l'exercice [bénéfice ou perte] | 12 (b) |
+| Subventions d'investissement | 13 |
+| Provisions réglementées | 14 |
+| Total des capitaux propres | |
+| Fonds non remboursables | 1671 |
+| Avances conditionnées | 1673, 1674 |
+| Droits du concédant | 229 |
+| Total des autres fonds propres | |
+| Provisions pour risques | 151 |
+| Provisions pour charges | 152 |
+| Total des provisions | |
+| Emprunts obligataires convertibles | 161 |
+| Autres emprunts obligataires | 163 |
+| Emprunts et dettes auprès des établissements de crédit | 164, 51(C) |
+| Emprunts et dettes financières diverses | 165, 166, 168, 17 |
+| Instruments financiers à terme | 52(C) |
+| Avances et acomptes reçus sur commandes en cours | 4191 |
+| Dettes fournisseurs et comptes rattachés | 401, 403, 4081, 4088(c) |
+| Dettes fiscales et sociales | 421, 422, 424, 426, 427, 428, 431, 437, 438, 44(C) |
+| Dettes sur immobilisations et comptes rattachés | 269, 279, 404, 405, 4084, 4088(c) |
+| Autres dettes | 4196, 4197, 4198, 45 (C), 464, 468, 509 |
+| Produits constatés d’avance | 487 |
+| Total des dettes | |
+| Écarts de conversion et différences d’évaluation - Passif | 475, 477 |
+| TOTAL GENERAL DU PASSIF | |
 
 (a) Les comptes avec la mention (C) peuvent présenter des soldes débiteurs ou
 créditeurs. Sont repris dans la colonne les soldes créditeurs des comptes.
@@ -640,6 +694,110 @@ lorsqu’il s’agit de pertes.
 
 (c) Les subdivisions du compte 4088 « Fournisseurs – Intérêts courus » sont à
 rattacher aux postes auxquels elles se rapportent.
+
+```catala
+champ d'application TableauDePassage:
+  définition cellules sous condition texte sous forme Consolidation2026
+  conséquence égal à [
+    # Actif immobilisé.
+    Cellule { -- poste: CapitalSouscritNonAppelé -- colonne: Brut -- comptes: [109] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FraisDÉtablissement -- colonne: Brut -- comptes: [201] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FraisDÉtablissement -- colonne: AmortissementsEtDépréciations -- comptes: [2801; 2901] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FraisDeDéveloppement -- colonne: Brut -- comptes: [203] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FraisDeDéveloppement -- colonne: AmortissementsEtDépréciations -- comptes: [2803; 2903] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ConcessionsBrevetsLicences -- colonne: Brut -- comptes: [205] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ConcessionsBrevetsLicences -- colonne: AmortissementsEtDépréciations -- comptes: [2805; 2905] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FondsCommercial -- colonne: Brut -- comptes: [207] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FondsCommercial -- colonne: AmortissementsEtDépréciations -- comptes: [2807; 2907] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsIncorporelles -- colonne: Brut -- comptes: [206; 208] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsIncorporelles -- colonne: AmortissementsEtDépréciations -- comptes: [2806; 2808; 2906; 2908] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ImmobilisationsIncorporellesEnCours -- colonne: Brut -- comptes: [232; 237] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ImmobilisationsIncorporellesEnCours -- colonne: AmortissementsEtDépréciations -- comptes: [2932] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Terrains -- colonne: Brut -- comptes: [211; 212] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Terrains -- colonne: AmortissementsEtDépréciations -- comptes: [2911; 2812; 2912] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Constructions -- colonne: Brut -- comptes: [213; 214] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Constructions -- colonne: AmortissementsEtDépréciations -- comptes: [2813; 2814; 2913; 2914] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: InstallationsTechniques -- colonne: Brut -- comptes: [215] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: InstallationsTechniques -- colonne: AmortissementsEtDépréciations -- comptes: [2815; 2915] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsCorporelles -- colonne: Brut -- comptes: [218] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsCorporelles -- colonne: AmortissementsEtDépréciations -- comptes: [2818; 2918] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ImmobilisationsCorporellesEnCours -- colonne: Brut -- comptes: [231; 238] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ImmobilisationsCorporellesEnCours -- colonne: AmortissementsEtDépréciations -- comptes: [2931] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Participations -- colonne: Brut -- comptes: [261; 262; 266] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Participations -- colonne: AmortissementsEtDépréciations -- comptes: [2961; 2962; 2966] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: CréancesRattachéesÀDesParticipations -- colonne: Brut -- comptes: [267; 268] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: CréancesRattachéesÀDesParticipations -- colonne: AmortissementsEtDépréciations -- comptes: [2967; 2968] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: TitresImmobilisésDeLActivitéDePortefeuille -- colonne: Brut -- comptes: [273] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: TitresImmobilisésDeLActivitéDePortefeuille -- colonne: AmortissementsEtDépréciations -- comptes: [2973] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresTitresImmobilisés -- colonne: Brut -- comptes: [271; 272; 27682; 277] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresTitresImmobilisés -- colonne: AmortissementsEtDépréciations -- comptes: [2971; 2972] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Prêts -- colonne: Brut -- comptes: [274; 27684] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Prêts -- colonne: AmortissementsEtDépréciations -- comptes: [2974] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsFinancières -- colonne: Brut -- comptes: [275; 2761; 27685; 27688] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresImmobilisationsFinancières -- colonne: AmortissementsEtDépréciations -- comptes: [2975; 2976] -- sauf: [] -- solde: TousSoldes };
+    # Actif circulant.
+    Cellule { -- poste: MatièresPremières -- colonne: Brut -- comptes: [31; 32] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: MatièresPremières -- colonne: AmortissementsEtDépréciations -- comptes: [391; 392] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: EnCoursDeProduction -- colonne: Brut -- comptes: [33; 34] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: EnCoursDeProduction -- colonne: AmortissementsEtDépréciations -- comptes: [393; 394] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ProduitsFinis -- colonne: Brut -- comptes: [35] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ProduitsFinis -- colonne: AmortissementsEtDépréciations -- comptes: [395] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Marchandises -- colonne: Brut -- comptes: [37] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: Marchandises -- colonne: AmortissementsEtDépréciations -- comptes: [397] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AvancesEtAcomptesVersésSurCommandes -- colonne: Brut -- comptes: [4091] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: CréancesClients -- colonne: Brut -- comptes: [411; 413; 416; 418] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: CréancesClients -- colonne: AmortissementsEtDépréciations -- comptes: [491] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresCréances -- colonne: Brut -- comptes: [4096; 4097; 4098; 425; 439; 462; 465; 467] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresCréances -- colonne: Brut -- comptes: [44] -- sauf: [] -- solde: SoldeDébiteur };
+    Cellule { -- poste: AutresCréances -- colonne: Brut -- comptes: [45] -- sauf: [4562] -- solde: SoldeDébiteur };
+    Cellule { -- poste: AutresCréances -- colonne: AmortissementsEtDépréciations -- comptes: [495; 496] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ChargesConstatéesDAvance -- colonne: Brut -- comptes: [486] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: CapitalSouscritAppeléNonVersé -- colonne: Brut -- comptes: [4562] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ActionsPropres -- colonne: Brut -- comptes: [502] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ActionsPropres -- colonne: AmortissementsEtDépréciations -- comptes: [590] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresTitres -- colonne: Brut -- comptes: [50] -- sauf: [502; 509] -- solde: TousSoldes };
+    Cellule { -- poste: AutresTitres -- colonne: AmortissementsEtDépréciations -- comptes: [590] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: InstrumentsFinanciersÀTermeEtJetonsDétenus -- colonne: Brut -- comptes: [52] -- sauf: [] -- solde: SoldeDébiteur };
+    Cellule { -- poste: Disponibilités -- colonne: Brut -- comptes: [51] -- sauf: [] -- solde: SoldeDébiteur };
+    Cellule { -- poste: Disponibilités -- colonne: Brut -- comptes: [53] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FraisDÉmissionDesEmprunts -- colonne: Brut -- comptes: [481] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: PrimesDeRemboursementDesEmprunts -- colonne: Brut -- comptes: [169] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ÉcartsDeConversionActif -- colonne: Brut -- comptes: [474; 476] -- sauf: [] -- solde: TousSoldes };
+    # Passif.
+    Cellule { -- poste: Capital -- colonne: Passif -- comptes: [101; 108] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: PrimesDÉmissionDeFusionDApport -- colonne: Passif -- comptes: [104] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ÉcartsDeRéévaluation -- colonne: Passif -- comptes: [105] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ÉcartDÉquivalence -- colonne: Passif -- comptes: [107] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: RéserveLégale -- colonne: Passif -- comptes: [1061] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: RéservesStatutairesOuContractuelles -- colonne: Passif -- comptes: [1062; 1063] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: RéservesRéglementées -- colonne: Passif -- comptes: [1064] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresRéserves -- colonne: Passif -- comptes: [1068] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ReportÀNouveau -- colonne: Passif -- comptes: [11] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: RésultatDeLExercice -- colonne: Passif -- comptes: [12] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: SubventionsDInvestissement -- colonne: Passif -- comptes: [13] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ProvisionsRéglementées -- colonne: Passif -- comptes: [14] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: FondsNonRemboursables -- colonne: Passif -- comptes: [1671] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AvancesConditionnées -- colonne: Passif -- comptes: [1673; 1674] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: DroitsDuConcédant -- colonne: Passif -- comptes: [229] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ProvisionsPourRisques -- colonne: Passif -- comptes: [151] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ProvisionsPourCharges -- colonne: Passif -- comptes: [152] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: EmpruntsObligatairesConvertibles -- colonne: Passif -- comptes: [161] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresEmpruntsObligataires -- colonne: Passif -- comptes: [163] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: EmpruntsAuprèsDesÉtablissementsDeCrédit -- colonne: Passif -- comptes: [164] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: EmpruntsAuprèsDesÉtablissementsDeCrédit -- colonne: Passif -- comptes: [51] -- sauf: [] -- solde: SoldeCréditeur };
+    Cellule { -- poste: EmpruntsEtDettesFinancièresDiverses -- colonne: Passif -- comptes: [165; 166; 168; 17] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: InstrumentsFinanciersÀTerme -- colonne: Passif -- comptes: [52] -- sauf: [] -- solde: SoldeCréditeur };
+    Cellule { -- poste: AvancesEtAcomptesReçusSurCommandes -- colonne: Passif -- comptes: [4191] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: DettesFournisseurs -- colonne: Passif -- comptes: [401; 403; 4081; 4088] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: DettesFiscalesEtSociales -- colonne: Passif -- comptes: [421; 422; 424; 426; 427; 428; 431; 437; 438] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: DettesFiscalesEtSociales -- colonne: Passif -- comptes: [44] -- sauf: [] -- solde: SoldeCréditeur };
+    Cellule { -- poste: DettesSurImmobilisations -- colonne: Passif -- comptes: [269; 279; 404; 405; 4084; 4088] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresDettes -- colonne: Passif -- comptes: [4196; 4197; 4198; 464; 468; 509] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: AutresDettes -- colonne: Passif -- comptes: [45] -- sauf: [] -- solde: SoldeCréditeur };
+    Cellule { -- poste: ProduitsConstatésDAvance -- colonne: Passif -- comptes: [487] -- sauf: [] -- solde: TousSoldes };
+    Cellule { -- poste: ÉcartsDeConversionPassif -- colonne: Passif -- comptes: [475; 477] -- sauf: [] -- solde: TousSoldes }
+  ]
+```
 
 ### Tests
 
@@ -690,4 +848,252 @@ champ d'application TestDéséquilibré:
   assertion r.total_général_de_l_actif = 15 000 €
   assertion r.total_général_du_passif = 14 999,99 €
   assertion non r.bilan_équilibré
+
+#[test]
+déclaration champ d'application TestBanqueDébitrice:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestBanqueDébitrice:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [5; 51; 512]
+    -- solde_débiteur: vrai
+  }
+  assertion r.applicable
+  assertion r.affectations = [
+    Affectation { -- poste: Disponibilités -- rubrique: ActifCirculantIV -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestBanqueCréditrice:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestBanqueCréditrice:
+  # « 164, 51(C) » : un découvert va aux emprunts auprès des établissements
+  # de crédit.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [5; 51; 512; 5121]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: EmpruntsAuprèsDesÉtablissementsDeCrédit -- rubrique: DettesIV -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestAmortissementDuMatériel:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestAmortissementDuMatériel:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [2; 28; 281; 2815]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: InstallationsTechniques -- rubrique: ImmobilisationsCorporelles -- colonne: AmortissementsEtDépréciations }
+  ]
+
+#[test]
+déclaration champ d'application TestTvaDéductible:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestTvaDéductible:
+  # « 44(D) » : autres créances ; « 44(C) » : dettes fiscales et sociales.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 44; 445; 4456; 44566]
+    -- solde_débiteur: vrai
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresCréances -- rubrique: ActifCirculantIV -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestTvaCollectée:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestTvaCollectée:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 44; 445; 4457; 44571]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: DettesFiscalesEtSociales -- rubrique: DettesIV -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestCapitalAppeléNonVersé:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestCapitalAppeléNonVersé:
+  # « 45(D) [sauf 4562] » : le compte 4562 a son propre poste.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 45; 456; 4562]
+    -- solde_débiteur: vrai
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: CapitalSouscritAppeléNonVersé -- rubrique: ActifCirculantIV -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestCompteCourantDAssocié:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestCompteCourantDAssocié:
+  # Un compte courant d'associé créditeur : « 45 (C) », autres dettes.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 45; 455]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresDettes -- rubrique: DettesIV -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestDébiteursDiversCréditeurs:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestDébiteursDiversCréditeurs:
+  # Le compte 467 n'est cité qu'à l'actif, sans (D) : le tableau ne le met
+  # pas au passif, même créditeur.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 46; 467]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresCréances -- rubrique: ActifCirculantIV -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestIntérêtsCourusFournisseurs:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestIntérêtsCourusFournisseurs:
+  # Renvoi (c) : deux postes, au déclarant de choisir.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [4; 40; 408; 4088]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: DettesFournisseurs -- rubrique: DettesIV -- colonne: Passif };
+    Affectation { -- poste: DettesSurImmobilisations -- rubrique: DettesIV -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestDépréciationDesValeursMobilières:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestDépréciationDesValeursMobilières:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [5; 59; 590]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: ActionsPropres -- rubrique: ActifCirculantIV -- colonne: AmortissementsEtDépréciations };
+    Affectation { -- poste: AutresTitres -- rubrique: ActifCirculantIV -- colonne: AmortissementsEtDépréciations }
+  ]
+
+#[test]
+déclaration champ d'application TestVersementsRestantÀEffectuer:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestVersementsRestantÀEffectuer:
+  # « 50 [sauf 502 et 509] » : le compte 509 va aux autres dettes.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [5; 50; 509]
+    -- solde_débiteur: faux
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: AutresDettes -- rubrique: DettesIV -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestPrimesDeRemboursement:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestPrimesDeRemboursement:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [1; 16; 169]
+    -- solde_débiteur: vrai
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: PrimesDeRemboursementDesEmprunts -- rubrique: PrimesDeRemboursementDesEmpruntsVI -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestPerteDeLExercice:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestPerteDeLExercice:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [1; 12; 129]
+    -- solde_débiteur: vrai
+  }
+  assertion r.affectations = [
+    Affectation { -- poste: RésultatDeLExercice -- rubrique: CapitauxPropresI -- colonne: Passif }
+  ]
+
+#[test]
+déclaration champ d'application TestImmobilisationEnConcession:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestImmobilisationEnConcession:
+  # Renvoi (a) : le compte 22 n'est pas repris ; ni un compte d'attente.
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [2; 22]
+    -- solde_débiteur: vrai
+  }
+  assertion r.applicable
+  assertion r.affectations = []
+
+#[test]
+déclaration champ d'application TestCompteDeCharges:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestCompteDeCharges:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2026-01-01|
+    -- débuts_du_numéro: [6; 60; 607]
+    -- solde_débiteur: vrai
+  }
+  assertion r.affectations = []
+
+#[test]
+déclaration champ d'application TestPremierJourDuRèglement2022_06:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestPremierJourDuRèglement2022_06:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2025-01-01|
+    -- débuts_du_numéro: [4; 41; 411]
+    -- solde_débiteur: vrai
+  }
+  assertion r.applicable
+  assertion r.affectations = [
+    Affectation { -- poste: CréancesClients -- rubrique: ActifCirculantIV -- colonne: Brut }
+  ]
+
+#[test]
+déclaration champ d'application TestAvantLeRèglement2022_06:
+  résultat r contenu PosteDuCompte
+
+champ d'application TestAvantLeRèglement2022_06:
+  définition r égal à résultat de PosteDuCompte avec {
+    -- date_appréciation: |2024-12-31|
+    -- débuts_du_numéro: [4; 41; 411]
+    -- solde_débiteur: vrai
+  }
+  assertion non r.applicable
+  assertion r.affectations = []
 ```
