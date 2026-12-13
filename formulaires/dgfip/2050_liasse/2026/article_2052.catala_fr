@@ -65,6 +65,28 @@ déclaration énumération RubriqueDesTravaux:
 déclaration champ d'application ClassementDesTravaux:
   entrée fournit_main_d_œuvre_et_matériaux contenu booléen
   résultat rubrique contenu RubriqueDesTravaux
+
+déclaration énumération RubriqueDesVentes:
+  -- VentesDeMarchandises
+  -- ProduitsVendusBiens
+  -- ProduitsVendusServices
+
+# Rubrique d'un compte de ventes du plan comptable (701 à 708 ; un compte
+# 709x de rabais, remises et ristournes suit le compte 70x qu'il réduit,
+# donné ici) : ventes de marchandises (707, FA), production vendue de biens
+# (701, 702, 703 ; 704 selon ClassementDesTravaux) ou de services (705, 706,
+# 708 ; 704 sinon). Lecture retenue : la notice définit les rubriques par la
+# nature des opérations ; le libellé des comptes (PCG, art. 1121-1) donne
+# cette nature : « Ventes de produits finis », « intermédiaires »,
+# « résiduels » sont des biens produits ou transformés et des produits
+# résiduels ; « Études », « Prestations de services » et « Produits des
+# activités annexes » sont les études, prestations et activités annexes de
+# la production vendue de services. Un autre compte n'a pas de rubrique de
+# ventes (Absent).
+déclaration champ d'application RubriqueDuCompteDeVentes:
+  entrée compte contenu entier
+  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
+  résultat rubrique contenu optionnel de RubriqueDesVentes
 ```
 
 ```catala
@@ -308,6 +330,28 @@ exploités dans l'intérêt du personnel, commissions et courtages, locations
 diverses, mises à disposition de personnel facturées, ports et frais
 accessoires facturés, boni sur reprises d'emballages consignés...).
 
+```catala
+champ d'application RubriqueDuCompteDeVentes:
+  définition rubrique égal à
+    # « Ventes de marchandises » : « les produits provenant de reventes en
+    # l'état » (707).
+    si compte = 707 alors Présent contenu VentesDeMarchandises
+    # « les ventes de biens produits ou transformés par l'entreprise [...] les
+    # produits résiduels accessoires » (701, 702, 703).
+    sinon si compte = 701 ou compte = 702 ou compte = 703
+    alors Présent contenu ProduitsVendusBiens
+    # Les travaux (704) : selon ClassementDesTravaux.
+    sinon si compte = 704 alors
+      (si fournit_main_d_œuvre_et_matériaux
+       alors Présent contenu ProduitsVendusBiens
+       sinon Présent contenu ProduitsVendusServices)
+    # « travaux, études et prestations de services exécutés, comprenant le cas
+    # échéant les produits des activités annexes » (705, 706, 708).
+    sinon si compte = 705 ou compte = 706 ou compte = 708
+    alors Présent contenu ProduitsVendusServices
+    sinon Absent
+```
+
 **Chiffre d'affaires net**
 
 Il est égal au montant HT des affaires réalisées par l'entreprise avec les
@@ -486,4 +530,39 @@ champ d'application TestClassementDesTravaux:
     -- fournit_main_d_œuvre_et_matériaux: faux }
   assertion bâtiment.rubrique = ProductionVendueDeBiens
   assertion main_d_œuvre_seule.rubrique = ProductionVendueDeServices
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRubriquesDesVentes:
+  résultat c701 contenu RubriqueDuCompteDeVentes
+  résultat c704_biens contenu RubriqueDuCompteDeVentes
+  résultat c704_services contenu RubriqueDuCompteDeVentes
+  résultat c706 contenu RubriqueDuCompteDeVentes
+  résultat c707 contenu RubriqueDuCompteDeVentes
+  résultat c708 contenu RubriqueDuCompteDeVentes
+  résultat c709 contenu RubriqueDuCompteDeVentes
+
+champ d'application TestRubriquesDesVentes:
+  définition c701 égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 701 -- fournit_main_d_œuvre_et_matériaux: faux }
+  définition c704_biens égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 704 -- fournit_main_d_œuvre_et_matériaux: vrai }
+  définition c704_services égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 704 -- fournit_main_d_œuvre_et_matériaux: faux }
+  définition c706 égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 706 -- fournit_main_d_œuvre_et_matériaux: vrai }
+  définition c707 égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 707 -- fournit_main_d_œuvre_et_matériaux: faux }
+  définition c708 égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 708 -- fournit_main_d_œuvre_et_matériaux: faux }
+  définition c709 égal à résultat de RubriqueDuCompteDeVentes avec {
+    -- compte: 709 -- fournit_main_d_œuvre_et_matériaux: faux }
+  assertion c701.rubrique = Présent contenu ProduitsVendusBiens
+  assertion c704_biens.rubrique = Présent contenu ProduitsVendusBiens
+  assertion c704_services.rubrique = Présent contenu ProduitsVendusServices
+  assertion c706.rubrique = Présent contenu ProduitsVendusServices
+  assertion c707.rubrique = Présent contenu VentesDeMarchandises
+  assertion c708.rubrique = Présent contenu ProduitsVendusServices
+  assertion c709.rubrique = Absent
 ```

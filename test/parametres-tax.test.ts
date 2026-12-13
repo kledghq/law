@@ -14,6 +14,7 @@ import { cfePaymentDeadlines, companyBorneVehicleMinorationAmount, paymentDeadli
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { liasseAdjustmentLine } from '../src/api/formulaires-liasse.js'
+import { salesAccountHeading } from '../src/api/formulaires.js'
 import { simplifiedRegimeAdjustedCeiling } from '../src/api/ir-regimes.js'
 import { selfEmployedContributionRules } from '../src/api/paie-dirigeants.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
@@ -262,5 +263,27 @@ describe('liasse long-term gains', () => {
       expect(liasseAdjustmentLine({ millesime, regime: 'normal', adjustment: 'longTermLossZeroRate' })).toMatchObject({ line: 'ZN', addBack: true })
       expect(liasseAdjustmentLine({ millesime, regime: 'normal', adjustment: 'longTermGainCostShare' })).toMatchObject({ line: 'WQ', dont: 'M8', addBack: true })
     }
+  })
+})
+
+describe('sales headings', () => {
+  it('salesAccountHeading: goods, services and goods resold from the 70 accounts', () => {
+    const h = (account: string, suppliesLabourAndMaterials?: boolean) => {
+      const r = salesAccountHeading({ millesime: 2026, account, suppliesLabourAndMaterials })
+      if (!r.available) throw new Error('not held')
+      return r.heading
+    }
+    expect(h('7011')).toBe('goods')
+    expect(h('703')).toBe('goods')
+    expect(h('704', true)).toBe('goods')
+    expect(h('704')).toBe('services')
+    expect(h('706')).toBe('services')
+    expect(h('7085')).toBe('services')
+    expect(h('707')).toBe('goods_resold')
+    expect(h('7096')).toBe('services')
+    expect(h('7097')).toBe('goods_resold')
+    expect(h('709')).toBeNull()
+    expect(h('758')).toBeNull()
+    expect(salesAccountHeading({ millesime: 2025, account: '706' }).available).toBe(false)
   })
 })
