@@ -1,6 +1,7 @@
 /**
  * Impôts locaux des entreprises (CFE, CVAE, plafonnement de la CET) et taxes
- * annuelles sur les véhicules de tourisme affectés à des fins économiques.
+ * annuelles sur les véhicules de tourisme affectés à des fins économiques,
+ * and the rounding to the euro of the sums due (CGI art. 1724, CIBS art. L171-3).
  *
  * Yearly rules take the year of imposition: the version of the law is the
  * one in force on 1 January of that year. Rules whose version changes within
@@ -25,6 +26,8 @@ import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
+import * as Rounding from '../generated/Cgi_1724.js'
+import * as CibsRounding from '../generated/Cibs_l171_3.js'
 import * as Wltp from '../generated/Cibs_l421_120.js'
 import * as Nedc from '../generated/Cibs_l421_121.js'
 import * as Power from '../generated/Cibs_l421_122.js'
@@ -591,4 +594,45 @@ export function vehicleTaxAmount(input: { asOf: string; daysUsed: number; yearly
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = VehAmount.montantTaxe({ dateAppreciationIn: asOf, joursAffectationIn: whole(input.daysUsed, 'daysUsed'), tarifAnnuelIn: money(input.yearlyTariffCents, 'yearlyTariffCents') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-107', 'LEGIARTI000044603019')], daysInYear: Number(r.joursAnnee), amountCents: cents(r.montant) }
+}
+
+// Rounding to the euro of the sums to pay (CGI art. 1724; CIBS art. L171-3 for the taxes of the CIBS)
+
+/** A sum to pay, in cents: zero or more. */
+const due = (c: number, name: string): R.Money => {
+  if (!Number.isSafeInteger(c) || c < 0) throw new RangeError(`${name} must be a whole number of cents at least 0, got ${c}`)
+  return money(c, name)
+}
+
+/**
+ * The sum due for a tax (CGI art. 1724), rounded to the nearest euro, 0,50 €
+ * counted as 1 euro. Round the total of each tax, not each of its lines
+ * (second paragraph). No rule before 31 March 2002.
+ */
+export function taxRoundedToEuro(input: { asOf: string; amountCents: number }): Dated<{ amountCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Rounding.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Rounding.arrondiEuro({ dateAppreciationIn: asOf, montantIn: due(input.amountCents, 'amountCents') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 1724', 'LEGIARTI000006312863')], amountCents: cents(r.montantArrondi) }
+}
+
+/**
+ * The sum due for a tax of the CIBS (the yearly taxes on passenger
+ * vehicles, for instance), rounded as CIBS art. L171-3 says by its reference
+ * to CGI art. 1724: to the nearest euro, 0,50 € counted as 1 euro, on the
+ * total of each tax. No rule before 1 January 2022.
+ */
+export function cibsTaxRoundedToEuro(input: { asOf: string; amountCents: number }): Dated<{ amountCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = CibsRounding.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = CibsRounding.arrondiMontantAcquitte({ dateAppreciationIn: asOf, montantIn: due(input.amountCents, 'amountCents') })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CIBS, art. L171-3', 'LEGIARTI000044604065'), art('CGI, art. 1724', 'LEGIARTI000006312863')],
+    amountCents: cents(r.montantArrondi),
+  }
 }
