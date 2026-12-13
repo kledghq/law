@@ -39,7 +39,8 @@ check, law text (needs LEGI):
 - the .md files and READMEs are what sync writes;
 - every article in Catala sits at the place LEGI gives its latest version;
 - every "### Version du A au B | LEGIARTI..." or "### Version à compter du A
-  | LEGIARTI..." heading names an existing version with these dates (LEGI's
+  | LEGIARTI..." heading (JORFARTI... for a text only in the Journal
+  officiel) names an existing version with these dates (LEGI's
   end date is exclusive; 2999-01-01 means no end);
 - every paragraph quoted under it appears word for word in that version
   (code blocks, Markdown tables, "[...]" and notes in parentheses skipped);
@@ -78,7 +79,7 @@ CODE_NAMES = {
 FOLDER_CODES = {folder: code for code, (folder, _) in CODE_NAMES.items()}
 
 HEADING = re.compile(
-    r"^###\s+Version\s+(?:du\s+(\d{4}-\d{2}-\d{2})\s+au\s+(\d{4}-\d{2}-\d{2})|à\s+compter\s+du\s+(\d{4}-\d{2}-\d{2}))\s*\|\s*(LEGIARTI\d{12})\s*$"
+    r"^###\s+Version\s+(?:du\s+(\d{4}-\d{2}-\d{2})\s+au\s+(\d{4}-\d{2}-\d{2})|à\s+compter\s+du\s+(\d{4}-\d{2}-\d{2}))\s*\|\s*((?:LEGI|JORF)ARTI\d{12})\s*$"
 )
 
 # ---------------------------------------------------------------- names
@@ -369,7 +370,7 @@ def implemented(db):
     """{(code, num): article file in Catala} from the LEGIARTI ids of each file."""
     out = {}
     for f in catala_articles():
-        ids = re.findall(r"^###\s.*\|\s*(LEGIARTI\d{12})\s*$", open(f).read(), re.M)
+        ids = re.findall(r"^###\s.*\|\s*((?:LEGI|JORF)ARTI\d{12})\s*$", open(f).read(), re.M)
         for i in ids:
             row = db.execute("SELECT code, num FROM art WHERE id=?", (i,)).fetchone()
             if row:
@@ -597,7 +598,7 @@ def sections(path):
                 out.append((cur, paras))
             cur, paras = None, []
             m = HEADING.match(lines[0].strip())
-            if lines[0].startswith("###") and "LEGIARTI" in lines[0] and not m:
+            if lines[0].startswith("###") and re.search(r"(LEGI|JORF)ARTI", lines[0]) and not m:
                 out.append((lines[0], None))
             cur = m
             lines = lines[1:]
