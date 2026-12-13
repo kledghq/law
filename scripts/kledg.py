@@ -12,6 +12,15 @@
                       whether it calls @kledg/law, is checked against it by
                       a parity test, or is still local
     kledg.py rules-check  fail when COVERAGE.md is not up to date
+    kledg.py inventory    write INVENTORY.md from inventory.json: every rule
+                      Kledg applies from a text, cited or not, and whether
+                      it calls @kledg/law for it
+    kledg.py inventory-check  fail when INVENTORY.md is not up to date, when
+                      a row names a function @kledg/law does not export,
+                      or when the file of a `calls` row no longer imports
+                      each named function from @kledg/law (by name, not
+                      line); warn when the file of an `api-unused` or
+                      `missing` row now imports the function named
 
 The status of a rule module can be set by hand in kledg-rules.json:
 {"lib/x/y.ts": {"status": "not-suited" | "no-rule", "note": "why"}}:
@@ -470,6 +479,154 @@ def coverage():
     return "\n".join(out) + "\n"
 
 
+INVENTORY_JSON = os.path.join(ROOT, "inventory.json")
+INVENTORY_MD = os.path.join(ROOT, "INVENTORY.md")
+INV_DOMAINS = [
+    ("accounting", "Accounting (PCG)"),
+    ("fec", "Bookkeeping and FEC"),
+    ("vat", "VAT"),
+    ("corporate-tax", "Corporate tax"),
+    ("local-taxes", "Local taxes"),
+    ("forms", "Forms"),
+    ("company-law", "Company law"),
+    ("payroll", "Remuneration and payroll"),
+    ("other", "Other"),
+]
+INV_STATUSES = [
+    ("calls", "Calls @kledg/law"),
+    ("partial", "Partly calls"),
+    ("api-unused", "@kledg/law has it, unused"),
+    ("missing", "Missing in @kledg/law"),
+    ("not-suited", "Not suited"),
+    ("no-rule", "No rule"),
+]
+
+
+def law_exports():
+    """Names src/api exports (what Kledg can import from @kledg/law)."""
+    names = set()
+    api = os.path.join(ROOT, "src", "api")
+    for f in os.listdir(api):
+        if f.endswith(".ts"):
+            with open(os.path.join(api, f), encoding="utf-8") as h:
+                names.update(re.findall(r"^export\s+(?:async\s+)?(?:function|const|class)\s+(\w+)", h.read(), re.M))
+    return names
+
+
+def law_imports(src):
+    """Names a Kledg source imports (as values) from @kledg/law."""
+    names = set()
+    for m in re.finditer(r"import\s+(type\s+)?\{([^}]*)\}\s*from\s*['\"]@kledg/law(?:/[^'\"]*)?['\"]", src):
+        if m.group(1):
+            continue
+        for n in m.group(2).split(","):
+            n = n.strip()
+            if n and not n.startswith("type "):
+                names.add(re.split(r"\s+as\s+", n)[0].strip())
+    return names
+
+
+def cell(s):
+    return str(s).replace("|", "\\|").replace("\n", " ")
+
+
+def inventory():
+    with open(INVENTORY_JSON, encoding="utf-8") as h:
+        doc = json.load(h)
+    rows = doc["rows"]
+    k, l = doc["kledg"], doc["law"]
+    out = [
+        "# Inventory of the rules Kledg applies",
+        "",
+        "Every rule Kledg applies from a law text, an ANC/PCG norm or a DGFiP form,",
+        "cited or not (thresholds, rates, account numbers, dates, deadlines, box",
+        "mappings, rounding, form layouts, values in copy), and whether Kledg calls",
+        "`@kledg/law` for it. COVERAGE.md counts modules by citations and named",
+        "constants; this list also holds the rules Kledg applies without citing them.",
+        "",
+        f"Kledg `{k['branch']}` at `{k['commit']}` (pins @kledg/law {k['law_pinned']}), against",
+        f"@kledg/law {l['version']} (`{l['commit']}`). Written by `python3 -I scripts/kledg.py",
+        "inventory` from `inventory.json`, the file to edit; `kledg.py inventory-check`",
+        "fails when a `calls` row's file no longer imports the function named.",
+        "",
+        "- **calls**: the file imports and calls the named function of `@kledg/law`.",
+        "- **partial**: part from `@kledg/law`, the rest decided locally (the note says which).",
+        "- **api-unused**: `@kledg/law` has the function; Kledg decides it locally here.",
+        "- **missing**: no Catala yet; the note says what to write.",
+        "- **not-suited**: doctrine that cannot be quoted, or a judgment call.",
+        "- **no-rule**: a product choice or a UI limit that looks like a legal value.",
+        "",
+        f"**{len(rows)} rules: {sum(r['status'] == 'calls' for r in rows)} call `@kledg/law`.**",
+        "",
+        "| Domain | " + " | ".join(s for _, s in INV_STATUSES) + " | Total |",
+        "|---|" + "---:|" * (len(INV_STATUSES) + 1),
+    ]
+    for d, title in INV_DOMAINS:
+        part = [r for r in rows if r["domain"] == d]
+        if part:
+            out.append(f"| [{title}](#{re.sub(r'[^a-z0-9 -]', '', title.lower()).replace(' ', '-')}) | " + " | ".join(str(sum(r["status"] == s for r in part)) for s, _ in INV_STATUSES) + f" | {len(part)} |")
+    out.append("| **Total** | " + " | ".join(f"**{sum(r['status'] == s for r in rows)}**" for s, _ in INV_STATUSES) + f" | **{len(rows)}** |")
+    bugs = [r for r in rows if r.get("bug")]
+    if bugs:
+        out += ["", "## Differences from the text", "", "Where Kledg's value or logic differs from the text in force (\"suspect\": not settled).", ""]
+        out += [f"- {r['id']} `{r['file']}:{r['line']}`: {r['bug']}" for r in bugs]
+    for d, title in INV_DOMAINS:
+        part = [r for r in rows if r["domain"] == d]
+        if not part:
+            continue
+        out += ["", f"## {title}", "", "| Id | Kledg | Rule | Source | Status | @kledg/law | Note |", "|---|---|---|---|---|---|---|"]
+        for r in part:
+            where = f"`{r['file']}:{r['line']}`" + (f" `{r['symbol']}`" if r.get("symbol") else "")
+            source = cell(r["source"]) + ("" if r.get("cited") else " (not cited)")
+            law = ", ".join(f"`{n}`" for n in r.get("law", []))
+            note = cell(r.get("note", "")) + (" **Differs: see above.**" if r.get("bug") else "")
+            out.append(f"| {r['id']} | {where} | {cell(r['rule'])} | {source} | {r['status']} | {law} | {note} |")
+    return "\n".join(out) + "\n"
+
+
+def inventory_check():
+    with open(INVENTORY_JSON, encoding="utf-8") as h:
+        rows = json.load(h)["rows"]
+    errors, warnings = [], []
+    exported = law_exports()
+    statuses, domains = {s for s, _ in INV_STATUSES}, {d for d, _ in INV_DOMAINS}
+    ids = set()
+    for r in rows:
+        tag = f"{r['id']} {r['file']}"
+        if r["id"] in ids:
+            errors.append(f"{tag}: id used twice")
+        ids.add(r["id"])
+        if r["status"] not in statuses or r["domain"] not in domains:
+            errors.append(f"{tag}: status {r['status']!r} or domain {r['domain']!r} unknown")
+        for n in r.get("law", []):
+            if n not in exported:
+                errors.append(f"{tag}: @kledg/law exports no {n}")
+        path = os.path.join(KLEDG, r["file"])
+        if not os.path.exists(path):
+            errors.append(f"{tag}: no such file in Kledg")
+            continue
+        with open(path, encoding="utf-8") as h:
+            imported = law_imports(h.read())
+        if r["status"] == "calls":
+            if not r.get("law"):
+                errors.append(f"{tag}: a calls row names no function")
+            for n in r.get("law", []):
+                if n not in imported:
+                    errors.append(f"{tag}: calls {n}, which the file no longer imports from @kledg/law")
+        elif r["status"] in ("api-unused", "missing"):
+            now = [n for n in r.get("law", []) if n in imported]
+            if now:
+                warnings.append(f"{tag}: {r['status']} but the file now imports {', '.join(now)} (calls or partial?)")
+    with open(INVENTORY_MD, encoding="utf-8") as h:
+        if h.read() != inventory():
+            errors.append("INVENTORY.md is not up to date: python3 -I scripts/kledg.py inventory")
+    for w in warnings:
+        print(f"warning: {w}")
+    if errors:
+        sys.exit("\n".join(errors))
+    print(f"inventory.json: {len(rows)} rows, {sum(r['status'] == 'calls' for r in rows)} calls rows import their functions")
+
+
 def short(text):
     return {CGI: "CGI", PCG: "PCG", "Livre des procédures fiscales": "LPF", "Code des impositions sur les biens et services": "CIBS"}.get(text, text.replace("Code général des impôts, annexe", "CGI ann."))
 
@@ -500,6 +657,12 @@ def main():
             if h.read() != coverage():
                 sys.exit("COVERAGE.md is not up to date: python3 -I scripts/kledg.py rules")
         print("COVERAGE.md up to date")
+    elif cmd == "inventory":
+        with open(INVENTORY_MD, "w", encoding="utf-8") as h:
+            h.write(inventory())
+        print("INVENTORY.md written from inventory.json")
+    elif cmd == "inventory-check":
+        inventory_check()
     else:
         sys.exit(__doc__)
 
