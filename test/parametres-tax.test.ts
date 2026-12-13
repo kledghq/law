@@ -11,7 +11,8 @@ import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwar
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
 import { dividendFlatTaxRate } from '../src/api/paie-dirigeants.js'
-import { nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
+import { dividendCostShareRates, groupDividendDeductionRate, groupRules, nonProfessionalAssetsTaxRules, patronageReductionRules, vehicleDepreciationCaps } from '../src/api/is-resultat.js'
+import { participationThresholds } from '../src/api/societes-comptes.js'
 
 const TODAY = '2026-12-13'
 const E = 100 // one euro in cents
@@ -113,5 +114,34 @@ describe('local taxes figures', () => {
     const r = on(cvaeRateScale({ year: 2026 }))
     expect(r.maximumRateFromCents).toBe(50_000_000 * E)
     expect(r.maximumRatePercent).toBe(r.bands[4]!.startPercent)
+  })
+})
+
+describe('group figures', () => {
+  it('participationThresholds: from 10 % to 50 % of the capital', () => {
+    expect(participationThresholds({ asOf: '2015-12-31' }).applicable).toBe(false)
+    for (const asOf of ['2016-01-01', TODAY]) expect(on(participationThresholds({ asOf }))).toMatchObject({ capitalFromPercent: 10, capitalUpToPercent: 50 })
+  })
+
+  it('dividendCostShareRates: 5 %, 1 % within a group from 2016, more than one exercice from 2023-12-31', () => {
+    expect(dividendCostShareRates({ asOf: '2010-12-31' }).applicable).toBe(false)
+    expect(on(dividendCostShareRates({ asOf: '2015-12-31' }))).toMatchObject({ ratePercent: 5, reducedRateProvided: false, reducedRatePercent: 5, moreThanOneExerciceRequired: false })
+    expect(on(dividendCostShareRates({ asOf: '2016-01-01' }))).toMatchObject({ reducedRateProvided: true, reducedRatePercent: 1, moreThanOneExerciceRequired: false })
+    expect(on(dividendCostShareRates({ asOf: '2023-12-30' })).moreThanOneExerciceRequired).toBe(false)
+    expect(on(dividendCostShareRates({ asOf: '2023-12-31' })).moreThanOneExerciceRequired).toBe(true)
+    expect(on(dividendCostShareRates({ asOf: TODAY }))).toMatchObject({ ratePercent: 5, reducedRatePercent: 1, moreThanOneExerciceRequired: true })
+  })
+
+  it('groupRules: 95 %, five exercices, twelve months, one exception per option', () => {
+    expect(groupRules({ asOf: '2013-12-31' }).applicable).toBe(false)
+    for (const asOf of ['2014-01-01', TODAY]) expect(on(groupRules({ asOf }))).toMatchObject({ holdingThresholdPercent: 95, optionExercices: 5, exerciceMonths: 12, otherLengthExercicesPerOption: 1 })
+  })
+
+  it('groupDividendDeductionRate: 100 % until 2018, 99 % since 2019', () => {
+    expect(groupDividendDeductionRate({ asOf: '2013-12-31' }).applicable).toBe(false)
+    expect(on(groupDividendDeductionRate({ asOf: '2014-01-01' })).deductedPercent).toBe(100)
+    expect(on(groupDividendDeductionRate({ asOf: '2018-12-31' })).deductedPercent).toBe(100)
+    expect(on(groupDividendDeductionRate({ asOf: '2019-01-01' })).deductedPercent).toBe(99)
+    expect(on(groupDividendDeductionRate({ asOf: TODAY })).deductedPercent).toBe(99)
   })
 })

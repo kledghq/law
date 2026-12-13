@@ -67,6 +67,11 @@ déclaration champ d'application ProduitsDeParticipationDuGroupe:
   entrée versante_membre_depuis_plus_d_un_exercice contenu booléen
   interne texte contenu Texte
   interne quote_part_216 contenu Cgi_216.QuotePartFraisEtCharges
+  # Part retranchée des produits qui n'ouvrent pas droit au régime des
+  # sociétés mères, reçus d'un membre du groupe depuis plus d'un exercice
+  # (100 % jusqu'à la version de 2016, 99 % depuis 2019), donnée en résultat
+  # pour que l'API l'expose.
+  résultat taux_hors_régime_des_sociétés_mères contenu décimal
   # Part des produits retranchée (1,0, 0,99 ou 0,0) quand ils n'ouvrent pas
   # droit au régime des sociétés mères.
   résultat taux_retranché contenu décimal
@@ -1114,20 +1119,19 @@ champ d'application ProduitsDeParticipationDuGroupe:
   # régime mentionné au 1 de l'article 145 » ; « à hauteur de 99 % de leur
   # montant » à compter de la version du 1er janvier 2019.
   étiquette taux
+  définition taux_hors_régime_des_sociétés_mères égal à
+    si texte sous forme AucunTexte alors 0,0 sinon 0,99
+  exception taux
+  définition taux_hors_régime_des_sociétés_mères sous condition
+    texte sous forme Cgi223b_2014_01_01
+    ou texte sous forme Cgi223b_2014_12_30
+    ou texte sous forme Cgi223b_2016_01_01
+  conséquence égal à 1,0
   définition taux_retranché égal à
-    si texte sous forme AucunTexte
-      ou régime_des_sociétés_mères
+    si régime_des_sociétés_mères
       ou non versante_membre_depuis_plus_d_un_exercice
     alors 0,0
-    sinon 0,99
-  exception taux
-  définition taux_retranché sous condition
-    (texte sous forme Cgi223b_2014_01_01
-     ou texte sous forme Cgi223b_2014_12_30
-     ou texte sous forme Cgi223b_2016_01_01)
-    et non régime_des_sociétés_mères
-    et versante_membre_depuis_plus_d_un_exercice
-  conséquence égal à 1,0
+    sinon taux_hors_régime_des_sociétés_mères
 
   # Versions de 2014 : « Le résultat d'ensemble est diminué de la quote-part
   # de frais et charges afférente aux produits de participation perçus par
@@ -1181,6 +1185,7 @@ champ d'application TestNonMèreFille2026:
   }
   assertion r.taux_retranché = 0,99
   assertion r.montant_retranché = 99 000 €
+  assertion r.taux_hors_régime_des_sociétés_mères = 0,99
 
 #[test]
 déclaration champ d'application TestNonMèreFille2018:
@@ -1196,6 +1201,7 @@ champ d'application TestNonMèreFille2018:
   }
   assertion r.taux_retranché = 1,0
   assertion r.montant_retranché = 100 000 €
+  assertion r.taux_hors_régime_des_sociétés_mères = 1,0
 
 #[test]
 déclaration champ d'application TestNonMèreFille2019:

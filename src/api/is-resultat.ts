@@ -822,6 +822,26 @@ export function dividendCostShare(input: DividendCostShareInput): Dated<Dividend
   })
 }
 
+export interface DividendCostShareRates {
+  /** Quote-part of costs and charges (art. 216, I: 5). */
+  ratePercent: number
+  /** Whether the reduced rate exists (from the version of 1 January 2016). */
+  reducedRateProvided: boolean
+  /** Reduced quote-part between companies of a tax group or with an eligible European subsidiary (1; 5 before 2016). */
+  reducedRatePercent: number
+  /** Whether, within a tax group, the reduced rate needs the companies to be members for more than one exercice (version of 31 December 2023). */
+  moreThanOneExerciceRequired: boolean
+}
+
+/** Rates of the quote-part of costs and charges on dividends of the parent-subsidiary regime (CGI art. 216, I) for an exercice closed on `asOf`, as dividendCostShare applies them. */
+export function dividendCostShareRates(input: { asOf: string }): Dated<DividendCostShareRates> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A216.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A216_SOURCES, () => {
+    const r = A216.quotePartFraisEtCharges({ dateAppreciationIn: asOf, produitsDesParticipationsIn: 0n, societesDuMemeGroupeIn: false, membresDepuisPlusDUnExerciceIn: false, filialeEuropeenneEligibleIn: false })
+    return { ratePercent: percentOf(r.tauxNormal), reducedRateProvided: r.tauxReduitPrevu, reducedRatePercent: percentOf(r.tauxReduit), moreThanOneExerciceRequired: r.dureeDansLeGroupeRequise }
+  })
+}
+
 // Sociétés passibles de l'impôt sur les sociétés (CGI art. 206, 1 à 4)
 
 export type CompanyForm = 'SA' | 'SCA' | 'SAS' | 'SARL' | 'cooperative' | 'SNC' | 'civil' | 'SCS' | 'participation' | 'EARL' | 'otherProfitMaking'
@@ -1036,6 +1056,26 @@ export function groupHolding(input: GroupHoldingInput): Dated<GroupHolding> {
   })
 }
 
+export interface GroupRules {
+  /** Share of the capital the parent must hold, directly or indirectly, in a member (art. 223 A, I: 95). */
+  holdingThresholdPercent: number
+  /** Exercices an option or an agreement covers (III: 5). */
+  optionExercices: number
+  /** Length of the exercices of the group in principle (12 months), and the number of exercices of another length allowed per option period (1). */
+  exerciceMonths: number
+  otherLengthExercicesPerOption: number
+}
+
+/** Figures of the tax group (CGI art. 223 A) for an exercice closed on `asOf`, as groupHolding and groupMemberExercice apply them. */
+export function groupRules(input: { asOf: string }): Dated<GroupRules> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223A.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223A_SOURCES, () => {
+    const h = A223A.detentionGroupe({ dateAppreciationIn: asOf, titresDuCapitalIn: 1n, titresDetenusIn: 0n, titresDesSalariesIn: 0n })
+    const e = A223A.exercicesDuGroupe({ dateAppreciationIn: asOf, soumiseALImpotSurLesSocietesIn: true, ouvertureIn: asOf, clotureIn: asOf, ouvertureSocieteMereIn: asOf, clotureSocieteMereIn: asOf, exceptionDejaUtiliseeIn: false })
+    return { holdingThresholdPercent: percentOf(h.seuil), optionExercices: Number(h.dureeOptionEnExercices), exerciceMonths: Number(e.dureeEnMois), otherLengthExercicesPerOption: Number(e.exceptionsParOption) }
+  })
+}
+
 export interface GroupIndirectHoldingInput {
   /** Closing day of the exercice. */
   asOf: string
@@ -1142,6 +1182,15 @@ export function groupDividendDeduction(input: GroupDividendDeductionInput): Date
       versanteMembreDepuisPlusDUnExerciceIn: input.payerMemberForMoreThanOneExercice,
     })
     return { deductedRate: num(r.tauxRetranche), costShareDeductedCents: cents(r.quotePartRetranchee), deductedCents: cents(r.montantRetranche) }
+  })
+}
+
+/** Share of the dividends received from a member of the group for more than one exercice that do not open the parent-subsidiary regime, deducted from the group result (CGI art. 223 B: 100 until 2018, 99 since 2019), as groupDividendDeduction applies it. */
+export function groupDividendDeductionRate(input: { asOf: string }): Dated<{ deductedPercent: number }> {
+  const asOf = day(input.asOf)
+  return rule(input.asOf, A223B.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, A223B_SOURCES, () => {
+    const r = A223B.produitsDeParticipationDuGroupe({ dateAppreciationIn: asOf, produitsIn: 0n, regimeDesSocietesMeresIn: false, versanteMembreDepuisPlusDUnExerciceIn: true })
+    return { deductedPercent: percentOf(r.tauxHorsRegimeDesSocietesMeres) }
   })
 }
 

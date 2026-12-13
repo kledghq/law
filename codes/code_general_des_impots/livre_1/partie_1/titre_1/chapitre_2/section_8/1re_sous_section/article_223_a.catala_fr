@@ -76,6 +76,11 @@ déclaration champ d'application ExercicesDuGroupe:
   entrée exception_déjà_utilisée contenu booléen
   interne texte contenu Texte
   résultat applicable contenu booléen
+  # Durée des exercices en principe (douze mois) et nombre d'exercices d'une
+  # autre durée admis par période couverte par une même option (un), donnés
+  # en résultat pour que l'API les expose.
+  résultat durée_en_mois contenu entier
+  résultat exceptions_par_option contenu entier
   résultat mêmes_dates contenu booléen
   résultat douze_mois contenu booléen
   résultat exercice_conforme contenu booléen
@@ -1226,11 +1231,13 @@ champ d'application ExercicesDuGroupe:
     ouverture = ouverture_société_mère et clôture = clôture_société_mère
 
   # « les exercices ont en principe, une durée de douze mois »
+  définition durée_en_mois égal à 12
   définition douze_mois égal à
-    Date.ajout_arrondi_inférieur de ouverture, 1 an = clôture + 1 jour
+    Date.ajout_arrondi_inférieur de ouverture, 12 mois = clôture + 1 jour
 
   # « Cette exception ne peut s'appliquer qu'une seule fois au cours d'une
   # période couverte par une même option. »
+  définition exceptions_par_option égal à 1
   définition exercice_conforme égal à
     applicable et soumise_à_l_impôt_sur_les_sociétés et mêmes_dates
     et (douze_mois ou non exception_déjà_utilisée)
@@ -1428,6 +1435,7 @@ champ d'application TestExercicesDuGroupe:
     -- ouverture_société_mère: |2013-01-01| -- clôture_société_mère: |2013-12-31|
     -- exception_déjà_utilisée: faux }
   assertion année.exercice_conforme
+  assertion année.durée_en_mois = 12 et année.exceptions_par_option = 1
   assertion non décalé.mêmes_dates et non décalé.exercice_conforme
   assertion non court_une_fois.douze_mois et court_une_fois.exercice_conforme
   assertion non court_deux_fois.exercice_conforme
