@@ -25,6 +25,23 @@ conversion passif » (2026 : « Écart de conversion passif et différences
 d'évaluation »). Les totaux se calculent de la même façon.
 
 ```catala-metadata
+déclaration énumération CaseDesCapitauxPropres:
+  -- CaseDA
+  -- CaseDB
+  -- CaseDC
+  -- CaseDD
+  -- CaseDE
+  -- CaseDF
+  -- CaseDG
+  -- CaseDH
+  -- CaseDI
+  -- CaseDJ
+  -- CaseDK
+
+# La case du poste « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) ».
+déclaration champ d'application RésultatDeLExercice:
+  résultat case contenu CaseDesCapitauxPropres
+
 déclaration champ d'application BilanPassif:
   # Cases DA, DB, DC, DD, DE, DF, DG, DH, DI, DJ et DK.
   entrée capitaux_propres contenu liste de argent
@@ -48,6 +65,10 @@ déclaration champ d'application BilanPassif:
 ```
 
 ```catala
+champ d'application RésultatDeLExercice:
+  # « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) | DI »
+  définition case égal à CaseDI
+
 champ d'application BilanPassif:
   définition arrondi_de de montant égal à
     (résultat de F2050_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
@@ -334,4 +355,14 @@ champ d'application TestPassifSansD1:
   assertion r.ligne_ec = 3 000 000 001 €
   assertion r.ligne_ee = 4 000 000 001 €
   assertion r.équilibré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestCaseDuRésultat:
+  résultat r contenu RésultatDeLExercice
+
+champ d'application TestCaseDuRésultat:
+  définition r égal à résultat de RésultatDeLExercice
+  assertion r.case = CaseDI
 ```

@@ -159,9 +159,11 @@ export interface Form2033A {
   netTotal: number
   /** The net grand total of the assets equals the grand total of the liabilities (180). */
   balanced: boolean
+  /** The line of the poste « Résultat de l'exercice » among the equity boxes: 136. */
+  resultLine: (typeof A33_EQUITY)[number]
 }
 
-/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities). */
+/** 2033-A-SD, bilan simplifié: totals 044, 048, 096, 098, 110, 112 (assets), 142, 176, 180 (liabilities); `resultLine`: the line of the poste « Résultat de l'exercice » (136). */
 export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A33In> }): ForMillesime<Form2033A> {
   return held(input.millesime, SOURCES_2033, () => {
     const b = reader('2033-A-SD', input.boxes, [A33_FIXED_GROSS, A33_FIXED_DEPRECIATION, A33_CURRENT_GROSS, A33_CURRENT_DEPRECIATION, A33_EQUITY, A33_DEBTS, ['154']])
@@ -183,6 +185,7 @@ export function form2033ABalanceSheet(input: { millesime: number; boxes: Boxes<A
       netTotalII: euros(r.netTotalIi),
       netTotal: euros(r.netTotalGeneral),
       balanced: r.equilibre,
+      resultLine: pick(input.millesime, A33_25, A33).resultatDeLExercice({}).ligne.tag.replace(/^Ligne/, '') as (typeof A33_EQUITY)[number],
     }
   })
 }
@@ -606,13 +609,13 @@ const T2051_DEBTS = ['DS', 'DT', 'DU', 'DV', 'D1', 'DW', 'DX', 'DY', 'DZ', 'EA',
 const T2051_DEBTS_2025 = ['DS', 'DT', 'DU', 'DV', 'DW', 'DX', 'DY', 'DZ', 'EA', 'EB'] as const
 type T2051In = (typeof T2051_EQUITY | typeof T2051_OTHER_EQUITY | typeof T2051_PROVISIONS | typeof T2051_DEBTS)[number] | 'ED'
 
-/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets. Box D1 is on the millésime 2026 only. */
+/** 2051-SD, bilan passif: totals DL (I), DO (II), DR (III), EC (IV), EE (I to V), compared with the net total of the assets; `resultBox`: the box of the poste « RÉSULTAT DE L'EXERCICE » (DI). Box D1 is on the millésime 2026 only. */
 export function form2051Liabilities(input: {
   millesime: number
   boxes: Boxes<T2051In>
   /** Net grand total of the 2050-SD, in cents. */
   netAssetsCents: number
-}): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean }> {
+}): ForMillesime<{ lines: Euros<'DL' | 'DO' | 'DR' | 'EC' | 'EE'>; balanced: boolean; resultBox: (typeof T2051_EQUITY)[number] }> {
   return held(input.millesime, SOURCES_2050, () => {
     const debts = input.millesime === 2025 ? T2051_DEBTS_2025 : T2051_DEBTS
     const b = reader('2051-SD', input.boxes, [T2051_EQUITY, T2051_OTHER_EQUITY, T2051_PROVISIONS, debts, ['ED']])
@@ -624,7 +627,9 @@ export function form2051Liabilities(input: {
       ligneEdIn: b.one('ED'),
       totalNetActifIn: money(input.netAssetsCents, 'netAssetsCents'),
     })
-    return { lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) }, balanced: r.equilibre }
+    // The box of the poste « RÉSULTAT DE L'EXERCICE (bénéfice ou perte) »: DI
+    const resultBox = pick(input.millesime, T2051_25, T2051).resultatDeLExercice({}).case__1.tag.replace(/^Case/, '') as (typeof T2051_EQUITY)[number]
+    return { lines: { DL: euros(r.ligneDl), DO: euros(r.ligneDo), DR: euros(r.ligneDr), EC: euros(r.ligneEc), EE: euros(r.ligneEe) }, balanced: r.equilibre, resultBox }
   })
 }
 
