@@ -1,5 +1,7 @@
 > Module Cgi_220_quinquies
 
+> Usage de Cgi_219
+
 ## Code général des impôts, article 220 quinquies
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section V : Calcul de l'impôt ; 1° : Report en arrière_
@@ -31,9 +33,19 @@ elles ne diffèrent, pour ces calculs, que par la liste des régimes
 d'exonération du premier alinéa (la part exclue est une entrée), par les
 « réductions d'impôts » ajoutées aux crédits d'impôt le 1er janvier 2022 et
 par la conciliation, ajoutée aux procédures du sixième alinéa le 1er janvier
-2021. Avant le 7 juin 2013, pas de règle. Le montant de la créance
-(l'excédent d'impôt, quatrième alinéa) dépend du taux appliqué au bénéfice
-de l'exercice précédent et n'est pas écrit ici (formulaire 2039-SD).
+2021. Avant le 7 juin 2013, pas de règle.
+
+**Montant de la créance (I, quatrième alinéa).** Le champ MontantDeLaCréance
+donne « l'excédent d'impôt sur les sociétés résultant de l'application du
+premier alinéa » : l'impôt de l'exercice précédent aux taux de l'article 219,
+I (taux réduit des PME compris), sur son bénéfice imposé à ces taux, moins
+l'impôt aux mêmes taux sur ce bénéfice diminué du déficit reporté en
+arrière. Lecture retenue : l'excédent est celui de l'impôt calculé par
+l'article 219 tel qu'il s'appliquait à la clôture de l'exercice précédent ;
+le bénéfice taxé à d'autres taux (plus-values à long terme, taux du f) n'est
+pas touché, le déficit ne s'imputant pas sur lui. L'article 219 n'est tenu
+qu'à compter de sa rédaction de 2023 : pour un exercice précédent clos avant
+le 1er janvier 2023, pas de règle.
 
 Lectures retenues. « Dans la limite de la fraction non distribuée de ce
 bénéfice et à l'exclusion du bénéfice [...] qui a donné lieu à un impôt payé
@@ -108,6 +120,28 @@ déclaration champ d'application ReportEnArrière:
   résultat limite contenu argent
   résultat déficit_reporté_en_arrière contenu argent
   résultat déficit_reportable_en_avant contenu argent
+
+déclaration champ d'application MontantDeLaCréance:
+  # Date de clôture de l'exercice déficitaire, au titre duquel l'option est
+  # exercée.
+  entrée date_appréciation contenu date
+  # Date de clôture de l'exercice précédent, dont l'impôt est recalculé.
+  entrée date_clôture_précédent contenu date
+  # Bénéfice de l'exercice précédent imposé aux taux de l'article 219, I.
+  entrée bénéfice_imposé_précédent contenu argent
+  # Déficit reporté en arrière (champ ReportEnArrière).
+  entrée déficit_reporté_en_arrière contenu argent
+  entrée chiffre_affaires_précédent contenu argent
+  entrée durée_exercice_précédent contenu Cgi_219.DuréeExercice
+  entrée capital_entièrement_libéré contenu booléen
+  entrée détention_personnes_physiques contenu booléen
+  interne texte contenu Texte
+  interne positif contenu argent dépend de montant contenu argent
+  interne impôt contenu argent dépend de bénéfice contenu argent
+  résultat applicable contenu booléen
+  résultat impôt_payé contenu argent
+  résultat impôt_recalculé contenu argent
+  résultat créance contenu argent
 
 déclaration champ d'application UtilisationDeLaCréance:
   # Date de clôture de l'exercice au titre duquel l'option a été exercée.
@@ -1092,9 +1126,46 @@ champ d'application ReportEnArrière:
 
 ### Créance
 
-Commune aux rédactions tenues (cinquième et sixième alinéas du I).
+Commune aux rédactions tenues (quatrième à sixième alinéas du I).
 
 ```catala
+champ d'application MontantDeLaCréance:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+
+  définition applicable égal à
+    non (texte sous forme AucunTexte)
+    et non ((résultat de Cgi_219.TexteApplicable avec
+      { -- date_appréciation: date_clôture_précédent }).texte
+      sous forme Cgi_219.Texte.AucunTexte)
+
+  # L'impôt de l'exercice précédent aux taux de l'article 219, I, sur un
+  # bénéfice.
+  définition impôt de bénéfice égal à
+    (résultat de Cgi_219.ImpôtSurLesSociétés avec {
+      -- date_appréciation: date_clôture_précédent
+      -- bénéfice_imposable: bénéfice
+      -- chiffre_affaires: chiffre_affaires_précédent
+      -- durée_exercice: durée_exercice_précédent
+      -- capital_entièrement_libéré: capital_entièrement_libéré
+      -- détention_personnes_physiques: détention_personnes_physiques }).impôt
+
+  définition impôt_payé égal à
+    si applicable alors impôt de (positif de bénéfice_imposé_précédent)
+    sinon 0 €
+  # « le déficit [...] peut [...] être considéré comme une charge
+  # déductible du bénéfice de l'exercice précédent »
+  définition impôt_recalculé égal à
+    si applicable
+    alors impôt de (positif de (positif de bénéfice_imposé_précédent
+      - positif de déficit_reporté_en_arrière))
+    sinon 0 €
+  # « L'excédent d'impôt sur les sociétés résultant de l'application du
+  # premier alinéa fait naître [...] une créance [...] d'égal montant. »
+  définition créance égal à positif de (impôt_payé - impôt_recalculé)
+
 champ d'application UtilisationDeLaCréance:
   définition texte égal à
     (résultat de TexteApplicable avec
@@ -1737,4 +1808,96 @@ champ d'application TestRemboursementAuDelàDe2Puissance31:
     -- procédure_de_conciliation: faux
   }
   assertion r.montant_remboursable = 85 899 344,92 €
+
+#[test]
+déclaration champ d'application TestCréanceTauxNormal:
+  résultat r contenu MontantDeLaCréance
+
+champ d'application TestCréanceTauxNormal:
+  # Exercice déficitaire clos le 31 décembre 2026, précédent le 31 décembre
+  # 2025, sans taux réduit : 300 000 € reportés à 25 %.
+  définition r égal à résultat de MontantDeLaCréance avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_clôture_précédent: |2025-12-31|
+    -- bénéfice_imposé_précédent: 800 000 €
+    -- déficit_reporté_en_arrière: 300 000 €
+    -- chiffre_affaires_précédent: 20 000 000 €
+    -- durée_exercice_précédent: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai }
+  assertion r.applicable
+  assertion r.impôt_payé = 200 000 €
+  assertion r.impôt_recalculé = 125 000 €
+  assertion r.créance = 75 000 €
+
+#[test]
+déclaration champ d'application TestCréanceTauxRéduit:
+  résultat r contenu MontantDeLaCréance
+
+champ d'application TestCréanceTauxRéduit:
+  # PME : 42 500 € à 15 %. Bénéfice 100 000 €, déficit 80 000 € :
+  # impôt 6 375 + 14 375 = 20 750 €, puis 20 000 € à 15 % = 3 000 €.
+  définition r égal à résultat de MontantDeLaCréance avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_clôture_précédent: |2025-12-31|
+    -- bénéfice_imposé_précédent: 100 000 €
+    -- déficit_reporté_en_arrière: 80 000 €
+    -- chiffre_affaires_précédent: 1 000 000 €
+    -- durée_exercice_précédent: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai }
+  assertion r.créance = 17 750 €
+
+#[test]
+déclaration champ d'application TestCréancePrécédentAvant2023:
+  résultat r contenu MontantDeLaCréance
+
+champ d'application TestCréancePrécédentAvant2023:
+  # Exercice précédent clos la veille de la première rédaction tenue de
+  # l'article 219 : pas de règle.
+  définition r égal à résultat de MontantDeLaCréance avec {
+    -- date_appréciation: |2023-12-31|
+    -- date_clôture_précédent: |2022-12-31|
+    -- bénéfice_imposé_précédent: 800 000 €
+    -- déficit_reporté_en_arrière: 300 000 €
+    -- chiffre_affaires_précédent: 20 000 000 €
+    -- durée_exercice_précédent: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai }
+  assertion non r.applicable
+  assertion r.créance = 0 €
+
+#[test]
+déclaration champ d'application TestCréanceAvant:
+  résultat r contenu MontantDeLaCréance
+
+champ d'application TestCréanceAvant:
+  définition r égal à résultat de MontantDeLaCréance avec {
+    -- date_appréciation: |2013-06-06|
+    -- date_clôture_précédent: |2025-12-31|
+    -- bénéfice_imposé_précédent: 800 000 €
+    -- déficit_reporté_en_arrière: 300 000 €
+    -- chiffre_affaires_précédent: 20 000 000 €
+    -- durée_exercice_précédent: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: vrai }
+  assertion non r.applicable
+
+#[test]
+déclaration champ d'application TestCréanceGrandsMontants:
+  résultat r contenu MontantDeLaCréance
+
+champ d'application TestCréanceGrandsMontants:
+  # Au-delà de 2^31 centimes : 1 000 000 € reportés sur 50 000 000 €.
+  définition r égal à résultat de MontantDeLaCréance avec {
+    -- date_appréciation: |2026-12-13|
+    -- date_clôture_précédent: |2025-12-31|
+    -- bénéfice_imposé_précédent: 50 000 000 €
+    -- déficit_reporté_en_arrière: 1 000 000 €
+    -- chiffre_affaires_précédent: 200 000 000 €
+    -- durée_exercice_précédent: Cgi_219.DuréeExercice.MoisEntiers contenu 12
+    -- capital_entièrement_libéré: vrai
+    -- détention_personnes_physiques: faux }
+  assertion r.impôt_payé = 12 500 000 €
+  assertion r.créance = 250 000 €
 ```

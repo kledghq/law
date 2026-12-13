@@ -17,6 +17,8 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1657 from "./Cgi_1657.js"
+import * as cgi219 from "./Cgi_219.js"
 import * as cgi220Quinquies from "./Cgi_220_quinquies.js"
 
 const $P0 = R.pos("formulaires/dgfip/2039_sd/2027/article_declaration.catala_fr", 57, 11, 57, 18, ["Formulaire n° 2039-SD 2027, déclaration : Report en arrière des déficits"])

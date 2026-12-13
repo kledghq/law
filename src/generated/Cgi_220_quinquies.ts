@@ -17,221 +17,257 @@ import * as integerFr from "./Integer_fr.js"
 import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
+import * as cgi1657 from "./Cgi_1657.js"
+import * as cgi219 from "./Cgi_219.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 80, 12, 80, 17, ["Code général des impôts, article 220 quinquies"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 104, 11, 104, 18, ["Code général des impôts, article 220 quinquies"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 107, 12, 107, 34, ["Code général des impôts, article 220 quinquies"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 108, 12, 108, 18, ["Code général des impôts, article 220 quinquies"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 109, 12, 109, 38, ["Code général des impôts, article 220 quinquies"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 110, 12, 110, 39, ["Code général des impôts, article 220 quinquies"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 122, 11, 122, 18, ["Code général des impôts, article 220 quinquies"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 123, 12, 123, 28, ["Code général des impôts, article 220 quinquies"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 124, 12, 124, 28, ["Code général des impôts, article 220 quinquies"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 125, 12, 125, 22, ["Code général des impôts, article 220 quinquies"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 126, 12, 126, 28, ["Code général des impôts, article 220 quinquies"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 127, 12, 127, 28, ["Code général des impôts, article 220 quinquies"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 144, 11, 144, 18, ["Code général des impôts, article 220 quinquies"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 145, 12, 145, 22, ["Code général des impôts, article 220 quinquies"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 146, 12, 146, 32, ["Code général des impôts, article 220 quinquies"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 147, 12, 147, 33, ["Code général des impôts, article 220 quinquies"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 148, 12, 148, 43, ["Code général des impôts, article 220 quinquies"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 151, 12, 151, 32, ["Code général des impôts, article 220 quinquies"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 163, 12, 163, 17, ["Code général des impôts, article 220 quinquies"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 164, 12, 164, 22, ["Code général des impôts, article 220 quinquies"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 165, 12, 165, 26, ["Code général des impôts, article 220 quinquies"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 166, 12, 166, 19, ["Code général des impôts, article 220 quinquies"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 167, 12, 167, 25, ["Code général des impôts, article 220 quinquies"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 175, 27, 175, 37, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 180, 22, 180, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 185, 22, 185, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 190, 22, 190, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 195, 22, 195, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 200, 22, 200, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 205, 22, 205, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 210, 22, 210, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 215, 22, 215, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 220, 22, 220, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 225, 22, 225, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 230, 22, 230, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1048, 5, 1049, 57, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1050, 40, 1050, 80, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1054, 5, 1054, 75, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1059, 5, 1062, 91, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1059, 8, 1059, 23, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1062, 9, 1062, 91, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1062, 23, 1062, 38, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1062, 75, 1062, 90, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1069, 5, 1079, 73, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1069, 11, 1069, 16, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1082, 5, 1085, 51, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1090, 5, 1090, 52, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1100, 5, 1101, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1102, 40, 1102, 80, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1108, 5, 1108, 63, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1110, 5, 1111, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1111, 7, 1111, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1113, 5, 1115, 49, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1113, 10, 1113, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1119, 5, 1122, 40, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1124, 5, 1124, 53, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1128, 5, 1129, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1130, 40, 1130, 80, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1134, 5, 1135, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1135, 7, 1135, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1139, 5, 1139, 66, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1141, 5, 1141, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1141, 10, 1141, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1147, 5, 1147, 59, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1147, 10, 1147, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1150, 5, 1150, 10, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1151, 8, 1151, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1152, 8, 1152, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1153, 8, 1153, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1154, 22, 1154, 72, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1157, 5, 1159, 14, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1163, 5, 1164, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1168, 5, 1168, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1171, 5, 1172, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1172, 7, 1172, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1174, 5, 1177, 42, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1180, 42, 1180, 47, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1182, 5, 1183, 69, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1183, 7, 1183, 69, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1184, 48, 1184, 53, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1185, 22, 1185, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1193, 12, 1193, 17, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1197, 5, 1198, 52, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1199, 3, 1199, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1205, 12, 1205, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1209, 23, 1218, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1219, 3, 1219, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1220, 3, 1220, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1221, 3, 1221, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1225, 12, 1225, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1229, 23, 1238, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1239, 3, 1239, 35, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1240, 3, 1240, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1241, 3, 1241, 56, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1245, 12, 1245, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1249, 23, 1258, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1259, 3, 1259, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1260, 3, 1260, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1264, 12, 1264, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1268, 23, 1277, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1278, 3, 1278, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1279, 3, 1279, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1280, 3, 1280, 54, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1284, 12, 1284, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1288, 23, 1297, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1298, 3, 1298, 47, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1302, 12, 1302, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1306, 23, 1315, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1316, 3, 1316, 47, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1320, 12, 1320, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1324, 23, 1333, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1334, 3, 1334, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1335, 3, 1335, 60, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1341, 12, 1341, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1345, 23, 1354, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1355, 3, 1355, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1359, 12, 1359, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1363, 23, 1372, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1373, 3, 1373, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1377, 12, 1377, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1383, 23, 1392, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1393, 3, 1393, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1394, 3, 1394, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1395, 3, 1395, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1396, 3, 1396, 54, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1400, 12, 1400, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1404, 23, 1413, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1414, 3, 1414, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1415, 3, 1415, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1419, 12, 1419, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1423, 23, 1432, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1433, 3, 1433, 43, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1434, 3, 1434, 27, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1438, 12, 1438, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1443, 23, 1452, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1453, 3, 1453, 51, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1454, 3, 1454, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1460, 12, 1460, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1465, 23, 1470, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1471, 3, 1471, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1472, 3, 1472, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1473, 3, 1473, 25, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1474, 3, 1474, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1475, 3, 1475, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1479, 12, 1479, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1483, 23, 1488, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1489, 3, 1489, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1490, 3, 1490, 37, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1491, 3, 1491, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1495, 12, 1495, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1500, 23, 1505, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1506, 3, 1506, 25, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1507, 3, 1507, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1508, 3, 1508, 37, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1512, 12, 1512, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1515, 23, 1520, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1521, 3, 1521, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1525, 12, 1525, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1529, 23, 1534, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1535, 3, 1535, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1539, 12, 1539, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1542, 23, 1547, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1548, 3, 1548, 49, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1549, 3, 1549, 49, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1555, 12, 1555, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1561, 23, 1566, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1567, 3, 1567, 35, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1568, 3, 1568, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1569, 3, 1569, 34, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1570, 3, 1570, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1571, 3, 1571, 39, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1575, 12, 1575, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1580, 23, 1585, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1586, 3, 1586, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1587, 3, 1587, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1588, 3, 1588, 43, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1592, 12, 1592, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1597, 23, 1602, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1603, 3, 1603, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1604, 3, 1604, 28, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1608, 12, 1608, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1612, 23, 1617, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1618, 3, 1618, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1619, 3, 1619, 32, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1623, 12, 1623, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1628, 23, 1635, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1636, 3, 1636, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1637, 3, 1637, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1638, 3, 1638, 36, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1639, 3, 1639, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1643, 12, 1643, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1646, 23, 1653, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1654, 3, 1654, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1655, 3, 1655, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1659, 12, 1659, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1663, 23, 1670, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1671, 3, 1671, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1672, 3, 1672, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1673, 3, 1673, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1677, 12, 1677, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1682, 23, 1689, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1690, 3, 1690, 50, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1691, 3, 1691, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1695, 12, 1695, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1699, 23, 1706, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1707, 3, 1707, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1708, 3, 1708, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1712, 12, 1712, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1715, 23, 1722, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1723, 3, 1723, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1724, 3, 1724, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1728, 12, 1728, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1731, 23, 1738, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
-const $P213 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1739, 3, 1739, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 92, 12, 92, 17, ["Code général des impôts, article 220 quinquies"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 116, 11, 116, 18, ["Code général des impôts, article 220 quinquies"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 119, 12, 119, 34, ["Code général des impôts, article 220 quinquies"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 120, 12, 120, 18, ["Code général des impôts, article 220 quinquies"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 121, 12, 121, 38, ["Code général des impôts, article 220 quinquies"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 122, 12, 122, 39, ["Code général des impôts, article 220 quinquies"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 139, 11, 139, 18, ["Code général des impôts, article 220 quinquies"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 140, 11, 140, 16, ["Code général des impôts, article 220 quinquies"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 141, 12, 141, 22, ["Code général des impôts, article 220 quinquies"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 142, 12, 142, 22, ["Code général des impôts, article 220 quinquies"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 143, 12, 143, 27, ["Code général des impôts, article 220 quinquies"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 144, 12, 144, 19, ["Code général des impôts, article 220 quinquies"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 156, 11, 156, 18, ["Code général des impôts, article 220 quinquies"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 157, 12, 157, 28, ["Code général des impôts, article 220 quinquies"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 158, 12, 158, 28, ["Code général des impôts, article 220 quinquies"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 159, 12, 159, 22, ["Code général des impôts, article 220 quinquies"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 160, 12, 160, 28, ["Code général des impôts, article 220 quinquies"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 161, 12, 161, 28, ["Code général des impôts, article 220 quinquies"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 178, 11, 178, 18, ["Code général des impôts, article 220 quinquies"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 179, 12, 179, 22, ["Code général des impôts, article 220 quinquies"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 180, 12, 180, 32, ["Code général des impôts, article 220 quinquies"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 181, 12, 181, 33, ["Code général des impôts, article 220 quinquies"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 182, 12, 182, 43, ["Code général des impôts, article 220 quinquies"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 185, 12, 185, 32, ["Code général des impôts, article 220 quinquies"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 197, 12, 197, 17, ["Code général des impôts, article 220 quinquies"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 198, 12, 198, 22, ["Code général des impôts, article 220 quinquies"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 199, 12, 199, 26, ["Code général des impôts, article 220 quinquies"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 200, 12, 200, 19, ["Code général des impôts, article 220 quinquies"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 201, 12, 201, 25, ["Code général des impôts, article 220 quinquies"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 209, 27, 209, 37, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 214, 22, 214, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 219, 22, 219, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 224, 22, 224, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 229, 22, 229, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 234, 22, 234, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 239, 22, 239, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 244, 22, 244, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 249, 22, 249, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 254, 22, 254, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 259, 22, 259, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 264, 22, 264, 48, ["Texte applicable", "Code général des impôts, article 220 quinquies"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1082, 5, 1083, 57, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1084, 40, 1084, 80, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1088, 5, 1088, 75, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1093, 5, 1096, 91, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1093, 8, 1093, 23, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1096, 9, 1096, 91, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1096, 23, 1096, 38, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1096, 75, 1096, 90, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1103, 5, 1113, 73, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1103, 11, 1103, 16, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1116, 5, 1119, 51, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1124, 5, 1124, 52, ["Report en arrière", "Code général des impôts, article 220 quinquies"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1134, 5, 1135, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1136, 40, 1136, 80, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1139, 5, 1142, 43, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1139, 10, 1139, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1147, 5, 1153, 79, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1156, 5, 1157, 14, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1161, 5, 1164, 14, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1167, 29, 1167, 70, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1171, 5, 1172, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1173, 40, 1173, 80, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1179, 5, 1179, 63, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1181, 5, 1182, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1182, 7, 1182, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1184, 5, 1186, 49, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1184, 10, 1184, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1190, 5, 1193, 40, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1195, 5, 1195, 53, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1199, 5, 1200, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1201, 40, 1201, 80, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1205, 5, 1206, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1206, 7, 1206, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1210, 5, 1210, 66, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1212, 5, 1212, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1212, 10, 1212, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1218, 5, 1218, 59, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1218, 10, 1218, 15, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1221, 5, 1221, 10, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1222, 8, 1222, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1223, 8, 1223, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1224, 8, 1224, 13, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1225, 22, 1225, 72, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1228, 5, 1230, 14, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1234, 5, 1235, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1239, 5, 1239, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1242, 5, 1243, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1243, 7, 1243, 67, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1245, 5, 1248, 42, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1251, 42, 1251, 47, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1253, 5, 1254, 69, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1254, 7, 1254, 69, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1255, 48, 1255, 53, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1256, 22, 1256, 57, ["Créance", "Code général des impôts, article 220 quinquies"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1264, 12, 1264, 17, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1268, 5, 1269, 52, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1270, 3, 1270, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1276, 12, 1276, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1280, 23, 1289, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1290, 3, 1290, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1291, 3, 1291, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1292, 3, 1292, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1296, 12, 1296, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1300, 23, 1309, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1310, 3, 1310, 35, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1311, 3, 1311, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1312, 3, 1312, 56, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1316, 12, 1316, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1320, 23, 1329, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1330, 3, 1330, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1331, 3, 1331, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1335, 12, 1335, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1339, 23, 1348, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1349, 3, 1349, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1350, 3, 1350, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1351, 3, 1351, 54, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1355, 12, 1355, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1359, 23, 1368, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1369, 3, 1369, 47, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1373, 12, 1373, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1377, 23, 1386, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1387, 3, 1387, 47, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1391, 12, 1391, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1395, 23, 1404, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1405, 3, 1405, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1406, 3, 1406, 60, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1412, 12, 1412, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1416, 23, 1425, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1426, 3, 1426, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1430, 12, 1430, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1434, 23, 1443, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1444, 3, 1444, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1448, 12, 1448, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1454, 23, 1463, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1464, 3, 1464, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1465, 3, 1465, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1466, 3, 1466, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1467, 3, 1467, 54, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1471, 12, 1471, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1475, 23, 1484, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1485, 3, 1485, 48, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1486, 3, 1486, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1490, 12, 1490, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1494, 23, 1503, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1504, 3, 1504, 43, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1505, 3, 1505, 27, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1509, 12, 1509, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1514, 23, 1523, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1524, 3, 1524, 51, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1525, 3, 1525, 55, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1531, 12, 1531, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1536, 23, 1541, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1542, 3, 1542, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1543, 3, 1543, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1544, 3, 1544, 25, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1545, 3, 1545, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1546, 3, 1546, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1550, 12, 1550, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1554, 23, 1559, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1560, 3, 1560, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1561, 3, 1561, 37, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1562, 3, 1562, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1566, 12, 1566, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1571, 23, 1576, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1577, 3, 1577, 25, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1578, 3, 1578, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1579, 3, 1579, 37, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1583, 12, 1583, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1586, 23, 1591, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1592, 3, 1592, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1596, 12, 1596, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1600, 23, 1605, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1606, 3, 1606, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1610, 12, 1610, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1613, 23, 1618, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1619, 3, 1619, 49, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1620, 3, 1620, 49, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1626, 12, 1626, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1632, 23, 1637, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1638, 3, 1638, 35, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1639, 3, 1639, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1640, 3, 1640, 34, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1641, 3, 1641, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1642, 3, 1642, 39, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1646, 12, 1646, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1651, 23, 1656, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1657, 3, 1657, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1658, 3, 1658, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1659, 3, 1659, 43, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1663, 12, 1663, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1668, 23, 1673, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1674, 3, 1674, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1675, 3, 1675, 28, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1679, 12, 1679, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1683, 23, 1688, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1689, 3, 1689, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1690, 3, 1690, 32, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1694, 12, 1694, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1699, 23, 1706, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1707, 3, 1707, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1708, 3, 1708, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1709, 3, 1709, 36, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1710, 3, 1710, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1714, 12, 1714, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1717, 23, 1724, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1725, 3, 1725, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1726, 3, 1726, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1730, 12, 1730, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1734, 23, 1741, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1742, 3, 1742, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1743, 3, 1743, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1744, 3, 1744, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P213 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1748, 12, 1748, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P214 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1753, 23, 1760, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P215 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1761, 3, 1761, 50, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P216 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1762, 3, 1762, 41, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P217 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1766, 12, 1766, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P218 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1770, 23, 1777, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P219 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1778, 3, 1778, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P220 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1779, 3, 1779, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P221 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1783, 12, 1783, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P222 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1786, 23, 1793, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P223 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1794, 3, 1794, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P224 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1795, 3, 1795, 46, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P225 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1799, 12, 1799, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P226 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1802, 23, 1809, 4, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P227 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1810, 3, 1810, 53, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P228 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1814, 12, 1814, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P229 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1819, 23, 1827, 45, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P230 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1828, 3, 1828, 25, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P231 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1829, 3, 1829, 37, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P232 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1830, 3, 1830, 42, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P233 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1831, 3, 1831, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P234 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1835, 12, 1835, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P235 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1840, 23, 1848, 45, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P236 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1849, 3, 1849, 33, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P237 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1853, 12, 1853, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P238 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1858, 23, 1866, 45, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P239 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1867, 3, 1867, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P240 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1868, 3, 1868, 28, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P241 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1872, 12, 1872, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P242 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1875, 23, 1883, 45, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P243 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1884, 3, 1884, 29, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P244 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1888, 12, 1888, 13, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P245 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1892, 23, 1900, 45, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P246 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1901, 3, 1901, 40, ["Tests", "Code général des impôts, article 220 quinquies"])
+const $P247 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_5/1/article_220_quinquies.catala_fr", 1902, 3, 1902, 34, ["Tests", "Code général des impôts, article 220 quinquies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -270,6 +306,13 @@ export interface ReportEnArriere {
   readonly limite: R.Money;
   readonly deficitReporteEnArriere: R.Money;
   readonly deficitReportableEnAvant: R.Money;
+}
+
+export interface MontantDeLaCreance {
+  readonly applicable: boolean;
+  readonly impotPaye: R.Money;
+  readonly impotRecalcule: R.Money;
+  readonly creance: R.Money;
 }
 
 export interface UtilisationDeLaCreance {
@@ -420,6 +463,26 @@ export interface TestRemboursementAuDelaDe2Puissance31 {
   readonly r: RemboursementDeLaCreance;
 }
 
+export interface TestCreanceTauxNormal {
+  readonly r: MontantDeLaCreance;
+}
+
+export interface TestCreanceTauxReduit {
+  readonly r: MontantDeLaCreance;
+}
+
+export interface TestCreancePrecedentAvant2023 {
+  readonly r: MontantDeLaCreance;
+}
+
+export interface TestCreanceAvant {
+  readonly r: MontantDeLaCreance;
+}
+
+export interface TestCreanceGrandsMontants {
+  readonly r: MontantDeLaCreance;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -433,6 +496,17 @@ export interface ReportEnArriereIn {
   readonly beneficeExcluIn: R.Money;
   readonly beneficeImpotPayeParCreditsIn: R.Money;
   readonly optionExclueIn: boolean;
+}
+
+export interface MontantDeLaCreanceIn {
+  readonly dateAppreciationIn: R.CDate;
+  readonly dateCloturePrecedentIn: R.CDate;
+  readonly beneficeImposePrecedentIn: R.Money;
+  readonly deficitReporteEnArriereIn: R.Money;
+  readonly chiffreAffairesPrecedentIn: R.Money;
+  readonly dureeExercicePrecedentIn: cgi219.DureeExercice;
+  readonly capitalEntierementLibereIn: boolean;
+  readonly detentionPersonnesPhysiquesIn: boolean;
 }
 
 export interface UtilisationDeLaCreanceIn {
@@ -551,7 +625,22 @@ export interface TestRedressement2016In {
 export interface TestRemboursementAuDelaDe2Puissance31In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213];
+export interface TestCreanceTauxNormalIn {
+}
+
+export interface TestCreanceTauxReduitIn {
+}
+
+export interface TestCreancePrecedentAvant2023In {
+}
+
+export interface TestCreanceAvantIn {
+}
+
+export interface TestCreanceGrandsMontantsIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228, $P229, $P230, $P231, $P232, $P233, $P234, $P235, $P236, $P237, $P238, $P239, $P240, $P241, $P242, $P243, $P244, $P245, $P246, $P247];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -572,13 +661,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 2, 21)) >= 0)) {
-    texte111111 = R.present([R.inj("Cgi220quinquies2026_02_21", R.UNIT, 11), loc[34]] as const);
+    texte111111 = R.present([R.inj("Cgi220quinquies2026_02_21", R.UNIT, 11), loc[40]] as const);
   } else {
      texte111111 = R.absent;
   }
   if (texte111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 1, 1)) >= 0)) {
-      texte11111__1 = R.present([R.inj("Cgi220quinquies2026_01_01", R.UNIT, 10), loc[33]] as const);
+      texte11111__1 = R.present([R.inj("Cgi220quinquies2026_01_01", R.UNIT, 10), loc[39]] as const);
     } else {
        texte11111__1 = R.absent;
     }
@@ -589,7 +678,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 6, 19)) >= 0)) {
-      texte11111 = R.present([R.inj("Cgi220quinquies2025_06_19", R.UNIT, 9), loc[32]] as const);
+      texte11111 = R.present([R.inj("Cgi220quinquies2025_06_19", R.UNIT, 9), loc[38]] as const);
     } else {
        texte11111 = R.absent;
     }
@@ -600,7 +689,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 7, 1)) >= 0)) {
-      texte1111__1 = R.present([R.inj("Cgi220quinquies2024_07_01", R.UNIT, 8), loc[31]] as const);
+      texte1111__1 = R.present([R.inj("Cgi220quinquies2024_07_01", R.UNIT, 8), loc[37]] as const);
     } else {
        texte1111__1 = R.absent;
     }
@@ -611,7 +700,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 1, 1)) >= 0)) {
-      texte1111 = R.present([R.inj("Cgi220quinquies2023_01_01", R.UNIT, 7), loc[30]] as const);
+      texte1111 = R.present([R.inj("Cgi220quinquies2023_01_01", R.UNIT, 7), loc[36]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -622,7 +711,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 1, 1)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi220quinquies2022_01_01", R.UNIT, 6), loc[29]] as const);
+      texte111__1 = R.present([R.inj("Cgi220quinquies2022_01_01", R.UNIT, 6), loc[35]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -633,7 +722,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 1, 1)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi220quinquies2021_01_01", R.UNIT, 5), loc[28]] as const);
+      texte111 = R.present([R.inj("Cgi220quinquies2021_01_01", R.UNIT, 5), loc[34]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -644,7 +733,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 12, 31)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi220quinquies2018_12_31", R.UNIT, 4), loc[27]] as const);
+      texte11__1 = R.present([R.inj("Cgi220quinquies2018_12_31", R.UNIT, 4), loc[33]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -655,7 +744,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 12, 30)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi220quinquies2017_12_30", R.UNIT, 3), loc[26]] as const);
+      texte11 = R.present([R.inj("Cgi220quinquies2017_12_30", R.UNIT, 3), loc[32]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -666,7 +755,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 5, 30)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi220quinquies2014_05_30", R.UNIT, 2), loc[25]] as const);
+      texte1__1 = R.present([R.inj("Cgi220quinquies2014_05_30", R.UNIT, 2), loc[31]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -677,7 +766,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2013, 6, 7)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi220quinquies2013_06_07", R.UNIT, 1), loc[24]] as const);
+      texte1 = R.present([R.inj("Cgi220quinquies2013_06_07", R.UNIT, 1), loc[30]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -687,7 +776,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[23]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[29]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -747,7 +836,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
   optionExclue = reportEnArriereIn.optionExclueIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[35]] as const);
+  texte = R.present([result1.texte, loc[41]] as const);
   positif = (montant: R.Money): R.Money => {
               let positif__1!: R.Money;
               let positif__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -757,7 +846,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[36]] as const);
+              positif__2 = R.present([positif__1, loc[42]] as const);
               if (positif__2.tag === "Absent") {
                 R.error("NoValue", loc[1]);
               }
@@ -766,9 +855,9 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
                 return arg[0];
               }
   };
-  beneficeImpose = R.present([positif((positif(beneficePrecedent) - positif(beneficeExclu))), loc[37]] as const);
+  beneficeImpose = R.present([positif((positif(beneficePrecedent) - positif(beneficeExclu))), loc[43]] as const);
   if (beneficeImpose.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[45]);
   }
   else if (beneficeImpose.tag === "Present") {
     arg = beneficeImpose.value;
@@ -778,22 +867,22 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
     beneficeCreditsExclu__1 = BigInt(0);
   } else {
      if (beneficeImpose.tag === "Absent") {
-       R.error("NoValue", loc[41]);
+       R.error("NoValue", loc[47]);
      }
      else if (beneficeImpose.tag === "Present") {
        arg = beneficeImpose.value;
        beneficeCreditsExclu1__1 = arg[0];
      }
      if (beneficeImpose.tag === "Absent") {
-       R.error("NoValue", loc[42]);
+       R.error("NoValue", loc[48]);
      }
      else if (beneficeImpose.tag === "Present") {
        arg = beneficeImpose.value;
        beneficeCreditsExclu1__2 = arg[0];
      }
-     beneficeCreditsExclu__1 = R.multMonRat(positif(beneficeImpotPayeParCredits), R.divMonMon(loc[40], positif((beneficeCreditsExclu1__1 - positif(beneficeDistribue))), beneficeCreditsExclu1__2));
+     beneficeCreditsExclu__1 = R.multMonRat(positif(beneficeImpotPayeParCredits), R.divMonMon(loc[46], positif((beneficeCreditsExclu1__1 - positif(beneficeDistribue))), beneficeCreditsExclu1__2));
   }
-  beneficeCreditsExclu__2 = R.present([beneficeCreditsExclu__1, loc[38]] as const);
+  beneficeCreditsExclu__2 = R.present([beneficeCreditsExclu__1, loc[44]] as const);
   if (beneficeCreditsExclu__2.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -802,7 +891,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
     beneficeCreditsExclu = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[50]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1009,7 +1098,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
        }
     }
   }
-  limite__2 = R.present([limite__1, loc[43]] as const);
+  limite__2 = R.present([limite__1, loc[49]] as const);
   if (limite__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -1027,7 +1116,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
   } else {
      deficitReporteEnArriere__1 = limite;
   }
-  deficitReporteEnArriere__2 = R.present([deficitReporteEnArriere__1, loc[45]] as const);
+  deficitReporteEnArriere__2 = R.present([deficitReporteEnArriere__1, loc[51]] as const);
   if (deficitReporteEnArriere__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -1035,7 +1124,7 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
     arg = deficitReporteEnArriere__2.value;
     deficitReporteEnArriere = arg[0];
   }
-  deficitReportableEnAvant__1 = R.present([(positif(deficit) - deficitReporteEnArriere), loc[46]] as const);
+  deficitReportableEnAvant__1 = R.present([(positif(deficit) - deficitReporteEnArriere), loc[52]] as const);
   if (deficitReportableEnAvant__1.tag === "Absent") {
     R.error("NoValue", loc[5]);
   }
@@ -1044,6 +1133,182 @@ export function reportEnArriere(reportEnArriereIn: ReportEnArriereIn): ReportEnA
     deficitReportableEnAvant = arg[0];
   }
   return { beneficeCreditsExclu: beneficeCreditsExclu, limite: limite, deficitReporteEnArriere: deficitReporteEnArriere, deficitReportableEnAvant: deficitReportableEnAvant };
+}
+
+export function montantDeLaCreance(montantDeLaCreanceIn: MontantDeLaCreanceIn): MontantDeLaCreance {
+  let dateAppreciation!: R.CDate;
+  let dateCloturePrecedent!: R.CDate;
+  let beneficeImposePrecedent!: R.Money;
+  let deficitReporteEnArriere!: R.Money;
+  let chiffreAffairesPrecedent!: R.Money;
+  let dureeExercicePrecedent!: cgi219.DureeExercice;
+  let capitalEntierementLibere!: boolean;
+  let detentionPersonnesPhysiques!: boolean;
+  let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let positif!: ((a0: R.Money) => R.Money);
+  let impot!: ((a0: R.Money) => R.Money);
+  let applicable!: boolean;
+  let applicable__1!: boolean;
+  let applicable1!: Texte;
+  let arg!: any;
+  let applicable__2!: boolean;
+  let result__2!: cgi219.TexteApplicable;
+  let result1__2!: cgi219.TexteApplicable;
+  let applicable2!: cgi219.Texte;
+  let applicable__3!: R.Option<readonly [boolean, R.SourcePosition]>;
+  let impotPaye!: R.Money;
+  let impotPaye__1!: R.Money;
+  let impotPaye__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let impotRecalcule!: R.Money;
+  let impotRecalcule__1!: R.Money;
+  let impotRecalcule__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let creance!: R.Money;
+  let creance__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  dateAppreciation = montantDeLaCreanceIn.dateAppreciationIn;
+  dateCloturePrecedent = montantDeLaCreanceIn.dateCloturePrecedentIn;
+  beneficeImposePrecedent = montantDeLaCreanceIn.beneficeImposePrecedentIn;
+  deficitReporteEnArriere = montantDeLaCreanceIn.deficitReporteEnArriereIn;
+  chiffreAffairesPrecedent = montantDeLaCreanceIn.chiffreAffairesPrecedentIn;
+  dureeExercicePrecedent = montantDeLaCreanceIn.dureeExercicePrecedentIn;
+  capitalEntierementLibere = montantDeLaCreanceIn.capitalEntierementLibereIn;
+  detentionPersonnesPhysiques = montantDeLaCreanceIn.detentionPersonnesPhysiquesIn;
+  result = texteApplicable({ dateAppreciationIn: dateAppreciation });
+  result1 = { texte: result.texte };
+  texte = R.present([result1.texte, loc[53]] as const);
+  positif = (montant: R.Money): R.Money => {
+              let positif__1!: R.Money;
+              let positif__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
+              let arg!: readonly [R.Money, R.SourcePosition];
+              if ((montant > BigInt(0))) {
+                positif__1 = montant;
+              } else {
+                 positif__1 = BigInt(0);
+              }
+              positif__2 = R.present([positif__1, loc[54]] as const);
+              if (positif__2.tag === "Absent") {
+                R.error("NoValue", loc[6]);
+              }
+              else if (positif__2.tag === "Present") {
+                arg = positif__2.value;
+                return arg[0];
+              }
+  };
+  impot = (benefice: R.Money): R.Money => {
+            let result__1!: cgi219.ImpotSurLesSocietes;
+            let result1__1!: cgi219.ImpotSurLesSocietes;
+            let impot__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+            let arg!: readonly [R.Money, R.SourcePosition];
+            result__1 = cgi219.impotSurLesSocietes({ dateAppreciationIn: dateCloturePrecedent, beneficeImposableIn: benefice, chiffreAffairesIn: chiffreAffairesPrecedent, dureeExerciceIn: dureeExercicePrecedent, capitalEntierementLibereIn: capitalEntierementLibere, detentionPersonnesPhysiquesIn: detentionPersonnesPhysiques });
+            result1__1 = { beneficeArrondi: result__1.beneficeArrondi, chiffreAffairesDouzeMois: result__1.chiffreAffairesDouzeMois, tauxReduitApplicable: result__1.tauxReduitApplicable, plafondTauxReduit: result__1.plafondTauxReduit, baseTauxReduit: result__1.baseTauxReduit, baseTauxNormal: result__1.baseTauxNormal, impotTauxReduit: result__1.impotTauxReduit, impotTauxNormal: result__1.impotTauxNormal, impot: result__1.impot };
+            impot__1 = R.present([result1__1.impot, loc[57]] as const);
+            if (impot__1.tag === "Absent") {
+              R.error("NoValue", loc[7]);
+            }
+            else if (impot__1.tag === "Present") {
+              arg = impot__1.value;
+              return arg[0];
+            }
+  };
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[56]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    applicable1 = arg[0];
+  }
+  if (applicable1.tag === "AucunTexte") {
+    applicable__1 = true;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2013_06_07") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2014_05_30") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2017_12_30") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2018_12_31") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2021_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2022_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2023_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2024_07_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2025_06_19") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2026_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi220quinquies2026_02_21") {
+    applicable__1 = false;
+  }
+  result__2 = cgi219.texteApplicable({ dateAppreciationIn: dateCloturePrecedent });
+  result1__2 = { texte: result__2.texte };
+  applicable2 = result1__2.texte;
+  if (applicable2.tag === "AucunTexte") {
+    applicable__2 = true;
+  }
+  else if (applicable2.tag === "Cgi219_2023") {
+    applicable__2 = false;
+  }
+  else if (applicable2.tag === "Cgi219_2026") {
+    applicable__2 = false;
+  }
+  applicable__3 = R.present([((!applicable__1) && (!applicable__2)), loc[55]] as const);
+  if (applicable__3.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (applicable__3.tag === "Present") {
+    arg = applicable__3.value;
+    applicable = arg[0];
+  }
+  if (applicable) {
+    impotPaye__1 = impot(positif(beneficeImposePrecedent));
+  } else {
+     impotPaye__1 = BigInt(0);
+  }
+  impotPaye__2 = R.present([impotPaye__1, loc[58]] as const);
+  if (impotPaye__2.tag === "Absent") {
+    R.error("NoValue", loc[9]);
+  }
+  else if (impotPaye__2.tag === "Present") {
+    arg = impotPaye__2.value;
+    impotPaye = arg[0];
+  }
+  if (applicable) {
+    impotRecalcule__1 = impot(positif((positif(beneficeImposePrecedent) - positif(deficitReporteEnArriere))));
+  } else {
+     impotRecalcule__1 = BigInt(0);
+  }
+  impotRecalcule__2 = R.present([impotRecalcule__1, loc[59]] as const);
+  if (impotRecalcule__2.tag === "Absent") {
+    R.error("NoValue", loc[10]);
+  }
+  else if (impotRecalcule__2.tag === "Present") {
+    arg = impotRecalcule__2.value;
+    impotRecalcule = arg[0];
+  }
+  creance__1 = R.present([positif((impotPaye - impotRecalcule)), loc[60]] as const);
+  if (creance__1.tag === "Absent") {
+    R.error("NoValue", loc[11]);
+  }
+  else if (creance__1.tag === "Present") {
+    arg = creance__1.value;
+    creance = arg[0];
+  }
+  return { applicable: applicable, impotPaye: impotPaye, impotRecalcule: impotRecalcule, creance: creance };
 }
 
 export function utilisationDeLaCreance(utilisationDeLaCreanceIn: UtilisationDeLaCreanceIn): UtilisationDeLaCreance {
@@ -1075,7 +1340,7 @@ export function utilisationDeLaCreance(utilisationDeLaCreanceIn: UtilisationDeLa
   impotDu = utilisationDeLaCreanceIn.impotDuIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[47]] as const);
+  texte = R.present([result1.texte, loc[61]] as const);
   positif = (montant: R.Money): R.Money => {
               let positif__1!: R.Money;
               let positif__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -1085,33 +1350,33 @@ export function utilisationDeLaCreance(utilisationDeLaCreanceIn: UtilisationDeLa
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[48]] as const);
+              positif__2 = R.present([positif__1, loc[62]] as const);
               if (positif__2.tag === "Absent") {
-                R.error("NoValue", loc[6]);
+                R.error("NoValue", loc[12]);
               }
               else if (positif__2.tag === "Present") {
                 arg = positif__2.value;
                 return arg[0];
               }
   };
-  premiereCloture__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[49], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0)), loc[49]] as const);
+  premiereCloture__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[63], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(1, 0, 0)), loc[63]] as const);
   if (premiereCloture__1.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[13]);
   }
   else if (premiereCloture__1.tag === "Present") {
     arg = premiereCloture__1.value;
     premiereCloture = arg[0];
   }
-  derniereCloture__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[51], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[50]] as const);
+  derniereCloture__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[65], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[64]] as const);
   if (derniereCloture__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[14]);
   }
   else if (derniereCloture__1.tag === "Present") {
     arg = derniereCloture__1.value;
     derniereCloture = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[67]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1153,9 +1418,9 @@ export function utilisationDeLaCreance(utilisationDeLaCreanceIn: UtilisationDeLa
   else if (utilisable1.tag === "Cgi220quinquies2026_02_21") {
     utilisable__1 = false;
   }
-  utilisable__2 = R.present([((!utilisable__1) && ((R.compareDate(dateClotureExercice, premiereCloture) >= 0) && (R.compareDate(dateClotureExercice, derniereCloture) <= 0))), loc[52]] as const);
+  utilisable__2 = R.present([((!utilisable__1) && ((R.compareDate(dateClotureExercice, premiereCloture) >= 0) && (R.compareDate(dateClotureExercice, derniereCloture) <= 0))), loc[66]] as const);
   if (utilisable__2.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[15]);
   }
   else if (utilisable__2.tag === "Present") {
     arg = utilisable__2.value;
@@ -1170,17 +1435,17 @@ export function utilisationDeLaCreance(utilisationDeLaCreanceIn: UtilisationDeLa
         creanceUtilisee__1 = positif(creanceDisponible);
      }
   }
-  creanceUtilisee__2 = R.present([creanceUtilisee__1, loc[54]] as const);
+  creanceUtilisee__2 = R.present([creanceUtilisee__1, loc[68]] as const);
   if (creanceUtilisee__2.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[16]);
   }
   else if (creanceUtilisee__2.tag === "Present") {
     arg = creanceUtilisee__2.value;
     creanceUtilisee = arg[0];
   }
-  creanceRestante__1 = R.present([(positif(creanceDisponible) - creanceUtilisee), loc[55]] as const);
+  creanceRestante__1 = R.present([(positif(creanceDisponible) - creanceUtilisee), loc[69]] as const);
   if (creanceRestante__1.tag === "Absent") {
-    R.error("NoValue", loc[11]);
+    R.error("NoValue", loc[17]);
   }
   else if (creanceRestante__1.tag === "Present") {
     arg = creanceRestante__1.value;
@@ -1234,7 +1499,7 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
   procedureDeConciliation = remboursementDeLaCreanceIn.procedureDeConciliationIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[56]] as const);
+  texte = R.present([result1.texte, loc[70]] as const);
   positif = (montant: R.Money): R.Money => {
               let positif__1!: R.Money;
               let positif__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -1244,33 +1509,33 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[57]] as const);
+              positif__2 = R.present([positif__1, loc[71]] as const);
               if (positif__2.tag === "Absent") {
-                R.error("NoValue", loc[12]);
+                R.error("NoValue", loc[18]);
               }
               else if (positif__2.tag === "Present") {
                 arg = positif__2.value;
                 return arg[0];
               }
   };
-  dateTerme__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[59], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[58]] as const);
+  dateTerme__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[73], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[72]] as const);
   if (dateTerme__1.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[19]);
   }
   else if (dateTerme__1.tag === "Present") {
     arg = dateTerme__1.value;
     dateTerme = arg[0];
   }
-  creanceNonUtilisee__1 = R.present([positif((positif(creance) - positif(creanceUtilisee))), loc[60]] as const);
+  creanceNonUtilisee__1 = R.present([positif((positif(creance) - positif(creanceUtilisee))), loc[74]] as const);
   if (creanceNonUtilisee__1.tag === "Absent") {
-    R.error("NoValue", loc[14]);
+    R.error("NoValue", loc[20]);
   }
   else if (creanceNonUtilisee__1.tag === "Present") {
     arg = creanceNonUtilisee__1.value;
     creanceNonUtilisee = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[76]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1312,16 +1577,16 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
   else if (remboursableAuTerme1.tag === "Cgi220quinquies2026_02_21") {
     remboursableAuTerme__1 = false;
   }
-  remboursableAuTerme__2 = R.present([((!remboursableAuTerme__1) && (R.compareDate(dateDemande, dateTerme) > 0)), loc[61]] as const);
+  remboursableAuTerme__2 = R.present([((!remboursableAuTerme__1) && (R.compareDate(dateDemande, dateTerme) > 0)), loc[75]] as const);
   if (remboursableAuTerme__2.tag === "Absent") {
-    R.error("NoValue", loc[15]);
+    R.error("NoValue", loc[21]);
   }
   else if (remboursableAuTerme__2.tag === "Present") {
     arg = remboursableAuTerme__2.value;
     remboursableAuTerme = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[65]);
+    R.error("NoValue", loc[79]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1364,7 +1629,7 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
     remboursementAnticipePossible1__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1407,7 +1672,7 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
     remboursementAnticipePossible1__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[81]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1450,7 +1715,7 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
     remboursementAnticipePossible1__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[68]);
+    R.error("NoValue", loc[82]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1493,13 +1758,13 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
     remboursementAnticipePossible1__4 = false;
   }
   if ((remboursementAnticipePossible1__1 || (remboursementAnticipePossible1__2 || (remboursementAnticipePossible1__3 || remboursementAnticipePossible1__4)))) {
-    remboursementAnticipePossible1 = R.present([(procedureOuverte && (!procedureDeConciliation)), loc[69]] as const);
+    remboursementAnticipePossible1 = R.present([(procedureOuverte && (!procedureDeConciliation)), loc[83]] as const);
   } else {
      remboursementAnticipePossible1 = R.absent;
   }
   if (remboursementAnticipePossible1.tag === "Absent") {
     if (texte.tag === "Absent") {
-      R.error("NoValue", loc[64]);
+      R.error("NoValue", loc[78]);
     }
     else if (texte.tag === "Present") {
       arg = texte.value;
@@ -1541,14 +1806,14 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
     else if (remboursementAnticipePossible15.tag === "Cgi220quinquies2026_02_21") {
       remboursementAnticipePossible1__5 = false;
     }
-    remboursementAnticipePossible__1 = R.present([((!remboursementAnticipePossible1__5) && procedureOuverte), loc[63]] as const);
+    remboursementAnticipePossible__1 = R.present([((!remboursementAnticipePossible1__5) && procedureOuverte), loc[77]] as const);
   }
   else if (remboursementAnticipePossible1.tag === "Present") {
     x = remboursementAnticipePossible1.value;
     remboursementAnticipePossible__1 = R.present(x);
   }
   if (remboursementAnticipePossible__1.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[22]);
   }
   else if (remboursementAnticipePossible__1.tag === "Present") {
     arg = remboursementAnticipePossible__1.value;
@@ -1559,9 +1824,9 @@ export function remboursementDeLaCreance(remboursementDeLaCreanceIn: Rembourseme
   } else {
      montantRemboursable__1 = BigInt(0);
   }
-  montantRemboursable__2 = R.present([montantRemboursable__1, loc[70]] as const);
+  montantRemboursable__2 = R.present([montantRemboursable__1, loc[84]] as const);
   if (montantRemboursable__2.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[23]);
   }
   else if (montantRemboursable__2.tag === "Present") {
     arg = montantRemboursable__2.value;
@@ -1601,18 +1866,18 @@ export function interetDuRemboursementAnticipe(interetDuRemboursementAnticipeIn:
   tauxDeLInteretLegal = interetDuRemboursementAnticipeIn.tauxDeLInteretLegalIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[71]] as const);
-  debut__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[72], dateFr.premierJourDuMois(dateDemande), R.duration(0, 1, 0)), loc[72]] as const);
+  texte = R.present([result1.texte, loc[85]] as const);
+  debut__1 = R.present([R.addDatDur(R.DateRounding.AbortOnRound, loc[86], dateFr.premierJourDuMois(dateDemande), R.duration(0, 1, 0)), loc[86]] as const);
   if (debut__1.tag === "Absent") {
-    R.error("NoValue", loc[18]);
+    R.error("NoValue", loc[24]);
   }
   else if (debut__1.tag === "Present") {
     arg = debut__1.value;
     debut = arg[0];
   }
-  dateTerme__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[74], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[73]] as const);
+  dateTerme__1 = R.present([dateFr.dernierJourDeLAnnee(R.addDatDur(R.DateRounding.AbortOnRound, loc[88], dateFr.premierJourDeLAnnee(dateAppreciation), R.duration(5, 0, 0))), loc[87]] as const);
   if (dateTerme__1.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[25]);
   }
   else if (dateTerme__1.tag === "Present") {
     arg = dateTerme__1.value;
@@ -1624,16 +1889,16 @@ export function interetDuRemboursementAnticipe(interetDuRemboursementAnticipeIn:
   } else {
      nombreDeMois__1 = m;
   }
-  nombreDeMois__2 = R.present([nombreDeMois__1, loc[75]] as const);
+  nombreDeMois__2 = R.present([nombreDeMois__1, loc[89]] as const);
   if (nombreDeMois__2.tag === "Absent") {
-    R.error("NoValue", loc[20]);
+    R.error("NoValue", loc[26]);
   }
   else if (nombreDeMois__2.tag === "Present") {
     arg = nombreDeMois__2.value;
     nombreDeMois = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[90]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1676,19 +1941,19 @@ export function interetDuRemboursementAnticipe(interetDuRemboursementAnticipeIn:
     interet1 = false;
   }
   if ((!interet1)) {
-    interet__1 = R.present([R.multMonRat(creanceRestantAImputer, R.divRatRat(loc[78], R.mulRat(tauxDeLInteretLegal, R.decimalOfInteger(nombreDeMois)), R.Decimal.of("12"))), loc[77]] as const);
+    interet__1 = R.present([R.multMonRat(creanceRestantAImputer, R.divRatRat(loc[92], R.mulRat(tauxDeLInteretLegal, R.decimalOfInteger(nombreDeMois)), R.Decimal.of("12"))), loc[91]] as const);
   } else {
      interet__1 = R.absent;
   }
   if (interet__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[27]);
   }
   else if (interet__1.tag === "Present") {
     arg = interet__1.value;
     interet = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[93]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1731,12 +1996,12 @@ export function interetDuRemboursementAnticipe(interetDuRemboursementAnticipeIn:
     remboursement1 = false;
   }
   if ((!remboursement1)) {
-    remboursement__1 = R.present([(creanceRestantAImputer - interet), loc[80]] as const);
+    remboursement__1 = R.present([(creanceRestantAImputer - interet), loc[94]] as const);
   } else {
      remboursement__1 = R.absent;
   }
   if (remboursement__1.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[28]);
   }
   else if (remboursement__1.tag === "Present") {
     arg = remboursement__1.value;
@@ -1754,9 +2019,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 6, 6) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[82]] as const);
+  texte__1 = R.present([result1.texte, loc[96]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[95]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -1800,7 +2065,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[83]);
+    R.error("AssertionFailed", loc[97]);
   }
   return { texte: texte };
 }
@@ -1813,9 +2078,9 @@ export function testSousLaLimite(testSousLaLimiteIn: TestSousLaLimiteIn): TestSo
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2025, 12, 31), deficitIn: BigInt(30000000), montantOptionIn: BigInt(30000000), beneficePrecedentIn: BigInt(50000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[85]] as const);
+  r__1 = R.present([result1, loc[99]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[84]);
+    R.error("NoValue", loc[98]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1823,15 +2088,15 @@ export function testSousLaLimite(testSousLaLimiteIn: TestSousLaLimiteIn): TestSo
   }
   if ((!(r.limite === BigInt(50000000)))) {
     r;
-    R.error("AssertionFailed", loc[86]);
+    R.error("AssertionFailed", loc[100]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(30000000)))) {
     r;
-    R.error("AssertionFailed", loc[87]);
+    R.error("AssertionFailed", loc[101]);
   }
   if ((!(r.deficitReportableEnAvant === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[102]);
   }
   return { r: r };
 }
@@ -1844,9 +2109,9 @@ export function testPlafondDuMillion(testPlafondDuMillionIn: TestPlafondDuMillio
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2025, 12, 31), deficitIn: BigInt(250000000), montantOptionIn: BigInt(250000000), beneficePrecedentIn: BigInt(300000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[90]] as const);
+  r__1 = R.present([result1, loc[104]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[103]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1854,15 +2119,15 @@ export function testPlafondDuMillion(testPlafondDuMillionIn: TestPlafondDuMillio
   }
   if ((!(r.limite === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[91]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[92]);
+    R.error("AssertionFailed", loc[106]);
   }
   if ((!(r.deficitReportableEnAvant === BigInt(150000000)))) {
     r;
-    R.error("AssertionFailed", loc[93]);
+    R.error("AssertionFailed", loc[107]);
   }
   return { r: r };
 }
@@ -1875,9 +2140,9 @@ export function testFractionDistribuee(testFractionDistribueeIn: TestFractionDis
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2024, 6, 30), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(80000000), beneficeDistribueIn: BigInt(60000000), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[95]] as const);
+  r__1 = R.present([result1, loc[109]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[108]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1885,11 +2150,11 @@ export function testFractionDistribuee(testFractionDistribueeIn: TestFractionDis
   }
   if ((!(r.limite === BigInt(20000000)))) {
     r;
-    R.error("AssertionFailed", loc[96]);
+    R.error("AssertionFailed", loc[110]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(20000000)))) {
     r;
-    R.error("AssertionFailed", loc[97]);
+    R.error("AssertionFailed", loc[111]);
   }
   return { r: r };
 }
@@ -1902,9 +2167,9 @@ export function testOptionPartielle(testOptionPartielleIn: TestOptionPartielleIn
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(50000000), montantOptionIn: BigInt(10000000), beneficePrecedentIn: BigInt(80000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(5000000), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[99]] as const);
+  r__1 = R.present([result1, loc[113]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[98]);
+    R.error("NoValue", loc[112]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1912,15 +2177,15 @@ export function testOptionPartielle(testOptionPartielleIn: TestOptionPartielleIn
   }
   if ((!(r.limite === BigInt(75000000)))) {
     r;
-    R.error("AssertionFailed", loc[100]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(10000000)))) {
     r;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[115]);
   }
   if ((!(r.deficitReportableEnAvant === BigInt(40000000)))) {
     r;
-    R.error("AssertionFailed", loc[102]);
+    R.error("AssertionFailed", loc[116]);
   }
   return { r: r };
 }
@@ -1933,9 +2198,9 @@ export function testFusion(testFusionIn: TestFusionIn): TestFusion {
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(80000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: true });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[104]] as const);
+  r__1 = R.present([result1, loc[118]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[103]);
+    R.error("NoValue", loc[117]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1943,7 +2208,7 @@ export function testFusion(testFusionIn: TestFusionIn): TestFusion {
   }
   if ((!(r.deficitReporteEnArriere === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[119]);
   }
   return { r: r };
 }
@@ -1956,9 +2221,9 @@ export function testAvant2013(testAvant2013In: TestAvant2013In): TestAvant2013 {
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2013, 6, 6), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(80000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[107]] as const);
+  r__1 = R.present([result1, loc[121]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[106]);
+    R.error("NoValue", loc[120]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1966,7 +2231,7 @@ export function testAvant2013(testAvant2013In: TestAvant2013In): TestAvant2013 {
   }
   if ((!(r.deficitReporteEnArriere === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[108]);
+    R.error("AssertionFailed", loc[122]);
   }
   return { r: r };
 }
@@ -1979,9 +2244,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2025, 12, 31), deficitIn: BigInt(8589934592), montantOptionIn: BigInt(8589934592), beneficePrecedentIn: BigInt(8589934592), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[110]] as const);
+  r__1 = R.present([result1, loc[124]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[109]);
+    R.error("NoValue", loc[123]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -1989,11 +2254,11 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.deficitReporteEnArriere === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[111]);
+    R.error("AssertionFailed", loc[125]);
   }
   if ((!(r.deficitReportableEnAvant === BigInt(8489934592)))) {
     r;
-    R.error("AssertionFailed", loc[112]);
+    R.error("AssertionFailed", loc[126]);
   }
   return { r: r };
 }
@@ -2006,9 +2271,9 @@ export function testVersion2014(testVersion2014In: TestVersion2014In): TestVersi
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2016, 12, 31), deficitIn: BigInt(30000000), montantOptionIn: BigInt(30000000), beneficePrecedentIn: BigInt(200000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[114]] as const);
+  r__1 = R.present([result1, loc[128]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[113]);
+    R.error("NoValue", loc[127]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2016,7 +2281,7 @@ export function testVersion2014(testVersion2014In: TestVersion2014In): TestVersi
   }
   if ((!(r.deficitReporteEnArriere === BigInt(30000000)))) {
     r;
-    R.error("AssertionFailed", loc[115]);
+    R.error("AssertionFailed", loc[129]);
   }
   return { r: r };
 }
@@ -2029,9 +2294,9 @@ export function testVeille2023(testVeille2023In: TestVeille2023In): TestVeille20
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2022, 12, 31), deficitIn: BigInt(150000000), montantOptionIn: BigInt(150000000), beneficePrecedentIn: BigInt(300000000), beneficeDistribueIn: BigInt(0), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(0), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[117]] as const);
+  r__1 = R.present([result1, loc[131]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[116]);
+    R.error("NoValue", loc[130]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2039,7 +2304,7 @@ export function testVeille2023(testVeille2023In: TestVeille2023In): TestVeille20
   }
   if ((!(r.deficitReporteEnArriere === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[118]);
+    R.error("AssertionFailed", loc[132]);
   }
   return { r: r };
 }
@@ -2052,9 +2317,9 @@ export function testCreditsEtDistribution(testCreditsEtDistributionIn: TestCredi
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(20000000), beneficeDistribueIn: BigInt(5000000), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(3000000), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[120]] as const);
+  r__1 = R.present([result1, loc[134]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[133]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2062,19 +2327,19 @@ export function testCreditsEtDistribution(testCreditsEtDistributionIn: TestCredi
   }
   if ((!(r.beneficeCreditsExclu === BigInt(2250000)))) {
     r;
-    R.error("AssertionFailed", loc[121]);
+    R.error("AssertionFailed", loc[135]);
   }
   if ((!(r.limite === BigInt(12750000)))) {
     r;
-    R.error("AssertionFailed", loc[122]);
+    R.error("AssertionFailed", loc[136]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(12750000)))) {
     r;
-    R.error("AssertionFailed", loc[123]);
+    R.error("AssertionFailed", loc[137]);
   }
   if ((!(r.deficitReportableEnAvant === BigInt(37250000)))) {
     r;
-    R.error("AssertionFailed", loc[124]);
+    R.error("AssertionFailed", loc[138]);
   }
   return { r: r };
 }
@@ -2087,9 +2352,9 @@ export function testCreditsEtExonere(testCreditsEtExonereIn: TestCreditsEtExoner
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(25000000), beneficeDistribueIn: BigInt(5000000), beneficeExcluIn: BigInt(5000000), beneficeImpotPayeParCreditsIn: BigInt(3000000), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[126]] as const);
+  r__1 = R.present([result1, loc[140]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[139]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2097,11 +2362,11 @@ export function testCreditsEtExonere(testCreditsEtExonereIn: TestCreditsEtExoner
   }
   if ((!(r.beneficeCreditsExclu === BigInt(2250000)))) {
     r;
-    R.error("AssertionFailed", loc[127]);
+    R.error("AssertionFailed", loc[141]);
   }
   if ((!(r.limite === BigInt(12750000)))) {
     r;
-    R.error("AssertionFailed", loc[128]);
+    R.error("AssertionFailed", loc[142]);
   }
   return { r: r };
 }
@@ -2114,9 +2379,9 @@ export function testCreditsTotalementDistribue(testCreditsTotalementDistribueIn:
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(50000000), montantOptionIn: BigInt(50000000), beneficePrecedentIn: BigInt(20000000), beneficeDistribueIn: BigInt(20000000), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(3000000), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[130]] as const);
+  r__1 = R.present([result1, loc[144]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[143]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2124,11 +2389,11 @@ export function testCreditsTotalementDistribue(testCreditsTotalementDistribueIn:
   }
   if ((!(r.beneficeCreditsExclu === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[131]);
+    R.error("AssertionFailed", loc[145]);
   }
   if ((!(r.limite === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[132]);
+    R.error("AssertionFailed", loc[146]);
   }
   return { r: r };
 }
@@ -2141,9 +2406,9 @@ export function testCreditsAuDelaDe2Puissance31(testCreditsAuDelaDe2Puissance31I
   let arg!: readonly [ReportEnArriere, R.SourcePosition];
   result = reportEnArriere({ dateAppreciationIn: R.date(2026, 12, 31), deficitIn: BigInt(8589934592), montantOptionIn: BigInt(8589934592), beneficePrecedentIn: BigInt(8589934592), beneficeDistribueIn: BigInt(4294967296), beneficeExcluIn: BigInt(0), beneficeImpotPayeParCreditsIn: BigInt(1000000000), optionExclueIn: false });
   result1 = { beneficeCreditsExclu: result.beneficeCreditsExclu, limite: result.limite, deficitReporteEnArriere: result.deficitReporteEnArriere, deficitReportableEnAvant: result.deficitReportableEnAvant };
-  r__1 = R.present([result1, loc[134]] as const);
+  r__1 = R.present([result1, loc[148]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[147]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2151,11 +2416,11 @@ export function testCreditsAuDelaDe2Puissance31(testCreditsAuDelaDe2Puissance31I
   }
   if ((!(r.beneficeCreditsExclu === BigInt(500000000)))) {
     r;
-    R.error("AssertionFailed", loc[135]);
+    R.error("AssertionFailed", loc[149]);
   }
   if ((!(r.deficitReporteEnArriere === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[136]);
+    R.error("AssertionFailed", loc[150]);
   }
   return { r: r };
 }
@@ -2168,9 +2433,9 @@ export function testUtilisationPremiereAnnee(testUtilisationPremiereAnneeIn: Tes
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2024, 12, 31), creanceDisponibleIn: BigInt(5000000), dateClotureExerciceIn: R.date(2025, 12, 31), impotDuIn: BigInt(2000000) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[138]] as const);
+  r__1 = R.present([result1, loc[152]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[137]);
+    R.error("NoValue", loc[151]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2178,23 +2443,23 @@ export function testUtilisationPremiereAnnee(testUtilisationPremiereAnneeIn: Tes
   }
   if ((!(R.compareDate(r.premiereCloture, R.date(2025, 1, 1)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[153]);
   }
   if ((!(R.compareDate(r.derniereCloture, R.date(2029, 12, 31)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[140]);
+    R.error("AssertionFailed", loc[154]);
   }
   if ((!r.utilisable)) {
     r;
-    R.error("AssertionFailed", loc[141]);
+    R.error("AssertionFailed", loc[155]);
   }
   if ((!(r.creanceUtilisee === BigInt(2000000)))) {
     r;
-    R.error("AssertionFailed", loc[142]);
+    R.error("AssertionFailed", loc[156]);
   }
   if ((!(r.creanceRestante === BigInt(3000000)))) {
     r;
-    R.error("AssertionFailed", loc[143]);
+    R.error("AssertionFailed", loc[157]);
   }
   return { r: r };
 }
@@ -2207,9 +2472,9 @@ export function testUtilisationMemeAnnee(testUtilisationMemeAnneeIn: TestUtilisa
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2024, 6, 30), creanceDisponibleIn: BigInt(5000000), dateClotureExerciceIn: R.date(2024, 12, 31), impotDuIn: BigInt(2000000) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[145]] as const);
+  r__1 = R.present([result1, loc[159]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[144]);
+    R.error("NoValue", loc[158]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2217,15 +2482,15 @@ export function testUtilisationMemeAnnee(testUtilisationMemeAnneeIn: TestUtilisa
   }
   if ((!(!r.utilisable))) {
     r;
-    R.error("AssertionFailed", loc[146]);
+    R.error("AssertionFailed", loc[160]);
   }
   if ((!(r.creanceUtilisee === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[147]);
+    R.error("AssertionFailed", loc[161]);
   }
   if ((!(r.creanceRestante === BigInt(5000000)))) {
     r;
-    R.error("AssertionFailed", loc[148]);
+    R.error("AssertionFailed", loc[162]);
   }
   return { r: r };
 }
@@ -2238,9 +2503,9 @@ export function testUtilisationDernierJour(testUtilisationDernierJourIn: TestUti
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2024, 6, 30), creanceDisponibleIn: BigInt(5000000), dateClotureExerciceIn: R.date(2029, 12, 31), impotDuIn: BigInt(8000000) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[150]] as const);
+  r__1 = R.present([result1, loc[164]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[149]);
+    R.error("NoValue", loc[163]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2248,15 +2513,15 @@ export function testUtilisationDernierJour(testUtilisationDernierJourIn: TestUti
   }
   if ((!r.utilisable)) {
     r;
-    R.error("AssertionFailed", loc[151]);
+    R.error("AssertionFailed", loc[165]);
   }
   if ((!(r.creanceUtilisee === BigInt(5000000)))) {
     r;
-    R.error("AssertionFailed", loc[152]);
+    R.error("AssertionFailed", loc[166]);
   }
   if ((!(r.creanceRestante === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[153]);
+    R.error("AssertionFailed", loc[167]);
   }
   return { r: r };
 }
@@ -2269,9 +2534,9 @@ export function testUtilisationTropTard(testUtilisationTropTardIn: TestUtilisati
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2024, 6, 30), creanceDisponibleIn: BigInt(5000000), dateClotureExerciceIn: R.date(2030, 3, 31), impotDuIn: BigInt(8000000) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[155]] as const);
+  r__1 = R.present([result1, loc[169]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[154]);
+    R.error("NoValue", loc[168]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2279,7 +2544,7 @@ export function testUtilisationTropTard(testUtilisationTropTardIn: TestUtilisati
   }
   if ((!(!r.utilisable))) {
     r;
-    R.error("AssertionFailed", loc[156]);
+    R.error("AssertionFailed", loc[170]);
   }
   return { r: r };
 }
@@ -2292,9 +2557,9 @@ export function testUtilisationAvant(testUtilisationAvantIn: TestUtilisationAvan
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2013, 6, 6), creanceDisponibleIn: BigInt(5000000), dateClotureExerciceIn: R.date(2014, 12, 31), impotDuIn: BigInt(8000000) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[158]] as const);
+  r__1 = R.present([result1, loc[172]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[157]);
+    R.error("NoValue", loc[171]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2302,7 +2567,7 @@ export function testUtilisationAvant(testUtilisationAvantIn: TestUtilisationAvan
   }
   if ((!(!r.utilisable))) {
     r;
-    R.error("AssertionFailed", loc[159]);
+    R.error("AssertionFailed", loc[173]);
   }
   return { r: r };
 }
@@ -2315,9 +2580,9 @@ export function testUtilisationAuDelaDe2Puissance31(testUtilisationAuDelaDe2Puis
   let arg!: readonly [UtilisationDeLaCreance, R.SourcePosition];
   result = utilisationDeLaCreance({ dateAppreciationIn: R.date(2026, 12, 31), creanceDisponibleIn: BigInt(8589934592), dateClotureExerciceIn: R.date(2027, 12, 31), impotDuIn: BigInt(4294967296) });
   result1 = { premiereCloture: result.premiereCloture, derniereCloture: result.derniereCloture, utilisable: result.utilisable, creanceUtilisee: result.creanceUtilisee, creanceRestante: result.creanceRestante };
-  r__1 = R.present([result1, loc[161]] as const);
+  r__1 = R.present([result1, loc[175]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[160]);
+    R.error("NoValue", loc[174]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2325,11 +2590,11 @@ export function testUtilisationAuDelaDe2Puissance31(testUtilisationAuDelaDe2Puis
   }
   if ((!(r.creanceUtilisee === BigInt(4294967296)))) {
     r;
-    R.error("AssertionFailed", loc[162]);
+    R.error("AssertionFailed", loc[176]);
   }
   if ((!(r.creanceRestante === BigInt(4294967296)))) {
     r;
-    R.error("AssertionFailed", loc[163]);
+    R.error("AssertionFailed", loc[177]);
   }
   return { r: r };
 }
@@ -2342,9 +2607,9 @@ export function testInteretAnticipe(testInteretAnticipeIn: TestInteretAnticipeIn
   let arg!: readonly [InteretDuRemboursementAnticipe, R.SourcePosition];
   result = interetDuRemboursementAnticipe({ dateAppreciationIn: R.date(2022, 12, 31), creanceRestantAImputerIn: BigInt(10000000), dateDemandeIn: R.date(2025, 3, 31), tauxDeLInteretLegalIn: R.Decimal.of("1/25") });
   result1 = { debut: result.debut, dateTerme: result.dateTerme, nombreDeMois: result.nombreDeMois, interet: result.interet, remboursement: result.remboursement };
-  r__1 = R.present([result1, loc[165]] as const);
+  r__1 = R.present([result1, loc[179]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[164]);
+    R.error("NoValue", loc[178]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2352,23 +2617,23 @@ export function testInteretAnticipe(testInteretAnticipeIn: TestInteretAnticipeIn
   }
   if ((!(R.compareDate(r.debut, R.date(2025, 4, 1)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[180]);
   }
   if ((!(R.compareDate(r.dateTerme, R.date(2027, 12, 31)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[167]);
+    R.error("AssertionFailed", loc[181]);
   }
   if ((!(r.nombreDeMois === BigInt(33)))) {
     r;
-    R.error("AssertionFailed", loc[168]);
+    R.error("AssertionFailed", loc[182]);
   }
   if ((!(r.interet === BigInt(1100000)))) {
     r;
-    R.error("AssertionFailed", loc[169]);
+    R.error("AssertionFailed", loc[183]);
   }
   if ((!(r.remboursement === BigInt(8900000)))) {
     r;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[184]);
   }
   return { r: r };
 }
@@ -2381,9 +2646,9 @@ export function testInteretDecembre(testInteretDecembreIn: TestInteretDecembreIn
   let arg!: readonly [InteretDuRemboursementAnticipe, R.SourcePosition];
   result = interetDuRemboursementAnticipe({ dateAppreciationIn: R.date(2019, 12, 31), creanceRestantAImputerIn: BigInt(3000000000), dateDemandeIn: R.date(2024, 11, 30), tauxDeLInteretLegalIn: R.Decimal.of("371/10000") });
   result1 = { debut: result.debut, dateTerme: result.dateTerme, nombreDeMois: result.nombreDeMois, interet: result.interet, remboursement: result.remboursement };
-  r__1 = R.present([result1, loc[172]] as const);
+  r__1 = R.present([result1, loc[186]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[171]);
+    R.error("NoValue", loc[185]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2391,15 +2656,15 @@ export function testInteretDecembre(testInteretDecembreIn: TestInteretDecembreIn
   }
   if ((!(r.nombreDeMois === BigInt(1)))) {
     r;
-    R.error("AssertionFailed", loc[173]);
+    R.error("AssertionFailed", loc[187]);
   }
   if ((!(r.interet === BigInt(9275000)))) {
     r;
-    R.error("AssertionFailed", loc[174]);
+    R.error("AssertionFailed", loc[188]);
   }
   if ((!(r.remboursement === BigInt(2990725000)))) {
     r;
-    R.error("AssertionFailed", loc[175]);
+    R.error("AssertionFailed", loc[189]);
   }
   return { r: r };
 }
@@ -2412,9 +2677,9 @@ export function testInteretApresLeTerme(testInteretApresLeTermeIn: TestInteretAp
   let arg!: readonly [InteretDuRemboursementAnticipe, R.SourcePosition];
   result = interetDuRemboursementAnticipe({ dateAppreciationIn: R.date(2019, 12, 31), creanceRestantAImputerIn: BigInt(100000), dateDemandeIn: R.date(2024, 12, 1), tauxDeLInteretLegalIn: R.Decimal.of("1/20") });
   result1 = { debut: result.debut, dateTerme: result.dateTerme, nombreDeMois: result.nombreDeMois, interet: result.interet, remboursement: result.remboursement };
-  r__1 = R.present([result1, loc[177]] as const);
+  r__1 = R.present([result1, loc[191]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[176]);
+    R.error("NoValue", loc[190]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2422,11 +2687,11 @@ export function testInteretApresLeTerme(testInteretApresLeTermeIn: TestInteretAp
   }
   if ((!(r.nombreDeMois === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[178]);
+    R.error("AssertionFailed", loc[192]);
   }
   if ((!(r.interet === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[179]);
+    R.error("AssertionFailed", loc[193]);
   }
   return { r: r };
 }
@@ -2439,9 +2704,9 @@ export function testInteretArrondi(testInteretArrondiIn: TestInteretArrondiIn): 
   let arg!: readonly [InteretDuRemboursementAnticipe, R.SourcePosition];
   result = interetDuRemboursementAnticipe({ dateAppreciationIn: R.date(2023, 12, 31), creanceRestantAImputerIn: BigInt(123457), dateDemandeIn: R.date(2028, 5, 10), tauxDeLInteretLegalIn: R.Decimal.of("103/2500") });
   result1 = { debut: result.debut, dateTerme: result.dateTerme, nombreDeMois: result.nombreDeMois, interet: result.interet, remboursement: result.remboursement };
-  r__1 = R.present([result1, loc[181]] as const);
+  r__1 = R.present([result1, loc[195]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[180]);
+    R.error("NoValue", loc[194]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2449,11 +2714,11 @@ export function testInteretArrondi(testInteretArrondiIn: TestInteretArrondiIn): 
   }
   if ((!(r.nombreDeMois === BigInt(7)))) {
     r;
-    R.error("AssertionFailed", loc[182]);
+    R.error("AssertionFailed", loc[196]);
   }
   if ((!(r.interet === BigInt(2967)))) {
     r;
-    R.error("AssertionFailed", loc[183]);
+    R.error("AssertionFailed", loc[197]);
   }
   return { r: r };
 }
@@ -2466,9 +2731,9 @@ export function testRemboursementAuTerme(testRemboursementAuTermeIn: TestRembour
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2019, 12, 31), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(2000000), dateDemandeIn: R.date(2025, 1, 1), procedureOuverteIn: false, procedureDeConciliationIn: false });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[185]] as const);
+  r__1 = R.present([result1, loc[199]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[184]);
+    R.error("NoValue", loc[198]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2476,19 +2741,19 @@ export function testRemboursementAuTerme(testRemboursementAuTermeIn: TestRembour
   }
   if ((!(R.compareDate(r.dateTerme, R.date(2024, 12, 31)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[186]);
+    R.error("AssertionFailed", loc[200]);
   }
   if ((!(r.creanceNonUtilisee === BigInt(3000000)))) {
     r;
-    R.error("AssertionFailed", loc[187]);
+    R.error("AssertionFailed", loc[201]);
   }
   if ((!r.remboursableAuTerme)) {
     r;
-    R.error("AssertionFailed", loc[188]);
+    R.error("AssertionFailed", loc[202]);
   }
   if ((!(r.montantRemboursable === BigInt(3000000)))) {
     r;
-    R.error("AssertionFailed", loc[189]);
+    R.error("AssertionFailed", loc[203]);
   }
   return { r: r };
 }
@@ -2501,9 +2766,9 @@ export function testRemboursementLeJourDuTerme(testRemboursementLeJourDuTermeIn:
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2019, 12, 31), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(2000000), dateDemandeIn: R.date(2024, 12, 31), procedureOuverteIn: false, procedureDeConciliationIn: false });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[191]] as const);
+  r__1 = R.present([result1, loc[205]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[190]);
+    R.error("NoValue", loc[204]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2511,11 +2776,11 @@ export function testRemboursementLeJourDuTerme(testRemboursementLeJourDuTermeIn:
   }
   if ((!(!r.remboursableAuTerme))) {
     r;
-    R.error("AssertionFailed", loc[192]);
+    R.error("AssertionFailed", loc[206]);
   }
   if ((!(r.montantRemboursable === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[193]);
+    R.error("AssertionFailed", loc[207]);
   }
   return { r: r };
 }
@@ -2528,9 +2793,9 @@ export function testRemboursementExerciceDecale(testRemboursementExerciceDecaleI
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2023, 6, 30), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(6000000), dateDemandeIn: R.date(2029, 2, 1), procedureOuverteIn: false, procedureDeConciliationIn: false });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[195]] as const);
+  r__1 = R.present([result1, loc[209]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[194]);
+    R.error("NoValue", loc[208]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2538,15 +2803,15 @@ export function testRemboursementExerciceDecale(testRemboursementExerciceDecaleI
   }
   if ((!(R.compareDate(r.dateTerme, R.date(2028, 12, 31)) === 0))) {
     r;
-    R.error("AssertionFailed", loc[196]);
+    R.error("AssertionFailed", loc[210]);
   }
   if ((!(r.creanceNonUtilisee === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[197]);
+    R.error("AssertionFailed", loc[211]);
   }
   if ((!(r.montantRemboursable === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[198]);
+    R.error("AssertionFailed", loc[212]);
   }
   return { r: r };
 }
@@ -2559,9 +2824,9 @@ export function testConciliation2020(testConciliation2020In: TestConciliation202
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2020, 12, 31), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(0), dateDemandeIn: R.date(2022, 3, 1), procedureOuverteIn: true, procedureDeConciliationIn: true });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[200]] as const);
+  r__1 = R.present([result1, loc[214]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[199]);
+    R.error("NoValue", loc[213]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2569,11 +2834,11 @@ export function testConciliation2020(testConciliation2020In: TestConciliation202
   }
   if ((!(!r.remboursementAnticipePossible))) {
     r;
-    R.error("AssertionFailed", loc[201]);
+    R.error("AssertionFailed", loc[215]);
   }
   if ((!(r.montantRemboursable === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[202]);
+    R.error("AssertionFailed", loc[216]);
   }
   return { r: r };
 }
@@ -2586,9 +2851,9 @@ export function testConciliation2021(testConciliation2021In: TestConciliation202
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2021, 1, 1), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(0), dateDemandeIn: R.date(2022, 3, 1), procedureOuverteIn: true, procedureDeConciliationIn: true });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[204]] as const);
+  r__1 = R.present([result1, loc[218]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[203]);
+    R.error("NoValue", loc[217]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2596,11 +2861,11 @@ export function testConciliation2021(testConciliation2021In: TestConciliation202
   }
   if ((!r.remboursementAnticipePossible)) {
     r;
-    R.error("AssertionFailed", loc[205]);
+    R.error("AssertionFailed", loc[219]);
   }
   if ((!(r.montantRemboursable === BigInt(5000000)))) {
     r;
-    R.error("AssertionFailed", loc[206]);
+    R.error("AssertionFailed", loc[220]);
   }
   return { r: r };
 }
@@ -2613,9 +2878,9 @@ export function testRedressement2016(testRedressement2016In: TestRedressement201
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2016, 12, 31), creanceIn: BigInt(5000000), creanceUtiliseeIn: BigInt(1000000), dateDemandeIn: R.date(2018, 3, 1), procedureOuverteIn: true, procedureDeConciliationIn: false });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[208]] as const);
+  r__1 = R.present([result1, loc[222]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[207]);
+    R.error("NoValue", loc[221]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2623,11 +2888,11 @@ export function testRedressement2016(testRedressement2016In: TestRedressement201
   }
   if ((!r.remboursementAnticipePossible)) {
     r;
-    R.error("AssertionFailed", loc[209]);
+    R.error("AssertionFailed", loc[223]);
   }
   if ((!(r.montantRemboursable === BigInt(4000000)))) {
     r;
-    R.error("AssertionFailed", loc[210]);
+    R.error("AssertionFailed", loc[224]);
   }
   return { r: r };
 }
@@ -2640,9 +2905,9 @@ export function testRemboursementAuDelaDe2Puissance31(testRemboursementAuDelaDe2
   let arg!: readonly [RemboursementDeLaCreance, R.SourcePosition];
   result = remboursementDeLaCreance({ dateAppreciationIn: R.date(2020, 12, 31), creanceIn: BigInt(8589934592), creanceUtiliseeIn: BigInt(100), dateDemandeIn: R.date(2026, 1, 1), procedureOuverteIn: false, procedureDeConciliationIn: false });
   result1 = { dateTerme: result.dateTerme, creanceNonUtilisee: result.creanceNonUtilisee, remboursableAuTerme: result.remboursableAuTerme, remboursementAnticipePossible: result.remboursementAnticipePossible, montantRemboursable: result.montantRemboursable };
-  r__1 = R.present([result1, loc[212]] as const);
+  r__1 = R.present([result1, loc[226]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[211]);
+    R.error("NoValue", loc[225]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -2650,7 +2915,142 @@ export function testRemboursementAuDelaDe2Puissance31(testRemboursementAuDelaDe2
   }
   if ((!(r.montantRemboursable === BigInt(8589934492)))) {
     r;
-    R.error("AssertionFailed", loc[213]);
+    R.error("AssertionFailed", loc[227]);
+  }
+  return { r: r };
+}
+
+export function testCreanceTauxNormal(testCreanceTauxNormalIn: TestCreanceTauxNormalIn): TestCreanceTauxNormal {
+  let r!: MontantDeLaCreance;
+  let result!: MontantDeLaCreance;
+  let result1!: MontantDeLaCreance;
+  let r__1!: R.Option<readonly [MontantDeLaCreance, R.SourcePosition]>;
+  let arg!: readonly [MontantDeLaCreance, R.SourcePosition];
+  result = montantDeLaCreance({ dateAppreciationIn: R.date(2026, 12, 31), dateCloturePrecedentIn: R.date(2025, 12, 31), beneficeImposePrecedentIn: BigInt(80000000), deficitReporteEnArriereIn: BigInt(30000000), chiffreAffairesPrecedentIn: BigInt(2000000000), dureeExercicePrecedentIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
+  result1 = { applicable: result.applicable, impotPaye: result.impotPaye, impotRecalcule: result.impotRecalcule, creance: result.creance };
+  r__1 = R.present([result1, loc[229]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[228]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!r.applicable)) {
+    r;
+    R.error("AssertionFailed", loc[230]);
+  }
+  if ((!(r.impotPaye === BigInt(20000000)))) {
+    r;
+    R.error("AssertionFailed", loc[231]);
+  }
+  if ((!(r.impotRecalcule === BigInt(12500000)))) {
+    r;
+    R.error("AssertionFailed", loc[232]);
+  }
+  if ((!(r.creance === BigInt(7500000)))) {
+    r;
+    R.error("AssertionFailed", loc[233]);
+  }
+  return { r: r };
+}
+
+export function testCreanceTauxReduit(testCreanceTauxReduitIn: TestCreanceTauxReduitIn): TestCreanceTauxReduit {
+  let r!: MontantDeLaCreance;
+  let result!: MontantDeLaCreance;
+  let result1!: MontantDeLaCreance;
+  let r__1!: R.Option<readonly [MontantDeLaCreance, R.SourcePosition]>;
+  let arg!: readonly [MontantDeLaCreance, R.SourcePosition];
+  result = montantDeLaCreance({ dateAppreciationIn: R.date(2026, 12, 31), dateCloturePrecedentIn: R.date(2025, 12, 31), beneficeImposePrecedentIn: BigInt(10000000), deficitReporteEnArriereIn: BigInt(8000000), chiffreAffairesPrecedentIn: BigInt(100000000), dureeExercicePrecedentIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
+  result1 = { applicable: result.applicable, impotPaye: result.impotPaye, impotRecalcule: result.impotRecalcule, creance: result.creance };
+  r__1 = R.present([result1, loc[235]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[234]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.creance === BigInt(1775000)))) {
+    r;
+    R.error("AssertionFailed", loc[236]);
+  }
+  return { r: r };
+}
+
+export function testCreancePrecedentAvant2023(testCreancePrecedentAvant2023In: TestCreancePrecedentAvant2023In): TestCreancePrecedentAvant2023 {
+  let r!: MontantDeLaCreance;
+  let result!: MontantDeLaCreance;
+  let result1!: MontantDeLaCreance;
+  let r__1!: R.Option<readonly [MontantDeLaCreance, R.SourcePosition]>;
+  let arg!: readonly [MontantDeLaCreance, R.SourcePosition];
+  result = montantDeLaCreance({ dateAppreciationIn: R.date(2023, 12, 31), dateCloturePrecedentIn: R.date(2022, 12, 31), beneficeImposePrecedentIn: BigInt(80000000), deficitReporteEnArriereIn: BigInt(30000000), chiffreAffairesPrecedentIn: BigInt(2000000000), dureeExercicePrecedentIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
+  result1 = { applicable: result.applicable, impotPaye: result.impotPaye, impotRecalcule: result.impotRecalcule, creance: result.creance };
+  r__1 = R.present([result1, loc[238]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[237]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[239]);
+  }
+  if ((!(r.creance === BigInt(0)))) {
+    r;
+    R.error("AssertionFailed", loc[240]);
+  }
+  return { r: r };
+}
+
+export function testCreanceAvant(testCreanceAvantIn: TestCreanceAvantIn): TestCreanceAvant {
+  let r!: MontantDeLaCreance;
+  let result!: MontantDeLaCreance;
+  let result1!: MontantDeLaCreance;
+  let r__1!: R.Option<readonly [MontantDeLaCreance, R.SourcePosition]>;
+  let arg!: readonly [MontantDeLaCreance, R.SourcePosition];
+  result = montantDeLaCreance({ dateAppreciationIn: R.date(2013, 6, 6), dateCloturePrecedentIn: R.date(2025, 12, 31), beneficeImposePrecedentIn: BigInt(80000000), deficitReporteEnArriereIn: BigInt(30000000), chiffreAffairesPrecedentIn: BigInt(2000000000), dureeExercicePrecedentIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: true });
+  result1 = { applicable: result.applicable, impotPaye: result.impotPaye, impotRecalcule: result.impotRecalcule, creance: result.creance };
+  r__1 = R.present([result1, loc[242]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[241]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.applicable))) {
+    r;
+    R.error("AssertionFailed", loc[243]);
+  }
+  return { r: r };
+}
+
+export function testCreanceGrandsMontants(testCreanceGrandsMontantsIn: TestCreanceGrandsMontantsIn): TestCreanceGrandsMontants {
+  let r!: MontantDeLaCreance;
+  let result!: MontantDeLaCreance;
+  let result1!: MontantDeLaCreance;
+  let r__1!: R.Option<readonly [MontantDeLaCreance, R.SourcePosition]>;
+  let arg!: readonly [MontantDeLaCreance, R.SourcePosition];
+  result = montantDeLaCreance({ dateAppreciationIn: R.date(2026, 12, 13), dateCloturePrecedentIn: R.date(2025, 12, 31), beneficeImposePrecedentIn: BigInt(5000000000), deficitReporteEnArriereIn: BigInt(100000000), chiffreAffairesPrecedentIn: BigInt(20000000000), dureeExercicePrecedentIn: R.inj("MoisEntiers", BigInt(12), 0), capitalEntierementLibereIn: true, detentionPersonnesPhysiquesIn: false });
+  result1 = { applicable: result.applicable, impotPaye: result.impotPaye, impotRecalcule: result.impotRecalcule, creance: result.creance };
+  r__1 = R.present([result1, loc[245]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[244]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.impotPaye === BigInt(1250000000)))) {
+    r;
+    R.error("AssertionFailed", loc[246]);
+  }
+  if ((!(r.creance === BigInt(25000000)))) {
+    r;
+    R.error("AssertionFailed", loc[247]);
   }
   return { r: r };
 }
@@ -2661,9 +3061,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[81], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[95], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[81], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[95], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -2973,23 +3373,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationPremiereAnnee1 = testUtilisationPremiereAnnee({  });
     if ((!(R.compareDate(testUtilisationPremiereAnnee1.r.premiereCloture, R.date(2025, 1, 1)) === 0))) {
       testUtilisationPremiereAnnee1;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationPremiereAnnee1.r.derniereCloture, R.date(2029, 12, 31)) === 0))) {
       testUtilisationPremiereAnnee1;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationPremiereAnnee1.r.utilisable === true))) {
       testUtilisationPremiereAnnee1;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationPremiereAnnee1.r.creanceUtilisee === BigInt(2000000)))) {
       testUtilisationPremiereAnnee1;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationPremiereAnnee1.r.creanceRestante === BigInt(3000000)))) {
       testUtilisationPremiereAnnee1;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationPremiereAnneeTest = testUtilisationPremiereAnnee1;
     return testUtilisationPremiereAnneeTest;
@@ -3000,23 +3400,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationMemeAnnee1 = testUtilisationMemeAnnee({  });
     if ((!(R.compareDate(testUtilisationMemeAnnee1.r.premiereCloture, R.date(2025, 1, 1)) === 0))) {
       testUtilisationMemeAnnee1;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationMemeAnnee1.r.derniereCloture, R.date(2029, 12, 31)) === 0))) {
       testUtilisationMemeAnnee1;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationMemeAnnee1.r.utilisable === false))) {
       testUtilisationMemeAnnee1;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationMemeAnnee1.r.creanceUtilisee === BigInt(0)))) {
       testUtilisationMemeAnnee1;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationMemeAnnee1.r.creanceRestante === BigInt(5000000)))) {
       testUtilisationMemeAnnee1;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationMemeAnneeTest = testUtilisationMemeAnnee1;
     return testUtilisationMemeAnneeTest;
@@ -3027,23 +3427,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationDernierJour1 = testUtilisationDernierJour({  });
     if ((!(R.compareDate(testUtilisationDernierJour1.r.premiereCloture, R.date(2025, 1, 1)) === 0))) {
       testUtilisationDernierJour1;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationDernierJour1.r.derniereCloture, R.date(2029, 12, 31)) === 0))) {
       testUtilisationDernierJour1;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationDernierJour1.r.utilisable === true))) {
       testUtilisationDernierJour1;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationDernierJour1.r.creanceUtilisee === BigInt(5000000)))) {
       testUtilisationDernierJour1;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationDernierJour1.r.creanceRestante === BigInt(0)))) {
       testUtilisationDernierJour1;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationDernierJourTest = testUtilisationDernierJour1;
     return testUtilisationDernierJourTest;
@@ -3054,23 +3454,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationTropTard1 = testUtilisationTropTard({  });
     if ((!(R.compareDate(testUtilisationTropTard1.r.premiereCloture, R.date(2025, 1, 1)) === 0))) {
       testUtilisationTropTard1;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationTropTard1.r.derniereCloture, R.date(2029, 12, 31)) === 0))) {
       testUtilisationTropTard1;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationTropTard1.r.utilisable === false))) {
       testUtilisationTropTard1;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationTropTard1.r.creanceUtilisee === BigInt(0)))) {
       testUtilisationTropTard1;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationTropTard1.r.creanceRestante === BigInt(5000000)))) {
       testUtilisationTropTard1;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationTropTardTest = testUtilisationTropTard1;
     return testUtilisationTropTardTest;
@@ -3081,23 +3481,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationAvant1 = testUtilisationAvant({  });
     if ((!(R.compareDate(testUtilisationAvant1.r.premiereCloture, R.date(2014, 1, 1)) === 0))) {
       testUtilisationAvant1;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationAvant1.r.derniereCloture, R.date(2018, 12, 31)) === 0))) {
       testUtilisationAvant1;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAvant1.r.utilisable === false))) {
       testUtilisationAvant1;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAvant1.r.creanceUtilisee === BigInt(0)))) {
       testUtilisationAvant1;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAvant1.r.creanceRestante === BigInt(5000000)))) {
       testUtilisationAvant1;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationAvantTest = testUtilisationAvant1;
     return testUtilisationAvantTest;
@@ -3108,23 +3508,23 @@ export const __tests: Record<string, () => unknown> = {
     testUtilisationAuDelaDe2Puissance311 = testUtilisationAuDelaDe2Puissance31({  });
     if ((!(R.compareDate(testUtilisationAuDelaDe2Puissance311.r.premiereCloture, R.date(2027, 1, 1)) === 0))) {
       testUtilisationAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[7], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[13], "Automatic test for première_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testUtilisationAuDelaDe2Puissance311.r.derniereCloture, R.date(2031, 12, 31)) === 0))) {
       testUtilisationAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[8], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[14], "Automatic test for dernière_clôture: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAuDelaDe2Puissance311.r.utilisable === true))) {
       testUtilisationAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[9], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[15], "Automatic test for utilisable: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAuDelaDe2Puissance311.r.creanceUtilisee === BigInt(4294967296)))) {
       testUtilisationAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[10], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[16], "Automatic test for créance_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testUtilisationAuDelaDe2Puissance311.r.creanceRestante === BigInt(4294967296)))) {
       testUtilisationAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[11], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[17], "Automatic test for créance_restante: inconsistency between interpreter and runtime detected");
     }
     testUtilisationAuDelaDe2Puissance31Test = testUtilisationAuDelaDe2Puissance311;
     return testUtilisationAuDelaDe2Puissance31Test;
@@ -3135,23 +3535,23 @@ export const __tests: Record<string, () => unknown> = {
     testInteretAnticipe1 = testInteretAnticipe({  });
     if ((!(R.compareDate(testInteretAnticipe1.r.debut, R.date(2025, 4, 1)) === 0))) {
       testInteretAnticipe1;
-      R.error("AssertionFailed", loc[18], "Automatic test for début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for début: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testInteretAnticipe1.r.dateTerme, R.date(2027, 12, 31)) === 0))) {
       testInteretAnticipe1;
-      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretAnticipe1.r.nombreDeMois === BigInt(33)))) {
       testInteretAnticipe1;
-      R.error("AssertionFailed", loc[20], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretAnticipe1.r.interet === BigInt(1100000)))) {
       testInteretAnticipe1;
-      R.error("AssertionFailed", loc[21], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretAnticipe1.r.remboursement === BigInt(8900000)))) {
       testInteretAnticipe1;
-      R.error("AssertionFailed", loc[22], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
     }
     testInteretAnticipeTest = testInteretAnticipe1;
     return testInteretAnticipeTest;
@@ -3162,23 +3562,23 @@ export const __tests: Record<string, () => unknown> = {
     testInteretDecembre1 = testInteretDecembre({  });
     if ((!(R.compareDate(testInteretDecembre1.r.debut, R.date(2024, 12, 1)) === 0))) {
       testInteretDecembre1;
-      R.error("AssertionFailed", loc[18], "Automatic test for début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for début: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testInteretDecembre1.r.dateTerme, R.date(2024, 12, 31)) === 0))) {
       testInteretDecembre1;
-      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretDecembre1.r.nombreDeMois === BigInt(1)))) {
       testInteretDecembre1;
-      R.error("AssertionFailed", loc[20], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretDecembre1.r.interet === BigInt(9275000)))) {
       testInteretDecembre1;
-      R.error("AssertionFailed", loc[21], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretDecembre1.r.remboursement === BigInt(2990725000)))) {
       testInteretDecembre1;
-      R.error("AssertionFailed", loc[22], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
     }
     testInteretDecembreTest = testInteretDecembre1;
     return testInteretDecembreTest;
@@ -3189,23 +3589,23 @@ export const __tests: Record<string, () => unknown> = {
     testInteretApresLeTerme1 = testInteretApresLeTerme({  });
     if ((!(R.compareDate(testInteretApresLeTerme1.r.debut, R.date(2025, 1, 1)) === 0))) {
       testInteretApresLeTerme1;
-      R.error("AssertionFailed", loc[18], "Automatic test for début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for début: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testInteretApresLeTerme1.r.dateTerme, R.date(2024, 12, 31)) === 0))) {
       testInteretApresLeTerme1;
-      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretApresLeTerme1.r.nombreDeMois === BigInt(0)))) {
       testInteretApresLeTerme1;
-      R.error("AssertionFailed", loc[20], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretApresLeTerme1.r.interet === BigInt(0)))) {
       testInteretApresLeTerme1;
-      R.error("AssertionFailed", loc[21], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretApresLeTerme1.r.remboursement === BigInt(100000)))) {
       testInteretApresLeTerme1;
-      R.error("AssertionFailed", loc[22], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
     }
     testInteretApresLeTermeTest = testInteretApresLeTerme1;
     return testInteretApresLeTermeTest;
@@ -3216,23 +3616,23 @@ export const __tests: Record<string, () => unknown> = {
     testInteretArrondi1 = testInteretArrondi({  });
     if ((!(R.compareDate(testInteretArrondi1.r.debut, R.date(2028, 6, 1)) === 0))) {
       testInteretArrondi1;
-      R.error("AssertionFailed", loc[18], "Automatic test for début: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[24], "Automatic test for début: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testInteretArrondi1.r.dateTerme, R.date(2028, 12, 31)) === 0))) {
       testInteretArrondi1;
-      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[25], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretArrondi1.r.nombreDeMois === BigInt(7)))) {
       testInteretArrondi1;
-      R.error("AssertionFailed", loc[20], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[26], "Automatic test for nombre_de_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretArrondi1.r.interet === BigInt(2967)))) {
       testInteretArrondi1;
-      R.error("AssertionFailed", loc[21], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[27], "Automatic test for intérêt: inconsistency between interpreter and runtime detected");
     }
     if ((!(testInteretArrondi1.r.remboursement === BigInt(120490)))) {
       testInteretArrondi1;
-      R.error("AssertionFailed", loc[22], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[28], "Automatic test for remboursement: inconsistency between interpreter and runtime detected");
     }
     testInteretArrondiTest = testInteretArrondi1;
     return testInteretArrondiTest;
@@ -3243,23 +3643,23 @@ export const __tests: Record<string, () => unknown> = {
     testRemboursementAuTerme1 = testRemboursementAuTerme({  });
     if ((!(R.compareDate(testRemboursementAuTerme1.r.dateTerme, R.date(2024, 12, 31)) === 0))) {
       testRemboursementAuTerme1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuTerme1.r.creanceNonUtilisee === BigInt(3000000)))) {
       testRemboursementAuTerme1;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuTerme1.r.remboursableAuTerme === true))) {
       testRemboursementAuTerme1;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuTerme1.r.remboursementAnticipePossible === false))) {
       testRemboursementAuTerme1;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuTerme1.r.montantRemboursable === BigInt(3000000)))) {
       testRemboursementAuTerme1;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testRemboursementAuTermeTest = testRemboursementAuTerme1;
     return testRemboursementAuTermeTest;
@@ -3270,23 +3670,23 @@ export const __tests: Record<string, () => unknown> = {
     testRemboursementLeJourDuTerme1 = testRemboursementLeJourDuTerme({  });
     if ((!(R.compareDate(testRemboursementLeJourDuTerme1.r.dateTerme, R.date(2024, 12, 31)) === 0))) {
       testRemboursementLeJourDuTerme1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementLeJourDuTerme1.r.creanceNonUtilisee === BigInt(3000000)))) {
       testRemboursementLeJourDuTerme1;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementLeJourDuTerme1.r.remboursableAuTerme === false))) {
       testRemboursementLeJourDuTerme1;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementLeJourDuTerme1.r.remboursementAnticipePossible === false))) {
       testRemboursementLeJourDuTerme1;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementLeJourDuTerme1.r.montantRemboursable === BigInt(0)))) {
       testRemboursementLeJourDuTerme1;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testRemboursementLeJourDuTermeTest = testRemboursementLeJourDuTerme1;
     return testRemboursementLeJourDuTermeTest;
@@ -3297,23 +3697,23 @@ export const __tests: Record<string, () => unknown> = {
     testRemboursementExerciceDecale1 = testRemboursementExerciceDecale({  });
     if ((!(R.compareDate(testRemboursementExerciceDecale1.r.dateTerme, R.date(2028, 12, 31)) === 0))) {
       testRemboursementExerciceDecale1;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementExerciceDecale1.r.creanceNonUtilisee === BigInt(0)))) {
       testRemboursementExerciceDecale1;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementExerciceDecale1.r.remboursableAuTerme === true))) {
       testRemboursementExerciceDecale1;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementExerciceDecale1.r.remboursementAnticipePossible === false))) {
       testRemboursementExerciceDecale1;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementExerciceDecale1.r.montantRemboursable === BigInt(0)))) {
       testRemboursementExerciceDecale1;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testRemboursementExerciceDecaleTest = testRemboursementExerciceDecale1;
     return testRemboursementExerciceDecaleTest;
@@ -3324,23 +3724,23 @@ export const __tests: Record<string, () => unknown> = {
     testConciliation20201 = testConciliation2020({  });
     if ((!(R.compareDate(testConciliation20201.r.dateTerme, R.date(2025, 12, 31)) === 0))) {
       testConciliation20201;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20201.r.creanceNonUtilisee === BigInt(5000000)))) {
       testConciliation20201;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20201.r.remboursableAuTerme === false))) {
       testConciliation20201;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20201.r.remboursementAnticipePossible === false))) {
       testConciliation20201;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20201.r.montantRemboursable === BigInt(0)))) {
       testConciliation20201;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testConciliation2020Test = testConciliation20201;
     return testConciliation2020Test;
@@ -3351,23 +3751,23 @@ export const __tests: Record<string, () => unknown> = {
     testConciliation20211 = testConciliation2021({  });
     if ((!(R.compareDate(testConciliation20211.r.dateTerme, R.date(2026, 12, 31)) === 0))) {
       testConciliation20211;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20211.r.creanceNonUtilisee === BigInt(5000000)))) {
       testConciliation20211;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20211.r.remboursableAuTerme === false))) {
       testConciliation20211;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20211.r.remboursementAnticipePossible === true))) {
       testConciliation20211;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testConciliation20211.r.montantRemboursable === BigInt(5000000)))) {
       testConciliation20211;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testConciliation2021Test = testConciliation20211;
     return testConciliation2021Test;
@@ -3378,23 +3778,23 @@ export const __tests: Record<string, () => unknown> = {
     testRedressement20161 = testRedressement2016({  });
     if ((!(R.compareDate(testRedressement20161.r.dateTerme, R.date(2021, 12, 31)) === 0))) {
       testRedressement20161;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedressement20161.r.creanceNonUtilisee === BigInt(4000000)))) {
       testRedressement20161;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedressement20161.r.remboursableAuTerme === false))) {
       testRedressement20161;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedressement20161.r.remboursementAnticipePossible === true))) {
       testRedressement20161;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedressement20161.r.montantRemboursable === BigInt(4000000)))) {
       testRedressement20161;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testRedressement2016Test = testRedressement20161;
     return testRedressement2016Test;
@@ -3405,26 +3805,141 @@ export const __tests: Record<string, () => unknown> = {
     testRemboursementAuDelaDe2Puissance311 = testRemboursementAuDelaDe2Puissance31({  });
     if ((!(R.compareDate(testRemboursementAuDelaDe2Puissance311.r.dateTerme, R.date(2025, 12, 31)) === 0))) {
       testRemboursementAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[13], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[19], "Automatic test for date_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuDelaDe2Puissance311.r.creanceNonUtilisee === BigInt(8589934492)))) {
       testRemboursementAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[14], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[20], "Automatic test for créance_non_utilisée: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuDelaDe2Puissance311.r.remboursableAuTerme === true))) {
       testRemboursementAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[15], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[21], "Automatic test for remboursable_au_terme: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuDelaDe2Puissance311.r.remboursementAnticipePossible === false))) {
       testRemboursementAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[16], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[22], "Automatic test for remboursement_anticipé_possible: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRemboursementAuDelaDe2Puissance311.r.montantRemboursable === BigInt(8589934492)))) {
       testRemboursementAuDelaDe2Puissance311;
-      R.error("AssertionFailed", loc[17], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[23], "Automatic test for montant_remboursable: inconsistency between interpreter and runtime detected");
     }
     testRemboursementAuDelaDe2Puissance31Test = testRemboursementAuDelaDe2Puissance311;
     return testRemboursementAuDelaDe2Puissance31Test;
+  },
+  "TestCréanceTauxNormal": () => {
+    let testCreanceTauxNormal1!: TestCreanceTauxNormal;
+    let testCreanceTauxNormalTest!: TestCreanceTauxNormal;
+    testCreanceTauxNormal1 = testCreanceTauxNormal({  });
+    if ((!(testCreanceTauxNormal1.r.applicable === true))) {
+      testCreanceTauxNormal1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxNormal1.r.impotPaye === BigInt(20000000)))) {
+      testCreanceTauxNormal1;
+      R.error("AssertionFailed", loc[9], "Automatic test for impôt_payé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxNormal1.r.impotRecalcule === BigInt(12500000)))) {
+      testCreanceTauxNormal1;
+      R.error("AssertionFailed", loc[10], "Automatic test for impôt_recalculé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxNormal1.r.creance === BigInt(7500000)))) {
+      testCreanceTauxNormal1;
+      R.error("AssertionFailed", loc[11], "Automatic test for créance: inconsistency between interpreter and runtime detected");
+    }
+    testCreanceTauxNormalTest = testCreanceTauxNormal1;
+    return testCreanceTauxNormalTest;
+  },
+  "TestCréanceTauxRéduit": () => {
+    let testCreanceTauxReduit1!: TestCreanceTauxReduit;
+    let testCreanceTauxReduitTest!: TestCreanceTauxReduit;
+    testCreanceTauxReduit1 = testCreanceTauxReduit({  });
+    if ((!(testCreanceTauxReduit1.r.applicable === true))) {
+      testCreanceTauxReduit1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxReduit1.r.impotPaye === BigInt(2075000)))) {
+      testCreanceTauxReduit1;
+      R.error("AssertionFailed", loc[9], "Automatic test for impôt_payé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxReduit1.r.impotRecalcule === BigInt(300000)))) {
+      testCreanceTauxReduit1;
+      R.error("AssertionFailed", loc[10], "Automatic test for impôt_recalculé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceTauxReduit1.r.creance === BigInt(1775000)))) {
+      testCreanceTauxReduit1;
+      R.error("AssertionFailed", loc[11], "Automatic test for créance: inconsistency between interpreter and runtime detected");
+    }
+    testCreanceTauxReduitTest = testCreanceTauxReduit1;
+    return testCreanceTauxReduitTest;
+  },
+  "TestCréancePrécédentAvant2023": () => {
+    let testCreancePrecedentAvant20231!: TestCreancePrecedentAvant2023;
+    let testCreancePrecedentAvant2023Test!: TestCreancePrecedentAvant2023;
+    testCreancePrecedentAvant20231 = testCreancePrecedentAvant2023({  });
+    if ((!(testCreancePrecedentAvant20231.r.applicable === false))) {
+      testCreancePrecedentAvant20231;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreancePrecedentAvant20231.r.impotPaye === BigInt(0)))) {
+      testCreancePrecedentAvant20231;
+      R.error("AssertionFailed", loc[9], "Automatic test for impôt_payé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreancePrecedentAvant20231.r.impotRecalcule === BigInt(0)))) {
+      testCreancePrecedentAvant20231;
+      R.error("AssertionFailed", loc[10], "Automatic test for impôt_recalculé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreancePrecedentAvant20231.r.creance === BigInt(0)))) {
+      testCreancePrecedentAvant20231;
+      R.error("AssertionFailed", loc[11], "Automatic test for créance: inconsistency between interpreter and runtime detected");
+    }
+    testCreancePrecedentAvant2023Test = testCreancePrecedentAvant20231;
+    return testCreancePrecedentAvant2023Test;
+  },
+  "TestCréanceAvant": () => {
+    let testCreanceAvant1!: TestCreanceAvant;
+    let testCreanceAvantTest!: TestCreanceAvant;
+    testCreanceAvant1 = testCreanceAvant({  });
+    if ((!(testCreanceAvant1.r.applicable === false))) {
+      testCreanceAvant1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceAvant1.r.impotPaye === BigInt(0)))) {
+      testCreanceAvant1;
+      R.error("AssertionFailed", loc[9], "Automatic test for impôt_payé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceAvant1.r.impotRecalcule === BigInt(0)))) {
+      testCreanceAvant1;
+      R.error("AssertionFailed", loc[10], "Automatic test for impôt_recalculé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceAvant1.r.creance === BigInt(0)))) {
+      testCreanceAvant1;
+      R.error("AssertionFailed", loc[11], "Automatic test for créance: inconsistency between interpreter and runtime detected");
+    }
+    testCreanceAvantTest = testCreanceAvant1;
+    return testCreanceAvantTest;
+  },
+  "TestCréanceGrandsMontants": () => {
+    let testCreanceGrandsMontants1!: TestCreanceGrandsMontants;
+    let testCreanceGrandsMontantsTest!: TestCreanceGrandsMontants;
+    testCreanceGrandsMontants1 = testCreanceGrandsMontants({  });
+    if ((!(testCreanceGrandsMontants1.r.applicable === true))) {
+      testCreanceGrandsMontants1;
+      R.error("AssertionFailed", loc[8], "Automatic test for applicable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceGrandsMontants1.r.impotPaye === BigInt(1250000000)))) {
+      testCreanceGrandsMontants1;
+      R.error("AssertionFailed", loc[9], "Automatic test for impôt_payé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceGrandsMontants1.r.impotRecalcule === BigInt(1225000000)))) {
+      testCreanceGrandsMontants1;
+      R.error("AssertionFailed", loc[10], "Automatic test for impôt_recalculé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testCreanceGrandsMontants1.r.creance === BigInt(25000000)))) {
+      testCreanceGrandsMontants1;
+      R.error("AssertionFailed", loc[11], "Automatic test for créance: inconsistency between interpreter and runtime detected");
+    }
+    testCreanceGrandsMontantsTest = testCreanceGrandsMontants1;
+    return testCreanceGrandsMontantsTest;
   },
 }
 

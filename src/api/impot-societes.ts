@@ -290,6 +290,69 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
   }
 }
 
+// Amount of the claim born of the carry-back (CGI art. 220 quinquies, I, fourth paragraph)
+
+export interface CarryBackClaimInput {
+  /** Closing day of the loss-making exercice, for which the option is exercised. */
+  asOf: string
+  /** Closing day of the previous exercice, whose IS is recomputed. */
+  previousClosing: string
+  /** Profit of the previous exercice taxed at the rates of CGI 219, I. */
+  previousTaxedProfitCents: number
+  /** Deficit carried back (carryBack().carriedBackCents). */
+  carriedBackCents: number
+  /** Chiffre d'affaires of the previous exercice. */
+  previousTurnoverCents: number
+  previousLength: ExerciceLength
+  capitalFullyPaidUp: boolean
+  heldByNaturalPersons75: boolean
+}
+
+export interface CarryBackClaim {
+  /** IS of the previous exercice at the rates of CGI 219, I (reduced SME rate included). */
+  taxPaidCents: number
+  /** The same IS on the profit less the deficit carried back. */
+  taxRecomputedCents: number
+  /** The excess of IS: the claim. */
+  claimCents: number
+}
+
+/**
+ * The claim born of the carry-back: "l'excédent d'impôt sur les sociétés
+ * résultant de l'application du premier alinéa", the IS of the previous
+ * exercice at the rates of CGI 219, I as in force at its closing, less the
+ * IS at the same rates once the deficit is deducted. No rule when the
+ * previous exercice closed before 2023-01-01 (CGI 219 is held from its
+ * 2023 version).
+ */
+export function carryBackClaim(input: CarryBackClaimInput): Dated<CarryBackClaim> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const previous = day(input.previousClosing)
+  const is = Is.texteApplicable({ dateAppreciationIn: previous }).texte
+  const r = Cb.montantDeLaCreance({
+    dateAppreciationIn: asOf,
+    dateCloturePrecedentIn: previous,
+    beneficeImposePrecedentIn: money(input.previousTaxedProfitCents, 'previousTaxedProfitCents'),
+    deficitReporteEnArriereIn: money(input.carriedBackCents, 'carriedBackCents'),
+    chiffreAffairesPrecedentIn: money(input.previousTurnoverCents, 'previousTurnoverCents'),
+    dureeExercicePrecedentIn: lengthOf(input.previousLength),
+    capitalEntierementLibereIn: input.capitalFullyPaidUp,
+    detentionPersonnesPhysiquesIn: input.heldByNaturalPersons75,
+  })
+  if (!r.applicable || is.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...CARRY_BACK_SOURCES[texte.tag], ...IS_SOURCES[is.tag]],
+    taxPaidCents: cents(r.impotPaye),
+    taxRecomputedCents: cents(r.impotRecalcule),
+    claimCents: cents(r.creance),
+  }
+}
+
 // Claim born of the carry-back: use against the IS and refund (CGI art. 220 quinquies, I, fifth and sixth paragraphs)
 
 export interface CarryBackClaimUseInput {
