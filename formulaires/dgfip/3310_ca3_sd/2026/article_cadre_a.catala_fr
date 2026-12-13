@@ -19,7 +19,9 @@ déclarant reporte. Ce qui s'y calcule :
   d'imposition.
 
 Le classement d'une opération sur une ligne (A1 ou A2, E1, E2 ou F2...) est
-laissé au déclarant.
+laissé au déclarant, sauf ce que la notice nomme : le champ LigneDeLOpération
+place une cession d'immobilisation ligne A2 et une importation (hors produits
+pétroliers) ligne A4.
 
 Le champ CodeDeCase donne le code de case que le formulaire imprime à côté
 de chaque ligne du cadre (A1 : 0979, B2 : 0031, F2 : 0034...).
@@ -76,6 +78,16 @@ déclaration énumération LigneDuCadreA:
   -- LigneF7
   -- LigneF8
   -- LigneF9
+
+déclaration énumération OpérationParticulière:
+  # Cession d'immobilisation.
+  -- CessionDImmobilisation
+  # Importation autre que de produits pétroliers.
+  -- Importation
+
+déclaration champ d'application LigneDeLOpération:
+  entrée opération contenu OpérationParticulière
+  résultat ligne contenu LigneDuCadreA
 
 déclaration champ d'application CodeDeCase:
   entrée ligne contenu LigneDuCadreA
@@ -292,6 +304,19 @@ ou de la Réunion ;
 provenance de la France métropolitaine, d'un autre Etat membre de la
 Communauté européenne, des départements de la Guadeloupe, de la Guyane, de
 Mayotte, ou de la Martinique.
+
+```catala
+champ d'application LigneDeLOpération:
+  # A2 : « Indiquer le montant hors TVA des opérations taxables particulières
+  # qui ne constituent pas votre chiffre d'affaires courant, notamment : les
+  # cessions d'immobilisations » ; A4 : « le montant hors TVA des
+  # importations taxables autres que celles portant sur les produits
+  # pétroliers ».
+  définition ligne égal à
+    selon opération sous forme
+    -- CessionDImmobilisation: LigneA2
+    -- Importation: LigneA4
+```
 
 **✔ Ligne A5 :**
 
@@ -688,4 +713,17 @@ champ d'application TestCodesDeCases:
   assertion a1.code = 979
   assertion b2.code = 31
   assertion f9.code = 61
+
+#[test]
+déclaration champ d'application TestLignesDesOpérations:
+  résultat cession contenu LigneDeLOpération
+  résultat importation contenu LigneDeLOpération
+
+champ d'application TestLignesDesOpérations:
+  définition cession égal à résultat de LigneDeLOpération avec {
+    -- opération: CessionDImmobilisation }
+  assertion cession.ligne = LigneA2
+  définition importation égal à résultat de LigneDeLOpération avec {
+    -- opération: Importation }
+  assertion importation.ligne = LigneA4
 ```
