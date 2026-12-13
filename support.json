@@ -291,9 +291,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -576,9 +595,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -864,9 +902,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -1149,9 +1206,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -1707,9 +1783,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -1995,9 +2090,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -2280,9 +2394,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -2834,9 +2967,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
@@ -3657,9 +3809,28 @@
     }
    },
    "obligations": {
-    "supported": [],
-    "partial": [],
-    "missing": [],
+    "supported": [
+     "IS-2571",
+     "IS-2572",
+     "IS-CSB",
+     "IS-CRL",
+     "IS-2039",
+     "IS-SUMPTUARY",
+     "IS-243-BIS"
+    ],
+    "partial": [
+     "IS-2065",
+     "IS-2573",
+     "IS-CREDITS",
+     "IS-ASSETS-TAX",
+     "IS-GROUP"
+    ],
+    "missing": [
+     "IS-2067",
+     "IS-EXCEPTIONAL",
+     "IS-CESSATION",
+     "IS-2257"
+    ],
     "out-of-scope": []
    }
   },
