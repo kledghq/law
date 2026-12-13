@@ -2,6 +2,7 @@
  "taggedDomains": [
   "company-law",
   "corporate-tax",
+  "fec",
   "forms",
   "local-taxes",
   "other",
@@ -114,7 +115,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -393,7 +394,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -675,7 +676,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -954,7 +955,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -1223,7 +1224,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -1500,7 +1501,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -1782,7 +1783,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -2061,7 +2062,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -2328,7 +2329,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -2603,7 +2604,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -2868,7 +2869,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -3131,7 +3132,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -3408,7 +3409,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,
@@ -3670,7 +3671,7 @@
     },
     "fec": {
      "state": "gaps",
-     "tagged": false,
+     "tagged": true,
      "rules": 63,
      "counts": {
       "calls": 46,

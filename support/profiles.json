@@ -9,7 +9,8 @@
       "forms",
       "payroll",
       "local-taxes",
-      "other"
+      "other",
+      "fec"
     ]
   },
   "profiles": [
