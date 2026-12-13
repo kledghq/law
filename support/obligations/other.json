@@ -18,10 +18,9 @@
       "kledg": {
         "status": "partial",
         "where": [
-          "lib/deadlines/engine.ts",
-          "lib/deadlines/rules.ts"
+          "lib/fees-return/"
         ],
-        "note": "Deadline only: feesReturnDue and feesReturnThreshold, shown when the das2 setting (off by default) is on (tests engine.test.ts). Missing: the beneficiaries and amounts from the books (6222, 6226, 651 per supplier, with SIRET and address from the Tiers), the threshold per beneficiary and the declaration or its file; undeclaredSumsFine is not called. Simple case: fees paid to a few French freelancers, each above 1 200 € a year."
+        "note": "Kledg reads the amounts paid per supplier in the calendar year (VAT included, invoices matched to payments), splits them by category, shows SIRET, address and profession, lists fees paid without a supplier account, applies the threshold, due date and fines from @kledg/law, and produces a PDF and a CSV of the online form's fields (fees-return.test.ts, fees-return.db.test.ts). Missing: the categories and their accounts are provisional in lib/fees-return/law-missing.ts; no TD-bilatéral file (needed above 50 beneficiaries, not in the simple case); benefits in kind and allowances are not read. Simple case: a SASU paying a few freelancers files online from the CSV."
       },
       "law": [
         "feesReturnDue",
