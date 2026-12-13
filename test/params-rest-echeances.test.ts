@@ -3,6 +3,7 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import {
   accountsApprovalRegime,
   accountsFilingRules,
+  payrollTaxAnnualReturnRules,
   cfeInstalmentPaymentDeadline,
   cfeRollPaymentDeadline,
   corporateTaxReturnDueRules,
@@ -105,5 +106,14 @@ describe('CFE payment deadlines (CGI art. 1731 B)', () => {
   })
   it('has no rule before 2011', () => {
     expect(cfeRollPaymentDeadline({ rollCollectionDate: '2010-12-31', currentYearTax: true }).applicable).toBe(false)
+  })
+})
+
+describe('payrollTaxAnnualReturnRules (CGI ann. III art. 369, 3 and 4)', () => {
+  it('gives 15 January, sixty days and six months from 2013', () => {
+    const r = payrollTaxAnnualReturnRules({ asOf: '2013-01-01' })
+    if (!r.applicable) throw new Error('no rule')
+    expect(r).toMatchObject({ januaryDay: 15, daysAfterTransferOrCessation: 60, monthsAfterDeath: 6 })
+    expect(payrollTaxAnnualReturnRules({ asOf: '2012-12-31' }).applicable).toBe(false)
   })
 })

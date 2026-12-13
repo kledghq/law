@@ -131,6 +131,14 @@ export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: numbe
   return { applicable: true, asOf: input.asOf, version, sources, dueDate: iso(r.dateLimite), admittedDueDate: t.applicable ? iso(t.dateAdmise) : null }
 }
 
+/** Delays of the annual payroll-tax return, form 2502 (CGI ann. III art. 369, 3 and 4): by the 15th of January of the next year, within sixty days of a transfer or end of business, within six months of the employer's death (each by 15 January at the latest). */
+export function payrollTaxAnnualReturnRules(input: { asOf: string }): Dated<{ januaryDay: number; daysAfterTransferOrCessation: number; monthsAfterDeath: number }> {
+  const version = payrollTaxVersion(input.asOf)
+  if (!version) return { applicable: false, asOf: input.asOf }
+  const r = PayrollTax.parametresDeclarationAnnuelle({ dateAppreciationIn: day(input.asOf) })
+  return { applicable: true, asOf: input.asOf, version, sources: [PAYROLL_TAX_SOURCE('3 et 4')], januaryDay: Number(r.jourJanvier), daysAfterTransferOrCessation: Number(r.joursCession), monthsAfterDeath: Number(r.moisDeces) }
+}
+
 /**
  * Whether the payment of a period carries the relevé of 369, 2: each
  * monthly or quarterly payment does (`byLaw`), never the annual payment
