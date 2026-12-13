@@ -9,9 +9,18 @@ part des déficits antérieurs déduite du bénéfice d'un exercice et le défic
 reportable à sa clôture : la déduction est limitée à 1 000 000 €, majorés de
 50 % du bénéfice qui excède ce montant. La limite de 1 000 000 € est majorée
 des abandons de créances consentis dans un accord de conciliation (C. com.
-L611-8) ou une procédure collective ; dans la rédaction de 2020 à 2023, aussi
-des abandons de créances mentionnés au 9° du 1 de l'article 39. Lecture
-retenue : « ce premier montant » est la limite ainsi majorée.
+L611-8) ou une procédure collective ; dans les rédactions du 26 avril 2020 au
+30 décembre 2023, aussi des abandons de créances mentionnés au 9° du 1 de
+l'article 39. Lecture retenue : « ce premier montant » est la limite ainsi
+majorée.
+
+**Rédactions tenues.** Depuis celle du 1er janvier 2013 (LEGIARTI000026947313),
+la première qui fixe 50 % et majore la limite des abandons de créances ; pour
+les rédactions antérieures à celle du 31 décembre 2020, seul le I est cité.
+Les rédactions de 2012 (60 %, sans majoration) ne sont pas écrites : la loi
+qui a fixé 50 % l'applique à des exercices clos avant le 1er janvier 2013,
+date de LEGI, et cette règle d'entrée en vigueur n'est pas dans l'article.
+Avant 2013, ImputationDéficits ne répond pas (AucunTexte).
 
 **Première période d'imposition (I, deuxième alinéa).** Le champ
 PremièrePériode donne, pour une entreprise créée à compter du 1er janvier
@@ -31,6 +40,14 @@ arrière (art. 220 quinquies) et le transfert des déficits (II) ne sont pas
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Cgi209_2013_01_01
+  -- Cgi209_2014_01_01
+  -- Cgi209_2014_12_30
+  -- Cgi209_2017_01_01
+  -- Cgi209_2018_01_01
+  -- Cgi209_2019_01_01
+  -- Cgi209_2020_01_01
+  -- Cgi209_2020_04_26
   -- Cgi209_2020_12_31
   -- Cgi209_2023_12_31
 
@@ -80,8 +97,48 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
-  étiquette version_1
+  étiquette depuis_2013_01_01
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2013-01-01|
+  conséquence égal à Cgi209_2013_01_01
+
+  étiquette depuis_2014_01_01
+  exception depuis_2013_01_01
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi209_2014_01_01
+
+  étiquette depuis_2014_12_30
+  exception depuis_2014_01_01
+  définition texte sous condition date_appréciation >= |2014-12-30|
+  conséquence égal à Cgi209_2014_12_30
+
+  étiquette depuis_2017_01_01
+  exception depuis_2014_12_30
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi209_2017_01_01
+
+  étiquette depuis_2018_01_01
+  exception depuis_2017_01_01
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi209_2018_01_01
+
+  étiquette depuis_2019_01_01
+  exception depuis_2018_01_01
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi209_2019_01_01
+
+  étiquette depuis_2020_01_01
+  exception depuis_2019_01_01
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi209_2020_01_01
+
+  étiquette depuis_2020_04_26
+  exception depuis_2020_01_01
+  définition texte sous condition date_appréciation >= |2020-04-26|
+  conséquence égal à Cgi209_2020_04_26
+
+  étiquette version_1
+  exception depuis_2020_04_26
   définition texte sous condition date_appréciation >= |2020-12-31|
   conséquence égal à Cgi209_2020_12_31
 
@@ -95,6 +152,448 @@ champ d'application ImputationDéficits:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition positif de montant égal à si montant > 0 € alors montant sinon 0 €
+```
+
+### Version du 2013-01-01 au 2014-01-01 | LEGIARTI000026947313
+
+(Le I seul.)
+
+I. Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45,53 A à 57,237 ter A et 302 septies A bis et en
+tenant compte uniquement des bénéfices réalisés dans les entreprises
+exploitées en France, de ceux mentionnés aux a, e, e bis et e ter du I de
+l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la France
+par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du montant
+des abandons de créances consentis à une société en application d'un accord
+constaté ou homologué dans les conditions prévues à l'article L. 611-8 du code
+de commerce ou dans le cadre d'une procédure de sauvegarde, de redressement
+judiciaire ou de liquidation judiciaire ouverte à son nom.
+
+```catala
+champ d'application ImputationDéficits:
+  # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
+  # montant des abandons de créances »
+  étiquette cgi_2013_01_01
+  définition limite sous condition texte sous forme Cgi209_2013_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2013_01_01
+  définition plafond sous condition texte sous forme Cgi209_2013_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2014-01-01 au 2014-12-30 | LEGIARTI000028434777
+
+(Le I seul.)
+
+I. Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45,53 A à 57,237 ter A et 302 septies A bis et en
+tenant compte uniquement des bénéfices réalisés dans les entreprises
+exploitées en France, de ceux mentionnés aux a, e, e bis et e ter du I de
+l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la France
+par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du montant
+des abandons de créances consentis à une société en application d'un accord
+constaté ou homologué dans les conditions prévues à l'article L. 611-8 du code
+de commerce ou dans le cadre d'une procédure de sauvegarde, de redressement
+judiciaire ou de liquidation judiciaire ouverte à son nom.
+
+```catala
+champ d'application ImputationDéficits:
+  # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
+  # montant des abandons de créances »
+  étiquette cgi_2014_01_01
+  définition limite sous condition texte sous forme Cgi209_2014_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2014_01_01
+  définition plafond sous condition texte sous forme Cgi209_2014_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2014-12-30 au 2017-01-01 | LEGIARTI000030059670
+
+(Le I seul.)
+
+I. Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45,53 A à 57, 108 à 117, 237 ter A et 302 septies
+A bis et en tenant compte uniquement des bénéfices réalisés dans les
+entreprises exploitées en France, de ceux mentionnés aux a, e, e bis et e ter
+du I de l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la
+France par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du montant
+des abandons de créances consentis à une société en application d'un accord
+constaté ou homologué dans les conditions prévues à l'article L. 611-8 du code
+de commerce ou dans le cadre d'une procédure de sauvegarde, de redressement
+judiciaire ou de liquidation judiciaire ouverte à son nom.
+
+```catala
+champ d'application ImputationDéficits:
+  # « La limite de 1 000 000 € mentionnée au troisième alinéa est majorée du
+  # montant des abandons de créances »
+  étiquette cgi_2014_12_30
+  définition limite sous condition texte sous forme Cgi209_2014_12_30 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2014_12_30
+  définition plafond sous condition texte sous forme Cgi209_2014_12_30 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2017-01-01 au 2018-01-01 | LEGIARTI000033805641
+
+(Le I seul.)
+
+I. – Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45, 53 A à 57, 108 à 117, 237 ter A et 302
+septies A bis et en tenant compte uniquement des bénéfices réalisés dans les
+entreprises exploitées en France, de ceux mentionnés aux a, e, e bis et e ter
+du I de l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la
+France par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances dans le
+cadre d'un accord constaté ou homologué dans les conditions prévues à
+l'article L. 611-8 du code de commerce ou lors d'une procédure de sauvegarde,
+de redressement judiciaire ou de liquidation judiciaire ouverte à leur nom, la
+limite de 1 000 000 € mentionnée à l'avant-dernier alinéa du présent article
+est majorée du montant desdits abandons de créances. (2)
+
+```catala
+champ d'application ImputationDéficits:
+  # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
+  # créances »
+  étiquette cgi_2017_01_01
+  définition limite sous condition texte sous forme Cgi209_2017_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2017_01_01
+  définition plafond sous condition texte sous forme Cgi209_2017_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036429568
+
+(Le I seul.)
+
+I. – Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45, 53 A à 57, 108 à 117, 237 ter A et 302
+septies A bis et en tenant compte uniquement des bénéfices réalisés dans les
+entreprises exploitées en France, de ceux mentionnés aux a, e, e bis et e ter
+du I de l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la
+France par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances dans le
+cadre d'un accord constaté ou homologué dans les conditions prévues à
+l'article L. 611-8 du code de commerce ou lors d'une procédure de sauvegarde,
+de redressement judiciaire ou de liquidation judiciaire ouverte à leur nom, la
+limite de 1 000 000 € mentionnée à l'avant-dernier alinéa du présent article
+est majorée du montant desdits abandons de créances. (2)
+
+```catala
+champ d'application ImputationDéficits:
+  # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
+  # créances »
+  étiquette cgi_2018_01_01
+  définition limite sous condition texte sous forme Cgi209_2018_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2018_01_01
+  définition plafond sous condition texte sous forme Cgi209_2018_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037987647
+
+(Le I seul.)
+
+I. – Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45, 53 A à 57, 108 à 117, 237 ter A et 302
+septies A bis et en tenant compte uniquement des bénéfices réalisés dans les
+entreprises exploitées en France, de ceux mentionnés aux a, e, e bis et e ter
+du I de l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la
+France par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances dans le
+cadre d'un accord constaté ou homologué dans les conditions prévues à
+l'article L. 611-8 du code de commerce ou lors d'une procédure de sauvegarde,
+de redressement judiciaire ou de liquidation judiciaire ouverte à leur nom, la
+limite de 1 000 000 € mentionnée à l'avant-dernier alinéa du présent article
+est majorée du montant desdits abandons de créances.
+
+```catala
+champ d'application ImputationDéficits:
+  # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
+  # créances »
+  étiquette cgi_2019_01_01
+  définition limite sous condition texte sous forme Cgi209_2019_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2019_01_01
+  définition plafond sous condition texte sous forme Cgi209_2019_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2020-01-01 au 2020-04-26 | LEGIARTI000041468094
+
+(Le I seul.)
+
+I. – Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45, 53 A à 57, 108 à 117, 237 ter A et 302
+septies A bis et en tenant compte uniquement des bénéfices réalisés dans les
+entreprises exploitées en France, de ceux mentionnés aux a, e, e bis et e ter
+du I de l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la
+France par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances dans le
+cadre d'un accord constaté ou homologué dans les conditions prévues à
+l'article L. 611-8 du code de commerce ou lors d'une procédure de sauvegarde,
+de redressement judiciaire ou de liquidation judiciaire ouverte à leur nom, la
+limite de 1 000 000 € mentionnée à l'avant-dernier alinéa du présent article
+est majorée du montant desdits abandons de créances.
+
+```catala
+champ d'application ImputationDéficits:
+  # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
+  # créances »
+  étiquette cgi_2020_01_01
+  définition limite sous condition texte sous forme Cgi209_2020_01_01 conséquence égal à
+    1 000 000 € + positif de abandons_procédure
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2020_01_01
+  définition plafond sous condition texte sous forme Cgi209_2020_01_01 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
+```
+
+### Version du 2020-04-26 au 2020-12-31 | LEGIARTI000041822733
+
+(Le I seul.)
+
+I. – Sous réserve des dispositions de la présente section, les bénéfices
+passibles de l'impôt sur les sociétés sont déterminés d'après les règles
+fixées par les articles 34 à 45,53 A à 57,108 à 117,237 ter A et 302 septies A
+bis et en tenant compte uniquement des bénéfices réalisés dans les entreprises
+exploitées en France, de ceux mentionnés aux a, e, e bis et e ter du I de
+l'article 164 B ainsi que de ceux dont l'imposition est attribuée à la France
+par une convention internationale relative aux doubles impositions.
+
+Toutefois, par dérogation aux dispositions du deuxième alinéa de l'article 37,
+l'impôt sur les sociétés dû par les entreprises créées à compter du 1er
+janvier 1984 est établi, lorsqu'aucun bilan n'est dressé au cours de la
+première année civile d'activité, sur les bénéfices de la période écoulée
+depuis le commencement des opérations jusqu'à la date de clôture du premier
+exercice et, au plus tard, jusqu'au 31 décembre de l'année suivant celle de la
+création.
+
+Sous réserve de l'option prévue à l'article 220 quinquies, en cas de déficit
+subi pendant un exercice, ce déficit est considéré comme une charge de
+l'exercice suivant et déduit du bénéfice réalisé pendant ledit exercice dans
+la limite d'un montant de 1 000 000 € majoré de 50 % du montant correspondant
+au bénéfice imposable dudit exercice excédant ce premier montant. Si ce
+bénéfice n'est pas suffisant pour que la déduction puisse être intégralement
+opérée, l'excédent du déficit est reporté dans les mêmes conditions sur les
+exercices suivants. Il en est de même de la fraction de déficit non admise en
+déduction en application de la première phrase du présent alinéa.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances dans le
+cadre d'un accord constaté ou homologué dans les conditions prévues à
+l'article L. 611-8 du code de commerce ou lors d'une procédure de sauvegarde,
+de redressement judiciaire ou de liquidation judiciaire ouverte à leur nom, la
+limite de 1 000 000 € mentionnée au troisième alinéa du présent I est majorée
+du montant desdits abandons de créances.
+
+Pour les sociétés auxquelles sont consentis des abandons de créances
+mentionnés au 9° du 1 de l'article 39, la limite de 1 000 000 € mentionnée au
+troisième alinéa du présent I est majorée du montant de ces abandons de
+créances.
+
+```catala
+champ d'application ImputationDéficits:
+  # « la limite de 1 000 000 € [...] est majorée du montant desdits abandons de
+  # créances » ; « mentionnés au 9° du 1 de l'article 39 »
+  étiquette cgi_2020_04_26
+  définition limite sous condition texte sous forme Cgi209_2020_04_26 conséquence égal à
+    1 000 000 € + positif de abandons_procédure + positif de abandons_article_39
+
+  # « dans la limite d'un montant de 1 000 000 € majoré de 50 % du montant
+  # correspondant au bénéfice imposable dudit exercice excédant ce premier
+  # montant »
+  étiquette cgi_2020_04_26
+  définition plafond sous condition texte sous forme Cgi209_2020_04_26 conséquence égal à
+    si résultat_fiscal <= 0 € alors 0 €
+    sinon si résultat_fiscal <= limite alors résultat_fiscal
+    sinon limite + (résultat_fiscal - limite) * 50 %
 ```
 
 ### Version du 2020-12-31 au 2023-12-31 | LEGIARTI000042909650
@@ -617,7 +1116,7 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2020-12-30| }).texte
+      { -- date_appréciation: |2012-12-31| }).texte
   assertion texte sous forme AucunTexte
 ```
 
@@ -762,4 +1261,57 @@ champ d'application TestPremièrePériode:
   assertion non courte.deux_périodes
   assertion non bilan.règle_applicable
   assertion bilan.fin_première_période = |2026-12-31|
+
+#[test]
+déclaration champ d'application TestRédactionsAntérieures:
+  résultat premier_jour contenu ImputationDéficits
+  résultat en_2019 contenu ImputationDéficits
+  résultat veille_du_9 contenu ImputationDéficits
+  résultat avec_le_9 contenu ImputationDéficits
+  résultat grand contenu ImputationDéficits
+
+champ d'application TestRédactionsAntérieures:
+  définition premier_jour égal à résultat de ImputationDéficits avec {
+    -- date_appréciation: |2013-01-01|
+    -- résultat_fiscal: 3 000 000 €
+    -- déficits_antérieurs: 5 000 000 €
+    -- abandons_procédure: 400 000 €
+    -- abandons_article_39: 200 000 €
+  }
+  assertion premier_jour.limite = 1 400 000 €
+  assertion premier_jour.plafond = 2 200 000 €
+  définition en_2019 égal à résultat de ImputationDéficits avec {
+    -- date_appréciation: |2019-12-31|
+    -- résultat_fiscal: 3 000 000 €
+    -- déficits_antérieurs: 5 000 000 €
+    -- abandons_procédure: 0 €
+    -- abandons_article_39: 0 €
+  }
+  assertion en_2019.plafond = 2 000 000 €
+  assertion en_2019.déficits_reportables = 3 000 000 €
+  définition veille_du_9 égal à résultat de ImputationDéficits avec {
+    -- date_appréciation: |2020-04-25|
+    -- résultat_fiscal: 3 000 000 €
+    -- déficits_antérieurs: 5 000 000 €
+    -- abandons_procédure: 0 €
+    -- abandons_article_39: 200 000 €
+  }
+  assertion veille_du_9.limite = 1 000 000 €
+  définition avec_le_9 égal à résultat de ImputationDéficits avec {
+    -- date_appréciation: |2020-04-26|
+    -- résultat_fiscal: 3 000 000 €
+    -- déficits_antérieurs: 5 000 000 €
+    -- abandons_procédure: 0 €
+    -- abandons_article_39: 200 000 €
+  }
+  assertion avec_le_9.limite = 1 200 000 €
+  définition grand égal à résultat de ImputationDéficits avec {
+    -- date_appréciation: |2016-12-31|
+    -- résultat_fiscal: 50 000 000 €
+    -- déficits_antérieurs: 100 000 000 €
+    -- abandons_procédure: 0 €
+    -- abandons_article_39: 0 €
+  }
+  assertion grand.plafond = 25 500 000 €
+  assertion grand.bénéfice_imposable = 24 500 000 €
 ```

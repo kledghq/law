@@ -18,98 +18,172 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 39, 12, 39, 17, ["Code général des impôts, article 209"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 50, 12, 50, 22, ["Code général des impôts, article 209"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 51, 12, 51, 28, ["Code général des impôts, article 209"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 52, 12, 52, 32, ["Code général des impôts, article 209"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 53, 12, 53, 25, ["Code général des impôts, article 209"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 67, 11, 67, 18, ["Code général des impôts, article 209"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 68, 12, 68, 18, ["Code général des impôts, article 209"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 69, 12, 69, 19, ["Code général des impôts, article 209"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 70, 12, 70, 26, ["Code général des impôts, article 209"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 71, 12, 71, 30, ["Code général des impôts, article 209"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 72, 12, 72, 33, ["Code général des impôts, article 209"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 73, 12, 73, 32, ["Code général des impôts, article 209"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 81, 27, 81, 37, ["Texte applicable", "Code général des impôts, article 209"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 86, 22, 86, 39, ["Texte applicable", "Code général des impôts, article 209"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 91, 22, 91, 39, ["Texte applicable", "Code général des impôts, article 209"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 95, 5, 96, 57, ["Texte applicable", "Code général des impôts, article 209"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 97, 40, 97, 80, ["Texte applicable", "Code général des impôts, article 209"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 143, 36, 143, 41, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 144, 5, 144, 81, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 150, 37, 150, 42, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 151, 5, 153, 53, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 374, 36, 374, 41, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 375, 5, 375, 48, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 381, 37, 381, 42, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 382, 5, 384, 53, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 572, 5, 572, 99, ["Imputation", "Code général des impôts, article 209"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 575, 5, 575, 89, ["Imputation", "Code général des impôts, article 209"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 579, 43, 579, 77, ["Imputation", "Code général des impôts, article 209"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 582, 5, 582, 76, ["Imputation", "Code général des impôts, article 209"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 590, 5, 591, 57, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 592, 32, 592, 65, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 592, 37, 592, 42, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 594, 5, 594, 32, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 594, 5, 595, 56, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 599, 5, 600, 37, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 604, 5, 605, 28, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 604, 48, 604, 54, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 604, 61, 604, 67, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 607, 5, 607, 51, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 607, 45, 607, 51, ["Première période d'imposition", "Code général des impôts, article 209"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 615, 12, 615, 17, ["Tests", "Code général des impôts, article 209"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 619, 5, 620, 52, ["Tests", "Code général des impôts, article 209"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 621, 3, 621, 40, ["Tests", "Code général des impôts, article 209"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 627, 12, 627, 13, ["Tests", "Code général des impôts, article 209"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 631, 23, 637, 4, ["Tests", "Code général des impôts, article 209"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 638, 3, 638, 41, ["Tests", "Code général des impôts, article 209"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 639, 3, 639, 45, ["Tests", "Code général des impôts, article 209"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 640, 3, 640, 41, ["Tests", "Code général des impôts, article 209"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 644, 12, 644, 13, ["Tests", "Code général des impôts, article 209"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 648, 23, 654, 4, ["Tests", "Code général des impôts, article 209"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 655, 3, 655, 36, ["Tests", "Code général des impôts, article 209"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 656, 3, 656, 47, ["Tests", "Code général des impôts, article 209"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 657, 3, 657, 49, ["Tests", "Code général des impôts, article 209"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 661, 12, 661, 13, ["Tests", "Code général des impôts, article 209"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 665, 23, 671, 4, ["Tests", "Code général des impôts, article 209"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 672, 3, 672, 35, ["Tests", "Code général des impôts, article 209"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 673, 3, 673, 36, ["Tests", "Code général des impôts, article 209"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 677, 12, 677, 13, ["Tests", "Code général des impôts, article 209"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 681, 23, 687, 4, ["Tests", "Code général des impôts, article 209"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 688, 3, 688, 35, ["Tests", "Code général des impôts, article 209"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 692, 12, 692, 13, ["Tests", "Code général des impôts, article 209"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 696, 23, 702, 4, ["Tests", "Code général des impôts, article 209"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 703, 3, 703, 35, ["Tests", "Code général des impôts, article 209"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 707, 12, 707, 13, ["Tests", "Code général des impôts, article 209"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 711, 23, 717, 4, ["Tests", "Code général des impôts, article 209"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 718, 3, 718, 35, ["Tests", "Code général des impôts, article 209"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 719, 3, 719, 47, ["Tests", "Code général des impôts, article 209"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 723, 12, 723, 13, ["Tests", "Code général des impôts, article 209"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 727, 23, 733, 4, ["Tests", "Code général des impôts, article 209"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 734, 3, 734, 40, ["Tests", "Code général des impôts, article 209"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 735, 3, 735, 51, ["Tests", "Code général des impôts, article 209"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 741, 12, 741, 18, ["Tests", "Code général des impôts, article 209"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 742, 12, 742, 18, ["Tests", "Code général des impôts, article 209"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 743, 12, 743, 17, ["Tests", "Code général des impôts, article 209"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 747, 28, 750, 43, ["Tests", "Code général des impôts, article 209"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 751, 28, 754, 43, ["Tests", "Code général des impôts, article 209"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 755, 27, 758, 43, ["Tests", "Code général des impôts, article 209"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 759, 3, 759, 55, ["Tests", "Code général des impôts, article 209"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 760, 3, 760, 33, ["Tests", "Code général des impôts, article 209"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 761, 3, 761, 55, ["Tests", "Code général des impôts, article 209"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 762, 3, 762, 37, ["Tests", "Code général des impôts, article 209"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 763, 3, 763, 39, ["Tests", "Code général des impôts, article 209"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 764, 3, 764, 54, ["Tests", "Code général des impôts, article 209"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 56, 12, 56, 17, ["Code général des impôts, article 209"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 67, 12, 67, 22, ["Code général des impôts, article 209"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 68, 12, 68, 28, ["Code général des impôts, article 209"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 69, 12, 69, 32, ["Code général des impôts, article 209"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 70, 12, 70, 25, ["Code général des impôts, article 209"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 84, 11, 84, 18, ["Code général des impôts, article 209"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 85, 12, 85, 18, ["Code général des impôts, article 209"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 86, 12, 86, 19, ["Code général des impôts, article 209"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 87, 12, 87, 26, ["Code général des impôts, article 209"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 88, 12, 88, 30, ["Code général des impôts, article 209"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 89, 12, 89, 33, ["Code général des impôts, article 209"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 90, 12, 90, 32, ["Code général des impôts, article 209"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 98, 27, 98, 37, ["Texte applicable", "Code général des impôts, article 209"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 103, 22, 103, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 108, 22, 108, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 113, 22, 113, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 118, 22, 118, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 123, 22, 123, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 128, 22, 128, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 133, 22, 133, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 138, 22, 138, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 143, 22, 143, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 148, 22, 148, 39, ["Texte applicable", "Code général des impôts, article 209"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 152, 5, 153, 57, ["Texte applicable", "Code général des impôts, article 209"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 154, 40, 154, 80, ["Texte applicable", "Code général des impôts, article 209"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 198, 36, 198, 41, ["Version du 2013-01-01 au 2014-01-01", "Code général des impôts, article 209"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 199, 5, 199, 48, ["Version du 2013-01-01 au 2014-01-01", "Code général des impôts, article 209"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 205, 37, 205, 42, ["Version du 2013-01-01 au 2014-01-01", "Code général des impôts, article 209"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 206, 5, 208, 53, ["Version du 2013-01-01 au 2014-01-01", "Code général des impôts, article 209"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 252, 36, 252, 41, ["Version du 2014-01-01 au 2014-12-30", "Code général des impôts, article 209"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 253, 5, 253, 48, ["Version du 2014-01-01 au 2014-12-30", "Code général des impôts, article 209"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 259, 37, 259, 42, ["Version du 2014-01-01 au 2014-12-30", "Code général des impôts, article 209"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 260, 5, 262, 53, ["Version du 2014-01-01 au 2014-12-30", "Code général des impôts, article 209"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 306, 36, 306, 41, ["Version du 2014-12-30 au 2017-01-01", "Code général des impôts, article 209"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 307, 5, 307, 48, ["Version du 2014-12-30 au 2017-01-01", "Code général des impôts, article 209"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 313, 37, 313, 42, ["Version du 2014-12-30 au 2017-01-01", "Code général des impôts, article 209"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 314, 5, 316, 53, ["Version du 2014-12-30 au 2017-01-01", "Code général des impôts, article 209"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 361, 36, 361, 41, ["Version du 2017-01-01 au 2018-01-01", "Code général des impôts, article 209"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 362, 5, 362, 48, ["Version du 2017-01-01 au 2018-01-01", "Code général des impôts, article 209"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 368, 37, 368, 42, ["Version du 2017-01-01 au 2018-01-01", "Code général des impôts, article 209"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 369, 5, 371, 53, ["Version du 2017-01-01 au 2018-01-01", "Code général des impôts, article 209"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 416, 36, 416, 41, ["Version du 2018-01-01 au 2019-01-01", "Code général des impôts, article 209"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 417, 5, 417, 48, ["Version du 2018-01-01 au 2019-01-01", "Code général des impôts, article 209"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 423, 37, 423, 42, ["Version du 2018-01-01 au 2019-01-01", "Code général des impôts, article 209"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 424, 5, 426, 53, ["Version du 2018-01-01 au 2019-01-01", "Code général des impôts, article 209"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 471, 36, 471, 41, ["Version du 2019-01-01 au 2020-01-01", "Code général des impôts, article 209"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 472, 5, 472, 48, ["Version du 2019-01-01 au 2020-01-01", "Code général des impôts, article 209"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 478, 37, 478, 42, ["Version du 2019-01-01 au 2020-01-01", "Code général des impôts, article 209"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 479, 5, 481, 53, ["Version du 2019-01-01 au 2020-01-01", "Code général des impôts, article 209"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 526, 36, 526, 41, ["Version du 2020-01-01 au 2020-04-26", "Code général des impôts, article 209"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 527, 5, 527, 48, ["Version du 2020-01-01 au 2020-04-26", "Code général des impôts, article 209"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 533, 37, 533, 42, ["Version du 2020-01-01 au 2020-04-26", "Code général des impôts, article 209"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 534, 5, 536, 53, ["Version du 2020-01-01 au 2020-04-26", "Code général des impôts, article 209"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 586, 36, 586, 41, ["Version du 2020-04-26 au 2020-12-31", "Code général des impôts, article 209"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 587, 5, 587, 81, ["Version du 2020-04-26 au 2020-12-31", "Code général des impôts, article 209"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 593, 37, 593, 42, ["Version du 2020-04-26 au 2020-12-31", "Code général des impôts, article 209"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 594, 5, 596, 53, ["Version du 2020-04-26 au 2020-12-31", "Code général des impôts, article 209"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 642, 36, 642, 41, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 643, 5, 643, 81, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 649, 37, 649, 42, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 650, 5, 652, 53, ["Version du 2020-12-31 au 2023-12-31", "Code général des impôts, article 209"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 873, 36, 873, 41, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 874, 5, 874, 48, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 880, 37, 880, 42, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 881, 5, 883, 53, ["Version à compter du 2023-12-31", "Code général des impôts, article 209"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1071, 5, 1071, 99, ["Imputation", "Code général des impôts, article 209"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1074, 5, 1074, 89, ["Imputation", "Code général des impôts, article 209"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1078, 43, 1078, 77, ["Imputation", "Code général des impôts, article 209"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1081, 5, 1081, 76, ["Imputation", "Code général des impôts, article 209"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1089, 5, 1090, 57, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1091, 32, 1091, 65, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1091, 37, 1091, 42, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1093, 5, 1093, 32, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1093, 5, 1094, 56, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1098, 5, 1099, 37, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1103, 5, 1104, 28, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1103, 48, 1103, 54, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1103, 61, 1103, 67, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1106, 5, 1106, 51, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1106, 45, 1106, 51, ["Première période d'imposition", "Code général des impôts, article 209"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1114, 12, 1114, 17, ["Tests", "Code général des impôts, article 209"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1118, 5, 1119, 52, ["Tests", "Code général des impôts, article 209"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1120, 3, 1120, 40, ["Tests", "Code général des impôts, article 209"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1126, 12, 1126, 13, ["Tests", "Code général des impôts, article 209"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1130, 23, 1136, 4, ["Tests", "Code général des impôts, article 209"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1137, 3, 1137, 41, ["Tests", "Code général des impôts, article 209"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1138, 3, 1138, 45, ["Tests", "Code général des impôts, article 209"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1139, 3, 1139, 41, ["Tests", "Code général des impôts, article 209"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1143, 12, 1143, 13, ["Tests", "Code général des impôts, article 209"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1147, 23, 1153, 4, ["Tests", "Code général des impôts, article 209"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1154, 3, 1154, 36, ["Tests", "Code général des impôts, article 209"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1155, 3, 1155, 47, ["Tests", "Code général des impôts, article 209"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1156, 3, 1156, 49, ["Tests", "Code général des impôts, article 209"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1160, 12, 1160, 13, ["Tests", "Code général des impôts, article 209"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1164, 23, 1170, 4, ["Tests", "Code général des impôts, article 209"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1171, 3, 1171, 35, ["Tests", "Code général des impôts, article 209"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1172, 3, 1172, 36, ["Tests", "Code général des impôts, article 209"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1176, 12, 1176, 13, ["Tests", "Code général des impôts, article 209"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1180, 23, 1186, 4, ["Tests", "Code général des impôts, article 209"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1187, 3, 1187, 35, ["Tests", "Code général des impôts, article 209"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1191, 12, 1191, 13, ["Tests", "Code général des impôts, article 209"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1195, 23, 1201, 4, ["Tests", "Code général des impôts, article 209"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1202, 3, 1202, 35, ["Tests", "Code général des impôts, article 209"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1206, 12, 1206, 13, ["Tests", "Code général des impôts, article 209"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1210, 23, 1216, 4, ["Tests", "Code général des impôts, article 209"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1217, 3, 1217, 35, ["Tests", "Code général des impôts, article 209"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1218, 3, 1218, 47, ["Tests", "Code général des impôts, article 209"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1222, 12, 1222, 13, ["Tests", "Code général des impôts, article 209"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1226, 23, 1232, 4, ["Tests", "Code général des impôts, article 209"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1233, 3, 1233, 40, ["Tests", "Code général des impôts, article 209"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1234, 3, 1234, 51, ["Tests", "Code général des impôts, article 209"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1240, 12, 1240, 18, ["Tests", "Code général des impôts, article 209"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1241, 12, 1241, 18, ["Tests", "Code général des impôts, article 209"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1242, 12, 1242, 17, ["Tests", "Code général des impôts, article 209"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1246, 28, 1249, 43, ["Tests", "Code général des impôts, article 209"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1250, 28, 1253, 43, ["Tests", "Code général des impôts, article 209"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1254, 27, 1257, 43, ["Tests", "Code général des impôts, article 209"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1258, 3, 1258, 55, ["Tests", "Code général des impôts, article 209"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1259, 3, 1259, 33, ["Tests", "Code général des impôts, article 209"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1260, 3, 1260, 55, ["Tests", "Code général des impôts, article 209"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1261, 3, 1261, 37, ["Tests", "Code général des impôts, article 209"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1262, 3, 1262, 39, ["Tests", "Code général des impôts, article 209"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1263, 3, 1263, 54, ["Tests", "Code général des impôts, article 209"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1267, 12, 1267, 24, ["Tests", "Code général des impôts, article 209"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1268, 12, 1268, 19, ["Tests", "Code général des impôts, article 209"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1269, 12, 1269, 23, ["Tests", "Code général des impôts, article 209"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1270, 12, 1270, 21, ["Tests", "Code général des impôts, article 209"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1271, 12, 1271, 17, ["Tests", "Code général des impôts, article 209"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1274, 34, 1280, 4, ["Tests", "Code général des impôts, article 209"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1281, 3, 1281, 46, ["Tests", "Code général des impôts, article 209"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1282, 3, 1282, 47, ["Tests", "Code général des impôts, article 209"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1283, 29, 1289, 4, ["Tests", "Code général des impôts, article 209"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1290, 3, 1290, 42, ["Tests", "Code général des impôts, article 209"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1291, 3, 1291, 55, ["Tests", "Code général des impôts, article 209"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1292, 33, 1298, 4, ["Tests", "Code général des impôts, article 209"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1299, 3, 1299, 45, ["Tests", "Code général des impôts, article 209"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1300, 31, 1306, 4, ["Tests", "Code général des impôts, article 209"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1307, 3, 1307, 43, ["Tests", "Code général des impôts, article 209"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1308, 27, 1314, 4, ["Tests", "Code général des impôts, article 209"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1315, 3, 1315, 41, ["Tests", "Code général des impôts, article 209"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_2/section_3/article_209.catala_fr", 1316, 3, 1316, 52, ["Tests", "Code général des impôts, article 209"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
+  | R.Enum<"Cgi209_2013_01_01", R.Unit>
+  | R.Enum<"Cgi209_2014_01_01", R.Unit>
+  | R.Enum<"Cgi209_2014_12_30", R.Unit>
+  | R.Enum<"Cgi209_2017_01_01", R.Unit>
+  | R.Enum<"Cgi209_2018_01_01", R.Unit>
+  | R.Enum<"Cgi209_2019_01_01", R.Unit>
+  | R.Enum<"Cgi209_2020_01_01", R.Unit>
+  | R.Enum<"Cgi209_2020_04_26", R.Unit>
   | R.Enum<"Cgi209_2020_12_31", R.Unit>
   | R.Enum<"Cgi209_2023_12_31", R.Unit>;
 export const Texte = {
   AucunTexte: (v: R.Unit): Texte => R.inj("AucunTexte", v, 0),
-  Cgi209_2020_12_31: (v: R.Unit): Texte => R.inj("Cgi209_2020_12_31", v, 1),
-  Cgi209_2023_12_31: (v: R.Unit): Texte => R.inj("Cgi209_2023_12_31", v, 2),
+  Cgi209_2013_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2013_01_01", v, 1),
+  Cgi209_2014_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2014_01_01", v, 2),
+  Cgi209_2014_12_30: (v: R.Unit): Texte => R.inj("Cgi209_2014_12_30", v, 3),
+  Cgi209_2017_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2017_01_01", v, 4),
+  Cgi209_2018_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2018_01_01", v, 5),
+  Cgi209_2019_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2019_01_01", v, 6),
+  Cgi209_2020_01_01: (v: R.Unit): Texte => R.inj("Cgi209_2020_01_01", v, 7),
+  Cgi209_2020_04_26: (v: R.Unit): Texte => R.inj("Cgi209_2020_04_26", v, 8),
+  Cgi209_2020_12_31: (v: R.Unit): Texte => R.inj("Cgi209_2020_12_31", v, 9),
+  Cgi209_2023_12_31: (v: R.Unit): Texte => R.inj("Cgi209_2023_12_31", v, 10),
 } as const
 
 export interface TexteApplicable {
@@ -170,6 +244,14 @@ export interface TestPremierePeriode {
   readonly bilan: PremierePeriode;
 }
 
+export interface TestRedactionsAnterieures {
+  readonly premierJour: ImputationDeficits;
+  readonly en2019: ImputationDeficits;
+  readonly veilleDu9: ImputationDeficits;
+  readonly avecLe9: ImputationDeficits;
+  readonly grand: ImputationDeficits;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -215,7 +297,10 @@ export interface TestAuDelaDe2Puissance31In {
 export interface TestPremierePeriodeIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82];
+export interface TestRedactionsAnterieuresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -223,17 +308,113 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let texte1__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte111__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1111!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte1111__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11111!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let texte11111__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2023, 12, 31)) >= 0)) {
-    texte1__1 = R.present([R.inj("Cgi209_2023_12_31", R.UNIT, 2), loc[14]] as const);
+    texte11111__1 = R.present([R.inj("Cgi209_2023_12_31", R.UNIT, 10), loc[22]] as const);
   } else {
-     texte1__1 = R.absent;
+     texte11111__1 = R.absent;
+  }
+  if (texte11111__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
+      texte11111 = R.present([R.inj("Cgi209_2020_12_31", R.UNIT, 9), loc[21]] as const);
+    } else {
+       texte11111 = R.absent;
+    }
+  }
+  else if (texte11111__1.tag === "Present") {
+    x = texte11111__1.value;
+    texte11111 = R.present(x);
+  }
+  if (texte11111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2020, 4, 26)) >= 0)) {
+      texte1111__1 = R.present([R.inj("Cgi209_2020_04_26", R.UNIT, 8), loc[20]] as const);
+    } else {
+       texte1111__1 = R.absent;
+    }
+  }
+  else if (texte11111.tag === "Present") {
+    x = texte11111.value;
+    texte1111__1 = R.present(x);
+  }
+  if (texte1111__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2020, 1, 1)) >= 0)) {
+      texte1111 = R.present([R.inj("Cgi209_2020_01_01", R.UNIT, 7), loc[19]] as const);
+    } else {
+       texte1111 = R.absent;
+    }
+  }
+  else if (texte1111__1.tag === "Present") {
+    x = texte1111__1.value;
+    texte1111 = R.present(x);
+  }
+  if (texte1111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
+      texte111__1 = R.present([R.inj("Cgi209_2019_01_01", R.UNIT, 6), loc[18]] as const);
+    } else {
+       texte111__1 = R.absent;
+    }
+  }
+  else if (texte1111.tag === "Present") {
+    x = texte1111.value;
+    texte111__1 = R.present(x);
+  }
+  if (texte111__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2018, 1, 1)) >= 0)) {
+      texte111 = R.present([R.inj("Cgi209_2018_01_01", R.UNIT, 5), loc[17]] as const);
+    } else {
+       texte111 = R.absent;
+    }
+  }
+  else if (texte111__1.tag === "Present") {
+    x = texte111__1.value;
+    texte111 = R.present(x);
+  }
+  if (texte111.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2017, 1, 1)) >= 0)) {
+      texte11__1 = R.present([R.inj("Cgi209_2017_01_01", R.UNIT, 4), loc[16]] as const);
+    } else {
+       texte11__1 = R.absent;
+    }
+  }
+  else if (texte111.tag === "Present") {
+    x = texte111.value;
+    texte11__1 = R.present(x);
+  }
+  if (texte11__1.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2014, 12, 30)) >= 0)) {
+      texte11 = R.present([R.inj("Cgi209_2014_12_30", R.UNIT, 3), loc[15]] as const);
+    } else {
+       texte11 = R.absent;
+    }
+  }
+  else if (texte11__1.tag === "Present") {
+    x = texte11__1.value;
+    texte11 = R.present(x);
+  }
+  if (texte11.tag === "Absent") {
+    if ((R.compareDate(dateAppreciation, R.date(2014, 1, 1)) >= 0)) {
+      texte1__1 = R.present([R.inj("Cgi209_2014_01_01", R.UNIT, 2), loc[14]] as const);
+    } else {
+       texte1__1 = R.absent;
+    }
+  }
+  else if (texte11.tag === "Present") {
+    x = texte11.value;
+    texte1__1 = R.present(x);
   }
   if (texte1__1.tag === "Absent") {
-    if ((R.compareDate(dateAppreciation, R.date(2020, 12, 31)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi209_2020_12_31", R.UNIT, 1), loc[13]] as const);
+    if ((R.compareDate(dateAppreciation, R.date(2013, 1, 1)) >= 0)) {
+      texte1 = R.present([R.inj("Cgi209_2013_01_01", R.UNIT, 1), loc[13]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -286,10 +467,10 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
   bilanDressePremiereAnnee = premierePeriodeIn.bilanDressePremiereAnneeIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[29]] as const);
-  limite = R.present([dateFr.depuisAnneeMoisJour(loc[32], (dateFr.accesAnnee(dateCreation) + BigInt(1)), BigInt(12), BigInt(31)), loc[33]] as const);
+  texte = R.present([result1.texte, loc[69]] as const);
+  limite = R.present([dateFr.depuisAnneeMoisJour(loc[72], (dateFr.accesAnnee(dateCreation) + BigInt(1)), BigInt(12), BigInt(31)), loc[73]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[71]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -298,13 +479,37 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
   if (applicable1.tag === "AucunTexte") {
     applicable__1 = true;
   }
+  else if (applicable1.tag === "Cgi209_2013_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2014_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2014_12_30") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2017_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2018_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2019_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2020_01_01") {
+    applicable__1 = false;
+  }
+  else if (applicable1.tag === "Cgi209_2020_04_26") {
+    applicable__1 = false;
+  }
   else if (applicable1.tag === "Cgi209_2020_12_31") {
     applicable__1 = false;
   }
   else if (applicable1.tag === "Cgi209_2023_12_31") {
     applicable__1 = false;
   }
-  applicable__2 = R.present([(!applicable__1), loc[30]] as const);
+  applicable__2 = R.present([(!applicable__1), loc[70]] as const);
   if (applicable__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -312,7 +517,7 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
     arg = applicable__2.value;
     applicable = arg[0];
   }
-  regleApplicable__1 = R.present([(applicable && ((!bilanDressePremiereAnnee) && (R.compareDate(dateCreation, R.date(1984, 1, 1)) >= 0))), loc[34]] as const);
+  regleApplicable__1 = R.present([(applicable && ((!bilanDressePremiereAnnee) && (R.compareDate(dateCreation, R.date(1984, 1, 1)) >= 0))), loc[74]] as const);
   if (regleApplicable__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -321,7 +526,7 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
     regleApplicable = arg[0];
   }
   if (limite.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[76]);
   }
   else if (limite.tag === "Present") {
     arg = limite.value;
@@ -329,7 +534,7 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
   }
   if ((regleApplicable && (R.compareDate(dateAppreciation, finPremierePeriode1) > 0))) {
     if (limite.tag === "Absent") {
-      R.error("NoValue", loc[37]);
+      R.error("NoValue", loc[77]);
     }
     else if (limite.tag === "Present") {
       arg = limite.value;
@@ -338,7 +543,7 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
   } else {
      finPremierePeriode__1 = dateAppreciation;
   }
-  finPremierePeriode__2 = R.present([finPremierePeriode__1, loc[35]] as const);
+  finPremierePeriode__2 = R.present([finPremierePeriode__1, loc[75]] as const);
   if (finPremierePeriode__2.tag === "Absent") {
     R.error("NoValue", loc[3]);
   }
@@ -347,13 +552,13 @@ export function premierePeriode(premierePeriodeIn: PremierePeriodeIn): PremiereP
     finPremierePeriode = arg[0];
   }
   if (limite.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[79]);
   }
   else if (limite.tag === "Present") {
     arg = limite.value;
     deuxPeriodes__1 = arg[0];
   }
-  deuxPeriodes__2 = R.present([(regleApplicable && (R.compareDate(dateAppreciation, deuxPeriodes__1) > 0)), loc[38]] as const);
+  deuxPeriodes__2 = R.present([(regleApplicable && (R.compareDate(dateAppreciation, deuxPeriodes__1) > 0)), loc[78]] as const);
   if (deuxPeriodes__2.tag === "Absent") {
     R.error("NoValue", loc[4]);
   }
@@ -384,6 +589,30 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
   let limite12!: boolean;
   let limite12__1!: Texte;
   let limite1__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite13!: boolean;
+  let limite13__1!: Texte;
+  let limite1__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite14!: boolean;
+  let limite14__1!: Texte;
+  let limite1__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite15!: boolean;
+  let limite15__1!: Texte;
+  let limite1__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite16!: boolean;
+  let limite16__1!: Texte;
+  let limite1__7!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite17!: boolean;
+  let limite17__1!: Texte;
+  let limite1__8!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite18!: boolean;
+  let limite18__1!: Texte;
+  let limite1__9!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite19!: boolean;
+  let limite19__1!: Texte;
+  let limite1__10!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let limite110!: boolean;
+  let limite110__1!: Texte;
+  let limite1__11!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let x!: readonly [R.Money, R.SourcePosition];
   let plafond!: R.Money;
   let plafond__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -395,6 +624,38 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
   let plafond12__1!: Texte;
   let plafond12__2!: R.Money;
   let plafond1__3!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond13!: boolean;
+  let plafond13__1!: Texte;
+  let plafond13__2!: R.Money;
+  let plafond1__4!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond14!: boolean;
+  let plafond14__1!: Texte;
+  let plafond14__2!: R.Money;
+  let plafond1__5!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond15!: boolean;
+  let plafond15__1!: Texte;
+  let plafond15__2!: R.Money;
+  let plafond1__6!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond16!: boolean;
+  let plafond16__1!: Texte;
+  let plafond16__2!: R.Money;
+  let plafond1__7!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond17!: boolean;
+  let plafond17__1!: Texte;
+  let plafond17__2!: R.Money;
+  let plafond1__8!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond18!: boolean;
+  let plafond18__1!: Texte;
+  let plafond18__2!: R.Money;
+  let plafond1__9!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond19!: boolean;
+  let plafond19__1!: Texte;
+  let plafond19__2!: R.Money;
+  let plafond1__10!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let plafond110!: boolean;
+  let plafond110__1!: Texte;
+  let plafond110__2!: R.Money;
+  let plafond1__11!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let deficitImpute!: R.Money;
   let deficitImpute__1!: R.Money;
   let deficitImpute__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -412,7 +673,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
   abandonsArticle39 = imputationDeficitsIn.abandonsArticle39In;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[15]] as const);
+  texte = R.present([result1.texte, loc[23]] as const);
   positif = (montant: R.Money): R.Money => {
               let positif__1!: R.Money;
               let positif__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
@@ -422,7 +683,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
               } else {
                  positif__1 = BigInt(0);
               }
-              positif__2 = R.present([positif__1, loc[16]] as const);
+              positif__2 = R.present([positif__1, loc[24]] as const);
               if (positif__2.tag === "Absent") {
                 R.error("NoValue", loc[5]);
               }
@@ -432,13 +693,37 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
               }
   };
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[61]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
     limite11 = arg[0];
   }
   if (limite11.tag === "AucunTexte") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2013_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2014_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2014_12_30") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2017_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2018_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2019_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2020_01_01") {
+    limite1__1 = false;
+  }
+  else if (limite11.tag === "Cgi209_2020_04_26") {
     limite1__1 = false;
   }
   else if (limite11.tag === "Cgi209_2020_12_31") {
@@ -448,18 +733,42 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
     limite1__1 = true;
   }
   if (limite1__1) {
-    limite1 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[22]] as const);
+    limite1 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[62]] as const);
   } else {
      limite1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[57]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
     limite12__1 = arg[0];
   }
   if (limite12__1.tag === "AucunTexte") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2013_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2014_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2014_12_30") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2017_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2018_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2019_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2020_01_01") {
+    limite12 = false;
+  }
+  else if (limite12__1.tag === "Cgi209_2020_04_26") {
     limite12 = false;
   }
   else if (limite12__1.tag === "Cgi209_2020_12_31") {
@@ -469,16 +778,376 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
     limite12 = false;
   }
   if (limite12) {
-    limite1__2 = R.present([((BigInt(100000000) + positif(abandonsProcedure)) + positif(abandonsArticle39)), loc[18]] as const);
+    limite1__2 = R.present([((BigInt(100000000) + positif(abandonsProcedure)) + positif(abandonsArticle39)), loc[58]] as const);
   } else {
      limite1__2 = R.absent;
   }
-  limite1__3 = R.handleExceptions([limite1, limite1__2]);
-  if (limite1__3.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[53]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite13__1 = arg[0];
+  }
+  if (limite13__1.tag === "AucunTexte") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2013_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2014_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2014_12_30") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2017_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2018_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2019_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2020_01_01") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2020_04_26") {
+    limite13 = true;
+  }
+  else if (limite13__1.tag === "Cgi209_2020_12_31") {
+    limite13 = false;
+  }
+  else if (limite13__1.tag === "Cgi209_2023_12_31") {
+    limite13 = false;
+  }
+  if (limite13) {
+    limite1__3 = R.present([((BigInt(100000000) + positif(abandonsProcedure)) + positif(abandonsArticle39)), loc[54]] as const);
+  } else {
+     limite1__3 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[49]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite14__1 = arg[0];
+  }
+  if (limite14__1.tag === "AucunTexte") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2013_01_01") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2014_01_01") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2014_12_30") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2017_01_01") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2018_01_01") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2019_01_01") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2020_01_01") {
+    limite14 = true;
+  }
+  else if (limite14__1.tag === "Cgi209_2020_04_26") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2020_12_31") {
+    limite14 = false;
+  }
+  else if (limite14__1.tag === "Cgi209_2023_12_31") {
+    limite14 = false;
+  }
+  if (limite14) {
+    limite1__4 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[50]] as const);
+  } else {
+     limite1__4 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[45]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite15__1 = arg[0];
+  }
+  if (limite15__1.tag === "AucunTexte") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2013_01_01") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2014_01_01") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2014_12_30") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2017_01_01") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2018_01_01") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2019_01_01") {
+    limite15 = true;
+  }
+  else if (limite15__1.tag === "Cgi209_2020_01_01") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2020_04_26") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2020_12_31") {
+    limite15 = false;
+  }
+  else if (limite15__1.tag === "Cgi209_2023_12_31") {
+    limite15 = false;
+  }
+  if (limite15) {
+    limite1__5 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[46]] as const);
+  } else {
+     limite1__5 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[41]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite16__1 = arg[0];
+  }
+  if (limite16__1.tag === "AucunTexte") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2013_01_01") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2014_01_01") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2014_12_30") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2017_01_01") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2018_01_01") {
+    limite16 = true;
+  }
+  else if (limite16__1.tag === "Cgi209_2019_01_01") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2020_01_01") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2020_04_26") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2020_12_31") {
+    limite16 = false;
+  }
+  else if (limite16__1.tag === "Cgi209_2023_12_31") {
+    limite16 = false;
+  }
+  if (limite16) {
+    limite1__6 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[42]] as const);
+  } else {
+     limite1__6 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[37]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite17__1 = arg[0];
+  }
+  if (limite17__1.tag === "AucunTexte") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2013_01_01") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2014_01_01") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2014_12_30") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2017_01_01") {
+    limite17 = true;
+  }
+  else if (limite17__1.tag === "Cgi209_2018_01_01") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2019_01_01") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2020_01_01") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2020_04_26") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2020_12_31") {
+    limite17 = false;
+  }
+  else if (limite17__1.tag === "Cgi209_2023_12_31") {
+    limite17 = false;
+  }
+  if (limite17) {
+    limite1__7 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[38]] as const);
+  } else {
+     limite1__7 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[33]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite18__1 = arg[0];
+  }
+  if (limite18__1.tag === "AucunTexte") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2013_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2014_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2014_12_30") {
+    limite18 = true;
+  }
+  else if (limite18__1.tag === "Cgi209_2017_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2018_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2019_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2020_01_01") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2020_04_26") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2020_12_31") {
+    limite18 = false;
+  }
+  else if (limite18__1.tag === "Cgi209_2023_12_31") {
+    limite18 = false;
+  }
+  if (limite18) {
+    limite1__8 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[34]] as const);
+  } else {
+     limite1__8 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[29]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite19__1 = arg[0];
+  }
+  if (limite19__1.tag === "AucunTexte") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2013_01_01") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2014_01_01") {
+    limite19 = true;
+  }
+  else if (limite19__1.tag === "Cgi209_2014_12_30") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2017_01_01") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2018_01_01") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2019_01_01") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2020_01_01") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2020_04_26") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2020_12_31") {
+    limite19 = false;
+  }
+  else if (limite19__1.tag === "Cgi209_2023_12_31") {
+    limite19 = false;
+  }
+  if (limite19) {
+    limite1__9 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[30]] as const);
+  } else {
+     limite1__9 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[25]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    limite110__1 = arg[0];
+  }
+  if (limite110__1.tag === "AucunTexte") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2013_01_01") {
+    limite110 = true;
+  }
+  else if (limite110__1.tag === "Cgi209_2014_01_01") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2014_12_30") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2017_01_01") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2018_01_01") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2019_01_01") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2020_01_01") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2020_04_26") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2020_12_31") {
+    limite110 = false;
+  }
+  else if (limite110__1.tag === "Cgi209_2023_12_31") {
+    limite110 = false;
+  }
+  if (limite110) {
+    limite1__10 = R.present([(BigInt(100000000) + positif(abandonsProcedure)), loc[26]] as const);
+  } else {
+     limite1__10 = R.absent;
+  }
+  limite1__11 = R.handleExceptions([limite1, limite1__2, limite1__3, limite1__4, limite1__5, limite1__6, limite1__7, limite1__8, limite1__9, limite1__10]);
+  if (limite1__11.tag === "Absent") {
     limite__1 = R.absent;
   }
-  else if (limite1__3.tag === "Present") {
-    x = limite1__3.value;
+  else if (limite1__11.tag === "Present") {
+    x = limite1__11.value;
     limite__1 = R.present(x);
   }
   if (limite__1.tag === "Absent") {
@@ -489,13 +1158,37 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
     limite = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[23]);
+    R.error("NoValue", loc[63]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
     plafond11 = arg[0];
   }
   if (plafond11.tag === "AucunTexte") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2013_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2014_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2014_12_30") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2017_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2018_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2019_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2020_01_01") {
+    plafond1__1 = false;
+  }
+  else if (plafond11.tag === "Cgi209_2020_04_26") {
     plafond1__1 = false;
   }
   else if (plafond11.tag === "Cgi209_2020_12_31") {
@@ -514,18 +1207,42 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
           plafond1__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
        }
     }
-    plafond1 = R.present([plafond1__2, loc[24]] as const);
+    plafond1 = R.present([plafond1__2, loc[64]] as const);
   } else {
      plafond1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[59]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
     plafond12__1 = arg[0];
   }
   if (plafond12__1.tag === "AucunTexte") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2013_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2014_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2014_12_30") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2017_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2018_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2019_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2020_01_01") {
+    plafond12 = false;
+  }
+  else if (plafond12__1.tag === "Cgi209_2020_04_26") {
     plafond12 = false;
   }
   else if (plafond12__1.tag === "Cgi209_2020_12_31") {
@@ -544,16 +1261,448 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
           plafond12__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
        }
     }
-    plafond1__2 = R.present([plafond12__2, loc[20]] as const);
+    plafond1__2 = R.present([plafond12__2, loc[60]] as const);
   } else {
      plafond1__2 = R.absent;
   }
-  plafond1__3 = R.handleExceptions([plafond1, plafond1__2]);
-  if (plafond1__3.tag === "Absent") {
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[55]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond13__1 = arg[0];
+  }
+  if (plafond13__1.tag === "AucunTexte") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2013_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2014_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2014_12_30") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2017_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2018_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2019_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2020_01_01") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2020_04_26") {
+    plafond13 = true;
+  }
+  else if (plafond13__1.tag === "Cgi209_2020_12_31") {
+    plafond13 = false;
+  }
+  else if (plafond13__1.tag === "Cgi209_2023_12_31") {
+    plafond13 = false;
+  }
+  if (plafond13) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond13__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond13__2 = resultatFiscal;
+       } else {
+          plafond13__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__3 = R.present([plafond13__2, loc[56]] as const);
+  } else {
+     plafond1__3 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[51]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond14__1 = arg[0];
+  }
+  if (plafond14__1.tag === "AucunTexte") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2013_01_01") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2014_01_01") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2014_12_30") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2017_01_01") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2018_01_01") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2019_01_01") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2020_01_01") {
+    plafond14 = true;
+  }
+  else if (plafond14__1.tag === "Cgi209_2020_04_26") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2020_12_31") {
+    plafond14 = false;
+  }
+  else if (plafond14__1.tag === "Cgi209_2023_12_31") {
+    plafond14 = false;
+  }
+  if (plafond14) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond14__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond14__2 = resultatFiscal;
+       } else {
+          plafond14__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__4 = R.present([plafond14__2, loc[52]] as const);
+  } else {
+     plafond1__4 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[47]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond15__1 = arg[0];
+  }
+  if (plafond15__1.tag === "AucunTexte") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2013_01_01") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2014_01_01") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2014_12_30") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2017_01_01") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2018_01_01") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2019_01_01") {
+    plafond15 = true;
+  }
+  else if (plafond15__1.tag === "Cgi209_2020_01_01") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2020_04_26") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2020_12_31") {
+    plafond15 = false;
+  }
+  else if (plafond15__1.tag === "Cgi209_2023_12_31") {
+    plafond15 = false;
+  }
+  if (plafond15) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond15__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond15__2 = resultatFiscal;
+       } else {
+          plafond15__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__5 = R.present([plafond15__2, loc[48]] as const);
+  } else {
+     plafond1__5 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[43]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond16__1 = arg[0];
+  }
+  if (plafond16__1.tag === "AucunTexte") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2013_01_01") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2014_01_01") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2014_12_30") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2017_01_01") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2018_01_01") {
+    plafond16 = true;
+  }
+  else if (plafond16__1.tag === "Cgi209_2019_01_01") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2020_01_01") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2020_04_26") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2020_12_31") {
+    plafond16 = false;
+  }
+  else if (plafond16__1.tag === "Cgi209_2023_12_31") {
+    plafond16 = false;
+  }
+  if (plafond16) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond16__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond16__2 = resultatFiscal;
+       } else {
+          plafond16__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__6 = R.present([plafond16__2, loc[44]] as const);
+  } else {
+     plafond1__6 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[39]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond17__1 = arg[0];
+  }
+  if (plafond17__1.tag === "AucunTexte") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2013_01_01") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2014_01_01") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2014_12_30") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2017_01_01") {
+    plafond17 = true;
+  }
+  else if (plafond17__1.tag === "Cgi209_2018_01_01") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2019_01_01") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2020_01_01") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2020_04_26") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2020_12_31") {
+    plafond17 = false;
+  }
+  else if (plafond17__1.tag === "Cgi209_2023_12_31") {
+    plafond17 = false;
+  }
+  if (plafond17) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond17__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond17__2 = resultatFiscal;
+       } else {
+          plafond17__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__7 = R.present([plafond17__2, loc[40]] as const);
+  } else {
+     plafond1__7 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[35]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond18__1 = arg[0];
+  }
+  if (plafond18__1.tag === "AucunTexte") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2013_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2014_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2014_12_30") {
+    plafond18 = true;
+  }
+  else if (plafond18__1.tag === "Cgi209_2017_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2018_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2019_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2020_01_01") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2020_04_26") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2020_12_31") {
+    plafond18 = false;
+  }
+  else if (plafond18__1.tag === "Cgi209_2023_12_31") {
+    plafond18 = false;
+  }
+  if (plafond18) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond18__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond18__2 = resultatFiscal;
+       } else {
+          plafond18__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__8 = R.present([plafond18__2, loc[36]] as const);
+  } else {
+     plafond1__8 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[31]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond19__1 = arg[0];
+  }
+  if (plafond19__1.tag === "AucunTexte") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2013_01_01") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2014_01_01") {
+    plafond19 = true;
+  }
+  else if (plafond19__1.tag === "Cgi209_2014_12_30") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2017_01_01") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2018_01_01") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2019_01_01") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2020_01_01") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2020_04_26") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2020_12_31") {
+    plafond19 = false;
+  }
+  else if (plafond19__1.tag === "Cgi209_2023_12_31") {
+    plafond19 = false;
+  }
+  if (plafond19) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond19__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond19__2 = resultatFiscal;
+       } else {
+          plafond19__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__9 = R.present([plafond19__2, loc[32]] as const);
+  } else {
+     plafond1__9 = R.absent;
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[27]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    plafond110__1 = arg[0];
+  }
+  if (plafond110__1.tag === "AucunTexte") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2013_01_01") {
+    plafond110 = true;
+  }
+  else if (plafond110__1.tag === "Cgi209_2014_01_01") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2014_12_30") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2017_01_01") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2018_01_01") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2019_01_01") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2020_01_01") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2020_04_26") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2020_12_31") {
+    plafond110 = false;
+  }
+  else if (plafond110__1.tag === "Cgi209_2023_12_31") {
+    plafond110 = false;
+  }
+  if (plafond110) {
+    if ((resultatFiscal <= BigInt(0))) {
+      plafond110__2 = BigInt(0);
+    } else {
+       if ((resultatFiscal <= limite)) {
+         plafond110__2 = resultatFiscal;
+       } else {
+          plafond110__2 = (limite + R.multMonRat((resultatFiscal - limite), R.Decimal.of("1/2")));
+       }
+    }
+    plafond1__10 = R.present([plafond110__2, loc[28]] as const);
+  } else {
+     plafond1__10 = R.absent;
+  }
+  plafond1__11 = R.handleExceptions([plafond1, plafond1__2, plafond1__3, plafond1__4, plafond1__5, plafond1__6, plafond1__7, plafond1__8, plafond1__9, plafond1__10]);
+  if (plafond1__11.tag === "Absent") {
     plafond__1 = R.absent;
   }
-  else if (plafond1__3.tag === "Present") {
-    x = plafond1__3.value;
+  else if (plafond1__11.tag === "Present") {
+    x = plafond1__11.value;
     plafond__1 = R.present(x);
   }
   if (plafond__1.tag === "Absent") {
@@ -568,7 +1717,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
   } else {
      deficitImpute__1 = plafond;
   }
-  deficitImpute__2 = R.present([deficitImpute__1, loc[25]] as const);
+  deficitImpute__2 = R.present([deficitImpute__1, loc[65]] as const);
   if (deficitImpute__2.tag === "Absent") {
     R.error("NoValue", loc[8]);
   }
@@ -581,7 +1730,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
   } else {
      beneficeImposable__1 = BigInt(0);
   }
-  beneficeImposable__2 = R.present([beneficeImposable__1, loc[26]] as const);
+  beneficeImposable__2 = R.present([beneficeImposable__1, loc[66]] as const);
   if (beneficeImposable__2.tag === "Absent") {
     R.error("NoValue", loc[9]);
   }
@@ -589,7 +1738,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
     arg = beneficeImposable__2.value;
     beneficeImposable = arg[0];
   }
-  deficitDeLExercice__1 = R.present([positif((BigInt(0) - resultatFiscal)), loc[27]] as const);
+  deficitDeLExercice__1 = R.present([positif((BigInt(0) - resultatFiscal)), loc[67]] as const);
   if (deficitDeLExercice__1.tag === "Absent") {
     R.error("NoValue", loc[10]);
   }
@@ -597,7 +1746,7 @@ export function imputationDeficits(imputationDeficitsIn: ImputationDeficitsIn): 
     arg = deficitDeLExercice__1.value;
     deficitDeLExercice = arg[0];
   }
-  deficitsReportables__1 = R.present([((positif(deficitsAnterieurs) - deficitImpute) + deficitDeLExercice), loc[28]] as const);
+  deficitsReportables__1 = R.present([((positif(deficitsAnterieurs) - deficitImpute) + deficitDeLExercice), loc[68]] as const);
   if (deficitsReportables__1.tag === "Absent") {
     R.error("NoValue", loc[11]);
   }
@@ -615,11 +1764,11 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
   let arg!: readonly [Texte, R.SourcePosition];
   let testAvant__1!: boolean;
-  result = texteApplicable({ dateAppreciationIn: R.date(2020, 12, 30) });
+  result = texteApplicable({ dateAppreciationIn: R.date(2012, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[41]] as const);
+  texte__1 = R.present([result1.texte, loc[81]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[40]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -627,6 +1776,30 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if (texte.tag === "AucunTexte") {
     testAvant__1 = true;
+  }
+  else if (texte.tag === "Cgi209_2013_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2014_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2014_12_30") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2017_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2018_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2019_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2020_01_01") {
+    testAvant__1 = false;
+  }
+  else if (texte.tag === "Cgi209_2020_04_26") {
+    testAvant__1 = false;
   }
   else if (texte.tag === "Cgi209_2020_12_31") {
     testAvant__1 = false;
@@ -636,7 +1809,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[82]);
   }
   return { texte: texte };
 }
@@ -649,9 +1822,9 @@ export function testSousLaLimite(testSousLaLimiteIn: TestSousLaLimiteIn): TestSo
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2024, 12, 31), resultatFiscalIn: BigInt(40000000), deficitsAnterieursIn: BigInt(30000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[44]] as const);
+  r__1 = R.present([result1, loc[84]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[43]);
+    R.error("NoValue", loc[83]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -659,15 +1832,15 @@ export function testSousLaLimite(testSousLaLimiteIn: TestSousLaLimiteIn): TestSo
   }
   if ((!(r.deficitImpute === BigInt(30000000)))) {
     r;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[85]);
   }
   if ((!(r.beneficeImposable === BigInt(10000000)))) {
     r;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[86]);
   }
   if ((!(r.deficitsReportables === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[87]);
   }
   return { r: r };
 }
@@ -680,9 +1853,9 @@ export function testAuDelaDuMillion(testAuDelaDuMillionIn: TestAuDelaDuMillionIn
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2023, 6, 30), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[49]] as const);
+  r__1 = R.present([result1, loc[89]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[48]);
+    R.error("NoValue", loc[88]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -690,15 +1863,15 @@ export function testAuDelaDuMillion(testAuDelaDuMillionIn: TestAuDelaDuMillionIn
   }
   if ((!(r.plafond === BigInt(200000000)))) {
     r;
-    R.error("AssertionFailed", loc[50]);
+    R.error("AssertionFailed", loc[90]);
   }
   if ((!(r.beneficeImposable === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[91]);
   }
   if ((!(r.deficitsReportables === BigInt(300000000)))) {
     r;
-    R.error("AssertionFailed", loc[52]);
+    R.error("AssertionFailed", loc[92]);
   }
   return { r: r };
 }
@@ -711,9 +1884,9 @@ export function testAbandonsProcedure(testAbandonsProcedureIn: TestAbandonsProce
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2025, 12, 31), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(40000000), abandonsArticle39In: BigInt(0) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[54]] as const);
+  r__1 = R.present([result1, loc[94]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[93]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -721,11 +1894,11 @@ export function testAbandonsProcedure(testAbandonsProcedureIn: TestAbandonsProce
   }
   if ((!(r.limite === BigInt(140000000)))) {
     r;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(r.plafond === BigInt(220000000)))) {
     r;
-    R.error("AssertionFailed", loc[56]);
+    R.error("AssertionFailed", loc[96]);
   }
   return { r: r };
 }
@@ -738,9 +1911,9 @@ export function testAbandonsArticle39En2023(testAbandonsArticle39En2023In: TestA
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2023, 12, 30), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(20000000) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[58]] as const);
+  r__1 = R.present([result1, loc[98]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[57]);
+    R.error("NoValue", loc[97]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -748,7 +1921,7 @@ export function testAbandonsArticle39En2023(testAbandonsArticle39En2023In: TestA
   }
   if ((!(r.limite === BigInt(120000000)))) {
     r;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[99]);
   }
   return { r: r };
 }
@@ -761,9 +1934,9 @@ export function testAbandonsArticle39En2024(testAbandonsArticle39En2024In: TestA
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2024, 12, 31), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(20000000) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[61]] as const);
+  r__1 = R.present([result1, loc[101]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[60]);
+    R.error("NoValue", loc[100]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -771,7 +1944,7 @@ export function testAbandonsArticle39En2024(testAbandonsArticle39En2024In: TestA
   }
   if ((!(r.limite === BigInt(100000000)))) {
     r;
-    R.error("AssertionFailed", loc[62]);
+    R.error("AssertionFailed", loc[102]);
   }
   return { r: r };
 }
@@ -784,9 +1957,9 @@ export function testDeficitDeLExercice(testDeficitDeLExerciceIn: TestDeficitDeLE
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2025, 12, 31), resultatFiscalIn: BigInt(-12000000), deficitsAnterieursIn: BigInt(5000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[64]] as const);
+  r__1 = R.present([result1, loc[104]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[103]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -794,11 +1967,11 @@ export function testDeficitDeLExercice(testDeficitDeLExerciceIn: TestDeficitDeLE
   }
   if ((!(r.deficitImpute === BigInt(0)))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(r.deficitsReportables === BigInt(17000000)))) {
     r;
-    R.error("AssertionFailed", loc[66]);
+    R.error("AssertionFailed", loc[106]);
   }
   return { r: r };
 }
@@ -811,9 +1984,9 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   let arg!: readonly [ImputationDeficits, R.SourcePosition];
   result = imputationDeficits({ dateAppreciationIn: R.date(2025, 12, 31), resultatFiscalIn: BigInt(8589934592), deficitsAnterieursIn: BigInt(10000000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
   result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
-  r__1 = R.present([result1, loc[68]] as const);
+  r__1 = R.present([result1, loc[108]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[107]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -821,11 +1994,11 @@ export function testAuDelaDe2Puissance31(testAuDelaDe2Puissance31In: TestAuDelaD
   }
   if ((!(r.plafond === BigInt(4344967296)))) {
     r;
-    R.error("AssertionFailed", loc[69]);
+    R.error("AssertionFailed", loc[109]);
   }
   if ((!(r.beneficeImposable === BigInt(4244967296)))) {
     r;
-    R.error("AssertionFailed", loc[70]);
+    R.error("AssertionFailed", loc[110]);
   }
   return { r: r };
 }
@@ -846,9 +2019,9 @@ export function testPremierePeriode(testPremierePeriodeIn: TestPremierePeriodeIn
   let bilan__1!: R.Option<readonly [PremierePeriode, R.SourcePosition]>;
   result = premierePeriode({ dateAppreciationIn: R.date(2028, 3, 31), dateCreationIn: R.date(2026, 3, 1), bilanDressePremiereAnneeIn: false });
   result1 = { applicable: result.applicable, regleApplicable: result.regleApplicable, finPremierePeriode: result.finPremierePeriode, deuxPeriodes: result.deuxPeriodes };
-  longue__1 = R.present([result1, loc[74]] as const);
+  longue__1 = R.present([result1, loc[114]] as const);
   if (longue__1.tag === "Absent") {
-    R.error("NoValue", loc[71]);
+    R.error("NoValue", loc[111]);
   }
   else if (longue__1.tag === "Present") {
     arg = longue__1.value;
@@ -856,9 +2029,9 @@ export function testPremierePeriode(testPremierePeriodeIn: TestPremierePeriodeIn
   }
   result__1 = premierePeriode({ dateAppreciationIn: R.date(2027, 6, 30), dateCreationIn: R.date(2026, 3, 1), bilanDressePremiereAnneeIn: false });
   result1__1 = { applicable: result__1.applicable, regleApplicable: result__1.regleApplicable, finPremierePeriode: result__1.finPremierePeriode, deuxPeriodes: result__1.deuxPeriodes };
-  courte__1 = R.present([result1__1, loc[75]] as const);
+  courte__1 = R.present([result1__1, loc[115]] as const);
   if (courte__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[112]);
   }
   else if (courte__1.tag === "Present") {
     arg = courte__1.value;
@@ -866,9 +2039,9 @@ export function testPremierePeriode(testPremierePeriodeIn: TestPremierePeriodeIn
   }
   result__2 = premierePeriode({ dateAppreciationIn: R.date(2026, 12, 31), dateCreationIn: R.date(2026, 3, 1), bilanDressePremiereAnneeIn: true });
   result1__2 = { applicable: result__2.applicable, regleApplicable: result__2.regleApplicable, finPremierePeriode: result__2.finPremierePeriode, deuxPeriodes: result__2.deuxPeriodes };
-  bilan__1 = R.present([result1__2, loc[76]] as const);
+  bilan__1 = R.present([result1__2, loc[116]] as const);
   if (bilan__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[113]);
   }
   else if (bilan__1.tag === "Present") {
     arg = bilan__1.value;
@@ -876,29 +2049,136 @@ export function testPremierePeriode(testPremierePeriodeIn: TestPremierePeriodeIn
   }
   if ((!(R.compareDate(longue.finPremierePeriode, R.date(2027, 12, 31)) === 0))) {
     longue;
-    R.error("AssertionFailed", loc[77]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!longue.deuxPeriodes)) {
     longue;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[118]);
   }
   if ((!(R.compareDate(courte.finPremierePeriode, R.date(2027, 6, 30)) === 0))) {
     courte;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[119]);
   }
   if ((!(!courte.deuxPeriodes))) {
     courte;
-    R.error("AssertionFailed", loc[80]);
+    R.error("AssertionFailed", loc[120]);
   }
   if ((!(!bilan.regleApplicable))) {
     bilan;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[121]);
   }
   if ((!(R.compareDate(bilan.finPremierePeriode, R.date(2026, 12, 31)) === 0))) {
     bilan;
-    R.error("AssertionFailed", loc[82]);
+    R.error("AssertionFailed", loc[122]);
   }
   return { longue: longue, courte: courte, bilan: bilan };
+}
+
+export function testRedactionsAnterieures(testRedactionsAnterieuresIn: TestRedactionsAnterieuresIn): TestRedactionsAnterieures {
+  let premierJour!: ImputationDeficits;
+  let result!: ImputationDeficits;
+  let result1!: ImputationDeficits;
+  let premierJour__1!: R.Option<readonly [ImputationDeficits, R.SourcePosition]>;
+  let arg!: readonly [ImputationDeficits, R.SourcePosition];
+  let en2019!: ImputationDeficits;
+  let result__1!: ImputationDeficits;
+  let result1__1!: ImputationDeficits;
+  let en2019__1!: R.Option<readonly [ImputationDeficits, R.SourcePosition]>;
+  let veilleDu9!: ImputationDeficits;
+  let result__2!: ImputationDeficits;
+  let result1__2!: ImputationDeficits;
+  let veilleDu9__1!: R.Option<readonly [ImputationDeficits, R.SourcePosition]>;
+  let avecLe9!: ImputationDeficits;
+  let result__3!: ImputationDeficits;
+  let result1__3!: ImputationDeficits;
+  let avecLe9__1!: R.Option<readonly [ImputationDeficits, R.SourcePosition]>;
+  let grand!: ImputationDeficits;
+  let result__4!: ImputationDeficits;
+  let result1__4!: ImputationDeficits;
+  let grand__1!: R.Option<readonly [ImputationDeficits, R.SourcePosition]>;
+  result = imputationDeficits({ dateAppreciationIn: R.date(2013, 1, 1), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(40000000), abandonsArticle39In: BigInt(20000000) });
+  result1 = { limite: result.limite, plafond: result.plafond, deficitImpute: result.deficitImpute, beneficeImposable: result.beneficeImposable, deficitDeLExercice: result.deficitDeLExercice, deficitsReportables: result.deficitsReportables };
+  premierJour__1 = R.present([result1, loc[128]] as const);
+  if (premierJour__1.tag === "Absent") {
+    R.error("NoValue", loc[123]);
+  }
+  else if (premierJour__1.tag === "Present") {
+    arg = premierJour__1.value;
+    premierJour = arg[0];
+  }
+  result__1 = imputationDeficits({ dateAppreciationIn: R.date(2019, 12, 31), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
+  result1__1 = { limite: result__1.limite, plafond: result__1.plafond, deficitImpute: result__1.deficitImpute, beneficeImposable: result__1.beneficeImposable, deficitDeLExercice: result__1.deficitDeLExercice, deficitsReportables: result__1.deficitsReportables };
+  en2019__1 = R.present([result1__1, loc[131]] as const);
+  if (en2019__1.tag === "Absent") {
+    R.error("NoValue", loc[124]);
+  }
+  else if (en2019__1.tag === "Present") {
+    arg = en2019__1.value;
+    en2019 = arg[0];
+  }
+  result__2 = imputationDeficits({ dateAppreciationIn: R.date(2020, 4, 25), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(20000000) });
+  result1__2 = { limite: result__2.limite, plafond: result__2.plafond, deficitImpute: result__2.deficitImpute, beneficeImposable: result__2.beneficeImposable, deficitDeLExercice: result__2.deficitDeLExercice, deficitsReportables: result__2.deficitsReportables };
+  veilleDu9__1 = R.present([result1__2, loc[134]] as const);
+  if (veilleDu9__1.tag === "Absent") {
+    R.error("NoValue", loc[125]);
+  }
+  else if (veilleDu9__1.tag === "Present") {
+    arg = veilleDu9__1.value;
+    veilleDu9 = arg[0];
+  }
+  result__3 = imputationDeficits({ dateAppreciationIn: R.date(2020, 4, 26), resultatFiscalIn: BigInt(300000000), deficitsAnterieursIn: BigInt(500000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(20000000) });
+  result1__3 = { limite: result__3.limite, plafond: result__3.plafond, deficitImpute: result__3.deficitImpute, beneficeImposable: result__3.beneficeImposable, deficitDeLExercice: result__3.deficitDeLExercice, deficitsReportables: result__3.deficitsReportables };
+  avecLe9__1 = R.present([result1__3, loc[136]] as const);
+  if (avecLe9__1.tag === "Absent") {
+    R.error("NoValue", loc[126]);
+  }
+  else if (avecLe9__1.tag === "Present") {
+    arg = avecLe9__1.value;
+    avecLe9 = arg[0];
+  }
+  result__4 = imputationDeficits({ dateAppreciationIn: R.date(2016, 12, 31), resultatFiscalIn: BigInt(5000000000), deficitsAnterieursIn: BigInt(10000000000), abandonsProcedureIn: BigInt(0), abandonsArticle39In: BigInt(0) });
+  result1__4 = { limite: result__4.limite, plafond: result__4.plafond, deficitImpute: result__4.deficitImpute, beneficeImposable: result__4.beneficeImposable, deficitDeLExercice: result__4.deficitDeLExercice, deficitsReportables: result__4.deficitsReportables };
+  grand__1 = R.present([result1__4, loc[138]] as const);
+  if (grand__1.tag === "Absent") {
+    R.error("NoValue", loc[127]);
+  }
+  else if (grand__1.tag === "Present") {
+    arg = grand__1.value;
+    grand = arg[0];
+  }
+  if ((!(premierJour.limite === BigInt(140000000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[129]);
+  }
+  if ((!(premierJour.plafond === BigInt(220000000)))) {
+    premierJour;
+    R.error("AssertionFailed", loc[130]);
+  }
+  if ((!(en2019.plafond === BigInt(200000000)))) {
+    en2019;
+    R.error("AssertionFailed", loc[132]);
+  }
+  if ((!(en2019.deficitsReportables === BigInt(300000000)))) {
+    en2019;
+    R.error("AssertionFailed", loc[133]);
+  }
+  if ((!(veilleDu9.limite === BigInt(100000000)))) {
+    veilleDu9;
+    R.error("AssertionFailed", loc[135]);
+  }
+  if ((!(avecLe9.limite === BigInt(120000000)))) {
+    avecLe9;
+    R.error("AssertionFailed", loc[137]);
+  }
+  if ((!(grand.plafond === BigInt(2550000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[139]);
+  }
+  if ((!(grand.beneficeImposable === BigInt(2450000000)))) {
+    grand;
+    R.error("AssertionFailed", loc[140]);
+  }
+  return { premierJour: premierJour, en2019: en2019, veilleDu9: veilleDu9, avecLe9: avecLe9, grand: grand };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -907,9 +2187,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[40], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[80], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[40], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[80], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -1185,6 +2465,133 @@ export const __tests: Record<string, () => unknown> = {
     }
     testPremierePeriodeTest = testPremierePeriode1;
     return testPremierePeriodeTest;
+  },
+  "TestRédactionsAntérieures": () => {
+    let testRedactionsAnterieures1!: TestRedactionsAnterieures;
+    let testRedactionsAnterieuresTest!: TestRedactionsAnterieures;
+    testRedactionsAnterieures1 = testRedactionsAnterieures({  });
+    if ((!(testRedactionsAnterieures1.premierJour.limite === BigInt(140000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[6], "Automatic test for limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.premierJour.plafond === BigInt(220000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.premierJour.deficitImpute === BigInt(220000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[8], "Automatic test for déficit_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.premierJour.beneficeImposable === BigInt(80000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[9], "Automatic test for bénéfice_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.premierJour.deficitDeLExercice === BigInt(0)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[10], "Automatic test for déficit_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.premierJour.deficitsReportables === BigInt(280000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déficits_reportables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.limite === BigInt(100000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[6], "Automatic test for limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.plafond === BigInt(200000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.deficitImpute === BigInt(200000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[8], "Automatic test for déficit_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.beneficeImposable === BigInt(100000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[9], "Automatic test for bénéfice_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.deficitDeLExercice === BigInt(0)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[10], "Automatic test for déficit_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.en2019.deficitsReportables === BigInt(300000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déficits_reportables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.limite === BigInt(100000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[6], "Automatic test for limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.plafond === BigInt(200000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.deficitImpute === BigInt(200000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[8], "Automatic test for déficit_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.beneficeImposable === BigInt(100000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[9], "Automatic test for bénéfice_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.deficitDeLExercice === BigInt(0)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[10], "Automatic test for déficit_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.veilleDu9.deficitsReportables === BigInt(300000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déficits_reportables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.limite === BigInt(120000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[6], "Automatic test for limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.plafond === BigInt(210000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.deficitImpute === BigInt(210000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[8], "Automatic test for déficit_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.beneficeImposable === BigInt(90000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[9], "Automatic test for bénéfice_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.deficitDeLExercice === BigInt(0)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[10], "Automatic test for déficit_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.avecLe9.deficitsReportables === BigInt(290000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déficits_reportables: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.limite === BigInt(100000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[6], "Automatic test for limite: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.plafond === BigInt(2550000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[7], "Automatic test for plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.deficitImpute === BigInt(2550000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[8], "Automatic test for déficit_imputé: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.beneficeImposable === BigInt(2450000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[9], "Automatic test for bénéfice_imposable: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.deficitDeLExercice === BigInt(0)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[10], "Automatic test for déficit_de_l_exercice: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactionsAnterieures1.grand.deficitsReportables === BigInt(7450000000)))) {
+      testRedactionsAnterieures1;
+      R.error("AssertionFailed", loc[11], "Automatic test for déficits_reportables: inconsistency between interpreter and runtime detected");
+    }
+    testRedactionsAnterieuresTest = testRedactionsAnterieures1;
+    return testRedactionsAnterieuresTest;
   },
 }
 
