@@ -1,0 +1,173 @@
+> Module Cgi_1731_b
+
+## Code général des impôts, article 1731 B
+
+_Livre II : Recouvrement de l'impôt ; Chapitre II : Pénalités ; Section I : Dispositions communes ; B : Sanctions fiscales ; 3 : Retard de paiement des impôts_
+
+**Dates de majoration de la CFE.** Le champ DatesDeMajoration donne, pour
+la cotisation foncière des entreprises, le dernier jour où une somme
+portée sur un rôle peut être payée sans la majoration du 1 de l'article
+1731 (1°), et le dernier jour de paiement d'un acompte (2°). Entrées : la
+date de mise en recouvrement du rôle (portée sur l'avis d'imposition),
+l'année au titre de laquelle l'impôt est établi, et le jour où l'acompte
+est devenu exigible (article 1679 quinquies : le 31 mai).
+
+Lectures retenues :
+- « dans les quarante-cinq jours suivant la date de mise en recouvrement »
+  : le quarante-cinquième jour après cette date est le dernier jour sans
+  majoration (rôle mis en recouvrement le 31 octobre : 15 décembre) ;
+- « sans que cette majoration puisse être appliquée avant le 15 septembre
+  pour les impôts établis au titre de l'année en cours » : pour l'impôt de
+  l'année de la mise en recouvrement, le dernier jour sans majoration
+  n'est jamais avant le 14 septembre ;
+- « le 15 du mois suivant celui au cours duquel ils sont devenus exigibles
+  » : le 15 du mois suivant le jour d'exigibilité.
+La prorogation au premier jour ouvrable (CGI ann. IV art. 199-0) est
+appliquée par l'API, pas ici. Le 3° (acompte dont on s'est dispensé) et
+le dernier alinéa ne fixent pas de date : ils ne sont pas écrits.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1731b_2011_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DatesDeMajoration:
+  entrée date_mise_en_recouvrement contenu date
+  entrée année_imposition contenu entier
+  entrée exigibilité_acompte contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat jours_après_mise_en_recouvrement contenu entier
+  résultat jour_plancher contenu entier
+  résultat mois_plancher contenu entier
+  résultat jour_acompte contenu entier
+  résultat dernier_jour_rôle contenu date
+  résultat dernier_jour_acompte contenu date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2011-01-01|
+  conséquence égal à Cgi1731b_2011_01_01
+```
+
+### Version à compter du 2011-01-01 | LEGIARTI000023376534
+
+Pour la cotisation foncière des entreprises, la majoration prévue au 1 de
+l'article 1731 s'applique :
+
+1° Aux sommes mentionnées sur un rôle qui n'ont pas été acquittées dans les
+quarante-cinq jours suivant la date de mise en recouvrement de ce rôle, sans
+que cette majoration puisse être appliquée avant le 15 septembre pour les
+impôts établis au titre de l'année en cours ;
+
+2° Aux acomptes qui n'ont pas été versés le 15 du mois suivant celui au cours
+duquel ils sont devenus exigibles.
+
+Le 1° ne s'applique pas aux sommes déjà majorées en application du présent 2°
+;
+
+3° A la totalité du montant de l'acompte dont le contribuable s'est dispensé
+du paiement lorsque, à la suite de la mise en recouvrement du rôle, les
+versements effectués sont inexacts de plus du dixième.
+
+Toutefois, aucune majoration n'est appliquée lorsque la différence constatée
+résulte d'une loi entrée en vigueur postérieurement à la date du dépôt de la
+déclaration prévue au quatrième alinéa de l'article 1679 quinquies.
+
+```catala
+champ d'application DatesDeMajoration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_mise_en_recouvrement }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # 1° « dans les quarante-cinq jours suivant la date de mise en
+  # recouvrement de ce rôle, sans que cette majoration puisse être
+  # appliquée avant le 15 septembre pour les impôts établis au titre de
+  # l'année en cours »
+  définition jours_après_mise_en_recouvrement égal à 45
+  définition jour_plancher égal à 15
+  définition mois_plancher égal à 9
+  définition dernier_jour_rôle égal à
+    soit délai égal à
+      date_mise_en_recouvrement + (jours_après_mise_en_recouvrement * 1 jour) dans
+    soit plancher égal à
+      Date.depuis_année_mois_jour de
+        année_imposition, mois_plancher, jour_plancher - 1 jour dans
+    si année_imposition = Date.accès_année de date_mise_en_recouvrement
+       et délai < plancher
+    alors plancher sinon délai
+
+  # 2° « le 15 du mois suivant celui au cours duquel ils sont devenus
+  # exigibles »
+  définition jour_acompte égal à 15
+  définition dernier_jour_acompte égal à
+    (Date.premier_jour_du_mois de exigibilité_acompte) + 1 mois
+    + ((jour_acompte - 1) * 1 jour)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDates:
+  résultat octobre contenu DatesDeMajoration
+  résultat juillet contenu DatesDeMajoration
+  résultat année_antérieure contenu DatesDeMajoration
+  résultat avant contenu DatesDeMajoration
+
+champ d'application TestDates:
+  # Rôle mis en recouvrement le 31 octobre 2026 : 15 décembre ; acompte
+  # exigible le 31 mai : 15 juin.
+  définition octobre égal à résultat de DatesDeMajoration avec {
+    -- date_mise_en_recouvrement: |2026-10-31|
+    -- année_imposition: 2026
+    -- exigibilité_acompte: |2026-05-31| }
+  # Rôle mis en recouvrement le 1er juillet 2026 : pas de majoration avant
+  # le 15 septembre.
+  définition juillet égal à résultat de DatesDeMajoration avec {
+    -- date_mise_en_recouvrement: |2026-07-01|
+    -- année_imposition: 2026
+    -- exigibilité_acompte: |2026-05-31| }
+  # Impôt d'une année antérieure : le plancher ne joue pas.
+  définition année_antérieure égal à résultat de DatesDeMajoration avec {
+    -- date_mise_en_recouvrement: |2026-07-01|
+    -- année_imposition: 2025
+    -- exigibilité_acompte: |2026-12-31| }
+  définition avant égal à résultat de DatesDeMajoration avec {
+    -- date_mise_en_recouvrement: |2010-12-31|
+    -- année_imposition: 2010
+    -- exigibilité_acompte: |2010-05-31| }
+  assertion octobre.applicable
+  assertion octobre.dernier_jour_rôle = |2026-12-15|
+  assertion octobre.dernier_jour_acompte = |2026-06-15|
+  assertion juillet.dernier_jour_rôle = |2026-09-14|
+  assertion année_antérieure.dernier_jour_rôle = |2026-08-15|
+  assertion année_antérieure.dernier_jour_acompte = |2027-01-15|
+  assertion non avant.applicable
+  assertion octobre.jours_après_mise_en_recouvrement = 45
+```

@@ -10,6 +10,7 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import { corporateTaxInstalmentThresholds, corporateTaxRates, deficitCarryForwardLimits } from '../src/api/impot-societes.js'
 import { cfeFirstYearReduction, cfeInstalmentRules, cvaeInstalmentRules, cvaeLiabilityRules, cvaeRateScale } from '../src/api/impots-locaux.js'
 import { incomeTaxChargeAccounts, payAccount } from '../src/api/pcg-comptes.js'
+import { cfePaymentDeadlines, paymentDeadline } from '../src/api/impots-locaux.js'
 import { payrollTaxPaymentRules } from '../src/api/derniers.js'
 import { payrollTaxAssociationAbatementAmount, payrollTaxVatGroupShare } from '../src/api/paie-autres.js'
 import { csgReductionRules } from '../src/api/paie-cotisations.js'
@@ -181,5 +182,21 @@ describe('PCG accounts', () => {
     expect(payAccount({ soleTrader: true, exploitantWork: true, useAccount644: true })).toMatchObject({ account: { number: '644' }, disclose: true })
     expect(payAccount({ soleTrader: true, exploitantWork: true }).account.number).toBe('641')
     expect(payAccount({ soleTrader: false, exploitantWork: false }).reimbursements.number).toBe('649')
+  })
+})
+
+describe('payment deadlines', () => {
+  it('paymentDeadline: moved past weekends and public holidays from 2004', () => {
+    expect(paymentDeadline({ dueOn: '2025-12-15' })).toMatchObject({ dueOn: '2025-12-15', moved: false })
+    expect(paymentDeadline({ dueOn: '2024-12-15' })).toMatchObject({ dueOn: '2024-12-16', moved: true })
+    expect(paymentDeadline({ dueOn: '2027-05-15' }).dueOn).toBe('2027-05-18')
+    expect(paymentDeadline({ dueOn: '2003-12-14' })).toMatchObject({ dueOn: '2003-12-14', moved: false })
+  })
+
+  it('cfePaymentDeadlines: 45 days after the roll, the 15th after the instalment', () => {
+    expect(on(cfePaymentDeadlines({ year: 2026, rollIssuedOn: '2026-10-31' }))).toMatchObject({ balanceDueOn: '2026-12-15', instalmentDueOn: '2026-06-15', daysAfterRollIssued: 45 })
+    expect(on(cfePaymentDeadlines({ year: 2024, rollIssuedOn: '2024-10-31' })).balanceDueOn).toBe('2024-12-16')
+    expect(on(cfePaymentDeadlines({ year: 2026, rollIssuedOn: '2026-07-01' })).balanceDueOn).toBe('2026-09-14')
+    expect(cfePaymentDeadlines({ year: 2010, rollIssuedOn: '2010-10-31' }).applicable).toBe(false)
   })
 })

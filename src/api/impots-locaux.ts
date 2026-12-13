@@ -9,7 +9,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, iso, money, type Dated } from './common.js'
+import { art, cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import { percentOf } from './decimals.js'
 import * as BareRental from '../generated/Cgi_1447.js'
 import * as Base from '../generated/Cgi_1467.js'
@@ -25,6 +25,8 @@ import * as ChamberTax from '../generated/Cgi_1600.js'
 import * as Cap from '../generated/Cgi_1647_b_sexies.js'
 import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
+import * as CfeLate from '../generated/Cgi_1731_b.js'
+import * as DueDay from '../generated/Cgian4_199_0.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
 import * as Cvae2025 from '../generated/Loi_2025_127_62.js'
@@ -1134,6 +1136,49 @@ export function cfeInstalmentRules(input: { year: number }): Dated<CfeInstalment
     instalmentPayableFrom: iso(r.dateExigibiliteAcompte),
     instalmentDueOn: r.dateLimiteConnue ? iso(r.dateLimiteAcompte) : null,
     balancePayableFrom: iso(r.dateExigibiliteSolde),
+  }
+}
+
+/**
+ * A payment deadline of the CGI moved to the first working day after it when
+ * it falls on a Saturday, a Sunday or a public holiday (CGI ann. IV art.
+ * 199-0, from 2004; public holidays of C. trav. L3133-1). Returned as given
+ * before 2004.
+ */
+export function paymentDeadline(input: { dueOn: string }): { dueOn: string; moved: boolean; sources: LawSource[] } {
+  const r = DueDay.prorogation({ dateLimiteIn: day(input.dueOn) })
+  return { dueOn: iso(r.dateLimiteProrogee), moved: r.prorogee, sources: [art('CGI, annexe IV, art. 199-0', 'LEGIARTI000006301997')] }
+}
+
+export interface CfePaymentDeadlines {
+  /** Last day to pay the sums of the roll without the 5 % increase of art. 1731: 45 days after the roll is issued (31 October: 15 December), not before 14 September for the tax of the year; then moved to a working day (ann. IV 199-0). */
+  balanceDueOn: string
+  /** Last day to pay the instalment: the 15th of the month after it became payable (31 May: 15 June), moved to a working day. Null when art. 1679 quinquies holds no instalment that year. */
+  instalmentDueOn: string | null
+  daysAfterRollIssued: number
+}
+
+/**
+ * The days after which the CFE of `year` is increased for late payment (CGI
+ * art. 1731 B, 1° and 2°), from the day the roll is issued (`rollIssuedOn`,
+ * on the tax notice; usually 31 October). The 15 December of the notices is
+ * this rule for a roll issued on 31 October; another day of issue gives
+ * another deadline.
+ */
+export function cfePaymentDeadlines(input: { year: number; rollIssuedOn: string }): Dated<CfePaymentDeadlines> {
+  const asOf = input.rollIssuedOn
+  const inst = cfeInstalmentRules({ year: input.year })
+  const payable = inst.applicable ? inst.instalmentPayableFrom : `${input.year}-05-31`
+  const r = CfeLate.datesDeMajoration({ dateMiseEnRecouvrementIn: day(asOf), anneeImpositionIn: BigInt(input.year), exigibiliteAcompteIn: day(payable) })
+  if (!r.applicable) return { applicable: false, asOf }
+  return {
+    applicable: true,
+    asOf,
+    version: 'Cgi1731b_2011_01_01',
+    sources: [art('CGI, art. 1731 B', 'LEGIARTI000023376534'), art('CGI, annexe IV, art. 199-0', 'LEGIARTI000006301997')],
+    balanceDueOn: paymentDeadline({ dueOn: iso(r.dernierJourRole) }).dueOn,
+    instalmentDueOn: inst.applicable ? paymentDeadline({ dueOn: iso(r.dernierJourAcompte) }).dueOn : null,
+    daysAfterRollIssued: Number(r.joursApresMiseEnRecouvrement),
   }
 }
 
