@@ -1,0 +1,72 @@
+> Module Pcg_1212_28
+
+## PCG (règlement ANC n° 2014-03), article 1212-28
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 2 : Comptes d'immobilisations (Classe 2)_
+
+**Comptes d'amortissements des immobilisations.** PCG, article 1212-28, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `CompteDAmortissement` donne le compte crédité de l'amortissement
+(28, dans sa subdivision) et le compte de dotation débité selon que la
+dotation est à inscrire dans les charges d'exploitation (681), financières
+(686) ou exceptionnelles (687) ; le choix de la rubrique revient au
+fonctionnement des comptes 68 (article 1221-68).
+
+```catala-metadata
+déclaration énumération Rubrique:
+  -- Exploitation
+  -- Financière
+  -- Exceptionnelle
+
+déclaration champ d'application CompteDAmortissement:
+  entrée rubrique contenu Rubrique
+  résultat compte_crédité contenu entier
+  résultat compte_débité contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 161
+
+28 : Amortissements des immobilisations
+
+Les comptes d'amortissements des immobilisations sont crédités par le débit du
+compte 681 « Dotations aux amortissements, aux dépréciations et aux provisions
+(à inscrire dans les charges d’exploitation) », du compte 686 « Dotations aux
+amortissements, aux dépréciations et aux provisions (à inscrire dans les
+charges financières) », ou du compte 687 « Dotations aux amortissements, aux
+dépréciations et aux provisions (à inscrire dans les charges exceptionnelles)
+».
+
+```catala
+champ d'application CompteDAmortissement:
+  définition compte_crédité égal à 28
+  définition compte_débité égal à
+    selon rubrique sous forme
+    -- Exploitation: 681
+    -- Financière: 686
+    -- Exceptionnelle: 687
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestExploitation:
+  résultat r contenu CompteDAmortissement
+
+champ d'application TestExploitation:
+  définition r égal à résultat de CompteDAmortissement avec {
+    -- rubrique: Exploitation
+  }
+  assertion r.compte_crédité = 28
+  assertion r.compte_débité = 681
+
+#[test]
+déclaration champ d'application TestExceptionnelle:
+  résultat r contenu CompteDAmortissement
+
+champ d'application TestExceptionnelle:
+  définition r égal à résultat de CompteDAmortissement avec {
+    -- rubrique: Exceptionnelle
+  }
+  assertion r.compte_débité = 687
+```
