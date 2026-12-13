@@ -620,6 +620,102 @@ champ d'application CasesDuTableau:
   définition résultat_de_l_exercice égal à Absent
 ```
 
+### Rubriques des ventes par compte
+
+Le champ d'application RubriquesDesVentes range un compte de ventes du plan
+de comptes du PCG (art. 1121-1, intitulés de la consolidation au 1er janvier
+2026) dans les rubriques « Ventes de marchandises », « Production vendue de
+biens » et « Production vendue de services » du tableau, d'après les
+définitions de la notice ci-dessus ; colonne « France » ou « Exportations et
+livraisons intracommunautaires » selon le client, ce que le compte ne dit pas.
+Un compte que la notice ne range pas (hors 70) n'a aucune rubrique.
+
+```catala-metadata
+déclaration énumération RubriqueDesVentes:
+  # « Ventes de marchandises » : FA, FB, FC.
+  -- Marchandises
+  # « Production vendue | Biens » : FD, FE, FF.
+  -- Biens
+  # « Production vendue | Services » : FG, FH, FI.
+  -- Services
+
+# Un rattachement : la rubrique, les comptes du plan de comptes (PCG, art.
+# 1121-1) que la notice y range, s'ils viennent en déduction (rabais,
+# remises et ristournes accordés), et si le classement dépend d'un fait que
+# le numéro du compte ne dit pas.
+déclaration structure RattachementDesVentes:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée comptes contenu liste de entier
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+
+déclaration structure RubriqueDuCompte:
+  donnée rubrique contenu RubriqueDesVentes
+  donnée en_déduction contenu booléen
+  donnée sous_condition contenu booléen
+
+déclaration champ d'application RubriquesDesVentes:
+  # Les nombres formés par les premiers chiffres du numéro, du premier
+  # chiffre au numéro entier (7061 : [7; 70; 706; 7061]).
+  entrée débuts_du_numéro contenu liste de entier
+  interne rattachements contenu liste de RattachementDesVentes
+  résultat rubriques contenu liste de RubriqueDuCompte
+```
+
+```catala
+champ d'application RubriquesDesVentes:
+  définition rattachements égal à [
+    # « Ventes de marchandises : Cette rubrique ne concerne que les produits
+    # provenant de reventes en l'état » : 707 « Ventes de marchandises ».
+    RattachementDesVentes { -- rubrique: Marchandises -- comptes: [707] -- en_déduction: faux -- sous_condition: faux };
+    # « Production vendue de biens : Il s'agit des ventes de biens produits ou
+    # transformés par l'entreprise, [...] les produits résiduels
+    # accessoires » : 701 « Ventes de produits finis », 702 « Ventes de
+    # produits intermédiaires », 703 « Ventes de produits résiduels ».
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [701; 702; 703] -- en_déduction: faux -- sous_condition: faux };
+    # 704 « Travaux » : biens quand l'entreprise fournit « à la fois la
+    # main-d'œuvre, les matériaux ou matières premières entrant à titre
+    # principal dans les ouvrages exécutés », services sinon
+    # (ClassementDesTravaux).
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [704] -- en_déduction: faux -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [704] -- en_déduction: faux -- sous_condition: vrai };
+    # « Production vendue de services : Il s'agit du montant des travaux,
+    # études et prestations de services exécutés » : 705 « Études », 706
+    # « Prestations de services » ; « comprenant le cas échéant les produits
+    # des activités annexes (services exploités dans l'intérêt du personnel,
+    # commissions et courtages, locations diverses, mises à disposition de
+    # personnel facturées, ports et frais accessoires facturés, boni sur
+    # reprises d'emballages consignés...) » : 7081 à 7086, que la liste
+    # intitule ainsi.
+    RattachementDesVentes { -- rubrique: Services -- comptes: [705; 706; 7081; 7082; 7083; 7084; 7085; 7086] -- en_déduction: faux -- sous_condition: faux };
+    # 708 hors 7081 à 7086 (7087 « Bonifications obtenues des clients et
+    # primes sur ventes », 7088 « Autres produits d'activités annexes
+    # (cessions d'approvisionnements) ») : la notice n'en nomme pas la
+    # nature ; services sous condition (« ... »), le déclarant classe.
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7087; 7088] -- en_déduction: faux -- sous_condition: vrai };
+    # « Les produits hors taxe [...] sont présentés après déduction des
+    # rabais, remises et ristournes accordés aux clients » : chaque
+    # subdivision de 709 avec la vente qu'elle réduit.
+    RattachementDesVentes { -- rubrique: Marchandises -- comptes: [7097] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [7091; 7092] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Biens -- comptes: [7094] -- en_déduction: vrai -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7094] -- en_déduction: vrai -- sous_condition: vrai };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7095; 7096] -- en_déduction: vrai -- sous_condition: faux };
+    RattachementDesVentes { -- rubrique: Services -- comptes: [7098] -- en_déduction: vrai -- sous_condition: vrai }
+  ]
+  # Un rattachement retient le compte s'il commence par l'un des comptes
+  # qu'il cite.
+  définition rubriques égal à
+    transforme chaque r parmi
+      (liste de r parmi rattachements tel que
+        existe n parmi r.comptes tel que débuts_du_numéro contient n)
+    en RubriqueDuCompte {
+      -- rubrique: r.rubrique
+      -- en_déduction: r.en_déduction
+      -- sous_condition: r.sous_condition
+    }
+```
+
 ### Tests
 
 ```catala
@@ -679,4 +775,45 @@ champ d'application TestCasesDuTableau:
   assertion existe c parmi r.cases tel que c.case_du_tableau = FA
   assertion r.résultat_de_l_exercice = Absent
   assertion nombre de r.formules = 3
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRubriquesDesVentesServices:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesServices:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 706; 7061] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Services -- en_déduction: faux -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesBiens:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesBiens:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 703] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Biens -- en_déduction: faux -- sous_condition: faux }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesTravaux:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesTravaux:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 70; 709; 7094] }
+  assertion r.rubriques = [
+    RubriqueDuCompte { -- rubrique: Biens -- en_déduction: vrai -- sous_condition: vrai };
+    RubriqueDuCompte { -- rubrique: Services -- en_déduction: vrai -- sous_condition: vrai }
+  ]
+
+#[test]
+déclaration champ d'application TestRubriquesDesVentesHorsVentes:
+  résultat r contenu RubriquesDesVentes
+
+champ d'application TestRubriquesDesVentesHorsVentes:
+  définition r égal à résultat de RubriquesDesVentes avec { -- débuts_du_numéro: [7; 75; 758] }
+  assertion r.rubriques = []
 ```

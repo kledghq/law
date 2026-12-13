@@ -1891,3 +1891,44 @@ export function formBoxes(input: { millesime: number; table: StatementTable }): 
     }
   })
 }
+
+// ---------------------------------------------------------------- 2052-SD: the sales line of an account
+
+/** The sales lines of the 2052-SD: ventes de marchandises (FA, FB, FC), production vendue de biens (FD, FE, FF), de services (FG, FH, FI). */
+export type SalesLine = 'goodsForResale' | 'producedGoods' | 'services'
+
+const SALES_LINES: Record<string, { line: SalesLine; boxes: { france: string; exports: string; total: string } }> = {
+  Marchandises: { line: 'goodsForResale', boxes: { france: 'FA', exports: 'FB', total: 'FC' } },
+  Biens: { line: 'producedGoods', boxes: { france: 'FD', exports: 'FE', total: 'FF' } },
+  Services: { line: 'services', boxes: { france: 'FG', exports: 'FH', total: 'FI' } },
+}
+
+export interface SalesLinePlacement {
+  line: SalesLine
+  /** The boxes of the line, by column: France, or exports and intra-EU deliveries (the customer decides, not the account), and the total. */
+  boxes: { france: string; exports: string; total: string }
+  /** A rebate, discount or refund granted (709x): subtracted from the line ("présentés après déduction des rabais, remises et ristournes accordés"). */
+  deducted: boolean
+  /** The line depends on a fact the account number does not tell (704 and 7094 works: goods when the company supplies both labour and the main materials, else services; 7087, 7088, 7098): the preparer decides. */
+  conditional: boolean
+}
+
+/**
+ * The sales line of the 2052-SD an account of the PCG (list of art. 1121-1)
+ * goes to, from the definitions of the notice 2032-NOT-SD: 707 (and its
+ * rebates 7097) on ventes de marchandises; 701, 702, 703 (7091, 7092) on
+ * production vendue de biens; 705, 706, 7081 to 7086 (7095, 7096) on
+ * services; 704 and 7094 on goods or services depending on the materials;
+ * 7087, 7088 and 7098 on services, conditional. An account outside these
+ * (not a sale) has no line. The PCG has no account 7093 since règlement ANC
+ * n° 2022-06; a 7093 kept from an older chart starts with 709 only and gets
+ * no line.
+ */
+export function form2052SalesLine(input: { millesime: number; account: string }): ForMillesime<{ placements: SalesLinePlacement[] }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = pick(input.millesime, T2052_25, T2052).rubriquesDesVentes({ debutsDuNumeroIn: accountStarts(input.account) })
+    return {
+      placements: r.rubriques.map((x) => ({ ...SALES_LINES[x.rubrique.tag], deducted: x.enDeduction, conditional: x.sousCondition })),
+    }
+  })
+}
