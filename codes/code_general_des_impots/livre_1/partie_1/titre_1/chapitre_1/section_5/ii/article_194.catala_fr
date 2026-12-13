@@ -1,0 +1,362 @@
+> Module Cgi_194
+
+## Code général des impôts, article 194
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section V : Calcul de l'impôt ; II : Impôt sur le revenu_
+
+**What this article computes.** Le champ QuotientFamilial donne le nombre
+de parts de quotient familial d'un foyer (I) et la majoration des
+contribuables célibataires ou divorcés qui vivent seuls (II), d'après sa
+situation de famille et ses enfants à charge, à titre exclusif ou principal
+d'une part, en résidence alternée d'autre part. Une rédaction tenue, en
+vigueur depuis le 1er janvier 2018 ; avant, pas de règle.
+
+Lectures retenues :
+- le tableau du I, « et ainsi de suite », donne 0,5 part pour chacun des deux
+  premiers enfants et une part à compter du troisième, au-dessus d'une part
+  (célibataire ou divorcé) ou de deux (marié ou veuf) ;
+- « marié » couvre les partenaires d'un pacte civil de solidarité soumis à
+  une imposition commune (article 6, 1) ; les époux imposés séparément
+  (article 6, 4) sont des célibataires, comme le I le dit ;
+- un veuf ayant au moins un enfant à charge, y compris en résidence
+  alternée, a les parts d'un marié ; sans enfant à charge, une part ;
+- les personnes à charge de l'article 196 A bis comptent comme des enfants
+  à charge exclusive ou principale : l'appelant les ajoute ;
+- le II ne vise que les célibataires et divorcés qui vivent seuls ; la
+  majoration de 0,25 ou 0,5 part pour les seuls enfants en résidence
+  alternée ne s'applique que s'ils n'ont aucun enfant à charge exclusive ou
+  principale.
+
+Hors du champ : les demi-parts de l'article 195 (invalidité, anciens
+combattants, personnes seules ayant élevé un enfant), et les enfants
+majeurs rattachés (article 196 B), à compter par l'appelant parmi les
+enfants à charge ; le plafonnement de l'avantage des parts (article 197,
+I, 2).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi194_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération SituationFamille:
+  # Célibataire ou divorcé (et époux imposés séparément, article 6, 4).
+  -- Célibataire
+  # Marié, ou partenaires d'un pacte civil de solidarité, imposition commune.
+  -- Marié
+  -- Veuf
+
+déclaration champ d'application QuotientFamilial:
+  entrée date_appréciation contenu date
+  entrée situation contenu SituationFamille
+  # Enfants à la charge exclusive ou principale du contribuable (et personnes
+  # de l'article 196 A bis).
+  entrée enfants_charge_principale contenu entier
+  # Enfants mineurs en résidence alternée, réputés à la charge égale de
+  # chacun des parents.
+  entrée enfants_résidence_alternée contenu entier
+  # Célibataire ou divorcé qui vit seul (II).
+  entrée vit_seul contenu booléen
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Parts du tableau du I, sans les enfants en résidence alternée.
+  résultat parts_tableau contenu décimal
+  # Majoration des enfants en résidence alternée (a, b ou c du I).
+  résultat majoration_résidence_alternée contenu décimal
+  # Majoration du II.
+  résultat majoration_parent_seul contenu décimal
+  résultat parts contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi194_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000033817781
+
+I. Le nombre de parts à prendre en considération pour la division du revenu
+imposable prévue à l'article 193 est déterminé conformément aux dispositions
+suivantes :
+
+SITUATION DE FAMILLE
+
+NOMBRE DE PARTS
+
+Célibataire, divorcé ou veuf sans enfant à charge
+
+1
+
+Marié sans enfant à charge
+
+2
+
+Célibataire ou divorcé ayant un enfant à charge
+
+1,5
+
+Marié ou veuf ayant un enfant à charge
+
+2,5
+
+Célibataire ou divorcé ayant deux enfants à charge
+
+2
+
+Marié ou veuf ayant deux enfants à charge
+
+3
+
+Célibataire ou divorcé ayant trois enfants à charge
+
+3
+
+Marié ou veuf ayant trois enfants à charge
+
+4
+
+Célibataire ou divorcé ayant quatre enfants à charge
+
+4
+
+Marié ou veuf ayant quatre enfants à charge
+
+5
+
+Célibataire ou divorcé ayant cinq enfants à charge
+
+5
+
+Marié ou veuf ayant cinq enfants à charge
+
+6
+
+Célibataire ou divorcé ayant six enfants à charge
+
+6
+
+et ainsi de suite, en augmentant d'une part par enfant à charge du
+contribuable.
+
+Lorsque les époux font l'objet d'une imposition séparée en application du 4 de
+l'article 6, chacun d'eux est considéré comme un célibataire ayant à sa charge
+les enfants dont il assume à titre principal l'entretien. Dans cette
+situation, ainsi qu'en cas de divorce, de rupture du pacte civil de solidarité
+ou de toute séparation de fait de parents non mariés, l'enfant est considéré,
+jusqu'à preuve du contraire, comme étant à la charge du parent chez lequel il
+réside à titre principal.
+
+En cas de résidence alternée au domicile de chacun des parents et sauf
+disposition contraire dans la convention de divorce mentionnée à l'article
+229-1 du code civil, la convention homologuée par le juge, la décision
+judiciaire ou, le cas échéant, l'accord entre les parents, les enfants mineurs
+sont réputés être à la charge égale de l'un et de l'autre parent. Cette
+présomption peut être écartée s'il est justifié que l'un d'entre eux assume la
+charge principale des enfants.
+
+Lorsque les enfants sont réputés être à la charge égale de chacun des parents,
+ils ouvrent droit à une majoration de :
+
+a) 0,25 part pour chacun des deux premiers et 0,5 part à compter du troisième,
+lorsque par ailleurs le contribuable n'assume la charge exclusive ou
+principale d'aucun enfant ;
+
+b) 0,25 part pour le premier et 0,5 part à compter du deuxième, lorsque par
+ailleurs le contribuable assume la charge exclusive ou principale d'un enfant
+;
+
+c) 0,5 part pour chacun des enfants, lorsque par ailleurs le contribuable
+assume la charge exclusive ou principale d'au moins deux enfants.
+
+Pour l'application des dispositions du premier alinéa, sont assimilées à des
+enfants à charge les personnes considérées comme étant à la charge du
+contribuable en vertu de l'article 196 A bis.
+
+II. Pour l'imposition des contribuables célibataires ou divorcés qui vivent
+seuls, le nombre de parts prévu au I est augmenté de 0,5 lorsqu'ils supportent
+à titre exclusif ou principal la charge d'au moins un enfant. Lorsqu'ils
+entretiennent uniquement des enfants dont la charge est réputée également
+partagée avec l'autre parent, la majoration est de 0,25 pour un seul enfant et
+de 0,5 si les enfants sont au moins deux. Ces dispositions s'appliquent
+nonobstant la perception éventuelle d'une pension alimentaire versée en vertu
+d'une convention de divorce par consentement mutuel déposée au rang des
+minutes d'un notaire ou d'une décision de justice pour l'entretien desdits
+enfants.
+
+### Règles
+
+```catala
+champ d'application QuotientFamilial:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # I, tableau : une part, ou deux pour le marié et le veuf ayant un enfant à
+  # charge ; 0,5 part pour chacun des deux premiers enfants, une part à
+  # compter du troisième (« et ainsi de suite »).
+  définition parts_tableau sous condition texte sous forme Cgi194_2018_01_01
+  conséquence égal à
+    (si situation sous forme Marié
+       ou (situation sous forme Veuf
+           et enfants_charge_principale + enfants_résidence_alternée > 0)
+     alors 2,0 sinon 1,0)
+    + (si enfants_charge_principale <= 2
+       alors 0,5 * décimal de enfants_charge_principale
+       sinon 1,0 + décimal de (enfants_charge_principale - 2))
+
+  # I, a, b et c : majoration des enfants en résidence alternée, selon le
+  # nombre d'enfants à la charge exclusive ou principale.
+  définition majoration_résidence_alternée
+    sous condition texte sous forme Cgi194_2018_01_01
+  conséquence égal à
+    si enfants_charge_principale = 0 alors
+      (si enfants_résidence_alternée <= 2
+       alors 0,25 * décimal de enfants_résidence_alternée
+       sinon 0,5 + 0,5 * décimal de (enfants_résidence_alternée - 2))
+    sinon si enfants_charge_principale = 1 alors
+      (si enfants_résidence_alternée <= 1
+       alors 0,25 * décimal de enfants_résidence_alternée
+       sinon 0,25 + 0,5 * décimal de (enfants_résidence_alternée - 1))
+    sinon 0,5 * décimal de enfants_résidence_alternée
+
+  # II : célibataires ou divorcés vivant seuls.
+  définition majoration_parent_seul
+    sous condition texte sous forme Cgi194_2018_01_01
+  conséquence égal à
+    si non (situation sous forme Célibataire) ou non vit_seul alors 0,0
+    sinon si enfants_charge_principale > 0 alors 0,5
+    sinon si enfants_résidence_alternée = 1 alors 0,25
+    sinon si enfants_résidence_alternée >= 2 alors 0,5
+    sinon 0,0
+
+  définition parts égal à
+    parts_tableau + majoration_résidence_alternée + majoration_parent_seul
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTableau:
+  résultat seul contenu QuotientFamilial
+  résultat couple contenu QuotientFamilial
+  résultat couple_trois contenu QuotientFamilial
+  résultat célibataire_deux contenu QuotientFamilial
+  résultat veuf_sans_enfant contenu QuotientFamilial
+  résultat veuf_un contenu QuotientFamilial
+
+champ d'application TestTableau:
+  définition seul égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2018-01-01|
+    -- situation: Célibataire -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 0 -- vit_seul: vrai }
+  définition couple égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Marié -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 0 -- vit_seul: faux }
+  définition couple_trois égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Marié -- enfants_charge_principale: 3
+    -- enfants_résidence_alternée: 0 -- vit_seul: faux }
+  définition célibataire_deux égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Célibataire -- enfants_charge_principale: 2
+    -- enfants_résidence_alternée: 0 -- vit_seul: faux }
+  définition veuf_sans_enfant égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Veuf -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 0 -- vit_seul: vrai }
+  définition veuf_un égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Veuf -- enfants_charge_principale: 1
+    -- enfants_résidence_alternée: 0 -- vit_seul: vrai }
+  assertion seul.parts = 1,0
+  assertion couple.parts = 2,0
+  # Marié ayant trois enfants : 4 parts.
+  assertion couple_trois.parts = 4,0
+  # Célibataire ayant deux enfants, ne vivant pas seul : 2 parts.
+  assertion célibataire_deux.parts = 2,0
+  assertion veuf_sans_enfant.parts = 1,0
+  # Le II ne vise pas le veuf : 2,5 parts.
+  assertion veuf_un.parts = 2,5
+
+#[test]
+déclaration champ d'application TestSixEnfants:
+  résultat r contenu QuotientFamilial
+
+champ d'application TestSixEnfants:
+  # Célibataire ayant six enfants : 6 parts au tableau, 0,5 du II.
+  définition r égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Célibataire -- enfants_charge_principale: 6
+    -- enfants_résidence_alternée: 0 -- vit_seul: vrai }
+  assertion r.parts_tableau = 6,0
+  assertion r.majoration_parent_seul = 0,5
+  assertion r.parts = 6,5
+
+#[test]
+déclaration champ d'application TestRésidenceAlternée:
+  résultat a_trois contenu QuotientFamilial
+  résultat b_deux contenu QuotientFamilial
+  résultat c_un contenu QuotientFamilial
+  résultat seul_un contenu QuotientFamilial
+  résultat seul_deux contenu QuotientFamilial
+
+champ d'application TestRésidenceAlternée:
+  # a) aucun enfant à charge principale, trois en alternance : 0,25 + 0,25 + 0,5.
+  définition a_trois égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Marié -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 3 -- vit_seul: faux }
+  # b) un enfant à charge principale, deux en alternance : 0,25 + 0,5.
+  définition b_deux égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Marié -- enfants_charge_principale: 1
+    -- enfants_résidence_alternée: 2 -- vit_seul: faux }
+  # c) deux enfants à charge principale, un en alternance : 0,5.
+  définition c_un égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Marié -- enfants_charge_principale: 2
+    -- enfants_résidence_alternée: 1 -- vit_seul: faux }
+  # II : parent seul d'un enfant en alternance, 1 + 0,25 + 0,25.
+  définition seul_un égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Célibataire -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 1 -- vit_seul: vrai }
+  définition seul_deux égal à résultat de QuotientFamilial avec {
+    -- date_appréciation: |2026-06-30|
+    -- situation: Célibataire -- enfants_charge_principale: 0
+    -- enfants_résidence_alternée: 2 -- vit_seul: vrai }
+  assertion a_trois.majoration_résidence_alternée = 1,0
+  assertion a_trois.parts = 3,0
+  assertion b_deux.parts = 3,25
+  assertion c_un.parts = 3,5
+  assertion seul_un.parts = 1,5
+  assertion seul_deux.majoration_parent_seul = 0,5
+  assertion seul_deux.parts = 2,0
+```

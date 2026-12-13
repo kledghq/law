@@ -4,6 +4,7 @@ import {
   apprenticeExemption,
   generalReduction,
   generalReductionAllocation,
+  generalReductionSplit,
   generalReductionLimit,
   generalReductionMaximum,
   generalReductionMinimumWage,
@@ -214,5 +215,26 @@ describe('homeHelpExemptionConditions', () => {
   it('requires 70 years, 80 from 11 April 2026', () => {
     expect(applied(homeHelpExemptionConditions({ asOf: '2026-04-10', age: 75, hourlySmicCents: 1_202 }))).toMatchObject({ requiredAge: 70, ageConditionMet: true })
     expect(applied(homeHelpExemptionConditions({ asOf: '2026-04-11', age: 75, hourlySmicCents: 1_202 }))).toMatchObject({ requiredAge: 80, ageConditionMet: false, monthlyCeilingCents: 78_130 })
+  })
+})
+
+describe('generalReductionSplit', () => {
+  it('splits with the AGIRC-ARRCO rate of the day (pension and CEG of tranche 1, 6,01 %)', () => {
+    const max = applied(generalReductionMaximum({ asOf: '2026-03-31', fnal: 'reduced' })).maximum
+    const r = applied(generalReductionSplit({ asOf: '2026-03-31', reductionCents: 42_975, fnal: 'reduced' }))
+    expect(r.supplementaryPensionRate).toBe(0.0601)
+    expect(r.maximum).toBe(max)
+    expect(r.urssafRatesSum).toBeCloseTo(max - 0.0601, 6)
+    expect(r.urssafCents + r.supplementaryPensionCents).toBe(42_975)
+    const direct = applied(generalReductionAllocation({ asOf: '2026-03-31', reductionCents: 42_975, urssafRatesSum: r.urssafRatesSum, maximum: max }))
+    expect(r.urssafCents).toBe(direct.urssafCents)
+    expect(r.sources.some((s) => s.label.includes('AGIRC-ARRCO'))).toBe(true)
+  })
+  it('keeps amounts above 2^31 cents exact', () => {
+    const r = applied(generalReductionSplit({ asOf: '2026-03-31', reductionCents: 2 ** 33, fnal: 'full' }))
+    expect(r.urssafCents + r.supplementaryPensionCents).toBe(2 ** 33)
+  })
+  it('has no rule before the AGIRC-ARRCO rates held (2019)', () => {
+    expect(generalReductionSplit({ asOf: '2018-12-31', reductionCents: 1_000, fnal: 'reduced' }).applicable).toBe(false)
   })
 })

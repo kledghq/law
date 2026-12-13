@@ -2,13 +2,29 @@
 
 Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py sync`: do not edit.
 
-- [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles
-- [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles
+- [Arrêté du 11 décembre 2018 portant fixation du plafond de la sécurité sociale pour 2019](textes_non_codifies/arretes/arrete_2018_12_11_814803/README.md): 2 articles, 1 in Catala
+- [Arrêté du 15 décembre 2021 portant fixation du plafond de la sécurité sociale pour 2022](textes_non_codifies/arretes/arrete_2021_12_15_514684/README.md): 2 articles, 1 in Catala
+- [Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016](textes_non_codifies/arretes/arrete_2015_12_17_680291/README.md): 2 articles, 1 in Catala
+- [Arrêté du 18 novembre 2026 portant fixation du plafond de la sécurité sociale pour l'année 2027](textes_non_codifies/arretes/arrete_2026_11_18_159295/README.md): 2 articles, 1 in Catala
+- [Arrêté du 19 avril 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_04_19_602317/README.md): 4 articles, 1 in Catala
+- [Arrêté du 19 décembre 2023 portant fixation du plafond de la sécurité sociale pour 2024](textes_non_codifies/arretes/arrete_2023_12_19_708693/README.md): 2 articles, 1 in Catala
+- [Arrêté du 19 décembre 2024 portant fixation du plafond de la sécurité sociale pour 2025](textes_non_codifies/arretes/arrete_2024_12_19_854392/README.md): 2 articles, 1 in Catala
 - [Arrêté du 20 décembre 2002 relatif aux frais professionnels déductibles pour le calcul des cotisations de sécurité sociale](textes_non_codifies/arretes/arrete_2002_12_20_782916/README.md): 0 article
-- [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles
+- [Arrêté du 22 décembre 2020 portant fixation du plafond de la sécurité sociale pour 2021](textes_non_codifies/arretes/arrete_2020_12_22_748904/README.md): 2 articles, 1 in Catala
+- [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles, 1 in Catala
+- [Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2026_05_22_126589/README.md): 3 articles, 1 in Catala
+- [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
+- [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
 - [Arrêté du 27 mars 2023 fixant le barème forfaitaire permettant l'évaluation des frais de déplacement relatifs à l'utilisation d'un véhicule par les bénéficiaires de traitements et salaires optant pour le régime des frais réels déductibles](textes_non_codifies/arretes/arrete_2023_03_27_416556/README.md): 3 articles
-- [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles
+- [Arrêté du 27 septembre 2021 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2021_09_27_126026/README.md): 4 articles, 1 in Catala
+- [Arrêté du 29 juillet 2022 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2022_07_29_113517/README.md): 4 articles, 1 in Catala
+- [Arrêté du 2 décembre 2019 portant fixation du plafond de la sécurité sociale pour 2020](textes_non_codifies/arretes/arrete_2019_12_02_440180/README.md): 2 articles, 1 in Catala
+- [Arrêté du 30 décembre 2025 relatif à la tarification des risques d'accidents du travail et de maladies professionnelles pour l'année 2026](textes_non_codifies/arretes/arrete_2025_12_30_228984/README.md): 8 articles
+- [Arrêté du 5 décembre 2016 portant fixation du plafond de la sécurité sociale pour 2017](textes_non_codifies/arretes/arrete_2016_12_05_578230/README.md): 2 articles, 1 in Catala
+- [Arrêté du 5 décembre 2017 portant fixation du plafond de la sécurité sociale pour 2018](textes_non_codifies/arretes/arrete_2017_12_05_171732/README.md): 2 articles, 1 in Catala
+- [Arrêté du 7 novembre 2013 portant fixation du plafond de la sécurité sociale pour 2014](textes_non_codifies/arretes/arrete_2013_11_07_214098/README.md): 2 articles, 1 in Catala
+- [Arrêté du 9 décembre 2022 portant fixation du plafond de la sécurité sociale pour 2023](textes_non_codifies/arretes/arrete_2022_12_09_745084/README.md): 2 articles, 1 in Catala
 - [Code civil](code_civil/README.md): 2900 articles, 2 in Catala
 - [Code de commerce](code_de_commerce/README.md): 7267 articles, 44 in Catala
 - [Code de déontologie des architectes](code_de_deontologie_des_architectes/README.md): 48 articles
@@ -72,7 +88,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 85 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 86 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 11 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 3 in Catala
@@ -86,10 +102,24 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code rural et de la pêche maritime](code_rural_et_de_la_peche_maritime/README.md): 9862 articles
 - [Décret n°2007-566 du 16 avril 2007 relatif aux modalités de déduction de la taxe sur la valeur ajoutée et modifiant l'annexe II au code général des impôts.](textes_non_codifies/decrets/decret_2007_566/README.md): 4 articles
 - [Décret n°78-704 du 3 juillet 1978 relatif à l'application de la loi n° 78-9 du 4 janvier 1978 modifiant le titre IX du livre III du code civil](textes_non_codifies/decrets/decret_78_704/README.md): 62 articles
+- [Décret n° 2013-1190 du 19 décembre 2013 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2013_1190/README.md): 4 articles, 1 in Catala
+- [Décret n° 2014-1569 du 22 décembre 2014 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2014_1569/README.md): 4 articles, 1 in Catala
+- [Décret n° 2015-1688 du 17 décembre 2015 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2015_1688/README.md): 4 articles, 1 in Catala
+- [Décret n° 2016-1818 du 22 décembre 2016 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2016_1818/README.md): 4 articles, 1 in Catala
+- [Décret n° 2017-1719 du 20 décembre 2017 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2017_1719/README.md): 4 articles, 1 in Catala
+- [Décret n° 2018-1173 du 19 décembre 2018 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2018_1173/README.md): 4 articles, 1 in Catala
+- [Décret n° 2019-1387 du 18 décembre 2019 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2019_1387/README.md): 4 articles, 1 in Catala
 - [Décret n° 2020-1545 du 9 décembre 2020 relatif à l'organisation et aux missions des directions régionales de l'économie, de l'emploi, du travail et des solidarités, des directions départementales de l'emploi, du travail et des solidarités et des directions départementales de l'emploi, du travail, des solidarités et de la protection des populations](textes_non_codifies/decrets/decret_2020_1545/README.md): 31 articles
+- [Décret n° 2020-1598 du 16 décembre 2020 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2020_1598/README.md): 4 articles, 1 in Catala
+- [Décret n° 2021-1741 du 22 décembre 2021 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2021_1741/README.md): 4 articles, 1 in Catala
 - [Décret n° 2022-1299 du 7 octobre 2022 relatif à la généralisation de la facturation électronique dans les transactions entre assujettis à la taxe sur la valeur ajoutée et à la transmission des données de transaction](textes_non_codifies/decrets/decret_2022_1299/README.md): 4 articles
+- [Décret n° 2022-1608 du 22 décembre 2022 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2022_1608/README.md): 4 articles, 1 in Catala
+- [Décret n° 2023-1216 du 20 décembre 2023 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2023_1216/README.md): 4 articles, 1 in Catala
 - [Décret n° 2024-152 du 28 février 2024 relatif à l'ajustement des critères de taille pour les sociétés et groupes de sociétés](textes_non_codifies/decrets/decret_2024_152/README.md): 5 articles
 - [Décret n° 2024-688 du 5 juillet 2024 fixant les modalités de calcul des cotisations et contributions sociales des travailleurs indépendants](textes_non_codifies/decrets/decret_2024_688/README.md): 7 articles
+- [Décret n° 2024-951 du 23 octobre 2024 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2024_951/README.md): 3 articles, 1 in Catala
+- [Décret n° 2025-1228 du 17 décembre 2025 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2025_1228/README.md): 4 articles, 1 in Catala
+- [Décret n° 2026-1082 du 25 novembre 2026 portant relèvement du salaire minimum de croissance](textes_non_codifies/decrets/decret_2026_1082/README.md): 3 articles, 1 in Catala
 - [Livre des procédures fiscales](livre_des_procedures_fiscales/README.md): 925 articles, 2 in Catala
 - [Loi n°90-1258 du 31 décembre 1990 relative à l'exercice sous forme de sociétés des professions libérales soumises à un statut législatif ou réglementaire ou dont le titre est protégé et aux sociétés de participations financières de professions libérales.](textes_non_codifies/lois/loi_90_1258/README.md): 10 articles
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles

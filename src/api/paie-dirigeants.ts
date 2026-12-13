@@ -40,6 +40,8 @@ import * as L633148 from '../generated/Travail_l6331_48.js'
 import * as Cgi83 from '../generated/Cgi_83.js'
 import * as Cgi158 from '../generated/Cgi_158.js'
 import * as Cgi197 from '../generated/Cgi_197.js'
+import * as Cgi194 from '../generated/Cgi_194.js'
+import * as Cgi1657 from '../generated/Cgi_1657.js'
 import * as Cgi200A from '../generated/Cgi_200_a.js'
 
 /** LEGIARTI id of each version (Texte constructor) of each article. */
@@ -142,6 +144,13 @@ const IDS: Record<string, Record<string, string>> = {
     Cgi197_2025_02_16: 'LEGIARTI000051212954',
     Cgi197_2026_02_21: 'LEGIARTI000053542636',
   },
+  '194': {
+    Cgi194_2018_01_01: 'LEGIARTI000033817781',
+  },
+  '1657': {
+    Cgi1657_2023: 'LEGIARTI000041464766',
+    Cgi1657_2025: 'LEGIARTI000051219510',
+  },
   '158': {
     Cgi158_2018_12_31: 'LEGIARTI000037987843',
     Cgi158_2019_06_08: 'LEGIARTI000038687554',
@@ -209,6 +218,8 @@ const LABELS: Record<string, string> = {
   '83': 'CGI, art. 83, 3°',
   '158': 'CGI, art. 158, 3, 2°',
   '197': 'CGI, art. 197, I',
+  '194': 'CGI, art. 194',
+  '1657': 'CGI, art. 1657, 1',
   '200_a': 'CGI, art. 200 A',
 }
 
@@ -856,3 +867,74 @@ export function incomeTaxByScale(input: IncomeTaxInput): Dated<IncomeTax> {
     marginalRate: fraction(r.tauxMarginal),
   }
 }
+
+// Quotient familial (CGI 194) and rounding of direct taxes (CGI 1657)
+
+export type FamilySituation = 'single' | 'married' | 'widowed'
+
+export interface FamilyQuotientInput {
+  asOf: string
+  /** single: célibataire or divorcé, and spouses taxed separately (CGI 6, 4); married: married or PACS partners taxed jointly; widowed: veuf. */
+  situation: FamilySituation
+  /** Children in the exclusive or main charge of the taxpayer (and the persons of CGI 196 A bis). */
+  mainChildren: number
+  /** Minor children in alternating residence, deemed in the equal charge of both parents. */
+  alternatingChildren?: number
+  /** A single or divorced taxpayer who lives alone (II). */
+  livesAlone?: boolean
+}
+
+export interface FamilyQuotient {
+  /** Parts of the table of I, children in alternating residence left out. */
+  tableParts: number
+  /** Increase for the children in alternating residence (I, a to c). */
+  alternatingIncrease: number
+  /** Increase of II for a single parent living alone. */
+  singleParentIncrease: number
+  parts: number
+}
+
+/**
+ * Parts of quotient familial of a household (CGI 194, version in force since
+ * 2018): one part (two when married, or widowed with a child), half a part
+ * for each of the first two children and one from the third; the increases
+ * for children in alternating residence (I, a, b, c) and for a single parent
+ * living alone (II). Not covered: the half parts of CGI 195 and the cap of
+ * the advantage (CGI 197, I, 2), see incomeTaxByScale.
+ */
+export function familyQuotientParts(input: FamilyQuotientInput): Dated<FamilyQuotient> {
+  const asOf = day(input.asOf)
+  const texte = Cgi194.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('194', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const count = (n: number, name: string): R.Integer => {
+    if (!Number.isSafeInteger(n) || n < 0) throw new RangeError(`${name} must be a whole number, zero or more, got ${n}`)
+    return BigInt(n)
+  }
+  const S = Cgi194.SituationFamille
+  const situation = { single: S.Celibataire, married: S.Marie, widowed: S.Veuf }[input.situation]
+  if (!situation) throw new RangeError(`situation must be single, married or widowed, got ${String(input.situation)}`)
+  const r = Cgi194.quotientFamilial({
+    dateAppreciationIn: asOf,
+    situationIn: situation(unit),
+    enfantsChargePrincipaleIn: count(input.mainChildren, 'mainChildren'),
+    enfantsResidenceAlterneeIn: count(input.alternatingChildren ?? 0, 'alternatingChildren'),
+    vitSeulIn: input.livesAlone ?? false,
+  })
+  return { ...applicable(input.asOf, texte.tag, [src]), tableParts: fraction(r.partsTableau), alternatingIncrease: fraction(r.majorationResidenceAlternee), singleParentIncrease: fraction(r.majorationParentSeul), parts: fraction(r.parts) }
+}
+
+/**
+ * Rounding of the bases and amounts of direct taxes, the income tax
+ * included, to the nearest euro, 0,50 counted as 1 (CGI 1657, 1). No rule
+ * held before 2023.
+ */
+export function directTaxRounding(input: { asOf: string; amountCents: number }): Dated<{ roundedCents: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi1657.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('1657', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const r = Cgi1657.arrondiCotisation({ dateAppreciationIn: asOf, montantIn: money(input.amountCents, 'amountCents') })
+  return { ...applicable(input.asOf, texte.tag, [src]), roundedCents: cents(r.montantArrondi) }
+}
+

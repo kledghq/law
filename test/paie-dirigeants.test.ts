@@ -17,6 +17,8 @@ import {
   selfEmployedHealthContribution,
   selfEmployedSupplementaryPension,
   selfEmployedTrainingContribution,
+  directTaxRounding,
+  familyQuotientParts,
 } from '../src/api/paie-dirigeants.js'
 
 const PASS_2026 = 4_806_000
@@ -262,5 +264,30 @@ describe('income tax (CGI 83, 158, 197, 200 A)', () => {
     expect(() => incomeTaxByScale({ asOf: '2026-06-30', taxableIncomeCents: 0, parts: 1.1, jointTaxation: false })).toThrow(RangeError)
     expect(() => incomeTaxByScale({ asOf: '2026-06-30', taxableIncomeCents: 0, parts: 1, jointTaxation: true })).toThrow(RangeError)
     expect(incomeTaxByScale({ asOf: '2018-12-30', taxableIncomeCents: 0, parts: 1, jointTaxation: false }).applicable).toBe(false)
+  })
+})
+
+describe('familyQuotientParts', () => {
+  it('counts the parts of the table of CGI 194, I', () => {
+    expect(ok(familyQuotientParts({ asOf: '2026-06-30', situation: 'married', mainChildren: 2 })).parts).toBe(3)
+    expect(ok(familyQuotientParts({ asOf: '2026-06-30', situation: 'married', mainChildren: 3 })).parts).toBe(4)
+    expect(ok(familyQuotientParts({ asOf: '2026-06-30', situation: 'single', mainChildren: 0 })).parts).toBe(1)
+    expect(ok(familyQuotientParts({ asOf: '2026-06-30', situation: 'widowed', mainChildren: 1 })).parts).toBe(2.5)
+  })
+  it('adds the increases for alternating residence and for a single parent living alone', () => {
+    const r = ok(familyQuotientParts({ asOf: '2026-06-30', situation: 'single', mainChildren: 1, alternatingChildren: 2, livesAlone: true }))
+    expect(r).toMatchObject({ tableParts: 1.5, alternatingIncrease: 0.75, singleParentIncrease: 0.5, parts: 2.75 })
+  })
+  it('has no rule before 2018', () => {
+    expect(familyQuotientParts({ asOf: '2017-12-31', situation: 'single', mainChildren: 0 }).applicable).toBe(false)
+  })
+})
+
+describe('directTaxRounding', () => {
+  it('rounds to the nearest euro, half a euro counted as one (CGI 1657, 1)', () => {
+    expect(ok(directTaxRounding({ asOf: '2026-06-30', amountCents: 1_234_550 })).roundedCents).toBe(1_234_600)
+    expect(ok(directTaxRounding({ asOf: '2026-06-30', amountCents: 1_234_549 })).roundedCents).toBe(1_234_500)
+    expect(ok(directTaxRounding({ asOf: '2026-06-30', amountCents: 2 ** 33 + 50 })).roundedCents).toBe(2 ** 33 + 100 - (2 ** 33 % 100))
+    expect(directTaxRounding({ asOf: '2022-12-31', amountCents: 100 }).applicable).toBe(false)
   })
 })

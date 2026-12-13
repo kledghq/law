@@ -1,0 +1,123 @@
+> Module Decret_2022_1608_1
+
+## Décret n° 2022-1608 du 22 décembre 2022 portant relèvement du salaire minimum de croissance, article 1
+
+__
+
+**What this article computes.** SalaireMinimum donne le montant horaire du
+salaire minimum de croissance que ce texte fixe à compter du 1er janvier 2023
+: 11,27 € l'heure en métropole, en Guadeloupe, en Guyane, en Martinique, à La
+Réunion, à Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon;
+8,51 € l'heure à Mayotte. Le texte entre en vigueur le 24 décembre 2022 (LEGI)
+et le montant prend effet le 1er janvier 2023 (en_vigueur) ; il reste dû
+jusqu'au relèvement suivant (le 1er mai 2023), que le texte ne dit pas : l'API
+(minimumWage) prend le dernier texte en vigueur. Avant le 24 décembre 2022,
+pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Decret202216081_2022_12_24
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application SalaireMinimum:
+  entrée date_appréciation contenu date
+  # Le salarié travaille à Mayotte ; sinon en métropole, en Guadeloupe, en
+  # Guyane, en Martinique, à La Réunion, à Saint-Barthélemy, à Saint-Martin
+  # ou à Saint-Pierre-et-Miquelon.
+  entrée mayotte contenu booléen
+  interne texte contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Date à compter de laquelle le montant est dû.
+  résultat date_effet contenu date
+  # Le montant a pris effet à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  # Le texte fixe le montant du territoire demandé.
+  résultat montant_fixé contenu booléen
+  résultat montant_horaire contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-12-24|
+  conséquence égal à Decret202216081_2022_12_24
+```
+
+### Version à compter du 2022-12-24 | LEGIARTI000046783051
+
+A compter du 1er janvier 2023, pour les catégories de travailleurs mentionnés
+à l'article L. 2211-1 du code du travail, le montant du salaire minimum de
+croissance est relevé dans les conditions ci-après :
+
+1° En métropole, en Guadeloupe, en Guyane, en Martinique, à La Réunion, à
+Saint-Barthélemy, à Saint-Martin et à Saint-Pierre-et-Miquelon, son montant
+est porté à 11,27 euros l'heure ;
+
+2° A Mayotte, son montant est fixé à 8,51 euros l'heure.
+
+```catala
+champ d'application SalaireMinimum:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « A compter du 1er janvier 2023 ».
+  définition date_effet égal à |2023-01-01|
+  définition en_vigueur égal à
+    applicable et date_appréciation >= date_effet
+  définition montant_fixé égal à vrai
+  définition montant_horaire égal à
+    si mayotte alors 8,51 € sinon 11,27 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2022-12-23| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestMontant:
+  résultat veille contenu SalaireMinimum
+  résultat effet contenu SalaireMinimum
+  résultat effet_mayotte contenu SalaireMinimum
+  résultat plus_tard contenu SalaireMinimum
+
+champ d'application TestMontant:
+  définition veille égal à résultat de SalaireMinimum avec {
+    -- date_appréciation: |2022-12-31| -- mayotte: faux }
+  définition effet égal à résultat de SalaireMinimum avec {
+    -- date_appréciation: |2023-01-01| -- mayotte: faux }
+  définition effet_mayotte égal à résultat de SalaireMinimum avec {
+    -- date_appréciation: |2023-01-01| -- mayotte: vrai }
+  définition plus_tard égal à résultat de SalaireMinimum avec {
+    -- date_appréciation: |2030-01-01| -- mayotte: faux }
+  assertion non veille.en_vigueur
+  assertion veille.applicable
+  assertion effet.en_vigueur
+  assertion effet.montant_horaire = 11,27 €
+  assertion effet_mayotte.montant_fixé
+  assertion effet_mayotte.montant_horaire = 8,51 €
+  # Le texte reste en vigueur : l'API prend le plus récent.
+  assertion plus_tard.en_vigueur
+```

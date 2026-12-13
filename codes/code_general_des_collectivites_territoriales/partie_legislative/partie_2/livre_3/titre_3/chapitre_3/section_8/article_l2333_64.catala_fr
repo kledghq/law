@@ -56,6 +56,15 @@ déclaration champ d'application AssujettissementVersementMobilité:
   résultat assujetti contenu booléen
   # Part du versement due : 0, 25 %, 50 %, 75 % ou 100 %.
   résultat fraction_due contenu décimal
+
+# I : employeurs « qui emploient au moins onze salariés ».
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -235,6 +244,16 @@ champ d'application AssujettissementVersementMobilité:
         sinon (si rang_année_franchissement = 6 alors 75% sinon 1,0)))
 ```
 
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I : employeurs « qui emploient au moins onze salariés ».
+  définition seuil égal à 11
+```
+
 ### Tests
 
 ```catala
@@ -339,4 +358,24 @@ champ d'application TestAssujettissement:
   assertion dispense_2019.fraction_due = 0,0
   assertion réduit_2019.fraction_due = 50%
   assertion rang_2020.fraction_due = 1,0
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat avant contenu SeuilEffectif
+  résultat premier_jour contenu SeuilEffectif
+  résultat fin_2026 contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2015-12-31| }
+  définition premier_jour égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2016-01-01| }
+  définition fin_2026 égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non avant.applicable
+  assertion premier_jour.applicable
+  assertion premier_jour.seuil = 11
+  assertion fin_2026.seuil = 11
 ```

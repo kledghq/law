@@ -40,6 +40,15 @@ déclaration champ d'application Contribution:
   résultat taux contenu décimal
   résultat assiette contenu argent
   résultat montant contenu argent
+
+# Premier alinéa : « les employeurs de onze salariés et plus ».
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -161,6 +170,16 @@ champ d'application Contribution:
   définition montant égal à assiette * taux
 ```
 
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # Premier alinéa : « les employeurs de onze salariés et plus ».
+  définition seuil égal à 11
+```
+
 ### Tests
 
 ```catala
@@ -210,4 +229,24 @@ champ d'application TestContribution:
   assertion r2020.montant = 1 230 €
   assertion r2020.texte sous forme Travaill63313_2020_01_01
   assertion grand.montant = 858 993,46 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat avant contenu SeuilEffectif
+  résultat premier_jour contenu SeuilEffectif
+  résultat fin_2026 contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2018-12-31| }
+  définition premier_jour égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2019-01-01| }
+  définition fin_2026 égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non avant.applicable
+  assertion premier_jour.applicable
+  assertion premier_jour.seuil = 11
+  assertion fin_2026.seuil = 11
 ```

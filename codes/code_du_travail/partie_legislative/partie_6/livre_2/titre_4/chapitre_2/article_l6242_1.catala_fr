@@ -67,6 +67,15 @@ déclaration champ d'application Contribution:
   résultat montant contenu argent
   résultat assiette_déclarée contenu argent
   résultat montant_déclaré contenu argent
+
+# I : « entreprises d'au moins deux cent cinquante salariés ».
+déclaration champ d'application SeuilEffectif:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Nombre de salariés de l'employeur à partir duquel la règle change.
+  résultat seuil contenu entier
 ```
 
 ### Texte applicable
@@ -320,6 +329,16 @@ champ d'application Contribution:
   définition montant_déclaré égal à arrondi de (assiette_déclarée * taux)
 ```
 
+```catala
+champ d'application SeuilEffectif:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # I : « entreprises d'au moins deux cent cinquante salariés ».
+  définition seuil égal à 250
+```
+
 ### Tests
 
 ```catala
@@ -484,4 +503,24 @@ champ d'application TestProgressionEtAlsaceMoselle:
   assertion grand.montant = 515 396,08 €
   assertion grand.assiette_déclarée = 85 899 346 €
   assertion grand.montant_déclaré = 515 396 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilEffectif:
+  résultat avant contenu SeuilEffectif
+  résultat premier_jour contenu SeuilEffectif
+  résultat fin_2026 contenu SeuilEffectif
+
+champ d'application TestSeuilEffectif:
+  définition avant égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2014-08-09| }
+  définition premier_jour égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2014-08-10| }
+  définition fin_2026 égal à résultat de SeuilEffectif avec {
+    -- date_appréciation: |2026-12-31| }
+  assertion non avant.applicable
+  assertion premier_jour.applicable
+  assertion premier_jour.seuil = 250
+  assertion fin_2026.seuil = 250
 ```
