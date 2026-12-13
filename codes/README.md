@@ -15,6 +15,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Arrêté du 22 décembre 2020 portant fixation du plafond de la sécurité sociale pour 2021](textes_non_codifies/arretes/arrete_2020_12_22_748904/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 décembre 2025 portant fixation du plafond de la sécurité sociale pour 2026](textes_non_codifies/arretes/arrete_2025_12_22_143451/README.md): 2 articles, 1 in Catala
 - [Arrêté du 22 mai 2026 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2026_05_22_126589/README.md): 3 articles, 1 in Catala
+- [Arrêté du 25 février 2016 fixant les libellés, l'ordre et le regroupement des informations figurant sur le bulletin de paie mentionnées à l'article R. 3243-2 du code du travail](textes_non_codifies/arretes/arrete_2016_02_25_106923/README.md): 5 articles, 1 in Catala
 - [Arrêté du 26 avril 2023 relatif au relèvement du salaire minimum de croissance](textes_non_codifies/arretes/arrete_2023_04_26_495817/README.md): 4 articles, 1 in Catala
 - [Arrêté du 26 décembre 2023 portant homologation des règlements n° 2022-06 du 4 novembre 2022, n° 2023-01 du 12 mai 2023, n° 2023-02 du 7 juillet 2023, n° 2023-03 du 7 juillet 2023, n° 2023-04 du 8 novembre 2023, n° 2023-05 du 10 novembre 2023, n° 2023-06 du 10 novembre 2023, n° 2023-07 du 10 novembre 2023, n° 2023-08 du 22 novembre 2023 de l'Autorité des normes comptables](textes_non_codifies/arretes/arrete_2023_12_26_727999/README.md): 2 articles
 - [Arrêté du 26 novembre 2014 portant fixation du plafond de la sécurité sociale pour 2015](textes_non_codifies/arretes/arrete_2014_11_26_862934/README.md): 2 articles, 1 in Catala
@@ -56,7 +57,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code de la route](code_de_la_route/README.md): 1174 articles
 - [Code de la santé publique](code_de_la_sante_publique/README.md): 13697 articles
 - [Code de la sécurité intérieure](code_de_la_securite_interieure/README.md): 2933 articles
-- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 42 in Catala
+- [Code de la sécurité sociale](code_de_la_securite_sociale/README.md): 7476 articles, 45 in Catala
 - [Code de la voirie routière](code_de_la_voirie_routiere/README.md): 446 articles
 - [Code de procédure civile](code_de_procedure_civile/README.md): 2099 articles
 - [Code de procédure pénale](code_de_procedure_penale/README.md): 8817 articles
@@ -84,7 +85,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code du service national](code_du_service_national/README.md): 624 articles
 - [Code du sport](code_du_sport/README.md): 1915 articles
 - [Code du tourisme](code_du_tourisme/README.md): 654 articles
-- [Code du travail](code_du_travail/README.md): 11625 articles, 41 in Catala
+- [Code du travail](code_du_travail/README.md): 11625 articles, 42 in Catala
 - [Code du travail maritime](code_du_travail_maritime/README.md): 4 articles
 - [Code électoral](code_electoral/README.md): 1255 articles
 - [Code forestier (nouveau)](code_forestier_nouveau/README.md): 1380 articles

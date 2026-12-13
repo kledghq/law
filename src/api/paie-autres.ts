@@ -32,6 +32,8 @@ import * as TsMembre from '../generated/Cgi_231_a.js'
 import * as TsDecote from '../generated/Cgi_1679.js'
 import * as TsAbattement from '../generated/Cgi_1679_a.js'
 import * as Pas from '../generated/Cgi_204_h.js'
+import * as DialogueSocial from '../generated/Travail_d2135_34.js'
+import * as HealthCover from '../generated/Securite_sociale_l911_7.js'
 
 /** LEGIARTI id of each version, by the date at the end of its Texte constructor. */
 const VERSION_IDS = {
@@ -137,6 +139,52 @@ export interface UnemploymentInsurance {
   /** 0 since 1 October 2018 for the general case. */
   employeeCents: number
   agsCents: number
+  /** Rates of the base up to four ceilings, basis points (unemploymentInsuranceRates). */
+  employerRateBp: number
+  employeeRateBp: number
+  agsRateBp: number
+}
+
+/** A base of 1 000 000 € and a ceiling of the same amount: the amount of a scale on it is the rate of its first bracket, exact to 0,0001 basis point. */
+const RATE_BASE = 100_000_000n
+
+/** The rate of the bracket from 0 to 4 ceilings of an OpenFisca scale, basis points, or null where OpenFisca holds no value. */
+function bracketRateBp(asOf: R.CDate, f: (args: { dateAppreciationIn: R.CDate; assietteIn: bigint; plafondSecuriteSocialeIn: bigint }) => { montant: R.Money }): number | null {
+  const amount = scale(() => f({ dateAppreciationIn: asOf, assietteIn: RATE_BASE, plafondSecuriteSocialeIn: RATE_BASE }))
+  return amount === null ? null : Number(amount) / 10_000
+}
+
+/**
+ * Rates of the unemployment insurance (employer and employee) and of the AGS
+ * on the pay up to four plafonds de la sécurité sociale, in basis points
+ * (Code du travail art. L5422-9, L3253-18; rates of the Unédic agreement and
+ * of the AGS board, read from OpenFisca). The bonus-malus modulation of the
+ * employer rate (L5422-12) is not applied.
+ */
+export function unemploymentInsuranceRates(input: { asOf: string }): Dated<{ employerRateBp: number; employeeRateBp: number; agsRateBp: number; ceilingMultiple: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Chomage.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const employer = bracketRateBp(asOf, OfChomage.chomageEmployeurChomage)
+  const ags = bracketRateBp(asOf, OfChomage.agsEmployeurAgs)
+  if (employer === null || ags === null) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [
+      versionSource('travail_l5422_9', 'Code du travail, art. L5422-9', texte.tag),
+      art('Code du travail, art. L3253-18', 'LEGIARTI000018767219'),
+      UNEDIC,
+      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.employeur.chomage'),
+      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.chomage.salarie.chomage'),
+      openfisca('prelevements_sociaux.cotisations_regime_assurance_chomage.ags.employeur.ags'),
+    ],
+    employerRateBp: employer,
+    employeeRateBp: bracketRateBp(asOf, OfChomage.chomageSalarieChomage) ?? 0,
+    agsRateBp: ags,
+    ceilingMultiple: 4,
+  }
 }
 
 /**
@@ -175,6 +223,38 @@ export function unemploymentInsurance(input: { asOf: string; grossCents: number;
     employerCents: cents(employer),
     employeeCents: cents(scale(() => OfChomage.chomageSalarieChomage(args)) ?? 0n),
     agsCents: cents(ags),
+    employerRateBp: bracketRateBp(asOf, OfChomage.chomageEmployeurChomage) ?? 0,
+    employeeRateBp: bracketRateBp(asOf, OfChomage.chomageSalarieChomage) ?? 0,
+    agsRateBp: bracketRateBp(asOf, OfChomage.agsEmployeurAgs) ?? 0,
+  }
+}
+
+// Contribution au dialogue social (C. trav. art. L2135-15-1, D2135-34)
+
+/**
+ * Employer contribution to the financing of trade unions and employers'
+ * organisations ("contribution au dialogue social"): 0,016 % of the pay in
+ * the base of CSS art. L242-1 (C. trav. art. D2135-34; the contribution of
+ * art. L2135-10, II until 15 February 2025, of art. L2135-15-1, I since,
+ * whose rate an agreement or a decree sets between 0,014 % and 0,02 %: no
+ * text other than D2135-34 sets it). Rounded to the nearest cent.
+ */
+export function dialogueSocialContribution(input: { asOf: string; baseCents: number }): Dated<{ rateBp: number; contributionCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = DialogueSocial.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = DialogueSocial.contributionDialogueSocial({ dateAppreciationIn: asOf, assietteIn: money(input.baseCents, 'baseCents') })
+  const ids = { Travaild213534_2015_01_01: 'LEGIARTI000030045816', Travaild213534_2015_02_01: 'LEGIARTI000030190792' } as const
+  const law = input.asOf >= '2025-02-16'
+    ? art('Code du travail, art. L2135-15-1, I', 'LEGIARTI000051179031')
+    : { label: 'Code du travail, art. L2135-10, II (rédaction antérieure au 16 février 2025)', url: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006072050/LEGISCTA000028694706/' }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('Code du travail, art. D2135-34', ids[texte.tag]), law],
+    rateBp: Number((r.taux.num * 1_000_000n) / r.taux.den) / 100,
+    contributionCents: cents(r.contribution),
   }
 }
 
@@ -807,5 +887,31 @@ export function defaultWithholding(input: { asOf: string; baseCents: number; ter
     ratePercent: percent(r.taux),
     abatedBaseCents: cents(r.baseApresAbattement),
     withholdingCents: cents(r.retenue),
+  }
+}
+
+// Mandatory complementary health cover (CSS art. L911-7)
+
+/**
+ * Minimum share of the employer in the financing of the mandatory collective
+ * health cover ("mutuelle obligatoire"): half of it, and whether the share
+ * given reaches it (CSS art. L911-7, III, from 2016). The minimum
+ * guarantees, the exemptions of affiliation, the Alsace-Moselle adaptations
+ * and the exclusion of the employer's contribution from the contribution
+ * base (CSS L242-1, II, 4°; D242-1) are not computed.
+ */
+export function healthCoverEmployerShare(input: { asOf: string; totalCents: number; employerCents: number }): Dated<{ minimumShareBp: number; minimumEmployerCents: number; compliant: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = HealthCover.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = HealthCover.financementEmployeur({ dateAppreciationIn: asOf, financementTotalIn: money(input.totalCents, 'totalCents'), partEmployeurIn: money(input.employerCents, 'employerCents') })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CSS, art. L911-7, III', 'LEGIARTI000031686110')],
+    minimumShareBp: Number((r.partMinimale.num * 10_000n) / r.partMinimale.den),
+    minimumEmployerCents: cents(r.minimumEmployeur),
+    compliant: r.conforme,
   }
 }

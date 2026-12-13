@@ -56,6 +56,9 @@ déclaration champ d'application RéductionTauxMaladie:
   résultat plafond_revenus contenu argent
   résultat réduction_applicable contenu booléen
   # Réduction du taux, en points : 0,06 ou 0,0.
+  # Points dont l'article réduit le taux, que la réduction s'applique ou
+  # non au salarié : 6 points ; 0,0 sans texte.
+  résultat points_réduction contenu décimal
   résultat réduction_taux contenu décimal
 ```
 
@@ -200,8 +203,16 @@ champ d'application RéductionTauxMaladie:
   # Premier alinéa : les revenus « n'excèdent pas » le plafond.
   définition réduction_applicable égal à
     applicable et employeur_éligible et revenus_activité <= plafond_revenus
+
+  étiquette sans_points
+  définition points_réduction égal à 0,0
+  # « est réduit de 6 points ».
+  exception sans_points
+  définition points_réduction sous condition applicable
+  conséquence égal à 6%
+
   définition réduction_taux égal à
-    si réduction_applicable alors 6% sinon 0,0
+    si réduction_applicable alors points_réduction sinon 0,0
 ```
 
 ### Tests
@@ -308,6 +319,7 @@ champ d'application TestPlafonds:
   assertion r2019.réduction_taux = 6%
   assertion non au_delà_2019.réduction_applicable
   assertion au_delà_2019.réduction_taux = 0,0
+  assertion au_delà_2019.points_réduction = 6%
   assertion non non_éligible.réduction_applicable
   assertion sans_décret.plafond_revenus = 53 007,50 €
   assertion r2024.plafond_revenus = 53 007,50 €
@@ -319,6 +331,7 @@ champ d'application TestPlafonds:
   assertion non r2026.applicable
   assertion non r2026.réduction_applicable
   assertion r2026.réduction_taux = 0,0
+  assertion r2026.points_réduction = 0,0
 
 #[test]
 déclaration champ d'application TestAuDelàDe2Puissance31:
