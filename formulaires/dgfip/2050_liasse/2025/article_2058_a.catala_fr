@@ -119,6 +119,14 @@ déclaration énumération Retraitement:
   -- IntérêtsExcédentairesDesComptesCourants
   # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
   -- CréanceDeReportEnArrière
+  # Plus-value nette à long terme sur titres de participation imposée au taux
+  # de 0 %, à déduire.
+  -- PlusValueNetteParticipations
+  # Moins-value nette à long terme relevant du taux de 0 %, à réintégrer.
+  -- MoinsValueNetteParticipations
+  # Quote-part de frais et charges de 12 % du montant brut des plus-values
+  # relevant du taux de 0 %, à réintégrer.
+  -- QuotePartDeFraisEtCharges
 
 déclaration énumération LigneDuTableau:
   -- LigneI7
@@ -128,12 +136,17 @@ déclaration énumération LigneDuTableau:
   -- LigneWJ
   -- LigneXZ
   -- LigneXG
+  -- LigneWH
+  -- LigneZN
+  -- LigneWQ
 
 déclaration champ d'application LigneDuRetraitement:
   entrée retraitement contenu Retraitement
   résultat ligne contenu LigneDuTableau
   # La case ZI, « dont » de XG, pour la créance de report en arrière.
   résultat dont_zi contenu booléen
+  # La case M8, « dont » de WQ, pour la quote-part de frais et charges.
+  résultat dont_m8 contenu booléen
   résultat réintégration contenu booléen
 ```
 
@@ -1092,9 +1105,20 @@ champ d'application LigneDuRetraitement:
     -- AmendesEtPénalités: LigneWJ
     -- IntérêtsExcédentairesDesComptesCourants: LigneXZ
     -- CréanceDeReportEnArrière: LigneXG
+    # Notice : « Ligne WH: inscrire le montant net imposable des plus-values
+    # à long terme afférentes aux titres de participation [...] au taux de
+    # 0 %. La quote-part de frais et charges égale à 12% du montant brut des
+    # plus-values de cession est réintégrée ligne WQ et inscrite ligne M8. »
+    # Tableau : « Moins-values nettes à long terme [...] imposées au taux de
+    # 0% | ZN ».
+    -- PlusValueNetteParticipations: LigneWH
+    -- MoinsValueNetteParticipations: LigneZN
+    -- QuotePartDeFraisEtCharges: LigneWQ
   définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
+  définition dont_m8 égal à retraitement sous forme QuotePartDeFraisEtCharges
   définition réintégration égal à
-    non (retraitement sous forme CréanceDeReportEnArrière)
+    non (retraitement sous forme CréanceDeReportEnArrière
+         ou retraitement sous forme PlusValueNetteParticipations)
 ```
 
 ### Tests
@@ -1249,4 +1273,24 @@ champ d'application TestLignesDesRetraitements:
   assertion creance.ligne sous forme LigneXG
   assertion creance.dont_zi
   assertion non creance.réintégration
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLongTerme:
+  résultat plus_value contenu LigneDuRetraitement
+  résultat moins_value contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+
+champ d'application TestLongTerme:
+  définition plus_value égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: PlusValueNetteParticipations }
+  définition moins_value égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: MoinsValueNetteParticipations }
+  définition quote_part égal à résultat de LigneDuRetraitement avec
+    { -- retraitement: QuotePartDeFraisEtCharges }
+  assertion plus_value.ligne sous forme LigneWH et non plus_value.réintégration
+  assertion moins_value.ligne sous forme LigneZN et moins_value.réintégration
+  assertion quote_part.ligne sous forme LigneWQ et quote_part.dont_m8
+    et quote_part.réintégration
 ```

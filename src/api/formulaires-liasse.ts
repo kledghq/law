@@ -1559,11 +1559,17 @@ export type LiasseAdjustment =
   | 'finesAndPenalties'
   | 'excessCurrentAccountInterest'
   | 'carryBackClaim'
+  /** Net long-term gain on participations taxed at 0 % (deducted). */
+  | 'participationNetGain'
+  /** Net long-term loss under the 0 % rate (added back). */
+  | 'participationNetLoss'
+  /** Share of costs of 12 % of the gross gains under the 0 % rate (added back). */
+  | 'participationCostShare'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 324, 330, 350 (2033-B); I7, WD, WE, WG, WJ, XZ, XG (2058-A). */
+  /** The line of the table: 316, 318, 324, 330, 350 (2033-B); I7, WD, WE, WG, WJ, XZ, XG, WH, ZN, WQ (2058-A). */
   line: string
-  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG); null when none. */
+  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), M8 (2058-A, under WQ); null when none. */
   dont: string | null
   /** Added back (réintégration); false for a deduction. */
   addBack: boolean
@@ -1573,7 +1579,10 @@ export interface LiasseAdjustmentLine {
  * The line of the tax result table (2033-B-SD, régime simplifié; 2058-A-SD,
  * régime réel normal) on which an adjustment is added back or deducted, as
  * the tables and their notices name it. Reading: fines and penalties, which
- * the 2033-B names on no line, go to 330 (« Autres réintégrations »).
+ * the 2033-B names on no line, go to 330 (« Autres réintégrations »). The
+ * long-term items of the 0 % rate: net gain WH / 350 (deducted), net loss
+ * ZN / 330, share of costs of 12 % WQ dont M8 / 330 (notices 2032-NOT-SD and
+ * 2033-NOT-SD).
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -1587,6 +1596,9 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
         excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
         carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+        participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
+        participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
+        participationCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -1602,9 +1614,12 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
       excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
       carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+      participationNetGain: m.Retraitement.PlusValueNetteParticipations(null),
+      participationNetLoss: m.Retraitement.MoinsValueNetteParticipations(null),
+      participationCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
-    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : null, addBack: r.reintegration }
+    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.dontM8 ? 'M8' : null, addBack: r.reintegration }
   })
 }
 
