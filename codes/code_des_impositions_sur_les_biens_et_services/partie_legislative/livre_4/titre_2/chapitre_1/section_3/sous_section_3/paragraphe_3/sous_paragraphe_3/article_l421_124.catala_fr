@@ -1,0 +1,95 @@
+> Module Cibs_l421_124
+
+## Code des impositions sur les biens et services, article L421-124
+
+_PARTIE LÉGISLATIVE ; Livre IV : AUTRES IMPOSITIONS SECTORIELLES ; Titre II : MOBILITÉS ; Chapitre Ier : DÉPLACEMENTS ROUTIERS ; Section 3 : Taxes sur l'affectation des véhicules à des fins économiques ; Sous-section 3 : Montant des taxes ; Paragraphe 3 : Tarifs de la taxe annuelle sur les émissions de dioxyde de carbone des véhicules de tourisme ; Sous-Paragraphe 3 : Exonérations pour certaines sources d'énergie_
+
+**Exonération des taxes sur l'affectation des véhicules de tourisme
+(taxe annuelle sur les émissions de dioxyde de carbone).** Le champ Exonération dit
+qu'est exonéré tout véhicule dont la source d'énergie est exclusivement l'électricité, l'hydrogène ou les deux. Avant le 2022-01-01 : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl421124_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Exonération:
+  # Un jour de l'année d'affectation.
+  entrée date_appréciation contenu date
+  # Source d'énergie exclusivement l'électricité, l'hydrogène ou une combinaison des deux.
+  entrée électricité_hydrogène_exclusivement contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat exonéré contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl421124_2022_01_01
+```
+
+### Version à compter du 2022-01-01 | LEGIARTI000044602971
+
+Est exonéré tout véhicule dont la source d'énergie est exclusivement
+l'électricité, l'hydrogène ou une combinaison des deux.
+
+```catala
+champ d'application Exonération:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition exonéré sous condition texte sous forme AucunTexte
+  conséquence égal à faux
+  définition exonéré sous condition texte sous forme Cibsl421124_2022_01_01
+  conséquence égal à électricité_hydrogène_exclusivement
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExonération:
+  résultat premier_jour contenu Exonération
+  résultat veille contenu Exonération
+  résultat aujourd_hui contenu Exonération
+  résultat non_visé contenu Exonération
+
+champ d'application TestExonération:
+  définition premier_jour égal à résultat de Exonération avec
+    { -- date_appréciation: |2022-01-01| -- électricité_hydrogène_exclusivement: vrai }
+  définition veille égal à résultat de Exonération avec
+    { -- date_appréciation: |2021-12-31| -- électricité_hydrogène_exclusivement: vrai }
+  définition aujourd_hui égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- électricité_hydrogène_exclusivement: vrai }
+  définition non_visé égal à résultat de Exonération avec
+    { -- date_appréciation: |2026-12-13| -- électricité_hydrogène_exclusivement: faux }
+  assertion premier_jour.exonéré
+  assertion non veille.applicable et non veille.exonéré
+  assertion aujourd_hui.exonéré
+  assertion non non_visé.exonéré
+```
