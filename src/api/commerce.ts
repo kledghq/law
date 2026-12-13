@@ -50,3 +50,59 @@ export function maxPaymentDueDate(input: PaymentDueDateInput): Dated<PaymentDueD
     endOfMonthThenFortyFiveDays: r.finDeMoisPuisQuaranteCinqJours.toString(),
   }
 }
+
+// Default term and agreed terms (Code de commerce art. L441-10, I)
+
+export interface PaymentTermInput {
+  /** Issue day of the invoice, the day the law is read on. */
+  asOf: string
+  /** Day the goods were received or the service performed: the 30 days of the default term run from it. */
+  receivedOrPerformedOn: string
+  /** Due date agreed in the conditions of sale or between the parties; omit when nothing is agreed. */
+  agreedDueDate?: string
+  /** Periodic invoice: the agreed term is capped at 45 days; default false. */
+  periodic?: boolean
+  /** "45 jours fin de mois" expressly stipulated by contract; default false: 60 days. */
+  endOfMonthExpresslyAgreed?: boolean
+}
+
+export interface PaymentTerm {
+  /** Default due date: 30 days after receipt or performance (I, al. 1). */
+  defaultDueDate: string
+  /** Latest day an agreed term may reach: 60 days, 45 days end of month expressly stipulated, or 45 days for a periodic invoice. */
+  agreedTermCap: string
+  /** The due date that applies: the agreed one, else the default one. */
+  dueDate: string
+  /** The agreed due date is within its cap; true when nothing is agreed. */
+  withinCap: boolean
+}
+
+/**
+ * Payment term of an invoice under L441-10, I: when nothing is agreed, 30
+ * days after the goods are received or the service performed (not after the
+ * invoice); an agreed term applies within its caps. "45 jours fin de mois"
+ * takes the latest of the readings, as maxPaymentDueDate does.
+ */
+export function paymentTerm(input: PaymentTermInput): Dated<PaymentTerm> {
+  const asOf = day(input.asOf)
+  const { texte } = Payment.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Payment.delaiDeReglement({
+    dateAppreciationIn: asOf,
+    dateReceptionOuExecutionIn: day(input.receivedOrPerformedOn),
+    delaiConvenuIn: input.agreedDueDate !== undefined,
+    echeanceConvenueIn: day(input.agreedDueDate ?? input.asOf),
+    facturePeriodiqueIn: input.periodic ?? false,
+    finDeMoisStipuleeIn: input.endOfMonthExpresslyAgreed ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: PAYMENT_SOURCES[texte.tag],
+    defaultDueDate: r.echeanceSuppletive.toString(),
+    agreedTermCap: r.plafondDuDelaiConvenu.toString(),
+    dueDate: r.echeance.toString(),
+    withinCap: r.dansLesPlafonds,
+  }
+}
