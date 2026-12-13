@@ -205,6 +205,42 @@ describe('2050-SD to 2053-SD', () => {
   })
 })
 
+describe('result boxes and box lists of 2050-SD to 2053-SD, 2033-A-SD and 2033-B-SD', () => {
+  it.each([2025, 2026])('names the box of each result (%i)', (y) => {
+    expect(held(form2051Liabilities({ millesime: y, boxes: {}, netAssetsCents: 0 })).resultBox).toBe('DI')
+    expect(held(form2033ABalanceSheet({ millesime: y, boxes: {} })).resultBox).toBe('136')
+    const r52 = held(form2052IncomeStatement({ millesime: y, boxes: {} })).results
+    expect(r52.operating).toEqual({ box: 'GG', plus: ['FR'], minus: ['GF'] })
+    expect(r52.financial).toEqual({ box: 'GV', plus: ['GP'], minus: ['GU'] })
+    expect(r52.currentBeforeTax.box).toBe('GW')
+    const r53 = held(form2053Result({ millesime: y, boxes: {} })).results
+    expect([r53.exceptional.box, r53.totalIncome.box, r53.totalCharges.box, r53.profitOrLoss.box]).toEqual(['HI', 'HL', 'HM', 'HN'])
+    const r33 = held(form2033BAccountingResult({ millesime: y, boxes: {} })).results
+    expect(r33.operating).toEqual({ box: '270', plus: ['232'], minus: ['264'] })
+    expect(r33.profitOrLoss.box).toBe('310')
+  })
+
+  it('lists the boxes of each millésime', () => {
+    const b50 = (y: number) => held(form2050Assets({ millesime: y, boxes: {} }))
+    expect(b50(2025).grossBoxes).toContain('AX')
+    expect(b50(2026).grossBoxes).not.toContain('AX')
+    expect(b50(2026).grossBoxes).toHaveLength(36)
+    expect(b50(2026).depreciationBoxes).toHaveLength(32)
+    const b51 = (y: number) => held(form2051Liabilities({ millesime: y, boxes: {}, netAssetsCents: 0 })).boxes
+    expect(b51(2026)).toContain('D1')
+    expect(b51(2025)).not.toContain('D1')
+    expect(b51(2026)).toHaveLength(32)
+    const b52 = (y: number) => held(form2052IncomeStatement({ millesime: y, boxes: {} })).boxes
+    expect(b52(2026)).toEqual(expect.arrayContaining(['F1', 'G1', 'G2', 'G3', 'GG', 'GV', 'GW']))
+    expect(b52(2025)).not.toContain('F1')
+    expect(held(form2053Result({ millesime: 2025, boxes: {} })).boxes).toContain('HA')
+    expect(held(form2053Result({ millesime: 2026, boxes: {} })).boxes).toEqual(['HD', 'HH', 'HI', 'HJ', 'HK', 'HL', 'HM', 'HN'])
+    expect(held(form2033ABalanceSheet({ millesime: 2026, boxes: {} })).boxes).toHaveLength(50)
+    expect(held(form2033BAccountingResult({ millesime: 2026, boxes: {} })).boxes).toHaveLength(27)
+    expect(form2052IncomeStatement({ millesime: 2024, boxes: {} }).available).toBe(false)
+  })
+})
+
 describe('2058-A-SD, 2058-B-SD and 2058-C-SD', () => {
   it('computes the sub-totals, the totals and the tax result', () => {
     const r = held(form2058ATaxResult({ millesime: m, accountingResultCents: 1_850_040, boxes: { WE: 120_000, WJ: 50_050, I7: 300_000, XG: 100_000 }, earlierDeficitsCents: 500_000 }))
@@ -326,6 +362,20 @@ describe('2054-SD to 2057-SD', () => {
     expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes, provisions2056: { TM: 30 * M, TN: 0 } })).matches2056).toBe(false)
     expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes })).matches2056).toBeNull()
     expect(held(form2055DerogatoryDepreciation({ millesime: m, boxes: { NM: 300_000 } })).lines).toMatchObject({ NO: -3_000, NS: 3_000, NV: -3_000, NY: 3_000, NZ: -3_000 })
+  })
+
+  it('names the columns of cadre B and the boxes of the acquisition costs (NL allowance, NM reversal)', () => {
+    const r = held(form2055DerogatoryDepreciation({ millesime: m, boxes: {} }))
+    expect(r.columns.map((c) => [c.column, c.movement, c.origin])).toEqual([
+      [1, 'allowance', 'durationAndOther'],
+      [2, 'allowance', 'decliningBalance'],
+      [3, 'allowance', 'exceptional'],
+      [4, 'reversal', 'durationAndOther'],
+      [5, 'reversal', 'decliningBalance'],
+      [6, 'reversal', 'exceptional'],
+    ])
+    expect(r.columns[0].label).toBe('Différentiel de durée et autres')
+    expect(r.acquisitionCosts).toEqual({ allowanceBox: 'NL', reversalBox: 'NM', netBox: 'NO', allowanceColumn: 1, reversalColumn: 4 })
   })
 
   it('closes the charges spread over several years', () => {
