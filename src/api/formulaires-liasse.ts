@@ -415,6 +415,39 @@ export function form2033DMiscellaneous(input: Form2033DMiscellaneousInput): ForM
   })
 }
 
+const RBS_BOXES = ['312', '314', '380', '348', '316', '318', '322', '324', '330', '251', '350', '690', '691', '247'] as const
+const RBS_EXCEPTIONAL = ['655', '643', '645', '647', '648', '641', '990', '649'] as const
+
+/**
+ * 2033-D-SD, cadre IV (travailleurs indépendants, millésime 2026 only): the
+ * revenu brut social by the formula of notice 2033-NOT-SD, +312 or −314,
+ * the add-backs 380, 348, 316, 318, 322, 324, 330, 251, −350, the
+ * exceptional deductions 655, 643, 645, 647, 648, 641, 990, 649, +690,
+ * −691; for managers and partners of a company (not a sole trader nor an
+ * EURL) 316 and 247 also deducted. Positive in 693, negative in 692. Boxes
+ * in cents, each rounded to the euro.
+ */
+export function form2033DSocialGrossIncome(input: {
+  millesime: number
+  boxes: Boxes<(typeof RBS_BOXES)[number] | (typeof RBS_EXCEPTIONAL)[number]>
+  companyManagerOrPartner: boolean
+}): ForMillesime<{ amountCents: number; lines: Euros<'692' | '693'> }> {
+  // Cadre IV first appears on the millésime 2026.
+  if (input.millesime !== 2026) return { available: false, millesime: input.millesime }
+  return held(input.millesime, SOURCES_2033, () => {
+    const b = reader('2033-D-SD (IV)', input.boxes, [RBS_BOXES, RBS_EXCEPTIONAL])
+    const r = D33.revenuBrutSocial({
+      ligne312In: b.one('312'), ligne314In: b.one('314'), ligne380In: b.one('380'), ligne348In: b.one('348'),
+      ligne316In: b.one('316'), ligne318In: b.one('318'), ligne322In: b.one('322'), ligne324In: b.one('324'),
+      ligne330In: b.one('330'), ligne251In: b.one('251'), ligne350In: b.one('350'),
+      deductionsExceptionnellesIn: b.list(RBS_EXCEPTIONAL),
+      ligne690In: b.one('690'), ligne691In: b.one('691'),
+      gerantOuAssocieDeSocieteIn: input.companyManagerOrPartner, ligne247In: b.one('247'),
+    })
+    return { amountCents: cents(r.montant), lines: { '692': euros(r.ligne692), '693': euros(r.ligne693) } }
+  })
+}
+
 /** 2033-D-SD, cadre II, déficits reportables: 984 (982 + 982 bis − 983) and 870 (984 + 860). */
 export function form2033DDeficits(input: { millesime: number; boxes: Boxes<'982' | '982 bis' | '983' | '860'> }): ForMillesime<DeficitsFollowUp<'984' | '870'>> {
   return held(input.millesime, SOURCES_2033, () => {
@@ -1492,6 +1525,44 @@ export function form2058BDeficits(input: { millesime: number; boxes: Boxes<'K4' 
 
 const B58_DOTATIONS = ['ZV', '8X', '8Z', '9B', '9D', '9F', '9H', '9K', '9M', '9P', '9S'] as const
 const B58_REPRISES = ['ZW', '8Y', '9A', '9C', '9E', '9G', '9J', '9L', '9N', '9R', '9T'] as const
+
+/**
+ * The boxes of the deficits table of the liasse, in the order the form
+ * prints them: 2033-D-SD cadre II (`simplified`: 982, 982 bis, 982 ter,
+ * 983, 984, 860, 870) or 2058-B-SD cadre I (`normal`: K4, K4 bis, K4 ter,
+ * K5, K6, YJ, YK); opening, transferred by right, number of transfers,
+ * imputed, reportable, deficit of the exercice, total left to carry.
+ */
+export function deficitTableBoxes(input: { millesime: number; regime: 'simplified' | 'normal' }): ForMillesime<{ opening: string; transferred: string; operations: string; imputed: string; reportable: string; created: string; total: string }> {
+  const sources = input.regime === 'simplified' ? SOURCES_2033 : SOURCES_2050
+  return held(input.millesime, sources, () => {
+    const m = input.regime === 'simplified' ? pick(input.millesime, D33_25, D33) : pick(input.millesime, B58_25, B58)
+    const boxes = m.casesDesDeficits({}).cases.map((c: { tag: string }) => c.tag.replace(/^Case/, '').replace(/Bis$/, ' bis').replace(/Ter$/, ' ter'))
+    const [opening, transferred, operations, imputed, reportable, created, total] = boxes
+    return { opening, transferred, operations, imputed, reportable, created, total }
+  })
+}
+
+/** A kind of non-deductible provision or accrued charge of cadre III of the 2058-B-SD. */
+export type Form2058BProvisionKind = 'paidLeave' | 'risksAndCharges' | 'impairment' | 'accruedCharges'
+
+/**
+ * The boxes cadre III of the 2058-B-SD prints for a kind, in the order of
+ * the table: paid leave ZV / ZW (one line), provisions for risks and
+ * charges 8X / 8Y to 9B / 9C (three), impairment 9D / 9E to 9H / 9J
+ * (three), accrued charges 9K / 9L to 9S / 9T (four); `dotation` the box of
+ * the allowance of the exercice, `reprise` that of the reversal.
+ */
+export function form2058BProvisionBoxes(input: { millesime: number; kind: Form2058BProvisionKind }): ForMillesime<{ lines: { dotation: (typeof B58_DOTATIONS)[number]; reprise: (typeof B58_REPRISES)[number] }[] }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const m = pick(input.millesime, B58_25, B58)
+    const N = m.NatureDuCadreIII
+    const nature = { paidLeave: N.CongesAPayer, risksAndCharges: N.ProvisionsPourRisquesEtCharges, impairment: N.ProvisionsPourDepreciation, accruedCharges: N.ChargesAPayer }[input.kind](null)
+    const box = (c: { tag: string }) => c.tag.replace(/^Case/, '')
+    const r = m.casesDuCadreIII({ natureIn: nature })
+    return { lines: r.lignes.map((l) => ({ dotation: box(l.dotation) as (typeof B58_DOTATIONS)[number], reprise: box(l.reprise) as (typeof B58_REPRISES)[number] })) }
+  })
+}
 
 /** 2058-B-SD, cadre III: totals YN (dotations ZV to 9S, carried to WI of the 2058-A-SD) and YO (reprises ZW to 9T, carried to WU). */
 export function form2058BNonDeductibleProvisions(input: {

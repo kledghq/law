@@ -17,6 +17,10 @@ tableau n° 2058-B-SD (millésime 2025).**
 - Champ ProvisionsNonDéductibles (cadre III) : les totaux YN (« ZV à 9S »,
   dotations, à reporter ligne WI du tableau n° 2058-A-SD) et YO (« ZW à 9T »,
   reprises, à reporter ligne WU).
+- Champ CasesDuCadreIII : les cases de dotation et de reprise que le cadre
+  III imprime pour chaque nature (congés à payer ZV et ZW ; provisions pour
+  risques et charges, trois lignes de 8X à 9C ; provisions pour dépréciation,
+  trois lignes de 9D à 9J ; charges à payer, quatre lignes de 9K à 9T).
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Les
 déficits transférés de plein droit (K4 bis), le caractère non déductible
@@ -50,6 +54,68 @@ déclaration champ d'application ProvisionsNonDéductibles:
   interne arrondi_de contenu argent dépend de montant contenu argent
   résultat ligne_yn contenu argent
   résultat ligne_yo contenu argent
+
+déclaration énumération NatureDuCadreIII:
+  # Indemnités pour congés à payer, charges sociales et fiscales
+  # correspondantes (régime de l'article 39-1-1° bis, alinéa 2).
+  -- CongésÀPayer
+  -- ProvisionsPourRisquesEtCharges
+  -- ProvisionsPourDépréciation
+  -- ChargesÀPayer
+
+déclaration énumération CaseDuCadreIII:
+  -- CaseZV
+  -- CaseZW
+  -- Case8X
+  -- Case8Y
+  -- Case8Z
+  -- Case9A
+  -- Case9B
+  -- Case9C
+  -- Case9D
+  -- Case9E
+  -- Case9F
+  -- Case9G
+  -- Case9H
+  -- Case9J
+  -- Case9K
+  -- Case9L
+  -- Case9M
+  -- Case9N
+  -- Case9P
+  -- Case9R
+  -- Case9S
+  -- Case9T
+
+déclaration structure LigneDuCadreIII:
+  donnée dotation contenu CaseDuCadreIII
+  donnée reprise contenu CaseDuCadreIII
+
+déclaration champ d'application CasesDuCadreIII:
+  entrée nature contenu NatureDuCadreIII
+  # Les lignes de la nature, dans l'ordre du tableau : case de la dotation de
+  # l'exercice, case des reprises sur l'exercice.
+  résultat lignes contenu liste de LigneDuCadreIII
+
+déclaration énumération CaseDesDéficits:
+  # K4
+  -- CaseK4
+  # K4 bis
+  -- CaseK4Bis
+  # K4 ter
+  -- CaseK4Ter
+  # K5
+  -- CaseK5
+  # K6
+  -- CaseK6
+  # YJ
+  -- CaseYJ
+  # YK
+  -- CaseYK
+
+déclaration champ d'application CasesDesDéficits:
+  # Les cases du cadre I, dans l'ordre du tableau.
+  résultat cases contenu liste de CaseDesDéficits
 ```
 
 ```catala
@@ -175,6 +241,42 @@ L1
 (1) Cette case correspond au montant porté sur la ligne YK du tableau n° 2058-B-SD déposé au titre de l'exercice précédent
 
 (2) Indiquer, sur un feuillet séparé, l’identification, opération par opération, du nom de la société (et son n° siren) dont proviennent les déficits et le montant du transfert.
+
+
+```catala
+champ d'application CasesDuCadreIII:
+  # « Indemnités pour congés à payer, charges sociales et fiscales
+  # correspondantes non déductibles pour les [...] entreprises placées sous le
+  # régime de l'article 39-1. 1e bis al. 2 du CGI * | ZV | ZW » ; « Provisions
+  # pour risques et charges * » : 8X | 8Y, 8Z | 9A, 9B | 9C ; « Provisions
+  # pour dépréciation * » : 9D | 9E, 9F | 9G, 9H | 9J ; « Charges à payer » :
+  # 9K | 9L, 9M | 9N, 9P | 9R, 9S | 9T.
+  définition lignes égal à
+    selon nature sous forme
+    -- CongésÀPayer: [LigneDuCadreIII { -- dotation: CaseZV -- reprise: CaseZW }]
+    -- ProvisionsPourRisquesEtCharges: [
+        LigneDuCadreIII { -- dotation: Case8X -- reprise: Case8Y };
+        LigneDuCadreIII { -- dotation: Case8Z -- reprise: Case9A };
+        LigneDuCadreIII { -- dotation: Case9B -- reprise: Case9C }]
+    -- ProvisionsPourDépréciation: [
+        LigneDuCadreIII { -- dotation: Case9D -- reprise: Case9E };
+        LigneDuCadreIII { -- dotation: Case9F -- reprise: Case9G };
+        LigneDuCadreIII { -- dotation: Case9H -- reprise: Case9J }]
+    -- ChargesÀPayer: [
+        LigneDuCadreIII { -- dotation: Case9K -- reprise: Case9L };
+        LigneDuCadreIII { -- dotation: Case9M -- reprise: Case9N };
+        LigneDuCadreIII { -- dotation: Case9P -- reprise: Case9R };
+        LigneDuCadreIII { -- dotation: Case9S -- reprise: Case9T }]
+```
+
+
+```catala
+champ d'application CasesDesDéficits:
+  # Cases imprimées au cadre I, ligne par ligne : K4 | K4 bis | K4 ter | K5 | K6 | YJ | YK (la case
+  # « ter » est le nombre d'opérations des déficits transférés de plein
+  # droit).
+  définition cases égal à [CaseK4; CaseK4Bis; CaseK4Ter; CaseK5; CaseK6; CaseYJ; CaseYK]
+```
 
 ### Notice
 
@@ -354,4 +456,28 @@ champ d'application TestProvisions:
   }
   assertion r.ligne_yn = 22 001 001 €
   assertion r.ligne_yo = 400 €
+
+#[test]
+déclaration champ d'application TestCasesDuCadreIII:
+  résultat risques contenu CasesDuCadreIII
+  résultat charges contenu CasesDuCadreIII
+
+champ d'application TestCasesDuCadreIII:
+  définition risques égal à résultat de CasesDuCadreIII avec {
+    -- nature: ProvisionsPourRisquesEtCharges }
+  assertion nombre de risques.lignes = 3
+  définition charges égal à résultat de CasesDuCadreIII avec {
+    -- nature: ChargesÀPayer }
+  assertion nombre de charges.lignes = 4
+  assertion charges.lignes contient
+    LigneDuCadreIII { -- dotation: Case9S -- reprise: Case9T }
+
+#[test]
+déclaration champ d'application TestCasesDesDéficits:
+  résultat r contenu CasesDesDéficits
+
+champ d'application TestCasesDesDéficits:
+  définition r égal à résultat de CasesDesDéficits
+  assertion nombre de r.cases = 7
+  assertion r.cases contient CaseK4Ter
 ```
