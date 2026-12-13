@@ -365,6 +365,26 @@ SOURCES = [
         ],
     },
     {
+        "dir": "dgfip/1329_ac_sd/2025",
+        "module": "Cvae1329ac_2025",
+        "name": "1329-AC-SD",
+        "title": "Cotisation sur la valeur ajoutée des entreprises, relevé d'acompte",
+        "year": 2025,
+        "cerfa": "14044*16",
+        "retrieved": "2026-12-13",
+        "notice_no": "51533#15",
+        "form": "1329-ac-sd_5113",
+        "form_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5113.pdf",
+        "notice": "1329-ac-sd_5114",
+        "notice_url": "https://www.impots.gouv.fr/sites/default/files/formulaires/1329-ac-sd/2025/1329-ac-sd_5114.pdf",
+        "parts": [
+            # The lines of these PDF files do not come in reading order: one part for the whole form.
+            {"num": "releve", "label": "relevé", "title": "Relevé d’acompte",
+             "form": ("DIRECTION GÉNÉRALE DES FINANCES PUBLIQUES", None),
+             "notice": ("N° 1329-AC-NOT", None)},
+        ],
+    },
+    {
         "dir": "dgfip/1329_def/2025",
         "module": "Cvae1329def_2025",
         "name": "1329-DEF",

@@ -6,7 +6,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { cents, money, type LawSource } from './common.js'
+import { art, cents, money, type LawSource } from './common.js'
 import type { ForMillesime } from './formulaires.js'
 import * as Arrondis from '../generated/Ca3_2026_arrondis.js'
 import * as Ca3A from '../generated/Ca3_2026_cadre_a.js'
@@ -22,6 +22,7 @@ import * as Solde2572 from '../generated/Solde2572_2026_releve.js'
 import * as Acompte2571 from '../generated/Acompte2571_2026_releve.js'
 import * as Cvae1330 from '../generated/Cvae1330_2026_declaration.js'
 import * as Cvae1329ac from '../generated/Cvae1329ac_2026_releve.js'
+import * as Cvae1329ac2025 from '../generated/Cvae1329ac_2025_releve.js'
 import * as Cvae1329def from '../generated/Cvae1329def_2025_declaration.js'
 import * as Cfe1447c from '../generated/Cfe1447c_2026_declaration.js'
 import * as Cfe1447m from '../generated/Cfe1447m_2026_declaration.js'
@@ -70,6 +71,11 @@ const SOURCES = {
     ],
   },
   cvae1329ac: {
+    2025: [
+      src('Formulaire 1329-AC-SD (cerfa n° 14044*16), CVAE 2025', '1329-ac-sd/2025/1329-ac-sd_5113.pdf'),
+      src('Notice 1329-AC-NOT (n° 51533#15)', '1329-ac-sd/2025/1329-ac-sd_5114.pdf'),
+      art('Loi n° 2025-127 du 14 février 2025 de finances pour 2025, art. 62, V (contribution complémentaire)', 'LEGIARTI000051173263'),
+    ],
     2026: [
       src('Formulaire 1329-AC-SD (cerfa n° 14044*17)', '1329-ac-sd/2026/1329-ac-sd_5491.pdf'),
       src('Notice 1329-AC-NOT-SD (n° 51533#16)', '1329-ac-sd/2026/1329-ac-sd_5492.pdf'),
@@ -801,6 +807,8 @@ export interface CvaeInstalment1329AcInput extends CvaeBaseInput {
   /** J and K: adjustment of the first instalment. */
   increaseCents?: number
   decreaseCents?: number
+  /** Period of the instalment (box « PÉRIODE DE L'ACOMPTE »); only the 2025 form uses it: box O is due in September. */
+  period?: 'june' | 'september'
 }
 
 export interface CvaeInstalment1329Ac {
@@ -813,17 +821,23 @@ export interface CvaeInstalment1329Ac {
   boxI: number
   boxL: number
   boxM: number
+  /** 2025 only: one-off instalment of the complementary contribution, L x 2 x 47,4 %, in September; 0 otherwise. */
+  boxO: number
   boxP: number
-  /** The instalment does not exceed 750 €: no payment. */
+  /** The total to pay (box P) does not exceed 750 €: no payment (printed on the 2025 and 2026 forms). */
   exempt: boolean
   line19: number
 }
 
-/** Relevé d'acompte 1329-AC-SD: rate of the 2026 scale, capped added value, instalment, additional tax (9,23 %), total. */
+/**
+ * Relevé d'acompte 1329-AC-SD. 2026: 2026 scale (up to 0,28 %), 188 € relief, additional tax 9,23 %.
+ * 2025: 2025 scale (up to 0,19 %), 125 € relief, additional tax 13,84 %, and in September the one-off
+ * instalment of the complementary contribution (box O, L x 2 x 47,4 %; loi n° 2025-127, art. 62, V).
+ */
 export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMillesime<CvaeInstalment1329Ac> {
   const sources = sourcesOf('cvae1329ac', input.millesime)
   if (!sources) return { available: false, millesime: input.millesime }
-  const r = Cvae1329ac.releveDAcompte({
+  const common = {
     chiffreDAffairesA1In: money(input.turnoverCents, 'turnoverCents'),
     periodeDifferenteDeDouzeMoisIn: input.actualTurnoverCents !== undefined,
     chiffreDAffairesReelA2In: m0(input.actualTurnoverCents, 'actualTurnoverCents'),
@@ -836,7 +850,11 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     augmentationIn: m0(input.increaseCents, 'increaseCents'),
     diminutionIn: m0(input.decreaseCents, 'decreaseCents'),
     caseM0In: input.exemptFromAdditionalTax ?? false,
-  })
+  }
+  const r =
+    input.millesime === 2025
+      ? Cvae1329ac2025.releveDAcompte({ ...common, acompteDeSeptembreIn: input.period === 'september' })
+      : { ...Cvae1329ac.releveDAcompte(common), cadreO: 0n }
   return {
     available: true,
     millesime: input.millesime,
@@ -849,6 +867,7 @@ export function cvaeInstalment1329Ac(input: CvaeInstalment1329AcInput): ForMille
     boxI: euros(r.cadreI),
     boxL: euros(r.cadreL),
     boxM: euros(r.cadreM),
+    boxO: euros(r.cadreO),
     boxP: euros(r.cadreP),
     exempt: r.dispenseDePaiement,
     line19: euros(r.ligne19),

@@ -196,7 +196,25 @@ describe('CVAE forms', () => {
       cvaeInstalment1329Ac({ millesime: 2026, turnoverCents: 1_000_000 * E, actualTurnoverCents: 750_000 * E, groupTurnoverCents: 8_000_000 * E, addedValueCents: 500_000 * E, exemptionsCents: 31 * E, increaseCents: 1_000 * E, exemptFromAdditionalTax: true }),
     )
     expect(group).toMatchObject({ boxB: 0.21, boxD: 600_000, boxE: 1_050, boxF: 431, boxI: 400, boxL: 1_400, boxM: 0, line19: 1_400 })
-    expect(cvaeInstalment1329Ac({ millesime: 2025, turnoverCents: 0, addedValueCents: 0 }).available).toBe(false)
+    expect(group.boxO).toBe(0)
+    expect(cvaeInstalment1329Ac({ millesime: 2024, turnoverCents: 0, addedValueCents: 0 }).available).toBe(false)
+  })
+
+  it('computes the 2025 instalments, with the complementary contribution in September', () => {
+    const base = { millesime: 2025, turnoverCents: 20_000_000_000 * E, addedValueCents: 16_000_000_000 * E }
+    const september = held(cvaeInstalment1329Ac({ ...base, period: 'september' }))
+    expect(september).toMatchObject({ boxB: 0.19, boxD: 17_000_000_000, boxE: 30_400_000, boxF: 15_200_000, boxL: 15_200_000, boxM: 2_103_680, boxO: 14_409_600, boxP: 31_713_280, line19: 31_713_280 })
+    expect(september.sources.map((s) => s.url).join(' ')).toContain('1329-ac-sd_5113.pdf')
+    // June: no complementary contribution (also the default period).
+    expect(held(cvaeInstalment1329Ac({ ...base, period: 'june' }))).toMatchObject({ boxO: 0, boxP: 17_303_680 })
+    expect(held(cvaeInstalment1329Ac(base)).boxO).toBe(0)
+    // 125 € relief: F = (608 - 125) x 50 % = 241,50, rounded to 242; O = 229; P = 504 <= 750 €, no payment.
+    const small = held(cvaeInstalment1329Ac({ millesime: 2025, period: 'september', turnoverCents: 1_900_000 * E, addedValueCents: 1_700_000 * E }))
+    expect(small).toMatchObject({ boxB: 0.04, boxE: 608, boxF: 242, boxM: 33, boxO: 229, boxP: 504, exempt: true, line19: 0 })
+    // 750 € dispense at the edge.
+    const edge = { millesime: 2025, turnoverCents: 5_000_000 * E, exemptFromAdditionalTax: true }
+    expect(held(cvaeInstalment1329Ac({ ...edge, addedValueCents: 1_500_000 * E }))).toMatchObject({ boxP: 750, exempt: true, line19: 0 })
+    expect(held(cvaeInstalment1329Ac({ ...edge, addedValueCents: 1_502_000 * E }))).toMatchObject({ boxP: 751, exempt: false, line19: 751 })
   })
 
   it('liquidates the 2025 CVAE', () => {
