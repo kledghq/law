@@ -1,0 +1,466 @@
+> Module Ccom_l225_96
+
+## Code de commerce, article L225-96
+
+_Partie législative ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Quorum et majorité de l'assemblée générale extraordinaire d'une société
+anonyme.** Le champ AssembléeExtraordinaire donne le quorum requis et dit si
+l'assemblée délibère valablement et si une résolution est adoptée. Trois
+rédactions depuis le 1er avril 2009, vérifiées le 13 décembre 2026 dans la
+base LEGI de la DILA (aucune rédaction de 2024 : la loi n° 2024-537 du
+13 juin 2024 ne modifie pas cet article) :
+
+- quorum (deuxième alinéa) : le quart des actions ayant le droit de vote sur
+  première convocation, le cinquième sur deuxième convocation ; les statuts
+  peuvent prévoir des quorums plus élevés, jusqu'au 31 décembre 2020 dans les
+  seules sociétés dont les actions ne sont pas admises aux négociations sur
+  un marché réglementé, depuis le 1er janvier 2021 dans toutes ;
+- majorité (troisième alinéa) : jusqu'au 20 juillet 2019, les deux tiers des
+  voix dont disposent les actionnaires présents ou représentés (une
+  abstention pèse comme un vote contre) ; depuis le 21 juillet 2019, les deux
+  tiers des voix exprimées, sans les abstentions ni les votes blancs ou nuls.
+
+Lectures retenues : la date d'appréciation est le jour de l'assemblée ;
+« la majorité des deux tiers » se lit au moins les deux tiers ; le quorum
+des statuts est une fraction des actions ayant le droit de vote, celle de la
+convocation en cause (0 quand les statuts n'en prévoient pas) ; plus bas que
+le quorum légal, ou prévu par des statuts qui ne le peuvent pas, il est sans
+effet. Non exprimé : la prorogation de la deuxième assemblée (deux mois au
+plus), qui ne se calcule pas, et la compétence exclusive de l'assemblée
+(premier alinéa).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml22596_2009_04_01
+  -- Ccoml22596_2019_07_21
+  -- Ccoml22596_2021_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AssembléeExtraordinaire:
+  # Date de l'assemblée.
+  entrée date_appréciation contenu date
+  entrée actions_avec_droit_de_vote contenu entier
+  # Actions ayant le droit de vote des actionnaires présents ou représentés.
+  entrée actions_présentes contenu entier
+  # Voix dont disposent les actionnaires présents ou représentés.
+  entrée voix_présentes contenu entier
+  entrée voix_pour contenu entier
+  entrée voix_contre contenu entier
+  entrée deuxième_convocation contenu booléen
+  # Quorum des statuts pour cette convocation, fraction des actions ayant le
+  # droit de vote ; 0 quand les statuts n'en prévoient pas.
+  entrée quorum_statutaire contenu décimal
+  entrée actions_admises_sur_un_marché_réglementé contenu booléen
+  interne texte contenu Texte
+  résultat quorum_légal contenu décimal
+  # Les statuts peuvent prévoir un quorum plus élevé.
+  résultat quorum_statutaire_permis contenu booléen
+  résultat quorum_requis contenu décimal
+  résultat quorum_atteint contenu booléen
+  résultat adoptée contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2009-04-01|
+  conséquence égal à Ccoml22596_2009_04_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2019-07-21|
+  conséquence égal à Ccoml22596_2019_07_21
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2021-01-01|
+  conséquence égal à Ccoml22596_2021_01_01
+```
+
+```catala
+champ d'application AssembléeExtraordinaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Deuxième alinéa, dans les trois rédactions : « sur première
+  # convocation, le quart et, sur deuxième convocation, le cinquième des
+  # actions ayant le droit de vote ».
+  définition quorum_légal sous condition non (texte sous forme AucunTexte)
+  conséquence égal à si deuxième_convocation alors 0,2 sinon 0,25
+
+  définition quorum_requis sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si quorum_statutaire_permis et quorum_statutaire > quorum_légal
+    alors quorum_statutaire
+    sinon quorum_légal
+
+  définition quorum_atteint sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    décimal de actions_présentes
+      >= quorum_requis * (décimal de actions_avec_droit_de_vote)
+```
+
+### Version du 2009-04-01 au 2019-07-21 | LEGIARTI000020148459
+
+L'assemblée générale extraordinaire est seule habilitée à modifier les statuts
+dans toutes leurs dispositions. Toute clause contraire est réputée non écrite.
+Elle ne peut, toutefois, augmenter les engagements des actionnaires, sous
+réserve des opérations résultant d'un regroupement d'actions régulièrement
+effectué.
+
+Elle ne délibère valablement que si les actionnaires présents ou représentés
+possèdent au moins, sur première convocation, le quart et, sur deuxième
+convocation, le cinquième des actions ayant le droit de vote. A défaut, la
+deuxième assemblée peut être prorogée à une date postérieure de deux mois au
+plus à celle à laquelle elle avait été convoquée. Dans les sociétés dont les
+actions ne sont pas admises aux négociations sur un marché réglementé, les
+statuts peuvent prévoir des quorums plus élevés.
+
+Elle statue à la majorité des deux tiers des voix dont disposent les
+actionnaires présents ou représentés.
+
+```catala
+champ d'application AssembléeExtraordinaire:
+  # « Dans les sociétés dont les actions ne sont pas admises aux
+  # négociations sur un marché réglementé, les statuts peuvent prévoir des
+  # quorums plus élevés. »
+  définition quorum_statutaire_permis sous condition
+    texte sous forme Ccoml22596_2009_04_01
+  conséquence égal à non actions_admises_sur_un_marché_réglementé
+
+  # « Elle statue à la majorité des deux tiers des voix dont disposent les
+  # actionnaires présents ou représentés. »
+  définition adoptée sous condition texte sous forme Ccoml22596_2009_04_01
+  conséquence égal à quorum_atteint et voix_pour * 3 >= voix_présentes * 2
+```
+
+### Version du 2019-07-21 au 2021-01-01 | LEGIARTI000038799448
+
+L'assemblée générale extraordinaire est seule habilitée à modifier les statuts
+dans toutes leurs dispositions. Toute clause contraire est réputée non écrite.
+Elle ne peut, toutefois, augmenter les engagements des actionnaires, sous
+réserve des opérations résultant d'un regroupement d'actions régulièrement
+effectué.
+
+Elle ne délibère valablement que si les actionnaires présents ou représentés
+possèdent au moins, sur première convocation, le quart et, sur deuxième
+convocation, le cinquième des actions ayant le droit de vote. A défaut, la
+deuxième assemblée peut être prorogée à une date postérieure de deux mois au
+plus à celle à laquelle elle avait été convoquée. Dans les sociétés dont les
+actions ne sont pas admises aux négociations sur un marché réglementé, les
+statuts peuvent prévoir des quorums plus élevés.
+
+Elle statue à la majorité des deux tiers des voix exprimées par les
+actionnaires présents ou représentés. Les voix exprimées ne comprennent pas
+celles attachées aux actions pour lesquelles l'actionnaire n'a pas pris part
+au vote, s'est abstenu ou a voté blanc ou nul.
+
+```catala
+champ d'application AssembléeExtraordinaire:
+  # Même deuxième alinéa qu'en 2009.
+  définition quorum_statutaire_permis sous condition
+    texte sous forme Ccoml22596_2019_07_21
+  conséquence égal à non actions_admises_sur_un_marché_réglementé
+
+  # « à la majorité des deux tiers des voix exprimées » : sans les
+  # abstentions, ni les votes blancs ou nuls.
+  définition adoptée sous condition texte sous forme Ccoml22596_2019_07_21
+  conséquence égal à
+    quorum_atteint et voix_pour * 3 >= (voix_pour + voix_contre) * 2
+```
+
+### Version à compter du 2021-01-01 | LEGIARTI000042339458
+
+L'assemblée générale extraordinaire est seule habilitée à modifier les statuts
+dans toutes leurs dispositions. Toute clause contraire est réputée non écrite.
+Elle ne peut, toutefois, augmenter les engagements des actionnaires, sous
+réserve des opérations résultant d'un regroupement d'actions régulièrement
+effectué.
+
+Elle ne délibère valablement que si les actionnaires présents ou représentés
+possèdent au moins, sur première convocation, le quart et, sur deuxième
+convocation, le cinquième des actions ayant le droit de vote. A défaut, la
+deuxième assemblée peut être prorogée à une date postérieure de deux mois au
+plus à celle à laquelle elle avait été convoquée. Les statuts peuvent prévoir
+des quorums plus élevés.
+
+Elle statue à la majorité des deux tiers des voix exprimées par les
+actionnaires présents ou représentés. Les voix exprimées ne comprennent pas
+celles attachées aux actions pour lesquelles l'actionnaire n'a pas pris part
+au vote, s'est abstenu ou a voté blanc ou nul.
+
+```catala
+champ d'application AssembléeExtraordinaire:
+  # « Les statuts peuvent prévoir des quorums plus élevés. »
+  définition quorum_statutaire_permis sous condition
+    texte sous forme Ccoml22596_2021_01_01
+  conséquence égal à vrai
+
+  définition adoptée sous condition texte sous forme Ccoml22596_2021_01_01
+  conséquence égal à
+    quorum_atteint et voix_pour * 3 >= (voix_pour + voix_contre) * 2
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2009-03-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestQuartPremièreConvocation:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestQuartPremièreConvocation:
+  # 2 500 actions sur 10 000 : le quart ; 1 700 pour, 800 contre : plus des deux tiers.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2500
+    -- voix_présentes: 2500
+    -- voix_pour: 1700
+    -- voix_contre: 800
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_requis = 0,25
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestQuartManqué:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestQuartManqué:
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2499
+    -- voix_présentes: 2499
+    -- voix_pour: 2499
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion non r.quorum_atteint
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestCinquièmeDeuxièmeConvocation:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestCinquièmeDeuxièmeConvocation:
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 1400
+    -- voix_contre: 600
+    -- deuxième_convocation: vrai
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_légal = 0,2
+  assertion r.quorum_atteint
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestDeuxTiersExactement:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestDeuxTiersExactement:
+  # 200 pour, 100 contre : les deux tiers exactement.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 300
+    -- actions_présentes: 300
+    -- voix_présentes: 300
+    -- voix_pour: 200
+    -- voix_contre: 100
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestSousLesDeuxTiers:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestSousLesDeuxTiers:
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 300
+    -- actions_présentes: 300
+    -- voix_présentes: 300
+    -- voix_pour: 199
+    -- voix_contre: 101
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAbstentionsAvant2019:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestAbstentionsAvant2019:
+  # 199 pour, 50 contre, 51 abstentions sur 300 voix présentes : moins des
+  # deux tiers des voix présentes, rejetée.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2019-07-20|
+    -- actions_avec_droit_de_vote: 300
+    -- actions_présentes: 300
+    -- voix_présentes: 300
+    -- voix_pour: 199
+    -- voix_contre: 50
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion non r.adoptée
+
+#[test]
+déclaration champ d'application TestAbstentionsDepuis2019:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestAbstentionsDepuis2019:
+  # 199 pour, 50 contre, 51 abstentions : plus des deux tiers des voix exprimées.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2019-07-21|
+    -- actions_avec_droit_de_vote: 300
+    -- actions_présentes: 300
+    -- voix_présentes: 300
+    -- voix_pour: 199
+    -- voix_contre: 50
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.adoptée
+
+#[test]
+déclaration champ d'application TestStatutsCoté2020:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestStatutsCoté2020:
+  # Société cotée, statuts à 40 % : sans effet jusqu'au 31 décembre 2020.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2020-12-31|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 3000
+    -- voix_présentes: 3000
+    -- voix_pour: 3000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,4
+    -- actions_admises_sur_un_marché_réglementé: vrai
+  }
+  assertion non r.quorum_statutaire_permis
+  assertion r.quorum_requis = 0,25
+  assertion r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsCoté2021:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestStatutsCoté2021:
+  # Le même jour suivant : le quorum des statuts s'applique.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2021-01-01|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 3000
+    -- voix_présentes: 3000
+    -- voix_pour: 3000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,4
+    -- actions_admises_sur_un_marché_réglementé: vrai
+  }
+  assertion r.quorum_statutaire_permis
+  assertion r.quorum_requis = 0,4
+  assertion non r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsNonCoté2014:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestStatutsNonCoté2014:
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2014-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 3000
+    -- voix_présentes: 3000
+    -- voix_pour: 3000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,4
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_requis = 0,4
+  assertion non r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestStatutsPlusBas:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestStatutsPlusBas:
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000
+    -- actions_présentes: 2000
+    -- voix_présentes: 2000
+    -- voix_pour: 2000
+    -- voix_contre: 0
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,1
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_requis = 0,25
+  assertion non r.quorum_atteint
+
+#[test]
+déclaration champ d'application TestAuDelàDe2Puissance31:
+  résultat r contenu AssembléeExtraordinaire
+
+champ d'application TestAuDelàDe2Puissance31:
+  # 10 milliards d'actions : le quart est 2,5 milliards.
+  définition r égal à résultat de AssembléeExtraordinaire avec {
+    -- date_appréciation: |2026-06-30|
+    -- actions_avec_droit_de_vote: 10000000000
+    -- actions_présentes: 2500000000
+    -- voix_présentes: 2500000000
+    -- voix_pour: 1666666667
+    -- voix_contre: 833333333
+    -- deuxième_convocation: faux
+    -- quorum_statutaire: 0,0
+    -- actions_admises_sur_un_marché_réglementé: faux
+  }
+  assertion r.quorum_atteint
+  assertion r.adoptée
+```
