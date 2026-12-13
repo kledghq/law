@@ -1,0 +1,54 @@
+> Module Pcg_1213_39
+
+## PCG (règlement ANC n° 2014-03), article 1213-39
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 3 : Comptes de stocks et en-cours (Classe 3)_
+
+**Dépréciations des stocks et en-cours : le compte et ses contreparties.**
+PCG, article 1213-39, dans la consolidation de l'ANC au 1er janvier 2026, la
+seule version que ce dépôt tient. `CompteDeDépréciation` donne le compte 39,
+crédité par les subdivisions concernées de 68, débité par celles de 78.
+
+```catala-metadata
+déclaration champ d'application CompteDeDépréciation:
+  résultat compte contenu entier
+  résultat compte_de_dotation contenu entier
+  résultat compte_de_reprise contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 163
+
+39 : Dépréciations des stocks et en-cours
+
+Les subdivisions du compte 39 « Dépréciations des stocks et en-cours » sont
+créditées par les subdivisions concernées du compte 68 « Dotations aux
+amortissements, aux dépréciations et aux provisions » du montant des
+dépréciations, ou de leur augmentation, affectant les stocks et en-cours.
+
+Elles sont débitées par le crédit des subdivisions concernées du compte 78 «
+Reprises sur amortissements, dépréciations et provisions » du montant des
+dépréciations ou de leur quote-part devenues sans objet.
+
+```catala
+champ d'application CompteDeDépréciation:
+  # « Les subdivisions du compte 39 [...] sont créditées par les subdivisions
+  # concernées du compte 68 » ; « Elles sont débitées par le crédit des
+  # subdivisions concernées du compte 78 ».
+  définition compte égal à 39
+  définition compte_de_dotation égal à 68
+  définition compte_de_reprise égal à 78
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestStocks:
+  résultat r contenu CompteDeDépréciation
+
+champ d'application TestStocks:
+  définition r égal à résultat de CompteDeDépréciation avec { }
+  assertion r.compte = 39
+  assertion r.compte_de_dotation = 68
+  assertion r.compte_de_reprise = 78
+```

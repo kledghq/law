@@ -1,0 +1,63 @@
+> Module Pcg_1215_59
+
+## PCG (règlement ANC n° 2014-03), article 1215-59
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 5 : Comptes financiers (Classe 5)_
+
+**Dépréciations des comptes financiers : le compte et ses contreparties.**
+PCG, article 1215-59, dans la consolidation de l'ANC au 1er janvier 2026, la
+seule version que ce dépôt tient. `CompteDeDépréciation` donne le compte 590
+des dépréciations des valeurs mobilières de placement (sous 59), la dotation
+(une subdivision de 6866) et la reprise (une subdivision de 7866, y compris à
+la cession).
+
+```catala-metadata
+déclaration champ d'application CompteDeDépréciation:
+  résultat compte contenu entier
+  résultat compte_de_la_rubrique contenu entier
+  résultat compte_de_dotation contenu entier
+  résultat compte_de_reprise contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 174
+
+59 : Dépréciations des comptes financiers
+
+Le compte 590 « Dépréciations des valeurs mobilières de placement » est
+crédité du montant des dépréciations des valeurs mobilières de placement par
+le débit d'une subdivision du compte 6866 intitulée « Dotations pour
+dépréciations des valeurs mobilières de placement ».
+
+Ce compte est débité par le crédit d'une subdivision du compte 7866 intitulée
+« Reprises sur dépréciations des valeurs mobilières de placement », lorsque la
+dépréciation s'avère, en tout ou partie, sans objet.
+
+À la date de cession des valeurs mobilières de placement, en principe, la
+dépréciation antérieurement constituée est soldée par le crédit du compte
+7866.
+
+```catala
+champ d'application CompteDeDépréciation:
+  # « Le compte 590 [...] est crédité [...] par le débit d'une subdivision du
+  # compte 6866 » ; « débité par le crédit d'une subdivision du compte
+  # 7866 » ; à la cession, « soldée par le crédit du compte 7866 ».
+  définition compte égal à 590
+  définition compte_de_la_rubrique égal à 59
+  définition compte_de_dotation égal à 6866
+  définition compte_de_reprise égal à 7866
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestValeursMobilières:
+  résultat r contenu CompteDeDépréciation
+
+champ d'application TestValeursMobilières:
+  définition r égal à résultat de CompteDeDépréciation avec { }
+  assertion r.compte = 590
+  assertion r.compte_de_la_rubrique = 59
+  assertion r.compte_de_dotation = 6866
+  assertion r.compte_de_reprise = 7866
+```

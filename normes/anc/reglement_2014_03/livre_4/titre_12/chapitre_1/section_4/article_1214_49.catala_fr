@@ -1,0 +1,84 @@
+> Module Pcg_1214_49
+
+## PCG (règlement ANC n° 2014-03), article 1214-49
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Dépréciations des comptes de tiers : le compte et ses contreparties.** PCG,
+article 1214-49, dans la consolidation de l'ANC au 1er janvier 2026, la seule
+version que ce dépôt tient. `CompteDeDépréciation` donne le compte 49, le
+compte de dotation (6817, ou 6876 pour une dépréciation exceptionnelle) et le
+compte de reprise (7817, ou 7876). La subdivision propre aux clients (491
+« Dépréciations des comptes de clients ») vient de la liste des comptes
+(article 1121-1).
+
+```catala-metadata
+déclaration champ d'application CompteDeDépréciation:
+  entrée exceptionnelle contenu booléen
+  résultat compte contenu entier
+  résultat compte_de_dotation contenu entier
+  résultat compte_de_reprise contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 172
+
+49 : Dépréciations des comptes de tiers
+
+Ces comptes sont crédités, en fin d'exercice :
+
+• par le débit du compte 6817 « Dotations pour dépréciations des actifs
+circulants » (autres que valeurs mobilières de placement) ;
+
+• ou par le débit du compte 6876 « Dotations pour dépréciations
+exceptionnelles ».
+
+Lorsque la dépréciation est devenue, en tout ou partie sans objet, ou se
+révèle exagérée, ou lorsque se réalise le risque de non recouvrement couvert
+par la dépréciation, ces comptes sont débités :
+
+• par le crédit du compte 7817 « Reprises sur dépréciations des actifs
+circulants » (autres que valeurs mobilières de placement) ;
+
+• ou par le crédit du compte 7876 « Reprises sur dépréciations exceptionnelles
+».
+
+```catala
+champ d'application CompteDeDépréciation:
+  # « Ces comptes sont crédités, en fin d'exercice : par le débit du compte
+  # 6817 [...] ; ou par le débit du compte 6876 « Dotations pour
+  # dépréciations exceptionnelles ». »
+  définition compte égal à 49
+  définition compte_de_dotation égal à
+    si exceptionnelle alors 6876 sinon 6817
+  # « ces comptes sont débités : par le crédit du compte 7817 [...] ; ou par
+  # le crédit du compte 7876 ».
+  définition compte_de_reprise égal à
+    si exceptionnelle alors 7876 sinon 7817
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCourante:
+  résultat r contenu CompteDeDépréciation
+
+champ d'application TestCourante:
+  définition r égal à résultat de CompteDeDépréciation avec {
+    -- exceptionnelle: faux
+  }
+  assertion r.compte = 49
+  assertion r.compte_de_dotation = 6817
+  assertion r.compte_de_reprise = 7817
+
+#[test]
+déclaration champ d'application TestExceptionnelle:
+  résultat r contenu CompteDeDépréciation
+
+champ d'application TestExceptionnelle:
+  définition r égal à résultat de CompteDeDépréciation avec {
+    -- exceptionnelle: vrai
+  }
+  assertion r.compte_de_dotation = 6876
+  assertion r.compte_de_reprise = 7876
+```
