@@ -62,6 +62,12 @@ des comptes courants d'associés ligne 330 dont 247, la créance de report en
 arrière ligne 350 dont 346. Les amendes et pénalités n'ont pas de ligne au
 tableau ni dans la notice : lecture retenue, ligne 330 « Divers à
 réintégrer ».
+Aussi : les provisions non déductibles ligne 322, les produits du régime des
+sociétés mères ligne 350 et leur quote-part de frais et charges ligne 330
+(notice), la taxe sur les actifs non professionnels (art. 235 ter C, non
+déductible) ligne 324 ; lectures retenues, faute de mention : la reprise
+d'une provision antérieurement taxée et le dégrèvement d'impôt sur les
+sociétés comptabilisé en produit ligne 350.
 
 ```catala-metadata
 déclaration champ d'application RésultatComptable:
@@ -126,10 +132,26 @@ déclaration énumération Retraitement:
   -- IntérêtsExcédentairesDesComptesCourants
   # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
   -- CréanceDeReportEnArrière
+  # Provisions et charges à payer non déductibles, dotées dans l'exercice.
+  -- ProvisionsNonDéductibles
+  # Reprises de provisions non déductibles, antérieurement taxées.
+  -- ReprisesDeProvisionsNonDéductibles
+  # Produits de participation du régime des sociétés mères (art. 145 et 216
+  # du CGI), à déduire.
+  -- ProduitsDesSociétésMères
+  # Quote-part de frais et charges restant imposable sur ces produits.
+  -- QuotePartDeFraisEtCharges
+  # Dégrèvement ou excédent d'impôt sur les sociétés comptabilisé en produit,
+  # à déduire.
+  -- DégrèvementDImpôtSurLesSociétés
+  # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
+  # déductible (son IX).
+  -- TaxeSurLesActifsNonProfessionnels
 
 déclaration énumération LigneDuTableau:
   -- Ligne316
   -- Ligne318
+  -- Ligne322
   -- Ligne324
   -- Ligne330
   -- Ligne350
@@ -1072,13 +1094,34 @@ champ d'application LigneDuRetraitement:
     -- AmendesEtPénalités: Ligne330
     -- IntérêtsExcédentairesDesComptesCourants: Ligne330
     -- CréanceDeReportEnArrière: Ligne350
+    # « Provisions non déductibles * | 322 ».
+    -- ProvisionsNonDéductibles: Ligne322
+    # Lecture retenue : la reprise d'une provision antérieurement taxée n'est
+    # nommée ni au tableau ni dans la notice ; ligne 350 « Divers à déduire ».
+    -- ReprisesDeProvisionsNonDéductibles: Ligne350
+    # Notice, 350 : « le montant des dividendes ouvrant droit au régime des
+    # sociétés mères (art. 145 et 216 du CGI) » ; 330 : « le montant de la
+    # quote-part de frais et charges de 5% du montant brut des dividendes
+    # déduits en application du régime des sociétés mères ».
+    -- ProduitsDesSociétésMères: Ligne350
+    -- QuotePartDeFraisEtCharges: Ligne330
+    # Lecture retenue : le dégrèvement d'impôt sur les sociétés comptabilisé
+    # en produit n'est pas nommé ; ligne 350 « Divers à déduire ».
+    -- DégrèvementDImpôtSurLesSociétés: Ligne350
+    # « Impôts et taxes non déductibles * | 324 ».
+    -- TaxeSurLesActifsNonProfessionnels: Ligne324
   définition dont égal à
     selon retraitement sous forme
     -- IntérêtsExcédentairesDesComptesCourants: Présent contenu Ligne247
     -- CréanceDeReportEnArrière: Présent contenu Ligne346
     -- n'importe quel: Absent
   définition réintégration égal à
-    non (retraitement sous forme CréanceDeReportEnArrière)
+    selon retraitement sous forme
+    -- CréanceDeReportEnArrière: faux
+    -- ReprisesDeProvisionsNonDéductibles: faux
+    -- ProduitsDesSociétésMères: faux
+    -- DégrèvementDImpôtSurLesSociétés: faux
+    -- n'importe quel: vrai
 ```
 
 ### Tests
@@ -1224,4 +1267,29 @@ champ d'application TestLignesDesRetraitements:
   assertion creance.ligne sous forme Ligne350
   assertion creance.dont = Présent contenu Ligne346
   assertion non creance.réintégration
+
+#[test]
+déclaration champ d'application TestNouveauxRetraitements:
+  résultat provisions contenu LigneDuRetraitement
+  résultat reprises contenu LigneDuRetraitement
+  résultat dividendes contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+  résultat tanp contenu LigneDuRetraitement
+
+champ d'application TestNouveauxRetraitements:
+  définition provisions égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ProvisionsNonDéductibles }
+  assertion provisions.ligne = Ligne322 et provisions.réintégration
+  définition reprises égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ReprisesDeProvisionsNonDéductibles }
+  assertion reprises.ligne = Ligne350 et non reprises.réintégration
+  définition dividendes égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: ProduitsDesSociétésMères }
+  assertion dividendes.ligne = Ligne350 et non dividendes.réintégration
+  définition quote_part égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: QuotePartDeFraisEtCharges }
+  assertion quote_part.ligne = Ligne330 et quote_part.réintégration
+  définition tanp égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: TaxeSurLesActifsNonProfessionnels }
+  assertion tanp.ligne = Ligne324
 ```

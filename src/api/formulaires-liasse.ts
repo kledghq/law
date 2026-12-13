@@ -1554,11 +1554,17 @@ export type LiasseAdjustment =
   | 'finesAndPenalties'
   | 'excessCurrentAccountInterest'
   | 'carryBackClaim'
+  | 'nonDeductibleProvisions'
+  | 'nonDeductibleProvisionReversals'
+  | 'parentSubsidiaryDividends'
+  | 'parentSubsidiaryCostShare'
+  | 'corporateTaxRefund'
+  | 'nonProfessionalAssetsTax'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 324, 330, 350 (2033-B); I7, WD, WE, WG, WJ, XZ, XG (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WI, WJ, WQ, WU, XA, XZ, XG (2058-A). */
   line: string
-  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG); null when none. */
+  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG) or 2A (2058-A, the cost share netted in XA); null when none. */
   dont: string | null
   /** Added back (réintégration); false for a deduction. */
   addBack: boolean
@@ -1567,8 +1573,14 @@ export interface LiasseAdjustmentLine {
 /**
  * The line of the tax result table (2033-B-SD, régime simplifié; 2058-A-SD,
  * régime réel normal) on which an adjustment is added back or deducted, as
- * the tables and their notices name it. Reading: fines and penalties, which
- * the 2033-B names on no line, go to 330 (« Autres réintégrations »).
+ * the tables and their notices name it: also non-deductible provisions
+ * (322; WI) and their reversals (WU), parent-subsidiary dividends (350; XA)
+ * and their 5 % or 1 % cost share (330; box 2A of XA, which reduces the
+ * deduction: `addBack` true), the taxe sur les actifs non professionnels
+ * (324). Readings, where no line names them: fines and penalties go to 330
+ * (« Divers à réintégrer »); the reversal of a provision on the 2033-B and a
+ * corporate tax refund booked as income to 350 / XG; the taxe sur les actifs
+ * non professionnels to WQ on the 2058-A.
  */
 export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
   if (input.regime === 'simplified') {
@@ -1582,6 +1594,12 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
         excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
         carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+        nonDeductibleProvisions: m.Retraitement.ProvisionsNonDeductibles(null),
+        nonDeductibleProvisionReversals: m.Retraitement.ReprisesDeProvisionsNonDeductibles(null),
+        parentSubsidiaryDividends: m.Retraitement.ProduitsDesSocietesMeres(null),
+        parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
+        corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
+        nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -1597,9 +1615,15 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
       excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
       carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+      nonDeductibleProvisions: m.Retraitement.ProvisionsNonDeductibles(null),
+      nonDeductibleProvisionReversals: m.Retraitement.ReprisesDeProvisionsNonDeductibles(null),
+      parentSubsidiaryDividends: m.Retraitement.ProduitsDesSocietesMeres(null),
+      parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
+      corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
+      nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
-    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : null, addBack: r.reintegration }
+    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : null, addBack: r.reintegration }
   })
 }
 
