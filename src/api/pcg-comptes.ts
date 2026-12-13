@@ -28,6 +28,7 @@ import * as Pcg123180 from '../generated/Pcg_1231_80.js'
 import * as Pcg123188 from '../generated/Pcg_1231_88.js'
 import * as Pcg123189 from '../generated/Pcg_1231_89.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
+import * as Pcg11111 from '../generated/Pcg_1111_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
 import * as Pcg121115 from '../generated/Pcg_1211_15.js'
@@ -241,6 +242,7 @@ const CLASS_8_LABELS: ReadonlyMap<string, string> = new Map([
   ['8091', 'Contrepartie 801'],
   ['8092', 'Contrepartie 802'],
   ['88', "Résultat en instance d'affectation"],
+  ['89', 'Bilan'],
   ['890', "Bilan d'ouverture"],
   ['891', 'Bilan de clôture'],
 ])
@@ -255,6 +257,10 @@ function ref8(n: bigint | number | string): AccountRef {
 const optionalRef8 = (o: { tag: 'Present'; value: bigint } | { tag: 'Absent'; value?: unknown }): AccountRef | null => (o.tag === 'Present' ? ref8(o.value) : null)
 
 export interface SpecialAccounts {
+  /** Class 8, « comptes spéciaux » that have no place in classes 1 to 7 (art. 1111-1), as a chart heading. */
+  specialClass: AccountRef
+  /** 89 « Bilan » (art. 1231-89), the heading of 890 and 891. */
+  balanceSheet: AccountRef | null
   /** Account 80 and its subdivisions (801 given, 802 received, 809 counterpart), in the order of art. 1231-80. */
   commitments: AccountRef[]
   /** 88, which the entity may use for the allocation of the result of the previous year. */
@@ -262,6 +268,13 @@ export interface SpecialAccounts {
   /** 890 and 891, which the entity may use to reopen and close the accounts. */
   openingBalance: AccountRef | null
   closingBalance: AccountRef | null
+}
+
+/** Class 8 of the cadre comptable (PCG art. 1111-1: « COMPTES SPECIAUX | Classe 8 »). */
+function specialClass(): AccountRef {
+  const c = Pcg11111.classeDeCompte({ classeIn: 8n })
+  if (c.comptes.tag !== 'Present' || c.comptes.value.tag !== 'Speciaux') throw new Error('class 8 is not the class of special accounts')
+  return { number: '8', label: 'Comptes spéciaux' }
 }
 
 /** The class 8 accounts on the first day of a fiscal year; not applicable before fiscal years opened on 1 January 2025 (old art. 948-80 to 948-89 not held). */
@@ -275,7 +288,9 @@ export function pcgSpecialAccounts(asOf: string): Dated<SpecialAccounts> {
     applicable: true,
     asOf,
     version: 'Consolidation2026',
-    sources: [pcg('1231-80', 182), pcg('1231-88', 183), pcg('1231-89', 183)],
+    sources: [pcg('1111-1', 131), pcg('1231-80', 182), pcg('1231-88', 183), pcg('1231-89', 183)],
+    specialClass: specialClass(),
+    balanceSheet: optionalRef8(b.compteBilan),
     commitments: c.comptes.map(ref8),
     resultPendingAllocation: optionalRef8(r.compte),
     openingBalance: optionalRef8(b.bilanDOuverture),
