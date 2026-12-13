@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { form2052SalesLine, formBoxes } from '../src/index.js'
+import { form2052SalesLine, formBoxes, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -96,5 +96,27 @@ describe('2052-SD, sales line of an account', () => {
     expect(lines('7093')).toEqual([])
     expect(lines('758')).toEqual([])
     expect(form2052SalesLine({ millesime: 2024, account: '707' }).available).toBe(false)
+  })
+})
+
+describe('accounts of the list by what they record (provisions, State)', () => {
+  const number = (role: Parameters<typeof listedAccountFor>[0], asOf: string) => {
+    const r = listedAccountFor(role, asOf)
+    if (!r.applicable) throw new Error('not applicable')
+    return r.account
+  }
+  it('gives the regulated provisions and the allowances and reversals by nature', () => {
+    for (const asOf of ['2025-01-01', '2026-12-13', '2019-01-01', '2024-12-31']) {
+      expect(number('regulatedProvisions', asOf).number).toBe('14')
+      expect(number('derogatoryDepreciation', asOf).number).toBe('145')
+      expect(number('operatingProvisionAllowances', asOf).number).toBe('6815')
+      expect(number('fixedAssetImpairmentReversals', asOf).number).toBe('7816')
+      expect(number('regulatedProvisionAllowancesStocks', asOf).number).toBe('6873')
+      expect(number('exceptionalImpairmentReversals', asOf).number).toBe('7876')
+      expect(number('corporateIncomeTaxState', asOf).number).toBe('444')
+      expect(number('turnoverTaxesState', asOf).number).toBe('445')
+    }
+    expect(number('regulatedProvisions', '2026-01-01')).toEqual({ number: '14', label: 'Provisions réglementées' })
+    expect(listedAccountFor('regulatedProvisions', '2018-12-31').applicable).toBe(false)
   })
 })

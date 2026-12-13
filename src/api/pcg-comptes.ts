@@ -245,6 +245,28 @@ export type ListedAccountRole =
   | 'otherOperatingIncome' // 758 Indemnités et autres produits (2019: Produits divers de gestion courante)
   | 'financialExchangeGains' // 766 Gains de change financiers
   | 'financialProvisionReversals' // 7865 Reprises sur provisions financières
+  | 'regulatedProvisions' // 14 Provisions réglementées
+  | 'derogatoryDepreciation' // 145 Amortissements dérogatoires
+  | 'corporateIncomeTaxState' // 444 État - Impôts sur les bénéfices
+  | 'turnoverTaxesState' // 445 État - Taxes sur le chiffre d'affaires
+  | 'operatingProvisionAllowances' // 6815 Dotations aux provisions d'exploitation
+  | 'fixedAssetImpairmentAllowances' // 6816 Dotations pour dépréciations des immobilisations incorporelles et corporelles
+  | 'currentAssetImpairmentAllowances' // 6817 Dotations pour dépréciations des actifs circulants
+  | 'financialImpairmentAllowances' // 6866 Dotations pour dépréciation des éléments financiers
+  | 'regulatedProvisionAllowancesFixedAssets' // 6872 Dotations aux provisions réglementées (immobilisations)
+  | 'regulatedProvisionAllowancesStocks' // 6873 Dotations aux provisions réglementées (stocks)
+  | 'otherRegulatedProvisionAllowances' // 6874 Dotations aux autres provisions réglementées
+  | 'exceptionalProvisionAllowances' // 6875 Dotations aux provisions exceptionnelles
+  | 'exceptionalImpairmentAllowances' // 6876 Dotations pour dépréciations exceptionnelles
+  | 'operatingProvisionReversals' // 7815 Reprises sur provisions d'exploitation
+  | 'fixedAssetImpairmentReversals' // 7816 Reprises sur dépréciations des immobilisations incorporelles et corporelles
+  | 'currentAssetImpairmentReversals' // 7817 Reprises sur dépréciations des actifs circulants
+  | 'financialImpairmentReversals' // 7866 Reprises sur dépréciations des éléments financiers
+  | 'regulatedProvisionReversalsFixedAssets' // 7872 Reprises sur provisions réglementées (immobilisations)
+  | 'regulatedProvisionReversalsStocks' // 7873 Reprises sur provisions réglementées (stocks)
+  | 'otherRegulatedProvisionReversals' // 7874 Reprises sur autres provisions réglementées
+  | 'exceptionalProvisionReversals' // 7875 Reprises sur provisions exceptionnelles
+  | 'exceptionalImpairmentReversals' // 7876 Reprises sur dépréciations exceptionnelles
 
 const ROLES_2026: Record<ListedAccountRole, () => Pcg11211.Role> = {
   goodwill: () => Pcg11211.Role.FondsCommercial(null),
@@ -270,6 +292,28 @@ const ROLES_2026: Record<ListedAccountRole, () => Pcg11211.Role> = {
   otherOperatingIncome: () => Pcg11211.Role.AutresProduitsDeGestion(null),
   financialExchangeGains: () => Pcg11211.Role.GainsDeChangeFinanciers(null),
   financialProvisionReversals: () => Pcg11211.Role.ReprisesSurProvisionsFinancieres(null),
+  regulatedProvisions: () => Pcg11211.Role.ProvisionsReglementees(null),
+  derogatoryDepreciation: () => Pcg11211.Role.AmortissementsDerogatoires(null),
+  corporateIncomeTaxState: () => Pcg11211.Role.EtatImpotsSurLesBenefices(null),
+  turnoverTaxesState: () => Pcg11211.Role.EtatTaxesSurLeChiffreDAffaires(null),
+  operatingProvisionAllowances: () => Pcg11211.Role.DotationsAuxProvisionsDExploitation(null),
+  fixedAssetImpairmentAllowances: () => Pcg11211.Role.DotationsPourDepreciationsDesImmobilisations(null),
+  currentAssetImpairmentAllowances: () => Pcg11211.Role.DotationsPourDepreciationsDesActifsCirculants(null),
+  financialImpairmentAllowances: () => Pcg11211.Role.DotationsPourDepreciationDesElementsFinanciers(null),
+  regulatedProvisionAllowancesFixedAssets: () => Pcg11211.Role.DotationsAuxProvisionsReglementeesImmobilisations(null),
+  regulatedProvisionAllowancesStocks: () => Pcg11211.Role.DotationsAuxProvisionsReglementeesStocks(null),
+  otherRegulatedProvisionAllowances: () => Pcg11211.Role.DotationsAuxAutresProvisionsReglementees(null),
+  exceptionalProvisionAllowances: () => Pcg11211.Role.DotationsAuxProvisionsExceptionnelles(null),
+  exceptionalImpairmentAllowances: () => Pcg11211.Role.DotationsPourDepreciationsExceptionnelles(null),
+  operatingProvisionReversals: () => Pcg11211.Role.ReprisesSurProvisionsDExploitation(null),
+  fixedAssetImpairmentReversals: () => Pcg11211.Role.ReprisesSurDepreciationsDesImmobilisations(null),
+  currentAssetImpairmentReversals: () => Pcg11211.Role.ReprisesSurDepreciationsDesActifsCirculants(null),
+  financialImpairmentReversals: () => Pcg11211.Role.ReprisesSurDepreciationsDesElementsFinanciers(null),
+  regulatedProvisionReversalsFixedAssets: () => Pcg11211.Role.ReprisesSurProvisionsReglementeesImmobilisations(null),
+  regulatedProvisionReversalsStocks: () => Pcg11211.Role.ReprisesSurProvisionsReglementeesStocks(null),
+  otherRegulatedProvisionReversals: () => Pcg11211.Role.ReprisesSurAutresProvisionsReglementees(null),
+  exceptionalProvisionReversals: () => Pcg11211.Role.ReprisesSurProvisionsExceptionnelles(null),
+  exceptionalImpairmentReversals: () => Pcg11211.Role.ReprisesSurDepreciationsExceptionnelles(null),
 }
 
 const ROLES_2019: Record<ListedAccountRole, () => Pcg2019_9321.Role> = {
@@ -296,6 +340,28 @@ const ROLES_2019: Record<ListedAccountRole, () => Pcg2019_9321.Role> = {
   otherOperatingIncome: () => Pcg2019_9321.Role.AutresProduitsDeGestion(null),
   financialExchangeGains: () => Pcg2019_9321.Role.GainsDeChangeFinanciers(null),
   financialProvisionReversals: () => Pcg2019_9321.Role.ReprisesSurProvisionsFinancieres(null),
+  regulatedProvisions: () => Pcg2019_9321.Role.ProvisionsReglementees(null),
+  derogatoryDepreciation: () => Pcg2019_9321.Role.AmortissementsDerogatoires(null),
+  corporateIncomeTaxState: () => Pcg2019_9321.Role.EtatImpotsSurLesBenefices(null),
+  turnoverTaxesState: () => Pcg2019_9321.Role.EtatTaxesSurLeChiffreDAffaires(null),
+  operatingProvisionAllowances: () => Pcg2019_9321.Role.DotationsAuxProvisionsDExploitation(null),
+  fixedAssetImpairmentAllowances: () => Pcg2019_9321.Role.DotationsPourDepreciationsDesImmobilisations(null),
+  currentAssetImpairmentAllowances: () => Pcg2019_9321.Role.DotationsPourDepreciationsDesActifsCirculants(null),
+  financialImpairmentAllowances: () => Pcg2019_9321.Role.DotationsPourDepreciationDesElementsFinanciers(null),
+  regulatedProvisionAllowancesFixedAssets: () => Pcg2019_9321.Role.DotationsAuxProvisionsReglementeesImmobilisations(null),
+  regulatedProvisionAllowancesStocks: () => Pcg2019_9321.Role.DotationsAuxProvisionsReglementeesStocks(null),
+  otherRegulatedProvisionAllowances: () => Pcg2019_9321.Role.DotationsAuxAutresProvisionsReglementees(null),
+  exceptionalProvisionAllowances: () => Pcg2019_9321.Role.DotationsAuxProvisionsExceptionnelles(null),
+  exceptionalImpairmentAllowances: () => Pcg2019_9321.Role.DotationsPourDepreciationsExceptionnelles(null),
+  operatingProvisionReversals: () => Pcg2019_9321.Role.ReprisesSurProvisionsDExploitation(null),
+  fixedAssetImpairmentReversals: () => Pcg2019_9321.Role.ReprisesSurDepreciationsDesImmobilisations(null),
+  currentAssetImpairmentReversals: () => Pcg2019_9321.Role.ReprisesSurDepreciationsDesActifsCirculants(null),
+  financialImpairmentReversals: () => Pcg2019_9321.Role.ReprisesSurDepreciationsDesElementsFinanciers(null),
+  regulatedProvisionReversalsFixedAssets: () => Pcg2019_9321.Role.ReprisesSurProvisionsReglementeesImmobilisations(null),
+  regulatedProvisionReversalsStocks: () => Pcg2019_9321.Role.ReprisesSurProvisionsReglementeesStocks(null),
+  otherRegulatedProvisionReversals: () => Pcg2019_9321.Role.ReprisesSurAutresProvisionsReglementees(null),
+  exceptionalProvisionReversals: () => Pcg2019_9321.Role.ReprisesSurProvisionsExceptionnelles(null),
+  exceptionalImpairmentReversals: () => Pcg2019_9321.Role.ReprisesSurDepreciationsExceptionnelles(null),
 }
 
 /**
@@ -307,7 +373,14 @@ const ROLES_2019: Record<ListedAccountRole, () => Pcg2019_9321.Role> = {
  * premiums (616), bank services (627), other fees (6278), non-recoverable
  * turnover taxes (6352), other operating charges and income (658, 758),
  * bank interest (6616), financial exchange losses and gains (666, 766),
- * financial provisions and their reversals (6865, 7865), services (706).
+ * financial provisions and their reversals (6865, 7865), services (706);
+ * the regulated provisions (14) and the derogatory depreciation (145), the
+ * State accounts of corporate tax and turnover taxes (444, 445), and the
+ * allowances and reversals by what they record: operating provisions (6815,
+ * 7815), impairment of fixed assets (6816, 7816), of current assets (6817,
+ * 7817), of financial items (6866, 7866), regulated provisions on fixed
+ * assets, stocks and others (6872 to 6874, 7872 to 7874), exceptional
+ * provisions and impairments (6875, 6876, 7875, 7876).
  * `asOf` is the first day of the fiscal year: the list of art. 1121-1 from
  * 2025, of art. 932-1 for fiscal years opened from 2019 to 2024 (same
  * numbers, other labels for 658 and 758); not applicable before 2019. Which
