@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, form2052SalesLine, formBoxes, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -137,5 +137,56 @@ describe('depreciation and impairment accounts of a fixed asset (PCG 821-1 IR4, 
     const r = fixedAssetCorrectionAccounts({ asOf: '2026-01-01', account: '2154' })
     expect(r.applicable && r.impairment[0]).toEqual({ number: '2915', label: 'Installations techniques, matériels et outillages industriels' })
     expect(fixedAssetCorrectionAccounts({ asOf: '2024-12-31', account: '2154' }).applicable).toBe(false)
+  })
+})
+
+describe('lines, boxes and accounts of 2033-D-SD, 2056-SD and 2057-SD', () => {
+  const linesOf = (table: Parameters<typeof liasseTableLines>[0]['table'], millesime = 2026) => {
+    const r = liasseTableLines({ millesime, table })
+    if (!r.available) throw new Error('not available')
+    return r.lines
+  }
+  const of = (table: Parameters<typeof liasseTableLines>[0]['table'], account: string, balance: 'debit' | 'credit' = 'credit', millesime = 2026) => {
+    const r = liasseLinesOfAccount({ millesime, table, account, balance })
+    if (!r.available) throw new Error('not available')
+    return r.lines.map((l) => [l.line, l.boxes[0]])
+  }
+  it('gives the boxes of cadre I of the 2033-D-SD', () => {
+    for (const millesime of [2025, 2026]) {
+      const lines = linesOf('2033-D', millesime)
+      expect(lines.map((l) => l.boxes[0])).toEqual(['600', '601', '610', '620', '630', '640', '650', '660', '680'])
+      expect(lines[0]).toEqual({ line: 'AmortissementsDerogatoires', label: 'Amortissements dérogatoires', section: 'A', boxes: ['600', '602', '604', '606'], role: 'amount', of: null, accounts: ['145'], excluded: [], balance: 'any', conditional: false })
+      expect(lines[1]).toMatchObject({ role: 'of', of: 'AmortissementsDerogatoires' })
+    }
+    expect(of('2033-D', '1451')).toEqual([['AmortissementsDerogatoires', '600']])
+    expect(of('2033-D', '143')).toEqual([['AutresProvisionsReglementees', '610']])
+    expect(of('2033-D', '4911', 'debit')).toEqual([['DepreciationSurComptesClients', '650']])
+    expect(of('2033-D', '1511')).toEqual([['ProvisionsPourRisquesEtCharges', '620']])
+  })
+  it('places the subdivisions of 14, 15 and 29 on the lines of the 2056-SD', () => {
+    expect(of('2056', '143')).toEqual([['HausseDesPrix', '3V']])
+    expect(of('2056', '1511')).toEqual([['Litiges', '4A']])
+    expect(of('2056', '1518')).toEqual([['AutresRisquesEtCharges', '5V']])
+    expect(of('2056', '2932')).toEqual([['DepreciationIncorporelles', '6A']])
+    expect(of('2056', '2962')).toEqual([['TitresMisEnEquivalence', '02']])
+    expect(of('2056', '2974')).toEqual([['AutresImmobilisationsFinancieres', '06']])
+    expect(linesOf('2056', 2025).map((l) => l.boxes[0])).toContain('4J')
+    expect(linesOf('2056', 2026).map((l) => l.boxes[0])).not.toContain('4J')
+    expect(linesOf('2056').at(-1)).toMatchObject({ line: 'TotalGeneral', boxes: ['7C', 'UB', 'UC', 'UD'], role: 'total' })
+  })
+  it('places receivables and debts on the 2057-SD by the sense of their balance', () => {
+    expect(of('2057', '4456', 'debit')).toEqual([['TaxeSurLaValeurAjoutee', 'VB']])
+    expect(of('2057', '44571', 'credit')).toEqual([['TaxeSurLaValeurAjouteeDettes', 'VW']])
+    expect(of('2057', '416', 'debit')).toEqual([['ClientsDouteux', 'VA']])
+    expect(of('2057', '411', 'debit')).toEqual([['AutresCreancesClients', 'UX']])
+    expect(of('2057', '421', 'credit')).toEqual([['PersonnelDettes', '8C']])
+    expect(of('2057', '4562', 'debit')).toEqual([])
+    expect(of('2057', '164', 'credit')).toEqual([['EmpruntsAUnAnAuPlusALOrigine', 'VG'], ['EmpruntsAPlusDUnAnALOrigine', 'VH']])
+    expect(of('2057', '512', 'credit')).toEqual([['EmpruntsAUnAnAuPlusALOrigine', 'VG']])
+    expect(of('2057', '4011', 'credit')).toEqual([['Fournisseurs', '8B']])
+    expect(of('2057', '279', 'credit')).toEqual([['DettesSurImmobilisations', '8J']])
+    expect(of('2057', '486', 'debit')).toEqual([['ChargesConstateesDAvance', 'VS']])
+    expect(linesOf('2057').filter((l) => l.role === 'total').map((l) => l.boxes)).toEqual([['VT', 'VU', 'VV'], ['VY', 'VZ']])
+    expect(liasseTableLines({ millesime: 2024, table: '2057' }).available).toBe(false)
   })
 })

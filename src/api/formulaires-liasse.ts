@@ -1932,3 +1932,184 @@ export function form2052SalesLine(input: { millesime: number; account: string })
     }
   })
 }
+
+// ---------------------------------------------------------------- Lines and accounts: 2033-D-SD (cadre I), 2056-SD, 2057-SD
+
+/** A table whose lines `liasseTableLines` gives with their accounts. */
+export type LinesTable = '2033-D' | '2056' | '2057'
+
+const LINE_LABELS: Record<LinesTable, Record<string, string>> = {
+  "2033-D": {
+    "AmortissementsDerogatoires": "Amortissements dérogatoires",
+    "MajorationsExceptionnelles": "Dont majorations exceptionnelles de 30 %",
+    "AutresProvisionsReglementees": "Autres provisions réglementées",
+    "ProvisionsPourRisquesEtCharges": "Provisions pour risques et charges",
+    "DepreciationSurImmobilisations": "Provisions pour dépréciation sur immobilisations",
+    "DepreciationSurStocks": "Provisions pour dépréciation sur stocks et en cours",
+    "DepreciationSurComptesClients": "Provisions pour dépréciation sur comptes clients",
+    "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
+    "TotalDuReleve": "TOTAL"
+  },
+  "2056": {
+    "ReconstitutionDesGisements": "Provisions pour reconstitution des gisements miniers et pétroliers",
+    "ProvisionsPourInvestissement": "Provisions pour investissement (art. 237 bis A-II du CGI)",
+    "HausseDesPrix": "Provisions pour hausse des prix",
+    "AmortissementsDerogatoires": "Amortissements dérogatoires",
+    "MajorationsExceptionnelles": "Dont majorations exceptionnelles de 30 %",
+    "PretsDInstallation": "Provisions pour prêts d'installation (art. 39 quinquies H du CGI)",
+    "AutresProvisionsReglementees": "Autres provisions réglementées",
+    "TotalI": "TOTAL I",
+    "Litiges": "Provisions pour litiges",
+    "GarantiesDonneesAuxClients": "Provisions pour garanties données aux clients",
+    "PertesSurMarchesATerme": "Provisions pour pertes sur marchés à terme",
+    "AmendesEtPenalites": "Provisions pour amendes et pénalités",
+    "PertesDeChange": "Provisions pour pertes de change",
+    "Pensions": "Provisions pour pensions et obligations similaires",
+    "Impots": "Provisions pour impôts",
+    "RenouvellementDesImmobilisations": "Provisions pour renouvellement des immobilisations",
+    "GrosEntretien": "Provisions pour gros entretien et grandes révisions",
+    "CongesAPayer": "Provisions pour charges sociales et fiscales sur congés à payer",
+    "AutresRisquesEtCharges": "Autres provisions pour risques et charges",
+    "TotalII": "TOTAL II",
+    "DepreciationIncorporelles": "Dépréciation sur immobilisations incorporelles",
+    "DepreciationCorporelles": "Dépréciation sur immobilisations corporelles",
+    "TitresMisEnEquivalence": "Dépréciation des titres mis en équivalence",
+    "TitresDeParticipation": "Dépréciation des titres de participations",
+    "AutresImmobilisationsFinancieres": "Dépréciation des autres immobilisations financières",
+    "DepreciationSurStocks": "Dépréciation sur stocks et en cours",
+    "DepreciationSurComptesClients": "Dépréciation sur comptes clients",
+    "AutresProvisionsPourDepreciation": "Autres provisions pour dépréciation",
+    "TotalIII": "TOTAL III",
+    "TotalGeneral": "TOTAL GÉNÉRAL (I + II + III)"
+  },
+  "2057": {
+    "CreancesRattacheesADesParticipations": "Créances rattachées à des participations",
+    "Prets": "Prêts",
+    "AutresImmobilisationsFinancieres": "Autres immobilisations financières",
+    "ClientsDouteux": "Clients douteux ou litigieux",
+    "AutresCreancesClients": "Autres créances clients",
+    "CreanceRepresentativeDeTitresPretes": "Créance représentative de titres prêtés ou remis en garantie",
+    "ProvisionsSurTitresPretes": "Provisions pour dépréciation antérieurement constituée",
+    "Personnel": "Personnel et comptes rattachés",
+    "SecuriteSociale": "Sécurité sociale et autres organismes sociaux",
+    "ImpotsSurLesBenefices": "État et autres collectivités publiques : Impôts sur les bénéfices",
+    "TaxeSurLaValeurAjoutee": "État et autres collectivités publiques : Taxe sur la valeur ajoutée",
+    "AutresImpots": "État et autres collectivités publiques : Autres impôts, taxes et versements assimilés",
+    "EtatDivers": "État et autres collectivités publiques : Divers",
+    "GroupeEtAssocies": "Groupe et associés",
+    "DebiteursDivers": "Débiteurs divers",
+    "ChargesConstateesDAvance": "Charges constatées d'avance",
+    "TotalDesCreances": "TOTAUX",
+    "EmpruntsObligatairesConvertibles": "Emprunts obligataires convertibles",
+    "AutresEmpruntsObligataires": "Autres emprunts obligataires",
+    "EmpruntsAUnAnAuPlusALOrigine": "Emprunts et dettes auprès des établissements de crédit à 1 an maximum à l'origine",
+    "EmpruntsAPlusDUnAnALOrigine": "Emprunts et dettes auprès des établissements de crédit à plus d'1 an à l'origine",
+    "EmpruntsEtDettesFinancieresDivers": "Emprunts et dettes financières divers",
+    "Fournisseurs": "Fournisseurs et comptes rattachés",
+    "PersonnelDettes": "Personnel et comptes rattachés",
+    "SecuriteSocialeDettes": "Sécurité sociale et autres organismes sociaux",
+    "ImpotsSurLesBeneficesDettes": "Impôts sur les bénéfices",
+    "TaxeSurLaValeurAjouteeDettes": "Taxe sur la valeur ajoutée",
+    "ObligationsCautionnees": "Obligations cautionnées",
+    "AutresImpotsDettes": "Autres impôts, taxes et assimilés",
+    "DettesSurImmobilisations": "Dettes sur immobilisations et comptes rattachés",
+    "GroupeEtAssociesDettes": "Groupe et associés",
+    "AutresDettes": "Autres dettes",
+    "DetteRepresentativeDeTitresEmpruntes": "Dette représentative de titres empruntés ou remis en garantie",
+    "ProduitsConstatesDAvance": "Produits constatés d'avance",
+    "TotalDesDettes": "TOTAUX"
+  }
+}
+
+export interface LiasseLine {
+  /** The line, as the Catala rule names it ('AmortissementsDerogatoires'; in the 2057-SD a line of cadre B named like one of cadre A ends with 'Dettes'). */
+  line: string
+  /** Its label on the form. */
+  label: string
+  /** Cadre A or B (2057-SD: A the receivables, B the debts; the other tables: A). */
+  section: 'A' | 'B'
+  /** The boxes of the line in the order of the columns (2033-D, 2056: opening, allowances, reversals, closing; 2057: gross, within one year, over one year). */
+  boxes: string[]
+  /** An amount, a total, or a "dont" part of the amount of another line (`of`). */
+  role: 'amount' | 'total' | 'of'
+  of: string | null
+  /** The accounts of the list of PCG art. 1121-1 whose balance goes to the line (with their subdivisions), and those excluded. */
+  accounts: string[]
+  excluded: string[]
+  /** The sense of the balance the line takes. */
+  balance: 'any' | 'debit' | 'credit'
+  /** The line depends on a fact the account does not tell (2057: the term of a bank loan at its origin). */
+  conditional: boolean
+}
+
+type LinesScope = {
+  ligne: { tag: string }
+  cadre: { tag: string }
+  cases: readonly { tag: string }[]
+  role: { tag: string; value: unknown }
+  comptes: readonly bigint[]
+  sauf: readonly bigint[]
+  solde: { tag: string }
+  sousCondition: boolean
+}
+
+const LINE_BALANCES: Record<string, LiasseLine['balance']> = { TousSoldes: 'any', SoldeDebiteur: 'debit', SoldeCrediteur: 'credit' }
+
+function liasseLine(table: LinesTable, l: LinesScope): LiasseLine {
+  return {
+    line: l.ligne.tag,
+    label: LINE_LABELS[table][l.ligne.tag] ?? '',
+    section: l.cadre.tag === 'CadreB' ? 'B' : 'A',
+    boxes: l.cases.map(boxCode),
+    role: l.role.tag === 'Total' ? 'total' : l.role.tag === 'Dont' ? 'of' : 'amount',
+    of: l.role.tag === 'Dont' ? (l.role.value as { tag: string }).tag : null,
+    accounts: l.comptes.map(String),
+    excluded: l.sauf.map(String),
+    balance: LINE_BALANCES[l.solde.tag],
+    conditional: l.sousCondition,
+  }
+}
+
+const LINES_MODULES = {
+  '2033-D': [SOURCES_2033, D33_25, D33],
+  '2056': [SOURCES_2050, T2056_25, T2056],
+  '2057': [SOURCES_2050, T2057_25, T2057],
+} as const
+
+function linesModule(table: LinesTable) {
+  const m = LINES_MODULES[table]
+  if (!m) throw new RangeError(`table must be one of ${Object.keys(LINES_MODULES).join(', ')}, got ${String(table)}`)
+  return m
+}
+
+/**
+ * The lines of a table of the liasse, in the order of the form, with their
+ * boxes and the accounts whose balance goes to each: 2033-D-SD cadre I (the
+ * provisions and derogatory depreciation, boxes 600 to 686), 2056-SD (the
+ * provisions, 3T to UD; 4J to 4M in 2025 only) and 2057-SD (the receivables
+ * and debts by term, UL to VZ). Neither the forms nor their notices name
+ * the accounts: a line gets the account of the list of PCG art. 1121-1
+ * that bears its label (2056 "Provisions pour litiges": 1511; 2057
+ * "Personnel et comptes rattachés": 42), or the accounts the IR4 table of
+ * PCG art. 821-1 puts on the poste of the same name (2057 "Prêts": 274,
+ * 27684), or for an "autres" line the other accounts of its heading (2033-D
+ * "Autres provisions réglementées": 14 without 145). A line no account
+ * bears (2056 "Provisions pour reconstitution des gisements", 2057 "Créance
+ * représentative de titres prêtés") has none. The renvois at the foot of
+ * the tables are not listed.
+ */
+export function liasseTableLines(input: { millesime: number; table: LinesTable }): ForMillesime<{ lines: LiasseLine[] }> {
+  const [sources, m2025, m2026] = linesModule(input.table)
+  return held(input.millesime, sources, () => ({ lines: pick(input.millesime, m2025, m2026).lignesDuTableau({}).lignes.map((l) => liasseLine(input.table, l)) }))
+}
+
+/** The lines of `liasseTableLines` an account goes to, for the sense of its balance (2057-SD: receivables when debit, debts when credit). */
+export function liasseLinesOfAccount(input: { millesime: number; table: LinesTable; account: string; balance: 'debit' | 'credit' }): ForMillesime<{ lines: LiasseLine[] }> {
+  if (input.balance !== 'debit' && input.balance !== 'credit') throw new RangeError(`balance must be 'debit' or 'credit', got ${String(input.balance)}`)
+  const [sources, m2025, m2026] = linesModule(input.table)
+  return held(input.millesime, sources, () => ({
+    lines: pick(input.millesime, m2025, m2026)
+      .lignesDuCompte({ debutsDuNumeroIn: accountStarts(input.account), soldeDebiteurIn: input.balance === 'debit' })
+      .lignes.map((l) => liasseLine(input.table, l)),
+  }))
+}
