@@ -1,0 +1,105 @@
+> Module Ccom_r223_36
+
+## Code de commerce, article R223-36
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre III : Des sociétés à responsabilité limitée._
+
+**Publicité de la décision des associés sur la dissolution anticipée
+(SARL).** Quand les capitaux propres sont devenus inférieurs à la moitié du
+capital du fait de pertes, la décision prise en application de l'article
+L223-42 est publiée dans un support habilité à recevoir les annonces légales
+du département du siège, déposée au greffe et inscrite au registre du
+commerce et des sociétés (champ Publicité). L'article ne fixe pas de délai.
+Avant le 2020-02-12 (rédaction antérieure non tenue) : AucunTexte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22336_2020_02_12
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Publicité:
+  # Date de la décision des associés.
+  entrée date_appréciation contenu date
+  # Capitaux propres inférieurs à la moitié du capital du fait de pertes.
+  entrée capitaux_propres_inférieurs_à_la_moitié contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat annonce_légale contenu booléen
+  résultat dépôt_au_greffe contenu booléen
+  résultat inscription_au_rcs contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-02-12|
+  conséquence égal à Ccomr22336_2020_02_12
+```
+
+### Version à compter du 2020-02-12 | LEGIARTI000041564073
+
+Dans le cas où, du fait de pertes constatées dans les documents comptables,
+les capitaux propres de la société deviennent inférieurs à la moitié du
+capital social, la décision des associés prévue à l'article L. 223-42 est
+publiée dans un support habilité à recevoir les annonces légales dans le
+département du siège social, déposée au greffe du tribunal de commerce du lieu
+de ce siège et inscrite au registre du commerce et des sociétés.
+
+```catala
+champ d'application Publicité:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition annonce_légale égal à
+    applicable et capitaux_propres_inférieurs_à_la_moitié
+  définition dépôt_au_greffe égal à annonce_légale
+  définition inscription_au_rcs égal à annonce_légale
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-02-11| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPublicité:
+  résultat premier_jour contenu Publicité
+  résultat veille contenu Publicité
+  résultat aujourd_hui contenu Publicité
+  résultat sans_pertes contenu Publicité
+
+champ d'application TestPublicité:
+  définition premier_jour égal à résultat de Publicité avec {
+    -- date_appréciation: |2020-02-12| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition veille égal à résultat de Publicité avec {
+    -- date_appréciation: |2020-02-11| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition aujourd_hui égal à résultat de Publicité avec {
+    -- date_appréciation: |2026-12-13| -- capitaux_propres_inférieurs_à_la_moitié: vrai }
+  définition sans_pertes égal à résultat de Publicité avec {
+    -- date_appréciation: |2026-12-13| -- capitaux_propres_inférieurs_à_la_moitié: faux }
+  assertion premier_jour.annonce_légale et premier_jour.dépôt_au_greffe
+  assertion non veille.applicable et non veille.annonce_légale
+  assertion aujourd_hui.inscription_au_rcs
+  assertion non sans_pertes.dépôt_au_greffe
+```
