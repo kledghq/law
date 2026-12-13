@@ -22,6 +22,8 @@ PROFILES = os.path.join(ROOT, "support", "profiles.json")
 INVENTORY = os.path.join(ROOT, "inventory.json")
 SUPPORT_MD = os.path.join(ROOT, "SUPPORT.md")
 SUPPORT_JSON = os.path.join(ROOT, "support.json")
+OBLIGATIONS = os.path.join(ROOT, "support", "obligations")
+KLEDG_STATES = ("supported", "partial", "missing", "out-of-scope")
 
 SETTLED = {"calls", "not-suited", "no-rule"}
 OPEN = ("partial", "api-unused", "missing")
@@ -70,11 +72,28 @@ def applies(row, facts, dims):
     return True
 
 
+def obligations():
+    out = []
+    if os.path.isdir(OBLIGATIONS):
+        for name in sorted(os.listdir(OBLIGATIONS)):
+            if name.endswith(".json"):
+                out += load(os.path.join(OBLIGATIONS, name))["obligations"]
+    return out
+
+
 def matrix():
     dims = load(DIMENSIONS)["dimensions"]
     prof = load(PROFILES)
     rows = load(INVENTORY)["rows"]
-    errors = validate(rows, dims, prof)
+    obls = obligations()
+    errors = validate(rows + obls, dims, prof)
+    seen = set()
+    for o in obls:
+        if o["id"] in seen:
+            errors.append(f"obligation {o['id']} twice")
+        seen.add(o["id"])
+        if o.get("kledg", {}).get("status") not in KLEDG_STATES:
+            errors.append(f"obligation {o['id']}: kledg.status must be one of {', '.join(KLEDG_STATES)}")
     if errors:
         sys.exit("\n".join(errors))
     domains = sorted({r["domain"] for r in rows})
@@ -88,11 +107,13 @@ def matrix():
             open_ids = {s: [r["id"] for r in mine if r["status"] == s] for s in OPEN}
             state = "supported" if all(r["status"] in SETTLED for r in mine) else "gaps" if counts["missing"] else "partial"
             cells[d] = {"state": state, "tagged": d in tagged, "rules": len(mine), "counts": counts, "open": open_ids}
-        out.append({"id": p["id"], "label": p["label"], "status": p["status"], "facts": p["facts"], "domains": cells})
-    return domains, tagged, out
+        mine = [o for o in obls if applies(o, p["facts"], dims)]
+        obl = {st: [o["id"] for o in mine if o["kledg"]["status"] == st] for st in KLEDG_STATES}
+        out.append({"id": p["id"], "label": p["label"], "status": p["status"], "facts": p["facts"], "domains": cells, "obligations": obl})
+    return domains, tagged, out, {o["id"]: o for o in obls}
 
 
-def render(domains, tagged, out):
+def render(domains, tagged, out, obls):
     mark = {"supported": "✅", "partial": "🟡", "gaps": "🔴"}
     lines = [
         "# Support by company profile",
@@ -118,6 +139,22 @@ def render(domains, tagged, out):
             settled = c["rules"] - sum(c["counts"][s] for s in OPEN)
             cells.append(f"{mark[c['state']]} {settled}/{c['rules']}")
         lines.append(f"| {p['label']} | {p['status']} | " + " | ".join(cells) + " |")
+    if obls:
+        lines += ["", "## Obligations by profile", "",
+                  "What the law requires of each profile (support/obligations/) and whether Kledg handles it.",
+                  "Counts: supported / partial / missing / out of scope.", "",
+                  "| Profile | Status | Supported | Partial | Missing | Out of scope |", "|---|---|---|---|---|---|"]
+        for p in out:
+            o = p["obligations"]
+            lines.append(f"| {p['label']} | {p['status']} | {len(o['supported'])} | {len(o['partial'])} | {len(o['missing'])} | {len(o['out-of-scope'])} |")
+        for p in out:
+            lines += ["", f"### {p['label']}: obligations", ""]
+            for st in ("missing", "partial", "supported", "out-of-scope"):
+                for i in p["obligations"][st]:
+                    ob = obls[i]
+                    when = f" ({ob['when']})" if ob.get("when") else ""
+                    note = f": {ob['kledg']['note']}" if ob["kledg"].get("note") else ""
+                    lines.append(f"- {st}: {ob['label']}{when} [{', '.join(ob['source'])}]{note}")
     lines += ["", "## Open rules by profile", ""]
     for p in out:
         lines.append(f"### {p['label']}")
@@ -136,9 +173,9 @@ def render(domains, tagged, out):
 
 
 def build():
-    domains, tagged, out = matrix()
+    domains, tagged, out, obls = matrix()
     with open(SUPPORT_MD, "w", encoding="utf-8") as h:
-        h.write(render(domains, tagged, out))
+        h.write(render(domains, tagged, out, obls))
     with open(SUPPORT_JSON, "w", encoding="utf-8") as h:
         json.dump({"taggedDomains": sorted(tagged), "profiles": out}, h, ensure_ascii=False, indent=1)
         h.write("\n")
@@ -146,10 +183,10 @@ def build():
 
 
 def check():
-    domains, tagged, out = matrix()
+    domains, tagged, out, obls = matrix()
     errors = []
     with open(SUPPORT_MD, encoding="utf-8") as h:
-        if h.read() != render(domains, tagged, out):
+        if h.read() != render(domains, tagged, out, obls):
             errors.append("SUPPORT.md is not up to date: python3 -I scripts/support.py build")
     with open(SUPPORT_JSON, encoding="utf-8") as h:
         if json.load(h) != json.loads(json.dumps({"taggedDomains": sorted(tagged), "profiles": out}, ensure_ascii=False)):

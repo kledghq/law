@@ -1,0 +1,37 @@
+# Legal obligations by company profile
+
+Each JSON file of this folder lists obligations the law puts on a company:
+a return, a filing, a payment, a register, a formality. `scripts/support.py`
+reads every file and reports, for each profile of `support/profiles.json`,
+which obligations concern it and whether Kledg handles them.
+
+```json
+{
+  "obligations": [
+    {
+      "id": "IS-2065",
+      "domain": "corporate-tax",
+      "label": "Corporate tax return 2065-SD and its liasse",
+      "source": ["CGI art. 223, 1", "CGI ann. III art. 38 et 46 A"],
+      "applies": {"profitTax": ["IS"]},
+      "when": null,
+      "frequency": "each exercice, by the second working day after 1 May or 3 months after the closing",
+      "kledg": {"status": "supported", "where": ["lib/liasse/form-2065.ts"], "note": ""},
+      "law": ["form2065ExceptionalContribution", "corporateTaxReturnDue"]
+    }
+  ]
+}
+```
+
+- `applies`: as on the rows of `inventory.json` (dimensions and groups of
+  `support/dimensions.json`); absent: every profile.
+- `when`: a condition that is not a dimension of the profile, in words
+  (« if it has employees », « if it pays dividends », « if its turnover
+  exceeds 152 500 € »); null when the obligation always applies.
+- `kledg.status`: `supported` (Kledg produces it or tracks it end to end),
+  `partial` (Kledg computes part of it or only reminds the deadline: say
+  what is missing in `note`), `missing` (nothing in Kledg), `out-of-scope`
+  (a product decision not to cover it: say why in `note`).
+- `kledg.where`: the Kledg files that handle it (empty when missing).
+- `law`: the `@kledg/law` functions Kledg calls for it, or that exist for
+  it; empty when the law package holds nothing.
