@@ -15,7 +15,7 @@
     kledg.py inventory    write INVENTORY.md from inventory.json: every rule
                       Kledg applies from a text, cited or not, and whether
                       it calls @kledg/law for it
-    kledg.py inventory-promote  move api-unused, partial and missing rows
+    kledg.py inventory-promote  move api-unused and missing rows
                       whose file now imports every function they name to
                       calls (some of them: partial)
     kledg.py inventory-check  fail when INVENTORY.md is not up to date, when
@@ -631,15 +631,17 @@ def inventory_check():
 
 
 def inventory_promote():
-    """Move api-unused, partial and missing rows whose file now imports every function
-    the row names to calls, and those importing some of them to partial. A row that
-    names no function is left alone: a person must say what it calls."""
+    """Move api-unused and missing rows whose file now imports every function the row
+    names to calls, and those importing some of them to partial. A row that names no
+    function, and a partial row, are left alone: a person must read the code."""
     with open(INVENTORY_JSON, encoding="utf-8") as h:
         data = json.load(h)
     moved = {"calls": 0, "partial": 0}
     for r in data["rows"]:
         names = r.get("law", [])
-        if r["status"] not in ("api-unused", "partial", "missing") or not names:
+        # A partial row already imports its functions: what keeps it partial is a
+        # local copy of the rule, which only a reading of the code can clear.
+        if r["status"] not in ("api-unused", "missing") or not names:
             continue
         path = os.path.join(KLEDG, r["file"])
         if not os.path.exists(path):
