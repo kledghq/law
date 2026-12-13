@@ -128,7 +128,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Loi n° 2005-882 du 2 août 2005 en faveur des petites et moyennes entreprises.](textes_non_codifies/lois/loi_2005_882/README.md): 100 articles
 - [LOI n° 2008-1443 du 30 décembre 2008 de finances rectificative pour 2008](textes_non_codifies/lois/loi_2008_1443/README.md): 154 articles, 1 in Catala
 - [LOI n° 2023-1250 du 26 décembre 2023 de financement de la sécurité sociale pour 2024](textes_non_codifies/lois/loi_2023_1250/README.md): 117 articles
-- [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles, 1 in Catala
+- [LOI n° 2025-127 du 14 février 2025 de finances pour 2025](textes_non_codifies/lois/loi_2025_127/README.md): 199 articles, 2 in Catala
 - [LOI n° 2025-1403 du 30 décembre 2025 de financement de la sécurité sociale pour 2026](textes_non_codifies/lois/loi_2025_1403/README.md): 116 articles
 - [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](textes_non_codifies/lois/loi_2026_103/README.md): 209 articles, 1 in Catala
 - [LOI n° 2026-403 du 26 mai 2026 de simplification de la vie économique](textes_non_codifies/lois/loi_2026_403/README.md): 84 articles
