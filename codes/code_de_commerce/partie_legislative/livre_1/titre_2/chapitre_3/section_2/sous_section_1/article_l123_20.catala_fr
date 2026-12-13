@@ -1,0 +1,187 @@
+> Module Ccom_l123_20
+
+## Code de commerce, article L123-20
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Prudence : dotations même sans bénéfice, passifs connus après la
+clôture.** Une seule rédaction depuis le 1er janvier 2016
+(LEGIARTI000030927181), vérifiée le 13 décembre 2026 dans la base LEGI de la
+DILA. Deux champs :
+
+- Dotations (alinéa 2) : les amortissements, dépréciations et provisions à
+  comptabiliser sont ceux qui sont nécessaires, quel que soit le bénéfice ;
+  le champ donne aussi le résultat après dotations, qui peut être une perte.
+- PassifÀRetenir (alinéa 3) : un passif né au plus tard à la clôture et
+  connu au plus tard le jour où les comptes sont établis est pris en compte.
+
+Laissé à l'appréciation : le montant « nécessaire » des dotations (il vient
+des règles d'évaluation, R123-179 et le PCG), la naissance d'un passif, la
+prudence et la continuité d'exploitation (alinéa 1), qui ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12320_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Dotations:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Amortissements, dépréciations et provisions nécessaires.
+  entrée dotations_nécessaires contenu argent
+  # Résultat de l'exercice avant ces dotations (négatif : perte).
+  entrée résultat_avant_dotations contenu argent
+  interne texte contenu Texte
+  résultat dotations_à_comptabiliser contenu argent
+  résultat résultat_après_dotations contenu argent
+
+déclaration champ d'application PassifÀRetenir:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée naissance_du_passif contenu date
+  entrée connaissance_du_passif contenu date
+  entrée établissement_des_comptes contenu date
+  interne texte contenu Texte
+  résultat à_retenir contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml12320_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927181
+
+Les comptes annuels doivent respecter le principe de prudence. Pour leur
+établissement, le commerçant, personne physique ou morale, est présumé
+poursuivre ses activités.
+
+Même en cas d'absence ou d'insuffisance du bénéfice, il doit être procédé aux
+amortissements, dépréciations et provisions nécessaires.
+
+Il doit être tenu compte des passifs qui ont pris naissance au cours de
+l'exercice ou d'un exercice antérieur, même s'ils sont connus entre la date de
+la clôture de l'exercice et celle de l'établissement des comptes.
+
+```catala
+champ d'application Dotations:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2 : « Même en cas d'absence ou d'insuffisance du bénéfice » : les
+  # dotations ne sont pas bornées par le bénéfice.
+  définition dotations_à_comptabiliser sous condition
+    texte sous forme Ccoml12320_2016_01_01
+  conséquence égal à dotations_nécessaires
+
+  définition résultat_après_dotations sous condition
+    texte sous forme Ccoml12320_2016_01_01
+  conséquence égal à résultat_avant_dotations - dotations_à_comptabiliser
+
+champ d'application PassifÀRetenir:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : né « au cours de l'exercice ou d'un exercice antérieur »,
+  # connu au plus tard à « l'établissement des comptes ».
+  définition à_retenir sous condition texte sous forme Ccoml12320_2016_01_01
+  conséquence égal à
+    naissance_du_passif <= date_appréciation
+    et connaissance_du_passif <= établissement_des_comptes
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSansBénéfice:
+  résultat r contenu Dotations
+
+champ d'application TestSansBénéfice:
+  # 30 000 000 € de dotations pour un bénéfice de 10 000 000 € avant
+  # dotations : toutes sont comptabilisées, l'exercice est en perte.
+  définition r égal à résultat de Dotations avec {
+    -- date_appréciation: |2025-12-31|
+    -- dotations_nécessaires: 30 000 000 €
+    -- résultat_avant_dotations: 10 000 000 €
+  }
+  assertion r.dotations_à_comptabiliser = 30 000 000 €
+  assertion r.résultat_après_dotations = -20 000 000 €
+
+#[test]
+déclaration champ d'application TestPerte:
+  résultat r contenu Dotations
+
+champ d'application TestPerte:
+  définition r égal à résultat de Dotations avec {
+    -- date_appréciation: |2016-01-01|
+    -- dotations_nécessaires: 1 000 €
+    -- résultat_avant_dotations: -500 €
+  }
+  assertion r.dotations_à_comptabiliser = 1 000 €
+  assertion r.résultat_après_dotations = -1 500 €
+
+#[test]
+déclaration champ d'application TestPassifConnuAprèsClôture:
+  résultat r contenu PassifÀRetenir
+
+champ d'application TestPassifConnuAprèsClôture:
+  # Litige né en décembre, connu en mars, comptes arrêtés le 31 mars.
+  définition r égal à résultat de PassifÀRetenir avec {
+    -- date_appréciation: |2025-12-31|
+    -- naissance_du_passif: |2025-12-15|
+    -- connaissance_du_passif: |2026-03-31|
+    -- établissement_des_comptes: |2026-03-31|
+  }
+  assertion r.à_retenir
+
+#[test]
+déclaration champ d'application TestPassifNéAprèsClôture:
+  résultat r contenu PassifÀRetenir
+
+champ d'application TestPassifNéAprèsClôture:
+  définition r égal à résultat de PassifÀRetenir avec {
+    -- date_appréciation: |2025-12-31|
+    -- naissance_du_passif: |2026-01-01|
+    -- connaissance_du_passif: |2026-01-02|
+    -- établissement_des_comptes: |2026-03-31|
+  }
+  assertion non r.à_retenir
+
+#[test]
+déclaration champ d'application TestPassifConnuAprèsLesComptes:
+  résultat r contenu PassifÀRetenir
+
+champ d'application TestPassifConnuAprèsLesComptes:
+  définition r égal à résultat de PassifÀRetenir avec {
+    -- date_appréciation: |2025-12-31|
+    -- naissance_du_passif: |2025-06-30|
+    -- connaissance_du_passif: |2026-04-01|
+    -- établissement_des_comptes: |2026-03-31|
+  }
+  assertion non r.à_retenir
+```
