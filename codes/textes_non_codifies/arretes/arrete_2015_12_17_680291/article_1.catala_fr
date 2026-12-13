@@ -1,0 +1,114 @@
+> Module Arrete_2015_12_17_680291_1
+
+## Arrêté du 17 décembre 2015 portant fixation du plafond de la sécurité sociale pour 2016, article 1
+
+__
+
+**What this article computes.** PlafondSécuritéSociale donne les valeurs
+mensuelle (3 218 €) et journalière (177 €) du plafond de la sécurité sociale
+de l'article D. 242-17 du code de la sécurité sociale fixées par cet arrêté,
+pour les rémunérations ou gains versés du 1er janvier au 31 décembre 2016, la
+date d'appréciation étant celle du versement. Les autres valeurs (annuelle,
+horaire...) se déduisent de la valeur mensuelle (article D. 242-19). Le texte
+est en vigueur à compter du 2015-12-25 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Arrete201512176802911_2015_12_25
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlafondSécuritéSociale:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  # Le texte est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Premier jour de la période à laquelle les valeurs s'appliquent.
+  résultat date_effet contenu date
+  # Les valeurs s'appliquent à la date d'appréciation.
+  résultat en_vigueur contenu booléen
+  résultat valeur_mensuelle contenu argent
+  résultat valeur_journalière contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-12-25|
+  conséquence égal à Arrete201512176802911_2015_12_25
+```
+
+### Version à compter du 2015-12-25 | LEGIARTI000031729850
+
+Pour les rémunérations ou gains versés à compter du 1er janvier et jusqu'au 31
+décembre 2016, les valeurs mensuelle et journalière du plafond de la sécurité
+sociale mentionnées à l'article D. 242-17 du code de la sécurité sociale sont
+les suivantes :
+
+- valeur mensuelle : 3 218 euros ;
+
+- valeur journalière : 177 euros.
+
+```catala
+champ d'application PlafondSécuritéSociale:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Pour les rémunérations ou gains versés à compter du 1er janvier et
+  # jusqu'au 31 décembre 2016 ».
+  définition date_effet égal à |2016-01-01|
+  définition en_vigueur égal à
+    applicable et date_appréciation >= |2016-01-01|
+    et date_appréciation <= |2016-12-31|
+  définition valeur_mensuelle égal à 3 218 €
+  définition valeur_journalière égal à 177 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-24| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestValeurs:
+  résultat veille contenu PlafondSécuritéSociale
+  résultat premier_jour contenu PlafondSécuritéSociale
+  résultat dernier_jour contenu PlafondSécuritéSociale
+  résultat fin_d_année contenu PlafondSécuritéSociale
+
+champ d'application TestValeurs:
+  définition veille égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2015-12-31| }
+  définition premier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2016-01-01| }
+  définition dernier_jour égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2016-12-31| }
+  définition fin_d_année égal à résultat de PlafondSécuritéSociale avec {
+    -- date_appréciation: |2017-01-01| }
+  assertion non veille.en_vigueur
+  assertion premier_jour.en_vigueur
+  assertion premier_jour.valeur_mensuelle = 3 218 €
+  assertion premier_jour.valeur_journalière = 177 €
+  assertion dernier_jour.en_vigueur
+  assertion non fin_d_année.en_vigueur
+```
