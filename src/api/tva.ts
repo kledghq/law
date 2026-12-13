@@ -24,6 +24,7 @@ import * as ProrataCibs from '../generated/Cibs_l233_13.js'
 import * as FuelCibs from '../generated/Cibs_l221_38.js'
 import * as Rate278 from '../generated/Cgi_278.js'
 import * as Rate279 from '../generated/Cgi_279.js'
+import * as Catering2027 from '../generated/Cibs_l213_262.js'
 import * as Rate2780bis from '../generated/Cgi_278_0_bis.js'
 import * as RateDom from '../generated/Cgi_296.js'
 import * as FilingDay from '../generated/Cibs_a161_29.js'
@@ -811,4 +812,48 @@ export function vatTerritory(input: { asOf: string; place: VatPlace }): Dated<Va
   const cgi = Terr294.applicabilite({ dateAppreciationIn: asOf, collectiviteIn: Terr294.Collectivite[ctor](null) })
   if (!cgi.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Cgi294_2014_01_01', sources: [art('CGI, art. 294', 'LEGIARTI000027978194')], vatApplies: cgi.taxeApplicable, taxationTerritory: null }
+}
+
+// Rate of catering: sales to consume on the premises, prepared food to take away (CGI art. 279, m and n; CIBS L213-262 from 2027)
+
+const CGI_279_IDS: Record<Exclude<Rate279.Texte['tag'], 'AucunTexte'>, string> = {
+  Cgi279_2014_01_01: 'LEGIARTI000028416998',
+  Cgi279_2014_12_30: 'LEGIARTI000030061519',
+  Cgi279_2017_12_30: 'LEGIARTI000036365705',
+  Cgi279_2018_01_01: 'LEGIARTI000036444245',
+  Cgi279_2018_03_01: 'LEGIARTI000036426346',
+  Cgi279_2019_12_30: 'LEGIARTI000041496726',
+  Cgi279_2021_01_01: 'LEGIARTI000041467650',
+  Cgi279_2023_07_12: 'LEGIARTI000047810848',
+  Cgi279_2023_12_31: 'LEGIARTI000048827223',
+  Cgi279_2026_02_21: 'LEGIARTI000053574745',
+  Cgi279_2026_03_01: 'LEGIARTI000053562872',
+}
+
+/**
+ * The VAT rate of a catering sale in mainland France: a sale to consume on
+ * the premises (CGI art. 279, m; from 2027 the service de restauration,
+ * CIBS L213-262, 1°) or prepared food sold to take away or delivered for
+ * immediate consumption (279, n; L213-262, 2°): the intermediate rate
+ * (10 %), or the normal rate for alcoholic drinks (279, m and n; L213-262,
+ * last paragraph, and the line of the table of L213-259). Whether the sale
+ * is of that kind and the drink alcoholic is the caller's input; the rates
+ * of Corsica and the overseas départements are not given here. Not
+ * applicable before 2014-01-01.
+ */
+export function cateringVatRate(input: { asOf: string; sale: 'on_premises' | 'take_away'; alcoholicDrink: boolean }): Dated<{ normalRate: boolean; rateBp: number }> {
+  const asOf = day(input.asOf)
+  const cibs = Catering2027.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (cibs.tag !== 'AucunTexte') {
+    const O = Catering2027.Operation
+    const r = Catering2027.tauxDeRestauration({ dateAppreciationIn: asOf, operationIn: (input.sale === 'on_premises' ? O.ServiceDeRestauration : O.ProduitAlimentairePrepare)(null), boissonAlcooliqueIn: input.alcoholicDrink })
+    return { applicable: true, asOf: input.asOf, version: cibs.tag, sources: [art('CIBS, art. L213-262', 'LEGIARTI000054525669'), art('CIBS, art. L213-259', 'LEGIARTI000054525676'), art('CIBS, art. L213-151', 'LEGIARTI000054526012')], normalRate: r.tauxNormal, rateBp: bp(r.taux) }
+  }
+  const t = Rate279.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const V = Rate279.VenteDeRestauration
+  const r = Rate279.tauxDesVentesDeRestauration({ dateAppreciationIn: asOf, venteIn: (input.sale === 'on_premises' ? V.AConsommerSurPlace : V.AEmporterOuALivrer)(null), boissonAlcooliqueIn: input.alcoholicDrink })
+  const sources = [art(`CGI, art. 279, ${input.sale === 'on_premises' ? 'm' : 'n'}`, CGI_279_IDS[t.tag])]
+  if (r.tauxNormal) sources.push(art('CGI, art. 278', 'LEGIARTI000026950057'))
+  return { applicable: true, asOf: input.asOf, version: t.tag, sources, normalRate: r.tauxNormal, rateBp: bp(r.taux) }
 }
