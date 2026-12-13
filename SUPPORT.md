@@ -12,10 +12,10 @@ overstates what the profile needs.
 
 | Profile | Status | accounting* | company-law | corporate-tax* | fec* | forms* | local-taxes* | other* | payroll* | vat* |
 |---|---|---|---|---|---|---|---|---|---|---|
-| SAS at IS | target | 🟡 185/196 | 🟡 63/70 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
 | SASU at IS | target | 🟡 185/196 | 🟡 62/70 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
-| SARL at IS | target | 🟡 185/196 | 🟡 71/81 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
-| EURL at IS (option, or a legal-person associé) | target | 🟡 185/196 | 🟡 58/65 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
+| SAS at IS | next | 🟡 185/196 | 🟡 63/70 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
+| SARL at IS | next | 🟡 185/196 | 🟡 71/81 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
+| EURL at IS (option, or a legal-person associé) | next | 🟡 185/196 | 🟡 58/65 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
 | EURL at IR (sole natural-person associé, CGI 8, 4°) | later | 🟡 185/196 | 🟡 58/65 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
 | SA at IS | later | 🟡 185/196 | 🟡 67/74 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
 | SELARL at IS | later | 🟡 185/196 | 🟡 71/81 | 🔴 115/132 | 🔴 59/63 | 🔴 64/96 | 🟡 41/43 | 🔴 19/22 | 🔴 76/82 | 🔴 161/177 |
@@ -29,10 +29,10 @@ overstates what the profile needs.
 
 ## Open rules by profile
 
-### SAS at IS
+### SASU at IS
 
 - accounting*: partial: ACC-047, ACC-061, ACC-065, ACC-083, ACC-096, ACC-114, ACC-121, ACC-155, ACC-191; api-unused: ACC-062, ACC-112
-- company-law: partial: CO-027, CO-071; api-unused: CO-022, CO-028, CO-045, CO-046, CO-049
+- company-law: partial: CO-027, CO-032, CO-071; api-unused: CO-022, CO-028, CO-045, CO-046, CO-049
 - corporate-tax*: partial: IS-008, IS-028, IS-036, IS-066, IS-081, IS-099, IS-105, IS-116; api-unused: IS-047, IS-050, IS-074, IS-089, IS-103; missing: IS-001, IS-040, IS-057, IS-123
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms*: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-020, FRM-022, FRM-024, FRM-025, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080, FRM-083; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060
@@ -41,10 +41,10 @@ overstates what the profile needs.
 - payroll*: partial: PAY-045, PAY-082; api-unused: PAY-025, PAY-041, PAY-046; missing: PAY-026
 - vat*: partial: VAT-098, VAT-106, VAT-121, VAT-171, VAT-176; api-unused: VAT-021, VAT-044, VAT-104, VAT-108, VAT-118, VAT-120, VAT-135; missing: VAT-057, VAT-066, VAT-095, VAT-109
 
-### SASU at IS
+### SAS at IS
 
 - accounting*: partial: ACC-047, ACC-061, ACC-065, ACC-083, ACC-096, ACC-114, ACC-121, ACC-155, ACC-191; api-unused: ACC-062, ACC-112
-- company-law: partial: CO-027, CO-032, CO-071; api-unused: CO-022, CO-028, CO-045, CO-046, CO-049
+- company-law: partial: CO-027, CO-071; api-unused: CO-022, CO-028, CO-045, CO-046, CO-049
 - corporate-tax*: partial: IS-008, IS-028, IS-036, IS-066, IS-081, IS-099, IS-105, IS-116; api-unused: IS-047, IS-050, IS-074, IS-089, IS-103; missing: IS-001, IS-040, IS-057, IS-123
 - fec*: partial: FEC-024; api-unused: FEC-025; missing: FEC-013, FEC-014
 - forms*: partial: FRM-009, FRM-010, FRM-011, FRM-016, FRM-019, FRM-059, FRM-064, FRM-071, FRM-075, FRM-082; api-unused: FRM-001, FRM-013, FRM-020, FRM-022, FRM-024, FRM-025, FRM-048, FRM-057, FRM-065, FRM-070, FRM-074, FRM-076, FRM-080, FRM-083; missing: FRM-004, FRM-006, FRM-007, FRM-050, FRM-051, FRM-052, FRM-054, FRM-060

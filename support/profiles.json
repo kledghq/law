@@ -1,5 +1,5 @@
 {
-  "about": "Company profiles whose support SUPPORT.md reports. `facts` gives the value of each dimension; a dimension left out means the profile covers every value of it. `status` is the product decision (target: the first set to support fully; later: offered, not yet a goal).",
+  "about": "Company profiles whose support SUPPORT.md reports. `facts` gives the value of each dimension; a dimension left out means the profile covers every value of it. `status` is the product decision (target: the profile to support fully first, SASU at IS, the simplest company form after the individual entrepreneur; next: the ones after it; later: offered, not yet a goal).",
   "taggedDomains": {
     "about": "Domains whose rules have all been read for `applies`: an untagged rule of these applies to every profile by decision, not by default. In the other domains the counts take every rule, so they overstate what a profile needs.",
     "domains": [
@@ -7,10 +7,10 @@
     ]
   },
   "profiles": [
-    {"id": "sas-is", "label": "SAS at IS", "status": "target", "facts": {"form": "SAS", "profitTax": "IS"}},
     {"id": "sasu-is", "label": "SASU at IS", "status": "target", "facts": {"form": "SASU", "profitTax": "IS"}},
-    {"id": "sarl-is", "label": "SARL at IS", "status": "target", "facts": {"form": "SARL", "profitTax": "IS"}},
-    {"id": "eurl-is", "label": "EURL at IS (option, or a legal-person associé)", "status": "target", "facts": {"form": "EURL", "profitTax": "IS"}},
+    {"id": "sas-is", "label": "SAS at IS", "status": "next", "facts": {"form": "SAS", "profitTax": "IS"}},
+    {"id": "sarl-is", "label": "SARL at IS", "status": "next", "facts": {"form": "SARL", "profitTax": "IS"}},
+    {"id": "eurl-is", "label": "EURL at IS (option, or a legal-person associé)", "status": "next", "facts": {"form": "EURL", "profitTax": "IS"}},
     {"id": "eurl-ir", "label": "EURL at IR (sole natural-person associé, CGI 8, 4°)", "status": "later", "facts": {"form": "EURL", "profitTax": "IR"}},
     {"id": "sa-is", "label": "SA at IS", "status": "later", "facts": {"form": "SA", "profitTax": "IS"}},
     {"id": "selarl-is", "label": "SELARL at IS", "status": "later", "facts": {"form": "SELARL", "profitTax": "IS"}},
