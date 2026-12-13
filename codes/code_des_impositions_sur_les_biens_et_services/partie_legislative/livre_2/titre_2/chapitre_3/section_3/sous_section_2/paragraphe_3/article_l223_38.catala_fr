@@ -1,0 +1,97 @@
+> Module Cibs_l223_38
+
+> Usage de Cibs_l223_35
+
+## Code des impositions sur les biens et services, article L223-38
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Bien qui perd sa qualification de bien d'investissement, à compter de
+2027.** Le champ PerteQualification dit si la taxe résiduelle d'une
+réaffectation est déductible dans les conditions prévues pour les biens et
+services autres que les biens d'investissement : quand le bien ne répond
+plus à cette qualification (1° de l'article L223-35, module Cibs_l223_35).
+Le montant déductible dans ces conditions n'est pas calculé ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22338_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PerteQualification:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée évènement contenu Cibs_l223_35.Évènement
+  interne texte contenu Texte
+  résultat déductible_comme_autres_biens contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22338_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525075
+
+Dans le cas mentionné au 1° de l'article L. 223-35, la taxe résiduelle est
+déductible dans les conditions prévues pour les biens ou services autres que
+les biens d'investissement.
+
+```catala
+champ d'application PerteQualification:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition déductible_comme_autres_biens égal à
+    (texte sous forme Cibsl22338_2027_01_01)
+    et (évènement sous forme Cibs_l223_35.Évènement.PerteQualification)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPerte:
+  résultat perte contenu PerteQualification
+  résultat vente contenu PerteQualification
+  résultat avant contenu PerteQualification
+
+champ d'application TestPerte:
+  définition perte égal à résultat de PerteQualification avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.PerteQualification }
+  définition vente égal à résultat de PerteQualification avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse }
+  définition avant égal à résultat de PerteQualification avec {
+    -- date_appréciation: |2026-12-31|
+    -- évènement: Cibs_l223_35.Évènement.PerteQualification }
+  assertion perte.déductible_comme_autres_biens
+  assertion non vente.déductible_comme_autres_biens
+  assertion non avant.déductible_comme_autres_biens
+```
