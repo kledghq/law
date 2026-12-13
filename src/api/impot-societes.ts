@@ -6,6 +6,7 @@ import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
+import * as PreGroup from '../generated/Cgi_223_i.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
 import * as Decl from '../generated/Cgi_223.js'
@@ -287,6 +288,53 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
     limitCents: cents(r.limite),
     carriedBackCents: cents(r.deficitReporteEnArriere),
     carriedForwardCents: cents(r.deficitReportableEnAvant),
+  }
+}
+
+// Deficits of a group member from before it joined (CGI art. 223 I, 1, a and 4)
+
+export interface PreGroupDeficitsInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** The member's own tax result before deficits, negative for a loss. */
+  memberResultCents: number
+  /** 4: profits and gains taken off its profit (debt waivers and subsidies deductible by the group company granting them, transfers of art. 223 F, free revaluation, gains of art. 210 A). */
+  profitsTakenOffCents?: number
+  /** 4: losses on transfers of art. 223 F added back. */
+  lossesAddedCents?: number
+  /** Deficits of exercices before it joined the group, carried forward at the opening. */
+  preGroupDeficitsCents: number
+  /** Debt waivers of a conciliation agreement or an insolvency procedure (art. 209, I, third paragraph). */
+  procedureWaiversCents?: number
+}
+
+/**
+ * Deficits a member of a tax group suffered before it joined: imputed on
+ * its own profit only (as 4 adjusts it), within the limit of art. 209, I,
+ * third paragraph (CGI art. 223 I, 1, a and 4). Since 2020-12-31.
+ */
+export function preGroupDeficits(input: PreGroupDeficitsInput): Dated<{ retainedProfitCents: number; imputedCents: number; remainingCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = PreGroup.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const d = Def.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (d.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = PreGroup.deficitsAnterieurs({
+    dateAppreciationIn: asOf,
+    resultatDeLaSocieteIn: money(input.memberResultCents, 'memberResultCents'),
+    profitsRetranchesIn: money(input.profitsTakenOffCents ?? 0, 'profitsTakenOffCents'),
+    pertesAjouteesIn: money(input.lossesAddedCents ?? 0, 'lossesAddedCents'),
+    deficitsAnterieursALEntreeIn: money(input.preGroupDeficitsCents, 'preGroupDeficitsCents'),
+    abandonsProcedureIn: money(input.procedureWaiversCents ?? 0, 'procedureWaiversCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 I, 1, a et 4', 'LEGIARTI000042909624'), ...DEFICIT_SOURCES[d.tag]],
+    retainedProfitCents: cents(r.beneficeRetenu),
+    imputedCents: cents(r.deficitImpute),
+    remainingCents: cents(r.deficitsRestants),
   }
 }
 
