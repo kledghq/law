@@ -30,6 +30,8 @@ déclaration champ d'application Comptes:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat applicable contenu booléen
+  # « 89 : Bilan », le compte dont 890 et 891 sont les subdivisions.
+  résultat bilan contenu optionnel de entier
   résultat bilan_d_ouverture contenu optionnel de entier
   résultat bilan_de_clôture contenu optionnel de entier
 ```
@@ -52,6 +54,8 @@ champ d'application Comptes:
     (résultat de TexteApplicable avec
       { -- date_appréciation: date_appréciation }).texte
   définition applicable égal à non (texte sous forme AucunTexte)
+  définition bilan égal à
+    si texte sous forme AucunTexte alors Absent sinon Présent contenu 89
   définition bilan_d_ouverture égal à
     si texte sous forme AucunTexte alors Absent sinon Présent contenu 890
   définition bilan_de_clôture égal à
@@ -76,6 +80,7 @@ champ d'application TestComptes:
   définition r égal à résultat de Comptes avec {
     -- date_appréciation: |2025-01-01|
   }
+  assertion r.bilan = Présent contenu 89
   assertion r.bilan_d_ouverture = Présent contenu 890
   assertion r.bilan_de_clôture = Présent contenu 891
 
@@ -89,6 +94,7 @@ champ d'application TestAvant2025:
     -- date_appréciation: |2024-12-31|
   }
   assertion non r.applicable
+  assertion r.bilan = Absent
   assertion r.bilan_d_ouverture = Absent
 
 ```

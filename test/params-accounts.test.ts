@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -233,5 +233,12 @@ describe('CGI 39 quindecies, I, 2: carry-forward of long-term losses', () => {
     const now = longTermLossCarryForward({ asOf: '2026-12-31' })
     expect(now).toMatchObject({ applicable: true, version: 'Cgi39quindecies2018_01_01', exercices: 10 })
     if (now.applicable) expect(now.sources[0].url).toContain('LEGIARTI000036428314')
+  })
+})
+
+describe('PCG class 8 and account 89', () => {
+  it('names the class and 89', () => {
+    expect(pcgSpecialAccounts('2026-01-01')).toMatchObject({ applicable: true, specialClass: { number: '8', label: 'Comptes spéciaux' }, balance: { number: '89', label: 'Bilan' } })
+    expect(pcgSpecialAccounts('2024-12-31').applicable).toBe(false)
   })
 })
