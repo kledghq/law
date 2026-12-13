@@ -1,0 +1,141 @@
+> Module Ccom_l123_19
+
+## Code de commerce, article L123-19
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Bilan d'ouverture égal au bilan de clôture précédent (alinéa 3).** Une
+seule rédaction depuis le 1er janvier 2016 (LEGIARTI000030927177), vérifiée
+le 13 décembre 2026 dans la base LEGI de la DILA ; la précédente (2000-2015)
+n'est pas tenue, Kledg ne s'en sert pas. Le champ BilanDOuverture compare,
+compte par compte, le solde de clôture de l'exercice précédent et le solde
+d'ouverture de l'exercice : les rangs où ils diffèrent, et si le bilan
+d'ouverture correspond.
+
+Lecture retenue : « correspondre » s'apprécie au niveau le plus fin que la
+comptabilité tient, le compte ; un poste du bilan est une somme de comptes,
+donc des comptes égaux donnent des postes égaux. L'appariement des comptes (un
+compte absent d'un côté a un solde nul) est fait par l'appelant, qui passe
+une paire par compte. Les alinéas 1 et 2 (évaluation séparée, pas de
+compensation entre postes) portent sur la présentation des comptes annuels et
+restent au texte.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12319_2016_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration structure SoldeDeCompte:
+  # Solde débiteur positif, créditeur négatif, à la clôture de l'exercice
+  # précédent et à l'ouverture de l'exercice.
+  donnée solde_de_clôture contenu argent
+  donnée solde_d_ouverture contenu argent
+
+déclaration champ d'application BilanDOuverture:
+  # Premier jour de l'exercice ouvert.
+  entrée date_appréciation contenu date
+  entrée comptes contenu liste de SoldeDeCompte
+  interne texte contenu Texte
+  # Rangs (à partir de 1) des comptes dont les deux soldes diffèrent.
+  résultat écarts contenu liste de entier
+  résultat correspond contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Ccoml12319_2016_01_01
+```
+
+### Version à compter du 2016-01-01 | LEGIARTI000030927177
+
+Les éléments d'actif et de passif doivent être évalués séparément.
+
+Aucune compensation ne peut être opérée entre les postes d'actif et de passif
+du bilan ou entre les postes de charges et de produits du compte de résultat,
+sauf dans des cas exceptionnels prévus par un règlement de l'Autorité des
+normes comptables.
+
+Le bilan d'ouverture d'un exercice doit correspondre au bilan de clôture de
+l'exercice précédent.
+
+```catala
+champ d'application BilanDOuverture:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : « doit correspondre au bilan de clôture ».
+  définition écarts sous condition texte sous forme Ccoml12319_2016_01_01
+  conséquence égal à
+    transforme chaque (compte, rang)
+      parmi (comptes, (Liste.séquence de 1, nombre de comptes))
+      tel que compte.solde_d_ouverture != compte.solde_de_clôture
+      en rang
+
+  définition correspond sous condition texte sous forme Ccoml12319_2016_01_01
+  conséquence égal à nombre de écarts = 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2015-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestCorrespond:
+  résultat r contenu BilanDOuverture
+
+champ d'application TestCorrespond:
+  # Banque, capital, résultat ; un solde au-delà de 2^31 centimes.
+  définition r égal à résultat de BilanDOuverture avec {
+    -- date_appréciation: |2016-01-01|
+    -- comptes: [
+      SoldeDeCompte { -- solde_de_clôture: 25 000 000,00 €
+                      -- solde_d_ouverture: 25 000 000,00 € };
+      SoldeDeCompte { -- solde_de_clôture: -21 474 836,48 €
+                      -- solde_d_ouverture: -21 474 836,48 € };
+      SoldeDeCompte { -- solde_de_clôture: -3 525 163,52 €
+                      -- solde_d_ouverture: -3 525 163,52 € }
+    ]
+  }
+  assertion r.correspond
+  assertion r.écarts = []
+
+#[test]
+déclaration champ d'application TestÉcart:
+  résultat r contenu BilanDOuverture
+
+champ d'application TestÉcart:
+  # Un centime manque sur le deuxième compte.
+  définition r égal à résultat de BilanDOuverture avec {
+    -- date_appréciation: |2026-01-01|
+    -- comptes: [
+      SoldeDeCompte { -- solde_de_clôture: 100 € -- solde_d_ouverture: 100 € };
+      SoldeDeCompte { -- solde_de_clôture: -100 €
+                      -- solde_d_ouverture: -99,99 € };
+      SoldeDeCompte { -- solde_de_clôture: 0 € -- solde_d_ouverture: -0,01 € }
+    ]
+  }
+  assertion non r.correspond
+  assertion r.écarts = [2; 3]
+```
