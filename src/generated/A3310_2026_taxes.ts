@@ -18,21 +18,49 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 25, 12, 25, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P1 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 29, 12, 29, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P2 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 35, 12, 35, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P3 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1302, 5, 1302, 87, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P4 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1307, 30, 1307, 76, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P5 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1313, 5, 1313, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P6 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1321, 12, 1321, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P7 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1324, 23, 1326, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P8 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1327, 3, 1327, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P9 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1331, 12, 1331, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P10 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1332, 12, 1332, 17, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P11 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1335, 25, 1335, 102, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P12 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1336, 3, 1336, 40, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P13 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1337, 27, 1340, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
-const $P14 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1342, 3, 1342, 36, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P0 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 30, 12, 30, 33, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P1 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 34, 12, 34, 20, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P2 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 40, 12, 40, 21, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P3 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 54, 12, 54, 17, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P4 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 55, 12, 55, 16, ["Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P5 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1322, 5, 1322, 87, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P6 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1327, 30, 1327, 76, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P7 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1333, 5, 1333, 75, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P8 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1343, 5, 1345, 52, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P9 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1347, 5, 1349, 48, ["Notice", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P10 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1357, 12, 1357, 13, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P11 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1360, 23, 1362, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P12 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1363, 3, 1363, 51, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P13 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1367, 12, 1367, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P14 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1368, 12, 1368, 17, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P15 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1371, 25, 1371, 102, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P16 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1372, 3, 1372, 40, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P17 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1373, 27, 1376, 4, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P18 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1378, 3, 1378, 36, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P19 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1382, 12, 1382, 15, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P20 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1383, 12, 1383, 21, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P21 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1386, 25, 1387, 43, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P22 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1388, 31, 1389, 50, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P23 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1390, 3, 1390, 42, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P24 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1391, 3, 1391, 28, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P25 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1392, 3, 1392, 48, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+const $P26 = R.pos("formulaires/dgfip/3310_a_sd/2026/article_taxes.catala_fr", 1393, 3, 1393, 34, ["Tests", "Formulaire n° 3310-A-SD 2026, taxes assimilées : Décompte des taxes assimilées"])
+
+export type TaxeSurLesVehiculesDeTourisme =
+  | R.Enum<"EmissionsDeDioxydeDeCarbone", R.Unit>
+  | R.Enum<"EmissionsDePolluantsAtmospheriques", R.Unit>;
+export const TaxeSurLesVehiculesDeTourisme = {
+  EmissionsDeDioxydeDeCarbone: (v: R.Unit): TaxeSurLesVehiculesDeTourisme => R.inj("EmissionsDeDioxydeDeCarbone", v, 0),
+  EmissionsDePolluantsAtmospheriques: (v: R.Unit): TaxeSurLesVehiculesDeTourisme => R.inj("EmissionsDePolluantsAtmospheriques", v, 1),
+} as const
+
+export type LigneDuVehicule =
+  | R.Enum<"Ligne117", R.Unit>
+  | R.Enum<"Ligne118", R.Unit>;
+export const LigneDuVehicule = {
+  Ligne117: (v: R.Unit): LigneDuVehicule => R.inj("Ligne117", v, 0),
+  Ligne118: (v: R.Unit): LigneDuVehicule => R.inj("Ligne118", v, 1),
+} as const
 
 export interface TaxesAssimilees {
   readonly totalLignes47A133: R.Money;
@@ -46,6 +74,11 @@ export interface TaxeProduitsPhytopharmaceutiques {
   readonly ligne90a: R.Money;
 }
 
+export interface LigneDeTaxeSurLesVehicules {
+  readonly ligne: LigneDuVehicule;
+  readonly code: R.Integer;
+}
+
 export interface TestTotal {
   readonly r: TaxesAssimilees;
 }
@@ -53,6 +86,11 @@ export interface TestTotal {
 export interface TestLignes {
   readonly pub: TaxePubliciteImprimes;
   readonly phyto: TaxeProduitsPhytopharmaceutiques;
+}
+
+export interface TestTaxesSurLesVehicules {
+  readonly co2: LigneDeTaxeSurLesVehicules;
+  readonly polluants: LigneDeTaxeSurLesVehicules;
 }
 
 export interface TaxesAssimileesIn {
@@ -68,13 +106,20 @@ export interface TaxeProduitsPhytopharmaceutiquesIn {
   readonly baseBIn: R.Money;
 }
 
+export interface LigneDeTaxeSurLesVehiculesIn {
+  readonly taxeIn: TaxeSurLesVehiculesDeTourisme;
+}
+
 export interface TestTotalIn {
 }
 
 export interface TestLignesIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14];
+export interface TestTaxesSurLesVehiculesIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26];
 
 export function taxesAssimilees(taxesAssimileesIn: TaxesAssimileesIn): TaxesAssimilees {
   let taxes!: readonly (R.Money)[];
@@ -86,7 +131,7 @@ export function taxesAssimilees(taxesAssimileesIn: TaxesAssimileesIn): TaxesAssi
   totalLignes47A133__1 = (total: R.Money, x: R.Money): R.Money => {
                            return (total + R.roundMoney(x));
   };
-  totalLignes47A133__2 = R.present([R.fold(totalLignes47A133__1, BigInt(0), taxes), loc[3]] as const);
+  totalLignes47A133__2 = R.present([R.fold(totalLignes47A133__1, BigInt(0), taxes), loc[5]] as const);
   if (totalLignes47A133__2.tag === "Absent") {
     R.error("NoValue", loc[0]);
   }
@@ -103,7 +148,7 @@ export function taxePubliciteImprimes(taxePubliciteImprimesIn: TaxePubliciteImpr
   let ligne47__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let arg!: readonly [R.Money, R.SourcePosition];
   baseImposable = taxePubliciteImprimesIn.baseImposableIn;
-  ligne47__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseImposable), R.Decimal.of("1/100"))), loc[4]] as const);
+  ligne47__1 = R.present([R.roundMoney(R.multMonRat(R.roundMoney(baseImposable), R.Decimal.of("1/100"))), loc[6]] as const);
   if (ligne47__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -122,7 +167,7 @@ export function taxeProduitsPhytopharmaceutiques(taxeProduitsPhytopharmaceutique
   let arg!: readonly [R.Money, R.SourcePosition];
   baseA = taxeProduitsPhytopharmaceutiquesIn.baseAIn;
   baseB = taxeProduitsPhytopharmaceutiquesIn.baseBIn;
-  ligne90a__1 = R.present([R.roundMoney((R.multMonRat(R.roundMoney(baseA), R.Decimal.of("9/1000")) + R.multMonRat(R.roundMoney(baseB), R.Decimal.of("1/1000")))), loc[5]] as const);
+  ligne90a__1 = R.present([R.roundMoney((R.multMonRat(R.roundMoney(baseA), R.Decimal.of("9/1000")) + R.multMonRat(R.roundMoney(baseB), R.Decimal.of("1/1000")))), loc[7]] as const);
   if (ligne90a__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -133,6 +178,47 @@ export function taxeProduitsPhytopharmaceutiques(taxeProduitsPhytopharmaceutique
   return { ligne90a: ligne90a };
 }
 
+export function ligneDeTaxeSurLesVehicules(ligneDeTaxeSurLesVehiculesIn: LigneDeTaxeSurLesVehiculesIn): LigneDeTaxeSurLesVehicules {
+  let taxe!: TaxeSurLesVehiculesDeTourisme;
+  let ligne!: LigneDuVehicule;
+  let ligne__1!: LigneDuVehicule;
+  let ligne__2!: R.Option<readonly [LigneDuVehicule, R.SourcePosition]>;
+  let arg!: any;
+  let code!: R.Integer;
+  let code__1!: R.Integer;
+  let code__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
+  taxe = ligneDeTaxeSurLesVehiculesIn.taxeIn;
+  if (taxe.tag === "EmissionsDeDioxydeDeCarbone") {
+    ligne__1 = R.inj("Ligne117", R.UNIT, 0);
+  }
+  else if (taxe.tag === "EmissionsDePolluantsAtmospheriques") {
+    ligne__1 = R.inj("Ligne118", R.UNIT, 1);
+  }
+  ligne__2 = R.present([ligne__1, loc[8]] as const);
+  if (ligne__2.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (ligne__2.tag === "Present") {
+    arg = ligne__2.value;
+    ligne = arg[0];
+  }
+  if (taxe.tag === "EmissionsDeDioxydeDeCarbone") {
+    code__1 = BigInt(4323);
+  }
+  else if (taxe.tag === "EmissionsDePolluantsAtmospheriques") {
+    code__1 = BigInt(4313);
+  }
+  code__2 = R.present([code__1, loc[9]] as const);
+  if (code__2.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (code__2.tag === "Present") {
+    arg = code__2.value;
+    code = arg[0];
+  }
+  return { ligne: ligne, code: code };
+}
+
 export function testTotal(testTotalIn: TestTotalIn): TestTotal {
   let r!: TaxesAssimilees;
   let result!: TaxesAssimilees;
@@ -141,9 +227,9 @@ export function testTotal(testTotalIn: TestTotalIn): TestTotal {
   let arg!: readonly [TaxesAssimilees, R.SourcePosition];
   result = taxesAssimilees({ taxesIn: [BigInt(12050), BigInt(3049), BigInt(2500000000)] });
   result1 = { totalLignes47A133: result.totalLignes47A133 };
-  r__1 = R.present([result1, loc[7]] as const);
+  r__1 = R.present([result1, loc[11]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[10]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -151,7 +237,7 @@ export function testTotal(testTotalIn: TestTotalIn): TestTotal {
   }
   if ((!(r.totalLignes47A133 === BigInt(2500015100)))) {
     r;
-    R.error("AssertionFailed", loc[8]);
+    R.error("AssertionFailed", loc[12]);
   }
   return { r: r };
 }
@@ -168,9 +254,9 @@ export function testLignes(testLignesIn: TestLignesIn): TestLignes {
   let phyto__1!: R.Option<readonly [TaxeProduitsPhytopharmaceutiques, R.SourcePosition]>;
   result = taxePubliciteImprimes({ baseImposableIn: BigInt(300000005000) });
   result1 = { ligne47: result.ligne47 };
-  pub__1 = R.present([result1, loc[11]] as const);
+  pub__1 = R.present([result1, loc[15]] as const);
   if (pub__1.tag === "Absent") {
-    R.error("NoValue", loc[9]);
+    R.error("NoValue", loc[13]);
   }
   else if (pub__1.tag === "Present") {
     arg = pub__1.value;
@@ -178,9 +264,9 @@ export function testLignes(testLignesIn: TestLignesIn): TestLignes {
   }
   result__1 = taxeProduitsPhytopharmaceutiques({ baseAIn: BigInt(10000000), baseBIn: BigInt(5050000) });
   result1__1 = { ligne90a: result__1.ligne90a };
-  phyto__1 = R.present([result1__1, loc[13]] as const);
+  phyto__1 = R.present([result1__1, loc[17]] as const);
   if (phyto__1.tag === "Absent") {
-    R.error("NoValue", loc[10]);
+    R.error("NoValue", loc[14]);
   }
   else if (phyto__1.tag === "Present") {
     arg = phyto__1.value;
@@ -188,13 +274,80 @@ export function testLignes(testLignesIn: TestLignesIn): TestLignes {
   }
   if ((!(pub.ligne47 === BigInt(3000000100)))) {
     pub;
-    R.error("AssertionFailed", loc[12]);
+    R.error("AssertionFailed", loc[16]);
   }
   if ((!(phyto.ligne90a === BigInt(95100)))) {
     phyto;
-    R.error("AssertionFailed", loc[14]);
+    R.error("AssertionFailed", loc[18]);
   }
   return { pub: pub, phyto: phyto };
+}
+
+export function testTaxesSurLesVehicules(testTaxesSurLesVehiculesIn: TestTaxesSurLesVehiculesIn): TestTaxesSurLesVehicules {
+  let co2!: LigneDeTaxeSurLesVehicules;
+  let result!: LigneDeTaxeSurLesVehicules;
+  let result1!: LigneDeTaxeSurLesVehicules;
+  let co2__1!: R.Option<readonly [LigneDeTaxeSurLesVehicules, R.SourcePosition]>;
+  let arg!: readonly [LigneDeTaxeSurLesVehicules, R.SourcePosition];
+  let polluants!: LigneDeTaxeSurLesVehicules;
+  let result__1!: LigneDeTaxeSurLesVehicules;
+  let result1__1!: LigneDeTaxeSurLesVehicules;
+  let polluants__1!: R.Option<readonly [LigneDeTaxeSurLesVehicules, R.SourcePosition]>;
+  let testTaxesSurLesVehicules__1!: boolean;
+  let testTaxesSurLesVehicules1!: LigneDuVehicule;
+  let testTaxesSurLesVehicules__2!: boolean;
+  let testTaxesSurLesVehicules2!: LigneDuVehicule;
+  result = ligneDeTaxeSurLesVehicules({ taxeIn: R.inj("EmissionsDeDioxydeDeCarbone", R.UNIT, 0) });
+  result1 = { ligne: result.ligne, code: result.code };
+  co2__1 = R.present([result1, loc[21]] as const);
+  if (co2__1.tag === "Absent") {
+    R.error("NoValue", loc[19]);
+  }
+  else if (co2__1.tag === "Present") {
+    arg = co2__1.value;
+    co2 = arg[0];
+  }
+  result__1 = ligneDeTaxeSurLesVehicules({ taxeIn: R.inj("EmissionsDePolluantsAtmospheriques", R.UNIT, 1) });
+  result1__1 = { ligne: result__1.ligne, code: result__1.code };
+  polluants__1 = R.present([result1__1, loc[22]] as const);
+  if (polluants__1.tag === "Absent") {
+    R.error("NoValue", loc[20]);
+  }
+  else if (polluants__1.tag === "Present") {
+    arg = polluants__1.value;
+    polluants = arg[0];
+  }
+  testTaxesSurLesVehicules1 = co2.ligne;
+  if (testTaxesSurLesVehicules1.tag === "Ligne117") {
+    testTaxesSurLesVehicules__1 = true;
+  }
+  else if (testTaxesSurLesVehicules1.tag === "Ligne118") {
+    testTaxesSurLesVehicules__1 = false;
+  }
+  if ((!testTaxesSurLesVehicules__1)) {
+    co2;
+    R.error("AssertionFailed", loc[23]);
+  }
+  if ((!(co2.code === BigInt(4323)))) {
+    co2;
+    R.error("AssertionFailed", loc[24]);
+  }
+  testTaxesSurLesVehicules2 = polluants.ligne;
+  if (testTaxesSurLesVehicules2.tag === "Ligne117") {
+    testTaxesSurLesVehicules__2 = false;
+  }
+  else if (testTaxesSurLesVehicules2.tag === "Ligne118") {
+    testTaxesSurLesVehicules__2 = true;
+  }
+  if ((!testTaxesSurLesVehicules__2)) {
+    polluants;
+    R.error("AssertionFailed", loc[25]);
+  }
+  if ((!(polluants.code === BigInt(4313)))) {
+    polluants;
+    R.error("AssertionFailed", loc[26]);
+  }
+  return { co2: co2, polluants: polluants };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -224,6 +377,29 @@ export const __tests: Record<string, () => unknown> = {
     }
     testLignesTest = testLignes1;
     return testLignesTest;
+  },
+  "TestTaxesSurLesVéhicules": () => {
+    let testTaxesSurLesVehicules1!: TestTaxesSurLesVehicules;
+    let testTaxesSurLesVehiculesTest!: TestTaxesSurLesVehicules;
+    testTaxesSurLesVehicules1 = testTaxesSurLesVehicules({  });
+    if ((!R.eq(loc[3], testTaxesSurLesVehicules1.co2.ligne, R.inj("Ligne117", R.UNIT, 0)))) {
+      testTaxesSurLesVehicules1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxesSurLesVehicules1.co2.code === BigInt(4323)))) {
+      testTaxesSurLesVehicules1;
+      R.error("AssertionFailed", loc[4], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[3], testTaxesSurLesVehicules1.polluants.ligne, R.inj("Ligne118", R.UNIT, 1)))) {
+      testTaxesSurLesVehicules1;
+      R.error("AssertionFailed", loc[3], "Automatic test for ligne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTaxesSurLesVehicules1.polluants.code === BigInt(4313)))) {
+      testTaxesSurLesVehicules1;
+      R.error("AssertionFailed", loc[4], "Automatic test for code: inconsistency between interpreter and runtime detected");
+    }
+    testTaxesSurLesVehiculesTest = testTaxesSurLesVehicules1;
+    return testTaxesSurLesVehiculesTest;
   },
 }
 
