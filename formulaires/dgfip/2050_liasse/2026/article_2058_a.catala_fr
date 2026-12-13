@@ -129,6 +129,14 @@ déclaration énumération Retraitement:
   # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
   # déductible (son IX).
   -- TaxeSurLesActifsNonProfessionnels
+  # Plus-value nette à long terme des titres de participation (taux de 0 %),
+  # à déduire.
+  -- PlusValueNetteLongTermeTauxZéro
+  # Moins-value nette à long terme du taux de 0 %, à réintégrer.
+  -- MoinsValueNetteLongTermeTauxZéro
+  # Quote-part de frais et charges de 12 % du montant brut des plus-values
+  # du taux de 0 %, à réintégrer.
+  -- QuotePartPlusValuesTauxZéro
 
 déclaration énumération LigneDuTableau:
   -- LigneI7
@@ -142,6 +150,8 @@ déclaration énumération LigneDuTableau:
   -- LigneWU
   -- LigneXA
   -- LigneWQ
+  -- LigneWH
+  -- LigneZN
 
 déclaration champ d'application LigneDuRetraitement:
   entrée retraitement contenu Retraitement
@@ -150,6 +160,9 @@ déclaration champ d'application LigneDuRetraitement:
   résultat dont_zi contenu booléen
   # La case 2A de la ligne XA, pour la quote-part de frais et charges.
   résultat case_2a contenu booléen
+  # La case M8, « dont » de WQ, pour la quote-part de 12 % des plus-values
+  # du taux de 0 %.
+  résultat case_m8 contenu booléen
   résultat réintégration contenu booléen
 ```
 
@@ -1094,14 +1107,25 @@ champ d'application LigneDuRetraitement:
     # Lecture retenue : la taxe n'a pas de ligne ; WQ, « Réintégrations
     # diverses ».
     -- TaxeSurLesActifsNonProfessionnels: LigneWQ
+    # « Ligne WH: inscrire le montant net imposable des plus-values à long
+    # terme afférentes aux titres de participation [...] au taux de 0 %. La
+    # quote-part de frais et charges égale à 12% du montant brut des
+    # plus-values de cession est réintégrée ligne WQ et inscrite ligne M8. » ;
+    # tableau : « Moins-values nettes à long terme [...] imposées au taux de
+    # 0% | ZN ».
+    -- PlusValueNetteLongTermeTauxZéro: LigneWH
+    -- MoinsValueNetteLongTermeTauxZéro: LigneZN
+    -- QuotePartPlusValuesTauxZéro: LigneWQ
   définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
   définition case_2a égal à retraitement sous forme QuotePartDeFraisEtCharges
+  définition case_m8 égal à retraitement sous forme QuotePartPlusValuesTauxZéro
   définition réintégration égal à
     selon retraitement sous forme
     -- CréanceDeReportEnArrière: faux
     -- ReprisesDeProvisionsNonDéductibles: faux
     -- ProduitsDesSociétésMères: faux
     -- DégrèvementDImpôtSurLesSociétés: faux
+    -- PlusValueNetteLongTermeTauxZéro: faux
     -- n'importe quel: vrai
 ```
 
@@ -1282,4 +1306,25 @@ champ d'application TestNouveauxRetraitements:
   définition tanp égal à résultat de LigneDuRetraitement avec {
     -- retraitement: TaxeSurLesActifsNonProfessionnels }
   assertion tanp.ligne = LigneWQ
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusValuesLongTerme:
+  résultat plus_value contenu LigneDuRetraitement
+  résultat moins_value contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+
+champ d'application TestPlusValuesLongTerme:
+  définition plus_value égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: PlusValueNetteLongTermeTauxZéro }
+  définition moins_value égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: MoinsValueNetteLongTermeTauxZéro }
+  définition quote_part égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: QuotePartPlusValuesTauxZéro }
+  assertion plus_value.ligne = LigneWH et non plus_value.réintégration
+  assertion moins_value.ligne = LigneZN et moins_value.réintégration
+  assertion quote_part.ligne = LigneWQ et quote_part.réintégration
+  assertion quote_part.case_m8 et non quote_part.case_2a
+  assertion non plus_value.case_m8
 ```

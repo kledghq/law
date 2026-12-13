@@ -1648,11 +1648,17 @@ export type LiasseAdjustment =
   | 'parentSubsidiaryCostShare'
   | 'corporateTaxRefund'
   | 'nonProfessionalAssetsTax'
+  /** Net long-term gain on titres de participation taxed at 0 %, deducted (2033-B 350, 2058-A WH). */
+  | 'longTermGainZeroRate'
+  /** Net long-term loss of the 0 % rate, added back (2033-B 330, 2058-A ZN). */
+  | 'longTermLossZeroRate'
+  /** Share of costs of 12 % of the gross gains of the 0 % rate, added back (2033-B 330, 2058-A WQ with M8). */
+  | 'longTermGainCostShare'
 
 export interface LiasseAdjustmentLine {
-  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WI, WJ, WQ, WU, XA, XZ, XG (2058-A). */
+  /** The line of the table: 316, 318, 322, 324, 330, 350 (2033-B); I7, WD, WE, WG, WH, WI, WJ, WQ, WU, XA, XZ, XG, ZN (2058-A). */
   line: string
-  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG) or 2A (2058-A, the cost share netted in XA); null when none. */
+  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG), 2A (2058-A, the cost share netted in XA) or M8 (2058-A, the 12 % share in WQ); null when none. */
   dont: string | null
   /** Added back (réintégration); false for a deduction. */
   addBack: boolean
@@ -1688,6 +1694,9 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
         parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
         corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
         nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
+        longTermGainZeroRate: m.Retraitement.PlusValueNetteLongTermeTauxZero(null),
+        longTermLossZeroRate: m.Retraitement.MoinsValueNetteLongTermeTauxZero(null),
+        longTermGainCostShare: m.Retraitement.QuotePartPlusValuesTauxZero(null),
       }
       const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
       return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
@@ -1709,9 +1718,12 @@ export function liasseAdjustmentLine(input: { millesime: number; regime: 'simpli
       parentSubsidiaryCostShare: m.Retraitement.QuotePartDeFraisEtCharges(null),
       corporateTaxRefund: m.Retraitement.DegrevementDImpotSurLesSocietes(null),
       nonProfessionalAssetsTax: m.Retraitement.TaxeSurLesActifsNonProfessionnels(null),
+      longTermGainZeroRate: m.Retraitement.PlusValueNetteLongTermeTauxZero(null),
+      longTermLossZeroRate: m.Retraitement.MoinsValueNetteLongTermeTauxZero(null),
+      longTermGainCostShare: m.Retraitement.QuotePartPlusValuesTauxZero(null),
     }
     const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
-    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : null, addBack: r.reintegration }
+    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : r.case2a ? '2A' : r.caseM8 ? 'M8' : null, addBack: r.reintegration }
   })
 }
 

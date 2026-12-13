@@ -133,6 +133,14 @@ déclaration énumération Retraitement:
   # Taxe sur les actifs non professionnels (art. 235 ter C du CGI), non
   # déductible (son IX).
   -- TaxeSurLesActifsNonProfessionnels
+  # Plus-value nette à long terme des titres de participation (taux de 0 %),
+  # à déduire.
+  -- PlusValueNetteLongTermeTauxZéro
+  # Moins-value nette à long terme du taux de 0 %, à réintégrer.
+  -- MoinsValueNetteLongTermeTauxZéro
+  # Quote-part de frais et charges de 12 % du montant brut des plus-values
+  # du taux de 0 %, à réintégrer.
+  -- QuotePartPlusValuesTauxZéro
 
 déclaration énumération LigneDuTableau:
   -- Ligne316
@@ -1095,6 +1103,13 @@ champ d'application LigneDuRetraitement:
     -- DégrèvementDImpôtSurLesSociétés: Ligne350
     # « Impôts et taxes non déductibles * | 324 ».
     -- TaxeSurLesActifsNonProfessionnels: Ligne324
+    # Notice, 350 : « les plus-values nettes à long terme imposées à taux
+    # réduit [...] 15% ou 0% ou 19% (entreprises soumises à l'IS) » ; 330 :
+    # « les moins-values nettes à long terme » et « la quote-part de 12% du
+    # montant brut des plus-values relevant du taux à 0% ».
+    -- PlusValueNetteLongTermeTauxZéro: Ligne350
+    -- MoinsValueNetteLongTermeTauxZéro: Ligne330
+    -- QuotePartPlusValuesTauxZéro: Ligne330
   définition dont égal à
     selon retraitement sous forme
     -- IntérêtsExcédentairesDesComptesCourants: Présent contenu Ligne247
@@ -1106,6 +1121,7 @@ champ d'application LigneDuRetraitement:
     -- ReprisesDeProvisionsNonDéductibles: faux
     -- ProduitsDesSociétésMères: faux
     -- DégrèvementDImpôtSurLesSociétés: faux
+    -- PlusValueNetteLongTermeTauxZéro: faux
     -- n'importe quel: vrai
 ```
 
@@ -1277,4 +1293,24 @@ champ d'application TestNouveauxRetraitements:
   définition tanp égal à résultat de LigneDuRetraitement avec {
     -- retraitement: TaxeSurLesActifsNonProfessionnels }
   assertion tanp.ligne = Ligne324
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPlusValuesLongTerme:
+  résultat plus_value contenu LigneDuRetraitement
+  résultat moins_value contenu LigneDuRetraitement
+  résultat quote_part contenu LigneDuRetraitement
+
+champ d'application TestPlusValuesLongTerme:
+  définition plus_value égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: PlusValueNetteLongTermeTauxZéro }
+  définition moins_value égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: MoinsValueNetteLongTermeTauxZéro }
+  définition quote_part égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: QuotePartPlusValuesTauxZéro }
+  assertion plus_value.ligne = Ligne350 et non plus_value.réintégration
+  assertion moins_value.ligne = Ligne330 et moins_value.réintégration
+  assertion quote_part.ligne = Ligne330 et quote_part.réintégration
+  assertion quote_part.dont = Absent
 ```
