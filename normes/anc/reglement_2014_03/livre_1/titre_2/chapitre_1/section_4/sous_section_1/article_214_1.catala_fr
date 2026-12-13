@@ -1,6 +1,26 @@
+> Module Pcg_214_1
+
 ## PCG (règlement ANC n° 2014-03), article 214-1
 
 _Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre II : L’actif ; Chapitre I : Actifs non financiers ; Section 4 : Evaluation des actifs postérieurement à leur date d’entrée ; Sous-section 1 : Définitions et principes_
+
+**Actif amortissable et durée d'utilisation.** PCG, article 214-1, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `DuréeDUtilisation` prend, pour chacun des critères (physiques,
+techniques, juridiques, économiques) qui limitent l'utilisation de l'actif
+par l'entité, la durée qu'il donne, en mois ; l'actif est amorti dès qu'un
+critère limite sa durée, et la durée retenue est la plus courte. Les durées
+sont des estimations de l'entité. La dépréciation (articles 214-15 et
+214-17) est ailleurs.
+
+```catala-metadata
+déclaration champ d'application DuréeDUtilisation:
+  # Durée, en mois, que donne chaque critère pertinent qui limite
+  # l'utilisation de l'actif ; vide quand aucun ne la limite.
+  entrée durées_selon_les_critères contenu liste de entier
+  résultat amorti contenu booléen
+  résultat durée_retenue contenu optionnel de entier
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 22
 
@@ -16,6 +36,20 @@ par l’entité de l’actif considéré.
 
 Si plusieurs critères sont pertinents, la durée d’utilisation la plus courte
 résultant de l'application de ces critères est retenue.
+
+```catala
+champ d'application DuréeDUtilisation:
+  # Premier alinéa : un actif dont la durée d'utilisation est limitée fait
+  # l'objet d'un amortissement.
+  définition amorti égal à nombre de durées_selon_les_critères > 0
+  # Troisième alinéa : « la durée d'utilisation la plus courte résultant de
+  # l'application de ces critères est retenue ».
+  définition durée_retenue égal à
+    si amorti alors
+      Présent contenu (minimum de durées_selon_les_critères
+        ou si liste vide alors 0)
+    sinon Absent
+```
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -74,3 +108,29 @@ licences…), soit parce que l’entité a décidé d’arrêter leur utilisatio
 
 Les actifs ayant des caractéristiques similaires suivent un traitement
 comparable.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPlusCourte:
+  résultat r contenu DuréeDUtilisation
+
+champ d'application TestPlusCourte:
+  définition r égal à résultat de DuréeDUtilisation avec {
+    -- durées_selon_les_critères: [120; 60; 84]
+  }
+  assertion r.amorti
+  assertion r.durée_retenue = Présent contenu 60
+
+#[test]
+déclaration champ d'application TestNonLimitée:
+  résultat r contenu DuréeDUtilisation
+
+champ d'application TestNonLimitée:
+  définition r égal à résultat de DuréeDUtilisation avec {
+    -- durées_selon_les_critères: []
+  }
+  assertion non r.amorti
+  assertion r.durée_retenue = Absent
+```
