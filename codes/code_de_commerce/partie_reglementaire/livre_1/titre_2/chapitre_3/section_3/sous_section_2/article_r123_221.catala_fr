@@ -39,6 +39,11 @@ déclaration champ d'application FormeDuNuméro:
   interne texte contenu Texte
   résultat siren_conforme contenu booléen
   résultat siret_conforme contenu booléen
+  # Les longueurs que l'article donne : chiffres du SIREN, et du numéro
+  # complémentaire au moins et au plus (0 sans texte).
+  résultat chiffres_du_siren contenu entier
+  résultat chiffres_du_complément_au_moins contenu entier
+  résultat chiffres_du_complément_au_plus contenu entier
 ```
 
 ### Texte applicable
@@ -84,7 +89,19 @@ champ d'application FormeDuNuméro:
     texte sous forme Ccomr123221_2007_03_27
   conséquence égal à
     siren_conforme et complément_seulement_des_chiffres
-    et chiffres_du_complément >= 2 et chiffres_du_complément <= 5
+    et chiffres_du_complément >= chiffres_du_complément_au_moins
+    et chiffres_du_complément <= chiffres_du_complément_au_plus
+
+  définition chiffres_du_siren égal à
+    si texte sous forme AucunTexte alors 0 sinon 9
+  définition chiffres_du_complément_au_moins égal à
+    si texte sous forme AucunTexte alors 0 sinon 2
+  exception
+  définition chiffres_du_complément_au_moins sous condition
+    texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à 5
+  définition chiffres_du_complément_au_plus égal à
+    si texte sous forme AucunTexte alors 0 sinon 5
 ```
 
 ### Version à compter du 2023-01-01 | LEGIARTI000046073469
@@ -143,6 +160,9 @@ champ d'application TestAvant2023:
   assertion siret_court.siren_conforme
   assertion siret_court.siret_conforme
   assertion non siren_court.siren_conforme
+  assertion siret_court.chiffres_du_siren = 9
+  assertion siret_court.chiffres_du_complément_au_moins = 2
+  assertion siret_court.chiffres_du_complément_au_plus = 5
 
 #[test]
 déclaration champ d'application TestDepuis2023:
@@ -159,6 +179,10 @@ champ d'application TestDepuis2023:
     -- date_appréciation: |2026-12-31|
     -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
     -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 5 }
+  assertion siret_court.chiffres_du_complément_au_moins = 5
+  assertion siret.chiffres_du_siren = 9
+  assertion siret.chiffres_du_complément_au_moins = 5
+  assertion siret.chiffres_du_complément_au_plus = 5
   définition lettres égal à résultat de FormeDuNuméro avec {
     -- date_appréciation: |2026-12-31|
     -- seulement_des_chiffres: faux -- nombre_de_chiffres: 9

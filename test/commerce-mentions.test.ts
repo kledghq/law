@@ -23,6 +23,13 @@ describe('sireneNumberForm (C. com. R123-221)', () => {
     expect(sireneNumberForm({ asOf: '2022-12-31', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretConforming: true })
     expect(sireneNumberForm({ asOf: '2023-01-01', siren: '732829320', siret: '732829320001' })).toMatchObject({ siretConforming: false })
   })
+  it('gives the lengths: SIREN 9, SIRET 14 from 2023, 11 to 14 before', () => {
+    expect(sireneNumberForm({ asOf: '2026-12-13', siren: '' })).toMatchObject({ sirenDigits: 9, siretDigitsMin: 14, siretDigitsMax: 14 })
+    expect(sireneNumberForm({ asOf: '2023-01-01', siren: '' })).toMatchObject({ sirenDigits: 9, siretDigitsMin: 14, siretDigitsMax: 14 })
+    expect(sireneNumberForm({ asOf: '2022-12-31', siren: '' })).toMatchObject({ sirenDigits: 9, siretDigitsMin: 11, siretDigitsMax: 14 })
+    expect(sireneNumberForm({ asOf: '2007-03-27', siren: '' })).toMatchObject({ sirenDigits: 9 })
+    expect(sireneNumberForm({ asOf: '2007-03-26', siren: '' }).applicable).toBe(false)
+  })
 })
 
 describe('exportPurchasePaymentTerm (C. com. L441-12)', () => {

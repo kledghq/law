@@ -182,7 +182,15 @@ const SIRENE_SOURCES: Record<Exclude<Sirene.Texte['tag'], 'AucunTexte'>, LawSour
  * the form of R123-221 on `asOf`. Pass the SIRET to check both; the Luhn key
  * the INSEE uses is not in the article and is not checked.
  */
-export function sireneNumberForm(input: { asOf: string; siren: string; siret?: string }): Dated<{ sirenConforming: boolean; siretConforming: boolean | null }> {
+export function sireneNumberForm(input: { asOf: string; siren: string; siret?: string }): Dated<{
+  sirenConforming: boolean
+  siretConforming: boolean | null
+  /** Digits of the SIREN: 9. */
+  sirenDigits: number
+  /** Digits of the SIRET, SIREN included: 11 to 14 until 2022, 14 from 2023. */
+  siretDigitsMin: number
+  siretDigitsMax: number
+}> {
   const asOf = day(input.asOf)
   const { texte } = Sirene.texteApplicable({ dateAppreciationIn: asOf })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
@@ -201,6 +209,9 @@ export function sireneNumberForm(input: { asOf: string; siren: string; siret?: s
     sources: SIRENE_SOURCES[texte.tag],
     sirenConforming: r.sirenConforme,
     siretConforming: input.siret === undefined ? null : complement !== null && r.siretConforme,
+    sirenDigits: Number(r.chiffresDuSiren),
+    siretDigitsMin: Number(r.chiffresDuSiren + r.chiffresDuComplementAuMoins),
+    siretDigitsMax: Number(r.chiffresDuSiren + r.chiffresDuComplementAuPlus),
   }
 }
 
