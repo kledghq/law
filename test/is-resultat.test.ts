@@ -7,6 +7,7 @@ import {
   dividendCostShare,
   familyCompanyOption,
   goodwillAmortisation,
+  groupDividendDeduction,
   groupHolding,
   highestPaidHeadcount,
   innovativeSmeAmortisation,
@@ -20,7 +21,9 @@ import {
   patronageReduction,
   provisionDeductibility,
   provisionReversalTaxable,
+  socialContributionAdvancePayment,
   socialContributionInstalments,
+  taxBaseRounding,
   vehicleDepreciationCap,
 } from '../src/api/is-resultat.js'
 
@@ -130,7 +133,7 @@ describe('goodwillAmortisation', () => {
   it('extends the window from 2025-12-31 to 2029-12-31 on 2026-02-21', () => {
     expect(applied(goodwillAmortisation({ asOf: '2026-02-20', acquiredOn: '2026-01-15', acquiredFromRelatedCompany: false }))).toMatchObject({ windowEnd: '2025-12-31', deductible: false })
     const r = applied(goodwillAmortisation({ asOf: '2026-12-31', acquiredOn: '2026-01-15', acquiredFromRelatedCompany: false }))
-    expect(r).toMatchObject({ windowEnd: '2029-12-31', deductible: true, version: 'Cgi39_2026_02_21' })
+    expect(r).toMatchObject({ windowStart: '2022-01-01', windowEnd: '2029-12-31', deductible: true, version: 'Cgi39_2026_02_21' })
     expect(r.sources[0].url).toContain('LEGIARTI000053542680')
   })
 })
@@ -210,8 +213,25 @@ describe('provisionReversalTaxable', () => {
 })
 
 describe('decliningBalance', () => {
-  it('has no rule before 2018-12-31', () => {
-    expect(decliningBalance({ asOf: '2018-12-30', usefulLifeYears: 5 }).applicable).toBe(false)
+  it('has no rule before 2006-12-31', () => {
+    expect(decliningBalance({ asOf: '2006-12-30', usefulLifeYears: 5 }).applicable).toBe(false)
+  })
+  it('reads the versions of 2006, 2009 and 2018', () => {
+    expect(applied(decliningBalance({ asOf: '2006-12-31', usefulLifeYears: 5 }))).toMatchObject({ coefficient: 1.75, raisedCoefficient: false, version: 'Cgi39a2006_12_31' })
+    const r = applied(decliningBalance({ asOf: '2010-01-01', usefulLifeYears: 10 }))
+    expect(r).toMatchObject({ coefficient: 2.25, raisedCoefficient: false, version: 'Cgi39a2009_12_31' })
+    expect(r.sources[0].url).toContain('LEGIARTI000039094794')
+    expect(applied(decliningBalance({ asOf: '2018-12-30', usefulLifeYears: 4 })).version).toBe('Cgi39a2009_12_31')
+  })
+  it('raises the coefficients by 0,5 for assets acquired from 2008-12-04 to 2009-12-31', () => {
+    expect(applied(decliningBalance({ asOf: '2008-12-03', usefulLifeYears: 5 }))).toMatchObject({ coefficient: 1.75, raisedCoefficient: false })
+    const first = applied(decliningBalance({ asOf: '2008-12-04', usefulLifeYears: 3, readOn: '2009-12-31' }))
+    expect(first).toMatchObject({ coefficient: 1.75, raisedCoefficient: true, version: 'Cgi39a2008_12_04' })
+    expect(first.sources.map((s) => s.url).join()).toContain('LEGIARTI000020042283')
+    expect(applied(decliningBalance({ asOf: '2009-06-30', usefulLifeYears: 5 }))).toMatchObject({ coefficient: 2.25, decliningRate: 0.45 })
+    // Acquired on 2009-12-31: LEGI ends the raised version that day, the loi still covers it
+    expect(applied(decliningBalance({ asOf: '2009-12-31', usefulLifeYears: 10, readOn: '2010-12-31' }))).toMatchObject({ coefficient: 2.75, decliningRate: 0.275, raisedCoefficient: true, version: 'Cgi39a2008_12_04' })
+    expect(applied(decliningBalance({ asOf: '2010-01-01', usefulLifeYears: 10 })).coefficient).toBe(2.25)
   })
   it('gives 1,25 for three and four years, 1,75 for five and six, 2,25 above', () => {
     const at = (years: number) => applied(decliningBalance({ asOf: '2026-12-31', usefulLifeYears: years }))
@@ -303,8 +323,16 @@ describe('parentSubsidiaryRegime', () => {
 })
 
 describe('dividendCostShare', () => {
-  it('has no rule before 2019-01-01', () => {
-    expect(dividendCostShare({ asOf: '2018-12-31', dividendsCents: eur(100_000) }).applicable).toBe(false)
+  it('has no rule before 2011-01-01', () => {
+    expect(dividendCostShare({ asOf: '2010-12-31', dividendsCents: eur(100_000) }).applicable).toBe(false)
+  })
+  it('is 5 % within a group before 2016, 1 % from 2016-01-01', () => {
+    const group = { dividendsCents: eur(100_000), sameTaxGroup: true }
+    const r2015 = applied(dividendCostShare({ asOf: '2015-12-31', ...group }))
+    expect(r2015).toMatchObject({ rate: 0.05, reducedRateApplies: false, version: 'Cgi216_2014_12_30' })
+    expect(r2015.sources[0].url).toContain('LEGIARTI000030062246')
+    expect(applied(dividendCostShare({ asOf: '2016-01-01', ...group }))).toMatchObject({ rate: 0.01, version: 'Cgi216_2016_01_01' })
+    expect(applied(dividendCostShare({ asOf: '2014-06-30', dividendsCents: 2 ** 33 }))).toMatchObject({ rate: 0.05, costShareCents: 429_496_730, version: 'Cgi216_2011_01_01' })
   })
   it('is 5 % of the dividends', () => {
     const r = applied(dividendCostShare({ asOf: '2026-12-31', dividendsCents: eur(100_000) }))
@@ -369,7 +397,13 @@ describe('innovativeSmeAmortisation', () => {
 
 describe('groupHolding', () => {
   it('has no rule before 2015-08-08', () => {
-    expect(groupHolding({ asOf: '2015-08-07', capitalSecurities: 1000, heldSecurities: 950 }).applicable).toBe(false)
+    expect(groupHolding({ asOf: '2013-12-31', capitalSecurities: 1000, heldSecurities: 950 }).applicable).toBe(false)
+  })
+  it('holds the versions of 2014, at the same 95 % threshold', () => {
+    const r = applied(groupHolding({ asOf: '2014-01-01', capitalSecurities: 1000, heldSecurities: 950 }))
+    expect(r).toMatchObject({ thresholdRate: 0.95, thresholdMet: true, version: 'Cgi223a2014_01_01' })
+    expect(r.sources[0].url).toContain('LEGIARTI000021781788')
+    expect(applied(groupHolding({ asOf: '2015-08-07', capitalSecurities: 1000, heldSecurities: 949 }))).toMatchObject({ thresholdMet: false, version: 'Cgi223a2014_12_30' })
   })
   it('requires 95 % at least', () => {
     const r = applied(groupHolding({ asOf: '2026-12-31', capitalSecurities: 1000, heldSecurities: 950 }))
@@ -392,6 +426,12 @@ describe('nonProfessionalAssetsTax', () => {
   const base = { asOf: '2026-12-31', assetsMarketValueCents: eur(5_000_000), naturalPersonShare: 0.5, passiveIncomeCents: eur(600_000), operatingAndFinancialIncomeCents: eur(1_000_000), baseCents: eur(800_000) }
   it('has no rule before 2026-02-21', () => {
     expect(nonProfessionalAssetsTax({ ...base, asOf: '2026-02-20' }).applicable).toBe(false)
+  })
+  it('is due for exercices closed from 2026-12-31 only (loi n° 2026-103, art. 7, II)', () => {
+    expect(applied(nonProfessionalAssetsTax({ ...base, asOf: '2026-12-30' }))).toMatchObject({ firstClosing: '2026-12-31', exerciceConcerned: false, assetsConditionMet: true, due: false, taxCents: 0 })
+    const r = applied(nonProfessionalAssetsTax(base))
+    expect(r).toMatchObject({ exerciceConcerned: true, due: true })
+    expect(r.sources[1].url).toContain('LEGIARTI000053511615')
   })
   it('is 20 % of the base when the three conditions are met', () => {
     const r = applied(nonProfessionalAssetsTax(base))
@@ -489,5 +529,63 @@ describe('socialContributionInstalments', () => {
   })
   it('lets the company stop once the expected contribution is paid, above 2^31 cents', () => {
     expect(applied(socialContributionInstalments({ asOf: '2026-12-31', previousCorporateTaxCents: 2 ** 33, allowanceCents: eur(763_000), alreadyPaidCents: eur(16_500), expectedContributionCents: eur(16_500) }))).toMatchObject({ totalCents: 280_949_942, mayStopPaying: true })
+  })
+})
+
+describe('groupDividendDeduction', () => {
+  const base = { dividendsCents: eur(100_000), parentSubsidiaryRegime: false, payerMemberForMoreThanOneExercice: true }
+  it('has no rule before 2014-01-01', () => {
+    expect(groupDividendDeduction({ ...base, asOf: '2013-12-31' }).applicable).toBe(false)
+  })
+  it('takes off all the dividends outside the parent-subsidiary regime to 2018, 99 % from 2019', () => {
+    expect(applied(groupDividendDeduction({ ...base, asOf: '2018-12-31' }))).toMatchObject({ deductedRate: 1, deductedCents: eur(100_000), version: 'Cgi223b2016_01_01' })
+    const r = applied(groupDividendDeduction({ ...base, asOf: '2019-01-01' }))
+    expect(r).toMatchObject({ deductedRate: 0.99, deductedCents: eur(99_000), version: 'Cgi223b2019_01_01' })
+    expect(r.sources[0].url).toContain('LEGIARTI000037987511')
+    expect(applied(groupDividendDeduction({ ...base, asOf: '2026-12-31' })).version).toBe('Cgi223b2023_12_31')
+  })
+  it('takes off the 5 % quote-part of the parent-subsidiary regime in 2014 and 2015 only', () => {
+    const mere = { ...base, parentSubsidiaryRegime: true }
+    expect(applied(groupDividendDeduction({ ...mere, asOf: '2015-12-31' }))).toMatchObject({ costShareDeductedCents: eur(5_000), deductedCents: eur(5_000) })
+    expect(applied(groupDividendDeduction({ ...mere, asOf: '2016-01-01' }))).toMatchObject({ costShareDeductedCents: 0, deductedCents: 0 })
+  })
+  it('takes off nothing when the payer is not a member for more than one exercice, above 2^31 cents', () => {
+    expect(applied(groupDividendDeduction({ ...base, asOf: '2026-12-31', payerMemberForMoreThanOneExercice: false })).deductedCents).toBe(0)
+    expect(applied(groupDividendDeduction({ ...base, asOf: '2026-12-31', dividendsCents: 2 ** 33 })).deductedCents).toBe(8_504_035_246)
+  })
+})
+
+describe('socialContributionAdvancePayment', () => {
+  const base = { allowanceCents: eur(763_000) }
+  it('has no rule before 2005-01-01', () => {
+    expect(socialContributionAdvancePayment({ ...base, asOf: '2004-12-31', referenceTaxCents: eur(1_000_000) }).applicable).toBe(false)
+  })
+  it('dispenses the versements when the contribution is 3 000 € or less', () => {
+    expect(applied(socialContributionAdvancePayment({ ...base, asOf: '2026-03-15', referenceTaxCents: eur(853_000) }))).toMatchObject({ baseCents: eur(90_000), contributionCents: eur(2_970), exempt: true, instalmentCents: 0 })
+    expect(applied(socialContributionAdvancePayment({ ...base, asOf: '2026-03-15', referenceTaxCents: eur(853_909.09) }))).toMatchObject({ contributionCents: eur(3_000), exempt: true })
+    const r = applied(socialContributionAdvancePayment({ ...base, asOf: '2026-06-15', referenceTaxCents: eur(1_063_000) }))
+    expect(r).toMatchObject({ contributionCents: eur(9_900), exempt: false, instalmentCents: eur(2_475), version: 'Cgian3366l2005_01_01' })
+    expect(r.sources[0].url).toContain('LEGIARTI000006299617')
+  })
+  it('brings the reference tax to twelve months, above 2^31 cents', () => {
+    expect(applied(socialContributionAdvancePayment({ ...base, asOf: '2026-06-15', referenceTaxCents: eur(1_500_000), referenceMonths: 15 }))).toMatchObject({ referenceTaxTwelveMonthsCents: eur(1_200_000), baseCents: eur(437_000), instalmentCents: 360_525 })
+    expect(applied(socialContributionAdvancePayment({ ...base, asOf: '2026-12-15', referenceTaxCents: 2 ** 33 })).instalmentCents).toBe(70_237_485)
+  })
+})
+
+describe('taxBaseRounding', () => {
+  it('has no rule before 2002-03-31', () => {
+    expect(taxBaseRounding({ asOf: '2002-03-30', amountCents: 150 }).applicable).toBe(false)
+  })
+  it('rounds to the nearest euro, 0,50 counting for one, negative amounts like their absolute value', () => {
+    expect(applied(taxBaseRounding({ asOf: '2026-12-31', amountCents: 123_449 }))).toMatchObject({ roundedCents: 123_400, euros: 1_234 })
+    const r = applied(taxBaseRounding({ asOf: '2002-03-31', amountCents: 123_450 }))
+    expect(r).toMatchObject({ roundedCents: 123_500, version: 'Cgi1649undecies2002_03_31' })
+    expect(r.sources[0].url).toContain('LEGIARTI000006306979')
+    expect(applied(taxBaseRounding({ asOf: '2026-12-31', amountCents: -250 })).roundedCents).toBe(-300)
+    expect(applied(taxBaseRounding({ asOf: '2026-12-31', amountCents: -249 })).roundedCents).toBe(-200)
+  })
+  it('handles amounts above 2^31 cents', () => {
+    expect(applied(taxBaseRounding({ asOf: '2026-12-31', amountCents: 2 ** 33 })).roundedCents).toBe(8_589_934_600)
   })
 })

@@ -208,13 +208,24 @@ export interface CarryBackInput {
   previousProfitCents: number
   /** Part of that profit distributed. */
   distributedCents?: number
-  /** Part exempt, taxed at the rate of art. 219, I, f, or whose tax was paid with credits or reductions. */
+  /**
+   * Part exempt, taxed at the rate of art. 219, I, f, or that gave right to the credit of art. 220 quater and
+   * 220 quater A: taken off whole.
+   */
   excludedCents?: number
+  /**
+   * Profit whose tax was paid with tax credits (or reductions, from the version of 2022-01-01), distributed or not:
+   * taken off only in proportion of the undistributed taxed profit, as form 2039-SD (line 7) and BOI-IS-DEF-20-10
+   * § 180 do, so the distributed part is not taken off twice.
+   */
+  creditPaidProfitCents?: number
   /** Exercice of a sale or total cessation, merger or similar operation, or liquidation judgment (II). */
   optionExcluded?: boolean
 }
 
 export interface CarryBack {
+  /** Undistributed part of the profit whose tax was paid with credits: creditPaidProfitCents x (taxed profit - distributed) / taxed profit. */
+  creditPaidProfitExcludedCents: number
   /** Least of the declared profit, 1 000 000 € and the undistributed, non-excluded profit. */
   limitCents: number
   carriedBackCents: number
@@ -223,6 +234,12 @@ export interface CarryBack {
 }
 
 const CARRY_BACK_SOURCES: Record<Exclude<Cb.Texte['tag'], 'AucunTexte'>, LawSource[]> = {
+  Cgi220quinquies2013_06_07: [art('CGI, art. 220 quinquies (version 2013-2014)', 'LEGIARTI000027518068')],
+  Cgi220quinquies2014_05_30: [art('CGI, art. 220 quinquies (version 2014-2017)', 'LEGIARTI000029041994')],
+  Cgi220quinquies2017_12_30: [art('CGI, art. 220 quinquies (version 2018)', 'LEGIARTI000036364039')],
+  Cgi220quinquies2018_12_31: [art('CGI, art. 220 quinquies (version 2019-2020)', 'LEGIARTI000037991326')],
+  Cgi220quinquies2021_01_01: [art('CGI, art. 220 quinquies (version 2021)', 'LEGIARTI000042908656')],
+  Cgi220quinquies2022_01_01: [art('CGI, art. 220 quinquies (version 2022)', 'LEGIARTI000044988676')],
   Cgi220quinquies2023_01_01: [art('CGI, art. 220 quinquies (version 2023-2024)', 'LEGIARTI000046860020')],
   Cgi220quinquies2024_07_01: [art('CGI, art. 220 quinquies (version 2024-2025)', 'LEGIARTI000048846455')],
   Cgi220quinquies2025_06_19: [art('CGI, art. 220 quinquies (version 2025)', 'LEGIARTI000051765044')],
@@ -242,6 +259,7 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
     beneficePrecedentIn: money(input.previousProfitCents, 'previousProfitCents'),
     beneficeDistribueIn: money(input.distributedCents ?? 0, 'distributedCents'),
     beneficeExcluIn: money(input.excludedCents ?? 0, 'excludedCents'),
+    beneficeImpotPayeParCreditsIn: money(input.creditPaidProfitCents ?? 0, 'creditPaidProfitCents'),
     optionExclueIn: input.optionExcluded ?? false,
   })
   return {
@@ -249,9 +267,107 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
     asOf: input.asOf,
     version: texte.tag,
     sources: CARRY_BACK_SOURCES[texte.tag],
+    creditPaidProfitExcludedCents: cents(r.beneficeCreditsExclu),
     limitCents: cents(r.limite),
     carriedBackCents: cents(r.deficitReporteEnArriere),
     carriedForwardCents: cents(r.deficitReportableEnAvant),
+  }
+}
+
+// Claim born of the carry-back: use against the IS and refund (CGI art. 220 quinquies, I, fifth and sixth paragraphs)
+
+export interface CarryBackClaimUseInput {
+  /** Closing day of the exercice for which the option was exercised. */
+  asOf: string
+  /** Claim not yet used nor refunded. */
+  availableCents: number
+  /** Closing day of the exercice whose IS is paid. */
+  exerciceClosing: string
+  /** IS due for that exercice. */
+  taxDueCents: number
+}
+
+export interface CarryBackClaimUse {
+  /** First and last closing days of the exercices whose IS the claim may pay: the five calendar years after the option's. */
+  firstClosing: string
+  lastClosing: string
+  usable: boolean
+  usedCents: number
+  remainingCents: number
+}
+
+/** Part of the claim that pays the IS of an exercice closed in the five years after the year of the option (I, fifth paragraph). */
+export function carryBackClaimUse(input: CarryBackClaimUseInput): Dated<CarryBackClaimUse> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cb.utilisationDeLaCreance({
+    dateAppreciationIn: asOf,
+    creanceDisponibleIn: money(input.availableCents, 'availableCents'),
+    dateClotureExerciceIn: day(input.exerciceClosing),
+    impotDuIn: money(input.taxDueCents, 'taxDueCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CARRY_BACK_SOURCES[texte.tag],
+    firstClosing: iso(r.premiereCloture),
+    lastClosing: iso(r.derniereCloture),
+    usable: r.utilisable,
+    usedCents: cents(r.creanceUtilisee),
+    remainingCents: cents(r.creanceRestante),
+  }
+}
+
+export interface CarryBackClaimRefundInput {
+  /** Closing day of the exercice for which the option was exercised. */
+  asOf: string
+  claimCents: number
+  /** Part of the claim used to pay the IS of the exercices closed in the five years. */
+  usedCents: number
+  /** Day the refund is asked or looked at. */
+  requestOn: string
+  /** A safeguard, reorganisation or liquidation procedure (or conciliation, from the version of 2021-01-01) is open (sixth paragraph). */
+  procedureOpen?: boolean
+  /** The open procedure is a conciliation. */
+  conciliation?: boolean
+}
+
+export interface CarryBackClaimRefund {
+  /** End of the five years following the year of the closing (31 December): the claim is refunded after this day. */
+  term: string
+  unusedCents: number
+  refundableAtTerm: boolean
+  /** Early refund open by a procedure; the legal interest deducted (sixth paragraph) is not computed. */
+  earlyRefundPossible: boolean
+  /** Unused part refundable on requestOn (before the interest of an early refund). */
+  refundableCents: number
+}
+
+/** Refund of the unused claim after five years, or early on a collective procedure (I, fifth and sixth paragraphs). */
+export function carryBackClaimRefund(input: CarryBackClaimRefundInput): Dated<CarryBackClaimRefund> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cb.remboursementDeLaCreance({
+    dateAppreciationIn: asOf,
+    creanceIn: money(input.claimCents, 'claimCents'),
+    creanceUtiliseeIn: money(input.usedCents, 'usedCents'),
+    dateDemandeIn: day(input.requestOn),
+    procedureOuverteIn: input.procedureOpen ?? false,
+    procedureDeConciliationIn: input.conciliation ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: CARRY_BACK_SOURCES[texte.tag],
+    term: iso(r.dateTerme),
+    unusedCents: cents(r.creanceNonUtilisee),
+    refundableAtTerm: r.remboursableAuTerme,
+    earlyRefundPossible: r.remboursementAnticipePossible,
+    refundableCents: cents(r.montantRemboursable),
   }
 }
 
