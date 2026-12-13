@@ -1,5 +1,6 @@
 # Activités réglementées : organismes de formation, BTP, déchets, réseaux
 
+url: https://github.com/kledghq/kledg/issues/264
 labels: enhancement, roadmap
 
 Certaines activités ont leurs propres déclarations. La SASU simple n'en exerce aucune ; Kledg pourrait les couvrir ensuite :

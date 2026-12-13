@@ -1,5 +1,6 @@
 # Paiements à des non-résidents : retenues à la source et TSCA
 
+url: https://github.com/kledghq/kledg/issues/261
 labels: enhancement, roadmap
 
 La SASU simple ne paie que des résidents français. Quand elle verse des sommes à l'étranger, la loi met à sa charge des retenues :

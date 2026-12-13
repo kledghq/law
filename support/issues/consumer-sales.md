@@ -1,5 +1,6 @@
 # Ventes aux particuliers : logiciel de caisse et surfaces commerciales
 
+url: https://github.com/kledghq/kledg/issues/256
 labels: enhancement, roadmap
 
 La SASU simple facture des entreprises. Une société qui vend à des particuliers sans facture, en boutique ou en ligne, a d'autres obligations :

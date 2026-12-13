@@ -1,5 +1,6 @@
 # Événements rares de la société : dissolution, cessation, transformation, apports, cessions de titres
 
+url: https://github.com/kledghq/kledg/issues/263
 labels: enhancement, roadmap, accounting
 
 La SASU simple change de temps en temps de siège, de président ou de capital en numéraire. Les autres événements de la vie sociale sont plus rares et demandent chacun leur parcours :

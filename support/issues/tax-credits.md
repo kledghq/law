@@ -1,5 +1,6 @@
 # Crédits d'impôt et report en arrière des déficits
 
+url: https://github.com/kledghq/kledg/issues/266
 labels: enhancement, roadmap, accounting
 
 La SASU simple paie son impôt sur les sociétés sans crédit particulier. Pour les sociétés qui en demandent :

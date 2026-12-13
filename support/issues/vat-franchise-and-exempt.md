@@ -1,5 +1,6 @@
 # TVA : franchise en base, activités exonérées et taxe sur les salaires
 
+url: https://github.com/kledghq/kledg/issues/267
 labels: enhancement, roadmap, accounting
 
 La SASU simple est redevable de la TVA sur tout son chiffre d'affaires. Deux situations sortent de ce cadre :

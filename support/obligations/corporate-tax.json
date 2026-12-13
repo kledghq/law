@@ -143,7 +143,9 @@
         ]
       },
       "when": "when the corporate tax of a twelve-month period exceeds 763 000 €",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "each exercice, with the instalments (2571) and the balance (2572)",
       "kledg": {
@@ -162,7 +164,8 @@
         "socialContributionInstalments",
         "socialContributionInstalmentRates",
         "socialContributionAdvancePayment"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "IS-CRL",
@@ -177,7 +180,9 @@
         ]
       },
       "when": "if it lets premises in buildings completed for fifteen years or more, outside VAT, for more than 1 830 € a year per premises",
-      "cases": ["real-estate-owned"],
+      "cases": [
+        "real-estate-owned"
+      ],
       "issue": "premises",
       "frequency": "each exercice, with the instalments and the balance of the corporate tax",
       "kledg": {
@@ -194,7 +199,8 @@
         "rentalIncomeContribution",
         "rentalIncomeContributionInstalment",
         "rentalIncomeScope"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "IS-2573",
@@ -241,7 +247,9 @@
         ]
       },
       "when": "if the company opts to carry a deficit back against the profit of the previous exercice",
-      "cases": ["tax-credits"],
+      "cases": [
+        "tax-credits"
+      ],
       "issue": "tax-credits",
       "frequency": "event-driven, with the return of the deficit exercice",
       "kledg": {
@@ -263,7 +271,8 @@
         "carryBackClaim",
         "carryBackClaimUse",
         "carryBackClaimRefund"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
     {
       "id": "IS-CREDITS",
@@ -280,7 +289,9 @@
         ]
       },
       "when": "if the company claims a tax credit or reduction (research, innovation, patronage...)",
-      "cases": ["tax-credits"],
+      "cases": [
+        "tax-credits"
+      ],
       "issue": "tax-credits",
       "frequency": "each exercice, with the balance of the tax",
       "kledg": {
@@ -296,7 +307,8 @@
       "law": [
         "patronageReduction",
         "overseasInvestmentCredit"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/266"
     },
     {
       "id": "IS-2067",
@@ -312,7 +324,9 @@
         ]
       },
       "when": "if one category exceeds its threshold: 270 000 € (540 000 € above 200 employees) for the 5 or 10 best-paid persons, or 50 000 € for one of them; 15 000 € of their travel costs; 30 000 € of vehicles and premises outside the business; 3 000 € of gifts; 6 100 € of reception costs",
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each exercice, with the return",
       "kledg": {
         "status": "missing",
@@ -336,7 +350,9 @@
         ]
       },
       "when": "exercices closed from 31 December 2026, for a holding company controlled by natural persons whose non-professional assets reach the thresholds of the article",
-      "cases": ["group"],
+      "cases": [
+        "group"
+      ],
       "issue": "groups-and-holdings",
       "frequency": "each exercice, paid by the balance date of the corporate tax",
       "kledg": {
@@ -351,7 +367,8 @@
       },
       "law": [
         "nonProfessionalAssetsTax"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
       "id": "IS-EXCEPTIONAL",
@@ -366,7 +383,9 @@
         ]
       },
       "when": "turnover of at least 1 billion euros, first two exercices closed from 31 December 2025",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "each exercice concerned, with the balance of the tax",
       "kledg": {
@@ -377,7 +396,8 @@
       "law": [
         "exceptionalContributionTurnover",
         "form2065ExceptionalContribution"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "IS-SUMPTUARY",
@@ -420,7 +440,9 @@
         ]
       },
       "when": null,
-      "cases": ["dividends"],
+      "cases": [
+        "dividends"
+      ],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "partial",
@@ -449,7 +471,9 @@
         ]
       },
       "when": "on a cessation, a dissolution, a transfer of the seat abroad or a transformation creating a new legal person",
-      "cases": ["events-rare"],
+      "cases": [
+        "events-rare"
+      ],
       "issue": "rare-events",
       "frequency": "event-driven, within sixty days",
       "kledg": {
@@ -457,7 +481,8 @@
         "where": [],
         "note": "Kledg has no cessation event. Supporting it would take a cessation date on the company, a short last exercice closed at that date (the liasse and IS worksheet already work on any exercice) and the sixty-day deadline."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
       "id": "IS-GROUP",
@@ -472,7 +497,9 @@
         ]
       },
       "when": "if a parent company holding 95 % or more of subsidiaries opts for the regime",
-      "cases": ["group"],
+      "cases": [
+        "group"
+      ],
       "issue": "groups-and-holdings",
       "frequency": "each exercice of the group",
       "kledg": {
@@ -489,7 +516,8 @@
         "groupIndirectHolding",
         "groupMemberExercice",
         "groupDividendDeduction"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
       "id": "IS-2257",
@@ -504,7 +532,9 @@
         ]
       },
       "when": "turnover or gross assets of 50 million euros or more, or held by or holding such an entity",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "each exercice, within six months after the deadline of the corporate tax return",
       "kledg": {
@@ -512,7 +542,8 @@
         "where": [],
         "note": "Outside the size of Kledg's companies; the management fees module records intra-group billing but no 2257."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "IS-PARTNER-INTEREST",
@@ -528,7 +559,9 @@
         ]
       },
       "when": "if it pays interest on sums left or lent by its associés (current accounts, loans)",
-      "cases": ["loans"],
+      "cases": [
+        "loans"
+      ],
       "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
       "kledg": {
         "status": "partial",
@@ -556,7 +589,9 @@
         ]
       },
       "when": "if it holds more than 50 % (5 % in some cases) of an entity or exploits an enterprise established outside France and subject there to a privileged tax regime (CGI art. 238 A)",
-      "cases": ["group"],
+      "cases": [
+        "group"
+      ],
       "issue": "groups-and-holdings",
       "frequency": "each exercice, with the return of results",
       "kledg": {
@@ -564,7 +599,8 @@
         "where": [],
         "note": "lib/corporate-tax/compute.ts only labels the subtotal line K7 of the liasse; Kledg holds no foreign holding, computes no share of foreign profit and produces none of the documents."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/258"
     },
     {
       "id": "IS-54-SEPTIES",
@@ -579,7 +615,9 @@
         ]
       },
       "when": "after an operation placed under a deferral regime (CGI art. 38, 7 bis; 210 A to 210 C; 151 octies...): the company receiving or contributing the assets",
-      "cases": ["events-rare"],
+      "cases": [
+        "events-rare"
+      ],
       "issue": "rare-events",
       "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
       "kledg": {
@@ -587,7 +625,8 @@
         "where": [],
         "note": "Kledg records no restructuring operation and no deferred gain."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
       "id": "IS-2258",
@@ -602,7 +641,10 @@
         ]
       },
       "when": "it heads such a group, or is a French entity of it designated to file or whose foreign parent files in no state exchanging the report",
-      "cases": ["large-company", "group"],
+      "cases": [
+        "large-company",
+        "group"
+      ],
       "frequency": "each exercice, within twelve months of the closing",
       "kledg": {
         "status": "out-of-scope",
@@ -626,7 +668,10 @@
         ]
       },
       "when": "member of a multinational or domestic group whose consolidated revenue reached 750 million euros in at least two of the four previous exercices",
-      "cases": ["large-company", "group"],
+      "cases": [
+        "large-company",
+        "group"
+      ],
       "frequency": "each exercice: 2065-INT with the return of results; 2259-SD and 2272-SD within fifteen months of the closing (eighteen for the first exercice)",
       "kledg": {
         "status": "out-of-scope",

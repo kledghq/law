@@ -15,7 +15,9 @@
         ]
       },
       "when": "pays employees, or a director affiliated to the general scheme (president of an SAS or SASU, managing directors of an SA, minority gérant of a SARL: CSS art. L311-3, 11°, 12° and 23°)",
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each month, by the 5th (50 employees or more paid in the month worked) or the 15th of the following month",
       "kledg": {
         "status": "partial",
@@ -59,7 +61,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -88,7 +92,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each pay",
       "kledg": {
         "status": "partial",
@@ -121,7 +127,9 @@
         ]
       },
       "when": "before each hiring, including the first employee; has employees under an employment contract (not for a mandat social alone)",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "event-driven",
       "kledg": {
@@ -129,7 +137,8 @@
         "where": [],
         "note": "Not in Kledg. Supporting it would take an employee record (identity, contract, start date) and a filing on net-entreprises or by API. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-REGISTER",
@@ -144,7 +153,9 @@
         ]
       },
       "when": "in each establishment that employs salaried staff; has employees under an employment contract (not for a mandat social alone)",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "kept up to date at each hiring and departure",
       "kledg": {
@@ -152,7 +163,8 @@
         "where": [],
         "note": "Not in Kledg. Supporting it would take employee records (entry and exit dates, job, contract) exported in order of hiring. Does not bind a SASU whose only paid person is its président: a mandat social is not an employment contract (C. trav. L1221-10, L1221-13); binds it from its first employee."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-END-OF-CONTRACT",
@@ -169,7 +181,9 @@
         ]
       },
       "when": "at the end of each employment contract",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "event-driven",
       "kledg": {
@@ -184,7 +198,8 @@
         "paidLeaveIndemnity",
         "conventionalTerminationFloor",
         "conventionalTerminationDates"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-TS-2502",
@@ -200,7 +215,9 @@
         ]
       },
       "when": "employer not liable to VAT, or liable on less than 90 % of its turnover (holding, SCI, exempt activities), above the franchise",
-      "cases": ["vat-exempt-activity"],
+      "cases": [
+        "vat-exempt-activity"
+      ],
       "issue": "vat-franchise-and-exempt",
       "frequency": "each year, by 15 January of the following year (sixty days after a cessation)",
       "kledg": {
@@ -226,7 +243,8 @@
         "payrollTaxAnnualReturnDueDate",
         "payrollTaxStatementRequired",
         "payrollTaxFilingExemption"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
     {
       "id": "PAY-TS-2501",
@@ -241,7 +259,9 @@
         ]
       },
       "when": "when the taxe sur les salaires of the previous year exceeded 4 000 € (quarterly) or 10 000 € (monthly)",
-      "cases": ["vat-exempt-activity"],
+      "cases": [
+        "vat-exempt-activity"
+      ],
       "issue": "vat-franchise-and-exempt",
       "frequency": "within the first fifteen days of the following month or quarter (none for December or the fourth quarter)",
       "kledg": {
@@ -256,7 +276,8 @@
       "law": [
         "payrollTaxPaymentFrequency",
         "payrollTaxPaymentDueDate"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/267"
     },
     {
       "id": "PAY-TRAINING-APPRENTICESHIP",
@@ -274,7 +295,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "with the DSN",
       "kledg": {
         "status": "partial",
@@ -306,7 +329,9 @@
         ]
       },
       "when": null,
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "each calendar year",
       "kledg": {
@@ -324,7 +349,8 @@
         "headcountThreshold",
         "headcountThresholds",
         "employerThresholds"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-OETH",
@@ -340,7 +366,9 @@
         ]
       },
       "when": "20 employees or more",
-      "cases": ["headcount-20"],
+      "cases": [
+        "headcount-20"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN",
       "kledg": {
@@ -348,7 +376,8 @@
         "where": [],
         "note": "Not in Kledg (no payroll)."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-PARTICIPATION",
@@ -363,7 +392,9 @@
         ]
       },
       "when": "50 employees or more",
-      "cases": ["headcount-50"],
+      "cases": [
+        "headcount-50"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each exercice",
       "kledg": {
@@ -371,7 +402,8 @@
         "where": [],
         "note": "Not in Kledg; account 691 is placed on the statements but the special reserve is not computed. Supporting it would take the formula of C. trav. art. L3324-1 on the tax result and equity."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-FORFAIT-SOCIAL",
@@ -386,7 +418,9 @@
         ]
       },
       "when": "if the employer pays sums subject to it (participation, intéressement, abondement, supplementary pension contributions)",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "with the DSN of the payment",
       "kledg": {
@@ -397,7 +431,8 @@
       "law": [
         "forfaitSocial",
         "forfaitSocialLiability"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-HEALTH-COVER",
@@ -412,7 +447,9 @@
         ]
       },
       "when": null,
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "continuous",
       "kledg": {
@@ -420,7 +457,8 @@
         "where": [],
         "note": "Not in Kledg; the remuneration simulator leaves out the mutuelle. An accounting app can only check that a contribution is booked each month."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-OCCUPATIONAL-HEALTH",
@@ -435,7 +473,9 @@
         ]
       },
       "when": "from the first employee",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "continuous, yearly fee",
       "kledg": {
@@ -443,7 +483,8 @@
         "where": [],
         "note": "Not in Kledg; a reminder at the first salary booked would cover what an accounting app can do."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-WORK-ACCIDENT",
@@ -458,7 +499,9 @@
         ]
       },
       "when": "on each work accident the employer learns of",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "event-driven, within the delay set by regulation",
       "kledg": {
@@ -468,7 +511,8 @@
       },
       "law": [
         "workAccidentPricingMode"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-EQUALITY-INDEX",
@@ -483,7 +527,9 @@
         ]
       },
       "when": "50 employees or more",
-      "cases": ["headcount-50"],
+      "cases": [
+        "headcount-50"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each year",
       "kledg": {
@@ -491,7 +537,8 @@
         "where": [],
         "note": "Not in Kledg; it needs pay by employee and gender."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-DUERP",
@@ -506,7 +553,9 @@
         ]
       },
       "when": "from the first employee",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "frequency": "kept up to date",
       "kledg": {
         "status": "out-of-scope",
@@ -528,7 +577,9 @@
         ]
       },
       "when": "11 employees or more for twelve consecutive months",
-      "cases": ["headcount-11"],
+      "cases": [
+        "headcount-11"
+      ],
       "frequency": "event-driven, then every four years",
       "kledg": {
         "status": "out-of-scope",
@@ -552,7 +603,9 @@
         ]
       },
       "when": "50 employees or more",
-      "cases": ["headcount-50"],
+      "cases": [
+        "headcount-50"
+      ],
       "frequency": "event-driven",
       "kledg": {
         "status": "out-of-scope",
@@ -574,7 +627,9 @@
         ]
       },
       "when": null,
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "frequency": "periodic, as the article sets",
       "kledg": {
         "status": "out-of-scope",
@@ -673,7 +728,9 @@
         ]
       },
       "when": "11 employees or more in the area of a mobility authority that levies it (Île-de-France: L2531-2); progressive for the first years after the threshold is crossed",
-      "cases": ["headcount-11"],
+      "cases": [
+        "headcount-11"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each month, with the DSN",
       "kledg": {
@@ -688,7 +745,8 @@
       "law": [
         "mobilityPaymentLiability",
         "mobilityPayment"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-FNAL",
@@ -704,7 +762,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each month, with the DSN",
       "kledg": {
         "status": "partial",
@@ -732,7 +792,9 @@
         ]
       },
       "when": "50 employees or more (headcount of CSS L130-1, after the five-year threshold delay)",
-      "cases": ["headcount-50"],
+      "cases": [
+        "headcount-50"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each year: investment by 31 December; failing that, bordereau 2485-SD filed and paid by the May deadline of the returns",
       "kledg": {
@@ -740,7 +802,8 @@
         "where": [],
         "note": "Kledg computes the headcount thresholds (employerThresholds) for the payslip but neither the PEEC base nor the 2485-SD."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-TA-BALANCE",
@@ -757,7 +820,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each year, in the DSN of April (paid in May), on the pay of the previous year",
       "kledg": {
         "status": "partial",
@@ -784,7 +849,9 @@
         ]
       },
       "when": "250 employees or more and fewer than 5 % of apprentices, professionalisation contracts and similar",
-      "cases": ["headcount-250"],
+      "cases": [
+        "headcount-250"
+      ],
       "issue": "headcount-thresholds",
       "frequency": "each year, in the DSN of February (paid in March), on the pay of the previous year",
       "kledg": {
@@ -794,7 +861,8 @@
       },
       "law": [
         "apprenticeshipSurcharge"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/259"
     },
     {
       "id": "PAY-CPF-CDD",
@@ -809,7 +877,9 @@
         ]
       },
       "when": "if it employs staff under fixed-term contracts (CDD), save the exceptions of the article",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "each month, with the DSN",
       "kledg": {
@@ -822,7 +892,8 @@
       },
       "law": [
         "fixedTermTrainingContribution"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-EXECUTIVE-DEATH-COVER",
@@ -837,7 +908,9 @@
         ]
       },
       "when": "if it employs cadres or assimilated (including an SAS president paid as a cadre)",
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "each month or quarter, to the insurer, declared in the DSN (blocks 15 and 70)",
       "kledg": {
         "status": "partial",
@@ -864,7 +937,9 @@
         ]
       },
       "when": null,
-      "cases": ["president-paid"],
+      "cases": [
+        "president-paid"
+      ],
       "frequency": "continuous, five years from each payslip",
       "kledg": {
         "status": "partial",
@@ -889,7 +964,9 @@
         ]
       },
       "when": "if it hires a foreign worker for the first time in France or receives a work authorisation for one (save the exemptions of the article)",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "each year, on the 3310-A (line 61) for the hirings of the previous year",
       "kledg": {
@@ -897,7 +974,8 @@
         "where": [],
         "note": "Kledg records no nationality or work permit and does not fill the 3310-A."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-C2P",
@@ -913,7 +991,9 @@
         ]
       },
       "when": "if employees are exposed beyond the thresholds to night work, alternating shifts, repetitive work, hyperbaric environment, extreme temperatures or noise",
-      "cases": ["employees"],
+      "cases": [
+        "employees"
+      ],
       "issue": "salaries",
       "frequency": "each year, in the DSN of December (or at the end of the contract)",
       "kledg": {
@@ -921,7 +1001,8 @@
         "where": [],
         "note": "Kledg records no exposure and the DSN export writes none."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/265"
     },
     {
       "id": "PAY-PAID-LEAVE-FUND",
@@ -936,7 +1017,9 @@
         ]
       },
       "when": "if its activity falls under the national collective agreements of building and public works (or another sector with a caisse)",
-      "cases": ["regulated-activity"],
+      "cases": [
+        "regulated-activity"
+      ],
       "issue": "regulated-activities",
       "frequency": "membership from the first employee, then monthly or quarterly declarations and contributions to the caisse",
       "kledg": {
@@ -944,7 +1027,8 @@
         "where": [],
         "note": "Kledg computes no contribution to a caisse de congés payés and records no collective agreement effect on leave."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {
       "id": "PAY-EQUITY-GRANTS",
@@ -960,7 +1044,9 @@
         ]
       },
       "when": "if it grants free shares (attribution gratuite d'actions) or stock options",
-      "cases": ["events-rare"],
+      "cases": [
+        "events-rare"
+      ],
       "issue": "rare-events",
       "frequency": "contribution with the DSN of the month of acquisition (free shares) or of the grant (options); report each year at the approval of the accounts",
       "kledg": {
@@ -968,7 +1054,8 @@
         "where": [],
         "note": "Kledg records no grant of shares or options."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     }
   ]
 }

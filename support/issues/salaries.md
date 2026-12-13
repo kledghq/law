@@ -1,5 +1,6 @@
 # Paie avec salariés : embauche, registre, fin de contrat et obligations de l'employeur
 
+url: https://github.com/kledghq/kledg/issues/265
 labels: enhancement, roadmap
 
 Kledg vise d'abord la SASU simple : un associé président, payé ou non, sans salarié. Sa paie couvre le bulletin et la DSN du président assimilé salarié (module en bêta). Dès le premier salarié sous contrat de travail, d'autres obligations s'ajoutent :

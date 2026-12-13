@@ -1,5 +1,6 @@
 # Seuils d'effectif : 11, 20, 50 et 250 salariés
 
+url: https://github.com/kledghq/kledg/issues/259
 labels: enhancement, roadmap
 
 Certaines obligations ne naissent qu'au-delà d'un effectif (calculé selon CSS art. L130-1, avec le délai de cinq ans pour le franchissement). Kledg calcule déjà les seuils de l'employeur pour le bulletin ; il manque les obligations qu'ils déclenchent :

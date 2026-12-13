@@ -1,5 +1,6 @@
 # Échanges avec l'Union européenne et importations : DES, état récapitulatif, OSS, TVA à l'importation
 
+url: https://github.com/kledghq/kledg/issues/257
 labels: enhancement, roadmap, accounting
 
 La SASU simple vend et achète en France. Dès qu'elle facture un client d'un autre État membre ou importe des biens, la TVA demande d'autres déclarations :

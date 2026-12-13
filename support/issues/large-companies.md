@@ -1,5 +1,6 @@
 # Entreprises au-delà de la petite taille : CVAE, commissaire aux comptes, rapport de gestion et contributions
 
+url: https://github.com/kledghq/kledg/issues/260
 labels: enhancement, roadmap, accounting
 
 La SASU simple reste une micro ou petite entreprise, avec un chiffre d'affaires bien inférieur à 500 000 €. Au-delà, plusieurs obligations apparaissent :

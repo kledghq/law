@@ -233,7 +233,9 @@
         ]
       },
       "when": "unless the company is a micro or small company (L232-1, IV), except holding companies managing securities and the entities of L123-16-2",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "each exercice",
       "kledg": {
@@ -249,7 +251,8 @@
       "law": [
         "managementReport",
         "companySize"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "CO-SA-GOVERNANCE",
@@ -471,7 +474,9 @@
         ]
       },
       "when": "if the associés vote a dividend",
-      "cases": ["dividends"],
+      "cases": [
+        "dividends"
+      ],
       "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
       "kledg": {
         "status": "partial",
@@ -543,7 +548,9 @@
         ]
       },
       "when": "above two of the three thresholds (balance sheet, turnover, average headcount) set by decree, or as the head of a group above them",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "event-driven, for six exercices",
       "kledg": {
@@ -556,7 +563,8 @@
       },
       "law": [
         "companySize"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "CO-PAYMENT-DELAYS",
@@ -572,7 +580,9 @@
         ]
       },
       "when": "if the accounts are certified by an auditor",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "issue": "large-companies",
       "frequency": "each exercice",
       "kledg": {
@@ -584,7 +594,8 @@
       },
       "law": [
         "paymentDelaysReport"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "CO-BENEFICIAL-OWNERS",
@@ -668,7 +679,9 @@
         ]
       },
       "when": "on a change of director, seat, capital, name, purpose or statutes",
-      "cases": ["common-events"],
+      "cases": [
+        "common-events"
+      ],
       "frequency": "event-driven, within one month",
       "kledg": {
         "status": "missing",
@@ -715,7 +728,9 @@
         ]
       },
       "when": "if part of the cash capital was not paid up at the incorporation or the capital increase",
-      "cases": ["common-events"],
+      "cases": [
+        "common-events"
+      ],
       "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
       "kledg": {
         "status": "missing",
@@ -743,7 +758,9 @@
         ]
       },
       "when": "on a dissolution (decision of the associé, term, court decision)",
-      "cases": ["events-rare"],
+      "cases": [
+        "events-rare"
+      ],
       "issue": "rare-events",
       "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
       "kledg": {
@@ -751,7 +768,8 @@
         "where": [],
         "note": "Kledg has no liquidation flow (dissolution appears only as an option of the equity-below-half decision in lib/approval). The tax side is IS-CESSATION."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/263"
     },
     {
       "id": "CO-SUSTAINABILITY",
@@ -767,7 +785,9 @@
         ]
       },
       "when": "a large undertaking in the sense of L230-1 (or a listed one), from the exercices the article sets",
-      "cases": ["large-company"],
+      "cases": [
+        "large-company"
+      ],
       "frequency": "each exercice, in the management report",
       "kledg": {
         "status": "out-of-scope",

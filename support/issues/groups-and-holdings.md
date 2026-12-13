@@ -1,5 +1,6 @@
 # Groupes et holdings : intégration fiscale, sociétés étrangères contrôlées, actifs non professionnels
 
+url: https://github.com/kledghq/kledg/issues/258
 labels: enhancement, roadmap, accounting
 
 La SASU simple n'a pas de filiale et n'appartient à aucun groupe. Pour les holdings et les groupes, en complément de #9 (conventions de trésorerie et refacturation) et #115 (comptes consolidés) :

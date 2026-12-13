@@ -173,7 +173,8 @@
         "cvaeInstalment1329Ac",
         "cvaeInstalment1329AcRates",
         "cvaeChamberTax"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "LOC-1329-DEF",
@@ -212,7 +213,8 @@
         "cvaeChamberTax",
         "cvaeMinimumRules",
         "cetCap"
-      ]
+      ],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/260"
     },
     {
       "id": "LOC-TF",
@@ -233,7 +235,8 @@
         "where": [],
         "note": "Only an expense category in simple mode. Supporting it would take an avis per year entered like the CFE (amount, due date, entry) and a deadline in the calendar."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "LOC-GMBI",
@@ -253,7 +256,8 @@
         "where": [],
         "note": "Not in Kledg; concerns an SCI letting dwellings. Supporting it would take a register of the premises owned and their occupants, and a deadline."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "LOC-TSB",
@@ -273,7 +277,8 @@
         "where": [],
         "note": "Not in Kledg. Supporting it would take the premises owned with their surfaces and location."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "LOC-TASCOM",
@@ -294,7 +299,8 @@
         "where": [],
         "note": "No deadline, surface or retail turnover in Kledg."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/256"
     },
     {
       "id": "LOC-DECLOYER",
@@ -335,7 +341,8 @@
         "where": [],
         "note": "Kledg has no IFER; the CFE avis amount is entered by the user and IFER would come on the same avis without being identified."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/264"
     },
     {
       "id": "LOC-THRS",
@@ -356,7 +363,8 @@
         "where": [],
         "note": "Not tracked."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     },
     {
       "id": "LOC-VACANCY",
@@ -377,7 +385,8 @@
         "where": [],
         "note": "Not tracked; it follows the occupation declared on GMBI (LOC-GMBI)."
       },
-      "law": []
+      "law": [],
+      "issueUrl": "https://github.com/kledghq/kledg/issues/262"
     }
   ]
 }

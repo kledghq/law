@@ -1,5 +1,6 @@
 # Locaux : taxe foncière, taxe sur les bureaux et immeubles détenus
 
+url: https://github.com/kledghq/kledg/issues/262
 labels: enhancement, roadmap
 
 La SASU simple loue un bureau ou utilise une domiciliation : la CFE et, pour un bureau loué, la déclaration des loyers (DECLOYER) la concernent. Une société qui détient des immeubles a d'autres obligations :
