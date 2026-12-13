@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { form2052SalesLine, formBoxes, listedAccountFor } from '../src/index.js'
+import { fixedAssetCorrectionAccounts, form2052SalesLine, formBoxes, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -118,5 +118,24 @@ describe('accounts of the list by what they record (provisions, State)', () => {
     }
     expect(number('regulatedProvisions', '2026-01-01')).toEqual({ number: '14', label: 'Provisions réglementées' })
     expect(listedAccountFor('regulatedProvisions', '2018-12-31').applicable).toBe(false)
+  })
+})
+
+describe('depreciation and impairment accounts of a fixed asset (PCG 821-1 IR4, 1121-1)', () => {
+  const of = (account: string) => {
+    const r = fixedAssetCorrectionAccounts({ asOf: '2026-01-01', account })
+    if (!r.applicable) throw new Error('not applicable')
+    return [r.depreciation.map((a) => a.number), r.impairment.map((a) => a.number)]
+  }
+  it('repeats the digits of the asset account after 28 and 29', () => {
+    expect(of('2154')).toEqual([['2815'], ['2915']])
+    expect(of('207')).toEqual([['2807'], ['2907']])
+    expect(of('261')).toEqual([[], ['2961']])
+    expect(of('211')).toEqual([[], ['2911']])
+    expect(of('2183')).toEqual([['2818'], ['2918']])
+    expect(of('512')).toEqual([[], []])
+    const r = fixedAssetCorrectionAccounts({ asOf: '2026-01-01', account: '2154' })
+    expect(r.applicable && r.impairment[0]).toEqual({ number: '2915', label: 'Installations techniques, matériels et outillages industriels' })
+    expect(fixedAssetCorrectionAccounts({ asOf: '2024-12-31', account: '2154' }).applicable).toBe(false)
   })
 })
