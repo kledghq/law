@@ -1,6 +1,38 @@
+> Module Pcg_122_2
+
 ## PCG (règlement ANC n° 2014-03), article 122-2 : Changement de méthode comptable à l’initiative de l’entité
 
 _Livre I : principes généraux applicables aux différents postes des documents de synthèse ; Titre I : Objet et principes de la comptabilité ; Chapitre II : Principes de la comptabilité ; Section 2 : Méthodes comptables, changements de méthodes comptables, estimations comptables, changements d’estimation et corrections d’erreurs ; Sous-section 1 : Méthodes comptables et changements de méthodes comptables_
+
+**Changement de méthode à l'initiative de l'entité.** PCG, article 122-2,
+dans la consolidation de l'ANC au 1er janvier 2026, la seule version que ce
+dépôt tient. `ChangementÀLInitiative` qualifie une modification que l'entité
+envisage : un changement d'estimation (article 122-5) quand la méthode est
+adoptée pour des opérations qui diffèrent sur le fond des précédentes ou qui
+étaient sans importance significative ; sinon un changement de méthode admis
+seulement s'il existe un choix entre plusieurs méthodes conformes (option du
+PCG ou méthodes implicites) et si la nouvelle méthode donne une meilleure
+information financière, et à condition de ne pas remettre en cause une
+méthode que l'entité a déjà retenue comme meilleure, dans le même contexte et
+pour la même opération. Chaque condition est un jugement de l'entité.
+
+```catala-metadata
+déclaration énumération Qualification:
+  -- ChangementDeMéthodeAdmis
+  -- ChangementDeMéthodeRefusé
+  -- ChangementDEstimation
+
+déclaration champ d'application ChangementÀLInitiative:
+  entrée choix_entre_méthodes_conformes contenu booléen
+  entrée meilleure_information_financière contenu booléen
+  # Retour sur une méthode que l'entité a considérée comme fournissant une
+  # meilleure information, dans le même contexte et pour la même opération.
+  entrée remet_en_cause_une_meilleure_méthode contenu booléen
+  # Opérations différant sur le fond, ou jusqu'alors sans importance
+  # significative.
+  entrée opérations_nouvelles_ou_non_significatives contenu booléen
+  résultat qualification contenu Qualification
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 11
 
@@ -29,6 +61,17 @@ l'adoption d'une méthode comptable pour des événements, opérations ou élém
 qui étaient jusqu'alors sans importance significative, ne constituent pas des
 changements de méthodes comptables mais des changements d’estimation à traiter
 conformément à l’article 122-5.
+
+```catala
+champ d'application ChangementÀLInitiative:
+  définition qualification égal à
+    si opérations_nouvelles_ou_non_significatives alors ChangementDEstimation
+    sinon si choix_entre_méthodes_conformes
+      et meilleure_information_financière
+      et non remet_en_cause_une_meilleure_méthode
+    alors ChangementDeMéthodeAdmis
+    sinon ChangementDeMéthodeRefusé
+```
 
 ### Commentaires de l'ANC (doctrine, non réglementaire)
 
@@ -80,3 +123,72 @@ comptabilisés dans des comptes de dotations.
 De même, sont comptabilisés en dotations les legs et donations qui
 correspondent à des biens durables mis à la disposition de la fondation pour
 la réalisation de son objet social.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAdmis:
+  résultat r contenu ChangementÀLInitiative
+
+champ d'application TestAdmis:
+  définition r égal à résultat de ChangementÀLInitiative avec {
+    -- choix_entre_méthodes_conformes: vrai
+    -- meilleure_information_financière: vrai
+    -- remet_en_cause_une_meilleure_méthode: faux
+    -- opérations_nouvelles_ou_non_significatives: faux
+  }
+  assertion r.qualification sous forme ChangementDeMéthodeAdmis
+
+#[test]
+déclaration champ d'application TestSansChoix:
+  résultat r contenu ChangementÀLInitiative
+
+champ d'application TestSansChoix:
+  définition r égal à résultat de ChangementÀLInitiative avec {
+    -- choix_entre_méthodes_conformes: faux
+    -- meilleure_information_financière: vrai
+    -- remet_en_cause_une_meilleure_méthode: faux
+    -- opérations_nouvelles_ou_non_significatives: faux
+  }
+  assertion r.qualification sous forme ChangementDeMéthodeRefusé
+
+#[test]
+déclaration champ d'application TestSansMeilleureInformation:
+  résultat r contenu ChangementÀLInitiative
+
+champ d'application TestSansMeilleureInformation:
+  définition r égal à résultat de ChangementÀLInitiative avec {
+    -- choix_entre_méthodes_conformes: vrai
+    -- meilleure_information_financière: faux
+    -- remet_en_cause_une_meilleure_méthode: faux
+    -- opérations_nouvelles_ou_non_significatives: faux
+  }
+  assertion r.qualification sous forme ChangementDeMéthodeRefusé
+
+#[test]
+déclaration champ d'application TestRetourEnArrière:
+  résultat r contenu ChangementÀLInitiative
+
+champ d'application TestRetourEnArrière:
+  définition r égal à résultat de ChangementÀLInitiative avec {
+    -- choix_entre_méthodes_conformes: vrai
+    -- meilleure_information_financière: vrai
+    -- remet_en_cause_une_meilleure_méthode: vrai
+    -- opérations_nouvelles_ou_non_significatives: faux
+  }
+  assertion r.qualification sous forme ChangementDeMéthodeRefusé
+
+#[test]
+déclaration champ d'application TestEstimation:
+  résultat r contenu ChangementÀLInitiative
+
+champ d'application TestEstimation:
+  définition r égal à résultat de ChangementÀLInitiative avec {
+    -- choix_entre_méthodes_conformes: faux
+    -- meilleure_information_financière: faux
+    -- remet_en_cause_une_meilleure_méthode: faux
+    -- opérations_nouvelles_ou_non_significatives: vrai
+  }
+  assertion r.qualification sous forme ChangementDEstimation
+```
