@@ -1,6 +1,32 @@
+> Module Pcg_1214_45
+
 ## PCG (règlement ANC n° 2014-03), article 1214-45
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Groupe et associés : les dividendes à payer.** PCG, article 1214-45, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `DividendesÀPayer` donne le compte crédité des dividendes dont la
+distribution a été décidée (457) et le compte débité selon leur origine : le
+résultat de l'exercice (12), le report à nouveau (11) ou les réserves (106),
+pour les seules réserves dont la distribution n'est pas interdite. Les
+comptes courants d'associés (455), les opérations sur le capital (4561 à
+4567) et les opérations faites en commun (458) ne sont pas écrits ici.
+
+```catala-metadata
+déclaration énumération Origine:
+  -- RésultatDeLExercice
+  -- ReportÀNouveau
+  -- Réserves
+
+déclaration champ d'application DividendesÀPayer:
+  entrée origine contenu Origine
+  # Pour des réserves : leur distribution fait l'objet d'une interdiction.
+  entrée distribution_interdite contenu booléen
+  résultat admis contenu booléen
+  résultat compte_crédité contenu entier
+  résultat compte_débité contenu entier
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 168
 
@@ -117,3 +143,72 @@ intéressés par le crédit d'une subdivision du compte 458. Si elles sont
 versées sous la forme d'abonnements ou de provisions, une régularisation est
 effectuée en fin d'exercice par l'intermédiaire du compte 468 « Divers comptes
 créditeurs et charges à payer » ou 486 « Charges constatées d'avance ».
+
+```catala
+champ d'application DividendesÀPayer:
+  # « crédité du montant des dividendes dont la distribution a été décidée
+  # par les organes compétents, par le débit : du compte 12 [...] du compte
+  # 11 [...] du compte 106 « Réserves » pour les réserves dont la
+  # distribution ne fait pas l'objet d'une interdiction. »
+  définition admis égal à
+    selon origine sous forme
+    -- Réserves: non distribution_interdite
+    -- n'importe quel: vrai
+  définition compte_crédité égal à 457
+  définition compte_débité égal à
+    selon origine sous forme
+    -- RésultatDeLExercice: 12
+    -- ReportÀNouveau: 11
+    -- Réserves: 106
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestDuRésultat:
+  résultat r contenu DividendesÀPayer
+
+champ d'application TestDuRésultat:
+  définition r égal à résultat de DividendesÀPayer avec {
+    -- origine: RésultatDeLExercice
+    -- distribution_interdite: faux
+  }
+  assertion r.admis
+  assertion r.compte_crédité = 457
+  assertion r.compte_débité = 12
+
+#[test]
+déclaration champ d'application TestDuReport:
+  résultat r contenu DividendesÀPayer
+
+champ d'application TestDuReport:
+  définition r égal à résultat de DividendesÀPayer avec {
+    -- origine: ReportÀNouveau
+    -- distribution_interdite: faux
+  }
+  assertion r.compte_débité = 11
+
+#[test]
+déclaration champ d'application TestRéservesLibres:
+  résultat r contenu DividendesÀPayer
+
+champ d'application TestRéservesLibres:
+  définition r égal à résultat de DividendesÀPayer avec {
+    -- origine: Réserves
+    -- distribution_interdite: faux
+  }
+  assertion r.admis
+  assertion r.compte_débité = 106
+
+#[test]
+déclaration champ d'application TestRéservesInterdites:
+  résultat r contenu DividendesÀPayer
+
+champ d'application TestRéservesInterdites:
+  définition r égal à résultat de DividendesÀPayer avec {
+    -- origine: Réserves
+    -- distribution_interdite: vrai
+  }
+  assertion non r.admis
+```
