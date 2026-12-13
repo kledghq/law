@@ -1308,6 +1308,18 @@ export function form2059DSpecialReserve(input: {
   })
 }
 
+/**
+ * 2059-D-SD, cadre I: the sub-accounts of the réserve spéciale des
+ * plus-values à long terme, by the rate printed on the form ("Taxées à 10 %
+ * | 15 % | 18 % | 19 % | 25 %"), in percent and in the order of the columns.
+ * They are the reduced rates of the impôt sur les sociétés at which the
+ * long-term gains carried to the reserve were taxed (CGI art. 219 I a, former
+ * versions); the form is the text that fixes the columns.
+ */
+export function form2059DReserveRates(millesime: number): ForMillesime<{ ratesPercent: number[] }> {
+  return held(millesime, SOURCES_2050, () => ({ ratesPercent: pick(millesime, D59_25, D59).sousComptesDeLaReserve({}).taux.map(percent) }))
+}
+
 /** 2059-D-SD, cadre II, réserve spéciale des provisions pour fluctuation des cours: closing = opening + absorbed − withdrawn (columns 3 and 4). */
 export function form2059DPriceFluctuationReserve(input: {
   millesime: number
@@ -1324,6 +1336,47 @@ export function form2059DPriceFluctuationReserve(input: {
       prelevesSansComplementIn: money(input.withdrawnWithoutTaxCents ?? 0, 'withdrawnWithoutTaxCents'),
     })
     return { closing: euros(r.cloture), excessWithdrawal: r.prelevementExcessif }
+  })
+}
+
+// ------------------------------------------- 2059-E-SD, 2033-E-SD: accounts
+
+export interface ValueAddedBox {
+  /** The box, as printed on the form ('OA', '108'). */
+  box: string
+  /**
+   * The notice puts a condition the account number does not tell: a disposal
+   * that belongs to the normal and current activity, a rental of more than
+   * six months, a tax on turnover... The preparer decides whether the
+   * amount, or which part of it, goes to the box.
+   */
+  conditional: boolean
+}
+
+/** Numbers formed by the first digits of an account number, from the first digit to the whole number. */
+function accountStarts(account: string): bigint[] {
+  if (!/^[1-9]\d{0,17}$/.test(account)) throw new RangeError(`account must be an account number (digits, not starting with 0), got ${account}`)
+  return Array.from({ length: account.length }, (_, k) => BigInt(account.slice(0, k + 1)))
+}
+
+/**
+ * The boxes of the value added table, 2059-E-SD (régime réel) or 2033-E-SD
+ * (régime simplifié), that the notice (2032-NOT-SD, 2033-NOT-SD) gives for an
+ * account of the PCG. `balance` is the sense of the balance; for accounts 603
+ * and 713, the notice takes the balance of the two together (OD/111 when
+ * credit, OQ/145 when debit). An account the notice names for no box gives
+ * none: the notices name accounts only for this table, not for the other
+ * tables of the liasse.
+ */
+export function valueAddedBoxes(input: { millesime: number; form: '2059-E' | '2033-E'; account: string; balance: 'debit' | 'credit' }): ForMillesime<{ boxes: ValueAddedBox[] }> {
+  if (input.form !== '2059-E' && input.form !== '2033-E') throw new RangeError(`form must be '2059-E' or '2033-E', got ${String(input.form)}`)
+  if (input.balance !== 'debit' && input.balance !== 'credit') throw new RangeError(`balance must be 'debit' or 'credit', got ${String(input.balance)}`)
+  const sources = input.form === '2059-E' ? SOURCES_2050 : SOURCES_2033
+  return held(input.millesime, sources, () => {
+    const args = { debutsDuNumeroIn: accountStarts(input.account), soldeDebiteurIn: input.balance === 'debit' }
+    const cases =
+      input.form === '2059-E' ? pick(input.millesime, E59_25, E59).casesDuCompte(args).cases.map((c) => ({ box: c.caseDuTableau.tag as string, conditional: c.sousCondition })) : pick(input.millesime, E33_25, E33).casesDuCompte(args).cases.map((c) => ({ box: (c.caseDuTableau.tag as string).replace(/^Case/, ''), conditional: c.sousCondition }))
+    return { boxes: cases }
   })
 }
 
