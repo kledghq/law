@@ -17,7 +17,9 @@ import * as Liability from '../generated/Cgi_1586_ter.js'
 import * as Rate from '../generated/Cgi_1586_quater.js'
 import * as FullYear from '../generated/Cgi_1586_quinquies.js'
 import * as VaCap from '../generated/Cgi_1586_sexies.js'
+import * as CvaeMin from '../generated/Cgi_1586_septies.js'
 import * as VaDecl from '../generated/Cgi_1586_octies.js'
+import * as ChamberTax from '../generated/Cgi_1600.js'
 import * as Cap from '../generated/Cgi_1647_b_sexies.js'
 import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
@@ -97,13 +99,113 @@ export function cvaeRate(input: { year: number; turnoverCents: number }): Dated<
   return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), reliefCents: cents(r.degrevement) }
 }
 
-/** The CVAE of a value added: rate times value added, less the dégrèvement, never below 0. Neither the minimum nor the franchise of art. 1586 septies. */
-export function cvae(input: { year: number; turnoverCents: number; valueAddedCents: number }): Dated<{ ratePercent: number; beforeReliefCents: number; reliefCents: number; cvaeCents: number }> {
+// CVAE: minimum (to 2023), then franchise (from 2024) (CGI art. 1586 septies)
+
+const IDS_1586_SEPTIES = {
+  Cgi1586septies2010_01_01: 'LEGIARTI000021641654',
+  Cgi1586septies2020_12_31: 'LEGIARTI000042908052',
+  Cgi1586septies2023_01_01: 'LEGIARTI000046875474',
+  Cgi1586septies2024_01_01: 'LEGIARTI000048846991',
+}
+
+export interface CvaeDue {
+  /** Minimum of the year when the turnover exceeds 500 000 € (250 € to 2020, 125 € in 2021 and 2022, 63 € in 2023), else 0. */
+  minimumCents: number
+  minimumApplied: boolean
+  /** From 2024: a CVAE of 63 € or less is not due. */
+  franchise: boolean
+  dueCents: number
+}
+
+/** The CVAE due after art. 1586 septies, from the CVAE of art. 1586 quater (dégrèvement included): raised to the minimum until 2023 when the turnover exceeds 500 000 €, nothing due from 2024 when it does not exceed 63 €. No rule before 2010 nor from 2030. To the cent: the rounding to the euro of art. 1724 is left to the caller. */
+export function cvaeDue(input: { year: number; turnoverCents: number; cvaeCents: number }): Dated<CvaeDue> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = CvaeMin.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = CvaeMin.cotisationDue({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), cotisationIn: money(input.cvaeCents, 'cvaeCents') })
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 septies', idOf(IDS_1586_SEPTIES, texte.tag))], minimumCents: cents(r.montantMinimum), minimumApplied: r.minimumApplique, franchise: r.franchise, dueCents: cents(r.cotisationDue) }
+}
+
+// Taxe additionnelle à la CVAE, for the chambers of commerce (CGI art. 1600, III)
+
+const IDS_1600 = {
+  Cgi1600_2014_01_01: 'LEGIARTI000028419613',
+  Cgi1600_2014_05_30: 'LEGIARTI000029042655',
+  Cgi1600_2015_01_01: 'LEGIARTI000030022843',
+  Cgi1600_2015_05_17: 'LEGIARTI000030610635',
+  Cgi1600_2016_01_01: 'LEGIARTI000031781610',
+  Cgi1600_2016_03_16: 'LEGIARTI000032207147',
+  Cgi1600_2017_01_01: 'LEGIARTI000033816435',
+  Cgi1600_2018_01_01: 'LEGIARTI000036447495',
+  Cgi1600_2019_01_01: 'LEGIARTI000037989925',
+  Cgi1600_2020_01_01: 'LEGIARTI000041468876',
+  Cgi1600_2020_12_31: 'LEGIARTI000042908122',
+  Cgi1600_2023_01_01: 'LEGIARTI000046898530',
+  Cgi1600_2024_01_01: 'LEGIARTI000048846993',
+  Cgi1600_2025_01_01: 'LEGIARTI000048861233',
+  Cgi1600_2025_02_16: 'LEGIARTI000051217786',
+  Cgi1600_2026_01_01: 'LEGIARTI000048861263',
+  Cgi1600_2026_02_21: 'LEGIARTI000053578862',
+  Cgi1600_2026_03_01: 'LEGIARTI000053562172',
+  Cgi1600_2027_01_01: 'LEGIARTI000049534935',
+  Cgi1600_2028_01_01: 'LEGIARTI000051242816',
+  Cgi1600_2029_01_01: 'LEGIARTI000051249045',
+  Cgi1600_2030_01_01: 'LEGIARTI000051248679',
+}
+
+export interface CvaeChamberTax {
+  /** False from 2015 to 2019: the text defines the national rate by a formula on amounts it does not give, and no text of LEGI publishes it. */
+  rateSetByLaw: boolean
+  /** Percent (9.23 is 9,23 %); null when the text does not give it. */
+  ratePercent: number | null
+  /** Rate times the CVAE, to the cent; null when the rate is not given. */
+  taxCents: number | null
+}
+
+/** Taxe additionnelle à la CVAE (taxe pour frais de chambres, CGI art. 1600, III, 1): a rate of the CVAE of art. 1586 quater (dégrèvement included, before the minimum or franchise of art. 1586 septies). 5,59 % for 2014, 1,73 % for 2020, 3,46 % for 2021 and 2022, 6,92 % for 2023, 9,23 % for 2024, 13,84 % for 2025, 9,23 % for 2026 and 2027, 13,84 % for 2028, 27,68 % for 2029. No rule before 2014 nor from 2030 (III repealed). The exemptions of I are left to the caller. */
+export function cvaeChamberTax(input: { year: number; cvaeCents: number }): Dated<CvaeChamberTax> {
+  const asOf = firstOfYear(input.year)
+  const { texte } = ChamberTax.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = ChamberTax.taxeAdditionnelleCvae({ dateAppreciationIn: day(asOf), cotisationIn: money(input.cvaeCents, 'cvaeCents') })
+  if (!r.taxeExiste) return { applicable: false, asOf }
+  return {
+    applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1600, III', idOf(IDS_1600, texte.tag))],
+    rateSetByLaw: r.tauxFixe, ratePercent: r.tauxFixe ? number(r.taux) : null, taxCents: r.tauxFixe ? cents(r.taxe) : null,
+  }
+}
+
+export interface Cvae {
+  ratePercent: number
+  beforeReliefCents: number
+  reliefCents: number
+  /** CVAE of art. 1586 quater: rate times value added, less the dégrèvement, never below 0. */
+  cvaeCents: number
+  /** CVAE due after the minimum or the franchise of art. 1586 septies (cvaeDue); cvaeCents when that article does not apply. */
+  dueCents: number
+  minimumCents: number
+  franchise: boolean
+  /** Taxe additionnelle of art. 1600 on cvaeCents (cvaeChamberTax); null when no rule or no rate is given for the year. */
+  chamberTaxRatePercent: number | null
+  chamberTaxCents: number | null
+}
+
+/** The CVAE of a value added (art. 1586 quater: rate times value added, less the dégrèvement, never below 0), then the CVAE due after art. 1586 septies and the taxe additionnelle of art. 1600. The version is that of art. 1586 quater; the sources list each article that applied. */
+export function cvae(input: { year: number; turnoverCents: number; valueAddedCents: number }): Dated<Cvae> {
   const asOf = firstOfYear(input.year)
   const { texte } = Rate.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = Rate.cotisationCvae({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), valeurAjouteeIn: money(input.valueAddedCents, 'valueAddedCents') })
-  return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), beforeReliefCents: cents(r.cotisationAvantDegrevement), reliefCents: cents(r.degrevement), cvaeCents: cents(r.cotisation) }
+  const cvaeCents = cents(r.cotisation)
+  const due = cvaeDue({ year: input.year, turnoverCents: input.turnoverCents, cvaeCents })
+  const tax = cvaeChamberTax({ year: input.year, cvaeCents })
+  return {
+    applicable: true, asOf, version: texte.tag,
+    sources: [...quaterSource(texte.tag), ...(due.applicable ? due.sources : []), ...(tax.applicable ? tax.sources : [])],
+    ratePercent: number(r.taux), beforeReliefCents: cents(r.cotisationAvantDegrevement), reliefCents: cents(r.degrevement), cvaeCents,
+    dueCents: due.applicable ? due.dueCents : cvaeCents, minimumCents: due.applicable ? due.minimumCents : 0, franchise: due.applicable && due.franchise,
+    chamberTaxRatePercent: tax.applicable ? tax.ratePercent : null, chamberTaxCents: tax.applicable ? tax.taxCents : null,
+  }
 }
 
 // CVAE: turnover of a period that is not twelve months (CGI art. 1586 quinquies)

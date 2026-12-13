@@ -10,6 +10,8 @@ import {
   cfeMinimumBase,
   cfeYearSituation,
   cvae,
+  cvaeChamberTax,
+  cvaeDue,
   cvaeDeclarationDue,
   cvaeEventDeclarationDue,
   cvaeFullYearTurnover,
@@ -254,5 +256,49 @@ describe('vehicle taxes', () => {
     expect(() => vehicleTaxAmount({ asOf: '2026-01-01', daysUsed: 1.5, yearlyTariffCents: 100 })).toThrow(RangeError)
     expect(() => cvaeRate({ year: 2026.5, turnoverCents: 0 })).toThrow(RangeError)
     expect(() => vehicleCo2TariffWltp({ asOf: '2026-01-01', emissions: -1 })).toThrow(RangeError)
+  })
+})
+
+describe('cvaeDue (art. 1586 septies)', () => {
+  it('raises the CVAE to the minimum of the year above 500 000 € of turnover until 2023', () => {
+    const due = (year: number) => applied(cvaeDue({ year, turnoverCents: eur(600_000), cvaeCents: eur(40) })).dueCents
+    expect([2014, 2020, 2021, 2022, 2023].map(due)).toEqual([eur(250), eur(250), eur(125), eur(125), eur(63)])
+    expect(applied(cvaeDue({ year: 2020, turnoverCents: eur(500_000), cvaeCents: eur(40) }))).toMatchObject({ minimumCents: 0, minimumApplied: false, dueCents: eur(40) })
+    expect(applied(cvaeDue({ year: 2021, turnoverCents: eur(600_000), cvaeCents: eur(40) })).sources[0].url).toContain('LEGIARTI000042908052')
+  })
+
+  it('does not ask a CVAE of 63 € or less from 2024, and has no rule before 2010 nor from 2030', () => {
+    expect(applied(cvaeDue({ year: 2024, turnoverCents: eur(600_000), cvaeCents: eur(63) }))).toMatchObject({ franchise: true, dueCents: 0 })
+    expect(applied(cvaeDue({ year: 2026, turnoverCents: eur(600_000), cvaeCents: eur(63) + 1 }))).toMatchObject({ franchise: false, dueCents: eur(63) + 1 })
+    expect(cvaeDue({ year: 2009, turnoverCents: 0, cvaeCents: 0 }).applicable).toBe(false)
+    expect(cvaeDue({ year: 2030, turnoverCents: 0, cvaeCents: 0 }).applicable).toBe(false)
+  })
+})
+
+describe('cvaeChamberTax (art. 1600, III)', () => {
+  it('gives the rate of each year the text sets', () => {
+    const rate = (year: number) => applied(cvaeChamberTax({ year, cvaeCents: eur(10_000) })).ratePercent
+    expect([2014, 2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028, 2029].map(rate)).toEqual([5.59, 1.73, 3.46, 3.46, 6.92, 9.23, 13.84, 9.23, 9.23, 13.84, 27.68])
+    expect(applied(cvaeChamberTax({ year: 2024, cvaeCents: eur(1_234.56) })).taxCents).toBe(eur(113.95))
+  })
+
+  it('gives no rate from 2015 to 2019, and no rule before 2014 nor from 2030', () => {
+    expect(applied(cvaeChamberTax({ year: 2017, cvaeCents: eur(10_000) }))).toMatchObject({ rateSetByLaw: false, ratePercent: null, taxCents: null })
+    expect(cvaeChamberTax({ year: 2013, cvaeCents: eur(10_000) }).applicable).toBe(false)
+    expect(cvaeChamberTax({ year: 2030, cvaeCents: eur(10_000) }).applicable).toBe(false)
+  })
+})
+
+describe('cvae with art. 1586 septies and 1600', () => {
+  it('gives the CVAE due and the taxe additionnelle', () => {
+    const r = applied(cvae({ year: 2024, turnoverCents: eur(60_000_000), valueAddedCents: eur(100_000_000) }))
+    expect(r).toMatchObject({ cvaeCents: eur(280_000), dueCents: eur(280_000), minimumCents: 0, franchise: false, chamberTaxRatePercent: 9.23, chamberTaxCents: eur(25_844) })
+    expect(r.sources.map((s) => s.label)).toEqual(['CGI, art. 1586 quater', 'CGI, art. 1586 septies', 'CGI, art. 1600, III'])
+  })
+
+  it('applies the minimum before 2024', () => {
+    // 2020: 0,02 % of 100 000 € = 20 €, under the 1 000 € of dégrèvement; minimum 250 €
+    expect(applied(cvae({ year: 2020, turnoverCents: eur(600_000), valueAddedCents: eur(100_000) }))).toMatchObject({ cvaeCents: 0, dueCents: eur(250), minimumCents: eur(250), chamberTaxRatePercent: 1.73, chamberTaxCents: 0 })
+    expect(applied(cvae({ year: 2018, turnoverCents: eur(60_000_000), valueAddedCents: eur(100_000_000) }))).toMatchObject({ cvaeCents: eur(1_500_000), chamberTaxRatePercent: null, chamberTaxCents: null })
   })
 })

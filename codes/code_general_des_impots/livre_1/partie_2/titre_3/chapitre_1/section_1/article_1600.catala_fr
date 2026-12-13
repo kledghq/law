@@ -1,0 +1,814 @@
+> Module Cgi_1600
+
+## Code général des impôts, article 1600
+
+_Livre premier : Assiette et liquidation de l'impôt ; Deuxième Partie : Impositions perçues au profit des collectivités locales et de divers organismes ; Titre III : Impositions perçues au profit de certains établissements publics et d'organismes divers ; Chapitre premier : Impôts directs et taxes assimilées ; Section I : Taxe pour frais de chambres de commerce et d'industrie_
+
+**Taxe additionnelle à la cotisation sur la valeur ajoutée des entreprises
+(III, 1).** Le champ TaxeAdditionnelleCvae donne le taux de la taxe
+additionnelle à la CVAE, part de la taxe pour frais de chambres de commerce et
+d'industrie, et son montant : le taux appliqué à la cotisation de l'article
+1586 ter due après application de l'article 1586 quater. Taux : 5,59 % pour
+2014 ; 1,73 % pour 2020 ; 3,46 % pour 2021 et 2022 ; 6,92 % pour 2023 ;
+9,23 % pour 2024 ; 13,84 % pour 2025 ; 9,23 % pour 2026 et 2027 ; 13,84 % pour
+2028 ; 27,68 % pour 2029. À partir de 2030 le III est abrogé (la CVAE l'est
+aussi) : TaxeExiste est faux.
+
+La date d'appréciation est le 1er janvier de l'année d'imposition, comme
+pour la CVAE elle-même. Le texte est tenu depuis le 1er janvier 2014.
+
+De 2015 à 2019, le texte ne donne pas le taux : il le définit comme le
+minimum entre le taux de l'année précédente et ce taux pondéré par le
+rapport entre le plafond de l'article 46 de la loi n° 2011-1977 et les
+montants perçus l'année précédente par les chambres. Ces montants ne sont pas
+dans le texte, et aucun texte de LEGI ne publie le taux qui en résulte :
+pour ces années TauxFixé est faux et ni taux ni taxe ne sont donnés.
+
+Lectures retenues. La cotisation de l'entrée est celle de l'article 1586
+quater, dégrèvement compris (module Cgi_1586_quater, champ CotisationCvae),
+avant la cotisation minimum ou la franchise de l'article 1586 septies, que le
+III ne vise pas. La taxe est arrondie au centime ; l'arrondi à l'euro de
+l'article 1724 est laissé à l'appelant. « 27, 68 % » (rédaction de 2029) est
+lu 27,68 %. Reste à l'appréciation : les exonérations du I (activité non
+commerciale, loueurs en meublé, artisans, caisses de crédit mutuel...), et
+la taxe additionnelle à la cotisation foncière des entreprises (II).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi1600_2014_01_01
+  -- Cgi1600_2014_05_30
+  -- Cgi1600_2015_01_01
+  -- Cgi1600_2015_05_17
+  -- Cgi1600_2016_01_01
+  -- Cgi1600_2016_03_16
+  -- Cgi1600_2017_01_01
+  -- Cgi1600_2018_01_01
+  -- Cgi1600_2019_01_01
+  -- Cgi1600_2020_01_01
+  -- Cgi1600_2020_12_31
+  -- Cgi1600_2023_01_01
+  -- Cgi1600_2024_01_01
+  -- Cgi1600_2025_01_01
+  -- Cgi1600_2025_02_16
+  -- Cgi1600_2026_01_01
+  -- Cgi1600_2026_02_21
+  -- Cgi1600_2026_03_01
+  -- Cgi1600_2027_01_01
+  -- Cgi1600_2028_01_01
+  -- Cgi1600_2029_01_01
+  -- Cgi1600_2030_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# --- déclarations ajoutées ---
+déclaration champ d'application TaxeAdditionnelleCvae:
+  # 1er janvier de l'année d'imposition.
+  entrée date_appréciation contenu date
+  # Cotisation sur la valeur ajoutée des entreprises après application de
+  # l'article 1586 quater.
+  entrée cotisation contenu argent
+  interne texte contenu Texte
+  interne année contenu entier
+  # Le III, 1 institue la taxe (faux à partir de 2030).
+  résultat taxe_existe contenu booléen
+  # Le texte donne le taux de l'année (faux de 2015 à 2019).
+  résultat taux_fixé contenu booléen
+  # En pourcentage : 9,23 vaut 9,23 % ; 0 quand le texte ne le donne pas.
+  résultat taux contenu décimal
+  résultat taxe contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-01-01|
+  conséquence égal à Cgi1600_2014_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2014-05-30|
+  conséquence égal à Cgi1600_2014_05_30
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgi1600_2015_01_01
+
+  étiquette version_4
+  exception version_3
+  définition texte sous condition date_appréciation >= |2015-05-17|
+  conséquence égal à Cgi1600_2015_05_17
+
+  étiquette version_5
+  exception version_4
+  définition texte sous condition date_appréciation >= |2016-01-01|
+  conséquence égal à Cgi1600_2016_01_01
+
+  étiquette version_6
+  exception version_5
+  définition texte sous condition date_appréciation >= |2016-03-16|
+  conséquence égal à Cgi1600_2016_03_16
+
+  étiquette version_7
+  exception version_6
+  définition texte sous condition date_appréciation >= |2017-01-01|
+  conséquence égal à Cgi1600_2017_01_01
+
+  étiquette version_8
+  exception version_7
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Cgi1600_2018_01_01
+
+  étiquette version_9
+  exception version_8
+  définition texte sous condition date_appréciation >= |2019-01-01|
+  conséquence égal à Cgi1600_2019_01_01
+
+  étiquette version_10
+  exception version_9
+  définition texte sous condition date_appréciation >= |2020-01-01|
+  conséquence égal à Cgi1600_2020_01_01
+
+  étiquette version_11
+  exception version_10
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi1600_2020_12_31
+
+  étiquette version_12
+  exception version_11
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Cgi1600_2023_01_01
+
+  étiquette version_13
+  exception version_12
+  définition texte sous condition date_appréciation >= |2024-01-01|
+  conséquence égal à Cgi1600_2024_01_01
+
+  étiquette version_14
+  exception version_13
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cgi1600_2025_01_01
+
+  étiquette version_15
+  exception version_14
+  définition texte sous condition date_appréciation >= |2025-02-16|
+  conséquence égal à Cgi1600_2025_02_16
+
+  étiquette version_16
+  exception version_15
+  définition texte sous condition date_appréciation >= |2026-01-01|
+  conséquence égal à Cgi1600_2026_01_01
+
+  étiquette version_17
+  exception version_16
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Cgi1600_2026_02_21
+
+  étiquette version_18
+  exception version_17
+  définition texte sous condition date_appréciation >= |2026-03-01|
+  conséquence égal à Cgi1600_2026_03_01
+
+  étiquette version_19
+  exception version_18
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cgi1600_2027_01_01
+
+  étiquette version_20
+  exception version_19
+  définition texte sous condition date_appréciation >= |2028-01-01|
+  conséquence égal à Cgi1600_2028_01_01
+
+  étiquette version_21
+  exception version_20
+  définition texte sous condition date_appréciation >= |2029-01-01|
+  conséquence égal à Cgi1600_2029_01_01
+
+  étiquette version_22
+  exception version_21
+  définition texte sous condition date_appréciation >= |2030-01-01|
+  conséquence égal à Cgi1600_2030_01_01
+```
+
+### Version du 2014-01-01 au 2014-05-30 | LEGIARTI000028419613
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par les chambres en
+application du 2 du présent III. Pour le taux de 2015, la somme des montants
+perçus en 2014 par les chambres est majoré du montant du prélèvement
+exceptionnel prévu au 1 du I de l'article 51 de la loi n° 2013-1278 du 29
+décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2014-05-30 au 2015-01-01 | LEGIARTI000029042655
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par les chambres en
+application du 2 du présent III. Pour le taux de 2015, la somme des montants
+perçus en 2014 par les chambres est majoré du montant du prélèvement
+exceptionnel prévu au 1 du I de l'article 51 de la loi n° 2013-1278 du 29
+décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2015-01-01 au 2014-12-30 | LEGIARTI000029109278
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par les chambres en
+application du 2 du présent III. Pour le taux de 2015, la somme des montants
+perçus en 2014 par les chambres est majoré du montant du prélèvement
+exceptionnel prévu au 1 du I de l'article 51 de la loi n° 2013-1278 du 29
+décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2015-01-01 au 2015-05-17 | LEGIARTI000030022843
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par les chambres en
+application du 2 du présent III. Pour le taux de 2015, la somme des montants
+perçus en 2014 par les chambres est majoré du montant du prélèvement
+exceptionnel prévu au 1 du I de l'article 51 de la loi n° 2013-1278 du 29
+décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2015-05-17 au 2016-01-01 | LEGIARTI000030610635
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par les chambres en
+application du 2 du présent III. Pour le taux de 2015, la somme des montants
+perçus en 2014 par les chambres est majoré du montant du prélèvement
+exceptionnel prévu au 1 du I de l'article 51 de la loi n° 2013-1278 du 29
+décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2016-01-01 au 2016-03-16 | LEGIARTI000031781610
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2016-03-16 au 2017-01-01 | LEGIARTI000032207147
+
+[...]
+
+III.-1.-La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2017-01-01 au 2018-01-01 | LEGIARTI000033816435
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2018-01-01 au 2019-01-01 | LEGIARTI000036447495
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2019-01-01 au 2019-01-01 | LEGIARTI000036430741
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2019-01-01 au 2020-01-01 | LEGIARTI000037989925
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Le taux national de cette taxe est égal à 6,304 % pour 2013. Il est fixé à
+5,59 % pour 2014.
+
+A compter de 2015, le taux national est égal au minimum entre le taux de
+l'année précédente et le taux de l'année précédente pondéré par le rapport
+entre le montant du plafond prévu, pour l'année de référence, au I de
+l'article 46 de la loi n° 2011-1977 du 28 décembre 2011 de finances pour 2012
+et la somme des montants perçus l'année précédente par le fonds mentionné au
+premier alinéa du I et par les chambres en application du 2 du présent III.
+Pour le taux de 2015, la somme des montants perçus en 2014 par les chambres
+est majoré du montant du prélèvement exceptionnel prévu au 1 du I de l'article
+51 de la loi n° 2013-1278 du 29 décembre 2013 de finances pour 2014.
+
+[...]
+
+### Version du 2020-01-01 au 2020-12-31 | LEGIARTI000041468876
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+A compter de 2020, le taux de cette taxe est égal à 1,73 %.
+
+[...]
+
+### Version du 2020-12-31 au 2023-01-01 | LEGIARTI000042908122
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 3,46 %.
+
+[...]
+
+### Version du 2023-01-01 au 2022-12-31 | LEGIARTI000044056472
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 3,46 %.
+
+[...]
+
+### Version du 2023-01-01 au 2024-01-01 | LEGIARTI000046898530
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 6,92 %.
+
+[...]
+
+### Version du 2024-01-01 au 2023-12-31 | LEGIARTI000046898551
+
+[...]
+
+III. – (Abrogé).
+
+### Version du 2024-01-01 au 2025-01-01 | LEGIARTI000048846993
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 9,23 %.
+
+[...]
+
+### Version du 2025-01-01 au 2025-02-16 | LEGIARTI000048861233
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 13,84 %.
+
+[...]
+
+### Version du 2025-02-16 au 2026-01-01 | LEGIARTI000051217786
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 13,84 %.
+
+[...]
+
+### Version du 2026-01-01 au 2026-02-21 | LEGIARTI000048861263
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 9,23 %.
+
+[...]
+
+### Version du 2026-02-21 au 2026-03-01 | LEGIARTI000053578862
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 9,23 %.
+
+[...]
+
+### Version du 2026-03-01 au 2027-01-01 | LEGIARTI000053562172
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 9,23 %.
+
+[...]
+
+### Version du 2027-01-01 au 2028-01-01 | LEGIARTI000049534935
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 9,23 %.
+
+[...]
+
+### Version du 2028-01-01 au 2029-01-01 | LEGIARTI000051242816
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 13,84 %.
+
+[...]
+
+### Version du 2029-01-01 au 2030-01-01 | LEGIARTI000051249045
+
+[...]
+
+III. – 1. – La taxe additionnelle à la cotisation sur la valeur ajoutée des
+entreprises mentionnée au I est égale à une fraction de la cotisation visée à
+l'article 1586 ter due par les entreprises redevables après application de
+l'article 1586 quater.
+
+Son taux est égal à 27, 68 %.
+
+[...]
+
+### Version à compter du 2030-01-01 | LEGIARTI000051248679
+
+[...]
+
+III. – (Abrogé).
+
+### Règles calculées
+
+```catala
+champ d'application TaxeAdditionnelleCvae:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition année égal à Date.accès_année de date_appréciation
+
+  définition taxe_existe égal à
+    non (texte sous forme AucunTexte ou texte sous forme Cgi1600_2030_01_01)
+
+  # Rédactions de 2014 à 2019 : « Il est fixé à 5,59 % pour 2014 » ; à
+  # compter de 2015, un taux calculé que le texte ne donne pas.
+  définition taux_fixé sous condition
+    texte sous forme Cgi1600_2014_01_01
+    ou texte sous forme Cgi1600_2014_05_30
+    ou texte sous forme Cgi1600_2015_01_01
+    ou texte sous forme Cgi1600_2015_05_17
+    ou texte sous forme Cgi1600_2016_01_01
+    ou texte sous forme Cgi1600_2016_03_16
+    ou texte sous forme Cgi1600_2017_01_01
+    ou texte sous forme Cgi1600_2018_01_01
+    ou texte sous forme Cgi1600_2019_01_01
+  conséquence égal à année = 2014
+  # Autres rédactions : le taux est donné tant que la taxe existe.
+  définition taux_fixé sous condition
+    non (texte sous forme Cgi1600_2014_01_01
+    ou texte sous forme Cgi1600_2014_05_30
+    ou texte sous forme Cgi1600_2015_01_01
+    ou texte sous forme Cgi1600_2015_05_17
+    ou texte sous forme Cgi1600_2016_01_01
+    ou texte sous forme Cgi1600_2016_03_16
+    ou texte sous forme Cgi1600_2017_01_01
+    ou texte sous forme Cgi1600_2018_01_01
+    ou texte sous forme Cgi1600_2019_01_01)
+  conséquence égal à taxe_existe
+
+  définition taux égal à 0,0
+  exception définition taux sous condition taux_fixé et année = 2014
+  conséquence égal à 5,59
+  # « A compter de 2020, le taux de cette taxe est égal à 1,73 %. »
+  exception définition taux sous condition texte sous forme Cgi1600_2020_01_01
+  conséquence égal à 1,73
+  # Années 2021 et 2022.
+  exception définition taux sous condition texte sous forme Cgi1600_2020_12_31
+  conséquence égal à 3,46
+  exception définition taux sous condition texte sous forme Cgi1600_2023_01_01
+  conséquence égal à 6,92
+  exception définition taux sous condition
+    texte sous forme Cgi1600_2024_01_01
+    ou texte sous forme Cgi1600_2026_01_01
+    ou texte sous forme Cgi1600_2026_02_21
+    ou texte sous forme Cgi1600_2026_03_01
+    ou texte sous forme Cgi1600_2027_01_01
+  conséquence égal à 9,23
+  exception définition taux sous condition
+    texte sous forme Cgi1600_2025_01_01
+    ou texte sous forme Cgi1600_2025_02_16
+    ou texte sous forme Cgi1600_2028_01_01
+  conséquence égal à 13,84
+  exception définition taux sous condition texte sous forme Cgi1600_2029_01_01
+  conséquence égal à 27,68
+
+  définition taxe égal à
+    si taux_fixé et cotisation > 0 € alors cotisation * (taux / 100,0)
+    sinon 0 €
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2013-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat an_2014 contenu TaxeAdditionnelleCvae
+  résultat an_2015 contenu TaxeAdditionnelleCvae
+  résultat an_2019 contenu TaxeAdditionnelleCvae
+  résultat an_2020 contenu TaxeAdditionnelleCvae
+  résultat fin_2020 contenu TaxeAdditionnelleCvae
+  résultat an_2021 contenu TaxeAdditionnelleCvae
+  résultat an_2022 contenu TaxeAdditionnelleCvae
+  résultat an_2023 contenu TaxeAdditionnelleCvae
+  résultat an_2024 contenu TaxeAdditionnelleCvae
+  résultat an_2025 contenu TaxeAdditionnelleCvae
+  résultat an_2026 contenu TaxeAdditionnelleCvae
+  résultat an_2027 contenu TaxeAdditionnelleCvae
+  résultat an_2028 contenu TaxeAdditionnelleCvae
+  résultat an_2029 contenu TaxeAdditionnelleCvae
+  résultat an_2030 contenu TaxeAdditionnelleCvae
+
+champ d'application TestTaux:
+  définition an_2014 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2014-01-01| -- cotisation: 10 000 € }
+  assertion an_2014.taux_fixé et an_2014.taux = 5,59
+  assertion an_2014.taxe = 559 €
+  # 2015 à 2019 : taux calculé, non donné par le texte.
+  définition an_2015 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2015-01-01| -- cotisation: 10 000 € }
+  assertion an_2015.taxe_existe et non an_2015.taux_fixé
+  assertion an_2015.taxe = 0 €
+  définition an_2019 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2019-12-31| -- cotisation: 10 000 € }
+  assertion non an_2019.taux_fixé
+  définition an_2020 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2020-01-01| -- cotisation: 10 000 € }
+  assertion an_2020.taux = 1,73 et an_2020.taxe = 173 €
+  # Veille de la rédaction du 31 décembre 2020.
+  définition fin_2020 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2020-12-30| -- cotisation: 10 000 € }
+  assertion fin_2020.taux = 1,73
+  définition an_2021 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2021-01-01| -- cotisation: 10 000 € }
+  assertion an_2021.taux = 3,46 et an_2021.taxe = 346 €
+  définition an_2022 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2022-12-31| -- cotisation: 10 000 € }
+  assertion an_2022.taux = 3,46
+  définition an_2023 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2023-01-01| -- cotisation: 10 000 € }
+  assertion an_2023.taux = 6,92
+  # 2024 : 9,23 % ; arrondi au centime : 1 234,56 € x 9,23 % = 113,95 €.
+  définition an_2024 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2024-01-01| -- cotisation: 1 234,56 € }
+  assertion an_2024.taux = 9,23 et an_2024.taxe = 113,95 €
+  définition an_2025 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2025-01-01| -- cotisation: 10 000 € }
+  assertion an_2025.taux = 13,84
+  # Au-delà de 2^31 centimes : 21 474 836,48 € x 9,23 % = 1 982 127,407…
+  définition an_2026 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2026-01-01| -- cotisation: 21 474 836,48 € }
+  assertion an_2026.taux = 9,23 et an_2026.taxe = 1 982 127,41 €
+  définition an_2027 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2027-01-01| -- cotisation: 10 000 € }
+  assertion an_2027.taux = 9,23
+  définition an_2028 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2028-01-01| -- cotisation: 10 000 € }
+  assertion an_2028.taux = 13,84
+  définition an_2029 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2029-01-01| -- cotisation: 10 000 € }
+  assertion an_2029.taux = 27,68 et an_2029.taxe = 2 768 €
+  # III abrogé au 1er janvier 2030.
+  définition an_2030 égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2030-01-01| -- cotisation: 10 000 € }
+  assertion non an_2030.taxe_existe et non an_2030.taux_fixé
+  assertion an_2030.taxe = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAvant2014:
+  résultat avant contenu TaxeAdditionnelleCvae
+
+champ d'application TestAvant2014:
+  définition avant égal à résultat de TaxeAdditionnelleCvae avec {
+    -- date_appréciation: |2013-12-31| -- cotisation: 10 000 € }
+  assertion non avant.taxe_existe et avant.taxe = 0 €
+```

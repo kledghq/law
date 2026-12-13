@@ -2,7 +2,8 @@
  * Tax regimes of small businesses (micro, régime simplifié), the personal-tax
  * rules Kledg uses (pay of majority managers, deductible CSG, contribution
  * on high incomes, capital gains of small businesses, optional
- * contributions) and declaration duties (fees return, paper filing,
+ * contributions, the differential contribution on high incomes, the
+ * mileage scale) and declaration duties (fees return, paper filing,
  * payment with the VAT return).
  */
 
@@ -14,6 +15,8 @@ import * as Gain from '../generated/Cgi_151_septies.js'
 import * as Madelin from '../generated/Cgi_154_bis.js'
 import * as Csg from '../generated/Cgi_154_quinquies.js'
 import * as Cehr from '../generated/Cgi_223_sexies.js'
+import * as Cdhr from '../generated/Cgi_224.js'
+import * as Mileage from '../generated/Cgian4_6_b.js'
 import * as Fees from '../generated/Cgi_240.js'
 import * as Recall from '../generated/Cgi_243_bis.js'
 import * as Simplified from '../generated/Cgi_302_septies_a_bis.js'
@@ -378,6 +381,140 @@ export function highIncomeContribution(input: HighIncomeContributionInput): Date
     smoothingApplies: r.lissageApplicable,
     withoutSmoothingCents: cents(r.contributionSansLissage),
     contributionCents: cents(r.contribution),
+  }
+}
+
+// Contribution différentielle sur les hauts revenus (CGI art. 224)
+
+const CDHR_IDS: Versions<Cdhr.Texte> = {
+  Cgi224_2025_02_16: 'LEGIARTI000051200465',
+  Cgi224_2026_02_21: 'LEGIARTI000053561826',
+}
+
+export interface HighIncomeDifferentialInput {
+  /** Year of the income (the 2025 text for the income of 2025, the 2026 text from the income of 2026). */
+  incomeYear: number
+  /** Revenu fiscal de référence (CGI art. 1417, IV, 1°), without the quotient rules of art. 163-0 A. */
+  referenceIncomeCents: number
+  /** Sum of the items of art. 224, II, 1° to 7° (allowances, exempt profits, 10 % patent income...), taken off the reference income. */
+  excludedCents: number
+  jointTaxation: boolean
+  /** Dependants within arts. 196 to 196 B: 1 500 € each. */
+  dependants: number
+  /** Net income tax of the household, after reductions and credits. */
+  incomeTaxCents: number
+  /** IV, A, 2°: advantage of the reductions and credits listed there, within the tax due, added back. */
+  addedBackCents: number
+  /** IV, A, last paragraph: separate taxes at 10 % (arts. 219 and 93 quater) and, from 2026, the tax on the gains of art. 150-0 B ter, taken off. */
+  takenOffCents: number
+  /** Prélèvements libératoires of art. 1417, IV, 1°, c. */
+  withholdingCents: number
+}
+
+export interface HighIncomeDifferential {
+  /** Reference income of II: referenceIncomeCents less excludedCents. */
+  incomeCents: number
+  /** Income above 250 000 € (500 000 € joint). */
+  liable: boolean
+  /** III, 1°: 20 % of the income. */
+  twentyPercentCents: number
+  /** V: décote, up to 330 000 € (660 000 € joint). */
+  decoteCents: number
+  /** Contribution of art. 223 sexies without its smoothing, less (from 2026) its share on the excluded items, pro rata. */
+  highIncomeContributionCents: number
+  /** Income tax of IV, A: incomeTaxCents + addedBackCents - takenOffCents. */
+  incomeTaxKeptCents: number
+  /** III, 2°: taxes kept plus 1 500 € per dependant and 12 500 € for joint taxation. */
+  taxesCents: number
+  /** To the cent; the rounding to the euro of art. 1657 is left to the caller. */
+  contributionCents: number
+}
+
+/** Contribution différentielle sur les hauts revenus (CDHR, CGI art. 224, from the income of 2025): 20 % of the reference income, less the décote, less the income tax, the contribution of art. 223 sexies and the prélèvements libératoires, plus 1 500 € per dependant and 12 500 € for a couple; never below 0. Assumes no exceptional income (II, ninth paragraph): with one, the caller adjusts. The end of the contribution (deficit under 3 % of GDP) is not expressed. */
+export function highIncomeDifferentialContribution(input: HighIncomeDifferentialInput): Dated<HighIncomeDifferential> {
+  if (!Number.isSafeInteger(input.incomeYear)) throw new RangeError(`incomeYear must be a year, got ${input.incomeYear}`)
+  const asOf = `${input.incomeYear}-12-31`
+  const { texte } = Cdhr.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cdhr.contributionDifferentielle({
+    dateAppreciationIn: day(asOf),
+    revenuFiscalDeReferenceIn: money(input.referenceIncomeCents, 'referenceIncomeCents'),
+    elementsExclusIn: money(input.excludedCents, 'excludedCents'),
+    impositionCommuneIn: input.jointTaxation,
+    personnesAChargeIn: whole(input.dependants, 'dependants'),
+    impotSurLeRevenuIn: money(input.incomeTaxCents, 'incomeTaxCents'),
+    avantagesReintegresIn: money(input.addedBackCents, 'addedBackCents'),
+    impositionsRetrancheesIn: money(input.takenOffCents, 'takenOffCents'),
+    prelevementsLiberatoiresIn: money(input.withholdingCents, 'withholdingCents'),
+  })
+  return {
+    applicable: true, asOf, version: texte.tag,
+    sources: [art('CGI, art. 224', CDHR_IDS[texte.tag]), art('CGI, art. 223 sexies', 'LEGIARTI000036427364')],
+    incomeCents: cents(r.revenuDeReference), liable: r.passible, twentyPercentCents: cents(r.montantVingtPourCent), decoteCents: cents(r.decote),
+    highIncomeContributionCents: cents(r.contributionHautsRevenusRetenue), incomeTaxKeptCents: cents(r.impotRetenu), taxesCents: cents(r.impositionsMajorees), contributionCents: cents(r.contribution),
+  }
+}
+
+// Mileage scale (CGI art. 83, 3°; annexe IV, art. 6 B)
+
+const MILEAGE_IDS: Versions<Mileage.Texte> = {
+  Cgian46b2013_04_10: 'LEGIARTI000027287493',
+  Cgian46b2014_05_22: 'LEGIARTI000028965351',
+  Cgian46b2015_03_01: 'LEGIARTI000030306199',
+  Cgian46b2019_03_17: 'LEGIARTI000038245025',
+  Cgian46b2020_03_01: 'LEGIARTI000041672800',
+  Cgian46b2021_02_20: 'LEGIARTI000043158349',
+  Cgian46b2022_02_14: 'LEGIARTI000045163590',
+  Cgian46b2023_04_08: 'LEGIARTI000047417683',
+}
+
+export type MileageVehicle = 'car' | 'motorcycle' | 'moped'
+
+export interface MileageAllowanceInput {
+  /** Year of the trips (the year of the income). */
+  year: number
+  vehicle: MileageVehicle
+  /** Fiscal power (CV) of a car or motorcycle; ignored for a moped. */
+  fiscalPower: number
+  /** Distance of the year with this vehicle, in km (may have decimals). */
+  distanceKm: number
+  electric: boolean
+}
+
+export interface MileageAllowance {
+  /** Band of the distance: 1 (up to 5 000 km for a car), 2, 3. */
+  band: number
+  /** Formula of the band: distance x rate + fixed. */
+  rate: number
+  fixedCents: number
+  /** Amount of the scale, to the cent. */
+  scaleCents: number
+  /** 20 % for an electric vehicle (II, from the scale of the income of 2020), to the cent. */
+  electricIncreaseCents: number
+  amountCents: number
+}
+
+/** The mileage allowance (barème kilométrique) of a year's distance: the scale of CGI annexe IV, art. 6 B, set by the yearly arrêté, plus 20 % for an electric vehicle. The scale of the income of a year is the one in force on 31 December of the next year (each arrêté applies from the income of the year before its publication); held from the income of 2012. A trip within the year is the difference of the scale before and after it. */
+export function mileageAllowance(input: MileageAllowanceInput): Dated<MileageAllowance> {
+  if (!Number.isSafeInteger(input.year) || input.year < 1 || input.year > 9998) throw new RangeError(`year must be a calendar year, got ${input.year}`)
+  if (!Number.isFinite(input.distanceKm) || input.distanceKm < 0) throw new RangeError(`distanceKm must be a distance at least 0, got ${input.distanceKm}`)
+  const asOf = `${String(input.year + 1).padStart(4, '0')}-12-31`
+  const { texte } = Mileage.texteApplicable({ dateAppreciationIn: day(asOf) })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const category = { car: Mileage.Categorie.Automobile, motorcycle: Mileage.Categorie.Motocyclette, moped: Mileage.Categorie.Cyclomoteur }[input.vehicle](null)
+  const r = Mileage.fraisKilometriques({
+    dateAppreciationIn: day(asOf),
+    categorieIn: category,
+    puissanceIn: whole(input.vehicle === 'moped' ? 0 : input.fiscalPower, 'fiscalPower'),
+    distanceIn: R.Decimal.of(String(input.distanceKm)),
+    electriqueIn: input.electric,
+  })
+  const band = Number(r.tranche)
+  const rate = band === 1 ? r.ligne.premier : band === 2 ? r.ligne.second : r.ligne.troisieme
+  return {
+    applicable: true, asOf, version: texte.tag, sources: [art('CGI, annexe IV, art. 6 B', MILEAGE_IDS[texte.tag])],
+    band, rate: ratio(rate), fixedCents: band === 2 ? cents(r.ligne.fixe) : 0,
+    scaleCents: cents(r.montantBareme), electricIncreaseCents: cents(r.majoration), amountCents: cents(r.montant),
   }
 }
 
