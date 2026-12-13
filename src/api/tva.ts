@@ -281,6 +281,74 @@ export function deductionCoefficient(input: DeductionCoefficientInput): Dated<De
   }
 }
 
+// Exclusions from the right of deduction (CGI ann. II art. 206, IV, 2)
+
+export type VehicleException = 'resale_new' | 'rented_out' | 'staff_shuttle_over_8_seats' | 'driving_school' | 'ski_area_off_road' | 'public_passenger_transport' | 'horse_transport'
+
+/** What the expense is, as art. 206, IV, 2 sorts it. */
+export type ExcludedExpense =
+  | { kind: 'other' }
+  /** 1°: share of use foreign to the business, 0 to 1. */
+  | { kind: 'private_use'; share: number }
+  /** 2°: free lodging of directors or staff; caretakers, security and surveillance staff excepted. */
+  | { kind: 'free_lodging'; caretaker?: boolean }
+  /** 3°: good given away or for a price far below its value; very low value gifts excepted (ann. IV art. 28-00 A). */
+  | { kind: 'gift'; veryLowValue?: boolean }
+  /** 4°: advertising prohibited by the code de la santé publique. */
+  | { kind: 'prohibited_advertising' }
+  /** 5°: passenger transport (train, plane, taxi, VTC...); transport for a public transport company or by a permanent staff shuttle contract excepted. */
+  | { kind: 'passenger_transport'; publicOperatorOrStaffShuttle?: boolean }
+  /** 6°: vehicle designed to carry persons or mixed use. */
+  | { kind: 'passenger_vehicle'; exception?: VehicleException }
+  /** 7°: parts and accessories of such a vehicle. */
+  | { kind: 'passenger_vehicle_part'; exception?: VehicleException }
+  /** 8°: jet fuel and petroleum products of art. 298, 4, 1°, d and e; the cases of 1° bis excepted. */
+  | { kind: 'jet_fuel_or_petroleum'; article298Case1Bis?: boolean }
+  /** 9°: goods and services counted for art. 266, 1, e or 297 A. */
+  | { kind: 'article_266_or_297a' }
+
+const VEHICLE_EXCEPTIONS: Record<VehicleException, Coef.ExceptionVehicule> = {
+  resale_new: Coef.ExceptionVehicule.DestineALaReventeALEtatNeuf(null),
+  rented_out: Coef.ExceptionVehicule.DonneEnLocation(null),
+  staff_shuttle_over_8_seats: Coef.ExceptionVehicule.PlusDeHuitPlacesRamassageDuPersonnel(null),
+  driving_school: Coef.ExceptionVehicule.EnseignementDeLaConduite(null),
+  ski_area_off_road: Coef.ExceptionVehicule.ToutTerrainRemonteesMecaniques(null),
+  public_passenger_transport: Coef.ExceptionVehicule.TransportPublicDeVoyageurs(null),
+  horse_transport: Coef.ExceptionVehicule.TransportDesEquides(null),
+}
+const vehicleException = (e?: VehicleException): Coef.ExceptionVehicule => (e ? VEHICLE_EXCEPTIONS[e] : Coef.ExceptionVehicule.AucuneException(null))
+
+function expenseOf(e: ExcludedExpense): Coef.Depense {
+  switch (e.kind) {
+    case 'other': return Coef.Depense.AutreDepense(null)
+    case 'private_use': return Coef.Depense.UsageEtrangerALEntreprise(share(e.share, 'expense.share'))
+    case 'free_lodging': return Coef.Depense.LogementGratuitDirigeantsOuPersonnel(e.caretaker ?? false)
+    case 'gift': return Coef.Depense.BienCedeSansRemuneration(e.veryLowValue ?? false)
+    case 'prohibited_advertising': return Coef.Depense.PubliciteProhibee(null)
+    case 'passenger_transport': return Coef.Depense.TransportDePersonnes(e.publicOperatorOrStaffShuttle ?? false)
+    case 'passenger_vehicle': return Coef.Depense.VehiculeTransportDePersonnes(vehicleException(e.exception))
+    case 'passenger_vehicle_part': return Coef.Depense.ElementDeVehicule(vehicleException(e.exception))
+    case 'jet_fuel_or_petroleum': return Coef.Depense.CarbureacteurOuProduitPetrolier(e.article298Case1Bis ?? false)
+    case 'article_266_or_297a': return Coef.Depense.BienOuServiceArticle266Ou297A(null)
+  }
+}
+
+/**
+ * Whether an expense is excluded from the right of deduction (CGI ann. II art.
+ * 206, IV, 2): the case (1 to 10, 0 for none) and the coefficient d'admission
+ * (0 when excluded, else 1). `relatedService`: the expense is a service (rental,
+ * upkeep...) for the good described, excluded under 10° when the good is under
+ * 1° to 8°. Fuels with a partial deduction are in fuelVatDeduction.
+ */
+export function vatDeductionExclusion(input: { asOf: string; expense: ExcludedExpense; relatedService?: boolean }): Dated<{ excluded: boolean; exclusionCase: number; admissionPercent: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Coef.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Coef.admissionNulle({ dateAppreciationIn: asOf, depenseIn: expenseOf(input.expense), serviceAfferentIn: input.relatedService ?? false })
+  const exclusionCase = Number(r.cas)
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: COEFFICIENT_SOURCES[texte.tag], excluded: exclusionCase > 0, exclusionCase, admissionPercent: percent(r.coefficientAdmission) }
+}
+
 /** VAT deductible on a good or service: the VAT borne times its coefficient de déduction in whole percents, rounded to the cent (CGI ann. II art. 205). */
 export function deductibleVat(input: { asOf: string; vatCents: number; deductionPercent: number }): Dated<{ deductibleCents: number }> {
   const asOf = day(input.asOf)
