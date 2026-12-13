@@ -15,7 +15,8 @@
  * 214-1, 214-12), the provision for exchange losses after hedging and the
  * overall currency position (art. 420-6), the income statement (art. 821-2)
  * and changes of method, of estimate and corrections of errors (art. 122-1
- * to 122-6). The list of accounts and the posting schemes are in
+ * to 122-6), and the assets of low value a company may expense (art. 212-6,
+ * with the tolerance of BOI-BIC-CHG-20-30-10). The list of accounts and the posting schemes are in
  * pcg-comptes.ts.
  *
  * The PCG is read in the ANC consolidation of 1 January 2026, the only
@@ -27,7 +28,7 @@
  */
 
 import * as R from '@kledg/catala-runtime'
-import { cents, count, day, iso, money, type LawSource } from './common.js'
+import { cents, count, day, iso, money, type Dated, type LawSource } from './common.js'
 import * as Pcg2131 from '../generated/Pcg_213_1.js'
 import * as Pcg2138 from '../generated/Pcg_213_8.js'
 import * as Pcg2132 from '../generated/Pcg_213_2.js'
@@ -62,6 +63,7 @@ import * as Pcg11111 from '../generated/Pcg_1111_1.js'
 import * as Pcg11312 from '../generated/Pcg_1131_2.js'
 import * as Pcg11313 from '../generated/Pcg_1131_3.js'
 import * as Pcg11314 from '../generated/Pcg_1131_4.js'
+import * as Pcg2126 from '../generated/Pcg_212_6.js'
 
 const PCG_PDF = 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/recueil/2026/PCG--1er-janvier-2026.pdf'
 
@@ -1104,5 +1106,61 @@ export function accountingChangeTreatment(change: AccountingChange): AccountingC
     presentation: 'ordinary',
     impactAfterTaxCents: retrospective ? cents(t.impactApresImpot) : null,
     sources: [...sources, pcg('122-3', 11)],
+  }
+}
+
+// Assets of low value: PCG art. 212-6 and the tolerance of BOI-BIC-CHG-20-30-10
+
+const LOW_VALUE_DOCTRINE: LawSource = {
+  label: 'BOI-BIC-CHG-20-30-10, § 1, 20, 30 et 40 (doctrine)',
+  url: 'https://bofip.impots.gouv.fr/bofip/2109-PGP.html/identifiant=BOI-BIC-CHG-20-30-10-20170301',
+}
+
+/** I, B: small tools and equipment (accounts 2154, 2155; not transport); II: office equipment and furniture; III: software. */
+export type LowValueAssetKind = 'tools' | 'office' | 'software'
+
+export interface LowValueAssetInput {
+  /** Day the doctrine is read (the acquisition). */
+  asOf: string
+  kind: LowValueAssetKind
+  /** Unit value excluding tax; for an asset made of elements, the price of all of them (§ 20 and 30). */
+  unitValueExclTaxCents: number
+  /** Using the asset is the very object of the business (§ 1); default false. */
+  coreActivity?: boolean
+  /** Office furniture: the purchase is the initial equipment or a complete renewal, not a current renewal (§ 30); default false. */
+  initialOrCompleteRenewal?: boolean
+  /** Value excluding tax of that initial equipment or complete renewal; default 0. */
+  wholeExclTaxCents?: number
+}
+
+/**
+ * An asset of low value the company may expense at once (BOI-BIC-CHG-20-30-10,
+ * the tax doctrine resting on PCG art. 212-6): a unit value of 500 € excluding
+ * tax at most, for small tools and equipment, office equipment and furniture
+ * (current renewal, or an initial equipment of 500 € at most) and software,
+ * unless using the asset is the very object of the business. Doctrine:
+ * binds the administration, not the judge. No rule before 1 March 2017 (the
+ * publication held).
+ */
+export function lowValueAsset(input: LowValueAssetInput): Dated<{ thresholdExclTaxCents: number; expensed: boolean }> {
+  const N = Pcg2126.NatureDuBien
+  const nature = { tools: N.MaterielEtOutillage, office: N.MaterielEtMobilierDeBureau, software: N.Logiciel }[input.kind]
+  if (!nature) throw new RangeError(`kind must be tools, office or software, got ${input.kind}`)
+  const r = Pcg2126.bienDeFaibleValeur({
+    dateAppreciationIn: day(input.asOf),
+    natureIn: nature(null),
+    valeurUnitaireHorsTaxesIn: money(input.unitValueExclTaxCents, 'unitValueExclTaxCents'),
+    objetMemeDeLActiviteIn: input.coreActivity ?? false,
+    equipementInitialOuRenouvellementCompletIn: input.initialOrCompleteRenewal ?? false,
+    valeurDeLEnsembleHorsTaxesIn: money(input.wholeExclTaxCents ?? 0, 'wholeExclTaxCents'),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: 'BOI-BIC-CHG-20-30-10-20170301',
+    sources: [pcg('212-6', 15), LOW_VALUE_DOCTRINE],
+    thresholdExclTaxCents: cents(r.plafond),
+    expensed: r.enCharges,
   }
 }

@@ -4,7 +4,7 @@
 
 ## Articles
 
-- [Article 212-6](article_212_6.md)
+- [Article 212-6](article_212_6.catala_fr): in Catala, module Pcg_212_6
 - [Article 212-7](article_212_7.md)
 - [Article 212-8](article_212_8.md)
 - [Article 212-9](article_212_9.md)
