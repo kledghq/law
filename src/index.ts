@@ -48,6 +48,13 @@
  *   214-3, 214-4 and 214-13;
  * - ca3Totals: cadre B of the VAT return 3310-CA3-SD (form and notice of
  *   the 2026 millésime, formulaires/).
+ * - entryIsBalanced, entryCanChange, recordingChronology, inventoryDeadline,
+ *   fiscalYearLength, openingMatchesClosing and the other bookkeeping
+ *   checks (tenue-comptable.ts): Code de commerce L123-12, L123-19,
+ *   L123-20, R123-173 to R123-179, PCG art. 112-2, 1031-1, 1031-3, 1131-1,
+ *   1211-12;
+ * - fecFieldSpec, fecHeaderErrors, fecLineErrors, fecEntryOrder,
+ *   fecFileName: the fichier des écritures comptables (LPF art. A47 A-1).
  */
 
 export { CatalaError } from '@kledg/catala-runtime'
@@ -78,3 +85,5 @@ export * from './api/formulaires-liasse.js'
 export * from './api/formulaires-tva-is.js'
 export * from './api/pcg.js'
 export * from './api/derniers.js'
+export * from './api/tenue-comptable.js'
+export * from './api/fec.js'
