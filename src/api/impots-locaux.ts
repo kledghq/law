@@ -140,6 +140,8 @@ export interface CvaeDue {
   minimumApplied: boolean
   /** From 2024: a CVAE of 63 € or less is not due. */
   franchise: boolean
+  /** The amount of the franchise: 63 € from 2024, 0 before. */
+  franchiseCents: number
   dueCents: number
 }
 
@@ -149,7 +151,7 @@ export function cvaeDue(input: { year: number; turnoverCents: number; cvaeCents:
   const { texte } = CvaeMin.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = CvaeMin.cotisationDue({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents'), cotisationIn: money(input.cvaeCents, 'cvaeCents') })
-  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 septies', idOf(IDS_1586_SEPTIES, texte.tag))], minimumCents: cents(r.montantMinimum), minimumApplied: r.minimumApplique, franchise: r.franchise, dueCents: cents(r.cotisationDue) }
+  return { applicable: true, asOf, version: texte.tag, sources: [art('CGI, art. 1586 septies', idOf(IDS_1586_SEPTIES, texte.tag))], minimumCents: cents(r.montantMinimum), minimumApplied: r.minimumApplique, franchise: r.franchise, franchiseCents: cents(r.montantDeLaFranchise), dueCents: cents(r.cotisationDue) }
 }
 
 // Taxe additionnelle à la CVAE, for the chambers of commerce (CGI art. 1600, III)
