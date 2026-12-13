@@ -1,0 +1,140 @@
+> Module Cibs_l223_32
+
+## Code des impositions sur les biens et services, article L223-32
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 2 : Modifications de l'utilisation_
+
+**Modification de l'utilisation d'un bien d'investissement, à compter de
+2027.** Le champ ModificationUtilisation dit si un évènement est une
+modification de l'utilisation : le début (1°) ou la fin (2°) de
+l'utilisation du bien comme intrant d'opérations ouvrant droit à déduction,
+ou un évènement que l'article L223-33 lui assimile (3°, module
+Cibs_l223_33). La fin de cette utilisation qui est la rupture du lien direct
+et immédiat avec les opérations d'aval (5° de l'article L223-35) n'en est
+pas une : c'est une réaffectation.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22332_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Évènement:
+  # 1° Début de l'utilisation en tant qu'intrant d'opérations ouvrant
+  # droit à déduction.
+  -- DébutUtilisationOuvrantDroit
+  # 2° Fin de cette utilisation.
+  -- FinUtilisationOuvrantDroit
+  # 3° Évènement assimilé (article L223-33).
+  -- ÉvènementAssimilé
+  -- AutreÉvènement
+
+déclaration champ d'application ModificationUtilisation:
+  entrée date_appréciation contenu date
+  entrée évènement contenu Évènement
+  # La fin de l'utilisation est la rupture du lien direct et immédiat
+  # avec les opérations d'aval (5° de l'article L223-35).
+  entrée rupture_du_lien contenu booléen
+  interne texte contenu Texte
+  résultat modification contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22332_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525089
+
+La modification de l'utilisation d'un bien d'investissement s'entend de
+l'évènement suivant :
+
+1° Le début de l'utilisation en tant qu'intrant d'opérations ouvrant droit à
+déduction de la taxe d'amont ;
+
+2° La fin de l'utilisation du bien en tant qu'intrant d'opérations ouvrant
+droit à déduction de la taxe d'amont ;
+
+3° L'évènement qui lui est assimilé en application de l'article L. 223-33.
+
+Toutefois, n'est pas une modification de l'utilisation l'évènement mentionné
+au 2° du présent article qui est une réaffectation mentionnée au 5° de
+l'article L. 223-35.
+
+```catala
+champ d'application ModificationUtilisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Dernier alinéa : n'est pas une modification de l'utilisation la fin
+  # de l'utilisation (2°) qui est une réaffectation (5° de l'article
+  # L223-35).
+  définition modification égal à
+    (texte sous forme Cibsl22332_2027_01_01)
+    et (selon évènement sous forme
+        -- DébutUtilisationOuvrantDroit: vrai
+        -- FinUtilisationOuvrantDroit: non rupture_du_lien
+        -- ÉvènementAssimilé: vrai
+        -- AutreÉvènement: faux)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestModification:
+  résultat début contenu ModificationUtilisation
+  résultat fin contenu ModificationUtilisation
+  résultat rupture contenu ModificationUtilisation
+  résultat assimilé contenu ModificationUtilisation
+  résultat autre contenu ModificationUtilisation
+  résultat avant contenu ModificationUtilisation
+
+champ d'application TestModification:
+  définition début égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: DébutUtilisationOuvrantDroit -- rupture_du_lien: faux }
+  définition fin égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: FinUtilisationOuvrantDroit -- rupture_du_lien: faux }
+  définition rupture égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: FinUtilisationOuvrantDroit -- rupture_du_lien: vrai }
+  définition assimilé égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: ÉvènementAssimilé -- rupture_du_lien: faux }
+  définition autre égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2027-01-01|
+    -- évènement: AutreÉvènement -- rupture_du_lien: faux }
+  définition avant égal à résultat de ModificationUtilisation avec {
+    -- date_appréciation: |2026-12-31|
+    -- évènement: DébutUtilisationOuvrantDroit -- rupture_du_lien: faux }
+  assertion début.modification et fin.modification et assimilé.modification
+  assertion non rupture.modification
+  assertion non autre.modification
+  assertion non avant.modification
+```
