@@ -11,19 +11,18 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**116 of 119 rule modules covered (97 %).** 38 constants named like legal values remain in modules that call `@kledg/law`.
+**119 of 121 rule modules covered (98 %).** 39 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 71 |
+| Calls @kledg/law | 74 |
 | Not suited | 8 |
 | No rule | 37 |
-| Local | 3 |
+| Local | 2 |
 
 ## Local
 
 - `lib/annexe/schemas.ts`
-- `lib/invoices/create-in-qonto.service.ts`
 - `lib/mcp/group-tools.ts`
 
 ## Calls @kledg/law
@@ -31,6 +30,7 @@ constants: they are listed under it, and counted below.
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/equity.ts`
+- `lib/approval/legal-regime.ts`
 - `lib/approval/pack.ts`
 - `lib/approval/size.ts`: `FIRST_THRESHOLDS_DAY`
 - `lib/approval/stakes.ts`
@@ -49,8 +49,8 @@ constants: they are listed under it, and counted below.
 - `lib/corporate-tax/vehicle-depreciation.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/dashboard/ledger-summary.ts`: `PCG_LIST_DAY`
-- `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
-- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`
+- `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`
+- `lib/deadlines/rules.ts`: `CVAE_DECLARATION_CENTS`, `CVAE_INSTALMENT_CENTS`, `CFE_INSTALMENT_CENTS`, `IS_DAYS_DECEMBER`, `IS_DAYS_MARCH`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/categories.ts`: `PCG_LIST_DAY`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
@@ -62,6 +62,8 @@ constants: they are listed under it, and counted below.
 - `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
+- `lib/invoices/amounts.ts`
+- `lib/invoices/create-in-qonto.service.ts`
 - `lib/invoices/posting-plan.ts`
 - `lib/invoices/reverse-charge.ts`
 - `lib/invoices/vat-citations.ts`: `LAST_CGI_DAY`
