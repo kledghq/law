@@ -58,6 +58,7 @@ import * as Ex143 from '../generated/Cibs_l421_143.js'
 import * as Ex144 from '../generated/Cibs_l421_144.js'
 import * as Mileage from '../generated/Cibs_l421_110.js'
 import * as Minoration from '../generated/Cibs_l421_111.js'
+import * as Fleet from '../generated/Cibs_l421_94.js'
 
 const firstOfYear = (year: number): string => {
   if (!Number.isSafeInteger(year) || year < 1 || year > 9999) throw new RangeError(`year must be a calendar year, got ${year}`)
@@ -941,6 +942,32 @@ export function companyBorneVehicleMinoration(input: { asOf: string; cumulatedTa
   const r = Minoration.minoration({ dateAppreciationIn: asOf, montantCumuleIn: money(input.cumulatedTaxesCents, 'cumulatedTaxesCents') })
   if (!r.applicable) return { applicable: false, asOf: input.asOf }
   return { applicable: true, asOf: input.asOf, version: 'Cibsl421111_2022_01_01', sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.minoration), dueCents: cents(r.montantDu) }
+}
+
+/** Amount of the minoration of the cumulated taxes on the passenger cars of a company (CIBS art. L421-111: 15 000 €; its de minimis condition is the caller's). Applying it is companyBorneVehicleMinoration. */
+export function companyBorneVehicleMinorationAmount(input: { asOf: string }): Dated<{ minorationCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = Minoration.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Minoration.parametresMinoration({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-111', 'LEGIARTI000044603007')], minorationCents: cents(r.montant) }
+}
+
+const FLEET_IDS = { Cibsl42194_2022_01_01: 'LEGIARTI000044603059', Cibsl42194_2023_12_31: 'LEGIARTI000048844376', Cibsl42194_2025_03_01: 'LEGIARTI000051214931' } as const
+
+/**
+ * The annual incentive tax on the acquisition of low-emission light vehicles
+ * (CIBS art. L421-94, 1° bis, from 1 March 2025): due for a fleet of at least
+ * 100 vehicles meeting the conditions of paragraph 3 bis (counted by the
+ * caller). `thresholdVehicles` is 0 under the earlier wordings, which have no
+ * such tax. The tax itself is not written.
+ */
+export function fleetIncentiveTaxLiability(input: { asOf: string; vehicles: number }): Dated<{ thresholdVehicles: number; liable: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fleet.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Fleet.taxeFlotte({ dateAppreciationIn: asOf, vehiculesIn: count(input.vehicles, 'vehicles') })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-94', FLEET_IDS[texte.tag])], thresholdVehicles: Number(r.seuilVehicules), liable: r.soumise }
 }
 
 // Figures of the rules above, read from the Catala that applies them
