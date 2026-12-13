@@ -1,6 +1,81 @@
+> Module Pcg_1121_1
+
 ## PCG (règlement ANC n° 2014-03), article 1121-1
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XI : Plan de comptes ; Chapitre II : Plan de comptes_
+
+**Plan de comptes : la liste des comptes.** PCG, article 1121-1, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ d'application `PlanDeComptes` donne les numéros des comptes de
+la liste, dans l'ordre du texte ; `CompteDuPlan` dit si un numéro y figure.
+Les numéros sont lus dans le texte par `scripts/pcg_comptes.py`, qui écrit
+aussi leurs intitulés pour l'API (Catala n'a pas de chaînes de caractères) ;
+le texte ne distingue plus les comptes en italiques (d'utilisation
+facultative) des autres : la liste ne dit pas lesquels forment le plan de
+comptes minimal.
+
+Dates : la liste de la consolidation est celle du règlement ANC n° 2022-06,
+applicable aux exercices ouverts à compter du 1er janvier 2025 (son article
+27), modifiée par le règlement ANC n° 2024-07 pour les exercices ouverts à
+compter du 1er janvier 2026, qui ne change que deux intitulés (comptes 1045 et
+16), aucun numéro. La date d'appréciation est le premier jour de l'exercice :
+avant le 1er janvier 2025, aucun texte tenu ici ne s'applique. Les
+règlements ANC n° 2026-01 (crypto-actifs : comptes 513 à 5133 et 52221) et
+2026-03 (intitulé du compte 6454) ne sont pas encore dans la consolidation.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2026
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application PlanDeComptes:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat comptes contenu liste de entier
+
+déclaration champ d'application CompteDuPlan:
+  entrée date_appréciation contenu date
+  entrée numéro contenu entier
+  interne plan contenu PlanDeComptes
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dans_la_liste contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
+  # 1er janvier 2025.
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Consolidation2026
+
+champ d'application PlanDeComptes:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition comptes sous condition texte sous forme AucunTexte
+  conséquence égal à []
+
+champ d'application CompteDuPlan:
+  définition plan égal à
+    résultat de PlanDeComptes avec { -- date_appréciation: date_appréciation }
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition dans_la_liste égal à plan.comptes contient numéro
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 133
 
@@ -1354,3 +1429,192 @@ Produits des autres immobilisations financières
 |  | 7874 | Reprises sur autres provisions réglementées |
 |  | 7875 | Reprises sur provisions exceptionnelles |
 |  | 7876 | Reprises sur dépréciations exceptionnelles |
+
+```catala
+# Comptes de la liste (écrits par scripts/pcg_comptes.py à partir du
+# texte ci-dessus : ne pas modifier à la main), dans l'ordre du texte.
+champ d'application PlanDeComptes:
+  définition comptes sous condition texte sous forme Consolidation2026
+  conséquence égal à [
+    10; 101; 1011; 1012; 1013; 10131; 10132; 1018; 102; 104; 1041; 1042;
+    1043; 1044; 1045; 105; 106; 1061; 1062; 1063; 1064; 1068; 107; 108;
+    109; 11; 110; 119; 12; 120; 1209; 129; 13; 131; 139; 14;
+    143; 145; 148; 15; 151; 1511; 1512; 1514; 1515; 1516; 1518; 152;
+    1521; 1522; 1523; 1524; 1525; 1526; 1527; 16; 161; 1618; 162; 163;
+    1638; 164; 1648; 165; 1651; 1655; 1658; 166; 1661; 1662; 1668; 167;
+    1671; 16711; 16712; 1673; 1674; 168; 1681; 1682; 1685; 1687; 1688; 169;
+    17; 171; 174; 178; 18; 181; 186; 187; 188; 20; 201; 2011;
+    2012; 20121; 20122; 2013; 203; 205; 206; 207; 208; 2081; 21; 211;
+    2111; 2112; 2113; 2114; 2115; 212; 213; 2131; 2135; 2138; 214; 215;
+    2151; 21511; 21514; 2153; 21531; 21534; 2154; 2155; 2157; 218; 2181; 2182;
+    2183; 2184; 2185; 2186; 2187; 22; 229; 23; 231; 232; 237; 238;
+    26; 261; 2611; 2618; 262; 266; 2661; 267; 2671; 2674; 2675; 2676;
+    2677; 2678; 268; 2681; 2688; 269; 27; 271; 2711; 2718; 272; 2721;
+    2722; 273; 274; 2741; 2742; 2743; 2748; 275; 2751; 2755; 276; 2761;
+    2768; 27682; 27684; 27685; 27688; 277; 2771; 2772; 278; 279; 28; 280;
+    2801; 2803; 2805; 2806; 2807; 2808; 281; 2812; 2813; 2814; 2815; 2818;
+    28187; 282; 29; 290; 2901; 2903; 2905; 2906; 2907; 2908; 29081; 291;
+    2911; 2912; 2913; 2914; 2915; 2918; 29187; 292; 293; 2931; 2932; 296;
+    2961; 2962; 2966; 2967; 2968; 297; 2971; 2972; 2973; 2974; 2975; 2976;
+    31; 32; 321; 322; 3221; 3222; 3223; 3224; 3225; 326; 3261; 3265;
+    3267; 33; 331; 335; 34; 341; 345; 35; 351; 355; 358; 3581;
+    3585; 3586; 36; 37; 38; 39; 391; 392; 393; 394; 395; 397;
+    40; 401; 4011; 4017; 403; 404; 4041; 4047; 405; 408; 4081; 4084;
+    4088; 409; 4091; 4096; 4097; 40971; 40974; 4098; 41; 411; 4111; 4117;
+    413; 416; 418; 4181; 4188; 419; 4191; 4196; 4197; 4198; 42; 421;
+    422; 424; 4246; 4248; 425; 426; 427; 428; 4282; 4284; 4286; 43;
+    431; 437; 438; 4382; 4386; 439; 44; 441; 442; 4421; 4422; 4423;
+    444; 445; 4452; 4455; 44551; 44558; 4456; 44562; 44563; 44566; 44567; 44568;
+    4457; 44571; 44578; 4458; 44581; 44583; 44584; 44586; 44587; 446; 447; 448;
+    4481; 44811; 44812; 4482; 449; 45; 451; 455; 4551; 4558; 456; 4561;
+    45611; 45615; 4562; 45621; 45625; 4563; 4564; 4566; 4567; 457; 458; 4581;
+    4588; 46; 462; 464; 465; 467; 468; 47; 471; 472; 473; 474;
+    4741; 4742; 4746; 475; 4751; 4752; 4756; 476; 4761; 4762; 4768; 477;
+    4771; 4772; 4778; 478; 4781; 48; 481; 486; 487; 4871; 488; 4886;
+    4887; 49; 491; 495; 4951; 4955; 4958; 496; 4962; 4965; 4967; 50;
+    502; 5021; 5022; 503; 5031; 5035; 504; 505; 506; 5061; 5065; 507;
+    508; 5081; 5082; 5088; 509; 51; 511; 5111; 5112; 5113; 5114; 512;
+    5121; 5124; 517; 518; 5181; 5188; 519; 5191; 5193; 5198; 52; 521;
+    522; 523; 524; 53; 58; 59; 590; 5903; 5904; 5906; 5908; 60;
+    601; 602; 6021; 6022; 60221; 60222; 60223; 60224; 60225; 6026; 60261; 60262;
+    60265; 60267; 604; 605; 606; 6061; 6063; 6064; 6068; 607; 608; 609;
+    6098; 603; 6031; 6032; 6037; 61; 611; 612; 6122; 6125; 613; 6132;
+    6135; 614; 615; 6152; 6155; 6156; 616; 6161; 6162; 6163; 61636; 61637;
+    61638; 6164; 6165; 617; 618; 6181; 6183; 6185; 619; 62; 621; 6211;
+    6214; 622; 6221; 6222; 6224; 6225; 6226; 6227; 6228; 623; 6231; 6232;
+    6233; 6234; 6235; 6236; 6237; 6238; 624; 6241; 6242; 6243; 6244; 6247;
+    6248; 625; 6251; 6255; 6256; 6257; 626; 627; 6271; 6272; 6275; 6276;
+    6278; 628; 6281; 6284; 629; 63; 631; 6311; 6314; 6318; 633; 6331;
+    6332; 6333; 6334; 6335; 6338; 635; 6351; 63511; 63512; 63513; 63514; 6352;
+    6353; 6354; 63541; 6358; 637; 6371; 6372; 6374; 6378; 638; 64; 641;
+    6411; 6412; 6413; 6414; 6415; 644; 645; 6451; 6452; 6453; 6454; 6458;
+    646; 647; 6471; 6472; 6474; 6475; 648; 649; 65; 651; 6511; 6516;
+    6518; 653; 654; 6541; 6544; 655; 6551; 6555; 656; 657; 658; 6581;
+    6582; 6583; 6584; 6588; 66; 661; 6611; 66116; 66117; 6612; 6615; 6616;
+    6617; 6618; 66181; 66188; 664; 665; 666; 667; 6671; 6672; 6673; 6674;
+    668; 6683; 67; 672; 678; 68; 681; 6811; 68111; 68112; 6815; 6816;
+    68161; 68162; 6817; 68173; 68174; 686; 6861; 6862; 6865; 6866; 68662; 68665;
+    687; 6871; 6872; 68725; 6873; 6874; 6875; 6876; 69; 691; 695; 6951;
+    6952; 6954; 696; 698; 6981; 6989; 699; 70; 701; 702; 703; 704;
+    705; 706; 707; 708; 7081; 7082; 7083; 7084; 7085; 7086; 7087; 7088;
+    709; 7091; 7092; 7094; 7095; 7096; 7097; 7098; 71; 713; 7133; 71331;
+    71335; 7134; 71341; 71345; 7135; 71351; 71355; 71358; 72; 721; 722; 74;
+    741; 742; 747; 75; 751; 7511; 7516; 7518; 752; 753; 754; 755;
+    7551; 7555; 756; 757; 758; 7581; 7582; 7583; 7584; 7585; 7586; 7587;
+    7588; 76; 761; 7611; 7612; 7616; 7617; 762; 7621; 7626; 7627; 763;
+    7631; 7638; 764; 765; 766; 767; 7671; 7672; 7673; 7674; 768; 7683;
+    77; 772; 778; 78; 781; 7811; 78111; 78112; 7815; 7816; 78161; 78162;
+    7817; 78173; 78174; 786; 7865; 7866; 78662; 78665; 787; 7872; 78725; 7873;
+    7874; 7875; 7876
+  ]
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBanque:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestBanque:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 512
+  }
+  assertion r.applicable
+  assertion r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestTvaRégulariserOuEnAttente:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestTvaRégulariserOuEnAttente:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 4458
+  }
+  assertion r.applicable
+  assertion r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestTvaDéductibleEnAttenteHorsListe:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestTvaDéductibleEnAttenteHorsListe:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 44588
+  }
+  assertion r.applicable
+  assertion non r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestTvaCollectéeEnAttenteHorsListe:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestTvaCollectéeEnAttenteHorsListe:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 44574
+  }
+  assertion r.applicable
+  assertion non r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestPlageDeComptesDAttente:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestPlageDeComptesDAttente:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 472
+  }
+  assertion r.applicable
+  assertion r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestCompteÀDeuxChiffresDUneEnTête:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestCompteÀDeuxChiffresDUneEnTête:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2026-01-01|
+    -- numéro: 62
+  }
+  assertion r.applicable
+  assertion r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestPremierJourDuRèglement2022_06:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestPremierJourDuRèglement2022_06:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2025-01-01|
+    -- numéro: 6811
+  }
+  assertion r.applicable
+  assertion r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestAvantLeRèglement2022_06:
+  résultat r contenu CompteDuPlan
+
+champ d'application TestAvantLeRèglement2022_06:
+  définition r égal à résultat de CompteDuPlan avec {
+    -- date_appréciation: |2024-12-31|
+    -- numéro: 6811
+  }
+  assertion non r.applicable
+  assertion non r.dans_la_liste
+
+#[test]
+déclaration champ d'application TestNombreDeComptes:
+  résultat p contenu PlanDeComptes
+
+champ d'application TestNombreDeComptes:
+  définition p égal à résultat de PlanDeComptes avec {
+    -- date_appréciation: |2026-06-30|
+  }
+  assertion nombre de p.comptes = 831
+```
