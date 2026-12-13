@@ -688,8 +688,10 @@ export function payrollTaxVatGroupExemption(input: { asOf: string; liableOnItsOw
 }
 
 export interface PayrollTaxRates {
-  /** Rates of art. 231, 1 (4,25 %; overseas 2,95 % or 2,55 %, art. 231, 5) and of 2 bis (8,50 % and 13,60 %), in percent. */
+  /** Rates of art. 231, 1 (4,25 %; overseas 2,95 % or 2,55 %, art. 231, 5) and of 2 bis (8,50 % and 13,60 %; 0 overseas, 2 bis, second alinéa), in percent. */
   normalRatePercent: number
+  /** Whether the higher rates of art. 231, 2 bis apply: not to employers established in the overseas departments (2 bis, second alinéa). */
+  higherRatesApply: boolean
   firstHigherRatePercent: number
   secondHigherRatePercent: number
   /** Annual pay limits of the higher rates (art. 231, 2 bis). */
@@ -697,7 +699,7 @@ export interface PayrollTaxRates {
   upperCents: number
 }
 
-/** Rates and pay limits of the taxe sur les salaires for the pay of `year` (CGI art. 231, 1, 2 bis and 5); not applicable for a year whose limits are not published yet. */
+/** Rates and pay limits of the taxe sur les salaires for the pay of `year` and the employer's territory (CGI art. 231, 1, 2 bis and 5: no higher rates overseas); not applicable for a year whose limits are not published yet. */
 export function payrollTaxRates(input: { year: number; territory?: PayrollTaxTerritory }): Dated<PayrollTaxRates> {
   const asOf = `${input.year}-12-31`
   const r = Ts.taxeIndividuelle({ millesimeIn: year(input.year), territoireIn: TERRITORY[input.territory ?? 'mainland'](null), remunerationAnnuelleIn: 0n })
@@ -709,6 +711,7 @@ export function payrollTaxRates(input: { year: number; territory?: PayrollTaxTer
     version: r.texte.tag,
     sources: [versionSource('cgi_231', 'CGI, art. 231', r.texte.tag)],
     normalRatePercent: percent(r.tauxNormal),
+    higherRatesApply: r.tauxMajoresApplicables,
     firstHigherRatePercent: percent(r.tauxPremierMajore),
     secondHigherRatePercent: percent(r.tauxSecondMajore),
     lowerCents: cents(limits.seuilBas),

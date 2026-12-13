@@ -80,8 +80,12 @@ déclaration champ d'application TaxeIndividuelle:
   résultat texte contenu Texte
   résultat seuils_connus contenu booléen
   résultat taux_normal contenu décimal
+  # 2 bis, second alinéa : les taux majorés ne s'appliquent pas aux
+  # rémunérations versées par les employeurs établis dans les départements
+  # d'outre-mer.
+  résultat taux_majorés_applicables contenu booléen
   # Taux majorés du 2 bis, premier alinéa, donnés en résultat pour que l'API
-  # les expose.
+  # les expose ; nuls dans les départements d'outre-mer (second alinéa).
   résultat taux_premier_majoré contenu décimal
   résultat taux_second_majoré contenu décimal
   résultat base_taux_normal contenu argent
@@ -1821,14 +1825,15 @@ champ d'application TaxeIndividuelle:
 
   # 2 bis, second alinéa : pas de taux majorés pour les employeurs établis
   # dans les départements d'outre-mer.
+  définition taux_majorés_applicables égal à territoire sous forme Métropole
   définition base_premier_taux_majoré égal à
-    si non (territoire sous forme Métropole)
+    si non taux_majorés_applicables
        ou rémunération_annuelle <= seuils.seuil_bas alors 0 €
     sinon si rémunération_annuelle >= seuils.seuil_haut alors
       seuils.seuil_haut - seuils.seuil_bas
     sinon rémunération_annuelle - seuils.seuil_bas
   définition base_second_taux_majoré égal à
-    si non (territoire sous forme Métropole)
+    si non taux_majorés_applicables
        ou rémunération_annuelle <= seuils.seuil_haut alors 0 €
     sinon rémunération_annuelle - seuils.seuil_haut
   définition base_taux_normal égal à
@@ -1837,8 +1842,10 @@ champ d'application TaxeIndividuelle:
 
   # 2 bis, premier alinéa : 8,50 % pour la fraction comprise entre les deux
   # limites, 13,60 % pour la fraction qui excède la seconde.
-  définition taux_premier_majoré égal à 8,50 %
-  définition taux_second_majoré égal à 13,60 %
+  définition taux_premier_majoré égal à
+    si taux_majorés_applicables alors 8,50 % sinon 0,0
+  définition taux_second_majoré égal à
+    si taux_majorés_applicables alors 13,60 % sinon 0,0
   définition taxe égal à
     base_taux_normal * taux_normal
     + base_premier_taux_majoré * taux_premier_majoré
@@ -2067,5 +2074,10 @@ champ d'application TestParamètres:
   assertion métropole.taux_premier_majoré = 8,5 %
   assertion métropole.taux_second_majoré = 13,6 %
   assertion guyane.taux_normal = 2,55 %
+  # 2 bis, second alinéa : pas de taux majorés outre-mer.
+  assertion métropole.taux_majorés_applicables
+  assertion non guyane.taux_majorés_applicables
+  assertion guyane.taux_premier_majoré = 0,0
+  assertion guyane.taux_second_majoré = 0,0
   assertion assujettissement.part_assujettie_minimale = 90 %
 ```
