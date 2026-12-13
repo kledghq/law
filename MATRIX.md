@@ -17,8 +17,8 @@ Articles: files of the text held here. The other columns count the articles Kled
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
 | [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 90 | 0 | 0 |
-| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 45 | 0 | 0 |
-| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 70 | 0 | 0 |
+| [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 46 | 0 | 0 |
+| [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 75 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 69 | 0 | 0 |
 | [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 11 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
@@ -26,7 +26,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 2 | 0 | 0 |
 | [Livre des procédures fiscales](codes/livre_des_procedures_fiscales/README.md) | 925 | 3 | 2 | 0 | 0 |
 | [Code général des impôts, annexe IV](codes/code_general_des_impots_annexe_4/README.md) | 479 | 2 | 3 | 0 | 0 |
-| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 3 | 0 | 0 |
+| [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 4 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
 | [Textes non codifies](codes/textes_non_codifies) | 2406 | 0 | 38 | 0 | 0 |
