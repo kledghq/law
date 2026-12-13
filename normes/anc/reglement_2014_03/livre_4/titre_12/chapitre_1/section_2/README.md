@@ -11,4 +11,4 @@
 - [Article 1212-26](article_1212_26.md)
 - [Article 1212-27](article_1212_27.md)
 - [Article 1212-28](article_1212_28.catala_fr): in Catala, module Pcg_1212_28
-- [Article 1212-29](article_1212_29.md)
+- [Article 1212-29](article_1212_29.catala_fr): in Catala, module Pcg_1212_29

@@ -18,6 +18,13 @@ aucune n'est la TVA sur encaissements ; l'entité en ouvre une (article
 ou du trimestre. En cas d'autoliquidation, l'article veut deux TVA de même
 montant, à payer dans un sous-compte de 4457, à récupérer dans un sous-compte
 de 4456 ; 4452 est la TVA due intracommunautaire.
+`ImpôtSurLesBénéfices` donne l'écriture de l'impôt dû (695 au débit, 444
+au crédit), de ses règlements (444 au débit, un compte de trésorerie que
+l'article ne numérote pas au crédit) et de la créance de report en arrière
+(699). `AutresImpôts` donne celle des autres impôts et taxes : 447 au crédit,
+au débit le « compte de charges intéressé », que seule la liste des comptes
+nomme (6311 pour la taxe sur les salaires, 63511 pour la contribution
+économique territoriale...).
 
 ```catala-metadata
 déclaration énumération Sens:
@@ -57,6 +64,38 @@ déclaration champ d'application Liquidation:
   résultat compte_débité contenu entier
   résultat compte_crédité contenu entier
   résultat compte_de_la_taxe_à_verser contenu entier
+
+déclaration champ d'application ImpôtSurLesBénéfices:
+  # L'impôt dû : crédit de 444 par le débit de 695.
+  résultat compte_de_l_état contenu entier
+  résultat compte_de_charge contenu entier
+  # Acomptes et solde : débit de 444 par le crédit d'un compte de
+  # trésorerie, que l'article ne numérote pas.
+  résultat règlement_par_un_compte_de_trésorerie contenu booléen
+  # Créance de report en arrière : débit de 444 par le crédit de 699.
+  résultat compte_du_report_en_arrière contenu entier
+
+déclaration énumération AutreImpôt:
+  # 6311 « Taxe sur les salaires ».
+  -- TaxeSurLesSalaires
+  # 63511 « Contribution économique territoriale » (CFE et CVAE).
+  -- ContributionÉconomiqueTerritoriale
+  # 63512 « Taxes foncières ».
+  -- TaxesFoncières
+  # 63513 « Autres impôts locaux ».
+  -- AutresImpôtsLocaux
+  # 63514 « Taxe sur les véhicules des sociétés ».
+  -- TaxeSurLesVéhiculesDesSociétés
+  # 6354 « Droits d'enregistrement et de timbre ».
+  -- DroitsDEnregistrementEtDeTimbre
+
+déclaration champ d'application AutresImpôts:
+  entrée impôt contenu AutreImpôt
+  # Crédité de l'impôt dû : 447.
+  résultat compte_crédité contenu entier
+  # Le « compte de charges intéressé », de la liste des comptes (article
+  # 1121-1), non du présent article.
+  résultat compte_de_charge contenu entier
 ```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 167
@@ -232,6 +271,33 @@ champ d'application Liquidation:
   définition compte_débité égal à 4457
   définition compte_crédité égal à 4456
   définition compte_de_la_taxe_à_verser égal à 4455
+
+champ d'application ImpôtSurLesBénéfices:
+  # « Le compte 444 « État - Impôts sur les bénéfices » est crédité du
+  # montant des impôts sur les bénéfices dus à l'État par le débit du compte
+  # 695 « Impôts sur les bénéfices ». Il est débité du montant des acomptes
+  # et du solde des règlements effectués par le crédit d'un compte de
+  # trésorerie. »
+  définition compte_de_l_état égal à 444
+  définition compte_de_charge égal à 695
+  définition règlement_par_un_compte_de_trésorerie égal à vrai
+  # « Le compte 444 est également débité du montant de la créance résultant
+  # du report en arrière du déficit par le crédit du compte 699 ».
+  définition compte_du_report_en_arrière égal à 699
+
+champ d'application AutresImpôts:
+  # « Le compte 447 [...] est crédité du montant de tous les autres impôts et
+  # taxes dus par l'entité par le débit des comptes de charges intéressés. »
+  définition compte_crédité égal à 447
+  # Les comptes de charges de la liste (article 1121-1).
+  définition compte_de_charge égal à
+    selon impôt sous forme
+    -- TaxeSurLesSalaires: 6311
+    -- ContributionÉconomiqueTerritoriale: 63511
+    -- TaxesFoncières: 63512
+    -- AutresImpôtsLocaux: 63513
+    -- TaxeSurLesVéhiculesDesSociétés: 63514
+    -- DroitsDEnregistrementEtDeTimbre: 6354
 ```
 
 ### Tests
@@ -342,3 +408,36 @@ champ d'application TestLiquidation:
   assertion r.compte_crédité = 4456
   assertion r.compte_de_la_taxe_à_verser = 4455
 ```
+
+#[test]
+déclaration champ d'application TestImpôtSurLesBénéfices:
+  résultat r contenu ImpôtSurLesBénéfices
+
+champ d'application TestImpôtSurLesBénéfices:
+  définition r égal à résultat de ImpôtSurLesBénéfices avec { }
+  assertion r.compte_de_l_état = 444
+  assertion r.compte_de_charge = 695
+  assertion r.règlement_par_un_compte_de_trésorerie
+  assertion r.compte_du_report_en_arrière = 699
+
+#[test]
+déclaration champ d'application TestTaxeSurLesSalaires:
+  résultat r contenu AutresImpôts
+
+champ d'application TestTaxeSurLesSalaires:
+  définition r égal à résultat de AutresImpôts avec {
+    -- impôt: TaxeSurLesSalaires
+  }
+  assertion r.compte_crédité = 447
+  assertion r.compte_de_charge = 6311
+
+#[test]
+déclaration champ d'application TestCfe:
+  résultat r contenu AutresImpôts
+
+champ d'application TestCfe:
+  définition r égal à résultat de AutresImpôts avec {
+    -- impôt: ContributionÉconomiqueTerritoriale
+  }
+  assertion r.compte_crédité = 447
+  assertion r.compte_de_charge = 63511

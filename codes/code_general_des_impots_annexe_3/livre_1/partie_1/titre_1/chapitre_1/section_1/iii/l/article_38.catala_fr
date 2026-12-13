@@ -1,0 +1,287 @@
+> Module Cgian3_38
+
+## Code général des impôts, annexe III, article 38
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre Ier : Impôt sur le revenu ; Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; III : Bénéfices industriels et commerciaux ; L : Déclarations et documents_
+
+**Les documents joints à la déclaration de résultat.** Une seule rédaction
+depuis le 6 septembre 2012 (LEGIARTI000026348040). Le champ DocumentsJoints
+donne la liste des documents que le II (contribuables de l'article 53 A, le
+régime réel normal) ou le III (contribuables de l'article 302 septies A bis,
+le régime simplifié) demande de joindre, dans l'ordre du texte : le tableau
+de la valeur ajoutée du II 3° seulement pour qui est soumis au II de
+l'article 1586 octies, le tableau des écarts de réévaluation « le cas
+échéant », les deux listes du III seulement pour les personnes morales. Le
+numéro des tableaux de la DGFiP qui portent chaque document (2050 à 2059-G,
+2033-A à 2033-G) n'est pas dans le texte. Avant le 6 septembre 2012, aucune
+rédaction n'est tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian338_2012_09_06
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Régime:
+  # Article 53 A du CGI : régime réel normal.
+  -- RéelNormal
+  # Article 302 septies A bis du CGI : régime simplifié.
+  -- RéelSimplifié
+
+déclaration énumération Document:
+  -- Bilan
+  -- CompteDeRésultat
+  -- BilanSimplifié
+  -- CompteDeRésultatSimplifié
+  -- TableauDesImmobilisations
+  -- TableauDesAmortissements
+  -- TableauDesProvisions
+  -- ÉtatDesÉchéancesDesCréancesEtDesDettes
+  -- ListeDesDétenteursDAuMoinsDixPourCent
+  -- ListeDesFilialesEtParticipations
+  -- TableauDeLaValeurAjoutée
+  -- InformationDétaillée
+  -- TableauDeDéterminationDuRésultatFiscal
+  -- ÉtatDesDéficitsEtDesProvisionsNonDéductibles
+  -- ÉtatDesRenseignementsDivers
+  -- TableauDesPlusValuesEtMoinsValues
+  -- TableauDesÉcartsDeRéévaluation
+  -- RelevéDesProvisions
+  -- RelevéDesProvisionsNonDéductibles
+  -- ÉtatDesDéficits
+
+déclaration champ d'application DocumentsJoints:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  entrée personne_morale contenu booléen
+  # Soumis à l'obligation du II de l'article 1586 octies du CGI.
+  entrée valeur_ajoutée_à_déclarer contenu booléen
+  # Une réévaluation a été pratiquée (« le cas échéant »).
+  entrée écarts_de_réévaluation contenu booléen
+  interne texte contenu Texte
+  résultat documents contenu liste de Document
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2012-09-06|
+  conséquence égal à Cgian338_2012_09_06
+```
+
+### Version à compter du 2012-09-06 | LEGIARTI000026348040
+
+I. - La déclaration dont la production est prévue aux articles 53 A et 302
+septies A bis du code général des impôts et ses annexes bis et ter doivent
+mentionner :
+
+a. La récapitulation des éléments concourant à la détermination du résultat,
+ainsi que le montant des recettes nettes soumises à la contribution mentionnée
+à l'article 234 nonies du code général des impôts ;
+
+b. Le nom et l'adresse du ou des comptables ou experts chargés de tenir la
+comptabilité ou d'en contrôler les résultats généraux en précisant si ces
+techniciens font partie ou non du personnel salarié de l'entreprise ;
+
+c. Eventuellement le nom et l'adresse du centre de gestion agréé auquel le
+contribuable a adhéré ;
+
+d. Les renseignements nécessaires à l'établissement et au contrôle de l'impôt.
+
+I bis. - (Sans objet).
+
+II. - Les contribuables visés à l'article 53 A du code général des impôts sont
+tenus de joindre à la déclaration et aux annexes visées au I, le bilan, le
+compte de résultat, le tableau des immobilisations, le tableau des
+amortissements, le tableau des provisions et l'état des échéances des créances
+et des dettes.
+
+Ils doivent également joindre :
+
+1° la liste, suivant le modèle fourni par l'administration, des personnes
+détenant au moins 10 % de leur capital, en précisant pour chacune d'entre
+elles le nombre de parts ou d'actions et le taux de détention et, pour les
+personnes morales, leur dénomination, adresse et numéro d'identification au
+répertoire national des établissements (numéro SIRET), pour les personnes
+physiques leurs nom, prénoms, adresse, date et lieu de naissance ;
+
+2° la liste, suivant modèle fourni par l'administration, de leurs filiales et
+de leurs participations, en précisant pour chacune d'entre elles le taux de
+détention et son numéro d'identification au répertoire national des
+établissements (numéro SIRET) ;
+
+3° le tableau de calcul de la valeur ajoutée définie à l'article 1586 sexies
+du code précité, suivant le modèle établi par l'administration, lorsqu'ils
+sont soumis à l'obligation prévue au II de l'article 1586 octies du même code
+;
+
+4° une information détaillée ayant trait aux points suivants :
+
+a. dérogations aux prescriptions comptables ;
+
+b. modifications affectant les méthodes d'évaluation et la présentation de
+comptes annuels ;
+
+c. produits à recevoir et charges à payer ;
+
+d. produits et charges figurant au bilan sous les postes comptes de
+régularisation.
+
+Les contribuables ayant la qualité de commerçant sont tenus de produire, sur
+demande de l'administration, les éléments de l'annexe comptable qui ne sont
+pas énumérés ci-dessus.
+
+Doivent en outre être joints à la déclaration le tableau de détermination du
+résultat fiscal, l'état des déficits et des provisions non déductibles, l'état
+des renseignements divers, le tableau des éléments soumis au régime fiscal des
+plus-values moins-values et, le cas échéant, le tableau des écarts de
+réévaluation.
+
+III. - Les contribuables visés à l'article 302 septies A bis du code général
+des impôts sont tenus de joindre à la déclaration et aux annexes visées au I
+le bilan et le compte de résultats simplifiés, les tableaux des
+immobilisations, des amortissements et des éléments soumis au régime fiscal
+des plus-values et moins-values, le relevé des provisions, le relevé des
+provisions non déductibles, l'état des déficits et, le cas échéant, le tableau
+des écarts de réévaluation.
+
+Les personnes morales doivent également joindre :
+
+1° la liste, suivant modèle fourni par l'administration, des personnes
+détenant au moins 10 % de leur capital, en précisant pour chacune d'entre
+elles le nombre de parts ou d'actions et le taux de détention et, pour les
+personnes morales, leur dénomination, adresse et numéro d'identification au
+répertoire national des établissements (numéro SIRET), pour les personnes
+physiques leurs nom, prénoms, adresse, date et lieu de naissance ;
+
+2° la liste, suivant modèle fourni par l'administration, de leurs filiales et
+de leurs participations, en précisant pour chacune d'entre elles le taux de
+détention et son numéro d'identification au répertoire national des
+établissements (numéro SIRET).
+
+IV. - Les déclarations et les documents qui y sont joints doivent être remis
+en double exemplaire au service des impôts du siège de la direction de
+l'entreprise ou, à défaut, du lieu du principal établissement.
+
+Par dérogation au premier alinéa :
+
+1° les personnes physiques qui exercent une activité professionnelle dans la
+Principauté de Monaco déposent leur déclaration auprès du service désigné par
+le ministre chargé du budget ;
+
+2° les sociétés ayant pour objet la construction d'immeubles en vue de la
+vente et dont l'activité porte sur un seul immeuble ou groupe d'immeubles
+souscrivent cette déclaration auprès du service des impôts du lieu de
+situation des constructions.
+
+Il en est délivré récépissé sur demande du contribuable.
+
+```catala
+champ d'application DocumentsJoints:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition documents sous condition texte sous forme Cgian338_2012_09_06
+  conséquence égal à
+    soit réévaluation égal à
+      si écarts_de_réévaluation alors [TableauDesÉcartsDeRéévaluation]
+      sinon []
+    dans
+    selon régime sous forme
+    # II : « le bilan, le compte de résultat, le tableau des
+    # immobilisations, le tableau des amortissements, le tableau des
+    # provisions et l'état des échéances des créances et des dettes » ; 1° à
+    # 4° ; « le tableau de détermination du résultat fiscal, l'état des
+    # déficits et des provisions non déductibles, l'état des renseignements
+    # divers, le tableau des éléments soumis au régime fiscal des plus-values
+    # moins-values et, le cas échéant, le tableau des écarts de
+    # réévaluation ».
+    -- RéelNormal:
+      [Bilan; CompteDeRésultat; TableauDesImmobilisations;
+       TableauDesAmortissements; TableauDesProvisions;
+       ÉtatDesÉchéancesDesCréancesEtDesDettes;
+       ListeDesDétenteursDAuMoinsDixPourCent;
+       ListeDesFilialesEtParticipations]
+      ++ (si valeur_ajoutée_à_déclarer alors [TableauDeLaValeurAjoutée]
+          sinon [])
+      ++ [InformationDétaillée; TableauDeDéterminationDuRésultatFiscal;
+          ÉtatDesDéficitsEtDesProvisionsNonDéductibles;
+          ÉtatDesRenseignementsDivers; TableauDesPlusValuesEtMoinsValues]
+      ++ réévaluation
+    # III : « le bilan et le compte de résultats simplifiés, les tableaux
+    # des immobilisations, des amortissements et des éléments soumis au
+    # régime fiscal des plus-values et moins-values, le relevé des
+    # provisions, le relevé des provisions non déductibles, l'état des
+    # déficits et, le cas échéant, le tableau des écarts de réévaluation » ;
+    # « Les personnes morales doivent également joindre » les listes du 1° et
+    # du 2°.
+    -- RéelSimplifié:
+      [BilanSimplifié; CompteDeRésultatSimplifié; TableauDesImmobilisations;
+       TableauDesAmortissements; TableauDesPlusValuesEtMoinsValues;
+       RelevéDesProvisions; RelevéDesProvisionsNonDéductibles;
+       ÉtatDesDéficits]
+      ++ réévaluation
+      ++ (si personne_morale
+          alors [ListeDesDétenteursDAuMoinsDixPourCent;
+                 ListeDesFilialesEtParticipations]
+          sinon [])
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2012-09-05| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSimplifiéSociété:
+  résultat r contenu DocumentsJoints
+
+champ d'application TestSimplifiéSociété:
+  définition r égal à résultat de DocumentsJoints avec {
+    -- date_appréciation: |2025-12-31|
+    -- régime: RéelSimplifié
+    -- personne_morale: vrai
+    -- valeur_ajoutée_à_déclarer: faux
+    -- écarts_de_réévaluation: faux
+  }
+  assertion r.documents =
+    [BilanSimplifié; CompteDeRésultatSimplifié; TableauDesImmobilisations;
+     TableauDesAmortissements; TableauDesPlusValuesEtMoinsValues;
+     RelevéDesProvisions; RelevéDesProvisionsNonDéductibles; ÉtatDesDéficits;
+     ListeDesDétenteursDAuMoinsDixPourCent; ListeDesFilialesEtParticipations]
+
+#[test]
+déclaration champ d'application TestNormal:
+  résultat r contenu DocumentsJoints
+
+champ d'application TestNormal:
+  définition r égal à résultat de DocumentsJoints avec {
+    -- date_appréciation: |2012-09-06|
+    -- régime: RéelNormal
+    -- personne_morale: vrai
+    -- valeur_ajoutée_à_déclarer: vrai
+    -- écarts_de_réévaluation: vrai
+  }
+  assertion nombre de r.documents = 15
+  assertion existe d parmi r.documents tel que d sous forme TableauDeLaValeurAjoutée
+  assertion existe d parmi r.documents tel que d sous forme TableauDesÉcartsDeRéévaluation
+  assertion non (existe d parmi r.documents tel que d sous forme BilanSimplifié)
+```

@@ -34,6 +34,24 @@ taux, les taxes assimilées de l'annexe n° 3310 A, l'accise par produit) est
 une entrée. La TVA brute ne s'inscrit jamais en négatif (notice, « TVA
 brute ») : `montant_négatif` le signale, sans rien corriger.
 
+Les autres champs disent où le formulaire et la notice placent un montant :
+
+- CodeDeCase : le code imprimé à côté de chaque ligne (08 : 0207, I1 : 0210,
+  21 : 0059, 32 : 9992...) ;
+- LigneDuTaux : la ligne de TVA brute qui porte un taux, selon que
+  l'opération est réalisée en France continentale, en Corse, dans les DOM,
+  à l'importation ou sur des produits pétroliers ; les taux qu'aucune ligne
+  ne nomme sont Absent (ligne 13, « Anciens taux », au déclarant) ;
+- LigneDeRégularisation : ligne 15 pour la TVA antérieurement déduite à
+  reverser, ligne 21 pour un complément de déduction, ligne 21 « dont
+  régularisation sur de la TVA collectée » pour la taxe acquittée sur des
+  opérations impayées, résiliées, annulées ou réduites, et le cadre de la
+  ligne 22A pour le coefficient de taxation forfaitaire.
+
+La taxe des acquisitions intracommunautaires de la ligne B2 se reporte
+« impérativement » ligne 17, celle des importations déductible ligne 24 :
+ce sont des « dont » que le déclarant remplit.
+
 ```catala-metadata
 déclaration champ d'application DécompteTva:
   # Taxe de chaque ligne de TVA brute, lignes 08 à 5B (taux, importations,
@@ -70,6 +88,119 @@ déclaration champ d'application DécompteTva:
   résultat ligne_z5 contenu argent
   résultat ligne_ab contenu argent
   résultat ligne_32 contenu argent
+
+déclaration énumération LigneDuCadreB:
+  -- Ligne08
+  -- Ligne09
+  -- Ligne9B
+  -- Ligne10
+  -- Ligne11
+  -- LigneT1
+  -- LigneT2
+  -- LigneTC
+  -- LigneT3
+  -- LigneT4
+  -- LigneT5
+  -- LigneT6
+  -- LigneT7
+  -- Ligne13
+  -- LigneP1
+  -- LigneP2
+  -- LigneI1
+  -- LigneI2
+  -- LigneI3
+  -- LigneI4
+  -- LigneI5
+  -- LigneI6
+  -- Ligne15
+  -- Ligne5B
+  -- Ligne17
+  -- Ligne18
+  -- Ligne19
+  -- Ligne20
+  -- Ligne21
+  -- Ligne22
+  -- Ligne2C
+  -- Ligne24
+  -- Ligne2E
+  -- Ligne25
+  -- LigneTD
+  -- LigneX1
+  -- LigneX2
+  -- LigneX3
+  -- LigneXA
+  -- LigneM1
+  -- LigneM2
+  -- LigneM3
+  -- LigneY1
+  -- LigneY2
+  -- LigneY3
+  -- LigneYA
+  -- LigneM4
+  -- LigneM5
+  -- LigneM6
+  -- LigneZ1
+  -- LigneZ2
+  -- LigneZ3
+  -- LigneZB
+  -- LigneM7
+  -- LigneM8
+  -- LigneM9
+  -- Ligne26
+  -- LigneAA
+  -- Ligne27
+  -- LigneY5
+  -- LigneY6
+  -- LigneX5
+  -- Ligne28
+  -- Ligne29
+  -- LigneZ5
+  -- LigneAB
+  -- Ligne32
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreB
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
+
+déclaration énumération Lieu:
+  # France continentale (métropole hors Corse).
+  -- FranceContinentale
+  -- Corse
+  -- Dom
+  # Importations (autres que les produits pétroliers).
+  -- Importation
+  # Mises à la consommation de produits pétroliers.
+  -- ProduitsPétroliers
+
+déclaration champ d'application LigneDuTaux:
+  entrée lieu contenu Lieu
+  # Le taux, en pour cent (20,0 ; 5,5...).
+  entrée taux contenu décimal
+  # La ligne de TVA brute imprimée pour ce taux ; Absent : aucune ligne ne
+  # le nomme (la ligne 13, « Anciens taux », reste au déclarant).
+  résultat ligne contenu optionnel de LigneDuCadreB
+
+déclaration énumération Régularisation:
+  # Reversement de la TVA antérieurement déduite (avoirs reçus, variation du
+  # pourcentage de déduction, art. 207 de l'annexe II, déductions à tort...).
+  -- ReversementDeTaxeDéduite
+  # Complément de taxe déductible (déduction omise, variation du pourcentage
+  # de déduction, art. 207 de l'annexe II, transfert de droits reçu).
+  -- ComplémentDeDéduction
+  # Taxe acquittée à tort, sur chèques impayés ou sur opérations impayées,
+  # résiliées, annulées ou réduites après facture : ligne 21, individualisée
+  # sous « dont régularisation sur de la TVA collectée ».
+  -- TaxeCollectéeÀRécupérer
+  -- CoefficientDeTaxationForfaitaire
+
+déclaration champ d'application LigneDeRégularisation:
+  entrée régularisation contenu Régularisation
+  # La ligne ; Absent pour le coefficient, inscrit au cadre de la ligne 22A,
+  # qui n'a pas de case de montant.
+  résultat ligne contenu optionnel de LigneDuCadreB
+  résultat cadre_22a contenu booléen
+  résultat dont_tva_collectée contenu booléen
 ```
 
 ### Formulaire
@@ -1018,6 +1149,141 @@ champ d'application DécompteTva:
     ligne_25 >= (si fin_d_année alors 150 € sinon 760 €)
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne08: 207
+    -- Ligne09: 105
+    -- Ligne9B: 151
+    -- Ligne10: 201
+    -- Ligne11: 100
+    -- LigneT1: 1120
+    -- LigneT2: 1110
+    -- LigneTC: 1090
+    -- LigneT3: 1081
+    -- LigneT4: 1050
+    -- LigneT5: 1040
+    -- LigneT6: 1010
+    -- LigneT7: 990
+    -- Ligne13: 900
+    -- LigneP1: 208
+    -- LigneP2: 152
+    -- LigneI1: 210
+    -- LigneI2: 211
+    -- LigneI3: 212
+    -- LigneI4: 213
+    -- LigneI5: 214
+    -- LigneI6: 215
+    -- Ligne15: 600
+    -- Ligne5B: 602
+    -- Ligne17: 35
+    -- Ligne18: 38
+    -- Ligne19: 703
+    -- Ligne20: 702
+    -- Ligne21: 59
+    -- Ligne22: 8001
+    -- Ligne2C: 603
+    -- Ligne24: 710
+    -- Ligne2E: 711
+    -- Ligne25: 705
+    -- LigneTD: 8900
+    -- LigneX1: 8100
+    -- LigneX2: 8101
+    -- LigneX3: 8102
+    -- LigneXA: 8105
+    -- LigneM1: 8200
+    -- LigneM2: 8201
+    -- LigneM3: 8202
+    -- LigneY1: 8110
+    -- LigneY2: 8111
+    -- LigneY3: 8112
+    -- LigneYA: 8115
+    -- LigneM4: 8210
+    -- LigneM5: 8211
+    -- LigneM6: 8212
+    -- LigneZ1: 8120
+    -- LigneZ2: 8121
+    -- LigneZ3: 8122
+    -- LigneZB: 8125
+    -- LigneM7: 8220
+    -- LigneM8: 8221
+    -- LigneM9: 8222
+    -- Ligne26: 8002
+    -- LigneAA: 8005
+    -- Ligne27: 8003
+    -- LigneY5: 8113
+    -- LigneY6: 8114
+    -- LigneX5: 8103
+    -- Ligne28: 8901
+    -- Ligne29: 9979
+    -- LigneZ5: 8123
+    -- LigneAB: 9991
+    -- Ligne32: 9992
+
+champ d'application LigneDuTaux:
+  # Les intitulés des lignes : « 08 Taux normal 20 % », « 09 Taux réduit
+  # 5,5 % », « 9B Taux réduit 10 % », « T6 Opérations réalisées en France
+  # continentale au taux de 2,1 % » ; DOM : « 10 Taux normal 8,5 % »,
+  # « 11 Taux réduit 2,1 % », « T1 [...] 1,75 % », « T2 [...] 1,05 % » ;
+  # Corse : TC 13 %, T3 10 %, T4 2,1 %, T5 0,9 % ; « Importations » : I1
+  # 20 %, I2 10 %, I3 8,5 %, I4 5,5 %, I5 2,1 %, I6 1,05 % ; « Produits
+  # pétroliers » : P1 20 %, P2 13 %.
+  définition ligne égal à
+    selon lieu sous forme
+    -- FranceContinentale:
+      si taux = 20,0 alors Présent contenu Ligne08
+      sinon si taux = 5,5 alors Présent contenu Ligne09
+      sinon si taux = 10,0 alors Présent contenu Ligne9B
+      sinon si taux = 2,1 alors Présent contenu LigneT6
+      sinon Absent
+    -- Dom:
+      si taux = 8,5 alors Présent contenu Ligne10
+      sinon si taux = 2,1 alors Présent contenu Ligne11
+      sinon si taux = 1,75 alors Présent contenu LigneT1
+      sinon si taux = 1,05 alors Présent contenu LigneT2
+      sinon Absent
+    -- Corse:
+      si taux = 13,0 alors Présent contenu LigneTC
+      sinon si taux = 10,0 alors Présent contenu LigneT3
+      sinon si taux = 2,1 alors Présent contenu LigneT4
+      sinon si taux = 0,9 alors Présent contenu LigneT5
+      sinon Absent
+    -- Importation:
+      si taux = 20,0 alors Présent contenu LigneI1
+      sinon si taux = 10,0 alors Présent contenu LigneI2
+      sinon si taux = 8,5 alors Présent contenu LigneI3
+      sinon si taux = 5,5 alors Présent contenu LigneI4
+      sinon si taux = 2,1 alors Présent contenu LigneI5
+      sinon si taux = 1,05 alors Présent contenu LigneI6
+      sinon Absent
+    -- ProduitsPétroliers:
+      si taux = 20,0 alors Présent contenu LigneP1
+      sinon si taux = 13,0 alors Présent contenu LigneP2
+      sinon Absent
+
+champ d'application LigneDeRégularisation:
+  # Notice, ligne 15 : « au reversement de la TVA antérieurement déduite
+  # lorsque des régularisations de déductions sont nécessaires » ; ligne 21 :
+  # « le complément de la taxe déductible » ; « La TVA, acquittée au titre
+  # des opérations énoncées aux deux derniers tirets, doit être
+  # individualisée à la rubrique « (dont régularisation sur de la TVA
+  # collectée…) » qui figure sous la ligne 21 » ; « Le coefficient de
+  # taxation forfaitaire ainsi calculé doit être inscrit dans le cadre
+  # spécifique prévu à la ligne 22A ».
+  définition ligne égal à
+    selon régularisation sous forme
+    -- ReversementDeTaxeDéduite: Présent contenu Ligne15
+    -- ComplémentDeDéduction: Présent contenu Ligne21
+    -- TaxeCollectéeÀRécupérer: Présent contenu Ligne21
+    -- CoefficientDeTaxationForfaitaire: Absent
+  définition cadre_22a égal à
+    régularisation sous forme CoefficientDeTaxationForfaitaire
+  définition dont_tva_collectée égal à
+    régularisation sous forme TaxeCollectéeÀRécupérer
+```
+
 ### Tests
 
 ```catala
@@ -1147,4 +1413,66 @@ champ d'application TestMontantsAuDelàDe2Puissance31:
   assertion r.ligne_23 = 21 474 836 €
   assertion r.ligne_32 = 21 474 838 €
   assertion non r.montant_négatif
+
+#[test]
+déclaration champ d'application TestCodesDuCadreB:
+  résultat l08 contenu CodeDeCase
+  résultat i1 contenu CodeDeCase
+  résultat l21 contenu CodeDeCase
+  résultat l32 contenu CodeDeCase
+
+champ d'application TestCodesDuCadreB:
+  définition l08 égal à résultat de CodeDeCase avec { -- ligne: Ligne08 }
+  définition i1 égal à résultat de CodeDeCase avec { -- ligne: LigneI1 }
+  définition l21 égal à résultat de CodeDeCase avec { -- ligne: Ligne21 }
+  définition l32 égal à résultat de CodeDeCase avec { -- ligne: Ligne32 }
+  assertion l08.code = 207
+  assertion i1.code = 210
+  assertion l21.code = 59
+  assertion l32.code = 9992
+
+#[test]
+déclaration champ d'application TestLignesDesTaux:
+  résultat normal contenu LigneDuTaux
+  résultat import_reduit contenu LigneDuTaux
+  résultat import_dom contenu LigneDuTaux
+  résultat corse contenu LigneDuTaux
+  résultat inconnu contenu LigneDuTaux
+
+champ d'application TestLignesDesTaux:
+  définition normal égal à résultat de LigneDuTaux avec {
+    -- lieu: FranceContinentale -- taux: 20,0 }
+  définition import_reduit égal à résultat de LigneDuTaux avec {
+    -- lieu: Importation -- taux: 5,5 }
+  définition import_dom égal à résultat de LigneDuTaux avec {
+    -- lieu: Importation -- taux: 1,05 }
+  définition corse égal à résultat de LigneDuTaux avec {
+    -- lieu: Corse -- taux: 0,9 }
+  définition inconnu égal à résultat de LigneDuTaux avec {
+    -- lieu: FranceContinentale -- taux: 7,0 }
+  assertion normal.ligne = Présent contenu Ligne08
+  assertion import_reduit.ligne = Présent contenu LigneI4
+  assertion import_dom.ligne = Présent contenu LigneI6
+  assertion corse.ligne = Présent contenu LigneT5
+  assertion inconnu.ligne = Absent
+
+#[test]
+déclaration champ d'application TestRégularisations:
+  résultat reversement contenu LigneDeRégularisation
+  résultat impayé contenu LigneDeRégularisation
+  résultat coefficient contenu LigneDeRégularisation
+
+champ d'application TestRégularisations:
+  définition reversement égal à résultat de LigneDeRégularisation avec {
+    -- régularisation: ReversementDeTaxeDéduite }
+  définition impayé égal à résultat de LigneDeRégularisation avec {
+    -- régularisation: TaxeCollectéeÀRécupérer }
+  définition coefficient égal à résultat de LigneDeRégularisation avec {
+    -- régularisation: CoefficientDeTaxationForfaitaire }
+  assertion reversement.ligne = Présent contenu Ligne15
+  assertion non reversement.dont_tva_collectée
+  assertion impayé.ligne = Présent contenu Ligne21
+  assertion impayé.dont_tva_collectée
+  assertion coefficient.ligne = Absent
+  assertion coefficient.cadre_22a
 ```

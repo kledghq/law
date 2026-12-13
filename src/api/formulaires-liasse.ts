@@ -369,6 +369,52 @@ export interface DeficitsFollowUp<K extends string> {
   excessImputation: boolean
 }
 
+export interface Form2033DMiscellaneousInput {
+  millesime: number
+  /** 381: optional social contributions of the operator; 325 and 327: of which Madelin (CGI art. 154 bis) and retirement savings plans. */
+  optionalContributionsCents?: number
+  madelinCents?: number
+  retirementPlanCents?: number
+  /** 374: VAT collected; 378: VAT deductible on goods and services. */
+  collectedVatCents?: number
+  deductibleVatCents?: number
+  /** 399: personal withdrawals of the operator. */
+  withdrawalsCents?: number
+  /** 398: aids of CGI art. 238 bis; 397: investment of art. 217 octies. */
+  patronageAidsCents?: number
+  investment217OctiesCents?: number
+}
+
+export interface Form2033DMiscellaneous {
+  lines: Euros<'381' | '325' | '327' | '374' | '378' | '399' | '398' | '397'>
+  /** A « dont » (325 or 327) exceeds 381. */
+  dontExceeds: boolean
+}
+
+/** 2033-D-SD, cadre III (divers): each amount rounded to the euro; 325 and 327 are part of 381. */
+export function form2033DMiscellaneous(input: Form2033DMiscellaneousInput): ForMillesime<Form2033DMiscellaneous> {
+  return held(input.millesime, SOURCES_2033, () => {
+    const m0 = (c: number | undefined, name: string) => money(c ?? 0, name)
+    const r = pick(input.millesime, D33_25, D33).divers({
+      cotisationsFacultativesIn: m0(input.optionalContributionsCents, 'optionalContributionsCents'),
+      dont154BisIn: m0(input.madelinCents, 'madelinCents'),
+      dontPlansDEpargneRetraiteIn: m0(input.retirementPlanCents, 'retirementPlanCents'),
+      tvaCollecteeIn: m0(input.collectedVatCents, 'collectedVatCents'),
+      tvaDeductibleBiensEtServicesIn: m0(input.deductibleVatCents, 'deductibleVatCents'),
+      prelevementsPersonnelsIn: m0(input.withdrawalsCents, 'withdrawalsCents'),
+      aides238BisIn: m0(input.patronageAidsCents, 'patronageAidsCents'),
+      investissement217OctiesIn: m0(input.investment217OctiesCents, 'investment217OctiesCents'),
+    })
+    return {
+      lines: {
+        '381': euros(r.ligne381), '325': euros(r.ligne325), '327': euros(r.ligne327), '374': euros(r.ligne374),
+        '378': euros(r.ligne378), '399': euros(r.ligne399), '398': euros(r.ligne398), '397': euros(r.ligne397),
+      },
+      dontExceeds: r.dontExcessif,
+    }
+  })
+}
+
 /** 2033-D-SD, cadre II, déficits reportables: 984 (982 + 982 bis − 983) and 870 (984 + 860). */
 export function form2033DDeficits(input: { millesime: number; boxes: Boxes<'982' | '982 bis' | '983' | '860'> }): ForMillesime<DeficitsFollowUp<'984' | '870'>> {
   return held(input.millesime, SOURCES_2033, () => {
@@ -1483,6 +1529,77 @@ export function form2058CDetail(input: { millesime: number; boxes: Boxes<(typeof
     const b = reader('2058-C-SD', input.boxes, [C58_EXTERNAL, C58_TAXES])
     const r = pick(input.millesime, C58_25, C58).detailDesPostes({ autresAchatsEtChargesExternesIn: b.list(C58_EXTERNAL), impotsEtTaxesIn: b.list(C58_TAXES) })
     return { lines: { ZJ: euros(r.ligneZj), YX: euros(r.ligneYx) } }
+  })
+}
+
+/** 2058-C-SD, renseignements divers: YY (TVA collectée) and YZ (TVA déductible sur biens et services), rounded to the euro. */
+export function form2058CVat(input: { millesime: number; collectedVatCents: number; deductibleVatCents: number }): ForMillesime<{ lines: Euros<'YY' | 'YZ'> }> {
+  return held(input.millesime, SOURCES_2050, () => {
+    const r = pick(input.millesime, C58_25, C58).montantsDeTva({
+      tvaCollecteeIn: money(input.collectedVatCents, 'collectedVatCents'),
+      tvaDeductibleBiensEtServicesIn: money(input.deductibleVatCents, 'deductibleVatCents'),
+    })
+    return { lines: { YY: euros(r.ligneYy), YZ: euros(r.ligneYz) } }
+  })
+}
+
+// ---------------------------------------------------------------- 2033-B-SD and 2058-A-SD: where an adjustment goes
+
+/** An adjustment from the accounting result to the tax result, as Kledg books it. */
+export type LiasseAdjustment =
+  | 'corporateTax'
+  | 'companyVehicleTax'
+  | 'excessDepreciation'
+  | 'nonDeductiblePersonalBenefits'
+  | 'finesAndPenalties'
+  | 'excessCurrentAccountInterest'
+  | 'carryBackClaim'
+
+export interface LiasseAdjustmentLine {
+  /** The line of the table: 316, 318, 324, 330, 350 (2033-B); I7, WD, WE, WG, WJ, XZ, XG (2058-A). */
+  line: string
+  /** The « dont » box the amount is also shown in: 247 or 346 (2033-B), ZI (2058-A, under XG); null when none. */
+  dont: string | null
+  /** Added back (réintégration); false for a deduction. */
+  addBack: boolean
+}
+
+/**
+ * The line of the tax result table (2033-B-SD, régime simplifié; 2058-A-SD,
+ * régime réel normal) on which an adjustment is added back or deducted, as
+ * the tables and their notices name it. Reading: fines and penalties, which
+ * the 2033-B names on no line, go to 330 (« Autres réintégrations »).
+ */
+export function liasseAdjustmentLine(input: { millesime: number; regime: 'simplified' | 'normal'; adjustment: LiasseAdjustment }): ForMillesime<LiasseAdjustmentLine> {
+  if (input.regime === 'simplified') {
+    return held(input.millesime, SOURCES_2033, () => {
+      const m = pick(input.millesime, B33_25, B33)
+      const kinds: Record<LiasseAdjustment, B33.Retraitement> = {
+        corporateTax: m.Retraitement.ImpotSurLesSocietes(null),
+        companyVehicleTax: m.Retraitement.TaxeSurLesVehiculesDesSocietes(null),
+        excessDepreciation: m.Retraitement.AmortissementsExcedentaires(null),
+        nonDeductiblePersonalBenefits: m.Retraitement.AvantagesPersonnelsNonDeductibles(null),
+        finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
+        excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
+        carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+      }
+      const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
+      return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dont.tag === 'Present' ? r.dont.value.tag.replace(/^Ligne/, '') : null, addBack: r.reintegration }
+    })
+  }
+  return held(input.millesime, SOURCES_2050, () => {
+    const m = pick(input.millesime, A58_25, A58)
+    const kinds: Record<LiasseAdjustment, A58.Retraitement> = {
+      corporateTax: m.Retraitement.ImpotSurLesSocietes(null),
+      companyVehicleTax: m.Retraitement.TaxeSurLesVehiculesDesSocietes(null),
+      excessDepreciation: m.Retraitement.AmortissementsExcedentaires(null),
+      nonDeductiblePersonalBenefits: m.Retraitement.AvantagesPersonnelsNonDeductibles(null),
+      finesAndPenalties: m.Retraitement.AmendesEtPenalites(null),
+      excessCurrentAccountInterest: m.Retraitement.InteretsExcedentairesDesComptesCourants(null),
+      carryBackClaim: m.Retraitement.CreanceDeReportEnArriere(null),
+    }
+    const r = m.ligneDuRetraitement({ retraitementIn: kinds[input.adjustment] })
+    return { line: r.ligne.tag.replace(/^Ligne/, ''), dont: r.dontZi ? 'ZI' : null, addBack: r.reintegration }
   })
 }
 

@@ -2,11 +2,11 @@
 
 [Code général des impôts, annexe III](../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../README.md) › [Première partie : Impôts d'État](../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../README.md)
 
-333 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+333 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](section_1/README.md): 234 articles
+- [Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](section_1/README.md): 234 articles, 1 in Catala
 - [Section II : Revenu global](section_2/README.md): 28 articles
 - [Section III : Calcul de l'impôt](section_3/README.md): 66 articles
 - [Section IV : Obligations incombant à certaines sociétés immobilières](section_4/README.md): 3 articles

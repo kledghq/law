@@ -24,9 +24,17 @@ tableau n° 2033-D-SD (millésime 2026).**
 
 Chaque montant est arrondi à l'euro le plus proche avant les totaux. Le
 caractère déductible d'une provision, les déficits transférés de plein droit
-(982 bis) et le cadre III (divers) sont laissés au déclarant. Le revenu brut
+(982 bis) et les montants du cadre III (divers) sont laissés au déclarant. Le revenu brut
 social du cadre IV (690 à 693) n'est pas calculé : le tableau n'en imprime
 pas l'opération.
+
+Le champ Divers (cadre III) arrondit à l'euro les montants que le déclarant
+reporte (381 et ses « dont » 325 et 327, 374 TVA collectée, 378 TVA
+déductible sur biens et services sauf immobilisations, 399, 398, 397) et
+signale un « dont » qui dépasse la ligne 381. Quelle TVA reporter (les
+comptes 4457 et 44566 de l'article 1214-44 du PCG) est laissé à l'appelant ;
+la TVA sur immobilisations n'entre pas à la ligne 378 (« sauf
+immobilisations »).
 
 ```catala-metadata
 déclaration champ d'application Provisions:
@@ -64,6 +72,26 @@ déclaration champ d'application DéficitsReportables:
   résultat imputation_excessive contenu booléen
   résultat ligne_984 contenu argent
   résultat ligne_870 contenu argent
+
+déclaration champ d'application Divers:
+  entrée cotisations_facultatives contenu argent
+  entrée dont_154_bis contenu argent
+  entrée dont_plans_d_épargne_retraite contenu argent
+  entrée tva_collectée contenu argent
+  entrée tva_déductible_biens_et_services contenu argent
+  entrée prélèvements_personnels contenu argent
+  entrée aides_238_bis contenu argent
+  entrée investissement_217_octies contenu argent
+  interne arrondi_de contenu argent dépend de montant contenu argent
+  résultat ligne_381 contenu argent
+  résultat ligne_325 contenu argent
+  résultat ligne_327 contenu argent
+  résultat ligne_374 contenu argent
+  résultat ligne_378 contenu argent
+  résultat ligne_399 contenu argent
+  résultat ligne_398 contenu argent
+  résultat ligne_397 contenu argent
+  résultat dont_excessif contenu booléen
 ```
 
 ```catala
@@ -565,6 +593,27 @@ rubrique 247.
 Si le montant total est positif, veuillez le reporter dans la rubrique 693. Si
 le montant total est négatif, veuillez le reporter dans la rubrique 692.
 
+```catala
+champ d'application Divers:
+  définition arrondi_de de montant égal à
+    (résultat de F2033_2026_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
+  # « Primes et cotisations complémentaires facultatives | 381 », « dont
+  # [...] I de l'article 154 bis du CGI | 325 », « dont cotisations
+  # facultatives aux nouveaux plans d'épargne retraite | 327 ».
+  définition ligne_381 égal à arrondi_de de cotisations_facultatives
+  définition ligne_325 égal à arrondi_de de dont_154_bis
+  définition ligne_327 égal à arrondi_de de dont_plans_d_épargne_retraite
+  # « Montant de la TVA collectée | 374 » ; « Montant de la TVA déductible
+  # sur biens et services (sauf immobilisations) | 378 ».
+  définition ligne_374 égal à arrondi_de de tva_collectée
+  définition ligne_378 égal à arrondi_de de tva_déductible_biens_et_services
+  définition ligne_399 égal à arrondi_de de prélèvements_personnels
+  définition ligne_398 égal à arrondi_de de aides_238_bis
+  définition ligne_397 égal à arrondi_de de investissement_217_octies
+  définition dont_excessif égal à
+    ligne_325 > ligne_381 ou ligne_327 > ligne_381
+```
+
 ### Tests
 
 ```catala
@@ -647,4 +696,25 @@ champ d'application TestImputationExcessive:
     -- ligne_860: 0 €
   }
   assertion r.imputation_excessive
+
+#[test]
+déclaration champ d'application TestDivers:
+  résultat r contenu Divers
+
+champ d'application TestDivers:
+  # Montants au-delà de 2^31 centimes.
+  définition r égal à résultat de Divers avec {
+    -- cotisations_facultatives: 1 000,40 €
+    -- dont_154_bis: 1 200,00 €
+    -- dont_plans_d_épargne_retraite: 0 €
+    -- tva_collectée: 45 000 000,50 €
+    -- tva_déductible_biens_et_services: 30 000 000,49 €
+    -- prélèvements_personnels: 0 €
+    -- aides_238_bis: 0 €
+    -- investissement_217_octies: 0 €
+  }
+  assertion r.ligne_381 = 1 000 €
+  assertion r.ligne_374 = 45 000 001 €
+  assertion r.ligne_378 = 30 000 000 €
+  assertion r.dont_excessif
 ```

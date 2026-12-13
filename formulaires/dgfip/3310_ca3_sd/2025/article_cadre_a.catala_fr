@@ -24,6 +24,9 @@ laissé au déclarant.
 **Différences avec le millésime 2026.** Aucune : le texte du cadre A et de
 sa notice est le même mot pour mot.
 
+Le champ CodeDeCase donne le code de case que le formulaire imprime à côté
+de chaque ligne du cadre (A1 : 0979, B2 : 0031, F2 : 0034...).
+
 ```catala-metadata
 déclaration champ d'application OpérationsRéalisées:
   # Lignes A1 à B4, dans l'ordre du formulaire, avant arrondi.
@@ -49,6 +52,38 @@ déclaration champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
   entrée coûts_non_grevés contenu argent
   entrée base_d_imposition contenu argent
   résultat amende contenu argent
+
+déclaration énumération LigneDuCadreA:
+  -- LigneA1
+  -- LigneA2
+  -- LigneA3
+  -- LigneA4
+  -- LigneA5
+  -- LigneB1
+  -- LigneB2
+  -- LigneB3
+  -- LigneB4
+  -- LigneB5
+  -- LigneE1
+  -- LigneE2
+  -- LigneE3
+  -- LigneE4
+  -- LigneE5
+  -- LigneE6
+  -- LigneF1
+  -- LigneF2
+  -- LigneF3
+  -- LigneF4
+  -- LigneF5
+  -- LigneF6
+  -- LigneF7
+  -- LigneF8
+  -- LigneF9
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreA
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
 ```
 
 ### Formulaire
@@ -557,6 +592,38 @@ champ d'application AmendeTaxeAutoliquidéeNonDéclarée:
     sinon droits_à_déduction_non_déclarés * 5 %
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- LigneA1: 979
+    -- LigneA2: 981
+    -- LigneA3: 44
+    -- LigneA4: 56
+    -- LigneA5: 51
+    -- LigneB1: 48
+    -- LigneB2: 31
+    -- LigneB3: 30
+    -- LigneB4: 40
+    -- LigneB5: 36
+    -- LigneE1: 32
+    -- LigneE2: 33
+    -- LigneE3: 47
+    -- LigneE4: 52
+    -- LigneE5: 53
+    -- LigneE6: 54
+    -- LigneF1: 55
+    -- LigneF2: 34
+    -- LigneF3: 29
+    -- LigneF4: 49
+    -- LigneF5: 50
+    -- LigneF6: 37
+    -- LigneF7: 43
+    -- LigneF8: 39
+    -- LigneF9: 61
+```
+
 ### Tests
 
 ```catala
@@ -610,4 +677,18 @@ champ d'application TestAmende:
     -- base_d_imposition: 100 000 €
   }
   assertion lasm.amende = 250 €
+
+#[test]
+déclaration champ d'application TestCodesDeCases:
+  résultat a1 contenu CodeDeCase
+  résultat b2 contenu CodeDeCase
+  résultat f9 contenu CodeDeCase
+
+champ d'application TestCodesDeCases:
+  définition a1 égal à résultat de CodeDeCase avec { -- ligne: LigneA1 }
+  définition b2 égal à résultat de CodeDeCase avec { -- ligne: LigneB2 }
+  définition f9 égal à résultat de CodeDeCase avec { -- ligne: LigneF9 }
+  assertion a1.code = 979
+  assertion b2.code = 31
+  assertion f9.code = 61
 ```

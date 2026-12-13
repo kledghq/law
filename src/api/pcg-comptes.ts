@@ -6,7 +6,9 @@
  * of fixed assets (art. 1214-46, 1221-65, 1222-75), depreciation allowances
  * and reversals (art. 1212-28, 1221-68, 1222-78), bank accounts (art.
  * 1215-51), allocation of the result (art. 1211-10, 1211-11, 1211-12,
- * 1214-45) and conversion differences (art. 420-8).
+ * 1214-45), conversion differences (art. 420-8), taxes (art. 1214-44),
+ * provisions and impairments (art. 1211-15, 1212-29, 1213-39, 1214-49,
+ * 1215-59) and current accounts of partners and group (art. 1214-45).
  *
  * The PCG is read in the ANC consolidation of 1 January 2026, the only
  * version this package holds. `pcgAccount` takes the first day of the
@@ -28,6 +30,11 @@ import * as Pcg123189 from '../generated/Pcg_1231_89.js'
 import * as Pcg11311 from '../generated/Pcg_1131_1.js'
 import * as Pcg121110 from '../generated/Pcg_1211_10.js'
 import * as Pcg121112 from '../generated/Pcg_1211_12.js'
+import * as Pcg121115 from '../generated/Pcg_1211_15.js'
+import * as Pcg121229 from '../generated/Pcg_1212_29.js'
+import * as Pcg121339 from '../generated/Pcg_1213_39.js'
+import * as Pcg121449 from '../generated/Pcg_1214_49.js'
+import * as Pcg121559 from '../generated/Pcg_1215_59.js'
 import * as Pcg121228 from '../generated/Pcg_1212_28.js'
 import * as Pcg121440 from '../generated/Pcg_1214_40.js'
 import * as Pcg121441 from '../generated/Pcg_1214_41.js'
@@ -739,4 +746,132 @@ export function conversionDifferenceAccount(input: { item: 'receivable' | 'debt'
   const item = input.item === 'receivable' ? Pcg4208.ElementEnDevises.Creance(null) : input.item === 'debt' ? Pcg4208.ElementEnDevises.Dette(null) : Pcg4208.ElementEnDevises.Liquidites(null)
   const r = Pcg4208.ecartDeConversion({ elementIn: item, augmentationIn: input.increase })
   return { conversionDifference: r.ecartDeConversion, account: optionalRef(r.compte), subdivision: optionalRef(r.subdivision), sources: [pcg('420-8', 39), LIST] }
+}
+
+/**
+ * Whether an account is one of the subdivisions of 512 the entity opens for
+ * each bank account it holds (PCG art. 1215-51); 517 or 5121 under 51 is not
+ * 512 but 5120 is.
+ */
+export function isBankAccount(account: string): { bankAccount: boolean; sources: LawSource[] } {
+  if (!/^\d+$/.test(account)) throw new RangeError(`account must be digits, got ${account}`)
+  const prefixes = Array.from({ length: account.length - 1 }, (_, i) => BigInt(account.slice(0, account.length - 1 - i)))
+  const r = Pcg121551.compteBancaire({ debutsDuNumeroIn: prefixes })
+  return { bankAccount: r.subdivisionDe512, sources: [pcg('1215-51', 173)] }
+}
+
+/**
+ * The part of the balance of account 12 that is not the result of the
+ * fiscal year (products minus charges): an earlier result the allocation
+ * decision has not yet cleared (PCG art. 1211-12). Balances credit-positive.
+ */
+export function resultPendingAllocation(input: { account12BalanceCents: number; productsCents: number; chargesCents: number }): { resultOfYearCents: number; earlierResultCents: number; sources: LawSource[] } {
+  const r = Pcg121112.resultatEnInstance({
+    soldeDuCompte12In: money(input.account12BalanceCents, 'account12BalanceCents'),
+    totalDesProduitsIn: money(input.productsCents, 'productsCents'),
+    totalDesChargesIn: money(input.chargesCents, 'chargesCents'),
+  })
+  return { resultOfYearCents: cents(r.resultatDeLExercice), earlierResultCents: cents(r.resultatAnterieurEnInstance), sources: [pcg('1211-12', 154)] }
+}
+
+/** Funds put or left at the entity's disposal by its partners (455) and by the companies of its group (451), credited (PCG art. 1214-45). */
+export function currentAccountAccounts(): { partners: AccountRef; group: AccountRef; sources: LawSource[] } {
+  const r = Pcg121445.comptesCourants({})
+  return { partners: ref(r.compteDesAssocies), group: ref(r.compteDuGroupe), sources: [pcg('1214-45', 168), LIST] }
+}
+
+// Taxes (PCG art. 1214-44)
+
+/** Impôt sur les bénéfices: charge 695 by the credit of 444, paid through a cash account; the carry-back claim is credited to 699 (PCG art. 1214-44). */
+export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef; paidThroughCash: boolean; carryBack: AccountRef; sources: LawSource[] } {
+  const r = Pcg121444.impotSurLesBenefices({})
+  return {
+    state: ref(r.compteDeLEtat),
+    charge: ref(r.compteDeCharge),
+    paidThroughCash: r.reglementParUnCompteDeTresorerie,
+    carryBack: ref(r.compteDuReportEnArriere),
+    sources: [pcg('1214-44', 167), LIST],
+  }
+}
+
+export type OtherTax = 'payrollTax' | 'cet' | 'propertyTax' | 'otherLocalTax' | 'companyVehicleTax' | 'registrationDuties'
+
+const OTHER_TAXES: Record<OtherTax, Pcg121444.AutreImpot> = {
+  payrollTax: Pcg121444.AutreImpot.TaxeSurLesSalaires(null),
+  cet: Pcg121444.AutreImpot.ContributionEconomiqueTerritoriale(null),
+  propertyTax: Pcg121444.AutreImpot.TaxesFoncieres(null),
+  otherLocalTax: Pcg121444.AutreImpot.AutresImpotsLocaux(null),
+  companyVehicleTax: Pcg121444.AutreImpot.TaxeSurLesVehiculesDesSocietes(null),
+  registrationDuties: Pcg121444.AutreImpot.DroitsDEnregistrementEtDeTimbre(null),
+}
+
+/**
+ * Another tax: credited to 447 « Autres impôts, taxes et versements
+ * assimilés » (PCG art. 1214-44) by the debit of its charge account of the
+ * list (6311 taxe sur les salaires, 63511 CET, 63512, 63513, 63514, 6354).
+ */
+export function otherTaxAccounts(tax: OtherTax): { credit: AccountRef; charge: AccountRef; sources: LawSource[] } {
+  const r = Pcg121444.autresImpots({ impotIn: OTHER_TAXES[tax] })
+  return { credit: ref(r.compteCredite), charge: ref(r.compteDeCharge), sources: [pcg('1214-44', 167), LIST] }
+}
+
+// Provisions and impairments (PCG art. 1211-15, 1212-29, 1213-39, 1214-49, 1215-59)
+
+/** What the provision or impairment covers: a risk or charge (15), or the impairment of fixed assets (29), stocks (39), third-party accounts (49) or marketable securities (59). */
+export type ProvisionItem = 'riskOrCharge' | 'fixedAssets' | 'stocks' | 'thirdParties' | 'securities'
+
+export interface ProvisionAccounts {
+  /** The account of the provision or impairment: 15, 29, 39, 49 or 590. */
+  account: AccountRef
+  /** The heading of the list it belongs to (59 for 590), when other than the account. */
+  heading: AccountRef | null
+  /** Debited with the allowance. */
+  allowance: AccountRef
+  /** Credited with the reversal. */
+  reversal: AccountRef
+  sources: LawSource[]
+}
+
+const RUBRIQUES_15: Record<AllowanceLevel, Pcg121115.Rubrique> = {
+  operating: Pcg121115.Rubrique.Exploitation(null),
+  financial: Pcg121115.Rubrique.Financiere(null),
+  exceptional: Pcg121115.Rubrique.Exceptionnelle(null),
+}
+const RUBRIQUES_29: Record<AllowanceLevel, Pcg121229.Rubrique> = {
+  operating: Pcg121229.Rubrique.Exploitation(null),
+  financial: Pcg121229.Rubrique.Financiere(null),
+  exceptional: Pcg121229.Rubrique.Exceptionnelle(null),
+}
+
+/**
+ * Accounts of a provision (15) or an impairment (29, 39, 49, 59): the
+ * account, the allowance and the reversal accounts the article of its class
+ * names. `level` is read for 15 and 29 (681, 686 or 687; 781, 786, 787 or
+ * 78) and for 49 (exceptional: 6876 and 7876, else 6817 and 7817); 39 is
+ * always 68 and 78, 59 always 6866 and 7866.
+ */
+export function provisionAccounts(input: { item: ProvisionItem; level?: AllowanceLevel }): ProvisionAccounts {
+  const level = input.level ?? 'operating'
+  switch (input.item) {
+    case 'riskOrCharge': {
+      const r = Pcg121115.compteDeProvision({ rubriqueIn: RUBRIQUES_15[level] })
+      return { account: ref(r.compte), heading: null, allowance: ref(r.compteDeDotation), reversal: ref(r.compteDeReprise), sources: [pcg('1211-15', 155), LIST] }
+    }
+    case 'fixedAssets': {
+      const r = Pcg121229.compteDeDepreciation({ rubriqueIn: RUBRIQUES_29[level] })
+      return { account: ref(r.compte), heading: null, allowance: ref(r.compteDeDotation), reversal: ref(r.compteDeReprise), sources: [pcg('1212-29', 161), LIST] }
+    }
+    case 'stocks': {
+      const r = Pcg121339.compteDeDepreciation({})
+      return { account: ref(r.compte), heading: null, allowance: ref(r.compteDeDotation), reversal: ref(r.compteDeReprise), sources: [pcg('1213-39', 163), LIST] }
+    }
+    case 'thirdParties': {
+      const r = Pcg121449.compteDeDepreciation({ exceptionnelleIn: level === 'exceptional' })
+      return { account: ref(r.compte), heading: null, allowance: ref(r.compteDeDotation), reversal: ref(r.compteDeReprise), sources: [pcg('1214-49', 172), LIST] }
+    }
+    case 'securities': {
+      const r = Pcg121559.compteDeDepreciation({})
+      return { account: ref(r.compte), heading: ref(r.compteDeLaRubrique), allowance: ref(r.compteDeDotation), reversal: ref(r.compteDeReprise), sources: [pcg('1215-59', 174), LIST] }
+    }
+  }
 }

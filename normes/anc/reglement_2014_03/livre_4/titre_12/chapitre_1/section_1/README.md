@@ -9,7 +9,7 @@
 - [Article 1211-12](article_1211_12.catala_fr): in Catala, module Pcg_1211_12
 - [Article 1211-13](article_1211_13.catala_fr): in Catala, module Pcg_1211_13
 - [Article 1211-14](article_1211_14.md)
-- [Article 1211-15](article_1211_15.md)
+- [Article 1211-15](article_1211_15.catala_fr): in Catala, module Pcg_1211_15
 - [Article 1211-16](article_1211_16.md)
 - [Article 1211-17](article_1211_17.md)
 - [Article 1211-18](article_1211_18.md)

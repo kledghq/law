@@ -1,0 +1,170 @@
+> Module Ccom_r123_221
+
+## Code de commerce, article R123-221
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 3 : Dispositions diverses ; Sous-section 2 : Du système national d'identification et du répertoire des entreprises et de leurs établissements._
+
+**La forme des numéros SIREN et SIRET.** Deux rédactions : du 27 mars 2007
+au 31 décembre 2022 (« numéro d'identité » de la « personne inscrite », un
+numéro complémentaire d'établissement de deux à cinq chiffres), puis depuis
+le 1er janvier 2023 (« numéro d'identification » de l'« unité légale », un
+numéro complémentaire de cinq chiffres). Le champ FormeDuNuméro dit si un
+numéro a la forme que l'article lui donne : neuf chiffres pour l'unité
+légale (SIREN) ; ces neuf chiffres suivis du numéro complémentaire pour
+l'établissement (SIRET). Catala n'ayant pas de chaînes de caractères,
+l'appelant passe le nombre de chiffres et si le numéro n'a que des
+chiffres ; la clé de contrôle (algorithme de Luhn) n'est pas dans le texte.
+Avant le 27 mars 2007, aucune rédaction n'est tenue.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123221_2007_03_27
+  -- Ccomr123221_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FormeDuNuméro:
+  entrée date_appréciation contenu date
+  # Le numéro de l'unité légale (SIREN) : que des chiffres, et combien.
+  entrée seulement_des_chiffres contenu booléen
+  entrée nombre_de_chiffres contenu entier
+  # Le numéro complémentaire de l'établissement (les chiffres qui suivent
+  # le SIREN dans le SIRET) : que des chiffres, et combien ; 0 sans
+  # établissement.
+  entrée complément_seulement_des_chiffres contenu booléen
+  entrée chiffres_du_complément contenu entier
+  interne texte contenu Texte
+  résultat siren_conforme contenu booléen
+  résultat siret_conforme contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123221_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Ccomr123221_2023_01_01
+```
+
+### Version du 2007-03-27 au 2023-01-01 | LEGIARTI000006258753
+
+Le numéro d'identité attribué à chaque personne inscrite est un numéro d'ordre
+composé de neuf chiffres.
+
+Le numéro d'identité attribué à chaque établissement est composé des neuf
+chiffres du numéro de la personne inscrite qui y exerce son activité, suivis
+d'un numéro complémentaire de deux à cinq chiffres propre à cet établissement.
+
+```catala
+champ d'application FormeDuNuméro:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # « un numéro d'ordre composé de neuf chiffres ».
+  définition siren_conforme sous condition
+    texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à seulement_des_chiffres et nombre_de_chiffres = 9
+
+  # « suivis d'un numéro complémentaire de deux à cinq chiffres ».
+  définition siret_conforme sous condition
+    texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à
+    siren_conforme et complément_seulement_des_chiffres
+    et chiffres_du_complément >= 2 et chiffres_du_complément <= 5
+```
+
+### Version à compter du 2023-01-01 | LEGIARTI000046073469
+
+Le numéro d'identification attribué à chaque unité légale est un numéro
+d'ordre composé de neuf chiffres.
+
+Le numéro d'identification attribué à chaque établissement est composé des
+neuf chiffres du numéro d'identification de l'unité légale inscrite qui y
+exerce son activité, suivis d'un numéro d'identification complémentaire de
+cinq chiffres propre à cet établissement.
+
+```catala
+champ d'application FormeDuNuméro:
+  # « un numéro d'ordre composé de neuf chiffres ».
+  définition siren_conforme sous condition
+    texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à seulement_des_chiffres et nombre_de_chiffres = 9
+
+  # « suivis d'un numéro d'identification complémentaire de cinq
+  # chiffres ».
+  définition siret_conforme sous condition
+    texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à
+    siren_conforme et complément_seulement_des_chiffres
+    et chiffres_du_complément = 5
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAvant2023:
+  résultat siret_court contenu FormeDuNuméro
+  résultat siren_court contenu FormeDuNuméro
+
+champ d'application TestAvant2023:
+  définition siret_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2022-12-31|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 3 }
+  définition siren_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2007-03-27|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 8
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 0 }
+  assertion siret_court.siren_conforme
+  assertion siret_court.siret_conforme
+  assertion non siren_court.siren_conforme
+
+#[test]
+déclaration champ d'application TestDepuis2023:
+  résultat siret_court contenu FormeDuNuméro
+  résultat siret contenu FormeDuNuméro
+  résultat lettres contenu FormeDuNuméro
+
+champ d'application TestDepuis2023:
+  définition siret_court égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2023-01-01|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 3 }
+  définition siret égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2026-12-31|
+    -- seulement_des_chiffres: vrai -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 5 }
+  définition lettres égal à résultat de FormeDuNuméro avec {
+    -- date_appréciation: |2026-12-31|
+    -- seulement_des_chiffres: faux -- nombre_de_chiffres: 9
+    -- complément_seulement_des_chiffres: vrai -- chiffres_du_complément: 0 }
+  assertion siret_court.siren_conforme
+  assertion non siret_court.siret_conforme
+  assertion siret.siret_conforme
+  assertion non lettres.siren_conforme
+```
