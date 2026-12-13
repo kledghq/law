@@ -17,8 +17,9 @@
  */
 
 import { day, money, cents, type Dated, type LawSource } from './common.js'
-import { PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
+import { PCG_2019_ACCOUNT_LIST, PCG_ACCOUNT_LIST, PCG_CLASSES } from './pcg-plan-de-comptes.js'
 import * as Pcg11211 from '../generated/Pcg_1121_1.js'
+import * as Pcg2019_9321 from '../generated/Pcg2019_932_1.js'
 import * as Pcg121113 from '../generated/Pcg_1211_13.js'
 import * as Pcg122167 from '../generated/Pcg_1221_67.js'
 import * as Pcg123180 from '../generated/Pcg_1231_80.js'
@@ -85,6 +86,10 @@ export interface PcgAccount {
   parent: AccountRef | null
   /** Not in the list, but a subdivision of an account of the list, which the entity may open (art. 1131-1). */
   subdivisionAllowed: boolean
+  /** In the list and printed in italics: its use is optional (art. 1121-1, first paragraph). */
+  optional: boolean
+  /** In the list and printed in normal type: an account of the minimal plan. */
+  minimalPlan: boolean
 }
 
 /**
@@ -93,9 +98,11 @@ export interface PcgAccount {
  * year: before 1 January 2025 no list held here applies. The labels are
  * those of the consolidation of 1 January 2026; for fiscal years opened in
  * 2025, accounts 1045 and 16 read as before règlement ANC n° 2024-07
- * ("Bons de souscription d'actions", "Emprunts et dettes assimilées"). The
- * text does not tell the optional accounts (in italics in the PDF) from the
- * minimal plan. A number that is not all digits, or starts with 0, is
+ * ("Bons de souscription d'actions", "Emprunts et dettes assimilées").
+ * `optional` and `minimalPlan` follow the type the ANC's PDF prints the
+ * account in (italics: optional; normal: the minimal plan), read by
+ * scripts/anc_styles.sh. For fiscal years opened before 2025, see
+ * `pcgAccountBefore2025`. A number that is not all digits, or starts with 0, is
  * never in the list; its leading digits still give its parent.
  */
 export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
@@ -107,6 +114,7 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
   for (let k = longest; k >= 2; k--) if (digits[0] !== '0') starts.push(BigInt(digits.slice(0, k)))
   const r = Pcg11311.compteDivisionnaire({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n, debutsDuNumeroIn: starts })
   if (!r.applicable) return { applicable: false, asOf }
+  const plan = Pcg11211.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
   const first = Number(number[0])
   const classLabel = PCG_CLASSES.get(first) ?? null
   return {
@@ -121,12 +129,86 @@ export function pcgAccount(number: string, asOf: string): Dated<PcgAccount> {
     classLabel,
     parent: optionalRef(r.compteSubdivise),
     subdivisionAllowed: r.subdivisionAdmise,
+    optional: plan.facultatif,
+    minimalPlan: plan.duPlanMinimal,
   }
 }
 
 /** The numbers of the list of art. 1121-1 that apply on the first day of a fiscal year, in the order of the text; empty before 2025. */
 export function pcgAccountNumbers(asOf: string): string[] {
   return Pcg11211.planDeComptes({ dateAppreciationIn: day(asOf) }).comptes.map(String)
+}
+
+/**
+ * The minimal plan of accounts on the first day of a fiscal year: the
+ * accounts of the list printed in normal type, and the optional ones,
+ * printed in italics (PCG art. 1121-1, first paragraph), in the order of
+ * the text. Not applicable before fiscal years opened on 1 January 2025.
+ */
+export function pcgMinimalPlan(asOf: string): Dated<{ minimal: AccountRef[]; optional: AccountRef[] }> {
+  const date = day(asOf)
+  const t = Pcg11211.texteApplicable({ dateAppreciationIn: date }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Pcg11211.planDeComptes({ dateAppreciationIn: date })
+  return { applicable: true, asOf, version: t.tag, sources: [LIST], minimal: r.planMinimal.map(ref), optional: r.comptesEnItaliques.map(ref) }
+}
+
+// The list before règlement ANC n° 2022-06 (PCG art. 932-1, consolidation of 1 January 2019)
+
+const PCG_2019_PDF = 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/PCG_Janvier2019/PCG_2019.pdf'
+const LIST_2019: LawSource = { label: 'PCG, art. 932-1 (consolidation of 1 January 2019)', url: `${PCG_2019_PDF}#page=171` }
+const REG_2020_05: LawSource = {
+  label: 'Règlement ANC n° 2020-05, art. 6',
+  url: 'https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/2020/Reglt_2020_05/Reglt_2020_05_PSAN.pdf',
+}
+const LABELS_2019: ReadonlyMap<string, string> = new Map(PCG_2019_ACCOUNT_LIST.map((a) => [a.account, a.label]))
+
+/** System of the PCG before 2025 (art. 932-1): abrégé (bold), de base (normal and bold), développé (all). */
+export type PcgSystem = 'abridged' | 'base' | 'developed'
+
+const SYSTEMS: Record<PcgSystem, Pcg2019_9321.Systeme> = {
+  abridged: Pcg2019_9321.Systeme.Abrege(null),
+  base: Pcg2019_9321.Systeme.DeBase(null),
+  developed: Pcg2019_9321.Systeme.Developpe(null),
+}
+
+const sources2019 = (version: string): LawSource[] => (version === 'Reglement2020_05' ? [LIST_2019, REG_2020_05] : [LIST_2019])
+
+/**
+ * The accounts of a system of the PCG for a fiscal year opened from 1
+ * January 2019 to 31 December 2024 (art. 932-1, with the accounts 4786, 4787
+ * and 524 règlement ANC n° 2020-05 inserts from 1 January 2021), in the
+ * order of the text. `asOf` is the first day of the fiscal year. Not
+ * applicable before 2019 (the earlier lists are not held) nor from 2025
+ * (`pcgAccountNumbers`).
+ */
+export function pcgAccountListBefore2025(input: { asOf: string; system: PcgSystem }): Dated<{ accounts: { number: string; label: string }[] }> {
+  const r = Pcg2019_9321.planDeComptes({ dateAppreciationIn: day(input.asOf), systemeIn: SYSTEMS[input.system] })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: day(input.asOf) }).texte
+  const accounts = r.comptesDuSysteme.map((n) => ({ number: String(n), label: LABELS_2019.get(String(n)) ?? '' }))
+  return { applicable: true, asOf: input.asOf, version: t.tag, sources: sources2019(t.tag), accounts }
+}
+
+/** An account number under the list of art. 932-1 (fiscal years opened from 2019 to 2024): whether it is in the list and in which systems. */
+export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ number: string; inList: boolean; label: string | null; abridged: boolean; base: boolean; developed: boolean }> {
+  const date = day(asOf)
+  const numeric = /^[1-9]\d*$/.test(number)
+  const r = Pcg2019_9321.compteDuPlan({ dateAppreciationIn: date, numeroIn: numeric ? BigInt(number) : -1n })
+  if (!r.applicable) return { applicable: false, asOf }
+  const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: date }).texte
+  return {
+    applicable: true,
+    asOf,
+    version: t.tag,
+    sources: sources2019(t.tag),
+    number,
+    inList: r.dansLeSystemeDeveloppe,
+    label: r.dansLeSystemeDeveloppe ? (LABELS_2019.get(number) ?? null) : null,
+    abridged: r.dansLeSystemeAbrege,
+    base: r.dansLeSystemeDeBase,
+    developed: r.dansLeSystemeDeveloppe,
+  }
 }
 
 // Special accounts, class 8 (PCG art. 1231-80, 1231-88, 1231-89)
