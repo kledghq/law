@@ -2,7 +2,7 @@
 
 [LOI n° 2026-103 du 19 février 2026 de finances pour 2026](../../../../README.md) › [PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER](../../../README.md) › [Titre IER : DISPOSITIONS RELATIVES AUX RESSOURCES](../../README.md) › [I. - IMPÔTS ET RESSOURCES AUTORISÉS](../README.md)
 
-127 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+127 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -11,7 +11,7 @@
 - [Article 4](article_4.md)
 - [Article 5](article_5.md)
 - [Article 6](article_6.md)
-- [Article 7](article_7.md)
+- [Article 7](article_7.catala_fr): in Catala, module Loi_2026_103_7
 - [Article 8](article_8.md)
 - [Article 9](article_9.md)
 - [Article 10](article_10.md)

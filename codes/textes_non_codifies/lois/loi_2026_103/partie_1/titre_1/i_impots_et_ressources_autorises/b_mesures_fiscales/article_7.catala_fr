@@ -1,0 +1,146 @@
+> Module Loi_2026_103_7
+
+## LOI n° 2026-103 du 19 février 2026 de finances pour 2026, article 7
+
+_PREMIÈRE PARTIE : CONDITIONS GÉNÉRALES DE L'ÉQUILIBRE FINANCIER ; Titre IER : DISPOSITIONS RELATIVES AUX RESSOURCES ; I. - IMPÔTS ET RESSOURCES AUTORISÉS ; B. - Mesures fiscales_
+
+**Premier exercice de la taxe sur les actifs non professionnels (II).** Le I
+modifie l'article 235 ter C du code général des impôts (taxe sur les actifs
+non professionnels des sociétés holdings patrimoniales, module
+Cgi_235_ter_c) et d'autres articles ; le II dit que la taxe « est due au
+titre des exercices clos à compter du 31 décembre 2026 ». Le champ
+ExercicesConcernés donne ce premier jour de clôture et dit si un exercice,
+par sa date de clôture, est concerné. Avant le 21 février 2026, pas de
+règle.
+
+Lectures retenues. La date d'appréciation est la date de clôture de
+l'exercice ; « à compter du 31 décembre 2026 » comprend ce jour. Le III
+(compensation de la perte de recettes) ne se calcule pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Loi20261037_2026_02_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ExercicesConcernés:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat première_clôture contenu date
+  résultat exercice_concerné contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2026-02-21|
+  conséquence égal à Loi20261037_2026_02_21
+```
+
+### Version à compter du 2026-02-21 | LEGIARTI000053511615
+
+I. - A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Art. 39
+
+A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Art. 235 ter C
+
+A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Sct. Section X : Participation des employeurs au développement de la formation
+professionnelle continue
+
+A modifié les dispositions suivantes :
+
+- Code général des impôts, CGI.
+
+Art. 975
+
+II. - La taxe est due au titre des exercices clos à compter du 31 décembre
+2026.
+
+```catala
+champ d'application ExercicesConcernés:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # II : « au titre des exercices clos à compter du 31 décembre 2026 ».
+  définition première_clôture égal à |2026-12-31|
+  définition exercice_concerné égal à
+    non (texte sous forme AucunTexte)
+    et date_appréciation >= première_clôture
+```
+
+III. - La perte de recettes pour l'Etat résultant de la restriction des
+critères d'assujettissement à la taxe instituée à l'article 235 ter C du code
+général des impôts et de son assiette est compensée, à due concurrence, par la
+création d'une taxe additionnelle à l'accise sur les tabacs prévue au chapitre
+IV du titre Ier du livre III du code des impositions sur les biens et
+services.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-02-20| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu ExercicesConcernés
+
+champ d'application TestVeille:
+  # Exercice clos le 30 décembre 2026 : pas concerné.
+  définition r égal à résultat de ExercicesConcernés avec {
+    -- date_appréciation: |2026-12-30|
+  }
+  assertion r.première_clôture = |2026-12-31|
+  assertion non r.exercice_concerné
+
+#[test]
+déclaration champ d'application TestPremièreClôture:
+  résultat r contenu ExercicesConcernés
+
+champ d'application TestPremièreClôture:
+  définition r égal à résultat de ExercicesConcernés avec {
+    -- date_appréciation: |2026-12-31|
+  }
+  assertion r.exercice_concerné
+
+#[test]
+déclaration champ d'application TestAvantLaLoi:
+  résultat r contenu ExercicesConcernés
+
+champ d'application TestAvantLaLoi:
+  définition r égal à résultat de ExercicesConcernés avec {
+    -- date_appréciation: |2026-02-20|
+  }
+  assertion non r.exercice_concerné
+```
