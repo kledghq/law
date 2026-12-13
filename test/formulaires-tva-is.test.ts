@@ -69,7 +69,7 @@ describe('ca12Totals', () => {
       }),
     )
     expect(r).toMatchObject({ line16: 30_021_002, line19: 30_021_602, line22: 6_011, line26: 6_311, line28: 30_015_291, line29: 0, line30: 9_501, line33: 30_005_790, line34: 0 })
-    expect(r).toMatchObject({ lineX5: 450, lineY5: 0, line54: 30_005_340, line55: 121, lineZ5: 80, line56: 30_005_541 })
+    expect(r).toMatchObject({ lineX4: 450, lineZ4: 80, lineX5: 450, lineY5: 0, line54: 30_005_340, line55: 121, lineZ5: 80, line56: 30_005_541 })
     // 30 021 002 − (1 001 + 0 + 6 011) = 30 013 990; 55 % and 40 %.
     expect(r).toMatchObject({ line57: 30_013_990, julyInstalment: 16_507_695, decemberInstalment: 12_005_596 })
   })
@@ -289,11 +289,12 @@ describe('cfeDeclaration1447', () => {
 describe('payrollTax2502', () => {
   it('liquidates the tax of a large employer', () => {
     const r = held(payrollTax2502({ millesime: 2026, baseACents: 600_000_000 * E, baseA1Cents: 100_000_000 * E, baseA2Cents: 400_000_000 * E, baseBCents: 15_000 * E, baseCCents: 10_000 * E, taxablePercent: 82, instalmentsPaidCents: 50_000_000 * E }))
+    expect(r).toMatchObject({ lineA: 600_000_000, lineA1: 100_000_000, lineA2: 400_000_000, lineB: 15_000, lineC: 10_000 })
     expect(r).toMatchObject({ lineD0: 25_500_000, lineD1: 4_250_000, lineD2: 37_400_000, lineE: 443, lineF: 255, lineG: 67_150_698, lineI: 55_063_572, lineM: 55_063_572, lineP: 5_063_572, lineQ: 0, nextYearPeriodicity: 'monthly' })
   })
 
   it('applies the franchise, the décote and the allowance', () => {
-    expect(held(payrollTax2502({ millesime: 2026, baseACents: 2_823_529, instalmentsPaidCents: 300 * E }))).toMatchObject({ lineI: 1_200, lineJ: 1_200, lineM: 0, lineQ: 300, nextYearPeriodicity: 'annual' })
+    expect(held(payrollTax2502({ millesime: 2026, baseACents: 2_823_529, instalmentsPaidCents: 300 * E }))).toMatchObject({ lineA: 28_235, lineI: 1_200, lineJ: 1_200, lineM: 0, lineQ: 300, nextYearPeriodicity: 'annual' })
     expect(held(payrollTax2502({ millesime: 2026, baseACents: 40_000 * E }))).toMatchObject({ lineJ: 0, lineK: 255, lineM: 1_445 })
     expect(held(payrollTax2502({ millesime: 2026, baseACents: 48_000 * E }))).toMatchObject({ lineI: 2_040, lineK: 0, lineM: 2_040 })
     expect(held(payrollTax2502({ millesime: 2026, baseACents: 705_882 * E, article1679AEmployer: true, instalmentsPaidCents: 4_000 * E, balanceAlreadyPaidCents: 1_000 * E, refundAlreadyRequestedCents: 200 * E }))).toMatchObject({

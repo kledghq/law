@@ -59,6 +59,10 @@ déclaration champ d'application Récapitulation:
   résultat ligne_54 contenu argent
   résultat ligne_55 contenu argent
   résultat ligne_z5 contenu argent
+  # Lignes X4 et Z4 : totaux des crédits d'accise constatés et de l'accise
+  # due, reportés lignes X5 (dans la limite de la TVA due) et Z5.
+  résultat ligne_x4 contenu argent
+  résultat ligne_z4 contenu argent
   résultat ligne_56 contenu argent
   résultat ligne_57 contenu argent
   résultat acompte_de_juillet contenu argent
@@ -179,6 +183,9 @@ champ d'application Récapitulation:
   définition ligne_54 égal à ligne_33 - ligne_x5
   définition ligne_55 égal à (arrondi de taxes_assimilées)
   définition ligne_z5 égal à (arrondi de accise_due)
+  # « X4 [...] TOTAL [...] à reporter ligne X5 », « Z4 [...] à reporter ligne Z5 »
+  définition ligne_x4 égal à (arrondi de crédit_accise_constaté)
+  définition ligne_z4 égal à (arrondi de accise_due)
 
   # « TOTAL À PAYER (lignes 54 + 55 + Z5) »
   définition ligne_56 égal à ligne_54 + ligne_55 + ligne_z5
@@ -232,6 +239,8 @@ champ d'application TestSoldeDûEtAcomptes:
     -- taxes_assimilées: 120,50 €
   }
   assertion r.ligne_x5 = 450 €
+  assertion r.ligne_x4 = 450 €
+  assertion r.ligne_z4 = 80 €
   assertion r.ligne_y5 = 0 €
   assertion r.ligne_54 = 30 005 337 €
   assertion r.ligne_56 = 30 005 538 €

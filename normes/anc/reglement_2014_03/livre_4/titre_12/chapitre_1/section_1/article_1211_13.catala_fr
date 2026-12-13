@@ -7,7 +7,10 @@ _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctio
 **Subventions d'investissement (comptes 131, 139, 747).** PCG, article
 1211-13, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
 que ce dépôt tient. `Octroi` donne le compte crédité de la subvention (131)
-et dit que le débit va à un compte de tiers ou financier. `Reprise` donne
+et dit que le débit va à un compte de tiers ou financier ; il donne aussi le
+compte 13 « Subventions d'investissement » que l'article intitule, dont 131 et
+139 sont les seules subdivisions de la liste (article 1121-1 : le compte 138
+« Autres subventions d'investissement » de l'ancienne liste n'y est plus). `Reprise` donne
 l'écriture de la quote-part virée au résultat : débit de 139, crédit de 747.
 `Solde` dit si les comptes 131 et 139 se soldent l'un par l'autre : quand le
 crédit du premier égale le débit du second, et alors pour quel montant. Le
@@ -19,6 +22,8 @@ le dit pour l'impôt) : ce cas n'est pas écrit ici.
 
 ```catala-metadata
 déclaration champ d'application Octroi:
+  # « 13 : Subventions d'investissement ».
+  résultat rubrique contenu entier
   résultat compte_crédité contenu entier
 
 déclaration champ d'application Reprise:
@@ -38,6 +43,7 @@ déclaration champ d'application Solde:
 
 ```catala
 champ d'application Octroi:
+  définition rubrique égal à 13
   définition compte_crédité égal à 131
 
 champ d'application Reprise:
@@ -73,6 +79,7 @@ déclaration champ d'application TestOctroi:
 
 champ d'application TestOctroi:
   définition r égal à résultat de Octroi
+  assertion r.rubrique = 13
   assertion r.compte_crédité = 131
 
 #[test]

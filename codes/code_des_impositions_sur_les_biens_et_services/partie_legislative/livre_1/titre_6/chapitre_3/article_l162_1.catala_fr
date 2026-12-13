@@ -1,0 +1,149 @@
+> Module Cibs_l162_1
+
+## Code des impositions sur les biens et services, article L162-1
+
+_PARTIE LÉGISLATIVE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre III : RÉGIMES DE MUTUALISATION DES DÉCLARATIONS_
+
+**Régime simplifié de déclaration : application et renonciation.** Code des
+impositions sur les biens et services, article L162-1, dans ses rédactions en
+vigueur depuis le 1er janvier 2022, vérifiées le 13 décembre 2026 dans la base
+LEGI de la DILA. Le champ Régime dit si le régime simplifié s'applique : de
+plein droit lorsque les conditions de la section 2 sont remplies (une entrée :
+articles L. 162-4 à L. 162-6, modules Cibs_l162_4 à Cibs_l162_6), sauf
+renonciation dans la rédaction de 2022 (« Il peut y être renoncé »), qui ne la
+prévoit plus à compter du 1er janvier 2027. `déclaration_par_exercice` dit que
+le régime déclare à une date commune les impositions exigibles au cours d'un
+exercice (rédaction de 2022 ; celle de 2027 ne le dit plus).
+
+Lectures retenues. La renonciation est le choix du régime réel normal ; ses
+conditions (« déterminées par décret ») ne sont pas tenues : la renonciation
+est une entrée. Avant le 1er janvier 2022, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl1621_2022_01_01
+  -- Cibsl1621_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Régime:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  # Les conditions de la section 2 (articles L. 162-4 à L. 162-6) sont
+  # remplies.
+  entrée conditions_remplies contenu booléen
+  # L'entreprise a renoncé au régime simplifié.
+  entrée renonciation contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat renonciation_possible contenu booléen
+  résultat déclaration_par_exercice contenu booléen
+  résultat régime_simplifié contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cibsl1621_2022_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl1621_2027_01_01
+```
+
+### Version du 2022-01-01 au 2027-01-01 | LEGIARTI000044604097
+
+Le régime simplifié de déclaration permet de déclarer à une date commune, dans
+des conditions déterminées par décret, l'ensemble des impositions déclarées
+auprès de l'administration fiscale qui deviennent exigibles au cours d'un
+exercice comptable et auxquelles s'appliquent les dispositions mentionnées à
+l'article L. 180-1.
+
+Il s'applique de plein droit lorsque les conditions prévues à la section 2
+sont remplies.
+
+Il peut y être renoncé dans les conditions déterminées par décret.
+
+```catala
+champ d'application Régime:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « Il peut y être renoncé »
+  définition renonciation_possible égal à texte sous forme Cibsl1621_2022_01_01
+  # « déclarer à une date commune [...] l'ensemble des impositions [...] qui
+  # deviennent exigibles au cours d'un exercice comptable »
+  définition déclaration_par_exercice égal à texte sous forme Cibsl1621_2022_01_01
+  # « Il s'applique de plein droit lorsque les conditions prévues à la
+  # section 2 sont remplies. »
+  définition régime_simplifié égal à
+    applicable et conditions_remplies
+    et non (renonciation_possible et renonciation)
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000051193293
+
+Le régime simplifié de déclaration s'applique lorsque les conditions prévues
+par la présente section sont remplies.
+
+Un décret détermine les modalités selon lesquelles le régime cesse de produire
+ses effets lorsque ces conditions ne sont plus remplies.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2021-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestRégime:
+  résultat premier_jour contenu Régime
+  résultat renonciation contenu Régime
+  résultat aujourd_hui contenu Régime
+  résultat hors_conditions contenu Régime
+  résultat en_2027 contenu Régime
+  résultat veille contenu Régime
+
+champ d'application TestRégime:
+  définition premier_jour égal à résultat de Régime avec {
+    -- date_appréciation: |2022-01-01| -- conditions_remplies: vrai -- renonciation: faux }
+  définition renonciation égal à résultat de Régime avec {
+    -- date_appréciation: |2026-12-13| -- conditions_remplies: vrai -- renonciation: vrai }
+  définition aujourd_hui égal à résultat de Régime avec {
+    -- date_appréciation: |2026-12-13| -- conditions_remplies: vrai -- renonciation: faux }
+  définition hors_conditions égal à résultat de Régime avec {
+    -- date_appréciation: |2026-12-13| -- conditions_remplies: faux -- renonciation: faux }
+  définition en_2027 égal à résultat de Régime avec {
+    -- date_appréciation: |2027-01-01| -- conditions_remplies: vrai -- renonciation: vrai }
+  définition veille égal à résultat de Régime avec {
+    -- date_appréciation: |2021-12-31| -- conditions_remplies: vrai -- renonciation: faux }
+  assertion premier_jour.régime_simplifié et premier_jour.renonciation_possible
+  assertion premier_jour.déclaration_par_exercice
+  assertion non renonciation.régime_simplifié
+  assertion aujourd_hui.régime_simplifié
+  assertion non hors_conditions.régime_simplifié
+  assertion en_2027.régime_simplifié et non en_2027.renonciation_possible
+  assertion non veille.applicable et non veille.régime_simplifié
+```

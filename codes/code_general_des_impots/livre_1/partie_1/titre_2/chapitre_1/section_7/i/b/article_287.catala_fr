@@ -156,6 +156,22 @@ déclaration structure Acompte:
   donnée part_taxe contenu décimal
   donnée montant_acompte contenu argent
 
+# 1 et 6, c (rédactions de 2025 et de 2027).
+déclaration champ d'application DéclarationDue:
+  entrée date_appréciation contenu date
+  # Redevable de la taxe identifié selon les articles 286 ter et 286 ter A.
+  entrée redevable_identifié contenu booléen
+  # Toutes ses livraisons et prestations sont couvertes par la franchise des
+  # articles 293 B et 293 B bis.
+  entrée opérations_toutes_en_franchise contenu booléen
+  interne texte contenu Texte
+  # Faux avant 2025 : le 1 et le 6 ne sont écrits que pour les rédactions de
+  # 2025 et de 2027.
+  résultat applicable contenu booléen
+  résultat déclaration_due contenu booléen
+  # 6, c : les opérations couvertes par la franchise ne sont pas indiquées.
+  résultat opérations_en_franchise_déclarées contenu booléen
+
 déclaration champ d'application AcomptesRégimeSimplifié:
   # Jour de l'acompte, ou de la déclaration annuelle qui le détermine.
   entrée date_appréciation contenu date
@@ -611,6 +627,11 @@ champ d'application DéclarationRégimeSimplifié:
 
 ### Version du 2025-01-01 au 2027-01-01 | LEGIARTI000048826856
 
+1. Tout redevable de la taxe sur la valeur ajoutée identifié conformément aux
+dispositions combinées des articles 286 ter et 286 ter A est tenu de remettre
+au service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
+
 2. Les redevables soumis au régime réel normal d'imposition déposent
 mensuellement la déclaration visée au 1 indiquant, d'une part, le montant
 total des opérations réalisées, d'autre part, le détail des opérations
@@ -661,9 +682,45 @@ sont admis à déposer leurs déclarations par trimestre civil.
 
 [...]
 
+6. Par dérogation aux 2 et 5, ne sont pas indiquées dans la déclaration
+mentionnée au 1 :
+
+[...]
+
+c) Les livraisons de biens et les prestations de services couvertes par les
+franchises prévues aux articles 293 B et 293 B bis. Toutefois, le présent c ne
+s'applique pas lorsque l'assujetti relevant de l'une des franchises prévues à
+l'article 293 B bis ne remplit pas, dans l'Etat membre d'établissement, tout
+ou partie des obligations prévues par les dispositions transposant, dans cet
+Etat membre, les 1 et 2 de l'article 284 ter de la directive 2006/112/ CE du
+Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur
+ajoutée.
+
+```catala
+champ d'application DéclarationDue:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à
+    texte sous forme Cgi287_2026 ou texte sous forme Cgi287_2027
+  # 6, c : les opérations couvertes par la franchise de l'article 293 B ne
+  # sont pas indiquées dans la déclaration ; un redevable dont toutes les
+  # opérations le sont n'a rien à y indiquer.
+  définition déclaration_due égal à
+    applicable et redevable_identifié et non opérations_toutes_en_franchise
+  définition opérations_en_franchise_déclarées égal à faux
+```
+
+[...]
+
 (Le code des 3, 3 bis et 3 ter est sous les rédactions de 2015 et 2022.)
 
 ### Version à compter du 2027-01-01 | LEGIARTI000051190827
+
+1. Tout redevable de la taxe sur la valeur ajoutée identifié conformément aux
+dispositions combinées des articles 286 ter et 286 ter A est tenu de remettre
+au service des impôts dont il dépend et dans le délai fixé par arrêté une
+déclaration conforme au modèle prescrit par l'administration.
 
 2. La déclaration prévue au 1 comprend, d'une part, le montant total des
 opérations réalisées, d'autre part, le détail des opérations taxables. Elle
@@ -707,6 +764,24 @@ L'option s'applique pour une période au moins égale à quatre trimestres
 civils. Au terme de cette période, la révocation prend effet le premier jour
 du trimestre civil suivant celui au cours duquel elle a été exprimée ou le
 premier jour d'un trimestre civil ultérieur précisé par le déclarant.
+
+[...]
+
+6. Par dérogation aux 2 et 5, ne sont pas indiquées dans la déclaration
+mentionnée au 1 :
+
+[...]
+
+c) Les livraisons de biens et les prestations de services couvertes par les
+franchises prévues aux articles 293 B et 293 B bis. Toutefois, le présent c ne
+s'applique pas lorsque l'assujetti relevant de l'une des franchises prévues à
+l'article 293 B bis ne remplit pas, dans l'Etat membre d'établissement, tout
+ou partie des obligations prévues par les dispositions transposant, dans cet
+Etat membre, les 1 et 2 de l'article 284 ter de la directive 2006/112/ CE du
+Conseil du 28 novembre 2006 relative au système commun de taxe sur la valeur
+ajoutée.
+
+(Le code de la déclaration due, sous la rédaction de 2025, vaut aussi pour celle-ci.)
 
 ```catala
 champ d'application PériodicitéCA3:
@@ -1129,4 +1204,42 @@ champ d'application TestDépôt2027:
   }
   assertion civil.dépôt = RégimeSupprimé
   assertion décalé.dépôt = DépôtMensuel
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDéclarationDue:
+  résultat premier_jour contenu DéclarationDue
+  résultat franchise_aujourd_hui contenu DéclarationDue
+  résultat redevable_aujourd_hui contenu DéclarationDue
+  résultat non_redevable contenu DéclarationDue
+  résultat franchise_2027 contenu DéclarationDue
+  résultat veille contenu DéclarationDue
+
+champ d'application TestDéclarationDue:
+  définition premier_jour égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2025-01-01| -- redevable_identifié: vrai
+    -- opérations_toutes_en_franchise: faux }
+  définition franchise_aujourd_hui égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2026-12-13| -- redevable_identifié: vrai
+    -- opérations_toutes_en_franchise: vrai }
+  définition redevable_aujourd_hui égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2026-12-13| -- redevable_identifié: vrai
+    -- opérations_toutes_en_franchise: faux }
+  définition non_redevable égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2026-12-13| -- redevable_identifié: faux
+    -- opérations_toutes_en_franchise: faux }
+  définition franchise_2027 égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2027-01-01| -- redevable_identifié: vrai
+    -- opérations_toutes_en_franchise: vrai }
+  définition veille égal à résultat de DéclarationDue avec {
+    -- date_appréciation: |2024-12-31| -- redevable_identifié: vrai
+    -- opérations_toutes_en_franchise: faux }
+  assertion premier_jour.déclaration_due
+  assertion non franchise_aujourd_hui.déclaration_due
+  assertion non franchise_aujourd_hui.opérations_en_franchise_déclarées
+  assertion redevable_aujourd_hui.déclaration_due
+  assertion non non_redevable.déclaration_due
+  assertion franchise_2027.applicable et non franchise_2027.déclaration_due
+  assertion non veille.applicable et non veille.déclaration_due
 ```

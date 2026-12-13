@@ -2,7 +2,7 @@
 
 [Code de commerce](../../../../README.md) › [Partie réglementaire](../../../README.md) › [LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique.](../../README.md) › [TITRE II : Dispositions particulières aux diverses sociétés commerciales.](../README.md)
 
-40 articles, 4 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+40 articles, 6 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -33,9 +33,9 @@
 - [Article R223-21](article_r223_21.md)
 - [Article R223-22](article_r223_22.catala_fr): in Catala, module Ccom_r223_22
 - [Article R223-23](article_r223_23.md)
-- [Article R223-24](article_r223_24.md)
+- [Article R223-24](article_r223_24.catala_fr): in Catala, module Ccom_r223_24
 - [Article R223-25](article_r223_25.md)
-- [Article R223-26](article_r223_26.md)
+- [Article R223-26](article_r223_26.catala_fr): in Catala, module Ccom_r223_26
 - [Article R223-28](article_r223_28.md)
 - [Article R223-29](article_r223_29.md)
 - [Article R223-30](article_r223_30.md)

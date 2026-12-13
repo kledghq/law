@@ -4,7 +4,7 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Calcul de la taxe ; I : Taux ; B : Taux réduit_
 
-**What this article computes.** The taux réduit of 5,5 % (scope Taux); which goods and services it covers is not computed here. Versions held: one section per version
+**What this article computes.** The taux réduit of 5,5 % (scope Taux); which goods and services it covers is not computed here, except the subscriptions of B (scope Abonnement): electricity of a maximum power of 36 kVA at most, energy distributed by networks (calorific) and natural gas, distributed by networks, until 31 July 2025; from 1 August 2025 (loi n° 2025-127 du 14 février 2025, article 20) only the subscriptions to calorific energy distributed by networks, electricity and natural gas subscriptions taking the normal rate (article 278). The maximum power is the sum of the powers subscribed by one subscriber on one site (an input). The supply of heat produced from renewable energy is not computed. Versions held: one section per version
 below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
 
 ```catala-metadata
@@ -40,6 +40,23 @@ déclaration champ d'application Taux:
   entrée date_appréciation contenu date
   interne texte contenu Texte
   résultat taux contenu décimal
+
+déclaration énumération Énergie:
+  # Puissance maximale en kilovoltampères, la totalité des puissances
+  # maximales souscrites par un même abonné sur un même site.
+  -- Électricité contenu décimal
+  -- GazNaturel
+  -- ÉnergieCalorifique
+
+déclaration champ d'application Abonnement:
+  # Jour de la livraison.
+  entrée date_appréciation contenu date
+  # L'énergie livrée, distribuée par réseaux.
+  entrée énergie contenu Énergie
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # L'abonnement relève du taux réduit de 5,5 % (B).
+  résultat taux_réduit contenu booléen
 ```
 
 ### Texte applicable
@@ -4384,6 +4401,36 @@ champ d'application Taux:
   conséquence égal à 5,5%
 ```
 
+```catala
+# B. Jusqu'à la version du 2025-03-01 : « les abonnements relatifs aux
+# livraisons d'électricité d'une puissance maximale inférieure ou égale à 36
+# kilovoltampères, d'énergie calorifique et de gaz naturel combustible,
+# distribués par réseaux ». À compter de la version du 2025-08-01 : « les
+# abonnements relatifs aux livraisons d'énergie calorifique distribuée par
+# réseaux ».
+champ d'application Abonnement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette b_jusqu_en_2025
+  définition taux_réduit égal à
+    applicable et
+    (selon énergie sous forme
+     -- Électricité contenu puissance: puissance <= 36,0
+     -- GazNaturel: vrai
+     -- ÉnergieCalorifique: vrai)
+
+  exception b_jusqu_en_2025
+  définition taux_réduit sous condition
+    texte sous forme Cgi2780bis_2025_08_01 ou
+    texte sous forme Cgi2780bis_2025_10_01 ou
+    texte sous forme Cgi2780bis_2026_02_21 ou
+    texte sous forme Cgi2780bis_2026_03_01
+  conséquence égal à énergie sous forme ÉnergieCalorifique
+```
+
 ### Tests
 
 ```catala
@@ -4414,4 +4461,43 @@ déclaration champ d'application TestDernierJour:
 champ d'application TestDernierJour:
   définition r égal à résultat de Taux avec { -- date_appréciation: |2026-12-31| }
   assertion r.taux = 5,5%
+```
+
+```catala
+#[test]
+déclaration champ d'application TestAbonnements:
+  résultat électricité_veille contenu Abonnement
+  résultat électricité_au_dessus contenu Abonnement
+  résultat gaz_veille contenu Abonnement
+  résultat électricité_premier_jour contenu Abonnement
+  résultat gaz_premier_jour contenu Abonnement
+  résultat chaleur_aujourd_hui contenu Abonnement
+  résultat électricité_aujourd_hui contenu Abonnement
+  résultat avant contenu Abonnement
+
+champ d'application TestAbonnements:
+  définition électricité_veille égal à résultat de Abonnement avec {
+    -- date_appréciation: |2025-07-31| -- énergie: Électricité contenu 36,0 }
+  définition électricité_au_dessus égal à résultat de Abonnement avec {
+    -- date_appréciation: |2025-07-31| -- énergie: Électricité contenu 36,5 }
+  définition gaz_veille égal à résultat de Abonnement avec {
+    -- date_appréciation: |2025-07-31| -- énergie: GazNaturel }
+  définition électricité_premier_jour égal à résultat de Abonnement avec {
+    -- date_appréciation: |2025-08-01| -- énergie: Électricité contenu 6,0 }
+  définition gaz_premier_jour égal à résultat de Abonnement avec {
+    -- date_appréciation: |2025-08-01| -- énergie: GazNaturel }
+  définition chaleur_aujourd_hui égal à résultat de Abonnement avec {
+    -- date_appréciation: |2026-12-13| -- énergie: ÉnergieCalorifique }
+  définition électricité_aujourd_hui égal à résultat de Abonnement avec {
+    -- date_appréciation: |2026-12-13| -- énergie: Électricité contenu 6,0 }
+  définition avant égal à résultat de Abonnement avec {
+    -- date_appréciation: |2013-12-31| -- énergie: GazNaturel }
+  assertion électricité_veille.taux_réduit
+  assertion non électricité_au_dessus.taux_réduit
+  assertion gaz_veille.taux_réduit
+  assertion non électricité_premier_jour.taux_réduit
+  assertion non gaz_premier_jour.taux_réduit
+  assertion chaleur_aujourd_hui.taux_réduit
+  assertion non électricité_aujourd_hui.taux_réduit
+  assertion non avant.applicable et non avant.taux_réduit
 ```

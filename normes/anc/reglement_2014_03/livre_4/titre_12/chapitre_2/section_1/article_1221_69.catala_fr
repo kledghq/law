@@ -1,6 +1,38 @@
+> Module Pcg_1221_69
+
 ## PCG (règlement ANC n° 2014-03), article 1221-69
 
 _Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Intégration fiscale (comptes 698, 6981, 6989).** PCG, article 1221-69,
+dans la consolidation de l'ANC au 1er janvier 2026, la seule version que ce
+dépôt tient. `IntégrationFiscale` donne le compte 698 « Intégration fiscale »,
+qui enregistre les charges ou produits afférents au régime d'intégration
+fiscale, et ses subdivisions : 6981 pour les charges, 6989 pour les produits.
+Le reste de l'article (participation des salariés, 691 et 4284 ; impôts sur
+les bénéfices, 695 et 696) n'est pas écrit ici : l'impôt sur les bénéfices
+est à l'article 1214-44 (module Pcg_1214_44).
+
+```catala-metadata
+déclaration énumération Nature:
+  -- Charge
+  -- Produit
+
+déclaration champ d'application IntégrationFiscale:
+  # Une charge ou un produit afférent au régime d'intégration fiscale.
+  entrée nature contenu Nature
+  résultat compte contenu entier
+  résultat subdivision contenu entier
+```
+
+```catala
+champ d'application IntégrationFiscale:
+  définition compte égal à 698
+  définition subdivision égal à
+    selon nature sous forme
+    -- Charge: 6981
+    -- Produit: 6989
+```
 
 ### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 178
 
@@ -45,3 +77,27 @@ produits au compte 6989 « Intégration fiscale – Produits ».
 
 Le crédit du compte 699 « Produits - Reports en arrière des déficits »
 enregistre le produit résultant du report en arrière des déficits.
+
+### Tests
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCharge:
+  résultat r contenu IntégrationFiscale
+
+champ d'application TestCharge:
+  définition r égal à résultat de IntégrationFiscale avec { -- nature: Charge }
+  assertion r.compte = 698
+  assertion r.subdivision = 6981
+
+#[test]
+déclaration champ d'application TestProduit:
+  résultat r contenu IntégrationFiscale
+
+champ d'application TestProduit:
+  définition r égal à résultat de IntégrationFiscale avec { -- nature: Produit }
+  assertion r.compte = 698
+  assertion r.subdivision = 6989
+```

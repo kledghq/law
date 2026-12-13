@@ -32,6 +32,20 @@ non appelé et les frais d'établissement, que la notice de 2026 n'y cite plus :
 c'est un classement laissé au déclarant, le code ne change pas.
 
 ```catala-metadata
+déclaration énumération LigneDesCapitauxPropres:
+  -- Ligne120
+  -- Ligne124
+  -- Ligne126
+  -- Ligne130
+  -- Ligne132
+  -- Ligne134
+  -- Ligne136
+  -- Ligne137
+  -- Ligne140
+
+# La ligne du poste « Résultat de l'exercice ».
+déclaration champ d'application RésultatDeLExercice:
+  résultat ligne contenu LigneDesCapitauxPropres
 déclaration champ d'application BilanSimplifié:
   # Colonne 1, brut : cases 010, 014, 028 et 040.
   entrée actif_immobilisé_brut contenu liste de argent
@@ -64,6 +78,10 @@ déclaration champ d'application BilanSimplifié:
 ```
 
 ```catala
+champ d'application RésultatDeLExercice:
+  # « Résultat de l'exercice | 136 »
+  définition ligne égal à Ligne136
+
 champ d'application BilanSimplifié:
   définition arrondi_de de montant égal à
     (résultat de F2033_2025_arrondis.ArrondiFiscal avec { -- montant: montant }).montant_arrondi
@@ -425,4 +443,14 @@ champ d'application TestBilanDéséquilibréGrandsMontants:
   assertion r.ligne_110 = 30 000 000 €
   assertion r.ligne_180 = 30 000 001 €
   assertion non r.équilibré
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLigneDuRésultat:
+  résultat r contenu RésultatDeLExercice
+
+champ d'application TestLigneDuRésultat:
+  définition r égal à résultat de RésultatDeLExercice
+  assertion r.ligne = Ligne136
 ```

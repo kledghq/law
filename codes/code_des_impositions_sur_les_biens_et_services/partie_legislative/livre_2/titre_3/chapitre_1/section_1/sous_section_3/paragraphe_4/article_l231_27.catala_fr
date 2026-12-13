@@ -1,0 +1,107 @@
+> Module Cibs_l231_27
+
+## Code des impositions sur les biens et services, article L231-27
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre III : RÉGIMES PARTICULIERS TRANSVERSAUX ; Chapitre Ier : BIENS IMMEUBLES ET TRAVAUX IMMOBILIERS ; Section 1 : Dispositions générales ; Sous-section 3 : Montant de la taxe sur la valeur ajoutée ; Paragraphe 4 : Locations de biens immeubles autres que des logements_
+
+**Option du fournisseur pour la TVA des locations d'immeubles autres que des
+logements.** Code des impositions sur les biens et services, article L231-27,
+dans sa rédaction en vigueur à compter du 1er janvier 2027, vérifiée le 13
+décembre 2026 dans la base LEGI de la DILA. Le champ Option dit si le
+fournisseur peut écarter, sur option, l'exonération d'une opération : celle-ci
+doit être exonérée par le paragraphe des locations de biens immeubles autres
+que des logements (article L. 231-28, module Cibs_l231_28, qui dit quand
+l'exonération s'applique). Le secteur autonome du second alinéa et les
+modalités de l'arrêté ne sont pas calculés. Avant le 1er janvier 2027,
+l'option du bailleur de locaux nus est à l'article 260, 2° du code général des
+impôts (module Cgi_260) : pas de règle ici.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl23127_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Option:
+  # Jour de l'opération.
+  entrée date_appréciation contenu date
+  # L'opération est exonérée par une disposition du paragraphe 4 (locations de
+  # biens immeubles autres que des logements, article L. 231-28).
+  entrée exonérée_par_le_paragraphe contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat option_possible contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl23127_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054524896
+
+Sur option exercée auprès de l'administration selon des modalités déterminées
+par arrêté du ministre chargé du budget, le fournisseur peut, pour chaque
+opération pour laquelle une exonération est prévue par les dispositions du
+présent paragraphe, écarter cette exonération.
+
+Constitue un secteur autonome au sens de l'article L. 223-16 le sous-ensemble
+d'opérations effectuées avec une même fraction d'immeuble, un même immeuble ou
+un même ensemble d'immeubles pour lequel l'exonération prévue à l'article L.
+231-28 a été écartée en application du premier alinéa du présent article.
+
+```catala
+champ d'application Option:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « écarter cette exonération », pour chaque opération exonérée par le
+  # paragraphe
+  définition option_possible égal à
+    texte sous forme Cibsl23127_2027_01_01 et exonérée_par_le_paragraphe
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOption:
+  résultat premier_jour contenu Option
+  résultat non_exonérée contenu Option
+  résultat veille contenu Option
+
+champ d'application TestOption:
+  définition premier_jour égal à résultat de Option avec {
+    -- date_appréciation: |2027-01-01| -- exonérée_par_le_paragraphe: vrai }
+  définition non_exonérée égal à résultat de Option avec {
+    -- date_appréciation: |2027-01-01| -- exonérée_par_le_paragraphe: faux }
+  définition veille égal à résultat de Option avec {
+    -- date_appréciation: |2026-12-31| -- exonérée_par_le_paragraphe: vrai }
+  assertion premier_jour.option_possible
+  assertion non non_exonérée.option_possible
+  assertion non veille.applicable et non veille.option_possible
+```

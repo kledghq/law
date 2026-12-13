@@ -1,0 +1,196 @@
+> Module Cgi_260_b
+
+## Code général des impôts, article 260 B
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section I : Champ d'application ; II : Opérations imposables sur option_
+
+**Option pour la TVA des opérations bancaires et financières.** Code général
+des impôts, article 260 B, dans ses rédactions en vigueur depuis le 11 mars
+2010, vérifiées le 13 décembre 2026 dans la base LEGI de la DILA. Le champ
+Option dit si une opération peut être soumise sur option à la TVA : elle se
+rattache aux activités bancaires, financières ou au commerce des valeurs et de
+l'argent, et elle est exonérée. `par_opération` dit si l'option vaut pour les
+seules opérations que l'assujetti détermine (rédaction de 2022) ou pour
+l'ensemble de ces opérations (rédaction de 2010).
+
+Lectures retenues. Les activités sont « définies par décret » (annexe II,
+articles 1 à 4, non tenus ici) : que l'opération s'y rattache est une entrée.
+L'exonération vient d'un autre article (261 C) : c'est une entrée. Les délais
+de dénonciation et la prise d'effet de l'option ne sont pas calculés. La
+rédaction mort-née LEGIARTI000042914691 n'a pas d'étiquette. La base LEGI ne
+donne pas de fin à la rédaction de 2022 (2222-02-22) ; à compter du 1er
+janvier 2027, l'option des opérations financières est à l'article L. 213-134
+du code des impositions sur les biens et services (module Cibs_l213_134).
+Avant le 11 mars 2010, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi260b_2010_03_11
+  -- Cgi260b_2022_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Option:
+  # Jour de l'opération.
+  entrée date_appréciation contenu date
+  # L'opération se rattache aux activités bancaires, financières ou au
+  # commerce des valeurs et de l'argent, telles que le décret les définit.
+  entrée opération_bancaire_ou_financière contenu booléen
+  # L'opération est exonérée de taxe sur la valeur ajoutée.
+  entrée exonérée contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat option_possible contenu booléen
+  # Vrai quand l'option vaut pour les seules opérations que l'assujetti
+  # détermine, faux quand elle s'applique à l'ensemble de ces opérations.
+  résultat par_opération contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2010-03-11|
+  conséquence égal à Cgi260b_2010_03_11
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2022-01-01|
+  conséquence égal à Cgi260b_2022_01_01
+
+  exception version_2
+  définition texte sous condition date_appréciation >= |2222-02-22|
+  conséquence égal à AucunTexte
+```
+
+### Version du 2010-03-11 au 2022-01-01 | LEGIARTI000021948727
+
+Les opérations qui se rattachent aux activités bancaires, financières et,
+d'une manière générale, au commerce des valeurs et de l'argent, telles que ces
+activités sont définies par décret, peuvent, lorsqu'elles sont exonérées de
+taxe sur la valeur ajoutée, être soumises sur option à cette taxe.
+
+L'option s'applique à l'ensemble de ces opérations. Elle peut être dénoncée à
+partir du 1er janvier de la cinquième année qui suit celle au cours de
+laquelle elle a été exercée.
+
+L'option ou sa dénonciation prend effet à compter du premier jour du mois
+suivant celui au cours duquel elle est formulée auprès du service des impôts.
+
+```catala
+champ d'application Option:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  définition option_possible égal à
+    applicable et opération_bancaire_ou_financière et exonérée
+
+  # « L'option s'applique à l'ensemble de ces opérations. »
+  définition par_opération égal à faux
+```
+
+### Version du 2022-01-01 au 2021-12-31 | LEGIARTI000042914691
+
+Les opérations qui se rattachent aux activités bancaires, financières et,
+d'une manière générale, au commerce des valeurs et de l'argent, telles que ces
+activités sont définies par décret, peuvent, lorsqu'elles sont exonérées de
+taxe sur la valeur ajoutée, être soumises sur option à cette taxe.
+
+L'option s'applique à l'ensemble de ces opérations. Elle peut être dénoncée à
+partir du 1er janvier de la cinquième année qui suit celle au cours de
+laquelle elle a été exercée.
+
+L'option ou sa dénonciation prend effet à compter du premier jour du mois
+suivant celui au cours duquel elle est formulée auprès du service des impôts.
+
+Par dérogation au deuxième alinéa, l'option formulée par un assujetti unique
+constitué en application de l'article 256 C est exercée par secteur
+d'activité.
+
+### Version du 2022-01-01 au 2222-02-22 | LEGIARTI000044983610
+
+Les opérations qui se rattachent aux activités bancaires, financières et,
+d'une manière générale, au commerce des valeurs et de l'argent, telles que ces
+activités sont définies par décret, peuvent, lorsqu'elles sont exonérées de
+taxe sur la valeur ajoutée, être soumises sur option à cette taxe.
+
+L'assujetti qui a exercé l'option l'applique aux seules opérations qu'il
+détermine. Cette option peut être dénoncée à partir du 1er janvier de la
+cinquième année qui suit celle au cours de laquelle elle a été exercée.
+
+L'option ou sa dénonciation prend effet à compter du premier jour du mois
+suivant celui au cours duquel elle est formulée auprès du service des impôts.
+
+Par dérogation au deuxième alinéa, l'option formulée par un assujetti unique
+constitué en application de l'article 256 C est exercée par secteur
+d'activité.
+
+```catala
+champ d'application Option:
+  # « L'assujetti qui a exercé l'option l'applique aux seules opérations
+  # qu'il détermine. »
+  exception
+  définition par_opération sous condition texte sous forme Cgi260b_2022_01_01
+  conséquence égal à vrai
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2010-03-10| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestOption:
+  résultat veille contenu Option
+  résultat premier_jour contenu Option
+  résultat aujourd_hui contenu Option
+  résultat non_exonérée contenu Option
+  résultat autre_activité contenu Option
+  résultat avant contenu Option
+
+champ d'application TestOption:
+  définition veille égal à résultat de Option avec {
+    -- date_appréciation: |2021-12-31|
+    -- opération_bancaire_ou_financière: vrai -- exonérée: vrai }
+  définition premier_jour égal à résultat de Option avec {
+    -- date_appréciation: |2022-01-01|
+    -- opération_bancaire_ou_financière: vrai -- exonérée: vrai }
+  définition aujourd_hui égal à résultat de Option avec {
+    -- date_appréciation: |2026-12-13|
+    -- opération_bancaire_ou_financière: vrai -- exonérée: vrai }
+  définition non_exonérée égal à résultat de Option avec {
+    -- date_appréciation: |2026-12-13|
+    -- opération_bancaire_ou_financière: vrai -- exonérée: faux }
+  définition autre_activité égal à résultat de Option avec {
+    -- date_appréciation: |2026-12-13|
+    -- opération_bancaire_ou_financière: faux -- exonérée: vrai }
+  définition avant égal à résultat de Option avec {
+    -- date_appréciation: |2010-03-10|
+    -- opération_bancaire_ou_financière: vrai -- exonérée: vrai }
+  assertion veille.option_possible et non veille.par_opération
+  assertion premier_jour.option_possible et premier_jour.par_opération
+  assertion aujourd_hui.option_possible et aujourd_hui.par_opération
+  assertion non non_exonérée.option_possible
+  assertion non autre_activité.option_possible
+  assertion non avant.applicable et non avant.option_possible
+```

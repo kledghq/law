@@ -12,4 +12,4 @@
 - [Article 1221-66](article_1221_66.md)
 - [Article 1221-67](article_1221_67.catala_fr): in Catala, module Pcg_1221_67
 - [Article 1221-68](article_1221_68.catala_fr): in Catala, module Pcg_1221_68
-- [Article 1221-69](article_1221_69.md)
+- [Article 1221-69](article_1221_69.catala_fr): in Catala, module Pcg_1221_69

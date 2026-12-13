@@ -1,0 +1,107 @@
+> Module Ccom_r225_106
+
+## Code de commerce, article R225-106
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Procès-verbal de l'assemblée d'actionnaires.** Le champ ProcèsVerbal dit que
+le procès-verbal des délibérations est signé par les membres du bureau
+(premier alinéa) et établi sur un registre spécial tenu au siège social dans
+les conditions des articles R. 225-22 et R. 225-49 (troisième alinéa).
+Rédaction en vigueur depuis le 4 novembre 2019, vérifiée le 13 décembre 2026
+dans la base LEGI de la DILA ; avant, pas de règle tenue. Les mentions du
+procès-verbal ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr225106_2019_11_04
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ProcèsVerbal:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat signé_par_le_bureau contenu booléen
+  résultat registre_spécial contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2019-11-04|
+  conséquence égal à Ccomr225106_2019_11_04
+```
+
+### Version à compter du 2019-11-04 | LEGIARTI000039371637
+
+Le procès-verbal des délibérations de l'assemblée indique la date et le lieu
+de réunion, le mode de convocation, l'ordre du jour, la composition du bureau,
+le nombre d'actions participant au vote et le quorum atteint, les documents et
+rapports soumis à l'assemblée, un résumé des débats, le texte des résolutions
+mises aux voix et le résultat des votes. Il est signé par les membres du
+bureau. En cas d'application de l'article L. 225-103-1, il peut être signé au
+moyen d'une signature électronique qui respecte au moins les exigences
+relatives à une signature électronique avancée prévues par l'article 26 du
+règlement (UE) n° 910/2014 du Parlement européen et du Conseil du 23 juillet
+2014 sur l'identification électronique et les services de confiance pour les
+transactions électroniques au sein du marché intérieur.
+
+Le procès-verbal mentionne, le cas échéant, que l'assemblée s'est tenue par
+recours exclusif à la visioconférence ou à des moyens de télécommunication
+dans les conditions prévues par l'article L. 225-103-1.
+
+Les procès-verbaux sont établis sur un registre spécial tenu au siège social,
+dans les conditions prévues aux articles R. 225-22 et R. 225-49.
+
+```catala
+champ d'application ProcèsVerbal:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « Il est signé par les membres du bureau. »
+  définition signé_par_le_bureau égal à non (texte sous forme AucunTexte)
+  # « Les procès-verbaux sont établis sur un registre spécial tenu au siège
+  # social »
+  définition registre_spécial égal à non (texte sous forme AucunTexte)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-11-03| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestProcèsVerbal:
+  résultat premier_jour contenu ProcèsVerbal
+  résultat aujourd_hui contenu ProcèsVerbal
+  résultat veille contenu ProcèsVerbal
+
+champ d'application TestProcèsVerbal:
+  définition premier_jour égal à
+    résultat de ProcèsVerbal avec { -- date_appréciation: |2019-11-04| }
+  définition aujourd_hui égal à
+    résultat de ProcèsVerbal avec { -- date_appréciation: |2026-12-13| }
+  définition veille égal à
+    résultat de ProcèsVerbal avec { -- date_appréciation: |2019-11-03| }
+  assertion premier_jour.registre_spécial et premier_jour.signé_par_le_bureau
+  assertion aujourd_hui.registre_spécial
+  assertion non veille.registre_spécial
+```
