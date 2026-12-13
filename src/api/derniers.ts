@@ -297,6 +297,19 @@ export function longTermGainRate(input: { asOf: string; kind: LongTermGainKind }
 }
 
 /**
+ * The rate of CGI art. 219, IV (19 %): gains of 221, 2, 223 F, 208 C, IV and
+ * 208 C ter on real estate, the "autres plus-values imposables à 19 %" of the
+ * 2065-SD (the long-term gains at 19 % are `longTermGainRate`, kind
+ * listed_real_estate_shares). `asOf` is the closing of the exercice.
+ */
+export function article219IVRate(input: { asOf: string }): Dated<{ rateBp: number }> {
+  const v = isVersion(input.asOf)
+  if (!v) return { applicable: false, asOf: input.asOf }
+  const r = Is.tauxPlusValueLongTerme({ dateAppreciationIn: day(input.asOf), natureIn: Is.NatureGain.AutreElementActif(null) })
+  return { applicable: true, asOf: input.asOf, version: v.version, sources: [art('CGI, art. 219, IV', IS_IDS[v.version as keyof typeof IS_IDS])], rateBp: basisPoints(r.tauxDuIv) }
+}
+
+/**
  * The cost price from which shares that meet the conditions of the
  * parent-company regime other than the holding of 5 % of the capital leave
  * the long-term regime (CGI art. 219, I, a sexies-0: 22 800 000 €; such

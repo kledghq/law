@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fixedAssetCorrectionAccounts, vatExemption, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
+import { article219IVRate, fixedAssetCorrectionAccounts, vatExemption, franchiseDeduction, pcgSpecialAccounts, longTermLossCarryForward, highCostSharesThreshold, form2033GListingThreshold, form2059GListingThreshold, form2052SalesLine, formBoxes, liasseLinesOfAccount, liasseTableLines, listedAccountFor } from '../src/index.js'
 
 describe('boxes of the statements (2050-SD to 2053-SD, 2033-A-SD, 2033-B-SD)', () => {
   it('gives the box of the result of the year', () => {
@@ -259,5 +259,13 @@ describe('VAT exemption of stamps sold at face value', () => {
     expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: true } })).toMatchObject({ exempt: true, provision: 'article L. 213-123 du CIBS', invoiceMention: 'Exonération de TVA, article L. 213-123 du CIBS' })
     expect(vatExemption({ asOf: '2027-01-01', operation: { kind: 'stamps', atFaceValue: false } })).toMatchObject({ exempt: false })
     expect(vatExemption({ asOf: '2019-12-31', operation: { kind: 'stamps', atFaceValue: true } }).applicable).toBe(false)
+  })
+})
+
+describe('CGI 219, IV', () => {
+  it('is 19 % from 2023', () => {
+    expect(article219IVRate({ asOf: '2023-01-01' })).toMatchObject({ applicable: true, rateBp: 1900 })
+    expect(article219IVRate({ asOf: '2026-12-31' })).toMatchObject({ applicable: true, rateBp: 1900 })
+    expect(article219IVRate({ asOf: '2022-12-31' }).applicable).toBe(false)
   })
 })
