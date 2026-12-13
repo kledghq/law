@@ -96,6 +96,19 @@ describe('selfEmployedCsgBase (CSS L136-3, D136-5)', () => {
   })
 })
 
+describe('values of décret n° 2024-688 as outputs (8,5 %, 3 ceilings, 26 %)', () => {
+  it('gives them from the first period of 2025, not the day before', () => {
+    const health = (asOf: string) => ok(selfEmployedHealthContribution({ asOf, baseCents: 3_000_000_000, ceilingCents: PASS_2026 }))
+    expect(health('2025-01-01')).toMatchObject({ baseRate: 0.085, thresholdCeilings: 3 })
+    expect(health('2026-12-13')).toMatchObject({ baseRate: 0.085, thresholdCeilings: 3 })
+    expect(health('2024-12-31')).toMatchObject({ baseRate: 0.072, thresholdCeilings: 5 })
+    const csg = (asOf: string) => ok(selfEmployedCsgBase({ asOf, amountCents: 3_000_000_000, ceilingCents: PASS_2026 }))
+    expect(csg('2025-01-01').abatementRate).toBe(0.26)
+    expect(csg('2026-12-13').abatementRate).toBe(0.26)
+    expect(csg('2024-12-31').abatementRate).toBe(0)
+  })
+})
+
 describe('selfEmployedContributionBase (CSS L131-6)', () => {
   it('2026: the CSG base, less profit sharing', () => {
     const r = ok(selfEmployedContributionBase({ asOf: '2026-06-30', amountCents: eur(37_000), profitSharingCents: eur(1_000) }))
