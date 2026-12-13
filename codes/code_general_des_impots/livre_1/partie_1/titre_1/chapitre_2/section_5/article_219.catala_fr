@@ -172,6 +172,9 @@ déclaration champ d'application DétentionCapital:
   résultat applicable contenu booléen
   résultat capital_entièrement_libéré contenu booléen
   résultat part_retenue contenu décimal
+  # Part du capital que les personnes physiques doivent détenir (I, b,
+  # « pour 75 % au moins »), donnée en résultat pour que l'API l'expose.
+  résultat part_minimale_personnes_physiques contenu décimal
   résultat détention_personnes_physiques contenu booléen
 
 déclaration champ d'application ImpôtSurLesSociétés:
@@ -282,6 +285,8 @@ champ d'application DétentionCapital:
   définition capital_entièrement_libéré égal à faux
   étiquette sans_texte_part
   définition part_retenue égal à 0,0
+  étiquette sans_texte_part_minimale
+  définition part_minimale_personnes_physiques égal à 0,0
   étiquette sans_texte_détention
   définition détention_personnes_physiques égal à faux
 ```
@@ -481,17 +486,25 @@ champ d'application DétentionCapital:
       part_personnes_physiques +
       (combine tout d parmi sociétés dans total initialement 0,0
         avec (si d.chiffre_affaires_conforme et d.capital_entièrement_libéré
-                 et d.part_personnes_physiques >= 75%
+                 et d.part_personnes_physiques
+                    >= part_minimale_personnes_physiques
               alors total + d.part sinon total)) dans
     # « ne sont pas prises en compte » : le pourcentage se calcule sur la
     # part du capital que ces sociétés et fonds ne détiennent pas.
     si part_capital_risque_sans_dépendance >= 1,0 alors 0,0
     sinon détenue / (1,0 - part_capital_risque_sans_dépendance)
 
+  # « détenu de manière continue pour 75 % au moins par des personnes
+  # physiques ».
+  exception sans_texte_part_minimale
+  définition part_minimale_personnes_physiques
+  sous condition texte sous forme Cgi219_2023
+  conséquence égal à 75%
+
   exception sans_texte_détention
   définition détention_personnes_physiques
   sous condition texte sous forme Cgi219_2023
-  conséquence égal à part_retenue >= 75%
+  conséquence égal à part_retenue >= part_minimale_personnes_physiques
 ```
 
 [...]
@@ -722,17 +735,25 @@ champ d'application DétentionCapital:
       part_personnes_physiques +
       (combine tout d parmi sociétés dans total initialement 0,0
         avec (si d.chiffre_affaires_conforme et d.capital_entièrement_libéré
-                 et d.part_personnes_physiques >= 75%
+                 et d.part_personnes_physiques
+                    >= part_minimale_personnes_physiques
               alors total + d.part sinon total)) dans
     # « ne sont pas prises en compte » : le pourcentage se calcule sur la
     # part du capital que ces sociétés et fonds ne détiennent pas.
     si part_capital_risque_sans_dépendance >= 1,0 alors 0,0
     sinon détenue / (1,0 - part_capital_risque_sans_dépendance)
 
+  # « détenu de manière continue pour 75 % au moins par des personnes
+  # physiques ».
+  exception sans_texte_part_minimale
+  définition part_minimale_personnes_physiques
+  sous condition texte sous forme Cgi219_2026
+  conséquence égal à 75%
+
   exception sans_texte_détention
   définition détention_personnes_physiques
   sous condition texte sous forme Cgi219_2026
-  conséquence égal à part_retenue >= 75%
+  conséquence égal à part_retenue >= part_minimale_personnes_physiques
 ```
 
 [...]
@@ -1168,6 +1189,8 @@ champ d'application TestDétentionCapital:
   assertion capital_risque.détention_personnes_physiques
   assertion non non_libéré.capital_entièrement_libéré
   assertion non avant.applicable
+  assertion directe.part_minimale_personnes_physiques = 75%
+  assertion avant.part_minimale_personnes_physiques = 0,0
 ```
 
 ```catala
@@ -1186,4 +1209,5 @@ champ d'application TestDétentionCapital2025:
   assertion r.applicable
   assertion non r.capital_entièrement_libéré
   assertion non r.détention_personnes_physiques
+  assertion r.part_minimale_personnes_physiques = 75%
 ```

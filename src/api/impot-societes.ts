@@ -716,9 +716,11 @@ export interface CorporateTaxRates {
   reducedRateCeilingCents: number
   /** Chiffre d'affaires per twelve months up to which the reduced rate applies (10 000 000 €). */
   reducedRateTurnoverCeilingCents: number
+  /** Share of the capital natural persons must hold, directly or through a company meeting the same conditions, for the reduced rate (art. 219, I, b: 75). */
+  reducedRateNaturalPersonsShareMinPercent: number
 }
 
-/** Rates of the IS and ceilings of the reduced rate (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
+/** Rates of the IS, ceilings of the reduced rate and the share of the capital natural persons must hold for it (CGI art. 219, I and I, b) for an exercice closed on `asOf`. */
 export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRates> {
   const asOf = day(input.asOf)
   const { texte } = Is.texteApplicable({ dateAppreciationIn: asOf })
@@ -740,6 +742,9 @@ export function corporateTaxRates(input: { asOf: string }): Dated<CorporateTaxRa
     reducedRatePercent: percentOf(r.tauxReduit),
     reducedRateCeilingCents: cents(r.plafondBeneficeDouzeMois),
     reducedRateTurnoverCeilingCents: cents(r.plafondChiffreAffaires),
+    reducedRateNaturalPersonsShareMinPercent: percentOf(
+      Is.detentionCapital({ dateAppreciationIn: asOf, capitalSouscritNonAppeleIn: 0n, capitalAppeleNonVerseIn: 0n, partPersonnesPhysiquesIn: share(0, 'naturalPersonsShare'), societesIn: [], partCapitalRisqueSansDependanceIn: share(0, 'ventureCapitalShare') }).partMinimalePersonnesPhysiques,
+    ),
   }
 }
 
