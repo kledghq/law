@@ -25,8 +25,8 @@ function held<T>(r: ForMillesime<T>): FormHeld & T {
 }
 
 describe('ca3CadreA and annex3310A', () => {
-  it('hold the 2026 forms only', () => {
-    expect(ca3CadreA({ millesime: 2025 })).toEqual({ available: false, millesime: 2025 })
+  it('hold the 2025 and 2026 forms only', () => {
+    expect(ca3CadreA({ millesime: 2024 })).toEqual({ available: false, millesime: 2024 })
     expect(annex3310A({ millesime: 2027 })).toEqual({ available: false, millesime: 2027 })
     expect(held(annex3310A({ millesime: 2026 })).sources[0].url).toContain('3310-a-sd_5392.pdf')
   })
@@ -221,7 +221,7 @@ describe('cfeDeclaration1447', () => {
       expect(held(cfeDeclaration1447({ millesime: 2026, form, receiptsCents: 99_999 * E, openWeeks: 42, omissions: 1_000 }))).toMatchObject({ bareRentalTaxable: false, seasonal: false, omissionsFine: 10_000 })
     }
     expect(held(cfeDeclaration1447({ millesime: 2026, form: 'M', receiptsCents: 0 })).sources[0].url).toContain('1447-m-sd_5427.pdf')
-    expect(cfeDeclaration1447({ millesime: 2025, form: 'C', receiptsCents: 0 }).available).toBe(false)
+    expect(cfeDeclaration1447({ millesime: 2024, form: 'C', receiptsCents: 0 }).available).toBe(false)
   })
 })
 
@@ -243,6 +243,6 @@ describe('payrollTax2502', () => {
       nextYearPeriodicity: 'quarterly',
     })
     expect(held(payrollTax2502({ millesime: 2026, baseACents: 40_000 * E, article1679AEmployer: true }))).toMatchObject({ lineK: 255, lineL: 1_445, lineM: 0 })
-    expect(payrollTax2502({ millesime: 2025 }).available).toBe(false)
+    expect(payrollTax2502({ millesime: 2024 }).available).toBe(false)
   })
 })
