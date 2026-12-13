@@ -19,7 +19,7 @@ import {
   partnersTaxation,
   patronageReduction,
   provisionDeductibility,
-  provisionReversal,
+  provisionReversalTaxable,
   socialContributionInstalments,
   vehicleDepreciationCap,
 } from '../src/api/is-resultat.js'
@@ -201,11 +201,11 @@ describe('provisionDeductibility', () => {
   })
 })
 
-describe('provisionReversal', () => {
+describe('provisionReversalTaxable', () => {
   it('does not tax the part already added back, above 2^31 cents', () => {
-    expect(applied(provisionReversal({ asOf: '2026-12-31', reversalCents: 2 ** 33, nonDeductibleCents: 2 ** 32 }))).toMatchObject({ taxableCents: 2 ** 32, nonTaxableCents: 2 ** 32 })
-    expect(applied(provisionReversal({ asOf: '2014-01-01', reversalCents: eur(1_000), nonDeductibleCents: eur(5_000) }))).toMatchObject({ taxableCents: 0, nonTaxableCents: eur(1_000) })
-    expect(provisionReversal({ asOf: '2013-12-31', reversalCents: eur(1_000), nonDeductibleCents: 0 }).applicable).toBe(false)
+    expect(applied(provisionReversalTaxable({ asOf: '2026-12-31', reversalCents: 2 ** 33, nonDeductibleCents: 2 ** 32 }))).toMatchObject({ taxableCents: 2 ** 32, nonTaxableCents: 2 ** 32 })
+    expect(applied(provisionReversalTaxable({ asOf: '2014-01-01', reversalCents: eur(1_000), nonDeductibleCents: eur(5_000) }))).toMatchObject({ taxableCents: 0, nonTaxableCents: eur(1_000) })
+    expect(provisionReversalTaxable({ asOf: '2013-12-31', reversalCents: eur(1_000), nonDeductibleCents: 0 }).applicable).toBe(false)
   })
 })
 

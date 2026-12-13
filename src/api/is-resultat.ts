@@ -395,7 +395,7 @@ export function provisionDeductibility(input: ProvisionDeductibilityInput): Date
   })
 }
 
-export interface ProvisionReversal {
+export interface ProvisionReversalTaxable {
   /** Part of the reversal taken into the taxable result. */
   taxableCents: number
   /** Part already taxed when the allowance was added back: deducted from the taxable result. */
@@ -403,7 +403,7 @@ export interface ProvisionReversal {
 }
 
 /** A reversal (reprise) of a provision: not taxed for the part that was not deductible when allowed (art. 39, 1, 5°). */
-export function provisionReversal(input: { asOf: string; reversalCents: number; nonDeductibleCents: number }): Dated<ProvisionReversal> {
+export function provisionReversalTaxable(input: { asOf: string; reversalCents: number; nonDeductibleCents: number }): Dated<ProvisionReversalTaxable> {
   const asOf = day(input.asOf)
   return rule(input.asOf, A39.texteApplicable({ dateAppreciationIn: asOf }).texte.tag, versions('CGI, art. 39, 1, 5°', A39_IDS), () => {
     const r = A39.repriseDeProvision({

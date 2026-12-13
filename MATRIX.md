@@ -16,11 +16,11 @@ Articles: files of the text held here. The other columns count the articles Kled
 
 | Text | Articles | Cited by Kledg | In Catala | Candidates | Partly computable |
 |---|---:|---:|---:|---:|---:|
-| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 83 | 0 | 0 |
+| [Code général des impôts](codes/code_general_des_impots/README.md) | 2416 | 90 | 84 | 0 | 0 |
 | [Code de commerce](codes/code_de_commerce/README.md) | 7267 | 45 | 41 | 0 | 0 |
 | [Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général](normes/anc/reglement_2014_03/README.md) | 565 | 45 | 60 | 0 | 0 |
 | [Code des impositions sur les biens et services](codes/code_des_impositions_sur_les_biens_et_services/README.md) | 2858 | 11 | 68 | 0 | 0 |
-| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 9 | 0 | 0 |
+| [Code général des impôts, annexe II](codes/code_general_des_impots_annexe_2/README.md) | 675 | 8 | 11 | 0 | 0 |
 | [Code de la sécurité sociale](codes/code_de_la_securite_sociale/README.md) | 7480 | 7 | 46 | 0 | 0 |
 | [Code du travail](codes/code_du_travail/README.md) | 11625 | 5 | 41 | 0 | 0 |
 | [Code civil](codes/code_civil/README.md) | 2900 | 3 | 2 | 0 | 0 |
@@ -29,7 +29,7 @@ Articles: files of the text held here. The other columns count the articles Kled
 | [Code général des impôts, annexe III](codes/code_general_des_impots_annexe_3/README.md) | 1108 | 1 | 2 | 0 | 0 |
 | [Code de la construction et de l'habitation](codes/code_de_la_construction_et_de_l_habitation/README.md) | 4143 | 0 | 1 | 0 | 0 |
 | [Code général des collectivités territoriales](codes/code_general_des_collectivites_territoriales/README.md) | 6654 | 0 | 2 | 0 | 0 |
-| [Textes non codifies](codes/textes_non_codifies) | 2154 | 0 | 1 | 0 | 0 |
+| [Textes non codifies](codes/textes_non_codifies) | 2154 | 0 | 2 | 0 | 0 |
 | [Recueil des normes comptables du secteur de la gestion d'actifs (règlements ANC n° 2020-07, 2021-09, 2016-02, 2016-03 et 2024-06)](normes/anc/recueil_gestion_actifs/README.md) | 485 | 0 | 0 | 0 | 0 |
 | [Recueil des normes comptables du secteur non lucratif (règlement ANC n° 2018-06 et règlements applicables aux entités du secteur)](normes/anc/recueil_secteur_non_lucratif/README.md) | 286 | 0 | 0 | 0 | 0 |
 | [Règlement ANC n° 2014-07 du 26 novembre 2014 relatif aux comptes des entreprises du secteur bancaire](normes/anc/reglement_2014_07/README.md) | 401 | 0 | 0 | 0 | 0 |
@@ -108,8 +108,8 @@ does not cite.
 
 | Status | Articles |
 |---|---:|
-| In Catala | 162 |
-| Not suited | 58 |
+| In Catala | 163 |
+| Not suited | 57 |
 
 ## Articles
 
@@ -281,7 +281,7 @@ does not cite.
 | CGI ann. II | [206](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/a/article_206.catala_fr) | In Catala |  | `components/features/expense-reports/expense-report-editor.tsx`, `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/expense-reports/vat-recovery.ts` and 12 more | VAT deduction: taxation and admission coefficients |
 | CGI ann. II | [207](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/b/article_207.catala_fr) | In Catala |  | `lib/mcp/drafts/training.ts`, `lib/mcp/training-tools.ts`, `lib/vat-deduction/load-vat-deduction.service.ts` and 1 more | VAT deduction: regularisations |
 | CGI ann. II | [209](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/1/c/a/article_209.catala_fr) | In Catala |  | `components/features/vat-deduction/vat-deduction-page.tsx`, `lib/vat-deduction/sources.ts` | VAT deduction: separate sectors |
-| CGI ann. II | [242 nonies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.md) | Not suited |  | `app/api/companies/[id]/invoice-numbering/route.ts`, `components/features/companies/vat-on-debits-card.tsx`, `components/features/invoices/invoice-detail.tsx` and 10 more | Invoice mentions |
+| CGI ann. II | [242 nonies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/iii/article_242_nonies_a.catala_fr) | In Catala |  | `app/api/companies/[id]/invoice-numbering/route.ts`, `components/features/companies/vat-on-debits-card.tsx`, `components/features/invoices/invoice-detail.tsx` and 10 more | Invoice mentions |
 | CGI ann. II | [242 septies A](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3_ter/i/2/article_242_septies_a.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/deadlines/rules.ts` | VAT acomptes of the simplified regime |
 | CGI ann. II | [242-0 E](codes/code_general_des_impots_annexe_2/livre_1/partie_1/titre_2/chapitre_1/section_3/ii/2_bis/article_242_0_e.catala_fr) | In Catala |  | `lib/vat-returns/compute.ts`, `lib/vat-returns/settlement.ts` | VAT credit refund: thresholds |
 | CGI ann. III | [369](codes/code_general_des_impots_annexe_3/livre_2/chapitre_1/section_1/ii/6/a/article_369.catala_fr) | In Catala |  | `lib/deadlines/engine.ts`, `lib/payroll-tax/load-payroll-tax.service.ts` | Taxe sur les salaires: no return when nothing is due |
