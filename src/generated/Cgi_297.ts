@@ -18,42 +18,53 @@ import * as decimalInternal from "./Decimal_internal.js"
 import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
-const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 22, 12, 22, 17, ["Code général des impôts, article 297"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 29, 12, 29, 17, ["Code général des impôts, article 297"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 30, 12, 30, 21, ["Code général des impôts, article 297"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 38, 27, 38, 37, ["Texte applicable", "Code général des impôts, article 297"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 43, 22, 43, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 48, 22, 48, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 53, 22, 53, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 58, 22, 58, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 63, 22, 63, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 68, 22, 68, 39, ["Texte applicable", "Code général des impôts, article 297"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 72, 22, 72, 32, ["Texte applicable", "Code général des impôts, article 297"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 454, 5, 455, 57, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 458, 5, 458, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 459, 5, 459, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 460, 5, 460, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 461, 5, 461, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 462, 5, 462, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 463, 5, 463, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 464, 22, 464, 33, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 465, 44, 465, 49, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 466, 22, 466, 24, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 474, 12, 474, 17, ["Tests", "Code général des impôts, article 297"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 478, 5, 479, 52, ["Tests", "Code général des impôts, article 297"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 480, 3, 480, 40, ["Tests", "Code général des impôts, article 297"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 486, 12, 486, 13, ["Tests", "Code général des impôts, article 297"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 489, 23, 489, 95, ["Tests", "Code général des impôts, article 297"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 490, 3, 490, 34, ["Tests", "Code général des impôts, article 297"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 490, 13, 490, 34, ["Tests", "Code général des impôts, article 297"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 491, 3, 491, 29, ["Tests", "Code général des impôts, article 297"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 491, 13, 491, 29, ["Tests", "Code général des impôts, article 297"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 495, 12, 495, 13, ["Tests", "Code général des impôts, article 297"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 498, 23, 498, 95, ["Tests", "Code général des impôts, article 297"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 499, 3, 499, 34, ["Tests", "Code général des impôts, article 297"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 499, 13, 499, 34, ["Tests", "Code général des impôts, article 297"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 500, 3, 500, 29, ["Tests", "Code général des impôts, article 297"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 500, 13, 500, 29, ["Tests", "Code général des impôts, article 297"])
+const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 40, 12, 40, 17, ["Code général des impôts, article 297"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 47, 12, 47, 17, ["Code général des impôts, article 297"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 48, 12, 48, 21, ["Code général des impôts, article 297"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 56, 27, 56, 37, ["Texte applicable", "Code général des impôts, article 297"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 61, 22, 61, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 66, 22, 66, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 71, 22, 71, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 76, 22, 76, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 81, 22, 81, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 86, 22, 86, 39, ["Texte applicable", "Code général des impôts, article 297"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 92, 22, 92, 32, ["Texte applicable", "Code général des impôts, article 297"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 474, 5, 475, 57, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 478, 5, 478, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 479, 5, 479, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 480, 5, 480, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 481, 5, 481, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 482, 5, 482, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 483, 5, 483, 10, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 484, 22, 484, 33, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 485, 44, 485, 49, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 486, 22, 486, 24, ["Version du 2222-02-22 au 2025-12-21", "Code général des impôts, article 297"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 494, 12, 494, 17, ["Tests", "Code général des impôts, article 297"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 498, 5, 499, 52, ["Tests", "Code général des impôts, article 297"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 500, 3, 500, 40, ["Tests", "Code général des impôts, article 297"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 506, 12, 506, 13, ["Tests", "Code général des impôts, article 297"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 509, 23, 509, 95, ["Tests", "Code général des impôts, article 297"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 510, 3, 510, 34, ["Tests", "Code général des impôts, article 297"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 510, 13, 510, 34, ["Tests", "Code général des impôts, article 297"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 511, 3, 511, 29, ["Tests", "Code général des impôts, article 297"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 511, 13, 511, 29, ["Tests", "Code général des impôts, article 297"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 515, 12, 515, 13, ["Tests", "Code général des impôts, article 297"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 518, 23, 518, 95, ["Tests", "Code général des impôts, article 297"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 519, 3, 519, 34, ["Tests", "Code général des impôts, article 297"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 519, 13, 519, 34, ["Tests", "Code général des impôts, article 297"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 520, 3, 520, 29, ["Tests", "Code général des impôts, article 297"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 520, 13, 520, 29, ["Tests", "Code général des impôts, article 297"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 523, 12, 523, 13, ["Tests", "Code général des impôts, article 297"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 527, 23, 527, 95, ["Tests", "Code général des impôts, article 297"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 528, 3, 528, 34, ["Tests", "Code général des impôts, article 297"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 528, 13, 528, 34, ["Tests", "Code général des impôts, article 297"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 532, 12, 532, 13, ["Tests", "Code général des impôts, article 297"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 535, 23, 535, 95, ["Tests", "Code général des impôts, article 297"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 536, 3, 536, 34, ["Tests", "Code général des impôts, article 297"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 536, 13, 536, 34, ["Tests", "Code général des impôts, article 297"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 540, 12, 540, 17, ["Tests", "Code général des impôts, article 297"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 544, 5, 545, 52, ["Tests", "Code général des impôts, article 297"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_2/chapitre_1/section_9/ii/article_297.catala_fr", 546, 3, 546, 40, ["Tests", "Code général des impôts, article 297"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -94,6 +105,18 @@ export interface TestCorse2026 {
   readonly r: TauxParticuliers;
 }
 
+export interface TestCorseSeptembre2026 {
+  readonly r: TauxParticuliers;
+}
+
+export interface TestCorseFin2026 {
+  readonly r: TauxParticuliers;
+}
+
+export interface TestAbroge2027 {
+  readonly texte: Texte;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -111,7 +134,16 @@ export interface TestCorse2014In {
 export interface TestCorse2026In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35];
+export interface TestCorseSeptembre2026In {
+}
+
+export interface TestCorseFin2026In {
+}
+
+export interface TestAbroge2027In {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -127,7 +159,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let x!: readonly [Texte, R.SourcePosition];
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
-  if ((R.compareDate(dateAppreciation, R.date(2026, 9, 1)) >= 0)) {
+  if ((R.compareDate(dateAppreciation, R.date(2027, 1, 1)) >= 0)) {
     texte1111 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   } else {
      texte1111 = R.absent;
@@ -565,6 +597,97 @@ export function testCorse2026(testCorse2026In: TestCorse2026In): TestCorse2026 {
   return { r: r };
 }
 
+export function testCorseSeptembre2026(testCorseSeptembre2026In: TestCorseSeptembre2026In): TestCorseSeptembre2026 {
+  let r!: TauxParticuliers;
+  let result!: TauxParticuliers;
+  let result1!: TauxParticuliers;
+  let r__1!: R.Option<readonly [TauxParticuliers, R.SourcePosition]>;
+  let arg!: readonly [TauxParticuliers, R.SourcePosition];
+  result = tauxParticuliers({ dateAppreciationIn: R.date(2026, 9, 1) });
+  result1 = { corse: result.corse, outreMer: result.outreMer };
+  r__1 = R.present([result1, loc[37]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[36]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[39], r.corse, [R.Decimal.of("9/1000"), R.Decimal.of("13/100")]))) {
+    r;
+    R.error("AssertionFailed", loc[38]);
+  }
+  return { r: r };
+}
+
+export function testCorseFin2026(testCorseFin2026In: TestCorseFin2026In): TestCorseFin2026 {
+  let r!: TauxParticuliers;
+  let result!: TauxParticuliers;
+  let result1!: TauxParticuliers;
+  let r__1!: R.Option<readonly [TauxParticuliers, R.SourcePosition]>;
+  let arg!: readonly [TauxParticuliers, R.SourcePosition];
+  result = tauxParticuliers({ dateAppreciationIn: R.date(2026, 12, 31) });
+  result1 = { corse: result.corse, outreMer: result.outreMer };
+  r__1 = R.present([result1, loc[41]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[40]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!R.eq(loc[43], r.corse, [R.Decimal.of("9/1000"), R.Decimal.of("13/100")]))) {
+    r;
+    R.error("AssertionFailed", loc[42]);
+  }
+  return { r: r };
+}
+
+export function testAbroge2027(testAbroge2027In: TestAbroge2027In): TestAbroge2027 {
+  let texte!: Texte;
+  let result!: TexteApplicable;
+  let result1!: TexteApplicable;
+  let texte__1!: R.Option<readonly [Texte, R.SourcePosition]>;
+  let arg!: readonly [Texte, R.SourcePosition];
+  let testAbroge2027__1!: boolean;
+  result = texteApplicable({ dateAppreciationIn: R.date(2027, 1, 1) });
+  result1 = { texte: result.texte };
+  texte__1 = R.present([result1.texte, loc[45]] as const);
+  if (texte__1.tag === "Absent") {
+    R.error("NoValue", loc[44]);
+  }
+  else if (texte__1.tag === "Present") {
+    arg = texte__1.value;
+    texte = arg[0];
+  }
+  if (texte.tag === "AucunTexte") {
+    testAbroge2027__1 = true;
+  }
+  else if (texte.tag === "Cgi297_2014_01_01") {
+    testAbroge2027__1 = false;
+  }
+  else if (texte.tag === "Cgi297_2018_01_01") {
+    testAbroge2027__1 = false;
+  }
+  else if (texte.tag === "Cgi297_2022_01_01") {
+    testAbroge2027__1 = false;
+  }
+  else if (texte.tag === "Cgi297_2023_01_01") {
+    testAbroge2027__1 = false;
+  }
+  else if (texte.tag === "Cgi297_2023_06_03") {
+    testAbroge2027__1 = false;
+  }
+  else if (texte.tag === "Cgi297_2023_12_31") {
+    testAbroge2027__1 = false;
+  }
+  if ((!testAbroge2027__1)) {
+    texte;
+    R.error("AssertionFailed", loc[46]);
+  }
+  return { texte: texte };
+}
+
 /** Test scopes: each returns the scope's output. */
 export const __tests: Record<string, () => unknown> = {
   "TestAvant": () => {
@@ -607,6 +730,47 @@ export const __tests: Record<string, () => unknown> = {
     }
     testCorse2026Test = testCorse20261;
     return testCorse2026Test;
+  },
+  "TestCorseSeptembre2026": () => {
+    let testCorseSeptembre20261!: TestCorseSeptembre2026;
+    let testCorseSeptembre2026Test!: TestCorseSeptembre2026;
+    testCorseSeptembre20261 = testCorseSeptembre2026({  });
+    if ((!R.eq(loc[1], testCorseSeptembre20261.r.corse, [R.Decimal.of("9/1000"), R.Decimal.of("13/100")]))) {
+      testCorseSeptembre20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for corse: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testCorseSeptembre20261.r.outreMer, []))) {
+      testCorseSeptembre20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for outre_mer: inconsistency between interpreter and runtime detected");
+    }
+    testCorseSeptembre2026Test = testCorseSeptembre20261;
+    return testCorseSeptembre2026Test;
+  },
+  "TestCorseFin2026": () => {
+    let testCorseFin20261!: TestCorseFin2026;
+    let testCorseFin2026Test!: TestCorseFin2026;
+    testCorseFin20261 = testCorseFin2026({  });
+    if ((!R.eq(loc[1], testCorseFin20261.r.corse, [R.Decimal.of("9/1000"), R.Decimal.of("13/100")]))) {
+      testCorseFin20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for corse: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testCorseFin20261.r.outreMer, []))) {
+      testCorseFin20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for outre_mer: inconsistency between interpreter and runtime detected");
+    }
+    testCorseFin2026Test = testCorseFin20261;
+    return testCorseFin2026Test;
+  },
+  "TestAbrogé2027": () => {
+    let testAbroge20271!: TestAbroge2027;
+    let testAbroge2027Test!: TestAbroge2027;
+    testAbroge20271 = testAbroge2027({  });
+    if ((!R.eq(loc[44], testAbroge20271.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+      testAbroge20271;
+      R.error("AssertionFailed", loc[44], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+    }
+    testAbroge2027Test = testAbroge20271;
+    return testAbroge2027Test;
   },
 }
 

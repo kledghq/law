@@ -355,9 +355,9 @@ export interface VatRates {
   zeroBp?: number
   /**
    * The taux particuliers of the territory, highest first: Corsica 13 % and
-   * 0,9 %, overseas 1,75 % and 1,05 %; none in mainland France. Left out in
-   * Corsica from 2026-09-01 to 2026-12-31, when LEGI holds no version of
-   * CGI 297 in force.
+   * 0,9 %, overseas 1,75 % and 1,05 %; none in mainland France. CGI 297
+   * applies until 2026-12-31 (LEGI's end on 2026-09-01 is the first entry
+   * into force of ordonnance n° 2025-1247, moved to 2027-01-01 by its art. 49).
    */
   particularBp?: number[]
 }

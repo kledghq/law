@@ -4,8 +4,26 @@
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section IX : Régimes spéciaux ; II : Corse_
 
-**What this article computes.** The taux particuliers of Corsica (scope TauxParticuliers): 0,90 % (I, 1, 1°, opérations of art. 281 quater and 281 sexies) and 13 % (I, 1, 6°, b, produits pétroliers). Its 2,10 % and 10 % (2° and 5°) are levels of the general rates applied in Corsica. LEGI holds no version in force from 2026-09-01: TexteApplicable then gives AucunTexte. Versions held: one section per version
+**What this article computes.** The taux particuliers of Corsica (scope TauxParticuliers): 0,90 % (I, 1, 1°, opérations of art. 281 quater and 281 sexies) and 13 % (I, 1, 6°, b, produits pétroliers). Its 2,10 % and 10 % (2° and 5°) are levels of the general rates applied in Corsica. Versions held: one section per version
 below. Before 2014-01-01, no rule: TexteApplicable gives AucunTexte.
+
+Lecture retenue sur la fin de la dernière rédaction. LEGI clôt la rédaction
+LEGIARTI000048827176 au 1er septembre 2026 (état ABROGE) sans rédaction
+suivante. Cet article est abrogé par l'article 9 de l'ordonnance n° 2025-1247
+du 17 décembre 2025, qui transfère la TVA au code des impositions sur les
+biens et services. L'article 49 de cette ordonnance la faisait entrer en
+vigueur le 1er septembre 2026 (LEGIARTI000053100911) ; depuis le 29 juillet
+2026, il dispose : « La présente ordonnance entre en vigueur le 1er janvier
+2027 » (LEGIARTI000054587047), et les autres articles de TVA du code général
+des impôts abrogés par le même article 9 finissent dans LEGI au 1er janvier
+2027 (278, 279, 294, 296, 281 quater...). La date du 1er septembre 2026 est
+celle de la première rédaction de l'article 49, restée dans LEGI : la
+rédaction de 2023 s'applique donc jusqu'au 31 décembre 2026, puis les taux de
+Corse sont ceux du code des impositions sur les biens et services (L213-152
+et suivants). La rédaction sans le 6° (LEGIARTI000051241675, produits
+pétroliers au taux normal, entrée en vigueur à une date fixée par décret) n'est
+jamais entrée en vigueur : abrogée par la même ordonnance, elle est
+« MODIFIE_MORT_NE » dans LEGI et n'a pas d'étiquette.
 
 ```catala-metadata
 déclaration énumération Texte:
@@ -67,8 +85,10 @@ champ d'application TexteApplicable:
   définition texte sous condition date_appréciation >= |2023-12-31|
   conséquence égal à Cgi297_2023_12_31
 
+  # Fin au 1er janvier 2027, non au 1er septembre 2026 de LEGI : article 49
+  # de l'ordonnance n° 2025-1247 (voir ci-dessus).
   exception version_6
-  définition texte sous condition date_appréciation >= |2026-09-01|
+  définition texte sous condition date_appréciation >= |2027-01-01|
   conséquence égal à AucunTexte
 ```
 
@@ -498,4 +518,30 @@ champ d'application TestCorse2026:
   définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2026-08-31| }
   assertion r.corse = [0,9%; 13%]
   assertion r.outre_mer = []
+#[test]
+déclaration champ d'application TestCorseSeptembre2026:
+  résultat r contenu TauxParticuliers
+
+champ d'application TestCorseSeptembre2026:
+  # Ordonnance n° 2025-1247, art. 49 : la rédaction de 2023 reste en vigueur.
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2026-09-01| }
+  assertion r.corse = [0,9%; 13%]
+
+#[test]
+déclaration champ d'application TestCorseFin2026:
+  résultat r contenu TauxParticuliers
+
+champ d'application TestCorseFin2026:
+  définition r égal à résultat de TauxParticuliers avec { -- date_appréciation: |2026-12-31| }
+  assertion r.corse = [0,9%; 13%]
+
+#[test]
+déclaration champ d'application TestAbrogé2027:
+  résultat texte contenu Texte
+
+champ d'application TestAbrogé2027:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2027-01-01| }).texte
+  assertion texte sous forme AucunTexte
 ```
