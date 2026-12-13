@@ -4,6 +4,7 @@ import { art, cents, day, type Dated, type LawSource } from './common.js'
 import * as Payment from '../generated/Ccom_l441_10.js'
 import * as Invoicing from '../generated/Ccom_l441_9.js'
 import * as Indemnity from '../generated/Ccom_d441_5.js'
+import * as Ids from '../generated/Ccom_r123_221.js'
 
 // Payment terms between professionals (Code de commerce art. L441-10, I)
 
@@ -146,4 +147,26 @@ export function latePaymentMentions(input: { asOf: string; professionalPurchase:
     recoveryIndemnityCents: cents(i.montant),
     maxFineCents: cents(r.amendeMaximale),
   }
+}
+
+// SIREN and SIRET numbers (C. com. R123-221)
+
+/**
+ * Whether a SIREN has the form of C. com. R123-221 (nine digits) and a
+ * SIRET the nine digits of the SIREN followed by five digits (two to five
+ * before 2023). Only digit strings are numbers; spaces are not removed. The
+ * Luhn check key is INSEE practice, not in the text: not checked here.
+ */
+export function sirenSiretFormat(input: { asOf: string; siren: string; siret?: string }): Dated<{ sirenValid: boolean; siretValid: boolean | null }> {
+  const digits = (x: string) => (/^[0-9]+$/.test(x) ? x.length : -1)
+  const siret = input.siret
+  const r = Ids.numerosDIdentification({
+    dateAppreciationIn: day(input.asOf),
+    chiffresSirenIn: BigInt(digits(input.siren)),
+    chiffresComplementairesIn: BigInt(siret === undefined || digits(siret) < 9 ? -1 : siret.length - 9),
+    siretCommenceParLeSirenIn: siret !== undefined && siret.startsWith(input.siren),
+  })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const t = Ids.texteApplicable({ dateAppreciationIn: day(input.asOf) }).texte.tag
+  return { applicable: true, asOf: input.asOf, version: t, sources: [art('C. com., art. R123-221', t === 'Ccomr123221_2023_01_01' ? 'LEGIARTI000046073469' : 'LEGIARTI000006258753')], sirenValid: r.sirenValide, siretValid: siret === undefined ? null : r.siretValide }
 }

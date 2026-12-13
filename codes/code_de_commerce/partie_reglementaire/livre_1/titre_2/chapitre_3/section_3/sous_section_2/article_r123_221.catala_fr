@@ -1,0 +1,150 @@
+> Module Ccom_r123_221
+
+## Code de commerce, article R123-221
+
+_Partie réglementaire ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants ; Section 3 : Dispositions diverses ; Sous-section 2 : Du système national d'identification et du répertoire des entreprises et de leurs établissements._
+
+**Numéros SIREN et SIRET.** Le champ NumérosDIdentification dit si un numéro d'unité légale
+(SIREN) a la forme du texte, neuf chiffres, et si un numéro d'établissement
+(SIRET) est composé des neuf chiffres du SIREN suivis d'un numéro
+complémentaire de cinq chiffres (depuis le 1er janvier 2023 ; de deux à
+cinq chiffres avant). Le texte n'a pas de chaînes de caractères à lire : les
+nombres de chiffres et l'égalité des neuf premiers chiffres au SIREN sont
+des entrées. La clé de contrôle (algorithme de Luhn) et l'exception de La
+Poste relèvent de la pratique de l'INSEE, pas de ce texte : elles ne sont
+pas écrites.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr123221_2007_03_27
+  -- Ccomr123221_2023_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application NumérosDIdentification:
+  entrée date_appréciation contenu date
+  # Nombre de chiffres du SIREN (la chaîne ne contient que des chiffres).
+  entrée chiffres_siren contenu entier
+  # SIRET : nombre de chiffres qui suivent les neuf premiers.
+  entrée chiffres_complémentaires contenu entier
+  # Les neuf premiers chiffres du SIRET sont le SIREN de l'unité légale.
+  entrée siret_commence_par_le_siren contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat siren_valide contenu booléen
+  résultat siret_valide contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2007-03-27|
+  conséquence égal à Ccomr123221_2007_03_27
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2023-01-01|
+  conséquence égal à Ccomr123221_2023_01_01
+```
+
+### Version du 2007-03-27 au 2023-01-01 | LEGIARTI000006258753
+
+Le numéro d'identité attribué à chaque personne inscrite est un numéro d'ordre
+composé de neuf chiffres.
+
+Le numéro d'identité attribué à chaque établissement est composé des neuf
+chiffres du numéro de la personne inscrite qui y exerce son activité, suivis
+d'un numéro complémentaire de deux à cinq chiffres propre à cet établissement.
+
+```catala
+champ d'application NumérosDIdentification:
+  # « suivis d'un numéro complémentaire de deux à cinq chiffres »
+  exception sans_texte
+  définition siret_valide
+  sous condition texte sous forme Ccomr123221_2007_03_27
+  conséquence égal à
+    siren_valide et siret_commence_par_le_siren
+    et chiffres_complémentaires >= 2 et chiffres_complémentaires <= 5
+```
+
+### Version à compter du 2023-01-01 | LEGIARTI000046073469
+
+Le numéro d'identification attribué à chaque unité légale est un numéro
+d'ordre composé de neuf chiffres.
+
+Le numéro d'identification attribué à chaque établissement est composé des
+neuf chiffres du numéro d'identification de l'unité légale inscrite qui y
+exerce son activité, suivis d'un numéro d'identification complémentaire de
+cinq chiffres propre à cet établissement.
+
+```catala
+champ d'application NumérosDIdentification:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « un numéro d'ordre composé de neuf chiffres » (toutes rédactions)
+  définition siren_valide égal à applicable et chiffres_siren = 9
+  étiquette sans_texte définition siret_valide égal à faux
+```
+
+```catala
+champ d'application NumérosDIdentification:
+  # « suivis d'un numéro d'identification complémentaire de cinq chiffres »
+  exception sans_texte
+  définition siret_valide
+  sous condition texte sous forme Ccomr123221_2023_01_01
+  conséquence égal à
+    siren_valide et siret_commence_par_le_siren
+    et chiffres_complémentaires = 5
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2007-03-26| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFormat:
+  résultat siret_2026 contenu NumérosDIdentification
+  résultat siret_court_2026 contenu NumérosDIdentification
+  résultat siret_court_2022 contenu NumérosDIdentification
+  résultat siret_autre_siren contenu NumérosDIdentification
+
+champ d'application TestFormat:
+  définition siret_2026 égal à résultat de NumérosDIdentification avec {
+    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
+    -- chiffres_complémentaires: 5 -- siret_commence_par_le_siren: vrai }
+  définition siret_court_2026 égal à résultat de NumérosDIdentification avec {
+    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
+    -- chiffres_complémentaires: 3 -- siret_commence_par_le_siren: vrai }
+  définition siret_court_2022 égal à résultat de NumérosDIdentification avec {
+    -- date_appréciation: |2022-12-31| -- chiffres_siren: 9
+    -- chiffres_complémentaires: 3 -- siret_commence_par_le_siren: vrai }
+  définition siret_autre_siren égal à résultat de NumérosDIdentification avec {
+    -- date_appréciation: |2026-06-30| -- chiffres_siren: 9
+    -- chiffres_complémentaires: 5 -- siret_commence_par_le_siren: faux }
+  assertion siret_2026.siren_valide et siret_2026.siret_valide
+  assertion non siret_court_2026.siret_valide
+  assertion siret_court_2022.siret_valide
+  assertion non siret_autre_siren.siret_valide
+```
