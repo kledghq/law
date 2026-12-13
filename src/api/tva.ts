@@ -227,6 +227,35 @@ export function ca3Periodicity(input: Ca3PeriodicityInput): Dated<Ca3Periodicity
   }
 }
 
+/**
+ * Whether a VAT return is due for a period (CGI art. 287, 1, wordings of 2025
+ * and 2027): from "tout redevable de la taxe sur la valeur ajoutée
+ * identifié". `liable`: the company owes VAT on at least one operation of the
+ * period; a company under the franchise (franchisePaymentDispense,
+ * franchiseOperationExemption) or making only exempt operations owes none on
+ * them, but may owe it on others (as customer under reverse charge, art. 283),
+ * which art. 287, 6, c keeps on the return without the franchise operations.
+ * No rule before 2025.
+ */
+export function vatReturnDue(input: { asOf: string; liable: boolean; identified?: boolean }): Dated<{ due: boolean }> {
+  const asOf = day(input.asOf)
+  const r = Ca3.declarationDue({ dateAppreciationIn: asOf, redevableIn: input.liable, identifieIn: input.identified ?? true })
+  if (!r.applicable) return { applicable: false, asOf: input.asOf }
+  const { texte } = Ca3.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 287, 1', texte.tag === 'Cgi287_2027' ? 'LEGIARTI000051190827' : 'LEGIARTI000048826856')], due: r.declarationDue }
+}
+
+/** Minimum length of the option for monthly returns, in calendar quarters (CGI art. 287, 3 bis, wording of 2027: four); null under an earlier wording, which has no such option. */
+export function ca3MonthlyOptionRules(input: { asOf: string }): Dated<{ minimumQuarters: number | null }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ca3.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ca3.optionMensuelle({ dateAppreciationIn: asOf })
+  const quarters = r.dureeMinimaleTrimestres.tag === 'Present' ? Number(r.dureeMinimaleTrimestres.value) : null
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: CA3_SOURCES[texte.tag], minimumQuarters: quarters }
+}
+
 // Coefficient de déduction (CGI ann. II art. 205 and 206)
 
 export type OperationsUse = 'deductible' | 'non_deductible' | 'mixed'
