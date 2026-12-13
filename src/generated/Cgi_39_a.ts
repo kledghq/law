@@ -20,86 +20,117 @@ import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 49, 12, 49, 17, ["Code général des impôts, article 39 A"])
 const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 58, 12, 58, 29, ["Code général des impôts, article 39 A"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 59, 12, 59, 23, ["Code général des impôts, article 39 A"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 60, 12, 60, 25, ["Code général des impôts, article 39 A"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 61, 12, 61, 26, ["Code général des impôts, article 39 A"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 69, 27, 69, 37, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 74, 22, 74, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 79, 22, 79, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 84, 22, 84, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 89, 22, 89, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 94, 22, 94, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 99, 22, 99, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 104, 22, 104, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 325, 5, 325, 10, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 327, 5, 329, 15, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 423, 5, 424, 57, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 429, 5, 430, 41, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 429, 10, 429, 15, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 437, 5, 440, 15, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 442, 35, 442, 54, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 444, 36, 444, 63, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 452, 12, 452, 17, ["Tests", "Code général des impôts, article 39 A"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 456, 5, 457, 52, ["Tests", "Code général des impôts, article 39 A"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 458, 3, 458, 40, ["Tests", "Code général des impôts, article 39 A"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 464, 12, 464, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 467, 23, 470, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 471, 3, 471, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 475, 12, 475, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 478, 23, 481, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 482, 3, 482, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 483, 3, 483, 38, ["Tests", "Code général des impôts, article 39 A"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 487, 12, 487, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 491, 23, 494, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 495, 3, 495, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 496, 3, 496, 36, ["Tests", "Code général des impôts, article 39 A"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 500, 12, 500, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 503, 23, 506, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 507, 3, 507, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 511, 12, 511, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 515, 23, 518, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 519, 3, 519, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 520, 3, 520, 37, ["Tests", "Code général des impôts, article 39 A"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 524, 12, 524, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 528, 23, 531, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 532, 3, 532, 36, ["Tests", "Code général des impôts, article 39 A"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 533, 3, 533, 35, ["Tests", "Code général des impôts, article 39 A"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 539, 12, 539, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 543, 23, 546, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 547, 3, 547, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 551, 12, 551, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 555, 23, 558, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 559, 3, 559, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 560, 3, 560, 42, ["Tests", "Code général des impôts, article 39 A"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 560, 32, 560, 42, ["Tests", "Code général des impôts, article 39 A"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 564, 12, 564, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 568, 23, 571, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 572, 3, 572, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 573, 3, 573, 36, ["Tests", "Code général des impôts, article 39 A"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 577, 12, 577, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 581, 23, 584, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 585, 3, 585, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 586, 3, 586, 37, ["Tests", "Code général des impôts, article 39 A"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 590, 12, 590, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 594, 23, 597, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 598, 3, 598, 36, ["Tests", "Code général des impôts, article 39 A"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 599, 3, 599, 32, ["Tests", "Code général des impôts, article 39 A"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 603, 12, 603, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 607, 23, 610, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 611, 3, 611, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 615, 12, 615, 13, ["Tests", "Code général des impôts, article 39 A"])
-const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 618, 23, 621, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 622, 3, 622, 33, ["Tests", "Code général des impôts, article 39 A"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 626, 12, 626, 18, ["Tests", "Code général des impôts, article 39 A"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 627, 12, 627, 19, ["Tests", "Code général des impôts, article 39 A"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 628, 12, 628, 24, ["Tests", "Code général des impôts, article 39 A"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 633, 28, 636, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 637, 3, 637, 41, ["Tests", "Code général des impôts, article 39 A"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 638, 29, 641, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 642, 3, 642, 39, ["Tests", "Code général des impôts, article 39 A"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 643, 3, 643, 44, ["Tests", "Code général des impôts, article 39 A"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 644, 34, 647, 4, ["Tests", "Code général des impôts, article 39 A"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 648, 3, 648, 44, ["Tests", "Code général des impôts, article 39 A"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 63, 12, 63, 26, ["Code général des impôts, article 39 A"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 64, 12, 64, 33, ["Code général des impôts, article 39 A"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 65, 12, 65, 32, ["Code général des impôts, article 39 A"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 66, 12, 66, 29, ["Code général des impôts, article 39 A"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 67, 12, 67, 29, ["Code général des impôts, article 39 A"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 68, 12, 68, 28, ["Code général des impôts, article 39 A"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 69, 12, 69, 23, ["Code général des impôts, article 39 A"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 70, 12, 70, 25, ["Code général des impôts, article 39 A"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 71, 12, 71, 26, ["Code général des impôts, article 39 A"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 79, 27, 79, 37, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 84, 22, 84, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 89, 22, 89, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 94, 22, 94, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 99, 22, 99, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 104, 22, 104, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 109, 22, 109, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 114, 22, 114, 39, ["Texte applicable", "Code général des impôts, article 39 A"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 334, 47, 334, 52, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 335, 22, 335, 26, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 337, 47, 337, 52, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 338, 22, 338, 26, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 340, 46, 340, 51, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 341, 22, 341, 26, ["Version du 2008-12-04 au 2009-12-31", "Code général des impôts, article 39 A"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 435, 5, 436, 57, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 438, 36, 438, 39, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 439, 43, 439, 46, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 440, 42, 440, 45, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 444, 5, 445, 41, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 444, 10, 444, 15, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 451, 39, 451, 43, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 453, 39, 453, 43, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 455, 38, 455, 42, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 457, 5, 460, 28, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 462, 35, 462, 54, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 464, 36, 464, 63, ["Version à compter du 2018-12-31", "Code général des impôts, article 39 A"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 472, 12, 472, 17, ["Tests", "Code général des impôts, article 39 A"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 476, 5, 477, 52, ["Tests", "Code général des impôts, article 39 A"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 478, 3, 478, 40, ["Tests", "Code général des impôts, article 39 A"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 484, 12, 484, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 487, 23, 490, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 491, 3, 491, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 495, 12, 495, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 498, 23, 501, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 502, 3, 502, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 503, 3, 503, 38, ["Tests", "Code général des impôts, article 39 A"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 507, 12, 507, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 511, 23, 514, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 515, 3, 515, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 516, 3, 516, 36, ["Tests", "Code général des impôts, article 39 A"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 520, 12, 520, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 523, 23, 526, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 527, 3, 527, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 531, 12, 531, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 535, 23, 538, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 539, 3, 539, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 540, 3, 540, 37, ["Tests", "Code général des impôts, article 39 A"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 544, 12, 544, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 548, 23, 551, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 552, 3, 552, 36, ["Tests", "Code général des impôts, article 39 A"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 553, 3, 553, 35, ["Tests", "Code général des impôts, article 39 A"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 559, 12, 559, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 563, 23, 566, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 567, 3, 567, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 571, 12, 571, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 575, 23, 578, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 579, 3, 579, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 580, 3, 580, 42, ["Tests", "Code général des impôts, article 39 A"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 580, 32, 580, 42, ["Tests", "Code général des impôts, article 39 A"])
+const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 584, 12, 584, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 588, 23, 591, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 592, 3, 592, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 593, 3, 593, 36, ["Tests", "Code général des impôts, article 39 A"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 597, 12, 597, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 601, 23, 604, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 605, 3, 605, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 606, 3, 606, 37, ["Tests", "Code général des impôts, article 39 A"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 610, 12, 610, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 614, 23, 617, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 618, 3, 618, 36, ["Tests", "Code général des impôts, article 39 A"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 619, 3, 619, 32, ["Tests", "Code général des impôts, article 39 A"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 623, 12, 623, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 627, 23, 630, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 631, 3, 631, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 635, 12, 635, 13, ["Tests", "Code général des impôts, article 39 A"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 638, 23, 641, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 642, 3, 642, 33, ["Tests", "Code général des impôts, article 39 A"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 646, 12, 646, 18, ["Tests", "Code général des impôts, article 39 A"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 647, 12, 647, 19, ["Tests", "Code général des impôts, article 39 A"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 648, 12, 648, 24, ["Tests", "Code général des impôts, article 39 A"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 653, 28, 656, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 657, 3, 657, 41, ["Tests", "Code général des impôts, article 39 A"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 658, 29, 661, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 662, 3, 662, 39, ["Tests", "Code général des impôts, article 39 A"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 663, 3, 663, 44, ["Tests", "Code général des impôts, article 39 A"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 664, 34, 667, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 668, 3, 668, 44, ["Tests", "Code général des impôts, article 39 A"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 674, 12, 674, 23, ["Tests", "Code général des impôts, article 39 A"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 675, 12, 675, 29, ["Tests", "Code général des impôts, article 39 A"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 676, 12, 676, 29, ["Tests", "Code général des impôts, article 39 A"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 681, 33, 684, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 685, 39, 688, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 689, 39, 692, 4, ["Tests", "Code général des impôts, article 39 A"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 693, 3, 693, 45, ["Tests", "Code général des impôts, article 39 A"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 694, 3, 694, 52, ["Tests", "Code général des impôts, article 39 A"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 695, 3, 695, 51, ["Tests", "Code général des impôts, article 39 A"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 696, 3, 696, 49, ["Tests", "Code général des impôts, article 39 A"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 697, 3, 697, 48, ["Tests", "Code général des impôts, article 39 A"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 698, 3, 698, 55, ["Tests", "Code général des impôts, article 39 A"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 699, 3, 699, 55, ["Tests", "Code général des impôts, article 39 A"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 700, 3, 700, 54, ["Tests", "Code général des impôts, article 39 A"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_1/titre_1/chapitre_1/section_2/1re_sous_section/ii/2/article_39_a.catala_fr", 701, 3, 701, 55, ["Tests", "Code général des impôts, article 39 A"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -127,6 +158,12 @@ export interface TexteApplicable {
 
 export interface AmortissementDegressif {
   readonly coefficientPrevu: boolean;
+  readonly dureeMinimale: R.Decimal;
+  readonly dureeTrancheMoyenne: R.Decimal;
+  readonly dureeTrancheLongue: R.Decimal;
+  readonly coefficientCourt: R.Decimal;
+  readonly coefficientMoyen: R.Decimal;
+  readonly coefficientLong: R.Decimal;
   readonly coefficient: R.Decimal;
   readonly tauxLineaire: R.Decimal;
   readonly tauxDegressif: R.Decimal;
@@ -194,6 +231,12 @@ export interface TestPremierJour2001 {
   readonly version2003: AmortissementDegressif;
 }
 
+export interface TestBareme {
+  readonly veille2008: AmortissementDegressif;
+  readonly premierJour2008: AmortissementDegressif;
+  readonly premierJour2009: AmortissementDegressif;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -248,7 +291,10 @@ export interface TestVeille2018In {
 export interface TestPremierJour2001In {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81];
+export interface TestBaremeIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -265,13 +311,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2018, 12, 31)) >= 0)) {
-    texte1111 = R.present([R.inj("Cgi39a2018_12_31", R.UNIT, 7), loc[12]] as const);
+    texte1111 = R.present([R.inj("Cgi39a2018_12_31", R.UNIT, 7), loc[18]] as const);
   } else {
      texte1111 = R.absent;
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2009, 12, 31)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi39a2009_12_31", R.UNIT, 6), loc[11]] as const);
+      texte111__1 = R.present([R.inj("Cgi39a2009_12_31", R.UNIT, 6), loc[17]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -282,7 +328,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2008, 12, 4)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi39a2008_12_04", R.UNIT, 5), loc[10]] as const);
+      texte111 = R.present([R.inj("Cgi39a2008_12_04", R.UNIT, 5), loc[16]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -293,7 +339,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2006, 12, 31)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi39a2006_12_31", R.UNIT, 4), loc[9]] as const);
+      texte11__1 = R.present([R.inj("Cgi39a2006_12_31", R.UNIT, 4), loc[15]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -304,7 +350,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2003, 12, 31)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi39a2003_12_31", R.UNIT, 3), loc[8]] as const);
+      texte11 = R.present([R.inj("Cgi39a2003_12_31", R.UNIT, 3), loc[14]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -315,7 +361,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2001, 3, 31)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi39a2001_03_31", R.UNIT, 2), loc[7]] as const);
+      texte1__1 = R.present([R.inj("Cgi39a2001_03_31", R.UNIT, 2), loc[13]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -326,7 +372,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2000, 12, 31)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi39a2000_12_31", R.UNIT, 1), loc[6]] as const);
+      texte1 = R.present([R.inj("Cgi39a2000_12_31", R.UNIT, 1), loc[12]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -336,7 +382,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[5]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[11]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -358,18 +404,36 @@ export function amortissementDegressif(amortissementDegressifIn: AmortissementDe
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
+  let dureeMinimale!: R.Decimal;
+  let dureeMinimale__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let arg!: any;
   let coefficientPrevu!: boolean;
   let coefficientPrevu__1!: boolean;
   let coefficientPrevu1!: Texte;
-  let arg!: any;
   let coefficientPrevu__2!: R.Option<readonly [boolean, R.SourcePosition]>;
-  let coefficient!: R.Decimal;
-  let coefficient__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let coefficient1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
-  let coefficient1__1!: boolean;
-  let coefficient11!: Texte;
-  let coefficient1__2!: R.Decimal;
+  let dureeTrancheMoyenne!: R.Decimal;
+  let dureeTrancheMoyenne__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let dureeTrancheLongue!: R.Decimal;
+  let dureeTrancheLongue__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientCourt!: R.Decimal;
+  let coefficientCourt__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientCourt1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientCourt1__1!: boolean;
+  let coefficientCourt11!: Texte;
   let x!: readonly [R.Decimal, R.SourcePosition];
+  let coefficientMoyen!: R.Decimal;
+  let coefficientMoyen__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientMoyen1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientMoyen1__1!: boolean;
+  let coefficientMoyen11!: Texte;
+  let coefficientLong!: R.Decimal;
+  let coefficientLong__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientLong1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let coefficientLong1__1!: boolean;
+  let coefficientLong11!: Texte;
+  let coefficient!: R.Decimal;
+  let coefficient__1!: R.Decimal;
+  let coefficient__2!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let tauxLineaire!: R.Decimal;
   let tauxLineaire__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
   let tauxDegressif!: R.Decimal;
@@ -378,9 +442,17 @@ export function amortissementDegressif(amortissementDegressifIn: AmortissementDe
   dureeNormale = amortissementDegressifIn.dureeNormaleIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[15]] as const);
+  texte = R.present([result1.texte, loc[25]] as const);
+  dureeMinimale__1 = R.present([R.Decimal.of("3"), loc[26]] as const);
+  if (dureeMinimale__1.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (dureeMinimale__1.tag === "Present") {
+    arg = dureeMinimale__1.value;
+    dureeMinimale = arg[0];
+  }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[17]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -410,7 +482,7 @@ export function amortissementDegressif(amortissementDegressifIn: AmortissementDe
   else if (coefficientPrevu1.tag === "Cgi39a2018_12_31") {
     coefficientPrevu__1 = false;
   }
-  coefficientPrevu__2 = R.present([((!coefficientPrevu__1) && ((R.compareRat(dureeNormale, R.Decimal.of("3")) >= 0) && (R.compareDate(dateAppreciation, R.date(2001, 1, 1)) >= 0))), loc[16]] as const);
+  coefficientPrevu__2 = R.present([((!coefficientPrevu__1) && ((R.compareRat(dureeNormale, dureeMinimale) >= 0) && (R.compareDate(dateAppreciation, R.date(2001, 1, 1)) >= 0))), loc[29]] as const);
   if (coefficientPrevu__2.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -418,95 +490,210 @@ export function amortissementDegressif(amortissementDegressifIn: AmortissementDe
     arg = coefficientPrevu__2.value;
     coefficientPrevu = arg[0];
   }
+  dureeTrancheMoyenne__1 = R.present([R.Decimal.of("5"), loc[27]] as const);
+  if (dureeTrancheMoyenne__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (dureeTrancheMoyenne__1.tag === "Present") {
+    arg = dureeTrancheMoyenne__1.value;
+    dureeTrancheMoyenne = arg[0];
+  }
+  dureeTrancheLongue__1 = R.present([R.Decimal.of("6"), loc[28]] as const);
+  if (dureeTrancheLongue__1.tag === "Absent") {
+    R.error("NoValue", loc[4]);
+  }
+  else if (dureeTrancheLongue__1.tag === "Present") {
+    arg = dureeTrancheLongue__1.value;
+    dureeTrancheLongue = arg[0];
+  }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[13]);
+    R.error("NoValue", loc[19]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
-    coefficient11 = arg[0];
+    coefficientCourt11 = arg[0];
   }
-  if (coefficient11.tag === "AucunTexte") {
-    coefficient1__1 = false;
+  if (coefficientCourt11.tag === "AucunTexte") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2000_12_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2000_12_31") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2001_03_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2001_03_31") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2003_12_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2003_12_31") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2006_12_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2006_12_31") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2008_12_04") {
-    coefficient1__1 = coefficientPrevu;
+  else if (coefficientCourt11.tag === "Cgi39a2008_12_04") {
+    coefficientCourt1__1 = true;
   }
-  else if (coefficient11.tag === "Cgi39a2009_12_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2009_12_31") {
+    coefficientCourt1__1 = false;
   }
-  else if (coefficient11.tag === "Cgi39a2018_12_31") {
-    coefficient1__1 = false;
+  else if (coefficientCourt11.tag === "Cgi39a2018_12_31") {
+    coefficientCourt1__1 = false;
   }
-  if (coefficient1__1) {
-    if ((R.compareRat(dureeNormale, R.Decimal.of("6")) > 0)) {
-      coefficient1__2 = R.Decimal.of("11/4");
-    } else {
-       if ((R.compareRat(dureeNormale, R.Decimal.of("5")) >= 0)) {
-         coefficient1__2 = R.Decimal.of("9/4");
-       } else {
-          coefficient1__2 = R.Decimal.of("7/4");
-       }
-    }
-    coefficient1 = R.present([coefficient1__2, loc[14]] as const);
+  if (coefficientCourt1__1) {
+    coefficientCourt1 = R.present([R.Decimal.of("7/4"), loc[20]] as const);
   } else {
-     coefficient1 = R.absent;
+     coefficientCourt1 = R.absent;
   }
-  if (coefficient1.tag === "Absent") {
-    if ((!coefficientPrevu)) {
-      coefficient1__2 = R.Decimal.of("1");
-    } else {
-       if ((R.compareRat(dureeNormale, R.Decimal.of("6")) > 0)) {
-         coefficient1__2 = R.Decimal.of("9/4");
-       } else {
-          if ((R.compareRat(dureeNormale, R.Decimal.of("5")) >= 0)) {
-            coefficient1__2 = R.Decimal.of("7/4");
-          } else {
-             coefficient1__2 = R.Decimal.of("5/4");
-          }
-       }
-    }
-    coefficient__1 = R.present([coefficient1__2, loc[18]] as const);
+  if (coefficientCourt1.tag === "Absent") {
+    coefficientCourt__1 = R.present([R.Decimal.of("5/4"), loc[31]] as const);
   }
-  else if (coefficient1.tag === "Present") {
-    x = coefficient1.value;
-    coefficient__1 = R.present(x);
+  else if (coefficientCourt1.tag === "Present") {
+    x = coefficientCourt1.value;
+    coefficientCourt__1 = R.present(x);
   }
-  if (coefficient__1.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+  if (coefficientCourt__1.tag === "Absent") {
+    R.error("NoValue", loc[5]);
   }
-  else if (coefficient__1.tag === "Present") {
-    arg = coefficient__1.value;
+  else if (coefficientCourt__1.tag === "Present") {
+    arg = coefficientCourt__1.value;
+    coefficientCourt = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[21]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    coefficientMoyen11 = arg[0];
+  }
+  if (coefficientMoyen11.tag === "AucunTexte") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2000_12_31") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2001_03_31") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2003_12_31") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2006_12_31") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2008_12_04") {
+    coefficientMoyen1__1 = true;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2009_12_31") {
+    coefficientMoyen1__1 = false;
+  }
+  else if (coefficientMoyen11.tag === "Cgi39a2018_12_31") {
+    coefficientMoyen1__1 = false;
+  }
+  if (coefficientMoyen1__1) {
+    coefficientMoyen1 = R.present([R.Decimal.of("9/4"), loc[22]] as const);
+  } else {
+     coefficientMoyen1 = R.absent;
+  }
+  if (coefficientMoyen1.tag === "Absent") {
+    coefficientMoyen__1 = R.present([R.Decimal.of("7/4"), loc[32]] as const);
+  }
+  else if (coefficientMoyen1.tag === "Present") {
+    x = coefficientMoyen1.value;
+    coefficientMoyen__1 = R.present(x);
+  }
+  if (coefficientMoyen__1.tag === "Absent") {
+    R.error("NoValue", loc[6]);
+  }
+  else if (coefficientMoyen__1.tag === "Present") {
+    arg = coefficientMoyen__1.value;
+    coefficientMoyen = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[23]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    coefficientLong11 = arg[0];
+  }
+  if (coefficientLong11.tag === "AucunTexte") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2000_12_31") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2001_03_31") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2003_12_31") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2006_12_31") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2008_12_04") {
+    coefficientLong1__1 = true;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2009_12_31") {
+    coefficientLong1__1 = false;
+  }
+  else if (coefficientLong11.tag === "Cgi39a2018_12_31") {
+    coefficientLong1__1 = false;
+  }
+  if (coefficientLong1__1) {
+    coefficientLong1 = R.present([R.Decimal.of("11/4"), loc[24]] as const);
+  } else {
+     coefficientLong1 = R.absent;
+  }
+  if (coefficientLong1.tag === "Absent") {
+    coefficientLong__1 = R.present([R.Decimal.of("9/4"), loc[33]] as const);
+  }
+  else if (coefficientLong1.tag === "Present") {
+    x = coefficientLong1.value;
+    coefficientLong__1 = R.present(x);
+  }
+  if (coefficientLong__1.tag === "Absent") {
+    R.error("NoValue", loc[7]);
+  }
+  else if (coefficientLong__1.tag === "Present") {
+    arg = coefficientLong__1.value;
+    coefficientLong = arg[0];
+  }
+  if ((!coefficientPrevu)) {
+    coefficient__1 = R.Decimal.of("1");
+  } else {
+     if ((R.compareRat(dureeNormale, dureeTrancheLongue) > 0)) {
+       coefficient__1 = coefficientLong;
+     } else {
+        if ((R.compareRat(dureeNormale, dureeTrancheMoyenne) >= 0)) {
+          coefficient__1 = coefficientMoyen;
+        } else {
+           coefficient__1 = coefficientCourt;
+        }
+     }
+  }
+  coefficient__2 = R.present([coefficient__1, loc[34]] as const);
+  if (coefficient__2.tag === "Absent") {
+    R.error("NoValue", loc[8]);
+  }
+  else if (coefficient__2.tag === "Present") {
+    arg = coefficient__2.value;
     coefficient = arg[0];
   }
-  tauxLineaire__1 = R.present([R.divRatRat(loc[19], R.Decimal.of("1"), dureeNormale), loc[19]] as const);
+  tauxLineaire__1 = R.present([R.divRatRat(loc[35], R.Decimal.of("1"), dureeNormale), loc[35]] as const);
   if (tauxLineaire__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[9]);
   }
   else if (tauxLineaire__1.tag === "Present") {
     arg = tauxLineaire__1.value;
     tauxLineaire = arg[0];
   }
-  tauxDegressif__1 = R.present([R.mulRat(tauxLineaire, coefficient), loc[20]] as const);
+  tauxDegressif__1 = R.present([R.mulRat(tauxLineaire, coefficient), loc[36]] as const);
   if (tauxDegressif__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[10]);
   }
   else if (tauxDegressif__1.tag === "Present") {
     arg = tauxDegressif__1.value;
     tauxDegressif = arg[0];
   }
-  return { coefficientPrevu: coefficientPrevu, coefficient: coefficient, tauxLineaire: tauxLineaire, tauxDegressif: tauxDegressif };
+  return { coefficientPrevu: coefficientPrevu, dureeMinimale: dureeMinimale, dureeTrancheMoyenne: dureeTrancheMoyenne, dureeTrancheLongue: dureeTrancheLongue, coefficientCourt: coefficientCourt, coefficientMoyen: coefficientMoyen, coefficientLong: coefficientLong, coefficient: coefficient, tauxLineaire: tauxLineaire, tauxDegressif: tauxDegressif };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -518,9 +705,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2000, 12, 30) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[22]] as const);
+  texte__1 = R.present([result1.texte, loc[38]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[21]);
+    R.error("NoValue", loc[37]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -552,7 +739,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[23]);
+    R.error("AssertionFailed", loc[39]);
   }
   return { texte: texte };
 }
@@ -564,10 +751,10 @@ export function testTroisAns(testTroisAnsIn: TestTroisAnsIn): TestTroisAns {
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("3") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[25]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[41]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[24]);
+    R.error("NoValue", loc[40]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -575,7 +762,7 @@ export function testTroisAns(testTroisAnsIn: TestTroisAnsIn): TestTroisAns {
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("5/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[26]);
+    R.error("AssertionFailed", loc[42]);
   }
   return { r: r };
 }
@@ -587,10 +774,10 @@ export function testQuatreAns(testQuatreAnsIn: TestQuatreAnsIn): TestQuatreAns {
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("4") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[28]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[44]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[43]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -598,11 +785,11 @@ export function testQuatreAns(testQuatreAnsIn: TestQuatreAnsIn): TestQuatreAns {
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("5/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[29]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("5/16")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[30]);
+    R.error("AssertionFailed", loc[46]);
   }
   return { r: r };
 }
@@ -614,10 +801,10 @@ export function testCinqAns(testCinqAnsIn: TestCinqAnsIn): TestCinqAns {
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2019, 1, 1), dureeNormaleIn: R.Decimal.of("5") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[32]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[48]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[47]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -625,11 +812,11 @@ export function testCinqAns(testCinqAnsIn: TestCinqAnsIn): TestCinqAns {
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[33]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("7/20")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[34]);
+    R.error("AssertionFailed", loc[50]);
   }
   return { r: r };
 }
@@ -641,10 +828,10 @@ export function testSixAns(testSixAnsIn: TestSixAnsIn): TestSixAns {
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("6") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[36]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[52]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[51]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -652,7 +839,7 @@ export function testSixAns(testSixAnsIn: TestSixAnsIn): TestSixAns {
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[37]);
+    R.error("AssertionFailed", loc[53]);
   }
   return { r: r };
 }
@@ -664,111 +851,7 @@ export function testDixAns(testDixAnsIn: TestDixAnsIn): TestDixAns {
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("10") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[39]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(R.compareRat(r.coefficient, R.Decimal.of("9/4")) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[40]);
-  }
-  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("9/40")) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[41]);
-  }
-  return { r: r };
-}
-
-export function testDeuxAns(testDeuxAnsIn: TestDeuxAnsIn): TestDeuxAns {
-  let r!: AmortissementDegressif;
-  let result!: AmortissementDegressif;
-  let result1!: AmortissementDegressif;
-  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
-  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
-  result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("2") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[43]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[42]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(!r.coefficientPrevu))) {
-    r;
-    R.error("AssertionFailed", loc[44]);
-  }
-  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("1/2")) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[45]);
-  }
-  return { r: r };
-}
-
-export function testVersion2006(testVersion2006In: TestVersion2006In): TestVersion2006 {
-  let r!: AmortissementDegressif;
-  let result!: AmortissementDegressif;
-  let result1!: AmortissementDegressif;
-  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
-  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
-  result = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 3), dureeNormaleIn: R.Decimal.of("5") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[47]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[46]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[48]);
-  }
-  return { r: r };
-}
-
-export function testMajoreTroisAns(testMajoreTroisAnsIn: TestMajoreTroisAnsIn): TestMajoreTroisAns {
-  let r!: AmortissementDegressif;
-  let result!: AmortissementDegressif;
-  let result1!: AmortissementDegressif;
-  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
-  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
-  result = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 4), dureeNormaleIn: R.Decimal.of("3") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[50]] as const);
-  if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[49]);
-  }
-  else if (r__1.tag === "Present") {
-    arg = r__1.value;
-    r = arg[0];
-  }
-  if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[51]);
-  }
-  if ((!(R.compareRat(r.tauxDegressif, R.divRatRat(loc[53], R.Decimal.of("7/4"), R.Decimal.of("3"))) === 0))) {
-    r;
-    R.error("AssertionFailed", loc[52]);
-  }
-  return { r: r };
-}
-
-export function testMajoreCinqAns(testMajoreCinqAnsIn: TestMajoreCinqAnsIn): TestMajoreCinqAns {
-  let r!: AmortissementDegressif;
-  let result!: AmortissementDegressif;
-  let result1!: AmortissementDegressif;
-  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
-  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
-  result = amortissementDegressif({ dateAppreciationIn: R.date(2009, 6, 15), dureeNormaleIn: R.Decimal.of("5") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
   r__1 = R.present([result1, loc[55]] as const);
   if (r__1.tag === "Absent") {
     R.error("NoValue", loc[54]);
@@ -781,9 +864,113 @@ export function testMajoreCinqAns(testMajoreCinqAnsIn: TestMajoreCinqAnsIn): Tes
     r;
     R.error("AssertionFailed", loc[56]);
   }
-  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("9/20")) === 0))) {
+  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("9/40")) === 0))) {
     r;
     R.error("AssertionFailed", loc[57]);
+  }
+  return { r: r };
+}
+
+export function testDeuxAns(testDeuxAnsIn: TestDeuxAnsIn): TestDeuxAns {
+  let r!: AmortissementDegressif;
+  let result!: AmortissementDegressif;
+  let result1!: AmortissementDegressif;
+  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
+  result = amortissementDegressif({ dateAppreciationIn: R.date(2026, 12, 31), dureeNormaleIn: R.Decimal.of("2") });
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[59]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[58]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(!r.coefficientPrevu))) {
+    r;
+    R.error("AssertionFailed", loc[60]);
+  }
+  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("1/2")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[61]);
+  }
+  return { r: r };
+}
+
+export function testVersion2006(testVersion2006In: TestVersion2006In): TestVersion2006 {
+  let r!: AmortissementDegressif;
+  let result!: AmortissementDegressif;
+  let result1!: AmortissementDegressif;
+  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
+  result = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 3), dureeNormaleIn: R.Decimal.of("5") });
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[63]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[62]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[64]);
+  }
+  return { r: r };
+}
+
+export function testMajoreTroisAns(testMajoreTroisAnsIn: TestMajoreTroisAnsIn): TestMajoreTroisAns {
+  let r!: AmortissementDegressif;
+  let result!: AmortissementDegressif;
+  let result1!: AmortissementDegressif;
+  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
+  result = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 4), dureeNormaleIn: R.Decimal.of("3") });
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[66]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[65]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.coefficient, R.Decimal.of("7/4")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[67]);
+  }
+  if ((!(R.compareRat(r.tauxDegressif, R.divRatRat(loc[69], R.Decimal.of("7/4"), R.Decimal.of("3"))) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[68]);
+  }
+  return { r: r };
+}
+
+export function testMajoreCinqAns(testMajoreCinqAnsIn: TestMajoreCinqAnsIn): TestMajoreCinqAns {
+  let r!: AmortissementDegressif;
+  let result!: AmortissementDegressif;
+  let result1!: AmortissementDegressif;
+  let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
+  result = amortissementDegressif({ dateAppreciationIn: R.date(2009, 6, 15), dureeNormaleIn: R.Decimal.of("5") });
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[71]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[70]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(R.compareRat(r.coefficient, R.Decimal.of("9/4")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[72]);
+  }
+  if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("9/20")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[73]);
   }
   return { r: r };
 }
@@ -795,10 +982,10 @@ export function testMajoreDixAns(testMajoreDixAnsIn: TestMajoreDixAnsIn): TestMa
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2009, 12, 30), dureeNormaleIn: R.Decimal.of("10") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[59]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[75]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[74]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -806,11 +993,11 @@ export function testMajoreDixAns(testMajoreDixAnsIn: TestMajoreDixAnsIn): TestMa
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("11/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[76]);
   }
   if ((!(R.compareRat(r.tauxDegressif, R.Decimal.of("11/40")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[61]);
+    R.error("AssertionFailed", loc[77]);
   }
   return { r: r };
 }
@@ -822,10 +1009,10 @@ export function testMajoreDeuxAns(testMajoreDeuxAnsIn: TestMajoreDeuxAnsIn): Tes
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2009, 6, 15), dureeNormaleIn: R.Decimal.of("2") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[63]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[79]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[62]);
+    R.error("NoValue", loc[78]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -833,11 +1020,11 @@ export function testMajoreDeuxAns(testMajoreDeuxAnsIn: TestMajoreDeuxAnsIn): Tes
   }
   if ((!(!r.coefficientPrevu))) {
     r;
-    R.error("AssertionFailed", loc[64]);
+    R.error("AssertionFailed", loc[80]);
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("1")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[65]);
+    R.error("AssertionFailed", loc[81]);
   }
   return { r: r };
 }
@@ -849,10 +1036,10 @@ export function testFinMajoration(testFinMajorationIn: TestFinMajorationIn): Tes
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2009, 12, 31), dureeNormaleIn: R.Decimal.of("10") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[67]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[83]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[66]);
+    R.error("NoValue", loc[82]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -860,7 +1047,7 @@ export function testFinMajoration(testFinMajorationIn: TestFinMajorationIn): Tes
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("9/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[68]);
+    R.error("AssertionFailed", loc[84]);
   }
   return { r: r };
 }
@@ -872,10 +1059,10 @@ export function testVeille2018(testVeille2018In: TestVeille2018In): TestVeille20
   let r__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   let arg!: readonly [AmortissementDegressif, R.SourcePosition];
   result = amortissementDegressif({ dateAppreciationIn: R.date(2018, 12, 30), dureeNormaleIn: R.Decimal.of("4") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  r__1 = R.present([result1, loc[70]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  r__1 = R.present([result1, loc[86]] as const);
   if (r__1.tag === "Absent") {
-    R.error("NoValue", loc[69]);
+    R.error("NoValue", loc[85]);
   }
   else if (r__1.tag === "Present") {
     arg = r__1.value;
@@ -883,7 +1070,7 @@ export function testVeille2018(testVeille2018In: TestVeille2018In): TestVeille20
   }
   if ((!(R.compareRat(r.coefficient, R.Decimal.of("5/4")) === 0))) {
     r;
-    R.error("AssertionFailed", loc[71]);
+    R.error("AssertionFailed", loc[87]);
   }
   return { r: r };
 }
@@ -903,30 +1090,30 @@ export function testPremierJour2001(testPremierJour2001In: TestPremierJour2001In
   let result1__2!: AmortissementDegressif;
   let version2003__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
   result = amortissementDegressif({ dateAppreciationIn: R.date(2000, 12, 31), dureeNormaleIn: R.Decimal.of("4") });
-  result1 = { coefficientPrevu: result.coefficientPrevu, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
-  veille__1 = R.present([result1, loc[75]] as const);
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  veille__1 = R.present([result1, loc[91]] as const);
   if (veille__1.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[88]);
   }
   else if (veille__1.tag === "Present") {
     arg = veille__1.value;
     veille = arg[0];
   }
   result__1 = amortissementDegressif({ dateAppreciationIn: R.date(2001, 1, 1), dureeNormaleIn: R.Decimal.of("4") });
-  result1__1 = { coefficientPrevu: result__1.coefficientPrevu, coefficient: result__1.coefficient, tauxLineaire: result__1.tauxLineaire, tauxDegressif: result__1.tauxDegressif };
-  premier__1 = R.present([result1__1, loc[77]] as const);
+  result1__1 = { coefficientPrevu: result__1.coefficientPrevu, dureeMinimale: result__1.dureeMinimale, dureeTrancheMoyenne: result__1.dureeTrancheMoyenne, dureeTrancheLongue: result__1.dureeTrancheLongue, coefficientCourt: result__1.coefficientCourt, coefficientMoyen: result__1.coefficientMoyen, coefficientLong: result__1.coefficientLong, coefficient: result__1.coefficient, tauxLineaire: result__1.tauxLineaire, tauxDegressif: result__1.tauxDegressif };
+  premier__1 = R.present([result1__1, loc[93]] as const);
   if (premier__1.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[89]);
   }
   else if (premier__1.tag === "Present") {
     arg = premier__1.value;
     premier = arg[0];
   }
   result__2 = amortissementDegressif({ dateAppreciationIn: R.date(2005, 6, 30), dureeNormaleIn: R.Decimal.of("8") });
-  result1__2 = { coefficientPrevu: result__2.coefficientPrevu, coefficient: result__2.coefficient, tauxLineaire: result__2.tauxLineaire, tauxDegressif: result__2.tauxDegressif };
-  version2003__1 = R.present([result1__2, loc[80]] as const);
+  result1__2 = { coefficientPrevu: result__2.coefficientPrevu, dureeMinimale: result__2.dureeMinimale, dureeTrancheMoyenne: result__2.dureeTrancheMoyenne, dureeTrancheLongue: result__2.dureeTrancheLongue, coefficientCourt: result__2.coefficientCourt, coefficientMoyen: result__2.coefficientMoyen, coefficientLong: result__2.coefficientLong, coefficient: result__2.coefficient, tauxLineaire: result__2.tauxLineaire, tauxDegressif: result__2.tauxDegressif };
+  version2003__1 = R.present([result1__2, loc[96]] as const);
   if (version2003__1.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[90]);
   }
   else if (version2003__1.tag === "Present") {
     arg = version2003__1.value;
@@ -934,21 +1121,104 @@ export function testPremierJour2001(testPremierJour2001In: TestPremierJour2001In
   }
   if ((!(!veille.coefficientPrevu))) {
     veille;
-    R.error("AssertionFailed", loc[76]);
+    R.error("AssertionFailed", loc[92]);
   }
   if ((!(R.compareRat(premier.coefficient, R.Decimal.of("5/4")) === 0))) {
     premier;
-    R.error("AssertionFailed", loc[78]);
+    R.error("AssertionFailed", loc[94]);
   }
   if ((!(R.compareRat(premier.tauxDegressif, R.Decimal.of("5/16")) === 0))) {
     premier;
-    R.error("AssertionFailed", loc[79]);
+    R.error("AssertionFailed", loc[95]);
   }
   if ((!(R.compareRat(version2003.coefficient, R.Decimal.of("9/4")) === 0))) {
     version2003;
-    R.error("AssertionFailed", loc[81]);
+    R.error("AssertionFailed", loc[97]);
   }
   return { veille: veille, premier: premier, version2003: version2003 };
+}
+
+export function testBareme(testBaremeIn: TestBaremeIn): TestBareme {
+  let veille2008!: AmortissementDegressif;
+  let result!: AmortissementDegressif;
+  let result1!: AmortissementDegressif;
+  let veille2008__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let arg!: readonly [AmortissementDegressif, R.SourcePosition];
+  let premierJour2008!: AmortissementDegressif;
+  let result__1!: AmortissementDegressif;
+  let result1__1!: AmortissementDegressif;
+  let premierJour2008__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  let premierJour2009!: AmortissementDegressif;
+  let result__2!: AmortissementDegressif;
+  let result1__2!: AmortissementDegressif;
+  let premierJour2009__1!: R.Option<readonly [AmortissementDegressif, R.SourcePosition]>;
+  result = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 3), dureeNormaleIn: R.Decimal.of("1") });
+  result1 = { coefficientPrevu: result.coefficientPrevu, dureeMinimale: result.dureeMinimale, dureeTrancheMoyenne: result.dureeTrancheMoyenne, dureeTrancheLongue: result.dureeTrancheLongue, coefficientCourt: result.coefficientCourt, coefficientMoyen: result.coefficientMoyen, coefficientLong: result.coefficientLong, coefficient: result.coefficient, tauxLineaire: result.tauxLineaire, tauxDegressif: result.tauxDegressif };
+  veille2008__1 = R.present([result1, loc[101]] as const);
+  if (veille2008__1.tag === "Absent") {
+    R.error("NoValue", loc[98]);
+  }
+  else if (veille2008__1.tag === "Present") {
+    arg = veille2008__1.value;
+    veille2008 = arg[0];
+  }
+  result__1 = amortissementDegressif({ dateAppreciationIn: R.date(2008, 12, 4), dureeNormaleIn: R.Decimal.of("1") });
+  result1__1 = { coefficientPrevu: result__1.coefficientPrevu, dureeMinimale: result__1.dureeMinimale, dureeTrancheMoyenne: result__1.dureeTrancheMoyenne, dureeTrancheLongue: result__1.dureeTrancheLongue, coefficientCourt: result__1.coefficientCourt, coefficientMoyen: result__1.coefficientMoyen, coefficientLong: result__1.coefficientLong, coefficient: result__1.coefficient, tauxLineaire: result__1.tauxLineaire, tauxDegressif: result__1.tauxDegressif };
+  premierJour2008__1 = R.present([result1__1, loc[102]] as const);
+  if (premierJour2008__1.tag === "Absent") {
+    R.error("NoValue", loc[99]);
+  }
+  else if (premierJour2008__1.tag === "Present") {
+    arg = premierJour2008__1.value;
+    premierJour2008 = arg[0];
+  }
+  result__2 = amortissementDegressif({ dateAppreciationIn: R.date(2009, 12, 31), dureeNormaleIn: R.Decimal.of("1") });
+  result1__2 = { coefficientPrevu: result__2.coefficientPrevu, dureeMinimale: result__2.dureeMinimale, dureeTrancheMoyenne: result__2.dureeTrancheMoyenne, dureeTrancheLongue: result__2.dureeTrancheLongue, coefficientCourt: result__2.coefficientCourt, coefficientMoyen: result__2.coefficientMoyen, coefficientLong: result__2.coefficientLong, coefficient: result__2.coefficient, tauxLineaire: result__2.tauxLineaire, tauxDegressif: result__2.tauxDegressif };
+  premierJour2009__1 = R.present([result1__2, loc[103]] as const);
+  if (premierJour2009__1.tag === "Absent") {
+    R.error("NoValue", loc[100]);
+  }
+  else if (premierJour2009__1.tag === "Present") {
+    arg = premierJour2009__1.value;
+    premierJour2009 = arg[0];
+  }
+  if ((!(R.compareRat(veille2008.dureeMinimale, R.Decimal.of("3")) === 0))) {
+    veille2008;
+    R.error("AssertionFailed", loc[104]);
+  }
+  if ((!(R.compareRat(veille2008.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+    veille2008;
+    R.error("AssertionFailed", loc[105]);
+  }
+  if ((!(R.compareRat(veille2008.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+    veille2008;
+    R.error("AssertionFailed", loc[106]);
+  }
+  if ((!(R.compareRat(veille2008.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+    veille2008;
+    R.error("AssertionFailed", loc[107]);
+  }
+  if ((!(R.compareRat(veille2008.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+    veille2008;
+    R.error("AssertionFailed", loc[108]);
+  }
+  if ((!(R.compareRat(premierJour2008.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+    premierJour2008;
+    R.error("AssertionFailed", loc[109]);
+  }
+  if ((!(R.compareRat(premierJour2008.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+    premierJour2008;
+    R.error("AssertionFailed", loc[110]);
+  }
+  if ((!(R.compareRat(premierJour2008.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+    premierJour2008;
+    R.error("AssertionFailed", loc[111]);
+  }
+  if ((!(R.compareRat(premierJour2009.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+    premierJour2009;
+    R.error("AssertionFailed", loc[112]);
+  }
+  return { veille2008: veille2008, premierJour2008: premierJour2008, premierJour2009: premierJour2009 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -957,9 +1227,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[21], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[37], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[21], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[37], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -972,17 +1242,41 @@ export const __tests: Record<string, () => unknown> = {
       testTroisAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testTroisAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTroisAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTroisAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTroisAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTroisAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testTroisAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testTroisAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testTroisAns1.r.coefficient, R.Decimal.of("5/4")) === 0))) {
       testTroisAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTroisAns1.r.tauxLineaire, R.Decimal.of("1/3")) === 0))) {
       testTroisAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testTroisAns1.r.tauxDegressif, R.Decimal.of("5/12")) === 0))) {
       testTroisAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testTroisAnsTest = testTroisAns1;
     return testTroisAnsTest;
@@ -995,17 +1289,41 @@ export const __tests: Record<string, () => unknown> = {
       testQuatreAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testQuatreAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuatreAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuatreAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuatreAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuatreAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testQuatreAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testQuatreAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testQuatreAns1.r.coefficient, R.Decimal.of("5/4")) === 0))) {
       testQuatreAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testQuatreAns1.r.tauxLineaire, R.Decimal.of("1/4")) === 0))) {
       testQuatreAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testQuatreAns1.r.tauxDegressif, R.Decimal.of("5/16")) === 0))) {
       testQuatreAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testQuatreAnsTest = testQuatreAns1;
     return testQuatreAnsTest;
@@ -1018,17 +1336,41 @@ export const __tests: Record<string, () => unknown> = {
       testCinqAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testCinqAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCinqAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCinqAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCinqAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCinqAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testCinqAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testCinqAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testCinqAns1.r.coefficient, R.Decimal.of("7/4")) === 0))) {
       testCinqAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testCinqAns1.r.tauxLineaire, R.Decimal.of("1/5")) === 0))) {
       testCinqAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testCinqAns1.r.tauxDegressif, R.Decimal.of("7/20")) === 0))) {
       testCinqAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testCinqAnsTest = testCinqAns1;
     return testCinqAnsTest;
@@ -1041,17 +1383,41 @@ export const __tests: Record<string, () => unknown> = {
       testSixAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testSixAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSixAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSixAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSixAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSixAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testSixAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testSixAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testSixAns1.r.coefficient, R.Decimal.of("7/4")) === 0))) {
       testSixAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testSixAns1.r.tauxLineaire, R.Decimal.of("1/6")) === 0))) {
       testSixAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testSixAns1.r.tauxDegressif, R.Decimal.of("7/24")) === 0))) {
       testSixAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testSixAnsTest = testSixAns1;
     return testSixAnsTest;
@@ -1064,17 +1430,41 @@ export const __tests: Record<string, () => unknown> = {
       testDixAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testDixAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDixAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testDixAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testDixAns1.r.coefficient, R.Decimal.of("9/4")) === 0))) {
       testDixAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDixAns1.r.tauxLineaire, R.Decimal.of("1/10")) === 0))) {
       testDixAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDixAns1.r.tauxDegressif, R.Decimal.of("9/40")) === 0))) {
       testDixAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testDixAnsTest = testDixAns1;
     return testDixAnsTest;
@@ -1087,17 +1477,41 @@ export const __tests: Record<string, () => unknown> = {
       testDeuxAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testDeuxAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxAns1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxAns1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testDeuxAns1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testDeuxAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testDeuxAns1.r.coefficient, R.Decimal.of("1")) === 0))) {
       testDeuxAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDeuxAns1.r.tauxLineaire, R.Decimal.of("1/2")) === 0))) {
       testDeuxAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testDeuxAns1.r.tauxDegressif, R.Decimal.of("1/2")) === 0))) {
       testDeuxAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testDeuxAnsTest = testDeuxAns1;
     return testDeuxAnsTest;
@@ -1110,17 +1524,41 @@ export const __tests: Record<string, () => unknown> = {
       testVersion20061;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testVersion20061.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersion20061.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersion20061.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersion20061.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersion20061.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVersion20061.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testVersion20061;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testVersion20061.r.coefficient, R.Decimal.of("7/4")) === 0))) {
       testVersion20061;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersion20061.r.tauxLineaire, R.Decimal.of("1/5")) === 0))) {
       testVersion20061;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVersion20061.r.tauxDegressif, R.Decimal.of("7/20")) === 0))) {
       testVersion20061;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testVersion2006Test = testVersion20061;
     return testVersion2006Test;
@@ -1133,17 +1571,41 @@ export const __tests: Record<string, () => unknown> = {
       testMajoreTroisAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreTroisAns1.r.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+      testMajoreTroisAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testMajoreTroisAns1.r.coefficient, R.Decimal.of("7/4")) === 0))) {
       testMajoreTroisAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreTroisAns1.r.tauxLineaire, R.Decimal.of("1/3")) === 0))) {
       testMajoreTroisAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreTroisAns1.r.tauxDegressif, R.Decimal.of("7/12")) === 0))) {
       testMajoreTroisAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testMajoreTroisAnsTest = testMajoreTroisAns1;
     return testMajoreTroisAnsTest;
@@ -1156,17 +1618,41 @@ export const __tests: Record<string, () => unknown> = {
       testMajoreCinqAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreCinqAns1.r.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+      testMajoreCinqAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testMajoreCinqAns1.r.coefficient, R.Decimal.of("9/4")) === 0))) {
       testMajoreCinqAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreCinqAns1.r.tauxLineaire, R.Decimal.of("1/5")) === 0))) {
       testMajoreCinqAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreCinqAns1.r.tauxDegressif, R.Decimal.of("9/20")) === 0))) {
       testMajoreCinqAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testMajoreCinqAnsTest = testMajoreCinqAns1;
     return testMajoreCinqAnsTest;
@@ -1179,17 +1665,41 @@ export const __tests: Record<string, () => unknown> = {
       testMajoreDixAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testMajoreDixAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDixAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDixAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDixAns1.r.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDixAns1.r.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDixAns1.r.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+      testMajoreDixAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testMajoreDixAns1.r.coefficient, R.Decimal.of("11/4")) === 0))) {
       testMajoreDixAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreDixAns1.r.tauxLineaire, R.Decimal.of("1/10")) === 0))) {
       testMajoreDixAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreDixAns1.r.tauxDegressif, R.Decimal.of("11/40")) === 0))) {
       testMajoreDixAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testMajoreDixAnsTest = testMajoreDixAns1;
     return testMajoreDixAnsTest;
@@ -1202,17 +1712,41 @@ export const __tests: Record<string, () => unknown> = {
       testMajoreDeuxAns1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testMajoreDeuxAns1.r.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+      testMajoreDeuxAns1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testMajoreDeuxAns1.r.coefficient, R.Decimal.of("1")) === 0))) {
       testMajoreDeuxAns1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreDeuxAns1.r.tauxLineaire, R.Decimal.of("1/2")) === 0))) {
       testMajoreDeuxAns1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testMajoreDeuxAns1.r.tauxDegressif, R.Decimal.of("1/2")) === 0))) {
       testMajoreDeuxAns1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testMajoreDeuxAnsTest = testMajoreDeuxAns1;
     return testMajoreDeuxAnsTest;
@@ -1225,17 +1759,41 @@ export const __tests: Record<string, () => unknown> = {
       testFinMajoration1;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testFinMajoration1.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFinMajoration1.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFinMajoration1.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFinMajoration1.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFinMajoration1.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testFinMajoration1.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testFinMajoration1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testFinMajoration1.r.coefficient, R.Decimal.of("9/4")) === 0))) {
       testFinMajoration1;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testFinMajoration1.r.tauxLineaire, R.Decimal.of("1/10")) === 0))) {
       testFinMajoration1;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testFinMajoration1.r.tauxDegressif, R.Decimal.of("9/40")) === 0))) {
       testFinMajoration1;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testFinMajorationTest = testFinMajoration1;
     return testFinMajorationTest;
@@ -1248,17 +1806,41 @@ export const __tests: Record<string, () => unknown> = {
       testVeille20181;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testVeille20181.r.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVeille20181.r.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVeille20181.r.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVeille20181.r.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVeille20181.r.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testVeille20181.r.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testVeille20181;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testVeille20181.r.coefficient, R.Decimal.of("5/4")) === 0))) {
       testVeille20181;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVeille20181.r.tauxLineaire, R.Decimal.of("1/4")) === 0))) {
       testVeille20181;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testVeille20181.r.tauxDegressif, R.Decimal.of("5/16")) === 0))) {
       testVeille20181;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testVeille2018Test = testVeille20181;
     return testVeille2018Test;
@@ -1271,52 +1853,251 @@ export const __tests: Record<string, () => unknown> = {
       testPremierJour20011;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testPremierJour20011.veille.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.veille.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.veille.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.veille.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.veille.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.veille.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testPremierJour20011.veille.coefficient, R.Decimal.of("1")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.veille.tauxLineaire, R.Decimal.of("1/4")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.veille.tauxDegressif, R.Decimal.of("1/4")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPremierJour20011.premier.coefficientPrevu === true))) {
       testPremierJour20011;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testPremierJour20011.premier.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.premier.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.premier.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.premier.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.premier.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.premier.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testPremierJour20011.premier.coefficient, R.Decimal.of("5/4")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.premier.tauxLineaire, R.Decimal.of("1/4")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.premier.tauxDegressif, R.Decimal.of("5/16")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     if ((!(testPremierJour20011.version2003.coefficientPrevu === true))) {
       testPremierJour20011;
       R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testPremierJour20011.version2003.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.version2003.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.version2003.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.version2003.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.version2003.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testPremierJour20011.version2003.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testPremierJour20011;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
     if ((!(R.compareRat(testPremierJour20011.version2003.coefficient, R.Decimal.of("9/4")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[2], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.version2003.tauxLineaire, R.Decimal.of("1/8")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[3], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareRat(testPremierJour20011.version2003.tauxDegressif, R.Decimal.of("9/32")) === 0))) {
       testPremierJour20011;
-      R.error("AssertionFailed", loc[4], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
     }
     testPremierJour2001Test = testPremierJour20011;
     return testPremierJour2001Test;
+  },
+  "TestBarème": () => {
+    let testBareme1!: TestBareme;
+    let testBaremeTest!: TestBareme;
+    testBareme1 = testBareme({  });
+    if ((!(testBareme1.veille2008.coefficientPrevu === false))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.coefficient, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.tauxLineaire, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.veille2008.tauxDegressif, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testBareme1.premierJour2008.coefficientPrevu === false))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.coefficientCourt, R.Decimal.of("7/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.coefficientMoyen, R.Decimal.of("9/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.coefficientLong, R.Decimal.of("11/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.coefficient, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.tauxLineaire, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2008.tauxDegressif, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testBareme1.premierJour2009.coefficientPrevu === false))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[1], "Automatic test for coefficient_prévu: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.dureeMinimale, R.Decimal.of("3")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[2], "Automatic test for durée_minimale: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.dureeTrancheMoyenne, R.Decimal.of("5")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[3], "Automatic test for durée_tranche_moyenne: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.dureeTrancheLongue, R.Decimal.of("6")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[4], "Automatic test for durée_tranche_longue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.coefficientCourt, R.Decimal.of("5/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[5], "Automatic test for coefficient_court: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.coefficientMoyen, R.Decimal.of("7/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[6], "Automatic test for coefficient_moyen: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.coefficientLong, R.Decimal.of("9/4")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[7], "Automatic test for coefficient_long: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.coefficient, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[8], "Automatic test for coefficient: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.tauxLineaire, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[9], "Automatic test for taux_linéaire: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testBareme1.premierJour2009.tauxDegressif, R.Decimal.of("1")) === 0))) {
+      testBareme1;
+      R.error("AssertionFailed", loc[10], "Automatic test for taux_dégressif: inconsistency between interpreter and runtime detected");
+    }
+    testBaremeTest = testBareme1;
+    return testBaremeTest;
   },
 }
 

@@ -259,7 +259,7 @@ export function biensConcernes(biensConcernesIn: BiensConcernesIn): BiensConcern
     result1__1 = arg[0];
   }
   result__1 = cgi39A.amortissementDegressif({ dateAppreciationIn: result1__1, dureeNormaleIn: dureeNormale });
-  result1__2 = { coefficientPrevu: result__1.coefficientPrevu, coefficient: result__1.coefficient, tauxLineaire: result__1.tauxLineaire, tauxDegressif: result__1.tauxDegressif };
+  result1__2 = { coefficientPrevu: result__1.coefficientPrevu, dureeMinimale: result__1.dureeMinimale, dureeTrancheMoyenne: result__1.dureeTrancheMoyenne, dureeTrancheLongue: result__1.dureeTrancheLongue, coefficientCourt: result__1.coefficientCourt, coefficientMoyen: result__1.coefficientMoyen, coefficientLong: result__1.coefficientLong, coefficient: result__1.coefficient, tauxLineaire: result__1.tauxLineaire, tauxDegressif: result__1.tauxDegressif };
   amortissement = R.present([result1__2, loc[15]] as const);
   if (amortissement.tag === "Absent") {
     R.error("NoValue", loc[17]);

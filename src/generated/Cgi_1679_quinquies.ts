@@ -21,64 +21,71 @@ import * as stdlibFr from "./Stdlib_fr.js"
 const $P0 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 38, 12, 38, 17, ["Code général des impôts, article 1679 quinquies"])
 const $P1 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 48, 12, 48, 17, ["Code général des impôts, article 1679 quinquies"])
 const $P2 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 49, 12, 49, 17, ["Code général des impôts, article 1679 quinquies"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 50, 12, 50, 22, ["Code général des impôts, article 1679 quinquies"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 51, 12, 51, 19, ["Code général des impôts, article 1679 quinquies"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 52, 12, 52, 36, ["Code général des impôts, article 1679 quinquies"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 53, 12, 53, 31, ["Code général des impôts, article 1679 quinquies"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 54, 12, 54, 30, ["Code général des impôts, article 1679 quinquies"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 55, 12, 55, 34, ["Code général des impôts, article 1679 quinquies"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 63, 27, 63, 37, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 68, 22, 68, 49, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 73, 22, 73, 49, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 153, 5, 154, 57, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 155, 27, 155, 64, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 159, 27, 159, 34, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 161, 5, 162, 44, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 161, 10, 161, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 169, 5, 171, 14, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 170, 30, 170, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 175, 10, 175, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 176, 22, 176, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 176, 22, 176, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 52, 12, 52, 28, ["Code général des impôts, article 1679 quinquies"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 53, 12, 53, 22, ["Code général des impôts, article 1679 quinquies"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 54, 12, 54, 19, ["Code général des impôts, article 1679 quinquies"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 55, 12, 55, 36, ["Code général des impôts, article 1679 quinquies"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 56, 12, 56, 31, ["Code général des impôts, article 1679 quinquies"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 57, 12, 57, 30, ["Code général des impôts, article 1679 quinquies"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 58, 12, 58, 34, ["Code général des impôts, article 1679 quinquies"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 66, 27, 66, 37, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 71, 22, 71, 49, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 76, 22, 76, 49, ["Texte applicable", "Code général des impôts, article 1679 quinquies"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 156, 5, 157, 57, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 158, 27, 158, 64, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 162, 27, 162, 34, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 164, 5, 165, 44, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 164, 10, 164, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 171, 51, 171, 56, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 172, 22, 172, 26, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 174, 5, 177, 14, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 176, 8, 176, 43, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
 const $P22 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 181, 10, 181, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
 const $P23 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 182, 22, 182, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
 const $P24 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 182, 22, 182, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 184, 5, 184, 10, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 184, 5, 184, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 188, 10, 188, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 189, 22, 189, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 189, 22, 189, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 197, 12, 197, 17, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 201, 5, 202, 52, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 203, 3, 203, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 209, 12, 209, 25, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 210, 12, 210, 20, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 211, 12, 211, 16, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 212, 12, 212, 21, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 213, 12, 213, 31, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 214, 12, 214, 17, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 215, 12, 215, 19, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 218, 35, 221, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 222, 3, 222, 41, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 223, 3, 223, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 224, 30, 227, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 228, 3, 228, 32, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 229, 3, 229, 39, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 230, 3, 230, 61, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 231, 3, 231, 56, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 232, 3, 232, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 233, 3, 233, 59, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 235, 26, 238, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 239, 3, 239, 35, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 241, 31, 244, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 245, 3, 245, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 247, 41, 250, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 251, 3, 251, 50, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 253, 27, 256, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 257, 3, 257, 41, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 259, 29, 262, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 263, 3, 263, 38, ["Tests", "Code général des impôts, article 1679 quinquies"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 264, 3, 264, 43, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 187, 10, 187, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 188, 22, 188, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 188, 22, 188, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 190, 5, 190, 10, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 190, 5, 190, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 194, 10, 194, 15, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 195, 22, 195, 49, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 195, 22, 195, 65, ["Règles calculées", "Code général des impôts, article 1679 quinquies"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 203, 12, 203, 17, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 207, 5, 208, 52, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 209, 3, 209, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 215, 12, 215, 25, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 216, 12, 216, 20, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 217, 12, 217, 16, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 218, 12, 218, 21, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 219, 12, 219, 31, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 220, 12, 220, 17, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 221, 12, 221, 19, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 224, 35, 227, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 228, 3, 228, 41, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 229, 3, 229, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 230, 30, 233, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 234, 3, 234, 32, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 235, 3, 235, 39, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 236, 3, 236, 61, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 237, 3, 237, 56, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 238, 3, 238, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 239, 3, 239, 59, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 241, 26, 244, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 245, 3, 245, 35, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 247, 31, 250, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 251, 3, 251, 40, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 253, 41, 256, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 257, 3, 257, 50, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 259, 27, 262, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 263, 3, 263, 41, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 265, 29, 268, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 269, 3, 269, 38, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 270, 3, 270, 43, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 276, 12, 276, 13, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 279, 23, 282, 4, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 283, 3, 283, 30, ["Tests", "Code général des impôts, article 1679 quinquies"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_2/chapitre_1/section_1/ii/10/article_1679_quinquies.catala_fr", 284, 3, 284, 38, ["Tests", "Code général des impôts, article 1679 quinquies"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -97,6 +104,7 @@ export interface TexteApplicable {
 export interface AcompteCfe {
   readonly annee: R.Integer;
   readonly seuil: R.Money;
+  readonly fractionAcompte: R.Decimal;
   readonly acompteDu: boolean;
   readonly acompte: R.Money;
   readonly dateExigibiliteAcompte: R.CDate;
@@ -119,6 +127,10 @@ export interface TestAcompte {
   readonly en2018: AcompteCfe;
 }
 
+export interface TestParametres {
+  readonly r: AcompteCfe;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -134,7 +146,10 @@ export interface TestAvantIn {
 export interface TestAcompteIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60];
+export interface TestParametresIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -146,13 +161,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-    texte1__1 = R.present([R.inj("Cgi1679quinquies2019_01_01", R.UNIT, 2), loc[11]] as const);
+    texte1__1 = R.present([R.inj("Cgi1679quinquies2019_01_01", R.UNIT, 2), loc[12]] as const);
   } else {
      texte1__1 = R.absent;
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2011, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi1679quinquies2011_01_01", R.UNIT, 1), loc[10]] as const);
+      texte1 = R.present([R.inj("Cgi1679quinquies2011_01_01", R.UNIT, 1), loc[11]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -162,7 +177,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[9]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -189,6 +204,10 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
   let arg!: any;
   let seuil!: R.Money;
   let seuil__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let fractionAcompte!: R.Decimal;
+  let fractionAcompte__1!: R.Option<readonly [R.Decimal, R.SourcePosition]>;
+  let fractionAcompte1!: boolean;
+  let fractionAcompte1__1!: Texte;
   let acompteDu!: boolean;
   let acompteDu__1!: boolean;
   let acompteDu1!: Texte;
@@ -216,8 +235,8 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
   cotisationAnneePrecedente = acompteCfeIn.cotisationAnneePrecedenteIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[12]] as const);
-  annee__1 = R.present([dateFr.accesAnnee(dateAppreciation), loc[13]] as const);
+  texte = R.present([result1.texte, loc[13]] as const);
+  annee__1 = R.present([dateFr.accesAnnee(dateAppreciation), loc[14]] as const);
   if (annee__1.tag === "Absent") {
     R.error("NoValue", loc[1]);
   }
@@ -225,7 +244,7 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
     arg = annee__1.value;
     annee = arg[0];
   }
-  seuil__1 = R.present([BigInt(300000), loc[14]] as const);
+  seuil__1 = R.present([BigInt(300000), loc[15]] as const);
   if (seuil__1.tag === "Absent") {
     R.error("NoValue", loc[2]);
   }
@@ -234,7 +253,35 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
     seuil = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[16]);
+    R.error("NoValue", loc[18]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    fractionAcompte1__1 = arg[0];
+  }
+  if (fractionAcompte1__1.tag === "AucunTexte") {
+    fractionAcompte1 = true;
+  }
+  else if (fractionAcompte1__1.tag === "Cgi1679quinquies2011_01_01") {
+    fractionAcompte1 = false;
+  }
+  else if (fractionAcompte1__1.tag === "Cgi1679quinquies2019_01_01") {
+    fractionAcompte1 = false;
+  }
+  if ((!fractionAcompte1)) {
+    fractionAcompte__1 = R.present([R.Decimal.of("1/2"), loc[19]] as const);
+  } else {
+     fractionAcompte__1 = R.absent;
+  }
+  if (fractionAcompte__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (fractionAcompte__1.tag === "Present") {
+    arg = fractionAcompte__1.value;
+    fractionAcompte = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[17]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -249,29 +296,29 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
   else if (acompteDu1.tag === "Cgi1679quinquies2019_01_01") {
     acompteDu__1 = false;
   }
-  acompteDu__2 = R.present([((!acompteDu__1) && (cotisationAnneePrecedente >= seuil)), loc[15]] as const);
+  acompteDu__2 = R.present([((!acompteDu__1) && (cotisationAnneePrecedente >= seuil)), loc[16]] as const);
   if (acompteDu__2.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[4]);
   }
   else if (acompteDu__2.tag === "Present") {
     arg = acompteDu__2.value;
     acompteDu = arg[0];
   }
   if (acompteDu) {
-    acompte__1 = R.multMonRat(BigInt(100), R.roundDecimal(R.mulRat(R.divMonMon(loc[18], cotisationAnneePrecedente, BigInt(100)), R.Decimal.of("1/2"))));
+    acompte__1 = R.multMonRat(BigInt(100), R.roundDecimal(R.mulRat(R.divMonMon(loc[21], cotisationAnneePrecedente, BigInt(100)), fractionAcompte)));
   } else {
      acompte__1 = BigInt(0);
   }
-  acompte__2 = R.present([acompte__1, loc[17]] as const);
+  acompte__2 = R.present([acompte__1, loc[20]] as const);
   if (acompte__2.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[5]);
   }
   else if (acompte__2.tag === "Present") {
     arg = acompte__2.value;
     acompte = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[19]);
+    R.error("NoValue", loc[22]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -287,19 +334,19 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
     dateExigibiliteAcompte1 = false;
   }
   if ((!dateExigibiliteAcompte1)) {
-    dateExigibiliteAcompte__1 = R.present([dateFr.depuisAnneeMoisJour(loc[20], annee, BigInt(5), BigInt(31)), loc[21]] as const);
+    dateExigibiliteAcompte__1 = R.present([dateFr.depuisAnneeMoisJour(loc[23], annee, BigInt(5), BigInt(31)), loc[24]] as const);
   } else {
      dateExigibiliteAcompte__1 = R.absent;
   }
   if (dateExigibiliteAcompte__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[6]);
   }
   else if (dateExigibiliteAcompte__1.tag === "Present") {
     arg = dateExigibiliteAcompte__1.value;
     dateExigibiliteAcompte = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[22]);
+    R.error("NoValue", loc[25]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -315,19 +362,19 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
     dateLimiteAcompte1 = false;
   }
   if ((!dateLimiteAcompte1)) {
-    dateLimiteAcompte__1 = R.present([dateFr.depuisAnneeMoisJour(loc[23], annee, BigInt(6), BigInt(15)), loc[24]] as const);
+    dateLimiteAcompte__1 = R.present([dateFr.depuisAnneeMoisJour(loc[26], annee, BigInt(6), BigInt(15)), loc[27]] as const);
   } else {
      dateLimiteAcompte__1 = R.absent;
   }
   if (dateLimiteAcompte__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[7]);
   }
   else if (dateLimiteAcompte__1.tag === "Present") {
     arg = dateLimiteAcompte__1.value;
     dateLimiteAcompte = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[25]);
+    R.error("NoValue", loc[28]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -342,16 +389,16 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
   else if (dateLimiteConnue1.tag === "Cgi1679quinquies2019_01_01") {
     dateLimiteConnue__1 = true;
   }
-  dateLimiteConnue__2 = R.present([dateLimiteConnue__1, loc[26]] as const);
+  dateLimiteConnue__2 = R.present([dateLimiteConnue__1, loc[29]] as const);
   if (dateLimiteConnue__2.tag === "Absent") {
-    R.error("NoValue", loc[7]);
+    R.error("NoValue", loc[8]);
   }
   else if (dateLimiteConnue__2.tag === "Present") {
     arg = dateLimiteConnue__2.value;
     dateLimiteConnue = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[27]);
+    R.error("NoValue", loc[30]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -367,18 +414,18 @@ export function acompteCfe(acompteCfeIn: AcompteCfeIn): AcompteCfe {
     dateExigibiliteSolde1 = false;
   }
   if ((!dateExigibiliteSolde1)) {
-    dateExigibiliteSolde__1 = R.present([dateFr.depuisAnneeMoisJour(loc[28], annee, BigInt(12), BigInt(1)), loc[29]] as const);
+    dateExigibiliteSolde__1 = R.present([dateFr.depuisAnneeMoisJour(loc[31], annee, BigInt(12), BigInt(1)), loc[32]] as const);
   } else {
      dateExigibiliteSolde__1 = R.absent;
   }
   if (dateExigibiliteSolde__1.tag === "Absent") {
-    R.error("NoValue", loc[8]);
+    R.error("NoValue", loc[9]);
   }
   else if (dateExigibiliteSolde__1.tag === "Present") {
     arg = dateExigibiliteSolde__1.value;
     dateExigibiliteSolde = arg[0];
   }
-  return { annee: annee, seuil: seuil, acompteDu: acompteDu, acompte: acompte, dateExigibiliteAcompte: dateExigibiliteAcompte, dateLimiteAcompte: dateLimiteAcompte, dateLimiteConnue: dateLimiteConnue, dateExigibiliteSolde: dateExigibiliteSolde };
+  return { annee: annee, seuil: seuil, fractionAcompte: fractionAcompte, acompteDu: acompteDu, acompte: acompte, dateExigibiliteAcompte: dateExigibiliteAcompte, dateLimiteAcompte: dateLimiteAcompte, dateLimiteConnue: dateLimiteConnue, dateExigibiliteSolde: dateExigibiliteSolde };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -390,9 +437,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2010, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[31]] as const);
+  texte__1 = R.present([result1.texte, loc[34]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[30]);
+    R.error("NoValue", loc[33]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -409,7 +456,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[32]);
+    R.error("AssertionFailed", loc[35]);
   }
   return { texte: texte };
 }
@@ -445,70 +492,70 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   let result1__6!: AcompteCfe;
   let en2018__1!: R.Option<readonly [AcompteCfe, R.SourcePosition]>;
   result = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(299999) });
-  result1 = { annee: result.annee, seuil: result.seuil, acompteDu: result.acompteDu, acompte: result.acompte, dateExigibiliteAcompte: result.dateExigibiliteAcompte, dateLimiteAcompte: result.dateLimiteAcompte, dateLimiteConnue: result.dateLimiteConnue, dateExigibiliteSolde: result.dateExigibiliteSolde };
-  sousLeSeuil__1 = R.present([result1, loc[40]] as const);
+  result1 = { annee: result.annee, seuil: result.seuil, fractionAcompte: result.fractionAcompte, acompteDu: result.acompteDu, acompte: result.acompte, dateExigibiliteAcompte: result.dateExigibiliteAcompte, dateLimiteAcompte: result.dateLimiteAcompte, dateLimiteConnue: result.dateLimiteConnue, dateExigibiliteSolde: result.dateExigibiliteSolde };
+  sousLeSeuil__1 = R.present([result1, loc[43]] as const);
   if (sousLeSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[33]);
+    R.error("NoValue", loc[36]);
   }
   else if (sousLeSeuil__1.tag === "Present") {
     arg = sousLeSeuil__1.value;
     sousLeSeuil = arg[0];
   }
   result__1 = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(300000) });
-  result1__1 = { annee: result__1.annee, seuil: result__1.seuil, acompteDu: result__1.acompteDu, acompte: result__1.acompte, dateExigibiliteAcompte: result__1.dateExigibiliteAcompte, dateLimiteAcompte: result__1.dateLimiteAcompte, dateLimiteConnue: result__1.dateLimiteConnue, dateExigibiliteSolde: result__1.dateExigibiliteSolde };
-  auSeuil__1 = R.present([result1__1, loc[43]] as const);
+  result1__1 = { annee: result__1.annee, seuil: result__1.seuil, fractionAcompte: result__1.fractionAcompte, acompteDu: result__1.acompteDu, acompte: result__1.acompte, dateExigibiliteAcompte: result__1.dateExigibiliteAcompte, dateLimiteAcompte: result__1.dateLimiteAcompte, dateLimiteConnue: result__1.dateLimiteConnue, dateExigibiliteSolde: result__1.dateExigibiliteSolde };
+  auSeuil__1 = R.present([result1__1, loc[46]] as const);
   if (auSeuil__1.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[37]);
   }
   else if (auSeuil__1.tag === "Present") {
     arg = auSeuil__1.value;
     auSeuil = arg[0];
   }
   result__2 = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(300100) });
-  result1__2 = { annee: result__2.annee, seuil: result__2.seuil, acompteDu: result__2.acompteDu, acompte: result__2.acompte, dateExigibiliteAcompte: result__2.dateExigibiliteAcompte, dateLimiteAcompte: result__2.dateLimiteAcompte, dateLimiteConnue: result__2.dateLimiteConnue, dateExigibiliteSolde: result__2.dateExigibiliteSolde };
-  demi__1 = R.present([result1__2, loc[50]] as const);
+  result1__2 = { annee: result__2.annee, seuil: result__2.seuil, fractionAcompte: result__2.fractionAcompte, acompteDu: result__2.acompteDu, acompte: result__2.acompte, dateExigibiliteAcompte: result__2.dateExigibiliteAcompte, dateLimiteAcompte: result__2.dateLimiteAcompte, dateLimiteConnue: result__2.dateLimiteConnue, dateExigibiliteSolde: result__2.dateExigibiliteSolde };
+  demi__1 = R.present([result1__2, loc[53]] as const);
   if (demi__1.tag === "Absent") {
-    R.error("NoValue", loc[35]);
+    R.error("NoValue", loc[38]);
   }
   else if (demi__1.tag === "Present") {
     arg = demi__1.value;
     demi = arg[0];
   }
   result__3 = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(300098) });
-  result1__3 = { annee: result__3.annee, seuil: result__3.seuil, acompteDu: result__3.acompteDu, acompte: result__3.acompte, dateExigibiliteAcompte: result__3.dateExigibiliteAcompte, dateLimiteAcompte: result__3.dateLimiteAcompte, dateLimiteConnue: result__3.dateLimiteConnue, dateExigibiliteSolde: result__3.dateExigibiliteSolde };
-  sousDemi__1 = R.present([result1__3, loc[52]] as const);
+  result1__3 = { annee: result__3.annee, seuil: result__3.seuil, fractionAcompte: result__3.fractionAcompte, acompteDu: result__3.acompteDu, acompte: result__3.acompte, dateExigibiliteAcompte: result__3.dateExigibiliteAcompte, dateLimiteAcompte: result__3.dateLimiteAcompte, dateLimiteConnue: result__3.dateLimiteConnue, dateExigibiliteSolde: result__3.dateExigibiliteSolde };
+  sousDemi__1 = R.present([result1__3, loc[55]] as const);
   if (sousDemi__1.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[39]);
   }
   else if (sousDemi__1.tag === "Present") {
     arg = sousDemi__1.value;
     sousDemi = arg[0];
   }
   result__4 = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(300099) });
-  result1__4 = { annee: result__4.annee, seuil: result__4.seuil, acompteDu: result__4.acompteDu, acompte: result__4.acompte, dateExigibiliteAcompte: result__4.dateExigibiliteAcompte, dateLimiteAcompte: result__4.dateLimiteAcompte, dateLimiteConnue: result__4.dateLimiteConnue, dateExigibiliteSolde: result__4.dateExigibiliteSolde };
-  sansDoubleArrondi__1 = R.present([result1__4, loc[54]] as const);
+  result1__4 = { annee: result__4.annee, seuil: result__4.seuil, fractionAcompte: result__4.fractionAcompte, acompteDu: result__4.acompteDu, acompte: result__4.acompte, dateExigibiliteAcompte: result__4.dateExigibiliteAcompte, dateLimiteAcompte: result__4.dateLimiteAcompte, dateLimiteConnue: result__4.dateLimiteConnue, dateExigibiliteSolde: result__4.dateExigibiliteSolde };
+  sansDoubleArrondi__1 = R.present([result1__4, loc[57]] as const);
   if (sansDoubleArrondi__1.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[40]);
   }
   else if (sansDoubleArrondi__1.tag === "Present") {
     arg = sansDoubleArrondi__1.value;
     sansDoubleArrondi = arg[0];
   }
   result__5 = acompteCfe({ dateAppreciationIn: R.date(2026, 1, 1), cotisationAnneePrecedenteIn: BigInt(8589934592) });
-  result1__5 = { annee: result__5.annee, seuil: result__5.seuil, acompteDu: result__5.acompteDu, acompte: result__5.acompte, dateExigibiliteAcompte: result__5.dateExigibiliteAcompte, dateLimiteAcompte: result__5.dateLimiteAcompte, dateLimiteConnue: result__5.dateLimiteConnue, dateExigibiliteSolde: result__5.dateExigibiliteSolde };
-  grand__1 = R.present([result1__5, loc[56]] as const);
+  result1__5 = { annee: result__5.annee, seuil: result__5.seuil, fractionAcompte: result__5.fractionAcompte, acompteDu: result__5.acompteDu, acompte: result__5.acompte, dateExigibiliteAcompte: result__5.dateExigibiliteAcompte, dateLimiteAcompte: result__5.dateLimiteAcompte, dateLimiteConnue: result__5.dateLimiteConnue, dateExigibiliteSolde: result__5.dateExigibiliteSolde };
+  grand__1 = R.present([result1__5, loc[59]] as const);
   if (grand__1.tag === "Absent") {
-    R.error("NoValue", loc[38]);
+    R.error("NoValue", loc[41]);
   }
   else if (grand__1.tag === "Present") {
     arg = grand__1.value;
     grand = arg[0];
   }
   result__6 = acompteCfe({ dateAppreciationIn: R.date(2018, 12, 31), cotisationAnneePrecedenteIn: BigInt(400000) });
-  result1__6 = { annee: result__6.annee, seuil: result__6.seuil, acompteDu: result__6.acompteDu, acompte: result__6.acompte, dateExigibiliteAcompte: result__6.dateExigibiliteAcompte, dateLimiteAcompte: result__6.dateLimiteAcompte, dateLimiteConnue: result__6.dateLimiteConnue, dateExigibiliteSolde: result__6.dateExigibiliteSolde };
-  en2018__1 = R.present([result1__6, loc[58]] as const);
+  result1__6 = { annee: result__6.annee, seuil: result__6.seuil, fractionAcompte: result__6.fractionAcompte, acompteDu: result__6.acompteDu, acompte: result__6.acompte, dateExigibiliteAcompte: result__6.dateExigibiliteAcompte, dateLimiteAcompte: result__6.dateLimiteAcompte, dateLimiteConnue: result__6.dateLimiteConnue, dateExigibiliteSolde: result__6.dateExigibiliteSolde };
+  en2018__1 = R.present([result1__6, loc[61]] as const);
   if (en2018__1.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[42]);
   }
   else if (en2018__1.tag === "Present") {
     arg = en2018__1.value;
@@ -516,61 +563,88 @@ export function testAcompte(testAcompteIn: TestAcompteIn): TestAcompte {
   }
   if ((!(!sousLeSeuil.acompteDu))) {
     sousLeSeuil;
-    R.error("AssertionFailed", loc[41]);
+    R.error("AssertionFailed", loc[44]);
   }
   if ((!(sousLeSeuil.acompte === BigInt(0)))) {
     sousLeSeuil;
-    R.error("AssertionFailed", loc[42]);
+    R.error("AssertionFailed", loc[45]);
   }
   if ((!auSeuil.acompteDu)) {
     auSeuil;
-    R.error("AssertionFailed", loc[44]);
+    R.error("AssertionFailed", loc[47]);
   }
   if ((!(auSeuil.acompte === BigInt(150000)))) {
     auSeuil;
-    R.error("AssertionFailed", loc[45]);
+    R.error("AssertionFailed", loc[48]);
   }
   if ((!(R.compareDate(auSeuil.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
     auSeuil;
-    R.error("AssertionFailed", loc[46]);
+    R.error("AssertionFailed", loc[49]);
   }
   if ((!(R.compareDate(auSeuil.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
     auSeuil;
-    R.error("AssertionFailed", loc[47]);
+    R.error("AssertionFailed", loc[50]);
   }
   if ((!auSeuil.dateLimiteConnue)) {
     auSeuil;
-    R.error("AssertionFailed", loc[48]);
+    R.error("AssertionFailed", loc[51]);
   }
   if ((!(R.compareDate(auSeuil.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
     auSeuil;
-    R.error("AssertionFailed", loc[49]);
+    R.error("AssertionFailed", loc[52]);
   }
   if ((!(demi.acompte === BigInt(150100)))) {
     demi;
-    R.error("AssertionFailed", loc[51]);
+    R.error("AssertionFailed", loc[54]);
   }
   if ((!(sousDemi.acompte === BigInt(150000)))) {
     sousDemi;
-    R.error("AssertionFailed", loc[53]);
+    R.error("AssertionFailed", loc[56]);
   }
   if ((!(sansDoubleArrondi.acompte === BigInt(150000)))) {
     sansDoubleArrondi;
-    R.error("AssertionFailed", loc[55]);
+    R.error("AssertionFailed", loc[58]);
   }
   if ((!(grand.acompte === BigInt(4294967300)))) {
     grand;
-    R.error("AssertionFailed", loc[57]);
+    R.error("AssertionFailed", loc[60]);
   }
   if ((!(en2018.acompte === BigInt(200000)))) {
     en2018;
-    R.error("AssertionFailed", loc[59]);
+    R.error("AssertionFailed", loc[62]);
   }
   if ((!(!en2018.dateLimiteConnue))) {
     en2018;
-    R.error("AssertionFailed", loc[60]);
+    R.error("AssertionFailed", loc[63]);
   }
   return { sousLeSeuil: sousLeSeuil, auSeuil: auSeuil, demi: demi, sousDemi: sousDemi, sansDoubleArrondi: sansDoubleArrondi, grand: grand, en2018: en2018 };
+}
+
+export function testParametres(testParametresIn: TestParametresIn): TestParametres {
+  let r!: AcompteCfe;
+  let result!: AcompteCfe;
+  let result1!: AcompteCfe;
+  let r__1!: R.Option<readonly [AcompteCfe, R.SourcePosition]>;
+  let arg!: readonly [AcompteCfe, R.SourcePosition];
+  result = acompteCfe({ dateAppreciationIn: R.date(2019, 1, 1), cotisationAnneePrecedenteIn: BigInt(0) });
+  result1 = { annee: result.annee, seuil: result.seuil, fractionAcompte: result.fractionAcompte, acompteDu: result.acompteDu, acompte: result.acompte, dateExigibiliteAcompte: result.dateExigibiliteAcompte, dateLimiteAcompte: result.dateLimiteAcompte, dateLimiteConnue: result.dateLimiteConnue, dateExigibiliteSolde: result.dateExigibiliteSolde };
+  r__1 = R.present([result1, loc[65]] as const);
+  if (r__1.tag === "Absent") {
+    R.error("NoValue", loc[64]);
+  }
+  else if (r__1.tag === "Present") {
+    arg = r__1.value;
+    r = arg[0];
+  }
+  if ((!(r.seuil === BigInt(300000)))) {
+    r;
+    R.error("AssertionFailed", loc[66]);
+  }
+  if ((!(R.compareRat(r.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+    r;
+    R.error("AssertionFailed", loc[67]);
+  }
+  return { r: r };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -579,9 +653,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[30], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[33], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[30], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[33], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -598,29 +672,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.sousLeSeuil.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.sousLeSeuil.acompteDu === false))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sousLeSeuil.acompte === BigInt(0)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousLeSeuil.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousLeSeuil.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sousLeSeuil.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousLeSeuil.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.auSeuil.annee === BigInt(2026)))) {
       testAcompte1;
@@ -630,29 +708,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.auSeuil.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.auSeuil.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.auSeuil.acompte === BigInt(150000)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.auSeuil.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.auSeuil.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.auSeuil.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.auSeuil.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.demi.annee === BigInt(2026)))) {
       testAcompte1;
@@ -662,29 +744,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.demi.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.demi.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.demi.acompte === BigInt(150100)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.demi.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.demi.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.demi.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.demi.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sousDemi.annee === BigInt(2026)))) {
       testAcompte1;
@@ -694,29 +780,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.sousDemi.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.sousDemi.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sousDemi.acompte === BigInt(150000)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousDemi.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousDemi.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sousDemi.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sousDemi.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sansDoubleArrondi.annee === BigInt(2026)))) {
       testAcompte1;
@@ -726,29 +816,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.sansDoubleArrondi.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.sansDoubleArrondi.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sansDoubleArrondi.acompte === BigInt(150000)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sansDoubleArrondi.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sansDoubleArrondi.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.sansDoubleArrondi.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.sansDoubleArrondi.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.grand.annee === BigInt(2026)))) {
       testAcompte1;
@@ -758,29 +852,33 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.grand.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.grand.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.grand.acompte === BigInt(4294967300)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.grand.dateExigibiliteAcompte, R.date(2026, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.grand.dateLimiteAcompte, R.date(2026, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.grand.dateLimiteConnue === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.grand.dateExigibiliteSolde, R.date(2026, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.en2018.annee === BigInt(2018)))) {
       testAcompte1;
@@ -790,32 +888,79 @@ export const __tests: Record<string, () => unknown> = {
       testAcompte1;
       R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
     }
+    if ((!(R.compareRat(testAcompte1.en2018.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testAcompte1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testAcompte1.en2018.acompteDu === true))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[3], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.en2018.acompte === BigInt(200000)))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[4], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.en2018.dateExigibiliteAcompte, R.date(2018, 5, 31)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[5], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.en2018.dateLimiteAcompte, R.date(2018, 6, 15)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[6], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
     }
     if ((!(testAcompte1.en2018.dateLimiteConnue === false))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
     }
     if ((!(R.compareDate(testAcompte1.en2018.dateExigibiliteSolde, R.date(2018, 12, 1)) === 0))) {
       testAcompte1;
-      R.error("AssertionFailed", loc[8], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
     }
     testAcompteTest = testAcompte1;
     return testAcompteTest;
+  },
+  "TestParamètres": () => {
+    let testParametres1!: TestParametres;
+    let testParametresTest!: TestParametres;
+    testParametres1 = testParametres({  });
+    if ((!(testParametres1.r.annee === BigInt(2019)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[1], "Automatic test for année: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.seuil === BigInt(300000)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[2], "Automatic test for seuil: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareRat(testParametres1.r.fractionAcompte, R.Decimal.of("1/2")) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[3], "Automatic test for fraction_acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.acompteDu === false))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[4], "Automatic test for acompte_dû: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.acompte === BigInt(0)))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[5], "Automatic test for acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testParametres1.r.dateExigibiliteAcompte, R.date(2019, 5, 31)) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[6], "Automatic test for date_exigibilité_acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testParametres1.r.dateLimiteAcompte, R.date(2019, 6, 15)) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[7], "Automatic test for date_limite_acompte: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testParametres1.r.dateLimiteConnue === true))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[8], "Automatic test for date_limite_connue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(R.compareDate(testParametres1.r.dateExigibiliteSolde, R.date(2019, 12, 1)) === 0))) {
+      testParametres1;
+      R.error("AssertionFailed", loc[9], "Automatic test for date_exigibilité_solde: inconsistency between interpreter and runtime detected");
+    }
+    testParametresTest = testParametres1;
+    return testParametresTest;
   },
 }
 

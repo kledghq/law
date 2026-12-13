@@ -22,7 +22,7 @@ fails when a `calls` row's file no longer imports the function named.
 
 | Domain | Calls @kledg/law | Partly calls | @kledg/law has it, unused | Missing in @kledg/law | Not suited | No rule | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Accounting (PCG)](#accounting-pcg) | 124 | 10 | 11 | 2 | 32 | 17 | 196 |
+| [Accounting (PCG)](#accounting-pcg) | 124 | 9 | 11 | 2 | 32 | 18 | 196 |
 | [Bookkeeping and FEC](#bookkeeping-and-fec) | 44 | 1 | 3 | 2 | 8 | 5 | 63 |
 | [VAT](#vat) | 129 | 4 | 7 | 9 | 17 | 11 | 177 |
 | [Corporate tax](#corporate-tax) | 89 | 6 | 12 | 7 | 15 | 3 | 132 |
@@ -31,7 +31,7 @@ fails when a `calls` row's file no longer imports the function named.
 | [Company law](#company-law) | 72 | 6 | 6 | 4 | 4 | 3 | 95 |
 | [Remuneration and payroll](#remuneration-and-payroll) | 65 | 1 | 7 | 1 | 5 | 3 | 82 |
 | [Other](#other) | 7 | 2 | 2 | 1 | 6 | 4 | 22 |
-| **Total** | **611** | **39** | **67** | **40** | **98** | **51** | **906** |
+| **Total** | **611** | **38** | **67** | **40** | **98** | **52** | **906** |
 
 ## Differences from the text
 
@@ -216,7 +216,7 @@ Where Kledg's value or logic differs from the text in force ("suspect": not sett
 | ACC-156 | `lib/accounting/entry-balance.ts:33` `entryBalance` | Entry must balance | cited PCG art. 112-2; rule is PCG art. 1031-1 / 420-1 | calls | `entryIsBalanced` | entryIsBalanced decides balance and two lines (sidesEqual from balanced/noAmount); the BigInt re-check is gone, an entry past 2^53 cents is refused as too large (product limit); header cites PCG 1031-1 |
 | ACC-157 | `lib/pcg/principles/image-fidele.ts:24` `validateImageFidele` | Description under 5 chars, netting, 365-day span warnings | C. com. L123-14; PCG art. 121-1 | not-suited |  | thresholds are product heuristics |
 | ACC-158 | `lib/pcg/principles/prudence.ts:22` `validatePrudence` | Keyword warnings on prudence and provisions | PCG art. 121-4 (prudence) | not-suited |  | heuristic text matching |
-| ACC-159 | `lib/pcg/reports/structure-validator.ts:89` `validateBalanceSheetStructure / validateIncomeStatementStructure` | Headings of balance sheet and income statement | PCG art. 821-1, 821-2 | partial | `balanceSheetTotals` | balance via balanceSheetTotals (each side's total passed as one heading); the headings of 821-1 and 821-2 checked by local field lists: balanceSheetPlacement, incomeStatementPlacement and incomeStatementTotals cover them, unused; only tests use the validator |
+| ACC-159 | `lib/pcg/reports/structure-validator.ts:89` `validateBalanceSheetStructure / validateIncomeStatementStructure` | Headings of balance sheet and income statement | PCG art. 821-1, 821-2 | no-rule |  | Kledg deleted lib/pcg/reports/structure-validator.ts at 1723bcea (partial-d swap); it held a copy of the PCG 821-1/821-2 headings used only by tests. No rule left to call. |
 | ACC-160 | `lib/pcg/services/fixed-assets.ts:69` `createFixedAsset warnings` | Asset on 2xx, depreciation on 28xx and 681; depreciable amount <= cost | PCG art. 214-4, 1221-68 | calls | `depreciationAllowanceAccounts`, `depreciableAmount` |  |
 | ACC-161 | `lib/provisions/doubtful-receivables.service.ts:32` `OVERDUE_THRESHOLDS` | Doubtful receivables offered at 30/60/90 days overdue, reclassified to 416 | PCG art. 1214-41 (416) (not cited) | no-rule |  | thresholds are product choice |
 | ACC-162 | `lib/provisions/rules.ts:119` `isAllowanceAccountOf / isReversibleAllowance` | Provision account must match its category prefixes; goodwill impairment never reversed | PCG art. 214-19 | api-unused | `listedAccountFor` | category accounts from provisionAccounts/allowanceCreditAccount, reversal refused by impairmentMovement; the goodwill impairment prefix 2907 local: listedAccountFor('goodwillImpairment', asOf) gives it (PCG art. 214-19 with the list of art. 1121-1); not called |

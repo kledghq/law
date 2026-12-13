@@ -85,7 +85,8 @@ describe('corporate tax figures', () => {
   })
 
   it('decliningBalanceCoefficients: the table agrees with decliningBalance', () => {
-    expect(decliningBalanceCoefficients({ asOf: '2006-12-30' }).applicable).toBe(false)
+    expect(decliningBalanceCoefficients({ asOf: '2000-12-30' }).applicable).toBe(false)
+    expect(on(decliningBalanceCoefficients({ asOf: '2004-06-30' })).sources[0]!.url).toMatch(/LEGIARTI\d{12}/)
     const first = on(decliningBalanceCoefficients({ asOf: '2006-12-31' }))
     expect(first.minimumYears).toBe(3)
     expect(first.bands.map((b) => b.coefficient)).toEqual([1.25, 1.75, 2.25])

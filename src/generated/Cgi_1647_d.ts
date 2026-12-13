@@ -19,218 +19,234 @@ import * as decimalFr from "./Decimal_fr.js"
 import * as stdlibFr from "./Stdlib_fr.js"
 
 const $P0 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 55, 12, 55, 17, ["Code général des impôts, article 1647 D"])
-const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 68, 12, 68, 43, ["Code général des impôts, article 1647 D"])
-const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 70, 12, 70, 19, ["Code général des impôts, article 1647 D"])
-const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 71, 12, 71, 33, ["Code général des impôts, article 1647 D"])
-const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 72, 12, 72, 32, ["Code général des impôts, article 1647 D"])
-const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 73, 12, 73, 30, ["Code général des impôts, article 1647 D"])
-const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 74, 12, 74, 19, ["Code général des impôts, article 1647 D"])
-const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 82, 27, 82, 37, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 87, 22, 87, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 92, 22, 92, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 97, 22, 97, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 102, 22, 102, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 107, 22, 107, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 112, 22, 112, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 117, 22, 117, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 122, 22, 122, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 127, 22, 127, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 132, 22, 132, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 137, 22, 137, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 142, 22, 142, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 147, 22, 147, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 152, 22, 152, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 157, 22, 157, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 162, 22, 162, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 167, 22, 167, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 172, 22, 172, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 177, 22, 177, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
-const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3814, 5, 3815, 57, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3819, 5, 3820, 60, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3820, 30, 3820, 60, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3824, 5, 3829, 12, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3833, 5, 3833, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3834, 8, 3834, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3836, 5, 3836, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3840, 5, 3840, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3842, 5, 3842, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3846, 5, 3846, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3847, 8, 3847, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3849, 5, 3849, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3853, 5, 3853, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3855, 5, 3855, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3859, 5, 3859, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3860, 8, 3860, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3862, 5, 3862, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3866, 5, 3866, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3868, 5, 3868, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3872, 5, 3872, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3873, 8, 3873, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3875, 5, 3875, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3879, 5, 3879, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3881, 5, 3881, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3885, 5, 3885, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3887, 5, 3887, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3891, 5, 3891, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3893, 5, 3893, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3897, 5, 3897, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3898, 8, 3898, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3900, 5, 3900, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3904, 5, 3904, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3905, 8, 3905, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3907, 5, 3907, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3911, 5, 3911, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3913, 5, 3913, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3916, 10, 3916, 15, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3918, 5, 3920, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3918, 35, 3918, 41, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3920, 16, 3920, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3922, 10, 3922, 15, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3924, 5, 3926, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3924, 35, 3924, 41, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P1 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 72, 12, 72, 27, ["Code général des impôts, article 1647 D"])
+const $P2 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 73, 12, 73, 18, ["Code général des impôts, article 1647 D"])
+const $P3 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 74, 12, 74, 29, ["Code général des impôts, article 1647 D"])
+const $P4 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 75, 12, 75, 43, ["Code général des impôts, article 1647 D"])
+const $P5 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 77, 12, 77, 19, ["Code général des impôts, article 1647 D"])
+const $P6 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 78, 12, 78, 33, ["Code général des impôts, article 1647 D"])
+const $P7 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 79, 12, 79, 32, ["Code général des impôts, article 1647 D"])
+const $P8 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 80, 12, 80, 30, ["Code général des impôts, article 1647 D"])
+const $P9 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 81, 12, 81, 19, ["Code général des impôts, article 1647 D"])
+const $P10 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 89, 27, 89, 37, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P11 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 94, 22, 94, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P12 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 99, 22, 99, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P13 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 104, 22, 104, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P14 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 109, 22, 109, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P15 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 114, 22, 114, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P16 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 119, 22, 119, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P17 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 124, 22, 124, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P18 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 129, 22, 129, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P19 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 134, 22, 134, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P20 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 139, 22, 139, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P21 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 144, 22, 144, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P22 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 149, 22, 149, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P23 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 154, 22, 154, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P24 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 159, 22, 159, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P25 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 164, 22, 164, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P26 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 169, 22, 169, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P27 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 174, 22, 174, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P28 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 179, 22, 179, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P29 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 184, 22, 184, 41, ["Texte applicable", "Code général des impôts, article 1647 D"])
+const $P30 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3821, 5, 3822, 57, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P31 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3826, 5, 3827, 60, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P32 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3827, 30, 3827, 60, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P33 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3830, 50, 3830, 55, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P34 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3831, 22, 3831, 75, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P35 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3834, 5, 3835, 55, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P36 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3839, 5, 3839, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P37 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3840, 8, 3840, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P38 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3842, 5, 3842, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P39 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3846, 5, 3846, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P40 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3848, 5, 3848, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P41 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3852, 5, 3852, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P42 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3853, 8, 3853, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P43 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3855, 5, 3855, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P44 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3859, 5, 3859, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P45 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3861, 5, 3861, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P46 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3865, 5, 3865, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P47 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3866, 8, 3866, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P48 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3868, 5, 3868, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P49 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3872, 5, 3872, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P50 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3874, 5, 3874, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P51 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3878, 5, 3878, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P52 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3879, 8, 3879, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P53 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3881, 5, 3881, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P54 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3885, 5, 3885, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P55 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3887, 5, 3887, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P56 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3891, 5, 3891, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P57 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3893, 5, 3893, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P58 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3897, 5, 3897, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P59 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3899, 5, 3899, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P60 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3903, 5, 3903, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P61 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3904, 8, 3904, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P62 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3906, 5, 3906, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P63 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3910, 5, 3910, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P64 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3911, 8, 3911, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P65 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3913, 5, 3913, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P66 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3917, 5, 3917, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P67 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3919, 5, 3919, 64, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P68 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3922, 10, 3922, 15, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P69 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3924, 5, 3926, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
 const $P70 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3926, 16, 3926, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3929, 40, 3929, 44, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3932, 5, 3932, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3933, 8, 3933, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3934, 8, 3934, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3935, 8, 3935, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3936, 8, 3936, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3937, 8, 3937, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3938, 8, 3938, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3939, 8, 3939, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3940, 8, 3940, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3941, 8, 3941, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3942, 8, 3942, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3943, 8, 3943, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3944, 22, 3944, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3946, 5, 3946, 69, ["Règles calculées", "Code général des impôts, article 1647 D"])
-const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3954, 12, 3954, 17, ["Tests", "Code général des impôts, article 1647 D"])
-const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3958, 5, 3959, 52, ["Tests", "Code général des impôts, article 1647 D"])
-const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3960, 3, 3960, 40, ["Tests", "Code général des impôts, article 1647 D"])
-const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3966, 12, 3966, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3967, 12, 3967, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3968, 12, 3968, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3969, 12, 3969, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3970, 12, 3970, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3971, 12, 3971, 14, ["Tests", "Code général des impôts, article 1647 D"])
-const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3972, 12, 3972, 15, ["Tests", "Code général des impôts, article 1647 D"])
-const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3973, 12, 3973, 19, ["Tests", "Code général des impôts, article 1647 D"])
-const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3976, 24, 3980, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3981, 3, 3981, 27, ["Tests", "Code général des impôts, article 1647 D"])
-const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3982, 3, 3982, 45, ["Tests", "Code général des impôts, article 1647 D"])
-const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3983, 3, 3983, 44, ["Tests", "Code général des impôts, article 1647 D"])
-const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3984, 3, 3984, 27, ["Tests", "Code général des impôts, article 1647 D"])
-const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3985, 24, 3989, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3990, 3, 3990, 46, ["Tests", "Code général des impôts, article 1647 D"])
-const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3991, 24, 3995, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3996, 3, 3996, 46, ["Tests", "Code général des impôts, article 1647 D"])
-const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3997, 24, 4001, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4002, 3, 4002, 46, ["Tests", "Code général des impôts, article 1647 D"])
-const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4003, 24, 4007, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4008, 3, 4008, 46, ["Tests", "Code général des impôts, article 1647 D"])
-const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4010, 24, 4014, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4015, 3, 4015, 27, ["Tests", "Code général des impôts, article 1647 D"])
-const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4016, 3, 4016, 46, ["Tests", "Code général des impôts, article 1647 D"])
-const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4017, 25, 4021, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4022, 3, 4022, 24, ["Tests", "Code général des impôts, article 1647 D"])
-const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4024, 29, 4028, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4029, 3, 4029, 62, ["Tests", "Code général des impôts, article 1647 D"])
-const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4030, 3, 4030, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4035, 12, 4035, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4036, 12, 4036, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4037, 12, 4037, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4038, 12, 4038, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4039, 12, 4039, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4040, 12, 4040, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4041, 12, 4041, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4042, 12, 4042, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4043, 12, 4043, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4044, 12, 4044, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4045, 12, 4045, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4046, 12, 4046, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4047, 12, 4047, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4048, 12, 4048, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4049, 12, 4049, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4050, 12, 4050, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4051, 12, 4051, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4052, 12, 4052, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4053, 12, 4053, 23, ["Tests", "Code général des impôts, article 1647 D"])
-const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4056, 33, 4060, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4061, 3, 4061, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4062, 3, 4062, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4063, 3, 4063, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4064, 33, 4068, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4069, 3, 4069, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4070, 3, 4070, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4071, 3, 4071, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4072, 33, 4076, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4077, 3, 4077, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4078, 3, 4078, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4079, 3, 4079, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4080, 33, 4084, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4085, 3, 4085, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4086, 3, 4086, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4087, 3, 4087, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4088, 33, 4092, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4093, 3, 4093, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4094, 3, 4094, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4095, 3, 4095, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4096, 33, 4100, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4101, 3, 4101, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4102, 3, 4102, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4103, 3, 4103, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4104, 33, 4108, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4109, 3, 4109, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4110, 3, 4110, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4111, 3, 4111, 36, ["Tests", "Code général des impôts, article 1647 D"])
-const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4112, 33, 4116, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4117, 3, 4117, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4118, 3, 4118, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4119, 3, 4119, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4120, 33, 4124, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4125, 3, 4125, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4126, 3, 4126, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4127, 3, 4127, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4128, 33, 4132, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4133, 3, 4133, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4134, 3, 4134, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4135, 3, 4135, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4136, 33, 4140, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4141, 3, 4141, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4142, 3, 4142, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4143, 3, 4143, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4144, 33, 4148, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4149, 3, 4149, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4150, 3, 4150, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4151, 3, 4151, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4152, 33, 4156, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4157, 3, 4157, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4158, 3, 4158, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4159, 3, 4159, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4160, 33, 4164, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4165, 3, 4165, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4166, 3, 4166, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4167, 3, 4167, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4168, 33, 4172, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4173, 3, 4173, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4174, 3, 4174, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4175, 3, 4175, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4176, 33, 4180, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4181, 3, 4181, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4182, 3, 4182, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4183, 3, 4183, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4184, 33, 4188, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4189, 3, 4189, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4190, 3, 4190, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4191, 3, 4191, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4192, 33, 4196, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4197, 3, 4197, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4198, 3, 4198, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4199, 3, 4199, 32, ["Tests", "Code général des impôts, article 1647 D"])
-const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4200, 33, 4204, 4, ["Tests", "Code général des impôts, article 1647 D"])
-const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4205, 3, 4205, 54, ["Tests", "Code général des impôts, article 1647 D"])
-const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4206, 3, 4206, 53, ["Tests", "Code général des impôts, article 1647 D"])
-const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4207, 3, 4207, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P71 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3928, 10, 3928, 15, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P72 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3930, 5, 3932, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P73 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3932, 16, 3932, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P74 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3935, 40, 3935, 44, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P75 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3938, 5, 3938, 10, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P76 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3939, 8, 3939, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P77 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3940, 8, 3940, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P78 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3941, 8, 3941, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P79 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3942, 8, 3942, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P80 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3943, 8, 3943, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P81 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3944, 8, 3944, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P82 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3945, 8, 3945, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P83 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3946, 8, 3946, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P84 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3947, 8, 3947, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P85 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3948, 8, 3948, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P86 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3949, 8, 3949, 13, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P87 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3950, 22, 3950, 26, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P88 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3951, 39, 3951, 42, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P89 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3954, 22, 3954, 29, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P90 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3956, 5, 3956, 79, ["Règles calculées", "Code général des impôts, article 1647 D"])
+const $P91 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3964, 12, 3964, 17, ["Tests", "Code général des impôts, article 1647 D"])
+const $P92 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3968, 5, 3969, 52, ["Tests", "Code général des impôts, article 1647 D"])
+const $P93 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3970, 3, 3970, 40, ["Tests", "Code général des impôts, article 1647 D"])
+const $P94 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3976, 12, 3976, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P95 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3977, 12, 3977, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P96 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3978, 12, 3978, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P97 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3979, 12, 3979, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P98 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3980, 12, 3980, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P99 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3981, 12, 3981, 14, ["Tests", "Code général des impôts, article 1647 D"])
+const $P100 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3982, 12, 3982, 15, ["Tests", "Code général des impôts, article 1647 D"])
+const $P101 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3983, 12, 3983, 19, ["Tests", "Code général des impôts, article 1647 D"])
+const $P102 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3986, 24, 3990, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P103 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3991, 3, 3991, 27, ["Tests", "Code général des impôts, article 1647 D"])
+const $P104 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3992, 3, 3992, 45, ["Tests", "Code général des impôts, article 1647 D"])
+const $P105 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3993, 3, 3993, 44, ["Tests", "Code général des impôts, article 1647 D"])
+const $P106 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3994, 3, 3994, 27, ["Tests", "Code général des impôts, article 1647 D"])
+const $P107 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 3995, 24, 3999, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P108 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4000, 3, 4000, 46, ["Tests", "Code général des impôts, article 1647 D"])
+const $P109 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4001, 24, 4005, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P110 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4006, 3, 4006, 46, ["Tests", "Code général des impôts, article 1647 D"])
+const $P111 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4007, 24, 4011, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P112 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4012, 3, 4012, 46, ["Tests", "Code général des impôts, article 1647 D"])
+const $P113 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4013, 24, 4017, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P114 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4018, 3, 4018, 46, ["Tests", "Code général des impôts, article 1647 D"])
+const $P115 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4020, 24, 4024, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P116 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4025, 3, 4025, 27, ["Tests", "Code général des impôts, article 1647 D"])
+const $P117 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4026, 3, 4026, 46, ["Tests", "Code général des impôts, article 1647 D"])
+const $P118 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4027, 25, 4031, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P119 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4032, 3, 4032, 24, ["Tests", "Code général des impôts, article 1647 D"])
+const $P120 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4034, 29, 4038, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P121 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4039, 3, 4039, 62, ["Tests", "Code général des impôts, article 1647 D"])
+const $P122 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4040, 3, 4040, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P123 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4045, 12, 4045, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P124 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4046, 12, 4046, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P125 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4047, 12, 4047, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P126 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4048, 12, 4048, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P127 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4049, 12, 4049, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P128 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4050, 12, 4050, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P129 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4051, 12, 4051, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P130 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4052, 12, 4052, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P131 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4053, 12, 4053, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P132 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4054, 12, 4054, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P133 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4055, 12, 4055, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P134 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4056, 12, 4056, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P135 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4057, 12, 4057, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P136 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4058, 12, 4058, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P137 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4059, 12, 4059, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P138 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4060, 12, 4060, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P139 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4061, 12, 4061, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P140 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4062, 12, 4062, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P141 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4063, 12, 4063, 23, ["Tests", "Code général des impôts, article 1647 D"])
+const $P142 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4066, 33, 4070, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P143 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4071, 3, 4071, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P144 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4072, 3, 4072, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P145 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4073, 3, 4073, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P146 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4074, 33, 4078, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P147 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4079, 3, 4079, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P148 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4080, 3, 4080, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P149 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4081, 3, 4081, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P150 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4082, 33, 4086, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P151 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4087, 3, 4087, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P152 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4088, 3, 4088, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P153 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4089, 3, 4089, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P154 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4090, 33, 4094, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P155 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4095, 3, 4095, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P156 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4096, 3, 4096, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P157 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4097, 3, 4097, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P158 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4098, 33, 4102, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P159 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4103, 3, 4103, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P160 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4104, 3, 4104, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P161 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4105, 3, 4105, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P162 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4106, 33, 4110, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P163 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4111, 3, 4111, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P164 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4112, 3, 4112, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P165 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4113, 3, 4113, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P166 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4114, 33, 4118, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P167 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4119, 3, 4119, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P168 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4120, 3, 4120, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P169 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4121, 3, 4121, 36, ["Tests", "Code général des impôts, article 1647 D"])
+const $P170 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4122, 33, 4126, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P171 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4127, 3, 4127, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P172 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4128, 3, 4128, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P173 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4129, 3, 4129, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P174 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4130, 33, 4134, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P175 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4135, 3, 4135, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P176 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4136, 3, 4136, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P177 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4137, 3, 4137, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P178 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4138, 33, 4142, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P179 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4143, 3, 4143, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P180 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4144, 3, 4144, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P181 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4145, 3, 4145, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P182 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4146, 33, 4150, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P183 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4151, 3, 4151, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P184 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4152, 3, 4152, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P185 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4153, 3, 4153, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P186 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4154, 33, 4158, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P187 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4159, 3, 4159, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P188 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4160, 3, 4160, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P189 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4161, 3, 4161, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P190 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4162, 33, 4166, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P191 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4167, 3, 4167, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P192 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4168, 3, 4168, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P193 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4169, 3, 4169, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P194 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4170, 33, 4174, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P195 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4175, 3, 4175, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P196 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4176, 3, 4176, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P197 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4177, 3, 4177, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P198 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4178, 33, 4182, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P199 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4183, 3, 4183, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P200 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4184, 3, 4184, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P201 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4185, 3, 4185, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P202 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4186, 33, 4190, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P203 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4191, 3, 4191, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P204 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4192, 3, 4192, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P205 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4193, 3, 4193, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P206 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4194, 33, 4198, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P207 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4199, 3, 4199, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P208 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4200, 3, 4200, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P209 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4201, 3, 4201, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P210 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4202, 33, 4206, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P211 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4207, 3, 4207, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P212 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4208, 3, 4208, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P213 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4209, 3, 4209, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P214 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4210, 33, 4214, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P215 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4215, 3, 4215, 54, ["Tests", "Code général des impôts, article 1647 D"])
+const $P216 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4216, 3, 4216, 53, ["Tests", "Code général des impôts, article 1647 D"])
+const $P217 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4217, 3, 4217, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P218 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4223, 12, 4223, 26, ["Tests", "Code général des impôts, article 1647 D"])
+const $P219 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4224, 12, 4224, 32, ["Tests", "Code général des impôts, article 1647 D"])
+const $P220 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4229, 36, 4233, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P221 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4234, 42, 4238, 4, ["Tests", "Code général des impôts, article 1647 D"])
+const $P222 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4239, 3, 4240, 60, ["Tests", "Code général des impôts, article 1647 D"])
+const $P223 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4239, 13, 4240, 60, ["Tests", "Code général des impôts, article 1647 D"])
+const $P224 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4241, 3, 4242, 66, ["Tests", "Code général des impôts, article 1647 D"])
+const $P225 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4241, 13, 4242, 66, ["Tests", "Code général des impôts, article 1647 D"])
+const $P226 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4243, 3, 4244, 66, ["Tests", "Code général des impôts, article 1647 D"])
+const $P227 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4243, 13, 4244, 66, ["Tests", "Code général des impôts, article 1647 D"])
+const $P228 = R.pos("codes/code_general_des_impots/livre_1/partie_2/titre_5/chapitre_2_ter/article_1647_d.catala_fr", 4245, 3, 4245, 61, ["Tests", "Code général des impôts, article 1647 D"])
 
 export type Texte =
   | R.Enum<"AucunTexte", R.Unit>
@@ -281,6 +297,9 @@ export interface TexteApplicable {
 }
 
 export interface BaseMinimum {
+  readonly bornesTranches: readonly (R.Money)[];
+  readonly bareme: readonly (R.Money)[];
+  readonly seuilExoneration: R.Money;
   readonly chiffreAffairesSurDouzeMois: R.Money;
   readonly tranche: R.Integer;
   readonly baseMinimumPlancher: R.Money;
@@ -326,6 +345,11 @@ export interface TestRedactions {
   readonly r2026_07_01: BaseMinimum;
 }
 
+export interface TestTableau {
+  readonly veille2026_07: BaseMinimum;
+  readonly premierJour2026_07: BaseMinimum;
+}
+
 export interface TexteApplicableIn {
   readonly dateAppreciationIn: R.CDate;
 }
@@ -345,7 +369,10 @@ export interface TestTranches2026In {
 export interface TestRedactionsIn {
 }
 
-export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212];
+export interface TestTableauIn {
+}
+
+export const loc: readonly (R.SourcePosition)[] = [$P0, $P1, $P2, $P3, $P4, $P5, $P6, $P7, $P8, $P9, $P10, $P11, $P12, $P13, $P14, $P15, $P16, $P17, $P18, $P19, $P20, $P21, $P22, $P23, $P24, $P25, $P26, $P27, $P28, $P29, $P30, $P31, $P32, $P33, $P34, $P35, $P36, $P37, $P38, $P39, $P40, $P41, $P42, $P43, $P44, $P45, $P46, $P47, $P48, $P49, $P50, $P51, $P52, $P53, $P54, $P55, $P56, $P57, $P58, $P59, $P60, $P61, $P62, $P63, $P64, $P65, $P66, $P67, $P68, $P69, $P70, $P71, $P72, $P73, $P74, $P75, $P76, $P77, $P78, $P79, $P80, $P81, $P82, $P83, $P84, $P85, $P86, $P87, $P88, $P89, $P90, $P91, $P92, $P93, $P94, $P95, $P96, $P97, $P98, $P99, $P100, $P101, $P102, $P103, $P104, $P105, $P106, $P107, $P108, $P109, $P110, $P111, $P112, $P113, $P114, $P115, $P116, $P117, $P118, $P119, $P120, $P121, $P122, $P123, $P124, $P125, $P126, $P127, $P128, $P129, $P130, $P131, $P132, $P133, $P134, $P135, $P136, $P137, $P138, $P139, $P140, $P141, $P142, $P143, $P144, $P145, $P146, $P147, $P148, $P149, $P150, $P151, $P152, $P153, $P154, $P155, $P156, $P157, $P158, $P159, $P160, $P161, $P162, $P163, $P164, $P165, $P166, $P167, $P168, $P169, $P170, $P171, $P172, $P173, $P174, $P175, $P176, $P177, $P178, $P179, $P180, $P181, $P182, $P183, $P184, $P185, $P186, $P187, $P188, $P189, $P190, $P191, $P192, $P193, $P194, $P195, $P196, $P197, $P198, $P199, $P200, $P201, $P202, $P203, $P204, $P205, $P206, $P207, $P208, $P209, $P210, $P211, $P212, $P213, $P214, $P215, $P216, $P217, $P218, $P219, $P220, $P221, $P222, $P223, $P224, $P225, $P226, $P227, $P228];
 
 export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteApplicable {
   let dateAppreciation!: R.CDate;
@@ -374,13 +401,13 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   let arg!: readonly [Texte, R.SourcePosition];
   dateAppreciation = texteApplicableIn.dateAppreciationIn;
   if ((R.compareDate(dateAppreciation, R.date(2026, 7, 1)) >= 0)) {
-    texte1111111111 = R.present([R.inj("Cgi1647d2026_07_01", R.UNIT, 19), loc[26]] as const);
+    texte1111111111 = R.present([R.inj("Cgi1647d2026_07_01", R.UNIT, 19), loc[29]] as const);
   } else {
      texte1111111111 = R.absent;
   }
   if (texte1111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2026, 1, 1)) >= 0)) {
-      texte111111111__1 = R.present([R.inj("Cgi1647d2026_01_01", R.UNIT, 18), loc[25]] as const);
+      texte111111111__1 = R.present([R.inj("Cgi1647d2026_01_01", R.UNIT, 18), loc[28]] as const);
     } else {
        texte111111111__1 = R.absent;
     }
@@ -391,7 +418,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 6, 19)) >= 0)) {
-      texte111111111 = R.present([R.inj("Cgi1647d2025_06_19", R.UNIT, 17), loc[24]] as const);
+      texte111111111 = R.present([R.inj("Cgi1647d2025_06_19", R.UNIT, 17), loc[27]] as const);
     } else {
        texte111111111 = R.absent;
     }
@@ -402,7 +429,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2025, 2, 16)) >= 0)) {
-      texte11111111__1 = R.present([R.inj("Cgi1647d2025_02_16", R.UNIT, 16), loc[23]] as const);
+      texte11111111__1 = R.present([R.inj("Cgi1647d2025_02_16", R.UNIT, 16), loc[26]] as const);
     } else {
        texte11111111__1 = R.absent;
     }
@@ -413,7 +440,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2024, 6, 2)) >= 0)) {
-      texte11111111 = R.present([R.inj("Cgi1647d2024_06_02", R.UNIT, 15), loc[22]] as const);
+      texte11111111 = R.present([R.inj("Cgi1647d2024_06_02", R.UNIT, 15), loc[25]] as const);
     } else {
        texte11111111 = R.absent;
     }
@@ -424,7 +451,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2023, 6, 3)) >= 0)) {
-      texte1111111__1 = R.present([R.inj("Cgi1647d2023_06_03", R.UNIT, 14), loc[21]] as const);
+      texte1111111__1 = R.present([R.inj("Cgi1647d2023_06_03", R.UNIT, 14), loc[24]] as const);
     } else {
        texte1111111__1 = R.absent;
     }
@@ -435,7 +462,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2022, 5, 7)) >= 0)) {
-      texte1111111 = R.present([R.inj("Cgi1647d2022_05_07", R.UNIT, 13), loc[20]] as const);
+      texte1111111 = R.present([R.inj("Cgi1647d2022_05_07", R.UNIT, 13), loc[23]] as const);
     } else {
        texte1111111 = R.absent;
     }
@@ -446,7 +473,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2021, 6, 12)) >= 0)) {
-      texte111111__1 = R.present([R.inj("Cgi1647d2021_06_12", R.UNIT, 12), loc[19]] as const);
+      texte111111__1 = R.present([R.inj("Cgi1647d2021_06_12", R.UNIT, 12), loc[22]] as const);
     } else {
        texte111111__1 = R.absent;
     }
@@ -457,7 +484,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 12, 8)) >= 0)) {
-      texte111111 = R.present([R.inj("Cgi1647d2020_12_08", R.UNIT, 11), loc[18]] as const);
+      texte111111 = R.present([R.inj("Cgi1647d2020_12_08", R.UNIT, 11), loc[21]] as const);
     } else {
        texte111111 = R.absent;
     }
@@ -468,7 +495,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2020, 7, 25)) >= 0)) {
-      texte11111__1 = R.present([R.inj("Cgi1647d2020_07_25", R.UNIT, 10), loc[17]] as const);
+      texte11111__1 = R.present([R.inj("Cgi1647d2020_07_25", R.UNIT, 10), loc[20]] as const);
     } else {
        texte11111__1 = R.absent;
     }
@@ -479,7 +506,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 6, 8)) >= 0)) {
-      texte11111 = R.present([R.inj("Cgi1647d2019_06_08", R.UNIT, 9), loc[16]] as const);
+      texte11111 = R.present([R.inj("Cgi1647d2019_06_08", R.UNIT, 9), loc[19]] as const);
     } else {
        texte11111 = R.absent;
     }
@@ -490,7 +517,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2019, 1, 1)) >= 0)) {
-      texte1111__1 = R.present([R.inj("Cgi1647d2019_01_01", R.UNIT, 8), loc[15]] as const);
+      texte1111__1 = R.present([R.inj("Cgi1647d2019_01_01", R.UNIT, 8), loc[18]] as const);
     } else {
        texte1111__1 = R.absent;
     }
@@ -501,7 +528,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2018, 6, 23)) >= 0)) {
-      texte1111 = R.present([R.inj("Cgi1647d2018_06_23", R.UNIT, 7), loc[14]] as const);
+      texte1111 = R.present([R.inj("Cgi1647d2018_06_23", R.UNIT, 7), loc[17]] as const);
     } else {
        texte1111 = R.absent;
     }
@@ -512,7 +539,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 5, 5)) >= 0)) {
-      texte111__1 = R.present([R.inj("Cgi1647d2017_05_05", R.UNIT, 6), loc[13]] as const);
+      texte111__1 = R.present([R.inj("Cgi1647d2017_05_05", R.UNIT, 6), loc[16]] as const);
     } else {
        texte111__1 = R.absent;
     }
@@ -523,7 +550,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2017, 1, 29)) >= 0)) {
-      texte111 = R.present([R.inj("Cgi1647d2017_01_29", R.UNIT, 5), loc[12]] as const);
+      texte111 = R.present([R.inj("Cgi1647d2017_01_29", R.UNIT, 5), loc[15]] as const);
     } else {
        texte111 = R.absent;
     }
@@ -534,7 +561,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte111.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2016, 6, 13)) >= 0)) {
-      texte11__1 = R.present([R.inj("Cgi1647d2016_06_13", R.UNIT, 4), loc[11]] as const);
+      texte11__1 = R.present([R.inj("Cgi1647d2016_06_13", R.UNIT, 4), loc[14]] as const);
     } else {
        texte11__1 = R.absent;
     }
@@ -545,7 +572,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2015, 6, 6)) >= 0)) {
-      texte11 = R.present([R.inj("Cgi1647d2015_06_06", R.UNIT, 3), loc[10]] as const);
+      texte11 = R.present([R.inj("Cgi1647d2015_06_06", R.UNIT, 3), loc[13]] as const);
     } else {
        texte11 = R.absent;
     }
@@ -556,7 +583,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte11.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 5, 30)) >= 0)) {
-      texte1__1 = R.present([R.inj("Cgi1647d2014_05_30", R.UNIT, 2), loc[9]] as const);
+      texte1__1 = R.present([R.inj("Cgi1647d2014_05_30", R.UNIT, 2), loc[12]] as const);
     } else {
        texte1__1 = R.absent;
     }
@@ -567,7 +594,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
   }
   if (texte1__1.tag === "Absent") {
     if ((R.compareDate(dateAppreciation, R.date(2014, 1, 1)) >= 0)) {
-      texte1 = R.present([R.inj("Cgi1647d2014_01_01", R.UNIT, 1), loc[8]] as const);
+      texte1 = R.present([R.inj("Cgi1647d2014_01_01", R.UNIT, 1), loc[11]] as const);
     } else {
        texte1 = R.absent;
     }
@@ -577,7 +604,7 @@ export function texteApplicable(texteApplicableIn: TexteApplicableIn): TexteAppl
     texte1 = R.present(x);
   }
   if (texte1.tag === "Absent") {
-    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[7]] as const);
+    texte__1 = R.present([R.inj("AucunTexte", R.UNIT, 0), loc[10]] as const);
   }
   else if (texte1.tag === "Present") {
     x = texte1.value;
@@ -600,11 +627,15 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
   let texte!: R.Option<readonly [Texte, R.SourcePosition]>;
   let result!: TexteApplicable;
   let result1!: TexteApplicable;
-  let bareme!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
+  let bornesTranches!: readonly (R.Money)[];
+  let bornesTranches__1!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
+  let bornesTranches1!: boolean;
+  let bornesTranches1__1!: Texte;
+  let arg!: any;
+  let bareme!: readonly (R.Money)[];
   let bareme__1!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
   let bareme1!: boolean;
   let bareme1__1!: Texte;
-  let arg!: any;
   let bareme1__2!: boolean;
   let bareme12!: Texte;
   let bareme__2!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
@@ -653,27 +684,26 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
   let bareme__13!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
   let bareme13!: boolean;
   let bareme13__1!: Texte;
+  let bareme__14!: R.Option<readonly [readonly (R.Money)[], R.SourcePosition]>;
   let chiffreAffairesSurDouzeMois!: R.Money;
   let chiffreAffairesSurDouzeMois__1!: R.Money;
   let chiffreAffairesSurDouzeMois__2!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let tranche!: R.Integer;
-  let tranche__1!: R.Integer;
+  let tranche__1!: ((a0: R.Money) => boolean);
   let tranche__2!: R.Option<readonly [R.Integer, R.SourcePosition]>;
   let baseMinimumPlancher!: R.Money;
   let baseMinimumPlancher__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let baseMinimumPlancher1!: boolean;
   let baseMinimumPlancher1__1!: Texte;
   let baseMinimumPlancher1__2!: R.Money;
-  let baseMinimumPlancher12!: readonly (R.Money)[];
-  let baseMinimumPlancher12__1!: R.Option<R.Money>;
+  let baseMinimumPlancher12!: R.Option<R.Money>;
   let montant!: R.Money;
   let baseMinimumPlafond!: R.Money;
   let baseMinimumPlafond__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let baseMinimumPlafond1!: boolean;
   let baseMinimumPlafond1__1!: Texte;
   let baseMinimumPlafond1__2!: R.Money;
-  let baseMinimumPlafond12!: readonly (R.Money)[];
-  let baseMinimumPlafond12__1!: R.Option<R.Money>;
+  let baseMinimumPlafond12!: R.Option<R.Money>;
   let exonerationPrevue!: boolean;
   let exonerationPrevue__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   let exonerationPrevue1!: R.Option<readonly [boolean, R.SourcePosition]>;
@@ -701,7 +731,10 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
   let exonerationPrevue111!: Texte;
   let exonerationPrevue1__12!: boolean;
   let exonerationPrevue112!: Texte;
-  let x!: readonly [boolean, R.SourcePosition];
+  let x!: any;
+  let seuilExoneration!: R.Money;
+  let seuilExoneration__1!: R.Option<readonly [R.Money, R.SourcePosition]>;
+  let seuilExoneration1!: R.Option<readonly [R.Money, R.SourcePosition]>;
   let exonere!: boolean;
   let exonere__1!: R.Option<readonly [boolean, R.SourcePosition]>;
   dateAppreciation = baseMinimumIn.dateAppreciationIn;
@@ -709,9 +742,88 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
   dureeMois = baseMinimumIn.dureeMoisIn;
   result = texteApplicable({ dateAppreciationIn: dateAppreciation });
   result1 = { texte: result.texte };
-  texte = R.present([result1.texte, loc[27]] as const);
+  texte = R.present([result1.texte, loc[30]] as const);
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[31]);
+    R.error("NoValue", loc[33]);
+  }
+  else if (texte.tag === "Present") {
+    arg = texte.value;
+    bornesTranches1__1 = arg[0];
+  }
+  if (bornesTranches1__1.tag === "AucunTexte") {
+    bornesTranches1 = true;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2014_01_01") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2014_05_30") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2015_06_06") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2016_06_13") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2017_01_29") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2017_05_05") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2018_06_23") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2019_01_01") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2019_06_08") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2020_07_25") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2020_12_08") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2021_06_12") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2022_05_07") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2023_06_03") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2024_06_02") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2025_02_16") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2025_06_19") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2026_01_01") {
+    bornesTranches1 = false;
+  }
+  else if (bornesTranches1__1.tag === "Cgi1647d2026_07_01") {
+    bornesTranches1 = false;
+  }
+  if ((!bornesTranches1)) {
+    bornesTranches__1 = R.present([[BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)], loc[34]] as const);
+  } else {
+     bornesTranches__1 = R.absent;
+  }
+  if (bornesTranches__1.tag === "Absent") {
+    R.error("NoValue", loc[1]);
+  }
+  else if (bornesTranches__1.tag === "Present") {
+    arg = bornesTranches__1.value;
+    bornesTranches = arg[0];
+  }
+  if (texte.tag === "Absent") {
+    R.error("NoValue", loc[36]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -778,7 +890,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[32]);
+    R.error("NoValue", loc[37]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -845,12 +957,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme1__2 = false;
   }
   if ((bareme1 || bareme1__2)) {
-    bareme__1 = R.present([[BigInt(21000), BigInt(50000), BigInt(100000), BigInt(210000), BigInt(350000), BigInt(500000), BigInt(650000)], loc[33]] as const);
+    bareme__1 = R.present([[BigInt(21000), BigInt(50000), BigInt(100000), BigInt(210000), BigInt(350000), BigInt(500000), BigInt(650000)], loc[38]] as const);
   } else {
      bareme__1 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[34]);
+    R.error("NoValue", loc[39]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -917,12 +1029,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme2 = false;
   }
   if (bareme2) {
-    bareme__2 = R.present([[BigInt(21200), BigInt(50500), BigInt(100900), BigInt(211900), BigInt(353200), BigInt(504500), BigInt(655900)], loc[35]] as const);
+    bareme__2 = R.present([[BigInt(21200), BigInt(50500), BigInt(100900), BigInt(211900), BigInt(353200), BigInt(504500), BigInt(655900)], loc[40]] as const);
   } else {
      bareme__2 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[36]);
+    R.error("NoValue", loc[41]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -989,7 +1101,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[37]);
+    R.error("NoValue", loc[42]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1056,12 +1168,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme3__2 = false;
   }
   if ((bareme3 || bareme3__2)) {
-    bareme__3 = R.present([[BigInt(21400), BigInt(51000), BigInt(101900), BigInt(214000), BigInt(356700), BigInt(509500), BigInt(662500)], loc[38]] as const);
+    bareme__3 = R.present([[BigInt(21400), BigInt(51000), BigInt(101900), BigInt(214000), BigInt(356700), BigInt(509500), BigInt(662500)], loc[43]] as const);
   } else {
      bareme__3 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[39]);
+    R.error("NoValue", loc[44]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1128,12 +1240,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme4 = false;
   }
   if (bareme4) {
-    bareme__4 = R.present([[BigInt(21600), BigInt(51400), BigInt(102700), BigInt(215700), BigInt(359600), BigInt(513600), BigInt(667800)], loc[40]] as const);
+    bareme__4 = R.present([[BigInt(21600), BigInt(51400), BigInt(102700), BigInt(215700), BigInt(359600), BigInt(513600), BigInt(667800)], loc[45]] as const);
   } else {
      bareme__4 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[41]);
+    R.error("NoValue", loc[46]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1200,7 +1312,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[42]);
+    R.error("NoValue", loc[47]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1267,12 +1379,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme5__2 = false;
   }
   if ((bareme5 || bareme5__2)) {
-    bareme__5 = R.present([[BigInt(21800), BigInt(51900), BigInt(103700), BigInt(217900), BigInt(363200), BigInt(518700), BigInt(674500)], loc[43]] as const);
+    bareme__5 = R.present([[BigInt(21800), BigInt(51900), BigInt(103700), BigInt(217900), BigInt(363200), BigInt(518700), BigInt(674500)], loc[48]] as const);
   } else {
      bareme__5 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[44]);
+    R.error("NoValue", loc[49]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1339,12 +1451,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme6 = false;
   }
   if (bareme6) {
-    bareme__6 = R.present([[BigInt(22100), BigInt(52600), BigInt(105000), BigInt(220700), BigInt(367900), BigInt(525400), BigInt(683300)], loc[45]] as const);
+    bareme__6 = R.present([[BigInt(22100), BigInt(52600), BigInt(105000), BigInt(220700), BigInt(367900), BigInt(525400), BigInt(683300)], loc[50]] as const);
   } else {
      bareme__6 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[46]);
+    R.error("NoValue", loc[51]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1411,7 +1523,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[47]);
+    R.error("NoValue", loc[52]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1478,12 +1590,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme7__2 = false;
   }
   if ((bareme7 || bareme7__2)) {
-    bareme__7 = R.present([[BigInt(22300), BigInt(53100), BigInt(106100), BigInt(222900), BigInt(371600), BigInt(530700), BigInt(690100)], loc[48]] as const);
+    bareme__7 = R.present([[BigInt(22300), BigInt(53100), BigInt(106100), BigInt(222900), BigInt(371600), BigInt(530700), BigInt(690100)], loc[53]] as const);
   } else {
      bareme__7 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[49]);
+    R.error("NoValue", loc[54]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1550,12 +1662,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme8 = false;
   }
   if (bareme8) {
-    bareme__8 = R.present([[BigInt(22400), BigInt(53400), BigInt(106700), BigInt(224200), BigInt(373800), BigInt(533900), BigInt(694200)], loc[50]] as const);
+    bareme__8 = R.present([[BigInt(22400), BigInt(53400), BigInt(106700), BigInt(224200), BigInt(373800), BigInt(533900), BigInt(694200)], loc[55]] as const);
   } else {
      bareme__8 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[51]);
+    R.error("NoValue", loc[56]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1622,12 +1734,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme9 = false;
   }
   if (bareme9) {
-    bareme__9 = R.present([[BigInt(22700), BigInt(54200), BigInt(108300), BigInt(227600), BigInt(379400), BigInt(541900), BigInt(704600)], loc[52]] as const);
+    bareme__9 = R.present([[BigInt(22700), BigInt(54200), BigInt(108300), BigInt(227600), BigInt(379400), BigInt(541900), BigInt(704600)], loc[57]] as const);
   } else {
      bareme__9 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[53]);
+    R.error("NoValue", loc[58]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1694,12 +1806,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme10 = false;
   }
   if (bareme10) {
-    bareme__10 = R.present([[BigInt(23700), BigInt(56500), BigInt(113000), BigInt(237400), BigInt(395700), BigInt(565200), BigInt(734900)], loc[54]] as const);
+    bareme__10 = R.present([[BigInt(23700), BigInt(56500), BigInt(113000), BigInt(237400), BigInt(395700), BigInt(565200), BigInt(734900)], loc[59]] as const);
   } else {
      bareme__10 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[55]);
+    R.error("NoValue", loc[60]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1766,7 +1878,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme11 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[56]);
+    R.error("NoValue", loc[61]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1833,12 +1945,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme11__2 = false;
   }
   if ((bareme11 || bareme11__2)) {
-    bareme__11 = R.present([[BigInt(24300), BigInt(57900), BigInt(115800), BigInt(243300), BigInt(405600), BigInt(579300), BigInt(753300)], loc[57]] as const);
+    bareme__11 = R.present([[BigInt(24300), BigInt(57900), BigInt(115800), BigInt(243300), BigInt(405600), BigInt(579300), BigInt(753300)], loc[62]] as const);
   } else {
      bareme__11 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[58]);
+    R.error("NoValue", loc[63]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1905,7 +2017,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme12__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[59]);
+    R.error("NoValue", loc[64]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -1972,12 +2084,12 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme12__2 = false;
   }
   if ((bareme12__1 || bareme12__2)) {
-    bareme__12 = R.present([[BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)], loc[60]] as const);
+    bareme__12 = R.present([[BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)], loc[65]] as const);
   } else {
      bareme__12 = R.absent;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[61]);
+    R.error("NoValue", loc[66]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2044,55 +2156,44 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     bareme13 = true;
   }
   if (bareme13) {
-    bareme__13 = R.present([[BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)], loc[62]] as const);
+    bareme__13 = R.present([[BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)], loc[67]] as const);
   } else {
      bareme__13 = R.absent;
   }
-  bareme = R.handleExceptions([bareme__1, bareme__2, bareme__3, bareme__4, bareme__5, bareme__6, bareme__7, bareme__8, bareme__9, bareme__10, bareme__11, bareme__12, bareme__13]);
+  bareme__14 = R.handleExceptions([bareme__1, bareme__2, bareme__3, bareme__4, bareme__5, bareme__6, bareme__7, bareme__8, bareme__9, bareme__10, bareme__11, bareme__12, bareme__13]);
+  if (bareme__14.tag === "Absent") {
+    R.error("NoValue", loc[2]);
+  }
+  else if (bareme__14.tag === "Present") {
+    arg = bareme__14.value;
+    bareme = arg[0];
+  }
   if (((dureeMois === BigInt(12)) || (dureeMois <= BigInt(0)))) {
     chiffreAffairesSurDouzeMois__1 = chiffreAffaires;
   } else {
-     chiffreAffairesSurDouzeMois__1 = R.multMonRat(chiffreAffaires, R.divRatRat(loc[29], R.Decimal.of("12"), R.decimalOfInteger(dureeMois)));
+     chiffreAffairesSurDouzeMois__1 = R.multMonRat(chiffreAffaires, R.divRatRat(loc[32], R.Decimal.of("12"), R.decimalOfInteger(dureeMois)));
   }
-  chiffreAffairesSurDouzeMois__2 = R.present([chiffreAffairesSurDouzeMois__1, loc[28]] as const);
+  chiffreAffairesSurDouzeMois__2 = R.present([chiffreAffairesSurDouzeMois__1, loc[31]] as const);
   if (chiffreAffairesSurDouzeMois__2.tag === "Absent") {
-    R.error("NoValue", loc[1]);
+    R.error("NoValue", loc[4]);
   }
   else if (chiffreAffairesSurDouzeMois__2.tag === "Present") {
     arg = chiffreAffairesSurDouzeMois__2.value;
     chiffreAffairesSurDouzeMois = arg[0];
   }
-  if ((chiffreAffairesSurDouzeMois <= BigInt(1000000))) {
-    tranche__1 = BigInt(1);
-  } else {
-     if ((chiffreAffairesSurDouzeMois <= BigInt(3260000))) {
-       tranche__1 = BigInt(2);
-     } else {
-        if ((chiffreAffairesSurDouzeMois <= BigInt(10000000))) {
-          tranche__1 = BigInt(3);
-        } else {
-           if ((chiffreAffairesSurDouzeMois <= BigInt(25000000))) {
-             tranche__1 = BigInt(4);
-           } else {
-              if ((chiffreAffairesSurDouzeMois <= BigInt(50000000))) {
-                tranche__1 = BigInt(5);
-              } else {
-                 tranche__1 = BigInt(6);
-              }
-           }
-        }
-     }
-  }
-  tranche__2 = R.present([tranche__1, loc[30]] as const);
+  tranche__1 = (borne: R.Money): boolean => {
+                 return (chiffreAffairesSurDouzeMois > borne);
+  };
+  tranche__2 = R.present([(BigInt(1) + R.length(R.filter(tranche__1, bornesTranches))), loc[35]] as const);
   if (tranche__2.tag === "Absent") {
-    R.error("NoValue", loc[2]);
+    R.error("NoValue", loc[5]);
   }
   else if (tranche__2.tag === "Present") {
     arg = tranche__2.value;
     tranche = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[63]);
+    R.error("NoValue", loc[68]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2159,34 +2260,27 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     baseMinimumPlancher1 = false;
   }
   if ((!baseMinimumPlancher1)) {
-    if (bareme.tag === "Absent") {
-      R.error("NoValue", loc[65]);
+    baseMinimumPlancher12 = listFr.niemeElement(bareme, BigInt(1));
+    if (baseMinimumPlancher12.tag === "Absent") {
+      R.error("Impossible", loc[70]);
     }
-    else if (bareme.tag === "Present") {
-      arg = bareme.value;
-      baseMinimumPlancher12 = arg[0];
-    }
-    baseMinimumPlancher12__1 = listFr.niemeElement(baseMinimumPlancher12, BigInt(1));
-    if (baseMinimumPlancher12__1.tag === "Absent") {
-      R.error("Impossible", loc[66]);
-    }
-    else if (baseMinimumPlancher12__1.tag === "Present") {
-      montant = baseMinimumPlancher12__1.value;
+    else if (baseMinimumPlancher12.tag === "Present") {
+      montant = baseMinimumPlancher12.value;
       baseMinimumPlancher1__2 = montant;
     }
-    baseMinimumPlancher__1 = R.present([baseMinimumPlancher1__2, loc[64]] as const);
+    baseMinimumPlancher__1 = R.present([baseMinimumPlancher1__2, loc[69]] as const);
   } else {
      baseMinimumPlancher__1 = R.absent;
   }
   if (baseMinimumPlancher__1.tag === "Absent") {
-    R.error("NoValue", loc[3]);
+    R.error("NoValue", loc[6]);
   }
   else if (baseMinimumPlancher__1.tag === "Present") {
     arg = baseMinimumPlancher__1.value;
     baseMinimumPlancher = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[67]);
+    R.error("NoValue", loc[71]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2253,34 +2347,27 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     baseMinimumPlafond1 = false;
   }
   if ((!baseMinimumPlafond1)) {
-    if (bareme.tag === "Absent") {
-      R.error("NoValue", loc[69]);
+    baseMinimumPlafond12 = listFr.niemeElement(bareme, (tranche + BigInt(1)));
+    if (baseMinimumPlafond12.tag === "Absent") {
+      R.error("Impossible", loc[73]);
     }
-    else if (bareme.tag === "Present") {
-      arg = bareme.value;
-      baseMinimumPlafond12 = arg[0];
-    }
-    baseMinimumPlafond12__1 = listFr.niemeElement(baseMinimumPlafond12, (tranche + BigInt(1)));
-    if (baseMinimumPlafond12__1.tag === "Absent") {
-      R.error("Impossible", loc[70]);
-    }
-    else if (baseMinimumPlafond12__1.tag === "Present") {
-      montant = baseMinimumPlafond12__1.value;
+    else if (baseMinimumPlafond12.tag === "Present") {
+      montant = baseMinimumPlafond12.value;
       baseMinimumPlafond1__2 = montant;
     }
-    baseMinimumPlafond__1 = R.present([baseMinimumPlafond1__2, loc[68]] as const);
+    baseMinimumPlafond__1 = R.present([baseMinimumPlafond1__2, loc[72]] as const);
   } else {
      baseMinimumPlafond__1 = R.absent;
   }
   if (baseMinimumPlafond__1.tag === "Absent") {
-    R.error("NoValue", loc[4]);
+    R.error("NoValue", loc[7]);
   }
   else if (baseMinimumPlafond__1.tag === "Present") {
     arg = baseMinimumPlafond__1.value;
     baseMinimumPlafond = arg[0];
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[72]);
+    R.error("NoValue", loc[75]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2347,7 +2434,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__1 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[73]);
+    R.error("NoValue", loc[76]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2414,7 +2501,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__2 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[74]);
+    R.error("NoValue", loc[77]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2481,7 +2568,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__3 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[75]);
+    R.error("NoValue", loc[78]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2548,7 +2635,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__4 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[76]);
+    R.error("NoValue", loc[79]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2615,7 +2702,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__5 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[77]);
+    R.error("NoValue", loc[80]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2682,7 +2769,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__6 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[78]);
+    R.error("NoValue", loc[81]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2749,7 +2836,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__7 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[79]);
+    R.error("NoValue", loc[82]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2816,7 +2903,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__8 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[80]);
+    R.error("NoValue", loc[83]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2883,7 +2970,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__9 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[81]);
+    R.error("NoValue", loc[84]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -2950,7 +3037,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__10 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[82]);
+    R.error("NoValue", loc[85]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3017,7 +3104,7 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__11 = false;
   }
   if (texte.tag === "Absent") {
-    R.error("NoValue", loc[83]);
+    R.error("NoValue", loc[86]);
   }
   else if (texte.tag === "Present") {
     arg = texte.value;
@@ -3084,33 +3171,52 @@ export function baseMinimum(baseMinimumIn: BaseMinimumIn): BaseMinimum {
     exonerationPrevue1__12 = true;
   }
   if ((exonerationPrevue1__1 || (exonerationPrevue1__2 || (exonerationPrevue1__3 || (exonerationPrevue1__4 || (exonerationPrevue1__5 || (exonerationPrevue1__6 || (exonerationPrevue1__7 || (exonerationPrevue1__8 || (exonerationPrevue1__9 || (exonerationPrevue1__10 || (exonerationPrevue1__11 || exonerationPrevue1__12)))))))))))) {
-    exonerationPrevue1 = R.present([true, loc[84]] as const);
+    exonerationPrevue1 = R.present([true, loc[87]] as const);
   } else {
      exonerationPrevue1 = R.absent;
   }
   if (exonerationPrevue1.tag === "Absent") {
-    exonerationPrevue__1 = R.present([false, loc[71]] as const);
+    exonerationPrevue__1 = R.present([false, loc[74]] as const);
   }
   else if (exonerationPrevue1.tag === "Present") {
     x = exonerationPrevue1.value;
     exonerationPrevue__1 = R.present(x);
   }
   if (exonerationPrevue__1.tag === "Absent") {
-    R.error("NoValue", loc[5]);
+    R.error("NoValue", loc[8]);
   }
   else if (exonerationPrevue__1.tag === "Present") {
     arg = exonerationPrevue__1.value;
     exonerationPrevue = arg[0];
   }
-  exonere__1 = R.present([(exonerationPrevue && (chiffreAffairesSurDouzeMois <= BigInt(500000))), loc[85]] as const);
+  if (exonerationPrevue) {
+    seuilExoneration1 = R.present([BigInt(500000), loc[89]] as const);
+  } else {
+     seuilExoneration1 = R.absent;
+  }
+  if (seuilExoneration1.tag === "Absent") {
+    seuilExoneration__1 = R.present([BigInt(0), loc[88]] as const);
+  }
+  else if (seuilExoneration1.tag === "Present") {
+    x = seuilExoneration1.value;
+    seuilExoneration__1 = R.present(x);
+  }
+  if (seuilExoneration__1.tag === "Absent") {
+    R.error("NoValue", loc[3]);
+  }
+  else if (seuilExoneration__1.tag === "Present") {
+    arg = seuilExoneration__1.value;
+    seuilExoneration = arg[0];
+  }
+  exonere__1 = R.present([(exonerationPrevue && (chiffreAffairesSurDouzeMois <= seuilExoneration)), loc[90]] as const);
   if (exonere__1.tag === "Absent") {
-    R.error("NoValue", loc[6]);
+    R.error("NoValue", loc[9]);
   }
   else if (exonere__1.tag === "Present") {
     arg = exonere__1.value;
     exonere = arg[0];
   }
-  return { chiffreAffairesSurDouzeMois: chiffreAffairesSurDouzeMois, tranche: tranche, baseMinimumPlancher: baseMinimumPlancher, baseMinimumPlafond: baseMinimumPlafond, exonerationPrevue: exonerationPrevue, exonere: exonere };
+  return { bornesTranches: bornesTranches, bareme: bareme, seuilExoneration: seuilExoneration, chiffreAffairesSurDouzeMois: chiffreAffairesSurDouzeMois, tranche: tranche, baseMinimumPlancher: baseMinimumPlancher, baseMinimumPlafond: baseMinimumPlafond, exonerationPrevue: exonerationPrevue, exonere: exonere };
 }
 
 export function testAvant(testAvantIn: TestAvantIn): TestAvant {
@@ -3122,9 +3228,9 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   let testAvant__1!: boolean;
   result = texteApplicable({ dateAppreciationIn: R.date(2013, 12, 31) });
   result1 = { texte: result.texte };
-  texte__1 = R.present([result1.texte, loc[87]] as const);
+  texte__1 = R.present([result1.texte, loc[92]] as const);
   if (texte__1.tag === "Absent") {
-    R.error("NoValue", loc[86]);
+    R.error("NoValue", loc[91]);
   }
   else if (texte__1.tag === "Present") {
     arg = texte__1.value;
@@ -3192,7 +3298,7 @@ export function testAvant(testAvantIn: TestAvantIn): TestAvant {
   }
   if ((!testAvant__1)) {
     texte;
-    R.error("AssertionFailed", loc[88]);
+    R.error("AssertionFailed", loc[93]);
   }
   return { texte: texte };
 }
@@ -3232,80 +3338,80 @@ export function testTranches2026(testTranches2026In: TestTranches2026In): TestTr
   let result1__7!: BaseMinimum;
   let nonExo__1!: R.Option<readonly [BaseMinimum, R.SourcePosition]>;
   result = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(1000000), dureeMoisIn: BigInt(12) });
-  result1 = { chiffreAffairesSurDouzeMois: result.chiffreAffairesSurDouzeMois, tranche: result.tranche, baseMinimumPlancher: result.baseMinimumPlancher, baseMinimumPlafond: result.baseMinimumPlafond, exonerationPrevue: result.exonerationPrevue, exonere: result.exonere };
-  t1__1 = R.present([result1, loc[97]] as const);
+  result1 = { bornesTranches: result.bornesTranches, bareme: result.bareme, seuilExoneration: result.seuilExoneration, chiffreAffairesSurDouzeMois: result.chiffreAffairesSurDouzeMois, tranche: result.tranche, baseMinimumPlancher: result.baseMinimumPlancher, baseMinimumPlafond: result.baseMinimumPlafond, exonerationPrevue: result.exonerationPrevue, exonere: result.exonere };
+  t1__1 = R.present([result1, loc[102]] as const);
   if (t1__1.tag === "Absent") {
-    R.error("NoValue", loc[89]);
+    R.error("NoValue", loc[94]);
   }
   else if (t1__1.tag === "Present") {
     arg = t1__1.value;
     t1 = arg[0];
   }
   result__1 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(1000001), dureeMoisIn: BigInt(12) });
-  result1__1 = { chiffreAffairesSurDouzeMois: result__1.chiffreAffairesSurDouzeMois, tranche: result__1.tranche, baseMinimumPlancher: result__1.baseMinimumPlancher, baseMinimumPlafond: result__1.baseMinimumPlafond, exonerationPrevue: result__1.exonerationPrevue, exonere: result__1.exonere };
-  t2__1 = R.present([result1__1, loc[102]] as const);
+  result1__1 = { bornesTranches: result__1.bornesTranches, bareme: result__1.bareme, seuilExoneration: result__1.seuilExoneration, chiffreAffairesSurDouzeMois: result__1.chiffreAffairesSurDouzeMois, tranche: result__1.tranche, baseMinimumPlancher: result__1.baseMinimumPlancher, baseMinimumPlafond: result__1.baseMinimumPlafond, exonerationPrevue: result__1.exonerationPrevue, exonere: result__1.exonere };
+  t2__1 = R.present([result1__1, loc[107]] as const);
   if (t2__1.tag === "Absent") {
-    R.error("NoValue", loc[90]);
+    R.error("NoValue", loc[95]);
   }
   else if (t2__1.tag === "Present") {
     arg = t2__1.value;
     t2 = arg[0];
   }
   result__2 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(10000000), dureeMoisIn: BigInt(12) });
-  result1__2 = { chiffreAffairesSurDouzeMois: result__2.chiffreAffairesSurDouzeMois, tranche: result__2.tranche, baseMinimumPlancher: result__2.baseMinimumPlancher, baseMinimumPlafond: result__2.baseMinimumPlafond, exonerationPrevue: result__2.exonerationPrevue, exonere: result__2.exonere };
-  t3__1 = R.present([result1__2, loc[104]] as const);
+  result1__2 = { bornesTranches: result__2.bornesTranches, bareme: result__2.bareme, seuilExoneration: result__2.seuilExoneration, chiffreAffairesSurDouzeMois: result__2.chiffreAffairesSurDouzeMois, tranche: result__2.tranche, baseMinimumPlancher: result__2.baseMinimumPlancher, baseMinimumPlafond: result__2.baseMinimumPlafond, exonerationPrevue: result__2.exonerationPrevue, exonere: result__2.exonere };
+  t3__1 = R.present([result1__2, loc[109]] as const);
   if (t3__1.tag === "Absent") {
-    R.error("NoValue", loc[91]);
+    R.error("NoValue", loc[96]);
   }
   else if (t3__1.tag === "Present") {
     arg = t3__1.value;
     t3 = arg[0];
   }
   result__3 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(25000000), dureeMoisIn: BigInt(12) });
-  result1__3 = { chiffreAffairesSurDouzeMois: result__3.chiffreAffairesSurDouzeMois, tranche: result__3.tranche, baseMinimumPlancher: result__3.baseMinimumPlancher, baseMinimumPlafond: result__3.baseMinimumPlafond, exonerationPrevue: result__3.exonerationPrevue, exonere: result__3.exonere };
-  t4__1 = R.present([result1__3, loc[106]] as const);
+  result1__3 = { bornesTranches: result__3.bornesTranches, bareme: result__3.bareme, seuilExoneration: result__3.seuilExoneration, chiffreAffairesSurDouzeMois: result__3.chiffreAffairesSurDouzeMois, tranche: result__3.tranche, baseMinimumPlancher: result__3.baseMinimumPlancher, baseMinimumPlafond: result__3.baseMinimumPlafond, exonerationPrevue: result__3.exonerationPrevue, exonere: result__3.exonere };
+  t4__1 = R.present([result1__3, loc[111]] as const);
   if (t4__1.tag === "Absent") {
-    R.error("NoValue", loc[92]);
+    R.error("NoValue", loc[97]);
   }
   else if (t4__1.tag === "Present") {
     arg = t4__1.value;
     t4 = arg[0];
   }
   result__4 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(50000000), dureeMoisIn: BigInt(12) });
-  result1__4 = { chiffreAffairesSurDouzeMois: result__4.chiffreAffairesSurDouzeMois, tranche: result__4.tranche, baseMinimumPlancher: result__4.baseMinimumPlancher, baseMinimumPlafond: result__4.baseMinimumPlafond, exonerationPrevue: result__4.exonerationPrevue, exonere: result__4.exonere };
-  t5__1 = R.present([result1__4, loc[108]] as const);
+  result1__4 = { bornesTranches: result__4.bornesTranches, bareme: result__4.bareme, seuilExoneration: result__4.seuilExoneration, chiffreAffairesSurDouzeMois: result__4.chiffreAffairesSurDouzeMois, tranche: result__4.tranche, baseMinimumPlancher: result__4.baseMinimumPlancher, baseMinimumPlafond: result__4.baseMinimumPlafond, exonerationPrevue: result__4.exonerationPrevue, exonere: result__4.exonere };
+  t5__1 = R.present([result1__4, loc[113]] as const);
   if (t5__1.tag === "Absent") {
-    R.error("NoValue", loc[93]);
+    R.error("NoValue", loc[98]);
   }
   else if (t5__1.tag === "Present") {
     arg = t5__1.value;
     t5 = arg[0];
   }
   result__5 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(8589934592), dureeMoisIn: BigInt(12) });
-  result1__5 = { chiffreAffairesSurDouzeMois: result__5.chiffreAffairesSurDouzeMois, tranche: result__5.tranche, baseMinimumPlancher: result__5.baseMinimumPlancher, baseMinimumPlafond: result__5.baseMinimumPlafond, exonerationPrevue: result__5.exonerationPrevue, exonere: result__5.exonere };
-  t6__1 = R.present([result1__5, loc[110]] as const);
+  result1__5 = { bornesTranches: result__5.bornesTranches, bareme: result__5.bareme, seuilExoneration: result__5.seuilExoneration, chiffreAffairesSurDouzeMois: result__5.chiffreAffairesSurDouzeMois, tranche: result__5.tranche, baseMinimumPlancher: result__5.baseMinimumPlancher, baseMinimumPlafond: result__5.baseMinimumPlafond, exonerationPrevue: result__5.exonerationPrevue, exonere: result__5.exonere };
+  t6__1 = R.present([result1__5, loc[115]] as const);
   if (t6__1.tag === "Absent") {
-    R.error("NoValue", loc[94]);
+    R.error("NoValue", loc[99]);
   }
   else if (t6__1.tag === "Present") {
     arg = t6__1.value;
     t6 = arg[0];
   }
   result__6 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(500000), dureeMoisIn: BigInt(12) });
-  result1__6 = { chiffreAffairesSurDouzeMois: result__6.chiffreAffairesSurDouzeMois, tranche: result__6.tranche, baseMinimumPlancher: result__6.baseMinimumPlancher, baseMinimumPlafond: result__6.baseMinimumPlafond, exonerationPrevue: result__6.exonerationPrevue, exonere: result__6.exonere };
-  exo__1 = R.present([result1__6, loc[113]] as const);
+  result1__6 = { bornesTranches: result__6.bornesTranches, bareme: result__6.bareme, seuilExoneration: result__6.seuilExoneration, chiffreAffairesSurDouzeMois: result__6.chiffreAffairesSurDouzeMois, tranche: result__6.tranche, baseMinimumPlancher: result__6.baseMinimumPlancher, baseMinimumPlafond: result__6.baseMinimumPlafond, exonerationPrevue: result__6.exonerationPrevue, exonere: result__6.exonere };
+  exo__1 = R.present([result1__6, loc[118]] as const);
   if (exo__1.tag === "Absent") {
-    R.error("NoValue", loc[95]);
+    R.error("NoValue", loc[100]);
   }
   else if (exo__1.tag === "Present") {
     arg = exo__1.value;
     exo = arg[0];
   }
   result__7 = baseMinimum({ dateAppreciationIn: R.date(2026, 12, 12), chiffreAffairesIn: BigInt(300000), dureeMoisIn: BigInt(6) });
-  result1__7 = { chiffreAffairesSurDouzeMois: result__7.chiffreAffairesSurDouzeMois, tranche: result__7.tranche, baseMinimumPlancher: result__7.baseMinimumPlancher, baseMinimumPlafond: result__7.baseMinimumPlafond, exonerationPrevue: result__7.exonerationPrevue, exonere: result__7.exonere };
-  nonExo__1 = R.present([result1__7, loc[115]] as const);
+  result1__7 = { bornesTranches: result__7.bornesTranches, bareme: result__7.bareme, seuilExoneration: result__7.seuilExoneration, chiffreAffairesSurDouzeMois: result__7.chiffreAffairesSurDouzeMois, tranche: result__7.tranche, baseMinimumPlancher: result__7.baseMinimumPlancher, baseMinimumPlafond: result__7.baseMinimumPlafond, exonerationPrevue: result__7.exonerationPrevue, exonere: result__7.exonere };
+  nonExo__1 = R.present([result1__7, loc[120]] as const);
   if (nonExo__1.tag === "Absent") {
-    R.error("NoValue", loc[96]);
+    R.error("NoValue", loc[101]);
   }
   else if (nonExo__1.tag === "Present") {
     arg = nonExo__1.value;
@@ -3313,55 +3419,55 @@ export function testTranches2026(testTranches2026In: TestTranches2026In): TestTr
   }
   if ((!(t1.tranche === BigInt(1)))) {
     t1;
-    R.error("AssertionFailed", loc[98]);
+    R.error("AssertionFailed", loc[103]);
   }
   if ((!(t1.baseMinimumPlancher === BigInt(25000)))) {
     t1;
-    R.error("AssertionFailed", loc[99]);
+    R.error("AssertionFailed", loc[104]);
   }
   if ((!(t1.baseMinimumPlafond === BigInt(59700)))) {
     t1;
-    R.error("AssertionFailed", loc[100]);
+    R.error("AssertionFailed", loc[105]);
   }
   if ((!(!t1.exonere))) {
     t1;
-    R.error("AssertionFailed", loc[101]);
+    R.error("AssertionFailed", loc[106]);
   }
   if ((!(t2.baseMinimumPlafond === BigInt(119400)))) {
     t2;
-    R.error("AssertionFailed", loc[103]);
+    R.error("AssertionFailed", loc[108]);
   }
   if ((!(t3.baseMinimumPlafond === BigInt(250900)))) {
     t3;
-    R.error("AssertionFailed", loc[105]);
+    R.error("AssertionFailed", loc[110]);
   }
   if ((!(t4.baseMinimumPlafond === BigInt(418300)))) {
     t4;
-    R.error("AssertionFailed", loc[107]);
+    R.error("AssertionFailed", loc[112]);
   }
   if ((!(t5.baseMinimumPlafond === BigInt(597400)))) {
     t5;
-    R.error("AssertionFailed", loc[109]);
+    R.error("AssertionFailed", loc[114]);
   }
   if ((!(t6.tranche === BigInt(6)))) {
     t6;
-    R.error("AssertionFailed", loc[111]);
+    R.error("AssertionFailed", loc[116]);
   }
   if ((!(t6.baseMinimumPlafond === BigInt(776900)))) {
     t6;
-    R.error("AssertionFailed", loc[112]);
+    R.error("AssertionFailed", loc[117]);
   }
   if ((!exo.exonere)) {
     exo;
-    R.error("AssertionFailed", loc[114]);
+    R.error("AssertionFailed", loc[119]);
   }
   if ((!(nonExo.chiffreAffairesSurDouzeMois === BigInt(600000)))) {
     nonExo;
-    R.error("AssertionFailed", loc[116]);
+    R.error("AssertionFailed", loc[121]);
   }
   if ((!(!nonExo.exonere))) {
     nonExo;
-    R.error("AssertionFailed", loc[117]);
+    R.error("AssertionFailed", loc[122]);
   }
   return { t1: t1, t2: t2, t3: t3, t4: t4, t5: t5, t6: t6, exo: exo, nonExo: nonExo };
 }
@@ -3445,190 +3551,190 @@ export function testRedactions(testRedactionsIn: TestRedactionsIn): TestRedactio
   let result1__18!: BaseMinimum;
   let r2026_07_01__1!: R.Option<readonly [BaseMinimum, R.SourcePosition]>;
   result = baseMinimum({ dateAppreciationIn: R.date(2014, 1, 1), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1 = { chiffreAffairesSurDouzeMois: result.chiffreAffairesSurDouzeMois, tranche: result.tranche, baseMinimumPlancher: result.baseMinimumPlancher, baseMinimumPlafond: result.baseMinimumPlafond, exonerationPrevue: result.exonerationPrevue, exonere: result.exonere };
-  r2014_01_01__1 = R.present([result1, loc[137]] as const);
+  result1 = { bornesTranches: result.bornesTranches, bareme: result.bareme, seuilExoneration: result.seuilExoneration, chiffreAffairesSurDouzeMois: result.chiffreAffairesSurDouzeMois, tranche: result.tranche, baseMinimumPlancher: result.baseMinimumPlancher, baseMinimumPlafond: result.baseMinimumPlafond, exonerationPrevue: result.exonerationPrevue, exonere: result.exonere };
+  r2014_01_01__1 = R.present([result1, loc[142]] as const);
   if (r2014_01_01__1.tag === "Absent") {
-    R.error("NoValue", loc[118]);
+    R.error("NoValue", loc[123]);
   }
   else if (r2014_01_01__1.tag === "Present") {
     arg = r2014_01_01__1.value;
     r2014_01_01 = arg[0];
   }
   result__1 = baseMinimum({ dateAppreciationIn: R.date(2014, 5, 30), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__1 = { chiffreAffairesSurDouzeMois: result__1.chiffreAffairesSurDouzeMois, tranche: result__1.tranche, baseMinimumPlancher: result__1.baseMinimumPlancher, baseMinimumPlafond: result__1.baseMinimumPlafond, exonerationPrevue: result__1.exonerationPrevue, exonere: result__1.exonere };
-  r2014_05_30__1 = R.present([result1__1, loc[141]] as const);
+  result1__1 = { bornesTranches: result__1.bornesTranches, bareme: result__1.bareme, seuilExoneration: result__1.seuilExoneration, chiffreAffairesSurDouzeMois: result__1.chiffreAffairesSurDouzeMois, tranche: result__1.tranche, baseMinimumPlancher: result__1.baseMinimumPlancher, baseMinimumPlafond: result__1.baseMinimumPlafond, exonerationPrevue: result__1.exonerationPrevue, exonere: result__1.exonere };
+  r2014_05_30__1 = R.present([result1__1, loc[146]] as const);
   if (r2014_05_30__1.tag === "Absent") {
-    R.error("NoValue", loc[119]);
+    R.error("NoValue", loc[124]);
   }
   else if (r2014_05_30__1.tag === "Present") {
     arg = r2014_05_30__1.value;
     r2014_05_30 = arg[0];
   }
   result__2 = baseMinimum({ dateAppreciationIn: R.date(2015, 6, 6), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__2 = { chiffreAffairesSurDouzeMois: result__2.chiffreAffairesSurDouzeMois, tranche: result__2.tranche, baseMinimumPlancher: result__2.baseMinimumPlancher, baseMinimumPlafond: result__2.baseMinimumPlafond, exonerationPrevue: result__2.exonerationPrevue, exonere: result__2.exonere };
-  r2015_06_06__1 = R.present([result1__2, loc[145]] as const);
+  result1__2 = { bornesTranches: result__2.bornesTranches, bareme: result__2.bareme, seuilExoneration: result__2.seuilExoneration, chiffreAffairesSurDouzeMois: result__2.chiffreAffairesSurDouzeMois, tranche: result__2.tranche, baseMinimumPlancher: result__2.baseMinimumPlancher, baseMinimumPlafond: result__2.baseMinimumPlafond, exonerationPrevue: result__2.exonerationPrevue, exonere: result__2.exonere };
+  r2015_06_06__1 = R.present([result1__2, loc[150]] as const);
   if (r2015_06_06__1.tag === "Absent") {
-    R.error("NoValue", loc[120]);
+    R.error("NoValue", loc[125]);
   }
   else if (r2015_06_06__1.tag === "Present") {
     arg = r2015_06_06__1.value;
     r2015_06_06 = arg[0];
   }
   result__3 = baseMinimum({ dateAppreciationIn: R.date(2016, 6, 13), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__3 = { chiffreAffairesSurDouzeMois: result__3.chiffreAffairesSurDouzeMois, tranche: result__3.tranche, baseMinimumPlancher: result__3.baseMinimumPlancher, baseMinimumPlafond: result__3.baseMinimumPlafond, exonerationPrevue: result__3.exonerationPrevue, exonere: result__3.exonere };
-  r2016_06_13__1 = R.present([result1__3, loc[149]] as const);
+  result1__3 = { bornesTranches: result__3.bornesTranches, bareme: result__3.bareme, seuilExoneration: result__3.seuilExoneration, chiffreAffairesSurDouzeMois: result__3.chiffreAffairesSurDouzeMois, tranche: result__3.tranche, baseMinimumPlancher: result__3.baseMinimumPlancher, baseMinimumPlafond: result__3.baseMinimumPlafond, exonerationPrevue: result__3.exonerationPrevue, exonere: result__3.exonere };
+  r2016_06_13__1 = R.present([result1__3, loc[154]] as const);
   if (r2016_06_13__1.tag === "Absent") {
-    R.error("NoValue", loc[121]);
+    R.error("NoValue", loc[126]);
   }
   else if (r2016_06_13__1.tag === "Present") {
     arg = r2016_06_13__1.value;
     r2016_06_13 = arg[0];
   }
   result__4 = baseMinimum({ dateAppreciationIn: R.date(2017, 1, 29), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__4 = { chiffreAffairesSurDouzeMois: result__4.chiffreAffairesSurDouzeMois, tranche: result__4.tranche, baseMinimumPlancher: result__4.baseMinimumPlancher, baseMinimumPlafond: result__4.baseMinimumPlafond, exonerationPrevue: result__4.exonerationPrevue, exonere: result__4.exonere };
-  r2017_01_29__1 = R.present([result1__4, loc[153]] as const);
+  result1__4 = { bornesTranches: result__4.bornesTranches, bareme: result__4.bareme, seuilExoneration: result__4.seuilExoneration, chiffreAffairesSurDouzeMois: result__4.chiffreAffairesSurDouzeMois, tranche: result__4.tranche, baseMinimumPlancher: result__4.baseMinimumPlancher, baseMinimumPlafond: result__4.baseMinimumPlafond, exonerationPrevue: result__4.exonerationPrevue, exonere: result__4.exonere };
+  r2017_01_29__1 = R.present([result1__4, loc[158]] as const);
   if (r2017_01_29__1.tag === "Absent") {
-    R.error("NoValue", loc[122]);
+    R.error("NoValue", loc[127]);
   }
   else if (r2017_01_29__1.tag === "Present") {
     arg = r2017_01_29__1.value;
     r2017_01_29 = arg[0];
   }
   result__5 = baseMinimum({ dateAppreciationIn: R.date(2017, 5, 5), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__5 = { chiffreAffairesSurDouzeMois: result__5.chiffreAffairesSurDouzeMois, tranche: result__5.tranche, baseMinimumPlancher: result__5.baseMinimumPlancher, baseMinimumPlafond: result__5.baseMinimumPlafond, exonerationPrevue: result__5.exonerationPrevue, exonere: result__5.exonere };
-  r2017_05_05__1 = R.present([result1__5, loc[157]] as const);
+  result1__5 = { bornesTranches: result__5.bornesTranches, bareme: result__5.bareme, seuilExoneration: result__5.seuilExoneration, chiffreAffairesSurDouzeMois: result__5.chiffreAffairesSurDouzeMois, tranche: result__5.tranche, baseMinimumPlancher: result__5.baseMinimumPlancher, baseMinimumPlafond: result__5.baseMinimumPlafond, exonerationPrevue: result__5.exonerationPrevue, exonere: result__5.exonere };
+  r2017_05_05__1 = R.present([result1__5, loc[162]] as const);
   if (r2017_05_05__1.tag === "Absent") {
-    R.error("NoValue", loc[123]);
+    R.error("NoValue", loc[128]);
   }
   else if (r2017_05_05__1.tag === "Present") {
     arg = r2017_05_05__1.value;
     r2017_05_05 = arg[0];
   }
   result__6 = baseMinimum({ dateAppreciationIn: R.date(2018, 12, 31), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__6 = { chiffreAffairesSurDouzeMois: result__6.chiffreAffairesSurDouzeMois, tranche: result__6.tranche, baseMinimumPlancher: result__6.baseMinimumPlancher, baseMinimumPlafond: result__6.baseMinimumPlafond, exonerationPrevue: result__6.exonerationPrevue, exonere: result__6.exonere };
-  r2018_06_23__1 = R.present([result1__6, loc[161]] as const);
+  result1__6 = { bornesTranches: result__6.bornesTranches, bareme: result__6.bareme, seuilExoneration: result__6.seuilExoneration, chiffreAffairesSurDouzeMois: result__6.chiffreAffairesSurDouzeMois, tranche: result__6.tranche, baseMinimumPlancher: result__6.baseMinimumPlancher, baseMinimumPlafond: result__6.baseMinimumPlafond, exonerationPrevue: result__6.exonerationPrevue, exonere: result__6.exonere };
+  r2018_06_23__1 = R.present([result1__6, loc[166]] as const);
   if (r2018_06_23__1.tag === "Absent") {
-    R.error("NoValue", loc[124]);
+    R.error("NoValue", loc[129]);
   }
   else if (r2018_06_23__1.tag === "Present") {
     arg = r2018_06_23__1.value;
     r2018_06_23 = arg[0];
   }
   result__7 = baseMinimum({ dateAppreciationIn: R.date(2019, 1, 1), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__7 = { chiffreAffairesSurDouzeMois: result__7.chiffreAffairesSurDouzeMois, tranche: result__7.tranche, baseMinimumPlancher: result__7.baseMinimumPlancher, baseMinimumPlafond: result__7.baseMinimumPlafond, exonerationPrevue: result__7.exonerationPrevue, exonere: result__7.exonere };
-  r2019_01_01__1 = R.present([result1__7, loc[165]] as const);
+  result1__7 = { bornesTranches: result__7.bornesTranches, bareme: result__7.bareme, seuilExoneration: result__7.seuilExoneration, chiffreAffairesSurDouzeMois: result__7.chiffreAffairesSurDouzeMois, tranche: result__7.tranche, baseMinimumPlancher: result__7.baseMinimumPlancher, baseMinimumPlafond: result__7.baseMinimumPlafond, exonerationPrevue: result__7.exonerationPrevue, exonere: result__7.exonere };
+  r2019_01_01__1 = R.present([result1__7, loc[170]] as const);
   if (r2019_01_01__1.tag === "Absent") {
-    R.error("NoValue", loc[125]);
+    R.error("NoValue", loc[130]);
   }
   else if (r2019_01_01__1.tag === "Present") {
     arg = r2019_01_01__1.value;
     r2019_01_01 = arg[0];
   }
   result__8 = baseMinimum({ dateAppreciationIn: R.date(2019, 6, 8), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__8 = { chiffreAffairesSurDouzeMois: result__8.chiffreAffairesSurDouzeMois, tranche: result__8.tranche, baseMinimumPlancher: result__8.baseMinimumPlancher, baseMinimumPlafond: result__8.baseMinimumPlafond, exonerationPrevue: result__8.exonerationPrevue, exonere: result__8.exonere };
-  r2019_06_08__1 = R.present([result1__8, loc[169]] as const);
+  result1__8 = { bornesTranches: result__8.bornesTranches, bareme: result__8.bareme, seuilExoneration: result__8.seuilExoneration, chiffreAffairesSurDouzeMois: result__8.chiffreAffairesSurDouzeMois, tranche: result__8.tranche, baseMinimumPlancher: result__8.baseMinimumPlancher, baseMinimumPlafond: result__8.baseMinimumPlafond, exonerationPrevue: result__8.exonerationPrevue, exonere: result__8.exonere };
+  r2019_06_08__1 = R.present([result1__8, loc[174]] as const);
   if (r2019_06_08__1.tag === "Absent") {
-    R.error("NoValue", loc[126]);
+    R.error("NoValue", loc[131]);
   }
   else if (r2019_06_08__1.tag === "Present") {
     arg = r2019_06_08__1.value;
     r2019_06_08 = arg[0];
   }
   result__9 = baseMinimum({ dateAppreciationIn: R.date(2020, 7, 25), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__9 = { chiffreAffairesSurDouzeMois: result__9.chiffreAffairesSurDouzeMois, tranche: result__9.tranche, baseMinimumPlancher: result__9.baseMinimumPlancher, baseMinimumPlafond: result__9.baseMinimumPlafond, exonerationPrevue: result__9.exonerationPrevue, exonere: result__9.exonere };
-  r2020_07_25__1 = R.present([result1__9, loc[173]] as const);
+  result1__9 = { bornesTranches: result__9.bornesTranches, bareme: result__9.bareme, seuilExoneration: result__9.seuilExoneration, chiffreAffairesSurDouzeMois: result__9.chiffreAffairesSurDouzeMois, tranche: result__9.tranche, baseMinimumPlancher: result__9.baseMinimumPlancher, baseMinimumPlafond: result__9.baseMinimumPlafond, exonerationPrevue: result__9.exonerationPrevue, exonere: result__9.exonere };
+  r2020_07_25__1 = R.present([result1__9, loc[178]] as const);
   if (r2020_07_25__1.tag === "Absent") {
-    R.error("NoValue", loc[127]);
+    R.error("NoValue", loc[132]);
   }
   else if (r2020_07_25__1.tag === "Present") {
     arg = r2020_07_25__1.value;
     r2020_07_25 = arg[0];
   }
   result__10 = baseMinimum({ dateAppreciationIn: R.date(2020, 12, 8), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__10 = { chiffreAffairesSurDouzeMois: result__10.chiffreAffairesSurDouzeMois, tranche: result__10.tranche, baseMinimumPlancher: result__10.baseMinimumPlancher, baseMinimumPlafond: result__10.baseMinimumPlafond, exonerationPrevue: result__10.exonerationPrevue, exonere: result__10.exonere };
-  r2020_12_08__1 = R.present([result1__10, loc[177]] as const);
+  result1__10 = { bornesTranches: result__10.bornesTranches, bareme: result__10.bareme, seuilExoneration: result__10.seuilExoneration, chiffreAffairesSurDouzeMois: result__10.chiffreAffairesSurDouzeMois, tranche: result__10.tranche, baseMinimumPlancher: result__10.baseMinimumPlancher, baseMinimumPlafond: result__10.baseMinimumPlafond, exonerationPrevue: result__10.exonerationPrevue, exonere: result__10.exonere };
+  r2020_12_08__1 = R.present([result1__10, loc[182]] as const);
   if (r2020_12_08__1.tag === "Absent") {
-    R.error("NoValue", loc[128]);
+    R.error("NoValue", loc[133]);
   }
   else if (r2020_12_08__1.tag === "Present") {
     arg = r2020_12_08__1.value;
     r2020_12_08 = arg[0];
   }
   result__11 = baseMinimum({ dateAppreciationIn: R.date(2021, 6, 12), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__11 = { chiffreAffairesSurDouzeMois: result__11.chiffreAffairesSurDouzeMois, tranche: result__11.tranche, baseMinimumPlancher: result__11.baseMinimumPlancher, baseMinimumPlafond: result__11.baseMinimumPlafond, exonerationPrevue: result__11.exonerationPrevue, exonere: result__11.exonere };
-  r2021_06_12__1 = R.present([result1__11, loc[181]] as const);
+  result1__11 = { bornesTranches: result__11.bornesTranches, bareme: result__11.bareme, seuilExoneration: result__11.seuilExoneration, chiffreAffairesSurDouzeMois: result__11.chiffreAffairesSurDouzeMois, tranche: result__11.tranche, baseMinimumPlancher: result__11.baseMinimumPlancher, baseMinimumPlafond: result__11.baseMinimumPlafond, exonerationPrevue: result__11.exonerationPrevue, exonere: result__11.exonere };
+  r2021_06_12__1 = R.present([result1__11, loc[186]] as const);
   if (r2021_06_12__1.tag === "Absent") {
-    R.error("NoValue", loc[129]);
+    R.error("NoValue", loc[134]);
   }
   else if (r2021_06_12__1.tag === "Present") {
     arg = r2021_06_12__1.value;
     r2021_06_12 = arg[0];
   }
   result__12 = baseMinimum({ dateAppreciationIn: R.date(2022, 5, 7), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__12 = { chiffreAffairesSurDouzeMois: result__12.chiffreAffairesSurDouzeMois, tranche: result__12.tranche, baseMinimumPlancher: result__12.baseMinimumPlancher, baseMinimumPlafond: result__12.baseMinimumPlafond, exonerationPrevue: result__12.exonerationPrevue, exonere: result__12.exonere };
-  r2022_05_07__1 = R.present([result1__12, loc[185]] as const);
+  result1__12 = { bornesTranches: result__12.bornesTranches, bareme: result__12.bareme, seuilExoneration: result__12.seuilExoneration, chiffreAffairesSurDouzeMois: result__12.chiffreAffairesSurDouzeMois, tranche: result__12.tranche, baseMinimumPlancher: result__12.baseMinimumPlancher, baseMinimumPlafond: result__12.baseMinimumPlafond, exonerationPrevue: result__12.exonerationPrevue, exonere: result__12.exonere };
+  r2022_05_07__1 = R.present([result1__12, loc[190]] as const);
   if (r2022_05_07__1.tag === "Absent") {
-    R.error("NoValue", loc[130]);
+    R.error("NoValue", loc[135]);
   }
   else if (r2022_05_07__1.tag === "Present") {
     arg = r2022_05_07__1.value;
     r2022_05_07 = arg[0];
   }
   result__13 = baseMinimum({ dateAppreciationIn: R.date(2023, 6, 3), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__13 = { chiffreAffairesSurDouzeMois: result__13.chiffreAffairesSurDouzeMois, tranche: result__13.tranche, baseMinimumPlancher: result__13.baseMinimumPlancher, baseMinimumPlafond: result__13.baseMinimumPlafond, exonerationPrevue: result__13.exonerationPrevue, exonere: result__13.exonere };
-  r2023_06_03__1 = R.present([result1__13, loc[189]] as const);
+  result1__13 = { bornesTranches: result__13.bornesTranches, bareme: result__13.bareme, seuilExoneration: result__13.seuilExoneration, chiffreAffairesSurDouzeMois: result__13.chiffreAffairesSurDouzeMois, tranche: result__13.tranche, baseMinimumPlancher: result__13.baseMinimumPlancher, baseMinimumPlafond: result__13.baseMinimumPlafond, exonerationPrevue: result__13.exonerationPrevue, exonere: result__13.exonere };
+  r2023_06_03__1 = R.present([result1__13, loc[194]] as const);
   if (r2023_06_03__1.tag === "Absent") {
-    R.error("NoValue", loc[131]);
+    R.error("NoValue", loc[136]);
   }
   else if (r2023_06_03__1.tag === "Present") {
     arg = r2023_06_03__1.value;
     r2023_06_03 = arg[0];
   }
   result__14 = baseMinimum({ dateAppreciationIn: R.date(2024, 6, 2), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__14 = { chiffreAffairesSurDouzeMois: result__14.chiffreAffairesSurDouzeMois, tranche: result__14.tranche, baseMinimumPlancher: result__14.baseMinimumPlancher, baseMinimumPlafond: result__14.baseMinimumPlafond, exonerationPrevue: result__14.exonerationPrevue, exonere: result__14.exonere };
-  r2024_06_02__1 = R.present([result1__14, loc[193]] as const);
+  result1__14 = { bornesTranches: result__14.bornesTranches, bareme: result__14.bareme, seuilExoneration: result__14.seuilExoneration, chiffreAffairesSurDouzeMois: result__14.chiffreAffairesSurDouzeMois, tranche: result__14.tranche, baseMinimumPlancher: result__14.baseMinimumPlancher, baseMinimumPlafond: result__14.baseMinimumPlafond, exonerationPrevue: result__14.exonerationPrevue, exonere: result__14.exonere };
+  r2024_06_02__1 = R.present([result1__14, loc[198]] as const);
   if (r2024_06_02__1.tag === "Absent") {
-    R.error("NoValue", loc[132]);
+    R.error("NoValue", loc[137]);
   }
   else if (r2024_06_02__1.tag === "Present") {
     arg = r2024_06_02__1.value;
     r2024_06_02 = arg[0];
   }
   result__15 = baseMinimum({ dateAppreciationIn: R.date(2025, 2, 16), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__15 = { chiffreAffairesSurDouzeMois: result__15.chiffreAffairesSurDouzeMois, tranche: result__15.tranche, baseMinimumPlancher: result__15.baseMinimumPlancher, baseMinimumPlafond: result__15.baseMinimumPlafond, exonerationPrevue: result__15.exonerationPrevue, exonere: result__15.exonere };
-  r2025_02_16__1 = R.present([result1__15, loc[197]] as const);
+  result1__15 = { bornesTranches: result__15.bornesTranches, bareme: result__15.bareme, seuilExoneration: result__15.seuilExoneration, chiffreAffairesSurDouzeMois: result__15.chiffreAffairesSurDouzeMois, tranche: result__15.tranche, baseMinimumPlancher: result__15.baseMinimumPlancher, baseMinimumPlafond: result__15.baseMinimumPlafond, exonerationPrevue: result__15.exonerationPrevue, exonere: result__15.exonere };
+  r2025_02_16__1 = R.present([result1__15, loc[202]] as const);
   if (r2025_02_16__1.tag === "Absent") {
-    R.error("NoValue", loc[133]);
+    R.error("NoValue", loc[138]);
   }
   else if (r2025_02_16__1.tag === "Present") {
     arg = r2025_02_16__1.value;
     r2025_02_16 = arg[0];
   }
   result__16 = baseMinimum({ dateAppreciationIn: R.date(2025, 6, 19), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__16 = { chiffreAffairesSurDouzeMois: result__16.chiffreAffairesSurDouzeMois, tranche: result__16.tranche, baseMinimumPlancher: result__16.baseMinimumPlancher, baseMinimumPlafond: result__16.baseMinimumPlafond, exonerationPrevue: result__16.exonerationPrevue, exonere: result__16.exonere };
-  r2025_06_19__1 = R.present([result1__16, loc[201]] as const);
+  result1__16 = { bornesTranches: result__16.bornesTranches, bareme: result__16.bareme, seuilExoneration: result__16.seuilExoneration, chiffreAffairesSurDouzeMois: result__16.chiffreAffairesSurDouzeMois, tranche: result__16.tranche, baseMinimumPlancher: result__16.baseMinimumPlancher, baseMinimumPlafond: result__16.baseMinimumPlafond, exonerationPrevue: result__16.exonerationPrevue, exonere: result__16.exonere };
+  r2025_06_19__1 = R.present([result1__16, loc[206]] as const);
   if (r2025_06_19__1.tag === "Absent") {
-    R.error("NoValue", loc[134]);
+    R.error("NoValue", loc[139]);
   }
   else if (r2025_06_19__1.tag === "Present") {
     arg = r2025_06_19__1.value;
     r2025_06_19 = arg[0];
   }
   result__17 = baseMinimum({ dateAppreciationIn: R.date(2026, 6, 30), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__17 = { chiffreAffairesSurDouzeMois: result__17.chiffreAffairesSurDouzeMois, tranche: result__17.tranche, baseMinimumPlancher: result__17.baseMinimumPlancher, baseMinimumPlafond: result__17.baseMinimumPlafond, exonerationPrevue: result__17.exonerationPrevue, exonere: result__17.exonere };
-  r2026_01_01__1 = R.present([result1__17, loc[205]] as const);
+  result1__17 = { bornesTranches: result__17.bornesTranches, bareme: result__17.bareme, seuilExoneration: result__17.seuilExoneration, chiffreAffairesSurDouzeMois: result__17.chiffreAffairesSurDouzeMois, tranche: result__17.tranche, baseMinimumPlancher: result__17.baseMinimumPlancher, baseMinimumPlafond: result__17.baseMinimumPlafond, exonerationPrevue: result__17.exonerationPrevue, exonere: result__17.exonere };
+  r2026_01_01__1 = R.present([result1__17, loc[210]] as const);
   if (r2026_01_01__1.tag === "Absent") {
-    R.error("NoValue", loc[135]);
+    R.error("NoValue", loc[140]);
   }
   else if (r2026_01_01__1.tag === "Present") {
     arg = r2026_01_01__1.value;
     r2026_01_01 = arg[0];
   }
   result__18 = baseMinimum({ dateAppreciationIn: R.date(2026, 7, 1), chiffreAffairesIn: BigInt(400000), dureeMoisIn: BigInt(12) });
-  result1__18 = { chiffreAffairesSurDouzeMois: result__18.chiffreAffairesSurDouzeMois, tranche: result__18.tranche, baseMinimumPlancher: result__18.baseMinimumPlancher, baseMinimumPlafond: result__18.baseMinimumPlafond, exonerationPrevue: result__18.exonerationPrevue, exonere: result__18.exonere };
-  r2026_07_01__1 = R.present([result1__18, loc[209]] as const);
+  result1__18 = { bornesTranches: result__18.bornesTranches, bareme: result__18.bareme, seuilExoneration: result__18.seuilExoneration, chiffreAffairesSurDouzeMois: result__18.chiffreAffairesSurDouzeMois, tranche: result__18.tranche, baseMinimumPlancher: result__18.baseMinimumPlancher, baseMinimumPlafond: result__18.baseMinimumPlafond, exonerationPrevue: result__18.exonerationPrevue, exonere: result__18.exonere };
+  r2026_07_01__1 = R.present([result1__18, loc[214]] as const);
   if (r2026_07_01__1.tag === "Absent") {
-    R.error("NoValue", loc[136]);
+    R.error("NoValue", loc[141]);
   }
   else if (r2026_07_01__1.tag === "Present") {
     arg = r2026_07_01__1.value;
@@ -3636,233 +3742,282 @@ export function testRedactions(testRedactionsIn: TestRedactionsIn): TestRedactio
   }
   if ((!(r2014_01_01.baseMinimumPlancher === BigInt(21000)))) {
     r2014_01_01;
-    R.error("AssertionFailed", loc[138]);
+    R.error("AssertionFailed", loc[143]);
   }
   if ((!(r2014_01_01.baseMinimumPlafond === BigInt(50000)))) {
     r2014_01_01;
-    R.error("AssertionFailed", loc[139]);
+    R.error("AssertionFailed", loc[144]);
   }
   if ((!(!r2014_01_01.exonere))) {
     r2014_01_01;
-    R.error("AssertionFailed", loc[140]);
+    R.error("AssertionFailed", loc[145]);
   }
   if ((!(r2014_05_30.baseMinimumPlancher === BigInt(21000)))) {
     r2014_05_30;
-    R.error("AssertionFailed", loc[142]);
+    R.error("AssertionFailed", loc[147]);
   }
   if ((!(r2014_05_30.baseMinimumPlafond === BigInt(50000)))) {
     r2014_05_30;
-    R.error("AssertionFailed", loc[143]);
+    R.error("AssertionFailed", loc[148]);
   }
   if ((!(!r2014_05_30.exonere))) {
     r2014_05_30;
-    R.error("AssertionFailed", loc[144]);
+    R.error("AssertionFailed", loc[149]);
   }
   if ((!(r2015_06_06.baseMinimumPlancher === BigInt(21200)))) {
     r2015_06_06;
-    R.error("AssertionFailed", loc[146]);
+    R.error("AssertionFailed", loc[151]);
   }
   if ((!(r2015_06_06.baseMinimumPlafond === BigInt(50500)))) {
     r2015_06_06;
-    R.error("AssertionFailed", loc[147]);
+    R.error("AssertionFailed", loc[152]);
   }
   if ((!(!r2015_06_06.exonere))) {
     r2015_06_06;
-    R.error("AssertionFailed", loc[148]);
+    R.error("AssertionFailed", loc[153]);
   }
   if ((!(r2016_06_13.baseMinimumPlancher === BigInt(21400)))) {
     r2016_06_13;
-    R.error("AssertionFailed", loc[150]);
+    R.error("AssertionFailed", loc[155]);
   }
   if ((!(r2016_06_13.baseMinimumPlafond === BigInt(51000)))) {
     r2016_06_13;
-    R.error("AssertionFailed", loc[151]);
+    R.error("AssertionFailed", loc[156]);
   }
   if ((!(!r2016_06_13.exonere))) {
     r2016_06_13;
-    R.error("AssertionFailed", loc[152]);
+    R.error("AssertionFailed", loc[157]);
   }
   if ((!(r2017_01_29.baseMinimumPlancher === BigInt(21400)))) {
     r2017_01_29;
-    R.error("AssertionFailed", loc[154]);
+    R.error("AssertionFailed", loc[159]);
   }
   if ((!(r2017_01_29.baseMinimumPlafond === BigInt(51000)))) {
     r2017_01_29;
-    R.error("AssertionFailed", loc[155]);
+    R.error("AssertionFailed", loc[160]);
   }
   if ((!(!r2017_01_29.exonere))) {
     r2017_01_29;
-    R.error("AssertionFailed", loc[156]);
+    R.error("AssertionFailed", loc[161]);
   }
   if ((!(r2017_05_05.baseMinimumPlancher === BigInt(21600)))) {
     r2017_05_05;
-    R.error("AssertionFailed", loc[158]);
+    R.error("AssertionFailed", loc[163]);
   }
   if ((!(r2017_05_05.baseMinimumPlafond === BigInt(51400)))) {
     r2017_05_05;
-    R.error("AssertionFailed", loc[159]);
+    R.error("AssertionFailed", loc[164]);
   }
   if ((!(!r2017_05_05.exonere))) {
     r2017_05_05;
-    R.error("AssertionFailed", loc[160]);
+    R.error("AssertionFailed", loc[165]);
   }
   if ((!(r2018_06_23.baseMinimumPlancher === BigInt(21800)))) {
     r2018_06_23;
-    R.error("AssertionFailed", loc[162]);
+    R.error("AssertionFailed", loc[167]);
   }
   if ((!(r2018_06_23.baseMinimumPlafond === BigInt(51900)))) {
     r2018_06_23;
-    R.error("AssertionFailed", loc[163]);
+    R.error("AssertionFailed", loc[168]);
   }
   if ((!(!r2018_06_23.exonere))) {
     r2018_06_23;
-    R.error("AssertionFailed", loc[164]);
+    R.error("AssertionFailed", loc[169]);
   }
   if ((!(r2019_01_01.baseMinimumPlancher === BigInt(21800)))) {
     r2019_01_01;
-    R.error("AssertionFailed", loc[166]);
+    R.error("AssertionFailed", loc[171]);
   }
   if ((!(r2019_01_01.baseMinimumPlafond === BigInt(51900)))) {
     r2019_01_01;
-    R.error("AssertionFailed", loc[167]);
+    R.error("AssertionFailed", loc[172]);
   }
   if ((!r2019_01_01.exonere)) {
     r2019_01_01;
-    R.error("AssertionFailed", loc[168]);
+    R.error("AssertionFailed", loc[173]);
   }
   if ((!(r2019_06_08.baseMinimumPlancher === BigInt(22100)))) {
     r2019_06_08;
-    R.error("AssertionFailed", loc[170]);
+    R.error("AssertionFailed", loc[175]);
   }
   if ((!(r2019_06_08.baseMinimumPlafond === BigInt(52600)))) {
     r2019_06_08;
-    R.error("AssertionFailed", loc[171]);
+    R.error("AssertionFailed", loc[176]);
   }
   if ((!r2019_06_08.exonere)) {
     r2019_06_08;
-    R.error("AssertionFailed", loc[172]);
+    R.error("AssertionFailed", loc[177]);
   }
   if ((!(r2020_07_25.baseMinimumPlancher === BigInt(22300)))) {
     r2020_07_25;
-    R.error("AssertionFailed", loc[174]);
+    R.error("AssertionFailed", loc[179]);
   }
   if ((!(r2020_07_25.baseMinimumPlafond === BigInt(53100)))) {
     r2020_07_25;
-    R.error("AssertionFailed", loc[175]);
+    R.error("AssertionFailed", loc[180]);
   }
   if ((!r2020_07_25.exonere)) {
     r2020_07_25;
-    R.error("AssertionFailed", loc[176]);
+    R.error("AssertionFailed", loc[181]);
   }
   if ((!(r2020_12_08.baseMinimumPlancher === BigInt(22300)))) {
     r2020_12_08;
-    R.error("AssertionFailed", loc[178]);
+    R.error("AssertionFailed", loc[183]);
   }
   if ((!(r2020_12_08.baseMinimumPlafond === BigInt(53100)))) {
     r2020_12_08;
-    R.error("AssertionFailed", loc[179]);
+    R.error("AssertionFailed", loc[184]);
   }
   if ((!r2020_12_08.exonere)) {
     r2020_12_08;
-    R.error("AssertionFailed", loc[180]);
+    R.error("AssertionFailed", loc[185]);
   }
   if ((!(r2021_06_12.baseMinimumPlancher === BigInt(22400)))) {
     r2021_06_12;
-    R.error("AssertionFailed", loc[182]);
+    R.error("AssertionFailed", loc[187]);
   }
   if ((!(r2021_06_12.baseMinimumPlafond === BigInt(53400)))) {
     r2021_06_12;
-    R.error("AssertionFailed", loc[183]);
+    R.error("AssertionFailed", loc[188]);
   }
   if ((!r2021_06_12.exonere)) {
     r2021_06_12;
-    R.error("AssertionFailed", loc[184]);
+    R.error("AssertionFailed", loc[189]);
   }
   if ((!(r2022_05_07.baseMinimumPlancher === BigInt(22700)))) {
     r2022_05_07;
-    R.error("AssertionFailed", loc[186]);
+    R.error("AssertionFailed", loc[191]);
   }
   if ((!(r2022_05_07.baseMinimumPlafond === BigInt(54200)))) {
     r2022_05_07;
-    R.error("AssertionFailed", loc[187]);
+    R.error("AssertionFailed", loc[192]);
   }
   if ((!r2022_05_07.exonere)) {
     r2022_05_07;
-    R.error("AssertionFailed", loc[188]);
+    R.error("AssertionFailed", loc[193]);
   }
   if ((!(r2023_06_03.baseMinimumPlancher === BigInt(23700)))) {
     r2023_06_03;
-    R.error("AssertionFailed", loc[190]);
+    R.error("AssertionFailed", loc[195]);
   }
   if ((!(r2023_06_03.baseMinimumPlafond === BigInt(56500)))) {
     r2023_06_03;
-    R.error("AssertionFailed", loc[191]);
+    R.error("AssertionFailed", loc[196]);
   }
   if ((!r2023_06_03.exonere)) {
     r2023_06_03;
-    R.error("AssertionFailed", loc[192]);
+    R.error("AssertionFailed", loc[197]);
   }
   if ((!(r2024_06_02.baseMinimumPlancher === BigInt(24300)))) {
     r2024_06_02;
-    R.error("AssertionFailed", loc[194]);
+    R.error("AssertionFailed", loc[199]);
   }
   if ((!(r2024_06_02.baseMinimumPlafond === BigInt(57900)))) {
     r2024_06_02;
-    R.error("AssertionFailed", loc[195]);
+    R.error("AssertionFailed", loc[200]);
   }
   if ((!r2024_06_02.exonere)) {
     r2024_06_02;
-    R.error("AssertionFailed", loc[196]);
+    R.error("AssertionFailed", loc[201]);
   }
   if ((!(r2025_02_16.baseMinimumPlancher === BigInt(24300)))) {
     r2025_02_16;
-    R.error("AssertionFailed", loc[198]);
+    R.error("AssertionFailed", loc[203]);
   }
   if ((!(r2025_02_16.baseMinimumPlafond === BigInt(57900)))) {
     r2025_02_16;
-    R.error("AssertionFailed", loc[199]);
+    R.error("AssertionFailed", loc[204]);
   }
   if ((!r2025_02_16.exonere)) {
     r2025_02_16;
-    R.error("AssertionFailed", loc[200]);
+    R.error("AssertionFailed", loc[205]);
   }
   if ((!(r2025_06_19.baseMinimumPlancher === BigInt(24700)))) {
     r2025_06_19;
-    R.error("AssertionFailed", loc[202]);
+    R.error("AssertionFailed", loc[207]);
   }
   if ((!(r2025_06_19.baseMinimumPlafond === BigInt(58900)))) {
     r2025_06_19;
-    R.error("AssertionFailed", loc[203]);
+    R.error("AssertionFailed", loc[208]);
   }
   if ((!r2025_06_19.exonere)) {
     r2025_06_19;
-    R.error("AssertionFailed", loc[204]);
+    R.error("AssertionFailed", loc[209]);
   }
   if ((!(r2026_01_01.baseMinimumPlancher === BigInt(24700)))) {
     r2026_01_01;
-    R.error("AssertionFailed", loc[206]);
+    R.error("AssertionFailed", loc[211]);
   }
   if ((!(r2026_01_01.baseMinimumPlafond === BigInt(58900)))) {
     r2026_01_01;
-    R.error("AssertionFailed", loc[207]);
+    R.error("AssertionFailed", loc[212]);
   }
   if ((!r2026_01_01.exonere)) {
     r2026_01_01;
-    R.error("AssertionFailed", loc[208]);
+    R.error("AssertionFailed", loc[213]);
   }
   if ((!(r2026_07_01.baseMinimumPlancher === BigInt(25000)))) {
     r2026_07_01;
-    R.error("AssertionFailed", loc[210]);
+    R.error("AssertionFailed", loc[215]);
   }
   if ((!(r2026_07_01.baseMinimumPlafond === BigInt(59700)))) {
     r2026_07_01;
-    R.error("AssertionFailed", loc[211]);
+    R.error("AssertionFailed", loc[216]);
   }
   if ((!r2026_07_01.exonere)) {
     r2026_07_01;
-    R.error("AssertionFailed", loc[212]);
+    R.error("AssertionFailed", loc[217]);
   }
   return { r2014_01_01: r2014_01_01, r2014_05_30: r2014_05_30, r2015_06_06: r2015_06_06, r2016_06_13: r2016_06_13, r2017_01_29: r2017_01_29, r2017_05_05: r2017_05_05, r2018_06_23: r2018_06_23, r2019_01_01: r2019_01_01, r2019_06_08: r2019_06_08, r2020_07_25: r2020_07_25, r2020_12_08: r2020_12_08, r2021_06_12: r2021_06_12, r2022_05_07: r2022_05_07, r2023_06_03: r2023_06_03, r2024_06_02: r2024_06_02, r2025_02_16: r2025_02_16, r2025_06_19: r2025_06_19, r2026_01_01: r2026_01_01, r2026_07_01: r2026_07_01 };
+}
+
+export function testTableau(testTableauIn: TestTableauIn): TestTableau {
+  let veille2026_07!: BaseMinimum;
+  let result!: BaseMinimum;
+  let result1!: BaseMinimum;
+  let veille2026_07__1!: R.Option<readonly [BaseMinimum, R.SourcePosition]>;
+  let arg!: readonly [BaseMinimum, R.SourcePosition];
+  let premierJour2026_07!: BaseMinimum;
+  let result__1!: BaseMinimum;
+  let result1__1!: BaseMinimum;
+  let premierJour2026_07__1!: R.Option<readonly [BaseMinimum, R.SourcePosition]>;
+  result = baseMinimum({ dateAppreciationIn: R.date(2026, 6, 30), chiffreAffairesIn: BigInt(0), dureeMoisIn: BigInt(12) });
+  result1 = { bornesTranches: result.bornesTranches, bareme: result.bareme, seuilExoneration: result.seuilExoneration, chiffreAffairesSurDouzeMois: result.chiffreAffairesSurDouzeMois, tranche: result.tranche, baseMinimumPlancher: result.baseMinimumPlancher, baseMinimumPlafond: result.baseMinimumPlafond, exonerationPrevue: result.exonerationPrevue, exonere: result.exonere };
+  veille2026_07__1 = R.present([result1, loc[220]] as const);
+  if (veille2026_07__1.tag === "Absent") {
+    R.error("NoValue", loc[218]);
+  }
+  else if (veille2026_07__1.tag === "Present") {
+    arg = veille2026_07__1.value;
+    veille2026_07 = arg[0];
+  }
+  result__1 = baseMinimum({ dateAppreciationIn: R.date(2026, 7, 1), chiffreAffairesIn: BigInt(0), dureeMoisIn: BigInt(12) });
+  result1__1 = { bornesTranches: result__1.bornesTranches, bareme: result__1.bareme, seuilExoneration: result__1.seuilExoneration, chiffreAffairesSurDouzeMois: result__1.chiffreAffairesSurDouzeMois, tranche: result__1.tranche, baseMinimumPlancher: result__1.baseMinimumPlancher, baseMinimumPlafond: result__1.baseMinimumPlafond, exonerationPrevue: result__1.exonerationPrevue, exonere: result__1.exonere };
+  premierJour2026_07__1 = R.present([result1__1, loc[221]] as const);
+  if (premierJour2026_07__1.tag === "Absent") {
+    R.error("NoValue", loc[219]);
+  }
+  else if (premierJour2026_07__1.tag === "Present") {
+    arg = premierJour2026_07__1.value;
+    premierJour2026_07 = arg[0];
+  }
+  if ((!R.eq(loc[223], veille2026_07.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+    veille2026_07;
+    R.error("AssertionFailed", loc[222]);
+  }
+  if ((!R.eq(loc[225], veille2026_07.bareme, [BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)]))) {
+    veille2026_07;
+    R.error("AssertionFailed", loc[224]);
+  }
+  if ((!R.eq(loc[227], premierJour2026_07.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+    premierJour2026_07;
+    R.error("AssertionFailed", loc[226]);
+  }
+  if ((!(premierJour2026_07.seuilExoneration === BigInt(500000)))) {
+    premierJour2026_07;
+    R.error("AssertionFailed", loc[228]);
+  }
+  return { veille2026_07: veille2026_07, premierJour2026_07: premierJour2026_07 };
 }
 
 /** Test scopes: each returns the scope's output. */
@@ -3871,9 +4026,9 @@ export const __tests: Record<string, () => unknown> = {
     let testAvant1!: TestAvant;
     let testAvantTest!: TestAvant;
     testAvant1 = testAvant({  });
-    if ((!R.eq(loc[86], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
+    if ((!R.eq(loc[91], testAvant1.texte, R.inj("AucunTexte", R.UNIT, 0)))) {
       testAvant1;
-      R.error("AssertionFailed", loc[86], "Automatic test for texte: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[91], "Automatic test for texte: inconsistency between interpreter and runtime detected");
     }
     testAvantTest = testAvant1;
     return testAvantTest;
@@ -3882,197 +4037,293 @@ export const __tests: Record<string, () => unknown> = {
     let testTranches20261!: TestTranches2026;
     let testTranches2026Test!: TestTranches2026;
     testTranches20261 = testTranches2026({  });
+    if ((!R.eq(loc[1], testTranches20261.t1.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t1.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t1.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testTranches20261.t1.chiffreAffairesSurDouzeMois === BigInt(1000000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t1.tranche === BigInt(1)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t1.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t1.baseMinimumPlafond === BigInt(59700)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t1.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t1.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.t2.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t2.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t2.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.chiffreAffairesSurDouzeMois === BigInt(1000001)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.tranche === BigInt(2)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.baseMinimumPlafond === BigInt(119400)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t2.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.t3.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t3.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t3.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.chiffreAffairesSurDouzeMois === BigInt(10000000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.tranche === BigInt(3)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.baseMinimumPlafond === BigInt(250900)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t3.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.t4.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t4.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t4.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.chiffreAffairesSurDouzeMois === BigInt(25000000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.tranche === BigInt(4)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.baseMinimumPlafond === BigInt(418300)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t4.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.t5.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t5.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t5.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.chiffreAffairesSurDouzeMois === BigInt(50000000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.tranche === BigInt(5)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.baseMinimumPlafond === BigInt(597400)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t5.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.t6.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.t6.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.t6.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.chiffreAffairesSurDouzeMois === BigInt(8589934592)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.tranche === BigInt(6)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.baseMinimumPlafond === BigInt(776900)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.t6.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.exo.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.exo.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.exo.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.chiffreAffairesSurDouzeMois === BigInt(500000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.tranche === BigInt(1)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.baseMinimumPlafond === BigInt(59700)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.exo.exonere === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTranches20261.nonExo.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTranches20261.nonExo.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTranches20261.nonExo.seuilExoneration === BigInt(500000)))) {
+      testTranches20261;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.chiffreAffairesSurDouzeMois === BigInt(600000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.tranche === BigInt(1)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.baseMinimumPlancher === BigInt(25000)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.baseMinimumPlafond === BigInt(59700)))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.exonerationPrevue === true))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testTranches20261.nonExo.exonere === false))) {
       testTranches20261;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
     }
     testTranches2026Test = testTranches20261;
     return testTranches2026Test;
@@ -4081,464 +4332,771 @@ export const __tests: Record<string, () => unknown> = {
     let testRedactions1!: TestRedactions;
     let testRedactionsTest!: TestRedactions;
     testRedactions1 = testRedactions({  });
+    if ((!R.eq(loc[1], testRedactions1.r2014_01_01.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2014_01_01.bareme, [BigInt(21000), BigInt(50000), BigInt(100000), BigInt(210000), BigInt(350000), BigInt(500000), BigInt(650000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2014_01_01.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
+    }
     if ((!(testRedactions1.r2014_01_01.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_01_01.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_01_01.baseMinimumPlancher === BigInt(21000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_01_01.baseMinimumPlafond === BigInt(50000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_01_01.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_01_01.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2014_05_30.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2014_05_30.bareme, [BigInt(21000), BigInt(50000), BigInt(100000), BigInt(210000), BigInt(350000), BigInt(500000), BigInt(650000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2014_05_30.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.baseMinimumPlancher === BigInt(21000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.baseMinimumPlafond === BigInt(50000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2014_05_30.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2015_06_06.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2015_06_06.bareme, [BigInt(21200), BigInt(50500), BigInt(100900), BigInt(211900), BigInt(353200), BigInt(504500), BigInt(655900)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2015_06_06.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.baseMinimumPlancher === BigInt(21200)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.baseMinimumPlafond === BigInt(50500)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2015_06_06.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2016_06_13.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2016_06_13.bareme, [BigInt(21400), BigInt(51000), BigInt(101900), BigInt(214000), BigInt(356700), BigInt(509500), BigInt(662500)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2016_06_13.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.baseMinimumPlancher === BigInt(21400)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.baseMinimumPlafond === BigInt(51000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2016_06_13.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2017_01_29.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2017_01_29.bareme, [BigInt(21400), BigInt(51000), BigInt(101900), BigInt(214000), BigInt(356700), BigInt(509500), BigInt(662500)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2017_01_29.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.baseMinimumPlancher === BigInt(21400)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.baseMinimumPlafond === BigInt(51000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_01_29.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2017_05_05.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2017_05_05.bareme, [BigInt(21600), BigInt(51400), BigInt(102700), BigInt(215700), BigInt(359600), BigInt(513600), BigInt(667800)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2017_05_05.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.baseMinimumPlancher === BigInt(21600)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.baseMinimumPlafond === BigInt(51400)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2017_05_05.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2018_06_23.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2018_06_23.bareme, [BigInt(21800), BigInt(51900), BigInt(103700), BigInt(217900), BigInt(363200), BigInt(518700), BigInt(674500)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2018_06_23.seuilExoneration === BigInt(0)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.baseMinimumPlancher === BigInt(21800)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.baseMinimumPlafond === BigInt(51900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.exonerationPrevue === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2018_06_23.exonere === false))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2019_01_01.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2019_01_01.bareme, [BigInt(21800), BigInt(51900), BigInt(103700), BigInt(217900), BigInt(363200), BigInt(518700), BigInt(674500)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2019_01_01.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.baseMinimumPlancher === BigInt(21800)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.baseMinimumPlafond === BigInt(51900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_01_01.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2019_06_08.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2019_06_08.bareme, [BigInt(22100), BigInt(52600), BigInt(105000), BigInt(220700), BigInt(367900), BigInt(525400), BigInt(683300)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2019_06_08.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.baseMinimumPlancher === BigInt(22100)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.baseMinimumPlafond === BigInt(52600)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2019_06_08.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2020_07_25.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2020_07_25.bareme, [BigInt(22300), BigInt(53100), BigInt(106100), BigInt(222900), BigInt(371600), BigInt(530700), BigInt(690100)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2020_07_25.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.baseMinimumPlancher === BigInt(22300)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.baseMinimumPlafond === BigInt(53100)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_07_25.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2020_12_08.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2020_12_08.bareme, [BigInt(22300), BigInt(53100), BigInt(106100), BigInt(222900), BigInt(371600), BigInt(530700), BigInt(690100)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2020_12_08.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.baseMinimumPlancher === BigInt(22300)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.baseMinimumPlafond === BigInt(53100)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2020_12_08.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2021_06_12.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2021_06_12.bareme, [BigInt(22400), BigInt(53400), BigInt(106700), BigInt(224200), BigInt(373800), BigInt(533900), BigInt(694200)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2021_06_12.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.baseMinimumPlancher === BigInt(22400)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.baseMinimumPlafond === BigInt(53400)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2021_06_12.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2022_05_07.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2022_05_07.bareme, [BigInt(22700), BigInt(54200), BigInt(108300), BigInt(227600), BigInt(379400), BigInt(541900), BigInt(704600)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2022_05_07.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.baseMinimumPlancher === BigInt(22700)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.baseMinimumPlafond === BigInt(54200)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2022_05_07.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2023_06_03.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2023_06_03.bareme, [BigInt(23700), BigInt(56500), BigInt(113000), BigInt(237400), BigInt(395700), BigInt(565200), BigInt(734900)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2023_06_03.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.baseMinimumPlancher === BigInt(23700)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.baseMinimumPlafond === BigInt(56500)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2023_06_03.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2024_06_02.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2024_06_02.bareme, [BigInt(24300), BigInt(57900), BigInt(115800), BigInt(243300), BigInt(405600), BigInt(579300), BigInt(753300)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2024_06_02.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.baseMinimumPlancher === BigInt(24300)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.baseMinimumPlafond === BigInt(57900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2024_06_02.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2025_02_16.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2025_02_16.bareme, [BigInt(24300), BigInt(57900), BigInt(115800), BigInt(243300), BigInt(405600), BigInt(579300), BigInt(753300)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2025_02_16.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.baseMinimumPlancher === BigInt(24300)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.baseMinimumPlafond === BigInt(57900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_02_16.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2025_06_19.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2025_06_19.bareme, [BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2025_06_19.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.baseMinimumPlancher === BigInt(24700)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.baseMinimumPlafond === BigInt(58900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2025_06_19.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2026_01_01.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2026_01_01.bareme, [BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2026_01_01.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.baseMinimumPlancher === BigInt(24700)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.baseMinimumPlafond === BigInt(58900)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_01_01.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testRedactions1.r2026_07_01.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testRedactions1.r2026_07_01.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testRedactions1.r2026_07_01.seuilExoneration === BigInt(500000)))) {
+      testRedactions1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.chiffreAffairesSurDouzeMois === BigInt(400000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[1], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.tranche === BigInt(1)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[2], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.baseMinimumPlancher === BigInt(25000)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[3], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.baseMinimumPlafond === BigInt(59700)))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[4], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.exonerationPrevue === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[5], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
     }
     if ((!(testRedactions1.r2026_07_01.exonere === true))) {
       testRedactions1;
-      R.error("AssertionFailed", loc[6], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
     }
     testRedactionsTest = testRedactions1;
     return testRedactionsTest;
+  },
+  "TestTableau": () => {
+    let testTableau1!: TestTableau;
+    let testTableauTest!: TestTableau;
+    testTableau1 = testTableau({  });
+    if ((!R.eq(loc[1], testTableau1.veille2026_07.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTableau1.veille2026_07.bareme, [BigInt(24700), BigInt(58900), BigInt(117900), BigInt(247700), BigInt(412900), BigInt(589700), BigInt(766900)]))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.seuilExoneration === BigInt(500000)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.chiffreAffairesSurDouzeMois === BigInt(0)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.tranche === BigInt(1)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.baseMinimumPlancher === BigInt(24700)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.baseMinimumPlafond === BigInt(58900)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.exonerationPrevue === true))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.veille2026_07.exonere === true))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[1], testTableau1.premierJour2026_07.bornesTranches, [BigInt(1000000), BigInt(3260000), BigInt(10000000), BigInt(25000000), BigInt(50000000)]))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[1], "Automatic test for bornes_tranches: inconsistency between interpreter and runtime detected");
+    }
+    if ((!R.eq(loc[2], testTableau1.premierJour2026_07.bareme, [BigInt(25000), BigInt(59700), BigInt(119400), BigInt(250900), BigInt(418300), BigInt(597400), BigInt(776900)]))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[2], "Automatic test for barème: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.seuilExoneration === BigInt(500000)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[3], "Automatic test for seuil_exonération: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.chiffreAffairesSurDouzeMois === BigInt(0)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[4], "Automatic test for chiffre_affaires_sur_douze_mois: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.tranche === BigInt(1)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[5], "Automatic test for tranche: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.baseMinimumPlancher === BigInt(25000)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[6], "Automatic test for base_minimum_plancher: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.baseMinimumPlafond === BigInt(59700)))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[7], "Automatic test for base_minimum_plafond: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.exonerationPrevue === true))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[8], "Automatic test for exonération_prévue: inconsistency between interpreter and runtime detected");
+    }
+    if ((!(testTableau1.premierJour2026_07.exonere === true))) {
+      testTableau1;
+      R.error("AssertionFailed", loc[9], "Automatic test for exonéré: inconsistency between interpreter and runtime detected");
+    }
+    testTableauTest = testTableau1;
+    return testTableauTest;
   },
 }
 

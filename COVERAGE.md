@@ -11,11 +11,11 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**118 of 120 rule modules covered (98 %).** 40 constants named like legal values remain in modules that call `@kledg/law`.
+**119 of 121 rule modules covered (98 %).** 42 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 74 |
+| Calls @kledg/law | 75 |
 | Not suited | 8 |
 | No rule | 36 |
 | Local | 2 |
@@ -27,6 +27,7 @@ constants: they are listed under it, and counted below.
 
 ## Calls @kledg/law
 
+- `lib/accounting/pcg-labels.ts`: `PARIS_DAY`
 - `lib/annexe/build-annexe.ts`
 - `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/equity.ts`
@@ -58,7 +59,6 @@ constants: they are listed under it, and counted below.
 - `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
 - `lib/fixed-assets/manage-depreciation-records.service.ts`: `ALLOWANCE_DEBITS_FR`
-- `lib/fixed-assets/record-disposal.service.ts`
 - `lib/group/periods.ts`: `WHOLE_BP`
 - `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
@@ -91,6 +91,7 @@ constants: they are listed under it, and counted below.
 - `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
 - `lib/remuneration/social-contributions.ts`
+- `lib/remuneration/sources.ts`: `PASS_2026`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`: `PCG_LIST_DAY`
