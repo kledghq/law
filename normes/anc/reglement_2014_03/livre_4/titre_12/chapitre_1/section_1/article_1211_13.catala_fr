@@ -1,0 +1,111 @@
+> Module Pcg_1211_13
+
+## PCG (règlement ANC n° 2014-03), article 1211-13
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)_
+
+**Subventions d'investissement (comptes 131, 139, 747).** PCG, article
+1211-13, dans la consolidation de l'ANC au 1er janvier 2026, la seule version
+que ce dépôt tient. `Octroi` donne le compte crédité de la subvention (131)
+et dit que le débit va à un compte de tiers ou financier. `Reprise` donne
+l'écriture de la quote-part virée au résultat : débit de 139, crédit de 747.
+`Solde` dit si les comptes 131 et 139 se soldent l'un par l'autre : quand le
+crédit du premier égale le débit du second, et alors pour quel montant. Le
+rythme de la reprise est à l'article 312-1 (module Pcg_312_1). Le PCG ne dit
+rien de la subvention dont l'immobilisation sort de l'actif avant la fin de
+sa reprise (seul le règlement ANC n° 2015-04, pour le logement social, la
+reprend en entier dans l'exercice de la sortie ; l'article 42 septies du CGI
+le dit pour l'impôt) : ce cas n'est pas écrit ici.
+
+```catala-metadata
+déclaration champ d'application Octroi:
+  résultat compte_crédité contenu entier
+
+déclaration champ d'application Reprise:
+  entrée quote_part contenu argent
+  résultat compte_débité contenu entier
+  résultat compte_crédité contenu entier
+  résultat montant contenu argent
+
+déclaration champ d'application Solde:
+  # Crédit du compte 131 (subvention octroyée).
+  entrée crédit_131 contenu argent
+  # Débit du compte 139 (quotes-parts inscrites au compte de résultat).
+  entrée débit_139 contenu argent
+  résultat soldés contenu booléen
+  résultat montant contenu argent
+```
+
+```catala
+champ d'application Octroi:
+  définition compte_crédité égal à 131
+
+champ d'application Reprise:
+  définition compte_débité égal à 139
+  définition compte_crédité égal à 747
+  définition montant égal à quote_part
+
+champ d'application Solde:
+  définition soldés égal à crédit_131 = débit_139
+  définition montant égal à si soldés alors crédit_131 sinon 0 €
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 154
+
+13 : Subventions d’investissement
+
+Le compte 131 « Subventions d’investissement octroyées » est crédité de la
+subvention par le débit d'un compte de tiers ou d'un compte financier.
+
+Le compte 139 « Subventions d'investissement inscrites au compte de résultat »
+est débité par le crédit du compte 747 « Quote-part des subventions
+d'investissement virée au résultat de l'exercice ».
+
+Les comptes 131 et 139 sont soldés l'un par l'autre, lorsque le crédit du
+premier est égal au débit du second.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestOctroi:
+  résultat r contenu Octroi
+
+champ d'application TestOctroi:
+  définition r égal à résultat de Octroi
+  assertion r.compte_crédité = 131
+
+#[test]
+déclaration champ d'application TestReprise:
+  résultat r contenu Reprise
+
+champ d'application TestReprise:
+  définition r égal à résultat de Reprise avec { -- quote_part: 2 000 € }
+  assertion r.compte_débité = 139
+  assertion r.compte_crédité = 747
+  assertion r.montant = 2 000 €
+
+#[test]
+déclaration champ d'application TestSoldés:
+  résultat r contenu Solde
+
+champ d'application TestSoldés:
+  définition r égal à résultat de Solde avec {
+    -- crédit_131: 30 000 000 €
+    -- débit_139: 30 000 000 €
+  }
+  assertion r.soldés
+  assertion r.montant = 30 000 000 €
+
+#[test]
+déclaration champ d'application TestNonSoldés:
+  résultat r contenu Solde
+
+champ d'application TestNonSoldés:
+  définition r égal à résultat de Solde avec {
+    -- crédit_131: 10 000 €
+    -- débit_139: 8 000 €
+  }
+  assertion non r.soldés
+  assertion r.montant = 0 €
+```

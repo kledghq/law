@@ -14,6 +14,12 @@ montant étant d'abord arrondi à l'euro le plus proche :
 Le montant de chaque ligne (compte tenu du coefficient de déduction, ligne
 25A) est laissé au déclarant.
 
+CodeDeCase donne le code de chaque ligne du cadre (20 : 0702, 25 : 0059...) ;
+LigneDeLaRégularisation la ligne d'une régularisation : 18 (cadre I) pour la
+TVA à reverser, 25 pour un complément de déduction ou la taxe d'opérations
+impayées ou annulées, le cadre de la ligne 25 A pour le coefficient de
+taxation forfaitaire.
+
 ```catala-metadata
 déclaration champ d'application TvaDéductible:
   # Ligne 20 : déductions sur factures.
@@ -36,6 +42,42 @@ déclaration champ d'application TvaDéductible:
   résultat ligne_25 contenu argent
   résultat ligne_ae contenu argent
   résultat ligne_26 contenu argent
+
+déclaration énumération LigneDuCadreII:
+  -- Ligne20
+  -- Ligne21
+  -- Ligne23
+  -- Ligne24
+  -- Ligne25
+  -- LigneAE
+  -- Ligne2E
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreII
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
+
+déclaration énumération Régularisation:
+  # Factures d'avoirs fournisseurs, déductions opérées à tort : ligne 18
+  # (cadre I).
+  -- ReversementDeTaxeDéduite
+  # Complément de taxe déductible, déduction omise, variation du pourcentage
+  # de déduction, transferts de droits reçus : ligne 25.
+  -- ComplémentDeDéduction
+  # Taxe acquittée à tort, sur chèques impayés, ou à l'occasion de ventes ou
+  # services impayés, résiliés, annulés : ligne 25.
+  -- TaxeCollectéeÀRécupérer
+  -- CoefficientDeTaxationForfaitaire
+
+déclaration énumération LigneDeRégularisation:
+  -- Ligne18DuCadreI
+  -- Ligne25DuCadreII
+  # Le cadre de la ligne 25 A, qui n'a pas de case de montant.
+  -- CadreDeLaLigne25A
+
+déclaration champ d'application LigneDeLaRégularisation:
+  entrée régularisation contenu Régularisation
+  résultat ligne contenu LigneDeRégularisation
 ```
 
 ### Formulaire
@@ -266,6 +308,34 @@ champ d'application TvaDéductible:
   définition ligne_26 égal à ligne_22 + ligne_23 + ligne_24 + ligne_25 + ligne_ae
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne20: 702
+    -- Ligne21: 704
+    -- Ligne23: 703
+    -- Ligne24: 58
+    -- Ligne25: 59
+    -- LigneAE: 603
+    -- Ligne2E: 711
+
+champ d'application LigneDeLaRégularisation:
+  # Notice du cadre I, ligne 18 : « Indiquez notamment, les factures d'avoirs
+  # fournisseurs, les déductions opérées à tort » ; ligne 25 : « Doit être
+  # indiqué ici le complément de la taxe déductible », y compris « la taxe
+  # acquittée à l'occasion de ventes ou services définitivement impayés,
+  # résiliés, annulés » ; « Le coefficient de taxation forfaitaire doit être
+  # inscrit dans le cadre spécifique prévu à la ligne 25 A ».
+  définition ligne égal à
+    selon régularisation sous forme
+    -- ReversementDeTaxeDéduite: Ligne18DuCadreI
+    -- ComplémentDeDéduction: Ligne25DuCadreII
+    -- TaxeCollectéeÀRécupérer: Ligne25DuCadreII
+    -- CoefficientDeTaxationForfaitaire: CadreDeLaLigne25A
+```
+
 ### Tests
 
 ```catala
@@ -284,4 +354,24 @@ champ d'application TestTvaDéductible:
   }
   assertion r.ligne_22 = 6 011 €
   assertion r.ligne_26 = 25 006 313 €
+
+#[test]
+déclaration champ d'application TestCodesEtRégularisations:
+  résultat l25 contenu CodeDeCase
+  résultat avoir contenu LigneDeLaRégularisation
+  résultat impayé contenu LigneDeLaRégularisation
+  résultat coefficient contenu LigneDeLaRégularisation
+
+champ d'application TestCodesEtRégularisations:
+  définition l25 égal à résultat de CodeDeCase avec { -- ligne: Ligne25 }
+  définition avoir égal à résultat de LigneDeLaRégularisation avec {
+    -- régularisation: ReversementDeTaxeDéduite }
+  définition impayé égal à résultat de LigneDeLaRégularisation avec {
+    -- régularisation: TaxeCollectéeÀRécupérer }
+  définition coefficient égal à résultat de LigneDeLaRégularisation avec {
+    -- régularisation: CoefficientDeTaxationForfaitaire }
+  assertion l25.code = 59
+  assertion avoir.ligne sous forme Ligne18DuCadreI
+  assertion impayé.ligne sous forme Ligne25DuCadreII
+  assertion coefficient.ligne sous forme CadreDeLaLigne25A
 ```

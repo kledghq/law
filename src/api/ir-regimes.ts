@@ -544,6 +544,11 @@ export interface MileageAllowanceInput {
 }
 
 export interface MileageAllowance {
+  /**
+   * Heading of the row of the scale, as the table names the power column: "3 CV et moins" to "7 CV et plus" for a
+   * car, "1 ou 2 CV", "3, 4 ou 5 CV", "plus de 5 CV" for a motorcycle; null for a moped (one row, no heading).
+   */
+  powerLabel: string | null
   /** Band of the distance: 1 (up to 5 000 km for a car), 2, 3. */
   band: number
   /** Formula of the band: distance x rate + fixed. */
@@ -554,6 +559,19 @@ export interface MileageAllowance {
   /** 20 % for an electric vehicle (II, from the scale of the income of 2020), to the cent. */
   electricIncreaseCents: number
   amountCents: number
+}
+
+/** Headings of the rows of the scale of CGI annexe IV, art. 6 B (the same in every wording held). */
+const POWER_LABELS: Record<Mileage.Puissance['tag'], string | null> = {
+  TroisCVEtMoins: '3 CV et moins',
+  QuatreCV: '4 CV',
+  CinqCV: '5 CV',
+  SixCV: '6 CV',
+  SeptCVEtPlus: '7 CV et plus',
+  UnOuDeuxCV: '1 ou 2 CV',
+  TroisQuatreOuCinqCV: '3, 4 ou 5 CV',
+  PlusDeCinqCV: 'plus de 5 CV',
+  ToutesPuissances: null,
 }
 
 /** The mileage allowance (barème kilométrique) of a year's distance: the scale of CGI annexe IV, art. 6 B, set by the yearly arrêté, plus 20 % for an electric vehicle. The scale of the income of a year is the one in force on 31 December of the next year (each arrêté applies from the income of the year before its publication); held from the income of 2012. A trip within the year is the difference of the scale before and after it. */
@@ -575,6 +593,7 @@ export function mileageAllowance(input: MileageAllowanceInput): Dated<MileageAll
   const rate = band === 1 ? r.ligne.premier : band === 2 ? r.ligne.second : r.ligne.troisieme
   return {
     applicable: true, asOf, version: texte.tag, sources: [art('CGI, annexe IV, art. 6 B', MILEAGE_IDS[texte.tag])],
+    powerLabel: POWER_LABELS[r.puissanceDeLaLigne.tag],
     band, rate: ratio(rate), fixedCents: band === 2 ? cents(r.ligne.fixe) : 0,
     scaleCents: cents(r.montantBareme), electricIncreaseCents: cents(r.majoration), amountCents: cents(r.montant),
   }

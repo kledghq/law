@@ -4,4 +4,4 @@
 
 ## Articles
 
-- [Article 1213-39](article_1213_39.md)
+- [Article 1213-39](article_1213_39.catala_fr): in Catala, module Pcg_1213_39

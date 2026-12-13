@@ -30,6 +30,11 @@ estimée, le dernier acompte des grandes entreprises (95 % ou 98 % de l'impôt
 estimé), l'impôt de référence de la contribution sociale après abattement
 de 763 000 € et sa dispense (contribution n'excédant pas 3 000 €).
 
+Le champ LigneDImputation donne, pour chaque crédit ou réduction imputé sur
+l'acompte, sa ligne (A07 à A16) et le code de sa case (20 à 29) ;
+l'excédent du précédent exercice (A16) ne s'impute que sur le premier
+acompte de l'exercice.
+
 ```catala-metadata
 déclaration champ d'application RelevéDAcompte:
   # Bénéfice de référence taxé au taux normal, au taux réduit, résultat net
@@ -80,6 +85,37 @@ déclaration champ d'application RelevéDAcompte:
   résultat b11 contenu argent
   résultat c01 contenu argent
   résultat c03 contenu argent
+
+déclaration énumération Imputation:
+  -- CréditDImpôtCompétitivitéEmploi
+  -- ReportEnArrièreDeDéficit
+  -- CréditDImpôtInvestissementCorse
+  -- CréditDImpôtRecherche
+  -- RéductionDImpôtMécénat
+  -- RéductionDImpôtOutreMer
+  -- CréditDImpôtRechercheCollaborative
+  -- CréanceLogementLocatifIntermédiaire
+  -- RéductionDImpôtPrêtÀTauxZéroMobilité
+  -- ExcédentDuPrécédentExercice
+
+déclaration énumération LigneDuRelevé:
+  -- LigneA07
+  -- LigneA08
+  -- LigneA09
+  -- LigneA10
+  -- LigneA11
+  -- LigneA12
+  -- LigneA13
+  -- LigneA14
+  -- LigneA15
+  -- LigneA16
+
+déclaration champ d'application LigneDImputation:
+  entrée imputation contenu Imputation
+  résultat ligne contenu LigneDuRelevé
+  résultat code contenu entier
+  # « ne concerne que le 1er acompte de l'exercice en cours ».
+  résultat premier_acompte_seulement contenu booléen
 ```
 
 ### Formulaire
@@ -843,6 +879,37 @@ champ d'application RelevéDAcompte:
   définition c03 égal à c01 + (arrondi de plus_value_siic)
 ```
 
+```catala
+champ d'application LigneDImputation:
+  # Les lignes A07 à A16 de l'aide au calcul et leurs codes.
+  définition ligne égal à
+    selon imputation sous forme
+    -- CréditDImpôtCompétitivitéEmploi: LigneA07
+    -- ReportEnArrièreDeDéficit: LigneA08
+    -- CréditDImpôtInvestissementCorse: LigneA09
+    -- CréditDImpôtRecherche: LigneA10
+    -- RéductionDImpôtMécénat: LigneA11
+    -- RéductionDImpôtOutreMer: LigneA12
+    -- CréditDImpôtRechercheCollaborative: LigneA13
+    -- CréanceLogementLocatifIntermédiaire: LigneA14
+    -- RéductionDImpôtPrêtÀTauxZéroMobilité: LigneA15
+    -- ExcédentDuPrécédentExercice: LigneA16
+  définition code égal à
+    selon imputation sous forme
+    -- CréditDImpôtCompétitivitéEmploi: 20
+    -- ReportEnArrièreDeDéficit: 21
+    -- CréditDImpôtInvestissementCorse: 22
+    -- CréditDImpôtRecherche: 23
+    -- RéductionDImpôtMécénat: 24
+    -- RéductionDImpôtOutreMer: 26
+    -- CréditDImpôtRechercheCollaborative: 27
+    -- CréanceLogementLocatifIntermédiaire: 28
+    -- RéductionDImpôtPrêtÀTauxZéroMobilité: 29
+    -- ExcédentDuPrécédentExercice: 25
+  définition premier_acompte_seulement égal à
+    imputation sous forme ExcédentDuPrécédentExercice
+```
+
 ### Tests
 
 ```catala
@@ -930,6 +997,23 @@ champ d'application TestGrandeEntreprise:
   assertion r.b10 = 1 200 000 €
   assertion r.b11 = 1 176 000 €
   assertion r.c01 = 47 182 805 €
+
+#[test]
+déclaration champ d'application TestLignesDImputation:
+  résultat cir contenu LigneDImputation
+  résultat excédent contenu LigneDImputation
+
+champ d'application TestLignesDImputation:
+  définition cir égal à résultat de LigneDImputation avec {
+    -- imputation: CréditDImpôtRecherche }
+  définition excédent égal à résultat de LigneDImputation avec {
+    -- imputation: ExcédentDuPrécédentExercice }
+  assertion cir.ligne sous forme LigneA10
+  assertion cir.code = 23
+  assertion non cir.premier_acompte_seulement
+  assertion excédent.ligne sous forme LigneA16
+  assertion excédent.code = 25
+  assertion excédent.premier_acompte_seulement
 ```
 
 ```catala

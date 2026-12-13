@@ -46,8 +46,17 @@ validation : deux écritures validées le même jour se suivent dans l'ordre
 qu'on voudra. Le tableau du 7° écrit le champ 13 « Crédit », avec un accent :
 c'est le nom que le texte donne, repris tel quel.
 
+- CodageDesCaractères (XII 1°) : les jeux de caractères admis pour le
+  fichier, ASCII, ISO 8859-15 ou UTF-8 (l'EBCDIC du III 1° vaut pour les
+  copies du I, non pour ce fichier).
+- ZonesLiées (VII 1°, informations 7 et 8, 14 et 15, 17 et 18) : le libellé
+  du compte auxiliaire va avec son numéro, la date de lettrage avec le
+  lettrage, l'identifiant de la devise avec le montant en devise ; une zone
+  renseignée sans l'autre est signalée (lecture : le texte les décrit l'une
+  par l'autre, chacune « à blanc si non utilisé »).
+
 Laissé au texte : les supports (V, XIII), la description qui accompagne le
-fichier (II, XI), le jeu de caractères (III 1°, XII 1°), les séparateurs
+fichier (II, XI), les séparateurs
 d'enregistrement et de zone (VI 1°, que l'appelant applique : tabulation ou
 « | »), le format XML (VI 2°), le fichier scindé (XIII) et les fichiers
 séparés que le vérificateur peut demander aux grandes entreprises (XIV).
@@ -216,6 +225,40 @@ déclaration champ d'application NomDuFichier:
   interne texte contenu Texte
   # AAAAMMJJ du nom.
   résultat date_du_nom contenu date
+
+déclaration énumération JeuDeCaractères:
+  -- Ascii
+  -- Iso8859_15
+  # Unicode, norme ISO/CEI 10646, de type UTF-8.
+  -- Utf8
+  -- Ebcdic
+  -- AutreJeu
+
+déclaration champ d'application CodageDesCaractères:
+  entrée date_appréciation contenu date
+  entrée jeu contenu JeuDeCaractères
+  interne texte contenu Texte
+  résultat admis contenu booléen
+
+déclaration structure ZonesFacultatives:
+  # Informations 7 et 8 : compte auxiliaire, numéro et libellé.
+  donnée comp_aux_num contenu booléen
+  donnée comp_aux_lib contenu booléen
+  # Informations 14 et 15 : lettrage et date de lettrage.
+  donnée ecriture_let contenu booléen
+  donnée date_let contenu booléen
+  # Informations 17 et 18 : montant en devise et identifiant de la devise.
+  donnée montantdevise contenu booléen
+  donnée idevise contenu booléen
+
+déclaration champ d'application ZonesLiées:
+  entrée date_appréciation contenu date
+  # Pour chaque zone, si elle est renseignée.
+  entrée zones contenu ZonesFacultatives
+  interne texte contenu Texte
+  # Les zones renseignées sans la zone qui va avec elles.
+  résultat zones_seules contenu liste de Champ
+  résultat conforme contenu booléen
 ```
 
 ### Texte applicable
@@ -1267,6 +1310,50 @@ champ d'application NomDuFichier:
   # IX : « AAAAMMJJ la date de clôture de l'exercice comptable ».
   définition date_du_nom sous condition texte sous forme Lpfa47a1_2013_08_02
   conséquence égal à date_appréciation
+
+champ d'application CodageDesCaractères:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # XII 1° : « Les caractères utilisés appartiennent à l'un des jeux de
+  # caractères ASCII, norme ISO 8859-15 ou jeu de caractères unicode, norme
+  # ISO/ CEI 10646, de type UTF-8 ». L'EBCDIC du III 1° vaut pour les copies
+  # du I, non pour le fichier des écritures comptables.
+  définition admis sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    selon jeu sous forme
+    -- Ascii: vrai
+    -- Iso8859_15: vrai
+    -- Utf8: vrai
+    -- n'importe quel: faux
+
+champ d'application ZonesLiées:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Lecture : « Le libellé de compte auxiliaire » est celui du « numéro de
+  # compte auxiliaire », « La date de lettrage » celle du « lettrage de
+  # l'écriture », « L'identifiant de la devise » celui du « montant en
+  # devise » : chacune est à blanc si l'autre l'est.
+  définition zones_seules sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à
+    (si zones.comp_aux_num et non zones.comp_aux_lib
+     alors [CompAuxNum] sinon [])
+    ++ (si zones.comp_aux_lib et non zones.comp_aux_num
+        alors [CompAuxLib] sinon [])
+    ++ (si zones.ecriture_let et non zones.date_let
+        alors [EcritureLet] sinon [])
+    ++ (si zones.date_let et non zones.ecriture_let
+        alors [DateLet] sinon [])
+    ++ (si zones.montantdevise et non zones.idevise
+        alors [Montantdevise] sinon [])
+    ++ (si zones.idevise et non zones.montantdevise
+        alors [Idevise] sinon [])
+
+  définition conforme sous condition texte sous forme Lpfa47a1_2013_08_02
+  conséquence égal à nombre de zones_seules = 0
 ```
 
 ### Tests
@@ -1574,3 +1661,56 @@ champ d'application TestNom:
   }
   assertion r.date_du_nom = |2026-06-30|
 ```
+
+#[test]
+déclaration champ d'application TestJeuxAdmis:
+  résultat utf8 contenu CodageDesCaractères
+  résultat iso contenu CodageDesCaractères
+  résultat ebcdic contenu CodageDesCaractères
+  résultat avant contenu CodageDesCaractères
+
+champ d'application TestJeuxAdmis:
+  définition utf8 égal à résultat de CodageDesCaractères avec {
+    -- date_appréciation: |2025-12-31|
+    -- jeu: Utf8
+  }
+  définition iso égal à résultat de CodageDesCaractères avec {
+    -- date_appréciation: |2025-12-31|
+    -- jeu: Iso8859_15
+  }
+  définition ebcdic égal à résultat de CodageDesCaractères avec {
+    -- date_appréciation: |2025-12-31|
+    -- jeu: Ebcdic
+  }
+  définition avant égal à résultat de CodageDesCaractères avec {
+    -- date_appréciation: |2013-08-02|
+    -- jeu: Ascii
+  }
+  assertion utf8.admis
+  assertion iso.admis
+  assertion non ebcdic.admis
+  assertion avant.admis
+
+#[test]
+déclaration champ d'application TestZonesLiées:
+  résultat seule contenu ZonesLiées
+  résultat paires contenu ZonesLiées
+
+champ d'application TestZonesLiées:
+  définition seule égal à résultat de ZonesLiées avec {
+    -- date_appréciation: |2025-12-31|
+    -- zones: ZonesFacultatives {
+      -- comp_aux_num: vrai -- comp_aux_lib: vrai
+      -- ecriture_let: vrai -- date_let: faux
+      -- montantdevise: faux -- idevise: vrai }
+  }
+  définition paires égal à résultat de ZonesLiées avec {
+    -- date_appréciation: |2025-12-31|
+    -- zones: ZonesFacultatives {
+      -- comp_aux_num: vrai -- comp_aux_lib: vrai
+      -- ecriture_let: faux -- date_let: faux
+      -- montantdevise: vrai -- idevise: vrai }
+  }
+  assertion seule.zones_seules = [EcritureLet; Idevise]
+  assertion non seule.conforme
+  assertion paires.conforme

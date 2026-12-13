@@ -21,6 +21,7 @@ import * as A244QuaterW from '../generated/Cgi_244_quater_w.js'
 import * as A1668D from '../generated/Cgi_1668_d.js'
 import * as A223B from '../generated/Cgi_223_b.js'
 import * as A366L from '../generated/Cgian3_366_l.js'
+import * as Ann3_38 from '../generated/Cgian3_38.js'
 import * as A1649Undecies from '../generated/Cgi_1649_undecies.js'
 import * as Loi2008_29 from '../generated/Loi_2008_1443_29.js'
 import * as Loi2026_7 from '../generated/Loi_2026_103_7.js'
@@ -1274,4 +1275,77 @@ export function socialContributionInstalmentRates(input: { asOf: string }): Date
     const r = A1668D.parametresVersementsAnticipes({ dateAppreciationIn: asOf })
     return { ratePercent: percentOf(r.taux), instalments: Number(r.nombreDeVersements) }
   })
+}
+
+// Documents attached to the return of results (CGI ann. III, art. 38)
+
+export type ReturnRegime = 'normal' | 'simplified'
+
+export type ReturnDocument =
+  | 'balanceSheet' | 'incomeStatement' | 'simplifiedBalanceSheet' | 'simplifiedIncomeStatement'
+  | 'fixedAssets' | 'depreciation' | 'provisions' | 'maturities'
+  | 'holdersOfTenPercent' | 'subsidiariesAndHoldings' | 'valueAdded' | 'detailedInformation'
+  | 'taxResult' | 'deficitsAndNonDeductibleProvisions' | 'miscellaneous' | 'capitalGains'
+  | 'revaluationDifferences' | 'provisionsStatement' | 'nonDeductibleProvisions' | 'deficits'
+
+const DOCUMENTS: Record<Ann3_38.Document['tag'], ReturnDocument> = {
+  Bilan: 'balanceSheet',
+  CompteDeResultat: 'incomeStatement',
+  BilanSimplifie: 'simplifiedBalanceSheet',
+  CompteDeResultatSimplifie: 'simplifiedIncomeStatement',
+  TableauDesImmobilisations: 'fixedAssets',
+  TableauDesAmortissements: 'depreciation',
+  TableauDesProvisions: 'provisions',
+  EtatDesEcheancesDesCreancesEtDesDettes: 'maturities',
+  ListeDesDetenteursDAuMoinsDixPourCent: 'holdersOfTenPercent',
+  ListeDesFilialesEtParticipations: 'subsidiariesAndHoldings',
+  TableauDeLaValeurAjoutee: 'valueAdded',
+  InformationDetaillee: 'detailedInformation',
+  TableauDeDeterminationDuResultatFiscal: 'taxResult',
+  EtatDesDeficitsEtDesProvisionsNonDeductibles: 'deficitsAndNonDeductibleProvisions',
+  EtatDesRenseignementsDivers: 'miscellaneous',
+  TableauDesPlusValuesEtMoinsValues: 'capitalGains',
+  TableauDesEcartsDeReevaluation: 'revaluationDifferences',
+  ReleveDesProvisions: 'provisionsStatement',
+  ReleveDesProvisionsNonDeductibles: 'nonDeductibleProvisions',
+  EtatDesDeficits: 'deficits',
+}
+
+export interface ReturnAttachmentsInput {
+  /** Closing day of the fiscal year. */
+  asOf: string
+  /** Régime réel normal (CGI art. 53 A, II) or simplifié (art. 302 septies A bis, III). */
+  regime: ReturnRegime
+  /** A legal person (III: the two lists of holders and subsidiaries). */
+  legalPerson: boolean
+  /** Subject to II of CGI art. 1586 octies (the value-added table of II 3°). */
+  valueAddedDeclarant?: boolean
+  /** A revaluation was made (« le cas échéant »). */
+  revaluation?: boolean
+}
+
+/**
+ * The documents to attach to the return of results, in the order of CGI
+ * ann. III, art. 38, II (régime réel normal) or III (régime simplifié). The
+ * DGFiP table carrying each one (2050 to 2059-G, 2033-A to 2033-G) is not in
+ * the article.
+ */
+export function returnAttachments(input: ReturnAttachmentsInput): Dated<{ documents: ReturnDocument[] }> {
+  const asOf = day(input.asOf)
+  const { texte } = Ann3_38.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Ann3_38.documentsJoints({
+    dateAppreciationIn: asOf,
+    regimeIn: input.regime === 'normal' ? Ann3_38.Regime.ReelNormal(null) : Ann3_38.Regime.ReelSimplifie(null),
+    personneMoraleIn: input.legalPerson,
+    valeurAjouteeADeclarerIn: input.valueAddedDeclarant ?? false,
+    ecartsDeReevaluationIn: input.revaluation ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, ann. III, art. 38', 'LEGIARTI000026348040')],
+    documents: r.documents.map((d) => DOCUMENTS[d.tag]),
+  }
 }

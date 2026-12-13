@@ -31,7 +31,9 @@ entre 5 000 et 5 001 km (fraction de kilomètre) relève de la tranche
 suivante. Le montant est arrondi au centime, une fois pour le produit de la
 distance par le coefficient ; la majoration de 20 % est arrondie au centime
 à son tour. Une automobile de moins de 3 CV relève de « 3 CV et moins », une
-motocyclette de moins de 1 CV de « 1 ou 2 CV ». « (d *0, 3) » et
+motocyclette de moins de 1 CV de « 1 ou 2 CV ». `puissance_de_la_ligne` nomme
+la ligne du tableau (les intitulés sont les mêmes dans toutes les rédactions) ;
+la ligne unique des cyclomoteurs, sans intitulé, est ToutesPuissances. « (d *0, 3) » et
 « (d *0, 316) » se lisent d × 0,3 et d × 0,316. Reste à l'appréciation : la
 puissance administrative (carte grise), la distance retenue (trajets
 domicile-travail limités à 40 km sauf circonstances particulières, article
@@ -60,6 +62,19 @@ déclaration énumération Catégorie:
   -- Automobile
   -- Motocyclette
   -- Cyclomoteur
+
+# Ligne du barème où le véhicule figure, nommée par sa puissance
+# administrative dans le tableau (les cyclomoteurs n'ont qu'une ligne).
+déclaration énumération Puissance:
+  -- TroisCVEtMoins
+  -- QuatreCV
+  -- CinqCV
+  -- SixCV
+  -- SeptCVEtPlus
+  -- UnOuDeuxCV
+  -- TroisQuatreOuCinqCV
+  -- PlusDeCinqCV
+  -- ToutesPuissances
 
 # Une ligne du barème : d × premier jusqu'au premier seuil, (d × second) +
 # fixe jusqu'au second seuil, d × troisième au-delà.
@@ -105,6 +120,8 @@ déclaration champ d'application FraisKilométriques:
   résultat second_seuil_motocyclette contenu décimal
   résultat taux_majoration_électrique contenu décimal
   résultat ligne contenu Ligne
+  # Intitulé de la ligne dans le tableau (« 3 CV et moins », « 4 CV »...).
+  résultat puissance_de_la_ligne contenu Puissance
   résultat premier_seuil contenu décimal
   résultat second_seuil contenu décimal
   # 1, 2 ou 3.
@@ -514,6 +531,21 @@ champ d'application FraisKilométriques:
   définition second_seuil_automobile égal à 20000,0
   définition premier_seuil_motocyclette égal à 3000,0
   définition second_seuil_motocyclette égal à 6000,0
+  # Les mêmes intitulés dans toutes les rédactions tenues.
+  définition puissance_de_la_ligne égal à
+    selon catégorie sous forme
+    -- Automobile:
+      si puissance <= 3 alors TroisCVEtMoins
+      sinon si puissance = 4 alors QuatreCV
+      sinon si puissance = 5 alors CinqCV
+      sinon si puissance = 6 alors SixCV
+      sinon SeptCVEtPlus
+    -- Motocyclette:
+      si puissance <= 2 alors UnOuDeuxCV
+      sinon si puissance <= 5 alors TroisQuatreOuCinqCV
+      sinon PlusDeCinqCV
+    -- Cyclomoteur: ToutesPuissances
+
   définition premier_seuil égal à
     selon catégorie sous forme
     -- Automobile: premier_seuil_automobile
@@ -580,6 +612,7 @@ champ d'application TestBarème2023:
     -- date_appréciation: |2027-12-31| -- catégorie: Automobile
     -- puissance: 5 -- distance: 4000,0 -- électrique: faux }
   assertion cinq_cv.tranche = 1 et cinq_cv.montant = 2 544 €
+  assertion cinq_cv.puissance_de_la_ligne sous forme CinqCV
   définition limite égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2024-12-31| -- catégorie: Automobile
     -- puissance: 5 -- distance: 5000,0 -- électrique: faux }
@@ -594,6 +627,7 @@ champ d'application TestBarème2023:
     -- date_appréciation: |2026-12-31| -- catégorie: Automobile
     -- puissance: 9 -- distance: 20000,0 -- électrique: faux }
   assertion vingt_mille.tranche = 2 et vingt_mille.montant = 9 395 €
+  assertion vingt_mille.puissance_de_la_ligne sous forme SeptCVEtPlus
   définition sept_cv égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2026-12-31| -- catégorie: Automobile
     -- puissance: 7 -- distance: 25000,0 -- électrique: faux }
@@ -605,23 +639,28 @@ champ d'application TestBarème2023:
   assertion électrique.montant_barème = 4 225 €
   assertion électrique.majoration = 845 €
   assertion électrique.montant = 5 070 €
+  assertion électrique.puissance_de_la_ligne sous forme TroisCVEtMoins
   définition moto_1 égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
     -- puissance: 1 -- distance: 2000,0 -- électrique: faux }
   assertion moto_1.montant = 790 €
+  assertion moto_1.puissance_de_la_ligne sous forme UnOuDeuxCV
   définition moto_4 égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
     -- puissance: 4 -- distance: 4000,0 -- électrique: faux }
   assertion moto_4.montant = 1 486 €
+  assertion moto_4.puissance_de_la_ligne sous forme TroisQuatreOuCinqCV
   définition moto_6 égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2027-12-31| -- catégorie: Motocyclette
     -- puissance: 6 -- distance: 7000,0 -- électrique: faux }
   assertion moto_6.montant = 2 401 €
+  assertion moto_6.puissance_de_la_ligne sous forme PlusDeCinqCV
   # Cyclomoteur, 2 500 km : premier tranche (jusqu'à 3 000 km).
   définition cyclo égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2027-12-31| -- catégorie: Cyclomoteur
     -- puissance: 0 -- distance: 2500,0 -- électrique: faux }
   assertion cyclo.tranche = 1 et cyclo.montant = 787,50 €
+  assertion cyclo.puissance_de_la_ligne sous forme ToutesPuissances
   # Au-delà de 2^31 centimes : 50 000 000 km × 0,470 = 23 500 000 €, + 20 %.
   définition grand égal à résultat de FraisKilométriques avec {
     -- date_appréciation: |2027-12-31| -- catégorie: Automobile
@@ -653,6 +692,7 @@ champ d'application TestVersions:
     -- date_appréciation: |2023-04-08| -- catégorie: Automobile
     -- puissance: 4 -- distance: 10000,0 -- électrique: faux }
   assertion jour_2023.montant = 4 730 €
+  assertion jour_2023.puissance_de_la_ligne sous forme QuatreCV
   # Revenus de 2020 (barème du 15 février 2021) : majoration électrique,
   # 3 000 × 0,523 = 1 569 €, + 313,80 €.
   définition électrique_2020 égal à résultat de FraisKilométriques avec {
@@ -677,6 +717,7 @@ champ d'application TestVersions:
     -- date_appréciation: |2013-12-31| -- catégorie: Automobile
     -- puissance: 5 -- distance: 4000,0 -- électrique: faux }
   assertion an_2012.montant = 2 144 €
+  assertion an_2012.puissance_de_la_ligne sous forme CinqCV
   définition avant égal à
     (résultat de TexteApplicable avec
       { -- date_appréciation: |2013-04-09| }).texte
@@ -714,4 +755,16 @@ champ d'application TestBarème:
   assertion premier_jour.premier_seuil_motocyclette = 3000,0
   assertion premier_jour.second_seuil_motocyclette = 6000,0
   assertion premier_jour.taux_majoration_électrique = 20 %
+
+#[test]
+déclaration champ d'application TestLigneSixCV:
+  résultat r contenu FraisKilométriques
+
+champ d'application TestLigneSixCV:
+  # 6 CV, 1 000 km, barème du 27 mars 2023 : ligne « 6 CV », 665 €.
+  définition r égal à résultat de FraisKilométriques avec {
+    -- date_appréciation: |2024-12-31| -- catégorie: Automobile
+    -- puissance: 6 -- distance: 1000,0 -- électrique: faux }
+  assertion r.puissance_de_la_ligne sous forme SixCV
+  assertion r.montant = 665 €
 ```

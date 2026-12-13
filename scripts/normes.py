@@ -183,6 +183,21 @@ SOURCES.append({
     "first_page": 1,
     "footer": r"^Version du 1er janvier 2026$|^Version en vigueur au 1er janvier 2026$|^AUTORIT[ÉE]$|^DES NORMES COMPTABLES$|^\d+$",
 })
+# The PCG as it stood before règlement ANC n° 2022-06 (fiscal years opened
+# before 1 January 2025), from the ANC's consolidation of 1 January 2019: only
+# the articles apps need (only), checked like the others against the lines of
+# its PDF. Modules Pcg2019_<n>.
+SOURCES.append({
+    "folder": "reglement_2014_03_2019",
+    "title": "Règlement ANC n° 2014-03 du 5 juin 2014 relatif au plan comptable général, version consolidée du 1er janvier 2019 (articles tenus)",
+    "short": "PCG (règlement ANC n° 2014-03), version du 1er janvier 2019",
+    "in_force": "2019-01-01",
+    "file": "PCG_2019",
+    "url": "https://www.anc.gouv.fr/files/anc/files/1_Normes_fran%C3%A7aises/Reglements/Recueils/PCG_Janvier2019/PCG_2019.pdf",
+    "first_page": 9,
+    "footer": r"^PLAN COMPTABLE GENERAL VERSION CONSOLIDEE$|^Version du 1er janvier 2019$",
+    "only": ["932-1"],
+})
 # The other regulations from 2018, as published (most amend a regulation
 # above, whose consolidated version already includes them): one entry each
 # in anc_reglements.json, written from the first page of their PDF.
@@ -444,6 +459,9 @@ def plan(srcs):
         right = right_margin(lines)
         left_out = []
         arts = parse(lines, src, src["footer"], keep_doctrine=src.get("inline_doctrine", False), left_out=left_out)
+        if src.get("only"):
+            arts = [a for a in arts if a["num"] in src["only"]]
+            left_out = []
         doctrine = {}
         if src.get("doctrine"):
             dsrc = dict(src, first_page=1)
@@ -594,6 +612,8 @@ def cmd_sync(args):
 def module_prefix(path):
     """Module names are global in Catala: Pcg_214_13 for the PCG, Anc201407_1121_1 for another regulation."""
     reg = os.path.relpath(path, os.path.join(NORMES, "anc")).split(os.sep)[0]
+    if reg == "reglement_2014_03_2019":
+        return "Pcg2019"
     return "Pcg" if reg == "reglement_2014_03" else "Anc" + re.sub(r"[^0-9a-z]", "", reg.replace("reglement_", "").replace("recueil_", ""))
 
 

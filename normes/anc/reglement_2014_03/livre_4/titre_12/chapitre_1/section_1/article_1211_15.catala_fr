@@ -1,0 +1,113 @@
+> Module Pcg_1211_15
+
+## PCG (règlement ANC n° 2014-03), article 1211-15
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 1 : Comptes de capitaux : capitaux propres, autres fonds propres, emprunts et dettes assimilées (Classe 1)_
+
+**Provisions : le compte et ses contreparties.** PCG, article 1211-15, dans
+la consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `CompteDeProvision` donne, selon que la provision concerne
+l'exploitation, la gestion financière ou le résultat exceptionnel, le compte
+de provisions (15), le compte de dotation débité (681, 686, 687) et le compte
+de reprise crédité quand la provision est diminuée, annulée ou soldée (781,
+786, 787). Les subdivisions 151 « Provisions pour risques » et 152
+« Provisions pour charges » sont celles de la liste des comptes (article
+1121-1) ; le choix entre exploitation, finances et exceptionnel est un
+jugement sur l'objet de la provision, laissé à l'appelant.
+
+```catala-metadata
+déclaration énumération Rubrique:
+  -- Exploitation
+  -- Financière
+  -- Exceptionnelle
+
+déclaration champ d'application CompteDeProvision:
+  entrée rubrique contenu Rubrique
+  résultat compte contenu entier
+  résultat compte_de_dotation contenu entier
+  résultat compte_de_reprise contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 155
+
+15 : Provisions
+
+Lors de la constitution d'une provision, le compte de provisions est crédité
+par le débit :
+
+• du compte 681 « Dotations aux amortissements, aux dépréciations et aux
+provisions » lorsqu'elle concerne l'exploitation normale et courante de
+l’entité ;
+
+• du compte 686 « Dotations aux amortissements, aux dépréciations et aux
+provisions » lorsqu'elle affecte la gestion financière de l'entité ;
+
+• du compte 687 « Dotations aux amortissements, aux dépréciations et aux
+provisions » lorsqu'elle se rapporte au résultat exceptionnel.
+
+Il est réajusté à la fin de chaque exercice par :
+
+• le débit des comptes de dotations correspondants 681, 686 ou 687, lorsque le
+montant de la provision est augmenté ;
+
+• le crédit du compte 781 « Reprises sur amortissements, dépréciations et
+provisions (à inscrire dans les produits d’exploitation) », du compte 786 «
+Reprises sur dépréciations et provisions (à inscrire dans les produits
+financiers) » ou du compte 787 « Reprises sur dépréciations et provisions (à
+inscrire dans les produits exceptionnels) », lorsque le montant de la
+provision doit être diminué ou annulé, la provision étant devenue, en tout ou
+partie, sans objet.
+
+Lors de la réalisation du risque ou de la survenance de la charge, la
+provision antérieurement constituée est soldée par le crédit des comptes 781,
+786 ou 787. Corrélativement, la charge intervenue est inscrite au compte
+intéressé de la classe 6.
+
+```catala
+champ d'application CompteDeProvision:
+  # « Lors de la constitution d'une provision, le compte de provisions est
+  # crédité par le débit : du compte 681 [...] lorsqu'elle concerne
+  # l'exploitation normale et courante de l'entité ; du compte 686 [...]
+  # lorsqu'elle affecte la gestion financière de l'entité ; du compte 687
+  # [...] lorsqu'elle se rapporte au résultat exceptionnel. »
+  définition compte égal à 15
+  définition compte_de_dotation égal à
+    selon rubrique sous forme
+    -- Exploitation: 681
+    -- Financière: 686
+    -- Exceptionnelle: 687
+  # « le crédit du compte 781 [...], du compte 786 [...] ou du compte 787 »,
+  # quand la provision est diminuée ou annulée, et quand elle est soldée.
+  définition compte_de_reprise égal à
+    selon rubrique sous forme
+    -- Exploitation: 781
+    -- Financière: 786
+    -- Exceptionnelle: 787
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestExploitation:
+  résultat r contenu CompteDeProvision
+
+champ d'application TestExploitation:
+  définition r égal à résultat de CompteDeProvision avec {
+    -- rubrique: Exploitation
+  }
+  assertion r.compte = 15
+  assertion r.compte_de_dotation = 681
+  assertion r.compte_de_reprise = 781
+
+#[test]
+déclaration champ d'application TestExceptionnelle:
+  résultat r contenu CompteDeProvision
+
+champ d'application TestExceptionnelle:
+  définition r égal à résultat de CompteDeProvision avec {
+    -- rubrique: Exceptionnelle
+  }
+  assertion r.compte_de_dotation = 687
+  assertion r.compte_de_reprise = 787
+```

@@ -2,11 +2,11 @@
 
 [Code général des impôts, annexe III](../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../README.md) › [Première partie : Impôts d'État](../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../README.md) › [Chapitre Ier : Impôt sur le revenu](../README.md)
 
-234 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+234 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [III : Bénéfices industriels et commerciaux](iii/README.md): 70 articles
+- [III : Bénéfices industriels et commerciaux](iii/README.md): 70 articles, 1 in Catala
 - [II : Revenus fonciers](ii/README.md): 32 articles
 - [VI : Traitements, salaires, pensions et rentes viagères](vi/README.md): 13 articles
 - [V : Bénéfices de l'exploitation agricole](v/README.md): 26 articles

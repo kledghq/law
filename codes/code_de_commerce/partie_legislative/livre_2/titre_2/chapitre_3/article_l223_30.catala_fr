@@ -16,7 +16,8 @@ alinéa), quorum du quart des parts sur première convocation, du cinquième sur
 deuxième, et majorité des deux tiers des parts des associés présents ou
 représentés (troisième alinéa) ; pour une société constituée avant et qui n'a
 pas opté, au moins les trois quarts des parts sociales, sans quorum (deuxième
-alinéa).
+alinéa). `quorum_légal` donne la fraction légale (0,25 ou 0,2), Absent quand
+le texte n'en fixe pas.
 
 Lectures retenues : « constituée après la publication » se lit date de
 constitution postérieure au 3 août 2005 ; une part donne une voix. Restent à
@@ -66,6 +67,9 @@ déclaration champ d'application ModificationStatuts:
   résultat quorum_deuxième_convocation contenu décimal
   résultat majorité_régime_de_2005 contenu décimal
   résultat majorité_régime_antérieur contenu décimal
+  # Fraction des parts que le troisième alinéa exige présentes ou
+  # représentées (le quart, le cinquième) ; Absent sans quorum légal.
+  résultat quorum_légal contenu optionnel de décimal
   résultat quorum_atteint contenu booléen
   résultat adoptée contenu booléen
 ```
@@ -186,6 +190,17 @@ champ d'application ModificationStatuts:
   définition majorité_régime_antérieur
   sous condition non (texte sous forme AucunTexte)
   conséquence égal à 3,0 / 4,0
+
+  # Troisième alinéa : « le quart des parts et, sur deuxième convocation, le
+  # cinquième de celles-ci » ; pas de quorum légal ailleurs.
+  définition quorum_légal sous condition non (texte sous forme AucunTexte)
+  conséquence égal à
+    si régime_de_2005 et décision sous forme AutreModification
+    alors Présent contenu
+      (si deuxième_convocation alors quorum_deuxième_convocation
+       sinon quorum_première_convocation)
+    sinon Absent
+
   # Pas de quorum hors du troisième alinéa.
   étiquette sans_quorum
   définition quorum_atteint sous condition non (texte sous forme AucunTexte)
@@ -311,6 +326,7 @@ champ d'application TestQuorumQuartManqué:
     -- voix_pour: 249
     -- deuxième_convocation: faux
   }
+  assertion r.quorum_légal = Présent contenu 0,25
   assertion non r.quorum_atteint
   assertion non r.adoptée
 
@@ -330,6 +346,7 @@ champ d'application TestQuorumCinquième:
     -- voix_pour: 134
     -- deuxième_convocation: vrai
   }
+  assertion r.quorum_légal = Présent contenu 0,2
   assertion r.quorum_atteint
   assertion r.adoptée
 
@@ -350,6 +367,7 @@ champ d'application TestAncienRégimeTroisQuarts:
     -- deuxième_convocation: faux
   }
   assertion non r.régime_de_2005
+  assertion r.quorum_légal = Absent
   assertion r.adoptée
 
 #[test]

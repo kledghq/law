@@ -288,3 +288,62 @@ export function fecFileName(input: { siren: string; closingDate: string }): Date
   const r = Fec.nomDuFichier({ dateAppreciationIn: asOf })
   return { applicable: true, asOf: input.closingDate, version: texte.tag, sources: [SOURCE], fileName: `${input.siren}FEC${iso(r.dateDuNom).replace(/-/g, '')}` }
 }
+
+export type FecCharacterSet = 'ascii' | 'iso8859-15' | 'utf8' | 'ebcdic' | 'other'
+
+const CHARSETS: Record<FecCharacterSet, Fec.JeuDeCaracteres> = {
+  ascii: Fec.JeuDeCaracteres.Ascii(null),
+  'iso8859-15': Fec.JeuDeCaracteres.Iso8859_15(null),
+  utf8: Fec.JeuDeCaracteres.Utf8(null),
+  ebcdic: Fec.JeuDeCaracteres.Ebcdic(null),
+  other: Fec.JeuDeCaracteres.AutreJeu(null),
+}
+
+/**
+ * Whether the FEC may be encoded in this character set (XII 1°): ASCII,
+ * ISO 8859-15 or UTF-8. EBCDIC (III 1°) is for the copies of I, not for the
+ * file. `asOf`: the day the file is handed over.
+ */
+export function fecCharacterSet(input: { asOf: string; characterSet: FecCharacterSet }): Dated<{ allowed: boolean }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return noRule(input.asOf)
+  const r = Fec.codageDesCaracteres({ dateAppreciationIn: asOf, jeuIn: CHARSETS[input.characterSet] })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], allowed: r.admis }
+}
+
+/** Which optional fields of one line are filled. */
+export interface FecOptionalFields {
+  compAuxNum?: boolean
+  compAuxLib?: boolean
+  ecritureLet?: boolean
+  dateLet?: boolean
+  montantdevise?: boolean
+  idevise?: boolean
+}
+
+/**
+ * The paired fields of a line (VII 1°, fields 7 and 8, 14 and 15, 17 and
+ * 18): the auxiliary account label goes with its number, the lettering date
+ * with the lettering, the currency with the amount in currency. Reading: the
+ * text describes each by the other, each « à blanc si non utilisé »; one
+ * filled without the other is reported, by the field names of the article.
+ */
+export function fecPairedFields(input: { asOf: string; fields: FecOptionalFields }): Dated<{ conforming: boolean; unpaired: string[] }> {
+  const asOf = day(input.asOf)
+  const { texte } = Fec.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return noRule(input.asOf)
+  const f = input.fields
+  const r = Fec.zonesLiees({
+    dateAppreciationIn: asOf,
+    zonesIn: {
+      compAuxNum: f.compAuxNum ?? false,
+      compAuxLib: f.compAuxLib ?? false,
+      ecritureLet: f.ecritureLet ?? false,
+      dateLet: f.dateLet ?? false,
+      montantdevise: f.montantdevise ?? false,
+      idevise: f.idevise ?? false,
+    },
+  })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [SOURCE], conforming: r.conforme, unpaired: r.zonesSeules.map((c) => FIELD_NAMES[c.tag]) }
+}

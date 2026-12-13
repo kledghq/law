@@ -20,6 +20,11 @@ corriger.
 **Différences avec le millésime 2026.** Seule la mise en page diffère :
 mêmes lignes, mêmes codes, mêmes taux et mêmes totaux (lignes 16 et 19).
 
+CodeDeCase donne le code imprimé à côté de chaque ligne du cadre (01 :
+0037, 5A : 0207, 18 : 0600...) ; LigneDuTaux la ligne qui porte un taux,
+selon que l'opération est réalisée en France métropolitaine (en Corse ou
+non), dans les DOM ou sur des produits pétroliers (notice, ligne 09).
+
 ```catala-metadata
 déclaration champ d'application TvaBrute:
   # Taxe due de chaque ligne 5A à 13, dans l'ordre du formulaire, avant arrondi.
@@ -36,6 +41,53 @@ déclaration champ d'application TvaBrute:
   résultat ligne_18 contenu argent
   résultat ligne_ad contenu argent
   résultat ligne_19 contenu argent
+
+déclaration énumération LigneDuCadreI:
+  -- Ligne01
+  -- Ligne02
+  -- Ligne03
+  -- Ligne3A
+  -- Ligne3B
+  -- Ligne04
+  -- Ligne4B
+  -- Ligne4D
+  -- Ligne5A
+  -- Ligne5B
+  -- Ligne06
+  -- Ligne6C
+  -- Ligne07
+  -- Ligne08
+  -- Ligne09
+  -- Ligne9A
+  -- Ligne10
+  -- LigneAA
+  -- LigneAB
+  -- LigneAC
+  -- Ligne11
+  -- Ligne12
+  -- Ligne13
+  -- Ligne17
+  -- Ligne18
+  -- LigneAD
+
+déclaration champ d'application CodeDeCase:
+  entrée ligne contenu LigneDuCadreI
+  # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
+  résultat code contenu entier
+
+déclaration énumération Lieu:
+  -- FranceMétropolitaine
+  -- Dom
+  # Mises à la consommation de produits pétroliers.
+  -- ProduitsPétroliers
+
+déclaration champ d'application LigneDuTaux:
+  entrée lieu contenu Lieu
+  # Pour la France métropolitaine : opération réalisée en Corse.
+  entrée corse contenu booléen
+  # Le taux, en pour cent.
+  entrée taux contenu décimal
+  résultat ligne contenu optionnel de LigneDuCadreI
 ```
 
 ### Formulaire
@@ -371,6 +423,69 @@ champ d'application TvaBrute:
   définition ligne_19 égal à ligne_16 + ligne_17 + ligne_18 + ligne_ad
 ```
 
+```catala
+champ d'application CodeDeCase:
+  # Les codes que le formulaire imprime à côté de chaque ligne.
+  définition code égal à
+    selon ligne sous forme
+    -- Ligne01: 37
+    -- Ligne02: 32
+    -- Ligne03: 33
+    -- Ligne3A: 47
+    -- Ligne3B: 49
+    -- Ligne04: 34
+    -- Ligne4B: 43
+    -- Ligne4D: 29
+    -- Ligne5A: 207
+    -- Ligne5B: 208
+    -- Ligne06: 105
+    -- Ligne6C: 151
+    -- Ligne07: 201
+    -- Ligne08: 100
+    -- Ligne09: 950
+    -- Ligne9A: 152
+    -- Ligne10: 900
+    -- LigneAA: 30
+    -- LigneAB: 40
+    -- LigneAC: 44
+    -- Ligne11: 970
+    -- Ligne12: 980
+    -- Ligne13: 981
+    -- Ligne17: 983
+    -- Ligne18: 600
+    -- LigneAD: 602
+
+champ d'application LigneDuTaux:
+  # « 5A Taux normal 20 % », « 06 Taux réduit 5,5 % », « 6C Taux réduit
+  # 10 % » ; DOM : « 07 Taux normal 8,5 % », « 08 Taux réduit 2,1 % » ;
+  # notice, ligne 09 : « taux particulier de 2,1 % ou aux taux de 0,90 %,
+  # 2,10 %, ou 10 % pour les opérations réalisées en Corse. Les entreprises
+  # établies dans les DOM utilisent aussi cette ligne pour déclarer les
+  # opérations soumises au taux de 1,05 % ou au taux de 1,75 % » ; produits
+  # pétroliers : « 5B Taux normal 20 % », « 9A Taux réduit 13 % ».
+  définition ligne égal à
+    selon lieu sous forme
+    -- FranceMétropolitaine:
+      si corse alors
+        (si taux = 0,9 ou taux = 2,1 ou taux = 10,0
+         alors Présent contenu Ligne09 sinon Absent)
+      sinon
+        (si taux = 20,0 alors Présent contenu Ligne5A
+         sinon si taux = 5,5 alors Présent contenu Ligne06
+         sinon si taux = 10,0 alors Présent contenu Ligne6C
+         sinon si taux = 2,1 alors Présent contenu Ligne09
+         sinon Absent)
+    -- Dom:
+      si taux = 8,5 alors Présent contenu Ligne07
+      sinon si taux = 2,1 alors Présent contenu Ligne08
+      sinon si taux = 1,05 ou taux = 1,75 alors Présent contenu Ligne09
+      sinon Absent
+    -- ProduitsPétroliers:
+      si taux = 20,0 alors Présent contenu Ligne5B
+      sinon si taux = 13,0 alors Présent contenu Ligne9A
+      sinon Absent
+```
+
 ### Tests
 
 ```catala
@@ -403,4 +518,31 @@ champ d'application TestMontantNégatif:
   }
   assertion r.montant_négatif
   assertion r.ligne_16 = 97 €
+
+#[test]
+déclaration champ d'application TestCodesEtTaux:
+  résultat l01 contenu CodeDeCase
+  résultat l18 contenu CodeDeCase
+  résultat normal contenu LigneDuTaux
+  résultat corse contenu LigneDuTaux
+  résultat dom contenu LigneDuTaux
+  résultat inconnu contenu LigneDuTaux
+
+champ d'application TestCodesEtTaux:
+  définition l01 égal à résultat de CodeDeCase avec { -- ligne: Ligne01 }
+  définition l18 égal à résultat de CodeDeCase avec { -- ligne: Ligne18 }
+  définition normal égal à résultat de LigneDuTaux avec {
+    -- lieu: FranceMétropolitaine -- corse: faux -- taux: 20,0 }
+  définition corse égal à résultat de LigneDuTaux avec {
+    -- lieu: FranceMétropolitaine -- corse: vrai -- taux: 10,0 }
+  définition dom égal à résultat de LigneDuTaux avec {
+    -- lieu: Dom -- corse: faux -- taux: 1,75 }
+  définition inconnu égal à résultat de LigneDuTaux avec {
+    -- lieu: FranceMétropolitaine -- corse: vrai -- taux: 20,0 }
+  assertion l01.code = 37
+  assertion l18.code = 600
+  assertion normal.ligne = Présent contenu Ligne5A
+  assertion corse.ligne = Présent contenu Ligne09
+  assertion dom.ligne = Présent contenu Ligne09
+  assertion inconnu.ligne = Absent
 ```

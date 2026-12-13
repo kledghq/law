@@ -1,7 +1,7 @@
 /** VAT rules: franchise en base, CA3 periodicity, deduction coefficient. */
 
 import * as R from '@kledg/catala-runtime'
-import { art, cents, count, day, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
+import { art, cents, count, day, iso, money, optionalCents, type CeilingPair, type Dated, type LawSource } from './common.js'
 import * as Cgi293B from '../generated/Cgi_293_b.js'
 import * as CibsL2333 from '../generated/Cibs_l233_3.js'
 import * as Ca3 from '../generated/Cgi_287.js'
@@ -21,6 +21,9 @@ import * as FilingDayCgi from '../generated/Cgian4_39.js'
 import * as RateCibs from '../generated/Cibs_l213_151.js'
 import * as PartDom from '../generated/Cgi_296_bis.js'
 import * as PartCorse from '../generated/Cgi_297.js'
+import * as Ord202512474 from '../generated/Ordonnance_2025_1247_49.js'
+import * as Rate281quater from '../generated/Cgi_281_quater.js'
+import * as Rate281sexies from '../generated/Cgi_281_sexies.js'
 import * as PartAgri from '../generated/Cibs_l213_167.js'
 import * as PartEnergy from '../generated/Cibs_l213_190.js'
 import * as PartPress from '../generated/Cibs_l213_212.js'
@@ -356,9 +359,15 @@ export interface VatRates {
   intermediateBp: number
   /** Taux réduit (CGI 278-0 bis). */
   reducedBp: number
-  /** Taux très réduit; from 2027 only (CIBS L213-151): before, the 2,1 % rates are set article by article. */
+  /**
+   * Taux très réduit (CIBS L213-151) from 2027. Before, in mainland France
+   * and Corsica, the 2,1 % that CGI 281 quater (medicines reimbursed by
+   * social security, from its version of 31 December 2012) and 281 sexies
+   * (from 31 March 2001) set: the same rate in both. Absent overseas before
+   * 2027 and when neither article applies.
+   */
   superReducedBp?: number
-  /** Taux nul; from 2027 only (CIBS L213-151). */
+  /** Taux nul; from 2027 only (CIBS L213-151): no CGI article sets a 0 % rate before (exemptions are not a rate). */
   zeroBp?: number
   /**
    * The taux particuliers of the territory, highest first: Corsica 13 % and
@@ -414,8 +423,48 @@ export function vatRates(input: { asOf: string; territory: VatTerritory }): Date
     particularBp = t297.tag === 'AucunTexte' ? undefined : particularOf('corsica', [PartCorse.tauxParticuliers({ dateAppreciationIn: asOf })])
     if (t297.tag !== 'AucunTexte') sources.push(art('CGI, art. 297', 'LEGIARTI000048827176'))
   }
+  const a = { dateAppreciationIn: asOf }
+  const superReduced: number[] = []
+  if (Rate281quater.texteApplicable(a).texte.tag !== 'AucunTexte') {
+    superReduced.push(bp(Rate281quater.taux(a).taux))
+    sources.push(art('CGI, art. 281 quater', 'LEGIARTI000028416981'))
+  }
+  if (Rate281sexies.texteApplicable(a).texte.tag !== 'AucunTexte') {
+    superReduced.push(bp(Rate281sexies.taux(a).taux))
+    sources.push(art('CGI, art. 281 sexies', 'LEGIARTI000006309516'))
+  }
+  if (new Set(superReduced).size > 1) throw new Error('CGI 281 quater and 281 sexies give two rates')
   return { applicable: true, asOf: input.asOf, version: t278.tag, sources,
-    normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(particularBp ? { particularBp } : {}) }
+    normalBp: bp(normal), intermediateBp: bp(intermediate), reducedBp: bp(reduced), ...(superReduced.length ? { superReducedBp: superReduced[0] } : {}), ...(particularBp ? { particularBp } : {}) }
+}
+
+// Entry into force of the recodification of VAT in the CIBS (ordonnance n° 2025-1247, art. 49)
+
+const ORD_2025_1247_49: Record<Exclude<Ord202512474.Texte['tag'], 'AucunTexte'>, string> = {
+  Ordonnance2025124749_2025_12_21: 'LEGIARTI000053100911',
+  Ordonnance2025124749_2026_07_29: 'LEGIARTI000054587047',
+}
+
+/**
+ * The day ordonnance n° 2025-1247 (VAT moved from the CGI to the CIBS)
+ * enters into force, by the wording of its article 49 in force on `asOf`
+ * (any day): 1 September 2026 in the original wording, 1 January 2027 from
+ * the wording of 29 July 2026; and whether it is in force on `asOf`. The
+ * provisions article 49 excepts, which have their own dates, are left out.
+ * Not applicable before 21 December 2025.
+ */
+export function cibsVatEntryIntoForce(asOf: string): Dated<{ entryIntoForce: string; inForce: boolean }> {
+  const t = Ord202512474.texteApplicable({ dateAppreciationIn: day(asOf) }).texte
+  if (t.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Ord202512474.entreeEnVigueur({ dateAppreciationIn: day(asOf) })
+  return {
+    applicable: true,
+    asOf,
+    version: t.tag,
+    sources: [art('Ordonnance n° 2025-1247 du 17 décembre 2025, art. 49', ORD_2025_1247_49[t.tag])],
+    entryIntoForce: iso(r.dateDEntreeEnVigueur),
+    inForce: r.enVigueur,
+  }
 }
 
 // Day of the monthly or quarterly return (CIBS art. A161-29 and A161-30; CGI ann. IV art. 39 until 2024)

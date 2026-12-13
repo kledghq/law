@@ -1,0 +1,90 @@
+> Module Pcg_1231_88
+
+## PCG (règlement ANC n° 2014-03), article 1231-88
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre III : Comptes spéciaux (Classe 8)_
+
+**Résultat en instance d'affectation (compte 88).** PCG, article 1231-88,
+dans la consolidation de l'ANC au 1er janvier 2026. `Compte` donne le compte
+88, que l'entité peut utiliser (« peut être utilisé ») pour l'affectation du
+résultat de l'exercice précédent : son usage reste au choix de l'entité.
+
+Dates : la consolidation est celle du règlement ANC n° 2022-06, applicable
+aux exercices ouverts à compter du 1er janvier 2025 (son article 27) ; la date
+d'appréciation est le premier jour de l'exercice. Avant, le même compte
+figurait à l'article 948-88 de l'ancienne numérotation, qui n'est pas tenu
+ici : aucun texte ne s'applique.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Consolidation2026
+
+déclaration champ d'application TexteApplicable:
+  # Premier jour de l'exercice.
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Compte:
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat compte contenu optionnel de entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  # Règlement ANC n° 2022-06, article 27 : exercices ouverts à compter du
+  # 1er janvier 2025.
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Consolidation2026
+
+champ d'application Compte:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition compte égal à
+    si texte sous forme AucunTexte alors Absent sinon Présent contenu 88
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 183
+
+88 : Résultat en instance d'affectation
+
+Le compte 88 « Résultat en instance d'affectation » peut être utilisé par
+l'entité pour l'affectation du résultat de l'exercice précédent.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestCompte:
+  résultat r contenu Compte
+
+champ d'application TestCompte:
+  définition r égal à résultat de Compte avec {
+    -- date_appréciation: |2025-01-01|
+  }
+  assertion r.applicable
+  assertion r.compte = Présent contenu 88
+
+
+#[test]
+déclaration champ d'application TestAvant2025:
+  résultat r contenu Compte
+
+champ d'application TestAvant2025:
+  définition r égal à résultat de Compte avec {
+    -- date_appréciation: |2024-12-31|
+  }
+  assertion non r.applicable
+  assertion r.compte = Absent
+
+```

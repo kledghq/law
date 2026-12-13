@@ -2,7 +2,7 @@
 
 [Code général des impôts, annexe III](../../../../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../../../../README.md) › [Première partie : Impôts d'État](../../../../README.md) › [Titre premier : Impôts directs et taxes assimilées](../../../README.md) › [Chapitre Ier : Impôt sur le revenu](../../README.md) › [Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus](../README.md)
 
-70 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+70 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
@@ -21,7 +21,7 @@
 - [C : Provisions pour hausse des prix](c/README.md): 5 articles
 - [C bis : Provisions pour dépréciation des titres de participation et des immeubles de placement](c_bis/README.md): 1 article
 - [K : Révision des bilans (loi n° 59-1472 du 28 décembre 1959)](k/README.md): 1 article
-- [L : Déclarations et documents](l/README.md): 3 articles
+- [L : Déclarations et documents](l/README.md): 3 articles, 1 in Catala
 - [M : Renseignements à fournir par les entreprises à l'appui de la déclaration prévue à l'article 53 A du code général des impôts](m/README.md): 12 articles
 - [M bis : Renseignements à fournir par les entreprises sur les états de suivi et de situation de propriété prévus à l'article 54 septies du code général des impôts](m_bis/README.md): 1 article
 - [N : Renseignements à fournir par les entreprises à l'appui de la déclaration prévue à l'article 54 octies du code général des impôts](n/README.md): 1 article
