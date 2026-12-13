@@ -9,10 +9,14 @@
 _Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
 
 **Petites et moyennes entreprises, et la catégorie d'une entreprise.** Code
-de commerce, article L123-16, rédaction en vigueur depuis le 24 mai 2019
-(LEGIARTI000038611029), vérifiée le 12 décembre 2026 dans la base LEGI. Les
-seuils sont ceux de l'article D123-200, à la date d'ouverture de l'exercice
-dont on établit les comptes ; « deux des trois seuils », « sur une base
+de commerce, article L123-16, en deux rédactions vérifiées le 13 décembre 2026
+dans la base LEGI : celle du 2 février 2014 (LEGIARTI000028556283,
+ordonnance n° 2014-86), qui ne définit que les petites entreprises, et celle
+du 24 mai 2019 (LEGIARTI000038611029), qui ajoute les moyennes entreprises.
+Les seuils sont ceux de l'article D123-200, à la date d'ouverture de
+l'exercice dont on établit les comptes (lecture étendue à la rédaction de
+2014, dont l'ordonnance vise « les comptes afférents aux exercices clos à
+compter du 31 décembre 2013 et déposés à compter du 1er avril 2014 ») ; « deux des trois seuils », « sur une base
 annuelle » et « deux exercices consécutifs » se lisent comme à l'article
 L123-16-1 (champ DansLesSeuils du module Ccom_l123_16_1).
 
@@ -21,11 +25,16 @@ et L123-16-1 : micro, petite, moyenne, ou au-delà (« grande », que ces
 articles ne nomment pas). Chaque jeu de seuils se lit séparément : la
 situation au regard de l'un ne change que si elle change sur les deux
 derniers exercices ; sinon vaut celle que donnait la catégorie de
-l'exercice précédent (entrée `catégorie_antérieure`).
+l'exercice précédent (entrée `catégorie_antérieure`). Sous la rédaction de
+2014, aucune entreprise n'est « moyenne » : au-delà des seuils des petites
+entreprises, la catégorie est « grande ». Non exprimé : la règle de la note
+de 2014, qui écarte pour les comptes déposés en 2014 le troisième alinéa
+(deux exercices consécutifs).
 
 ```catala-metadata
 déclaration énumération Texte:
   -- AucunTexte
+  -- Ccom2014
   -- Ccom2019
 
 déclaration énumération Catégorie:
@@ -69,7 +78,12 @@ champ d'application TexteApplicable:
   étiquette avant_kledg
   définition texte égal à AucunTexte
 
+  étiquette ccom_2014
   exception avant_kledg
+  définition texte sous condition date_appréciation >= |2014-02-02|
+  conséquence égal à Ccom2014
+
+  exception ccom_2014
   définition texte sous condition date_appréciation >= |2019-05-24|
   conséquence égal à Ccom2019
 
@@ -80,6 +94,39 @@ champ d'application CatégorieEntreprise:
   définition seuils égal à
     résultat de Ccom_d123_200.Seuils avec
       { -- date_appréciation: date_appréciation }
+```
+
+### Version du 2014-02-02 au 2019-05-24 | LEGIARTI000028556283
+
+Les petites entreprises peuvent, dans des conditions fixées par un règlement
+de l'Autorité des normes comptables, adopter une présentation simplifiée de
+leurs comptes annuels.
+
+Sont des petites entreprises au sens du présent article les commerçants,
+personnes physiques ou personnes morales, pour lesquels, au titre du dernier
+exercice comptable clos et sur une base annuelle, deux des trois seuils
+suivants, dont le niveau et les modalités de calcul sont fixés par décret, ne
+sont pas dépassés : le total du bilan, le montant net du chiffre d'affaires ou
+le nombre moyen de salariés employés au cours de l'exercice.
+
+Lorsqu'une entreprise dépasse ou cesse de dépasser deux de ces trois seuils,
+cette circonstance n'a d'incidence que si elle se produit pendant deux
+exercices consécutifs.
+
+```catala
+champ d'application CatégorieEntreprise:
+  définition petite sous condition texte sous forme Ccom2014 conséquence égal à
+    (résultat de Situation avec {
+      -- exercice: exercice
+      -- exercice_précédent: exercice_précédent
+      -- seuil: seuils.petite
+      -- dans_les_seuils_antérieurement:
+        catégorie_antérieure sous forme Micro ou catégorie_antérieure sous forme Petite
+    }).dans_les_seuils
+
+  # Pas de moyennes entreprises dans cette rédaction.
+  définition moyenne sous condition texte sous forme Ccom2014 conséquence égal à
+    faux
 ```
 
 ### Version à compter du 2019-05-24 | LEGIARTI000038611029
@@ -149,12 +196,15 @@ champ d'application CatégorieEntreprise:
     }).dans_les_seuils
 
   définition moyenne sous condition texte sous forme Ccom2019 conséquence égal à
-    (résultat de Situation avec {
-      -- exercice: exercice
-      -- exercice_précédent: exercice_précédent
-      -- seuil: seuils.moyenne
-      -- dans_les_seuils_antérieurement: non (catégorie_antérieure sous forme Grande)
-    }).dans_les_seuils
+    selon seuils.moyenne sous forme
+    -- Absent: faux
+    -- Présent contenu seuil_moyenne:
+      (résultat de Situation avec {
+        -- exercice: exercice
+        -- exercice_précédent: exercice_précédent
+        -- seuil: seuil_moyenne
+        -- dans_les_seuils_antérieurement: non (catégorie_antérieure sous forme Grande)
+      }).dans_les_seuils
 
   définition catégorie égal à
     si micro alors Micro
@@ -167,8 +217,12 @@ champ d'application CatégorieEntreprise:
         { -- exercice: exercice -- seuil: seuils.micro }).dans_les_seuils alors Micro
     sinon si (résultat de Ccom_l123_16_1.DansLesSeuils avec
         { -- exercice: exercice -- seuil: seuils.petite }).dans_les_seuils alors Petite
-    sinon si (résultat de Ccom_l123_16_1.DansLesSeuils avec
-        { -- exercice: exercice -- seuil: seuils.moyenne }).dans_les_seuils alors Moyenne
+    sinon si (selon seuils.moyenne sous forme
+        -- Absent: faux
+        -- Présent contenu seuil_moyenne:
+          (résultat de Ccom_l123_16_1.DansLesSeuils avec
+            { -- exercice: exercice -- seuil: seuil_moyenne }).dans_les_seuils)
+      alors Moyenne
     sinon Grande
 ```
 
@@ -182,8 +236,64 @@ déclaration champ d'application TestAvant:
 champ d'application TestAvant:
   définition texte égal à
     (résultat de TexteApplicable avec
-      { -- date_appréciation: |2019-05-23| }).texte
+      { -- date_appréciation: |2014-02-01| }).texte
   assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestVeille2019:
+  résultat texte contenu Texte
+
+champ d'application TestVeille2019:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2019-05-23| }).texte
+  assertion texte sous forme Ccom2014
+
+#[test]
+déclaration champ d'application TestPetite2016:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestPetite2016:
+  # Exercice ouvert en 2016 : seuils de 2014 (4 M€ de bilan, 8 M€ de chiffre
+  # d'affaires, 50 salariés), petite deux ans de suite.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2016-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 3 900 000 € -- chiffre_affaires: 7 900 000 € -- salariés: 60 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 3 000 000 € -- chiffre_affaires: 6 000 000 € -- salariés: 40 -- durée_mois: 12 }
+    -- catégorie_antérieure: Petite
+  }
+  assertion r.catégorie sous forme Petite
+
+#[test]
+déclaration champ d'application TestAuDelà2016:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestAuDelà2016:
+  # 5 M€ de bilan et 10 M€ de chiffre d'affaires deux ans de suite : petite
+  # sous les seuils de 2019, au-delà sous ceux de 2014, sans moyenne
+  # entreprise.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2016-01-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- catégorie_antérieure: Grande
+  }
+  assertion r.catégorie_de_l_exercice sous forme Grande
+  assertion r.catégorie sous forme Grande
+
+#[test]
+déclaration champ d'application TestPetite2019:
+  résultat r contenu CatégorieEntreprise
+
+champ d'application TestPetite2019:
+  # Les mêmes chiffres, exercice ouvert le 1er juin 2019 : petite.
+  définition r égal à résultat de CatégorieEntreprise avec {
+    -- date_appréciation: |2019-06-01|
+    -- exercice: Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- exercice_précédent: Présent contenu Ccom_l123_16_1.Exercice { -- total_bilan: 5 000 000 € -- chiffre_affaires: 10 000 000 € -- salariés: 30 -- durée_mois: 12 }
+    -- catégorie_antérieure: Grande
+  }
+  assertion r.catégorie sous forme Petite
 
 #[test]
 déclaration champ d'application TestPetiteDeuxAns:
