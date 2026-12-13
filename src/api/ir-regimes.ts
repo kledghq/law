@@ -529,6 +529,23 @@ export function feesReturnDue(input: { asOf: string; paymentYear: number; result
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CGI, art. 240, 1', 'LEGIARTI000030751913')], due: iso(r.dateLimiteDeDroitCommun), dueWithResultsReturn: iso(r.dateLimiteParDerogation) }
 }
 
+/**
+ * Whether the sums paid in a year to one beneficiary go on the fees return
+ * (DAS2). CGI art. 240 sets no threshold (and CGI ann. III art. 41 duovicies,
+ * sometimes cited, was repealed in 2004 and dealt with land gains): the
+ * threshold is doctrine, BOI-BIC-DECLA-30-70-20, § 140 (publication of
+ * 12 February 2025), 2 400 € a year from the 2024 income, 1 200 € before;
+ * it binds the administration (LPF L80 A), not the judge.
+ */
+export function feesReturnThreshold(input: { paymentYear: number; paidCents: number }): Dated<{ thresholdCents: number; toDeclare: boolean }> {
+  const r = Fees.seuilDoctrinal({ anneeDeVersementIn: count(input.paymentYear, 'paymentYear'), sommesVerseesIn: money(input.paidCents, 'paidCents') })
+  return {
+    applicable: true, asOf: `${input.paymentYear}-12-31`, version: 'BOI-BIC-DECLA-30-70-20-20250212',
+    sources: [{ label: 'BOI-BIC-DECLA-30-70-20, § 140 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/8661-PGP.html/identifiant=BOI-BIC-DECLA-30-70-20-20250212' }],
+    thresholdCents: cents(r.seuil), toDeclare: r.aDeclarer,
+  }
+}
+
 const FINE_IDS: Versions<Fine.Texte> = {
   Cgi1736_2019_01_01: 'LEGIARTI000037526138',
   Cgi1736_2019_06_08: 'LEGIARTI000038686385',

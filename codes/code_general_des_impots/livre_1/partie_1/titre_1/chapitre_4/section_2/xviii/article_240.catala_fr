@@ -12,10 +12,17 @@ quatrième alinéa), et rappelle la dérogation : la déclaration peut être
 souscrite en même temps que la déclaration de résultats, dont la date est une
 entrée.
 
-L'article ne fixe aucun seuil de montant par bénéficiaire : la dispense des
-sommes ne dépassant pas un montant par an et par bénéficiaire (1 200 € puis
-2 400 €) vient de la doctrine administrative (BOI-BIC-DECLA-30-70-20), que ce
-module ne porte pas. Laissé à l'appréciation : la nature des sommes à
+L'article ne fixe aucun seuil de montant par bénéficiaire, et l'article 41
+duovicies de l'annexe III, parfois cité, est abrogé depuis 2004 et portait
+sur les plus-values de terrains : la dispense des sommes ne dépassant pas un
+montant par an et par bénéficiaire vient de la seule doctrine administrative
+(BOI-BIC-DECLA-30-70-20, § 140, publication du 12 février 2025, citée mot
+pour mot plus bas ; la doctrine lie l'administration, livre des procédures
+fiscales, article L. 80 A, non le juge). Le champ SeuilDoctrinal la porte :
+2 400 € par an et par bénéficiaire à compter des revenus 2024, 1 200 €
+auparavant selon la remarque du même paragraphe ; il dit si des sommes
+versées à un bénéficiaire sont à déclarer. La version antérieure du document
+n'est pas tenue : le seuil de 1 200 € n'est donné que par cette remarque. Laissé à l'appréciation : la nature des sommes à
 déclarer, le recours à la déclaration sociale nominative (1, troisième
 alinéa) et les cas de l'article 89 (cession, cessation, décès). L'amende pour
 défaut de déclaration est à l'article 1736, I, 1. Rédaction en vigueur depuis
@@ -29,6 +36,15 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+# Doctrine : BOI-BIC-DECLA-30-70-20, § 140.
+déclaration champ d'application SeuilDoctrinal:
+  # Année civile de versement des sommes.
+  entrée année_de_versement contenu entier
+  # Sommes versées dans l'année au même bénéficiaire.
+  entrée sommes_versées contenu argent
+  résultat seuil contenu argent
+  résultat à_déclarer contenu booléen
 
 déclaration champ d'application DéclarationHonoraires:
   entrée date_appréciation contenu date
@@ -111,6 +127,30 @@ champ d'application DéclarationHonoraires:
     date_limite_déclaration_de_résultats
 ```
 
+### Doctrine administrative : BOI-BIC-DECLA-30-70-20, § 140
+
+BOI-BIC-DECLA-30-70-20, publication en vigueur depuis le 12 février 2025
+(bofip/bic/decla/boi_bic_decla_30_70_20.md,
+https://bofip.impots.gouv.fr/bofip/8661-PGP.html/identifiant=BOI-BIC-DECLA-30-70-20-20250212),
+I, C, « Seuil de déclaration par an pour un même bénéficiaire » :
+
+**140** À compter des revenus 2024 déclarés en 2025, seules sont portées sur
+la déclaration les sommes supérieures à 2 400 € versées par an pour un même
+bénéficiaire.
+
+**Remarque :** Antérieurement, le seuil de déclaration était de 1 200 € par
+an pour un même bénéficiaire
+
+```catala
+champ d'application SeuilDoctrinal:
+  # « À compter des revenus 2024 [...] 2 400 € » ; « Antérieurement, [...]
+  # 1 200 € »
+  définition seuil égal à
+    si année_de_versement >= 2024 alors 2 400 € sinon 1 200 €
+  # « seules sont portées sur la déclaration les sommes supérieures à »
+  définition à_déclarer égal à sommes_versées > seuil
+```
+
 ### Tests
 
 ```catala
@@ -147,4 +187,23 @@ champ d'application TestDates:
   assertion versements_2025.date_limite_par_dérogation = |2026-05-05|
   assertion versements_2026.date_limite_de_droit_commun = |2027-01-31|
   assertion versements_2026.date_limite_par_dérogation = |2027-05-04|
+```
+
+```catala
+#[test]
+déclaration champ d'application TestSeuilDoctrinal:
+  résultat au_seuil contenu SeuilDoctrinal
+  résultat au_dessus contenu SeuilDoctrinal
+  résultat en_2023 contenu SeuilDoctrinal
+
+champ d'application TestSeuilDoctrinal:
+  définition au_seuil égal à résultat de SeuilDoctrinal avec {
+    -- année_de_versement: 2026 -- sommes_versées: 2 400 € }
+  définition au_dessus égal à résultat de SeuilDoctrinal avec {
+    -- année_de_versement: 2026 -- sommes_versées: 2 400,01 € }
+  définition en_2023 égal à résultat de SeuilDoctrinal avec {
+    -- année_de_versement: 2023 -- sommes_versées: 2 000 € }
+  assertion non au_seuil.à_déclarer
+  assertion au_dessus.à_déclarer
+  assertion en_2023.seuil = 1 200 € et en_2023.à_déclarer
 ```
