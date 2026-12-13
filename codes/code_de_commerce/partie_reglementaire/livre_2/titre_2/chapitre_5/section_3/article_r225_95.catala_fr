@@ -1,0 +1,136 @@
+> Module Ccom_r225_95
+
+## Code de commerce, article R225-95
+
+_Partie réglementaire ; LIVRE II : Des sociétés commerciales et des groupements d'intérêt économique. ; TITRE II : Dispositions particulières aux diverses sociétés commerciales. ; Chapitre V : Des sociétés anonymes. ; Section 3 : Des assemblées d'actionnaires._
+
+**Feuille de présence aux assemblées d'actionnaires.** Le champ
+FeuilleDePrésence dit que l'assemblée tient une feuille de présence (1° à 4°),
+émargée par les actionnaires présents et les mandataires et certifiée exacte
+par le bureau, l'émargement n'étant pas requis lorsque l'assemblée se tient
+exclusivement par visioconférence ou par des moyens de télécommunication
+(article L. 225-103-1). Rédaction en vigueur depuis le 3 mars 2018, vérifiée
+le 13 décembre 2026 dans la base LEGI de la DILA ; avant, pas de règle tenue.
+Les mentions de la feuille ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccomr22595_2018_03_03
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application FeuilleDePrésence:
+  entrée date_appréciation contenu date
+  # L'assemblée se tient exclusivement par visioconférence ou par des moyens
+  # de télécommunication (L. 225-103-1).
+  entrée exclusivement_à_distance contenu booléen
+  interne texte contenu Texte
+  résultat feuille_requise contenu booléen
+  résultat émargement_requis contenu booléen
+  résultat certifiée_par_le_bureau contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-03-03|
+  conséquence égal à Ccomr22595_2018_03_03
+```
+
+### Version à compter du 2018-03-03 | LEGIARTI000036665438
+
+La feuille de présence aux assemblées d'actionnaires contient les mentions
+suivantes :
+
+1° Les nom, prénom usuel et domicile de chaque actionnaire présent ou réputé
+présent à raison de sa participation à l'assemblée selon les modalités prévues
+au II de l'article L. 225-107 ou à l'article L. 225-103-1, le nombre d'actions
+dont il est titulaire, ainsi que le nombre de voix attaché à ces actions ;
+
+2° Les nom, prénom usuel et domicile de chaque actionnaire représenté, le
+nombre d'actions dont il est titulaire, ainsi que le nombre de voix attaché à
+ces actions ;
+
+3° Les nom, prénom usuel et domicile de chaque mandataire, le nombre d'actions
+de ses mandants, ainsi que le nombre de voix attaché à ces actions ;
+
+4° Les nom, prénom usuel et domicile de chaque actionnaire ayant adressé à la
+société un formulaire de vote par correspondance, ainsi que le nombre
+d'actions dont il est titulaire et le nombre de voix attaché à ces actions.
+
+Le bureau de l'assemblée peut annexer à la feuille de présence, le cas
+échéant, sous format électronique ou numérisé la procuration ou le formulaire
+de vote par correspondance portant les nom, prénom usuel et domicile de chaque
+actionnaire mandant ou votant par correspondance, le nombre d'actions dont il
+est titulaire et le nombre de voix attaché à ces actions. Dans ce cas, le
+bureau de l'assemblée indique le nombre des pouvoirs et des formulaires de
+vote par correspondance annexés à cette feuille ainsi que le nombre des
+actions et des droits de vote correspondant aux procurations et aux
+formulaires. La feuille de présence, les pouvoirs et les formulaires de vote à
+distance sont consultables sous format papier, ou, le cas échéant, numérisé ou
+électronique.
+
+La feuille de présence, dûment émargée par les actionnaires présents et les
+mandataires, est certifiée exacte par le bureau de l'assemblée.
+
+Toutefois, lorsque l'assemblée se tient exclusivement par visioconférence ou
+par des moyens de télécommunication dans les conditions prévues à l'article L.
+225-103-1, l'émargement par les actionnaires n'est pas requis.
+
+```catala
+champ d'application FeuilleDePrésence:
+  définition texte égal à
+    (résultat de TexteApplicable avec { -- date_appréciation: date_appréciation }).texte
+  # « La feuille de présence aux assemblées d'actionnaires contient les
+  # mentions suivantes »
+  définition feuille_requise égal à non (texte sous forme AucunTexte)
+  # « dûment émargée par les actionnaires présents et les mandataires, est
+  # certifiée exacte par le bureau » ; « Toutefois, lorsque l'assemblée se
+  # tient exclusivement par visioconférence [...], l'émargement par les
+  # actionnaires n'est pas requis. »
+  définition émargement_requis égal à
+    non (texte sous forme AucunTexte) et non exclusivement_à_distance
+  définition certifiée_par_le_bureau égal à non (texte sous forme AucunTexte)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2018-03-02| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestFeuille:
+  résultat premier_jour contenu FeuilleDePrésence
+  résultat à_distance contenu FeuilleDePrésence
+  résultat veille contenu FeuilleDePrésence
+
+champ d'application TestFeuille:
+  définition premier_jour égal à résultat de FeuilleDePrésence avec
+    { -- date_appréciation: |2018-03-03| -- exclusivement_à_distance: faux }
+  définition à_distance égal à résultat de FeuilleDePrésence avec
+    { -- date_appréciation: |2026-12-13| -- exclusivement_à_distance: vrai }
+  définition veille égal à résultat de FeuilleDePrésence avec
+    { -- date_appréciation: |2018-03-02| -- exclusivement_à_distance: faux }
+  assertion premier_jour.feuille_requise et premier_jour.émargement_requis
+  assertion à_distance.feuille_requise et non à_distance.émargement_requis
+  assertion non veille.feuille_requise
+```

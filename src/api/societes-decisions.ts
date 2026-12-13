@@ -24,6 +24,11 @@ import * as SarlDocs from '../generated/Ccom_r223_18.js'
 import * as SarlCall from '../generated/Ccom_r223_20.js'
 import * as SaCall from '../generated/Ccom_r225_69.js'
 import * as SaTellers from '../generated/Ccom_r225_101.js'
+import * as SncRegister from '../generated/Ccom_r221_3.js'
+import * as SarlMinutes from '../generated/Ccom_r223_24.js'
+import * as EurlRegister from '../generated/Ccom_r223_26.js'
+import * as SaMinutes from '../generated/Ccom_r225_106.js'
+import * as SaAttendance from '../generated/Ccom_r225_95.js'
 import * as CivilCall from '../generated/Decret_78_704_40.js'
 import * as CivilAccounts from '../generated/Decret_78_704_41.js'
 import * as CivilReport from '../generated/Civil_1856.js'
@@ -703,4 +708,78 @@ export function soleAssociate(input: { asOf: string; form: 'SARL' | 'SAS'; assoc
   }
   const sources = sarl ? [art('Code de commerce, art. L223-1', 'LEGIARTI000019291708')] : [art('Code de commerce, art. L227-1', SAS_IDS[texte] ?? 'LEGIARTI000048535177')]
   return { applicable: true, asOf: input.asOf, version: texte, sources, soleAssociate: r.associeUnique, exercisesCollectivePowers: r.pouvoirsExercesParLAssocieUnique }
+}
+
+// Minutes, registers and attendance sheet of the approval (C. com. R221-3, R223-24, R223-26, R225-95, R225-106)
+
+export interface ApprovalRecords {
+  /** Where the decision is recorded: the special register of the minutes (SARL, SA) or the register of the associé unique (EURL). */
+  register: 'minutes' | 'soleAssociate'
+  /** The register is numbered and initialled (coté et paraphé): R221-3 al. 1 (SARL), R223-26 al. 1 (EURL); null for the SA, whose R225-22 is not held. */
+  numberedAndInitialled: boolean | null
+  /** Numbered loose leaves allowed instead of a bound register (R221-3 al. 2); null for the EURL and the SA. */
+  looseLeavesAllowed: boolean | null
+  /** The register may be kept in electronic form with an advanced electronic signature and time-stamping (R221-3 al. 3, R223-26 al. 3); null for the SA. */
+  electronicAllowed: boolean | null
+  /** Who signs: the gérants (R223-24 al. 3), the members of the bureau (R225-106 al. 1), the associé unique (R223-26). */
+  signedBy: 'managers' | 'bureau' | 'soleAssociate'
+  /** Written consultation of a SARL: each associé's answer is annexed to the minutes (R223-24 al. 2). */
+  writtenAnswersAnnexed: boolean
+  /** Agreements of L223-19 entered in the register of the associé unique (R223-26 al. 2). */
+  agreementsInRegister: boolean
+  /** Attendance sheet of an assembly of shareholders (R225-95): required for the SA, none otherwise. */
+  attendanceSheet: boolean
+  /** The shareholders present sign the sheet, unless the assembly is held only remotely (R225-95, last alinéa). */
+  attendanceSignatures: boolean
+}
+
+/**
+ * How the decision approving the accounts is recorded, by form: SARL, the
+ * minutes signed by the gérants on the special register of R221-3 (R223-24),
+ * the answers annexed after a written consultation; EURL, the register of the
+ * associé unique (R223-26); SA, the minutes signed by the bureau on a special
+ * register (R225-106) and an attendance sheet certified by the bureau
+ * (R225-95). Versions held from 2020-01-01 (R221-3, R223-26), 2009-02-28
+ * (R223-24), 2019-11-04 (R225-106), 2018-03-03 (R225-95): before, `applicable`
+ * is false.
+ */
+export function approvalRecords(input: { asOf: string; form: 'SARL' | 'EURL' | 'SA'; writtenConsultation?: boolean; remoteOnly?: boolean }): Dated<ApprovalRecords> {
+  const asOf = day(input.asOf)
+  const no = { applicable: false as const, asOf: input.asOf }
+  if (input.form === 'SARL') {
+    const t = SarlMinutes.texteApplicable({ dateAppreciationIn: asOf }).texte
+    const reg = SncRegister.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (t.tag === 'AucunTexte' || reg.tag === 'AucunTexte') return no
+    const pv = SarlMinutes.procesVerbal({ dateAppreciationIn: asOf, consultationEcriteIn: input.writtenConsultation ?? false })
+    const r = SncRegister.registre({ dateAppreciationIn: asOf })
+    return {
+      applicable: true, asOf: input.asOf, version: t.tag,
+      sources: [art('Code de commerce, art. R223-24', 'LEGIARTI000020316738'), art('Code de commerce, art. R221-3', 'LEGIARTI000039412365')],
+      register: 'minutes', numberedAndInitialled: pv.registreDeLArticleR221_3 && r.registreSpecialCoteEtParaphe,
+      looseLeavesAllowed: r.feuillesMobilesPermises, electronicAllowed: r.formeElectroniquePermise, signedBy: 'managers',
+      writtenAnswersAnnexed: pv.reponsesAnnexees, agreementsInRegister: false, attendanceSheet: false, attendanceSignatures: false,
+    }
+  }
+  if (input.form === 'EURL') {
+    const t = EurlRegister.texteApplicable({ dateAppreciationIn: asOf }).texte
+    if (t.tag === 'AucunTexte') return no
+    const r = EurlRegister.registre({ dateAppreciationIn: asOf })
+    return {
+      applicable: true, asOf: input.asOf, version: t.tag, sources: [art('Code de commerce, art. R223-26', 'LEGIARTI000039412425')],
+      register: 'soleAssociate', numberedAndInitialled: r.coteEtParaphe, looseLeavesAllowed: null, electronicAllowed: r.formeElectroniquePermise,
+      signedBy: 'soleAssociate', writtenAnswersAnnexed: false, agreementsInRegister: r.conventionsPortees, attendanceSheet: false, attendanceSignatures: false,
+    }
+  }
+  const t = SaMinutes.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const sheet = SaAttendance.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (t.tag === 'AucunTexte' || sheet.tag === 'AucunTexte') return no
+  const pv = SaMinutes.procesVerbal({ dateAppreciationIn: asOf })
+  const f = SaAttendance.feuilleDePresence({ dateAppreciationIn: asOf, exclusivementADistanceIn: input.remoteOnly ?? false })
+  return {
+    applicable: true, asOf: input.asOf, version: t.tag,
+    sources: [art('Code de commerce, art. R225-106', 'LEGIARTI000039371637'), art('Code de commerce, art. R225-95', 'LEGIARTI000036665438')],
+    register: 'minutes', numberedAndInitialled: null, looseLeavesAllowed: null, electronicAllowed: null,
+    signedBy: pv.signeParLeBureau ? 'bureau' : 'managers', writtenAnswersAnnexed: false, agreementsInRegister: false,
+    attendanceSheet: f.feuilleRequise, attendanceSignatures: f.emargementRequis,
+  }
 }
