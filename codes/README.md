@@ -72,7 +72,7 @@ Articles in force on 2026-12-13 or later. Written by `python3 -I scripts/law.py 
 - [Code général de la fonction publique](code_general_de_la_fonction_publique/README.md): 4248 articles
 - [Code général de la propriété des personnes publiques](code_general_de_la_propriete_des_personnes_publiques/README.md): 1131 articles
 - [Code général des collectivités territoriales](code_general_des_collectivites_territoriales/README.md): 6654 articles, 2 in Catala
-- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 82 in Catala
+- [Code général des impôts](code_general_des_impots/README.md): 2415 articles, 83 in Catala
 - [Code général des impôts, annexe I](code_general_des_impots_annexe_1/README.md): 71 articles
 - [Code général des impôts, annexe II](code_general_des_impots_annexe_2/README.md): 675 articles, 9 in Catala
 - [Code général des impôts, annexe III](code_general_des_impots_annexe_3/README.md): 1108 articles, 2 in Catala

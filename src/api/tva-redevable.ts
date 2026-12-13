@@ -1,9 +1,10 @@
 /**
  * Who owes French VAT and where: the person liable (reverse charge), import
- * VAT on the return, the 10 000 EUR threshold of EU distance sales, and the
- * place of supply of services. CGI art. 283, 1695, 258 A, 259 and 259 D up to
- * 2026; from 2027 the CIBS articles that take over (L215-5, L231-38, L217-7,
- * L232-16, L232-18, L211-92, L211-93).
+ * VAT on the return, the 10 000 EUR threshold of EU distance sales, the
+ * place of supply of services, and the one-stop shop of the Union. CGI art.
+ * 283, 1695, 258 A, 259 and 259 D up to 2026, 298 sexdecies G; from 2027
+ * the CIBS articles that take over (L215-5, L231-38, L217-7, L232-16,
+ * L232-18, L211-92, L211-93).
  */
 
 import { art, cents, day, iso, money, type Dated } from './common.js'
@@ -12,6 +13,7 @@ import * as Cgi1695 from '../generated/Cgi_1695.js'
 import * as Cgi258A from '../generated/Cgi_258_a.js'
 import * as Cgi259 from '../generated/Cgi_259.js'
 import * as Cgi259D from '../generated/Cgi_259_d.js'
+import * as Cgi298SexdeciesG from '../generated/Cgi_298_sexdecies_g.js'
 import * as CibsL21130 from '../generated/Cibs_l211_30.js'
 import * as CibsL21131 from '../generated/Cibs_l211_31.js'
 import * as CibsL21192 from '../generated/Cibs_l211_92.js'
@@ -409,4 +411,106 @@ export function servicePlace(input: ServicePlaceInput): Dated<{ inFrance: boolea
   const of = (l: Location) => ({ france: I.EnFrance, abroad: I.HorsDeFrance, none: I.Aucune })[l](null)
   const r = Cgi259.lieuPrestation({ dateAppreciationIn: asOf, preneurAssujettiIn: input.customerTaxable, siegeIn: of(input.seat), etablissementStableIn: of(establishment), domicileEnFranceIn: input.residenceInFrance ?? false })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art(`CGI, art. 259, ${input.customerTaxable ? '1°' : '2°'}`, 'LEGIARTI000021642728')], inFrance: r.situeEnFrance, decidingParty: r.partieDeterminante.tag === 'LePreneur' ? 'customer' : 'supplier' }
+}
+
+// One-stop shop of the Union (OSS, guichet unique; CGI art. 298 sexdecies G)
+
+const CGI_298_SEXDECIES_G_IDS = { Cgi298sexdeciesg2015_01_01: 'LEGIARTI000021642665', Cgi298sexdeciesg2021_07_01: 'LEGIARTI000041471209' } as const
+
+/**
+ * An operation of a taxable person established in France, as CGI art. 298
+ * sexdecies G, I sorts them:
+ * - `services`: a supply of services to a non-taxable person;
+ * - `distanceSale`: an intra-Community distance sale of goods (from 2021-07-01);
+ * - `facilitatedSupply`: a supply of goods facilitated by an electronic interface (from 2021-07-01).
+ */
+export type OssOperation = 'services' | 'distanceSale' | 'facilitatedSupply'
+
+const OSS_OPERATIONS: Record<OssOperation, () => Cgi298SexdeciesG.Operation> = {
+  services: () => Cgi298SexdeciesG.Operation.PrestationDeServices(null),
+  distanceSale: () => Cgi298SexdeciesG.Operation.VenteADistanceIntracommunautaire(null),
+  facilitatedSupply: () => Cgi298SexdeciesG.Operation.LivraisonFaciliteeParUneInterface(null),
+}
+
+export interface OssSchemeInput {
+  /** Day of the operation. */
+  asOf: string
+  operation: OssOperation
+  /** Seat of the economic activity or a fixed establishment in France; default true. */
+  establishedInFrance?: boolean
+  /** `services`: the customer is not a taxable person; default true. */
+  customerNonTaxable?: boolean
+  /** `services`: the place of taxation is in a member state other than France; default true. */
+  taxableInAnotherMemberState?: boolean
+  /** `services`: the seller has its seat or a fixed establishment in the member state of consumption; default false. */
+  establishedInConsumptionState?: boolean
+  /** `services`, until 2021-06-30: a telecommunication, broadcasting or electronic service of art. 259 D; default false. */
+  electronicService?: boolean
+  /** `facilitatedSupply`: the transport starts and ends in the same member state; default false. */
+  sameStateTransport?: boolean
+}
+
+export interface OssScheme {
+  /** The operation may be declared and paid through the one-stop shop. */
+  eligible: boolean
+  /** The calendar quarter of its return (yyyy-mm-dd). */
+  periodStart: string
+  periodEnd: string
+}
+
+/** Whether an operation may go through the one-stop shop of the Union, and the quarter of its return (CGI art. 298 sexdecies G, I and V). */
+export function ossScheme(input: OssSchemeInput): Dated<OssScheme> {
+  const asOf = day(input.asOf)
+  const { texte } = Cgi298SexdeciesG.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgi298SexdeciesG.regimeParticulier({
+    dateAppreciationIn: asOf,
+    operationIn: OSS_OPERATIONS[input.operation](),
+    etabliEnFranceIn: input.establishedInFrance ?? true,
+    destinataireNonAssujettiIn: input.customerNonTaxable ?? true,
+    imposableDansUnAutreEtatMembreIn: input.taxableInAnotherMemberState ?? true,
+    etabliDansLEtatDeConsommationIn: input.establishedInConsumptionState ?? false,
+    serviceDeLArticle259DIn: input.electronicService ?? false,
+    departEtArriveeDansLeMemeEtatIn: input.sameStateTransport ?? false,
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 298 sexdecies G', CGI_298_SEXDECIES_G_IDS[texte.tag])],
+    eligible: r.peutSePrevaloir,
+    periodStart: iso(r.debutPeriode),
+    periodEnd: iso(r.finPeriode),
+  }
+}
+
+export interface OssCorrectionDeadline {
+  /** The version provides for corrections in a later return (false before 2021-07-01). */
+  provided: boolean
+  /** Last day a later return may correct it: three years after the day the return was due. */
+  lastDay: string
+  /** `asOf` is on or before `lastDay`, and corrections are provided. */
+  inTime: boolean
+}
+
+/**
+ * Deadline to correct a one-stop shop return in a later one (CGI art. 298
+ * sexdecies G, VI). `initialDueDate` is the day the return was due: the
+ * CGI does not set it (Directive 2006/112/CE art. 369 septies: by the end
+ * of the month after the quarter).
+ */
+export function ossCorrectionDeadline(input: { asOf: string; initialDueDate: string }): Dated<OssCorrectionDeadline> {
+  const asOf = day(input.asOf)
+  const { texte } = Cgi298SexdeciesG.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = Cgi298SexdeciesG.modificationDeclaration({ dateAppreciationIn: asOf, dateLimiteInitialeIn: day(input.initialDueDate) })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 298 sexdecies G', CGI_298_SEXDECIES_G_IDS[texte.tag])],
+    provided: r.modificationPrevue,
+    lastDay: iso(r.dateLimiteModification),
+    inTime: r.dansLeDelai,
+  }
 }

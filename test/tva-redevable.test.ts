@@ -4,6 +4,8 @@ import {
   digitalServicePlace,
   distanceSalePlace,
   distanceSalesThreshold,
+  ossCorrectionDeadline,
+  ossScheme,
   importVatCollection,
   importVatOptionEligibility,
   importVatOptionPeriod,
@@ -223,5 +225,40 @@ describe('servicePlace', () => {
   })
   it('has no rule before 2010', () => {
     expect(servicePlace({ asOf: '2009-12-31', customerTaxable: true, seat: 'france' }).applicable).toBe(false)
+  })
+})
+
+describe('ossScheme', () => {
+  it('has no rule before 2015-01-01', () => {
+    expect(ossScheme({ asOf: '2014-12-31', operation: 'services', electronicService: true }).applicable).toBe(false)
+  })
+  it('takes only the electronic services until 2021-06-30', () => {
+    const r = applied(ossScheme({ asOf: '2015-01-01', operation: 'services', electronicService: true }))
+    expect(r).toMatchObject({ eligible: true, periodStart: '2015-01-01', periodEnd: '2015-03-31', version: 'Cgi298sexdeciesg2015_01_01' })
+    expect(r.sources[0].url).toContain('LEGIARTI000021642665')
+    expect(applied(ossScheme({ asOf: '2018-05-15', operation: 'services' })).eligible).toBe(false)
+    expect(applied(ossScheme({ asOf: '2021-06-30', operation: 'distanceSale' })).eligible).toBe(false)
+  })
+  it('takes the distance sales and every service to consumers from 2021-07-01', () => {
+    const r = applied(ossScheme({ asOf: '2021-07-01', operation: 'distanceSale' }))
+    expect(r).toMatchObject({ eligible: true, periodStart: '2021-07-01', periodEnd: '2021-09-30', version: 'Cgi298sexdeciesg2021_07_01' })
+    expect(r.sources[0].url).toContain('LEGIARTI000041471209')
+    expect(applied(ossScheme({ asOf: '2027-11-30', operation: 'services' }))).toMatchObject({ eligible: true, periodStart: '2027-10-01', periodEnd: '2027-12-31' })
+    expect(applied(ossScheme({ asOf: '2026-12-31', operation: 'services', establishedInConsumptionState: true })).eligible).toBe(false)
+    expect(applied(ossScheme({ asOf: '2026-12-31', operation: 'services', customerNonTaxable: false })).eligible).toBe(false)
+    expect(applied(ossScheme({ asOf: '2024-02-29', operation: 'facilitatedSupply', sameStateTransport: true }))).toMatchObject({ eligible: true, periodEnd: '2024-03-31' })
+    expect(applied(ossScheme({ asOf: '2024-02-29', operation: 'facilitatedSupply' })).eligible).toBe(false)
+  })
+})
+
+describe('ossCorrectionDeadline', () => {
+  it('allows corrections for three years after the due date from 2021-07-01', () => {
+    expect(applied(ossCorrectionDeadline({ asOf: '2027-04-30', initialDueDate: '2024-04-30' }))).toMatchObject({ provided: true, lastDay: '2027-04-30', inTime: true })
+    expect(applied(ossCorrectionDeadline({ asOf: '2027-05-01', initialDueDate: '2024-04-30' })).inTime).toBe(false)
+    expect(applied(ossCorrectionDeadline({ asOf: '2027-02-28', initialDueDate: '2024-02-29' }))).toMatchObject({ lastDay: '2027-02-28', inTime: true })
+  })
+  it('provides none in the version of 2015', () => {
+    expect(applied(ossCorrectionDeadline({ asOf: '2021-06-30', initialDueDate: '2021-04-30' }))).toMatchObject({ provided: false, inTime: false })
+    expect(ossCorrectionDeadline({ asOf: '2014-12-31', initialDueDate: '2014-10-31' }).applicable).toBe(false)
   })
 })
