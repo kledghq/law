@@ -1,0 +1,144 @@
+> Module Pcg_1221_65
+
+## PCG (règlement ANC n° 2014-03), article 1221-65
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre II : Comptes de gestion ; Section 1 : Comptes de charges (Classe 6)_
+
+**Autres charges de gestion courante.** PCG, article 1221-65, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. `PerteSurCréance` dit si une perte sur créance irrécouvrable va au
+compte 654 (seulement quand elle présente un caractère habituel, ce dont
+l'entité juge) et à quelle subdivision de la liste des comptes (article
+1121-1 : 6541 créances de l'exercice, 6544 créances des exercices
+antérieurs). `ValeurComptableCédée` donne le montant débité au compte 657 à
+la cession d'une immobilisation incorporelle ou corporelle : la valeur brute
+diminuée des amortissements. Les comptes 655 et 656 (quote-part de résultat
+sur opérations faites en commun, pertes de change commerciales) sont nommés
+par `AutresComptes`.
+
+```catala-metadata
+déclaration champ d'application PerteSurCréance:
+  # La perte présente un caractère habituel eu égard à la nature de
+  # l'activité ou au volume des affaires traitées.
+  entrée caractère_habituel contenu booléen
+  # La créance est née dans l'exercice.
+  entrée créance_de_l_exercice contenu booléen
+  résultat au_compte_654 contenu booléen
+  résultat subdivision contenu optionnel de entier
+
+déclaration champ d'application ValeurComptableCédée:
+  entrée valeur_brute contenu argent
+  entrée amortissements contenu argent
+  résultat compte contenu entier
+  résultat montant contenu argent
+  résultat compte_d_actif_crédité_de contenu argent
+
+déclaration champ d'application AutresComptes:
+  résultat quote_part_de_résultat_sur_opérations_en_commun contenu entier
+  résultat contrepartie_des_opérations_en_commun contenu entier
+  résultat pertes_de_change_commerciales contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 177
+
+65 : Autres charges de gestion courante
+
+Les pertes sur créances irrécouvrables qui présentent un caractère habituel eu
+égard notamment à la nature de l'activité ou au volume des affaires traitées
+sont enregistrées au débit du compte 654 « Pertes sur créances irrécouvrables
+».
+
+Le compte 655 « Quote-part de résultat sur opérations faites en commun »
+enregistre à son débit :
+
+• la quote-part de résultat sur opérations faites en commun qui représente
+pour l'entité non gérante sa participation aux pertes. En contrepartie, le
+compte 458 « Associés - Opérations faites en commun et en GIE » est crédité ;
+
+• la quote-part de résultat sur opérations faites en commun qui représente
+pour l'entité gérante le montant des bénéfices répartis aux associés non
+gérants. En contrepartie, le compte 458 est crédité.
+
+Les pertes de change sur créances et dettes commerciales sont enregistrées au
+débit du compte 656 « Pertes de change sur créances et dettes commerciales ».
+
+Le compte 657 « Valeurs comptables des immobilisations incorporelles et
+corporelles cédées » est débité du montant de la valeur brute, le cas échéant
+diminuée des amortissements, des immobilisations cédées par le crédit du
+compte d’actif intéressé.
+
+```catala
+champ d'application PerteSurCréance:
+  définition au_compte_654 égal à caractère_habituel
+  définition subdivision égal à
+    si non caractère_habituel alors Absent
+    sinon si créance_de_l_exercice alors Présent contenu 6541
+    sinon Présent contenu 6544
+
+champ d'application ValeurComptableCédée:
+  # « débité du montant de la valeur brute, le cas échéant diminuée des
+  # amortissements, des immobilisations cédées par le crédit du compte
+  # d'actif intéressé ». Le compte d'actif sort pour sa valeur brute, les
+  # amortissements soldés par ailleurs (article 1214-46 : « les
+  # amortissements en sont déduits »).
+  définition compte égal à 657
+  définition montant égal à valeur_brute - amortissements
+  définition compte_d_actif_crédité_de égal à valeur_brute
+
+champ d'application AutresComptes:
+  définition quote_part_de_résultat_sur_opérations_en_commun égal à 655
+  définition contrepartie_des_opérations_en_commun égal à 458
+  définition pertes_de_change_commerciales égal à 656
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestPerteDeLExercice:
+  résultat r contenu PerteSurCréance
+
+champ d'application TestPerteDeLExercice:
+  définition r égal à résultat de PerteSurCréance avec {
+    -- caractère_habituel: vrai
+    -- créance_de_l_exercice: vrai
+  }
+  assertion r.au_compte_654
+  assertion r.subdivision = Présent contenu 6541
+
+#[test]
+déclaration champ d'application TestPerteAntérieure:
+  résultat r contenu PerteSurCréance
+
+champ d'application TestPerteAntérieure:
+  définition r égal à résultat de PerteSurCréance avec {
+    -- caractère_habituel: vrai
+    -- créance_de_l_exercice: faux
+  }
+  assertion r.subdivision = Présent contenu 6544
+
+#[test]
+déclaration champ d'application TestPerteNonHabituelle:
+  résultat r contenu PerteSurCréance
+
+champ d'application TestPerteNonHabituelle:
+  définition r égal à résultat de PerteSurCréance avec {
+    -- caractère_habituel: faux
+    -- créance_de_l_exercice: vrai
+  }
+  assertion non r.au_compte_654
+  assertion r.subdivision = Absent
+
+#[test]
+déclaration champ d'application TestValeurComptable:
+  résultat r contenu ValeurComptableCédée
+
+champ d'application TestValeurComptable:
+  définition r égal à résultat de ValeurComptableCédée avec {
+    -- valeur_brute: 30 000 000,00€
+    -- amortissements: 4 000 000,00€
+  }
+  assertion r.compte = 657
+  assertion r.montant = 26 000 000,00€
+  assertion r.compte_d_actif_crédité_de = 30 000 000,00€
+```
