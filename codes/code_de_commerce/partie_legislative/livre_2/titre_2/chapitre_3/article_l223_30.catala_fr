@@ -57,6 +57,15 @@ déclaration champ d'application ModificationStatuts:
   entrée deuxième_convocation contenu booléen
   interne texte contenu Texte
   résultat régime_de_2005 contenu booléen
+  # Paramètres des deuxième et troisième alinéas, donnés en résultat pour
+  # que l'API les expose : quorums du régime de 2005 (« le quart », « le
+  # cinquième » des parts), majorité du régime de 2005 (« les deux tiers des
+  # parts détenues par les associés présents ou représentés ») et majorité
+  # du régime antérieur (« les trois quarts des parts sociales »).
+  résultat quorum_première_convocation contenu décimal
+  résultat quorum_deuxième_convocation contenu décimal
+  résultat majorité_régime_de_2005 contenu décimal
+  résultat majorité_régime_antérieur contenu décimal
   résultat quorum_atteint contenu booléen
   résultat adoptée contenu booléen
 ```
@@ -165,6 +174,18 @@ champ d'application ModificationStatuts:
   définition régime_de_2005 égal à
     date_constitution > |2005-08-03| ou option_pour_le_régime_de_2005
 
+  définition quorum_première_convocation
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 1,0 / 4,0
+  définition quorum_deuxième_convocation
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 1,0 / 5,0
+  définition majorité_régime_de_2005
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 2,0 / 3,0
+  définition majorité_régime_antérieur
+  sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 3,0 / 4,0
   # Pas de quorum hors du troisième alinéa.
   étiquette sans_quorum
   définition quorum_atteint sous condition non (texte sous forme AucunTexte)
@@ -178,9 +199,10 @@ champ d'application ModificationStatuts:
     et régime_de_2005
     et décision sous forme AutreModification
   conséquence égal à
-    si deuxième_convocation
-    alors parts_présentes * 5 >= parts_totales
-    sinon parts_présentes * 4 >= parts_totales
+    décimal de parts_présentes
+    >= décimal de parts_totales
+       * (si deuxième_convocation alors quorum_deuxième_convocation
+          sinon quorum_première_convocation)
 
   définition adoptée sous condition non (texte sous forme AucunTexte)
   conséquence égal à
@@ -196,8 +218,10 @@ champ d'application ModificationStatuts:
      # deuxième alinéa : trois quarts des parts sociales.
      -- AutreModification:
        (si régime_de_2005
-        alors voix_pour * 3 >= parts_présentes * 2
-        sinon voix_pour * 4 >= parts_totales * 3))
+        alors décimal de voix_pour
+          >= décimal de parts_présentes * majorité_régime_de_2005
+        sinon décimal de voix_pour
+          >= décimal de parts_totales * majorité_régime_antérieur))
 ```
 
 ### Tests
@@ -435,4 +459,26 @@ champ d'application TestIncorporation:
     -- deuxième_convocation: faux
   }
   assertion r.adoptée
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu ModificationStatuts
+
+champ d'application TestParamètres:
+  définition r égal à résultat de ModificationStatuts avec {
+    -- date_appréciation: |2019-07-21|
+    -- décision: AutreModification
+    -- date_constitution: |2019-07-21|
+    -- option_pour_le_régime_de_2005: faux
+    -- parts_totales: 100
+    -- parts_présentes: 100
+    -- voix_pour: 100
+    -- deuxième_convocation: faux
+  }
+  assertion r.quorum_première_convocation = 25 %
+  assertion r.quorum_deuxième_convocation = 20 %
+  assertion r.majorité_régime_de_2005 = 2,0 / 3,0
+  assertion r.majorité_régime_antérieur = 75 %
 ```
