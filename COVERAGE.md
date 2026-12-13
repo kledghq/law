@@ -11,35 +11,28 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**89 of 104 rule modules covered (85 %).** 18 constants named like legal values remain in modules that call `@kledg/law`.
+**95 of 103 rule modules covered (92 %).** 18 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
-| Calls @kledg/law | 43 |
+| Calls @kledg/law | 49 |
 | Not suited | 8 |
 | No rule | 38 |
-| Local, parity-tested (should call @kledg/law) | 11 |
-| Local | 4 |
+| Local, parity-tested (should call @kledg/law) | 5 |
+| Local | 3 |
 
 ## Local
 
 - `lib/annexe/schemas.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
 - `lib/group/periods.ts`
-- `lib/group/tax-integration.ts`: `GROUP_QUOTE_PART_BP`, `NON_PARENT_DEDUCTION_BP`, `INTEGRATION_MIN_BP`
 
 ## Local, parity-tested (should call @kledg/law)
 
 - `lib/annexe/fixed-asset-report.ts`
 - `lib/approval/stakes.ts`
 - `lib/liasse/answers.ts`: `RESERVE_RATES`
-- `lib/liasse/cells.ts`
-- `lib/payroll-tax/sources.ts`
-- `lib/remuneration/income-tax.ts`
-- `lib/remuneration/rules.ts`: `PASS_BY_YEAR`, `HOURLY_SMIC_ON_1_JANUARY`, `DEFAULT_ACCIDENT_RATE_BP`
-- `lib/remuneration/schemas.ts`: `MAX_CENTS`
 - `lib/remuneration/simulate.ts`: `MIN_STEP_CENTS`
-- `lib/remuneration/social-contributions.ts`: `FORFAIT_SOCIAL_PREVOYANCE_BP`, `TRAINING_FROM_ELEVEN_BP`, `FNAL_FROM_FIFTY_BP`
 - `lib/simple/categories.ts`: `ASSET_THRESHOLD_EXCL_TAX_CENTS`
 
 ## Calls @kledg/law
@@ -52,7 +45,7 @@ constants: they are listed under it, and counted below.
 - `lib/approval/votes.ts`
 - `lib/banking/bank-vat.ts`
 - `lib/companies/regime-turnover.ts`
-- `lib/corporate-tax/acomptes.ts`: `SOCIAL_INSTALMENT_EXEMPTION_CENTS`
+- `lib/corporate-tax/acomptes.ts`
 - `lib/corporate-tax/adjustments.ts`
 - `lib/corporate-tax/compute.ts`
 - `lib/corporate-tax/forms.ts`
@@ -63,8 +56,9 @@ constants: they are listed under it, and counted below.
 - `lib/deadlines/engine.ts`: `INSTALMENT_SCHEDULE_PROBE_CENTS`, `QUARTER_MONTHS`
 - `lib/expense-reports/amounts.ts`
 - `lib/expense-reports/vat-recovery.ts`: `VAT_TOLERANCE_CENTS`
-- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_FIRST_KNOWN_DAY`, `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
+- `lib/fixed-assets/depreciation-plan.ts`: `DECLINING_ALLOWED_FIRST_KNOWN_DAY`
 - `lib/fixed-assets/disposal.ts`
+- `lib/group/tax-integration.ts`
 - `lib/import/fec/plan.ts`
 - `lib/investment-grants/schedule.ts`
 - `lib/invoices/posting-plan.ts`
@@ -74,10 +68,15 @@ constants: they are listed under it, and counted below.
 - `lib/liasse/value-added.ts`: `VALUE_ADDED_TURNOVER_THRESHOLD_CENTS`
 - `lib/local-taxes/cvae.ts`: `CVAE_INSTALMENT_DISPENSE_CENTS`
 - `lib/payroll-tax/rules.ts`
+- `lib/payroll-tax/sources.ts`
 - `lib/pcg/assets/depreciation.ts`
 - `lib/provisions/rules.ts`
 - `lib/provisions/tax.ts`: `ARTWORK_THRESHOLD_CENTS`
 - `lib/reconciliation/validation.ts`
+- `lib/remuneration/income-tax.ts`
+- `lib/remuneration/rules.ts`: `ASSIETTE_UNIQUE_FIRST_DAY`
+- `lib/remuneration/schemas.ts`: `MAX_CENTS`
+- `lib/remuneration/social-contributions.ts`
 - `lib/reports/capital-composition/compute.ts`
 - `lib/reports/third-parties/payment-terms.ts`: `MAX_TERMS_DAYS`, `SAMPLE_DAYS`
 - `lib/rules-library/template.ts`
