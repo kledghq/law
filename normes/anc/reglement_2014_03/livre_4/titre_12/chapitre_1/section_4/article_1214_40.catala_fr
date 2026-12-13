@@ -1,0 +1,212 @@
+> Module Pcg_1214_40
+
+## PCG (règlement ANC n° 2014-03), article 1214-40
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre XII : Fonctionnement des comptes ; Chapitre I : Comptes de bilan ; Section 4 : Comptes de tiers (Classe 4)_
+
+**Comptes fournisseurs.** PCG, article 1214-40, dans la consolidation de l'ANC
+au 1er janvier 2026, la seule version que ce dépôt tient. Le champ
+d'application `FactureDAchat` donne, pour une facture d'achat de biens ou de
+services ou d'acquisition d'immobilisation, le compte crédité du montant
+taxes comprises (401 ou 404), ce qui est débité en contrepartie (comptes de
+la classe 6, ou comptes d'immobilisations, hors taxes récupérables) et le
+compte des taxes récupérables (4456), puis les comptes des effets à payer
+(403, 405), des avances et acomptes versés (4091, virés en fin d'exercice à
+237 ou 238 pour une commande d'immobilisation), des factures non parvenues
+(408, taxes comprises, contre-passé à l'ouverture), des rabais hors factures
+(609) et des autres avoirs (4097).
+
+```catala-metadata
+déclaration énumération NatureDeLAchat:
+  -- BiensOuServices
+  -- ImmobilisationIncorporelle
+  -- ImmobilisationCorporelle
+
+déclaration énumération Contrepartie:
+  -- ComptesDeLaClasse6
+  -- ComptesDImmobilisations
+
+déclaration champ d'application FactureDAchat:
+  entrée nature contenu NatureDeLAchat
+  résultat compte_fournisseur contenu entier
+  résultat contrepartie_hors_taxes contenu Contrepartie
+  résultat compte_des_taxes_récupérables contenu entier
+  résultat compte_des_effets_à_payer contenu entier
+  résultat compte_des_avances_versées contenu entier
+  # Compte où les avances sur commandes d'immobilisations sont virées en fin
+  # d'exercice.
+  résultat compte_des_avances_en_fin_d_exercice contenu optionnel de entier
+  résultat compte_des_factures_non_parvenues contenu entier
+  résultat compte_des_rabais_hors_factures contenu entier
+  résultat compte_des_autres_avoirs contenu entier
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 163
+
+40 : Fournisseurs et comptes rattachés
+
+Le compte 40 « Fournisseurs et comptes rattachés » enregistre les dettes et
+avances de fonds liées à l'acquisition de biens ou de services.
+
+Le compte 401 « Fournisseurs » est crédité du montant des factures d'achats de
+biens ou de prestations de services par le débit :
+
+• des comptes concernés de la classe 6 pour le montant hors taxes récupérables
+par l'entité ;
+
+• du compte 4096 « Fournisseurs - Créances pour emballages et matériel à
+rendre » ;
+
+• du compte 4456 « Taxes sur le chiffre d'affaires déductibles » pour le
+montant des taxes récupérables par l'entité.
+
+Le compte 401 est débité par le crédit :
+
+• d'un compte de trésorerie lors des règlements effectués par l'entité à ses
+fournisseurs ;
+
+• d'un compte de la classe 6 pour le montant des factures d'avoir reçues à
+l'occasion de retour de marchandises au fournisseur ;
+
+• d'un compte 403 « Fournisseurs - Effets à payer » lors de l'acceptation
+d'une lettre de change ou de la remise d'un billet à ordre ;
+
+• d’un compte 609 « Rabais, remises et ristournes obtenus sur achats » pour le
+montant des rabais, remises et ristournes obtenus hors factures ;
+
+• d’un compte 409 « Fournisseurs débiteurs » pour le montant des avances et
+acomptes versés sur commandes d'exploitation, pour solde de ce dernier.
+
+Lors de l'acquisition d'immobilisations, le compte 404 « Fournisseurs
+d'immobilisations » est crédité par le débit :
+
+• des comptes d'immobilisations concernés pour leur montant hors taxes
+récupérables par l'entité ;
+
+• du compte 4456 « Taxes sur le chiffre d'affaires déductibles » pour le
+montant des taxes récupérables.
+
+Le compte 404 « Fournisseurs d'immobilisations » est débité par le crédit,
+notamment :
+
+• d'un compte de trésorerie lors des règlements effectués par l'entité à ses
+fournisseurs ;
+
+• du compte 405 « Fournisseurs d'immobilisations - Effets à payer » lors de
+l'acceptation d'une lettre de change ou de remise d'un billet à ordre.
+
+Le compte 408 « Fournisseurs - Factures non parvenues » est crédité, à la
+clôture de la période comptable, du montant, taxes comprises, des factures
+imputables à la période close mais non encore parvenues, dont le montant est
+suffisamment connu et évaluable, par le débit des comptes concernés des
+classes 4 et 6. À l'ouverture de la période suivante, ces écritures sont
+contre-passées. Les entités peuvent également débiter directement le compte
+408 par le crédit du compte 401 à réception de la facture, les ajustements
+nécessaires étant enregistrés aux comptes intéressés.
+
+Le compte 4091 « Fournisseurs - Avances et acomptes versés sur commandes » est
+crédité par le débit du compte 401 et éventuellement du compte 404 après
+réception de la facture par l'entité. Il est débité, lors du paiement par
+l'entité d'avances sur commandes passées auprès des fournisseurs, par le
+crédit d'un compte de trésorerie. Les avances et acomptes versés sur commandes
+d'immobilisations inscrites en cours d'exercice au compte 4091 sont virés en
+fin d'exercice aux comptes 237 ou 238.
+
+Le compte 4096 « Fournisseurs - Créances pour emballages et matériel à rendre
+» est débité par le crédit du compte 401 lors de la consignation par les
+fournisseurs à l'entité d'emballages ou de matériel, pour le montant de la
+consignation.
+
+Il est crédité :
+
+• par le débit du compte 401 lorsque l'entité rend les emballages ou le
+matériel au prix de la consignation ;
+
+• par le débit du compte 602 « Achats stockés - Autres approvisionnements »
+lorsque l'entité décide de conserver les emballages ou le matériel consignés ;
+
+• par le débit du compte 401 et de la subdivision du compte 6026 intitulée «
+Malis sur emballages » si la reprise se fait pour un montant inférieur à celui
+de la consignation.
+
+Les soldes débiteurs des comptes fournisseurs d'exploitation et
+d'immobilisations autres que 4091, 4096 et 4098 sont virés au débit du compte
+4097 « Fournisseurs - Autres avoirs ».
+
+```catala
+champ d'application FactureDAchat:
+  # « Le compte 401 « Fournisseurs » est crédité du montant des factures
+  # d'achats [...] par le débit des comptes concernés de la classe 6 [...] du
+  # compte 4456 [...] » ; « Lors de l'acquisition d'immobilisations, le
+  # compte 404 [...] est crédité par le débit des comptes d'immobilisations
+  # concernés [...] du compte 4456 ».
+  définition compte_fournisseur égal à
+    selon nature sous forme
+    -- BiensOuServices: 401
+    -- n'importe quel: 404
+  définition contrepartie_hors_taxes égal à
+    selon nature sous forme
+    -- BiensOuServices: ComptesDeLaClasse6
+    -- n'importe quel: ComptesDImmobilisations
+  définition compte_des_taxes_récupérables égal à 4456
+  définition compte_des_effets_à_payer égal à
+    selon nature sous forme
+    -- BiensOuServices: 403
+    -- n'importe quel: 405
+  # « Le compte 4091 [...] est débité, lors du paiement par l'entité
+  # d'avances sur commandes [...] Les avances et acomptes versés sur
+  # commandes d'immobilisations inscrites en cours d'exercice au compte 4091
+  # sont virés en fin d'exercice aux comptes 237 ou 238. » 237 pour les
+  # immobilisations incorporelles, 238 pour les corporelles (liste des
+  # comptes, article 1121-1).
+  définition compte_des_avances_versées égal à 4091
+  définition compte_des_avances_en_fin_d_exercice égal à
+    selon nature sous forme
+    -- BiensOuServices: Absent
+    -- ImmobilisationIncorporelle: Présent contenu 237
+    -- ImmobilisationCorporelle: Présent contenu 238
+  définition compte_des_factures_non_parvenues égal à 408
+  définition compte_des_rabais_hors_factures égal à 609
+  définition compte_des_autres_avoirs égal à 4097
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAchat:
+  résultat r contenu FactureDAchat
+
+champ d'application TestAchat:
+  définition r égal à résultat de FactureDAchat avec {
+    -- nature: BiensOuServices
+  }
+  assertion r.compte_fournisseur = 401
+  assertion r.contrepartie_hors_taxes sous forme ComptesDeLaClasse6
+  assertion r.compte_des_taxes_récupérables = 4456
+  assertion r.compte_des_avances_en_fin_d_exercice = Absent
+
+#[test]
+déclaration champ d'application TestImmobilisationCorporelle:
+  résultat r contenu FactureDAchat
+
+champ d'application TestImmobilisationCorporelle:
+  définition r égal à résultat de FactureDAchat avec {
+    -- nature: ImmobilisationCorporelle
+  }
+  assertion r.compte_fournisseur = 404
+  assertion r.contrepartie_hors_taxes sous forme ComptesDImmobilisations
+  assertion r.compte_des_effets_à_payer = 405
+  assertion r.compte_des_avances_versées = 4091
+  assertion r.compte_des_avances_en_fin_d_exercice = Présent contenu 238
+
+#[test]
+déclaration champ d'application TestImmobilisationIncorporelle:
+  résultat r contenu FactureDAchat
+
+champ d'application TestImmobilisationIncorporelle:
+  définition r égal à résultat de FactureDAchat avec {
+    -- nature: ImmobilisationIncorporelle
+  }
+  assertion r.compte_des_avances_en_fin_d_exercice = Présent contenu 237
+```
