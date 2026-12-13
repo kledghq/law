@@ -45,6 +45,7 @@ import * as Pcg121446 from '../generated/Pcg_1214_46.js'
 import * as Pcg121551 from '../generated/Pcg_1215_51.js'
 import * as Pcg122165 from '../generated/Pcg_1221_65.js'
 import * as Pcg122168 from '../generated/Pcg_1221_68.js'
+import * as Pcg122169 from '../generated/Pcg_1221_69.js'
 import * as Pcg122275 from '../generated/Pcg_1222_75.js'
 import * as Pcg122278 from '../generated/Pcg_1222_78.js'
 import * as Pcg4208 from '../generated/Pcg_420_8.js'
@@ -804,15 +805,25 @@ export function currentAccountAccounts(): { partners: AccountRef; group: Account
 
 // Taxes (PCG art. 1214-44)
 
-/** Impôt sur les bénéfices: charge 695 by the credit of 444, paid through a cash account; the carry-back claim is credited to 699 (PCG art. 1214-44). */
-export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef; paidThroughCash: boolean; carryBack: AccountRef; sources: LawSource[] } {
+/**
+ * Impôt sur les bénéfices: charge 695 by the credit of 444, paid through a
+ * cash account; the carry-back claim is credited to 699 (PCG art. 1214-44).
+ * The charges and income of the tax group regime (intégration fiscale) go
+ * to 698, charges to 6981 and income to 6989 (art. 1221-69).
+ */
+export function corporateTaxAccounts(): { state: AccountRef; charge: AccountRef; paidThroughCash: boolean; carryBack: AccountRef; taxGroup: AccountRef; taxGroupCharges: AccountRef; taxGroupIncome: AccountRef; sources: LawSource[] } {
   const r = Pcg121444.impotSurLesBenefices({})
+  const charges = Pcg122169.integrationFiscale({ natureIn: Pcg122169.Nature.Charge(null) })
+  const income = Pcg122169.integrationFiscale({ natureIn: Pcg122169.Nature.Produit(null) })
   return {
     state: ref(r.compteDeLEtat),
     charge: ref(r.compteDeCharge),
     paidThroughCash: r.reglementParUnCompteDeTresorerie,
     carryBack: ref(r.compteDuReportEnArriere),
-    sources: [pcg('1214-44', 167), LIST],
+    taxGroup: ref(charges.compte),
+    taxGroupCharges: ref(charges.subdivision),
+    taxGroupIncome: ref(income.subdivision),
+    sources: [pcg('1214-44', 167), pcg('1221-69', 178), LIST],
   }
 }
 
