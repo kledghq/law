@@ -305,6 +305,32 @@ SOURCES = [
         ],
     },
     {
+        # Bilan pédagogique et financier of the training providers (C. trav.
+        # L6352-11, R6352-22): a form of the ministry of labour, from
+        # service-public.gouv.fr (DGEFP), not a DGFiP form.
+        "dir": "dgefp/10443/2026",
+        "module": "Bpf_2026",
+        "name": "10443 (BPF)",
+        "title": "Bilan pédagogique et financier retraçant l'activité de dispensateur de formation professionnelle",
+        "year": 2026,
+        "cerfa": "10443*17",
+        "site": "formulaires.service-public.gouv.fr",
+        "retrieved": "2026-12-13",
+        "notice_no": "50199#17",
+        "form": "cerfa-10443_17",
+        "form_url": "https://www.formulaires.service-public.gouv.fr/cerfas/10443",
+        "notice": "notice-50199_17",
+        "notice_url": "https://www.formulaires.service-public.gouv.fr/cerfas/10443/notice/50199",
+        "parts": [
+            {"num": "cadre_c", "label": "cadre C", "title": "Bilan financier hors taxes : origine des produits de l'organisme",
+             "form": ("C. BILAN FINANCIER HORS TAXES : ORIGINE DES PRODUITS DE L’ORGANISME", "D. BILAN FINANCIER HORS TAXES : CHARGES DE L’ORGANISME"),
+             "notice": ("Cadres C et D (page 1) - Bilan financier", "Ce cadre vise à connaître le public qui bénéficie des actions de")},
+            {"num": "cadre_d", "label": "cadre D", "title": "Bilan financier hors taxes : charges de l'organisme",
+             "form": ("D. BILAN FINANCIER HORS TAXES : CHARGES DE L’ORGANISME", "La délégation générale à l'emploi et la formation professionnelle traite vos données à caractère personnel conformément à la loi du 78-17 du 6 janvier 1978 modifiée."),
+             "notice": ("Cadre D (page 1) – Bilan financier hors taxes : charges de l’organisme", "Cadre E (page 2) – Personnes dispensant des heures de formation")},
+        ],
+    },
+    {
         "dir": "dgfip/2571_sd/2026",
         "module": "Acompte2571_2026",
         "name": "2571-SD",
@@ -673,7 +699,7 @@ def plan():
                 where.append(f"{src['notice']}.pdf, {pages(nl)}")
             base = os.path.join(d, f"article_{part['num']}")
             head = [f"## Formulaire n° {src['name']} {src['year']}, {part['label']} : {part['title']}", "",
-                    f"_Cerfa n° {src['cerfa']}{', notice n° ' + src['notice_no'] if 'notice' in src else ''}, impots.gouv.fr, retrieved {src['retrieved']}: {'; '.join(where)}._", ""]
+                    f"_Cerfa n° {src['cerfa']}{', notice n° ' + src['notice_no'] if 'notice' in src else ''}, {src.get('site', 'impots.gouv.fr')}, retrieved {src['retrieved']}: {'; '.join(where)}._", ""]
             body = "\n\n".join(f"### {name}\n\n{text}" for name, text in sections)
             if os.path.exists(base + ".catala_fr"):
                 # The source line (form, notice, date) and the text of each section.
