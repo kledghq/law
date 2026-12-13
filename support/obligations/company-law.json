@@ -14,6 +14,7 @@
         ]
       },
       "when": "single associé (SASU, or an SAS or SELAS left with one associé); when the sole associé, a natural person, is the president, filing the signed accounts within six months is worth approval, the allocation decision is still filed",
+      "cases": [],
       "frequency": "each exercice, within six months of the closing",
       "kledg": {
         "status": "supported",
@@ -232,6 +233,8 @@
         ]
       },
       "when": "unless the company is a micro or small company (L232-1, IV), except holding companies managing securities and the entities of L123-16-2",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each exercice",
       "kledg": {
         "status": "partial",
@@ -309,6 +312,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, within one month of the approval (two months when filed electronically)",
       "kledg": {
         "status": "partial",
@@ -338,6 +342,7 @@
         ]
       },
       "when": "on option, according to the size category",
+      "cases": [],
       "frequency": "each filing",
       "kledg": {
         "status": "supported",
@@ -369,6 +374,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each decision",
       "kledg": {
         "status": "partial",
@@ -404,6 +410,7 @@
         ]
       },
       "when": "if an agreement was entered into with a director or a significant associé (for a sole associé, only mentioned in the register)",
+      "cases": [],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "partial",
@@ -430,6 +437,7 @@
         ]
       },
       "when": "when there is a profit",
+      "cases": [],
       "frequency": "each exercice, at the allocation of the result",
       "kledg": {
         "status": "supported",
@@ -463,6 +471,7 @@
         ]
       },
       "when": "if the associés vote a dividend",
+      "cases": ["dividends"],
       "frequency": "event-driven, payment within nine months of the closing unless extended by the court",
       "kledg": {
         "status": "partial",
@@ -499,6 +508,7 @@
         ]
       },
       "when": "if the approved accounts show equity below half of the capital",
+      "cases": [],
       "frequency": "event-driven: four months after the approval, then by the closing of the second following exercice",
       "kledg": {
         "status": "partial",
@@ -533,6 +543,8 @@
         ]
       },
       "when": "above two of the three thresholds (balance sheet, turnover, average headcount) set by decree, or as the head of a group above them",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "event-driven, for six exercices",
       "kledg": {
         "status": "partial",
@@ -560,6 +572,8 @@
         ]
       },
       "when": "if the accounts are certified by an auditor",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each exercice",
       "kledg": {
         "status": "partial",
@@ -586,6 +600,7 @@
         ]
       },
       "when": "on any change of the beneficial owners (holding of more than 25 % of the capital or votes, or control)",
+      "cases": [],
       "frequency": "event-driven, within thirty days",
       "kledg": {
         "status": "partial",
@@ -621,6 +636,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each transfer, issue or cancellation of shares",
       "kledg": {
         "status": "partial",
@@ -652,11 +668,12 @@
         ]
       },
       "when": "on a change of director, seat, capital, name, purpose or statutes",
+      "cases": ["common-events"],
       "frequency": "event-driven, within one month",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Kledg writes no decision other than the approval of the accounts. Supporting it would take a decision template per event (minutes, updated statutes) and the deadline; the filing goes through the guichet unique."
+        "note": "Kledg writes no decision other than the approval of the accounts. Supporting it would take a decision template per event (minutes, updated statutes) and the deadline; the filing goes through the guichet unique. Simple case: a change of seat or of président, a capital increase or reduction in cash; not a transformation, merger or contribution in kind (OTH-REGISTRATION-ACTS, CO-DISSOLUTION)."
       },
       "law": []
     },
@@ -674,6 +691,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "permanent, on every document addressed to third parties",
       "kledg": {
         "status": "missing",
@@ -697,6 +715,7 @@
         ]
       },
       "when": "if part of the cash capital was not paid up at the incorporation or the capital increase",
+      "cases": ["common-events"],
       "frequency": "calls decided by the president (gérant); the balance within five years of the registration or of the increase",
       "kledg": {
         "status": "missing",
@@ -724,6 +743,8 @@
         ]
       },
       "when": "on a dissolution (decision of the associé, term, court decision)",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "event-driven: publication of the liquidator within one month; accounts within three months of each closing of the liquidation; final accounts filed, then deregistration",
       "kledg": {
         "status": "missing",
@@ -746,6 +767,7 @@
         ]
       },
       "when": "a large undertaking in the sense of L230-1 (or a listed one), from the exercices the article sets",
+      "cases": ["large-company"],
       "frequency": "each exercice, in the management report",
       "kledg": {
         "status": "out-of-scope",

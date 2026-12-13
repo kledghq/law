@@ -28,6 +28,13 @@ which obligations concern it and whether Kledg handles them.
 - `when`: a condition that is not a dimension of the profile, in words
   (« if it has employees », « if it pays dividends », « if its turnover
   exceeds 152 500 € »); null when the obligation always applies.
+- `cases`: required on every obligation that applies to SASU at IS: the
+  situations it needs beyond the simple SASU base, from the vocabulary
+  `cases` of `support/dimensions.json` (`[]`: every such company). In
+  `kledg.note`, a sentence « Simple case: … » says which part the simple
+  SASU needs when it differs from the whole.
+- `issue`: for an obligation left out of the simple case and not supported,
+  the slug of its draft in `support/issues/` (later the GitHub issue number).
 - `kledg.status`: `supported` (Kledg produces it or tracks it end to end),
   `partial` (Kledg computes part of it or only reminds the deadline: say
   what is missing in `note`), `missing` (nothing in Kledg), `out-of-scope`

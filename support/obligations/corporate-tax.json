@@ -17,6 +17,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, within three months of the closing; for an exercice closed on 31 December, by the second working day after 1 May",
       "kledg": {
         "status": "partial",
@@ -32,7 +33,7 @@
           "lib/deadlines/engine.ts",
           "docs/liasse-fiscale.md"
         ],
-        "note": "Every table of the regime is listed (LIASSE_TABLES) and laid out box by box: the 2065 and most tables on the liasse page, 2033-A/B and 2050 to 2053 on the statements (form2033ABalanceSheet, form2050Assets, form2051Liabilities, form2052IncomeStatement), 2058-A and 2033-B cadre B on the IS page (form2058ATaxResult, form2033BTaxResult), 2054, 2055 A, 2033-C and 2059-A on the fixed assets page; the deadline comes from corporateTaxReturnDue (tests lib/liasse/__tests__: forms-2050, form-2033d, typed-forms, capital-and-cover, whole-euros). Missing: 134 boxes are manual, among them on the 2065 the activity, group, exemptions, cadre D imputations and cadre E rents (held on the IS worksheet), and the whole 2065-bis (form2065BisDistributions is never called), and lines of 2033-C, 2033-D, 2033-E, 2056, 2057, 2058-B, 2058-C and 2059-E; the 2059-C is not prepared; the liasse PDF/CSV holds only the tables of the liasse page, not the statements and fixed-asset tables; no EDI-TDFC file."
+        "note": "Every table of the regime is listed (LIASSE_TABLES) and laid out box by box: the 2065 and most tables on the liasse page, 2033-A/B and 2050 to 2053 on the statements (form2033ABalanceSheet, form2050Assets, form2051Liabilities, form2052IncomeStatement), 2058-A and 2033-B cadre B on the IS page (form2058ATaxResult, form2033BTaxResult), 2054, 2055 A, 2033-C and 2059-A on the fixed assets page; the deadline comes from corporateTaxReturnDue (tests lib/liasse/__tests__: forms-2050, form-2033d, typed-forms, capital-and-cover, whole-euros). Missing: 134 boxes are manual, among them on the 2065 the activity, group, exemptions, cadre D imputations and cadre E rents (held on the IS worksheet), and the whole 2065-bis (form2065BisDistributions is never called), and lines of 2033-C, 2033-D, 2033-E, 2056, 2057, 2058-B, 2058-C and 2059-E; the 2059-C is not prepared; the liasse PDF/CSV holds only the tables of the liasse page, not the statements and fixed-asset tables; no EDI-TDFC file. Simple case: the 2065 with the liasse of the simplified regime (2033-A to 2033-G), the 2065-bis when it pays dividends and the CVAE cadre of the 2033-E; not the group cadre, the exemptions (new companies, zones), the tax credits or the deferred-gain and foreign tables."
       },
       "law": [
         "corporateTaxReturnDue",
@@ -64,6 +65,7 @@
         ]
       },
       "when": "from the second exercice, when the corporate tax of reference exceeds the exemption threshold of CGI art. 1668, 1",
+      "cases": [],
       "frequency": "four instalments, by 15 March, 15 June, 15 September and 15 December, in an order set by the closing date",
       "kledg": {
         "status": "partial",
@@ -75,7 +77,7 @@
           "components/features/corporate-tax/corporate-tax-page.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "scheduleAcomptes computes each instalment with corporateTaxInstalment, isInstalment2571, corporateTaxInstalmentReference, instalmentExemption, socialContributionInstalments and socialContributionAdvancePayment, and the deadline engine dates them from the closing (corporateTaxInstalmentDates) (tests law-rules.test.ts, vehicles-and-inputs.test.ts, engine.test.ts). Missing: no relevé per instalment with every line and its total to pay (the page and PDF give A06 per instalment and a single B03 for all four; A17, A18 and B01 are not exported); the first instalment of the social contribution rests on the current reference instead of the previous exercice; the rents of B01 are typed, not read from the books; A03, B07 to B11 and the last-instalment estimate of large companies are not covered."
+        "note": "scheduleAcomptes computes each instalment with corporateTaxInstalment, isInstalment2571, corporateTaxInstalmentReference, instalmentExemption, socialContributionInstalments and socialContributionAdvancePayment, and the deadline engine dates them from the closing (corporateTaxInstalmentDates) (tests law-rules.test.ts, vehicles-and-inputs.test.ts, engine.test.ts). Missing: no relevé per instalment with every line and its total to pay (the page and PDF give A06 per instalment and a single B03 for all four; A17, A18 and B01 are not exported); the first instalment of the social contribution rests on the current reference instead of the previous exercice; the rents of B01 are typed, not read from the books; A03, B07 to B11 and the last-instalment estimate of large companies are not covered. Simple case: the four corporate tax instalments only, none the first exercice or when the reference tax is under 3 000 €; no social contribution (its 763 000 € abatement is not reached) nor rental contribution."
       },
       "law": [
         "corporateTaxInstalment",
@@ -105,6 +107,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, by the 15th of the fourth month after the closing (15 May for a closing on 31 December)",
       "kledg": {
         "status": "partial",
@@ -140,6 +143,8 @@
         ]
       },
       "when": "when the corporate tax of a twelve-month period exceeds 763 000 €",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each exercice, with the instalments (2571) and the balance (2572)",
       "kledg": {
         "status": "partial",
@@ -172,6 +177,8 @@
         ]
       },
       "when": "if it lets premises in buildings completed for fifteen years or more, outside VAT, for more than 1 830 € a year per premises",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each exercice, with the instalments and the balance of the corporate tax",
       "kledg": {
         "status": "partial",
@@ -203,6 +210,7 @@
         ]
       },
       "when": "if the instalments paid exceed the tax, or a refundable credit (carry-back claim, tax credit) is claimed",
+      "cases": [],
       "frequency": "event-driven, with the relevé de solde or within the claim period",
       "kledg": {
         "status": "partial",
@@ -233,6 +241,8 @@
         ]
       },
       "when": "if the company opts to carry a deficit back against the profit of the previous exercice",
+      "cases": ["tax-credits"],
+      "issue": "tax-credits",
       "frequency": "event-driven, with the return of the deficit exercice",
       "kledg": {
         "status": "partial",
@@ -270,6 +280,8 @@
         ]
       },
       "when": "if the company claims a tax credit or reduction (research, innovation, patronage...)",
+      "cases": ["tax-credits"],
+      "issue": "tax-credits",
       "frequency": "each exercice, with the balance of the tax",
       "kledg": {
         "status": "partial",
@@ -300,11 +312,12 @@
         ]
       },
       "when": "if one category exceeds its threshold: 270 000 € (540 000 € above 200 employees) for the 5 or 10 best-paid persons, or 50 000 € for one of them; 15 000 € of their travel costs; 30 000 € of vehicles and premises outside the business; 3 000 € of gifts; 6 100 € of reception costs",
+      "cases": ["president-paid"],
       "frequency": "each exercice, with the return",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Not in Kledg, though a SASU paying its president more than 50 000 € a year must file it. Supporting it would take the pay of each director and best-paid employee (accounts 641 by person) and the categories of costs by person; the law package has highestPaidHeadcount (5 or 10 persons)."
+        "note": "Not in Kledg, though a SASU paying its president more than 50 000 € a year must file it. Supporting it would take the pay of each director and best-paid employee (accounts 641 by person) and the categories of costs by person; the law package has highestPaidHeadcount (5 or 10 persons). Simple case: only when the président's pay exceeds 50 000 € (or the travel, vehicle or gift thresholds are passed), the président being the only person listed since there are no employees."
       },
       "law": [
         "highestPaidHeadcount"
@@ -323,6 +336,8 @@
         ]
       },
       "when": "exercices closed from 31 December 2026, for a holding company controlled by natural persons whose non-professional assets reach the thresholds of the article",
+      "cases": ["group"],
+      "issue": "groups-and-holdings",
       "frequency": "each exercice, paid by the balance date of the corporate tax",
       "kledg": {
         "status": "partial",
@@ -351,6 +366,8 @@
         ]
       },
       "when": "turnover of at least 1 billion euros, first two exercices closed from 31 December 2025",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each exercice concerned, with the balance of the tax",
       "kledg": {
         "status": "missing",
@@ -375,6 +392,7 @@
         ]
       },
       "when": null,
+      "cases": [],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "partial",
@@ -402,6 +420,7 @@
         ]
       },
       "when": null,
+      "cases": ["dividends"],
       "frequency": "each exercice, at the approval of the accounts",
       "kledg": {
         "status": "partial",
@@ -430,6 +449,8 @@
         ]
       },
       "when": "on a cessation, a dissolution, a transfer of the seat abroad or a transformation creating a new legal person",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "event-driven, within sixty days",
       "kledg": {
         "status": "missing",
@@ -451,6 +472,8 @@
         ]
       },
       "when": "if a parent company holding 95 % or more of subsidiaries opts for the regime",
+      "cases": ["group"],
+      "issue": "groups-and-holdings",
       "frequency": "each exercice of the group",
       "kledg": {
         "status": "partial",
@@ -481,6 +504,8 @@
         ]
       },
       "when": "turnover or gross assets of 50 million euros or more, or held by or holding such an entity",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each exercice, within six months after the deadline of the corporate tax return",
       "kledg": {
         "status": "missing",
@@ -503,6 +528,7 @@
         ]
       },
       "when": "if it pays interest on sums left or lent by its associés (current accounts, loans)",
+      "cases": ["loans"],
       "frequency": "each exercice, in the return of results (2058-A line XZ, 2033-B line 330)",
       "kledg": {
         "status": "partial",
@@ -530,6 +556,8 @@
         ]
       },
       "when": "if it holds more than 50 % (5 % in some cases) of an entity or exploits an enterprise established outside France and subject there to a privileged tax regime (CGI art. 238 A)",
+      "cases": ["group"],
+      "issue": "groups-and-holdings",
       "frequency": "each exercice, with the return of results",
       "kledg": {
         "status": "missing",
@@ -551,6 +579,8 @@
         ]
       },
       "when": "after an operation placed under a deferral regime (CGI art. 38, 7 bis; 210 A to 210 C; 151 octies...): the company receiving or contributing the assets",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "the statement each exercice of the operation, with the return; the register kept until the assets leave the company",
       "kledg": {
         "status": "missing",
@@ -572,6 +602,7 @@
         ]
       },
       "when": "it heads such a group, or is a French entity of it designated to file or whose foreign parent files in no state exchanging the report",
+      "cases": ["large-company", "group"],
       "frequency": "each exercice, within twelve months of the closing",
       "kledg": {
         "status": "out-of-scope",
@@ -595,6 +626,7 @@
         ]
       },
       "when": "member of a multinational or domestic group whose consolidated revenue reached 750 million euros in at least two of the four previous exercices",
+      "cases": ["large-company", "group"],
       "frequency": "each exercice: 2065-INT with the return of results; 2259-SD and 2272-SD within fifteen months of the closing (eighteen for the first exercice)",
       "kledg": {
         "status": "out-of-scope",

@@ -11,6 +11,7 @@
         "CGI art. 1736, I, 1"
       ],
       "when": "if it paid a beneficiary fees, commissions, brokerage, rebates or royalties above the threshold admitted by the doctrine (2 400 € a year from the payments of 2024)",
+      "cases": ["freelancers"],
       "frequency": "each year; for a company at IS with the return of results, otherwise by the second working day after 1 May",
       "kledg": {
         "status": "partial",
@@ -18,7 +19,7 @@
           "lib/deadlines/engine.ts",
           "lib/deadlines/rules.ts"
         ],
-        "note": "Deadline only: feesReturnDue and feesReturnThreshold, shown when the das2 setting (off by default) is on (tests engine.test.ts). Missing: the beneficiaries and amounts from the books (6222, 6226, 651 per supplier, with SIRET and address from the Tiers), the threshold per beneficiary and the declaration or its file; undeclaredSumsFine is not called."
+        "note": "Deadline only: feesReturnDue and feesReturnThreshold, shown when the das2 setting (off by default) is on (tests engine.test.ts). Missing: the beneficiaries and amounts from the books (6222, 6226, 651 per supplier, with SIRET and address from the Tiers), the threshold per beneficiary and the declaration or its file; undeclaredSumsFine is not called. Simple case: fees paid to a few French freelancers, each above 1 200 € a year."
       },
       "law": [
         "feesReturnDue",
@@ -36,6 +37,7 @@
         "CGI ann. III art. 49 D"
       ],
       "when": "if it paid dividends or interest (associates' current accounts, loans) during the year",
+      "cases": ["dividends"],
       "frequency": "each year, before 16 February of the following year",
       "kledg": {
         "status": "partial",
@@ -46,7 +48,7 @@
           "lib/pdf/templates/dividends-pdf.tsx",
           "lib/deadlines/engine.ts"
         ],
-        "note": "Kledg builds the yearly IFU per beneficiary from the payments recorded (dividendFlatTax, dividendAbatementEligibility), with a beneficiary copy in PDF and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date and the boxes are provisional constants of lib/dividends/law-missing.ts, not @kledg/law; no boxes for legal-person or non-resident beneficiaries; interest (current accounts of associés) is not covered; no TD-RCM file."
+        "note": "Kledg builds the yearly IFU per beneficiary from the payments recorded (dividendFlatTax, dividendAbatementEligibility), with a beneficiary copy in PDF and a deadline (tests dividends.test.ts, dividends.db.test.ts). Missing: the due date and the boxes are provisional constants of lib/dividends/law-missing.ts, not @kledg/law; no boxes for legal-person or non-resident beneficiaries; interest (current accounts of associés) is not covered; no TD-RCM file. Simple case: dividends to the sole associé, a natural person resident in France, and interest on his current account; not legal-person or non-resident beneficiaries."
       },
       "law": [
         "dividendFlatTax"
@@ -62,6 +64,7 @@
         "CGI art. 1678 quater"
       ],
       "when": "if it pays dividends or interest to an associé who is a natural person resident in France (unless the associé asked for the exemption from the instalment)",
+      "cases": ["dividends"],
       "frequency": "each payment, within the first fifteen days of the following month",
       "kledg": {
         "status": "partial",
@@ -90,6 +93,8 @@
         "CGI art. 1672"
       ],
       "when": "if it pays dividends to an associé whose tax residence or seat is outside France",
+      "cases": ["non-resident-payments"],
+      "issue": "non-residents",
       "frequency": "each payment",
       "kledg": {
         "status": "partial",
@@ -110,6 +115,7 @@
         "CGI ann. III art. 49 B"
       ],
       "when": "if the company borrowed under a loan contract during the year (for instance from an associé) above the amount set by arrêté",
+      "cases": ["loans"],
       "frequency": "each year, with the return of results",
       "kledg": {
         "status": "missing",
@@ -127,6 +133,7 @@
         "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
       ],
       "when": "from 1 September 2026, every taxable person established in France, VAT franchise included",
+      "cases": [],
       "frequency": "continuous",
       "kledg": {
         "status": "partial",
@@ -148,6 +155,7 @@
         "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
       ],
       "when": "from 1 September 2026 for large companies and intermediate-sized companies, from 1 September 2027 for SMEs and micro companies",
+      "cases": [],
       "frequency": "each sale to a French taxable person",
       "kledg": {
         "status": "missing",
@@ -169,11 +177,12 @@
         "Décret n° 2022-1299 du 7 octobre 2022, art. 3"
       ],
       "when": "same dates as the issue of electronic invoices; sales to consumers, intra-EU and export operations, purchases from abroad, payments of services",
+      "cases": [],
       "frequency": "periodic, by the platform",
       "kledg": {
         "status": "missing",
         "where": [],
-        "note": "Kledg transmits no data (docs/conformite.md). It holds the invoices, the Stripe sales and the payments matched; supporting it would take summarising them by period and sending them through an approved platform."
+        "note": "Kledg transmits no data (docs/conformite.md). It holds the invoices, the Stripe sales and the payments matched; supporting it would take summarising them by period and sending them through an approved platform. Simple case: only the payment data of services sold to French businesses; not sales to consumers nor international operations."
       },
       "law": []
     },
@@ -190,6 +199,7 @@
         "CIBS art. A161-29"
       ],
       "when": "if it uses passenger vehicles for its business, including vehicles of employees or directors whose costs it reimburses",
+      "cases": ["vehicles"],
       "frequency": "each calendar year: at the normal regime on the annex 3310-A of the return filed between 15 and 24 April of the following year (CIBS A161-28, the declarative period being the calendar year, D421-48); at the simplified regime on the CA12 of the exercice",
       "kledg": {
         "status": "partial",
@@ -199,7 +209,7 @@
           "components/features/corporate-tax/vehicles-page.tsx",
           "app/api/companies/[id]/corporate-tax/vehicles/route.ts"
         ],
-        "note": "From the vehicle register, vehicleTaxes calls vehicleCo2TariffWltp, vehicleCo2TariffNedc, vehicleCo2TariffPower, vehiclePollutantTariff, vehicleTaxWeightedTariff, vehicleTaxAmount, vehicleTaxExemption and vehicleE85Allowance per vehicle, and names the lines and month of filing (touristVehicleTaxLine, vehicleTaxFilingPeriod) (tests vehicles-and-inputs.test.ts). Missing: no deadline in the calendar; the amounts are not carried to the 3310-A or the CA12, and the yearly statement has no PDF or CSV; vehicles of employees or directors reimbursed by the company (L421-95, 2°; companyBorneVehicleShare and companyBorneVehicleMinoration not called), immobilised vehicles and the exemptions for part of the period are not covered."
+        "note": "From the vehicle register, vehicleTaxes calls vehicleCo2TariffWltp, vehicleCo2TariffNedc, vehicleCo2TariffPower, vehiclePollutantTariff, vehicleTaxWeightedTariff, vehicleTaxAmount, vehicleTaxExemption and vehicleE85Allowance per vehicle, and names the lines and month of filing (touristVehicleTaxLine, vehicleTaxFilingPeriod) (tests vehicles-and-inputs.test.ts). Missing: no deadline in the calendar; the amounts are not carried to the 3310-A or the CA12, and the yearly statement has no PDF or CSV; vehicles of employees or directors reimbursed by the company (L421-95, 2°; companyBorneVehicleShare and companyBorneVehicleMinoration not called), immobilised vehicles and the exemptions for part of the period are not covered. Simple case: a few passenger cars owned or leased by the company, or the président's own car when the company reimburses its costs."
       },
       "law": [
         "vehicleCo2TariffWltp",
@@ -226,6 +236,8 @@
         "CGI art. 990 F"
       ],
       "when": "if it owns real estate in France on 1 January, unless an exemption of CGI art. 990 E applies, for a company with its seat in France notably the yearly declaration of the property and of the associés holding more than 1 %",
+      "cases": ["real-estate-owned"],
+      "issue": "premises",
       "frequency": "each year, by 15 May",
       "kledg": {
         "status": "missing",
@@ -243,6 +255,8 @@
         "CSS art. L137-32"
       ],
       "when": "sociétés anonymes, SAS, SARL, sociétés en commandite and the other entities of the article, with a turnover of 19 million euros or more",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each year",
       "kledg": {
         "status": "missing",
@@ -259,6 +273,7 @@
         "C. trav. art. L8222-1"
       ],
       "when": "for a contract of work or services above the amount set by decree, at the signature and every six months",
+      "cases": ["freelancers"],
       "frequency": "event-driven, then every six months",
       "kledg": {
         "status": "missing",
@@ -280,6 +295,8 @@
         ]
       },
       "when": null,
+      "cases": ["regulated-activity"],
+      "issue": "regulated-activities",
       "frequency": "each year, for the last exercice closed",
       "kledg": {
         "status": "partial",
@@ -311,6 +328,7 @@
         "C. com. art. L441-16"
       ],
       "when": "sales to and purchases from businesses",
+      "cases": [],
       "frequency": "each invoice",
       "kledg": {
         "status": "partial",
@@ -337,6 +355,7 @@
         "C. com. art. L441-9"
       ],
       "when": "if a business customer pays after the due date",
+      "cases": [],
       "frequency": "each invoice paid late",
       "kledg": {
         "status": "partial",
@@ -358,6 +377,8 @@
         "CGI art. 726"
       ],
       "when": "if the company buys or sells shares of a company without a deed (and on a transfer of its own shares, a duty of the transferee)",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "event-driven, within one month of the transfer",
       "kledg": {
         "status": "partial",
@@ -378,6 +399,8 @@
         "CGI art. 811"
       ],
       "when": "on a transformation, a capital increase other than in cash or by incorporation of reserves, an amortisation or reduction of capital, or a dissolution",
+      "cases": ["events-rare"],
+      "issue": "rare-events",
       "frequency": "event-driven, within one month of the act",
       "kledg": {
         "status": "missing",
@@ -395,6 +418,8 @@
         "CGI art. 1671 A"
       ],
       "when": "if it pays a person or company without a permanent establishment in France for non-commercial services, royalties or services used in France (unless a tax treaty sets the withholding aside)",
+      "cases": ["non-resident-payments"],
+      "issue": "non-residents",
       "frequency": "each payment, declared and paid by the 15th of the following month",
       "kledg": {
         "status": "missing",
@@ -413,6 +438,7 @@
         "CGI art. 1649 AH"
       ],
       "when": "if it takes part in a cross-border arrangement bearing a hallmark of CGI 1649 AH and no intermediary declares it (none, outside the EU, or bound by professional secrecy)",
+      "cases": ["non-resident-payments"],
       "frequency": "event-driven, within thirty days",
       "kledg": {
         "status": "out-of-scope",
@@ -429,6 +455,8 @@
         "CIBS art. L454-29"
       ],
       "when": "if its turnover exceeds 763 000 € and it pays for printed advertising (prospectuses, catalogues, free newspapers) distributed in France",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each year: 3310-A of the April return (normal regime), or the CA12",
       "kledg": {
         "status": "missing",
@@ -448,6 +476,8 @@
         "CIBS art. L421-132-4"
       ],
       "when": "if it uses a fleet of at least 100 light vehicles (cars and vans) and the share of low-emission vehicles it acquired in the year is below the target",
+      "cases": ["large-company"],
+      "issue": "large-companies",
       "frequency": "each year, on the 3310-A of January (line 119) or the CA12",
       "kledg": {
         "status": "missing",
@@ -467,6 +497,7 @@
         "CIBS art. L453-82"
       ],
       "when": "if it supplies taxable digital services (targeted advertising, intermediation platforms) and, with its group, exceeds 750 million euros worldwide and 25 million euros in France",
+      "cases": ["large-company"],
       "frequency": "balance in April of the following year, instalments in April and October",
       "kledg": {
         "status": "out-of-scope",
@@ -484,6 +515,8 @@
         "CIBS art. L433-1 (taxes on waste, from March 2026)"
       ],
       "when": "if it carries on an activity subject to it (waste storage or incineration, polluting emissions, lubricants, washing products, extraction materials)",
+      "cases": ["regulated-activity"],
+      "issue": "regulated-activities",
       "frequency": "each year: balance by April or May (according to the VAT regime), instalment in October",
       "kledg": {
         "status": "missing",
@@ -502,6 +535,8 @@
         "CGI art. 1708"
       ],
       "when": "if it insures risks located in France with an insurer established abroad that collects no TSCA in France",
+      "cases": ["non-resident-payments"],
+      "issue": "non-residents",
       "frequency": "each month, 2787-SD by the 15th of the following month for the premiums paid",
       "kledg": {
         "status": "missing",
@@ -519,6 +554,7 @@
         "Loi n° 51-711 du 7 juin 1951, art. 3"
       ],
       "when": "if it introduces or dispatches goods within the EU and the customs selected it in the sample (notified by letter), a nil month included",
+      "cases": ["eu-trade"],
       "frequency": "each month, by the tenth working day of the following month",
       "kledg": {
         "status": "out-of-scope",
@@ -537,6 +573,7 @@
         "CGI art. 262, I"
       ],
       "when": "if it imports goods from or exports goods to outside the EU",
+      "cases": ["imports"],
       "frequency": "each operation",
       "kledg": {
         "status": "out-of-scope",
@@ -554,6 +591,7 @@
         "C. consom. art. L616-1"
       ],
       "when": "if it sells goods or services to consumers",
+      "cases": ["consumer-sales"],
       "frequency": "permanent",
       "kledg": {
         "status": "out-of-scope",
@@ -571,6 +609,7 @@
         "Loi n° 2004-575 du 21 juin 2004, art. 19"
       ],
       "when": "if it publishes a website or sells online",
+      "cases": [],
       "frequency": "permanent",
       "kledg": {
         "status": "out-of-scope",
@@ -589,6 +628,7 @@
         "Loi n° 2005-102 du 11 février 2005, art. 47"
       ],
       "when": "from 28 June 2025, if it supplies covered services or products to consumers (micro-enterprises supplying services exempt); art. 47 for companies with a turnover above 250 million euros",
+      "cases": ["consumer-sales"],
       "frequency": "permanent",
       "kledg": {
         "status": "out-of-scope",
