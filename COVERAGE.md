@@ -11,44 +11,28 @@ calls `@kledg/law` too, with named imports (one rule adds about 15 KB gzipped).
 The goal is no local module. A module that imports `@kledg/law` may still hold local
 constants: they are listed under it, and counted below.
 
-**70 of 102 rule modules covered (68 %).** 22 constants named like legal values remain in modules that call `@kledg/law`.
+**86 of 102 rule modules covered (84 %).** 22 constants named like legal values remain in modules that call `@kledg/law`.
 
 | Status | Modules |
 |---|---|
 | Calls @kledg/law | 39 |
-| Not suited | 8 |
-| No rule | 23 |
-| Local, parity-tested (should call @kledg/law) | 15 |
-| Local | 17 |
+| Not suited | 9 |
+| No rule | 38 |
+| Local, parity-tested (should call @kledg/law) | 12 |
+| Local | 4 |
 
 ## Local
 
-- `lib/accounting/fiscal-year-closure/close-fiscal-year.service.ts`
 - `lib/annexe/schemas.ts`
-- `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS`
-- `lib/corporate-tax/record-corporate-tax.service.ts`
 - `lib/corporate-tax/vehicle-register.service.ts`
-- `lib/fixed-assets/depreciation-entries.ts`
 - `lib/group/periods.ts`
 - `lib/group/tax-integration.ts`: `GROUP_QUOTE_PART_BP`, `NON_PARENT_DEDUCTION_BP`, `INTEGRATION_MIN_BP`
-- `lib/invoices/manage-invoices.service.ts`
-- `lib/lettering/rules.ts`
-- `lib/local-taxes/load-local-taxes.service.ts`
-- `lib/vat-deduction/coefficient.ts`
-- `lib/vat-deduction/load-vat-deduction.service.ts`
-- `lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts`
-- `lib/vat-returns/load-vat-return.service.ts`: `DEADLINE_HORIZON_DAYS`
-- `lib/vat-returns/periods.ts`
-- `lib/year-end/set-closing-rate.service.ts`: `CLOSING_RATE_INVALID`
 
 ## Local, parity-tested (should call @kledg/law)
 
 - `lib/annexe/fixed-asset-report.ts`
-- `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES`
 - `lib/approval/stakes.ts`
-- `lib/corporate-tax/checks.ts`
 - `lib/invoices/vat-citations.ts`
-- `lib/invoices/write-off.ts`
 - `lib/liasse/answers.ts`: `RESERVE_RATES`
 - `lib/liasse/cells.ts`
 - `lib/payroll-tax/sources.ts`
@@ -106,6 +90,7 @@ constants: they are listed under it, and counted below.
 - `lib/accounting/fiscal-year-duration.ts`: `FISCAL_YEAR_MAX_MONTHS` (24 months is the registries' practice; no text held here sets it)
 - `lib/companies/company-wizard.ts`: `FIRST_FISCAL_YEAR_MAX_MONTHS`, `MAX_SHAREHOLDERS` (same 24-month practice for the first fiscal year; shareholder count is a product limit)
 - `lib/invoices/oss.ts`: `MAX_EU_VAT_RATE_BP` (highest standard rate of the member states (27 %); the other states' laws are not held here)
+- `lib/lettering/rules.ts` (which accounts are lettered is bookkeeping practice: PCG 1214-40 and 1214-46 describe the accounts, not lettering)
 - `lib/management-fees/rules.ts`: `USUAL_MARKUP_RANGE_BP` (usual markup of 5 to 10 % is administrative practice on intra-group services, not a text)
 - `lib/provisions/doubtful-receivables.service.ts`: `OVERDUE_THRESHOLDS` (30, 60 and 90 days are review buckets, not a legal rule)
 - `lib/receipts/match-receipt.ts`: `MATCH_THRESHOLD`, `MERCHANT_ONLY_THRESHOLD` (receipt matching scores, a product heuristic)
@@ -114,15 +99,24 @@ constants: they are listed under it, and counted below.
 
 ## No rule
 
+- `lib/accounting/fiscal-year-closure/close-fiscal-year.service.ts` (books the closing and opening entries; the result in euros is a display conversion)
 - `lib/accounting/services/entry-lifecycle.service.ts` (entry workflow; cites the texts on records, computes no legal value)
 - `lib/annexe/get-annexe.service.ts` (loads the annex; converts a rate for display)
+- `lib/approval/schemas.ts`: `MAX_SHARE_CATEGORIES` (input schema; MAX_SHARE_CATEGORIES is a form limit, the legal quorums are votes.ts's (@kledg/law))
 - `lib/budgets/report.ts` (budget variance, a management figure)
 - `lib/cash-forecast/flows.ts`: `CADENCE_MONTHS` (cadence of recurring flows)
+- `lib/corporate-tax/checks.ts` (messages on figures computed elsewhere, by @kledg/law)
 - `lib/corporate-tax/deadline-links.ts`: `CORPORATE_TAX_DEADLINE_PATTERN` (links deadlines to the page; a pattern, no value)
+- `lib/corporate-tax/load-corporate-tax.service.ts`: `MAX_SHAREHOLDERS` (loads the worksheet; MAX_SHAREHOLDERS is a query bound, the deadlines come from the calendar)
+- `lib/corporate-tax/record-corporate-tax.service.ts` (stores the user's answers within input bounds)
 - `lib/deadlines/load-deadlines.service.ts`: `WIDGET_HORIZON_DAYS` (loads the facts; the rules are in engine.ts)
 - `lib/fixed-assets/create-fixed-asset.service.ts` (stores an asset; the rules are in plan-rules.ts and depreciation-plan.ts)
+- `lib/fixed-assets/depreciation-entries.ts` (books the allowances depreciation-plan.ts computes)
+- `lib/invoices/manage-invoices.service.ts` (invoice workflow; the rules are in vat-rates.ts, status.ts, reverse-charge.ts and vat-regime-on.ts)
 - `lib/invoices/stripe-mapping.ts` (converts Stripe's tax percentages to basis points)
+- `lib/invoices/write-off.ts` (the VAT taken back is lostReceivableVat (provisions/rules.ts, @kledg/law); the rest is the entry's arithmetic)
 - `lib/liasse/get-liasse.service.ts` (loads the liasse; converts a share percentage)
+- `lib/local-taxes/load-local-taxes.service.ts` (loads the page; the rules are in cfe.ts and cvae.ts)
 - `lib/management-fees/compute.ts` (invoice line rounding of a contractual fee)
 - `lib/mcp/corporate-tax-tools.ts` (tool output in euros)
 - `lib/mcp/full-control/chart.ts` (upload size limit)
@@ -136,4 +130,10 @@ constants: they are listed under it, and counted below.
 - `lib/reports/get-monthly-pnl.service.ts`: `MAX_PNL_MONTHS`, `DEFAULT_PNL_MONTHS` (report window in months)
 - `lib/rules-library/catalog/sources.ts` (labels and links of sources)
 - `lib/utils/money.ts`: `MAX_CENTS` (generic money arithmetic)
+- `lib/vat-deduction/coefficient.ts` (loads the coefficients; the rules are in rules.ts)
+- `lib/vat-deduction/load-vat-deduction.service.ts` (loads the coefficients; the rules are in rules.ts and fixed-asset-regularisation.ts)
+- `lib/vat-deduction/prepare-fixed-asset-regularisation.service.ts` (drafts the entries fixed-asset-regularisation.ts computes)
+- `lib/vat-returns/load-vat-return.service.ts`: `DEADLINE_HORIZON_DAYS` (loads the return; DEADLINE_HORIZON_DAYS is how far ahead the calendar is read)
+- `lib/vat-returns/periods.ts` (months and quarters of the periods vatFilingAt (deadline engine) decides)
 - `lib/vat-returns/record-vat-filing.service.ts` (records a filing; the rules are in compute.ts and checks.ts)
+- `lib/year-end/set-closing-rate.service.ts`: `CLOSING_RATE_INVALID` (stores a closing rate; CLOSING_RATE_INVALID is an error message)
