@@ -216,41 +216,82 @@ export function filingWorthApproval(input: FilingWorthApprovalInput): Dated<{ wo
   return { applicable: true, asOf: input.closing, version: texte.tag, sources: SAS_SOURCES[texte.tag], worthApproval: r.vautApprobation, deadline: iso(r.dateLimite) }
 }
 
-// Who approves the accounts and how (C. com. L227-9 SAS)
+// Who approves the accounts and how (C. com. L223-26, L223-27, L223-31, L225-100, L227-9)
 
 /** Forms whose approval regime is written. */
-export type ApprovalRegimeForm = 'SAS' | 'SASU'
+export type ApprovalRegimeForm = 'SARL' | 'EURL' | 'SA' | 'SAS' | 'SASU'
 
-export type ApprovalBody = 'sole_associate' | 'associates_collectively'
+/** sole_associate: the associé unique; associates_collectively: the associés in the forms of the statuts (SAS); associates_meeting: the associés réunis en assemblée (SARL); ordinary_general_meeting: the assemblée générale ordinaire (SA). */
+export type ApprovalBody = 'sole_associate' | 'associates_collectively' | 'associates_meeting' | 'ordinary_general_meeting'
+
+/** Who draws up (or, SA, presents) the annual accounts and the management report. */
+export type AccountsDrawnUpBy = 'president' | 'managers' | 'board'
 
 export interface ApprovalRegime {
   /** Who approves the annual accounts. */
   decidingBody: ApprovalBody
-  /** The forms and conditions of the decision are those of the statuts. */
+  /** The forms and conditions of the decision are those of the statuts (SAS). */
   statutoryForms: boolean
-  /** The annual accounts and the management report are drawn up (arrêtés) by the président. */
-  drawnUpByPresident: boolean
+  /** Whether the approval may be taken by written consultation when the statuts say so: SARL by L223-27 (from its wording of 14 September 2024; null before its first wording held, 6 May 2017), SAS by its statuts, never for a SA meeting nor for an associé unique (not a consultation). */
+  writtenApprovalIfStatutes: boolean | null
+  /** null when the article is silent (SAS with several associés: the organe of L232-1 draws them up). */
+  drawnUpBy: AccountsDrawnUpBy | null
   /** The associé unique may not delegate his powers. */
   delegationBarred: boolean
-  /** The decisions are recorded in a register. */
+  /** The decisions are recorded in a register (associé unique). */
   decisionsRegister: boolean
-  /** Months after the closing within which the accounts are approved, null when the statuts set it. */
+  /** Months after the closing within which the accounts are approved, null when the statuts set it (SAS). */
   approvalDelayMonths: number | null
 }
 
+const SARL_APPROVAL_IDS = { Ccoml22326_2012_03_24: 'LEGIARTI000025576512', Ccoml22326_2014_08_03: 'LEGIARTI000029329309', Ccoml22326_2017_07_14: 'LEGIARTI000035181800', Ccoml22326_2025_01_01: 'LEGIARTI000048535091' } as const
+const SA_APPROVAL_IDS = { Ccoml225100_2012_03_24: 'LEGIARTI000025576520', Ccoml225100_2016_12_11: 'LEGIARTI000033614139', Ccoml225100_2017_07_14: 'LEGIARTI000035181737', Ccoml225100_2019_09_01: 'LEGIARTI000038610470', Ccoml225100_2019_11_29: 'LEGIARTI000039427445', Ccoml225100_2021_01_01: 'LEGIARTI000042339790', Ccoml225100_2025_01_01: 'LEGIARTI000048535138' } as const
+
 /**
- * Who approves the annual accounts and how, by the wording in force on the
- * closing day (C. com. L227-9): in a SAS, the associés collectively, in the
- * forms and conditions of the statuts (first and second paragraphs); in a
- * SASU, the associé unique, within six months, on accounts drawn up by the
- * président, without delegation, his decisions recorded in a register (third
- * paragraph). The deadline day is accountsApprovalDeadline; filing worth
- * approval is filingWorthApproval.
+ * Who approves the annual accounts and how, by the wordings in force on the
+ * closing day:
+ * - SARL (L223-26, first paragraph): the associés réunis en assemblée,
+ *   within six months, on documents drawn up by the gérants; L223-27 says
+ *   whether the statuts may allow a written consultation for it.
+ * - EURL (L223-31): the associé unique, within six months, on documents drawn
+ *   up by the gérant, without delegation, his decisions in a register.
+ * - SA (L225-100, I): the assemblée générale ordinaire within six months, the
+ *   board (conseil d'administration or directoire) presenting the accounts.
+ * - SAS (L227-9, first and second paragraphs): the associés collectively, in
+ *   the forms of the statuts; SASU (third paragraph): the associé unique,
+ *   within six months, on accounts drawn up by the président, without
+ *   delegation, in a register.
+ * The deadline day is accountsApprovalDeadline; filing worth approval is
+ * filingWorthApproval; the SARL vote is sarlOrdinaryVote, the SA one
+ * saOrdinaryMeetingVote.
  */
 export function accountsApprovalRegime(input: { form: ApprovalRegimeForm; closing: string }): Dated<ApprovalRegime> {
   const asOf = day(input.closing)
+  const none: Dated<ApprovalRegime> = { applicable: false, asOf: input.closing }
+  if (input.form === 'SARL') {
+    const { texte } = Sarl.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Sarl.regimeApprobation({ dateAppreciationIn: asOf })
+    const meetings = SarlMeetings.texteApplicable({ dateAppreciationIn: asOf }).texte
+    const written = meetings.tag === 'AucunTexte' ? null : SarlMeetings.consultationEcrite({ dateAppreciationIn: asOf, statutsLeStipulentIn: true, approbationDesComptesIn: true }).permise
+    const sources = [art('Code de commerce, art. L223-26, al. 1', SARL_APPROVAL_IDS[texte.tag])]
+    if (meetings.tag !== 'AucunTexte') sources.push(...SARL_MEETINGS_SOURCES[meetings.tag])
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources, decidingBody: 'associates_meeting', statutoryForms: false, writtenApprovalIfStatutes: written, drawnUpBy: 'managers', delegationBarred: false, decisionsRegister: false, approvalDelayMonths: Number(r.delaiMois) }
+  }
+  if (input.form === 'EURL') {
+    const { texte } = Eurl.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Eurl.regimeApprobation({ dateAppreciationIn: asOf })
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources: [art('Code de commerce, art. L223-31, al. 2 et 3', 'LEGIARTI000019291719')], decidingBody: 'sole_associate', statutoryForms: false, writtenApprovalIfStatutes: false, drawnUpBy: 'managers', delegationBarred: r.delegationInterdite, decisionsRegister: r.registreDesDecisions, approvalDelayMonths: Number(r.delaiMois) }
+  }
+  if (input.form === 'SA') {
+    const { texte } = Sa.texteApplicable({ dateAppreciationIn: asOf })
+    if (texte.tag === 'AucunTexte') return none
+    const r = Sa.regimeApprobation({ dateAppreciationIn: asOf })
+    return { applicable: true, asOf: input.closing, version: texte.tag, sources: [art('Code de commerce, art. L225-100, I', SA_APPROVAL_IDS[texte.tag])], decidingBody: 'ordinary_general_meeting', statutoryForms: false, writtenApprovalIfStatutes: false, drawnUpBy: 'board', delegationBarred: false, decisionsRegister: false, approvalDelayMonths: Number(r.delaiMois) }
+  }
   const { texte } = Sas.texteApplicable({ dateAppreciationIn: asOf })
-  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+  if (texte.tag === 'AucunTexte') return none
   const sole = input.form === 'SASU'
   const r = Sas.regimeApprobation({ dateAppreciationIn: asOf, associeUniqueIn: sole })
   const p = Sas.parametresApprobation({ dateAppreciationIn: asOf })
@@ -262,7 +303,8 @@ export function accountsApprovalRegime(input: { form: ApprovalRegimeForm; closin
     sources: [art(sole ? 'Code de commerce, art. L227-9, al. 3' : 'Code de commerce, art. L227-9, al. 1 et 2', id)],
     decidingBody: r.organe.tag === 'AssocieUnique' ? 'sole_associate' : 'associates_collectively',
     statutoryForms: r.formesStatutaires,
-    drawnUpByPresident: r.arretesParLePresident,
+    writtenApprovalIfStatutes: !sole,
+    drawnUpBy: r.arretesParLePresident ? 'president' : null,
     delegationBarred: r.delegationInterdite,
     decisionsRegister: r.registreDesDecisions,
     approvalDelayMonths: sole ? Number(p.delaiAssocieUniqueMois) : null,
@@ -685,6 +727,19 @@ export function conveningDelay(input: ConveningInput): Dated<Convening> {
   const r = CivilCall.convocation({ dateAppreciationIn: d })
   if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
   return done('Decret7870440_1978_07_07', art('Décret n° 78-704 du 3 juillet 1978, art. 40', 'LEGIARTI000006569398'), r.delaiJours, r.dernierJourDEnvoi)
+}
+
+/**
+ * How the associés of a société civile (SCI) are called (décret 78-704, art.
+ * 40): by registered letter at least fifteen days before the meeting, the
+ * letter stating the agenda so that it reads without other documents, the
+ * resolutions and documents kept at the head office from the call. The last
+ * day of the call is conveningDelay with form 'civile'.
+ */
+export function civilCompanyConveningRules(input: { meetingDate: string }): Dated<{ minDays: number; registeredLetter: boolean; agendaInCall: boolean; documentsAtHeadOffice: boolean }> {
+  const r = CivilCall.convocation({ dateAppreciationIn: day(input.meetingDate) })
+  if (!r.applicable) return { applicable: false, asOf: input.meetingDate }
+  return { applicable: true, asOf: input.meetingDate, version: 'Decret7870440_1978_07_07', sources: [art('Décret n° 78-704 du 3 juillet 1978, art. 40', 'LEGIARTI000006569398')], minDays: Number(r.delaiJours), registeredLetter: r.lettreRecommandee, agendaInCall: r.ordreDuJour, documentsAtHeadOffice: r.documentsAuSiege }
 }
 
 /**

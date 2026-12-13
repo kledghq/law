@@ -3,6 +3,7 @@ import type { Applicable, Dated } from '../src/api/common.js'
 import {
   accountsApprovalRegime,
   accountsFilingRules,
+  civilCompanyConveningRules,
   payrollTaxAnnualReturnRules,
   cfeInstalmentPaymentDeadline,
   cfeRollPaymentDeadline,
@@ -17,12 +18,27 @@ function applied<T>(r: Dated<T>): Applicable & T {
   return r
 }
 
+describe('accountsApprovalRegime (C. com. L223-26, L223-31, L225-100)', () => {
+  it('has the associés of a SARL approve in assembly within six months', () => {
+    expect(applied(accountsApprovalRegime({ form: 'SARL', closing: '2025-12-31' }))).toMatchObject({ decidingBody: 'associates_meeting', drawnUpBy: 'managers', approvalDelayMonths: 6, writtenApprovalIfStatutes: true, version: 'Ccoml22326_2025_01_01' })
+    expect(applied(accountsApprovalRegime({ form: 'SARL', closing: '2023-12-31' })).writtenApprovalIfStatutes).toBe(false)
+    expect(applied(accountsApprovalRegime({ form: 'SARL', closing: '2013-12-31' })).writtenApprovalIfStatutes).toBeNull()
+  })
+  it('has the associé unique of an EURL approve without delegation, in a register', () => {
+    expect(applied(accountsApprovalRegime({ form: 'EURL', closing: '2025-12-31' }))).toMatchObject({ decidingBody: 'sole_associate', delegationBarred: true, decisionsRegister: true, approvalDelayMonths: 6 })
+  })
+  it('has the ordinary general meeting of a SA approve the accounts the board presents', () => {
+    expect(applied(accountsApprovalRegime({ form: 'SA', closing: '2025-12-31' }))).toMatchObject({ decidingBody: 'ordinary_general_meeting', drawnUpBy: 'board', approvalDelayMonths: 6 })
+    expect(accountsApprovalRegime({ form: 'SA', closing: '2012-03-23' }).applicable).toBe(false)
+  })
+})
+
 describe('accountsApprovalRegime (C. com. L227-9)', () => {
   it('has the associé unique of a SASU approve within six months, without delegation, in a register', () => {
     expect(applied(accountsApprovalRegime({ form: 'SASU', closing: '2025-12-31' }))).toMatchObject({
       decidingBody: 'sole_associate',
       statutoryForms: false,
-      drawnUpByPresident: true,
+      drawnUpBy: 'president',
       delegationBarred: true,
       decisionsRegister: true,
       approvalDelayMonths: 6,
@@ -115,5 +131,12 @@ describe('payrollTaxAnnualReturnRules (CGI ann. III art. 369, 3 and 4)', () => {
     if (!r.applicable) throw new Error('no rule')
     expect(r).toMatchObject({ januaryDay: 15, daysAfterTransferOrCessation: 60, monthsAfterDeath: 6 })
     expect(payrollTaxAnnualReturnRules({ asOf: '2012-12-31' }).applicable).toBe(false)
+  })
+})
+
+describe('civilCompanyConveningRules (décret 78-704, art. 40)', () => {
+  it('calls the associés of a SCI by registered letter fifteen days before, with the agenda', () => {
+    expect(applied(civilCompanyConveningRules({ meetingDate: '2026-06-30' }))).toMatchObject({ minDays: 15, registeredLetter: true, agendaInCall: true, documentsAtHeadOffice: true })
+    expect(civilCompanyConveningRules({ meetingDate: '1978-07-06' }).applicable).toBe(false)
   })
 })
