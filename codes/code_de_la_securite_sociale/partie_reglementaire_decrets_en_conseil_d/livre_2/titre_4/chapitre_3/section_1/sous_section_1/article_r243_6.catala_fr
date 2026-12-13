@@ -1,0 +1,175 @@
+> Module Securite_sociale_r243_6
+
+## Code de la sécurité sociale, article R243-6
+
+_Partie réglementaire - Décrets en Conseil d'Etat ; Livre II : Organisation du régime général - Action de prévention - Action sanitaire et sociale des caisses ; Titre IV : Ressources ; Chapitre 3 : Recouvrement - Sûretés - Prescription - Contrôle ; Section 1 : Recouvrement ; Sous-section 1 : Recouvrement des cotisations assises sur les rémunérations payées aux travailleurs salariés et assimilés_
+
+**What this article computes.** ÉchéanceVersement donne l'échéance du
+versement des cotisations assises sur les rémunérations d'une période de
+travail (II) : le 5 du mois suivant pour l'employeur d'au moins cinquante
+salariés dont la paie est effectuée au cours du même mois que la période de
+travail, le 15 de ce mois dans les autres cas. La déclaration sociale
+nominative est adressée au plus tard à ces dates (article R. 133-14, I,
+module Securite_sociale_r133_14, qui reporte l'échéance tombant un jour
+férié ou non ouvré). Rédaction du 1er janvier 2018 seule tenue : avant, pas
+de règle ici.
+
+Lectures retenues. La date d'appréciation est un jour quelconque de la
+période de travail (le mois civil des rémunérations). L'effectif est celui
+de l'article L. 130-1 (module Securite_sociale_l130_1), donné en entrée.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Securitesocialer2436_2018_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ÉchéanceVersement:
+  # Un jour du mois de la période de travail.
+  entrée date_appréciation contenu date
+  # Effectif de l'employeur (article L. 130-1).
+  entrée effectif contenu entier
+  # La paie est effectuée au cours du même mois que la période de travail.
+  entrée paie_même_mois contenu booléen
+  interne texte contenu Texte
+  # Une rédaction de l'article est en vigueur à la date d'appréciation.
+  résultat applicable contenu booléen
+  # Le 5 (1°) ou le 15 (2°) du mois suivant ; 0 sans texte.
+  résultat jour_du_mois contenu entier
+  résultat échéance contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2018-01-01|
+  conséquence égal à Securitesocialer2436_2018_01_01
+```
+
+### Version à compter du 2018-01-01 | LEGIARTI000034668597
+
+I. – Pour chaque établissement, les employeurs déclarent et versent les
+cotisations sociales aux organismes de recouvrement dont ces établissements et
+leurs salariés relèvent au sens des dispositions de l'article R. 130-2.
+
+Les unions de recouvrement et les caisses générales de sécurité sociale
+assurent sur ce périmètre l'ensemble des missions mentionnées à l'article L.
+213-1.
+
+II. – Le versement prévu au I est effectué le mois suivant la période de
+travail au titre de laquelle les rémunérations sont dues, au plus tard aux
+échéances suivantes :
+
+1° Le 5 de ce mois pour les employeurs dont l'effectif est d'au moins
+cinquante salariés et dont la paie est effectuée au cours du même mois que la
+période de travail ;
+
+2° Le 15 de ce mois dans les autres cas.
+
+### Règles
+
+```catala
+champ d'application ÉchéanceVersement:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette sans_texte
+  définition jour_du_mois égal à 0
+
+  # 2° « Le 15 de ce mois dans les autres cas. »
+  étiquette autres_cas
+  exception sans_texte
+  définition jour_du_mois sous condition applicable
+  conséquence égal à 15
+
+  # 1° « Le 5 de ce mois pour les employeurs dont l'effectif est d'au moins
+  # cinquante salariés et dont la paie est effectuée au cours du même mois
+  # que la période de travail ».
+  exception autres_cas
+  définition jour_du_mois sous condition
+    applicable et effectif >= 50 et paie_même_mois
+  conséquence égal à 5
+
+  # « le mois suivant la période de travail ».
+  étiquette sans_échéance
+  définition échéance égal à Absent
+  exception sans_échéance
+  définition échéance sous condition applicable
+  conséquence égal à
+    soit mois_suivant égal à
+      Date.premier_jour_du_mois de date_appréciation + 1 mois dans
+    Présent contenu (mois_suivant + ((jour_du_mois - 1) * 1 jour))
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2017-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestÉchéance:
+  résultat avant contenu ÉchéanceVersement
+  résultat cinquante contenu ÉchéanceVersement
+  résultat quarante_neuf contenu ÉchéanceVersement
+  résultat paie_décalée contenu ÉchéanceVersement
+  résultat décembre contenu ÉchéanceVersement
+
+champ d'application TestÉchéance:
+  définition avant égal à résultat de ÉchéanceVersement avec {
+    -- date_appréciation: |2017-12-31|
+    -- effectif: 60
+    -- paie_même_mois: vrai
+  }
+  # « au moins cinquante » : 50 salariés, paie de janvier en janvier.
+  définition cinquante égal à résultat de ÉchéanceVersement avec {
+    -- date_appréciation: |2018-01-01|
+    -- effectif: 50
+    -- paie_même_mois: vrai
+  }
+  définition quarante_neuf égal à résultat de ÉchéanceVersement avec {
+    -- date_appréciation: |2026-03-31|
+    -- effectif: 49
+    -- paie_même_mois: vrai
+  }
+  # 300 salariés payés le mois suivant la période : le 15.
+  définition paie_décalée égal à résultat de ÉchéanceVersement avec {
+    -- date_appréciation: |2026-11-15|
+    -- effectif: 300
+    -- paie_même_mois: faux
+  }
+  # Période de décembre : échéance en janvier de l'année suivante.
+  définition décembre égal à résultat de ÉchéanceVersement avec {
+    -- date_appréciation: |2026-12-31|
+    -- effectif: 120
+    -- paie_même_mois: vrai
+  }
+  assertion non avant.applicable
+  assertion avant.échéance = Absent
+  assertion cinquante.jour_du_mois = 5
+  assertion cinquante.échéance = Présent contenu |2018-02-05|
+  assertion quarante_neuf.jour_du_mois = 15
+  assertion quarante_neuf.échéance = Présent contenu |2026-04-15|
+  assertion paie_décalée.échéance = Présent contenu |2026-12-15|
+  assertion décembre.échéance = Présent contenu |2027-01-05|
+```
