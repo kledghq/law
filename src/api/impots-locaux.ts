@@ -88,13 +88,17 @@ const IDS_1586_QUATER = {
 }
 const quaterSource = (tag: string) => [art('CGI, art. 1586 quater', idOf(IDS_1586_QUATER, tag))]
 
-/** The rate of CVAE of a turnover (already brought to a full year), in percent rounded to the hundredth, and the dégrèvement under 2 000 000 € of turnover. The last version has no end in LEGI: ask cvaeLiability whether the CVAE still exists. */
-export function cvaeRate(input: { year: number; turnoverCents: number }): Dated<{ ratePercent: number; reliefCents: number }> {
+/**
+ * The rate of CVAE of a turnover (already brought to a full year), in percent rounded to the hundredth, and the dégrèvement under 2 000 000 € of turnover.
+ * `zeroRateBelowCents`: the turnover under which the rate is nil (I, a, 500 000 €); above it the rate of I, b, rounded to the hundredth, may still be 0.
+ * The last version has no end in LEGI: ask cvaeLiability whether the CVAE still exists.
+ */
+export function cvaeRate(input: { year: number; turnoverCents: number }): Dated<{ ratePercent: number; reliefCents: number; zeroRateBelowCents: number }> {
   const asOf = firstOfYear(input.year)
   const { texte } = Rate.texteApplicable({ dateAppreciationIn: day(asOf) })
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
   const r = Rate.tauxCvae({ dateAppreciationIn: day(asOf), chiffreAffairesIn: money(input.turnoverCents, 'turnoverCents') })
-  return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), reliefCents: cents(r.degrevement) }
+  return { applicable: true, asOf, version: texte.tag, sources: quaterSource(texte.tag), ratePercent: number(r.taux), reliefCents: cents(r.degrevement), zeroRateBelowCents: cents(r.seuilTauxNul) }
 }
 
 /** The CVAE of a value added: rate times value added, less the dégrèvement, never below 0. Neither the minimum nor the franchise of art. 1586 septies. */
