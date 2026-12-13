@@ -1,0 +1,140 @@
+> Module Pcg_1031_1
+
+## PCG (règlement ANC n° 2014-03), article 1031-1
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre X : Organisation de la comptabilité ; Chapitre III : Enregistrement ; Section 1 : Principes généraux_
+
+**Partie double.** PCG, article 1031-1, dans la consolidation de l'ANC au
+1er janvier 2026, la seule version que ce dépôt tient. Le champ Écriture
+donne, pour les lignes d'une écriture, le total porté au débit, le total
+porté au crédit et si l'écriture établit l'équivalence entre les deux.
+
+Lecture retenue : « les différents comptes affectés » veut qu'une écriture
+touche au moins deux lignes ; une écriture sans aucun montant n'établit
+aucune équivalence utile et n'est pas une écriture. Le texte ne dit rien
+d'une ligne portant à la fois un débit et un crédit, ni d'un montant
+négatif : ces règles ne viennent pas de cet article (la non-compensation est
+celle de l'article 1011-5 et de L123-19, qui vise les comptes et les postes).
+Les montants sont donc des entrées sans contrôle de signe ici.
+
+```catala-metadata
+déclaration structure Ligne:
+  donnée débit contenu argent
+  donnée crédit contenu argent
+
+déclaration champ d'application Écriture:
+  entrée lignes contenu liste de Ligne
+  résultat total_débit contenu argent
+  résultat total_crédit contenu argent
+  résultat au_moins_deux_lignes contenu booléen
+  résultat sans_montant contenu booléen
+  résultat équilibrée contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 129
+
+Les écritures sont passées selon le système dit "en partie double". Dans ce
+système, tout mouvement ou variation enregistré dans la comptabilité est
+représenté par une écriture qui établit une équivalence entre ce qui est porté
+au débit et ce qui est porté au crédit des différents comptes affectés par
+cette écriture.
+
+```catala
+champ d'application Écriture:
+  définition total_débit égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.débit)
+
+  définition total_crédit égal à
+    Argent.somme de (transforme chaque l parmi lignes en l.crédit)
+
+  # « des différents comptes affectés » : deux lignes au moins.
+  définition au_moins_deux_lignes égal à nombre de lignes >= 2
+
+  définition sans_montant égal à
+    pour tout l parmi lignes on a (l.débit = 0 € et l.crédit = 0 €)
+
+  # « une équivalence entre ce qui est porté au débit et ce qui est porté au
+  # crédit ».
+  définition équilibrée égal à
+    au_moins_deux_lignes
+    et non sans_montant
+    et total_débit = total_crédit
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestÉquilibrée:
+  résultat r contenu Écriture
+
+champ d'application TestÉquilibrée:
+  # Vente de 1 200 € TTC : 411 au débit, 706 et 44571 au crédit.
+  définition r égal à résultat de Écriture avec {
+    -- lignes: [
+      Ligne { -- débit: 1 200 € -- crédit: 0 € };
+      Ligne { -- débit: 0 € -- crédit: 1 000 € };
+      Ligne { -- débit: 0 € -- crédit: 200 € }
+    ]
+  }
+  assertion r.total_débit = 1 200 €
+  assertion r.total_crédit = 1 200 €
+  assertion r.équilibrée
+
+#[test]
+déclaration champ d'application TestDéséquilibrée:
+  résultat r contenu Écriture
+
+champ d'application TestDéséquilibrée:
+  # Un centime d'écart suffit.
+  définition r égal à résultat de Écriture avec {
+    -- lignes: [
+      Ligne { -- débit: 100,00 € -- crédit: 0 € };
+      Ligne { -- débit: 0 € -- crédit: 99,99 € }
+    ]
+  }
+  assertion non r.équilibrée
+
+#[test]
+déclaration champ d'application TestUneLigne:
+  résultat r contenu Écriture
+
+champ d'application TestUneLigne:
+  # Débit et crédit égaux sur une seule ligne : un seul compte affecté.
+  définition r égal à résultat de Écriture avec {
+    -- lignes: [ Ligne { -- débit: 50 € -- crédit: 50 € } ]
+  }
+  assertion r.total_débit = r.total_crédit
+  assertion non r.au_moins_deux_lignes
+  assertion non r.équilibrée
+
+#[test]
+déclaration champ d'application TestSansMontant:
+  résultat r contenu Écriture
+
+champ d'application TestSansMontant:
+  définition r égal à résultat de Écriture avec {
+    -- lignes: [
+      Ligne { -- débit: 0 € -- crédit: 0 € };
+      Ligne { -- débit: 0 € -- crédit: 0 € }
+    ]
+  }
+  assertion r.sans_montant
+  assertion non r.équilibrée
+
+#[test]
+déclaration champ d'application TestGrandsMontants:
+  résultat r contenu Écriture
+
+champ d'application TestGrandsMontants:
+  # Au-delà de 2^31 centimes (21 474 836,48 €).
+  définition r égal à résultat de Écriture avec {
+    -- lignes: [
+      Ligne { -- débit: 30 000 000,01 € -- crédit: 0 € };
+      Ligne { -- débit: 0 € -- crédit: 21 474 836,48 € };
+      Ligne { -- débit: 0 € -- crédit: 8 525 163,53 € }
+    ]
+  }
+  assertion r.total_crédit = 30 000 000,01 €
+  assertion r.équilibrée
+```

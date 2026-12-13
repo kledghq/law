@@ -1,0 +1,92 @@
+> Module Pcg_1031_3
+
+## PCG (règlement ANC n° 2014-03), article 1031-3
+
+_Livre IV : tenue, structure et fonctionnement des comptes ; Titre X : Organisation de la comptabilité ; Chapitre III : Enregistrement ; Section 1 : Principes généraux_
+
+**Caractère définitif des enregistrements.** PCG, article 1031-3, dans la
+consolidation de l'ANC au 1er janvier 2026, la seule version que ce dépôt
+tient. Le champ CaractèreDéfinitif dit si un enregistrement du livre-journal
+peut encore être modifié ou supprimé : dans une comptabilité informatisée,
+tant qu'il n'est pas validé ; dans une autre comptabilité, jamais (aucun
+blanc ni altération).
+
+Ce que le texte ne dit pas : comment corriger un enregistrement définitif.
+La contre-passation (une nouvelle écriture qui inverse débit et crédit) est
+la pratique, et la seule voie que le texte laisse ouverte ; elle n'est pas
+écrite ici. Le moment de la validation (au plus tard la clôture de la
+période, article 1031-4) relève de l'entité.
+
+```catala-metadata
+déclaration champ d'application CaractèreDéfinitif:
+  entrée comptabilité_informatisée contenu booléen
+  # La procédure de validation a été appliquée à l'enregistrement.
+  entrée validé contenu booléen
+  résultat définitif contenu booléen
+  résultat modification_permise contenu booléen
+  résultat suppression_permise contenu booléen
+```
+
+### Version en vigueur au 2026-01-01 | Autorité des normes comptables, www.anc.gouv.fr, PCG--1er-janvier-2026.pdf, page 129
+
+Le caractère définitif des enregistrements du livre-journal est assuré :
+
+1. pour les comptabilités tenues au moyen de systèmes informatisés, par une
+procédure de validation, qui interdit toute modification ou suppression de
+l'enregistrement,
+
+2. pour les autres comptabilités, par l'absence de tout blanc ou altération.
+
+```catala
+champ d'application CaractèreDéfinitif:
+  # 1. : la validation rend l'enregistrement définitif ; 2. : sur papier,
+  # l'enregistrement est définitif dès qu'il est porté.
+  définition définitif égal à
+    si comptabilité_informatisée alors validé sinon vrai
+
+  # « interdit toute modification ou suppression ».
+  définition modification_permise égal à non définitif
+  définition suppression_permise égal à non définitif
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestBrouillon:
+  résultat r contenu CaractèreDéfinitif
+
+champ d'application TestBrouillon:
+  définition r égal à résultat de CaractèreDéfinitif avec {
+    -- comptabilité_informatisée: vrai
+    -- validé: faux
+  }
+  assertion non r.définitif
+  assertion r.modification_permise
+  assertion r.suppression_permise
+
+#[test]
+déclaration champ d'application TestValidé:
+  résultat r contenu CaractèreDéfinitif
+
+champ d'application TestValidé:
+  définition r égal à résultat de CaractèreDéfinitif avec {
+    -- comptabilité_informatisée: vrai
+    -- validé: vrai
+  }
+  assertion r.définitif
+  assertion non r.modification_permise
+  assertion non r.suppression_permise
+
+#[test]
+déclaration champ d'application TestPapier:
+  résultat r contenu CaractèreDéfinitif
+
+champ d'application TestPapier:
+  définition r égal à résultat de CaractèreDéfinitif avec {
+    -- comptabilité_informatisée: faux
+    -- validé: faux
+  }
+  assertion r.définitif
+  assertion non r.modification_permise
+```
