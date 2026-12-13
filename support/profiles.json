@@ -10,7 +10,8 @@
       "payroll",
       "local-taxes",
       "other",
-      "fec"
+      "fec",
+      "accounting"
     ]
   },
   "profiles": [
