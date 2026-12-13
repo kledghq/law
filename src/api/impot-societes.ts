@@ -116,6 +116,21 @@ const DEFICIT_SOURCES: Record<Exclude<Def.Texte['tag'], 'AucunTexte'>, LawSource
   Cgi209_2023_12_31: [art('CGI, art. 209, I', 'LEGIARTI000048847486')],
 }
 
+/**
+ * First IS period of a company created from 1984 that draws up no balance
+ * sheet in its first calendar year (CGI art. 209, I, second paragraph): it
+ * ends at the closing of the first exercice, at the latest on 31 December of
+ * the year after creation; a later closing is taxed in two periods (the
+ * second one, the rest of the exercice, is a reading). Read on the closing.
+ */
+export function firstCorporateTaxPeriod(input: { created: string; firstClosing: string; balanceSheetInFirstYear?: boolean }): Dated<{ ruleApplies: boolean; firstPeriodEnd: string; twoPeriods: boolean }> {
+  const asOf = day(input.firstClosing)
+  const { texte } = Def.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.firstClosing }
+  const r = Def.premierePeriode({ dateAppreciationIn: asOf, dateCreationIn: day(input.created), bilanDressePremiereAnneeIn: input.balanceSheetInFirstYear ?? false })
+  return { applicable: true, asOf: input.firstClosing, version: texte.tag, sources: DEFICIT_SOURCES[texte.tag], ruleApplies: r.regleApplicable, firstPeriodEnd: iso(r.finPremierePeriode), twoPeriods: r.deuxPeriodes }
+}
+
 /** Deficits deducted from the profit of an exercice and carried to the next (CGI art. 209, I). */
 export function deficitCarryForward(input: DeficitCarryForwardInput): Dated<DeficitCarryForward> {
   const asOf = day(input.asOf)

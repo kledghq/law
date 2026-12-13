@@ -13,6 +13,17 @@ L611-8) ou une procédure collective ; dans la rédaction de 2020 à 2023, aussi
 des abandons de créances mentionnés au 9° du 1 de l'article 39. Lecture
 retenue : « ce premier montant » est la limite ainsi majorée.
 
+**Première période d'imposition (I, deuxième alinéa).** Le champ
+PremièrePériode donne, pour une entreprise créée à compter du 1er janvier
+1984 qui ne dresse pas de bilan au cours de sa première année civile
+d'activité, la fin de la première période d'imposition : la clôture du
+premier exercice, au plus tard le 31 décembre de l'année suivant celle de la
+création ; et dit si le premier exercice, clos plus tard, est imposé en deux
+périodes (lecture : le reste de l'exercice forme une seconde période ; le
+texte ne règle que la première). La date d'appréciation de ce champ est la
+clôture du premier exercice ; le deuxième alinéa est le même dans les deux
+rédactions.
+
 La date d'appréciation est la date de clôture de l'exercice. Le report en
 arrière (art. 220 quinquies) et le transfert des déficits (II) ne sont pas
 écrits ici.
@@ -26,6 +37,20 @@ déclaration énumération Texte:
 déclaration champ d'application TexteApplicable:
   entrée date_appréciation contenu date
   résultat texte contenu Texte
+
+déclaration champ d'application PremièrePériode:
+  # Clôture du premier exercice.
+  entrée date_appréciation contenu date
+  # Date de création (commencement des opérations).
+  entrée date_création contenu date
+  # Un bilan est dressé au cours de la première année civile d'activité.
+  entrée bilan_dressé_première_année contenu booléen
+  interne texte contenu Texte
+  interne limite contenu date
+  résultat applicable contenu booléen
+  résultat règle_applicable contenu booléen
+  résultat fin_première_période contenu date
+  résultat deux_périodes contenu booléen
 
 déclaration champ d'application ImputationDéficits:
   # Date de clôture de l'exercice.
@@ -557,6 +582,31 @@ champ d'application ImputationDéficits:
     positif de déficits_antérieurs - déficit_imputé + déficit_de_l_exercice
 ```
 
+### Première période d'imposition
+
+```catala
+champ d'application PremièrePériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition limite égal à
+    Date.depuis_année_mois_jour de
+      ((Date.accès_année de date_création) + 1), 12, 31
+  # « lorsqu'aucun bilan n'est dressé au cours de la première année civile
+  # d'activité » ; « entreprises créées à compter du 1er janvier 1984 »
+  définition règle_applicable égal à
+    applicable et non bilan_dressé_première_année
+    et date_création >= |1984-01-01|
+  # « jusqu'à la date de clôture du premier exercice et, au plus tard,
+  # jusqu'au 31 décembre de l'année suivant celle de la création »
+  définition fin_première_période égal à
+    si règle_applicable et date_appréciation > limite alors limite
+    sinon date_appréciation
+  définition deux_périodes égal à
+    règle_applicable et date_appréciation > limite
+```
+
 ### Tests
 
 ```catala
@@ -683,4 +733,33 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.plafond = 43 449 672,96 €
   assertion r.bénéfice_imposable = 42 449 672,96 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestPremièrePériode:
+  résultat longue contenu PremièrePériode
+  résultat courte contenu PremièrePériode
+  résultat bilan contenu PremièrePériode
+
+champ d'application TestPremièrePériode:
+  # Créée le 1er mars 2026, premier exercice clos le 31 mars 2028.
+  définition longue égal à résultat de PremièrePériode avec {
+    -- date_appréciation: |2028-03-31|
+    -- date_création: |2026-03-01|
+    -- bilan_dressé_première_année: faux }
+  définition courte égal à résultat de PremièrePériode avec {
+    -- date_appréciation: |2027-06-30|
+    -- date_création: |2026-03-01|
+    -- bilan_dressé_première_année: faux }
+  définition bilan égal à résultat de PremièrePériode avec {
+    -- date_appréciation: |2026-12-31|
+    -- date_création: |2026-03-01|
+    -- bilan_dressé_première_année: vrai }
+  assertion longue.fin_première_période = |2027-12-31|
+  assertion longue.deux_périodes
+  assertion courte.fin_première_période = |2027-06-30|
+  assertion non courte.deux_périodes
+  assertion non bilan.règle_applicable
+  assertion bilan.fin_première_période = |2026-12-31|
 ```

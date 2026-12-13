@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { corporateTaxBalanceDue, corporateTaxInstalmentDates, corporateTaxInstalmentReference, corporateTaxSettlement, reducedRateCapitalConditions, type Applicable, type Dated } from '../src/index.js'
+import { corporateTaxBalanceDue, corporateTaxInstalmentDates, corporateTaxInstalmentReference, corporateTaxSettlement, firstCorporateTaxPeriod, reducedRateCapitalConditions, type Applicable, type Dated } from '../src/index.js'
 
 function applied<T>(r: Dated<T>): Applicable & T {
   if (!r.applicable) throw new Error(`no rule on ${r.asOf}`)
@@ -76,5 +76,16 @@ describe('reducedRateCapitalConditions', () => {
 
   it('has no rule before 2023', () => {
     expect(reducedRateCapitalConditions({ ...base, asOf: '2022-12-31', naturalPersonsShare: 1 }).applicable).toBe(false)
+  })
+})
+
+describe('firstCorporateTaxPeriod (CGI art. 209, I, second paragraph)', () => {
+  it('ends the first period on 31 December of the year after creation', () => {
+    expect(firstCorporateTaxPeriod({ created: '2026-03-01', firstClosing: '2028-03-31' })).toMatchObject({ ruleApplies: true, firstPeriodEnd: '2027-12-31', twoPeriods: true })
+    expect(firstCorporateTaxPeriod({ created: '2026-03-01', firstClosing: '2027-06-30' })).toMatchObject({ firstPeriodEnd: '2027-06-30', twoPeriods: false })
+    expect(firstCorporateTaxPeriod({ created: '2026-03-01', firstClosing: '2026-12-31', balanceSheetInFirstYear: true })).toMatchObject({ ruleApplies: false, twoPeriods: false })
+  })
+  it('has no rule held for closings before 31 December 2020', () => {
+    expect(firstCorporateTaxPeriod({ created: '2019-03-01', firstClosing: '2020-12-30' }).applicable).toBe(false)
   })
 })
