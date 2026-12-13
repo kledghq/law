@@ -58,7 +58,8 @@ Les autres champs disent où le formulaire et la notice placent un montant :
 
 La taxe des acquisitions intracommunautaires de la ligne B2 se reporte
 « impérativement » ligne 17, celle des importations déductible ligne 24 :
-ce sont des « dont » que le déclarant remplit.
+ce sont des « dont » que le déclarant remplit (le champ
+LigneDeLaTvaDéductibleSurImportations nomme la ligne 24).
 
 ```catala-metadata
 déclaration champ d'application DécompteTva:
@@ -188,6 +189,11 @@ déclaration champ d'application LigneDuTaux:
   # La ligne de TVA brute imprimée pour ce taux ; Absent : aucune ligne ne
   # le nomme (la ligne 13, « Anciens taux », reste au déclarant).
   résultat ligne contenu optionnel de LigneDuCadreB
+
+déclaration champ d'application LigneDeLaTvaDéductibleSurImportations:
+  # La ligne « dont » de la TVA déductible sur importations hors produits
+  # pétroliers.
+  résultat ligne contenu LigneDuCadreB
 
 déclaration énumération Régularisation:
   # Reversement de la TVA antérieurement déduite (avoirs reçus, variation du
@@ -866,6 +872,11 @@ obligatoirement être télédéclaré à l’appui de la déclaration n° 3310-C
 Indiquer le montant de TVA déductible relative aux importations hors produits
 pétroliers.
 
+```catala
+champ d'application LigneDeLaTvaDéductibleSurImportations:
+  définition ligne égal à Ligne24
+```
+
 **✔ Ligne 2E :**
 
 Seulement si vous êtes redevable de TICPE, c’est-à-dire que vous mettez à la
@@ -1484,4 +1495,12 @@ champ d'application TestRégularisations:
   assertion impayé.dont_tva_collectée
   assertion coefficient.ligne = Absent
   assertion coefficient.cadre_22a
+
+#[test]
+déclaration champ d'application TestLigneImportations:
+  résultat r contenu LigneDeLaTvaDéductibleSurImportations
+
+champ d'application TestLigneImportations:
+  définition r égal à résultat de LigneDeLaTvaDéductibleSurImportations
+  assertion r.ligne = Ligne24
 ```

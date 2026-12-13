@@ -2,11 +2,11 @@
 
 [Code général des impôts, annexe II](../../../README.md) › [Livre premier : Assiette et liquidation de l'impôt](../../README.md) › [Première partie : Impôts d'Etat](../README.md)
 
-244 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+244 articles, 2 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Subdivisions
 
-- [Chapitre premier : Impôt sur le revenu](chapitre_1/README.md): 143 articles, 1 in Catala
+- [Chapitre premier : Impôt sur le revenu](chapitre_1/README.md): 143 articles, 2 in Catala
 - [Chapitre Ier bis : Prélèvement à la source de l'impôt sur le revenu](chapitre_1_bis/README.md): 1 article
 - [Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales](chapitre_2/README.md): 35 articles
 - [Chapitre III : Taxe sur les salaires](chapitre_3/README.md): 3 articles

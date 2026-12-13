@@ -44,6 +44,7 @@ import * as Cgi197 from '../generated/Cgi_197.js'
 import * as Cgi194 from '../generated/Cgi_194.js'
 import * as Cgi1657 from '../generated/Cgi_1657.js'
 import * as Cgi200A from '../generated/Cgi_200_a.js'
+import * as Cgi235ter from '../generated/Cgi_235_ter.js'
 
 /** LEGIARTI id of each version (Texte constructor) of each article. */
 const IDS: Record<string, Record<string, string>> = {
@@ -152,6 +153,9 @@ const IDS: Record<string, Record<string, string>> = {
     Cgi1657_2023: 'LEGIARTI000041464766',
     Cgi1657_2025: 'LEGIARTI000051219510',
   },
+  '235_ter': {
+    Cgi235ter_2019_01_01: 'LEGIARTI000037949145',
+  },
   '158': {
     Cgi158_2018_12_31: 'LEGIARTI000037987843',
     Cgi158_2019_06_08: 'LEGIARTI000038687554',
@@ -218,6 +222,7 @@ const LABELS: Record<string, string> = {
   l6331_48: 'Code du travail, art. L6331-48',
   '83': 'CGI, art. 83, 3°',
   '158': 'CGI, art. 158, 3, 2°',
+  '235_ter': 'CGI, art. 235 ter',
   '197': 'CGI, art. 197, I',
   '194': 'CGI, art. 194',
   '1657': 'CGI, art. 1657, 1',
@@ -875,6 +880,22 @@ export function dividendFlatTax(input: { asOf: string; grossCents: number }): Da
   if (src === null) return { applicable: false, asOf: input.asOf }
   const r = Cgi200A.impositionForfaitaire({ dateAppreciationIn: asOf, revenusBrutsIn: money(input.grossCents, 'grossCents') })
   return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), taxCents: cents(r.impot), scaleOptionIrrevocable: r.optionBaremeIrrevocable }
+}
+
+/**
+ * Prélèvement de solidarité on income from assets (CSS L136-6) or on
+ * investment income, dividends included (CSS L136-7): 7,5 % of the base of
+ * that CSG since 2019-01-01 (CGI 235 ter, I and III). The base is the
+ * caller's; the levy is rounded to the nearest cent. Before 2019, no rule.
+ */
+export function solidarityLevy(input: { asOf: string; income: 'assets' | 'investment'; baseCents: number }): Dated<{ rate: number; levyCents: number }> {
+  const asOf = day(input.asOf)
+  const texte = Cgi235ter.texteApplicable({ dateAppreciationIn: asOf }).texte
+  const src = source('235_ter', texte)
+  if (src === null) return { applicable: false, asOf: input.asOf }
+  const revenus = input.income === 'assets' ? Cgi235ter.Revenus.RevenusDuPatrimoine(unit) : Cgi235ter.Revenus.ProduitsDePlacement(unit)
+  const r = Cgi235ter.prelevementDeSolidarite({ dateAppreciationIn: asOf, revenusIn: revenus, assietteIn: money(input.baseCents, 'baseCents') })
+  return { ...applicable(input.asOf, texte.tag, [src]), rate: fraction(r.taux), levyCents: cents(r.prelevement) }
 }
 
 export interface IncomeTaxInput {

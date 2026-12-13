@@ -1,6 +1,71 @@
+> Module Cgi_223_i
+
+> Usage de Cgi_209
+
 ## Code général des impôts, article 223 I
 
 _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôts d'État ; Titre premier : Impôts directs et taxes assimilées ; Chapitre II : Impôt sur les bénéfices des sociétés et autres personnes morales ; Section VIII : Groupes de sociétés ; 2e Sous-section : Sort des déficits et moins-values subis par la société avant son entrée ou après sa sortie du groupe ; 1° : Régime des déficits subis avant l'entrée dans le groupe_
+
+**Déficits antérieurs à l'entrée dans le groupe (1, a, et 4).** Le champ
+DéficitsAntérieurs impute les déficits subis par une société du groupe au
+titre d'exercices antérieurs à son entrée dans le groupe sur son seul
+bénéfice, dans les limites et conditions du troisième alinéa du I de
+l'article 209 (module Cgi_209, ImputationDéficits) ; ce bénéfice est celui du
+4 : diminué des profits et plus-values qu'il énumère (abandons de créances
+et subventions déductibles chez la société qui les consent, cessions de
+l'article 223 F, réévaluation libre, plus-values des articles 210 A), augmenté
+des pertes et moins-values des cessions de l'article 223 F. Le montant de
+ces profits et pertes est une entrée ; le reste de l'article (1, b et c, 2, 3,
+5 et suivants) n'est pas écrit.
+
+La date d'appréciation est la date de clôture de l'exercice. Une seule
+rédaction depuis le 31 décembre 2020 ; avant, pas de règle (l'article 209
+n'est tenu qu'à compter de cette date).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgi223i_2020_12_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DéficitsAntérieurs:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Résultat fiscal propre de la société avant imputation : négatif pour un
+  # déficit.
+  entrée résultat_de_la_société contenu argent
+  # 4 : profits et plus-values dont le bénéfice est diminué.
+  entrée profits_retranchés contenu argent
+  # 4 : pertes et moins-values des cessions de l'article 223 F, ajoutées.
+  entrée pertes_ajoutées contenu argent
+  # Déficits subis au titre d'exercices antérieurs à l'entrée dans le
+  # groupe, reportables à l'ouverture de l'exercice.
+  entrée déficits_antérieurs_à_l_entrée contenu argent
+  # Abandons de créances de l'article 209, I, troisième alinéa (accord
+  # L. 611-8 ou procédure collective).
+  entrée abandons_procédure contenu argent
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat bénéfice_retenu contenu argent
+  résultat déficit_imputé contenu argent
+  résultat déficits_restants contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2020-12-31|
+  conséquence égal à Cgi223i_2020_12_31
+```
 
 ### Version à compter du 2020-12-31 | LEGIARTI000042909624
 
@@ -8,6 +73,30 @@ _Livre premier : Assiette et liquidation de l'impôt ; Première Partie : Impôt
 antérieurs à son entrée dans le groupe ne sont imputables que sur son
 bénéfice, dans les limites et conditions prévues au troisième alinéa du I de
 l'article 209 ;
+
+```catala
+champ d'application DéficitsAntérieurs:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « ne sont imputables que sur son bénéfice, dans les limites et
+  # conditions prévues au troisième alinéa du I de l'article 209 »
+  définition déficit_imputé égal à
+    si non applicable alors 0 €
+    sinon
+      (résultat de Cgi_209.ImputationDéficits avec {
+        -- date_appréciation: date_appréciation
+        -- résultat_fiscal: bénéfice_retenu
+        -- déficits_antérieurs: déficits_antérieurs_à_l_entrée
+        -- abandons_procédure: abandons_procédure
+        -- abandons_article_39: 0 € }).déficit_imputé
+  définition déficits_restants égal à
+    si applicable
+    alors déficits_antérieurs_à_l_entrée - déficit_imputé
+    sinon déficits_antérieurs_à_l_entrée
+```
 
 b) La quote-part de déficits qui correspond aux suppléments d'amortissements
 résultant de la réévaluation de ses immobilisations par une société du groupe,
@@ -60,6 +149,18 @@ est augmenté de ces profits ou plus-values. Pour l'application de la limite
 prévue au troisième alinéa du I de l'article 209, le bénéfice imposable
 s'entend du bénéfice de la société déterminé selon les modalités prévues au
 présent 4.
+
+```catala
+champ d'application DéficitsAntérieurs:
+  # « le bénéfice [...] de la société est diminué [...] du montant des
+  # profits ou des plus-values [...] et augmenté du montant des pertes ou
+  # des moins-values [...] » ; « Pour l'application de la limite prévue au
+  # troisième alinéa du I de l'article 209, le bénéfice imposable s'entend
+  # du bénéfice de la société déterminé selon les modalités prévues au
+  # présent 4. »
+  définition bénéfice_retenu égal à
+    résultat_de_la_société - profits_retranchés + pertes_ajoutées
+```
 
 5. Dans les situations visées aux c, d, e, f, i ou j du 6 de l'article 223 L,
 et sous réserve, le cas échéant, de l'obtention de l'agrément prévu au 6, la
@@ -154,3 +255,85 @@ mentionnées aux b, c et d du 1 du II de l'article 209.
 
 Les déficits transférés sont imputables sur les bénéfices ultérieurs dans les
 conditions prévues au troisième alinéa du I de l'article 209.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2020-12-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestSousLaLimite:
+  résultat r contenu DéficitsAntérieurs
+
+champ d'application TestSousLaLimite:
+  # Premier jour en vigueur : bénéfice 600 000 € dont 100 000 € d'abandon
+  # reçu d'une société du groupe : 500 000 € retenus, 300 000 € imputés.
+  définition r égal à résultat de DéficitsAntérieurs avec {
+    -- date_appréciation: |2020-12-31|
+    -- résultat_de_la_société: 600 000 €
+    -- profits_retranchés: 100 000 €
+    -- pertes_ajoutées: 0 €
+    -- déficits_antérieurs_à_l_entrée: 300 000 €
+    -- abandons_procédure: 0 € }
+  assertion r.applicable
+  assertion r.bénéfice_retenu = 500 000 €
+  assertion r.déficit_imputé = 300 000 €
+  assertion r.déficits_restants = 0 €
+
+#[test]
+déclaration champ d'application TestAuDelàDeLaLimite:
+  résultat r contenu DéficitsAntérieurs
+
+champ d'application TestAuDelàDeLaLimite:
+  # Au-delà de 2^31 centimes : bénéfice retenu 30 000 000 €, limite de
+  # 1 000 000 € plus 50 % de l'excédent : 15 500 000 €.
+  définition r égal à résultat de DéficitsAntérieurs avec {
+    -- date_appréciation: |2026-12-13|
+    -- résultat_de_la_société: 29 000 000 €
+    -- profits_retranchés: 0 €
+    -- pertes_ajoutées: 1 000 000 €
+    -- déficits_antérieurs_à_l_entrée: 40 000 000 €
+    -- abandons_procédure: 0 € }
+  assertion r.bénéfice_retenu = 30 000 000 €
+  assertion r.déficit_imputé = 15 500 000 €
+  assertion r.déficits_restants = 24 500 000 €
+
+#[test]
+déclaration champ d'application TestDéficitPropre:
+  résultat r contenu DéficitsAntérieurs
+
+champ d'application TestDéficitPropre:
+  # Pas de bénéfice propre : rien n'est imputé.
+  définition r égal à résultat de DéficitsAntérieurs avec {
+    -- date_appréciation: |2026-12-13|
+    -- résultat_de_la_société: -50 000 €
+    -- profits_retranchés: 0 €
+    -- pertes_ajoutées: 0 €
+    -- déficits_antérieurs_à_l_entrée: 100 000 €
+    -- abandons_procédure: 0 € }
+  assertion r.déficit_imputé = 0 €
+  assertion r.déficits_restants = 100 000 €
+
+#[test]
+déclaration champ d'application TestVeille:
+  résultat r contenu DéficitsAntérieurs
+
+champ d'application TestVeille:
+  définition r égal à résultat de DéficitsAntérieurs avec {
+    -- date_appréciation: |2020-12-30|
+    -- résultat_de_la_société: 600 000 €
+    -- profits_retranchés: 0 €
+    -- pertes_ajoutées: 0 €
+    -- déficits_antérieurs_à_l_entrée: 300 000 €
+    -- abandons_procédure: 0 € }
+  assertion non r.applicable
+  assertion r.déficit_imputé = 0 €
+```

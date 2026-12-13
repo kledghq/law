@@ -100,6 +100,26 @@ déclaration champ d'application Divers:
   résultat ligne_398 contenu argent
   résultat ligne_397 contenu argent
   résultat dont_excessif contenu booléen
+
+déclaration énumération CaseDesDéficits:
+  # 982
+  -- Case982
+  # 982 bis
+  -- Case982Bis
+  # 982 ter
+  -- Case982Ter
+  # 983
+  -- Case983
+  # 984
+  -- Case984
+  # 860
+  -- Case860
+  # 870
+  -- Case870
+
+déclaration champ d'application CasesDesDéficits:
+  # Les cases du cadre II, dans l'ordre du tableau.
+  résultat cases contenu liste de CaseDesDéficits
 ```
 
 ```catala
@@ -300,6 +320,15 @@ octies du CGI
 * Des explications concernant ces rubriques figurent dans la notice n° 2033-NOT-SD
 
 (2) Indiquer, sur un feuillet séparé, l’identification, opération par opération, du nom de la société (et son n° siren) dont proviennent les déficits et le montant du transfert.
+
+
+```catala
+champ d'application CasesDesDéficits:
+  # Cases imprimées au cadre II, ligne par ligne : 982 | 982 bis | 982 ter | 983 | 984 | 860 | 870 (la case
+  # « ter » est le nombre d'opérations des déficits transférés de plein
+  # droit).
+  définition cases égal à [Case982; Case982Bis; Case982Ter; Case983; Case984; Case860; Case870]
+```
 
 ### Notice
 
@@ -622,4 +651,13 @@ champ d'application TestDivers:
   assertion r.ligne_374 = 45 000 001 €
   assertion r.ligne_378 = 30 000 000 €
   assertion r.dont_excessif
+
+#[test]
+déclaration champ d'application TestCasesDesDéficits:
+  résultat r contenu CasesDesDéficits
+
+champ d'application TestCasesDesDéficits:
+  définition r égal à résultat de CasesDesDéficits
+  assertion nombre de r.cases = 7
+  assertion r.cases contient Case982Ter
 ```

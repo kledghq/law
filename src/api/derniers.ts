@@ -132,6 +132,30 @@ export function payrollTaxAnnualReturnDueDate(input: { asOf: string; year: numbe
 }
 
 /**
+ * Whether the payment of a period carries the relevé of 369, 2: each
+ * monthly or quarterly payment does (`byLaw`), never the annual payment
+ * (1, a), nor a period ending on or after a transfer or end of business or
+ * the death of the employer, settled with the return of 4, b and c (a move
+ * of the seat, 4, a, changes nothing). `admitted`: as the administration
+ * admits (BOI-TPS-TS-40, § 260 and § 270, publication of 24 June 2020), no
+ * relevé for the last month or quarter of the year either, paid with the
+ * annual return; equal to `byLaw` before that publication. The dispensation
+ * of 369, 5 is `payrollTaxFilingExemption`.
+ */
+export function payrollTaxStatementRequired(input: { asOf: string; frequency: PayrollTaxPaymentFrequency; periodEnd: string; event?: PayrollTaxEvent }): Dated<{ byLaw: boolean; admitted: boolean }> {
+  const version = payrollTaxVersion(input.asOf)
+  if (!version) return { applicable: false, asOf: input.asOf }
+  const E = PayrollTax.Evenement
+  const event = input.event ? (input.event.kind === 'death' ? E.Deces(day(input.event.date)) : E.CessionOuCessation(day(input.event.date))) : E.Aucun(null)
+  const P = PayrollTax.Periodicite
+  const frequency = { annual: P.Annuelle, quarterly: P.Trimestrielle, monthly: P.Mensuelle }[input.frequency](null)
+  const r = PayrollTax.releveDeVersement({ dateAppreciationIn: day(input.asOf), periodiciteIn: frequency, finPeriodeIn: day(input.periodEnd), evenementIn: event })
+  const sources = [PAYROLL_TAX_SOURCE(input.event ? '2 et 4' : '2')]
+  if (r.releveSelonLeTexte !== r.releveSelonLaDoctrine) sources.push({ label: 'BOI-TPS-TS-40, § 260 et § 270 (doctrine)', url: 'https://bofip.impots.gouv.fr/bofip/6683-PGP.html/identifiant=BOI-TPS-TS-40-20200624' })
+  return { applicable: true, asOf: input.asOf, version, sources, byLaw: r.releveSelonLeTexte, admitted: r.releveSelonLaDoctrine }
+}
+
+/**
  * Whether nothing is to be filed (369, 5): the tax of the year does not
  * exceed the franchise of CGI art. 1679 or, for the employers of art.
  * 1679 A, the abattement. With the tax the employer expects, no monthly or

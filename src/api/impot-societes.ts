@@ -7,6 +7,7 @@ import * as Is from '../generated/Cgi_219.js'
 import * as Def from '../generated/Cgi_209.js'
 import * as Csb from '../generated/Cgi_235_ter_zc.js'
 import * as Cb from '../generated/Cgi_220_quinquies.js'
+import * as PreGroup from '../generated/Cgi_223_i.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
 import * as Cal from '../generated/Cgian3_360_bis.js'
@@ -292,6 +293,116 @@ export function carryBack(input: CarryBackInput): Dated<CarryBack> {
     limitCents: cents(r.limite),
     carriedBackCents: cents(r.deficitReporteEnArriere),
     carriedForwardCents: cents(r.deficitReportableEnAvant),
+  }
+}
+
+// Deficits of a group member from before it joined (CGI art. 223 I, 1, a and 4)
+
+export interface PreGroupDeficitsInput {
+  /** Closing day of the exercice. */
+  asOf: string
+  /** The member's own tax result before deficits, negative for a loss. */
+  memberResultCents: number
+  /** 4: profits and gains taken off its profit (debt waivers and subsidies deductible by the group company granting them, transfers of art. 223 F, free revaluation, gains of art. 210 A). */
+  profitsTakenOffCents?: number
+  /** 4: losses on transfers of art. 223 F added back. */
+  lossesAddedCents?: number
+  /** Deficits of exercices before it joined the group, carried forward at the opening. */
+  preGroupDeficitsCents: number
+  /** Debt waivers of a conciliation agreement or an insolvency procedure (art. 209, I, third paragraph). */
+  procedureWaiversCents?: number
+}
+
+/**
+ * Deficits a member of a tax group suffered before it joined: imputed on
+ * its own profit only (as 4 adjusts it), within the limit of art. 209, I,
+ * third paragraph (CGI art. 223 I, 1, a and 4). Since 2020-12-31.
+ */
+export function preGroupDeficits(input: PreGroupDeficitsInput): Dated<{ retainedProfitCents: number; imputedCents: number; remainingCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = PreGroup.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const d = Def.texteApplicable({ dateAppreciationIn: asOf }).texte
+  if (d.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const r = PreGroup.deficitsAnterieurs({
+    dateAppreciationIn: asOf,
+    resultatDeLaSocieteIn: money(input.memberResultCents, 'memberResultCents'),
+    profitsRetranchesIn: money(input.profitsTakenOffCents ?? 0, 'profitsTakenOffCents'),
+    pertesAjouteesIn: money(input.lossesAddedCents ?? 0, 'lossesAddedCents'),
+    deficitsAnterieursALEntreeIn: money(input.preGroupDeficitsCents, 'preGroupDeficitsCents'),
+    abandonsProcedureIn: money(input.procedureWaiversCents ?? 0, 'procedureWaiversCents'),
+  })
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [art('CGI, art. 223 I, 1, a et 4', 'LEGIARTI000042909624'), ...DEFICIT_SOURCES[d.tag]],
+    retainedProfitCents: cents(r.beneficeRetenu),
+    imputedCents: cents(r.deficitImpute),
+    remainingCents: cents(r.deficitsRestants),
+  }
+}
+
+// Amount of the claim born of the carry-back (CGI art. 220 quinquies, I, fourth paragraph)
+
+export interface CarryBackClaimInput {
+  /** Closing day of the loss-making exercice, for which the option is exercised. */
+  asOf: string
+  /** Closing day of the previous exercice, whose IS is recomputed. */
+  previousClosing: string
+  /** Profit of the previous exercice taxed at the rates of CGI 219, I. */
+  previousTaxedProfitCents: number
+  /** Deficit carried back (carryBack().carriedBackCents). */
+  carriedBackCents: number
+  /** Chiffre d'affaires of the previous exercice. */
+  previousTurnoverCents: number
+  previousLength: ExerciceLength
+  capitalFullyPaidUp: boolean
+  heldByNaturalPersons75: boolean
+}
+
+export interface CarryBackClaim {
+  /** IS of the previous exercice at the rates of CGI 219, I (reduced SME rate included). */
+  taxPaidCents: number
+  /** The same IS on the profit less the deficit carried back. */
+  taxRecomputedCents: number
+  /** The excess of IS: the claim. */
+  claimCents: number
+}
+
+/**
+ * The claim born of the carry-back: "l'excédent d'impôt sur les sociétés
+ * résultant de l'application du premier alinéa", the IS of the previous
+ * exercice at the rates of CGI 219, I as in force at its closing, less the
+ * IS at the same rates once the deficit is deducted. No rule when the
+ * previous exercice closed before 2023-01-01 (CGI 219 is held from its
+ * 2023 version).
+ */
+export function carryBackClaim(input: CarryBackClaimInput): Dated<CarryBackClaim> {
+  const asOf = day(input.asOf)
+  const { texte } = Cb.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const previous = day(input.previousClosing)
+  const is = Is.texteApplicable({ dateAppreciationIn: previous }).texte
+  const r = Cb.montantDeLaCreance({
+    dateAppreciationIn: asOf,
+    dateCloturePrecedentIn: previous,
+    beneficeImposePrecedentIn: money(input.previousTaxedProfitCents, 'previousTaxedProfitCents'),
+    deficitReporteEnArriereIn: money(input.carriedBackCents, 'carriedBackCents'),
+    chiffreAffairesPrecedentIn: money(input.previousTurnoverCents, 'previousTurnoverCents'),
+    dureeExercicePrecedentIn: lengthOf(input.previousLength),
+    capitalEntierementLibereIn: input.capitalFullyPaidUp,
+    detentionPersonnesPhysiquesIn: input.heldByNaturalPersons75,
+  })
+  if (!r.applicable || is.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  return {
+    applicable: true,
+    asOf: input.asOf,
+    version: texte.tag,
+    sources: [...CARRY_BACK_SOURCES[texte.tag], ...IS_SOURCES[is.tag]],
+    taxPaidCents: cents(r.impotPaye),
+    taxRecomputedCents: cents(r.impotRecalcule),
+    claimCents: cents(r.creance),
   }
 }
 

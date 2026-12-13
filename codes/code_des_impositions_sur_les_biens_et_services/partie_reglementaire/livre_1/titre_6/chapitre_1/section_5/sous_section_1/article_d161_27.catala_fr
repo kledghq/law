@@ -1,0 +1,150 @@
+> Module Cibs_d161_27
+
+## Code des impositions sur les biens et services, article D161-27
+
+_PARTIE RÉGLEMENTAIRE ; Livre Ier : DISPOSITIONS GÉNÉRALES ; Titre VI : CONSTATATION DE L'IMPÔT ; Chapitre Ier : DISPOSITIONS GÉNÉRALES ; Section 5 : Déclaration commune des impositions sur les biens et services ; Sous-section 1 : Régime déclaratif et période déclarative_
+
+**Période déclarative d'une imposition selon le régime déclaratif du
+redevable.** Le champ PériodeDéclarative donne la période déclarative : le
+mois civil (régime mensuel), le trimestre civil (trimestriel), l'année civile
+(agricole, annuel), l'exercice comptable (simplifié, sous réserve des
+adaptations de l'article D. 162-2) ; et, par le dernier alinéa, la période
+que les dispositions propres à l'imposition définissent, ou l'achèvement de
+période qui en est le fait générateur, quand il y en a une (entrée).
+
+La date d'appréciation est un jour de la période. Une seule rédaction,
+depuis le 1er janvier 2025 ; avant, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsd16127_2025_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+# Régimes déclaratifs de l'article D. 161-26.
+déclaration énumération Régime:
+  -- Mensuel
+  -- Trimestriel
+  -- Agricole
+  -- Simplifié
+  -- Annuel
+
+déclaration énumération Période:
+  -- MoisCivil
+  -- TrimestreCivil
+  -- AnnéeCivile
+  -- ExerciceComptable
+  # La période définie par les dispositions propres à l'imposition.
+  -- PériodePropre
+
+déclaration champ d'application PériodeDéclarative:
+  entrée date_appréciation contenu date
+  entrée régime contenu Régime
+  # Le fait générateur de l'imposition est l'achèvement d'une période, ou
+  # ses dispositions propres définissent une période déclarative.
+  entrée période_propre contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat période contenu optionnel de Période
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2025-01-01|
+  conséquence égal à Cibsd16127_2025_01_01
+```
+
+### Version à compter du 2025-01-01 | LEGIARTI000049803714
+
+La période déclarative est :
+
+1° Le mois civil pour le redevable relevant du régime mensuel de déclaration ;
+
+2° Le trimestre civil pour le redevable relevant du régime trimestriel de
+déclaration ;
+
+3° L'année civile pour le redevable relevant du régime agricole de déclaration
+;
+
+4° L'exercice comptable pour le redevable relevant du régime simplifié de
+déclaration, sous réserve des adaptations prévues à l'article D. 162-2 pour
+les périodes de début et de fin de régime ;
+
+5° L'année civile pour le redevable relevant du régime annuel de déclaration.
+
+```catala
+champ d'application PériodeDéclarative:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  étiquette selon_le_régime
+  définition période égal à
+    si non applicable alors Absent
+    sinon Présent contenu (selon régime sous forme
+      -- Mensuel: MoisCivil
+      -- Trimestriel: TrimestreCivil
+      -- Agricole: AnnéeCivile
+      -- Simplifié: ExerciceComptable
+      -- Annuel: AnnéeCivile)
+```
+
+Toutefois, lorsque le fait générateur d'une imposition est défini comme
+l'achèvement d'une période ou lorsque les dispositions propres à une
+imposition définissent une période déclarative, la période déclarative de
+cette imposition est cette période, indépendamment du régime déclaratif dont
+relève le redevable.
+
+```catala
+champ d'application PériodeDéclarative:
+  exception selon_le_régime
+  définition période sous condition applicable et période_propre
+  conséquence égal à Présent contenu PériodePropre
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2024-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPériodes:
+  résultat mensuel contenu PériodeDéclarative
+  résultat simplifié contenu PériodeDéclarative
+  résultat propre contenu PériodeDéclarative
+  résultat veille contenu PériodeDéclarative
+
+champ d'application TestPériodes:
+  définition mensuel égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2025-01-01| -- régime: Mensuel -- période_propre: faux }
+  assertion mensuel.période = Présent contenu MoisCivil
+  définition simplifié égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2026-12-13| -- régime: Simplifié -- période_propre: faux }
+  assertion simplifié.période = Présent contenu ExerciceComptable
+  définition propre égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2026-12-13| -- régime: Trimestriel -- période_propre: vrai }
+  assertion propre.période = Présent contenu PériodePropre
+  définition veille égal à résultat de PériodeDéclarative avec {
+    -- date_appréciation: |2024-12-31| -- régime: Mensuel -- période_propre: faux }
+  assertion non veille.applicable
+  assertion veille.période = Absent
+```

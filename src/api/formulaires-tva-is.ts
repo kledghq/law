@@ -1577,3 +1577,52 @@ export function isInstalmentCreditLine(input: { millesime: number; credit: Insta
   const r = m.ligneDImputation({ imputationIn: kinds[input.credit] })
   return { available: true, millesime: input.millesime, sources, line: lineName(r.ligne.tag), code: Number(r.code), firstInstalmentOnly: r.premierAcompteSeulement }
 }
+
+/** An operation whose line the notices of the CA3 and the CA12 name. */
+export type VatReturnOperation = 'fixedAssetDisposal' | 'import'
+
+/**
+ * Where the CA3 places an operation: the base of a disposal of a fixed asset
+ * on A2 (« opérations taxables particulières qui ne constituent pas votre
+ * chiffre d'affaires courant, notamment : les cessions d'immobilisations »),
+ * the base of an import (other than petroleum products) on A4, whose
+ * deductible VAT goes to line 24 (`deductibleVatLine`, null for a disposal).
+ */
+export function ca3OperationLine(input: { millesime: number; operation: VatReturnOperation }): ForMillesime<{ baseLine: string; deductibleVatLine: string | null }> {
+  const sources = sourcesOf('ca3', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const a = input.millesime === 2025 ? Ca3A_2025 : Ca3A
+  const b = input.millesime === 2025 ? Ca3B_2025 : Ca3B
+  const O = a.OperationParticuliere
+  const r = a.ligneDeLOperation({ operationIn: (input.operation === 'import' ? O.Importation : O.CessionDImmobilisation)(null) })
+  const deductible = input.operation === 'import' ? lineName(b.ligneDeLaTvaDeductibleSurImportations({}).ligne.tag) : null
+  return { available: true, millesime: input.millesime, sources, baseLine: lineName(r.ligne.tag), deductibleVatLine: deductible }
+}
+
+/**
+ * The line of the CA12 (cadre I) for the VAT due on disposals of fixed
+ * assets: 11, which the base of the next instalments (line 57) leaves out.
+ */
+export function ca12DisposalLine(millesime: number): ForMillesime<{ line: string }> {
+  const sources = sourcesOf('ca12', millesime)
+  if (!sources) return { available: false, millesime }
+  const m = millesime === 2025 ? Ca12I_2025 : Ca12I
+  return { available: true, millesime, sources, line: lineName(m.ligneDesCessionsDImmobilisations({}).ligne.tag) }
+}
+
+/** A line `isBalance2572` returns, by its field name (the code of the millésime 2026). */
+export type IsBalance2572Line = 'IA01' | 'IA02' | 'IA05' | 'IIA05' | 'IIA06' | 'IIB22' | 'IIB23' | 'IIC24' | 'IIC25' | 'IID01' | 'IIIA01' | 'IIIA03' | 'IVA02'
+
+/**
+ * The code the relevé de solde 2572-SD of a millésime prints for a line
+ * `isBalance2572` returns ('II-C25' for `lineIIC24` in 2025, 'II-C24' in
+ * 2026): the 2025 form has one more line in II-A and in II-C.
+ */
+export function isBalance2572LineCode(input: { millesime: number; line: IsBalance2572Line }): ForMillesime<{ code: string }> {
+  const sources = sourcesOf('solde2572', input.millesime)
+  if (!sources) return { available: false, millesime: input.millesime }
+  const m = input.millesime === 2025 ? Solde2572_2025 : Solde2572
+  const r = m.codeDeLaLigne({ ligneIn: m.LigneDuReleve[`R${input.line}`](null) })
+  const code = r.code.tag.replace(/^(IV|III|II|I)([A-D])(\d\d)$/, '$1-$2$3')
+  return { available: true, millesime: input.millesime, sources, code }
+}

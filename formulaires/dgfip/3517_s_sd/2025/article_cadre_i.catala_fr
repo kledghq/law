@@ -23,7 +23,9 @@ mêmes lignes, mêmes codes, mêmes taux et mêmes totaux (lignes 16 et 19).
 CodeDeCase donne le code imprimé à côté de chaque ligne du cadre (01 :
 0037, 5A : 0207, 18 : 0600...) ; LigneDuTaux la ligne qui porte un taux,
 selon que l'opération est réalisée en France métropolitaine (en Corse ou
-non), dans les DOM ou sur des produits pétroliers (notice, ligne 09).
+non), dans les DOM ou sur des produits pétroliers (notice, ligne 09) ;
+LigneDesCessionsDImmobilisations la ligne 11, où va la taxe due sur les
+cessions d'immobilisations.
 
 ```catala-metadata
 déclaration champ d'application TvaBrute:
@@ -74,6 +76,10 @@ déclaration champ d'application CodeDeCase:
   entrée ligne contenu LigneDuCadreI
   # Le code imprimé à côté de la ligne, sans ses zéros de tête (0979 : 979).
   résultat code contenu entier
+
+déclaration champ d'application LigneDesCessionsDImmobilisations:
+  # La ligne de la taxe due sur les cessions d'immobilisations.
+  résultat ligne contenu LigneDuCadreI
 
 déclaration énumération Lieu:
   -- FranceMétropolitaine
@@ -486,6 +492,13 @@ champ d'application LigneDuTaux:
       sinon Absent
 ```
 
+
+```catala
+champ d'application LigneDesCessionsDImmobilisations:
+  # « 11 Cessions d’immobilisations | 0970 » ; cadre VI, ligne 57 : « la TVA
+  # due sur les cessions d’immobilisations (ligne 11) ».
+  définition ligne égal à Ligne11
+```
 ### Tests
 
 ```catala
@@ -545,4 +558,12 @@ champ d'application TestCodesEtTaux:
   assertion corse.ligne = Présent contenu Ligne09
   assertion dom.ligne = Présent contenu Ligne09
   assertion inconnu.ligne = Absent
+
+#[test]
+déclaration champ d'application TestLigneDesCessions:
+  résultat r contenu LigneDesCessionsDImmobilisations
+
+champ d'application TestLigneDesCessions:
+  définition r égal à résultat de LigneDesCessionsDImmobilisations
+  assertion r.ligne = Ligne11
 ```

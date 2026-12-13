@@ -218,6 +218,113 @@ export function pcgAccountBefore2025(number: string, asOf: string): Dated<{ numb
   }
 }
 
+// Accounts named by their label (PCG art. 1121-1; art. 932-1 before 2025)
+
+/** An account of the list named by what its label says it records. */
+export type ListedAccountRole =
+  | 'goodwill' // 207 Fonds commercial
+  | 'goodwillImpairment' // 2907 Fonds commercial, under 290 (dépréciations)
+  | 'exchangeLossProvision' // 1515 Provisions pour pertes de change
+  | 'participatingInterests' // 261 Titres de participation
+  | 'participatingInterestsImpairment' // 2961 Titres de participation, under 296 (dépréciations)
+  | 'suppliers' // 40 Fournisseurs et comptes rattachés
+  | 'customers' // 41 Clients et comptes rattachés
+  | 'socialSecurity' // 431 Sécurité sociale
+  | 'otherSocialBodies' // 437 Autres organismes sociaux
+  | 'otherFinancialBodies' // 517 Autres organismes financiers
+  | 'internalTransfers' // 58 Virements internes
+  | 'insurancePremiums' // 616 Primes d'assurances
+  | 'bankServices' // 627 Services bancaires et assimilés
+  | 'otherServiceFees' // 6278 Autres frais et commissions sur prestations de services
+  | 'nonRecoverableTurnoverTax' // 6352 Taxe sur le chiffre d'affaires non récupérables
+  | 'otherOperatingCharges' // 658 Pénalités et autres charges (2019: Charges diverses de gestion courante)
+  | 'bankInterest' // 6616 Intérêts bancaires et sur opérations de financement
+  | 'financialExchangeLosses' // 666 Pertes de change financières
+  | 'financialProvisionAllowances' // 6865 Dotations aux provisions financières
+  | 'services' // 706 Prestations de services
+  | 'otherOperatingIncome' // 758 Indemnités et autres produits (2019: Produits divers de gestion courante)
+  | 'financialExchangeGains' // 766 Gains de change financiers
+  | 'financialProvisionReversals' // 7865 Reprises sur provisions financières
+
+const ROLES_2026: Record<ListedAccountRole, () => Pcg11211.Role> = {
+  goodwill: () => Pcg11211.Role.FondsCommercial(null),
+  goodwillImpairment: () => Pcg11211.Role.DepreciationDuFondsCommercial(null),
+  exchangeLossProvision: () => Pcg11211.Role.ProvisionsPourPertesDeChange(null),
+  participatingInterests: () => Pcg11211.Role.TitresDeParticipation(null),
+  participatingInterestsImpairment: () => Pcg11211.Role.DepreciationDesTitresDeParticipation(null),
+  suppliers: () => Pcg11211.Role.Fournisseurs(null),
+  customers: () => Pcg11211.Role.Clients(null),
+  socialSecurity: () => Pcg11211.Role.SecuriteSociale(null),
+  otherSocialBodies: () => Pcg11211.Role.AutresOrganismesSociaux(null),
+  otherFinancialBodies: () => Pcg11211.Role.AutresOrganismesFinanciers(null),
+  internalTransfers: () => Pcg11211.Role.VirementsInternes(null),
+  insurancePremiums: () => Pcg11211.Role.PrimesDAssurances(null),
+  bankServices: () => Pcg11211.Role.ServicesBancaires(null),
+  otherServiceFees: () => Pcg11211.Role.AutresFraisEtCommissionsSurPrestations(null),
+  nonRecoverableTurnoverTax: () => Pcg11211.Role.TaxeSurLeChiffreDAffairesNonRecuperable(null),
+  otherOperatingCharges: () => Pcg11211.Role.AutresChargesDeGestion(null),
+  bankInterest: () => Pcg11211.Role.InteretsBancaires(null),
+  financialExchangeLosses: () => Pcg11211.Role.PertesDeChangeFinancieres(null),
+  financialProvisionAllowances: () => Pcg11211.Role.DotationsAuxProvisionsFinancieres(null),
+  services: () => Pcg11211.Role.PrestationsDeServices(null),
+  otherOperatingIncome: () => Pcg11211.Role.AutresProduitsDeGestion(null),
+  financialExchangeGains: () => Pcg11211.Role.GainsDeChangeFinanciers(null),
+  financialProvisionReversals: () => Pcg11211.Role.ReprisesSurProvisionsFinancieres(null),
+}
+
+const ROLES_2019: Record<ListedAccountRole, () => Pcg2019_9321.Role> = {
+  goodwill: () => Pcg2019_9321.Role.FondsCommercial(null),
+  goodwillImpairment: () => Pcg2019_9321.Role.DepreciationDuFondsCommercial(null),
+  exchangeLossProvision: () => Pcg2019_9321.Role.ProvisionsPourPertesDeChange(null),
+  participatingInterests: () => Pcg2019_9321.Role.TitresDeParticipation(null),
+  participatingInterestsImpairment: () => Pcg2019_9321.Role.DepreciationDesTitresDeParticipation(null),
+  suppliers: () => Pcg2019_9321.Role.Fournisseurs(null),
+  customers: () => Pcg2019_9321.Role.Clients(null),
+  socialSecurity: () => Pcg2019_9321.Role.SecuriteSociale(null),
+  otherSocialBodies: () => Pcg2019_9321.Role.AutresOrganismesSociaux(null),
+  otherFinancialBodies: () => Pcg2019_9321.Role.AutresOrganismesFinanciers(null),
+  internalTransfers: () => Pcg2019_9321.Role.VirementsInternes(null),
+  insurancePremiums: () => Pcg2019_9321.Role.PrimesDAssurances(null),
+  bankServices: () => Pcg2019_9321.Role.ServicesBancaires(null),
+  otherServiceFees: () => Pcg2019_9321.Role.AutresFraisEtCommissionsSurPrestations(null),
+  nonRecoverableTurnoverTax: () => Pcg2019_9321.Role.TaxeSurLeChiffreDAffairesNonRecuperable(null),
+  otherOperatingCharges: () => Pcg2019_9321.Role.AutresChargesDeGestion(null),
+  bankInterest: () => Pcg2019_9321.Role.InteretsBancaires(null),
+  financialExchangeLosses: () => Pcg2019_9321.Role.PertesDeChangeFinancieres(null),
+  financialProvisionAllowances: () => Pcg2019_9321.Role.DotationsAuxProvisionsFinancieres(null),
+  services: () => Pcg2019_9321.Role.PrestationsDeServices(null),
+  otherOperatingIncome: () => Pcg2019_9321.Role.AutresProduitsDeGestion(null),
+  financialExchangeGains: () => Pcg2019_9321.Role.GainsDeChangeFinanciers(null),
+  financialProvisionReversals: () => Pcg2019_9321.Role.ReprisesSurProvisionsFinancieres(null),
+}
+
+/**
+ * The account of the list that bears a label, by what it records: the
+ * goodwill and its impairment (207, 2907), the provision for exchange
+ * losses (1515), participating interests and their impairment (261, 2961),
+ * the supplier and customer headings (40, 41), the social bodies (431,
+ * 437), other financial bodies (517), internal transfers (58), insurance
+ * premiums (616), bank services (627), other fees (6278), non-recoverable
+ * turnover taxes (6352), other operating charges and income (658, 758),
+ * bank interest (6616), financial exchange losses and gains (666, 766),
+ * financial provisions and their reversals (6865, 7865), services (706).
+ * `asOf` is the first day of the fiscal year: the list of art. 1121-1 from
+ * 2025, of art. 932-1 for fiscal years opened from 2019 to 2024 (same
+ * numbers, other labels for 658 and 758); not applicable before 2019. Which
+ * operation goes to such an account, when no article says it, stays the
+ * caller's choice.
+ */
+export function listedAccountFor(role: ListedAccountRole, asOf: string): Dated<{ account: AccountRef }> {
+  const date = day(asOf)
+  const r = Pcg11211.compteDuRole({ dateAppreciationIn: date, roleIn: ROLES_2026[role]() })
+  if (r.applicable) return { applicable: true, asOf, version: 'Consolidation2026', sources: [LIST], account: ref(r.numero) }
+  const o = Pcg2019_9321.compteDuRole({ dateAppreciationIn: date, roleIn: ROLES_2019[role]() })
+  if (!o.applicable) return { applicable: false, asOf }
+  const t = Pcg2019_9321.texteApplicable({ dateAppreciationIn: date }).texte
+  const number = String(o.numero)
+  return { applicable: true, asOf, version: t.tag, sources: sources2019(t.tag), account: { number, label: LABELS_2019.get(number) ?? '' } }
+}
+
 // Special accounts, class 8 (PCG art. 1231-80, 1231-88, 1231-89)
 
 /** Labels of the class 8 accounts, as art. 1231-80 to 1231-89 name them (the list of art. 1121-1 has no class 8). */

@@ -1,0 +1,225 @@
+> Module Cgian4_41_nonies
+
+## Code général des impôts, annexe IV, article 41 nonies
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'État ; Titre II : Taxes sur le chiffre d'affaires et taxes assimilées ; Chapitre premier : Taxe sur la valeur ajoutée ; Section V : Obligations des redevables ; I : Obligations générales ; D ter : Déclarations des assujettis qui fournissent des prestations de services à des personnes non assujetties ou qui effectuent des ventes à distance de biens ou certaines livraisons intérieures de biens_
+
+**Délai de dépôt de la déclaration des régimes particuliers du guichet
+unique (OSS et IOSS).** Le champ DélaiDeDépôt donne le dernier jour pour
+déposer la déclaration d'une période imposable (le trimestre civil, ou le
+mois pour le régime de l'article 298 sexdecies H) : dans les vingt jours qui
+suivent l'expiration de la période (rédaction de 2015), puis, à compter du
+1er juillet 2021, avant la fin du mois qui suit son expiration. La taxe est
+acquittée au plus tard à l'expiration de ce délai (article 298 sexdecies G,
+VIII ; 298 sexdecies H, VIII).
+
+La date d'appréciation est le dernier jour de la période imposable. Lectures
+retenues : « dans les vingt jours qui suivent » donne le vingtième jour après
+le dernier jour de la période ; « avant la fin du mois qui suit » donne le
+dernier jour de ce mois, inclus. Avant le 1er janvier 2015, pas de règle.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian441nonies_2015_01_01
+  -- Cgian441nonies_2021_07_01
+  -- Cgian441nonies_2022_10_10
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application DélaiDeDépôt:
+  # Dernier jour de la période imposable.
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat dernier_jour contenu optionnel de date
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2015-01-01|
+  conséquence égal à Cgian441nonies_2015_01_01
+
+  étiquette version_2
+  exception version_1
+  définition texte sous condition date_appréciation >= |2021-07-01|
+  conséquence égal à Cgian441nonies_2021_07_01
+
+  étiquette version_3
+  exception version_2
+  définition texte sous condition date_appréciation >= |2022-10-10|
+  conséquence égal à Cgian441nonies_2022_10_10
+```
+
+### Version du 2015-01-01 au 2021-07-01 | LEGIARTI000030063151
+
+La déclaration de taxe sur la valeur ajoutée visée au 5 de l'article 298
+sexdecies F et au IV de l'article 298 sexdecies G du code général des impôts
+doit être déposée dans les vingt jours qui suivent l'expiration de la période
+imposable visée par cette déclaration.
+
+```catala
+champ d'application DélaiDeDépôt:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition dernier_jour égal à Absent
+
+  # « dans les vingt jours qui suivent l'expiration de la période »
+  exception
+  définition dernier_jour sous condition texte sous forme Cgian441nonies_2015_01_01
+  conséquence égal à Présent contenu (date_appréciation + 20 jour)
+```
+
+Cette déclaration doit être libellée en euros conformément au 6 de l'article
+298 sexdecies F et au V de l'article 298 sexdecies G du code général des
+impôts. Si d'autres monnaies ont été utilisées pour les prestations de
+services visées à l'article 259 D, le taux de change en vigueur le dernier
+jour de la période imposable déclarée sera appliqué. Le change est effectué
+par application des taux de change publiés par la Banque centrale européenne
+pour le jour en queston ou, si aucune publication n'a été faite ce jour-là,
+pour le jour de publication suivant.
+
+Lorsqu'un assujetti n'a effectué aucune prestation de services dans un Etat
+membre de consommation au cours d'une période de déclaration, il dépose une
+déclaration indiquant qu'aucune prestation n'a été effectuée au cours de cette
+période.
+
+Lorsqu'un assujetti n'a pas déposé de déclaration, une relance lui est
+notifiée par voie électronique. La relance est émise au plus tard le dixième
+jour suivant la date à laquelle la déclaration aurait dû être déposée. De
+même, lorsqu'un assujetti a déposé une déclaration mais qu'aucun paiement n'a
+été effectué ou que le paiement est inférieur à celui prévu dans la
+déclaration, une relance est notifiée à l'assujetti, par voie électronique, au
+plus tard le dixième jour suivant la date à laquelle le paiement aurait dû
+être effectué.
+
+### Version du 2021-07-01 au 2022-10-10 | LEGIARTI000043592533
+
+La déclaration mentionnée au 5 de l'article 298 sexdecies F, au V de l'article
+298 sexdecies G ou au V de l'article 298 sexdecies H du code général des
+impôts est déposée avant la fin du mois qui suit l'expiration de la période
+imposable couverte.
+
+```catala
+champ d'application DélaiDeDépôt:
+  # « avant la fin du mois qui suit l'expiration de la période »
+  exception
+  définition dernier_jour sous condition texte sous forme Cgian441nonies_2021_07_01
+  conséquence égal à
+    Présent contenu
+      (Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois))
+```
+
+Cette déclaration doit être libellée en euros conformément au 6 de l'article
+298 sexdecies F, au VII de l'article 298 sexdecies G et au VII de l'article
+298 sexdecies H du code général des impôts. Si d'autres monnaies ont été
+utilisées pour les opérations concernées, le taux de change en vigueur le
+dernier jour de la période imposable déclarée sera appliqué. Le change est
+effectué par application des taux de change publiés par la Banque centrale
+européenne pour le jour en queston ou, si aucune publication n'a été faite ce
+jour-là, pour le jour de publication suivant.
+
+Lorsqu'aucune opération n'a été réalisée dans un Etat membre de consommation
+au cours d'une période de déclaration, la déclaration le précise.
+
+Lorsqu'un assujetti n'a pas déposé de déclaration, une relance lui est
+notifiée par voie électronique. La relance est émise au plus tard le dixième
+jour suivant la date à laquelle la déclaration aurait dû être déposée. De
+même, lorsqu'un assujetti a déposé une déclaration mais qu'aucun paiement n'a
+été effectué ou que le paiement est inférieur à celui prévu dans la
+déclaration, une relance est notifiée à l'assujetti, par voie électronique, au
+plus tard le dixième jour suivant la date à laquelle le paiement aurait dû
+être effectué.
+
+### Version à compter du 2022-10-10 | LEGIARTI000046386959
+
+La déclaration mentionnée au 5 de l'article 298 sexdecies F, au V de l'article
+298 sexdecies G ou au V de l'article 298 sexdecies H du code général des
+impôts est déposée avant la fin du mois qui suit l'expiration de la période
+imposable couverte.
+
+```catala
+champ d'application DélaiDeDépôt:
+  exception
+  définition dernier_jour sous condition texte sous forme Cgian441nonies_2022_10_10
+  conséquence égal à
+    Présent contenu
+      (Date.dernier_jour_du_mois de
+        ((Date.premier_jour_du_mois de date_appréciation) + 1 mois))
+```
+
+Cette déclaration doit être libellée en euros conformément au 6 de l'article
+298 sexdecies F, au VII de l'article 298 sexdecies G et au VII de l'article
+298 sexdecies H du code général des impôts. Si d'autres monnaies ont été
+utilisées pour les opérations concernées, le taux de change en vigueur le
+dernier jour de la période imposable déclarée sera appliqué. Le change est
+effectué par application des taux de change publiés par la Banque centrale
+européenne pour le jour en queston ou, si aucune publication n'a été faite ce
+jour-là, pour le jour de publication suivant.
+
+Lorsqu'aucune opération n'a été réalisée dans un Etat membre de consommation
+au cours d'une période de déclaration, la déclaration le précise.
+
+Lorsqu'un assujetti n'a pas déposé de déclaration, une relance lui est
+notifiée par voie électronique. La relance est émise au plus tard le dixième
+jour suivant la date à laquelle la déclaration aurait dû être déposée. De
+même, lorsqu'un assujetti a déposé une déclaration mais qu'aucun paiement n'a
+été effectué ou que le paiement est inférieur à celui prévu dans la
+déclaration, une relance est notifiée à l'assujetti, par voie électronique, au
+plus tard le dixième jour suivant la date à laquelle le paiement aurait dû
+être effectué.
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2014-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestDélais:
+  résultat vingt_jours contenu DélaiDeDépôt
+  résultat veille contenu DélaiDeDépôt
+  résultat premier_jour contenu DélaiDeDépôt
+  résultat aujourd_hui contenu DélaiDeDépôt
+  résultat avant contenu DélaiDeDépôt
+
+champ d'application TestDélais:
+  # Rédaction de 2015 : trimestre clos le 31 mars 2015.
+  définition vingt_jours égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2015-03-31| }
+  assertion vingt_jours.dernier_jour = Présent contenu |2015-04-20|
+  # Veille de la rédaction de 2021 : vingt jours.
+  définition veille égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2021-06-30| }
+  assertion veille.dernier_jour = Présent contenu |2021-07-20|
+  # Premier jour de la rédaction de 2021 : fin du mois suivant.
+  définition premier_jour égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2021-07-01| }
+  assertion premier_jour.dernier_jour = Présent contenu |2021-08-31|
+  définition aujourd_hui égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2026-12-13| }
+  assertion aujourd_hui.dernier_jour = Présent contenu |2027-01-31|
+  définition avant égal à résultat de DélaiDeDépôt avec {
+    -- date_appréciation: |2014-12-31| }
+  assertion non avant.applicable
+  assertion avant.dernier_jour = Absent
+```

@@ -213,8 +213,9 @@ describe('provisionReversalTaxable', () => {
 })
 
 describe('decliningBalance', () => {
-  it('has no rule before 2006-12-31', () => {
-    expect(decliningBalance({ asOf: '2006-12-30', usefulLifeYears: 5 }).applicable).toBe(false)
+  it('has no rule before 2000-12-31, the version of 2003 the day before 2006-12-31', () => {
+    expect(decliningBalance({ asOf: '2000-12-30', usefulLifeYears: 5 }).applicable).toBe(false)
+    expect(decliningBalance({ asOf: '2006-12-30', usefulLifeYears: 5 })).toMatchObject({ applicable: true, version: 'Cgi39a2003_12_31' })
   })
   it('reads the versions of 2006, 2009 and 2018', () => {
     expect(applied(decliningBalance({ asOf: '2006-12-31', usefulLifeYears: 5 }))).toMatchObject({ coefficient: 1.75, raisedCoefficient: false, version: 'Cgi39a2006_12_31' })

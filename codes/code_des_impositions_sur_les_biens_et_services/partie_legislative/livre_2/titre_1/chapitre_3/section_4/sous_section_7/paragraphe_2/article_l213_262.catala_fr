@@ -1,0 +1,132 @@
+> Module Cibs_l213_262
+
+> Usage de Cibs_l213_151
+
+## Code des impositions sur les biens et services, article L213-262
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre Ier : RÉGIME GÉNÉRAL DE LA TAXE DUE ; Chapitre III : MONTANT DE LA TAXE SUR LA VALEUR AJOUTÉE ; Section 4 : Taux ; Sous-section 7 : Hébergement et restauration ; Paragraphe 2 : Services pour tout public_
+
+**Taux de la restauration et des produits alimentaires préparés.** Le champ
+TauxDeRestauration donne le taux du service de restauration (1°) et du
+produit alimentaire dont la nature, le conditionnement ou la présentation
+induisent une consommation dès l'achat (2°) : le taux dérogatoire que le
+tableau de l'article L. 213-259 leur donne (« Intermédiaire », ligne
+« Restauration et produits alimentaires, autres que les boissons
+alcooliques, préparés en vue d'une consommation immédiate »), ou le taux
+normal pour les boissons alcooliques à consommer sur place (alinéa suivant)
+et, par la même ligne du tableau, pour celles qui sont emportées. Les
+niveaux sont ceux de l'article L. 213-151 (module Cibs_l213_151), en
+métropole et en Corse ; les taux de Corse (L. 213-263, L. 213-264), des
+départements d'outre-mer et la réserve de l'article L. 213-243 ne sont pas
+écrits. Avant le 1er janvier 2027, pas de règle : article 279, m et n, du
+code général des impôts (module Cgi_279).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl213262_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration énumération Opération:
+  # 1° : le service de restauration.
+  -- ServiceDeRestauration
+  # 2° : le produit alimentaire dont la nature, le conditionnement ou la
+  # présentation induisent une consommation dès l'achat.
+  -- ProduitAlimentairePréparé
+
+déclaration champ d'application TauxDeRestauration:
+  entrée date_appréciation contenu date
+  entrée opération contenu Opération
+  entrée boisson_alcoolique contenu booléen
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat taux_normal contenu booléen
+  résultat taux contenu décimal
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl213262_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525669
+
+Relèvent d'un taux dérogatoire :
+
+1° Le service de restauration ;
+
+2° Le produit alimentaire au sens de l'article L. 213-156 dont la nature, le
+conditionnement ou la présentation induisent une consommation dès l'achat.
+
+Toutefois, les boissons alcooliques à consommer sur place, y compris dans le
+cadre d'un service de restauration, relèvent du taux normal.
+
+```catala
+champ d'application TauxDeRestauration:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  # « Toutefois, les boissons alcooliques à consommer sur place [...]
+  # relèvent du taux normal » ; emportées, la ligne du tableau de l'article
+  # L. 213-259 (« autres que les boissons alcooliques ») les exclut.
+  définition taux_normal égal à boisson_alcoolique
+  définition taux égal à
+    si non applicable alors 0,0
+    sinon
+      (soit niveaux égal à résultat de Cibs_l213_151.NiveauxTaux avec {
+         -- date_appréciation: date_appréciation
+         -- territoire: Cibs_l213_151.Territoire.Métropole
+       } dans
+       si taux_normal alors niveaux.normal sinon niveaux.intermédiaire)
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestRestauration:
+  résultat repas contenu TauxDeRestauration
+  résultat vin contenu TauxDeRestauration
+  résultat sandwich contenu TauxDeRestauration
+  résultat veille contenu TauxDeRestauration
+
+champ d'application TestRestauration:
+  définition repas égal à résultat de TauxDeRestauration avec {
+    -- date_appréciation: |2027-01-01| -- opération: ServiceDeRestauration
+    -- boisson_alcoolique: faux }
+  assertion repas.taux = 10%
+  définition vin égal à résultat de TauxDeRestauration avec {
+    -- date_appréciation: |2027-01-01| -- opération: ServiceDeRestauration
+    -- boisson_alcoolique: vrai }
+  assertion vin.taux = 20%
+  définition sandwich égal à résultat de TauxDeRestauration avec {
+    -- date_appréciation: |2027-06-01| -- opération: ProduitAlimentairePréparé
+    -- boisson_alcoolique: faux }
+  assertion sandwich.taux = 10%
+  définition veille égal à résultat de TauxDeRestauration avec {
+    -- date_appréciation: |2026-12-31| -- opération: ServiceDeRestauration
+    -- boisson_alcoolique: faux }
+  assertion non veille.applicable
+```

@@ -2,7 +2,7 @@
 
 [Code des impositions sur les biens et services](../../../../../README.md) › [PARTIE RÉGLEMENTAIRE](../../../../README.md) › [Livre IV : DISPOSITIFS SECTORIELS](../../../README.md) › [Titre II : MOBILITÉS](../../README.md) › [Chapitre Ier : DÉPLACEMENTS ROUTIERS](../README.md)
 
-8 articles. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
+8 articles, 1 in Catala. Written by `python3 -I scripts/law.py sync` from LEGI: do not edit.
 
 ## Articles
 
@@ -12,5 +12,5 @@
 - [Article A421-47](article_a421_47.md)
 - [Article A421-49](article_a421_49.md)
 - [Article D421-44](article_d421_44.md)
-- [Article D421-48](article_d421_48.md)
+- [Article D421-48](article_d421_48.catala_fr): in Catala, module Cibs_d421_48
 - [Article D421-49-1](article_d421_49_1.md)

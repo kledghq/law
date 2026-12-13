@@ -1,0 +1,198 @@
+> Module Cgian2_23
+
+## Code général des impôts, annexe II, article 23
+
+_Livre premier : Assiette et liquidation de l'impôt ; Première partie : Impôts d'Etat ; Titre premier : Impôts directs et taxes assimilées ; Chapitre premier : Impôt sur le revenu ; Section I : Détermination des bénéfices ou revenus nets des diverses catégories de revenus ; I bis : Bénéfices industriels et commerciaux ; 6 : Amortissement dégressif des biens d'équipement_
+
+**Annuité de l'amortissement dégressif.** Le champ AnnuitéDégressive donne
+l'annuité d'un exercice pour une immobilisation de l'article 22 : au premier
+exercice, le prix de revient multiplié par le taux dégressif (CGI, article 39
+A, 1 ; module Cgi_39_a, une entrée ici), réduit selon la proportion entre la
+période allant du premier jour du mois d'acquisition ou de construction à la
+clôture et la durée de l'exercice (1°) ; aux exercices suivants, le même taux
+appliqué à la valeur résiduelle comptable (2°) ; et, quand l'annuité
+dégressive devient inférieure au quotient de la valeur résiduelle par le
+nombre d'années d'utilisation restant à courir à compter de l'ouverture de
+l'exercice, la faculté de retenir ce quotient (dernier alinéa :
+`passage_au_linéaire_possible`, l'option une entrée).
+
+Lectures retenues : les durées du 1° sont comptées en mois entiers, du mois
+d'acquisition au mois de clôture et du mois d'ouverture au mois de clôture,
+les deux compris ; les montants sont arrondis au centime ; le texte ne réduit
+pas l'annuité des exercices suivants d'une durée autre que douze mois, ni ne
+dit comment compter les années restant à courir (une entrée, en années ou
+fractions d'année) ; la réserve de l'article 25 n'est pas écrite. La date
+d'appréciation est la clôture de l'exercice. Avant le 31 mars 2002, pas de
+règle (la rédaction précédente, en vigueur jusqu'au 17 mai 2001, n'est pas
+tenue).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cgian223_2002_03_31
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application AnnuitéDégressive:
+  # Clôture de l'exercice.
+  entrée date_appréciation contenu date
+  entrée prix_de_revient contenu argent
+  # Valeur résiduelle comptable à l'ouverture de l'exercice.
+  entrée valeur_résiduelle contenu argent
+  # Taux de l'article 39 A, 1 (taux linéaire multiplié par le coefficient).
+  entrée taux contenu décimal
+  # Exercice en cours à la date de l'acquisition ou de la construction.
+  entrée premier_exercice contenu booléen
+  entrée date_acquisition contenu date
+  entrée ouverture_exercice contenu date
+  # Années d'utilisation restant à courir à compter de l'ouverture de
+  # l'exercice.
+  entrée années_restantes contenu décimal
+  # Le dernier alinéa est choisi quand il est ouvert.
+  entrée option_linéaire contenu booléen
+  interne texte contenu Texte
+  interne rang_mois contenu entier dépend de d contenu date
+  résultat applicable contenu booléen
+  résultat mois_de_la_période contenu entier
+  résultat mois_de_l_exercice contenu entier
+  résultat annuité_dégressive contenu argent
+  résultat annuité_linéaire contenu argent
+  résultat passage_au_linéaire_possible contenu booléen
+  résultat annuité contenu argent
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2002-03-31|
+  conséquence égal à Cgian223_2002_03_31
+```
+
+### Version à compter du 2002-03-31 | LEGIARTI000006293690
+
+Le montant de l'annuité d'amortissement afférente à chacune des
+immobilisations énumérées à l'article 22 peut être déterminé :
+
+1° En ce qui concerne l'exercice en cours à la date de l'acquisition ou de la
+construction de l'immobilisation, en appliquant au prix de revient de ladite
+immobilisation le taux d'amortissement de cette immobilisation, calculé en
+application du 1 de l'article 39 A du code général des impôts. L'annuité ainsi
+calculée est réduite, s'il y a lieu, selon la proportion existant entre, d'une
+part, la durée de la période allant du premier jour du mois d'acquisition ou
+de la construction à la date de clôture de l'exercice et, d'autre part, la
+durée totale dudit exercice.
+
+2° En ce qui concerne chacun des exercices suivants, et sous réserve des
+dispositions de l'article 25, en appliquant le même taux à la valeur
+résiduelle comptable de l'immobilisation considérée.
+
+Lorsque l'annuité dégressive d'amortissement ainsi calculée pour un exercice
+devient inférieure à l'annuité correspondant au quotient de la valeur
+résiduelle par le nombre d'années d'utilisation restant à courir à compter de
+l'ouverture dudit exercice, l'entreprise a la faculté de faire état d'un
+amortissement égal à cette dernière annuité.
+
+```catala
+champ d'application AnnuitéDégressive:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+  définition rang_mois de d égal à
+    Date.accès_année de d * 12 + Date.accès_mois de d
+  # 1° : « la période allant du premier jour du mois d'acquisition [...] à
+  # la date de clôture de l'exercice » et « la durée totale dudit exercice ».
+  définition mois_de_la_période égal à
+    rang_mois de date_appréciation - rang_mois de date_acquisition + 1
+  définition mois_de_l_exercice égal à
+    rang_mois de date_appréciation - rang_mois de ouverture_exercice + 1
+  définition annuité_dégressive égal à
+    si premier_exercice alors
+      prix_de_revient * taux
+      * ((décimal de mois_de_la_période) / (décimal de mois_de_l_exercice))
+    # 2° : le même taux à la valeur résiduelle comptable.
+    sinon valeur_résiduelle * taux
+  # Dernier alinéa : quotient de la valeur résiduelle par le nombre d'années
+  # restant à courir.
+  définition annuité_linéaire égal à
+    si années_restantes <= 0,0 alors valeur_résiduelle
+    sinon valeur_résiduelle / années_restantes
+  définition passage_au_linéaire_possible égal à
+    applicable et non premier_exercice
+    et annuité_dégressive < annuité_linéaire
+  définition annuité égal à
+    si passage_au_linéaire_possible et option_linéaire alors annuité_linéaire
+    sinon annuité_dégressive
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2002-03-30| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestAnnuités:
+  résultat premier contenu AnnuitéDégressive
+  résultat suivant contenu AnnuitéDégressive
+  résultat linéaire contenu AnnuitéDégressive
+  résultat grand contenu AnnuitéDégressive
+  résultat veille contenu AnnuitéDégressive
+
+champ d'application TestAnnuités:
+  # Acquis le 15 avril 2002, 10 000 €, cinq ans (35 %), exercice civil :
+  # neuf mois sur douze.
+  définition premier égal à résultat de AnnuitéDégressive avec {
+    -- date_appréciation: |2002-12-31| -- prix_de_revient: 10 000 €
+    -- valeur_résiduelle: 10 000 € -- taux: 0,35 -- premier_exercice: vrai
+    -- date_acquisition: |2002-04-15| -- ouverture_exercice: |2002-01-01|
+    -- années_restantes: 5,0 -- option_linéaire: vrai }
+  assertion premier.applicable
+  assertion premier.mois_de_la_période = 9
+  assertion premier.annuité = 2 625 €
+  définition suivant égal à résultat de AnnuitéDégressive avec {
+    -- date_appréciation: |2026-12-13| -- prix_de_revient: 10 000 €
+    -- valeur_résiduelle: 7 375 € -- taux: 0,35 -- premier_exercice: faux
+    -- date_acquisition: |2025-04-15| -- ouverture_exercice: |2026-01-01|
+    -- années_restantes: 4,25 -- option_linéaire: vrai }
+  assertion suivant.annuité = 2 581,25 €
+  assertion non suivant.passage_au_linéaire_possible
+  # Deux ans restant : 35 % x 2 000 € = 700 € < 1 000 €.
+  définition linéaire égal à résultat de AnnuitéDégressive avec {
+    -- date_appréciation: |2026-12-13| -- prix_de_revient: 10 000 €
+    -- valeur_résiduelle: 2 000 € -- taux: 0,35 -- premier_exercice: faux
+    -- date_acquisition: |2022-04-15| -- ouverture_exercice: |2026-01-01|
+    -- années_restantes: 2,0 -- option_linéaire: vrai }
+  assertion linéaire.passage_au_linéaire_possible
+  assertion linéaire.annuité = 1 000 €
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de AnnuitéDégressive avec {
+    -- date_appréciation: |2002-03-31| -- prix_de_revient: 40 000 000 €
+    -- valeur_résiduelle: 40 000 000 € -- taux: 0,225 -- premier_exercice: vrai
+    -- date_acquisition: |2002-01-10| -- ouverture_exercice: |2001-04-01|
+    -- années_restantes: 10,0 -- option_linéaire: faux }
+  assertion grand.mois_de_la_période = 3
+  assertion grand.annuité = 2 250 000 €
+  définition veille égal à résultat de AnnuitéDégressive avec {
+    -- date_appréciation: |2002-03-30| -- prix_de_revient: 10 000 €
+    -- valeur_résiduelle: 2 000 € -- taux: 0,35 -- premier_exercice: faux
+    -- date_acquisition: |1999-04-15| -- ouverture_exercice: |2001-04-01|
+    -- années_restantes: 2,0 -- option_linéaire: vrai }
+  assertion non veille.applicable
+  assertion veille.annuité = 700 €
+```
