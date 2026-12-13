@@ -54,6 +54,16 @@ déclaration champ d'application RelevéDAcompte:
   # C02 : plus-value de l'article 208 C (SIIC).
   entrée plus_value_siic contenu argent
   interne positif contenu argent dépend de montant contenu argent
+  # Taux et seuil que la notice donne pour chaque ligne, donnés en résultat
+  # pour que l'API les expose.
+  résultat taux_a01 contenu décimal
+  résultat taux_a02 contenu décimal
+  résultat taux_a03 contenu décimal
+  résultat taux_b01 contenu décimal
+  résultat dispense_b01 contenu argent
+  résultat taux_b03 contenu décimal
+  résultat taux_b08 contenu décimal
+  résultat taux_b10 contenu décimal
   résultat a01 contenu argent
   résultat a02 contenu argent
   résultat a03 contenu argent
@@ -778,9 +788,12 @@ champ d'application RelevéDAcompte:
   # Notice, ligne A01 : « [ bénéfice taxé au taux normal (25 %)] x [taux de
   # l'acompte (6,25 %) ] » ; ligne A02 : « [taux de l'acompte (3,75 %) ] » ;
   # ligne A03 : « Le taux de l'acompte est de 2,5 %. »
-  définition a01 égal à arrondi de ((arrondi de bénéfice_taux_normal) * 6,25 %)
-  définition a02 égal à arrondi de ((arrondi de bénéfice_taux_réduit) * 3,75 %)
-  définition a03 égal à arrondi de ((arrondi de résultat_brevets) * 2,5 %)
+  définition taux_a01 égal à 6,25 %
+  définition taux_a02 égal à 3,75 %
+  définition taux_a03 égal à 2,5 %
+  définition a01 égal à arrondi de ((arrondi de bénéfice_taux_normal) * taux_a01)
+  définition a02 égal à arrondi de ((arrondi de bénéfice_taux_réduit) * taux_a02)
+  définition a03 égal à arrondi de ((arrondi de résultat_brevets) * taux_a03)
   # « Total (lignes A01 à A03) »
   définition a04 égal à a01 + a02 + a03
   # « Montant d'acompte d'IS dû (ligne (A04 +/- A05) »
@@ -797,24 +810,31 @@ champ d'application RelevéDAcompte:
   # Notice, ligne B01 : « Le montant de la contribution est égal à 2,5 % des
   # recettes [...]. Si le montant calculé à la ligne B01 n'excède pas 100 €,
   # vous êtes dispensé du paiement de cet acompte. »
-  définition b01 égal à arrondi de ((arrondi de recettes_revenus_locatifs) * 2,5 %)
-  définition b02 égal à si b01 <= 100 € alors 0 € sinon b01
+  définition taux_b01 égal à 2,5 %
+  définition dispense_b01 égal à 100 €
+  définition b01 égal à
+    arrondi de ((arrondi de recettes_revenus_locatifs) * taux_b01)
+  définition b02 égal à si b01 <= dispense_b01 alors 0 € sinon b01
 
   # Notice, ligne B03 : « L'acompte est égal à 0,825 % de l'impôt de référence »
+  définition taux_b03 égal à 0,825 %
   définition b03 égal à
-    arrondi de ((arrondi de impôt_de_référence_contribution_sociale) * 0,825 %)
+    arrondi de ((arrondi de impôt_de_référence_contribution_sociale) * taux_b03)
   # « Montant de Contribution sociale à payer (Ligne B03 +/- B4) »
   définition b05 égal à positif de (b03 + (arrondi de régularisation_contribution_sociale))
 
   # « Montant du versement anticipé de la contribution exceptionnelle sur
   # les bénéfices des grandes entreprises (Montant ligne B07 x 98 %) »
-  définition b08 égal à arrondi de ((arrondi de contribution_exceptionnelle_estimée) * 98 %)
+  définition taux_b08 égal à 98 %
+  définition b08 égal à
+    arrondi de ((arrondi de contribution_exceptionnelle_estimée) * taux_b08)
 
   # B10 : « 12,00 % » ; « Montant du versement anticipé de la contribution
   # exceptionnelle sur les entreprises de transport maritime (Montant ligne
   # B10 x 98 %) »
-  définition b10 égal à arrondi de ((arrondi de assiette_transport_maritime) * 12 %)
-  définition b11 égal à arrondi de (b10 * 98 %)
+  définition taux_b10 égal à 12 %
+  définition b10 égal à arrondi de ((arrondi de assiette_transport_maritime) * taux_b10)
+  définition b11 égal à arrondi de (b10 * taux_b08)
 
   # « Montant total d'IS et contributions assimilées à reporter sur la ligne
   # 10 du 2571 »
@@ -910,4 +930,33 @@ champ d'application TestGrandeEntreprise:
   assertion r.b10 = 1 200 000 €
   assertion r.b11 = 1 176 000 €
   assertion r.c01 = 47 182 805 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestTaux:
+  résultat r contenu RelevéDAcompte
+
+champ d'application TestTaux:
+  définition r égal à résultat de RelevéDAcompte avec {
+    -- bénéfice_taux_normal: 0 €
+    -- bénéfice_taux_réduit: 0 €
+    -- résultat_brevets: 0 €
+    -- régularisation_premier_acompte: 0 €
+    -- imputations: []
+    -- recettes_revenus_locatifs: 0 €
+    -- impôt_de_référence_contribution_sociale: 0 €
+    -- régularisation_contribution_sociale: 0 €
+    -- contribution_exceptionnelle_estimée: 0 €
+    -- assiette_transport_maritime: 0 €
+    -- plus_value_siic: 0 €
+  }
+  assertion r.taux_a01 = 6,25 %
+  assertion r.taux_a02 = 3,75 %
+  assertion r.taux_a03 = 2,5 %
+  assertion r.taux_b01 = 2,5 %
+  assertion r.dispense_b01 = 100 €
+  assertion r.taux_b03 = 0,825 %
+  assertion r.taux_b08 = 98 %
+  assertion r.taux_b10 = 12 %
 ```
