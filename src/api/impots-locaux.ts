@@ -26,6 +26,7 @@ import * as Minimum from '../generated/Cgi_1647_d.js'
 import * as CfeInst from '../generated/Cgi_1679_quinquies.js'
 import * as CvaeInst from '../generated/Cgi_1679_septies.js'
 import * as VehAmount from '../generated/Cibs_l421_107.js'
+import * as VehWeighted from '../generated/Cibs_l421_108.js'
 import * as Rounding from '../generated/Cgi_1724.js'
 import * as CibsRounding from '../generated/Cibs_l171_3.js'
 import * as Wltp from '../generated/Cibs_l421_120.js'
@@ -660,6 +661,35 @@ export function vehicleTaxAmount(input: { asOf: string; daysUsed: number; yearly
   if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
   const r = VehAmount.montantTaxe({ dateAppreciationIn: asOf, joursAffectationIn: whole(input.daysUsed, 'daysUsed'), tarifAnnuelIn: money(input.yearlyTariffCents, 'yearlyTariffCents') })
   return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-107', 'LEGIARTI000044603019')], daysInYear: Number(r.joursAnnee), amountCents: cents(r.montant) }
+}
+
+/** A period of the calendar year during which a yearly tariff applies to the vehicle in business use (first and last day included). */
+export interface VehicleTariffPeriod {
+  from: string
+  to: string
+  yearlyTariffCents: number
+}
+
+/**
+ * The yearly tariff that replaces the one of CIBS L421-107, 2° when several
+ * tariffs follow each other in the calendar year of `asOf` for the same
+ * tax, vehicle and company: the average of the tariffs, each weighted by
+ * its number of days of application during the business use; on a day two
+ * tariffs may apply, the higher one (CIBS L421-108). Also the days of
+ * business use in the year, for the numerator of L421-107, 1°. Days outside
+ * the calendar year and days no period covers do not count; the average is
+ * rounded to the nearest cent. Since 2022-01-01.
+ */
+export function vehicleTaxWeightedTariff(input: { asOf: string; periods: VehicleTariffPeriod[] }): Dated<{ daysUsed: number; severalTariffs: boolean; yearlyTariffCents: number }> {
+  const asOf = day(input.asOf)
+  const { texte } = VehWeighted.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.asOf }
+  const periodes = input.periods.map((p, i) => {
+    if (p.to < p.from) throw new RangeError(`periods[${i}] ends before it starts`)
+    return { premierJour: day(p.from), dernierJour: day(p.to), tarif: money(p.yearlyTariffCents, `periods[${i}].yearlyTariffCents`) }
+  })
+  const r = VehWeighted.tarifMoyen({ dateAppreciationIn: asOf, periodesIn: periodes })
+  return { applicable: true, asOf: input.asOf, version: texte.tag, sources: [art('CIBS, art. L421-108', 'LEGIARTI000044603017')], daysUsed: Number(r.joursAffectation), severalTariffs: r.plusieursTarifs, yearlyTariffCents: cents(r.tarifAnnuel) }
 }
 
 // Rounding to the euro of the sums to pay (CGI art. 1724; CIBS art. L171-3 for the taxes of the CIBS)
