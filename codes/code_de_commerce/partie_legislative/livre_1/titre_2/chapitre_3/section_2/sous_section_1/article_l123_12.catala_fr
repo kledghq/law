@@ -1,0 +1,302 @@
+> Module Ccom_l123_12
+
+## Code de commerce, article L123-12
+
+_Partie législative ; LIVRE Ier : Du commerce en général. ; TITRE II : Des commerçants. ; Chapitre III : Des obligations générales des commerçants. ; Section 2 : De la comptabilité des commerçants ; Sous-section 1 : Des obligations comptables applicables à tous les commerçants._
+
+**Enregistrement chronologique, inventaire tous les douze mois.** Une seule
+rédaction, en vigueur depuis le 21 septembre 2000 (LEGIARTI000006219304),
+vérifiée le 13 décembre 2026 dans la base LEGI de la DILA. Trois champs :
+
+- Chronologie (alinéa 1) : les dates des enregistrements, dans l'ordre où ils
+  sont enregistrés, se suivent-elles ? Les rangs de ceux qui sont datés avant
+  le précédent.
+- Inventaire (alinéa 2) : le dernier jour où l'inventaire suivant doit être
+  fait, douze mois après le précédent, et si un inventaire donné tombe dans
+  ce délai.
+- DuréeDeLExercice : un exercice de plus de douze mois oblige à un inventaire
+  avant sa clôture.
+
+Lectures retenues. Le texte ne fixe pas la durée de l'exercice : il impose un
+inventaire « au moins une fois tous les douze mois » et des comptes annuels
+« à la clôture de l'exercice ». L'inventaire de clôture d'un exercice est
+celui de son dernier jour ; le premier exercice part de son premier jour
+comme si un inventaire avait été fait la veille. Un exercice plus long que
+douze mois n'est donc pas interdit par cet article, mais il appelle un
+inventaire intermédiaire. Douze mois après le 29 février : le 28 février.
+
+Laissé au texte : l'obligation d'enregistrer les mouvements et d'établir les
+comptes annuels (bilan, compte de résultat, annexe), qui ne se calculent pas.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Ccoml12312_2000_09_21
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application Chronologie:
+  entrée date_appréciation contenu date
+  # Dates des enregistrements, dans l'ordre où ils sont enregistrés (leur
+  # numéro).
+  entrée dates contenu liste de date
+  interne texte contenu Texte
+  # Rangs (à partir de 1) des enregistrements datés avant le précédent.
+  résultat ruptures contenu liste de entier
+  résultat chronologique contenu booléen
+
+déclaration champ d'application Inventaire:
+  entrée date_appréciation contenu date
+  # Inventaire précédent ; pour un premier exercice, la veille de son
+  # premier jour.
+  entrée inventaire_précédent contenu date
+  entrée date_d_inventaire contenu date
+  interne texte contenu Texte
+  résultat dernier_jour contenu date
+  résultat dans_le_délai contenu booléen
+
+déclaration champ d'application DuréeDeLExercice:
+  entrée date_appréciation contenu date
+  entrée premier_jour contenu date
+  entrée dernier_jour contenu date
+  interne texte contenu Texte
+  interne inventaire contenu Inventaire
+  # Dernier jour de l'inventaire qui suit l'ouverture de l'exercice.
+  résultat dernier_jour_d_inventaire contenu date
+  résultat au_plus_douze_mois contenu booléen
+  résultat inventaire_intermédiaire_requis contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2000-09-21|
+  conséquence égal à Ccoml12312_2000_09_21
+```
+
+### Version à compter du 2000-09-21 | LEGIARTI000006219304
+
+Toute personne physique ou morale ayant la qualité de commerçant doit procéder
+à l'enregistrement comptable des mouvements affectant le patrimoine de son
+entreprise. Ces mouvements sont enregistrés chronologiquement.
+
+Elle doit contrôler par inventaire, au moins une fois tous les douze mois,
+l'existence et la valeur des éléments actifs et passifs du patrimoine de
+l'entreprise.
+
+Elle doit établir des comptes annuels à la clôture de l'exercice au vu des
+enregistrements comptables et de l'inventaire. Ces comptes annuels comprennent
+le bilan, le compte de résultat et une annexe, qui forment un tout
+indissociable.
+
+```catala
+champ d'application Chronologie:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 1 : « Ces mouvements sont enregistrés chronologiquement. »
+  définition ruptures sous condition texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à
+    transforme chaque (précédente, suivante, rang)
+      parmi ((Liste.retire_dernier_élément de dates),
+             (Liste.retire_premier_élément de dates),
+             (Liste.séquence de 2, nombre de dates))
+      tel que suivante < précédente
+      en rang
+
+  définition chronologique sous condition
+    texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à nombre de ruptures = 0
+
+champ d'application Inventaire:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 2 : « au moins une fois tous les douze mois ».
+  définition dernier_jour sous condition texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à
+    Date.ajout_arrondi_inférieur de inventaire_précédent, 12 mois
+
+  définition dans_le_délai sous condition
+    texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à
+    date_d_inventaire > inventaire_précédent
+    et date_d_inventaire <= dernier_jour
+
+champ d'application DuréeDeLExercice:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # Alinéa 3 : l'inventaire de clôture est fait au dernier jour de
+  # l'exercice ; le précédent, la veille de son premier jour.
+  définition inventaire égal à résultat de Inventaire avec {
+    -- date_appréciation: date_appréciation
+    -- inventaire_précédent: premier_jour - 1 jour
+    -- date_d_inventaire: dernier_jour
+  }
+
+  définition dernier_jour_d_inventaire sous condition
+    texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à inventaire.dernier_jour
+
+  définition au_plus_douze_mois sous condition
+    texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à inventaire.dans_le_délai
+
+  définition inventaire_intermédiaire_requis sous condition
+    texte sous forme Ccoml12312_2000_09_21
+  conséquence égal à non au_plus_douze_mois
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-20| }).texte
+  assertion texte sous forme AucunTexte
+
+#[test]
+déclaration champ d'application TestPremierJour:
+  résultat texte contenu Texte
+
+champ d'application TestPremierJour:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2000-09-21| }).texte
+  assertion texte sous forme Ccoml12312_2000_09_21
+
+#[test]
+déclaration champ d'application TestChronologique:
+  résultat r contenu Chronologie
+
+champ d'application TestChronologique:
+  # Deux écritures du même jour se suivent.
+  définition r égal à résultat de Chronologie avec {
+    -- date_appréciation: |2025-12-31|
+    -- dates: [|2025-01-02|; |2025-01-02|; |2025-01-05|; |2025-02-01|]
+  }
+  assertion r.chronologique
+  assertion r.ruptures = []
+
+#[test]
+déclaration champ d'application TestRupture:
+  résultat r contenu Chronologie
+
+champ d'application TestRupture:
+  # La troisième écriture est datée avant la deuxième.
+  définition r égal à résultat de Chronologie avec {
+    -- date_appréciation: |2025-12-31|
+    -- dates: [|2025-01-02|; |2025-01-10|; |2025-01-05|; |2025-02-01|]
+  }
+  assertion non r.chronologique
+  assertion r.ruptures = [3]
+
+#[test]
+déclaration champ d'application TestVide:
+  résultat r contenu Chronologie
+
+champ d'application TestVide:
+  définition r égal à résultat de Chronologie avec {
+    -- date_appréciation: |2025-12-31|
+    -- dates: []
+  }
+  assertion r.chronologique
+
+#[test]
+déclaration champ d'application TestInventaireLimite:
+  résultat r contenu Inventaire
+
+champ d'application TestInventaireLimite:
+  # Douze mois exactement : dans le délai.
+  définition r égal à résultat de Inventaire avec {
+    -- date_appréciation: |2025-12-31|
+    -- inventaire_précédent: |2024-12-31|
+    -- date_d_inventaire: |2025-12-31|
+  }
+  assertion r.dernier_jour = |2025-12-31|
+  assertion r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestInventaireTardif:
+  résultat r contenu Inventaire
+
+champ d'application TestInventaireTardif:
+  définition r égal à résultat de Inventaire avec {
+    -- date_appréciation: |2026-01-01|
+    -- inventaire_précédent: |2024-12-31|
+    -- date_d_inventaire: |2026-01-01|
+  }
+  assertion non r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestInventaireVingtNeufFévrier:
+  résultat r contenu Inventaire
+
+champ d'application TestInventaireVingtNeufFévrier:
+  définition r égal à résultat de Inventaire avec {
+    -- date_appréciation: |2025-02-28|
+    -- inventaire_précédent: |2024-02-29|
+    -- date_d_inventaire: |2025-02-28|
+  }
+  assertion r.dernier_jour = |2025-02-28|
+  assertion r.dans_le_délai
+
+#[test]
+déclaration champ d'application TestExerciceCivil:
+  résultat r contenu DuréeDeLExercice
+
+champ d'application TestExerciceCivil:
+  définition r égal à résultat de DuréeDeLExercice avec {
+    -- date_appréciation: |2025-01-01|
+    -- premier_jour: |2025-01-01|
+    -- dernier_jour: |2025-12-31|
+  }
+  assertion r.dernier_jour_d_inventaire = |2025-12-31|
+  assertion r.au_plus_douze_mois
+  assertion non r.inventaire_intermédiaire_requis
+
+#[test]
+déclaration champ d'application TestExerciceLong:
+  résultat r contenu DuréeDeLExercice
+
+champ d'application TestExerciceLong:
+  # Premier exercice du 1er mars 2024 au 31 décembre 2025 : un inventaire
+  # au plus tard le 28 février 2025.
+  définition r égal à résultat de DuréeDeLExercice avec {
+    -- date_appréciation: |2024-03-01|
+    -- premier_jour: |2024-03-01|
+    -- dernier_jour: |2025-12-31|
+  }
+  assertion r.dernier_jour_d_inventaire = |2025-02-28|
+  assertion non r.au_plus_douze_mois
+  assertion r.inventaire_intermédiaire_requis
+
+#[test]
+déclaration champ d'application TestExerciceUnJourDeTrop:
+  résultat r contenu DuréeDeLExercice
+
+champ d'application TestExerciceUnJourDeTrop:
+  définition r égal à résultat de DuréeDeLExercice avec {
+    -- date_appréciation: |2025-01-01|
+    -- premier_jour: |2025-01-01|
+    -- dernier_jour: |2026-01-01|
+  }
+  assertion r.inventaire_intermédiaire_requis
+```
