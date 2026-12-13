@@ -51,6 +51,14 @@ placés sur option à un régime réel d'imposition » ; pour la case HT, elle
 écrit « France ruralités revitalisation » (2026 : « zone France ruralités
 revitalisation »).
 
+Le champ LigneDuRetraitement dit où le tableau place un retraitement
+extra-comptable courant : l'impôt sur les sociétés ligne I7, la taxe sur les
+véhicules des sociétés WG, les amortissements excédentaires (art. 39-4) WE,
+les avantages personnels non déductibles WD, les amendes et pénalités WJ, les
+charges financières des art. 39-1-3° et 212 bis (intérêts excédentaires des
+comptes courants d'associés) XZ, la créance de report en arrière en
+déduction XG dont ZI.
+
 ```catala-metadata
 déclaration champ d'application RésultatFiscal:
   # Résultat comptable : bénéfice (WA, positif) ou perte (WS, négatif).
@@ -94,6 +102,39 @@ déclaration champ d'application RésultatFiscal:
   résultat ligne_xl contenu argent
   résultat ligne_xn contenu argent
   résultat ligne_xo contenu argent
+
+déclaration énumération Retraitement:
+  # Impôt sur les sociétés comptabilisé en charge.
+  -- ImpôtSurLesSociétés
+  # Taxe sur les véhicules des sociétés (entreprises à l'IS).
+  -- TaxeSurLesVéhiculesDesSociétés
+  # Amortissements excédentaires (art. 39-4 du CGI) et autres amortissements
+  # non déductibles.
+  -- AmortissementsExcédentaires
+  # Rémunérations et avantages personnels non déductibles.
+  -- AvantagesPersonnelsNonDéductibles
+  -- AmendesEtPénalités
+  # Intérêts excédentaires des comptes courants d'associés (art. 39-1-3° et
+  # 212 bis du CGI).
+  -- IntérêtsExcédentairesDesComptesCourants
+  # Créance de report en arrière du déficit (art. 220 quinquies), à déduire.
+  -- CréanceDeReportEnArrière
+
+déclaration énumération LigneDuTableau:
+  -- LigneI7
+  -- LigneWD
+  -- LigneWE
+  -- LigneWG
+  -- LigneWJ
+  -- LigneXZ
+  -- LigneXG
+
+déclaration champ d'application LigneDuRetraitement:
+  entrée retraitement contenu Retraitement
+  résultat ligne contenu LigneDuTableau
+  # La case ZI, « dont » de XG, pour la créance de report en arrière.
+  résultat dont_zi contenu booléen
+  résultat réintégration contenu booléen
 ```
 
 ```catala
@@ -1033,6 +1074,29 @@ supra.
 
 **dans les situations prévues au 2ème alinéa de l'article 223 E du CGI - déficits transmis à certaines filiales suite à une procédure collective).**
 
+```catala
+champ d'application LigneDuRetraitement:
+  # « Avantages personnels non déductibles* [...] | WD » ; « Amortissements
+  # excédentaires (art.39-4 du CGI) et autres amortissements non
+  # déductibles | WE » ; « Taxe sur les véhicules des sociétés (entreprises
+  # à l'IS) | WG » ; « Amendes et pénalités | WJ » ; « Charges financières
+  # (art. 39-1-3° et 212 bis du CGI) * | XZ » ; « Impôt sur les sociétés [...]
+  # | I7 » ; « Déductions diverses à détailler sur feuillet séparé [...]
+  # Créance dégagée par le report en arrière de déficit | ZI », dont de XG.
+  définition ligne égal à
+    selon retraitement sous forme
+    -- ImpôtSurLesSociétés: LigneI7
+    -- TaxeSurLesVéhiculesDesSociétés: LigneWG
+    -- AmortissementsExcédentaires: LigneWE
+    -- AvantagesPersonnelsNonDéductibles: LigneWD
+    -- AmendesEtPénalités: LigneWJ
+    -- IntérêtsExcédentairesDesComptesCourants: LigneXZ
+    -- CréanceDeReportEnArrière: LigneXG
+  définition dont_zi égal à retraitement sous forme CréanceDeReportEnArrière
+  définition réintégration égal à
+    non (retraitement sous forme CréanceDeReportEnArrière)
+```
+
 ### Tests
 
 ```catala
@@ -1168,4 +1232,21 @@ champ d'application TestReportEnArrièreUnMillion:
   }
   assertion r.ligne_zl = 1 000 000 €
   assertion r.ligne_xo = 2 000 000 €
+
+#[test]
+déclaration champ d'application TestLignesDesRetraitements:
+  résultat amendes contenu LigneDuRetraitement
+  résultat creance contenu LigneDuRetraitement
+
+champ d'application TestLignesDesRetraitements:
+  définition amendes égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: AmendesEtPénalités }
+  définition creance égal à résultat de LigneDuRetraitement avec {
+    -- retraitement: CréanceDeReportEnArrière }
+  assertion amendes.ligne sous forme LigneWJ
+  assertion amendes.réintégration
+  assertion non amendes.dont_zi
+  assertion creance.ligne sous forme LigneXG
+  assertion creance.dont_zi
+  assertion non creance.réintégration
 ```
