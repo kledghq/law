@@ -13,9 +13,16 @@ Acompte donne l'impôt de référence, calculé aux taux de l'article 219 du
 code sur le bénéfice du dernier exercice de référence rapporté à douze mois,
 la dispense quand cet impôt n'excède pas 3 000 €, et l'acompte, le quart de
 cet impôt arrondi à l'euro (code, art. 1668, 1, module Cgi_1668). Le taux
-réduit est appliqué quand l'exercice de référence en a bénéficié. Le choix de
-l'exercice de référence et la régularisation du premier acompte (1, deuxième
-et troisième alinéas) restent au calendrier qui appelle ce champ.
+réduit est appliqué quand l'exercice de référence en a bénéficié.
+
+Le champ ExerciceDeRéférence dit, pour un acompte, quel exercice sert de
+référence (1, deuxième alinéa) : le dernier exercice clos à l'échéance si son
+délai de déclaration (article 223, 1, deuxième alinéa du code) est expiré à
+cette date, l'exercice d'avant sinon ; et si l'acompte, échu entre la clôture
+et l'expiration de ce délai, est régularisé sur les résultats du dernier
+exercice lors du versement de l'acompte suivant (1, troisième alinéa). Le
+délai est expiré le lendemain de sa date limite (lecture retenue) ; la date
+limite, prorogation comprise, est une entrée.
 
 La date d'appréciation est la date d'échéance de l'acompte ; les taux de
 l'article 219 sont tenus à partir de 2023.
@@ -43,6 +50,21 @@ déclaration champ d'application Acompte:
   résultat impôt_référence contenu argent
   résultat dispensé contenu booléen
   résultat acompte contenu argent
+
+déclaration champ d'application ExerciceDeRéférence:
+  # Date d'échéance de l'acompte.
+  entrée date_appréciation contenu date
+  # Clôture du plus récent exercice clos à l'échéance.
+  entrée clôture_dernier_exercice contenu date
+  # Date limite de la déclaration de résultats de cet exercice.
+  entrée date_limite_déclaration contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  # Les résultats du dernier exercice clos servent de base ; sinon ceux de
+  # l'exercice précédent.
+  résultat dernier_exercice_clos_retenu contenu booléen
+  # L'acompte est régularisé lors du versement de l'acompte suivant.
+  résultat régularisé_à_l_acompte_suivant contenu booléen
 ```
 
 ### Texte applicable
@@ -80,6 +102,27 @@ dernière période d'imposition lors du versement de l'acompte suivant.
 
 En cas d'exercice d'une durée inférieure ou supérieure à un an, les acomptes
 sont calculés sur la base des bénéfices rapportés à une période de douze mois.
+
+```catala
+champ d'application ExerciceDeRéférence:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « clos à la date de son échéance et dont le délai de déclaration [...]
+  # est expiré »
+  définition dernier_exercice_clos_retenu égal à
+    clôture_dernier_exercice <= date_appréciation
+    et date_appréciation > date_limite_déclaration
+
+  # « Le montant de l'acompte dont l'échéance est comprise entre la date de
+  # clôture d'un exercice [...] et l'expiration du délai de déclaration [...]
+  # est régularisé [...] lors du versement de l'acompte suivant. »
+  définition régularisé_à_l_acompte_suivant égal à
+    date_appréciation > clôture_dernier_exercice
+    et date_appréciation <= date_limite_déclaration
+```
 
 ```catala
 champ d'application Acompte:
@@ -210,4 +253,27 @@ champ d'application TestAuDelàDe2Puissance31:
   }
   assertion r.impôt_référence = 85 899 346 €
   assertion r.acompte = 21 474 837 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestExerciceDeRéférence:
+  résultat mars contenu ExerciceDeRéférence
+  résultat juin contenu ExerciceDeRéférence
+
+champ d'application TestExerciceDeRéférence:
+  # Exercice clos le 31 décembre 2025, déclaration au 5 mai 2026 : l'acompte
+  # du 15 mars 2026 part de l'exercice 2024 et est régularisé le 15 juin.
+  définition mars égal à résultat de ExerciceDeRéférence avec {
+    -- date_appréciation: |2026-03-15|
+    -- clôture_dernier_exercice: |2025-12-31|
+    -- date_limite_déclaration: |2026-05-05| }
+  définition juin égal à résultat de ExerciceDeRéférence avec {
+    -- date_appréciation: |2026-06-15|
+    -- clôture_dernier_exercice: |2025-12-31|
+    -- date_limite_déclaration: |2026-05-05| }
+  assertion non mars.dernier_exercice_clos_retenu
+  assertion mars.régularisé_à_l_acompte_suivant
+  assertion juin.dernier_exercice_clos_retenu
+  assertion non juin.régularisé_à_l_acompte_suivant
 ```

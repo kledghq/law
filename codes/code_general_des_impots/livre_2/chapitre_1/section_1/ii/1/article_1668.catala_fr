@@ -14,6 +14,19 @@ le montant minimal du dernier acompte des entreprises dont le chiffre
 d'affaires ramené à douze mois atteint 250 millions d'euros (95 % de l'impôt
 estimé, 98 % au-delà d'un milliard, moins les acomptes déjà versés).
 
+Deux champs pour la liquidation (2) : DateSolde donne la date limite du
+relevé de solde, le 15 du quatrième mois qui suit la clôture, le 15 mai de
+l'année suivante pour un exercice clos le 31 décembre ou une période
+d'imposition arrêtée au 31 décembre sans exercice clos dans l'année ;
+Liquidation donne le complément d'impôt à acquitter avec le relevé, ou
+l'excédent des acomptes à restituer et la date limite de la restitution,
+trente jours après le dépôt du relevé de solde et de la déclaration de
+résultats (le dernier des deux dépôts, lecture retenue). Un acompte versé
+reste ainsi acquis à l'exercice : il s'impute sur l'impôt dû ou l'excédent
+est restitué. Les autres impôts directs défalqués de l'excédent sont une
+entrée. Les dates des acomptes selon la clôture sont à l'article 360 bis de
+l'annexe III (module Cgian3_360_bis).
+
 Le montant de chaque acompte (le quart de l'impôt de référence) et la
 dispense sous 3 000 € sont dans l'article 359 de l'annexe III (module
 Cgian3_359). La date d'appréciation est la date d'échéance de l'acompte.
@@ -57,6 +70,31 @@ déclaration champ d'application DernierAcompte:
   interne texte contenu Texte
   résultat fraction contenu décimal
   résultat montant_minimal contenu argent
+
+déclaration champ d'application DateSolde:
+  # Date de clôture de l'exercice, ou fin de la période d'imposition (le 31
+  # décembre quand aucun exercice n'est clos dans l'année).
+  entrée date_appréciation contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat date_limite contenu date
+
+déclaration champ d'application Liquidation:
+  # Date de clôture de l'exercice.
+  entrée date_appréciation contenu date
+  # Impôt dû au titre de l'exercice, crédits d'impôt imputés.
+  entrée impôt_dû contenu argent
+  entrée acomptes_versés contenu argent
+  # Autres impôts directs dus par l'entreprise, défalqués de l'excédent.
+  entrée autres_impôts_directs_dus contenu argent
+  # Date de dépôt du relevé de solde et de la déclaration de résultats (la
+  # dernière des deux).
+  entrée date_dépôt contenu date
+  interne texte contenu Texte
+  résultat applicable contenu booléen
+  résultat complément contenu argent
+  résultat excédent_restitué contenu argent
+  résultat date_limite_restitution contenu date
 ```
 
 ### Texte applicable
@@ -198,10 +236,58 @@ clôture de l'exercice. Si l'exercice est clos au 31 décembre ou si aucun
 exercice n'est clos en cours d'année, le relevé de solde est à déposer au plus
 tard le 15 mai de l'année suivante.
 
+```catala
+champ d'application DateSolde:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « au plus tard le 15 du quatrième mois qui suit la clôture de l'exercice »
+  définition date_limite égal à
+    soit quatrième_mois égal à
+      Date.ajout_arrondi_inférieur de date_appréciation, 4 mois dans
+    Date.depuis_année_mois_jour de
+      (Date.accès_année de quatrième_mois), (Date.accès_mois de quatrième_mois), 15
+
+  # « Si l'exercice est clos au 31 décembre ou si aucun exercice n'est clos
+  # en cours d'année, le relevé de solde est à déposer au plus tard le 15 mai
+  # de l'année suivante. »
+  exception
+  définition date_limite sous condition
+    Date.accès_mois de date_appréciation = 12
+    et Date.accès_jour de date_appréciation = 31
+  conséquence égal à
+    Date.depuis_année_mois_jour de (Date.accès_année de date_appréciation + 1), 5, 15
+```
+
 Si la liquidation fait apparaître que les acomptes versés sont supérieurs à
 l'impôt dû, l'excédent, défalcation faite des autres impôts directs dus par
 l'entreprise, est restitué dans les trente jours à compter de la date de dépôt
 du relevé de solde et de la déclaration prévue au 1 de l'article 223.
+
+```catala
+champ d'application Liquidation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+  définition applicable égal à non (texte sous forme AucunTexte)
+
+  # « S'il résulte de cette liquidation un complément d'impôt »
+  définition complément égal à
+    si impôt_dû > acomptes_versés alors impôt_dû - acomptes_versés sinon 0 €
+
+  # « l'excédent, défalcation faite des autres impôts directs dus par
+  # l'entreprise, est restitué »
+  définition excédent_restitué égal à
+    si acomptes_versés > impôt_dû + autres_impôts_directs_dus
+    alors acomptes_versés - impôt_dû - autres_impôts_directs_dus
+    sinon 0 €
+
+  # « dans les trente jours à compter de la date de dépôt » : le trentième
+  # jour après le dépôt.
+  définition date_limite_restitution égal à date_dépôt + 30 jour
+```
 
 3. (Transféré sous le 5).
 
@@ -306,4 +392,64 @@ champ d'application TestDernierAcompte:
   assertion moyen.montant_minimal = 11 000 000 €
   assertion grand.montant_minimal = 173 450 872 €
   assertion petit.montant_minimal = 0 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestDateSolde:
+  résultat décembre contenu date
+  résultat juin contenu date
+  résultat mars contenu date
+  résultat avant contenu booléen
+
+champ d'application TestDateSolde:
+  définition décembre égal à
+    (résultat de DateSolde avec { -- date_appréciation: |2026-12-31| }).date_limite
+  définition juin égal à
+    (résultat de DateSolde avec { -- date_appréciation: |2026-06-30| }).date_limite
+  définition mars égal à
+    (résultat de DateSolde avec { -- date_appréciation: |2026-03-31| }).date_limite
+  définition avant égal à
+    (résultat de DateSolde avec { -- date_appréciation: |2019-12-31| }).applicable
+  assertion décembre = |2027-05-15|
+  assertion juin = |2026-10-15|
+  assertion mars = |2026-07-15|
+  assertion non avant
+```
+
+```catala
+#[test]
+déclaration champ d'application TestLiquidation:
+  résultat complément contenu Liquidation
+  résultat excédent contenu Liquidation
+  résultat grand contenu Liquidation
+
+champ d'application TestLiquidation:
+  définition complément égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt_dû: 12 000 €
+    -- acomptes_versés: 9 000 €
+    -- autres_impôts_directs_dus: 0 €
+    -- date_dépôt: |2027-05-15| }
+  # Acomptes versés alors que l'impôt de l'exercice est nul : restitués,
+  # moins la CFE due.
+  définition excédent égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt_dû: 0 €
+    -- acomptes_versés: 9 000 €
+    -- autres_impôts_directs_dus: 1 000 €
+    -- date_dépôt: |2027-05-15| }
+  # Au-delà de 2^31 centimes.
+  définition grand égal à résultat de Liquidation avec {
+    -- date_appréciation: |2026-12-31|
+    -- impôt_dû: 30 000 000 €
+    -- acomptes_versés: 25 000 000,01 €
+    -- autres_impôts_directs_dus: 0 €
+    -- date_dépôt: |2027-05-15| }
+  assertion complément.complément = 3 000 €
+  assertion complément.excédent_restitué = 0 €
+  assertion excédent.complément = 0 €
+  assertion excédent.excédent_restitué = 8 000 €
+  assertion excédent.date_limite_restitution = |2027-06-14|
+  assertion grand.complément = 4 999 999,99 €
 ```

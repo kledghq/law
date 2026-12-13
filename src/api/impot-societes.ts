@@ -9,6 +9,7 @@ import * as Cb from '../generated/Cgi_220_quinquies.js'
 import * as Ac from '../generated/Cgian3_359.js'
 import * as Ac1668 from '../generated/Cgi_1668.js'
 import * as Decl from '../generated/Cgi_223.js'
+import * as Cal from '../generated/Cgian3_360_bis.js'
 
 // Impôt sur les sociétés (CGI art. 219, I)
 
@@ -498,4 +499,80 @@ export function corporateTaxReturnDue(closing: string): Dated<{ dueDate: string 
     sources: [CGI223_SOURCES[texte.tag], art('C. trav., art. L3133-1', 'LEGIARTI000033020901')],
     dueDate: iso(r.dateLimite),
   }
+}
+
+// Calendar of the acomptes and of the solde (CGI art. 1668, 1 and 2; ann. III art. 359 and 360 bis)
+
+const CALENDAR_SOURCES: LawSource[] = [
+  art('CGI, ann. III, art. 360 bis', 'LEGIARTI000006299585'),
+  { label: 'BOI-IS-DECLA-20-10, § 60 et 70', url: 'https://bofip.impots.gouv.fr/bofip/3558-PGP.html/identifiant=BOI-IS-DECLA-20-10-20200610' },
+]
+
+/**
+ * Due days of the acomptes of an exercice (CGI ann. III art. 360 bis): the
+ * first one follows the closing of the previous exercice (closing from 20
+ * November to 19 February: 15 March; 20 February to 19 May: 15 June...),
+ * the next ones every three months. The number of acomptes of an exercice
+ * longer or shorter than twelve months is the number of quarterly due days
+ * (15 March, June, September, December) within it (BOI-IS-DECLA-20-10, § 60,
+ * doctrine). The exemptions are in instalmentExemption and
+ * corporateTaxInstalment.
+ */
+export function corporateTaxInstalmentDates(input: { previousClosing: string; closing: string }): Dated<{ firstDue: string; count: number; dueDates: string[] }> {
+  const p = day(input.previousClosing)
+  const next = new Date(Date.UTC(p.year, p.month - 1, p.day + 1))
+  const asOf = next.toISOString().slice(0, 10)
+  const opening = day(asOf)
+  const { texte } = Cal.texteApplicable({ dateAppreciationIn: opening })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf }
+  const r = Cal.echeancesAcomptes({ dateAppreciationIn: opening, clotureExercicePrecedentIn: day(input.previousClosing), clotureExerciceIn: day(input.closing) })
+  return { applicable: true, asOf, version: texte.tag, sources: CALENDAR_SOURCES, firstDue: iso(r.premierAcompte), count: Number(r.nombreAcomptes), dueDates: r.echeances.map(iso) }
+}
+
+const SOLDE_SOURCE = art('CGI, art. 1668, 2', 'LEGIARTI000033836779')
+
+/** Last day to file the relevé de solde and pay the balance of the IS (CGI art. 1668, 2): the 15th of the fourth month after the closing, 15 May of the next year for a closing on 31 December (or a period of taxation stopped on 31 December without a closing in the year). */
+export function corporateTaxBalanceDue(closing: string): Dated<{ dueDate: string }> {
+  const asOf = day(closing)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: closing }
+  const r = Ac1668.dateSolde({ dateAppreciationIn: asOf })
+  return { applicable: true, asOf: closing, version: texte.tag, sources: [SOLDE_SOURCE, art('CGI, ann. III, art. 360 bis', 'LEGIARTI000006299585')], dueDate: iso(r.dateLimite) }
+}
+
+export interface CorporateTaxSettlementInput {
+  /** Closing day of the exercice. */
+  closing: string
+  /** IS due for the exercice, tax credits deducted. */
+  taxDueCents: number
+  /** Acomptes paid for the exercice, due or not. */
+  instalmentsPaidCents: number
+  /** Other direct taxes due by the company, set off against the excess. */
+  otherDirectTaxesDueCents?: number
+  /** Day the relevé de solde and the declaration of results were filed (the later of the two). */
+  filedOn: string
+}
+
+/** Liquidation of the IS (CGI art. 1668, 2): the balance to pay with the relevé de solde, or the excess of the acomptes paid, refunded within thirty days of filing. An acompte paid stays the company's: set against the tax or refunded. */
+export function corporateTaxSettlement(input: CorporateTaxSettlementInput): Dated<{ balanceCents: number; refundCents: number; refundBy: string }> {
+  const asOf = day(input.closing)
+  const { texte } = Ac1668.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.closing }
+  const r = Ac1668.liquidation({
+    dateAppreciationIn: asOf,
+    impotDuIn: money(input.taxDueCents, 'taxDueCents'),
+    acomptesVersesIn: money(input.instalmentsPaidCents, 'instalmentsPaidCents'),
+    autresImpotsDirectsDusIn: money(input.otherDirectTaxesDueCents ?? 0, 'otherDirectTaxesDueCents'),
+    dateDepotIn: day(input.filedOn),
+  })
+  return { applicable: true, asOf: input.closing, version: texte.tag, sources: [SOLDE_SOURCE], balanceCents: cents(r.complement), refundCents: cents(r.excedentRestitue), refundBy: iso(r.dateLimiteRestitution) }
+}
+
+/** Which exercice an acompte is computed on (CGI ann. III art. 359, 1): the last one closed at its due day once its declaration delay has run out, else the one before, the acompte being then regularised with the next one. */
+export function corporateTaxInstalmentReference(input: { dueDate: string; lastClosing: string; lastReturnDue: string }): Dated<{ lastClosedExerciceUsed: boolean; regularisedWithNext: boolean }> {
+  const asOf = day(input.dueDate)
+  const { texte } = Ac.texteApplicable({ dateAppreciationIn: asOf })
+  if (texte.tag === 'AucunTexte') return { applicable: false, asOf: input.dueDate }
+  const r = Ac.exerciceDeReference({ dateAppreciationIn: asOf, clotureDernierExerciceIn: day(input.lastClosing), dateLimiteDeclarationIn: day(input.lastReturnDue) })
+  return { applicable: true, asOf: input.dueDate, version: texte.tag, sources: [INSTALMENT_SOURCES[0]], lastClosedExerciceUsed: r.dernierExerciceClosRetenu, regularisedWithNext: r.regulariseALAcompteSuivant }
 }
