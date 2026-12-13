@@ -53,6 +53,20 @@ déclaration champ d'application CompteDeRésultat:
   résultat ligne_gw contenu argent
 ```
 
+```catala-metadata
+déclaration énumération RubriqueDesTravaux:
+  -- ProductionVendueDeBiens
+  -- ProductionVendueDeServices
+
+# Rubrique des travaux vendus (compte 704) : biens (FD, FE) quand
+# l'entreprise fournit à la fois la main-d'œuvre et les matériaux ou matières
+# premières entrant à titre principal dans les ouvrages, services (FG, FH)
+# sinon. Savoir si l'entreprise les fournit reste au déclarant.
+déclaration champ d'application ClassementDesTravaux:
+  entrée fournit_main_d_œuvre_et_matériaux contenu booléen
+  résultat rubrique contenu RubriqueDesTravaux
+```
+
 ```catala
 champ d'application CompteDeRésultat:
   définition arrondi_de de montant égal à
@@ -250,6 +264,18 @@ fournissent à la fois la main-d'œuvre, les matériaux ou matières premières
 entrant à titre principal dans les ouvrages exécutés, les produits résiduels
 accessoires.
 
+```catala
+champ d'application ClassementDesTravaux:
+  # Production vendue de biens : « les travaux effectués par les entreprises
+  # qui fournissent à la fois la main-d'œuvre, les matériaux ou matières
+  # premières entrant à titre principal dans les ouvrages exécutés » ;
+  # production vendue de services : « le montant des travaux, études et
+  # prestations de services exécutés ».
+  définition rubrique égal à
+    si fournit_main_d_œuvre_et_matériaux alors ProductionVendueDeBiens
+    sinon ProductionVendueDeServices
+```
+
 **FF**
 
 **FI**
@@ -445,4 +471,19 @@ champ d'application TestCompteDeRésultat:
   assertion r.ligne_gu = 60 000 €
   assertion r.ligne_gv = -59 000 €
   assertion r.ligne_gw = 4 752 501 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestClassementDesTravaux:
+  résultat bâtiment contenu ClassementDesTravaux
+  résultat main_d_œuvre_seule contenu ClassementDesTravaux
+
+champ d'application TestClassementDesTravaux:
+  définition bâtiment égal à résultat de ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: vrai }
+  définition main_d_œuvre_seule égal à résultat de ClassementDesTravaux avec {
+    -- fournit_main_d_œuvre_et_matériaux: faux }
+  assertion bâtiment.rubrique = ProductionVendueDeBiens
+  assertion main_d_œuvre_seule.rubrique = ProductionVendueDeServices
 ```
