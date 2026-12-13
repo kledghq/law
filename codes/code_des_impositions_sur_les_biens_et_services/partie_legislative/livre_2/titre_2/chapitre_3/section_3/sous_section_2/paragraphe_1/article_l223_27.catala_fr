@@ -1,0 +1,143 @@
+> Module Cibs_l223_27
+
+> Usage de Cibs_l223_24
+
+## Code des impositions sur les biens et services, article L223-27
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 1 : Dispositions communes_
+
+**Champ des modifications de l'utilisation et des réaffectations, à compter
+de 2027.** Le champ ChampRégularisation dit si les règles du paragraphe
+(articles L223-27 à L223-31) s'appliquent à une modification de
+l'utilisation (article L223-32) ou à une réaffectation (article L223-35)
+d'un bien d'investissement : l'évènement intervient au cours de la période
+de déduction du bien (article L223-24, module Cibs_l223_24), mais pas au
+cours de sa dernière année civile. Lecture retenue : l'année de l'évènement
+est l'année civile de sa date ; la période est donnée par sa première année,
+celle de l'article L223-24 ou celle d'une nouvelle période (article
+L223-39).
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22327_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application ChampRégularisation:
+  # Date de la modification de l'utilisation ou de la réaffectation.
+  entrée date_appréciation contenu date
+  # Première année civile de la période de déduction du bien.
+  entrée année_début contenu entier
+  entrée immeuble contenu booléen
+  interne texte contenu Texte
+  interne période contenu Cibs_l223_24.PériodeDéduction
+  résultat année_évènement contenu entier
+  résultat dernière_année_de_la_période contenu entier
+  résultat applicable contenu booléen
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22327_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525101
+
+Les dispositions du présent paragraphe sont applicables lorsqu'intervient, au
+cours de la période de déduction du bien d'investissement d'un assujetti, une
+modification de l'utilisation de ce bien au sens de l'article L. 223-32 ou une
+réaffectation de ce bien au sens de l'article L. 223-35.
+
+Elles ne sont pas applicables lorsque cet évènement intervient au cours de la
+dernière année civile de la période de déduction.
+
+```catala
+champ d'application ChampRégularisation:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  définition année_évènement égal à Date.accès_année de date_appréciation
+
+  définition période égal à résultat de Cibs_l223_24.PériodeDéduction avec {
+    -- date_appréciation: date_appréciation -- année_début: année_début
+    -- immeuble: immeuble -- année: année_évènement }
+
+  définition dernière_année_de_la_période égal à période.dernière_année
+
+  # Premier alinéa : « au cours de la période de déduction » ; second
+  # alinéa : pas « au cours de la dernière année civile de la période ».
+  définition applicable égal à
+    (texte sous forme Cibsl22327_2027_01_01)
+    et période.dans_la_période
+    et année_évènement < période.dernière_année
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestChamp:
+  résultat meuble contenu ChampRégularisation
+  résultat dernière contenu ChampRégularisation
+  résultat après contenu ChampRégularisation
+  résultat avant_utilisation contenu ChampRégularisation
+  résultat immeuble contenu ChampRégularisation
+  résultat immeuble_dernière contenu ChampRégularisation
+  résultat avant contenu ChampRégularisation
+
+champ d'application TestChamp:
+  # Bien meuble utilisé à partir de 2027 : période 2027 à 2031.
+  définition meuble égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2027-01-01| -- année_début: 2027
+    -- immeuble: faux }
+  définition dernière égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2031-06-30| -- année_début: 2027
+    -- immeuble: faux }
+  définition après égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2032-01-01| -- année_début: 2027
+    -- immeuble: faux }
+  définition avant_utilisation égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2027-12-31| -- année_début: 2028
+    -- immeuble: faux }
+  # Immeuble : 2027 à 2046.
+  définition immeuble égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2045-12-31| -- année_début: 2027
+    -- immeuble: vrai }
+  définition immeuble_dernière égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2046-01-01| -- année_début: 2027
+    -- immeuble: vrai }
+  définition avant égal à résultat de ChampRégularisation avec {
+    -- date_appréciation: |2026-12-31| -- année_début: 2026
+    -- immeuble: faux }
+  assertion meuble.applicable et meuble.dernière_année_de_la_période = 2031
+  assertion non dernière.applicable
+  assertion non après.applicable
+  assertion non avant_utilisation.applicable
+  assertion immeuble.applicable
+  assertion non immeuble_dernière.applicable
+  assertion non avant.applicable
+```
