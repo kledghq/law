@@ -55,6 +55,9 @@ déclaration champ d'application DéductionForfaitaire:
   interne texte contenu Texte
   résultat plafond contenu argent
   résultat plancher contenu argent
+  # Taux de la déduction (3°, deuxième alinéa, « 10 % »), donné en résultat
+  # pour que l'API l'expose.
+  résultat taux contenu décimal
   résultat déduction contenu argent
   résultat revenu_net contenu argent
 ```
@@ -3123,10 +3126,12 @@ champ d'application DéductionForfaitaire:
 
   # 3°, deuxième alinéa : 10 % du revenu brut, dans la limite du plafond ;
   # troisième alinéa : au moins le minimum, sans excéder le revenu brut.
+  définition taux sous condition non (texte sous forme AucunTexte)
+  conséquence égal à 10 %
   définition déduction égal à
     si texte sous forme AucunTexte ou revenu_brut <= 0 € alors 0 €
     sinon
-      (soit dix_pour_cent égal à revenu_brut * 0,10 dans
+      (soit dix_pour_cent égal à revenu_brut * taux dans
        si dix_pour_cent > plafond alors plafond
        sinon si dix_pour_cent < plancher alors
          (si plancher > revenu_brut alors revenu_brut sinon plancher)
@@ -3238,4 +3243,19 @@ champ d'application Test2023:
   }
   assertion r.déduction = 472 €
   assertion r.plafond = 13 522 €
+```
+
+```catala
+#[test]
+déclaration champ d'application TestParamètres:
+  résultat r contenu DéductionForfaitaire
+
+champ d'application TestParamètres:
+  définition r égal à résultat de DéductionForfaitaire avec {
+    -- date_appréciation: |2026-07-01|
+    -- revenu_brut: 0 €
+  }
+  assertion r.taux = 10 %
+  assertion r.plafond = 14 555 €
+  assertion r.plancher = 509 €
 ```
