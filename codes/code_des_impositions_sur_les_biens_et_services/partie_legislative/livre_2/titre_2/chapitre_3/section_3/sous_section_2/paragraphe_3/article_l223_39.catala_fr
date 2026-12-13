@@ -1,0 +1,202 @@
+> Module Cibs_l223_39
+
+> Usage de Cibs_l223_35
+
+## Code des impositions sur les biens et services, article L223-39
+
+_PARTIE LÉGISLATIVE ; Livre II : TAXE SUR LA VALEUR AJOUTÉE ; Titre II : DROIT À DÉDUCTION DE LA TAXE ; Chapitre III : MONTANT DE LA TAXE DÉDUCTIBLE ; Section 3 : Dispositions spécifiques aux biens d'investissement ; Sous-section 2 : Modifications de l'utilisation et réaffectations ; Paragraphe 3 : Réaffectations_
+
+**Nouvelle période de déduction après une réaffectation, à compter de
+2027.** Le champ NouvellePériode dit si la taxe résiduelle est déductible
+dans une nouvelle période de déduction : après un transfert entre secteurs
+autonomes ou une opération assimilée (1°), ou après une livraison ou
+prestation à titre onéreux (4° de l'article L223-35, module Cibs_l223_35)
+qui n'ouvre pas droit à déduction, à un assujetti pour lequel le bien est un
+bien d'investissement (2°) ; dans ce dernier cas, le droit à déduction passe
+au destinataire (article L223-40, module Cibs_l223_40). Il donne la première
+année de la nouvelle période : l'année qui suit la réaffectation, ou celle
+où le bien commence à être utilisé ou réutilisé quand cette utilisation est
+postérieure au 1er janvier de l'année suivante. Lecture retenue : la date de
+début de la nouvelle utilisation est une entrée ; quand elle n'est pas
+postérieure à ce 1er janvier, la période débute ce jour-là.
+
+```catala-metadata
+déclaration énumération Texte:
+  -- AucunTexte
+  -- Cibsl22339_2027_01_01
+
+déclaration champ d'application TexteApplicable:
+  entrée date_appréciation contenu date
+  résultat texte contenu Texte
+
+déclaration champ d'application NouvellePériode:
+  # Date de la réaffectation.
+  entrée date_appréciation contenu date
+  entrée évènement contenu Cibs_l223_35.Évènement
+  # 2°, a : l'opération ouvre droit à déduction de la taxe d'amont.
+  entrée opération_ouvrant_droit_à_déduction contenu booléen
+  # 2°, b : le destinataire est un assujetti pour lequel le bien est un
+  # bien d'investissement.
+  entrée destinataire_bien_d_investissement contenu booléen
+  # Date à laquelle le bien commence à être utilisé ou réutilisé.
+  entrée début_nouvelle_utilisation contenu date
+  interne texte contenu Texte
+  résultat nouvelle_période contenu booléen
+  # 2° : le droit à déduction est transféré au destinataire.
+  résultat transfert_au_destinataire contenu booléen
+  # 0 sans nouvelle période.
+  résultat année_début contenu entier
+```
+
+### Texte applicable
+
+```catala
+champ d'application TexteApplicable:
+  étiquette avant_kledg
+  définition texte égal à AucunTexte
+
+  étiquette version_1
+  exception avant_kledg
+  définition texte sous condition date_appréciation >= |2027-01-01|
+  conséquence égal à Cibsl22339_2027_01_01
+```
+
+### Version à compter du 2027-01-01 | LEGIARTI000054525073
+
+La taxe résiduelle déductible est déterminée dans le cadre d'une nouvelle
+période de déduction débutant au 1er janvier de l'année suivant la
+réaffectation, ou, lorsque la nouvelle utilisation est postérieure à cette
+date, de l'année au cours de laquelle le bien commence à être utilisé ou
+réutilisé, dans les cas suivants :
+
+1° Ceux mentionnés au 2° ou au 3° de l'article L. 223-35 ;
+
+2° Celui mentionné au 4° du même article L. 223-35, lorsque l'ensemble des
+conditions suivantes sont remplies :
+
+a) L'opération n'ouvre pas droit à déduction de la taxe d'amont ;
+
+b) Le destinataire est un assujetti pour lequel le bien est un bien
+d'investissement.
+
+Dans le cas mentionné au 2° du présent article, le droit à déduction est
+transféré par le fournisseur au destinataire dans les conditions prévues à
+l'article L. 223-40.
+
+```catala
+champ d'application NouvellePériode:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: date_appréciation }).texte
+
+  # 2° : « Celui mentionné au 4° du même article L. 223-35 », a) sans
+  # droit à déduction, b) destinataire assujetti pour lequel le bien est
+  # un bien d'investissement.
+  définition transfert_au_destinataire égal à
+    (texte sous forme Cibsl22339_2027_01_01)
+    et (évènement sous forme Cibs_l223_35.Évènement.TransmissionOnéreuse)
+    et non opération_ouvrant_droit_à_déduction
+    et destinataire_bien_d_investissement
+
+  # 1° : « Ceux mentionnés au 2° ou au 3° de l'article L. 223-35 »
+  définition nouvelle_période égal à
+    (texte sous forme Cibsl22339_2027_01_01)
+    et ((évènement sous forme Cibs_l223_35.Évènement.TransfertEntreSecteurs)
+      ou (évènement sous forme Cibs_l223_35.Évènement.OpérationAssimilée)
+      ou transfert_au_destinataire)
+
+  # « débutant au 1er janvier de l'année suivant la réaffectation, ou,
+  # lorsque la nouvelle utilisation est postérieure à cette date, de
+  # l'année au cours de laquelle le bien commence à être utilisé ou
+  # réutilisé »
+  définition année_début égal à
+    si nouvelle_période alors
+      (soit suivante égal à Date.accès_année de date_appréciation + 1 dans
+       si début_nouvelle_utilisation > Date.depuis_année_mois_jour de suivante, 1, 1
+       alors Date.accès_année de début_nouvelle_utilisation
+       sinon suivante)
+    sinon 0
+```
+
+### Tests
+
+```catala
+#[test]
+déclaration champ d'application TestAvant:
+  résultat texte contenu Texte
+
+champ d'application TestAvant:
+  définition texte égal à
+    (résultat de TexteApplicable avec
+      { -- date_appréciation: |2026-12-31| }).texte
+  assertion texte sous forme AucunTexte
+```
+
+```catala
+#[test]
+déclaration champ d'application TestNouvellePériode:
+  résultat secteurs contenu NouvellePériode
+  résultat réutilisé_plus_tard contenu NouvellePériode
+  résultat vente_exonérée contenu NouvellePériode
+  résultat vente_taxée contenu NouvellePériode
+  résultat vente_à_un_particulier contenu NouvellePériode
+  résultat rupture contenu NouvellePériode
+  résultat avant contenu NouvellePériode
+
+champ d'application TestNouvellePériode:
+  # Transfert entre secteurs en 2028, utilisé aussitôt : période à
+  # compter de 2029.
+  définition secteurs égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransfertEntreSecteurs
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2028-06-30| }
+  # Opération assimilée en 2028, bien réutilisé le 2 janvier 2030.
+  définition réutilisé_plus_tard égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.OpérationAssimilée
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2030-01-02| }
+  définition vente_exonérée égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: vrai
+    -- début_nouvelle_utilisation: |2029-01-01| }
+  définition vente_taxée égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: vrai
+    -- destinataire_bien_d_investissement: vrai
+    -- début_nouvelle_utilisation: |2028-06-30| }
+  définition vente_à_un_particulier égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransmissionOnéreuse
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2028-06-30| }
+  définition rupture égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2028-06-30|
+    -- évènement: Cibs_l223_35.Évènement.RuptureDuLien
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2028-06-30| }
+  définition avant égal à résultat de NouvellePériode avec {
+    -- date_appréciation: |2026-06-30|
+    -- évènement: Cibs_l223_35.Évènement.TransfertEntreSecteurs
+    -- opération_ouvrant_droit_à_déduction: faux
+    -- destinataire_bien_d_investissement: faux
+    -- début_nouvelle_utilisation: |2026-06-30| }
+  assertion secteurs.nouvelle_période et secteurs.année_début = 2029
+  assertion non secteurs.transfert_au_destinataire
+  assertion réutilisé_plus_tard.année_début = 2030
+  assertion vente_exonérée.nouvelle_période
+  assertion vente_exonérée.transfert_au_destinataire
+  assertion vente_exonérée.année_début = 2029
+  assertion non vente_taxée.nouvelle_période
+  assertion non vente_à_un_particulier.nouvelle_période
+  assertion non rupture.nouvelle_période et rupture.année_début = 0
+  assertion non avant.nouvelle_période
+```
